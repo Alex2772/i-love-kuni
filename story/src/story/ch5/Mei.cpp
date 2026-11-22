@@ -1,0 +1,78 @@
+// 5.9б «Мэй: голосовое»: a late voice message in Russian. She remembers the cat, his sister, what he said on the call,
+// and asks for nothing: the trap works because it is the nicest thing in his week. ⭐ Ch5Mei: «и я скучаю» / «давай не торопиться».
+#include "Scenes.h"
+#include "../ch2/Common.h"
+#include "../ch4/Screens.h"
+#include "story/images/Ch4.h"
+#include "story/images/Ch5.h"
+
+using namespace kn;
+namespace sc = story::screens::ch4;
+
+namespace story {
+
+namespace {
+
+/// The screen of ch4::phone_night (the json's `screen` is off the glass there).
+constexpr Rect PHONE_SCREEN { 0.34f, 0.15f, 0.38f, 0.54f };
+
+/// The bottom row: his answer on his hand (right), her answer on the phone screen (left).
+Scene<> answer(const ch5::MeiChat& mei) {
+    const bool missed = std::holds_alternative<ch5::MeiMissed>(mei);
+    panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch4::phone_night, .focus = { 0.45f, 0.55f }, .zoom = 1.1f });
+    co_await papik(Say { .text = missed ? "И я скучаю. Правда." : "Давай не торопиться", .at = Point { 0.5f, 0.15f }, .tailAt = Point { 0.45f, 0.5f } });
+    // closer on the screen: the 23:51 messages were too small to read (wave 6 D)
+    panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::ch4::phone_night, .focus = { 0.53f, 0.43f }, .zoom = 1.45f });
+    sound("buzz");
+    if (missed) {
+        // «скучаю» is hers first (the second message above), his answer is a reply, not a hearing (wave 2 D: «вслух»?)
+        // the one false note of the trap, readable (wave 3 D: «откуда она знает, как у него пахнет после дождя?»): she
+        // «remembers» what he never told her, he lets it go. The narration answers the reader's question, the trap stays
+        screen(sc::chat("23:51", { { "Мэй", "ой. не ожидала) спасибо" },
+                                   { "Мэй", "приезжай в отпуск? покажу рынок тканей. там пахнет, как у тебя после дождя. ты же рассказывал)" } }));
+        screenArea(PHONE_SCREEN);
+        co_await narrate("Про дождь он ей не рассказывал. Но не поправляет: вдруг сам забыл.", Point { 0.38f, 0.89f }, 0.72f);   // layout pass 1: at 0.88 it ran out of the panel bottom; narrower, bottom left under her messages, not a strip (w13 c)
+    } else {
+        screen(sc::chat("23:51", { { "Мэй", "конечно. я никуда не спешу)" },
+                                   { "Мэй", "у меня просто такое чувство, что я тебя давно знаю. странно, да?" } }));
+        screenArea(PHONE_SCREEN);
+        co_await narrate("Он не отвечает. Телефон на живот, глаза в потолок.", Point { 0.5f, 0.86f }, 0.9f);
+    }
+}
+
+}   // namespace
+
+Scene<ch5::MeiChat> ch5Mei(Ledger& L) {
+    music("daily");
+    page(Transition::FADE);   // time passes (w15: другая ночь, голосовое Мэй)
+    // who she is first, in one line (four women by now), then her messages, then his thought about them: the tall phone
+    // on the right is read first, its box at its top; the column of her face on the left after it (wave 6 D: with the
+    // phone after the box both readers met the messages first; w20 c reader: the thought on the right column was read
+    // before the messages it is about)
+    sound("buzz");
+    // the whole phone with its clock, nothing over the messages (wave 1 D: the thought covered them)
+    panel({ .rect = { 0.45f, 0, 0.55f, 0.6f }, .bg = img::ch4::phone_night, .focus = { 0.53f, 0.42f } });
+    screen(sc::chat("23:48", { { "Мэй", "🎙 голосовое, 0:42" },
+                               { "Мэй", "ты весь вечер молчал. вдруг устал. я немножко скучаю, кстати)" },
+                               { "Мэй", "не пиши, если не хочется. просто знай, что я тут)" } }));
+    screenArea(PHONE_SCREEN);
+    co_await narrate("Мэй из Сингапура. Голосовое. Ни одной просьбы.", Point { 0.8f, 0.1f }, 0.36f);   // a column top right, above his fingers, off the screen (w20 c)
+    co_await sfx("вжжж", Point { 0.3f, 0.88f });   // on his sleeve under the phone: at the top-left corner it was cut by the page edge in both languages (layout pass 3)
+    panel({ .rect = { 0, 0, 0.45f, 0.3f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.33f }, .zoom = 2.2f });
+    panel({ .rect = { 0, 0.3f, 0.45f, 0.3f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.5f }, .zoom = 2.f });
+    co_await papik(Say { .text = "Спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.62f }, .width = 0.86f, .tailAt = Point { 1.05f, 0.62f } });   // from him: off the right, to his hand with the phone (w20 c: after her messages)
+    auto mei = co_await choose<ch5::MeiChat>(L, {
+        { .text = "«И я скучаю»", .pick = ch5::MeiMissed {} },
+        { .text = "«Давай не торопиться»", .pick = ch5::MeiSlow {} },
+    });
+    co_await answer(mei);
+    co_return mei;
+}
+
+}   // namespace story
+
+KN_SANDBOX(ch5_mei) {
+    story::Ledger L;
+    co_await story::ch5Mei(L);
+}
+// Kuni was here 😸

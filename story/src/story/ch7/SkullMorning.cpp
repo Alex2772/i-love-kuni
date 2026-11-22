@@ -1,0 +1,95 @@
+// Chapter 8, variant 8.💀 «Ваш чай, мой господин» (docs/chapters/08-morning.md): everything is perfect. The tea is stirred,
+// no bell, no tail-question, no ■■■■. The clock stands at 03:47: he never decided. The cat leaves through a door that
+// isn't there.
+#include "Parts.h"
+#include "story/images/Ch1.h"
+#include "story/images/Ch3.h"
+#include "story/images/Ch5.h"
+#include "story/images/Ch6.h"
+#include "story/images/Inv3.h"
+#include "story/images/Ch7.h"
+
+using namespace kn;
+
+namespace story {
+
+Scene<> skullMorning(const Ledger& L, SkullCause cause) {
+    // 💀 «Инструмент» comes right after «Глава 8. Кризис» (chapter 9 never happens), SELF_LOW after «Глава 9» (w1 F#11)
+    co_await chapter({ .title = "Глава 10. Утро" });
+    music("bad_end");   // docs/AUDIO.md: the 💀 morning is perfect and empty, not the warm `morning`
+    if (cause == SkullCause::SELF_LOW) {   // for «Инструмент» the perfect tea was already in chapter 6
+        page();
+        panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::m_dry_window, .focus = { 0.5f, 0.45f } });
+        co_await narrate("Утро. Дождь кончился. Солнце. Сад. Тишина.");
+        panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch7::m_skull_tea_canon, .focus = { 0.4f, 0.45f } });
+        co_await narrate("Чай. Размешан. Ровно в той температуре, которую он любит.", Point { 0.6f, 0.1f }, 0.44f);   // over the canopy: right, it sat on «Ваш чай»
+        // she stands right of the middle with the tray, he sits on the bed left of her. «Пожалуйста» right of her,
+        // off the tray: over it the tea of «Ваш чай» was not in the frame (full-w5-I2 p26); the tails to the heads of
+        // the redrawn m_skull_tea (full-w5-F), not to the curtains; him as her world draws him, the undercut and the black
+        // shirt: in a grey t-shirt with a plain cut he read as a stranger (full-w6-I2 p26, both readers)
+        sound("dishes");
+        co_await sfx("цок", Point { 0.6f, 0.68f });   // the cup on the saucer (full-w8-I2 p26); not «звяк»: bell words are hers (TextLint)
+        co_await kuni(Say { .text = "Ваш чай, мой господин.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.74f, 0.42f } });
+        co_await papik(Say { .text = "…спасибо", .at = Point { 0.24f, 0.36f }, .tailAt = Point { 0.39f, 0.45f } });   // left of his head: on it the bubble hid him (w2 I#10)
+        co_await kuni(Say { .text = "Пожалуйста.", .at = Point { 0.9f, 0.62f }, .tailAt = Point { 0.8f, 0.48f } });
+        co_await narrate("Нет колокольчика. Нет хвоста-вопроса. Нет ■■■■.", Point { 0.319f, 0.9f }, 0.4f);   // on the carpet, off his head (w1 I#5)
+    }
+
+    page(Transition::FADE);   // time passes (w14: through the black)
+    if (cause == SkullCause::SELF_LOW) {
+        // her fading shown, not named: the last weeks again, in grey, each time a little less of her (j1, both readers:
+        // «угасание заявлено, но не показано»). Each moment in its own small frame, in the order they happened: the
+        // boxes over three equal strips read as a retelling (full-w7-I2 p27, muzhik30: «маленькие кадры тех моментов»)
+        // only what chapter 9 showed: the party is no longer in it (it is in the epilogues), the call with Irina is (wave r)
+        const auto& cold = hair(L, img::ch7::kuni_cold, img::ch7::kuni_cold_pink);
+        if (fading(L)) {
+            // the frames of chapter 9 themselves: the cut-off «а можно я сама решу» (FourCouples.cpp) and the «господин»
+            // (Chapter7.cpp selfWarning), side by side, right first
+            panel({ .rect = { 0.5f, 0, 0.5f, 0.32f }, .bg = img::ch7::phone_down, .focus = { 0.5f, 0.45f }, .zoom = 1.3f, .tone = Tone::MONO });
+            // quotes, not a retelling: the pages are twenty back and the boxes said them again (full-w8-I2 p27, both readers)
+            co_await narrate("Вечер. «а можно я сама решу, когда мне—»", Point { 0.5f, 0.8f }, 0.86f);   // under the phone, on the dark sill
+            panel({ .rect = { 0, 0, 0.5f, 0.32f }, .bg = cold, .focus = { 0.5f, 0.2f }, .zoom = 1.5f, .tone = Tone::MONO });
+        } else {
+            panel({ .rect = { 0, 0, 1, 0.32f }, .bg = cold, .focus = { 0.5f, 0.2f }, .zoom = 1.3f, .tone = Tone::MONO });
+        }
+        // he heard it then, he did not see what it meant: not «заметил» and «не заметил» side by side (w1 I#3)
+        co_await narrate("«Всё хорошо, господин». Он кивнул.", Point { 0.5f, 0.14f }, fading(L) ? 0.86f : 0.42f);   // over her head: her face sits low in the frame, under it the box lay on her chin
+        panel({ .rect = { 0, 0.32f, 1, 0.3f }, .bg = hair(L, img::ch7::phone_irl_kuni_hurt, img::ch7::phone_irl_kuni_hurt_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.3f, .tone = Tone::MONO });
+        co_await narrate("Звонок Ирины. Ни слова.", Point { 0.8f, 0.5f }, 0.3f);   // the art has no Irina window (w1 I#4)
+        // what this route showed, not the joy of the other one: on SELF_LOW the chats were a report (w2 I#1)
+        panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = fading(L) ? hair(L, img::ch7::kuni_chats_flat, img::ch7::kuni_chats_flat_pink) : hair(L, img::ch7::kuni_chats, img::ch7::kuni_chats_pink), .focus = { 0.5f, 0.62f }, .zoom = 1.6f, .tone = Tone::MONO });
+        co_await narrate(fading(L) ? "«да. сдала. на четыре.» Для себя — ничего."
+                                   : "«Сама сдала!» За чужих. Для себя — ничего.", Point { 0.8f, 0.2f }, 0.32f);
+        // his thought now, over the grey memory of her: the trail leaves the frame, it is not her cloud
+        co_await papik(Say { .text = "Она сама стала тише. Шаг за шагом. А я не заметил, с какого.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.7f }, .width = 0.34f, .tailAt = Point { -0.05f, 0.78f } });
+    } else {
+        // not the chapter-6 curtsy again (k1: «экономия»): the tea she pours now. The whole room, so his thought is by his
+        // head: on the full-page crop of her alone it floated at her legs and read as hers (w1 F#14)
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::m_skull_tea_canon, .focus = { 0.5f, 0.45f } });
+        co_await narrate("Неделя. Каждое утро одинаковое.", Point { 0.75f, 0.08f }, 0.36f);
+        co_await papik(Say { .text = "Она делает всё, как я хочу. Именно так, как я хочу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.2f }, .tailAt = Point { 0.31f, 0.44f } });   // m_skull_tea from the double-bed canon: he sits barefoot by the bed (full-w5-F)
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch6::spoon_stir, .focus = { 0.4f, 0.5f } });
+        co_await narrate("Чай размешан. Каждый раз.");
+    }
+
+    page();
+    // the tall clock on a tall frame, the cat on top in it too: the wide strip cut the cat off under «кот на часах» (w1i_fix)
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.54f }, .bg = img::ch7::m_clock_cat, .focus = { 0.5f, 0.4f } });
+    co_await narrate("Кот на часах смотрит вниз.", Point { 0.78f, 0.17f }, 0.42f);   // she is not in this frame: «на неё» hung (full-w6-F); lower: the 4-line English box stuck out above the page (layout pass 1)
+    co_await narrate("В холле часы стоят. 03:47. Маятник не качается. Папик так и не решил, есть ли Куня.", Point { 0.5f, 0.8f }, 0.76f);   // names, not «он… она» (w3 F#11); «есть ли», not «что Куня есть» (full-w7-F: read twice); wide, off the frame below
+    panel({ .rect = { 0, 0, 0.5f, 0.54f }, .bg = img::ch7::m_cat_leaves, .focus = { 0.5f, 0.5f } });
+    co_await narrate("Кот спрыгивает с часов. Идёт по коридору. Выходит через дверь, которой нет.");
+    // her whole head, ears and headband in the frame: the crop at her chin cut them off and she read as earless
+    // (full-w6-I2 p28)
+    // the cold beat of the chapter gets the bigger frame: her empty smile, his «нет» (full-w7-I2 p26–28, both readers)
+    panel({ .rect = { 0, 0.54f, 1, 0.46f }, .bg = img::ch6::curtsy, .focus = { 0.5f, 0.2f } });
+    co_await kuni(Say { .text = "Что-нибудь ещё, мой господин?", .at = Point { 0.84f, 0.45f }, .tailAt = Point { 0.6f, 0.68f } });   // beside her face, the tail to her mouth
+    co_await papik(Say { .text = "…нет.", .at = Point { 0.1f, 0.8f }, .tailAt = Point { -0.05f, 0.8f } });   // he looks at her from the table, the camera; low left, read after her question
+}
+
+}   // namespace story
+
+KN_SANDBOX(ch8_skull) {
+    co_await story::skullMorning(story::Ledger {}, story::SkullCause::INSTRUMENT);
+    co_await story::skullMorning(story::Ledger {}, story::SkullCause::SELF_LOW);
+}

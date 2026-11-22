@@ -1,0 +1,88 @@
+// 3.4 «Ника» ⭐⭐: night in the study. He is already on a call with Nika (they met in the prologue, `prologue/NikaMeet.cpp`).
+// She stands in the door with a plaid; he doesn't see. ⭐⭐ The follow-up: call again / don't write: the Nika route opens here.
+#include "Common.h"
+#include "Screens.h"
+#include "story/images/Ch2.h"
+#include "story/images/Ch3.h"
+
+using namespace kn;
+namespace sc = story::screens::ch2;
+
+namespace story {
+
+std::vector<Option<ch3::Nika>> ch3NikaOptions() {
+    return {
+        { .text = "(позвать Нику на созвон ещё раз)", .pick = ch3::NikaStarted {} },
+        { .text = "(не писать Нике)", .pick = ch3::NikaNone {} },
+    };
+}
+
+Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
+    music("night_code");
+    // the screen is drawn by the engine, so the laptop must be big in the frame: a wide shot first, then the close-up
+    page(Transition::FADE);   // time passes (w14: through the black)
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch3::study_night_call, .focus = { 0.5f, 0.5f } });   // the headset on during the call: readers saw no voice chat («в войсе»)
+    co_await narrate("Ночь. Кабинет. В углу Оракул. Он на него не смотрит.", Point { 0.8447f, 0.2495f });
+    panel({ .rect = { 0.15f, 0.4f, 0.85f, 0.6f }, .bg = img::ch3::study_laptop_call, .focus = { 0.5f, 0.5f } });
+    co_await narrate("Второй час в войсе с Никой. Про ролик Изи давно забыли.", Point { 0.8654f, 0 });
+    screen(sc::comments({ "nika_msk: а я говорила, что он всё перепутает", "ты: ладно. ты была права" }));
+    co_await papik(Say { .text = "Ещё пять минут. Ещё пять.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.13f }, .tailAt = Point { 0.95f, 0.2375f } });   // over the dark wall: on the screen it hid the first comment (full-w6-B p. 39)
+    screen(sc::comments({ "nika_msk: а я говорила, что он всё перепутает", "ты: ладно. ты была права",
+                          "nika_msk: запиши это. дата, время", "ты: записал. 03:41" }));
+    co_await narrate("С ней есть о чём поговорить. Пункт тринадцатый.", Point { -0.0524f, 0.7852f });
+
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.45f }, .bg = img::ch3::study_night_call, .focus = { 0.4f, 0.55f }, .zoom = 1.8f });
+    co_await narrate("Шутят уже без счёта. Всё злее.", Point { 0.3f, 0.225f });
+    panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::ch3::study_night_call, .focus = { 0.6f, 0.5f }, .zoom = 1.8f });
+    co_await papik(Say { .text = "Она из Москвы. Мимо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.325f }, .tailAt = Point { 0.4625f, 0.5625f } });
+    co_await papik(Say { .text = "…но смешная", .kind = BubbleKind::THOUGHT, .at = Point { 0.65f, 0.87f }, .join = true, .noTail = true });   // the pair further apart: the English second cloud covered «strike.» (layout pass 1)
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::study_night_call, .focus = { 0.5f, 0.4f } });
+    co_await narrate("Он смеётся. Негромко.", Point { 0.8452f, 0.1566f });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.2889f }, .bg = img::ch3::plaid_door, .focus = { 0.5f, 0.5f } });
+    // co_await narrate("В дверях кабинета Куня с пледом. Стоит. Смотрит на его спину.", Point { 0.875f, 0.1639f });
+    co_await narrate("Он не видит.", Point { 0.1483f, 0.8898f });
+    panel({ .rect = { 0, 0.2889f, 1, 0.4611f }, .bg = img::ch3::plaid_door, .focus = { 0.2922f, 0.45f }, .zoom = 1.6f });
+    co_await narrate("Созвон кончился. Он так и сидит.", Point { 0.85f, 0.15f });
+    co_await narrate("Плед на ручку. Колокольчик она держит пальцем, чтоб не звякнул.", Point { 0.8384f, 0.7f });
+    // his thought on his own frame, not on hers (reader review full-w1-B)
+    panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::ch3::study_night, .focus = { 0.45f, 0.45f }, .zoom = 1.6f });
+    // only the question: its two answers are the menu right under it, the thought listing them read as a menu item
+    // itself (full-w8-B p. 42)
+    co_await papik(Say { .text = "Ника. Что с Никой?", .kind = BubbleKind::THOUGHT, .at = Point { 0.42f, 0.45f }, .tailAt = Point { 0.66f, 0.62f } });   // left of him: on the right it sat on his head
+
+    auto nika = co_await pick<ch3::Nika>(L, ch3NikaOptions());
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::study_laptop, .focus = { 0.5f, 0.5f } });
+    if (std::holds_alternative<ch3::NikaStarted>(nika)) {
+        // the boxes quote what the screen shows, his question too (reader review full-w3-B #15)
+        co_await papik(Say { .text = "«Выбираю я». Конечно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.72f }, .width = 0.2f, .tailAt = Point { 0.9f, 0.3f } });   // on his back, under his head: it lay on his ear and cheek (full-w6-B p. 42)
+        // the chat stays on his laptop: plaid_door has no screen to draw it on
+        screen(sc::chat("04:10", { { "Вы", "завтра ещё созвон?" }, { "nika_msk", "давай. фильм выбираю я. без права вето. ты тоже не спишь, да?" } }));   // her answer one card: three ran off the laptop screen
+        co_await narrate("Четыре утра. Она тоже не спит.", Point { 0.25f, 0.85f }, 0.26f);   // a fixed width: the narrow English box ran out of the frame bottom (layout pass 1)
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::plaid_door_hung, .focus = { 0.15f, 0.5f }, .zoom = 1.3f });
+        co_await narrate("Плед на ручке. Он так и не обернулся.");   // he never got up: whose warmth it is (full-w7-B p. 42)
+    } else {
+        // ✋ the player shuts the lid himself (kn::interact): the top edge of the screen down to the keyboard
+        co_await interact(gesture::Drag { .zone = { 0.36f, 0.22f, 0.22f, 0.09f }, .along = { 0, 0.42f },
+                                          .frames = { img::ch3::study_laptop_half, img::ch3::study_laptop_shut },
+                                          .sound = "laptop_shut" },
+                          "закрыть ноутбук");
+        co_await narrate("Он закрывает ноутбук. Не пишет.", Point { 0.6489f, 0.1196f });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::plaid_door, .focus = { 0.15f, 0.5f }, .zoom = 1.3f });
+        co_await papik(Say { .text = "Москва. Мимо. Дома лучше.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6611f, 0.125f }, .width = 0.2f, .tailAt = Point { 0.901f, 0.266f } });
+        co_await narrate("Он берёт с ручки плед. Он тёплый ещё.", Point { 0.1498f, 0.1196f });
+    }
+    (void)ch2;
+    co_return nika;
+}
+
+}   // namespace story
+
+KN_SANDBOX(ch3_nika) {
+    story::Ledger L;
+    co_await story::ch3Nika(L, story::Ch2Result {});
+}

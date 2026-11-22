@@ -1,0 +1,88 @@
+#pragma once
+
+#include <AUI/Audio/IAudioPlayer.h>
+#include <AUI/Audio/ISoundInputStream.h>
+#include <AUI/Common/AObject.h>
+#include <AUI/Common/ATimer.h>
+
+#include <AUI/Common/AString.h>
+#include <AUI/Common/AOptional.h>
+#include <atomic>
+#include <chrono>
+#include <cstddef>
+#include <span>
+#include <vector>
+
+namespace kn {
+
+/// How long an Ogg Vorbis file plays: the sample of its last page over the rate of its header. Not Vorbis, cut short or
+/// without pages: nothing.
+[[nodiscard]] AOptional<std::chrono::milliseconds> oggLength(std::span<const std::byte> file);
+
+/// How long data/music/<id>.ogg plays (kn::credits times its roll by it); nothing if there is no such music.
+[[nodiscard]] AOptional<std::chrono::milliseconds> musicLength(AStringView id);
+
+/// Background music with crossfade + one-shot sounds. Missing files are silently ignored (art/music may lag behind
+/// the script). Fading uses a coarse timer that touches only volumes, it never causes redraws.
+///
+/// Tracks of one sync group (SYNC_GROUPS in Audio.cpp, e.g. `tender` and `tender_fire`: the same music with and without
+/// the fire) start together and keep playing silently while another member of the group is on: switching inside the
+/// group crossfades without restarting the melody.
+///
+/// A track that faded out is paused, not stopped, for a while: `daily` → `tender` → `daily` continues `daily` from
+/// where it was, instead of starting it over (that sounded like the music restarts all the time). Within a chapter only:
+/// a new chapter forgets them (forgetParked), its tracks start from the beginning.
+class Audio : public AObject {
+public:
+    Audio();
+    void music(const AString& id);   // "stop" or "" = silence
+    /// The faded-out tracks are forgotten: going back to one starts it over (a new chapter). The playing ones play on.
+    void forgetParked();
+    void sound(const AString& id);
+    /// `intro` once, then `loop` forever, until the next soundLoop (empty ids = stop).
+    void soundLoop(const AString& intro, const AString& loop);
+    /// A sound the game makes itself as it goes (the engine of the race, kn::ui::RaceView): played at the volume of the
+    /// sounds until the next call; null stops it.
+    void stream(_<ISoundInputStream> source);
+    void setMuted(bool muted);
+    /// No player is ever opened: music, sounds and loops are only remembered (`--dump`, tests).
+    void disable() noexcept { mDisabled = true; }
+    void setVolumes(float music, float sound);   // 0..1
+    /// The sound of a lagging game: while on, every stream (music, sounds, loops) gives the last STUTTER_WINDOW of what it
+    /// played, over and over, and stands still; off, it goes on from where it stopped. The VN lag (kn::lag()).
+    void stutter(bool on) noexcept { mStutter->store(on); }
+
+    [[nodiscard]] const AString& currentMusic() const noexcept { return mMusicId; }
+
+    /// Both ids are one sync group (or the same track): switching between them does not restart the melody.
+    static bool sameGroup(const AString& a, const AString& b);
+
+private:
+    struct Track {
+        AString id;
+        _<IAudioPlayer> player;
+        float volume = 0;
+        float target = 0;
+        std::chrono::steady_clock::time_point parkedAt {};
+    };
+    std::vector<Track> mTracks;
+    std::vector<Track> mParked;   // faded out, paused; resumed if the story comes back to them
+    std::vector<_<IAudioPlayer>> mSounds;
+    _<IAudioPlayer> mLoopIntro;   // plays first; mLoop starts when it ends
+    _<IAudioPlayer> mLoop;
+    bool mLoopStarted = false;
+    _<IAudioPlayer> mStream;
+    AString mMusicId;
+    _<ATimer> mFadeTimer;
+    bool mMuted = false;
+    bool mDisabled = false;
+    _<std::atomic_bool> mStutter = _new<std::atomic_bool>(false);   // read by the streams on the audio thread
+    float mMusicVolume = 1;
+    float mSoundVolume = 1;
+
+    void tick();
+    /// `loop`: the stream starts the file over itself (a player made from a stream can't rewind).
+    _<IAudioPlayer> open(const char* dir, const AString& id, bool loop = false);
+};
+
+}   // namespace kn

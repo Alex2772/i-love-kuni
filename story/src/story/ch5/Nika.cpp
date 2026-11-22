@@ -1,0 +1,160 @@
+// 5.9 «Ника: проверка» 🔍: «как зовут моего научрука?» — the exact answer only with the ch4 note. If Kuni read Nika's
+// message in «Невидимка» (Inv3Result.readNikaMessage): «ты в ту ночь прочитал и не ответил» — he covers her or not.
+// Ends with the canon «приезжай как-нибудь» — «посмотрим».
+#include "Scenes.h"
+#include "story/Achievements.h"
+#include "story/images/Ch5.h"
+
+using namespace kn;
+
+namespace story {
+
+namespace {
+
+/// The bottom row of the check: his answer on his face (right), her reaction on hers (left) (wave 3 D: «Савельев. Который
+/// правит…» stood tailless on Nika's face, read as hers).
+/// The bottom row is taller than the thought strip above it (layout pass 1: in 0.28 of the page the bluff's box ran over
+/// both seams).
+void hisCheckFrame() {
+    panel({ .rect = { 0.55f, 0.64f, 0.45f, 0.36f }, .bg = img::ch5::laptop_night, .focus = { 0.45f, 0.4f } });   // his head right, the room left and below it: at 1.3 his head filled the frame (FaceZoneTest)
+}
+
+/// Her face follows her answer (the author: «на созвонах у Ники одно выражение»).
+void herCheckFrame(const Image& face) {
+    panel({ .rect = { 0, 0.64f, 0.55f, 0.36f }, .bg = face, .focus = { 0.5f, 0.45f } });   // her lines under her chin: at 1.5 her face filled the frame (FaceZoneTest)
+}
+
+Scene<> exact() {
+    hisCheckFrame();
+    co_await papik(Say { .text = "Савельев. Который правит одно и то же по третьему кругу.", .at = Point { 0.45f, 0.82f }, .width = 0.85f, .tailAt = Point { 0.7f, 0.55f } });
+    herCheckFrame(img::ch5::nika_call_soft);
+    co_await narrate("Ника замирает.", Point { 0.8f, 0.08f });   // inside her frame: in English it ran over the gutter onto his line
+    co_await nika(Say { .text = "…ты запомнил", .at = Point { 0.3f, 0.86f }, .tailAt = Point { 0.5f, 0.6f } });
+}
+
+Scene<> honest() {
+    hisCheckFrame();
+    co_await papik(Say { .text = "Не помню. Прости.", .at = Point { 0.24f, 0.11f }, .width = 0.44f, .tailAt = Point { 0.6f, 0.4f } });
+    herCheckFrame(img::ch5::nika_call_skeptic);
+    // two clouds by her hair, not a column on her cheek (reader review w11 c, both)
+    co_await nika(Say { .text = "ну хоть честно. Савельев.", .at = Point { 0.73f, 0.87f }, .width = 0.44f, .tailAt = Point { 0.55f, 0.62f } });
+    co_await nika(Say { .text = "запиши уже где-нибудь", .at = Point { 0.3f, 0.93f }, .join = true, .width = 0.52f, .noTail = true });   // higher, over her hair at the edge: at 0.45 it lay on her mouth (full-w10 c, 2 readers); touching «ну хоть честно», one tail (w13 c); the pair lower, off her fist under her chin (w16 c); wider, so shorter and its top under the first one: in Russian it stood higher and was read first (w17 c)
+}
+
+Scene<> bluff(AStringView name) {
+    hisCheckFrame();
+    co_await papik(Say { .text = AString(name) + ".", .at = Point { 0.27f, 0.11f }, .width = 0.5f, .tailAt = Point { 0.6f, 0.4f } });
+    // the silence after his name, on the shelves beside him: on her frame every place of the box covered her face
+    // layout pass 3: wider and higher: at 0.52 the English column grew up into his name and down off the page
+    co_await narrate("Секунда тишины. Ника смотрит в камеру поверх очков, которых у неё нет.", Point { 0.46f, 0.8f }, 0.88f);
+    herCheckFrame(img::ch5::nika_call_skeptic);
+    co_await nika(Say { .text = "…Савельев", .at = Point { 0.3f, 0.86f }, .tailAt = Point { 0.5f, 0.6f } });
+}
+
+/// His answer on his own face at the laptop (right), hers on her face (middle) (wave 3 D: «Да. Извини. Уснул.» stood in
+/// Nika's frame with its tail to her). Kuni's breath is the third frame, on the left.
+/// The answer row is 0.24 of the page, the doorway strip above gives it the room (layout pass 1: in 0.2 her «ну ты и
+/// чёрт» and Kuni's breath box ran over the bottom seam).
+void hisAnswerFrame() {
+    panel({ .rect = { 0.66f, 0.48f, 0.34f, 0.24f }, .bg = img::ch5::laptop_night, .focus = { 0.55f, 0.4f } });   // his line under his face: at 2.2 the head filled the frame (FaceZoneTest)
+}
+
+void herAnswerFrame(const Image& face) {
+    panel({ .rect = { 0.32f, 0.48f, 0.34f, 0.24f }, .bg = face, .focus = { 0.5f, 0.62f }, .zoom = 1.25f });   // her face high: the line goes under her chin
+}
+
+Scene<> coverHer() {
+    hisAnswerFrame();
+    co_await papik(Say { .text = "Да. Извини. Уснул.", .at = Point { 0.45f, 0.82f }, .width = 0.7f, .tailAt = Point { 0.6f, 0.6f } });
+    herAnswerFrame(img::ch5::nika_call_laugh);
+    co_await nika(Say { .text = "ну ты и чёрт", .at = Point { 0.5f, 0.8f }, .tailAt = Point { 0.5f, 0.62f } });
+}
+
+Scene<> notMe() {
+    hisAnswerFrame();
+    co_await papik(Say { .text = "Это не я", .at = Point { 0.45f, 0.82f }, .width = 0.7f, .tailAt = Point { 0.6f, 0.6f } });
+    herAnswerFrame(img::ch5::nika_call_skeptic);
+    co_await nika(Say { .text = "а кто, кот?", .at = Point { 0.5f, 0.8f }, .tailAt = Point { 0.5f, 0.62f } });
+}
+
+}   // namespace
+
+Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result& inv3, AOptional<ch5::Cover>& cover) {
+    music("daily");
+    page();
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch5::nika_call, .focus = { 0.5f, 0.45f } });
+    // who she is, in one line (wave 1 D: four women by now, Yara, Irina, Nika, Mei)
+    // the box at the very top, her lines under its top edge (wave 6 D: «короче…» stood higher and was read before who she is)
+    // the same night as «дочь»: he was just put to bed, so the call comes because he can't sleep (the author: a bare
+    // «Ночью созвон» right after the bed read as the plot skipping); Kuni's plaid in the doorway below is for him up
+    co_await narrate("Не спится. Он встаёт к ноуту. Звонит Ника: Москва, общага, диплом по 3D.", Point { 0.81f, 0.15f }, 0.36f);
+    // layout pass 2: «короче» higher, by the box's row: in the middle its text ran into the joined cloud below
+    if (ch4.nikaHeard()) co_await nika(Say { .text = "короче, с прошлого раза ничего не поменялось. он всё ещё ад.", .at = Point { 0.2f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.4375f, 0.375f } });
+    co_await nika(Say { .text = "слушай. я тебе рассказывала про научрука. как его зовут?", .at = Point { 0.19f, 0.69f }, .join = true, .width = 0.25f, .noTail = ch4.nikaHeard(), .tailAt = Point { 0.4375f, 0.375f } });   // one chain under «короче…», one tail; alone (ch4 not heard) it keeps its own (w13 c)
+
+    panel({ .rect = { 0, 0.42f, 1, 0.22f }, .bg = img::ch5::laptop_night, .focus = { 0.5f, 0.4f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "Проверка. Она меня проверяет. Как я — её.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .width = 0.26f, .tailAt = Point { 0.628f, 0.377f } });   // a column, not a strip (w13 c)
+
+    // without the note the right name hides among look-alikes, all said «уверенно» (players: «невозможно выбрать
+    // правильный вариант» when only «Сергеев» was offered); with the note it stands bare, written down
+    const bool noted = L.notes.has(Note::NIKA_SAVELIEV);
+    auto check = co_await choose<ch5::NikaCheck>(L, {
+        { .text = "«Савельев»", .pick = ch5::CheckExact {}, .visible = noted },
+        { .text = "«Не помню, прости»", .pick = ch5::CheckHonest {} },
+        { .text = "Уверенно: «Сергеев»", .pick = ch5::CheckBluff { .name = "Сергеев" } },
+        { .text = "Уверенно: «Соловьёв»", .pick = ch5::CheckBluff { .name = "Соловьёв" } },
+        { .text = "Уверенно: «Савельев»", .pick = ch5::CheckExact {}, .visible = !noted },
+        { .text = "Уверенно: «Селиванов»", .pick = ch5::CheckBluff { .name = "Селиванов" } },
+    });
+
+    if (std::holds_alternative<ch5::CheckExact>(check) && noted) achievement(achievements::LISTENED);
+    if (std::holds_alternative<ch5::CheckBluff>(check)) achievement(achievements::CONFIDENT);   // she corrects him right away
+    co_await match(check,
+                   [](ch5::CheckExact) { return exact(); },
+                   [](ch5::CheckHonest) { return honest(); },
+                   [](const ch5::CheckBluff& b) { return bluff(b.name); });
+
+    page();
+    if (inv3.readNikaMessage()) {
+        // her question on her, his thought on him at the laptop (wave 2 D: «Не читал» stood on Nika's face)
+        panel({ .rect = { 0.4f, 0, 0.6f, 0.27f }, .bg = img::ch5::nika_call, .focus = { 0.62f, 0.45f }, .zoom = 1.3f });   // she on the left, her question beside her face (the full-width box lay on her mouth: FaceZoneTest)
+        co_await nika(Say { .text = "и ещё. ты в ту ночь прочитал и не ответил. «спишь? я тоже нет». помнишь?", .at = Point { 0.75f, 0.5f }, .width = 0.45f, .tailAt = Point { 0.48f, 0.55f } });
+        panel({ .rect = { 0, 0, 0.4f, 0.27f }, .bg = img::ch5::laptop_night, .focus = { 0.58f, 0.4f } });   // the thought under his head: at 2 the head filled the frame (FaceZoneTest)
+        co_await papik(Say { .text = "Не читал. Не помню, чтобы читал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.82f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.62f } });
+        // she is in the doorway, drawn: the scene stands on her (wave 1 D: it was only said)
+        // her frozen face, close, with focus lines: the beat of the page (full-w8-D p. 34: she was tiny in the doorway)
+        panel({ .rect = { 0, 0.27f, 1, 0.21f }, .bg = img::ch5::kuni_plaid_door_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
+        fx(Fx::FOCUS);
+        co_await narrate("Куня в дверях с пледом в руках. Замерла.", Point { 0.85f, 0.4f }, 0.28f);   // inside the strip in English too
+        auto c = co_await choose<ch5::Cover>(L, {
+            { .text = "«Да, извини. Уснул»", .pick = ch5::CoverHer {} },
+            { .text = "«Это не я»", .pick = ch5::CoverNotMe {} },
+        });
+        co_await match(c, [](ch5::CoverHer) { return coverHer(); }, [](ch5::CoverNotMe) { return notMe(); });
+        panel({ .rect = { 0, 0.48f, 0.32f, 0.24f }, .bg = img::ch5::kuni_plaid_door, .focus = { 0.37f, 0.4f }, .zoom = 2.f });
+        co_await narrate(std::holds_alternative<ch5::CoverHer>(c) ? "Куня выдыхает. Беззвучно. Колокольчик — тоже."
+                                                                  : "Куня опускает глаза на плед.", Point { 0.42f, 0.74f }, 0.72f);   // narrower: its right edge touched her face
+        cover = c;
+    } else {
+        panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+        co_await narrate("Ещё час ни о чём. Она ржёт над его котом, он — над её научруком.", Point { 0.8606f, 0.1874f });
+    }
+
+    // her invitation on her, his «Посмотрим» on him (wave 2 D: it stood on her face with its tail to her)
+    const float lastY = inv3.readNikaMessage() ? 0.72f : 0.6f;
+    panel({ .rect = { 0.45f, lastY, 0.55f, 1 - lastY }, .bg = img::ch5::nika_call_soft, .focus = { 0.5f, 0.34f }, .zoom = 1.6f });   // her face lower: the cloud lay on her fringe (reader review w11 c)
+    co_await nika(Say { .text = "приезжай как-нибудь", .at = Point { 0.27f, 0.12f }, .tailAt = Point { 0.5f, 0.468f } });
+    panel({ .rect = { 0, lastY, 0.45f, 1 - lastY }, .bg = img::ch5::laptop_night, .focus = { 0.58f, 0.4f } });   // both boxes under his head (FaceZoneTest)
+    co_await papik(Say { .text = "Посмотрим.", .at = Point { 0.78f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.64f, 0.42f } });   // on the window over his head, off his face: beside it the short frame made it a letter column (NARROW)
+    co_await narrate("Она отключается первой.", Point { 0.27f, 0.88f }, 0.5f);   // one line along the bottom: in the short frame (she read his message) the narrow box ran up onto «Посмотрим.» in English and off the bottom; bottom-left on his sleeve, off his hands (w13 c)
+    co_return check;
+}
+
+}   // namespace story
+
+KN_SANDBOX(ch5_nika) {
+    story::Ledger L;
+    L.notes.add(story::Note::NIKA_SAVELIEV);
+    AOptional<story::ch5::Cover> cover;
+    co_await story::ch5Nika(L, story::Ch4Result {}, story::Inv3Result { .readNika = story::inv3::NikaRead {} }, cover);
+}

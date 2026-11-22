@@ -1,0 +1,669 @@
+# Арт: глава 4 «Мэй»
+
+Сон, XXI век в особняке в стиле XVIII века. Утро и вечер в доме — тёплый свет, дождь за окнами; мастерская — холодные
+лампы; машина — серый пасмурный вечер. Формат — `docs/art/README.md`. Картинки: `data/img/ch4/`, `art/base/ch4/`.
+Сцены — `story/src/story/ch4/*.cpp`, сюжет — `docs/chapters/04-mei.md`.
+
+Мэй рисуется как живой человек только на созвоне (`ch4_mei_call`); в остальное время это тёплое «живое» фото профиля на экране телефона, не каталог (`docs/characters/mei/README.md`). Экраны пустые, текст
+(переписка, заметки) рисует движок через `screen()`.
+
+## Общее
+
+- define STYLE: The same anime manga art style as the reference images: clean confident line art, soft painterly colouring, detailed background, cinematic lighting.
+- define PAPIK: the slim young man from the reference (dream version): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, brown eyes, calm thoughtful face; black button-up shirt with the top two buttons open and the sleeves rolled to the elbows, thin forearms, a thin plain gold chain necklace with NO pendant, a silver steel wristwatch on his LEFT wrist, a very thin delicate gold chain bracelet on his RIGHT wrist, black trousers
+- define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves with a white frill at the shoulders, bare forearms (no cuffs, no long sleeves) with a black bow, white frilled apron, white frilled headband, black stockings
+- define HANDS: anatomically correct hands, exactly five fingers on each hand, no extra joints, slender smooth hands with no visible veins
+- define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
+- define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
+- define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+
+## 4.1 Мэй
+
+### phone
+The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (reader wave w3-C, п. 10).
+- gen: ref, 832x1216
+- time: day
+- refs: docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
+- prompt: New panel for the same anime manga. {STYLE} Close-up of a man's LEFT hand holding a modern black smartphone upright, screen facing the viewer. The hand belongs to {PAPIK}: we see only his hand and forearm with the rolled black sleeve and the silver steel wristwatch on this left wrist. {HANDS} The phone screen is completely blank, plain flat dark grey, evenly lit, nothing on it, no interface. Behind the phone, out of focus, the warm living room from the second image in the morning: burgundy walls, the tall windows with heavy red curtains and rain on the glass, soft grey daylight. The phone takes the middle two thirds of the frame height and stands straight, not tilted. {NOTEXT} {IPHONE}
+- screen: 0.355 0.185 0.36 0.51
+- avoid: 0.28 0.16 0.44 0.66
+
+### phone_night
+«Ночью он открывает заметки.» (4 Note), «23:40» (4 Sister): the same phone in his hand at night (the day phone under «Ночью» was a mismatch, author).
+- gen: edit phone
+- prompt: {EDIT_STYLE} Keep the hand, the wristwatch, the phone, its position, its size and the framing exactly as they are, and keep the phone screen plain flat dark grey and empty. Change only the light: it is deep night, the room behind is dark and barely visible, the warm daylight is gone; only a soft cold glow from the phone screen lights his fingers and the wristwatch from the front, deep blue-brown shadows everywhere else, a dark window with rain behind. {NOTEXT} {IPHONE}
+- screen: 0.355 0.185 0.36 0.51
+- avoid: 0.28 0.16 0.44 0.66
+- time: night
+
+### mei_profile
+- gen: ref, 832x1216
+- time: day
+- refs: phone docs/characters/mei/mei-full.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the hand, the wristwatch, the phone, its position and the blurred room behind exactly as they are. Only the phone screen changes: it now shows a warm candid snapshot of exactly the woman from the second image (the same face, the same straight black hair, now worn loose over one shoulder), sitting by a bright window with a cup of tea and a few fashion sketches on the sill, looking at the camera with a small relaxed smile, soft natural daylight, a slightly crooked casual framing like a real photo taken by a friend. She wears a simple cream knit top. The photo fills the whole screen edge to edge. It must read as a normal friendly profile photo on a phone, not a catalogue or stock picture. No interface, no icons, no text on the screen. {NOTEXT} {IPHONE}
+- avoid: 0.28 0.16 0.44 0.66
+- screen: 0.36 0.37 0.285 0.265
+
+### face_suspect
+- gen: ref, 1216x832
+- time: day
+- refs: docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
+- prompt: New panel for the same anime manga. {STYLE} Close-up of {PAPIK}, head and shoulders, three-quarter view, looking down at a phone just below the frame, the phone's cold light on his chin. His eyes are narrowed with suspicion, one eyebrow slightly lowered, mouth flat: he does not believe what he reads. Behind him, softly out of focus, the warm living room from the third image in the morning: burgundy damask walls with white mouldings, a tall window with heavy red curtains and rain on the glass. The face is the same face as in the first image. {NOTEXT} {IPHONE}
+- avoid: 0.30 0.05 0.42 0.85
+- papik: 0.50 0.40
+
+### face_flattered_oldphone
+Прежняя `face_flattered` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально (X/XS)); база правки телефона (автор, 2026-11-22).
+- gen: edit face_suspect
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} Change only his expression: now he is flattered and a little embarrassed despite himself, a small involuntary half-smile at the corner of the mouth, eyebrows relaxed and slightly raised, a faint blush on the cheekbones, eyes still on the phone. Keep his face shape, hair, fringe, shirt, gold chain, the pose, the light and the background exactly as they are. {NOTEXT} {IPHONE}
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### face_flattered
+- gen: edit face_flattered_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone at the bottom of the picture: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: his flattered face with the half-smile and blush, the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; his crossed arms, the room, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- avoid: 0.30 0.05 0.42 0.85; 0.33 0.17 0.27 0.41
+- papik: 0.46 0.42
+
+### mei_writes_first_oldphone
+Прежняя `mei_writes_first` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально (X/XS)); база правки телефона (автор, 2026-11-22).
+- gen: ref, 1216x832
+- refs: data/img/ch4/face_flattered.webp docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
+- prompt: New panel for the same anime manga. {STYLE} A wide medium shot from the side, at the height of his shoulder: exactly the young man from the first image ({PAPIK}) sits sideways on a dark burgundy sofa in the living room from the third image, one knee pulled up, the phone in his LEFT hand at chest height, its screen turned away from the viewer, its cold light on his face. He has just read a message: his eyebrows slightly raised, a small surprised half-smile he does not quite allow himself, eyes on the phone. Behind him a tall window with heavy red curtains, rain on the glass and soft grey daylight; burgundy damask walls with white mouldings. Calm daytime light, no lamps lit. He is on the left third of the frame, the window and the room on the right. {HANDS} {NOTEXT} {IPHONE}
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### mei_writes_first
+<!-- «Мэй пишет первой. Опять.» under the chat: face_flattered here and twice on each page of the video call made his face
+     the same frame three pages running (Story.NoFrameIsStuckForThreePages). The file is mirrored after generation
+     (gemini drew the watch on his right wrist and the undercut on the right): a regeneration must be mirrored again -->
+- gen: edit mei_writes_first_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone in the man's hand: redraw it as a modern iPhone 15 Pro ({IPHONE}). He reads it, so its SCREEN FACES HIM (to the right, toward his face) and we see the phone from behind and a little from the side: its dark titanium BACK with a square camera bump in the upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image; the screen is NOT visible to us, only its glow on his face. The same size, the same place, the same angle and the same dark colour as the old phone. Keep EVERYTHING else exactly as it is: the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; the leather sofa, the window with rain, the curtains, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- avoid: 0.40 0.05 0.45 0.60
+- papik: 0.72 0.30
+
+### smile_phone_oldphone
+Прежняя `smile_phone` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально (X/XS)); база правки телефона (автор, 2026-11-22).
+- gen: ref, 832x1216
+- refs: data/img/ch4/face_flattered.webp docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
+- prompt: New panel for the same anime manga. {STYLE} A tall vertical medium-long shot of exactly the young man from the first image (the same face, hair with undercut and fringe, black shirt with rolled sleeves, thin gold chain, silver wristwatch on his left wrist, thin gold bracelet on his right wrist): he sits deep in an old-gold velvet armchair in the living room from the third image, legs crossed, the phone in his left hand at chest height, its screen turned away from the viewer. He is still smiling at it, a small soft involuntary smile, a faint blush, eyes on the phone, unaware of anyone. Behind him burgundy damask walls with white mouldings and a tall window with red curtains and grey rainy daylight, the white marble fireplace at the edge. Calm daytime light. {NOTEXT} {IPHONE}
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### smile_phone
+<!-- the tall frame of p5 «Он всё ещё улыбается в телефон» beside kuni_tray: face_flattered there made it three pages
+     running (Story.NoFrameIsStuckForThreePages), reader wave w7-C -->
+- gen: edit smile_phone_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone in the man's hand: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: his smile, the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; the armchair, the fireplace, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- avoid: 0.20 0.10 0.60 0.35
+- papik: 0.50 0.25
+
+## 4.2 Свадьба
+
+### kuni_tray
+- gen: ref, 832x1216
+- time: day
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/locations/mansion/living_reverse.webp
+- prompt: New panel for the same anime manga. {STYLE} {KUNI}. She stands in the open white double door of the living room from the third image (the door to the hall with the black-and-white chequered floor behind her), full body, holding a silver tray with a white porcelain teapot and one cup. Her face is calm and unreadable, she looks at someone off-frame to the left, her ears are still, her tail hangs completely motionless. Warm morning light of the living room on her, grey rainy daylight from the side. Exactly the same girl, face, hair and uniform as in the first two images. {NOTEXT}
+- avoid: 0.30 0.06 0.40 0.30
+- kuni: 0.50 0.20
+
+### kuni_reads_oldphone
+Прежняя `kuni_reads` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально (X/XS)); база правки телефона (автор, 2026-11-22).
+- gen: ref, 1216x832
+- refs: docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
+- prompt: New panel for the same anime manga. {STYLE} Medium shot in the living room from the third image in the morning: {PAPIK} sits on the old-gold velvet sofa on the right side of the frame, holding a smartphone in his left hand (silver watch on that wrist), the screen turned away from the viewer. {KUNI} leans in from behind the sofa back on the left, over his shoulder, reading his phone with a flat deadpan face, half-lidded eyes, one ear turned back. A teacup on the low dark coffee table in front of them. Behind them the white marble fireplace on the left and the tall windows with red curtains and rain. Both faces clearly visible. {HANDS} {NOTEXT} {IPHONE}
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### kuni_reads
+- gen: edit kuni_reads_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone in the man's hand: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same (she leans on the sofa back behind him); the teacup, the sofa, the fireplace, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- avoid: 0.22 0.08 0.26 0.45; 0.55 0.10 0.26 0.45; 0.44 0.27 0.09 0.13; 0.60 0.25 0.10 0.18
+- kuni: 0.48 0.35
+- papik: 0.66 0.35
+
+## 4.3 Ника
+
+### nika_call
+- gen: ref, 1216x832
+- time: night
+- refs: docs/characters/nika/nika-face.png docs/characters/nika/nika-full.png
+- prompt: New panel for the same anime manga. {STYLE} A video call frame seen straight on, like a laptop webcam view: {NIKA_DESC} She sits at a desk in a small university dormitory room in the evening, close to the camera, head and shoulders, talking animatedly with one hand raised mid-gesture, tired but lively, a sardonic half-smile. Behind her a cheap dorm shelf with textbooks, a small plant and tangled cables, a desk lamp with warm light. On the desk beside her a white mug with a chipped, broken-off handle. Slight webcam softness, but still clean anime art. The same girl as in the reference images. No interface, no buttons, no text. {NOTEXT}
+- define NIKA_DESC: a 22-year-old woman with a messy shoulder-length dark ash-brown choppy bob with blunt bangs, grey-green eyes, sharp straight eyebrows, slight shadows under the eyes, a small silver ring in one ear, an oversized faded dark-green hoodie, black over-ear headphones around her neck.
+- avoid: 0.30 0.05 0.40 0.62
+- nika: 0.50 0.32
+
+### mei_call
+- gen: ref, 1216x832
+- refs: docs/characters/mei/mei-face.png docs/characters/mei/mei-full.png
+- prompt: New panel for the same anime manga. {STYLE} A video call frame seen straight on, like a laptop webcam view: a 25-year-old Singaporean woman, the same woman as in the reference images (almond dark eyes, sleek black hair, now tied back in a loose ponytail with a few strands falling, a thin gold necklace, a soft cream knit top), sits close to the camera, head and shoulders, tired after a long day but warm, a genuine gentle smile, one hand tucked under her chin. Behind her a small bright evening atelier: a dress form with a half-sewn jacket pinned together, rolls of fabric on a shelf, a sewing machine, a warm desk lamp, a tall window with city lights of Singapore at dusk. Slight webcam softness, but clean anime art. She looks natural and kind, not glossy and not like a catalogue model. No interface, no buttons, no text. {NOTEXT}
+- avoid: 0.36 0.05 0.28 0.62
+- mei: 0.50 0.32
+- time: evening
+
+### mei_call_laugh
+- gen: edit mei_call
+- time: evening
+- prompt: {EDIT_STYLE} Keep the woman, her face, hair, necklace, cream knit top, the atelier behind her, the window with the city lights and the lamp exactly as they are. Change only her pose and expression: she laughs out loud, eyes squeezed shut into happy arcs, mouth open in a real laugh, her head tipped a little back and to the side, one hand raised to cover her mouth halfway, the other hand no longer under her chin. Natural, a bit goofy, not posed. {NOTEXT}
+- purpose: «ахаха!» (w8-C: три кадра Мэй в одной позе с рукой у щеки)
+- avoid: 0.36 0.05 0.28 0.62
+- mei: 0.50 0.30
+
+### mei_call_shy
+- gen: edit mei_call
+- time: evening
+- prompt: {EDIT_STYLE} Keep the woman, her face, hair, necklace, cream knit top, the atelier behind her, the window with the city lights and the lamp exactly as they are. Change only her pose and expression: she looks down and a little away from the camera, shy, tucking a loose strand of hair behind her ear with one hand, a small embarrassed smile, a faint blush on her cheeks; her other hand rests on the desk, not under her chin. {NOTEXT}
+- purpose: «можно я скажу глупость?» (w8-C: три кадра Мэй в одной позе)
+- avoid: 0.36 0.05 0.28 0.62
+- mei: 0.50 0.32
+
+### mei_cat
+«Он разворачивает камеру. Кот на подоконнике открывает один глаз» (4 Mei, video): she asks to see the cat, the frame shows him; on mei_call there was no cat (ArtContinuity.CaptionNamesWhatThePictureShows).
+- gen: ref, 1216x832
+- refs: docs/locations/mansion/study.webp docs/characters/cat/cat.png
+- prompt: {STYLE} The same study as in the first image in the evening, warm desk-lamp light, the tall window dark blue with a few city lights. Close view of the deep stone window SILL of that window: on the sill, against the dark glass, lies the golden Bengal cat from the second image (golden coat with dark leopard-like rosettes, green eyes), curled up, one eye open and lazily looking straight into the camera, the other eye closed, tired and unimpressed. The cat is large and clearly visible in the middle of the frame, the window frame around him. Slight webcam softness, clean anime art. No laptop, no screen frame, no interface, no buttons. {NOTEXT}
+- has: cat
+- time: evening
+- avoid: 0.30 0.30 0.40 0.45
+
+### nika_asleep
+- gen: edit nika_call
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The girl has fallen asleep at her desk in front of the camera: her head rests on her folded arms on the desk, cheek on her forearm, eyes closed, face relaxed and peaceful, the headphones slipped askew around her neck, bangs falling over her face. The room is darker, only the desk lamp is on. Keep the dorm shelf, the chipped mug, the hoodie, the camera angle and the art style. {NOTEXT}
+- avoid: 0.25 0.40 0.50 0.45
+- nika: 0.45 0.60
+
+### nika_call_annoyed
+«научрук правит одно и то же третий раз. Савельев. ненавижу.» (4 NikaCall): her face follows what she says (author: one face for the whole call).
+- gen: edit nika_call
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} Change only her expression and her raised hand: now she is fed up and venting, eyes rolled half up, sharp brows drawn together, mouth open mid-rant with clenched teeth showing, the raised hand flat in an exasperated «I can't anymore» gesture. Keep her face shape, hair, bangs, the ear ring, the green hoodie, the headphones, the dorm shelf, the chipped mug, the lamp light, the camera angle and the framing exactly as they are. {NOTEXT}
+- avoid: 0.30 0.05 0.40 0.62
+- nika: 0.50 0.32
+
+### nika_call_sheepish
+«…извини. я чё-то вывалила.» / «да. да, я знаю.» (4 NikaCall): embarrassed, deflated, she looks past the camera.
+- gen: edit nika_call
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} Change only her expression, her gaze and her hand: now she is embarrassed and deflated, eyes looking down and aside past the camera, a small awkward crooked smile, brows slightly raised in the middle, the raised hand now rubbing the back of her neck. Keep her face shape, hair, bangs, the ear ring, the green hoodie, the headphones, the dorm shelf, the chipped mug, the lamp light, the camera angle and the framing exactly as they are. {NOTEXT}
+- avoid: 0.30 0.05 0.40 0.62
+- nika: 0.50 0.32
+
+### nika_call_laugh
+«вот да!» / «спасибо. мне никто так не говорит.» (4 NikaCall, «Это пиздец»): he agreed, she lights up.
+- gen: edit nika_call
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} Change only her expression and her hand: now she laughs openly in relief, eyes squeezed half shut with joy, a wide open-mouthed grin, the raised hand pointing at the camera as if saying «exactly!». Keep her face shape, hair, bangs, the ear ring, the green hoodie, the headphones, the dorm shelf, the chipped mug, the lamp light, the camera angle and the framing exactly as they are. {NOTEXT}
+- avoid: 0.30 0.05 0.40 0.62
+- nika: 0.50 0.32
+
+### nika_call_frown
+«…не знаю. думала, тебе можно.» (4 NikaCall, «А зачем ты мне это рассказываешь?»): «Она хмурится. Не обиженно, а как будто проверяет, всё ли с ним в порядке.»
+- gen: edit nika_call
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} Change only her expression and her hand: now she frowns, not offended but puzzled and a little worried, studying the camera closely, head slightly tilted, one brow raised, lips pressed together, the raised hand lowered onto the desk. Keep her face shape, hair, bangs, the ear ring, the green hoodie, the headphones, the dorm shelf, the chipped mug, the lamp light, the camera angle and the framing exactly as they are. {NOTEXT}
+- avoid: 0.30 0.05 0.40 0.62
+- nika: 0.50 0.32
+
+### light_under_door
+- gen: ref, 832x1216
+- time: night
+- refs: docs/locations/mansion/corridor.webp docs/characters/kuni/kuni-maid.png
+- prompt: New panel for the same anime manga. {STYLE} Night in the second-floor corridor from the first image: herringbone parquet, the long burgundy runner with a gold border, olive-brown damask walls with white panels, the candles in the sconces are out, only dim moonlight. {KUNI} stands in the dark corridor in profile, small in the frame, facing a closed white panelled door on the left wall (his bedroom door). Under that door a thin bright strip of cold bluish screen light falls across the parquet and touches the toes of her shoes. She holds the hem of her apron. The same girl and uniform as in the second image. {NOTEXT}
+- avoid: 0.40 0.30 0.35 0.40
+- kuni: 0.60 0.42
+
+## 4.4 Кружок
+
+### sister_door
+«Завтра меня до вечера не будет. К сестре, в мастерскую.» — «ага, «к сестре». конечно.» (4 Sister, after the Nika call): he opens the door she stood at, she hears «сестра» after the Mei day and decides «я с тобой». Shown, not told after the fact (author).
+- gen: edit light_under_door
+- refs: docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} Keep the dark corridor, the runner, the walls, the moonlight and the girl's uniform as they are. Change only this: the white panelled bedroom door on the left is now wide open, warm lamp light spills from the room onto the parquet, and {PAPIK} stands just outside the open doorway, in the right half of the frame, holding his phone loosely in his LEFT hand at his side, tired, looking at her. He is a grown man of about thirty, NOT a teenager: his face exactly like the face reference (the third reference image): a defined angular jaw, high cheekbones, straight nose, adult masculine features, slightly sunken tired eyes, a hint of stubble; broad adult shoulders, taller than her by more than a head. The catgirl maid ({KUNI}) now stands closer to him in the left half of the frame, turned towards him, her face clearly visible: arms crossed over her apron, chin up, eyes narrowed in jealous suspicion, a small tight smile, ears pricked forward, the tail stiff and twitching. Both figures larger in the frame, medium shot, faces clearly visible. {HANDS} {NOTEXT} {IPHONE}
+- shows: дверь его спальни открыта, он в проёме с телефоном, Куня в коридоре со скрещёнными руками, ревниво щурится
+- time: night
+- avoid: 0.26 0.33 0.18 0.13; 0.58 0.22 0.18 0.16
+- papik: 0.67 0.3
+- kuni: 0.35 0.38
+
+### workshop
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-full.png docs/characters/irina/irina-face.png docs/characters/yara/yara-full.png
+- prompt: New panel for the same anime manga. {STYLE} Saturday in exactly the airbrush workshop from the first image, the same camera angle from the entrance: Irina's long workbench with spray guns and respirators on hooks on the left, the grey-primered car hood on the paint stand in the centre, the compressor with the red hose, the small table with the blue metallic helmet, the lamp on an arm and the stencil board on the right, cold fluorescent light, paint-splattered concrete floor. In the left foreground, big and close to the camera, waist up, stands the woman from the second and third images ({IRINA_DESC}), looking towards the camera with a tired wry half-smile. Far in the background on the right, very small and easy to miss, at the helmet table, sits a young woman with a messy black bun in charcoal coveralls with the sleeves tied at the waist, bent over the helmet with an airbrush, exactly the girl from the fourth image. She must stay small and unimportant in the frame. {NOTEXT}
+- define IRINA_DESC: a 31-year-old woman, dark chestnut-brown hair in a low practical ponytail with loose strands, brown eyes, tired eyes with light shadows, dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck, paint spots
+- avoid: 0.02 0.05 0.36 0.60; 0.74 0.34 0.12 0.24
+- irina: 0.18 0.28
+- yara: 0.80 0.44
+
+### irina_who
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-full.png docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} Inside the airbrush workshop from the first image (the workbench with tools behind, cold fluorescent light, paint-splattered concrete floor). On the left, the woman from the second image ({IRINA_DESC}) stands with her arms crossed, frowning and looking down at the girl in front of her with open disbelief. On the right, {KUNI} stands straight with her hands folded on her apron, chin up, calm and a little proud, looking up at the woman. The catgirl is noticeably shorter. Both shown from the knees up, faces clearly visible. The same girl as in the third and fourth images. {NOTEXT}
+- avoid: 0.10 0.04 0.32 0.42; 0.58 0.18 0.28 0.38
+- irina: 0.26 0.22
+- kuni: 0.71 0.33
+
+### workshop_kuni
+- gen: edit workshop
+- time: day
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Keep the workshop, the woman in the left foreground (her face, pose and coveralls), the grey car hood on its stand, the tiny girl at the helmet table far in the background on the right and the framing exactly as they are. Add only this: the petite catgirl maid from the second and third images ({KUNI}) stands in the middle ground just to the right of the grey car hood, full body, smaller than the woman because she is further away, her hands folded on her white apron, chin up, looking sideways at the woman with narrowed suspicious eyes, ears pricked forward, her tail held stiff behind her. Her face clearly visible. She is the visitor here: she has never been in this workshop. The girl at the helmet table stays small and unimportant. {NOTEXT}
+- shows: Куня в мастерской, подозрительно смотрит на Ирину
+- avoid: 0.16 0.18 0.20 0.30; 0.62 0.28 0.11 0.18; 0.76 0.38 0.08 0.14
+- irina: 0.25 0.30
+- yara: 0.80 0.45
+- kuni: 0.67 0.36
+
+### papik_hood
+4.4 «Капот я крашу третий месяц…»: his thought on his own face. On the hood alone (and next to Irina's frame) it was read as hers three waves running (w1-C, w2-C, w3-C).
+- gen: ref, 1216x832
+- refs: docs/locations/workshop/workshop.webp docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png workshop
+- prompt: New panel for the same anime manga. {STYLE} Saturday in exactly the airbrush workshop from the first image (cold fluorescent light, paint-splattered concrete floor, the compressor with the red hose, the workbench with respirators on hooks behind). Medium close shot, waist up: {PAPIK_SHIRT} He stands alone in front of the grey-primered car hood standing upright on its paint stand (the hood fills the right part of the frame), his face in three-quarter view on the left of the frame, clearly visible and large, looking at the hood with a quiet tired half-smile, as if he does not want to finish it. Both his hands are pushed into the front pockets of his trousers. Nobody else in the frame. {NOTEXT}
+- define PAPIK_SHIRT: the slim young man from the second and third images (dream version): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, warm dark brown eyes, calm thoughtful face; black button-up shirt with the top two buttons open and the sleeves rolled to the elbows, thin forearms, a thin plain gold chain necklace with NO pendant, a silver steel wristwatch on his LEFT wrist.
+- purpose: его мысль про капот на его лице, а не на пустом капоте рядом с Ириной
+- shows: он один у капота
+- avoid: 0.26 0.06 0.20 0.36; 0.60 0.25 0.38 0.65
+- papik: 0.36 0.27
+- time: day
+
+## 4.5 Яра
+
+### papik_paints
+- gen: edit papik_hood
+- refs: irina_paint_back
+- prompt: {EDIT_STYLE} Keep the workshop, the grey car hood on its stand, the man's face, hair, black shirt and gold chain exactly as they are. Change only his pose: he is painting the hood, badly. In his RIGHT hand (the near arm, frame left, a very thin gold chain bracelet on that wrist) he holds a slim pen-sized metal AIRBRUSH exactly like the one in the second image, with a tiny paint cup on top and a thin black air hose hanging from its back end; his arm is stretched out, the airbrush held far too far from the metal, about half a metre away, and a wide cloudy puff of thin grey mist drifts and misses the hood. His face is still clearly visible in three-quarter view, a little tense and unsure, concentrating, brows slightly drawn. His left hand hangs at his side. {HANDS} {NOTEXT}
+- purpose: «Красит. Плохо: далеко от металла» — его кадр перед уроком Яры
+- shows: аэрограф в его правой руке далеко от капота; облако мимо
+- avoid: 0.26 0.06 0.20 0.30; 0.62 0.25 0.36 0.60
+- papik: 0.36 0.24
+- time: day
+
+### yara_steps_in
+4.5: the lesson is hers from the first frame: she walks over from her table and her hand lands on his (w3-C, п. 1: «Чужая рука» next to Irina's frame read as Irina's).
+- gen: edit papik_paints
+- refs: docs/characters/yara/yara-face.png docs/characters/yara/yara-full.png
+- prompt: {EDIT_STYLE} Keep the workshop, the grey car hood on its stand, the man (his face, hair, black shirt, his outstretched right arm with the airbrush and the gold bracelet) exactly as they are. Add only this: the young woman from the second and third images has just walked over from her helmet table and stepped in close beside him, between his outstretched arm and the hood, slightly behind his hand: {YARA_DESC} She is seen from the waist up, her face clearly visible in three-quarter view, calm and matter-of-fact, eyes on the hood, not on him; she reaches out her paint-stained right hand towards the back of his hand on the airbrush, about to lay it on top. He has not noticed her yet. The same girl as in the second and third images. {HANDS} {NOTEXT}
+- purpose: Яра подходит от своего стола и кладёт руку поверх его: урок читается как её, до крупного плана рук
+- shows: Яра рядом с ним у капота; её рука в краске на его руке
+- avoid: 0.26 0.06 0.18 0.30; 0.48 0.10 0.16 0.24; 0.46 0.36 0.14 0.16
+- papik: 0.36 0.24
+- yara: 0.56 0.25
+- time: day
+
+### hand_over_hand
+«Её рука ложится поверх его. Пальцы в краске, тёплые.» (4 Yara): the hood from papik_paints, the panel before it, standing upright on its easel (author: the old one showed a whole car from nowhere).
+- gen: edit papik_paints
+- refs: docs/characters/yara/yara-full.png
+- prompt: {EDIT_STYLE} Make a close-up of the same moment from the first image: the camera moves in on his RIGHT hand with the airbrush and the same matte grey car hood that stands UPRIGHT, vertical, on its metal easel stand (only the loose hood on the stand, as in the first image: no car, no car body, no wheels). His hand with the thin gold chain bracelet and the rolled black sleeve holds the airbrush now close to the vertical hood surface. A young woman's hand (the girl from the second image) comes in from the top right and rests over the back of his hand, her fingers gently pressing his fingers and moving the airbrush closer to the metal; her fingers are stained with blue and red paint, short nails, a smear of blue paint on her knuckles, the end of a charcoal coverall sleeve. A fine mist of paint between the nozzle and the metal. The same workshop behind, the same cold light. {HANDS} Two hands only, ten fingers total, clearly separate and readable. {NOTEXT}
+- shows: капот вертикально на стойке, его рука с аэрографом, её рука в краске поверх; без машины
+- avoid: 0.42 0.14 0.48 0.58
+- time: day
+
+### yara_helmet
+- gen: ref, 1216x832
+- time: day
+- refs: docs/characters/yara/yara-face.png docs/characters/yara/yara-full.png docs/locations/workshop/workshop.webp
+- prompt: New panel for the same anime manga. {STYLE} Medium close shot at the small helmet table on the right side of the workshop from the third image: the lamp on its arm lights the table, the stencil board on the wall. {YARA_DESC} She sits bent over a blue metallic motorcycle helmet on a stand, airbrush in her right hand, eyes down on her work, focused, calm, a little dust in her hair. Her face is clearly visible in three-quarter view. The same girl as in the first two images. {HANDS} {NOTEXT}
+- define YARA_DESC: a 21-year-old woman, black hair in a messy high bun with loose strands and pale sanding dust, dark brown calm attentive eyes, faint freckles, no makeup, serious straight mouth, a smudge of blue paint on her cheek, charcoal-grey work coveralls with the top half down and the sleeves tied around the waist over a black t-shirt, hands stained with blue and red paint.
+- avoid: 0.30 0.05 0.34 0.50; 0.50 0.22 0.12 0.21
+- yara: 0.55 0.35
+
+### yara_blow
+- gen: edit yara_helmet
+- prompt: {EDIT_STYLE} Keep the workshop table, the lamp, the stencil board, the blue metallic helmet and the woman (her face, bun, coveralls, paint-stained hands) as they are. Change only her action: she has put the airbrush down on the table; she holds the helmet on its stand with both paint-stained hands and turns it under the lamp, leaning in close, lips pursed, gently blowing on the fresh paint (a few small wisps of breath lines), eyes narrowed on the shine of the metal. Her face clearly visible in three-quarter view. {HANDS} {NOTEXT}
+- purpose: «дует на краску, крутит его под лампой»: другой кадр, не тот же `yara_helmet` три страницы подряд (w3-C, п. 7)
+- shows: она дует на краску; крутит шлем
+- avoid: 0.46 0.10 0.22 0.36; 0.22 0.42 0.26 0.46
+- yara: 0.55 0.34
+- time: day
+
+### yara_asks
+- gen: edit yara_helmet
+- prompt: {EDIT_STYLE} Keep the workshop table, the lamp, the stencil board, the blue metallic helmet and the woman (her face, bun, coveralls, paint-stained hands, the airbrush in her right hand) as they are. Change only her head and eyes: she has lifted her head from the helmet and looks to the left, out of the frame, towards someone standing there, her mouth slightly open, speaking a short question, her face clearly visible, calm, serious, a small hopeful tension in her brows, as if asking for something she really wants. {HANDS} {NOTEXT}
+- purpose: «ирин. можно я завтра бокс возьму? своё доделать.» — Яра хочет своё (w3-C, приоритет 2); не поднимая головы от шлема
+- shows: Яра у шлема, говорит
+- avoid: 0.46 0.10 0.22 0.36; 0.22 0.42 0.26 0.46
+- yara: 0.55 0.34
+- time: day
+
+### helmet_ears_base
+- gen: ref, 1216x832
+- time: day
+- refs: yara_helmet docs/characters/yara/yara-full.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up of the same blue metallic motorcycle helmet as in the first image, on its stand under the work lamp. A young woman's paint-stained hand (blue and red paint on the fingers, short nails) holds a thin paper stencil against the side of the helmet: the stencil has two cut-out pointed cat ears, and through them we see two small dark cat-ear shapes freshly sprayed on the blue metal. {HANDS} {NOTEXT}
+- avoid: 0.25 0.20 0.50 0.60
+
+### helmet_ears
+- gen: edit helmet_ears_base
+- time: day
+- refs: yara_helmet docs/characters/yara/yara-full.png
+- prompt: {EDIT_STYLE} Keep the helmet, its stand, the lamp light, the paper stencil and the woman's hand exactly where they are. Change only this: on the blue metallic helmet, right beside the stencil, there is already a finished pair of two clear pointed cat ears sprayed in pale sky-blue (an earlier pass through the same stencil), so the helmet clearly has cat ears; from the tip of one of these ears a single thin run of paint has dripped down the metal and dried there, a small, clearly visible mistake that nobody wiped off. Her fingers and knuckles are heavily stained with blue and red airbrush paint. {HANDS} {NOTEXT}
+- purpose: ответ Яры «теперь он такой»: шлем с ушами, потёк, который она не стирает (подводка к 5.6 «перекрасить можно, сделать, что не было — нет»)
+- shows: шлем с кошачьими ушами; потёк краски с уха; руки в краске
+- avoid: 0.25 0.20 0.50 0.60
+
+### kuni_shoulder
+- gen: ref, 1216x832
+- time: day
+- refs: docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png helmet_ears docs/locations/workshop/workshop.webp
+- prompt: New panel for the same anime manga. {STYLE} Close-up in the airbrush workshop from the fourth image (cold fluorescent light, the workbench and the compressor out of focus behind). In the left foreground, very close to the camera and blurred, the shoulder and the back of the head of a man in a black shirt (his back to the camera, dark chestnut-brown hair). {KUNI} peeks out from behind his shoulder, her chin almost on it, staring past him to the right at the blue metallic helmet with the pale-blue cat ears from the third image (the helmet small and out of focus at the right edge). Her face is clearly visible in three-quarter view, sharp and in focus: deadpan and silent, eyes narrowed and fixed on the helmet, lips pressed together, her blue cat ears pricked forward and very still. Exactly the same girl, face, hair and maid uniform as in the first two images (short puffed black sleeves with a white frill at the shoulders, bare forearms, no cuffs). {NOTEXT}
+- purpose: Куня молча смотрит на уши на чужом шлеме: ревность без слов (её же она назовёт ночью в интерлюдии III)
+- shows: лицо Куни за его плечом; смотрит на шлем
+- avoid: 0.45 0.12 0.25 0.40
+- kuni: 0.58 0.32
+
+### kuni_apron_hands
+- gen: ref, 1024x1024
+- time: none
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up of the white frilled apron of the maid girl from the reference, at waist height: her two small hands clench the apron fabric hard, crumpling it, knuckles tense. The black dress at the edges, the tip of her blue tail curled tight behind. Cold fluorescent workshop light, concrete wall out of focus. Only hands and apron, no face. {HANDS} {NOTEXT}
+- avoid: 0.20 0.25 0.60 0.50
+
+## 4.6 Ухабы
+
+### car_lap_base
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/car/car.webp docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} On the back seat of exactly the car from the first image (grey fabric upholstery, wet country road and overcast evening through the windows, grey soft light). {PAPIK} sits on the back seat, seen from the front-side, a little surprised, his hands lifted awkwardly. {KUNI} lies on her side across the seat with her head in his lap, cheek on his thigh, eyes closed, a tiny content smile, knees drawn up, her tail draped over the seat. Rain on the side window. The same girl as in the second and third images. {HANDS} {NOTEXT}
+- avoid: 0.30 0.10 0.30 0.40; 0.30 0.45 0.40 0.30
+- papik: 0.46 0.24
+- kuni: 0.50 0.60
+
+### car_lap
+- gen: edit car_lap_base
+- time: evening
+- refs: docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png
+- prompt: {EDIT_STYLE} Keep the car, the back seat, the rain on the windows, the man (his face, hair, clothes, gold chain, watch and bracelet), the sleeping catgirl and the framing exactly as they are. Change only two things. First, the light: it is a grey overcast EVENING now, dusk outside, the sky through the windows dark slate-blue and the fields dim, the interior of the car darker and bluish, soft low light, no daylight. Second, his hands: he no longer holds them up in the air; his left hand (with the silver watch) rests gently and openly on the top of her head, palm on her dark navy-blue hair between her cat ears, fingers relaxed in her hair, and his other hand lies loosely on his thigh; he looks down at her, a little surprised and soft. She keeps sleeping on his lap exactly as before, eyes closed, tiny content smile. {HANDS} {NOTEXT}
+- shows: его рука лежит у неё на волосах; серый вечер
+- avoid: 0.30 0.10 0.30 0.40; 0.30 0.45 0.40 0.30; 0.42 0.18 0.12 0.15; 0.44 0.60 0.12 0.14
+- papik: 0.47 0.27
+- kuni: 0.50 0.67
+
+### car_back
+- gen: edit car_lap
+- time: evening
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Keep the car, the back seat, the rain on the window, the man (his face, clothes, watch and bracelet) and the framing exactly as they are; his hands rest on his knees now. Change only the catgirl: she no longer lies on his lap; she sits upright on the back seat beside him on the right side of the frame, her back against the seat, pulling the grey seat belt across her chest with one hand and clicking it into the buckle with the other, looking out of the side window away from him, silent and a little sulky, ears slightly lowered, her tail curled on the seat. Exactly the same girl and maid uniform as in the second and third images (short puffed black sleeves with a white frill at the shoulders, bare forearms, no cuffs). Her face clearly visible. {HANDS} {NOTEXT}
+- shows: Куня сидит рядом, пристёгивается ремнём
+- avoid: 0.38 0.08 0.18 0.30; 0.70 0.15 0.22 0.30
+- papik: 0.47 0.20
+- kuni: 0.81 0.27
+
+
+### car_back_gloom
+4.6 «Он сажает её обратно»: her face when she is seated back (w8 leftovers, ~p21 of ch4), the close-up under the seat-belt frame.
+- gen: edit car_back
+- time: evening
+- prompt: {EDIT_STYLE} Keep the car, the back seat, the rain, the man and the catgirl in exactly the same places and poses, the seat belt in her hands. Change only her face and add a classic manga gloom effect on her: dark vertical hatching lines hanging down over the top of her head and her forehead, the upper half of her face in soft shadow; her lips pressed together in a small sulky pout, her eyes half-lidded and dull, looking out of the side window away from him; her cat ears drooping flat. His face stays as it is. Her hair keeps exactly its dark navy-blue colour with lighter sky-blue ends. {HANDS} {NOTEXT}
+- shows: Куня надулась, мрачные штрихи над головой
+- avoid: 0.38 0.08 0.18 0.30; 0.70 0.15 0.22 0.30
+- papik: 0.47 0.20
+- kuni: 0.81 0.27
+### mirror_brow_base
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/car/car.webp docs/characters/irina/irina-face.png
+- prompt: New panel for the same anime manga. {STYLE} Extreme close-up of the rear-view mirror in the middle of the windscreen of the car from the first image, the plain air freshener without any print hanging under it, the wet road blurred behind the glass. In the narrow mirror we see only the eyes and eyebrows of the woman from the second image (brown eyes, tired eyes with light shadows, dark chestnut hair strands), looking back at the rear seat: one eyebrow is raised high, sceptical and amused. Nothing else of her is visible. {NOTEXT}
+- avoid: 0.20 0.25 0.60 0.40
+- irina: 0.50 0.45
+
+### mirror_brow
+- gen: edit mirror_brow_base
+- time: evening
+- refs: docs/characters/irina/irina-face.png
+- prompt: {EDIT_STYLE} Keep the rear-view mirror, the air freshener, the framing and the woman's eyes and raised eyebrow in the mirror exactly as they are. Change only the light: it is a grey overcast EVENING, dusk, the wet road and the trees behind the windscreen dark slate-blue and dim, the sky a dark bluish grey, the car interior darker and bluish, no daylight. {NOTEXT}
+- avoid: 0.20 0.25 0.60 0.40; 0.28 0.26 0.48 0.21
+- irina: 0.50 0.40
+
+## 4.7 Вечер
+
+### fireplace
+- gen: ref, 1216x832
+- refs: docs/locations/mansion/living.webp docs/characters/kuni/kuni-shirt.png docs/characters/owner/papik-dream-full.png docs/characters/cat/cat.png
+- prompt: New panel for the same anime manga. {STYLE} Evening in exactly the living room from the first image: the white marble fireplace with a burning fire on the left, the old-gold velvet sofa facing the fire, the faded red-and-gold Persian rug, warm orange firelight and candles, dark rain on the tall windows. {PAPIK} sits relaxed on the sofa with a cup of tea, warm and content. On the rug in front of the fire sits {KUNI_HOME}, drying her damp hair with a white towel, her back half turned to him, firelight on her. On the middle of the marble mantelpiece lies the Bengal cat from the fourth image, eyes closed. {NOTEXT}
+- define KUNI_HOME: the catgirl from the second image after a shower, in Papik's oversized plain black men's button-up shirt exactly as in the second image (buttoned up, far too big, long sleeves hanging past her hands, hem at mid-thigh, bare legs, bare feet; NOT the maid uniform): long damp dark navy-blue hair with lighter blue ends, blue cat ears, whiskers, the black choker with the small golden bell, blue tail
+- time: evening
+- has: cat kuni papik
+- needs: fireplace_papik
+- avoid: 0.68 0.15 0.22 0.40; 0.28 0.38 0.25 0.55; 0.05 0.12 0.22 0.15
+- papik: 0.78 0.26
+- kuni: 0.41 0.46
+- cat: 0.17 0.22
+
+### fireplace_empty
+- gen: edit fireplace
+- prompt: {EDIT_STYLE} Remove the girl sitting on the rug completely (the rug in front of the fire is empty) and remove the man on the sofa completely (the sofa is empty). Keep the room, fireplace, fire, cat on the mantelpiece, sofa, rug, curtains and windows exactly as they are. {NOTEXT}
+- time: evening
+- has: cat
+- avoid: 0.05 0.12 0.22 0.15
+- cat: 0.17 0.22
+- shows: пустая гостиная у камина: никого, только кот на полке (до того, как Куня «выходит из душа»)
+
+### fireplace_papik
+- gen: edit fireplace
+- prompt: {EDIT_STYLE} Remove the girl sitting on the rug completely: the rug in front of the fire is empty. The man stays exactly as he is on the sofa with his cup of tea. Keep the room, fireplace, fire, cat on the mantelpiece, sofa, rug, curtains and windows exactly as they are. {NOTEXT}
+- time: evening
+- has: cat papik
+- avoid: 0.68 0.15 0.22 0.40; 0.05 0.12 0.22 0.15
+- papik: 0.78 0.26
+- cat: 0.17 0.22
+- shows: Папик один на диване у камина, Куни в кадре нет
+
+### towel_freeze
+- gen: ref, 1216x832
+- refs: fireplace docs/characters/kuni/kuni-shirt.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up of the same catgirl as in the first image, sitting on the rug by the fire, the white towel on her damp hair: her hands have stopped mid-motion, holding the towel still. Her face in three-quarter view, eyes wide and fixed on nothing, lips slightly parted, ears flattened back, warm orange firelight on one side of her face and cold shadow on the other. She wears Papik's oversized black button-up shirt as in the second image (long sleeves past her hands, NOT the maid uniform), the black choker with the golden bell. {HANDS} {NOTEXT}
+- time: evening
+- avoid: 0.20 0.10 0.55 0.88
+- kuni: 0.45 0.55
+
+### cat_mantel
+- gen: ref, 1216x832
+- time: evening
+- refs: fireplace docs/characters/cat/cat.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up of the Bengal cat from the second image (golden fur with dark leopard rosettes, green eyes) lying on the white marble mantelpiece of the fireplace from the first image, between brass candlesticks, firelight from below. The cat has just opened its eyes and looks down into the room, bright green eyes, calm and serious. {NOTEXT}
+- avoid: 0.30 0.20 0.40 0.55
+- cat: 0.50 0.42
+
+### door_knock
+- gen: ref, 832x1216
+- time: evening
+- refs: docs/locations/mansion/corridor.webp docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- prompt: New panel for the same anime manga. {STYLE} Night in the second-floor corridor from the first image (olive-brown damask walls, white panels, a single candle sconce burning, burgundy runner). {PAPIK} stands close to a closed white panelled door, seen from the side, his head lowered, the knuckles of his right hand resting on the door as if he has just knocked, his left hand hanging (silver watch on the left wrist). Tired, guilty face. Dim warm candlelight, deep shadows. {HANDS} {NOTEXT}
+- avoid: 0.20 0.10 0.50 0.35
+- papik: 0.40 0.24
+
+### portrait_study
+- gen: ref, 1216x832
+- time: evening
+- refs: docs/locations/mansion/study.webp docs/characters/kamori/kamori-face.png docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} Night in exactly the study from the first image: dark wooden panelling, the tall arched window with rain straight ahead, the bookcases on the left, the green banker's lamp on the mahogany desk is on. In front of the arched window stands a wooden easel with a large canvas: an unfinished airbrush portrait of exactly the woman from the second image (short asymmetrical ash-white hair with one long side lock, sharp amber eyes, a thin scar across the bridge of the nose, a dark grey headset), half of the canvas still bare. {PAPIK} stands at the easel with his back three-quarters to the viewer, an airbrush in his right hand, looking at the portrait. Lamp light and candlelight. {NOTEXT}
+- avoid: 0.68 0.25 0.24 0.42; 0.27 0.15 0.17 0.25
+- papik: 0.35 0.27
+- kamori: 0.79 0.45
+
+### kuni_wet_door
+- gen: ref, 832x1216
+- time: evening
+- refs: docs/locations/mansion/study.webp docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-shirt.png
+- prompt: New panel for the same anime manga. {STYLE} {KUNI_HOME}. She stands in the open door of the dark-panelled study from the first image, leaning on the door frame, a white towel over her damp hair and shoulders, looking into the room at someone off-frame to the right with a small sly smile. Behind her the dim hall. Warm lamp light falls on her from the room. Full body to the knees. The same girl and face as in the second and third images. {NOTEXT}
+- avoid: 0.28 0.06 0.44 0.32
+- kuni: 0.50 0.27
+
+### kuni_wet_room
+- gen: ref, 832x1216
+- time: evening
+- refs: docs/locations/mansion/kuni_room.webp docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-shirt.png
+- prompt: New panel for the same anime manga. {STYLE} {KUNI_HOME}. She is alone in her own small bedroom from the first image (blue-grey striped wallpaper, rainy window, the iron bed, the lit candle on the bedside table), standing with her back against the inside of the closed door, a white towel over her damp hair and shoulders, her head lowered, her eyes downcast and sad, a faint bitter half-smile, her hands holding the towel against her chest. Dim cool light from the rainy window and the candle. Full body to the knees. The same girl and face as in the second and third images. {NOTEXT}
+- avoid: 0.28 0.06 0.44 0.32
+- kuni: 0.50 0.27
+
+## Манпу, нарисованные поверх (читательский прогон c4b: эмоции передавались только словами)
+
+### kuni_reads_vein_oldphone
+Прежняя `kuni_reads_vein` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально, как kuni_reads); база правки телефона (автор, 2026-11-22).
+- gen: edit kuni_reads_oldphone
+- prompt: {EDIT_STYLE} Add a manga anger mark: a small hand-inked red cross-shaped vein symbol (a pulsing anger vein) on the temple area of the catgirl's head, drawn with a pen with rough outlines like a manga artist, plus two tiny short tension lines beside it. Nothing else changes: keep both people, the sofa and the room exactly.
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### kuni_reads_vein
+- gen: edit kuni_reads_vein_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone in the man's hand: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: her red anger mark, the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; the teacup, the sofa, the fireplace, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- shows: жилка злости у Куни
+- avoid: 0.22 0.08 0.26 0.45; 0.55 0.10 0.26 0.45; 0.44 0.27 0.09 0.13; 0.60 0.25 0.10 0.18
+- kuni: 0.48 0.35
+- papik: 0.66 0.35
+
+### kuni_reads_veins_oldphone
+Прежняя `kuni_reads_veins` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально, как kuni_reads); база правки телефона (автор, 2026-11-22).
+- gen: edit kuni_reads_vein_oldphone
+- prompt: {EDIT_STYLE} Add one more manga anger mark, now on the young man on the right: the classic hand-inked "cross-shaped vein pop" symbol (four curved, slightly irregular thick ink strokes forming a pulsing cross-like vein) in red-pink ink on his temple at the upper side of his forehead beside the hair, plus two or three short tension lines beside his head; his brows drawn together, his jaw tight. Nothing else changes: keep the catgirl with her own vein, her face, both poses, the phone, the sofa and the room exactly. Her hair keeps exactly its dark navy-blue colour with lighter sky-blue ends. {IPHONE}
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### kuni_reads_veins
+4.2 «НЕ НАЗЫВАЙ МЕНЯ ТАК»: his shout had no anger mark (w8 leftovers, ~p6 of ch4); her vein stays.
+- gen: edit kuni_reads_veins_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone in the man's hand: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: both red anger marks and his annoyed face, the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; the teacup, the sofa, the fireplace, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- shows: жилка злости у него и у Куни
+- avoid: 0.22 0.08 0.26 0.45; 0.55 0.10 0.26 0.45; 0.44 0.27 0.09 0.13; 0.60 0.25 0.10 0.18
+- kuni: 0.48 0.35
+- papik: 0.66 0.35
+
+### kuni_reads_laugh_oldphone
+Прежняя `kuni_reads_laugh` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально, как kuni_reads); база правки телефона (автор, 2026-11-22).
+- gen: edit kuni_reads_oldphone
+- prompt: {EDIT_STYLE} Keep the man, the sofa, the room, her pose over his shoulder and the framing exactly as they are. Change only the catgirl's face and ears: she laughs a short dry laugh, her mouth OPEN in a laugh showing her small fang, eyes squeezed shut into laughing arcs, BUT her blue cat ears are pressed flat back against her head and droop sadly: the ears are the only part of her that is not laughing. {NOTEXT}
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### kuni_reads_laugh
+- gen: edit kuni_reads_laugh_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone in the man's hand: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: her laughing face, the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; the teacup, the sofa, the fireplace, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- shows: Куня смеётся (рот открыт); уши прижаты
+- avoid: 0.38 0.10 0.22 0.35; 0.57 0.10 0.17 0.30
+- kuni: 0.48 0.26
+- papik: 0.66 0.26
+
+### kuni_reads_flustered_oldphone
+Прежняя `kuni_reads_flustered` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально, как kuni_reads); база правки телефона (автор, 2026-11-22).
+- gen: edit kuni_reads_oldphone
+- prompt: {EDIT_STYLE} Keep the man, the sofa, the room, her pose over his shoulder and the framing exactly as they are. Change only the catgirl: she is caught off guard and flustered, a soft pink blush across her cheeks, her eyes looking DOWN at the floor away from him, mouth a small unsure line; her blue cat ears droop down to the sides; her fingers grip the sofa back tighter; her blue tail curls around her own leg. Keep her hair dark blue with lighter blue ends as it is. {NOTEXT}
+- frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### kuni_reads_flustered
+- gen: edit kuni_reads_flustered_oldphone
+- refs: docs/props/iphone/iphone-back.webp
+- prompt: {EDIT_STYLE} Change ONLY the smartphone in the man's hand: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: her flustered face, the man's face, brown eyes, dark chestnut-brown hair, clothes, watch, bracelet and pose stay the same; the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; the teacup, the sofa, the fireplace, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: day
+- shows: Куня смущена: румянец, взгляд в пол, уши вниз, хвост обвил ногу
+- avoid: 0.38 0.10 0.22 0.35; 0.57 0.10 0.17 0.30
+- kuni: 0.48 0.26
+- papik: 0.66 0.26
+
+### towel_freeze_gloom
+- gen: edit towel_freeze
+- time: evening
+- prompt: {EDIT_STYLE} Add manga gloom effects: dark vertical hatching lines hanging down over the top of the girl's face and forehead like a shadow of shock, and one small hand-drawn sweat drop at her temple, drawn with a pen. Nothing else changes: keep her pose, the towel, the fire light and the background exactly.
+- shows: тень уныния на лице Куни
+- avoid: 0.20 0.10 0.55 0.88
+- kuni: 0.45 0.55
+
+### towel_smile
+- gen: edit towel_freeze_gloom
+- prompt: {EDIT_STYLE} Keep the gloom hatching over her forehead, the sweat drop, the towel, the shirt, the fire light and the framing exactly as they are. Change only her mouth: a small, polite smile with closed lips, the corners of her mouth lifted, while her eyes stay wide, glassy and hurt, looking at nothing. A smile that does not reach the eyes. {NOTEXT}
+- time: evening
+- shows: Куня улыбается через силу, глаза не улыбаются
+- avoid: 0.40 0.15 0.35 0.45
+- kuni: 0.57 0.40
+
+### door_knock_sweat
+- gen: edit door_knock
+- time: evening
+- prompt: {EDIT_STYLE} Add manga embarrassment effects: two or three hand-drawn sweat drops beside the man's head and a few tiny tension lines near his lowered head, drawn with a pen. Nothing else changes: keep the man, the door, the corridor and the candle exactly.
+- shows: холодный пот у Папика у двери
+- avoid: 0.20 0.10 0.50 0.35; 0.37 0.10 0.17 0.17
+- papik: 0.45 0.20
+
+### irina_paint_back_gun
+Base of `irina_paint_back`: the old frame with a gravity spray gun in her hand, while the text says «аэрограф» (reader wave w2-C, п. 10).
+- gen: ref, 1216x832
+- phone: other
+- time: day
+- refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-full.png
+- prompt: New panel for the same anime manga. {STYLE} Exactly the airbrush workshop from the first image, cold fluorescent light. The woman from the second image ({IRINA_DESC}, respirator pulled up over her mouth and nose) stands with her back three-quarters to us at the grey-primered car hood on the paint stand, spray gun raised, a thin mist of grey paint; her shoulders slumped, head slightly lowered, we see only the edge of her cheek, no smile. A smartphone lies face up on the workbench beside her, its screen lit. Only her in the frame. {HANDS} {NOTEXT}
+- define IRINA_DESC: a 31-year-old woman, dark chestnut-brown hair in a low practical ponytail with loose strands, brown eyes, tired eyes with light shadows, dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck, paint spots
+- frozen: the old picture, kept as the base of the edit
+
+### irina_paint_back
+4.4: «я думала, к тридцати буду знать, чего хочу» — сказано спиной, не глядя на брата. Раньше играл общий план `workshop` с её ухмылкой (QA 2026-11-12).
+- gen: edit irina_paint_back_gun
+- phone: other
+- world: house
+- refs: hand_over_hand
+- prompt: {EDIT_STYLE} Keep the workshop, the woman (her pose from behind, her ponytail, the respirator over her mouth and nose, her coveralls), the grey car hood on its stand, the smartphone on the workbench and the framing exactly as they are. Change only the tool in her raised right hand: replace the big spray gun with a small AIRBRUSH, exactly like the one in the second image: a slim metal airbrush the size of a fat pen, held like a pen between her thumb and fingers, her index finger on the small trigger button on top, a tiny paint cup on top near the front, a thin black air hose running from its back end down to the floor. She holds it very close to the hood, a few centimetres from the metal, and sprays a thin fine line of grey mist. No big spray gun anywhere in her hands. {HANDS} {NOTEXT}
+- purpose: «Аэрограф шипит / замолкает» — в руке у неё аэрограф (карандаш с чашечкой и шлангом), не краскопульт (reader wave w2-C, п. 10); база с краскопультом — art/base/ch4/irina_paint_back_gun.webp
+- shows: аэрограф-«ручка» с тонким шлангом у неё в руке; телефон на верстаке
+- define IRINA_DESC: a 31-year-old woman, dark chestnut-brown hair in a low practical ponytail with loose strands, brown eyes, tired eyes with light shadows, dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck, paint spots
+- avoid: 0.55 0.02 0.43 0.40; 0.68 0.27 0.10 0.16
+- irina: 0.72 0.34
+- time: day
+
+### irina_paint_still
+4.4, ветка «я тоже не знаю»: «Аэрограф замолкает. Она не оборачивается.» стояло над струёй краски из аэрографа (reader review w13 c, стр. 16).
+- gen: edit irina_paint_back
+- phone: other
+- world: house
+- prompt: {EDIT_STYLE} The airbrush has just stopped: remove the whole cone of paint spray and mist between the airbrush tip and the grey car hood, so the air there is clear and the hood shows no fresh wet spray. Her index finger is lifted OFF the small trigger button on top of the airbrush and rests straight beside it; the airbrush stays in her raised right hand at exactly the same place and angle. Keep the workshop, the woman (her pose from behind, her ponytail, the respirator over her mouth and nose, her coveralls), the grey car hood on its stand, the smartphone on the workbench and the framing exactly as they are. {NOTEXT}
+- purpose: «Аэрограф замолкает» — струи нет, палец снят с курка (w13 c)
+- shows: аэрограф в поднятой руке без струи; телефон на верстаке
+- avoid: 0.55 0.02 0.43 0.40; 0.68 0.27 0.10 0.16
+- irina: 0.72 0.34
+- time: day
+
+## Крупные планы (story/tests/ArtDensityTest.cpp)
+
+Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
+
+### kuni_wet_door_close
+Крупный план `kuni_wet_door` для ch4/Evening.cpp:31: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup kuni_wet_door 0.1500 0.1653 0.7000 0.2694
+- time: evening
+- avoid: 0.186 0.000 0.629 0.797
+- kuni: 0.500 0.389
+- prompt: the same as the first image.
+
+### phone_close
+Крупный план `phone` для ch4/Mei.cpp:34, ch4/Mei.cpp:22: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup phone 0.1828 0.3373 0.6345 0.3256
+- time: day
+- avoid: 0.153 0.000 0.693 1.000
+- screen: 0.2714 -0.4678 0.5674 1.5663
+- prompt: the same as the first image.
+
+### phone_night_close
+Крупный план `phone_night` для ch4/NikaCall.cpp:24: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup phone_night 0.1828 0.3373 0.6345 0.3256
+- time: night
+- avoid: 0.153 0.000 0.693 1.000
+- screen: 0.2714 -0.4678 0.5674 1.5663
+- prompt: the same as the first image.
+

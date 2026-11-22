@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- Kuni was here 😸 -->
+<!-- The page of the web build (CMakeLists.txt: configured into bin/index.html next to @PROJECT_NAME@.js/.wasm/.data) -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>I ♥ Kuni</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="cover.jpg">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            overscroll-behavior: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* AUI takes the canvas from its top left corner: client coordinates are canvas coordinates */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border: 0;
+            display: block;
+            outline: none;
+            touch-action: none;
+        }
+        #loading {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background: #000;
+            color: #f4e9ee;
+            font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            transition: opacity .4s;
+            z-index: 1;
+        }
+        #loading h1 {
+            margin: 0;
+            font-weight: 800;
+            font-size: 42px;
+            letter-spacing: 3px;
+        }
+        #loading h1 span { color: #ff5c8a; }
+        #bar {
+            width: min(320px, 70vw);
+            height: 6px;
+            border-radius: 3px;
+            background: #2a2226;
+            overflow: hidden;
+        }
+        #bar div {
+            width: 0;
+            height: 100%;
+            background: #ff5c8a;
+            transition: width .2s;
+        }
+        #status { opacity: .7; font-size: 14px; text-align: center; padding: 0 16px; }
+        #loading.error #status { opacity: 1; color: #ff8a8a; }
+    </style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+<div id="loading">
+    <h1>I <span>♥</span> KUNI</h1>
+    <div id="bar"><div></div></div>
+    <div id="status"></div>
+</div>
+<script>
+    (function () {
+        var loading = document.getElementById('loading');
+        var bar = document.querySelector('#bar div');
+        var status = document.getElementById('status');
+        // the last lines of stderr go under the error: abort() of C++ (an uncaught exception, an assert) carries no
+        // message of its own, and a phone has no console to read it from
+        var errLines = [];
+        var start = null;   // the first progress report: the download speed counts from it
+        function fail(text) {
+            loading.classList.add('error');
+            loading.style.opacity = 1;
+            loading.style.display = 'flex';
+            status.textContent = text;
+            if (errLines.length) {
+                var pre = document.createElement('pre');
+                pre.style.cssText = 'white-space:pre-wrap;word-break:break-word;text-align:left;font-size:11px;' +
+                    'max-width:min(640px,92vw);max-height:40vh;overflow:auto;-webkit-user-select:text;user-select:text';
+                pre.textContent = errLines.join('\n');
+                status.appendChild(pre);
+            }
+        }
+        if (typeof WebAssembly !== 'object') {
+            fail('Your browser does not support WebAssembly. Open the game in a recent Chrome, Firefox or Safari.');
+            return;
+        }
+        window.Module = {
+            canvas: document.getElementById('canvas'),
+            // .js/.wasm/.data of one deploy only (CMakeLists.txt, KN_WEB_BUILD_ID): the URL changes with every deploy,
+            // so the HTTP cache can't hand a stale file to a fresh one
+            locateFile: function (path, prefix) { return prefix + path + '?v=@KN_WEB_BUILD_ID@'; },
+            printErr: function (text) {
+                console.error(text);
+                errLines.push(String(text));
+                if (errLines.length > 12) errLines.shift();
+            },
+            // iOS sound past the silent switch: ?ios-audio=session|element|off (AUI's WebAudioPlayer), default session
+            auiAudioSession: new URLSearchParams(location.search).get('ios-audio') || undefined,
+            // argv of main() (src/main.cpp) from the URL, named as the CLI ones: ?name=value → `--name value`,
+            // ?name → `--name`. E.g. ?play=inv4_race (straight into a KN_SANDBOX), ?lang=en
+            arguments: (function () {
+                var argv = [];
+                new URLSearchParams(location.search).forEach(function (value, name) {
+                    if (name === 'ios-audio') return;   // the page's own, see auiAudioSession
+                    argv.push('--' + name);
+                    if (value) argv.push(value);
+                });
+                return argv;
+            })(),
+            setStatus: function (text) {
+                // "Downloading data... (12345/67890)"
+                var m = text.match(/\((\d+(?:\.\d+)?)\/(\d+)\)/);
+                if (m) {
+                    var done = +m[1], total = +m[2];
+                    bar.style.width = (100 * done / total).toFixed(1) + '%';
+                    var now = performance.now();
+                    if (!start) start = { t: now, done: done };
+                    var secs = (now - start.t) / 1000;
+                    var speed = secs > 0.5 ? ' · ' + ((done - start.done) / 1048576 / secs).toFixed(1) + ' MB/s' : '';
+                    status.textContent = (done / 1048576).toFixed(0) + ' / ' + (total / 1048576).toFixed(0) + ' MB' + speed;
+                } else if (!text) {
+                    bar.style.width = '100%';
+                }
+            },
+            onRuntimeInitialized: function () {
+                window.knStarted = true;
+                loading.style.opacity = 0;
+                setTimeout(function () { loading.style.display = 'none'; }, 400);
+                document.getElementById('canvas').focus();
+            },
+            onAbort: function (what) {
+                fail('Something broke: ' + what + '. Reload the page.');
+            },
+        };
+        // iOS shows the page in the Now Playing card (the sound goes past the silent switch as media, AUI's
+        // WebAudioPlayer): the game's name and cover there, and its pause button pauses the game's sound
+        if ('mediaSession' in navigator) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: 'I ♥ Kuni',
+                // Dynamic Island is an iPhone thing
+                artist: /iPhone/.test(navigator.userAgent) ? 'I\'ll move into your Dynamic Island, you don\'t mind, right?~' : 'Kuni',
+                artwork: [{ src: 'cover.jpg', sizes: '512x512', type: 'image/jpeg' }],
+            });
+            var audio = function (play) {
+                var a = Module.auiAudio;
+                if (!a) return;
+                if (play) a.ctx.resume(); else a.ctx.suspend();
+                navigator.mediaSession.playbackState = play ? 'playing' : 'paused';
+            };
+            try {
+                navigator.mediaSession.setActionHandler('play', function () { audio(true); });
+                navigator.mediaSession.setActionHandler('pause', function () { audio(false); });
+            } catch (e) {}
+        }
+        window.addEventListener('error', function (e) {
+            if (String(e.message).indexOf('WebGL') >= 0) fail('WebGL is required: turn on hardware acceleration in your browser.');
+        });
+    })();
+</script>
+<script async src="@PROJECT_NAME@.js?v=@KN_WEB_BUILD_ID@"></script>
+</body>
+</html>

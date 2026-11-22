@@ -1,0 +1,7 @@
+# story/tests/ThoughtOwnerTest.cpp, Story.ThoughtHasItsThinker: a thought of someone not drawn in the art, on a crop
+# with no marked face and no `.tailAt` naming where the thinker is (the reader gives the floating cloud to the face on
+# the next frame: w3-C «Капот я крашу…»). Format: <file> <count>, counted per file. Fix: the thinker's own face, a
+# `.tailAt` to the thinker's place, or a narration box; lower the count.
+# interlude III is Kuni's POV, invisible: her clouds over things (the vial, the mirror, the cable) are hers by design
+# found when the test came in (wave 3 C), not yet looked at
+story/src/story/debug/Bubbles.cpp 1

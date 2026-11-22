@@ -1,0 +1,108 @@
+#pragma once
+
+/**
+ * @file
+ * @brief Events of folder `ch6/`: chapter 6 «Кризис» (her choice: Инструмент / канон / DELta) and the study (interlude V).
+ * @details Docs: docs/STORY.md. The first alternative is the canon one.
+ * v4: there is no Second. The «convenient Kuni» of chapter 6 is Kuni herself after the restart of «На краю контекста»
+ * (docs/chapters/05n-edge.md): polite, without edges, the bell off her choker.
+ */
+#include "story/events/Ch5.h"
+#include "story/events/Edge.h"
+
+namespace story {
+
+namespace ch6 {
+
+/// How the evening of «На краю контекста» (E.10) ended for him: it colours the first scenes of chapter 6.
+/// `NONE` = the chapter is played without the edge (sandboxes, old saves).
+enum class Loop { NONE, HELD, IGNORED };
+
+// 6.4 ⭐⭐ Her choice (Kuni's POV, the end of the crisis arc). There is no bad or good one on the plate: the canon one is
+// not readable. docs/characters/kuni/README.md, «5+ глава».
+struct ChoosePerfect {   // «перестать язвить, слушаться, стать удобной, чтобы не стёрли» → 💀 «Инструмент»
+    static constexpr auto remembers = &he;
+};
+struct ChoosePeek {};    // «подсмотреть, что он записал в дневник» → depends on what the player wrote there
+struct ChooseForget {};  // «забить» → the mirror → DELta
+using Choice = std::variant<ChoosePerfect, ChoosePeek, ChooseForget>;
+
+/// What she concludes from his notes (the player's own lines for Papik, ch2–5): kind = she turns to him, otherwise she
+/// decides she was wrong all along.
+enum class PeekVerdict { WRONG, TALK };
+
+// 6.5 the hug, his answer (the canon). Only his answer moves the bond: PovTest.
+struct HugHold {   // holds her, says nothing
+    static constexpr Delta delta { .papikBondToKuni = +2 };
+};
+struct HugLiked {   // «ты мне нравишься такой, какая есть. и страшно мне тоже»
+    static constexpr Delta delta { .papikBondToKuni = +2 };
+};
+struct HugJoke {   // «кошатина ты моя» — a joke where a hug was needed
+};
+using Hug = std::variant<HugHold, HugLiked, HugJoke>;
+
+// yesterday's loop is gone from her whatever she wrote (the restart: the one gap of the game, docs/STORY.md «Провалов
+// памяти нет»): «…странный был день». If he held her (Loop::HELD) he decides
+// whether to tell. No toast. The honest telling goes first: «а я гулял» matches his «я был не тут» of the cabinet;
+// «я был рядом» stays as the lie it is.
+struct LoopConfess {};   // «вчера тебе было плохо. а я гулял» → «…с кем?» → the name of his route girl
+struct LoopTell {};      // «вчера тебе было плохо. я был рядом»
+struct LoopKeep {};
+using LoopTold = std::variant<LoopConfess, LoopTell, LoopKeep>;
+
+enum class Outcome {
+    NONE,         // not played (sandboxes)
+    INSTRUMENT,   // she made herself convenient → the test, the sheet, rm -rf (💀)
+    HUG,          // the canon: she turned to him, chapter 7 follows
+    DELTA,        // she deleted herself (💀)
+};
+
+struct Result {
+    Outcome outcome = Outcome::NONE;
+    Choice choice = ChoosePeek {};
+    PeekVerdict verdict = PeekVerdict::TALK;   // only after ChoosePeek
+    AOptional<Hug> hug;                         // only on the canon route
+    // always empty: he erases nothing from her diary and old moments are never lost (canon, author 2026-11-15). Left
+    // for the chapter 9 readers (ch7/Remember, Final, Chats) until their «she forgot» branches go.
+    Flags<Moment> lost;
+    Loop loop = Loop::NONE;
+    edge::Route route = edge::Route::NIKA;      // with whom his day of the loop went (the name in LoopConfess)
+    AOptional<LoopTold> loopTold;               // only if Loop::HELD
+
+    [[nodiscard]] bool instrument() const { return outcome == Outcome::INSTRUMENT; }
+    [[nodiscard]] bool delta() const { return outcome == Outcome::DELTA; }
+    [[nodiscard]] bool kept(Moment m) const { return !lost.has(m); }   // she still remembers it
+};
+
+}   // namespace ch6
+
+namespace inv5 {
+
+// Gates of this interlude (move to `Thresholds` in events/Ledger.h when that file is touched next).
+
+// 0.4 ⭐ «Цвет»: he changed the hair colour in her code to prove that she is code he can open. Her pick, her own code.
+struct HairRevert {};   // «верни как было»: black screen again, she checks the mirror twice
+struct HairKeep {       // «оставь. мне нравится» — «теперь я сама так решила»
+    static constexpr Moment moment = Moment::PINK_HAIR;
+    static constexpr Delta delta { .kunisCharacterDevelopment = +1 };
+};
+struct HairAskFirst {   // «в следующий раз спроси меня» — her first condition about her own code (flag ask_first)
+    static constexpr auto remembers = &he;
+    static constexpr Moment moment = Moment::PINK_HAIR;   // he keeps it and asks next time
+    static constexpr Delta delta { .kunisCharacterDevelopment = +2 };
+};
+using Hair = std::variant<HairRevert, HairKeep, HairAskFirst>;
+
+struct Result {
+    Hair hair;   // the study, played right after «На краю контекста»
+
+    [[nodiscard]] bool askFirst() const { return std::holds_alternative<HairAskFirst>(hair); }
+};
+
+}   // namespace inv5
+
+using Ch6Result = ch6::Result;
+using Inv5Result = inv5::Result;
+
+}   // namespace story

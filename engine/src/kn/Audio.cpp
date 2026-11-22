@@ -1,0 +1,318 @@
+#include "Audio.h"
+#include "Resources.h"
+
+#include <AUI/Audio/ISoundInputStream.h>
+#include <AUI/Logging/ALogger.h>
+
+#include <algorithm>
+#include <span>
+
+using namespace std::chrono_literals;
+
+namespace kn {
+
+namespace {
+constexpr float FADE_STEP = 0.06f;   // per 40 ms tick -> ~0.7 s fade
+constexpr auto PARK_FOR = std::chrono::minutes(10);   // later the scene has changed: start the track anew
+constexpr size_t MAX_PARKED = 6;
+
+/// How much of the sound a lagging game replays: about the buffer the audio backend asks for (PulseAudio: 50 ms). When the
+/// art decoding blocked the game, the music looped on a piece of this size.
+constexpr auto STUTTER_WINDOW = 50ms;
+
+/// A sound file as the player reads it, with the stutter of Audio::stutter(): it remembers the last STUTTER_WINDOW it gave
+/// out, and while the flag is up gives that out again and again, without reading on. Read on the audio thread.
+class StutterStream : public ISoundInputStream {
+public:
+    StutterStream(AUrl url, bool loop, _<std::atomic_bool> stutter)
+      : mUrl(std::move(url)), mLoop(loop), mStutter(std::move(stutter)), mSource(ISoundInputStream::fromUrl(mUrl)),
+        mFormat(mSource->info()) {
+        const size_t frame = size_t(mFormat.channelCount) * aui::audio::bytesPerSample(mFormat.sampleFormat);
+        const size_t frames = size_t(mFormat.sampleRate) * size_t(STUTTER_WINDOW.count()) / 1000;
+        mHistory.resize(frame * frames);
+    }
+
+    AAudioFormat info() override { return mFormat; }
+
+    size_t read(char* dst, size_t size) override {
+        std::span out { dst, size };
+        if (mStutter->load(std::memory_order_relaxed)) return replay(out);
+        mReplay.clear();
+        size_t r = mSource->read(dst, size);
+        if (r == 0 && mLoop) {
+            // the next round of the track: the resampler never sees the end, the seam is as in the file
+            mSource = ISoundInputStream::fromUrl(mUrl);
+            r = mSource->read(dst, size);
+        }
+        remember(out.first(r));
+        return r;
+    }
+
+private:
+    AUrl mUrl;
+    bool mLoop;
+    _<std::atomic_bool> mStutter;
+    _<ISoundInputStream> mSource;
+    AAudioFormat mFormat;
+    std::vector<char> mHistory;   // a ring: the last STUTTER_WINDOW given out
+    size_t mHead = 0;             // where the next byte goes
+    size_t mFilled = 0;
+    std::vector<char> mReplay;   // the stuck piece in order, while the stutter lasts
+    size_t mReplayAt = 0;
+
+    void remember(std::span<const char> data) {
+        if (mHistory.empty()) return;
+        if (data.size() > mHistory.size()) data = data.last(mHistory.size());
+        const size_t first = std::min(data.size(), mHistory.size() - mHead);
+        std::copy_n(data.begin(), first, mHistory.begin() + mHead);
+        std::copy(data.begin() + first, data.end(), mHistory.begin());
+        mHead = (mHead + data.size()) % mHistory.size();
+        mFilled = std::min(mHistory.size(), mFilled + data.size());
+    }
+
+    size_t replay(std::span<char> out) {
+        if (mReplay.empty() && mFilled > 0) {
+            // unroll the ring: oldest first
+            const size_t start = mFilled < mHistory.size() ? 0 : mHead;
+            for (size_t i = 0; i < mFilled; ++i) mReplay.push_back(mHistory[(start + i) % mHistory.size()]);
+            mReplayAt = 0;
+        }
+        if (mReplay.empty()) {
+            // nothing played yet: the stuck sound of it is silence (and the player must not end on a 0)
+            std::fill(out.begin(), out.end(), char(0));
+            return out.size();
+        }
+        for (auto& b : out) {
+            b = mReplay[mReplayAt];
+            mReplayAt = (mReplayAt + 1) % mReplay.size();
+        }
+        return out.size();
+    }
+};
+
+/// Tracks that are one piece of music in different arrangements: same tempo, same length, rendered together by
+/// tools/music. Keep in sync with docs/AUDIO.md.
+const std::vector<std::vector<AString>> SYNC_GROUPS = {
+    { "tender", "tender_fire" },
+};
+
+const std::vector<AString>* groupOf(const AString& id) {
+    for (const auto& g : SYNC_GROUPS) {
+        if (std::find(g.begin(), g.end(), id) != g.end()) return &g;
+    }
+    return nullptr;
+}
+}   // namespace
+
+_<IAudioPlayer> Audio::open(const char* dir, const AString& id, bool loop) {
+    const AString path = "{}/{}.ogg"_format(dir, id);
+    if (!res::exists(path)) {
+        ALogger::warn("Audio") << "missing " << path;
+        return nullptr;
+    }
+    try {
+        return IAudioPlayer::fromStream(_new<StutterStream>(res::url(path), loop, mStutter));
+    } catch (const AException& e) {
+        ALogger::err("Audio") << "can't open " << path << ": " << e;
+        return nullptr;
+    }
+}
+
+namespace {
+template <typename T>
+T little(std::span<const std::byte> at) {
+    T v = 0;
+    for (size_t i = 0; i < sizeof(T); ++i) v |= T(std::to_integer<uint8_t>(at[i])) << (8 * i);
+    return v;
+}
+
+bool startsWith(std::span<const std::byte> at, std::string_view magic) {
+    return at.size() >= magic.size() &&
+           std::equal(magic.begin(), magic.end(), at.begin(), [](char c, std::byte b) { return std::byte(c) == b; });
+}
+}   // namespace
+
+AOptional<std::chrono::milliseconds> oggLength(std::span<const std::byte> file) {
+    // the identification header is the first packet: "\x01vorbis", version (4), channels (1), sample rate (4)
+    constexpr std::string_view VORBIS = "\x01vorbis";
+    const auto header = std::ranges::search(file, std::span(reinterpret_cast<const std::byte*>(VORBIS.data()), VORBIS.size()));
+    if (header.empty() || size_t(file.end() - header.begin()) < VORBIS.size() + 9) return std::nullopt;
+    const auto rate = little<uint32_t>(file.subspan(size_t(header.begin() - file.begin()) + VORBIS.size() + 5));
+    if (rate == 0) return std::nullopt;
+    // the last page: "OggS", version (1), type (1), then the granule position (8), the sample its packets end on
+    constexpr size_t PAGE_HEADER = 27;
+    for (size_t at = file.size() < PAGE_HEADER ? 0 : file.size() - PAGE_HEADER + 1; at-- > 0;) {
+        if (!startsWith(file.subspan(at), "OggS")) continue;
+        const auto samples = little<uint64_t>(file.subspan(at + 6));
+        return std::chrono::milliseconds(samples * 1000 / rate);
+    }
+    return std::nullopt;
+}
+
+AOptional<std::chrono::milliseconds> musicLength(AStringView id) {
+    const AString path = "music/{}.ogg"_format(id);
+    if (!res::exists(path)) return std::nullopt;
+    try {
+        const auto bytes = res::read(path);
+        return oggLength(std::as_bytes(std::span(bytes.data(), bytes.size())));
+    } catch (const AException& e) {
+        ALogger::err("Audio") << "can't read " << path << ": " << e;
+        return std::nullopt;
+    }
+}
+
+bool Audio::sameGroup(const AString& a, const AString& b) {
+    if (a == b) return !a.empty();
+    auto* g = groupOf(a);
+    return g && g == groupOf(b);
+}
+
+Audio::Audio() {
+    mFadeTimer = _new<ATimer>(40ms);
+    connect(mFadeTimer->fired, this, [this] { tick(); });
+}
+
+void Audio::music(const AString& id) {
+    AString next = id == "stop" ? AString {} : id;
+    if (next == mMusicId) return;
+    mMusicId = next;
+    if (mDisabled) return;
+    if (!next.empty()) {
+        bool active = std::any_of(mTracks.begin(), mTracks.end(), [&](const Track& t) { return t.id == next; });
+        if (!active) {
+            // back to a track heard a moment ago: go on from where it was paused, not from the beginning
+            auto parked = std::find_if(mParked.begin(), mParked.end(), [&](const Track& t) { return t.id == next; });
+            if (parked != mParked.end()) {
+                for (auto it = mParked.begin(); it != mParked.end();) {
+                    if (sameGroup(it->id, next)) {
+                        mTracks.push_back(std::move(*it));
+                        mTracks.back().player->play();
+                        it = mParked.erase(it);
+                    } else {
+                        ++it;
+                    }
+                }
+            } else {
+                // a group starts all at once, so its members stay in step
+                std::vector<AString> ids { next };
+                if (auto* g = groupOf(next)) ids = *g;
+                for (const auto& member : ids) {
+                    if (auto p = open("music", member, true)) {
+                        p->setVolume(0);
+                        p->play();
+                        mTracks.push_back({ .id = member, .player = std::move(p) });
+                    }
+                }
+            }
+        }
+    }
+    // fade fraction; the volume is target * mMusicVolume
+    for (auto& t : mTracks) t.target = t.id == next ? 1.f : 0.f;
+    mFadeTimer->start();
+}
+
+void Audio::forgetParked() {
+    for (const auto& t : mParked) t.player->stop();
+    mParked.clear();
+}
+
+void Audio::sound(const AString& id) {
+    if (mMuted || mDisabled) return;
+    std::erase_if(mSounds, [](const auto& s) { return s->playbackStatus() != IAudioPlayer::PlaybackStatus::PLAYING; });
+    if (auto p = open("sound", id)) {
+        p->setVolume(aui::audio::VolumeLevel(unsigned(mSoundVolume * 256.f)));
+        p->play();
+        mSounds.push_back(std::move(p));
+    }
+}
+
+void Audio::soundLoop(const AString& intro, const AString& loop) {
+    if (mLoopIntro) mLoopIntro->stop();
+    if (mLoop) mLoop->stop();
+    mLoopIntro = nullptr;
+    mLoop = nullptr;
+    mLoopStarted = false;
+    if (loop.empty() || mDisabled) return;
+    const auto volume = aui::audio::VolumeLevel(unsigned((mMuted ? 0.f : mSoundVolume) * 256.f));
+    mLoop = open("sound", loop, true);
+    if (mLoop) mLoop->setVolume(volume);
+    if (!intro.empty()) mLoopIntro = open("sound", intro);
+    if (mLoopIntro) {
+        mLoopIntro->setVolume(volume);
+        mLoopIntro->play();
+    } else if (mLoop) {
+        mLoop->play();
+        mLoopStarted = true;
+    }
+    mFadeTimer->start();
+}
+
+void Audio::stream(_<ISoundInputStream> source) {
+    if (auto old = std::exchange(mStream, nullptr)) old->stop();
+    if (!source || mDisabled) return;
+    mStream = IAudioPlayer::fromStream(std::move(source));
+    mStream->setVolume(aui::audio::VolumeLevel(unsigned((mMuted ? 0.f : mSoundVolume) * 256.f)));
+    mStream->play();
+}
+
+void Audio::setMuted(bool muted) {
+    mMuted = muted;
+    tick();
+}
+
+void Audio::setVolumes(float music, float sound) {
+    mMusicVolume = glm::clamp(music, 0.f, 1.f);
+    mSoundVolume = glm::clamp(sound, 0.f, 1.f);
+    tick();
+}
+
+void Audio::tick() {
+    const auto soundVolume = aui::audio::VolumeLevel(unsigned((mMuted ? 0.f : mSoundVolume) * 256.f));
+    if (mLoopIntro) mLoopIntro->setVolume(soundVolume);
+    if (mLoop) mLoop->setVolume(soundVolume);
+    if (mStream) mStream->setVolume(soundVolume);
+    bool introPlaying = mLoopIntro && mLoopIntro->playbackStatus() == IAudioPlayer::PlaybackStatus::PLAYING;
+    if (mLoop && !mLoopStarted && !introPlaying) {
+        mLoop->play();
+        mLoopStarted = true;
+    }
+    bool moving = false;
+    for (auto& t : mTracks) {
+        if (t.volume < t.target) t.volume = glm::min(t.target, t.volume + FADE_STEP);
+        else if (t.volume > t.target) t.volume = glm::max(t.target, t.volume - FADE_STEP);
+        if (t.volume != t.target) moving = true;
+        t.player->setVolume(aui::audio::VolumeLevel(unsigned((mMuted ? 0.f : t.volume * mMusicVolume) * 256.f)));
+    }
+    // Faded out: park on pause, so that going back to it continues the melody. Silent members of the playing group
+    // keep running (they must stay in step with it), and a group is parked only as a whole, in one tick, so that its
+    // members stay in step when they resume.
+    auto silent = [this](const Track& t) { return t.target == 0 && t.volume == 0 && !sameGroup(t.id, mMusicId); };
+    auto done = [&](const Track& t) {
+        return silent(t) && std::all_of(mTracks.begin(), mTracks.end(),
+                                        [&](const Track& o) { return !sameGroup(o.id, t.id) || silent(o); });
+    };
+    const auto now = std::chrono::steady_clock::now();
+    for (auto it = mTracks.begin(); it != mTracks.end();) {
+        if (done(*it)) {
+            it->player->pause();
+            it->parkedAt = now;
+            mParked.push_back(std::move(*it));
+            it = mTracks.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    // forget the oldest ones, a whole group at once (a half of a group would resume out of step)
+    while (!mParked.empty() && (mParked.size() > MAX_PARKED || now - mParked.front().parkedAt >= PARK_FOR)) {
+        const AString oldest = mParked.front().id;
+        std::erase_if(mParked, [&](const Track& t) {
+            if (!sameGroup(t.id, oldest)) return false;
+            t.player->stop();
+            return true;
+        });
+    }
+    if (!moving && (!mLoop || mLoopStarted)) mFadeTimer->stop();
+}
+
+}   // namespace kn
+// Kuni was here 😸

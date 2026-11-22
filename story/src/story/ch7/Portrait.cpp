@@ -1,0 +1,44 @@
+// 🖼 He paints Kamori again instead of going out, in his IRL flat (ch7 after 7.1 is IRL; the author, on the Kamori
+// collage: no maid in a study doorway): a full-size floor easel by the window, the canvas upright. The portrait speaks in
+// his voice; Kuni is only the phone lying face down on the bed: her voice from it, then the glow goes out. `streak` is
+// how many portraits in a row (counting chapter 4's evening).
+#include "Parts.h"
+#include "story/images/Ch7.h"
+
+using namespace kn;
+
+namespace story {
+
+Scene<> c7Portrait(const Ledger&, int streak) {
+    music("mystery");
+    page();
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch7::kamori_easel, .focus = { 0.5f, 0.45f } });
+    // who she is, every time: readers entering here asked «кто эта седая с гарнитурой?» (m1, both)
+    co_await narrate(streak <= 1 ? "Однушка. Мольберт у окна. Камори — из шутера, его крашесса. Холст, который он не показывает никому."
+                                 : "Ещё слой Камори, его крашессы из шутера. Ещё полутон на скуле. За окном темнеет.",   // who she is here too (full-w8-I1 p28, both)
+                     Point { 0.21f, 0.27f }, 0.4f);   // lower and wider: both texts were cut by the page top (layout pass 1)
+    co_await papik(Say { .text = "Тут проще. Она не опаздывает. Не устаёт. Не спрашивает, где я работаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.83f, 0.7f }, .width = 0.32f, .tailAt = Point { 0.75f, 0.17f } });   // on his back under his head, off the canvas and his face
+
+    panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.33f }, .bg = img::ch7::portrait, .focus = { 0.5f, 0.38f } });
+    co_await kamori(Say { .text = "ну ещё один слой", .at = Point { 0.766f, 0.152f }, .tailAt = Point { 0.5f, 0.291f } });
+    co_await narrate("Портрет говорит его голосом. Конечно, его. Чьим ещё.");
+
+    // her voice from the phone face down on the bed: in IRL she is only the phone (docs/STORY.md «В IRL Куню никто не видит»)
+    panel({ .rect = { 0, 0.42f, 0.45f, 0.33f }, .bg = img::ch7::kamori_easel, .focus = { 0.9f, 0.84f }, .zoom = 2.4f });
+    if (streak <= 1) {
+        co_await kuni(Say { .text = "суббота же. барсук ждёт.", .at = Point { 0.35f, 0.15f }, .tailAt = Point { 0.5f, 0.45f } });
+        co_await kuni(Say { .text = "…ну рисуй. я подожду.", .at = Point { 0.35f, 0.82f }, .tailAt = Point { 0.5f, 0.6f } });
+    } else {
+        co_await kuni(Say { .text = "…ладно.", .kind = BubbleKind::WHISPER, .at = Point { 0.62f, 0.3f }, .tailAt = Point { 0.64f, 0.7f } });   // right over the phone, the tail into it (w5 I1: «он или она?»)
+    }
+
+    panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = streak <= 1 ? img::ch7::kamori_easel : img::ch7::kamori_easel_dark, .focus = { 0.6f, 0.55f } });
+    co_await narrate(streak <= 1 ? "Телефон на кровати светится по краю. Она ждёт. Пока." : "Телефон на кровати гаснет. Её больше нет.", Point { 0.2f, 0.4f }, 0.34f);   // wider and lower: the English box rose out of the strip (layout pass 1)
+}
+
+}   // namespace story
+
+KN_SANDBOX(c7_portrait) {
+    co_await story::c7Portrait(story::Ledger {}, 1);
+    co_await story::c7Portrait(story::Ledger {}, 2);
+}

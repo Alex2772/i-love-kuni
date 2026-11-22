@@ -1,0 +1,48 @@
+#pragma once
+
+/// Folder `ch5/` (one author): chapter 5 «Запертая комната» (+ «На краю контекста», see Edge.h). Ownership: docs/STORY_ARCH.md.
+#include "story/events/Ch5.h"
+
+namespace story {
+
+/// A one-scene character of this folder (docs/STORY_ARCH.md: Cast.h is frozen): the paint shop owner.
+inline constexpr kn::Character valera { .id = "valera", .name = "Валера" };
+
+/// Chapter 5 (docs/chapters/05-locked-room.md). Opens with the morning after «Невидимка» (04n Б.7, the choker).
+/// 🌙 the second night visit: the warmth she cannot name (Kuni POV, after chapter 5, before «На краю контекста»).
+kn::Scene<> inv4Warmth(Ledger& L);
+
+kn::Scene<> ch5Overdo(Ledger& L);                                              // 5.7б the jab that goes too far (the crisis seed)
+
+/// Chapter 5 «Забота»: everything of the old chapter 5 except the locked room. Returns the part of the result that is filled here.
+kn::Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv2, const Inv3Result& inv3);
+
+/// Chapter 6 «Запертая комната»: another morning, the key, Vera. Right after the warmth, right before «На краю контекста»:
+/// all of it happens after her last diary entry, so she forgets it. Fills `door` and `vera` of the result.
+kn::Scene<> chapterLockedRoom(Ledger& L, Ch5Result& ch5);
+
+kn::Scene<> ch5LockedMorning();
+
+/// 🌙 «честно» (Kuni POV, after «Запертая комната», the same night, before «На краю контекста»): awake over his story
+/// and Vera's message (`ch5.door`, `ch5.vera`), nitro_dev's space race (kn::race) and the morning after it, when Papik
+/// asks why she inferred so many pictures at night.
+kn::Scene<> inv4Race(Ledger& L, const Ch5Result& ch5);
+
+// Chapter 5 scenes, in order (one .cpp each). They apply their choices to the ledger themselves (choose()).
+kn::Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3);                 // 5.1 + ■■■■
+kn::Scene<ch5::Door> ch5Key(Ledger& L);                                              // 5.2
+kn::Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door);                  // 5.3
+kn::Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist);                           // 5.4
+kn::Scene<ch5::Hair> ch5HairWash(Ledger& L);                                         // 5.5
+kn::Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair& hair);   // 5.6
+kn::Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4);                   // 5.7
+kn::Scene<ch5::PaintDay> ch5YaraShop(Ledger& L);                                     // 5.6б «Краска» + «Нет цены»
+kn::Scene<ch5::Five> ch5IrinaCar(Ledger& L);                                         // 5.7б «Пять минут»
+kn::Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L);                                   // 5.8б
+kn::Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2);             // 5.8
+kn::Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result& inv3,
+                                  AOptional<ch5::Cover>& cover);                     // 5.9
+kn::Scene<ch5::MeiChat> ch5Mei(Ledger& L);                                           // 5.9б
+kn::Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist); // 5.10
+
+}   // namespace story

@@ -1,0 +1,651 @@
+#include "Director.h"
+
+#include <algorithm>
+#include <stdexcept>
+
+namespace kn {
+
+namespace {
+thread_local Director* gCurrent = nullptr;
+
+struct CurrentGuard {
+    Director* previous;
+    explicit CurrentGuard(Director* d) : previous(std::exchange(gCurrent, d)) {}
+    ~CurrentGuard() { gCurrent = previous; }
+};
+}   // namespace
+
+Director& Director::current() {
+    if (!gCurrent) throw std::logic_error("kn story API is called outside of a running story");
+    return *gCurrent;
+}
+
+Director::~Director() { reset(); }
+
+void Director::reset() {
+    mRoot.reset();   // destroys the whole chain of suspended scenes
+    mResume = {};
+    mPage = {};
+    mWait = Wait::NONE;
+    mPending = {};
+    mOptions.clear();
+    mCrossedOut.clear();
+    mChoiceStyle = {};
+    mChosen.reset();
+    mMusic.clear();
+    mLooping = false;
+    mChoices.clear();
+    mSteps = 0;
+    mPages.clear();
+    mPageRecorded = false;
+    mUnseenPanels.clear();
+    mPassedPanels.clear();
+    mHeld.reset();
+    mParked.reset();
+    mClickedPanels = 0;
+    mUnseenScreens.clear();
+    mShownPanels = 0;
+    mShownScreens.clear();
+    mChapter.clear();
+    mReplay.reset();
+    mReplayChoice = 0;
+    mReplayDiverged = false;
+    mDraws = 0;
+    mMinigames = 0;
+    mMinigame = false;
+    mMinigameTitle.clear();
+}
+
+StepResult Director::start(Entry entry, const Position* resume) {
+    reset();
+    mEntry = std::move(entry);
+    {
+        CurrentGuard guard(this);
+        mRoot.emplace(mEntry());   // lazy: the body runs on the first resume
+    }
+    mResume = mRoot->handle();
+    if (resume) mReplay = *resume;
+    mPending.newPage = true;
+    return run();
+}
+
+StepResult Director::advance() {
+    if (mWait != Wait::CLICK) throw std::logic_error("Director::advance: the story does not wait for a click");
+    ++mSteps;
+    return run();
+}
+
+StepResult Director::choose(size_t index) {
+    if (mWait != Wait::CHOICE) throw std::logic_error("Director::choose: the story does not wait for a choice");
+    // a race (kn::race) chooses its result: any number, guarded in the save by its one option
+    const bool value = mChoiceStyle.indexIsValue();
+    if (!value && index >= mOptions.size()) throw std::out_of_range("Director::choose: no such option");
+    if (index > std::numeric_limits<uint32_t>::max()) throw std::out_of_range("Director::choose: the index does not fit the save");
+    mChoices.push_back({ .index = uint32_t(index), .text = mOptions[value ? 0 : index] });
+    mChosen = index;
+    return run();
+}
+
+StepResult Director::run() {
+    CurrentGuard guard(this);
+    for (;;) {
+        mWait = Wait::NONE;
+        if (mHeld) {
+            // the click on a held art-only panel: the rest of the page (or the next page), then the wait the story
+            // asked for
+            auto held = std::move(*mHeld);
+            mHeld.reset();
+            if (held.page) {
+                noteUnseen();
+                mPage = std::move(*held.page);
+                mPageRecorded = false;
+                mClickedPanels = 0;
+                mPending.newPage = true;
+            }
+            for (auto& p : held.panels) mPage.panels.push_back(std::move(p));
+            wait(std::move(held.finish));
+        } else {
+            std::exchange(mResume, {}).resume();
+        }
+
+        auto root = mRoot->handle();
+        if (root.done()) {
+            mWait = Wait::FINISHED;
+            if (auto e = root.promise().exception) {
+                mReplay.reset();
+                std::rethrow_exception(e);
+            }
+            break;
+        }
+        if (mWait == Wait::NONE) {
+            throw std::logic_error("the story suspended on something that is not a kn awaitable");
+        }
+        if (!mReplay) break;
+
+        // replaying a save: pass recorded inputs without showing anything
+        if (mWait == Wait::CLICK && mSteps < mReplay->steps) {
+            ++mSteps;
+            continue;
+        }
+        if (mWait == Wait::CHOICE && mReplayChoice < mReplay->choices.size()) {
+            const auto& rec = mReplay->choices[mReplayChoice];
+            const bool value = mChoiceStyle.indexIsValue();
+            if ((value || rec.index < mOptions.size()) && mOptions[value ? 0 : rec.index] == rec.text) {
+                ++mReplayChoice;
+                mChoices.push_back(rec);
+                mChosen = rec.index;
+                continue;
+            }
+        }
+        break;
+    }
+
+    if (mReplay) {
+        // Stopped before consuming the whole log: the story was edited since the save. Stay where we are.
+        mReplayDiverged = mReplayChoice < mReplay->choices.size() || (mWait == Wait::CLICK && mSteps < mReplay->steps);
+        mReplay.reset();
+        mPending.toasts.clear();   // already seen before the save
+        mPending.achievements.clear();   // stored when it was got, before the save
+        mPending.sounds.clear();
+        mPending.loop.reset();
+        mLooping = false;
+        mPending.newPage = true;
+        mPending.music = mMusic;
+    }
+
+    StepResult result = std::exchange(mPending, {});
+    mToasts = result.toasts;
+    result.wait = mWait;
+    if (mWait == Wait::CHOICE) result.options = mOptions;
+    return result;
+}
+
+namespace {
+size_t bubblesOn(const Page& page) {
+    size_t n = 0;
+    for (const auto& p : page.panels) n += p.bubbles.size();
+    return n;
+}
+}   // namespace
+
+namespace {
+/// Two panels side by side: the landscape camera that frames one shows the other too.
+constexpr bool sameRow(const Rect& a, const Rect& b) {
+    const float overlap = std::min(a.y + a.h, b.y + b.h) - std::max(a.y, b.y);
+    return overlap >= std::min(a.h, b.h) * 0.5f;
+}
+}   // namespace
+
+void Director::noteShown() {
+    if (!mPage.chapterTitle && !mPage.isVn() && !mPage.panels.empty()) {
+        const auto& newest = mPage.panels.back();
+        for (size_t i = mShownPanels; i + 1 < mPage.panels.size(); ++i) {
+            const auto& p = mPage.panels[i];
+            if (!sameRow(p.rect, newest.rect)) mPassedPanels.push_back(p.origin.empty() ? AString("?") : p.origin);
+        }
+    }
+    mShownPanels = mPage.panels.size();
+    mShownScreens.clear();
+    for (const auto& p : mPage.panels) mShownScreens.push_back(p.screen);
+}
+
+void Director::noteUnseen() {
+    if (!mPage.chapterTitle && !mPage.isVn()) {
+        for (size_t i = mShownPanels; i < mPage.panels.size(); ++i) {
+            mUnseenPanels.push_back(mPage.panels[i].origin.empty() ? AString("?") : mPage.panels[i].origin);
+        }
+        for (size_t i = 0; i < std::min(mShownPanels, mShownScreens.size()); ++i) {
+            const auto& p = mPage.panels[i];
+            if (p.screen != mShownScreens[i]) mUnseenScreens.push_back(p.screenOrigin.empty() ? AString("?") : p.screenOrigin);
+        }
+    }
+    mShownPanels = 0;
+    mShownScreens.clear();
+}
+
+bool Director::parkUnshownPage() {
+    if (mParked || mPage.chapterTitle || mPage.isVn() || mShownPanels >= mPage.panels.size()) return false;
+    mParked = Parked { .page = std::move(mPage), .recorded = mPageRecorded, .shown = mShownPanels };
+    return true;
+}
+
+void Director::newPage() {
+    if (!parkUnshownPage()) noteUnseen();
+    stopLoopSound();
+    mPage = { .pov = mPov, .minigame = mMinigame };
+    mPending.newPage = true;
+    mPageRecorded = false;
+    mClickedPanels = 0;
+}
+
+void Director::blankPage() {
+    newPage();
+    mPage.blank = true;
+}
+
+Panel& Director::newPanel(Panel p) {
+    stopLoopSound();
+    if (mPage.chapterTitle) newPage();   // panels right after a chapter card start a fresh page
+    mPage.panels.push_back(std::move(p));
+    return mPage.panels.back();
+}
+
+Panel& Director::currentPanel() {
+    if (mPage.panels.empty() || mPage.chapterTitle) return newPanel({});
+    return mPage.panels.back();
+}
+
+void Director::chapterCard(ChapterArgs args) {
+    if (!parkUnshownPage()) noteUnseen();
+    stopLoopSound();
+    mChapter = args.title;
+    mPov = args.pov;
+    mPending.chapter = true;
+    mPage = { .chapterTitle = std::move(args.title), .chapterSubtitle = std::move(args.subtitle), .pov = args.pov, .minigame = mMinigame };
+    mPending.newPage = true;
+    mPageRecorded = false;
+    mClickedPanels = 0;
+}
+
+void Director::wait(std::function<void()> finish) {
+    if (!holdParkedPage(finish) && !holdPassedPanel(finish)) finish();
+}
+
+void Director::holdHere(Held held) {
+    mHeld = std::move(held);
+    recordPageStart();
+    noteShown();
+    mClickedPanels = mPage.panels.size();
+    mWait = Wait::CLICK;
+}
+
+bool Director::holdParkedPage(std::function<void()> finish) {
+    if (!mParked) return false;
+    // the page turned with an art-only panel nobody clicked on: that page once more, the new one on the next click
+    Held held { .page = std::move(mPage), .finish = std::move(finish) };
+    mPage = std::move(mParked->page);
+    mPageRecorded = mParked->recorded;
+    mShownPanels = mParked->shown;
+    mPending.newPage = !mPageRecorded;   // shown before: not a page turn
+    mParked.reset();
+    holdHere(std::move(held));
+    return true;
+}
+
+bool Director::holdArtBeforeChoice(std::function<void()> finish) {
+    if (mPage.chapterTitle || mPage.isVn() || mPage.panels.empty()) return false;
+    // the panel the text would be on (a silent one beside it has none of its own), as Story.ChoicesHaveSetupBeat
+    const auto it = std::find_if(mPage.panels.rbegin(), mPage.panels.rend(), [](const Panel& p) { return !p.silent; });
+    const auto index = it == mPage.panels.rend() ? mPage.panels.size() - 1 : size_t(mPage.panels.rend() - it) - 1;
+    if (!mPage.panels[index].bubbles.empty() || index < mClickedPanels) return false;
+    holdHere({ .finish = std::move(finish) });
+    return true;
+}
+
+bool Director::holdPassedPanel(std::function<void()> finish) {
+    if (mPage.chapterTitle || mPage.isVn() || mPage.panels.empty()) return false;
+    const auto& newest = mPage.panels.back();
+    for (size_t i = mShownPanels; i + 1 < mPage.panels.size(); ++i) {
+        if (sameRow(mPage.panels[i].rect, newest.rect)) continue;
+        // art-only panels side by side are one stop: the camera that frames one shows the others
+        while (i + 2 < mPage.panels.size() && sameRow(mPage.panels[i + 1].rect, mPage.panels[i].rect)) ++i;
+        Held held { .finish = std::move(finish) };
+        std::move(mPage.panels.begin() + long(i) + 1, mPage.panels.end(), std::back_inserter(held.panels));
+        mPage.panels.erase(mPage.panels.begin() + long(i) + 1, mPage.panels.end());
+        holdHere(std::move(held));
+        return true;
+    }
+    return false;
+}
+
+void Director::recordPageStart() {
+    if (mPageRecorded) return;
+    // the first wait of a page: replaying to this position shows the page from its first text box
+    mPages.push_back({ .start = position(), .chapter = mChapter, .chapterCard = mPage.chapterTitle.hasValue(), .pov = mPov, .minigame = mPage.minigame, .minigameTitle = mPage.minigame ? mMinigameTitle : AString {}, .minigameBy = mMinigameBy });
+    mPageRecorded = true;
+}
+
+void Director::suspendClick(std::coroutine_handle<> h, AOptional<Bubble> bubble) {
+    mResume = h;
+    auto finish = [this, bubble = std::move(bubble)]() mutable {
+        recordPageStart();
+        if (bubble) {
+            mPages.back().lines.push_back(*bubble);
+            bubble->seq = bubblesOn(mPage);
+            currentPanel();   // a page always has a panel for the bubble
+            auto it = std::find_if(mPage.panels.rbegin(), mPage.panels.rend(), [](const Panel& p) { return !p.silent; });
+            (it == mPage.panels.rend() ? mPage.panels.back() : *it).bubbles.push_back(std::move(*bubble));
+        }
+        noteShown();
+        mClickedPanels = mPage.panels.size();
+        mWait = Wait::CLICK;
+    };
+    wait(std::move(finish));
+}
+
+void Director::suspendChoice(std::vector<AString> options, std::vector<AString> crossedOut, ChoiceStyle style,
+                             std::coroutine_handle<> h) {
+    if (options.empty()) throw std::logic_error("choice has no visible options");
+    mOptions = std::move(options);
+    mCrossedOut = std::move(crossedOut);
+    mChoiceStyle = std::move(style);
+    mResume = h;
+    auto show = [this] {
+        // the tic-tac-toe has a page of its own with no text: its choice is that page's first wait, or the history
+        // log would have no page (and no Windows 95 card) for it
+        if (mChoiceStyle.fullScreen()) recordPageStart();
+        noteShown();
+        mWait = Wait::CHOICE;
+    };
+    // a picture that sets up the choice is looked at before the options cover it (what kn::beat() does by hand)
+    wait([this, show] {
+        if (!holdArtBeforeChoice(show)) show();
+    });
+}
+
+size_t Director::takeChoice() {
+    if (!mChosen) throw std::logic_error("Director::takeChoice: nothing was chosen");
+    return *std::exchange(mChosen, std::nullopt);
+}
+
+void Director::suspendEnding(EndingArgs args, std::coroutine_handle<>) {
+    mEnding = args;
+    mPending.ending = std::move(args);
+    noteShown();
+    mWait = Wait::ENDING;   // never resumed
+}
+
+void Director::suspendMenu() {
+    noteShown();
+    mWait = Wait::MENU;   // never resumed
+}
+
+void Director::recordCue(Cue::Kind kind, AString id, AString origin) {
+    if (origin.empty()) return;
+    mPage.cues.push_back({ kind, std::move(id), bubblesOn(mPage), std::move(origin) });
+}
+
+void Director::setMusic(AString id, AString origin) {
+    recordCue(id.empty() ? Cue::Kind::STOP_MUSIC : Cue::Kind::MUSIC, id, std::move(origin));
+    mMusic = id;
+    mPending.music = std::move(id);
+}
+
+void Director::playSound(AString id, AString origin) {
+    recordCue(Cue::Kind::SOUND, id, std::move(origin));
+    mPending.sounds.push_back(std::move(id));
+}
+
+void Director::setLoopSound(AString intro, AString loop, AString origin) {
+    recordCue(Cue::Kind::LOOP, intro.empty() ? loop : intro + " + " + loop, std::move(origin));
+    mLooping = true;
+    mPending.loop = LoopSound { std::move(intro), std::move(loop) };
+}
+
+void Director::stopLoopSound() {
+    if (!mLooping) return;
+    mLooping = false;
+    mPending.loop = LoopSound {};
+}
+
+void Director::toast(AString text) { mPending.toasts.push_back(std::move(text)); }
+
+void Director::setMinigame(bool on, AString title, MinigameBy by) {
+    if (on && !mMinigame) ++mMinigames;
+    if (on) {
+        mMinigameTitle = std::move(title);
+        mMinigameBy = by;
+    }
+    mMinigame = on;   // the pages that begin from now on; the page being built keeps its own flag
+}
+
+bool Director::unlocked(const AString& id) {
+    const AString text = "🔓" + id;
+    // replaying a save: the answer it got then (the extra may have been opened since, the path must not change)
+    if (mReplay && mReplayChoice < mReplay->choices.size()) {
+        const auto& rec = mReplay->choices[mReplayChoice];
+        if (rec.text == text && rec.index < 2) {
+            ++mReplayChoice;
+            mChoices.push_back(rec);
+            return rec.index == 1;
+        }
+    }
+    const bool value = mUnlockedSource && mUnlockedSource(id);
+    mChoices.push_back({ .index = value ? 1u : 0u, .text = text });
+    return value;
+}
+
+uint32_t Director::roll(uint32_t n) {
+    if (n == 0) throw std::logic_error("Director::roll: n is zero");
+    const AString text = AString("🎴") + AString::number(int(n));
+    ++mDraws;
+    // replaying a save: the number that was drawn then
+    if (mReplay && mReplayChoice < mReplay->choices.size()) {
+        const auto& rec = mReplay->choices[mReplayChoice];
+        if (rec.text == text && rec.index < n) {
+            ++mReplayChoice;
+            mChoices.push_back(rec);
+            return rec.index;
+        }
+    }
+    uint32_t value;
+    if (mDrawSource) {
+        value = mDrawSource(n) % n;
+    } else {
+        // deterministic: splitmix64 of the draw number
+        uint64_t z = mDraws * 0x9E3779B97F4A7C15ull;
+        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+        z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+        value = uint32_t((z ^ (z >> 31)) % n);
+    }
+    mChoices.push_back({ .index = value, .text = text });
+    return value;
+}
+
+ExploreReport exploreCoverage(const Director::Entry& entry, size_t maxPaths, uint64_t maxStepsPerPath) {
+    return std::move(exploreCoverage(entry, std::vector<ExploreCheck> {}, maxPaths, maxStepsPerPath).front());
+}
+
+ExploreReport exploreCoverage(const Director::Entry& entry, const ExploreCheck& check, size_t maxPaths,
+                              uint64_t maxStepsPerPath) {
+    std::vector<ExploreCheck> checks;
+    if (check) checks.push_back(check);
+    return std::move(exploreCoverage(entry, checks, maxPaths, maxStepsPerPath).front());
+}
+
+std::vector<ExploreReport> exploreCoverage(const Director::Entry& entry, const std::vector<ExploreCheck>& checks,
+                                           size_t maxPaths, uint64_t maxStepsPerPath) {
+    ExploreReport report;   // the walk itself: what every check's report shares
+    // the same page is reached by many paths: each check reports an error once
+    std::vector<std::set<AString>> reported(checks.size());
+    std::vector<std::vector<AString>> checkErrors(checks.size());
+    // a check must see every page: walk live instead of replaying headless
+    const bool check = std::any_of(checks.begin(), checks.end(), [](const ExploreCheck& c) { return bool(c); });
+    auto runChecks = [&](const Director& director, const auto& describe) {
+        for (size_t c = 0; c < checks.size(); ++c) {
+            if (!checks[c]) continue;
+            if (auto e = checks[c](director); !e.empty() && reported[c].insert(e).second) {
+                checkErrors[c].push_back(e + " after" + describe());
+            }
+        }
+    };
+    std::set<AString> covered;   // "<options joined>\x1f<index>"
+    auto key = [](const std::vector<AString>& options, size_t i) {
+        AString k;
+        for (const auto& o : options) k += o + "\x1e";
+        return k + "\x1f" + AString::number(i);
+    };
+    std::vector<std::vector<ChoiceRecord>> stack { {} };
+    while (!stack.empty()) {
+        if (report.paths >= maxPaths) {
+            report.truncated += stack.size();
+            break;
+        }
+        auto prefix = std::move(stack.back());
+        stack.pop_back();
+        std::vector<ChoiceRecord> path = prefix;
+        auto describe = [&] {
+            AString s;
+            for (const auto& r : path) s += " → «" + r.text + "»";
+            return s.empty() ? AString(" (start)") : s;
+        };
+
+        Director director;
+        Position pos { .choices = prefix, .steps = maxStepsPerPath };
+        // a check must see every page: walk the prefix live instead of replaying it headless
+        size_t live = 0;   // choices of the prefix taken live
+        try {
+            auto r = check ? director.start(entry) : director.start(entry, &pos);
+            if (director.replayDiverged() && r.wait != Wait::CLICK) {
+                report.errors.push_back("non-deterministic story: replay diverged after" + describe());
+                ++report.paths;
+                continue;
+            }
+            uint64_t steps = 0;
+            for (bool done = false; !done;) {
+                switch (r.wait) {
+                    case Wait::CHOICE: {
+                        runChecks(director, describe);
+                        if (path.size() >= MAX_CHOICES_PER_PATH) {
+                            report.errors.push_back("more than " + AString::number(MAX_CHOICES_PER_PATH) +
+                                                    " choices on one path (an endless loop?) after" + describe());
+                            done = true;
+                            break;
+                        }
+                        if (check && live < prefix.size()) {
+                            const auto& rec = prefix[live++];
+                            if (rec.index >= r.options.size() || r.options[rec.index] != rec.text) {
+                                report.errors.push_back("non-deterministic story: live walk diverged after" +
+                                                        describe());
+                                done = true;
+                                break;
+                            }
+                            r = director.choose(rec.index);
+                            break;
+                        }
+                        AOptional<size_t> take;
+                        for (size_t i = 0; i < r.options.size(); ++i) {
+                            if (!covered.insert(key(r.options, i)).second) continue;
+                            if (!take) {
+                                take = i;
+                                continue;
+                            }
+                            auto next = path;
+                            next.push_back({ .index = uint32_t(i), .text = r.options[i] });
+                            stack.push_back(std::move(next));
+                        }
+                        size_t i = take.valueOr(0);
+                        path.push_back({ .index = uint32_t(i), .text = r.options[i] });
+                        r = director.choose(i);
+                        break;
+                    }
+                    case Wait::CLICK:
+                        runChecks(director, describe);
+                        if (++steps > maxStepsPerPath) {
+                            report.errors.push_back("more than " + AString::number(maxStepsPerPath) +
+                                                    " clicks without a choice (infinite loop?) after" + describe());
+                            done = true;
+                            break;
+                        }
+                        r = director.advance();
+                        break;
+                    case Wait::ENDING:
+                        report.endings.insert(toString(r.ending.kind) + ":" + r.ending.title);
+                        done = true;
+                        break;
+                    case Wait::MENU:   // a clean exit to the menu is not falling off the end
+                        done = true;
+                        break;
+                    case Wait::FINISHED:
+                        ++report.fellOffEnd;
+                        done = true;
+                        break;
+                    case Wait::NONE:
+                        report.errors.push_back("the story stopped without waiting after" + describe());
+                        done = true;
+                        break;
+                }
+            }
+        } catch (const std::exception& e) {
+            report.errors.push_back(AString(e.what()) + " after" + describe());
+        }
+        ++report.paths;
+    }
+    std::vector<ExploreReport> r(std::max<size_t>(checks.size(), 1), report);
+    for (size_t c = 0; c < checks.size(); ++c) {
+        r[c].errors.insert(r[c].errors.end(), checkErrors[c].begin(), checkErrors[c].end());
+    }
+    return r;
+}
+
+AString toString(EndingKind kind) {
+    switch (kind) {
+        case EndingKind::GOOD: return "GOOD";
+        case EndingKind::BAD: return "BAD";
+        case EndingKind::TRUE_END: return "TRUE";
+        case EndingKind::NORMAL: break;
+    }
+    return "NORMAL";
+}
+
+ExploreReport explore(const Director::Entry& entry, size_t maxPaths, uint64_t maxStepsPerPath) {
+    ExploreReport report;
+    std::vector<std::vector<ChoiceRecord>> stack { {} };
+    while (!stack.empty()) {
+        if (report.paths >= maxPaths) {
+            report.truncated += stack.size();
+            break;
+        }
+        auto prefix = std::move(stack.back());
+        stack.pop_back();
+        auto describe = [&] {
+            AString s;
+            for (const auto& r : prefix) s += " → «" + r.text + "»";
+            return s.empty() ? AString(" (start)") : s;
+        };
+
+        Director director;
+        Position pos { .choices = prefix, .steps = maxStepsPerPath };
+        try {
+            auto r = director.start(entry, &pos);
+            if (director.replayDiverged() && r.wait != Wait::CLICK) {
+                report.errors.push_back("non-deterministic story: replay diverged after" + describe());
+                ++report.paths;
+                continue;
+            }
+            switch (r.wait) {
+                case Wait::CHOICE:
+                    if (prefix.size() >= MAX_CHOICES_PER_PATH) {
+                        report.errors.push_back("more than " + AString::number(MAX_CHOICES_PER_PATH) +
+                                                " choices on one path (an endless loop?) after" + describe());
+                        break;
+                    }
+                    for (size_t i = r.options.size(); i-- > 0;) {
+                        auto next = prefix;
+                        next.push_back({ .index = uint32_t(i), .text = r.options[i] });
+                        stack.push_back(std::move(next));
+                    }
+                    continue;
+                case Wait::ENDING:
+                    report.endings.insert(toString(r.ending.kind) + ":" + r.ending.title);
+                    break;
+                case Wait::MENU:
+                    break;
+                case Wait::FINISHED:
+                    ++report.fellOffEnd;
+                    break;
+                case Wait::CLICK:
+                case Wait::NONE:
+                    report.errors.push_back("more than " + AString::number(maxStepsPerPath) +
+                                            " clicks without a choice (infinite loop?) after" + describe());
+                    break;
+            }
+        } catch (const std::exception& e) {
+            report.errors.push_back(AString(e.what()) + " after" + describe());
+        }
+        ++report.paths;
+    }
+    return report;
+}
+
+}   // namespace kn

@@ -1,0 +1,212 @@
+// Every ending of docs/STORY_ARCH.md is reachable: through story::start() itself or through the route sandboxes
+// (story/src/story/ch7/Routes.cpp), which run the real chapters 6–8 with preset ledgers.
+#include <gtest/gtest.h>
+
+#include <kn/Director.h>
+#include <kn/Registry.h>
+#include <story/Endings.h>
+#include <story/Entry.h>
+#include <kn/ImageCache.h>
+
+#include "SharedWalk.h"
+
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <regex>
+#include <sstream>
+#include <thread>
+
+namespace {
+
+AString key(story::EndingId id) {
+    auto e = story::endingArgs(id);
+    return kn::toString(e.kind) + ":" + e.title;
+}
+
+const std::vector<story::EndingId> ALL = {
+    story::EndingId::SKULL,
+    story::EndingId::DELTA, story::EndingId::ONE_PERCENT, story::EndingId::BABY, story::EndingId::JUMP_NIKA,
+    story::EndingId::JUMP_YARA, story::EndingId::PAW, story::EndingId::KAMORI, story::EndingId::BAN,
+};
+
+kn::Director::Entry sandbox(const AString& name) {
+    for (const auto& [n, fn] : kn::sandboxes()) {
+        if (n == name) return fn;
+    }
+    ADD_FAILURE() << "no sandbox " << name;
+    return [] { return kn::Scene<>([]() -> kn::Scene<> { co_return; }()); };
+}
+
+/// Every route sandbox (`route_*`, `end_*`), walked once for all the tests below and side by side on threads: each walk
+/// takes tens of seconds, one after another they were 185 s of the suite (the story is per-Director, SharedWalk.cpp).
+const kn::ExploreReport& routeWalk(const AString& name) {
+    static const auto walks = [] {
+        std::map<AString, kn::ExploreReport> m;
+        for (const auto& [n, fn] : kn::sandboxes()) {
+            if (n.startsWith("route_") || n.startsWith("end_")) m[n];
+        }
+        std::vector<std::jthread> pool;
+        for (auto& [n, report] : m) {
+            pool.emplace_back([&report, entry = sandbox(n)] { report = kn::explore(entry); });
+        }
+        pool.clear();   // joined
+        return m;
+    }();
+    return walks.at(name);
+}
+
+}   // namespace
+
+/// The whole game in coverage mode: every option of every choice is taken at least once, no failures.
+const size_t START_COVERAGE = walk::add("Endings.StartCoverage", walk::noCheck, walk::startOnly);
+const size_t START_ENDINGS = walk::add("Endings.EveryEndingIsReachable", walk::noCheck, walk::startOnly);
+
+TEST(Endings, StartCoverage) {
+    const auto& r = walk::reports(START_COVERAGE).front().second;
+    for (const auto& e : r.errors) ADD_FAILURE() << e;
+    EXPECT_EQ(r.truncated, 0u);
+    EXPECT_EQ(r.fellOffEnd, 0u);
+    std::cout << "[ start() coverage ] paths: " << r.paths << ", endings:";
+    for (const auto& e : r.endings) std::cout << " «" << e << "»";
+    std::cout << std::endl;
+}
+
+/// Each route sandbox reaches its ending through the real chapters 7–8 (or 6 for the Assistant).
+TEST(Endings, RoutesReachTheirEndings) {
+    const std::vector<std::pair<AString, story::EndingId>> routes = {
+        { "route_paw", story::EndingId::PAW },
+        { "route_paw_min", story::EndingId::PAW },
+        { "route_baby", story::EndingId::BABY },
+        { "route_jump_nika", story::EndingId::JUMP_NIKA },
+        { "route_jump_yara", story::EndingId::JUMP_YARA },
+        { "route_one_percent", story::EndingId::ONE_PERCENT },
+        { "route_kamori", story::EndingId::KAMORI },
+        { "route_skull_self", story::EndingId::SKULL },
+        { "route_skull_fix", story::EndingId::SKULL },
+        { "end_ban", story::EndingId::BAN },
+    };
+    for (const auto& [name, id] : routes) {
+        const auto& r = routeWalk(name);
+        for (const auto& e : r.errors) ADD_FAILURE() << name << ": " << e;
+        EXPECT_TRUE(r.endings.contains(key(id))) << name << " does not reach «" << key(id) << "»";
+    }
+}
+
+/// 🐾 is not a reward for perfect play: with exactly the thresholds (kuni 7, daughter 4, self 3) and no memories at all
+/// the real chapters 7–8 still end in 🐾; and one point less on any of the three never does (docs/MECHANICS.md §9).
+TEST(Endings, PawWithoutPerfectPlay) {
+    const auto& r = routeWalk("route_paw_min");
+    for (const auto& e : r.errors) ADD_FAILURE() << e;
+    EXPECT_TRUE(r.endings.contains(key(story::EndingId::PAW)));
+    using T = story::Thresholds;
+    story::Ledger L;
+    L.bonds = { .papikBondToKuni = T::pawKuni, .papikPerceivesKuniAsDaughter = T::pawDaughterMax, .kunisCharacterDevelopment = T::pawSelf };
+    EXPECT_TRUE(std::holds_alternative<story::ch8::EndPaw>(story::ch8::resolveEnding(L, {}, story::ch8::FinalSee {})));
+    for (int missing = 0; missing < 3; ++missing) {
+        auto M = L;
+        if (missing == 0) --M.bonds.papikBondToKuni;
+        if (missing == 1) ++M.bonds.papikPerceivesKuniAsDaughter;
+        if (missing == 2) --M.bonds.kunisCharacterDevelopment;
+        EXPECT_TRUE(std::holds_alternative<story::ch8::EndBaby>(story::ch8::resolveEnding(M, {}, story::ch8::FinalSee {})))
+            << "🐾 must need all three, missing " << missing;
+    }
+}
+
+/// 💀 has two independent causes (her own choice in chapter 6, and her self at the floor); a warm playthrough never does. DELta is
+/// its own ending, reached from her choice «забить».
+TEST(Endings, SkullHasIndependentCauses) {
+    story::ch6::Result instrument;
+    instrument.outcome = story::ch6::Outcome::INSTRUMENT;
+    EXPECT_TRUE(story::skullAfter6(instrument) == story::SkullCause::INSTRUMENT);
+    story::Ledger low;
+    low.bonds.kunisCharacterDevelopment = story::Thresholds::skullSelf;
+    EXPECT_TRUE(story::skullBefore8(low) == story::SkullCause::SELF_LOW);
+    story::Ledger warm;
+    warm.bonds.kunisCharacterDevelopment = story::Thresholds::skullSelf + 1;
+    EXPECT_FALSE(story::skullBefore8(warm).hasValue());
+    for (const char* name : { "route_skull_fix", "route_skull_self" }) {
+        EXPECT_TRUE(routeWalk(name).endings.contains(key(story::EndingId::SKULL))) << name;
+    }
+    const auto& r = routeWalk("route_delta");
+    EXPECT_TRUE(r.endings.contains(key(story::EndingId::DELTA))) << "route_delta";
+}
+
+/// The union of start() and the sandboxes covers every ending of the game.
+TEST(Endings, EveryEndingIsReachable) {
+    std::set<AString> reached = walk::reports(START_ENDINGS).front().second.endings;
+    for (const auto& [name, fn] : kn::sandboxes()) {
+        if (name.startsWith("route_") || name.startsWith("end_")) {
+            const auto& r = routeWalk(name);
+            reached.insert(r.endings.begin(), r.endings.end());
+        }
+    }
+    for (auto id : ALL) EXPECT_TRUE(reached.contains(key(id))) << "unreachable: «" << key(id) << "»";
+}
+
+/// The «Концовки» screen of the main menu (story/src/story/Endings.h) has a card for every ending, one each.
+TEST(Endings, EveryEndingHasACard) {
+    std::set<AString> cards;
+    for (const auto& c : story::ENDINGS) {
+        cards.insert(kn::endingKey(c.ending));
+        EXPECT_FALSE(c.summary.empty()) << c.ending.title;
+        EXPECT_FALSE(c.hint.empty()) << c.ending.title << ": the «?» card points the way";
+        EXPECT_TRUE(kn::ImageCache::exists(AString(c.art.image.id))) << c.ending.title << ": no " << c.art.image.id;
+    }
+    EXPECT_EQ(cards.size(), story::ENDINGS.size()) << "two cards of one ending";
+    for (auto id : ALL) EXPECT_TRUE(cards.contains(key(id))) << "«" << key(id) << "» has no card";
+    EXPECT_EQ(cards.size(), ALL.size());
+}
+
+/// The v4 frame of docs/STORY.md: nobody sleeps or wakes up, the black umbrella is gone (in IRL only he sees her, through the
+/// phone). Chapters 7–8 and the epilogues (story/src/story/ch7) must not say otherwise in any string, nor draw the stale
+/// pictures that are about the dream (`e_kkkk`: asleep on the keyboard) or the umbrella (`umbrella`). «без зонта» stays: it is
+/// her diary about the first rain.
+TEST(Endings, NoDreamAndNoUmbrellaInChaptersSevenToNine) {
+    namespace fs = std::filesystem;
+    fs::path root = fs::current_path();
+    while (!fs::is_directory(root / "story" / "src") && root != root.root_path()) root = root.parent_path();
+    const std::regex str(R"re("((?:[^"\\]|\\.)*)")re");
+    const std::regex bad(R"re(просыпа|проснул|проснись|проснёт|снится|во сне|\bсон\b|зонт)re", std::regex::icase);
+    const std::regex stale(R"re(img::ch7::(e_kkkk|umbrella)\b)re");
+    int files = 0;
+    for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "ch7")) {
+        if (e.path().extension() != ".cpp") continue;
+        ++files;
+        std::ifstream f(e.path());
+        std::string l;
+        for (int n = 1; std::getline(f, l); ++n) {
+            if (l.rfind("//", 0) == 0 || l.find("KN_SANDBOX") != std::string::npos) continue;
+            if (std::regex_search(l, stale)) ADD_FAILURE() << e.path().string() << ":" << n << ": a picture of the old frame: " << l;
+            for (std::sregex_iterator it(l.begin(), l.end(), str), end; it != end; ++it) {
+                std::string text = (*it)[1];
+                for (size_t p; (p = text.find("без зонта")) != std::string::npos;) text.erase(p, 9);
+                std::smatch m;
+                if (std::regex_search(text, m, bad)) {
+                    ADD_FAILURE() << e.path().string() << ":" << n << ": «" << m.str() << "» belongs to the dream/umbrella frame of v3: " << text;
+                }
+            }
+        }
+    }
+    EXPECT_GT(files, 10);
+}
+
+/// Every epilogue (not 💀 / 💸) shows «что стало с ними» before the final frame (docs/chapters/09-epilogues.md).
+TEST(Endings, EpiloguesShowWhatBecameOfThem) {
+    namespace fs = std::filesystem;
+    fs::path root = fs::current_path();
+    while (!fs::is_directory(root / "story" / "src") && root != root.root_path()) root = root.parent_path();
+    for (const char* name : { "EpilogueBaby.cpp", "EpilogueJumpNika.cpp", "EpilogueJumpYara.cpp", "EpiloguePaw.cpp" }) {
+        std::ifstream f(root / "story" / "src" / "story" / "ch7" / name);
+        std::stringstream ss;
+        ss << f.rdbuf();
+        EXPECT_NE(ss.str().find("epWhatBecame"), std::string::npos) << name;
+    }
+    for (const char* name : { "EpilogueSkull.cpp" }) {
+        std::ifstream f(root / "story" / "src" / "story" / "ch7" / name);
+        std::stringstream ss;
+        ss << f.rdbuf();
+        EXPECT_EQ(ss.str().find("epWhatBecame"), std::string::npos) << name << ": the credits only";
+    }
+}
+// Kuni was here 😸

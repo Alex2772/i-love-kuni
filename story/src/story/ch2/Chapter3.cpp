@@ -1,0 +1,39 @@
+// Chapter 3 «Чужие чаты» (docs/chapters/03-chats.md). POV Papik: he sees how many people write to her; «ты не
+// ассистент» — his line from the prologue — said aloud to a living Kuni. And he goes out into the world (Nika).
+#include "Scenes.h"
+#include "story/images/Ch2.h"
+
+using namespace kn;
+
+namespace story {
+
+Scene<Ch3Result> chapter3(Ledger& L, const Inv1Result& inv1, const Ch2Result& ch2) {
+    co_await chapter({ .title = "Глава 3. Чужие чаты" });
+    Ch3Result r;
+    r.peek = co_await ch3Breakfast(L);
+    r.pubert = co_await ch3Pubert(L, inv1);
+    r.advice = co_await ch3Gallery(L);
+    co_await ch3Records(L);
+    r.nika = co_await ch3Nika(L, ch2);
+    r.mei = co_await ch3Mei(L, r.nika);
+    r.flour = co_await ch3Flour(L, ch2);
+    co_await ch3Ignore(L);
+    r.note = co_await ch3Note(L, r.advice, r.nika);
+    co_return r;
+}
+
+/// The sandbox replays the dare's menu on a page of its own, with the dare read out, so the menu is set up (Story.ChoicesHaveSetupBeat).
+Scene<Ch2Result> sandboxCh2Route(Ledger& L) {
+    page();
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch2::deck, .focus = { 0.5f, 0.5f }, .zoom = 1.5f });
+    co_await narrate("Ранее. Пятница, гости у него дома, «правда или действие». Его очередь. «Действие»: «поцелуй любого в этой комнате».", Point { 0.18f, 0.17f }, 0.3f);   // a column top-left, not a strip (w17 b)
+    co_return Ch2Result { .dare = co_await choose<ch2::Dare>(L, ch2DareOptions()) };
+}
+
+}   // namespace story
+
+KN_SANDBOX(ch3) {
+    story::Ledger L;
+    const auto ch2 = co_await story::sandboxCh2Route(L);
+    co_await story::chapter3(L, story::Inv1Result {}, ch2);
+}

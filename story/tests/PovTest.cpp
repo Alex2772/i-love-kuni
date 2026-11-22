@@ -1,0 +1,103 @@
+// Whose fields a pick may move (docs/MECHANICS.md §3 «Чьи это поля»). Chapters 1–8 are Papik's POV, interludes
+// inv1–inv5 are Kuni's. Nobody may win the romance from the wrong side: a pick of Kuni never moves papikBondToKuni or
+// daughter, a pick of Papik never moves self. Reads the sources as text, so every event is covered, walked or not.
+#include <gtest/gtest.h>
+
+#include <filesystem>
+#include <fstream>
+#include <regex>
+#include <set>
+#include <string>
+#include <vector>
+
+namespace {
+
+namespace fs = std::filesystem;
+
+fs::path repoRoot() {
+    for (fs::path p = fs::current_path();; p = p.parent_path()) {
+        if (fs::is_directory(p / "docs") && fs::is_directory(p / "story" / "src")) return p;
+        if (p == p.root_path()) break;
+    }
+    ADD_FAILURE() << "story/src not found above " << fs::current_path();
+    return {};
+}
+
+std::vector<std::string> linesOf(const fs::path& p) {
+    std::ifstream f(p);
+    std::vector<std::string> r;
+    for (std::string l; std::getline(f, l);) r.push_back(l);
+    return r;
+}
+
+bool isKuniNamespace(const std::string& ns) { return ns.rfind("inv", 0) == 0; }
+
+}   // namespace
+
+/// Typed events: `static constexpr Delta delta { ... }` inside `namespace invN` is Kuni's, inside `namespace chN` Papik's.
+TEST(Pov, EventDeltasMoveOnlyTheFieldsOfTheirOwnPov) {
+    const auto root = repoRoot();
+    const std::regex nsRe(R"(^namespace (\w+) \{)");
+    const std::regex structRe(R"(^struct (\w+))");
+    for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "events")) {
+        if (e.path().extension() != ".h") continue;
+        std::string ns, cur;
+        const auto lines = linesOf(e.path());
+        for (size_t i = 0; i < lines.size(); ++i) {
+            std::smatch m;
+            if (std::regex_search(lines[i], m, nsRe) && m[1] != "story") ns = m[1];
+            if (std::regex_search(lines[i], m, structRe)) cur = m[1];
+            if (ns.empty() || lines[i].find("Delta delta") == std::string::npos) continue;
+            const bool kuni = isKuniNamespace(ns);
+            const bool papikField = lines[i].find(".papikBondToKuni") != std::string::npos || lines[i].find(".papikPerceivesKuniAsDaughter") != std::string::npos;
+            const bool kuniField = lines[i].find(".kunisCharacterDevelopment") != std::string::npos;
+            if (kuni) {
+                EXPECT_FALSE(papikField) << e.path().string() << ":" << i + 1 << ": " << ns << "::" << cur
+                                         << " is Kuni's pick but moves papikBondToKuni/papikPerceivesKuniAsDaughter (Papik's fields)";
+            } else {
+                EXPECT_FALSE(kuniField) << e.path().string() << ":" << i + 1 << ": " << ns << "::" << cur
+                                        << " is Papik's pick but moves kunisCharacterDevelopment (Kuni's field): he may only open options for it";
+            }
+        }
+    }
+}
+
+/// Direct `L.add({...})` in scenes: the same rule, with the scene files of the interludes listed.
+TEST(Pov, DirectLedgerChangesFollowThePovOfTheScene) {
+    const auto root = repoRoot();
+    // scene files whose POV is Kuni's (the interludes; docs/MECHANICS.md §1)
+    const std::set<std::string> kuniScenes = { "Template.cpp", "Inv3Notes.cpp", "Choice.cpp", "Peek.cpp" };
+    for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story")) {
+        if (e.path().extension() != ".cpp") continue;
+        const auto name = e.path().filename().string();
+        const bool kuni = kuniScenes.count(name) || name.rfind("Inv", 0) == 0 || name.rfind("Interlude", 0) == 0;
+        const auto lines = linesOf(e.path());
+        for (size_t i = 0; i < lines.size(); ++i) {
+            if (lines[i].find("L.add(") == std::string::npos) continue;
+            if (kuni) {
+                EXPECT_TRUE(lines[i].find(".papikBondToKuni") == std::string::npos && lines[i].find(".papikPerceivesKuniAsDaughter") == std::string::npos)
+                    << e.path().string() << ":" << i + 1 << ": a Kuni scene moves Papik's field";
+            } else {
+                EXPECT_TRUE(lines[i].find(".kunisCharacterDevelopment") == std::string::npos)
+                    << e.path().string() << ":" << i + 1 << ": a Papik scene moves kunisCharacterDevelopment (Kuni's field)";
+            }
+        }
+    }
+}
+
+/// The chapter card says whose chapter it is (docs/MECHANICS.md §1): every interlude (🌙) is Kuni's, nothing else is.
+TEST(Pov, InterludeCardsAreKuniAndChapterCardsArePapik) {
+    const auto root = repoRoot();
+    for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story")) {
+        if (e.path().extension() != ".cpp") continue;
+        const auto lines = linesOf(e.path());
+        for (size_t i = 0; i < lines.size(); ++i) {
+            if (lines[i].find("chapter({") == std::string::npos) continue;
+            // ⚠ «На краю контекста» is a mixed chapter that starts in her night: its card is Kuni's, the pages switch with pov()
+            const bool interlude = lines[i].find("🌙") != std::string::npos || lines[i].find("⚠") != std::string::npos;
+            const bool kuni = lines[i].find("Pov::KUNI") != std::string::npos;
+            EXPECT_EQ(interlude, kuni) << e.path().string() << ":" << i + 1
+                                       << (interlude ? ": an interlude card without .pov = Pov::KUNI" : ": a chapter of Papik marked Pov::KUNI");
+        }
+    }
+}

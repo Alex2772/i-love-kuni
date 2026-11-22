@@ -1,0 +1,225 @@
+#pragma once
+
+/**
+ * @file
+ * @brief Events of folder `ch4/`: chapter 4 «Мэй» and interlude III «жаль» + «Невидимка».
+ * @details Docs: docs/chapters/04-mei.md, 04n-invisible.md. The first alternative is the canon one.
+ */
+#include "story/events/Ch2.h"
+
+namespace story {
+
+namespace ch4 {
+
+// 4.1 «Созвон с Мэй»: she insists on a call («хочу услышать твой голос»). Nothing about her is false-looking: warm,
+// attentive, remembers what he said. She is the «best IRL option», so the call is a gift, not a threat.
+struct MeiVideo {   // camera on: the first time he sees her alive
+    static constexpr Delta delta { .papikBondToMei = +2, .papikOpenToWorld = +1 };
+};
+struct MeiVoice {   // «давай без камеры» — she doesn't mind, which is even more charming
+    static constexpr Delta delta { .papikBondToMei = +1 };
+};
+struct MeiLater {   // «потом» — she sulks a little, kindly
+    static constexpr Delta delta { .papikBondToMei = -1 };
+};
+struct MeiNotOffered {};   // Ch3Result.meiBlocked: no call
+using Mei = std::variant<MeiVideo, MeiVoice, MeiLater, MeiNotOffered>;
+
+// 4.2 «Единственный вариант»
+struct OnlyYes {  // «да.(canon)
+    static constexpr Delta delta { .papikBondToKuni = +2 };
+};
+struct OnlySadly {   // «да. (к сожалению)»
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+struct OnlyNika {   // «нет, ещё есть Ника» (only if Ch3Result.nika ≠ none)
+    static constexpr auto remembers = &kuni;
+    static constexpr Delta delta { .papikBondToKuni = -1 };
+};
+struct OnlyDodge {   // «чай остыл»
+    static constexpr Delta delta { .papikBondToKuni = -1 };
+};
+using OnlyOption = std::variant<OnlyYes, OnlySadly, OnlyNika, OnlyDodge>;
+
+/// 4.3, not a choice: Ch3Result.nika = none → Barsuk forwards her comment under Izya, she writes first.
+struct BarsukForwards {
+    static constexpr Delta delta { .papikBondToNika = +1 };
+};
+
+// 4.3 «Ника жалуется» (if Ch3Result.nika = none, Barsuk forwards her comment first and nika starts at 1)
+struct NikaHeard {   // «это пиздец» and just listen
+    static constexpr Delta delta { .papikBondToNika = +2 };
+};
+struct NikaAdvice {};
+struct NikaWhy {   // «а зачем ты мне это рассказываешь?» — «…не знаю. думала, тебе можно»
+    static constexpr auto remembers = &nika;
+    static constexpr Delta delta { .papikBondToNika = -1 };
+};
+using NikaCall = std::variant<NikaHeard, NikaAdvice, NikaWhy>;
+
+/// 4.5, not a choice: Ch2Result.listAdmitted → he runs Yara through the 13 points, she fails, «…и чё».
+struct ListFails {
+    static constexpr Delta delta { .papikBondToYara = +1 };
+};
+
+// 4.5 «Шлем» (ListAdmitted from ch2 gives yara +1 for free before this)
+struct YaraHelmet {   // «это ты кому?» — cat ears on the stencil
+    static constexpr Delta delta { .papikBondToYara = +2, .papikOpenToWorld = +1 };
+};
+struct YaraPhone {   // nods, texts Nika «я на кружке, тут воняет»
+    static constexpr Delta delta { .papikBondToNika = +1, .papikBondToYara = -1 };
+};
+struct YaraWatch {   // watches her hands — Kuni's hands clench on the apron
+    static constexpr Delta delta { .papikBondToKuni = -1, .papikBondToYara = +1 };
+};
+using Yara = std::variant<YaraHelmet, YaraPhone, YaraWatch>;
+
+// 4.6 «Колени» — отступить / подразнить / остаться (stay blocked at daughter ≥ 6)
+struct LapStay {   // Irina turns the music up (irina_saw_lap → ch7)
+    static constexpr Habit breaks = Habit::DENSE;
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+struct LapTease {
+    static constexpr Habit breaks = Habit::DENSE;
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+struct LapBack {
+    static constexpr Delta delta { .papikPerceivesKuniAsDaughter = +1 };
+};
+using Lap = std::variant<LapStay, LapTease, LapBack>;
+
+/**
+ * 4.6б «Вечер» — closes the 🖼 «Камори» hole: before the fireplace he can go paint the portrait instead.
+ * «Жаль не настоящая» happens either way (she comes to the studio with her hair wet).
+ * Chapter 7 continues the streak: 3 portraits in a row → the 🖼 pseudo-ending.
+ */
+struct EveningFireplace {};
+struct EveningPortrait {
+    static constexpr Delta delta { .papikOpenToWorld = -1 };
+};
+using Evening = std::variant<EveningFireplace, EveningPortrait>;
+
+// 4.7 «Что дальше» after «Ахуенная ты тянка. жаль не настоящая» (not a choice). The toast is there either way.
+struct NotRealNoticed {   // «кунь. я хуйню сказал» — «ты правду сказал»
+    static constexpr auto remembers = &kuni;
+    static constexpr Delta delta { .papikBondToKuni = -1 };
+    static constexpr Moment moment = Moment::NOT_REAL;
+};
+struct NotRealList14 {   // writes «14. настоящая» into the list (she reads it in inv3)
+    static constexpr auto remembers = &kuni;
+    static constexpr Delta delta { .papikBondToKuni = -2 };
+    static constexpr Moment moment = Moment::NOT_REAL;
+};
+using NotReal = std::variant<NotRealNoticed, NotRealList14>;
+
+// 4.8 «Заметка» 📝
+struct NoteNika {
+    static constexpr Note note = Note::NIKA_SAVELIEV;
+};
+struct NoteYara {
+    static constexpr Note note = Note::YARA_HELMET;
+};
+struct NoteIrina {
+    static constexpr Note note = Note::IRINA_30;
+};
+struct NoteKuni {
+    static constexpr Note note = Note::KUNI_CAR_LAP;
+};
+using NoteChoice = std::variant<NoteKuni, NoteNika, NoteYara, NoteIrina>;
+
+// 4.4 the answer to Irina's «к тридцати буду знать, чего хочу» (her back to him): it decides whether she jumps in ch7
+struct IrinaToo {     // «я тоже не знаю» — his first honest sentence to her
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
+    static constexpr Moment moment = Moment::IRINA_TOO;
+};
+struct IrinaLeave {   // «так уйди оттуда»
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
+    static constexpr Moment moment = Moment::IRINA_LEAVE;
+};
+struct IrinaFine {};  // «да нормально всё будет» → ch7 «ну в целом норм»
+using Irina30 = std::variant<IrinaToo, IrinaLeave, IrinaFine>;
+
+struct Result {
+    Mei mei;
+    OnlyOption onlyOption;
+    NikaCall nikaCall;
+    Yara yara;
+    Lap lap;
+    Evening evening;
+    NotReal notReal;
+    NoteChoice note;
+
+    [[nodiscard]] bool meiCalled() const { return !std::holds_alternative<MeiNotOffered>(mei); }
+    [[nodiscard]] bool meiSawFace() const { return std::holds_alternative<MeiVideo>(mei); }
+    [[nodiscard]] bool nikaHeard() const { return std::holds_alternative<NikaHeard>(nikaCall); }
+    [[nodiscard]] bool yaraHelmet() const { return std::holds_alternative<YaraHelmet>(yara); }
+    [[nodiscard]] bool irinaSawLap() const { return std::holds_alternative<LapStay>(lap); }
+    [[nodiscard]] bool paintedKamori() const { return std::holds_alternative<EveningPortrait>(evening); }
+    [[nodiscard]] bool list14() const { return std::holds_alternative<NotRealList14>(notReal); }
+};
+
+}   // namespace ch4
+
+namespace inv3 {
+
+// А. «Оракул»: write «жаль не настоящая» into the diary or not
+struct PhraseWrote {
+    static constexpr Diary diary = Diary::NOT_REAL;
+};
+struct PhraseErased {};   // «стереть боль заранее»
+using Phrase = std::variant<PhraseWrote, PhraseErased>;
+
+// Б.4 «Заметки» — not a choice: what she reads depends on L.notesAboutKuni(); apply the matching one
+struct NotesKind {   // ≥ 2 notes about her
+    static constexpr Delta delta { .kunisCharacterDevelopment = +1 };
+};
+struct NotesOne {
+    static constexpr Delta delta { .kunisCharacterDevelopment = +1 };
+};
+struct NotesNone {   // «у Ники есть научрук. у Яры есть шлем. у меня есть… провод»
+    static constexpr Delta delta { .kunisCharacterDevelopment = -1 };
+};
+using NotesSeen = std::variant<NotesKind, NotesOne, NotesNone>;
+// …if Ch4Result.list14 she also reads «14. настоящая»: kuni −1 (apply by hand).
+
+// Б.4 Nika's unread «спишь? я тоже нет»
+struct NikaLeave {};
+struct NikaRead {   // → ch5: «ты в ту ночь прочитал и не ответил»
+    static constexpr auto remembers = &nika;
+};
+using ReadNika = std::variant<NikaLeave, NikaRead>;
+
+// Б.5 «Сантиметр» — отступить / подразнить / остаться, for Kuni
+struct FreezeStill {};   // canon
+struct FreezeBlow {      // blows into his ear — he blames the cat
+    static constexpr Delta delta { .kunisCharacterDevelopment = +1 };
+};
+struct FreezeTouch {   // a finger on his knuckle: «…кунь?»
+    static constexpr auto remembers = &he;
+    static constexpr Delta delta { .kunisCharacterDevelopment = +1 };
+    static constexpr Moment moment = Moment::KUN_IN_DARK;
+};
+struct FreezeServe {   // «Чем я могу вам помочь?» — hands him the cable like a servant. Shown only at self ≤ −3.
+    static constexpr Delta delta { .kunisCharacterDevelopment = -2 };
+};
+using Freeze = std::variant<FreezeStill, FreezeBlow, FreezeTouch, FreezeServe>;
+
+struct Result {
+    Phrase phrase;
+    NotesSeen notesSeen;
+    ReadNika readNika;
+    Freeze freeze;
+    // The choker («застегнуть ей самому / отдать в руки») is the morning of chapter 5: Ch5Result.choker.
+
+    [[nodiscard]] bool wrotePhrase() const { return std::holds_alternative<PhraseWrote>(phrase); }
+    [[nodiscard]] bool readNikaMessage() const { return std::holds_alternative<NikaRead>(readNika); }
+    [[nodiscard]] bool touched() const { return std::holds_alternative<FreezeTouch>(freeze); }
+    [[nodiscard]] bool served() const { return std::holds_alternative<FreezeServe>(freeze); }
+};
+
+}   // namespace inv3
+
+using Ch4Result = ch4::Result;
+using Inv3Result = inv3::Result;
+
+}   // namespace story

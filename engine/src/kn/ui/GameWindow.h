@@ -1,0 +1,262 @@
+#pragma once
+
+#include <AUI/Platform/AWindow.h>
+#include <AUI/ASS/ASS.h>
+#include <AUI/Image/AImage.h>
+#include <AUI/Common/ATimer.h>
+#include <AUI/Thread/AAsyncHolder.h>
+
+#include <chrono>
+#include <deque>
+#include <map>
+#include <random>
+
+#include "kn/Audio.h"
+#include "kn/Director.h"
+#include "kn/Save.h"
+#include "kn/ui/GameView.h"
+
+namespace kn {
+
+namespace ui {
+class TicTacToeView;
+class RaceView;
+class CreditsView;
+class AchievementLayer;
+}
+
+/// A button of the main menu that starts a sandbox-like scene; it shows only after `kn::unlock(unlock)` was called in some
+/// playthrough (Persist::unlocks), so a fresh machine doesn't see it. Its run never touches the autosave.
+struct MenuExtra {
+    AString unlock;   // id given to kn::unlock()
+    AString label;    // the button
+    AString entry;    // a registered sandbox (KN_SANDBOX) that the button starts; it ends with kn::toMenu()
+};
+
+/// What the game supplies to the engine.
+struct GameConfig {
+    AString windowTitle = "Visual novel";
+    AString menuTitle;
+    AString menuSubtitle;
+    AString menuVersion;                              // small print at the bottom of the main menu
+    AString fontFile = layout::DEFAULT_BUBBLE_FONT;   // in data/fonts
+    AString shoutFontFile = layout::SHOUT_BUBBLE_FONT;   // in data/fonts
+    SceneFn entry = nullptr;                          // the story
+    std::vector<MenuExtra> menuExtras;
+    /// Every ending and every achievement of the game, in the order of the «Концовки» screen of the main menu: the ones
+    /// this machine has not opened yet (Persist::endings, Persist::achievements) are «?».
+    std::vector<EndingCard> endings;
+    std::vector<Achievement> achievements;
+    MachineAchievements machine;
+    /// The first launch opens with it (an age rating card: "18+" and this text), then with the settings; empty: no card,
+    /// the first launch starts with the settings.
+    AString contentWarning;
+    /// Under the content warning on the same card: an "AI usage disclosure" heading and this text; empty: none.
+    AString aiDisclosure;
+    bool audio = true;                                // false: no music or sounds at all (`--dump`)
+    /// The language for this run, over the one of the settings (`--lang en`); not stored.
+    AOptional<Lang> lang;
+};
+
+/**
+ * @brief Window: GameView for the story, plain AUI views for everything else (menus, choices, ending card).
+ * @details
+ * In game, the quick menu strip under the page has a "Меню" button (also Esc / right click): history (jump to any
+ * page seen), save, load, settings. Every jump is a replay of the story to the position recorded for that page.
+ *
+ * After the first ending (any) the skip mode opens, as in Ren'Py: the «Пропуск» button of the strip or Tab turns it on,
+ * a held Ctrl skips while held. It passes only clicks this machine has already shown (Persist::seen, in any playthrough)
+ * and stops on the first new one, on a choice, an ending, a menu or a click of the player.
+ */
+class GameWindow : public AWindow {
+public:
+    explicit GameWindow(GameConfig config);
+
+    /// Starts a new game: main story (empty name) or a sandbox. Returns false if there is no such sandbox.
+    bool newGame(const AString& entry = {});
+
+    /// Starts `slot.entry` and replays it to `slot.position`.
+    bool load(const SaveSlot& slot);
+
+    /// Only the page on the window: no menu, no quick menu strip, the page gets the whole window (`--dump`).
+    void prepareForDump();
+
+    /// `--edit` (Debug): panels and text boxes of every page can be dragged; the page is shown complete (all text boxes
+    /// at once) and a click moves on to the next page. The changes are written into the story sources.
+    void setEditMode(bool on);
+    /// The language for this run, over the one of the settings (not stored): `--lang`, aui-remote `game.lang`.
+    void overrideLang(Lang lang);
+    [[nodiscard]] bool editMode() const noexcept { return mEdit; }
+
+    /// The window went to the background (another window, a hidden tab, the phone's home screen): a race stops under the
+    /// game menu, it does not drive on unseen.
+    void onFocusLost() override;
+
+    void advance();
+    void chooseOption(size_t index);
+    /// The tic-tac-toe being played, null when none is (aui-remote).
+    [[nodiscard]] const _<ui::TicTacToeView>& ticTacToe() const noexcept { return mTicTacToe; }
+    [[nodiscard]] const _<ui::RaceView>& raceView() const noexcept { return mRace; }
+    /// Shows the «получено достижение» card of the achievement `id` of GameConfig without storing it (aui-remote);
+    /// false if there is no such achievement.
+    bool showAchievementCard(AStringView id);
+    /// The credits rolling, null when they are not (aui-remote `game.choose 0` skips them).
+    [[nodiscard]] const _<ui::CreditsView>& creditsView() const noexcept { return mCredits; }
+
+    /// The skip mode on (`toggled`: until turned off; otherwise while Ctrl is held). Nothing before the first ending.
+    void startSkip(bool toggled);
+    void stopSkip();
+    [[nodiscard]] bool skipping() const noexcept { return mSkipTimer != nullptr; }
+    void showMenu();
+    /// The first launch (Persist::welcomed is false): the content warning, then the settings, then the main menu.
+    void showWelcome();
+
+    // game menu (in game only)
+    void openGameMenu();
+    /// The keys go to what is on top: the minigame the story has just opened (kn::race, kn::ticTacToe), else the page.
+    /// After handle(): a focus on the page there would take the race's controls away (it is under the race).
+    void focusOnTop();
+    void closeGameMenu();
+    void showHistory();
+    void showSaveLoad(bool save);
+    void showChapters();   // the saves the game makes itself at the start of every chapter
+    /// The endings and achievements of GameConfig: the opened ones by name, the rest «?».
+    void showEndings();
+    void saveChapterStart();
+    void showSettings();
+    /// All the saves (Persist) as one text file, where the player picks (a download in the browser).
+    void exportSaves();
+    /// The saves of a file the player picks in place of this machine's, after a confirmation (Persist::imported).
+    void importSaves();
+
+    /// Pages of the history: seen ones, then the ones after the current page if the player jumped back.
+    [[nodiscard]] std::vector<PageRecord> history() const;
+    /// Index of the current page in history().
+    [[nodiscard]] size_t currentPage() const;
+    bool jumpToPage(size_t index);
+
+    bool saveTo(unsigned slot);
+    bool loadFrom(unsigned slot);
+
+    // also used by aui-remote debug functions
+    [[nodiscard]] const AString& state() const noexcept { return mState; }
+    [[nodiscard]] const _<GameView>& gameView() const noexcept { return mGame; }
+    [[nodiscard]] const Director& director() const noexcept { return mDirector; }
+    [[nodiscard]] const AString& entry() const noexcept { return mEntry; }
+    [[nodiscard]] const AString& lastError() const noexcept { return mLastError; }
+    [[nodiscard]] const Persist& persist() const noexcept { return mPersist; }
+    /// The running entry is a menu extra: it must not write the autosave.
+    [[nodiscard]] bool isExtra() const;
+
+private:
+    /// The only real randomness of the game (`roll()`; the numbers go into the save). `--edit` completes the page ahead
+    /// on a scratch director (completePage): the numbers it draws past the position are kept and given to the game when
+    /// it gets there, so the page shown is the page played. Without it the scratch drew from the deterministic default
+    /// and showed the same tarot greeting every time.
+    class Draws {
+    public:
+        /// The game's draw: a number the scratch already drew for this place, or a new one.
+        uint32_t next(uint32_t n);
+        /// The scratch's `k`-th draw past the position.
+        uint32_t ahead(size_t k, uint32_t n);
+        /// A new start or a load: nothing drawn ahead is valid any more.
+        void clear() noexcept { mAhead.clear(); }
+
+    private:
+        struct Kept {
+            uint32_t n;
+            uint32_t value;
+        };
+        std::deque<Kept> mAhead;
+        std::mt19937 mRng { std::random_device {}() };
+
+        uint32_t fresh(uint32_t n) { return std::uniform_int_distribution<uint32_t>(0, n - 1)(mRng); }
+    };
+
+    GameConfig mConfig;
+    ass::Font mFont;
+    mutable Draws mDraws;   // completePage() is const and draws ahead
+    Director mDirector;
+    AString mEntry;
+    Persist mPersist;
+    AOptional<SaveSlot> mSafeSave;   // the last choice (or the loaded save): where a pseudo-ending returns to
+    _<Audio> mAudio;
+    _<GameView> mGame;
+    _<ui::TicTacToeView> mTicTacToe;   // the minigame being played (aui-remote `game.tictactoe`)
+    _<ui::RaceView> mRace;             // the race being driven (aui-remote `game.race`)
+    _<ui::CreditsView> mCredits;       // the credits rolling (kn::credits)
+    _<AViewContainer> mOverlay;   // menus / choices / ending card
+    _<AView> mHud;                // quick menu strip
+    _<ui::AchievementLayer> mAchievements;   // «получено достижение» cards at the bottom (kn::achievement)
+    _<AViewContainer> mAside;     // the buttons beside a gesture (Option::gesture): under the page, the page stays live
+    _<AViewContainer> mSkipSlot;  // the «Пропуск» button of the strip (empty before the first ending)
+    _<AViewContainer> mMenuSlot;  // the «Меню» button of the strip: made again when the language changes
+
+    /// Stores `a` and, the first time on this machine, shows its card (kn::achievement, the gestures, `machine`).
+    void award(const Achievement& a);
+    void award(const AOptional<Achievement>& a) {
+        if (a) award(*a);
+    }
+    /// The machine achievements (GameConfig::machine) that follow a step of the story.
+    void machineAchievements(const StepResult& result);
+    std::map<AString, unsigned> mChoiceMade;   // `regenerate`: how many times each choice point was chosen at
+    bool mSkimming = false;       // `skim`: every click since the last chapter card was passed by the skip mode
+    bool mSkipStep = false;       // the advance on the way is the skip mode's, not the player's
+    _<ATimer> mIdleTimer;         // `idle`: started again on every click
+
+    _<ATimer> mSkipTimer;         // runs while skipping
+    bool mSkipToggled = false;    // on until turned off (button, Tab); otherwise only while Ctrl is held
+    bool mClickSeen = false;      // the click on screen had been shown before it came now
+    void skipTick();
+    void updateSkipButton();
+    /// The buttons of the quick menu strip in the current language.
+    void updateHud();
+    /// The first ending opened the skip mode: the dialog that says so, then `next`.
+    void showSkipUnlocked(std::function<void()> next);
+    AString mState = "menu";
+    AString mLastError;
+
+    bool mEdit = false;
+    /// The page the reader is on as it is when read to the end (a scratch replay): what `--edit` shows.
+    [[nodiscard]] AOptional<Page> completePage() const;
+
+    bool mFromGame = false;        // the current screen was opened from the game menu
+    std::deque<PageRecord> mFuture;   // pages after the current one, kept after jumping back in history
+    size_t mSeenPages = 0;
+    _<AImage> mShot;               // the page as it was when the game menu opened; becomes a save thumbnail
+    unsigned mSlotPage = 0;        // page of the save/load grid
+    std::function<void()> mConfirmNo;   // Esc on a confirmation
+    AAsyncHolder mAsync;               // the file dialogs of exportSaves/importSaves
+
+    [[nodiscard]] AOptional<Director::Entry> resolve(const AString& entry) const;
+    void handle(StepResult result);
+    template <typename F>
+    void guarded(F&& f);
+    void showChoices(const std::vector<AString>& options);
+    void showPlayerChoice(const std::vector<AString>& options);
+    void showInteraction(const Interaction& interaction);   // kn::interact: a gesture on the panel, no buttons
+    void showRace(const RaceArgs& args);   // kn::race: the 3D race over the whole window
+    void showCredits(const CreditsArgs& args);   // kn::credits: the roll over the whole window, no HUD
+    /// Forget the minigame on screen (kn::race, kn::ticTacToe): decided, or left for another chapter / the menu. A race
+    /// left behind kept the page hidden under it (setOverlay: `mRace->covers()`), the next chapter came up black.
+    void dropMinigame();
+    void restartRace();   // the game menu over a race: «Перезапустить заезд»
+    void showTicTacToe(const TicTacToeArgs& args);   // kn::ticTacToe: the minigame over the whole window   // kn::ChoiceFrom::PLAYER: a Windows 95 dialog
+    void showEnding(const EndingArgs& ending);
+    void showConfirm(AString question, std::function<void()> onYes, std::function<void()> onNo);
+    /// A message with one button «OK»; `onOk` also on Esc. `path` goes on its own line, broken at any letter: a path
+    /// has no spaces to wrap at and stuck out of a phone.
+    void showNotice(AString text, std::function<void()> onOk, AString path = {});
+    void setOverlay(_<AView> content);
+    void showGameMenu();
+    void back();   // from a screen: to the game menu or the main menu
+    void autosave();
+    void syncHistory();
+    void captureShot();
+    void applySettings();
+    /// `text` as the player sees it: starred out with the «Цензурировать мат» setting (kn::censorProfanity).
+    [[nodiscard]] AString shown(AStringView text) const;
+    [[nodiscard]] bool inGame() const;
+};
+
+}   // namespace kn

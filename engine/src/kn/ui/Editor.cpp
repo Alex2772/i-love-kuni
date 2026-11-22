@@ -1,0 +1,1064 @@
+// `--edit`: moving and resizing panels and text boxes of the page on screen. Every change hardcodes the whole page
+// (all bubbles get explicit `at`) and is handed to GameWindow, which writes it into the story sources
+// (kn/edit/SourceEdit.h). Snapping: a grid, the page edges, the edges and centers of the neighbours; Alt turns it off
+// (a drag or the wheel with Alt over bare art moves the picture inside the panel instead: `.focus` / `.zoom`).
+
+#include "GameView.h"
+
+#include <AUI/Logging/ALogger.h>
+#include <AUI/Render/RenderHints.h>
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+
+#include "render/Draw.h"
+
+using namespace kn::draw;
+
+namespace {
+
+constexpr float HANDLE = 9.f;        // px: how close to an edge a press grabs it
+constexpr float PANEL_GRID = 0.025f; // page fractions
+constexpr float BUBBLE_GRID = 0.025f;   // panel fractions
+constexpr float SNAP_PX = 8.f;
+constexpr float MIN_PANEL = 0.06f;
+constexpr float MIN_WIDTH = 0.15f;
+constexpr int L = 1, R = 2, T = 4, B = 8;
+
+/// The value of `v` snapped to the nearest of `targets` within `limit`; `hit` gets the target, if any.
+float snapTo(float v, const std::vector<float>& targets, float limit, AOptional<float>& hit) {
+    float best = limit;
+    float result = v;
+    hit.reset();
+    for (float t : targets) {
+        if (float d = std::abs(t - v); d < best) {
+            best = d;
+            result = t;
+            hit = t;
+        }
+    }
+    return result;
+}
+
+float gridOf(float v, float step) { return std::round(v / step) * step; }
+
+}   // namespace
+
+bool GameView::editable() const {
+    return mEdit.on && !mCurrent.page.chapterTitle && !mCurrent.page.isVn() && !mTurning && !mCurrent.page.panels.empty();
+}
+
+void GameView::setEditMode(bool on) {
+    mEdit = {};
+    mEdit.on = on;
+    setCursor(ACursor::DEFAULT);
+    redraw();
+}
+
+void GameView::setEditStatus(AString status) {
+    mEdit.status = std::move(status);
+    redraw();
+}
+
+glm::vec2 GameView::editInner() const {
+    const auto page = pageRect();
+    return page.size - page.size.x * 0.045f * 2.f;
+}
+
+GameView::Rect GameView::editBubbleRect(size_t pi, size_t bi) const {
+    const auto page = pageRect();
+    auto r = panelRect(page, mCurrent.page.panels[pi]);
+    auto it = mCurrent.layouts.find({ pi, bi });
+    if (it == mCurrent.layouts.end()) return { r.pos, {} };
+    return { r.pos + it->second.pos, it->second.size };
+}
+
+std::vector<GameView::EditItem> GameView::editItems() const {
+    std::vector<EditItem> items;
+    if (!editable()) return items;
+    const auto page = pageRect();
+    for (size_t pi = 0; pi < mCurrent.page.panels.size(); ++pi) {
+        const auto& p = mCurrent.page.panels[pi];
+        auto r = panelRect(page, p);
+        items.push_back({ .panel = pi, .origin = p.origin, .text = p.bg, .pos = r.pos, .size = r.size,
+                          .selected = mEdit.panel == int(pi) && mEdit.bubble < 0 && !mEdit.screen });
+        if (auto g = editScreenGeom(pi)) {
+            items.push_back({ .panel = pi, .origin = p.screenOrigin, .text = "screen", .pos = g->center - g->size * 0.5f,
+                              .size = g->size, .selected = mEdit.panel == int(pi) && mEdit.bubble < 0 && mEdit.screen,
+                              .screen = true });
+        }
+        for (size_t bi = 0; bi < p.bubbles.size(); ++bi) {
+            auto b = editBubbleRect(pi, bi);
+            if (b.size.x <= 0) continue;
+            items.push_back({ .bubble = true, .panel = pi, .bubbleIndex = bi, .origin = p.bubbles[bi].origin,
+                              .text = p.bubbles[bi].text, .pos = b.pos, .size = b.size,
+                              .selected = mEdit.panel == int(pi) && mEdit.bubble == int(bi) });
+        }
+    }
+    return items;
+}
+
+/// Only the panel that changed is laid out again, and only its text boxes lose their prerendered lines: a drag
+/// produces an event per pixel, the whole page can't be rebuilt each time.
+namespace {
+glm::vec2 rotated(glm::vec2 v, float degrees) {
+    const float a = glm::radians(degrees), co = std::cos(a), si = std::sin(a);
+    return { v.x * co - v.y * si, v.x * si + v.y * co };
+}
+}   // namespace
+
+AOptional<GameView::ScreenGeom> GameView::editScreenGeom(size_t pi) const {
+    if (pi >= mCurrent.page.panels.size()) return std::nullopt;
+    const auto& p = mCurrent.page.panels[pi];
+    if (!p.screen || p.bg.empty()) return std::nullopt;
+    auto art = artLookup()(kn::ImageCache::key(p.bg, p.tone));
+    if (!art) return std::nullopt;
+    glm::vec4 sc;
+    if (p.screenArea) sc = { p.screenArea->x, p.screenArea->y, p.screenArea->w, p.screenArea->h };
+    else if (art->layout && art->layout->screen) sc = *art->layout->screen;
+    else return std::nullopt;
+    auto r = panelRect(pageRect(), p);
+    ScreenGeom g;
+    g.fit = kn::layout::coverFit(r.pos, r.size, art->size, p.focus, p.zoom);
+    g.size = glm::vec2(sc.z, sc.w) * g.fit.size;
+    g.center = g.fit.map({ sc.x + sc.z * 0.5f, sc.y + sc.w * 0.5f });
+    g.angle = art->layout ? art->layout->screenAngle : 0.f;
+    return g;
+}
+
+void GameView::editInvalidate(size_t pi, int onlyBubble) {
+    auto& st = mCurrent;
+    if (pi < st.page.panels.size() && pi < st.reference.size()) {
+        st.reference[pi] = kn::layout::layoutPanel(
+            st.page.panels[pi],
+            [&](const kn::Bubble& b, float panelWidth, float pageWidth) {
+                return kn::layout::measureBubble(b, mReferenceFonts, panelWidth, pageWidth).size;
+            },
+            artLookup());
+        // the text is measured again (`font` = none), the balloon outline stays until it is time to remake it
+        for (auto& [key, l] : st.layouts) {
+            if (key.first == pi && onlyBubble != -2 && (onlyBubble == -1 || int(key.second) == onlyBubble)) l.font.reset();
+        }
+    } else {
+        st.layouts.clear();
+        st.referenceFor = size_t(-1);
+    }
+    redraw();
+}
+
+/// Any change turns the whole page into manual positioning: every text box gets the place it has now as a literal.
+void GameView::editFreeze() {
+    auto& st = mCurrent;
+    for (size_t pi = 0; pi < st.page.panels.size() && pi < st.reference.size(); ++pi) {
+        auto& p = st.page.panels[pi];
+        if (p.vn) continue;
+        const auto& ref = st.reference[pi];
+        const glm::vec2 size = glm::max(ref.rect.size, glm::vec2(1));
+        for (size_t bi = 0; bi < p.bubbles.size() && bi < ref.bubbles.size(); ++bi) {
+            if (p.bubbles[bi].at) continue;
+            const auto c = ref.bubbles[bi].box.center() / size;
+            p.bubbles[bi].at = kn::Point { c.x, c.y };
+        }
+    }
+}
+
+namespace {
+bool altDown() { return AInput::isKeyDown(AInput::LALT) || AInput::isKeyDown(AInput::RALT); }
+}   // namespace
+
+int GameView::editPanTarget(glm::vec2 pos) const {
+    const auto& panels = mCurrent.page.panels;
+    const auto page = pageRect();
+    for (size_t pi = panels.size(); pi-- > 0;) {
+        for (size_t bi = panels[pi].bubbles.size(); bi-- > 0;) {
+            auto r = editBubbleRect(pi, bi);
+            if (r.size.x > 0 && pos.x >= r.pos.x - HANDLE * 0.5f && pos.x <= r.pos.x + r.size.x + HANDLE * 0.5f &&
+                pos.y >= r.pos.y - HANDLE * 0.5f && pos.y <= r.pos.y + r.size.y + HANDLE * 0.5f) return -1;
+        }
+    }
+    for (size_t pi = panels.size(); pi-- > 0;) {
+        auto g = editScreenGeom(pi);
+        if (!g) continue;
+        const glm::vec2 local = rotated(pos - g->center, -g->angle), half = g->size * 0.5f;
+        if (std::abs(local.x) <= half.x + HANDLE * 0.5f && std::abs(local.y) <= half.y + HANDLE * 0.5f) return -1;
+    }
+    for (size_t pi = panels.size(); pi-- > 0;) {
+        const auto& p = panels[pi];
+        const auto r = panelRect(page, p);
+        const auto q = quadPoints(r.pos, r.size, p.quad);
+        bool in = false;
+        for (size_t i = 0, j = 3; i < 4; j = i++) {
+            if ((q[i].y > pos.y) != (q[j].y > pos.y) &&
+                pos.x < (q[j].x - q[i].x) * (pos.y - q[i].y) / (q[j].y - q[i].y) + q[i].x) in = !in;
+        }
+        if (!in) continue;
+        // the topmost panel under the pointer decides; the ones with nothing to move (VN, white, no `panel(` call) say no
+        return !p.vn && !p.bg.empty() && !p.origin.empty() ? int(pi) : -1;
+    }
+    return -1;
+}
+
+void GameView::editSetFrame(size_t pi, kn::Point focus, float zoom) {
+    if (pi >= mCurrent.page.panels.size()) return;
+    auto& p = mCurrent.page.panels[pi];
+    auto art = artLookup()(kn::ImageCache::key(p.bg, p.tone));
+    if (!art) return;
+    zoom = glm::clamp(zoom, 1.f, 8.f);
+    const auto r = panelRect(pageRect(), p);
+    // the art covers the panel (kn::layout::coverFit clamps the same way): the center stays where no edge shows
+    const glm::vec2 drawn = art->size * (glm::max(r.size.x / art->size.x, r.size.y / art->size.y) * zoom);
+    const glm::vec2 lo = glm::min(r.size * 0.5f / drawn, glm::vec2(0.5f)), hi = glm::vec2(1.f) - lo;
+    p.focus = { glm::clamp(focus.x, lo.x, hi.x), glm::clamp(focus.y, lo.y, hi.y) };
+    p.zoom = zoom;
+    mEdit.touched.framed.insert(pi);
+    editInvalidate(pi, -2);
+}
+
+void GameView::editUpdateCursor() {
+    const bool pan = mEdit.on && editable() && (mEdit.drag == EditState::Drag::PAN || (altDown() && editPanTarget(mEdit.pointer) >= 0));
+    if (pan == mEdit.panCursor) return;
+    mEdit.panCursor = pan;
+    setCursor(pan ? ACursor::MOVE : ACursor::DEFAULT);
+}
+
+void GameView::onKeyUp(AInput::Key key) {
+    AView::onKeyUp(key);
+    editUpdateCursor();
+}
+
+namespace {
+struct KindLabel {
+    kn::BubbleKind kind;
+    const char* label;
+};
+constexpr KindLabel KINDS[] = { { kn::BubbleKind::SPEECH, "речь" },        { kn::BubbleKind::WHISPER, "шёпот" },
+                                { kn::BubbleKind::THOUGHT, "мысль" },      { kn::BubbleKind::SHOUT, "крик" },
+                                { kn::BubbleKind::NARRATION, "автор" },    { kn::BubbleKind::SFX, "звук" } };
+}   // namespace
+
+/// The buttons under the page for the selected text box: its kind and who its tail points at.
+std::vector<GameView::ToolButton> GameView::editToolbar() const {
+    std::vector<ToolButton> out;
+    if (!editable() || mEdit.panel < 0 || mEdit.bubble < 0 || size_t(mEdit.panel) >= mCurrent.page.panels.size()) return out;
+    const auto& p = mCurrent.page.panels[size_t(mEdit.panel)];
+    if (size_t(mEdit.bubble) >= p.bubbles.size()) return out;
+    const auto& b = p.bubbles[size_t(mEdit.bubble)];
+    const float rowH = float(mPlaceholderFont.size) * 2.1f;
+    const float y0 = viewHeight() - rowH * 2.f - 4.f;
+    auto row = [&](float y, const AString& title, auto&& add) {
+        float x = 6.f;
+        auto put = [&](AString label, bool active, bool enabled, ToolButton::Action action, AString id) {
+            const float w = float(mPlaceholderFont.getWidth(label)) + 16.f;
+            out.push_back({ { x, y }, { w, rowH - 4.f }, std::move(label), active, enabled, action, std::move(id) });
+            x += w + 4.f;
+        };
+        x += float(mPlaceholderFont.getWidth(title)) + 8.f;
+        add(put);
+    };
+    const bool speaker = !b.speaker.empty();
+    row(y0, "тип:", [&](auto& put) {
+        for (const auto& k : KINDS) {
+            const bool narrator = k.kind == kn::BubbleKind::NARRATION || k.kind == kn::BubbleKind::SFX;
+            put(k.label, b.kind == k.kind, narrator != speaker, ToolButton::Action::KIND, AString::number(int(k.kind)));
+        }
+        // one cloud with the previous box of the panel (clouds only: the narrator and sound boxes stay separate)
+        auto cloud = [](const kn::Bubble& x) { return x.kind != kn::BubbleKind::NARRATION && x.kind != kn::BubbleKind::SFX; };
+        put("влить в предыдущий", b.join, mEdit.bubble > 0 && cloud(b) && cloud(p.bubbles[size_t(mEdit.bubble) - 1]),
+            ToolButton::Action::JOIN, "");
+    });
+    if (speaker && b.kind != kn::BubbleKind::SFX && b.kind != kn::BubbleKind::NARRATION) {
+        row(y0 + rowH, "носик:", [&](auto& put) {
+            put("авто", b.target.empty() && !b.noTail && !b.tailAt, true, ToolButton::Action::TARGET, "");
+            if (size_t(mEdit.panel) < mCurrent.reference.size()) {
+                for (const auto& [id, head] : mCurrent.reference[size_t(mEdit.panel)].heads) {
+                    put(id, !b.noTail && !b.tailAt && b.target == id, true, ToolButton::Action::TARGET, id);
+                }
+            }
+            put("нет", b.noTail, true, ToolButton::Action::NO_TAIL, "");
+        });
+    }
+    return out;
+}
+
+bool GameView::editToolbarPress(glm::vec2 pos) {
+    for (const auto& btn : editToolbar()) {
+        if (pos.x < btn.pos.x || pos.y < btn.pos.y || pos.x > btn.pos.x + btn.size.x || pos.y > btn.pos.y + btn.size.y) continue;
+        if (!btn.enabled) return true;
+        const size_t pi = size_t(mEdit.panel), bi = size_t(mEdit.bubble);
+        editFreeze();   // any change turns the page manual
+        auto& b = mCurrent.page.panels[pi].bubbles[bi];
+        switch (btn.action) {
+            case ToolButton::Action::KIND:
+                b.kind = static_cast<kn::BubbleKind>(btn.id.toInt().valueOr(0));
+                break;
+            case ToolButton::Action::TARGET:
+                // the speaker is the default: naming it is the same as «авто»
+                b.target = btn.id == b.speaker ? AString {} : btn.id;
+                b.noTail = false;
+                b.tailAt.reset();
+                break;
+            case ToolButton::Action::JOIN:
+                b.join = !b.join;
+                break;
+            case ToolButton::Action::NO_TAIL:
+                b.noTail = true;
+                b.tailAt.reset();
+                b.target.clear();
+                break;
+        }
+        mCurrent.layouts.erase({ pi, bi });   // another font and another outline
+        editInvalidate(pi, -2);
+        editCommit();
+        return true;
+    }
+    return false;
+}
+
+float GameView::editListWidth() const { return glm::clamp(float(getSize().x) * 0.2f, 140.f, 230.f); }
+
+namespace {
+constexpr unsigned LIST_FONT = 12;
+/// `s` cut to `n` characters (not bytes) with an ellipsis.
+AString cutChars(const AString& s, size_t n) {
+    const std::string& b = s;
+    size_t count = 0, i = 0;
+    while (i < b.size()) {
+        if (count == n) return AString(b.substr(0, i)) + "…";
+        ++i;
+        while (i < b.size() && (static_cast<unsigned char>(b[i]) & 0xC0) == 0x80) ++i;
+        ++count;
+    }
+    return s;
+}
+}   // namespace
+
+std::vector<GameView::ListRow> GameView::editList() const {
+    std::vector<ListRow> rows;
+    if (!editable()) return rows;
+    const auto& page = mCurrent.page;
+    struct Item {
+        bool cue;
+        size_t panel, index, seq;
+    };
+    std::vector<Item> items;
+    for (size_t pi = 0; pi < page.panels.size(); ++pi) {
+        for (size_t bi = 0; bi < page.panels[pi].bubbles.size(); ++bi) items.push_back({ false, pi, bi, page.panels[pi].bubbles[bi].seq });
+    }
+    std::stable_sort(items.begin(), items.end(), [](const Item& a, const Item& b) { return a.seq < b.seq; });
+    // a sound called before the n-th box plays before it
+    std::vector<Item> ordered;
+    size_t ci = 0;
+    auto flushCues = [&](size_t upTo) {
+        for (; ci < page.cues.size() && page.cues[ci].seq <= upTo; ++ci) ordered.push_back({ true, 0, ci, page.cues[ci].seq });
+    };
+    for (const auto& it : items) {
+        flushCues(it.seq);
+        ordered.push_back(it);
+    }
+    flushCues(size_t(-1));
+
+    const float rowH = float(LIST_FONT) * 1.8f;
+    const float w = editListWidth();
+    const float x = float(getSize().x) - w;
+    const float top = float(mPlaceholderFont.size) * 1.6f + 2.f;
+    const float bottom = viewHeight() - float(mPlaceholderFont.size) * 2.1f * 2.f - 8.f;
+    // the selected row stays in sight; the wheel moves the rest
+    float scroll = mEdit.listScroll;
+    const size_t maxChars = size_t(glm::max(8.f, (w - 12.f) / (float(LIST_FONT) * 0.56f)));
+    auto cut = [&](AString s) {
+        s.replaceAll("\n", " ");
+        return cutChars(s, maxChars);
+    };
+    int n = 0;
+    for (const auto& it : ordered) {
+        ListRow row;
+        row.cue = it.cue;
+        row.panel = it.panel;
+        row.index = it.index;
+        if (it.cue) {
+            const auto& c = page.cues[it.index];
+            const char* what = c.kind == kn::Cue::Kind::MUSIC ? "музыка" : c.kind == kn::Cue::Kind::STOP_MUSIC ? "тишина"
+                               : c.kind == kn::Cue::Kind::LOOP ? "луп" : "звук";
+            row.label = cut(AString("♪ ") + what + " " + c.id);
+            row.selected = mEdit.cue == int(it.index);
+        } else {
+            const auto& b = page.panels[it.panel].bubbles[it.index];
+            ++n;
+            row.label = cut(AString::number(n) + ". " + (b.speaker.empty() ? AString {} : b.speaker + ": ") + b.text);
+            row.selected = mEdit.cue < 0 && !mEdit.screen && mEdit.panel == int(it.panel) && mEdit.bubble == int(it.index);
+        }
+        rows.push_back(std::move(row));
+    }
+    // a newly selected row comes into sight; after that the wheel decides
+    const std::array<int, 3> seen { mEdit.panel, mEdit.bubble, mEdit.cue };
+    if (seen != mEdit.listSeen) {
+        mEdit.listSeen = seen;
+        for (size_t i = 0; i < rows.size(); ++i) {
+            if (!rows[i].selected) continue;
+            const float y = float(i) * rowH;
+            if (y < scroll) scroll = y;
+            if (y + rowH > scroll + (bottom - top)) scroll = y + rowH - (bottom - top);
+            break;
+        }
+    }
+    scroll = glm::clamp(scroll, 0.f, glm::max(0.f, float(rows.size()) * rowH - (bottom - top)));
+    mEdit.listScroll = scroll;
+    for (size_t i = 0; i < rows.size(); ++i) {
+        rows[i].pos = { x, top + float(i) * rowH - scroll };
+        rows[i].size = { w, rowH };
+    }
+    std::erase_if(rows, [&](const ListRow& r) { return r.pos.y < top - 0.5f || r.pos.y + r.size.y > bottom + 0.5f; });
+    return rows;
+}
+
+bool GameView::editListPress(glm::vec2 pos) {
+    if (pos.x < float(getSize().x) - editListWidth()) return false;
+    for (const auto& row : editList()) {
+        if (pos.y < row.pos.y || pos.y > row.pos.y + row.size.y) continue;
+        mEdit.screen = false;
+        if (row.cue) {
+            mEdit.cue = int(row.index);
+            mEdit.panel = mEdit.bubble = -1;
+        } else {
+            mEdit.cue = -1;
+            mEdit.panel = int(row.panel);
+            mEdit.bubble = int(row.index);
+        }
+        return true;
+    }
+    return true;   // the rest of the strip is the list's, too
+}
+
+void GameView::editDelete() {
+    if (!editable()) return;
+    auto& page = mCurrent.page;
+    if (mEdit.cue >= 0 && size_t(mEdit.cue) < page.cues.size()) {
+        mEdit.deletions.push_back(page.cues[size_t(mEdit.cue)].origin);
+        page.cues.erase(page.cues.begin() + mEdit.cue);
+        mEdit.cue = -1;
+    } else if (mEdit.panel >= 0 && mEdit.bubble >= 0 && size_t(mEdit.panel) < page.panels.size() &&
+               size_t(mEdit.bubble) < page.panels[size_t(mEdit.panel)].bubbles.size()) {
+        const size_t pi = size_t(mEdit.panel), bi = size_t(mEdit.bubble);
+        editFreeze();   // the rest keep the places they have now
+        auto& p = page.panels[pi];
+        mEdit.deletions.push_back(p.bubbles[bi].origin);
+        p.bubbles.erase(p.bubbles.begin() + std::ptrdiff_t(bi));
+        // indexes after the removed one moved: the outlines of this panel are made again
+        std::erase_if(mCurrent.layouts, [&](const auto& kv) { return kv.first.first == pi; });
+        std::erase_if(mBubbleAnims, [&](const BubbleAnim& a) { return a.panel == pi; });
+        mEdit.bubble = -1;
+        mEdit.drag = EditState::Drag::NONE;
+        editInvalidate(pi, -2);
+    } else {
+        return;
+    }
+    redraw();
+    editCommit();
+}
+
+AOptional<glm::vec2> GameView::editTailHandle() const {
+    if (!editable() || mEdit.cue >= 0 || mEdit.screen || mEdit.panel < 0 || mEdit.bubble < 0) return std::nullopt;
+    const size_t pi = size_t(mEdit.panel), bi = size_t(mEdit.bubble);
+    if (pi >= mCurrent.page.panels.size() || bi >= mCurrent.page.panels[pi].bubbles.size()) return std::nullopt;
+    const auto& p = mCurrent.page.panels[pi];
+    const auto& b = p.bubbles[bi];
+    if (b.speaker.empty() || b.noTail || b.kind == kn::BubbleKind::NARRATION || b.kind == kn::BubbleKind::SFX) return std::nullopt;
+    auto it = mCurrent.layouts.find({ pi, bi });
+    if (it == mCurrent.layouts.end()) return std::nullopt;
+    const auto panel = panelRect(pageRect(), p);
+    if (it->second.tail) return panel.pos + *it->second.tail;
+    // no head in the panel: the handle waits under the box, drag it to where the tail should point
+    const auto box = editBubbleRect(pi, bi);
+    return glm::vec2(box.pos.x + box.size.x * 0.5f, box.pos.y + box.size.y + float(mPlaceholderFont.size) * 1.5f);
+}
+
+void GameView::onPointerPressed(const APointerPressedEvent& event) {
+    AView::onPointerPressed(event);
+    mLastTouch = event.pointerIndex.isFinger();
+    mSwallowRelease = false;
+    if (mInteract && !mEdit.on && !mInputLocked && event.asButton == AInput::LBUTTON) {
+        interactPress(event.position);
+        return;
+    }
+    if (!mEdit.on || mInputLocked || event.asButton != AInput::LBUTTON || !editable()) return;
+    const glm::vec2 pos = event.position;
+    if (editToolbarPress(pos)) {
+        mEdit.drag = EditState::Drag::NONE;
+        redraw();
+        return;
+    }
+    if (editListPress(pos)) {
+        mEdit.drag = EditState::Drag::NONE;
+        redraw();
+        return;
+    }
+    mEdit.cue = -1;
+    const auto page = pageRect();
+    mEdit.moved = false;
+    mEdit.press = pos;
+    mEdit.screen = false;
+    mEdit.drag = EditState::Drag::NONE;
+
+    auto edgesOf = [&](glm::vec2 p, glm::vec2 size, bool vertical) {
+        int e = 0;
+        if (std::abs(pos.x - p.x) <= HANDLE) e |= L;
+        if (std::abs(pos.x - (p.x + size.x)) <= HANDLE) e |= R;
+        if (vertical) {
+            if (std::abs(pos.y - p.y) <= HANDLE) e |= T;
+            if (std::abs(pos.y - (p.y + size.y)) <= HANDLE) e |= B;
+        }
+        return e;
+    };
+    auto inside = [&](glm::vec2 p, glm::vec2 size, float slop) {
+        return pos.x >= p.x - slop && pos.x <= p.x + size.x + slop && pos.y >= p.y - slop && pos.y <= p.y + size.y + slop;
+    };
+    auto grabBubble = [&](size_t pi, size_t bi) {
+        const auto& b = mCurrent.page.panels[pi].bubbles[bi];
+        auto r = editBubbleRect(pi, bi);
+        mEdit.panel = int(pi);
+        mEdit.bubble = int(bi);
+        mEdit.startAt = b.at.valueOr(kn::Point {});
+        mEdit.startWidth = b.width;
+        mEdit.startBox = r.size;
+        int e = b.kind == kn::BubbleKind::SFX ? 0 : (edgesOf(r.pos, r.size, false) & (L | R));
+        mEdit.edges = e;
+        mEdit.drag = e ? EditState::Drag::RESIZE : EditState::Drag::MOVE;
+    };
+    auto polyOf = [&](size_t pi) {
+        const auto& p = mCurrent.page.panels[pi];
+        auto r = panelRect(page, p);
+        return quadPoints(r.pos, r.size, p.quad);
+    };
+    auto nearVertex = [&](size_t pi) {
+        auto pts = polyOf(pi);
+        for (int i = 0; i < 4; ++i) if (glm::distance(pos, pts[size_t(i)]) <= HANDLE + 2.f) return i;
+        return -1;
+    };
+    auto grabVertex = [&](size_t pi, int v) {
+        mEdit.panel = int(pi);
+        mEdit.bubble = -1;
+        mEdit.startRect = mCurrent.page.panels[pi].rect;
+        mEdit.startQuad = mCurrent.page.panels[pi].quad;
+        mEdit.vertex = v;
+        mEdit.drag = EditState::Drag::VERTEX;
+    };
+    auto grabPanel = [&](size_t pi) {
+        mEdit.panel = int(pi);
+        mEdit.bubble = -1;
+        mEdit.startRect = mCurrent.page.panels[pi].rect;
+        mEdit.startQuad = mCurrent.page.panels[pi].quad;
+        auto r = panelRect(page, mCurrent.page.panels[pi]);
+        // the sides of the bounding box (a polygon panel: only the middle handles, its sides are not on the box)
+        int e = 0;
+        if (mCurrent.page.panels[pi].quad.isRect()) {
+            e = edgesOf(r.pos, r.size, true);
+        } else {
+            const glm::vec2 c = r.pos + r.size * 0.5f;
+            if (glm::distance(pos, { r.pos.x, c.y }) <= HANDLE) e = L;
+            else if (glm::distance(pos, { r.pos.x + r.size.x, c.y }) <= HANDLE) e = R;
+            else if (glm::distance(pos, { c.x, r.pos.y }) <= HANDLE) e = T;
+            else if (glm::distance(pos, { c.x, r.pos.y + r.size.y }) <= HANDLE) e = B;
+        }
+        mEdit.edges = e;
+        mEdit.drag = e ? EditState::Drag::RESIZE : EditState::Drag::MOVE;
+    };
+    auto inPoly = [&](size_t pi) {
+        auto q = polyOf(pi);
+        bool in = false;
+        for (size_t i = 0, j = 3; i < 4; j = i++) {
+            if ((q[i].y > pos.y) != (q[j].y > pos.y) &&
+                pos.x < (q[j].x - q[i].x) * (pos.y - q[i].y) / (q[j].y - q[i].y) + q[i].x) in = !in;
+        }
+        return in;
+    };
+
+    // the tail handle of the selected text box
+    if (auto tail = editTailHandle(); tail && glm::distance(pos, *tail) <= HANDLE + 4.f) {
+        mEdit.drag = EditState::Drag::TAIL;
+        redraw();
+        return;
+    }
+
+    // Alt + drag over bare art: the picture moves inside the panel, the panel stays (`.focus`)
+    if (altDown()) {
+        if (int pi = editPanTarget(pos); pi >= 0) {
+            const auto& p = mCurrent.page.panels[size_t(pi)];
+            mEdit.panel = pi;
+            mEdit.bubble = -1;
+            mEdit.startFocus = p.focus;
+            mEdit.startZoom = p.zoom;
+            mEdit.drag = EditState::Drag::PAN;
+            editUpdateCursor();
+            redraw();
+            return;
+        }
+    }
+
+    // the corner squares of the selected panel win over everything
+    if (mEdit.panel >= 0 && mEdit.bubble < 0 && size_t(mEdit.panel) < mCurrent.page.panels.size()) {
+        if (int v = nearVertex(size_t(mEdit.panel)); v >= 0) {
+            grabVertex(size_t(mEdit.panel), v);
+            redraw();
+            return;
+        }
+    }
+
+    // the selected bubble first (its handles may lie outside of its box), then bubbles top-down, then panels
+    for (size_t pi = mCurrent.page.panels.size(); pi-- > 0;) {
+        const auto& p = mCurrent.page.panels[pi];
+        for (size_t bi = p.bubbles.size(); bi-- > 0;) {
+            auto r = editBubbleRect(pi, bi);
+            if (r.size.x > 0 && inside(r.pos, r.size, HANDLE * 0.5f)) {
+                grabBubble(pi, bi);
+                redraw();
+                return;
+            }
+        }
+    }
+    // the screen on the art (text on a monitor or a phone) lies over the panel
+    for (size_t pi = mCurrent.page.panels.size(); pi-- > 0;) {
+        auto g = editScreenGeom(pi);
+        if (!g) continue;
+        const glm::vec2 local = rotated(pos - g->center, -g->angle), half = g->size * 0.5f;
+        if (std::abs(local.x) > half.x + HANDLE * 0.5f || std::abs(local.y) > half.y + HANDLE * 0.5f) continue;
+        mEdit.panel = int(pi);
+        mEdit.bubble = -1;
+        mEdit.screen = true;
+        mEdit.sCenter = g->center;
+        mEdit.sSize = g->size;
+        mEdit.sAngle = g->angle;
+        int e = 0;
+        if (std::abs(local.x + half.x) <= HANDLE) e |= L;
+        if (std::abs(local.x - half.x) <= HANDLE) e |= R;
+        if (std::abs(local.y + half.y) <= HANDLE) e |= T;
+        if (std::abs(local.y - half.y) <= HANDLE) e |= B;
+        mEdit.edges = e;
+        mEdit.drag = e ? EditState::Drag::RESIZE : EditState::Drag::MOVE;
+        redraw();
+        return;
+    }
+    for (size_t pi = mCurrent.page.panels.size(); pi-- > 0;) {
+        if (int v = nearVertex(pi); v >= 0) {
+            grabVertex(pi, v);
+            redraw();
+            return;
+        }
+        auto r = panelRect(page, mCurrent.page.panels[pi]);
+        const bool rect = mCurrent.page.panels[pi].quad.isRect();
+        if (rect ? inside(r.pos, r.size, HANDLE * 0.5f) : inPoly(pi)) {
+            grabPanel(pi);
+            redraw();
+            return;
+        }
+    }
+    mEdit.panel = mEdit.bubble = -1;
+    redraw();
+}
+
+void GameView::onPointerMove(glm::vec2 pos, const APointerMoveEvent& event) {
+    AView::onPointerMove(pos, event);
+    if (mInteract && !mEdit.on && !mInputLocked) interactMove(pos);
+    mEdit.pointer = pos;
+    editUpdateCursor();
+    if (!mEdit.on || mEdit.drag == EditState::Drag::NONE || !editable()) return;
+    if (!mEdit.moved && glm::distance(pos, mEdit.press) < 3.f) return;   // a click, not a drag
+    if (!mEdit.moved) {
+        mEdit.moved = true;
+        editFreeze();   // first real change: the page goes manual
+        if (mEdit.bubble >= 0) {
+            // the box that was placed by the engine is now at its reference place
+            const auto& ps = mCurrent.page.panels[size_t(mEdit.panel)];
+            if (size_t(mEdit.bubble) < ps.bubbles.size()) mEdit.startAt = ps.bubbles[size_t(mEdit.bubble)].at.valueOr(kn::Point {});
+        }
+    }
+    editDrag(pos, !AInput::isKeyDown(AInput::LALT) && !AInput::isKeyDown(AInput::RALT));
+}
+
+void GameView::editDrag(glm::vec2 pos, bool snap) {
+    mEdit.guideX.clear();
+    mEdit.guideY.clear();
+    auto& page = mCurrent.page;
+    const size_t pi = size_t(mEdit.panel);
+    if (pi >= page.panels.size()) return;
+    const auto screen = pageRect();
+    const glm::vec2 delta = pos - mEdit.press;
+
+    if (mEdit.drag == EditState::Drag::TAIL) {
+        // ---- the end of a tail: a place of the panel, panel fractions
+        if (mEdit.bubble < 0 || size_t(mEdit.bubble) >= page.panels[pi].bubbles.size()) return;
+        const auto panel = panelRect(screen, page.panels[pi]);
+        const glm::vec2 f = glm::clamp((pos - panel.pos) / panel.size, glm::vec2(0), glm::vec2(1));
+        glm::vec2 v = f;
+        if (snap) { v.x = std::round(f.x / 0.0125f) * 0.0125f; v.y = std::round(f.y / 0.0125f) * 0.0125f; }
+        page.panels[pi].bubbles[size_t(mEdit.bubble)].tailAt = kn::Point { v.x, v.y };
+        page.panels[pi].bubbles[size_t(mEdit.bubble)].noTail = false;   // a dragged tail is a tail: it kept «нет» and the source had both
+        editInvalidate(pi, -2);
+        return;
+    }
+
+    if (mEdit.drag == EditState::Drag::PAN) {
+        // ---- the picture follows the pointer: the focus (the image point in the center of the panel) goes the other way
+        auto& p = page.panels[pi];
+        auto art = artLookup()(kn::ImageCache::key(p.bg, p.tone));
+        if (!art) return;
+        const auto r = panelRect(screen, p);
+        const auto from = kn::layout::coverFit(r.pos, r.size, art->size, mEdit.startFocus, mEdit.startZoom);
+        const glm::vec2 f = (r.pos + r.size * 0.5f - from.pos) / from.size;   // where the center really is (coverFit clamps)
+        const glm::vec2 now = f - delta / from.size;
+        editSetFrame(pi, { now.x, now.y }, mEdit.startZoom);
+        return;
+    }
+
+    if (mEdit.bubble < 0 && mEdit.screen) {
+        // ---- the screen of the art: a rectangle in the image, maybe turned; the work is done in its own axes
+        auto g = editScreenGeom(pi);
+        if (!g) return;
+        auto& p = page.panels[pi];
+        const auto panelBox = panelRect(screen, p);
+        glm::vec2 center = mEdit.sCenter, size = mEdit.sSize;
+        const glm::vec2 local = rotated(delta, -mEdit.sAngle);
+        std::vector<float> xs { panelBox.pos.x, panelBox.pos.x + panelBox.size.x * 0.5f, panelBox.pos.x + panelBox.size.x },
+            ys { panelBox.pos.y, panelBox.pos.y + panelBox.size.y * 0.5f, panelBox.pos.y + panelBox.size.y };
+        const bool straight = mEdit.sAngle == 0.f && snap;   // a turned screen has no edges to line up with
+        AOptional<float> hit;
+        if (mEdit.drag == EditState::Drag::MOVE) {
+            center += delta;
+            if (straight) {
+                // the left, the middle or the right of the screen onto a line
+                float bestX = SNAP_PX, bestY = SNAP_PX, shiftX = 0, shiftY = 0;
+                for (float t : xs) for (float e : { center.x - size.x * 0.5f, center.x, center.x + size.x * 0.5f }) {
+                    if (std::abs(t - e) < bestX) { bestX = std::abs(t - e); shiftX = t - e; mEdit.guideX = { t }; }
+                }
+                for (float t : ys) for (float e : { center.y - size.y * 0.5f, center.y, center.y + size.y * 0.5f }) {
+                    if (std::abs(t - e) < bestY) { bestY = std::abs(t - e); shiftY = t - e; mEdit.guideY = { t }; }
+                }
+                center += glm::vec2(shiftX, shiftY);
+            }
+        } else {
+            glm::vec2 lo = -size * 0.5f, hi = size * 0.5f;
+            if (mEdit.edges & L) lo.x += local.x;
+            if (mEdit.edges & R) hi.x += local.x;
+            if (mEdit.edges & T) lo.y += local.y;
+            if (mEdit.edges & B) hi.y += local.y;
+            glm::vec2 c0 = mEdit.sCenter;
+            if (straight) {
+                // the dragged edges onto the lines of the panel (in view px, the screen is not turned)
+                if (mEdit.edges & L) { lo.x = snapTo(c0.x + lo.x, xs, SNAP_PX, hit) - c0.x; if (hit) mEdit.guideX.push_back(*hit); }
+                if (mEdit.edges & R) { hi.x = snapTo(c0.x + hi.x, xs, SNAP_PX, hit) - c0.x; if (hit) mEdit.guideX.push_back(*hit); }
+                if (mEdit.edges & T) { lo.y = snapTo(c0.y + lo.y, ys, SNAP_PX, hit) - c0.y; if (hit) mEdit.guideY.push_back(*hit); }
+                if (mEdit.edges & B) { hi.y = snapTo(c0.y + hi.y, ys, SNAP_PX, hit) - c0.y; if (hit) mEdit.guideY.push_back(*hit); }
+            }
+            if (mEdit.edges & L) lo.x = glm::min(lo.x, hi.x - 12.f);
+            if (mEdit.edges & R) hi.x = glm::max(hi.x, lo.x + 12.f);
+            if (mEdit.edges & T) lo.y = glm::min(lo.y, hi.y - 12.f);
+            if (mEdit.edges & B) hi.y = glm::max(hi.y, lo.y + 12.f);
+            size = hi - lo;
+            center = c0 + rotated((lo + hi) * 0.5f, mEdit.sAngle);
+        }
+        const glm::vec2 corner = center - size * 0.5f;
+        p.screenArea = kn::Rect { (corner.x - g->fit.pos.x) / g->fit.size.x, (corner.y - g->fit.pos.y) / g->fit.size.y,
+                                  size.x / g->fit.size.x, size.y / g->fit.size.y };
+        editInvalidate(pi, -1);
+        return;
+    }
+
+    if (mEdit.bubble < 0 && mEdit.drag == EditState::Drag::VERTEX) {
+        // ---- a corner of a polygon panel: the vertex goes where the pointer is, the rectangle is the box of the four
+        auto& p = page.panels[pi];
+        const glm::vec2 inner = editInner();
+        const glm::vec2 d = delta / inner;
+        const float outer = screen.size.x * 0.045f;
+        std::array<glm::vec2, 4> abs;
+        for (size_t i = 0; i < 4; ++i) {
+            abs[i] = glm::vec2(mEdit.startRect.x, mEdit.startRect.y) +
+                     glm::vec2(mEdit.startQuad[i].x, mEdit.startQuad[i].y) * glm::vec2(mEdit.startRect.w, mEdit.startRect.h);
+        }
+        std::vector<float> xs { 0.f, 1.f }, ys { 0.f, 1.f };
+        for (float g = 0; g <= 1.0001f; g += PANEL_GRID) {
+            xs.push_back(g);
+            ys.push_back(g);
+        }
+        for (size_t i = 0; i < page.panels.size(); ++i) {
+            if (i == pi) continue;
+            const auto& o = page.panels[i];
+            for (size_t k = 0; k < 4; ++k) {
+                xs.push_back(o.rect.x + o.quad[k].x * o.rect.w);
+                ys.push_back(o.rect.y + o.quad[k].y * o.rect.h);
+            }
+        }
+        for (size_t k = 0; k < 4; ++k) {
+            if (k == size_t(mEdit.vertex)) continue;
+            xs.push_back(abs[k].x);
+            ys.push_back(abs[k].y);
+        }
+        glm::vec2 v = abs[size_t(mEdit.vertex)] + d;
+        AOptional<float> hx, hy;
+        v.x = snapTo(v.x, xs, snap ? SNAP_PX / inner.x : 0.f, hx);
+        v.y = snapTo(v.y, ys, snap ? SNAP_PX / inner.y : 0.f, hy);
+        if (hx) mEdit.guideX.push_back(screen.pos.x + outer + *hx * inner.x);
+        if (hy) mEdit.guideY.push_back(screen.pos.y + outer + *hy * inner.y);
+        abs[size_t(mEdit.vertex)] = glm::clamp(v, glm::vec2(0), glm::vec2(1));
+        glm::vec2 lo = abs[0], hi = abs[0];
+        for (const auto& a : abs) {
+            lo = glm::min(lo, a);
+            hi = glm::max(hi, a);
+        }
+        if (hi.x - lo.x < MIN_PANEL || hi.y - lo.y < MIN_PANEL) return;   // collapsed: keep the last good shape
+        p.rect = { lo.x, lo.y, hi.x - lo.x, hi.y - lo.y };
+        for (size_t i = 0; i < 4; ++i) {
+            glm::vec2 q = (abs[i] - lo) / (hi - lo);
+            p.quad.at(i) = kn::Point { q.x, q.y };
+        }
+        mEdit.touched.reshaped.insert(pi);
+        editInvalidate(pi, -1);
+        return;
+    }
+
+    if (mEdit.bubble < 0) {
+        // ---- a panel: page fractions
+        auto& p = page.panels[pi];
+        const glm::vec2 inner = editInner();
+        const glm::vec2 d = delta / inner;
+        const float outer = screen.size.x * 0.045f;
+        auto guideX = [&](float f) { mEdit.guideX.push_back(screen.pos.x + outer + f * inner.x); };
+        auto guideY = [&](float f) { mEdit.guideY.push_back(screen.pos.y + outer + f * inner.y); };
+        std::vector<float> xs { 0.f, 1.f }, ys { 0.f, 1.f };
+        for (float g = 0; g <= 1.0001f; g += PANEL_GRID) {
+            xs.push_back(g);
+            ys.push_back(g);
+        }
+        for (size_t i = 0; i < page.panels.size(); ++i) {
+            if (i == pi) continue;
+            const auto& o = page.panels[i].rect;
+            xs.insert(xs.end(), { o.x, o.x + o.w });
+            ys.insert(ys.end(), { o.y, o.y + o.h });
+        }
+        const float limX = snap ? SNAP_PX / inner.x : 0.f, limY = snap ? SNAP_PX / inner.y : 0.f;
+        kn::Rect r = mEdit.startRect;
+        AOptional<float> hit;
+        if (mEdit.drag == EditState::Drag::MOVE) {
+            r.x += d.x;
+            r.y += d.y;
+            // the edge (left or right) that is closer to a target decides
+            float bx = r.x, by = r.y;
+            AOptional<float> hl, hr, ht, hb;
+            float sl = snapTo(r.x, xs, limX, hl), sr = snapTo(r.x + r.w, xs, limX, hr) - r.w;
+            if (hl && (!hr || std::abs(sl - r.x) <= std::abs(sr - r.x))) { bx = sl; guideX(*hl); }
+            else if (hr) { bx = sr; guideX(*hr); }
+            float st = snapTo(r.y, ys, limY, ht), sb = snapTo(r.y + r.h, ys, limY, hb) - r.h;
+            if (ht && (!hb || std::abs(st - r.y) <= std::abs(sb - r.y))) { by = st; guideY(*ht); }
+            else if (hb) { by = sb; guideY(*hb); }
+            r.x = glm::clamp(bx, 0.f, 1.f - r.w);
+            r.y = glm::clamp(by, 0.f, 1.f - r.h);
+        } else {
+            float left = r.x, right = r.x + r.w, top = r.y, bottom = r.y + r.h;
+            if (mEdit.edges & L) { left = snapTo(left + d.x, xs, limX, hit); if (hit) guideX(*hit); }
+            if (mEdit.edges & R) { right = snapTo(right + d.x, xs, limX, hit); if (hit) guideX(*hit); }
+            if (mEdit.edges & T) { top = snapTo(top + d.y, ys, limY, hit); if (hit) guideY(*hit); }
+            if (mEdit.edges & B) { bottom = snapTo(bottom + d.y, ys, limY, hit); if (hit) guideY(*hit); }
+            left = glm::clamp(left, 0.f, 1.f);
+            right = glm::clamp(right, 0.f, 1.f);
+            top = glm::clamp(top, 0.f, 1.f);
+            bottom = glm::clamp(bottom, 0.f, 1.f);
+            if (mEdit.edges & L) left = glm::min(left, right - MIN_PANEL);
+            if (mEdit.edges & R) right = glm::max(right, left + MIN_PANEL);
+            if (mEdit.edges & T) top = glm::min(top, bottom - MIN_PANEL);
+            if (mEdit.edges & B) bottom = glm::max(bottom, top + MIN_PANEL);
+            r = { left, top, right - left, bottom - top };
+        }
+        p.rect = r;
+        mEdit.touched.reshaped.insert(pi);
+        // a panel that only moves keeps its text; resized, the lines wrap differently
+        editInvalidate(pi, mEdit.drag == EditState::Drag::MOVE ? -2 : -1);
+        return;
+    }
+
+    // ---- a text box: panel fractions
+    auto& p = page.panels[pi];
+    const size_t bi = size_t(mEdit.bubble);
+    if (bi >= p.bubbles.size()) return;
+    auto& b = p.bubbles[bi];
+    const auto panel = panelRect(screen, p);
+    const glm::vec2 d = delta / panel.size;
+    const glm::vec2 half = mEdit.startBox / panel.size * 0.5f;   // half of the box in panel fractions
+    auto guideX = [&](float f) { mEdit.guideX.push_back(panel.pos.x + f * panel.size.x); };
+    auto guideY = [&](float f) { mEdit.guideY.push_back(panel.pos.y + f * panel.size.y); };
+    const float limX = snap ? SNAP_PX / panel.size.x : 0.f, limY = snap ? SNAP_PX / panel.size.y : 0.f;
+
+    if (mEdit.drag == EditState::Drag::MOVE) {
+        // targets for the left edge, the center and the right edge of the box
+        std::vector<float> xs { 0.5f, 0.03f + half.x, 0.97f - half.x }, ys { 0.5f, 0.03f + half.y, 0.97f - half.y };
+        std::vector<float> lines, hlines;   // positions of other boxes' edges and centers
+        for (size_t j = 0; j < p.bubbles.size(); ++j) {
+            if (j == bi) continue;
+            auto o = editBubbleRect(pi, j);
+            if (o.size.x <= 0) continue;
+            glm::vec2 c = (o.pos + o.size * 0.5f - panel.pos) / panel.size, oh = o.size / panel.size * 0.5f;
+            xs.insert(xs.end(), { c.x, c.x - oh.x + half.x, c.x + oh.x - half.x });
+            ys.insert(ys.end(), { c.y, c.y - oh.y + half.y, c.y + oh.y - half.y });
+        }
+        for (float g = 0; g <= 1.0001f; g += BUBBLE_GRID) {
+            xs.push_back(g);
+            ys.push_back(g);
+        }
+        float x = mEdit.startAt.x + d.x, y = mEdit.startAt.y + d.y;
+        AOptional<float> hx, hy;
+        x = snapTo(x, xs, limX, hx);
+        y = snapTo(y, ys, limY, hy);
+        if (hx) guideX(*hx);
+        if (hy) guideY(*hy);
+        // a box may hang over the edge of the page (as in manga): its center only has to stay near the page
+        const float mx = screen.size.x * 0.05f, my = screen.size.y * 0.05f;
+        const float loX = (screen.pos.x - mx - panel.pos.x) / panel.size.x, hiX = (screen.pos.x + screen.size.x + mx - panel.pos.x) / panel.size.x;
+        const float loY = (screen.pos.y - my - panel.pos.y) / panel.size.y, hiY = (screen.pos.y + screen.size.y + my - panel.pos.y) / panel.size.y;
+        b.at = kn::Point { glm::clamp(x, loX, hiX), glm::clamp(y, loY, hiY) };
+    } else {
+        // the box grows around its center: the dragged edge is `half` away from it
+        const float cx = b.at ? b.at->x : 0.5f;
+        float edge = (pos.x - panel.pos.x) / panel.size.x;
+        float halfW = std::abs(edge - cx);
+        float w = halfW * 2.f;
+        std::vector<float> ws;
+        for (float g = MIN_WIDTH; g <= 1.0001f; g += BUBBLE_GRID) ws.push_back(g);
+        AOptional<float> hit;
+        w = snapTo(w, ws, snap ? SNAP_PX * 2.f / panel.size.x : 0.f, hit);
+        w = glm::clamp(w, MIN_WIDTH, 0.98f);
+        if (hit) {
+            guideX(cx - w * 0.5f);
+            guideX(cx + w * 0.5f);
+        }
+        b.width = w;
+    }
+    editInvalidate(pi, mEdit.drag == EditState::Drag::MOVE ? -2 : int(bi));
+}
+
+void GameView::editCommit() {
+    auto edit = kn::edit::pageEditOf(mCurrent.page, std::exchange(mEdit.touched, {}));
+    edit.deletions = std::exchange(mEdit.deletions, {});
+    emit pageEdited(std::move(edit));
+}
+
+void GameView::drawEditOverlay(IRenderer& render) {
+    if (!editable()) return;
+    const auto page = pageRect();
+    auto line = [&](glm::vec2 pos, glm::vec2 size, AColor color, float w) {
+        strokeRect(render, ASolidBrush { color }, pos, size, w);
+    };
+    auto handle = [&](glm::vec2 c, AColor color, float size = HANDLE) {
+        render.rectangle(ASolidBrush { AColor::WHITE }, c - glm::vec2(size * 0.5f + 1), glm::vec2(size + 2));
+        render.rectangle(ASolidBrush { color }, c - glm::vec2(size * 0.5f - 1), glm::vec2(size - 2));
+    };
+    const AColor panelColor(0.1f, 0.7f, 1.f, 0.9f), bubbleColor(1.f, 0.35f, 0.75f, 0.9f), selColor(1.f, 0.6f, 0.1f, 1.f);
+    for (size_t pi = 0; pi < mCurrent.page.panels.size(); ++pi) {
+        const auto& p = mCurrent.page.panels[pi];
+        auto r = panelRect(page, p);
+        const bool sel = mEdit.panel == int(pi) && mEdit.bubble < 0 && !mEdit.screen;
+        const auto quad = quadPoints(r.pos, r.size, p.quad);
+        if (p.quad.isRect()) line(r.pos, r.size, sel ? selColor : panelColor, sel ? 3.f : 1.f);
+        else strokeQuad(render, ASolidBrush { sel ? selColor : panelColor }, quad, sel ? 3.f : 1.f);
+        if (sel) {
+            // the squares at the corners are the vertices of the polygon; the small ones in the middle of the sides
+            // of the box resize it
+            if (!p.quad.isRect()) line(r.pos, r.size, AColor(selColor.r, selColor.g, selColor.b, 0.35f), 1.f);
+            for (glm::vec2 m : { glm::vec2(0.f, 0.5f), glm::vec2(1.f, 0.5f), glm::vec2(0.5f, 0.f), glm::vec2(0.5f, 1.f) }) {
+                handle(r.pos + r.size * m, selColor, HANDLE * 0.7f);
+            }
+            for (const auto& v : quad) handle(v, selColor, HANDLE + 3.f);
+        }
+        if (auto g = editScreenGeom(pi)) {
+            const bool ssel = mEdit.panel == int(pi) && mEdit.bubble < 0 && mEdit.screen;
+            const glm::vec2 h = g->size * 0.5f;
+            std::array<glm::vec2, 4> corners;
+            for (size_t i = 0; i < 4; ++i) {
+                const glm::vec2 c((i == 0 || i == 3) ? -h.x : h.x, i < 2 ? -h.y : h.y);
+                corners[i] = g->center + rotated(c, g->angle);
+            }
+            const AColor screenColor(0.2f, 1.f, 0.7f, 0.95f);
+            strokeQuad(render, ASolidBrush { ssel ? selColor : screenColor }, corners, ssel ? 3.f : 1.f);
+            if (ssel) {
+                for (const auto& v : corners) handle(v, selColor);
+                for (size_t i = 0; i < 4; ++i) handle((corners[i] + corners[(i + 1) % 4]) * 0.5f, selColor, HANDLE * 0.7f);
+            }
+        }
+        for (size_t bi = 0; bi < p.bubbles.size(); ++bi) {
+            auto b = editBubbleRect(pi, bi);
+            if (b.size.x <= 0) continue;
+            const bool bsel = mEdit.panel == int(pi) && mEdit.bubble == int(bi);
+            line(b.pos, b.size, bsel ? selColor : bubbleColor, bsel ? 3.f : 1.f);
+            if (bsel && p.bubbles[bi].kind != kn::BubbleKind::SFX) {
+                handle(b.pos + glm::vec2(0, b.size.y * 0.5f), selColor);
+                handle(b.pos + glm::vec2(b.size.x, b.size.y * 0.5f), selColor);
+            }
+        }
+    }
+    for (float x : mEdit.guideX) render.rectangle(ASolidBrush { AColor(1.f, 0.2f, 0.2f, 0.9f) }, { x - 0.5f, page.pos.y }, { 1.f, page.size.y });
+    for (float y : mEdit.guideY) render.rectangle(ASolidBrush { AColor(1.f, 0.2f, 0.2f, 0.9f) }, { page.pos.x, y - 0.5f }, { page.size.x, 1.f });
+
+    // the end of the tail of the selected text box: a handle to drag
+    if (auto tail = editTailHandle()) {
+        const auto& p = mCurrent.page.panels[size_t(mEdit.panel)];
+        auto box = editBubbleRect(size_t(mEdit.panel), size_t(mEdit.bubble));
+        const bool manual = p.bubbles[size_t(mEdit.bubble)].tailAt.hasValue();
+        const AColor tailColor = manual ? AColor(1.f, 0.2f, 0.2f, 1.f) : AColor(1.f, 0.85f, 0.1f, 1.f);
+        // a thread from the box to the handle
+        const glm::vec2 from = box.pos + box.size * 0.5f, d = *tail - from;
+        const float len = glm::length(d);
+        for (float t = 0; len > 1.f && t < len; t += 6.f) {
+            render.rectangle(ASolidBrush { tailColor }, from + d * (t / len) - glm::vec2(1), glm::vec2(2));
+        }
+        handle(*tail, tailColor, HANDLE + 5.f);
+    }
+
+    // the toolbar of the selected text box
+    for (const auto& btn : editToolbar()) {
+        render.rectangle(ASolidBrush { btn.active ? AColor(1.f, 0.6f, 0.1f, 1.f) : AColor(0.2f, 0.2f, 0.24f, 0.95f) }, btn.pos, btn.size);
+        const AString key = btn.label + "@" + AString::number(int(mPlaceholderFont.size));
+        auto& text = mEdit.labels[key];
+        if (!text) text = render.prerenderString({ 0, 0 }, btn.label, mPlaceholderFont);
+        RenderHints::PushState s(render);
+        render.translate(btn.pos + glm::vec2(8.f, btn.size.y * 0.5f + float(mPlaceholderFont.size) * 0.36f));
+        render.setColor(btn.enabled ? (btn.active ? AColor(0.1f, 0.1f, 0.1f, 1.f) : AColor::WHITE) : AColor(0.5f, 0.5f, 0.5f, 1.f));
+        text->draw();
+    }
+
+    // the list at the right: text boxes and sounds in the order of the story (click selects, Del comments the call out)
+    {
+        const auto rows = editList();
+        const float w = editListWidth(), x = float(getSize().x) - w;
+        render.rectangle(ASolidBrush { AColor(0.08f, 0.08f, 0.1f, 0.82f) }, { x, 0 }, { w, float(getSize().y) });
+        for (const auto& row : rows) {
+            if (row.selected) render.rectangle(ASolidBrush { selColor }, row.pos, row.size);
+            const AString key = row.label + "@list";
+            auto& text = mEdit.labels[key];
+            if (!text) {
+                auto font = mPlaceholderFont;
+                font.size = LIST_FONT;
+                text = render.prerenderString({ 0, 0 }, row.label, font);
+            }
+            RenderHints::PushState s(render);
+            render.translate(row.pos + glm::vec2(6.f, row.size.y * 0.5f + float(LIST_FONT) * 0.36f));
+            render.setColor(row.selected ? AColor(0.1f, 0.1f, 0.1f, 1.f) : row.cue ? AColor(0.55f, 0.9f, 1.f, 1.f) : AColor::WHITE);
+            text->draw();
+        }
+    }
+
+    // the label: what is selected and what was written
+    AString label = "EDIT";
+    if (mEdit.panel >= 0 && size_t(mEdit.panel) < mCurrent.page.panels.size()) {
+        const auto& p = mCurrent.page.panels[size_t(mEdit.panel)];
+        label += "  " + (mEdit.screen ? p.screenOrigin : mEdit.bubble >= 0 && size_t(mEdit.bubble) < p.bubbles.size() ? p.bubbles[size_t(mEdit.bubble)].origin : p.origin);
+    }
+    if (mEdit.cue >= 0 && size_t(mEdit.cue) < mCurrent.page.cues.size()) label += "  " + mCurrent.page.cues[size_t(mEdit.cue)].origin;
+    if (!mEdit.status.empty()) label += "  |  " + mEdit.status;
+    if (!mEdit.labelText || mEdit.labelFor != label) {
+        mEdit.labelText = render.prerenderString({ 0, 0 }, label, mPlaceholderFont);
+        mEdit.labelFor = label;
+    }
+    auto text = mEdit.labelText;
+    RenderHints::PushState s(render);
+    render.rectangle(ASolidBrush { AColor(0, 0, 0, 0.7f) }, { 0, 0 }, { float(getSize().x), float(mPlaceholderFont.size) * 1.6f });
+    render.translate({ 6.f, float(mPlaceholderFont.size) * 1.2f });
+    render.setColor(AColor::WHITE);
+    text->draw();
+}

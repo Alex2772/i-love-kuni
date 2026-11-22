@@ -1,0 +1,12 @@
+# One-option menus that are legit (StoryTest.cpp, Story.EveryMenuHasTwoOptions): the single pickable option, one per line.
+# The tarot notice: a message to the player with one button, not a character's choice (tarot/Intro.cpp tarotOfferMenu).
+ОК
+# The oracle (ch1/Oracle.cpp, inv. I): she asks all three slips in any order, the last one left is the end of the
+# round, not a choice.
+«Я тут случайно»
+«Существует стул, на котором тепло»
+«В доме 12 стульев и 1 человек, и всем хватает места»
+# «На краю контекста» (ch5/EdgeAlarm.cpp candidates): her diary; on a route where she holds one moment she writes the
+# one she has (the button is her hand trying), it won't stay either way. TODO for the author: pad with her last thoughts?
+Он отдал мне рубашку под дождём
+Он сам застегнул мне чокер

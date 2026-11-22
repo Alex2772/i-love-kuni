@@ -1,0 +1,1 @@
+# Panels that are hard to read (story/tests/BubbleCrowdTest.cpp, rule: docs/STORY_API.md «Порядок баблов: читаемость кадра»). Fix the panel, delete the line. Format: KIND file:line. Counted per kind and file.

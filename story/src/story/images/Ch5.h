@@ -1,0 +1,123 @@
+#pragma once
+
+#include <kn/Story.h>
+
+/// Chapter 5 «Запертая комната». Files: data/img/ch5/, prompts and layout hints: docs/art/ch5.md.
+namespace story::img::ch5 {
+
+// 5.1 the morning after «Невидимка»
+KN_IMAGE(ch5, study_choker);    // folded uniform and the choker on the Oracle's cabinet
+KN_IMAGE(ch5, study_empty_morning);   // study_choker without the pile: it lies at the study door (author 2026-11-15)
+KN_IMAGE(ch5, kitchen_shirt);   // Kuni in his shirt at the kitchen island, tea
+KN_IMAGE(ch5, kitchen_shirt_tail);   // kitchen_shirt, the tail up under the hem of his shirt (no slit in it): «!», a blush
+KN_IMAGE(ch5, kitchen_shirt_sweat);   // kitchen_shirt, caught lying: a sweat drop
+KN_IMAGE(ch5, kitchen_shirt_cat);
+KN_IMAGE(ch5, kitchen_shirt_bell);   // kitchen_shirt after the choker: the bell at her throat   // the same, the cat on the windowsill turns his head to her
+KN_IMAGE(ch5, choker_neck);     // his fingers at the clasp on her neck, the bell
+KN_IMAGE(ch5, choker_self);   // 5.1 «Отдать в руки»: she fastens it herself, his hand going back
+// 5.2 the key
+KN_IMAGE(ch5, key);             // his key ring, one old copper key
+KN_IMAGE(ch5, key_pocket);   // 5.2 «не твоё дело»: the ring with the key just out of his pocket
+KN_IMAGE(ch5, door_hall);       // the corridor, Kuni in front of the locked door
+KN_IMAGE(ch5, door_hall_night);   // door_hall at night (5.4 Вера through the door)
+KN_IMAGE(ch5, kuni_at_door);    // morning: she fell asleep on the floor against the door
+KN_IMAGE(ch5, kuni_at_door_ear);   // the same, one ear turned to the door: she listens to his laugh
+KN_IMAGE(ch5, kuni_at_door_night);       // kuni_at_door at night (5.8б: his laugh from the study)
+KN_IMAGE(ch5, kuni_at_door_ear_night);   // kuni_at_door_ear at night
+KN_IMAGE(ch5, door_open);       // the key turns, the door opens inwards, dust
+KN_IMAGE(ch5, key_lock);          // the key in that lock, his hand on it: the player turns it (kn::interact, gesture::Stir)
+KN_IMAGE(ch5, key_lock_turned);   // … turned
+KN_IMAGE(ch5, vera_room_kuni);  // the open room in the morning light, Kuni in the middle of it, touching nothing
+// 5.3 Vera
+KN_IMAGE(ch5, two_cups);        // two cups on the nightstand, one with lipstick
+KN_IMAGE(ch5, two_cups_night);  // the same cups at deep night, one candle, no daylight
+KN_IMAGE(ch5, two_cups_low);     // 5.3: the cups from the floor, «Чашки остаются на тумбочке. Пока.»
+KN_IMAGE(ch5, two_cups_taken);   // 5.3: her hands take both cups away («Ответить»)
+KN_IMAGE(ch5, floor_talk);      // night, the two of them on the floor of the room
+KN_IMAGE(ch5, floor_talk_ask);   // 5.3: «Чё отвечать?», he holds the phone out to her
+KN_IMAGE(ch5, floor_talk_sweat);   // floor_talk, his shock at Vera's message
+KN_IMAGE(ch5, floor_kuni_check);   // her face close, «а ты проверь»
+KN_IMAGE(ch5, phone);           // his phone in his hand (screen drawn by the engine)
+KN_IMAGE(ch5, mei_profile_night);   // ch4::mei_profile at night
+KN_IMAGE(ch5, hand_on_phone);   // her hand on his hand on the phone, screen down
+// 5.4 burnout
+KN_IMAGE(ch5, laptop_night);    // him at the laptop at night, the study
+KN_IMAGE(ch5, laptop_night_shoulder);   // 5.6б: the feed over his shoulder, he smiles (Nika: «смотрим вместе»)
+KN_IMAGE(ch5, laptop_day);      // the same, in grey daylight (burnout is a day thing: the night is Kuni's)
+KN_IMAGE(ch5, overdo_study);    // day: Kuni at his shoulder teasing, he looks at the laptop
+KN_IMAGE(ch5, overdo_study_frozen);   // overdo_study, her smirk frozen, a sweat drop («это страшнее»)
+KN_IMAGE(ch5, plates);          // untouched plates by the laptop
+KN_IMAGE(ch5, tooth);           // he chews on one side, winces
+KN_IMAGE(ch5, wake_lap);        // morning: his head on her lap, she sleeps sitting
+KN_IMAGE(ch5, soup_stare);      // she puts the soup down and looks at him
+KN_IMAGE(ch5, soup_eat);        // the same, he eats with a spoon («Он ест. Медленно.»)
+KN_IMAGE(ch5, one_bowl);        // one bowl, two spoons
+// 5.5 the hair wash
+KN_IMAGE(ch5, bath_kneel);      // he kneels at the bathtub, she stands behind, steam
+KN_IMAGE(ch5, fingers_hair);    // close-up: her fingers in his wet hair
+KN_IMAGE(ch5, bath_wash);       // she right behind him, her hands in the foam of his hair
+KN_IMAGE(ch5, bath_kneel_bare);   // bath_kneel with him shirtless (the author: hair is not washed in a shirt)
+KN_IMAGE(ch5, towel_head_bare);   // towel_head with him shirtless (the author: hair is not washed in a shirt)
+KN_IMAGE(ch5, towel_throw_bare);   // towel_throw with him shirtless (the author: hair is not washed in a shirt)
+KN_IMAGE(ch5, towel_reverse_bare);   // towel_reverse with him shirtless (the author: hair is not washed in a shirt)
+KN_IMAGE(ch5, towel_reverse_bare_gloom);   // towel_reverse_bare, gloom over her at «настоящую»
+KN_IMAGE(ch5, tail_sway_bare);   // tail_sway in motion (manga speed lines), his arm bare
+KN_IMAGE(ch5, tail_sway);       // her tail swaying slowly
+KN_IMAGE(ch5, towel_reverse);   // she dries his hair with a towel (ch1 reversed)
+KN_IMAGE(ch5, towel_head);      // the towel thrown over his head at the tub
+KN_IMAGE(ch5, towel_throw);     // the towel in the air, her arm out: «прилетает ему на голову»
+// 5.6 parents
+KN_IMAGE(ch5, phone_speaker);   // the phone on speaker on the edge of the sink
+KN_IMAGE(ch5, ears_up);         // Kuni: her ears go up
+KN_IMAGE(ch5, towel_alone);     // Kuni alone in the bathroom, the wet towel in her hands
+KN_IMAGE(ch5, towel_alone_hurt);   // towel_alone, no smile: empty eyes, ears flat, the towel limp
+// 5.7 the workshop
+KN_IMAGE(ch5, workshop_yara);   // Yara at her table with the helmet, him next to her
+KN_IMAGE(ch5, yara_eyes);       // Yara looks up at him
+KN_IMAGE(ch5, irina_look);      // Irina, arms crossed, respirator on her neck
+KN_IMAGE(ch5, bench_tape);      // two pairs of hands tape the hood edge
+KN_IMAGE(ch5, bench_line);      // his hand alone, the airbrush, one line
+KN_IMAGE(ch5, bench_thermos);   // two stools, one thermos cap
+KN_IMAGE(ch5, bench_line_wave); // the same line after a glance at the phone: a wave on grey primer (5.6б «Нет цены»)
+KN_IMAGE(ch5, irina_car_wait);  // Irina at the wheel, the key not turned: «эти пять минут — мои» (5.7б)
+KN_IMAGE(ch5, irina_keys_star);  // the key not turned, her first airbrushed keychain: a crooked star
+KN_IMAGE(ch5, car_phone);       // his phone in the parked car, Irina blurred behind (screen drawn by the engine)
+KN_IMAGE(ch5, oka_aquarium);    // Yara's Oka painted as an aquarium
+KN_IMAGE(ch5, oka_inside);      // inside the Oka, «Мама» calling
+KN_IMAGE(ch5, oka_behind);      // oka_inside from behind: both face the road (the author: he sat with his back to it)
+KN_IMAGE(ch5, oka_behind_map);   // oka_behind before the call: a map on the phone
+KN_IMAGE(ch5, bath_wash_lean);  // bath_wash_bare with her apron against his back («что-то мягкое касается его спины»)
+KN_IMAGE(ch5, paint_shop);      // Valera's shop, the «сдаётся бокс» ad
+KN_IMAGE(ch5, paint_shop_fingers);   // 5.5: «пальцы в графите», she looks at his hands
+KN_IMAGE(ch5, kamori_phone);    // his phone with a photo of the Kamori portrait, Yara points at the collar
+KN_IMAGE(ch5, tab_tear);        // Yara tears a tab off the ad for the box
+KN_IMAGE(ch5, sketch_kuni);     // his sketch of Kuni, Yara points at the tail
+KN_IMAGE(ch5, kuni_sniff);      // Kuni sniffs his sleeve at home
+// 5.8 daughter
+KN_IMAGE(ch5, blanket);         // evening: she tucks him in
+KN_IMAGE(ch5, blanket_bed);   // he lies fully on the bed under the blanket (the author: on `blanket` he hung over its edge)
+KN_IMAGE(ch5, blanket_kuni_face);   // her face over the bed, close, frozen at «ты мне как дочь»
+KN_IMAGE(ch5, bedroom_door);    // she leaves, the door stays open
+KN_IMAGE(ch5, bedroom_door_bed);   // he asleep in the bed while she leaves (the author: the bed was empty)
+KN_IMAGE(ch5, door_light);      // she is gone, a strip of warm light from the door, he looks at it
+// 5.9 Nika
+KN_IMAGE(ch5, nika_call);       // video call on the laptop screen
+KN_IMAGE(ch5, nika_call_laugh);   // the same call, she laughs out loud
+KN_IMAGE(ch5, nika_call_soft);    // the same call, a quiet warm smile, a faint blush
+KN_IMAGE(ch5, nika_call_skeptic); // the same call, flat unimpressed look, chin on her fist
+KN_IMAGE(ch5, nika_dorm);       // the call from further back: all of her on the dorm bed, dry noodles
+KN_IMAGE(ch5, kuni_plaid_door); // night: Kuni frozen in the study door with a plaid
+KN_IMAGE(ch5, nika_diploma);    // Nika's diploma render: the empty dorm, one lit window on the third floor
+
+KN_IMAGE(ch5, blanket_bed_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, door_hall_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, floor_talk_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, kuni_plaid_door_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, oka_behind_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, paint_shop_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, plates_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, phone_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, hand_on_phone_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, bath_wash_lean_close);   // close-up (ArtDensityTest)
+
+}   // namespace story::img::ch5

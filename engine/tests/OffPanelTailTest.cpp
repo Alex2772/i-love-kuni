@@ -1,0 +1,95 @@
+// A voice from off the frame has its tail end on the panel border (kn::layout::offPanelTail). On a slanted panel that
+// border is the drawn side of the quad, not the rectangle around it: aimed at the rectangle, the tail (and the circles
+// of a thought) ran across the gutter into the next panel (prologue/Night «Так.», reader review rr3 p3).
+#include <gtest/gtest.h>
+
+#include "kn/layout/PageLayout.h"
+#include "kn/layout/BubbleText.h"
+
+using namespace kn;
+using namespace kn::layout;
+
+TEST(OffPanelTail, EndsOnTheDrawnSideOfASlantedPanel) {
+    const glm::vec2 size { 500, 320 };
+    // the left bottom corner is raised: the side goes from (0, 0.893) to (1, 1), as prologue/Night's hands panel
+    const Quad quad { .tl = { 0.0147f, 0.0781f }, .tr = { 1, 0 }, .br = { 1, 1 }, .bl = { 0, 0.893f } };
+    const Box box { { 200, 200 }, { 100, 60 } };
+    const glm::vec2 tip = offPanelTail(box, size, Point { 0.5f, 1.05f }, quad);
+    const float fraction = tip.x / size.x;
+    EXPECT_NEAR(tip.y, glm::mix(0.893f, 1.f, fraction) * size.y, 0.5f) << "past the drawn side, into the gutter";
+}
+
+TEST(OffPanelTail, EndsOnTheRectangleOfAPlainPanel) {
+    const glm::vec2 size { 500, 320 };
+    const Box box { { 200, 200 }, { 100, 60 } };
+    EXPECT_FLOAT_EQ(offPanelTail(box, size, Point { 0.5f, 1.05f }).y, size.y);
+    EXPECT_FLOAT_EQ(offPanelTail(box, size, Point { -0.05f, 0.5f }).x, 0.f);
+}
+
+// The oval is drawn bigger than the text box (balloonOval): a box at the border covered the end of its tail, the voice
+// from off the frame had no tail and read as the girl's (readers rr4 p10, p13, p14, p20 «Ты меня любишь?»).
+TEST(OffPanelTail, ShowsPastTheOvalOfABoxAtTheBorder) {
+    const glm::vec2 size { 300, 330 };
+    const float tail = 15;
+    for (const auto kind : { BubbleKind::SPEECH, BubbleKind::THOUGHT, BubbleKind::SHOUT, BubbleKind::WHISPER }) {
+        const Box box { { 300 - 120, 20 }, { 120, 50 } };   // flush with the right side
+        const auto voice = offPanelVoice(box, kind, size, Point { 1.08f, 0.35f }, tail);
+        EXPECT_FLOAT_EQ(voice.tip.x, size.x) << "the tail leaves by the side it was aimed at";
+        const glm::vec2 out = voice.tip - voice.box.center();
+        const float oval = voice.box.size.x * 0.5f * balloonOval(kind).scale;
+        EXPECT_GE(glm::length(out) - oval, tail - 0.5f) << "kind " << int(kind) << ": the tail hides in the balloon";
+        EXPECT_GE(voice.box.pos.x, 0.f);
+    }
+}
+
+TEST(OffPanelTail, LeavesABoxWithRoomAlone) {
+    const Box box { { 100, 100 }, { 80, 40 } };
+    const auto voice = offPanelVoice(box, BubbleKind::SPEECH, { 300, 330 }, Point { 1.08f, 0.35f }, 15);
+    EXPECT_EQ(voice.box.pos, box.pos);
+}
+
+TEST(OffPanelTail, OfAPlacedBoxReachesPastTheBorder) {
+    const glm::vec2 size { 300, 330 };
+    const Box box { { 300 - 120, 20 }, { 120, 50 } };
+    const auto voice = offPanelVoice(box, BubbleKind::SPEECH, size, Point { 1.08f, 0.35f }, 15, true);
+    EXPECT_EQ(voice.box.pos, box.pos) << "the author's place stays";
+    EXPECT_GE(glm::length(voice.tip - box.center()) - box.size.x * 0.5f * balloonOval(BubbleKind::SPEECH).scale, 14.5f);
+}
+
+// «No tail» wins over a tail point: with both set (the editor's tail drag kept noTail) a joined cloud still drew its
+// trail, and a fixer had to make tailAt conditional to hide it (w13 c, ch5/Nika «слушай…»).
+TEST(OffPanelTail, NoTailBeatsATailPoint) {
+    Panel p { .rect = { 0, 0, 1, 1 } };
+    p.bubbles.push_back({ .speaker = "hero", .text = "а", .at = Point { 0.3f, 0.3f }, .noTail = true, .tailAt = Point { 0.6f, 0.6f } });
+    p.bubbles.push_back({ .speaker = "hero", .text = "б", .at = Point { 0.3f, 0.7f }, .noTail = true, .tailAt = Point { 1.05f, 0.7f } });
+    EXPECT_FALSE(tailsOffPanel(p.bubbles.back()));
+    const auto layout = layoutPanel(p, [](const Bubble&, float, float) { return glm::vec2(20, 10); }, [](const AString&) { return std::nullopt; });
+    ASSERT_EQ(layout.bubbles.size(), 2u);
+    for (const auto& b : layout.bubbles) EXPECT_FALSE(b.tail.hasValue());
+}
+
+// A face right by the balloon stopped the tail inside the oval: the line of a girl in her close-up had no tail at all
+// and read as narration (w17 a p51 «Я хочу остаться горничной…», p54 «…двенадцать»). The end keeps MIN_TAIL past the
+// outline, and turns to end beside the face rather than on it.
+TEST(OffPanelTail, TailByAFaceStillShows) {
+    const Box box { { 100, 100 }, { 100, 60 } };
+    const Box face { { 205, 60 }, { 200, 200 } };   // right by the box: its oval reaches into it
+    const float minTail = REF_WIDTH * MIN_TAIL;
+    for (auto kind : { BubbleKind::SPEECH, BubbleKind::THOUGHT }) {
+        const glm::vec2 tip = tailStop(box, kind, face.center(), { { "her", face } }, minTail);
+        const auto shape = tailShape(kind, box.size * 0.5f, tip - box.center(), 32, false);
+        EXPECT_GE(shape.shows(), minTail * 0.5f) << "kind " << int(kind);
+    }
+}
+
+// One outline, one tail: the tail of the first balloon of a join chain aimed through the second hid in it (w17 a p52
+// «Я знаю / Хочу»); it leaves from the second.
+TEST(OffPanelTail, JoinedChainTailLeavesFromTheBalloonItRunsInto) {
+    Panel p { .rect = { 0, 0, 1, 1 } };
+    p.bubbles.push_back({ .speaker = "her", .text = "а", .at = Point { 0.3f, 0.3f }, .tailAt = Point { 0.32f, 0.9f } });
+    p.bubbles.push_back({ .speaker = "her", .text = "б", .at = Point { 0.3f, 0.45f }, .join = true });
+    const auto layout = layoutPanel(p, [](const Bubble&, float, float) { return glm::vec2(120, 60); }, [](const AString&) { return std::nullopt; });
+    ASSERT_EQ(layout.bubbles.size(), 2u);
+    EXPECT_FALSE(layout.bubbles[0].tail.hasValue());
+    EXPECT_TRUE(layout.bubbles[1].tail.hasValue());
+}

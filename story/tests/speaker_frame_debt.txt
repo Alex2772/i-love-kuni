@@ -1,0 +1,7 @@
+# story/tests/SpeakerInFrameTest.cpp: lines whose speaker is marked in the art but cropped out while another marked head
+# is in. Format: <file> <count>, counted per file. Fix the crop (or the frame), lower the count. Off-screen voices that
+# are meant (a shout from the corridor) stay listed with a note.
+# ch5: her «тормоз» shout from the corridor, after she walked out of the towel frame
+# older lines, not yet fixed (wave 1 integration fixed ch4 Wedding/Bumps and the ch1 lap crop)
+# ch7 video calls: his voice from his own close-up beside Irina's crop (a tail to it), and «ты ей рассказал?!» from off
+# the right edge of Barsuk's close-up (meant)

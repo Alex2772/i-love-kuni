@@ -1,0 +1,3 @@
+# VN screens whose text box hides the subject of the frame (story/tests/VnTextBoxTest.cpp: how to fix). Fix the frame, delete the line. Format: file:line picture under-share subject. Counted per file. Only shrinks.
+ch5/EdgeEvening.cpp:49 edge/aisle_face 1.00 her hand at the chin
+ch5/EdgeEvening.cpp:52 edge/aisle_face 1.00 her hand at the chin

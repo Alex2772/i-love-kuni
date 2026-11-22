@@ -1,0 +1,1 @@
+# Panels that no click comes after: the page turns and they are never shown (PageFillTest.cpp). Add a text box after the panel, delete the line.

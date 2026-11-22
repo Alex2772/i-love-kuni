@@ -1,0 +1,5 @@
+# story/tests/ThoughtOwnerTest.cpp: thoughts of someone not drawn in the art, on a crop that shows exactly one other
+# marked face (the reader gives the cloud to that face). Format: <file> <count>, counted per file. Fix the frame (a crop
+# without that face) or make the line a box, lower the count.
+# interlude III is Kuni's POV, invisible: her clouds over him/the cat say what only she can think (reader waves read them as hers)
+# his thoughts over Kuni or another face, not yet looked at (found when the test came in, wave 2 C)

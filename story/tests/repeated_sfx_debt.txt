@@ -1,0 +1,1 @@
+# Same sfx text twice on one page from different lines (RepeatedSfxTest.cpp): one SFX per event, or spell the repeat differently. Fix, delete the line.

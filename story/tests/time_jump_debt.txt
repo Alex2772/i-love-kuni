@@ -1,0 +1,3 @@
+# Pages that start with a time stamp but turn like any page, on purpose (TimeJumpTest.cpp): «file:line  # why».
+# A real jump of hours/days: page(Transition::FADE) (vn: .enter = Transition::FADE) and delete the line.
+ch1/Pubert.cpp:82  # «Через минуту опять.»: a minute, the same scene

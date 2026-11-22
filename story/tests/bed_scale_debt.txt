@@ -1,0 +1,1 @@
+# Pictures of Papik in his mansion bed not yet drawn from the double-bed canon (story/tests/BedScaleTest.cpp). Fix: redraw as an edit of ch5/door_light, delete the line. Only shrinks.

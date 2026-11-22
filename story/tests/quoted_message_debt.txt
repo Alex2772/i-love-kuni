@@ -1,0 +1,2 @@
+# Story.QuotedMessageIsOnThePhone: a narration quotes a message written on the phone of its panel, the chat has no such
+# text. Known offenders of other chapters (the test went in with reader review w2a); fix and delete the line.

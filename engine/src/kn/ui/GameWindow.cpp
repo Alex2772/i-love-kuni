@@ -1,0 +1,629 @@
+#include "GameWindow.h"
+
+#include <AUI/Util/UIBuildingHelpers.h>
+#include <AUI/View/ASpacerExpanding.h>
+#include <AUI/Logging/ALogger.h>
+#include <AUI/Image/png/PngImageLoader.h>
+#include <AUI/IO/AFileOutputStream.h>
+
+#include <chrono>
+#include <ctime>
+#include <random>
+
+#include "kn/Censor.h"
+#include "kn/Lang.h"
+#include "kn/Paths.h"
+#include "kn/Registry.h"
+#include "kn/Resources.h"
+#include "kn/ui/AchievementLayer.h"
+#include "kn/ui/RaceView.h"
+#include "kn/ui/CreditsView.h"
+#include "kn/ui/TicTacToeView.h"
+#include "kn/ui/Widgets.h"
+
+using namespace declarative;
+using namespace ass;
+
+namespace kn {
+
+static constexpr auto LOG_TAG = "Game";
+
+uint32_t GameWindow::Draws::next(uint32_t n) {
+    if (mAhead.empty()) return fresh(n);
+    const Kept kept = mAhead.front();
+    mAhead.pop_front();
+    if (kept.n == n) return kept.value;
+    mAhead.clear();   // the story went another way than the scratch did
+    return fresh(n);
+}
+
+uint32_t GameWindow::Draws::ahead(size_t k, uint32_t n) {
+    // the scratch draws in order, k never skips past the kept ones
+    if (k < mAhead.size()) {
+        if (mAhead[k].n == n) return mAhead[k].value;
+        mAhead.resize(k);   // what was kept past a mismatch was for another way
+    }
+    mAhead.push_back({ .n = n, .value = fresh(n) });
+    return mAhead.back().value;
+}
+
+GameWindow::GameWindow(GameConfig config)
+  : AWindow(config.windowTitle, 540_dp, 810_dp),
+    mConfig(std::move(config)),
+    mFont { res::url("fonts/" + mConfig.fontFile) } {
+    mDirector.setDrawSource([this](uint32_t n) { return mDraws.next(n); });
+    mDirector.setUnlockedSource([this](const AString& id) { return mPersist.unlocks.contains(id); });
+    mAudio = _new<Audio>();
+    if (!mConfig.audio) mAudio->disable();
+    mGame = _new<GameView>(mConfig.fontFile, mConfig.shoutFontFile);
+    mPersist = Persist::load();
+    applySettings();
+
+    connect(mGame->advanceRequested, [this] {
+        if (skipping()) stopSkip();   // a click of the player stops the skip mode, as in Ren'Py
+        else advance();
+    });
+    connect(mGame->menuRequested, me::openGameMenu);
+    connect(mGame->stutterChanged, [this](bool on) { mAudio->stutter(on); });
+    connect(mGame->soundRequested, [this](const AString& id) { mAudio->sound(id); });
+    connect(mGame->achieved, [this](const Achievement& a) { award(a); });
+    connect(mGame->previousPageRequested, [this] {
+        if (mEdit && mState == "game" && currentPage() > 0) jumpToPage(currentPage() - 1);
+    });
+    connect(mGame->pageEdited, [this](const edit::PageEdit& e) {
+        auto report = edit::apply(edit::repositoryRoot(), e);
+        for (const auto& warning : report.warnings) ALogger::warn(LOG_TAG) << "edit: " << warning;
+        AString status = "written: " + AString::number(int(report.changed)) + " calls";
+        if (report.changed == 0 && report.warnings.empty()) status = "up to date";
+        if (!report.warnings.empty()) status += ", " + AString::number(int(report.warnings.size())) + " warnings (see log)";
+        ALogger::info(LOG_TAG) << "edit: " << status;
+        mGame->setEditStatus(status);
+    });
+    connect(keyDown, [this](AInput::Key key) {
+        if (key == AInput::TAB) {
+            if (mSkipToggled) stopSkip();
+            else startSkip(true);
+            return;
+        }
+        if (key == AInput::LCONTROL || key == AInput::RCONTROL) {
+            if (!skipping()) startSkip(false);
+            return;
+        }
+        if (key != AInput::ESCAPE) return;
+        if (mState == "credits" && mCredits) mCredits->skip();   // no menu over the roll: Esc skips it, like a click
+        else if (mState == "game" || mState == "choice" || mState == "minigame") openGameMenu();
+        else if (mState == "game_menu") closeGameMenu();
+        else if (mState == "confirm" && mConfirmNo) mConfirmNo();
+        else if (mState == "history" || mState == "save" || mState == "load" || mState == "settings" ||
+                 mState == "endings") back();
+    });
+
+    // quick menu: a strip under the page, so it never covers bubbles; off the bottom edge and away from the right
+    // one, so the rounded corner of an iPhone screen does not eat the button
+    const auto hudHeight = 38_dp;
+    mGame->setBottomInset(int(hudHeight.getValuePx()));
+    mHud = Vertical {
+        SpacerExpanding {},
+        Horizontal {
+            SpacerExpanding {},
+            mSkipSlot = Horizontal {} AUI_OVERRIDE_STYLE { Margin { 0, 8_dp, 0, 0 } },
+            mMenuSlot = Horizontal {},
+        } AUI_OVERRIDE_STYLE { FixedSize { {}, hudHeight }, Padding { 0, 32_dp, 8_dp, 0 }, ATextAlign::RIGHT },
+    } AUI_OVERRIDE_STYLE { Expanding() };
+
+    mOverlay = Centered {} AUI_OVERRIDE_STYLE { Expanding() };
+    mAchievements = _new<ui::AchievementLayer>(mFont, hudHeight + 8_dp);
+    // data/sound/achievement.ogg (tools/music/render.py): E G A of Kuni's theme on bells
+    connect(mAchievements->cardShown, [this] { mAudio->sound("achievement"); });
+    mAside = Vertical {} AUI_OVERRIDE_STYLE { Expanding() };
+    mAside->setVisibility(Visibility::GONE);
+    updateHud();
+
+    setContents(Stacked {
+        mGame AUI_OVERRIDE_STYLE { Expanding() },
+        mAside,
+        mOverlay,
+        mHud,
+        mAchievements,   // over the menus too: a card never waits for the player to close them
+    } AUI_OVERRIDE_STYLE {
+        BackgroundSolid { AColor(0.13f, 0.12f, 0.14f) },
+        Padding { 0 },   // setContents gives this style to the window: no default AWindow padding, the page goes up to the edges
+    });
+
+    if (mPersist.welcomed) showMenu();
+    else showWelcome();
+}
+
+void GameWindow::onFocusLost() {
+    AWindow::onFocusLost();
+    if (mState == "minigame" && mRace) openGameMenu();
+}
+
+AOptional<Director::Entry> GameWindow::resolve(const AString& entry) const {
+    if (entry.empty()) {
+        if (!mConfig.entry) return std::nullopt;
+        return Director::Entry(mConfig.entry);
+    }
+    auto it = sandboxes().find(entry);
+    if (it == sandboxes().end()) return std::nullopt;
+    return Director::Entry(it->second);
+}
+
+void GameWindow::setOverlay(_<AView> content) {
+    mOverlay->removeAllViews();
+    mAside->removeAllViews();   // a gesture's buttons go with any screen change; showInteraction puts them back
+    mAside->setVisibility(Visibility::GONE);
+    if (content) {
+        mOverlay->addView(content);
+        mOverlay->setVisibility(Visibility::VISIBLE);
+    } else {
+        mOverlay->setVisibility(Visibility::GONE);
+    }
+    mGame->setInputLocked(content != nullptr);
+    // a race that covers the page keeps it hidden (RaceView::onCovers); anything else shows it again
+    mGame->setVisibility(mRace && mRace->covers() ? Visibility::INVISIBLE : Visibility::VISIBLE);
+    // a minigame keeps «Меню»: a phone has no Esc to pause it; «Пропуск» has nothing to skip there
+    const bool minigame = mState == "minigame";
+    mHud->setVisibility(mState == "game" || mState == "choice" || minigame ? Visibility::VISIBLE : Visibility::GONE);
+    mSkipSlot->setVisibility(minigame ? Visibility::GONE : Visibility::VISIBLE);
+}
+
+void GameWindow::prepareForDump() {
+    mState = "dump";
+    setOverlay(nullptr);
+    mHud->setVisibility(Visibility::GONE);
+    mGame->setBottomInset(0);
+}
+
+bool GameWindow::inGame() const {
+    return !mDirector.pages().empty() && (mDirector.wait() == Wait::CLICK || mDirector.wait() == Wait::CHOICE) &&
+           mState != "menu" && mState != "ending";
+}
+
+template <typename F>
+void GameWindow::guarded(F&& f) {
+    try {
+        f();
+    } catch (const std::exception& e) {
+        // a broken story must not kill the app: log, back to menu, show the error there
+        mLastError = e.what();
+        ALogger::err(LOG_TAG) << "story error: " << e.what();
+        showMenu();
+    }
+}
+
+bool GameWindow::newGame(const AString& entry) { return load({ .entry = entry, .position = {} }); }
+
+bool GameWindow::load(const SaveSlot& slot) {
+    auto fn = resolve(slot.entry);
+    if (!fn) {
+        ALogger::err(LOG_TAG) << "no such entry: \"" << slot.entry << "\"";
+        return false;
+    }
+    mEntry = slot.entry;
+    mSafeSave = slot;
+    mDraws.clear();
+    mLastError.clear();
+    mFromGame = false;
+    mFuture.clear();
+    mSeenPages = 0;
+    mSkimming = false;   // the chapter did not start under the skip mode here
+    mState = "game";
+    dropMinigame();   // a race paused under the game menu must not hide the chapter loaded over it
+    setOverlay(nullptr);
+    bool fresh = slot.position == Position {};
+    guarded([&] {
+        auto result = mDirector.start(*fn, fresh ? nullptr : &slot.position);
+        if (mDirector.replayDiverged()) {
+            ALogger::warn(LOG_TAG) << "the story changed since the save; resumed at the last matching point";
+        }
+        handle(std::move(result));
+    });
+    focusOnTop();
+    return true;
+}
+
+void GameWindow::setEditMode(bool on) {
+    mEdit = on;
+    mGame->setEditMode(on);
+}
+
+namespace {
+/// A kn::interact: a gesture on the panel is the only option (Option::gesture among buttons is a real choice).
+bool isGestureOnly(const Director& d) {
+    return d.wait() == Wait::CHOICE && d.choiceStyle().interact && d.options().size() == 1;
+}
+}   // namespace
+
+AOptional<Page> GameWindow::completePage() const {
+    auto fn = resolve(mEntry);
+    if (!fn) return std::nullopt;
+    Director scratch;
+    scratch.setDrawSource([this, k = size_t(0)](uint32_t n) mutable { return mDraws.ahead(k++, n); });
+    scratch.setUnlockedSource([this](const AString& id) { return mPersist.unlocks.contains(id); });
+    auto position = mDirector.position();
+    scratch.start(*fn, &position);
+    Page last = scratch.page();
+    for (;;) {
+        StepResult r;
+        if (scratch.wait() == Wait::CLICK) r = scratch.advance();
+        else if (isGestureOnly(scratch)) r = scratch.choose(0);   // the gesture is made, the page reads on
+        else break;
+        if (r.newPage) break;
+        last = scratch.page();
+    }
+    return last;
+}
+
+void GameWindow::advance() {
+    if (mState != "game" || mDirector.wait() != Wait::CLICK) return;
+    if (!mSkipStep) mSkimming = false;   // a click read by hand: the chapter is not skimmed
+    guarded([&] {
+        if (!mEdit) {
+            handle(mDirector.advance());
+            return;
+        }
+        // `--edit`: the page is shown complete, a click leaves it: read through to the next page (or choice)
+        StepResult result;
+        do {
+            result = mDirector.advance();
+        } while (!result.newPage && result.wait == Wait::CLICK);
+        handle(std::move(result));
+    });
+}
+
+void GameWindow::startSkip(bool toggled) {
+    if (!mPersist.skipUnlocked() || mEdit || mState != "game") return;
+    mSkipToggled = mSkipToggled || toggled;
+    if (!mSkipTimer) {
+        mSkipTimer = _new<ATimer>(std::chrono::milliseconds(60));   // Ren'Py's skip delay is 75 ms
+        connect(mSkipTimer->fired, this, [this] { skipTick(); });
+        mSkipTimer->start();
+    }
+    updateSkipButton();
+}
+
+void GameWindow::stopSkip() {
+    if (auto timer = std::exchange(mSkipTimer, nullptr)) timer->stop();
+    mSkipToggled = false;
+    updateSkipButton();
+}
+
+void GameWindow::skipTick() {
+    const bool held = AInput::isKeyDown(AInput::LCONTROL) || AInput::isKeyDown(AInput::RCONTROL);
+    if (!mSkipToggled && !held) {
+        stopSkip();
+        return;
+    }
+    if (mState != "game" || mDirector.wait() != Wait::CLICK) {   // a choice, an ending, a menu
+        stopSkip();
+        return;
+    }
+    mSkipStep = true;
+    advance();
+    mSkipStep = false;
+    mGame->skipAnimations();
+    if (mState != "game" || !mClickSeen) stopSkip();   // the first new line is shown and read
+}
+
+void GameWindow::updateSkipButton() {
+    mSkipSlot->removeAllViews();
+    if (!mPersist.skipUnlocked()) return;
+    mSkipSlot->addView(ui::smallButton(mFont, tr("Пропуск"), [this] {
+        if (mSkipToggled) stopSkip();
+        else startSkip(true);
+    }, skipping()));
+}
+
+void GameWindow::updateHud() {
+    mMenuSlot->removeAllViews();
+    mMenuSlot->addView(ui::smallButton(mFont, tr("Меню"), [this] { openGameMenu(); }));
+    updateSkipButton();
+}
+
+void GameWindow::showSkipUnlocked(std::function<void()> next) {
+    setOverlay(Centered { ui::win95Dialog(mFont, tr("Автопролистывание"),
+                                          tr("Вам доступно автопролистывание: кнопка «Пропуск» под страницей (или Tab, или "
+                                             "зажатый Ctrl) листает уже прочитанное до нового текста или выбора."),
+                                          { ui::win95Button(tr("ОК"), std::move(next)) }) } AUI_OVERRIDE_STYLE {
+        Expanding(), BackgroundSolid { AColor(0, 0, 0, 0.35f) }, Padding { 0, 16_dp } });
+}
+
+void GameWindow::chooseOption(size_t index) {
+    // the minigame is a choice too: aui-remote (game.choose, game.replay) may decide it without playing
+    if (mState != "choice" && mState != "minigame" && mState != "credits") return;
+    if (!mDirector.choiceStyle().indexIsValue() && index >= mDirector.options().size()) return;
+    mState = "game";
+    if (mConfig.machine.regenerate && !mDirector.choiceStyle().fullScreen() && !mDirector.choiceStyle().interact) {
+        // the same choice point again: a load (a slot, the history, a pseudo-ending) took the player back to it
+        const auto p = mDirector.position();
+        AString key = mEntry + ":" + AString::number(p.steps);
+        for (const auto& c : p.choices) key += "," + AString::number(c.index);
+        if (++mChoiceMade[key] >= MachineAchievements::REGENERATE_TIMES) award(mConfig.machine.regenerate);
+    }
+    dropMinigame();
+    mGame->setInteraction(std::nullopt);   // made, or decided without it (aui-remote game.choose)
+    setOverlay(nullptr);
+    guarded([&] { handle(mDirector.choose(index)); });
+    focusOnTop();
+}
+
+void GameWindow::dropMinigame() {
+    mTicTacToe = nullptr;
+    mRace = nullptr;
+    mCredits = nullptr;
+}
+
+void GameWindow::focusOnTop() {
+    if (mRace) {
+        mRace->focus();
+        return;
+    }
+    if (mTicTacToe) {
+        mTicTacToe->focus();
+        return;
+    }
+    if (mCredits) {
+        mCredits->focus();
+        return;
+    }
+    mGame->focus();
+}
+
+bool GameWindow::isExtra() const {
+    if (mEntry.empty()) return false;
+    for (const auto& x : mConfig.menuExtras) {
+        if (x.entry == mEntry) return true;
+    }
+    return false;
+}
+
+void GameWindow::autosave() {
+    if (isExtra()) return;   // a reading from the menu is not the story: «Продолжить» must still lead to it
+    mPersist.autosave = SaveSlot { .entry = mEntry, .position = mDirector.position() };
+    mPersist.store();
+}
+
+/// Every chapter card is a restart point of its own: the player may go back to the start of any chapter reached.
+void GameWindow::saveChapterStart() {
+    const auto& page = mDirector.page();
+    if (!page.chapterTitle || mEntry != AString {}) return;   // sandboxes don't write real saves
+    SaveSlot slot { .entry = mEntry, .position = mDirector.position() };
+    for (auto& [title, s] : mPersist.chapterSaves) {
+        if (title == *page.chapterTitle) {
+            s = std::move(slot);
+            mPersist.store();
+            return;
+        }
+    }
+    mPersist.chapterSaves.push_back({ *page.chapterTitle, std::move(slot) });
+    mPersist.store();
+}
+
+void GameWindow::syncHistory() {
+    // pages reached again after a jump back eat the remembered future; a different page means the player took
+    // another path, and the future is gone
+    const auto& pages = mDirector.pages();
+    for (; mSeenPages < pages.size(); ++mSeenPages) {
+        if (mFuture.empty()) continue;
+        if (mFuture.front().start == pages[mSeenPages].start) mFuture.pop_front();
+        else mFuture.clear();
+    }
+}
+
+std::vector<PageRecord> GameWindow::history() const {
+    std::vector<PageRecord> all = mDirector.pages();
+    all.insert(all.end(), mFuture.begin(), mFuture.end());
+    return all;
+}
+
+size_t GameWindow::currentPage() const { return mDirector.pages().empty() ? 0 : mDirector.pages().size() - 1; }
+
+bool GameWindow::jumpToPage(size_t index) {
+    auto all = history();
+    if (index >= all.size() || !inGame()) return false;
+    std::deque<PageRecord> future(all.begin() + std::ptrdiff_t(index) + 1, all.end());
+    if (!load({ .entry = mEntry, .position = all[index].start })) return false;
+    mFuture = std::move(future);
+    mSeenPages = mDirector.pages().size();
+    return true;
+}
+
+void GameWindow::captureShot() {
+    mShot = nullptr;
+    mHud->setVisibility(Visibility::GONE);
+    AUI_DEFER { mHud->setVisibility(Visibility::VISIBLE); };
+    try {
+        redraw();
+        AImage image = getRenderingContext()->makeScreenshot();
+        if (image.width() == 0 || getSize().x == 0) return;
+        const float scale = float(image.width()) / float(getSize().x);
+        auto page = mGame->pageRect();
+        glm::uvec2 pos = glm::max(glm::vec2(0), (glm::vec2(mGame->getPositionInWindow()) + page.pos) * scale);
+        glm::uvec2 size = glm::min(glm::uvec2(page.size * scale), image.size() - pos);
+        image = image.cropped(pos, size);
+        // halve while it's big: a single linear downscale by a large factor skips most pixels
+        constexpr unsigned WIDTH = 200;
+        while (image.width() > WIDTH * 2) image = image.resizedLinearDownscale(image.size() / 2u);
+        image = image.resizedLinearDownscale({ WIDTH, std::max(1u, WIDTH * image.height() / image.width()) });
+        mShot = _new<AImage>(std::move(image));
+    } catch (const AException& e) {
+        ALogger::warn(LOG_TAG) << "can't capture a save thumbnail: " << e;
+    }
+}
+
+bool GameWindow::saveTo(unsigned slot) {
+    if (!inGame()) return false;
+    const auto& pages = mDirector.pages();
+    AString label = tr("стр.") + " " + AString::number(pages.size());
+    if (!pages.back().chapter.empty()) label = tr(pages.back().chapter) + " · " + label;
+    mPersist.slots[slot] = SaveSlot {
+        .entry = mEntry,
+        .position = mDirector.position(),
+        .time = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
+                    .count(),
+        .label = std::move(label),
+    };
+    mPersist.store();
+    auto thumb = Persist::thumbnail(slot);
+    try {
+        if (mShot) PngImageLoader::save(AFileOutputStream(thumb), *mShot);
+        else if (thumb.isRegularFileExists()) thumb.removeFile();
+        persistSaves();
+    } catch (const AException& e) {
+        ALogger::warn(LOG_TAG) << "can't write " << thumb << ": " << e;
+    }
+    return true;
+}
+
+bool GameWindow::loadFrom(unsigned slot) {
+    auto it = mPersist.slots.find(slot);
+    if (it == mPersist.slots.end()) return false;
+    auto copy = it->second;   // load() may touch mPersist via autosave
+    return load(copy);
+}
+
+void GameWindow::overrideLang(Lang l) {
+    mConfig.lang = l;
+    applySettings();
+}
+
+void GameWindow::applySettings() {
+    mAudio->setVolumes(mPersist.settings.musicVolume, mPersist.settings.soundVolume);
+    if (const auto l = mConfig.lang.valueOr(mPersist.settings.lang.valueOr(systemLang())); l != lang()) {
+        // the settings opened from the game menu: the story goes on in the other language
+        if (mFromGame && !mDirector.pages().empty() && (mDirector.wait() == Wait::CLICK || mDirector.wait() == Wait::CHOICE)) {
+            award(mConfig.machine.otherLanguage);
+        }
+        setLang(l);
+        mGame->retext();
+        if (mMenuSlot) updateHud();   // not built yet when the constructor applies the settings
+    }
+    mGame->setCensorProfanity(mPersist.settings.censorProfanity);
+    mGame->setCensorNudity(mPersist.settings.censorNudity);
+}
+
+AString GameWindow::shown(AStringView text) const {
+    AString t = tr(text);
+    return mPersist.settings.censorProfanity ? censorProfanity(t) : t;
+}
+
+void GameWindow::handle(StepResult result) {
+    syncHistory();
+    if (result.chapter) mAudio->forgetParked();   // a track of an earlier chapter starts over, not from where it was
+    if (result.music) mAudio->music(*result.music);
+    if (!skipping()) {
+        for (const auto& s : result.sounds) mAudio->sound(s);   // a skipped page would be a burst of every sound on it
+    }
+    if (result.loop) mAudio->soundLoop(result.loop->intro, result.loop->loop);
+    if (!result.unlocks.empty()) {
+        bool added = false;
+        for (const auto& id : result.unlocks) added = mPersist.unlocks.insert(id).second || added;
+        if (added) mPersist.store();
+    }
+    for (const auto& a : result.achievements) award(a);
+    machineAchievements(result);
+    if (mEdit && result.wait == Wait::CHOICE && isGestureOnly(mDirector)) {
+        // `--edit`: a gesture on the panel (kn::interact) is not clickable there; it is made, the page reads on
+        handle(mDirector.choose(0));
+        return;
+    }
+    // the tic-tac-toe, the race or the credits on a page of their own (kn::ticTacToe, kn::race, kn::credits): the manga
+    // page before them stays under
+    // the fade to black
+    const bool keepPage = result.wait == Wait::CHOICE && mDirector.choiceStyle().fullScreen() && mDirector.page().panels.empty();
+    if (keepPage) {
+        // the minigame overlay covers it
+    } else if (mEdit && result.wait != Wait::ENDING && result.wait != Wait::MENU && result.wait != Wait::FINISHED &&
+        result.wait != Wait::NONE) {
+        // no page turn, no bubble pop: the arrow shows the whole page at once
+        mGame->showStatic(completePage().valueOr(mDirector.page()));
+        mGame->setEditStatus({});
+    } else {
+        mGame->showPage(mDirector.page(), result.newPage);
+    }
+    std::vector<AString> toasts;
+    for (const auto& t : result.toasts) toasts.push_back(shown(t));
+    mGame->showToasts(toasts);
+
+    switch (result.wait) {
+        case Wait::CLICK:
+            mClickSeen = !mPersist.seen.insert(seenKey(mDirector.page())).second;   // stored with the next autosave
+            if (result.newPage) {
+                autosave();
+                saveChapterStart();
+            }
+            break;
+        case Wait::CHOICE:
+            autosave();
+            mSafeSave = mPersist.autosave;
+            showChoices(result.options);
+            break;
+        case Wait::ENDING:
+            showEnding(result.ending);
+            break;
+        case Wait::MENU:
+            showMenu();   // no card, nothing recorded, the autosave stays
+            break;
+        case Wait::FINISHED:
+        case Wait::NONE:
+            showEnding({ .kind = EndingKind::NORMAL, .title = {} });
+            break;
+    }
+}
+
+bool GameWindow::showAchievementCard(AStringView id) {
+    const auto it = std::ranges::find(mConfig.achievements, id, &Achievement::id);
+    if (it == mConfig.achievements.end()) return false;
+    mAchievements->show(*it);
+    return true;
+}
+
+void GameWindow::award(const Achievement& a) {
+    // the first time on this machine only; `--dump` pages never show it
+    if (!mPersist.achievements.insert(AString(a.id)).second) return;
+    mPersist.store();
+    if (mState == "dump") return;
+    mAchievements->show(a);
+}
+
+namespace {
+/// The hour of this machine's clock, 0..23.
+int localHour() {
+    const std::time_t now = std::time(nullptr);
+    const std::tm* t = std::localtime(&now);
+    return t ? t->tm_hour : -1;
+}
+}   // namespace
+
+void GameWindow::machineAchievements(const StepResult& result) {
+    const auto& machine = mConfig.machine;
+    if (mState == "dump" || mEdit) return;
+    if (result.chapter) {
+        if (mSkimming) award(machine.skim);
+        mSkimming = true;   // a new chapter: so far nothing was read by hand
+        if (mDirector.page().pov == Pov::KUNI && localHour() == 3) award(machine.night);   // «03:14 · проснись»
+    }
+    if (machine.idle && result.wait == Wait::CLICK) {
+        if (mIdleTimer) mIdleTimer->stop();
+        mIdleTimer = _new<ATimer>(std::chrono::duration_cast<std::chrono::milliseconds>(MachineAchievements::IDLE));
+        const auto steps = mDirector.position().steps;
+        connect(mIdleTimer->fired, this, [this, steps] {
+            if (auto timer = std::exchange(mIdleTimer, nullptr)) timer->stop();
+            // still on that very click, in the game (a menu over the page is not reading it)
+            if (mState == "game" && mDirector.wait() == Wait::CLICK && mDirector.position().steps == steps) award(mConfig.machine.idle);
+        });
+        mIdleTimer->start();
+    }
+}
+
+void GameWindow::back() {
+    if (mState == "settings") {
+        mPersist.welcomed = true;   // the first launch ends here, not on the warning: closed before, it starts again
+        mPersist.store();           // once on leaving, not on every slider move
+    }
+    if (mFromGame && inGame()) showGameMenu();
+    else showMenu();
+}
+
+}   // namespace kn

@@ -1,0 +1,23 @@
+# NEVER commit: maps real people to in-game names
+IRL_NAMES_MAPPING.md
+# the art that goes to itch.io only (extras.zip, kn/Resources.h)
+extras/
+
+build/
+cmake-build-*/
+.idea/workspace.xml
+*~
+mutter.log
+tools/music/.venv/
+tools/**/__pycache__/
+out/
+.claude/settings.local.json
+build-web/
+test.*
+reports/
+/build*
+deploy.sh
+
+# local leftovers
+rpid
+*-autosave.kra

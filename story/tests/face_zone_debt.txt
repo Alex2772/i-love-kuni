@@ -1,0 +1,6 @@
+# Lines on a face or by the wrong speaker (story/tests/FaceZoneTest.cpp). Fix the panel, delete the line. Format: KIND file:line. Counted per kind and file.
+TAIL_FACE prologue/NikaCall.cpp:45
+FACE_TOUCH prologue/Sterile.cpp:15
+TAIL_FACE prologue/Sterile.cpp:15
+FACE_TOUCH prologue/NikaCall.cpp:45
+FACE_TOUCH prologue/Persona.cpp:39

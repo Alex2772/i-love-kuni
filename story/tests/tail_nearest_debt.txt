@@ -1,0 +1,3 @@
+# Story.TailEndsNearestItsSpeaker: `<file> <count>` lines whose tail (automatic or by hand) ends nearer another
+# marked head than the speaker's (reader review w3 F #9). Files of other chapters when the test went in; fix and lower.
+story/src/story/debug/Bubbles.cpp 1

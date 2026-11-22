@@ -1,0 +1,75 @@
+#pragma once
+
+#include <kn/Story.h>
+
+/// Chapter 4 «Мэй». Files: data/img/ch4/, prompts and layout hints: docs/art/ch4.md.
+namespace story::img::ch4 {
+
+// 4.1 Mei
+KN_IMAGE(ch4, phone);         // his left hand with an empty phone screen: chats and notes are drawn by the engine
+KN_IMAGE(ch4, phone_night);   // the same phone at night: the notes «Ночью», Irina's «23:40»
+KN_IMAGE(ch4, mei_profile);   // Mei's profile photo on the phone: a candid shot by a window, not a catalogue
+KN_IMAGE(ch4, mei_call);      // the video call: Mei at night in her atelier, tired, warm, a half-sewn jacket on a mannequin
+KN_IMAGE(ch4, mei_call_laugh);   // the same call: she laughs, eyes shut, hand to her mouth («ахаха!»)
+KN_IMAGE(ch4, mei_call_shy);     // the same call: she looks away, tucks a strand behind her ear («можно я скажу глупость?»)
+KN_IMAGE(ch4, mei_cat);   // his camera turned to the cat on the sill: «Кот на подоконнике открывает один глаз»
+KN_IMAGE(ch4, face_suspect);
+KN_IMAGE(ch4, face_flattered);
+KN_IMAGE(ch4, mei_writes_first);   // on the sofa reading her first message: his face of the call was there too (three pages)
+KN_IMAGE(ch4, smile_phone);   // in the armchair, still smiling at the phone (p5 beside kuni_tray, w7-C)
+// 4.2 the wedding
+KN_IMAGE(ch4, kuni_tray);
+KN_IMAGE(ch4, kuni_reads);
+KN_IMAGE(ch4, kuni_reads_laugh);   // «Она смеётся. Уши — нет.»: laughing, the ears flat
+KN_IMAGE(ch4, kuni_reads_vein);   // manpu: the anger mark on Kuni's temple («Не называй меня так»)
+KN_IMAGE(ch4, kuni_reads_veins);   // manpu: his anger mark too, on «НЕ НАЗЫВАЙ МЕНЯ ТАК»
+KN_IMAGE(ch4, kuni_reads_flustered);   // «Да.»: blush, eyes down, ears drooping, the tail around her own leg
+// 4.3 Nika
+KN_IMAGE(ch4, nika_call);   // the sardonic half-smile, mid-gesture
+KN_IMAGE(ch4, nika_call_annoyed);   // venting about the supervisor
+KN_IMAGE(ch4, nika_call_sheepish);   // «…извини. я чё-то вывалила.», looking past the camera
+KN_IMAGE(ch4, nika_call_laugh);   // «вот да!»
+KN_IMAGE(ch4, nika_call_frown);   // «…не знаю. думала, тебе можно.»: puzzled, worried for him
+KN_IMAGE(ch4, nika_asleep);
+KN_IMAGE(ch4, light_under_door);
+KN_IMAGE(ch4, sister_door);   // «к сестре»: his door open, Kuni in the corridor, arms crossed
+// 4.4–4.5 the workshop, Yara
+KN_IMAGE(ch4, workshop);   // Irina in front, Yara tiny in the background (the test: the player may miss her)
+KN_IMAGE(ch4, irina_who);
+KN_IMAGE(ch4, workshop_kuni);   // workshop + Kuni by the hood: she came along to check the «sister»
+KN_IMAGE(ch4, irina_paint_back);   // 4.4: Irina at the hood, her back to him, «к тридцати…»
+KN_IMAGE(ch4, irina_paint_still);   // the same, the airbrush stopped: no spray («Аэрограф замолкает», w13 c)
+KN_IMAGE(ch4, papik_hood);   // 4.4: he alone at the hood, his face: «Капот я крашу третий месяц…» is his
+KN_IMAGE(ch4, papik_paints);   // 4.5: he paints badly, too far from the metal
+KN_IMAGE(ch4, yara_steps_in);   // 4.5: Yara walks over from her table, her hand on his: the lesson is hers
+KN_IMAGE(ch4, hand_over_hand);
+KN_IMAGE(ch4, yara_helmet);
+KN_IMAGE(ch4, yara_blow);   // she blows on the paint, turns the helmet under the lamp
+KN_IMAGE(ch4, yara_asks);   // «можно я завтра бокс возьму? своё доделать»
+KN_IMAGE(ch4, helmet_ears);
+KN_IMAGE(ch4, kuni_apron_hands);
+KN_IMAGE(ch4, kuni_shoulder);   // her face over his shoulder, staring at the cat ears on Yara's helmet
+// 4.6 the bumps
+KN_IMAGE(ch4, car_lap);
+KN_IMAGE(ch4, car_back);   // «Отступить»: she sits up beside him and buckles in
+KN_IMAGE(ch4, car_back_gloom);   // manpu: the same, her sulk with gloom lines (her face when she is seated back)
+KN_IMAGE(ch4, mirror_brow);
+// 4.7 the evening
+KN_IMAGE(ch4, fireplace);
+KN_IMAGE(ch4, fireplace_empty);
+KN_IMAGE(ch4, fireplace_papik);
+KN_IMAGE(ch4, towel_freeze);
+KN_IMAGE(ch4, towel_smile);   // «Она улыбается»: a closed-lips smile under the gloom, the eyes don't smile
+KN_IMAGE(ch4, towel_freeze_gloom);   // manpu: gloom hatching over her face after «Жаль не настоящая»
+KN_IMAGE(ch4, cat_mantel);
+KN_IMAGE(ch4, door_knock);
+KN_IMAGE(ch4, door_knock_sweat);   // manpu: cold sweat at the door
+KN_IMAGE(ch4, portrait_study);   // EveningPortrait: Kamori on the easel
+KN_IMAGE(ch4, kuni_wet_door);
+KN_IMAGE(ch4, kuni_wet_room);   // NotReal: behind her closed door, in her own room
+
+KN_IMAGE(ch4, kuni_wet_door_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch4, phone_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch4, phone_night_close);   // close-up (ArtDensityTest)
+
+}   // namespace story::img::ch4

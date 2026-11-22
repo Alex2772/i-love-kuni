@@ -1,0 +1,4 @@
+# A picked «quote» that is never said on the page after the choice (StoryTest.cpp, Story.PickedQuoteIsSaid): the author's
+# hand-made ch1/ch2 chats and the tarot questions. Say the line after the choice and delete it here.
+А она меня любит?
+А он меня любит?

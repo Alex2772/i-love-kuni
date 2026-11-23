@@ -603,7 +603,7 @@ public:
         const size_t samples = size / 2;
         auto* out = reinterpret_cast<int16_t*>(dst);
         const float rpmTarget = mVoice->rpm.load(std::memory_order_relaxed), gas = mVoice->throttle.load(std::memory_order_relaxed);
-        const float packTarget = mVoice->packRpm.load(std::memory_order_relaxed), near = mVoice->pack.load(std::memory_order_relaxed);
+        const float packTarget = mVoice->packRpm.load(std::memory_order_relaxed), packNear = mVoice->pack.load(std::memory_order_relaxed);
         const float volume = mVoice->volume.load(std::memory_order_relaxed);
         const float slide = mVoice->slide.load(std::memory_order_relaxed);
         for (size_t i = 0; i < samples; ++i) {
@@ -618,7 +618,7 @@ public:
             const float pulse = mPhase < 0.18f ? 1.f : -0.22f;
             mNoise = mNoise * 0.97f + (float(mRandom()) / float(std::minstd_rand::max()) - 0.5f) * 0.03f;
             const float own = (0.45f * saw + 0.4f * pulse) * (0.55f + 0.45f * gas) + mNoise * (1.5f + 3.f * gas);
-            const float pack = (2.f * mPackPhase - 1.f) * 0.35f * near;
+            const float pack = (2.f * mPackPhase - 1.f) * 0.35f * packNear;
             // a gentle low-pass: the harshness off the top
             mLow += ((own + pack) - mLow) * 0.35f;
             // the tyres: a wavering whine over a hiss, past the low-pass
@@ -841,7 +841,7 @@ RaceView::RaceView(RaceArgs args, AStringView fontFile, _<Audio> audio, bool tou
     mFont.fontRendering = FontRendering::ANTIALIASING;
     mFont.align = ATextAlign::LEFT;
     mMono = mFont;
-    mMono.font = layout::loadFont(layout::MONO_FONT);
+    mMono.font = layout::loadFont(layout::MONOSPACE_FONT);
     mImages.onLoaded = [this] { redraw(); };
     std::set<AString> keys;
     for (const auto& image : { mArgs.road, mArgs.sky, mArgs.kart, mArgs.air }) {

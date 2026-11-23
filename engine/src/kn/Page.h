@@ -61,8 +61,8 @@ struct Rect {
 struct Quad {
     Point tl { 0, 0 }, tr { 1, 0 }, br { 1, 1 }, bl { 0, 1 };
     [[nodiscard]] bool isRect() const noexcept {
-        auto near = [](Point a, Point b) { return std::abs(a.x - b.x) < 1e-3f && std::abs(a.y - b.y) < 1e-3f; };
-        return near(tl, { 0, 0 }) && near(tr, { 1, 0 }) && near(br, { 1, 1 }) && near(bl, { 0, 1 });
+        auto same = [](Point a, Point b) { return std::abs(a.x - b.x) < 1e-3f && std::abs(a.y - b.y) < 1e-3f; };
+        return same(tl, { 0, 0 }) && same(tr, { 1, 0 }) && same(br, { 1, 1 }) && same(bl, { 0, 1 });
     }
     [[nodiscard]] Point operator[](size_t i) const noexcept { return i == 0 ? tl : i == 1 ? tr : i == 2 ? br : bl; }
     Point& at(size_t i) noexcept { return i == 0 ? tl : i == 1 ? tr : i == 2 ? br : bl; }

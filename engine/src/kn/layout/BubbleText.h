@@ -16,7 +16,8 @@ namespace kn::layout {
 inline constexpr const char* DEFAULT_BUBBLE_FONT = "Heroika-Regular.otf";
 inline constexpr const char* SHOUT_BUBBLE_FONT = "Heroika-Bold.otf";
 /// Monospace of the screens and the terminal: Adwaita Mono, SIL OFL 1.1.
-inline constexpr const char* MONO_FONT = "AdwaitaMono-Regular.ttf";
+/// not MONO_FONT: wingdi.h #defines that one
+inline constexpr const char* MONOSPACE_FONT = "AdwaitaMono-Regular.ttf";
 
 /// Lettered SFX are drawn turned by this angle (radians, counter-clockwise on screen). The box of an SFX is the box of
 /// the turned word: the left end of a long word goes below its straight box, and a balloon placed under that box hid

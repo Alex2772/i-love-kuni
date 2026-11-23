@@ -58,7 +58,7 @@ _<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> 
 namespace {
 
 const ass::Font& monoFont() {
-    static const ass::Font font { res::url("fonts/" + AString(layout::MONO_FONT)) };
+    static const ass::Font font { res::url("fonts/" + AString(layout::MONOSPACE_FONT)) };
     return font;
 }
 

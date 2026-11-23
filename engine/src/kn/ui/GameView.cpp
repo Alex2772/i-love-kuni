@@ -69,7 +69,7 @@ GameView::GameView(AStringView fontFile, AStringView shoutFontFile) {
     mShoutFont.font = shoutFont;
     mBubbleFonts = kn::layout::BubbleFonts::make(font, shoutFont, 1000.f);
     mReferenceFonts = kn::layout::BubbleFonts::make(font, shoutFont, kn::layout::REF_WIDTH);
-    mMonoFont = kn::layout::loadFont(kn::layout::MONO_FONT);
+    mMonoFont = kn::layout::loadFont(kn::layout::MONOSPACE_FONT);
     mToastFont.font = AFontManager::inst().getDefaultFont();
     mPlaceholderFont.font = AFontManager::inst().getDefaultFont();
 }

@@ -19,6 +19,8 @@
 - define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+- define IRINA_WORK: burnt-orange work coveralls with the sleeves rolled up over a light t-shirt, small paint specks, worn grey sneakers, no respirator anywhere on her
 
 ## 6.1 Идеальное утро
 
@@ -218,7 +220,7 @@ full-w9 программист: «Ирина в холле особняка»). 
 - world: house
 - time: day
 - refs: ch7/phone_library_day docs/characters/irina/irina-face.png docs/locations/mansion/hall.webp
-- prompt: New panel for the same anime manga. {STYLE} A video call. Close to the camera, his LEFT hand comes in from the lower left (a silver steel wristwatch on the wrist) and holds by its left short edge the same black smartphone as in the first image, but turned sideways, in LANDSCAPE, big in the frame: the phone fills the middle two thirds of the picture, its screen faces the viewer straight-on; the hand grips only the left end of the phone: the thumb on the front near the left edge, the four fingers behind the phone, one hand with exactly one thumb. On the screen, with no interface, no captions and no words on it, live video from the phone's front camera: Irina from the second image (the same face, dark chestnut-brown hair in a low ponytail, brown eyes, tired eyes, a wry tired half-smile) in a plain dark grey jacket over a grey t-shirt, standing on the cold, grey-green stairwell landing of an ordinary apartment block with a closed metal flat door behind her, lit by a cold fluorescent light; she holds a homemade lattice pie in a dish up to the camera with one hand, looking straight into the camera, her eyebrows raised: she has just seen someone unexpected on the other end. Behind the phone, out of focus: the warm sunlit mansion hall from the third image (the staircase, the tall windows). The only person in the frame is Irina on the screen. {HANDS} {NOTEXT} {IPHONE}
+- prompt: New panel for the same anime manga. {STYLE} A video call. Close to the camera, his LEFT hand comes in from the lower left (a silver steel wristwatch on the wrist) and holds by its left short edge the same black smartphone as in the first image, but turned sideways, in LANDSCAPE, big in the frame: the phone fills the middle two thirds of the picture, its screen faces the viewer straight-on; the hand grips only the left end of the phone: the thumb on the front near the left edge, the four fingers behind the phone, one hand with exactly one thumb. On the screen, with no interface, no captions and no words on it, live video from the phone's front camera: {IRINA} (the woman of the second image, a wry tired half-smile) in a plain dark grey jacket over a grey t-shirt, standing on the cold, grey-green stairwell landing of an ordinary apartment block with a closed metal flat door behind her, lit by a cold fluorescent light; she holds a homemade lattice pie in a dish up to the camera with one hand, looking straight into the camera, her eyebrows raised: she has just seen someone unexpected on the other end. Behind the phone, out of focus: the warm sunlit mansion hall from the third image (the staircase, the tall windows). The only person in the frame is Irina on the screen. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.44 0.29 0.30 0.42
 - irina: 0.53 0.42
 
@@ -1121,14 +1123,27 @@ The frown over the same big diary she reads on every other frame of the stairs (
 - kuni: 0.50 0.40
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same.
 
-### stairs_ears_down_gloom
-«Уши опускаются. Пальцы так и держат уголок страницы.»: the ears down with the manga gloom, the diary open, a page corner
-between her fingers (stairs_ears_down_close hugged it shut).
+### stairs_ears_down_gloom_teal
+The previous `stairs_ears_down_gloom` (file in `art/base/ch6/`): the edit drifted her hair to light teal; the base of the
+hair-only fix below (w23 e, the pessimist reader p19; memory «Kuni hair drift»).
 - gen: edit stairs_ears_down_close
 - world: house
 - time: day
 - shows: опущенные уши; открытый дневник; пальцы на уголке страницы; штриховка уныния
 - prompt: {EDIT_STYLE} The same girl, the same face, the same drooping ears and the same camera. Change two things. First, the big brown diary in her arms is now OPEN, held low in front of her, and her fingers hold the corner of one cream page as if about to turn it but not turning it. Second, add the manga gloom: dark grey vertical hatching lines hanging down over her head from the top of the frame, a soft dark shadow over her eyes. Her small sad smile stays. {HANDS} {NOTEXT}
+- avoid: 0.02 0.02 0.30 0.25
+- kuni: 0.50 0.40
+- frozen: the old picture with the teal hair, kept as the base of the hair fix (w23 e)
+
+### stairs_ears_down_gloom
+«Уши опускаются. Пальцы так и держат уголок страницы.»: the ears down with the manga gloom, the diary open, a page corner
+between her fingers; her hair back to canon navy (w23 e: on stairs_ears_down_gloom_teal it was light teal).
+- gen: edit stairs_ears_down_gloom_teal
+- refs: docs/characters/kuni/kuni-face.png
+- world: house
+- time: day
+- shows: опущенные уши; открытый дневник; пальцы на уголке страницы; штриховка уныния
+- prompt: {EDIT_STYLE} Change ONLY her hair colour, nothing else: make her long hair dark navy-blue (deep dark blue, almost black-blue in the shadows) exactly like the hair of the girl in the second image, with only the last tips turning lighter sky-blue. No light teal, no cyan, no pale blue hair. Keep the same hair shape, the same face, eyes, drooping ears, the open diary, her fingers on the page corner, the dark gloom hatching over her head, the light and the composition. {HANDS} {NOTEXT}
 - avoid: 0.02 0.02 0.30 0.25
 - kuni: 0.50 0.40
 

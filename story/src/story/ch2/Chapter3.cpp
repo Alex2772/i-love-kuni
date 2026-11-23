@@ -11,6 +11,7 @@ Scene<Ch3Result> chapter3(Ledger& L, const Inv1Result& inv1, const Ch2Result& ch
     co_await chapter({ .title = "Глава 3. Чужие чаты" });
     Ch3Result r;
     r.peek = co_await ch3Breakfast(L);
+    co_await ch3Later();   // the sister once more before chapter 5
     r.pubert = co_await ch3Pubert(L, inv1);
     r.advice = co_await ch3Gallery(L);
     co_await ch3Records(L);

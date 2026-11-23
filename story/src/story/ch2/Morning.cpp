@@ -20,11 +20,13 @@ Scene<> masterStop() {
     co_await narrate("Берёт с тумбочки его телефон. Как свой.", Point { 0.17f, 0.2f }, 0.3f);   // a column top-left, not a strip (w17 b)
     co_await kuni(Say { .text = "так. паспорт… нету. «мама»…", .at = Point { 0.29f, 0.54f }, .tailAt = Point { 0.7f, 0.45f } });   // a bit higher: the English pair ran out of the panel bottom (layout pass 1)
     co_await kuni(Say { .text = "о. мама тебя знаешь как зовёт?", .at = Point { 0.29f, 0.8f }, .join = true, .tailAt = Point { 0.4f, 0.725f } });   // the pair under the caption column, off her face (w17 b)
-    panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "не смей", .at = Point { 0.6f, 0.15f }, .tailAt = Point { 0.5f, 0.42f } });
-    panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.3f }, .zoom = 2.2f });
+    // she says the name first (right), his «не смей» answers it (left): with his frame on the right it was read before
+    // the name it forbids (w22 b, reader 02 p. 3)
+    panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.3f }, .zoom = 2.2f });
     fx(Fx::SPARKLE);
-    co_await kuni(Say { .text = "■■■■~", .at = Point { 0.45f, 0.2f }, .tailAt = Point { 0.72f, 0.38f } });
+    co_await kuni(Say { .text = "■■■■~", .at = Point { 0.45f, 0.15f }, .tailAt = Point { 0.72f, 0.38f } });
+    panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "не смей", .at = Point { 0.6f, 0.25f }, .tailAt = Point { 0.5f, 0.42f } });   // lower than the name across the gutter (w22 b)
 }
 
 Scene<> masterOk() {

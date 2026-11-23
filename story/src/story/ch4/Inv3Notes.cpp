@@ -29,10 +29,12 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
         if (L.moments.has(Moment::FIRST_PURR)) lines.push_back("мурчит, когда сушишь волосы");
         seen = inv3::NotesKind {};
     } else if (about == 1) {
-        lines = { "спит у меня на коленях в машине" };
+        // the note of the day he stayed home has no car (ch4/Note.cpp)
+        lines = { L.notes.has(Note::KUNI_HOME_DAY) ? "целый день дома, и ей не скучно" : "спит у меня на коленях в машине" };
         seen = inv3::NotesOne {};
     } else {
-        lines = { "Ника: научрук Савельев. ненавидит", "Яра: шлем, синий металлик" };
+        lines = { "Ника: научрук Савельев. ненавидит" };
+        if (ch4.workshop()) lines.push_back("Яра: шлем, синий металлик");   // he never met her at home
         seen = inv3::NotesNone {};
     }
     if (ch4.list14()) lines.push_back("14. настоящая");
@@ -69,6 +71,7 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
         co_await narrate("Прочитано. Не им.", Point { 0.17f, 0.9f }, 0.3f);   // bottom left, after the «тык»: above it, it was read before the tap (w13 c)
     }
     else co_await narrate("Она убирает палец. Это не её сообщение.");
+    if (!ch4.workshop()) co_return read;   // he stayed home: there is no Yara in his phone
 
     // Yara's story: everything that goes through the phone she sees (docs/STORY.md «Что Куня видит»), and here, at night,
     // the jealousy she will not show at the workshop gets its words: the ears, the hands, the Saturday (5.6б «чужая краска»)

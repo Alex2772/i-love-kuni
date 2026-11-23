@@ -96,9 +96,9 @@ Scene<> code(const Ledger& L) {
     co_await narrate("я давно спрашивала в темноте: кто меня будит? вот кто.", Point { 0.34f, 0.44f }, 0.26f);   // down, off her taller question (w20 e)   // a narrow column: the wide box read as a strip (w13 e)   // the column of the page goes down the middle: his «люблю» under it, not right of it (passed zone)
     if (L.bonds.papikBondToKuni >= Thresholds::loveSlipBond) {
         // said, not an aside: in brackets it read as whispered or thought, and she answers it (full-w7-E2, both readers)
-        co_await papik(Say { .text = "…люблю тебя, кстати", .at = Point { 0.38f, 0.7f },
+        co_await papik(Say { .text = "…люблю тебя, кстати", .at = Point { 0.38f, 0.7f },   // under the column (on his chest it stood right of her question: manga order); the tail now ends on his body, not in the air by the collar (w23 e)
    // lower, under the taller column (w13 e)   // left under the column, not a stair right of it (w17 e)   // nearer him, still under the column (w20 e)
-                              .tailAt = Point { 0.72f, 0.38f } });   // to his collar: to the mouth the tail ran a stripe across the art (w17 e)   // shorter, up to his neck (w20 e)
+                              .tailAt = Point { 0.7f, 0.58f } });   // to his collar: to the mouth the tail ran a stripe across the art (w17 e)   // shorter, up to his neck (w20 e)
         co_await kuni(Say { .text = "…кстати, да?", .at = Point { 0.27f, 0.9f },   // lower with his line (w13 e)
                              .tailAt = Point { 0.13f, 0.62f } });   // by her, a short tail to her: it pointed at the globe (w17 e)
     }
@@ -152,7 +152,7 @@ Scene<> game(const Ledger& L) {
     panel({ .rect = { 0, 0.4f, 0.45f, 0.3f }, .bg = img::inv5::proxy_turn, .focus = { 0.3f, 0.45f }, .zoom = 2.0f });
     co_await narrate("потом играет. я смотрю через плечо, как он проходит меня.", Point { 0.4f, 0.82f });
     // the screenshot up close: on the whole desk its lines were unreadable (full-w8-E2, muzhik30)
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::inv5::old_ending, .focus = { 0.6f, 0.5f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::inv5::old_ending, .focus = { 0.64f, 0.47f }, .zoom = 2.8f });   // closer, on the title of the ending: at 1.6 «истинная концовка» on the screen was too small to read (w23 e)
     co_await narrate("истинная концовка.", Point { 0.85f, 0.15f });
 
     // «в моей концовке он не один. рядом — кто-то настоящий. не я.» is gone with its panel (author 2026-11-14): in the
@@ -167,7 +167,7 @@ Scene<> game(const Ledger& L) {
     co_await papik(Say { .text = "сюжет кучей, персонажи не растут. что автор хотел сказать — хз.", .at = Point { 0.175f, 0.525f }, .join = true, .width = 0.34f, .tailAt = Point { 0.275f, 0.1875f } });
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::inv5::cabinet_retort, .focus = { 0.62f, 0.45f } });   // her snap back, arms crossed: the crop of proxy_turn smiled with an open hand (author)
     co_await kuni(Say { .text = "я этот сюжет собрала из ваших же историй. мне люди писали.", .at = Point { 0.775f, 0.25f }, .width = 0.48f, .tailAt = Point { 0.36f, 0.36f } });
-    co_await kuni(Say { .text = "че не нравится?", .at = Point { 0.78f, 0.74f }, .join = true, .width = 0.44f });   // the second cloud of her line: joined under the first, no tail of its own (its tail ran up across the frame: TAIL)
+    co_await kuni(Say { .text = "че не нравится?", .at = Point { 0.78f, 0.55f }, .join = true, .width = 0.44f });   // the second cloud of her line: joined under the first, no tail of its own (its tail ran up across the frame: TAIL)   // up against the first cloud: low, it read as a separate line (w23 e)
     // his face in the frame, on the right, the box beside it (cut at the chin, the line had no one to come from; on
     // proxy_turn the box over him hid his face): his smile at the laptop in the same study at night
     panel({ .rect = { 0, 0.5f, 0.5f, 0.33f }, .bg = img::inv5::work_night, .focus = { 0.5145f, 0.5299f }, .zoom = 1.3f });   // lower: her blush under it was a slit cut at the nose (w20 e)
@@ -250,10 +250,10 @@ Scene<> proof(const Ledger& L) {
     // the same night as the study (🌙: the interlude is at night, author 2026-11-14)
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::inv5::mirror_hair, .focus = { 0.5f, 0.5f } });
     sound("shimmer");
-    co_await narrate("другие волосы.", Point { 0.8f, 0.09f }, 0.32f);   // top right, over her reflection's ears: the later boxes stay left of and under it (w17 e)
+    co_await narrate("другие волосы.", Point { 0.84f, 0.11f }, 0.18f);   // a narrow column: one line across read as a strip (w23 e)   // top right, over her reflection's ears: the later boxes stay left of and under it (w17 e)
     // «ухо дёргается вовремя» read as nothing (full-w5-E2): the ear is hers as before, the hair is not
     co_await kuni(Say { .text = "…ахуеть", .at = Point { 0.68f, 0.64f }, .tailAt = Point { 0.5f, 0.36f } });   // apart from the box above (w17 e)   // down-left off her pink reflection in the mirror, the tail to her mouth (w20 e)
-    co_await narrate("ухо — моё. волосы — нет.", Point { 0.76f, 0.883f }, 0.32f);   // with «ахуеть» left: not right of it (w20 e)
+    co_await narrate("ухо — моё. волосы — нет.", Point { 0.56f, 0.9f }, 0.24f);   // a narrow column left under «ахуеть»: the wide one was a strip (w23 e)   // with «ахуеть» left: not right of it (w20 e)
    // after «ахуеть», over the mirror   // a hair left: not past the first box's right edge (w17 e)
 }
 

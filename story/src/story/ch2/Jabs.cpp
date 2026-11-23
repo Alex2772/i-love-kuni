@@ -31,13 +31,15 @@ Scene<ch2::Jabs> ch2Jabs(Ledger& L) {
     }, { .prompt = "Найдите сахарницу, либо выберите альтернативную реплику" });
     switch (jabs.first) {
         case ch2::Jab1::MEMORY:
-            // the bottom row split: the jab on her, his thought on his own face (full-w8 leftovers: two strips per page)
-            panel({ .rect = { 0.38f, 0.5f, 0.62f, 0.5f }, .bg = img::ch2::kitchen_jab, .focus = { 0.45f, 0.4f }, .zoom = 1.6f });
-            co_await papik(Say { .text = "чё-то память девичья, ты в курсе?", .at = Point { 0.3f, 0.12f }, .width = 0.42f, .tailAt = Point { -0.05f, 0.2f } });   // the tail goes left, to his own frame: off the right edge it was a third voice (both readers of ch2_bubbles p. 5)
-            co_await kuni(Say { .text = "у меня её вообще нет", .at = Point { 0.24f, 0.4f }, .tailAt = Point { 0.42f, 0.32f } });
-            co_await kuni(Say { .text = "зато у тебя есть. и что толку.", .at = Point { 0.26f, 0.62f }, .join = true, .tailAt = Point { 0.4f, 0.44f } });
-            panel({ .rect = { 0, 0.5f, 0.38f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.4f } });
-            co_await papik(Say { .text = "…справедливо, сука", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.85f }, .tailAt = Point { 0.5f, 0.6f } });
+            // three frames: the jab in his own on the right, read first; her answer on her; his thought on his face
+            // again under it. The jab straddled the gutter of her frame and read as hers (author 2026-11-22, EDITS #41, w22 b)
+            panel({ .rect = { 0.62f, 0.5f, 0.38f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
+            co_await papik(Say { .text = "чё-то память девичья, ты в курсе?", .at = Point { 0.5f, 0.66f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.42f } });   // on his chest, under his face (w22 b)
+            panel({ .rect = { 0, 0.5f, 0.62f, 0.3f }, .bg = img::ch2::kitchen_jab, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });
+            co_await kuni(Say { .text = "у меня её вообще нет", .at = Point { 0.82f, 0.18f }, .width = 0.32f, .tailAt = Point { 0.56f, 0.3f } });   // right of her face over the stove, read first in her frame (w22 b)
+            co_await kuni(Say { .text = "зато у тебя есть. и что толку.", .at = Point { 0.82f, 0.62f }, .join = true, .width = 0.32f, .tailAt = Point { 0.56f, 0.4f } });   // under the first, on the stove: on the left it lay on her face (w22 b)
+            panel({ .rect = { 0, 0.8f, 0.62f, 0.2f }, .bg = img::ch3::papik_kitchen, .focus = { 0.4f, 0.3f }, .zoom = 1.4f });
+            co_await papik(Say { .text = "…справедливо, сука", .kind = BubbleKind::THOUGHT, .at = Point { 0.19f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.4f, 0.4f } });   // left of his face in a strip of his own (w22 b)
             break;
         case ch2::Jab1::ELBOW:
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::kitchen_jab, .focus = { 0.4f, 0.4f }, .zoom = 1.6f });

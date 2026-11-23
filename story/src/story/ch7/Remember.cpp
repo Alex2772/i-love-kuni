@@ -38,7 +38,7 @@ struct Flash {
 Scene<> playNow(const Flash& f, float y, float h, bool first, const AString& intro) {
     const float split = h * 0.42f;
     panel({ .rect = { 0, y, 1, split }, .bg = f.bg, .focus = f.focus, .tone = Tone::MONO });
-    if (first) co_await narrate(intro, Point { 0.42f, 0.1f }, 0.54f);
+    if (first) co_await narrate(intro, Point { 0.5f, 0.14f }, 0.3f);   // a narrow column: the wide row read as a strip (w23 e)
     co_await narrate(f.lead, Point { 0.3f, first ? 0.75f : 0.5f }, 0.5f);   // left, off Yara's face top right
     panel({ .rect = { 0, y + split, 1, h - split }, .bg = *f.now, .focus = { 0.5f, 0.45f } });
     // her head at about (0.33, 0.48) of the frame, his at (0.66, 0.36): her lines left, his right
@@ -60,8 +60,8 @@ Scene<> play(const Flash& f, int index, int total, const AString& intro) {
     panel({ .rect = { 0, y, 1, full ? 1.f : 0.5f }, .bg = f.bg, .focus = f.focus, .tone = Tone::MONO });
     if (f.screen) screen(*f.screen);
     // the intro is a row of its own across the top: on the left beside her right line, it was not clear which came first
-    if (index == 0) co_await narrate(intro, Point { 0.42f, 0.08f }, 0.54f);
-    const float top = index == 0 ? 0.31f : 0.14f;   // below the intro on the first one
+    if (index == 0) co_await narrate(intro, Point { 0.7f, 0.08f }, 0.36f);   // a narrow box in the top right corner, read first, off her line under it on the left: the wide row read as a strip (w23 e)
+    const float top = index == 0 ? 0.31f : 0.14f;   // below the intro on the first one (0.34 put her line on her face in shirt_cover, w23 e)
     const float her = f.herLeft ? 0.25f : 0.78f, him = f.herLeft ? 0.75f : 0.25f;
     if (!f.lead.empty()) co_await narrate(f.lead, Point { f.herLeft ? 0.27f : 0.73f, top + 0.04f }, 0.4f);   // her line set below it (herAt)
     if (!f.herSfx.empty()) co_await sfx(f.herSfx, Point { 0.78f, top });

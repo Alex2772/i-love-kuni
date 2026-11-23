@@ -19,12 +19,13 @@ Scene<> prNikaMeet() {
     co_await he(Say { .text = "Ответить? Нет. Да.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.22f, 0.4f } });   // under the back of his head
 
     panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::prologue::monitor_side, .focus = { 0.5f, 0.5f } });
-    screen(sc::comments({ "ты: Изя опять всё перепутал. как всегда", "nika_msk: а ты с какой скоростью замечаешь? 1.5x?", "ты: с такой, с какой он путает", "nika_msk: бедный Изя, у него такой внимательный враг",
+    // the same thread scrolled on: her first comment stays line 3, as in the frame above (w22 a: it changed between frames)
+    screen(sc::comments({ "nika_msk: лучший выпуск. наконец без воды", "ты: Изя опять всё перепутал. как всегда", "nika_msk: а ты с какой скоростью замечаешь? 1.5x?", "ты: с такой, с какой он путает", "nika_msk: бедный Изя, у него такой внимательный враг",
                           "ты: он мне должен", "nika_msk: нет. тут ты неправ. и не спорь" }));
     co_await narrate("Слово за слово. Всё злее.", Point { 0.16f, 0.84f }, 0.25f);   // over his arm: on the right it hid the chat
 
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::prologue::face_startle_flash, .focus = { 0.5f, 0.42f }, .zoom = 1.5f });
-    co_await narrate("Она ему возражает. В комментариях, при всех.", Point { 0.42f, 0.31f }, 0.36f);   // a step left and up, a bit wider: the English box reached his brow and touched the cloud below (w20 a)   // narrower, on the flash left of his face: the 0.42 box lay as a strip (w16 a)   // left, on the flash: on the right it lay on his brow and eye (w12 a EN + FaceZoneTest)
+    co_await narrate("Она ему возражает. В комментариях, при всех.", Point { 0.44f, 0.3f }, 0.32f);   // right edge kept left of his brow, left edge past the cloud below and the box above (w20 a)   // narrower, on the flash left of his face: the 0.42 box lay as a strip (w16 a)   // left, on the flash: on the right it lay on his brow and eye (w12 a EN + FaceZoneTest)
     co_await he(Say { .text = "Мне. Возразили. И никто не умер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.9f }, .tailAt = Point { 0.6f, 0.8f } });   // a step lower: the English cloud touched the box (w20 a); under and left of the box, the trail under it to his face (w16 a)
 
     page();

@@ -50,7 +50,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     panel({ .rect = { 0.45f, 0, 0.55f, 0.5f }, .bg = img::ch3::mirror_butt, .focus = { 0.5f, 0.5f } });
     panel({ .rect = { 0, 0, 0.45f, 0.5f }, .bg = img::ch3::mirror_butt_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::ch3::mirror_butt_vein, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });   // the anger vein at his head (full-w8 leftovers)
-    co_await papik(Say { .text = "Куня", .kind = BubbleKind::SHOUT, .at = Point { 0.45f, 0.5f }, .width = 0.45f, .tailAt = Point { 0.3f, 0.06f } });   // to him in the mirror: up to his head off the top; its tail went left, to Kuni's frame (w18 b)
+    co_await papik(Say { .text = "Куня", .kind = BubbleKind::SHOUT, .at = Point { 0.33f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.04f } });   // smaller, up-left: the huge burst filled his back, the anger vein stays clear (w22 b, reader 02 p. 70)   // to him in the mirror: up to his head off the top; its tail went left, to Kuni's frame (w18 b)
     panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::ch3::flour_kitchen, .focus = { 0.57f, 0.4f }, .zoom = 1.6f });
     co_await kuni(Say { .text = "?", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.5f, 0.3f } });   // over her head
 

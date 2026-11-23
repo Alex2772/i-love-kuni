@@ -1,4 +1,3 @@
 # Tails that do not show (story/tests/FaceZoneTest.cpp, Story.TailShowsPastItsBalloon). Fix the panel, delete the line. Format: KIND file:line. Counted per kind and file.
 # TRAIL_OUT (w20 d): an off-frame thinker's cloud now steps in from the border (offPanelVoice); these two aim inside the frame past its edge.
-TRAIL_OUT ch1/Walk.cpp:39
 TRAIL_OUT prologue/Night.cpp:39

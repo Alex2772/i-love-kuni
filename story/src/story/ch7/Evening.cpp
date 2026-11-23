@@ -51,7 +51,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
                 panel({ .rect = { 0, 0, 0.5f, 1 }, .bg = her, .focus = { 0.51f, 0.45f } });
                 if (with) {
                     // 💀 SELF_LOW: no flirt, as on the hands page
-                    co_await kuni(Say { .text = fading(L) ? "три недели. хорошо. буду на экране." : "три недели? успею придумать, как посимпотичнее висеть на экране~", .at = Point { 0.5f, 0.15f }, .width = 0.8f, .tailAt = Point { 0.45f, 0.25f } });   // wide and low over her head: the tall oval lay on her ears (w16 e)
+                    co_await kuni(Say { .text = fading(L) ? "три недели. хорошо. буду на экране." : "три недели? успею придумать, как посимпатичнее отображаться на экране~", .at = Point { 0.5f, 0.15f }, .width = 0.8f, .tailAt = Point { 0.45f, 0.25f } });   // wide and low over her head: the tall oval lay on her ears (w16 e)
                     co_await narrate("До пятницы ещё жить и жить.", Point { 0.5f, 0.92f }, 0.6f);
                 } else {
                     co_await kuni(Say { .text = "…экраном вниз. поняла.", .kind = BubbleKind::WHISPER, .at = Point { 0.5f, 0.09f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.22f } });   // a column: at 0.85 the one-line whisper was a banner (layout pass 1)
@@ -81,7 +81,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         for (;;) {
             co_await c7Portrait(L, streak);
             if (streak >= T::kamoriStreak) {
-                co_await pseudoKamori(L);
+                co_await pseudoKamori(L, ch4.workshop());
                 co_return ch7::Party {};
             }
             auto more = co_await choose<ch7::Kamori>(L, {

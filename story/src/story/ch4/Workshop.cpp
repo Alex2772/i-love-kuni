@@ -14,7 +14,7 @@ Scene<> ch4Workshop(Ledger& L) {
     page();
     // a wide establishing strip, then a taller frame on her: two equal halves were a monotone page (reader wave w7-C)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch4::workshop_kuni, .focus = { 0.55f, 0.5f } });
-    co_await narrate("Мастерская. Пахнет растворителем. На стойке капот его старого американца.", Point { 0.47f, 0.13f }, 0.3f);   // on the ceiling between the two of them, over the hood, wide enough to stay short: on the floor it covered her in the back (w16 c)   // a column, not a strip: the 4-line strip read as a banner (w20 c)
+    co_await narrate("Мастерская. Пахнет растворителем. На стойке капот его старого американца.", Point { 0.47f, 0.74f }, 0.3f);   // on the ceiling between the two of them, over the hood, wide enough to stay short: on the floor it covered her in the back (w16 c)   // a column on the floor under the hood stand, between Irina and Kuni: the 4-line strip read as a banner, and between the three faces there is no room for a column (w20 c)
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::ch4::workshop_kuni, .focus = { 0.6f, 0.45f }, .zoom = 1.8f });   // close-up on her: she is here
     // Irina stands in this very frame: «на дверь, откуда выйдет сестра» read as a mistake, not a joke (reader wave w5-C)
     co_await narrate("Куня поехала с ним. Всю дорогу молчала.", Point { 0.82f, 0.14f }, 0.3f);
@@ -24,18 +24,18 @@ Scene<> ch4Workshop(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch4::workshop, .focus = { 0.35f, 0.5f } });
     co_await narrate("Ирине тридцать один.", Point { 0.45f, 0.2f }, 0.26f);
     co_await irina(Say { .text = "ты похудел", .at = Point { 0.55f, 0.55f }, .tailAt = Point { 0.25f, 0.3625f } });
-    // his answer on his own face (right, read first), her answer on her close-up, his thought on him and the hood (left):
-    // from her frame his tail ran across the gutter into his (w20 c, both readers and the letterer); next to her face
-    // the thought read as hers, on the hood alone too (reader waves w1-C, w2-C, w3-C; Story.ThoughtIsNotOnSomeoneElsesFace
-    // and Story.ThoughtHasItsThinker)
+    // his answer on his own face (the tall right column, read first), her answer on her close-up above, his thought on
+    // him and the hood below it: from her frame his tail ran across the gutter into his (w20 c, both readers and the
+    // letterer); next to her face the thought read as hers, on the hood alone too (reader waves w1-C, w2-C, w3-C;
+    // Story.ThoughtIsNotOnSomeoneElsesFace and Story.ThoughtHasItsThinker)
     panel({ .rect = { 0.64f, 0.45f, 0.36f, 0.55f }, .bg = img::ch4::papik_hood, .focus = { 0.36f, 0.3f }, .zoom = 1.6f });
     co_await papik(Say { .text = "Я жру как обычно", .at = Point { 0.62f, 0.1f }, .width = 0.62f, .tailAt = Point { 0.5f, 0.24f } });   // on the wall over his shoulder, the tail to his mouth on his own frame (w20 c)
-    panel({ .rect = { 0.32f, 0.45f, 0.32f, 0.55f }, .bg = img::ch4::workshop, .focus = { 0.2f, 0.32f }, .zoom = 1.3f });
-    co_await irina(Say { .text = "вот именно", .at = Point { 0.5f, 0.12f }, .width = 0.7f, .tailAt = Point { 0.62f, 0.3f } });   // a step under his line across the gutter (w20 c)
-    panel({ .rect = { 0, 0.45f, 0.32f, 0.55f }, .bg = img::ch4::papik_hood, .focus = { 0.42f, 0.5f } });
-    // under his face, not on his mouth
+    panel({ .rect = { 0, 0.45f, 0.64f, 0.27f }, .bg = img::ch4::workshop, .focus = { 0.25f, 0.3f }, .zoom = 1.6f });   // a wide frame: her face no longer fills it (w20 c)
+    co_await irina(Say { .text = "вот именно", .at = Point { 0.76f, 0.3f }, .width = 0.32f, .tailAt = Point { 0.56f, 0.45f } });   // right of her face, a step under his line across the gutter (w20 c)
+    panel({ .rect = { 0, 0.72f, 0.64f, 0.28f }, .bg = img::ch4::papik_hood, .focus = { 0.45f, 0.4f } });
+    // right of his face, over the hood
     co_await papik(Say { .text = "Третий месяц крашу. Можно за неделю. Но тогда суббот не будет.", .kind = BubbleKind::THOUGHT,
-                         .at = Point { 0.5f, 0.76f }, .width = 0.86f, .tailAt = Point { 0.5f, 0.42f } });   // the narrow frame (w20 c)
+                         .at = Point { 0.74f, 0.5f }, .width = 0.48f, .tailAt = Point { 0.45f, 0.3f } });   // under her frame, not left of it: in the narrow frame left of hers it stood above her line (w20 c)
 
     page();
     panel({ .rect = { 0.35f, 0, 0.65f, 0.55f }, .bg = img::ch4::irina_who, .focus = { 0.5f, 0.4f } });
@@ -46,7 +46,7 @@ Scene<> ch4Workshop(Ledger& L) {
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch4::workshop_kuni, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });   // «Куня и Ирина смотрят друг на друга»: both in the frame
     co_await irina(Say { .text = "у моего брата?", .at = Point { 0.62f, 0.08f }, .tailAt = Point { 0.36f, 0.18f } });
     co_await narrate("Обе молчат. Только компрессор за стеной.", Point { 0.6f, 0.315f }, 0.36f);   // the sound is named: the compressor is off the frame (reader review w10 c: «тук-тук-тук» without a source)
-    co_await sfx("тух-тух", Point { 0.555f, 0.555f });   // the compressor heard, not only told (reader wave w7-C)   // two beats of a motor, on the wall between them: «тук-тук-тук» lay on her respirator and Kuni's arms and read as a knock (w20 c, two readers)
+    co_await sfx("тух-тух", Point { 0.22f, 0.1f });   // the compressor heard, not only told (reader wave w7-C)   // two beats of a motor, on the ceiling over her head, from behind the wall: «тук-тук-тук» lay on her respirator and Kuni's arms and read as a knock (w20 c, two readers)
     // the suspicion is drawn on the frame above; here Irina already softens to the reader (w8-C: «с подозрением» under her smile)
     co_await narrate("Потом обе смотрят на него.", Point { 0.594f, 0.775f });
     co_await irina(Say { .text = "…ну наконец-то хоть кто-то его кормит", .at = Point { 0.1596f, 0.85f }, .tailAt = Point { 0.3f, 0.3f } });   // clearly lower than «Потом обе…»: its top stood higher, it was read first (layout pass 1)

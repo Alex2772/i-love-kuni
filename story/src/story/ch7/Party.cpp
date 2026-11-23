@@ -59,9 +59,9 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch7::icebreaker_irl2, .focus = { 0.5f, 0.45f } });
     // the scene box first, on the right (n_baby: the shout on the right was read before «Кухня…»)
     // the art is a crowd: «четыре пары» is the party's name, the flat fills up anyway (full-w6-G p39)
-    co_await narrate("Кухня, толпа. Нужны обе руки. Телефон — в карман, экраном вниз.", Point { 0.78f, 0.13f }, 0.36f);   // a column: the strip (w16 e)
+    co_await narrate("Кухня, тесно. Нужны обе руки. Телефон — в карман, экраном вниз.", Point { 0.78f, 0.13f }, 0.36f);   // a column: the strip (w16 e)   // «тесно», not «толпа»: a party of four couples, the art thinned to ~9 people (w23 e)
     co_await barsuk(Say { .text = "кто за льдом? там в морозилке!", .at = Point { 0.81f, 0.47f }, .width = 0.32f, .tailAt = Point { 0.6f, 0.45f } });   // on the fridge beside him: under him it lay on his beard (FACE_TOUCH); on the left its tail crossed him (the hoodie)   // up off the sfx «пардон-пардон» (w13 e: BubblesAppearInMangaOrder)
-    co_await sfx("пардон-пардон", Point { 0.42f, 0.73f });   // down: at 0.66 «дон» lay on «кто за льдом» (w20 e)   // up across the bodies, off the joined hands that are the gag of the page (w20 e)   // bottom left on the crowd's backs, off the clasped hands (w16 e)   // up: the two English lines ran into the next row (w13 e EN)   // under the crowd, not through Barsuk's line (sfxCoverError)
+    co_await sfx("пардон-пардон", Point { 0.25f, 0.82f }, 0.42f);   // smaller and left: its end lay on the joined hands, the gag of the page (w23 e)   // down and left: at 0.66/0.73 «дон» lay on «кто за льдом» (w20 e)   // up across the bodies, off the joined hands that are the gag of the page (w20 e)   // bottom left on the crowd's backs, off the clasped hands (w16 e)   // up: the two English lines ran into the next row (w13 e EN)   // under the crowd, not through Barsuk's line (sfxCoverError)
 
     panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.3f }, .bg = img::ch7::icebreaker_irl2, .focus = { 0.35f, 0.4f }, .zoom = 1.7f });
     co_await narrate("Обратно он тянет за руку «её». А это Барсук.");
@@ -98,20 +98,21 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     co_await papik(Say { .text = "Рука затекла к десяти. Не убираю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.66f, 0.77f }, .tailAt = Point { 0.81f, 0.4f } });   // under his face, on his side
 
     page();
+    // the question, his cough and her «горничную» on a page of their own, then Kuni freezing on the next: with her frame
+    // right of the cough row she froze before the cough was heard (w23 e, author #26)
     // Varya herself on the armrest (wave o: her moment had no her in it)
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch7::varya_armrest5, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Варя подсаживается рядом.", Point { 0.617f, 0.133f }, 0.44f);
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::varya_armrest5, .focus = { 0.5f, 0.45f } });
+    co_await narrate("Варя подсаживается рядом.", Point { 0.85f, 0.11f }, 0.27f);   // a narrow column in the right corner, before her question in manga order (w23 e)
     co_await varya(Say { .text = "а ты правда любишь Куни?", .at = Point { 0.833f, 0.617f }, .tailAt = Point { 0.721f, 0.4f } });
-
-    // the phone on the right, read first; Varya's follow-up as her own line on her own face on the left (full-w5-G p41: in a
-    // caption box nobody heard it as speech; on the phone frame it had nobody to come from, waves i1, p)
-    // her crossed arms close: the whole phone stood on the two pages before (Story.NoFrameIsStuckForThreePages)
-    panel({ .rect = { 0.4f, 0.45f, 0.6f, 0.25f }, .bg = look(L, img::ch7::phone_party_close, img::ch7::phone_party_close_pink, img::ch7::phone_party_close_conf, img::ch7::phone_party_close_conf_pink), .focus = { 0.5f, 0.45f } });
-    co_await narrate("Куня замирает. Руки скрещены — так она прячется.", Point { 0.82f, 0.5f }, 0.34f);   // the art has her arms crossed, no pinky (wave w1 G#6)
     // his cough drawn on him, Varya beside it (full-w7-G p41, both readers: «закашливается» had no face to it)
-    panel({ .rect = { 0, 0.45f, 0.4f, 0.25f }, .bg = img::ch7::varya_armrest5_sweat, .focus = { 0.55f, 0.4f }, .zoom = 1.4f });
-    co_await sfx("кхе-кхе", Point { 0.32f, 0.12f });   // beside his head, not on his hair (w12 e, both readers)   // the cough heard (full-w8-G p42)
-    co_await varya(Say { .text = "…ну, горничную свою. я про неё.", .at = Point { 0.55f, 0.9f }, .tailAt = Point { 0.8f, 0.48f } });   // the tail up to her, not to his coughing side (w20 e)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::varya_armrest5_sweat, .focus = { 0.55f, 0.45f }, .zoom = 1.2f });
+    co_await sfx("кхе-кхе", Point { 0.25f, 0.2f });   // beside his head, not on his hair (w12 e, both readers)   // the cough heard (full-w8-G p42)
+    co_await varya(Say { .text = "…ну, горничную свою. я про неё.", .at = Point { 0.84f, 0.76f }, .width = 0.28f, .tailAt = Point { 0.74f, 0.45f } });   // under her, on the sofa (w23 e)
+
+    page();
+    // her crossed arms close: the whole phone stood on the two pages before (Story.NoFrameIsStuckForThreePages)
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = look(L, img::ch7::phone_party_close, img::ch7::phone_party_close_pink, img::ch7::phone_party_close_conf, img::ch7::phone_party_close_conf_pink), .focus = { 0.5f, 0.45f } });
+    co_await narrate("Куня замирает. Руки скрещены — так она прячется.", Point { 0.86f, 0.2f }, 0.24f);   // the art has her arms crossed, no pinky (wave w1 G#6)   // right of her, on the dark (w23 e)
 
     struct Yes {};
     struct No {};
@@ -120,8 +121,8 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
         { .text = "«а. да нет…»", .pick = No {} },
     });
 
-    // a third of the page: in a quarter his answer, the finger and Varya lay on each other
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = look(L, img::ch7::palm_glass_irl, img::ch7::palm_glass_irl_pink, img::ch7::palm_glass_irl_conf, img::ch7::palm_glass_irl_conf_pink), .focus = { 0.5f, 0.5f } });
+    // half the page: in a quarter his answer, the finger and Varya lay on each other
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = look(L, img::ch7::palm_glass_irl, img::ch7::palm_glass_irl_pink, img::ch7::palm_glass_irl_conf, img::ch7::palm_glass_irl_conf_pink), .focus = { 0.5f, 0.5f } });
     if (std::holds_alternative<Yes>(answer)) {
         co_await papik(Say { .text = "а. ну да.", .at = Point { 0.58f, 0.12f }, .tailAt = Point { 0.78f, 0.12f } });   // left of his face, not on it
         // the art keeps her palm open at his finger (w3 G#12: «сжимается» over an open palm)
@@ -155,7 +156,7 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
         co_await kuni(Say { .text = diary ? "привет, Барсук. ты по пятницам скучал, я в курсе." : "привет, Барсук", .at = tall ? Point { 0.8f, 0.4f } : Point { 0.6f, 0.55f },
                             .tailAt = tall ? Point { 1.05f, 0.6f } : Point { 0.76f, 0.7f } });
         // the art scowls with crossed arms right after «я за тебя рад» (w2 G#9): that is how he is shy
-        co_await narrate("Барсук хмурится. Так он стесняется.", tall ? Point { 0.78f, 0.66f } : Point { 0.8f, 0.88f }, 0.34f);   // above «…ну. нормальная.»
+        co_await narrate("Барсук хмурится. Так он стесняется.", tall ? Point { 0.2f, 0.66f } : Point { 0.2f, 0.88f }, 0.34f);   // above «…ну. нормальная.»   // bottom left under Barsuk it talks about: on the right it stood past «привет, Куни» (w23 e, passed zone)
         if (talk) {
             // Barsuk asks: she knows about his Fridays, he told nobody but him on the balcony; he answers on the right (w3
             // G#5: both readers expected it this way round), by his own face: cut out of Barsuk's close-up it was nobody's

@@ -39,16 +39,16 @@ Scene<> prLoop() {
 
     panel({ .rect = { 0, 0, 0.5f, 0.35f }, .bg = img::prologue::desk, .focus = { 0.6f, 0.5f }, .zoom = 1.3f });
     co_await he(Say { .text = "Утром отвечу", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.1f }, .tailAt = Point { -0.05f, 0.1f } });   // from his chair off the frame: the trail leaves by the left edge, as the next one; room for it inside the frame (w5a: clipped by the page edge)
-    co_await he(Say { .text = "Утром сил будет больше", .kind = BubbleKind::THOUGHT, .at = Point { 0.4015f, 0.35f }, .join = true, .tailAt = Point { -0.05f, 0.35f } });   // its own trail off the left edge too: a floating cloud on the desk was nobody's (ThoughtOwnerTest, layout pass 2)
+    co_await he(Say { .text = "Утром сил будет больше", .kind = BubbleKind::THOUGHT, .at = Point { 0.4015f, 0.35f }, .join = true, .noTail = true });   // joined to the first: one thought, one trail (w22 a: two trails side by side); before, its own trail off the left edge: a floating cloud on the desk was nobody's (ThoughtOwnerTest, layout pass 2)
 
     panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::prologue::face_gloom, .focus = { 0.5f, 0.42f } });
     fx(Fx::VIGNETTE);   // the hatching over the face is drawn in face_gloom
     co_await he(Say { .text = "Сил нет, потому что ничего не делаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.375f, 0.0824f }, .tailAt = Point { 0.5729f, 0.45f } });
     co_await he(Say { .text = "Ничего не делаю, потому что сил нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.365f, 0.3f }, .join = true });
     co_await he(Say { .text = "Охуенная схема. while (true) без break.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3384f, 0.4878f }, .join = true });
-    co_await narrate("Он знает эту петлю наизусть.", Point { 0.45f, 0.725f });
+    co_await narrate("Он знает эту петлю наизусть.", Point { 0.45f, 0.71f }, 0.2f);   // above the next box, not level with it: read first (w22 a)
     sound("keys");
-    co_await narrate("Пальцы снова на клавиатуре. Начинать без сил он умеет. С «хватит» у него хуже.", Point { 0.17f, 0.82f }, 0.3f);   // wider and higher: the English box ran into the page bottom; top level with the previous box, left of it (layout pass 1)
+    co_await narrate("Пальцы снова на клавиатуре. Начинать без сил он умеет. С «хватит» у него хуже.", Point { 0.17f, 0.86f }, 0.32f);   // lower than «Он знает…», wider so the English still ends above the page bottom (w22 a)   // wider and higher: the English box ran into the page bottom; top level with the previous box, left of it (layout pass 1)
 }
 
 }   // namespace story

@@ -13,6 +13,7 @@ Scene<Ch2Result> chapter2(Ledger& L, const Ch1Result& ch1, const Inv1Result& inv
     r.master = co_await ch2Morning(L, ch1, inv1);
     r.jabs = co_await ch2Jabs(L);
     r.list = co_await ch2List(L);
+    co_await ch2Sister();   // Irina and her workshop before chapter 5 (author 2026-11-23)
     r.ear = co_await ch2Meow(L, ch1);
     co_await tarotCh2({ .after = "tender" });   // 🎴 minigame: cannot be skipped the first time
     co_await ch2Friday(L);

@@ -141,15 +141,20 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
     co_await selfWarning(L);
     co_await postBeat(L);
 
-    // 7.4 Irina
-    // she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and he himself opened up to the world
-    r.irinaQuit = irinaQuits(L);   // ch4 «к тридцати…» or ch5 «Пять минут», and he opened up himself
-    co_await c7Irina(L, ch4, r.irinaQuit);
+    if (ch4.workshop()) {
+        // 7.4 Irina
+        // she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and he himself opened up to the world
+        r.irinaQuit = irinaQuits(L);   // ch4 «к тридцати…» or ch5 «Пять минут», and he opened up himself
+        co_await c7Irina(L, ch4, r.irinaQuit);
 
-    // 7.5 Yara
-    auto night = co_await c7Workshop(L, ch4);
-    r.yara = night.yara;
-    r.yaraFuture = night.future;
+        // 7.5 Yara
+        auto night = co_await c7Workshop(L, ch4);
+        r.yara = night.yara;
+        r.yaraFuture = night.future;
+    } else {
+        // he stayed home in ch5: no hood to talk over with Irina, no Yara at all (story/tests/AirbrushTest.cpp)
+        r.yara = ch7::YaraNeverMet {};
+    }
 
     // 7.6 Mei (not if he never answered her in ch3); «вложиться» → 7.6б → 💸 in Start.cpp
     if (!ch3.meiBlocked()) {

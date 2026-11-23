@@ -33,8 +33,8 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     // the question and the lesson in one cloud with one tail into the mirror: as two clouds the tailless one read as
     // Kuni's (full-w6-B p. 53, both readers)
     // two joined ovals right to left, the tail on the left one into the mirror: one wide oval was a strip (w18 b)
-    co_await assistant(Say { .text = "Чем я могу вам помочь?", .at = Point { 0.75f, 0.1f }, .width = 0.24f, .noTail = true });
-    co_await assistant(Say { .text = "Это не вопрос вам. Это урок. Повторите.", .at = Point { 0.5f, 0.16f }, .join = true, .width = 0.26f, .tailAt = Point { 0.33f, 0.27f } });   // a little lower: the English cloud touched «Kuni doesn't drop it» above the gutter (layout pass 2)
+    co_await assistant(Say { .text = "Чем я могу вам помочь?", .at = Point { 0.78f, 0.1f }, .width = 0.24f, .noTail = true });   // right with the pair: room for a long tail (w22 b)
+    co_await assistant(Say { .text = "Это не вопрос вам. Это урок. Повторите.", .at = Point { 0.53f, 0.14f }, .join = true, .width = 0.26f, .tailAt = Point { 0.31f, 0.33f } });   // right, the tail longer into the mirror to her mouth: the stub was barely seen (w22 b, reader 02 p. 79)   // a little lower: the English cloud touched «Kuni doesn't drop it» above the gutter (layout pass 2)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });

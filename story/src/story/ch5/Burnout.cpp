@@ -11,11 +11,13 @@ namespace story {
 namespace {
 
 Scene<> ate() {
-    co_await narrate("Он ест. Медленно. На одну сторону.", Point { 0.6468f, 0.1021f });
-    co_await narrate("Она смотрит, как он ест. Как кошка на мышь.", Point { 0.5f, 0.3922f });
-    // under the box, not touching the longer English one (layout pass 1)
-    co_await papik(Say { .text = "Чё", .at = Point { 0.55f, 0.58f }, .tailAt = Point { 0.24f, 0.4f } });
-    co_await kuni(Say { .text = "ничё. жуй.", .at = Point { 0.6f, 0.8f }, .tailAt = Point { 0.8f, 0.42f } });   // a column down the middle: under his «Чё» (right of it, it was read first: passed zone), and near enough to her that the tail starts on her side (TailEndsNearestItsSpeaker)
+    co_await narrate("Он ест. Медленно. На одну сторону.", Point { 0.5f, 0.13f });   // between their heads: the frame is shorter now (w20 c)
+    co_await narrate("Она смотрит, как он ест. Как кошка на мышь.", Point { 0.42f, 0.75f });   // under the first, on the table between them (w20 c)
+    // the exchange gets two close-ups under the wide frame, his on the right (read first): across the wide frame her tail ran half the panel to her (w20 c, author)
+    panel({ .rect = { 0.5f, 0.8f, 0.5f, 0.2f }, .bg = img::ch5::soup_eat, .focus = { 0.3f, 0.4f }, .zoom = 1.2f });   // both heads stay in: a lone head turns the whole frame into its face
+    co_await papik(Say { .text = "Чё", .at = Point { 0.6f, 0.45f }, .tailAt = Point { 0.45f, 0.6f } });   // between their faces (w20 c)
+    panel({ .rect = { 0, 0.8f, 0.5f, 0.2f }, .bg = img::ch5::soup_eat, .focus = { 0.7f, 0.3f }, .zoom = 1.2f });
+    co_await kuni(Say { .text = "ничё. жуй.", .at = Point { 0.5f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.35f } });   // under her face, a short tail (w20 c)
 }
 
 /// Two frames: the refusal, then the soup coming back until he gives in.
@@ -101,7 +103,7 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
     });
 
     if (std::holds_alternative<ch5::FoodAte>(food)) {   // the other two answers lay out their own two frames
-        panel({ .rect = { 0, 0.4155f, 1, 0.5845f }, .bg = img::ch5::soup_eat, .focus = { 0.5f, 0.5f }, .zoom = 1.4f });   // the spoon in his hand: «Он ест» (wave 6 D)
+        panel({ .rect = { 0, 0.4155f, 1, 0.3845f }, .bg = img::ch5::soup_eat, .focus = { 0.5f, 0.3f } });   // the spoon in his hand: «Он ест» (wave 6 D)   // shorter: her answer got its own frame below (w20 c)
     }
     co_await match(food,
                    [](ch5::FoodAte) { return ate(); },

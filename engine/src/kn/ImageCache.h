@@ -77,6 +77,10 @@ public:
     /// Key of an image drawn as MULTIPLY: lettering on white paper becomes black ink with its darkness as alpha.
     static AString multiplyKey(const AString& id) { return id + "@multiply"; }
 
+    /// Key of the white rim of a lettering picture (`key` its multiplyKey or plain id): drawn under the black ink, so a
+    /// sound reads over dark art.
+    static AString haloKey(const AString& key) { return AString(key.substr(0, key.find('@'))) + "@halo"; }
+
     static AString key(const AString& id, Tone tone) {
         switch (tone) {
             case Tone::MONO: return id + "@mono";

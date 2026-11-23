@@ -44,7 +44,7 @@ Scene<inv2::Entry> inv2Diary(Ledger& L, bool saidMine, bool saidNotStupid) {
     co_await narrate("Записала.", Point { 0.15f, 0.25f });
     panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::inv2::notebook_page, .focus = { 0.42f, 0.45f } });
     screen(entry(std::move(lines)));
-    co_await narrate("Что не записано — не было. Это она уже знает.", Point { 0.3f, 0.82f }, 0.3f);   // wider: the English column ran off the frame bottom (layout pass 1)
+    co_await narrate("Что не записано — не было. Это она уже знает.", Point { 0.82f, 0.22f }, 0.28f);   // on the blank right page over the pen: at the bottom left the English box lay on the entry and ran off the frame (w22 b, reader 02 p. 91)   // wider: the English column ran off the frame bottom (layout pass 1)
     co_return diary;
 }
 

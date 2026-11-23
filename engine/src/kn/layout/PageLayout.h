@@ -105,11 +105,14 @@ inline constexpr float FACE_TOUCH = 0.08f;
 /// right by the balloon stopped the tail inside the oval and the tail vanished, a line of the girl in her close-up read
 /// as narration (w17 a p51 «Я хочу остаться горничной…», p54 «…двенадцать»; w17 c p54, w17 e p7, p16). Its point
 /// rather touches the face edge than goes missing.
-[[nodiscard]] glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail);
+/// With `panel` (its size, px) the end rather stays inside the frame too.
+[[nodiscard]] glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail, glm::vec2 panel = {});
 
-/// The least of a tail that shows past its balloon, of the page width: half a speech font size. A tail that short ends
-/// at the face edge rather than on the eyes (FaceZoneTest TAIL_FACE); a thought's trail gets one smaller circle there.
-inline constexpr float MIN_TAIL = 0.016f;
+/// The least of a tail that shows past its balloon, of the page width: a speech font size. A tail that short ends
+/// at the face edge rather than on the eyes (FaceZoneTest TAIL_FACE); a thought's trail gets one full circle there.
+/// Half a font size drew a nub the reader did not see: her close-up line read as tailless (w22 a p51 «Я хочу остаться
+/// горничной…», p54 «…двенадцать»).
+inline constexpr float MIN_TAIL = 0.032f;
 
 /// What a balloon of `kind` with half size `half` draws towards the end of its tail `to` (relative to its centre, px):
 /// ui/render/Bubbles.cpp bodyOf draws it, the tests measure it.

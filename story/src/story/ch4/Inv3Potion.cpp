@@ -50,7 +50,7 @@ Scene<> inv3Potion() {
     panel({ .rect = { 0, 0.38f, 1, 0.62f }, .bg = img::inv3::door_stack, .focus = { 0.42f, 0.78f }, .zoom = 1.8f });   // close-up: the page was short
     sound("bell_collar");
     co_await sfx("динь…", Point { 0.62f, 0.4f });   // the last quiet ring as it lies down, before «замолкает» (reader wave w8-C)
-    co_await narrate("Чокер — сверху. У двери кабинета. Туда ей нельзя.");
+    co_await narrate("Чокер — сверху. У двери кабинета. Туда она одна не ходит.");   // «одна», not «нельзя»: in ch6 she goes in freely (w20 c, author)
     page();
     // the same corridor mirror as empty_uniform, now empty: one tall frame (two near-identical crops read as «где зеркало?»)
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv3::mirror_empty, .focus = { 0.5f, 0.5f } });

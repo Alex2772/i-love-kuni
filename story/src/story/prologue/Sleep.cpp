@@ -68,7 +68,7 @@ Scene<> prSleep() {
     // the bridge: he is still at the monitor; what follows is the same night seen through her eyes
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::prologue::room, .focus = { 0.45f, 0.5f }, .zoom = 1.2f });
-    co_await narrate("А он всё там же. Ничего не изменилось.", Point { 0.3f, 0.13f }, 0.4f);   // a column left of his head, as in English (w16 a)
+    co_await narrate("А он всё там же. Ничего не изменилось.", Point { 0.27f, 0.1f }, 0.46f);   // wider and up: seven English lines reached his brow (w22 a); a column left of his head, as in English (w16 a)
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::prologue::world_grows, .focus = { 0.15f, 0.4f }, .zoom = 2.f });
     co_await narrate("Кроме одного: дальше мир — её глазами.", Point { 0.6f, 0.88f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch1::dining, .focus = { 0.5f, 0.45f } });

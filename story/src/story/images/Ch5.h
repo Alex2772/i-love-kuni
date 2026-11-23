@@ -74,7 +74,7 @@ KN_IMAGE(ch5, towel_alone_hurt);   // towel_alone, no smile: empty eyes, ears fl
 // 5.7 the workshop
 KN_IMAGE(ch5, workshop_yara);   // Yara at her table with the helmet, him next to her
 KN_IMAGE(ch5, yara_eyes);       // Yara looks up at him
-KN_IMAGE(ch5, irina_look);      // Irina, arms crossed, respirator on her neck
+KN_IMAGE(ch5, irina_look);      // Irina, arms crossed, shaved temple + braid
 KN_IMAGE(ch5, bench_tape);      // two pairs of hands tape the hood edge
 KN_IMAGE(ch5, bench_line);      // his hand alone, the airbrush, one line
 KN_IMAGE(ch5, bench_thermos);   // two stools, one thermos cap

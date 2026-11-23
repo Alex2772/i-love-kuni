@@ -27,7 +27,7 @@ Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear) {
     co_await papik(Say { .text = "хорошая", .at = Point { 0.76f, 0.4f }, .tailAt = Point { 0.6f, 0.45f } });   // over his head, under her line: under her face it was right of hers (passed zone)
     co_await kuni(Say { .text = "а Барсук тебя любит", .at = Point { 0.3f, 0.88f }, .tailAt = Point { 0.36f, 0.7f } });
     panel({ .rect = { 0, 0.7f, 0.5f, 0.3f }, .bg = img::ch2::dishes_tail, .focus = { 0.3f, 0.4f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "…ага", .at = Point { 0.85f, 0.15f }, .tailAt = Point { 0.65f, 0.4f } });
+    // one «…ага» (to «а ты его?»): twice in a row it read as a tautology (author 2026-11-22, EDITS #42, w22 b)
     co_await kuni(Say { .text = "а ты его?", .at = Point { 0.375f, 0.15f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.52f } });   // over her head, off her face
     co_await papik(Say { .text = "…ага", .at = Point { 0.62f, 0.88f }, .tailAt = Point { 0.62f, 0.55f } });
 

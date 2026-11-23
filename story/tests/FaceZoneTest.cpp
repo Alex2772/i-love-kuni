@@ -150,8 +150,9 @@ struct Issue {
     std::string what;
 };
 
-/// The tail of a line shows less than this share of its font size past the balloon: the reader sees none.
-constexpr float TAIL_SHOWS = 0.3f;
+/// The tail of a line shows less than this share of its font size past the balloon: the reader sees none. 0.3 let
+/// through a nub, and her close-up line read as tailless (w22 a p51; kn::layout::MIN_TAIL is a font size now)
+constexpr float TAIL_SHOWS = 0.45f;
 
 /// How far past its panel border a trail circle may reach, px: the outline's antialiasing.
 constexpr float TRAIL_SLACK = 1.f;

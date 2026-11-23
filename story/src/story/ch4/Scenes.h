@@ -14,12 +14,15 @@ kn::Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv
 AStringView quoteOf(const Ch3Result& ch3, const ch4::Mei& mei);
 kn::Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3);                       // 4.3
 kn::Scene<> ch4Sister();                                                                     // 4.3б «к сестре»: Kuni decides «я с тобой»
-kn::Scene<> ch4Workshop(Ledger& L);                                                          // chapter 5 «Аэрография» opens here
+/// Chapter 5 «Мастерская» opens here: the morning, «ну чё, идёшь на аэрографию?», go or stay home.
+kn::Scene<ch4::Airbrush> ch4Morning(Ledger& L);
+kn::Scene<> ch4HomeDay();                                                                    // AirbrushStay: the day at home instead
+kn::Scene<> ch4Workshop(Ledger& L);                                                          // AirbrushGo
 kn::Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2);                               // 4.5
 kn::Scene<ch4::Lap> ch4Bumps(Ledger& L);                            // 4.6
-kn::Scene<ch4::Evening> ch4Evening(Ledger& L);                                               // 4.6б
+kn::Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop);                                               // 4.6б
 kn::Scene<ch4::NotReal> ch4NotReal(Ledger& L);                                               // 4.7
-kn::Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall);                // 4.8
+kn::Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall, bool workshop);                // 4.8
 
 // Interlude III scenes (docs/chapters/04n-invisible.md)
 kn::Scene<inv3::Phrase> inv3Alarm(Ledger& L);                                                // А

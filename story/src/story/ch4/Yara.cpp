@@ -20,11 +20,11 @@ Scene<> helmet() {
     // question and answer on the right frame, inside it (it sat on the gutter, level with «Тут потекло.»); the laugh and
     // the stencil open the left frame, where the stencil is drawn (reader wave w5-C: the box stood in the wrong frame)
     // the stencil is drawn here, so it is shown here, before his question about it (w6-C: the reveal came a frame late)
-    co_await narrate("Трафарет: кошачьи уши.", Point { 0.6f, 0.09f }, 0.56f);   // over the lamp, left of her chin (w13 c)   // a short column, not a strip (w20 c)
+    co_await narrate("Трафарет: кошачьи уши.", Point { 0.6f, 0.17f }, 0.56f);   // over the lamp, left of her chin (w13 c)   // a short column, not a strip (w20 c)
     // he stands across her table, where the reader is: his tails go off the bottom; hers to her own hands in the frame
     // (reader wave w7-C: a tail off the left edge pointed into the next frame and gave his line to someone there)
-    co_await papik(Say { .text = "Это ты кому?", .at = Point { 0.87f, 0.4f }, .width = 0.26f, .tailAt = Point { 1.05f, 0.5f } });   // on the shelves right of the stencil, off it (w20 c)   // on the shelves, off the helmet and its run; the tail off the page edge, like «Тут потекло»: down it crossed the art (w13 c)
-    co_await yara(Say { .text = "себе. на продажу. не знаю.", .at = Point { 0.17f, 0.78f }, .width = 0.34f, .tailAt = Point { 0.36f, 0.66f } });   // low left on the tape and the jars, to her hand on the helmet: on the stencil it hid the ears (w20 c)   // on her sleeve, off the helmet (w13 c)
+    co_await papik(Say { .text = "Это ты кому?", .at = Point { 0.87f, 0.57f }, .width = 0.26f, .tailAt = Point { 1.05f, 0.5f } });   // on the shelves right of the stencil, off it (w20 c)   // on the shelves, off the helmet and its run; the tail off the page edge, like «Тут потекло»: down it crossed the art (w13 c)
+    co_await yara(Say { .text = "себе. на продажу. не знаю.", .at = Point { 0.24f, 0.7f }, .width = 0.5f, .tailAt = Point { 0.36f, 0.66f } });   // low left on the tape and the jars, to her hand on the helmet: on the stencil it hid the ears (w20 c)   // on her sleeve, off the helmet (w13 c)
     // her face over the helmet: on a second close-up of hands nobody could tell who said «тут потекло» and who «ага»
     // (reader wave w8-C, both readers); his line off the left edge (the page edge, no frame to give it to), hers to her mouth
     panel({ .rect = { 0, 0.45f, 0.5f, 0.27f }, .bg = img::ch4::yara_helmet, .focus = { 0.4489f, 0.4045f }, .zoom = 1.4f });

@@ -128,7 +128,7 @@ constexpr std::array TRIES {
     Try { .ask = "Что записать первым?", .ink = "Карандаш царапает.", .thought = "не записалось. давай ещё раз.", .inkAt = { 0.14f, 0.25f },
           .frames = { DiaryFrame { { 0, 0, 1, 0.5f } }, DiaryFrame { { 0.5f, 0.5f, 0.5f, 0.5f }, 1.1f }, DiaryFrame { { 0, 0.5f, 0.5f, 0.5f }, 1.1f } },
           .keepWritten = 1, .keepGoing = 2 },
-    Try { .ask = "Попробовать другое.", .ink = "Второй раз. Буквы бледнеют.", .thought = "дневник не принимает. почему не принимает?", .inkAt = { 0.09f, 0.45f }, .inkWidth = 0.17f,   // a column on the book page left of the editor: bottom right it lay on the writing hand's wrist (w17 d)
+    Try { .ask = "Снова.", .ink = "Второй раз. Буквы бледнеют.", .thought = "дневник не принимает. почему не принимает?", .inkAt = { 0.09f, 0.45f }, .inkWidth = 0.17f,   // «Снова», not «Попробовать другое»: with one line left the letters were the same (w22 d)   // a column on the book page left of the editor: bottom right it lay on the writing hand's wrist (w17 d)
           .frames = { penFrame({ 0, 0, 1, 0.42f }), penFrame({ 0, 0.42f, 1, 0.29f }, 0.45f), penFrame({ 0, 0.71f, 1, 0.29f }, 0.45f) },
           .keepWritten = 2, .keepGoing = 4 },
     Try { .ask = "Ещё раз. Что угодно.", .ink = "Третий раз. Буквы сыплются.", .thought = "они остаются в голове. все. и новые лезут.", .inkAt = { 0.15f, 0.5f },
@@ -188,7 +188,7 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv4::diary_night, .focus = { 0.5f, 0.5f } });
     screenArea(screens::edge::DIARY_BESIDE_PEN);
     screen(sc::diary({}));
-    co_await narrate("Запишет, и думать не надо.", Point { 0.8447f, 0.0982f });
+    co_await narrate("Она открывает дневник.", Point { 0.8447f, 0.0982f });   // the act, not «Запишет, и думать не надо»: her thought below says it (w22 d)
     // her hands, her POV: under the diary, the trails go down out of the frame, to her (at the top the first one ran
     // through the narration)
     co_await kuni(Say { .text = "миллион мыслей. не могу их все удержать в голове.", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.89f }, .tailAt = Point { 0.72f, 1.05f } });

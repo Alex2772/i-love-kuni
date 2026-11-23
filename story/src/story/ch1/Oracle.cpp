@@ -6,6 +6,7 @@
 #include "story/common/Oracle.h"
 
 #include <array>
+#include <optional>
 
 using namespace kn;
 
@@ -37,6 +38,7 @@ struct Round {
     Rect lamp;             // the answer
     Quad paperQuad {};     // a slanted gutter for the last, silliest round
     bool slot = false;     // the slip goes into the slot, not the writing hand again (full-w8 leftovers: the same art each round)
+    std::optional<Point> slipAt;   // where the slip's caption goes in this round's paper panel, if not where each slip has it (w22 a: Point {} is the centre, not «unset»; std: AOptional's ctor isn't constexpr)
 };
 
 constexpr std::array ROUNDS = {
@@ -45,7 +47,8 @@ constexpr std::array ROUNDS = {
             .paper = { 0, 0, 0.6f, 0.45f }, .paperZoom = 1.12f, .lamp = { 0, 0.45f, 0.6f, 0.55f }, .slot = true },
     Round { .ask = { 0.45f, 0, 0.55f, 0.4f }, .askFocus = { 0.58f, 0.35f }, .askZoom = 1.4f,
             .paper = { 0, 0, 0.45f, 0.4f }, .paperZoom = 1.8f, .lamp = { 0, 0.4f, 1, 0.6f },
-            .paperQuad = { { 0, 0 }, { 1, 0 }, { 0.82f, 1 }, { 0, 1 } } },
+            .paperQuad = { { 0, 0 }, { 1, 0 }, { 0.82f, 1 }, { 0, 1 } },
+            .slipAt = Point { 0.5f, 0.68f } },   // under the top of her low cloud across the gutter, read before it: at the top the caption was read first, out of turn (w22 a p59)
 };
 
 /// The left `share` of `r` and the rest on the right.
@@ -56,6 +59,13 @@ constexpr Rect rightPart(Rect r, float share) { return { r.x + r.w * share, r.y,
 /// row cut short by her tall column (the slot round) she is right of it, so the tail goes there, not out of the page.
 constexpr Point lineAt(Rect lamp, float y) { return lamp.w < 1 ? Point { 0.72f, y } : Point { 0.2f, y }; }
 constexpr Point tailTo(Rect lamp, float y) { return lamp.w < 1 ? Point { 1.05f, y } : Point { 0.2f, 1.05f }; }
+
+/// The slip's caption: where this round puts it, or where the slip has it.
+constexpr Point slipAt(const Round& round, Point own) { return round.slipAt.value_or(own); }
+
+/// The slip is her thought (all four alike, the author w22 a): the trail goes to her across the gutter, out of the right
+/// border when her frame is right of the slip, else up into the frame above.
+constexpr Point slipTail(const Round& round, Point at) { return round.ask.x > round.paper.x ? Point { 1.05f, at.y } : Point { at.x, -0.05f }; }
 
 // The lever on `oracle_close` and the way it goes down, in fractions of the picture
 constexpr Rect LEVER { 0.6f, 0.47f, 0.08f, 0.13f };
@@ -73,22 +83,28 @@ Scene<> pull(PanelArgs p, Ref<Image> result, gesture::Sound sound, std::source_l
 
 // The answers are coroutines of their own with the lamp row by value: a capturing coroutine lambda in `match` would
 // outlive its captures (the overload set lives only inside `match`)
-Scene<> answer(PaperPlace, Rect lamp) {
-    co_await narrate("«" + Q_PLACE + ".»", Point { 0.7024f, 0.27f });   // lower: its top met the English «Right. What could I check» cloud above (layout pass 2)
+Scene<> answer(PaperPlace, const Round& round) {
+    const Rect lamp = round.lamp;
+    const Point place = slipAt(round, Point { 0.7024f, 0.27f });
+    co_await kuni(Say { .text = "«" + Q_PLACE + ".»", .kind = BubbleKind::THOUGHT, .at = place, .width = 0.36f, .tailAt = slipTail(round, place) });   // her thought, as the fourth slip (w22 a); lower: its top met the English «Right. What could I check» cloud above (layout pass 2)
     co_await pull({ .rect = lamp, .focus = { 0.55f, 0.55f } }, img::inv1::oracle_lever_sat, "oracle_sat");
     co_await narrate("Левая лампа: sat.", Point { 0.8853f, 0.0775f });
     co_await kuni(Say { .text = "Ну да. Места всем хватает. Людей нет.", .at = lineAt(lamp, 0.62f), .width = lamp.w < 1 ? 0.5f : 0.3f, .tailAt = tailTo(lamp, 0.86f) });   // narrower: the Russian was a low oval; at 0.28 the English ran off the page bottom (w17 a)   // wider and up: the tall English cloud ran out of the panel bottom (w16 a)   // higher: the 5-line English cloud ran off the page bottom under the short lamp row (layout pass 1); she stands at the machine, off the bottom: a short tail down, not up across the slip (w7a p61)
 }
 
-Scene<> answer(PaperWarm, Rect lamp) {
-    co_await narrate("«" + Q_WARM + ".»", Point { 0.8f, 0.5f }, 0.33f);   // lower, under the lamps: at the top it was read before «Ещё одну. Что теперь?» in the tall column; a column, not an English strip (w16 a)
+Scene<> answer(PaperWarm, const Round& round) {
+    const Rect lamp = round.lamp;
+    const Point warmAt = slipAt(round, Point { 0.8f, 0.76f });
+    co_await kuni(Say { .text = "«" + Q_WARM + ".»", .kind = BubbleKind::THOUGHT, .at = warmAt, .width = 0.33f, .tailAt = slipTail(round, warmAt) });   // her thought, as the fourth slip (w22 a); down onto the brass body and the gears: at 0.5 it hid the right lamp, the one that lights unsat (w22 a); lower, under the lamps: at the top it was read before «Ещё одну. Что теперь?» in the tall column; a column, not an English strip (w16 a)
     co_await pull({ .rect = lamp, .focus = { 0.55f, 0.55f } }, img::inv1::oracle_lever_unsat, "oracle_unsat");
     co_await narrate("Правая лампа: unsat.", Point { 0.775f, 0.1375f });
     co_await kuni(Say { .text = "Я проверяла", .at = lineAt(lamp, 0.88f), .width = 0.44f, .tailAt = tailTo(lamp, 0.88f) });   // two lines, not a one-line strip (w20 a)
 }
 
-Scene<> answer(PaperLucky, Rect lamp) {
-    co_await narrate("«" + Q_LUCKY + ".»", Point { 0.8848f, 0.1406f });
+Scene<> answer(PaperLucky, const Round& round) {
+    const Rect lamp = round.lamp;
+    const Point luckyAt = slipAt(round, Point { 0.8848f, 0.1406f });
+    co_await kuni(Say { .text = "«" + Q_LUCKY + ".»", .kind = BubbleKind::THOUGHT, .at = luckyAt, .width = round.paper.w < 0.5f ? 0.6f : 0.3f, .tailAt = slipTail(round, luckyAt) });   // her thought, as the fourth slip; wider in the narrow slanted slip of the third round: 0.3 broke «случайно» letter by letter (w22 a)
     co_await pull({ .rect = rightPart(lamp, 0.45f), .focus = { 0.55f, 0.55f } }, img::inv1::oracle_lever_dark, "glitch");
     fx(Fx::DARK);
     co_await narrate("Обе лампочки мигают. И гаснут.", Point { 0.75f, 0.18f });
@@ -106,7 +122,7 @@ Scene<> ask(const Paper& paper, const Round& round) {
         panel({ .rect = round.paper, .quad = round.paperQuad, .bg = img::inv1::paper, .focus = { 0.5f, 0.5f }, .zoom = round.paperZoom });
     }
     sound("page");
-    co_await std::visit([lamp = round.lamp](auto p) { return answer(p, lamp); }, paper);
+    co_await std::visit([&round](auto p) { return answer(p, round); }, paper);
 }
 
 }   // namespace
@@ -135,8 +151,8 @@ Scene<> inv1Oracle() {
         static constexpr std::array THINK = { "Так. Что бы у него проверить?", "Ещё одну. Что теперь?", "И ещё одну глупую" };
         static_assert(std::size(THINK) == std::size(ROUNDS));
         const bool shortRight = layout.ask.h <= 0.5f && layout.ask.w < 1;   // the third round's short right frame
-        co_await kuni(Say { .text = THINK[round], .kind = BubbleKind::THOUGHT, .at = layout.ask.h > 0.5f ? Point { 0.5f, 0.12f } : shortRight ? Point { 0.2f, 0.5f } : Point { 0.525f, 0.85f },
-                            .width = shortRight ? AOptional<float>(0.36f) : AOptional<float>(), .tailAt = Point { 0.6f, 0.309f } });   // the short right frame: up and left onto the window, it lay on her hands with the pencil (w16 a)   // the short right frame of the third round: by her face, not at the bottom with a trail across the frame (layout pass 2)   // in the tall right column (read first) the cloud goes over her head, not at the page bottom after the slip (layout pass 1)
+        co_await kuni(Say { .text = THINK[round], .kind = BubbleKind::THOUGHT, .at = layout.ask.h > 0.5f ? Point { 0.5f, 0.12f } : shortRight ? Point { 0.2f, 0.5f } : Point { 0.86f, 0.32f },
+                            .width = shortRight ? AOptional<float>(0.36f) : layout.ask.h > 0.5f ? AOptional<float>() : AOptional<float>(0.26f), .tailAt = Point { 0.6f, 0.309f } });   // the first round: on the bookshelf right of her head, the first corner: under her chin the trail lay on the hand with the pencil and the English cloud crossed into the slip panel (w22 a)   // the short right frame: up and left onto the window, it lay on her hands with the pencil (w16 a)   // the short right frame of the third round: by her face, not at the bottom with a trail across the frame (layout pass 2)   // in the tall right column (read first) the cloud goes over her head, not at the page bottom after the slip (layout pass 1)
         auto paper = co_await choice<Paper>({
             { .text = "«" + Q_PLACE + "»", .pick = PaperPlace {}, .visible = !placed },
             { .text = "«" + Q_WARM + "»", .pick = PaperWarm {}, .visible = !warm },
@@ -159,11 +175,11 @@ Scene<> inv1Oracle() {
     co_await kuni(Say { .text = "«" + Q_USEFUL + ".»", .kind = BubbleKind::THOUGHT, .at = Point { 0.29f, 0.34f }, .width = 0.42f, .tailAt = Point { 0.05f, 0.6f } });   // to her sleeve at the left edge; up and right: its bottom was on her writing hand (w17 a)
     // the serious slip: the red lamp comes with the lever down, as in the game rounds
     co_await pull({ .rect = { 0.42f, 0.55f, 0.58f, 0.45f }, .focus = { 0.5f, 0.5f }, .zoom = 1.2f }, img::inv1::oracle_lever_unsat, "oracle_unsat");
-    co_await narrate("Unsat.", Point { 0.8f, 0.9f });
+    co_await narrate("Unsat.", Point { 0.82f, 0.1f });   // up by the window: at the bottom it was read after her lines across the gutter (w22 a)
     // her face rereading the slip: the emotion of the beat is hers, not the lamp's (reader review w1a, item 1)
     panel({ .rect = { 0, 0, 0.42f, 1 }, .bg = img::inv1::oracle_unsure, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
-    co_await kuni(Say { .text = "Значит, оставят и без пользы?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.64f }, .tailAt = Point { 0.55f, 0.45f } });   // under her chin: at the top of the tall column it was level with the slip and read before «Рычаг. Unsat.» (layout pass 2)
-    co_await kuni(Say { .text = "…мм. Радоваться или беситься — хз.", .at = Point { 0.33f, 0.82f }, .tailAt = Point { 0.45f, 0.47f } });   // below «Значит…», the tail to her mouth (layout pass 2)
+    co_await kuni(Say { .text = "Значит, оставят и без пользы?", .kind = BubbleKind::THOUGHT, .at = Point { 0.62f, 0.64f }, .width = 0.45f, .tailAt = Point { 0.55f, 0.45f } });   // a step right: the tail of «…мм» up to her face runs left of it, not through it (w22 a); under her chin: at the top of the tall column it was level with the slip and read before «Рычаг. Unsat.» (layout pass 2)
+    co_await kuni(Say { .text = "…мм. Радоваться или беситься — хз.", .at = Point { 0.3f, 0.84f }, .tailAt = Point { 0.2f, 0.5f } });   // the tail up her left cheek, past the cloud: to her mouth it ran into «Значит…» (w22 a); below «Значит…», the tail to her mouth (layout pass 2)
     // co_await narrate("Не понимает, радоваться или нет.", Point { 0.425f, 0.9f });
 
     // the formula is the picture: a huge scribbled sheet spilling off the cabinet, not a box retelling it over the floor

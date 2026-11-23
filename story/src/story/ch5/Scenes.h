@@ -43,6 +43,6 @@ kn::Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2);        
 kn::Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result& inv3,
                                   AOptional<ch5::Cover>& cover);                     // 5.9
 kn::Scene<ch5::MeiChat> ch5Mei(Ledger& L);                                           // 5.9б
-kn::Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist); // 5.10
+kn::Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, bool workshop);   // 5.10 (Yara only after the workshop)
 
 }   // namespace story

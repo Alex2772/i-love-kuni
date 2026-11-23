@@ -70,5 +70,6 @@ KN_IMAGE(ch2, cs_lime_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, ear_scratch_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, group_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, list_upside_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch2, irina_photo);   // 2.3б: his photo of Irina at his hood in the workshop («у тебя есть сестра? покажи»)
 
 }   // namespace story::img::ch2

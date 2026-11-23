@@ -22,11 +22,13 @@ Scene<> ch1Marble() {
     co_await narrate("Мокрые босые ноги. Мокрый мрамор.", Point { 0.8706f, 0.8f });
 
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch1::stairs_slip, .focus = { 0.6809f, 0.4652f }, .zoom = 1.6405f });
+    // two panels (the author, w22 a): a close-up strip of her face with the shout right by her mouth, then the whole fall
+    // with the raised hands free; on one full-page panel the shout either hid an arm or sat far from the mouth
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch1::stairs_slip, .focus = { 0.6f, 0.2f }, .zoom = 1.4f });   // not closer: at 1.8 her face filled the strip and the shout had no room by the mouth (w22 a)
     sound("bell_collar");
-    // a shout by her open mouth, the rustle lower on the flying shirt: a tiny box under ШУРХ was lost (w2a, item 6)
-    co_await kuni(Say { .text = "Ой бля!!", .kind = BubbleKind::SHOUT, .at = Point { 0.72f, 0.33f }, .tailAt = Point { 0.4f, 0.14f } });   // under her raised arm, over the railing: higher it hid the arm (three readers, rr1/rr2)
-    co_await sfx("шурх", Point { 0.22f, 0.42f });
+    co_await kuni(Say { .text = "Ой бля!!", .kind = BubbleKind::SHOUT, .at = Point { 0.17f, 0.5f }, .tailAt = Point { 0.36f, 0.58f } });   // over her left sleeve, the tail to beside her mouth (w22 a)
+    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::ch1::stairs_slip, .focus = { 0.5f, 0.36f } });   // the fall from the raised hands down to his (w22 a)
+    co_await sfx("шурх", Point { 0.25f, 0.5f });   // on the flying hair and shirt (w22 a)
     // co_await papik.think("За плечо — вывихну.", Point { 0.2648f, 0.5336f });
 
     page();

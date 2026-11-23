@@ -62,15 +62,15 @@ Scene<> storyInTheRoom() {
     co_await beat();   // a click on the cups alone (Story.NoPanelIsPassedByTheCamera)
 
     // 1.4 (w14 d; 2.0 in w12 d EN: at 2.4 «Потом я понял…» lay on his chin)
-    panel({ .rect = { 0.5f, 0.72f, 0.5f, 0.28f }, .bg = img::ch5::floor_talk, .focus = { 0.25f, 0.28f }, .zoom = 1.4f });   // he smaller and on the right: the frame's left and bottom for his two lines (w14 d)
+    panel({ .rect = { 0.35f, 0.72f, 0.65f, 0.28f }, .bg = img::ch5::floor_talk, .focus = { 0.25f, 0.28f }, .zoom = 1.9f });   // wider, he at its right edge: his two lines in one chain on the wall left of him, not over him (w22 d)   // he smaller and on the right: the frame's left and bottom for his two lines (w14 d)
     // layout pass 2: narrower, right of his face (it covered his eye); the second wider, so the two don't meet in English
-    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.25f, 0.19f }, .width = 0.46f, .tailAt = Point { 0.5f, 0.42f } });   // left of his face (w14 d)
+    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.23f, 0.2f }, .width = 0.42f, .tailAt = Point { 0.52f, 0.42f } });   // left of his face (w14 d); off his head (w22 d)
     // wider and higher: in English it ran out of the page bottom (layout pass 1)
-    co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.37f, 0.67f }, .join = true, .width = 0.72f, .noTail = true });   // one cloud with «А я ебашил…», its tail; wide low, a narrow one ran out of the frame bottom over the first (w20 d)   // a column bottom left under «А я ебашил…»: a flat oval across his chest (w20 d)   // under his chin and «А я ебашил…», not a strip across the frame bottom (w14 d)
+    co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.24f, 0.67f }, .join = true, .width = 0.46f, .noTail = true });   // a column on the wall left of him under «А я ебашил…»: wide, it covered him from the head down (w22 d)   // one cloud with «А я ебашил…», its tail; wide low, a narrow one ran out of the frame bottom over the first (w20 d)   // a column bottom left under «А я ебашил…»: a flat oval across his chest (w20 d)   // under his chin and «А я ебашил…», not a strip across the frame bottom (w14 d)
 
-    panel({ .rect = { 0, 0.72f, 0.5f, 0.28f }, .bg = img::ch5::floor_talk, .focus = { 0.2766f, 0.4345f }, .zoom = 2.9996f });
-    co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.3f, 0.14f }, .tailAt = Point { 0.8f, 0.1125f } });
-    co_await papik(Say { .text = "Она нормальная. Не думай. Просто я был не тут.", .at = Point { 0.28f, 0.53f }, .join = true, .noTail = true });   // one cloud with «…ну, я так решил» above, one tail (w14 d)
+    panel({ .rect = { 0, 0.72f, 0.35f, 0.28f }, .bg = img::ch5::floor_talk, .focus = { 0.2766f, 0.4345f }, .zoom = 2.9996f });   // narrower: the row's room went to his frame on the right (w22 d)
+    co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.42f, 0.2f }, .width = 0.8f, .tailAt = Point { 0.85f, 0.1125f } });   // w22 d
+    co_await papik(Say { .text = "Она нормальная. Не думай. Просто я был не тут.", .at = Point { 0.45f, 0.62f }, .join = true, .width = 0.85f, .noTail = true });   // w22 d   // one cloud with «…ну, я так решил» above, one tail (w14 d)
 }
 
 /// His story, the canon lines, told that night (ночью, by one candle). `throughDoor`: he says it from the corridor, she is inside.
@@ -117,8 +117,8 @@ Scene<> hisStory(bool throughDoor) {
     co_await narrate("Куня молчит долго. Для неё — очень долго.", Point { 0.89f, 0.2f }, 0.2f);
     // her question on her apron, not on her mouth (reader review w11 d, all three readers); his answer and hers below it
     co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.86f, 0.72f }, .width = 0.24f, .tailAt = Point { 0.72f, 0.56f } });
-    co_await papik(Say { .text = "…не знаю", .at = Point { 0.3f, 0.74f }, .width = 0.27f, .tailAt = Point { 0.16f, 0.42f } });
-    co_await kuni(Say { .text = "знаешь.", .at = Point { 0.42f, 0.93f }, .tailAt = Point { 0.68f, 0.62f } });   // the tail up to her: short and flat it pointed at him (w20 d, both readers)
+    co_await papik(Say { .text = "…не знаю", .at = Point { 0.36f, 0.74f }, .width = 0.17f, .tailAt = Point { 0.16f, 0.42f } });   // two lines, not a flat strip (w22 d)
+    co_await kuni(Say { .text = "знаешь.", .at = Point { 0.33f, 0.93f }, .tailAt = Point { 0.68f, 0.62f } });   // the tail up to her: short and flat it pointed at him (w20 d, both readers)
 }
 
 /// «Я был не тут» and the cups, said out loud: the answer to her «знаешь.», so it follows it at once (wave 1 D: after the
@@ -127,11 +127,11 @@ Scene<> hisStory(bool throughDoor) {
 Scene<> whyCups() {
     // the cups first, right under her «знаешь.» (wave 2 D: «"Не тут"…» stood before the cups, the answer read torn off);
     // her «не только про чашки» opens the «не тут» that follows
-    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::floor_talk, .focus = { 0.3f, 0.32f }, .zoom = 1.8f });   // he further right: room on the left for his two clouds (w20 d)
+    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::floor_talk, .focus = { 0.26f, 0.32f }, .zoom = 1.8f });   // he further right: room on the left for his two clouds (w20 d)
     // higher and wider: in English it ran over the seam onto her «и не только» (layout pass 1)
     // two clouds of one breath, a step down to the left: one was a flat oval across the frame (w14 d, both readers)
     co_await papik(Say { .text = "А чашки…", .at = Point { 0.22f, 0.2f }, .tailAt = Point { 0.38f, 0.3f } });   // top left, the chain down the left of his face (w20 d)   // right of his face, touching the cloud below (w14 d)
-    co_await papik(Say { .text = "Пока вторая стоит, как будто она вышла и вернётся.", .at = Point { 0.28f, 0.6f }, .join = true, .width = 0.54f, .noTail = true });   // under his chin (FaceZoneTest); left of him, wider: a column of 0.42 ran over the frame bottom (w20 d)
+    co_await papik(Say { .text = "Пока вторая стоит, как будто она вышла и вернётся.", .at = Point { 0.3f, 0.6f }, .join = true, .width = 0.6f, .noTail = true });   // under his chin (FaceZoneTest); left of him, wider: a column of 0.42 ran over the frame bottom (w20 d)
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::two_cups_night, .focus = { 0.35f, 0.6f }, .zoom = 1.6f });
     co_await papik(Say { .text = "Уберу — значит, всё. А я не готов.", .at = Point { 0.62f, 0.8f }, .tailAt = Point { 1.05f, 0.8f } });   // he sits right of the cups' frame; low, read after his line on the right
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::floor_talk, .focus = { 0.5f, 0.3f }, .zoom = 1.1f });
@@ -181,11 +181,11 @@ Scene<> shown(float top, float h) {
     // layout pass 1: both lines wider and lower: in the short row «…ответь» ran off the page edge, «Чё отвечать?» over the seam
     co_await papik(Say { .text = "Чё отвечать?", .at = Point { 0.82f, 0.66f }, .width = 0.36f, .tailAt = Point { 0.56f, 0.42f } });   // into the corner, off the right of his face, two lines, not a hyphenated column (w14 d)   // under his face on the right   // right of his head: at 0.745 the English cloud lay on his hair and eye   // off his face mark (layout pass 2)
     panel({ .rect = { 0, top, 0.5f, first }, .bg = img::ch5::floor_talk, .focus = { 0.63f, 0.3f }, .zoom = 2.2f });
-    co_await kuni(Say { .text = "…ответь, что ты не один", .at = Point { 0.28f, 0.66f }, .width = 0.54f, .tailAt = Point { 0.45f, 0.456f } });   // off her face (layout pass 2); wider and lower, level with «Чё отвечать?»: it stood above it, into the frame above (w14 d)
+    co_await kuni(Say { .text = "…ответь, что ты не один", .at = Point { 0.28f, 0.66f }, .width = 0.48f, .tailAt = Point { 0.45f, 0.456f } });   // narrower: a flat strip (w22 d)   // off her face (layout pass 2); wider and lower, level with «Чё отвечать?»: it stood above it, into the frame above (w14 d)
     panel({ .rect = { 0.64f, top + first, 0.36f, second }, .bg = img::ch5::floor_talk_close, .focus = { 0.5f, 0.62f }, .zoom = 1.1207f });   // his face higher: the English «Is that true?» lay on his mouth (w14 d)
-    co_await papik(Say { .text = "Это правда?", .at = Point { 0.5f, 0.9f }, .tailAt = Point { 0.5f, 0.66f } });
+    co_await papik(Say { .text = "Это правда?", .at = Point { 0.5f, 0.86f }, .width = 0.56f, .tailAt = Point { 0.5f, 0.66f } });   // two lines, not a flat strip (w22 d)
     panel({ .rect = { 0, top + first, 0.64f, second }, .bg = img::ch5::floor_kuni_check, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
-    co_await kuni(Say { .text = "а ты проверь", .at = Point { 0.18f, 0.84f }, .tailAt = Point { 0.4f, 0.5f } });
+    co_await kuni(Say { .text = "а ты проверь", .at = Point { 0.18f, 0.78f }, .width = 0.4f, .tailAt = Point { 0.4f, 0.5f } });   // two lines, not a flat strip (w22 d)
 }
 
 }   // namespace

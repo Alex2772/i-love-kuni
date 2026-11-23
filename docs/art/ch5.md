@@ -14,6 +14,8 @@
 - define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+- define IRINA_WORK: burnt-orange work coveralls with the sleeves rolled up over a light t-shirt, small paint specks, worn grey sneakers, no respirator anywhere on her
 
 ## 5.1 Утро после «Невидимки»
 
@@ -733,14 +735,14 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 Прошлая версия `irina_look` (в `art/base/ch5/`), с рамкой по краю: исходник правки.
 - gen: ref, 1216x832
 - refs: docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png docs/locations/workshop/workshop.webp
-- prompt: New panel for the same anime manga. {STYLE} Irina — exactly the woman from the first two images, same face: dark chestnut-brown (not black) shoulder-length hair in a low practical ponytail with a couple of loose strands, brown eyes, straight nose and brows, tired eyes with light shadows; dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck. She stands in the same workshop from the third image, arms crossed, looking at the viewer with a sharp, sceptical, slightly amused wry half-smile. The long workbench with airbrushes behind her. {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} Irina — exactly the woman from the first two images, same face: {IRINA}; {IRINA_WORK}. She stands in the same workshop from the third image, arms crossed, looking at the viewer with a sharp, sceptical, slightly amused wry half-smile. The long workbench with airbrushes behind her. {NOTEXT}
 - frozen: the previous irina_look kept as the base of its border edit; do not regenerate
 
 ### irina_look
 Без белой рамки по краю (волна 1 D: «белая полоса над артом Ирины»).
 - gen: edit irina_look_old
 - time: day
-- prompt: {EDIT_STYLE} The first image is the base: keep Irina, her face, pose, overall, respirator and the whole workshop exactly as they are. Change only this: remove the thin light grey and white border frame that runs around all four edges of the picture; the workshop scene continues right up to every edge of the image (the ceiling beams and lamps at the top, the floor at the bottom, the walls at the sides), full bleed, no frame, no margin. {NOTEXT}
+- prompt: {EDIT_STYLE} The first image is the base: keep Irina, her face, hair, pose, coveralls and the whole workshop exactly as they are. Change only this: remove the thin light grey and white border frame that runs around all four edges of the picture; the workshop scene continues right up to every edge of the image (the ceiling beams and lamps at the top, the floor at the bottom, the walls at the sides), full bleed, no frame, no margin. {NOTEXT}
 - avoid: 0.35 0.05 0.30 0.70; 0.46 0.14 0.09 0.19
 - irina: 0.50 0.26
 
@@ -784,7 +786,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 После кружка Ирина за рулём, ключ в замке не повёрнут: «эти пять минут — мои». Та же машина, что в гл. 4 (`ch4/car_lap`), но с переднего пассажирского.
 - gen: ref, 1216x832
 - refs: ch4/car_lap docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png ch4/mirror_brow
-- prompt: New panel for the same anime manga. {STYLE} Inside exactly the car of the first image (grey fabric upholstery, the same rear-view mirror with the plain pine-tree air freshener as in the fourth image), but now the camera is in the front passenger seat looking left at the driver. Evening, the car is parked and the engine is off: through the windscreen an empty wet lot by a garage under one yellow streetlight, dusk. Irina — exactly the woman of the second and third images: dark chestnut-brown shoulder-length hair in a low practical ponytail with loose strands, brown eyes, tired eyes with light shadows, dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck, paint spots — sits behind the steering wheel on the LEFT, both hands resting loosely on the bottom of the wheel, the car key in the ignition, NOT turned. She leans her head back on the headrest, eyes half closed, a tiny tired private half-smile: she is resting, not driving. Only the edge of the passenger: his knee in black trousers at the lower right corner. Quiet, warm-grey light. {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} Inside exactly the car of the first image (grey fabric upholstery, the same rear-view mirror with the plain pine-tree air freshener as in the fourth image), but now the camera is in the front passenger seat looking left at the driver. Evening, the car is parked and the engine is off: through the windscreen an empty wet lot by a garage under one yellow streetlight, dusk. Irina — exactly the woman of the second and third images: {IRINA}; {IRINA_WORK} — sits behind the steering wheel on the LEFT, both hands resting loosely on the bottom of the wheel, the car key in the ignition, NOT turned. She leans her head back on the headrest, eyes half closed, a tiny tired private half-smile: she is resting, not driving. Only the edge of the passenger: his knee in black trousers at the lower right corner. Quiet, warm-grey light. {HANDS} {NOTEXT}
 - shows: ключ в замке; руки на руле
 - avoid: 0.50 0.05 0.30 0.45; 0.65 0.21 0.12 0.19
 - irina: 0.70 0.30
@@ -795,7 +797,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 Её деталь не про отчёт (волна 3 D: «об Ирине кроме отчёта ничего»): на ключе брелок, её первая работа на кружке.
 - gen: edit irina_car_wait
 - refs: docs/characters/irina/irina-full.png
-- prompt: {EDIT_STYLE} Change the shot into a close-up of the car ignition from the first image: the car key in the ignition, NOT turned, and hanging from the key ring a small flat metal keychain tag airbrushed by hand: a lopsided yellow five-pointed star on a dark blue background, clumsy beginner work, the paint a little uneven, one ray of the star noticeably crooked, a chip on the edge. Irina's paint-spotted fingers in the navy coverall sleeve rest at the bottom of the steering wheel at the edge of the frame. Evening light from the streetlight. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} Change the shot into a close-up of the car ignition from the first image: the car key in the ignition, NOT turned, and hanging from the key ring a small flat metal keychain tag airbrushed by hand: a lopsided yellow five-pointed star on a dark blue background, clumsy beginner work, the paint a little uneven, one ray of the star noticeably crooked, a chip on the edge. Irina's paint-spotted fingers in the burnt-orange coverall sleeve rest at the bottom of the steering wheel at the edge of the frame. Evening light from the streetlight. {HANDS} {NOTEXT}
 - shows: ключ в замке; брелок с кривой жёлтой звездой
 - time: evening
 - avoid: 0.30 0.30 0.40 0.45

@@ -49,4 +49,14 @@ void phoneBeside(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f
     kn::screen(std::move(chat));
 }
 
+/// phoneBeside() with the chat on the right, read first: for a caption that reacts to the chat (w22 b, reader 02 p. 51:
+/// «Он читает. Плечи трясутся.» on the right was read before the messages that made him laugh).
+template <typename Image>
+void phoneBesideChatFirst(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f, 0.5f }, float zoom = 1.f) {
+    const float flatW = r.w * 0.36f;
+    kn::panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f }, .silent = true });
+    kn::screen(std::move(chat));
+    kn::panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = bg, .focus = focus, .zoom = zoom });
+}
+
 }   // namespace story

@@ -30,9 +30,9 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
     // by hand: the bubbles stay above and below the phone, the chat on its screen stays readable
     // on both phone close-ups his tails go off the left edge, hers off the right: they sit so on the sofa above
     // (full-w6-B p. 32: «скороварка» read as nobody's)
-    co_await kuni(Say { .text = "он так каждый день. потом удаляет.", .at = Point { 0.55f, 0.06f }, .tailAt = Point { 1.05f, 0.08f } });   // apart from «смотри. это deleter.» over the gutter (layout pass 1)
+    co_await kuni(Say { .text = "он так каждый день. потом удаляет.", .at = Point { 0.5f, 0.085f }, .width = 0.72f, .tailAt = Point { 1.05f, 0.1f } });   // wider and flatter: it lay on the gutter, lower it covers the clock (w22 b, reader 02 p. 49)   // apart from «смотри. это deleter.» over the gutter (layout pass 1)
     co_await papik(Say { .text = "а ты?", .at = Point { 0.425f, 0.7628f }, .tailAt = Point { 0.0625f, 0.7625f } });
-    co_await kuni(Say { .text = "а я жду, пока удалит", .at = Point { 0.375f, 0.9161f }, .tailAt = Point { 0.9125f, 0.9125f } });
+    co_await kuni(Say { .text = "а я жду, пока удалит", .at = Point { 0.4f, 0.9f }, .width = 0.5f, .tailAt = Point { 0.9125f, 0.9125f } });   // narrower: a strip (w22 b, reader 02 p. 49)
     panel({ .rect = { 0, 0.3f, 0.5f, 0.68f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.5f } });
     screen(sc::chat("19:24", { { "sirens", "БАБАХНУЛО" }, { "sirens", "СИРЕНЫ ЗАВЫЛИ" }, { "sirens", "короче у соседа скороварка" } })); screenArea({ 0.415f, 0.15f, 0.1603f, 0.5f });
     co_await papik(Say { .text = "скороварка", .at = Point { 0.4f, 0.66f }, .tailAt = Point { -0.05f, 0.78f } });
@@ -51,10 +51,10 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
     co_await kuni(Say { .text = "мне этот цирк не нужен. я постоянно забываю кто кого ест.", .at = Point { 0.825f, 0.2f }, .width = 0.36f, .tailAt = Point { 0.7f, 0.4f } });
 
     page();
-    phoneBeside({ 0, 0, 1, 0.3f }, img::ch3::phone_kuni_eve,
+    phoneBesideChatFirst({ 0, 0, 1, 0.3f }, img::ch3::phone_kuni_eve,   // the messages first, then his laugh at them (w22 b, reader 02 p. 51)
                 sc::chat("19:31", { { "blunder", "я сдал ферзя на 4 ходу" }, { "blunder", "глупо очень но ладно" },
                                     { "blunder", "второй партии тоже ферзя" }, { "blunder", "глупо очень но ладно" } }));
-    co_await narrate("Он читает. Перечитывает. Плечи трясутся.", Point { 0.8f, 0.2455f });
+    co_await narrate("Он читает. Перечитывает. Плечи трясутся.", Point { 0.18f, 0.33f }, 0.34f);   // top left of his frame, after the chat on the right (w22 b)
     panel({ .rect = { 0, 0.3f, 1, 0.4f }, .bg = img::ch3::laugh_together_night, .focus = { 0.5f, 0.45f } });
     sound("pop");
     // co_await narrate("Он ржёт. А потом слышит второй смех. Рядом. Её.", Point { 0.9f, 0.2382f }, 0.225f);

@@ -949,7 +949,7 @@ en She wants me to get “a normal job.” I told her 3D is a normal job.
 
 @ prologue/NikaCall.cpp:42 nika
 ru Ты бы видел её лицо
-en You should've seen her face
+en You missed her face
 
 @ prologue/NikaCall.cpp:45 he
 ru Мать у тебя огонь
@@ -1053,7 +1053,7 @@ en just don't be convenient.
 
 @ prologue/Persona.cpp:49 he
 ru Удобных и так полно. Сам такой.
-en There's plenty of convenient out there already. I'm one of them.
+en Convenient's everywhere. I'm one too.
 
 @ prologue/Persona.cpp:54
 ru ## как ты говоришь
@@ -4265,7 +4265,7 @@ en Already in uniform. With a tray.
 
 @ ch2/Spy.cpp:58
 ru тук-тук
-en knock-knock
+en knock knock
 
 @ ch2/Spy.cpp:59 kuni
 ru Господину что-нибудь нужно?
@@ -5080,8 +5080,8 @@ ru динь…
 en jingle…
 
 @ ch4/Inv3Potion.cpp:53
-ru Чокер — сверху. У двери кабинета. Туда ей нельзя.
-en The choker on top. By the study door. She's not allowed in there.
+ru Чокер — сверху. У двери кабинета. Туда она одна не ходит.
+en The choker on top. By the study door. She never goes in there alone.
 
 @ ch4/Inv3Potion.cpp:57 kuni
 ru странное чувство. как будто меня стёрли. только я ещё тут.
@@ -7024,8 +7024,8 @@ ru ну ладно. подумаю тогда.
 en okay. i'll think then.
 
 @ ch5/EdgeAlarm.cpp:189
-ru Запишет, и думать не надо.
-en Write it down, and there's no need to think.
+ru Она открывает дневник.
+en She opens the diary.
 
 @ ch5/EdgeAlarm.cpp:192 kuni
 ru миллион мыслей. не могу их все удержать в голове.
@@ -7072,8 +7072,8 @@ ru не записалось. давай ещё раз.
 en didn't save. let's try again.
 
 @ ch5/EdgeAlarm.cpp:206
-ru Попробовать другое.
-en Try something else.
+ru Снова.
+en Again.
 
 @ ch5/EdgeAlarm.cpp:227
 ru Второй раз. Буквы бледнеют.
@@ -7446,10 +7446,6 @@ en call me call me call
 @ ch5/EdgeEvening.cpp:21
 ru Вечер. Он приходит домой в хорошем настроении.
 en Evening. He comes home in a good mood.
-
-@ ch5/EdgeEvening.cpp:24
-ru ШШШШ
-en WHRRR
 
 @ ch5/EdgeEvening.cpp:26
 ru Комп ревёт кулерами. Кот слез с системника на пол: горячо.
@@ -9424,7 +9420,7 @@ ru Про «с кем» — ни слова.
 en Not a word about “with who”.
 
 @ ch7/Evening.cpp:54 kuni
-ru три недели? успею придумать, как посимпотичнее висеть на экране~
+ru три недели? успею придумать, как посимпатичнее отображаться на экране~
 en three weeks? plenty of time to figure out how to look cute on your screen~
 
 @ ch7/Evening.cpp:55
@@ -10220,8 +10216,8 @@ ru он всегда шёл
 en it was always going
 
 @ ch7/Quiet.cpp:56
-ru Стрелки стоят. Как всегда.
-en The hands don't move. As always.
+ru Стрелки стоят.
+en The hands don't move.
 
 @ ch7/Quiet.cpp:57 papik
 ru они же всегда стоят
@@ -15453,8 +15449,8 @@ ru Он кивает Варе. Варя понимает: она первая с
 en He nods to Varya. Varya gets it: she was the first to ask her name, he wrote it down.
 
 @ ch7/Party.cpp:62
-ru Кухня, толпа. Нужны обе руки. Телефон — в карман, экраном вниз.
-en Kitchen, crowd. He needs both hands. Phone into his pocket, screen down.
+ru Кухня, тесно. Нужны обе руки. Телефон — в карман, экраном вниз.
+en Tight kitchen. He needs both hands. Phone into his pocket, screen down.
 
 @ ch7/Party.cpp:63 barsuk
 ru кто за льдом? там в морозилке!
@@ -15680,9 +15676,9 @@ en tell her I'm real. there'll be entries.
 ru пилик
 en blip
 
-@ ch7/EpiloguePaw.cpp:147
-ru Поверх звонка всплывает сообщение от Куни: «скажи, что настоящая. записи будут.»
-en A message from Kuni pops up over the call: “tell her I'm real. there'll be entries.”
+@ ch7/EpiloguePaw.cpp:151
+ru Поверх звонка — сообщение от Куни.
+en Over the call, a message from Kuni.
 
 @ ch7/Epilogues.cpp:101
 ru Варя по-прежнему первой спрашивает, как зовут новеньких. Даже тех, кто в телефоне.
@@ -15721,8 +15717,8 @@ ru я без тебя со скуки сдохну. разница.
 en i'd die of boredom without you. different thing.
 
 @ ch7/EpiloguePaw.cpp:61
-ru Суббота, день. Он уходит гулять до ночи. Сам.
-en Saturday, daytime. He goes out walking till night. On his own.
+ru Суббота, вечер. Он уходит гулять до ночи. Сам.
+en Saturday evening. He goes out walking till night. On his own.
 
 @ ch7/EpiloguePaw.cpp:63 papik
 ru ты тут одна как, норм?
@@ -15875,10 +15871,6 @@ en go check. look in the logs.
 @ ch7/EpiloguePaw.cpp:122
 ru скажи ей, что проверил
 en tell her you checked
-
-@ ch7/EpiloguePaw.cpp:147
-ru Поверх звонка всплывает сообщение от Куни: «скажи ей, что проверил»
-en A message from Kuni pops up over the call: “tell her you checked”
 
 @ ch7/Epilogues.cpp:150
 ru Ника пишет раз в месяц: ушла в студию. Маме сказала, что это «нормальная работа». Мама поверила.
@@ -23815,6 +23807,15 @@ en After the restart Kuni opened the chats first thing. Remembers them all: blun
 @! ch7/Epilogues.cpp:176
 ru Чаты Куни: blunder выиграл, crush гуляет в субботу, ege сдала на 4, deleter больше не удаляет.
 en Kuni's chats: blunder won, crush goes out on Saturdays, finals got a B, deleter doesn't delete anymore.
+
+
+@ ch7/Epilogues.cpp:139
+ru Чаты Куни.
+en Kuni's chats.
+
+@ ch7/Epilogues.cpp:139
+ru После перезапуска Куня первым делом открыла чаты. Помнит всех.
+en After the restart Kuni opened the chats first thing. Remembers them all.
 
 @! ui
 ru Мне есть 18 лет

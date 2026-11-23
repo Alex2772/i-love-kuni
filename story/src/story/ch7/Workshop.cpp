@@ -129,7 +129,7 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
         co_await papik(Say { .text = "я останусь. давай шкурку.", .at = Point { 0.85f, 0.15f }, .tailAt = Point { 1.05f, 0.13f } });
         co_await narrate("До утра. Шкурка. Грунт. Лак. Она почти не говорит — показывает руками.", Point { 0.317f, 0.217f }, 0.4f);
         co_await sfx("шрх", Point { 0.84f, 0.8f });   // the sandpaper (full-w7-H p56)
-        co_await papik(Say { .text = "Телефон лежит экраном вниз. Не о чем ни с кем переписываться в четыре утра. Яра тут.", .kind = BubbleKind::THOUGHT, .at = Point { 0.49f, 0.73f }, .tailAt = Point { 0.3f, 1.05f } });   // lower: off the border its trail stays in the frame, the cloud stepped up onto the box (w20 d); clearly under the box, read after it; a bit left: its centre stood right of the box (w14 debt)
+        co_await papik(Say { .text = "Телефон лежит экраном вниз. Не о чем ни с кем переписываться в четыре утра. Яра тут.", .kind = BubbleKind::THOUGHT, .at = Point { 0.47f, 0.72f }, .width = 0.42f, .tailAt = Point { 0.3f, 1.05f } });   // wider and lower: off the border its trail stays in the frame, the tall cloud stepped up onto the box (w20 d); clearly under the box, read after it; a bit left: its centre stood right of the box (w14 debt)
         panel({ .rect = { 0, 0.48f, 1, 0.52f }, .bg = img::ch7::yara_sofa, .focus = { 0.5f, 0.5f } });
         co_await narrate("Под утро она засыпает на его диване. Посреди фразы.");
         co_await narrate("Он укрывает её курткой. Кошка на запястье чешется.");
@@ -154,5 +154,5 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
 KN_SANDBOX(c7_workshop) {
     story::Ledger L;
     L.bonds.papikBondToYara = 4;
-    co_await story::c7Workshop(L, story::Ch4Result { .yara = story::ch4::YaraHelmet {} });
+    co_await story::c7Workshop(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } });
 }

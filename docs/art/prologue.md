@@ -345,10 +345,17 @@
 - he: 0.67 0.40
 - time: night
 
-### face_stare_gloom_day
+### face_stare_gloom_day_sit
 - gen: edit face_stare
 - refs: prologue/tea_cold
 - prompt: {EDIT_STYLE} Two changes. 1) The light: it is a dull grey overcast DAY now, not night. Flat cold-grey daylight falls on his face and shoulder from a window on the left, like the daylight in the second image; no blue monitor glow, no deep night shadows, the dark background becomes a dim grey room wall in daylight. 2) Add a manga gloom effect: thin hand-inked dark vertical hatching lines and a few short dripping dark strokes hanging from the top of the frame over his forehead and upper face. His eyes stay exactly as they are: brown irises, the same tired empty stare, his mouth closed and still, no fear, no gritted teeth. Keep his face, the pose, the hand under his cheek, the watch, the chain and the white tank top exactly. No text.
+- time: day
+
+### face_stare_gloom_day
+Он лежит (соседний кадр `ceiling`: «Прилягу на минуту»), а не сидит, подперев голову (автор w22 a).
+- gen: edit face_stare_gloom_day_sit
+- refs: ceiling
+- prompt: {EDIT_STYLE} Change his pose: he LIES in his bed on his side, not sitting. The side of his head and his cheek rest on a white rumpled pillow, his bent arm under the pillow; the dark rumpled blanket of the bed in the second image covers his shoulder. Keep EXACTLY his face, his brown eyes, the empty stare, his hair, the grey overcast daylight and the gloom hatching with the dripping strokes from the top of the frame. No text.
 - purpose: «день между»: днём он лежит щекой на руке и думает, что она делает без него
 - shows: пустой взгляд днём, штриховка
 - avoid: 0.50 0.15 0.35 0.45
@@ -637,7 +644,7 @@
 - purpose: финальный кадр пролога: она одна, дождь, пустая строка в дневнике
 
 ### world_grows
-Переход пролог → мир Куни (QA.md #2): белая комната — это мир ассистента; у новой нет инструкции, и мир она собирает сама. Стул пустой: ai-girl ещё никто, Куней она станет у ограды.
+Переход пролог → мир Куни (EDITS.md #2): белая комната — это мир ассистента; у новой нет инструкции, и мир она собирает сама. Стул пустой: ai-girl ещё никто, Куней она станет у ограды.
 - gen: ref, 1216x908
 - refs: docs/characters/ai-girl/final.webp docs/locations/mansion/dining.webp
 - prompt: Exactly the same small sterile white room as in the first image, from the same camera: the white table in the centre with the thick diary lying open on it, the rain-streaked window on the left wall. But the chair behind the table is EMPTY and pushed back a little: nobody is in the room. The room is changing. From the window, colour floods in like spilled watercolour: around the window and across the left half the white walls turn into the dark green damask wallpaper with dark mahogany wainscot from the second image, a lit brass candle sconce glows warm amber, the floor under the window turns into warm herringbone parquet, the window grows into a tall arched one with real rain and a dark wet garden behind it. The right half of the room is still the pure white black-and-white manga ink of the first image with light screentone hatching; the border between the two worlds is soft and ragged, like paint soaking into paper, running across the wall, the floor and the table. Quiet, hopeful, no people, no text.

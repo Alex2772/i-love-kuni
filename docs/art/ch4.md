@@ -16,6 +16,8 @@
 - define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+- define IRINA_WORK: burnt-orange work coveralls with the sleeves rolled up over a light t-shirt, small paint specks, worn grey sneakers, no respirator anywhere on her
 
 ## 4.1 Мэй
 
@@ -67,6 +69,17 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - avoid: 0.30 0.05 0.42 0.85; 0.33 0.17 0.27 0.41
 - papik: 0.46 0.42
 
+### face_flattered_peek
+«ой. ты настоящий» — Куня потом цитирует слова Мэй со звонка, на котором её не было (w20 c, автор): она подслушивает из-за двери в глубине его комнаты.
+- gen: edit face_flattered
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Keep the young man in the foreground exactly as he is: his flattered face with the half-smile and blush, hair, brown eyes, black shirt, gold chain, watch, bracelet, crossed arms and the phone; keep the room, the fireplace, the mirror, the window with red curtains and the light. Change only the white panelled door in the background on the right: it now stands a hand's width ajar, and from behind it the catgirl maid from the reference image ({KUNI}) peeks into the room, small in the background: only her head and one shoulder show around the door edge, one blue cat ear pricked towards him, one bright blue eye wide open, listening in secret, her fingers on the door edge. He does not see her. {HANDS} {NOTEXT} {IPHONE}
+- shows: Куня подглядывает из-за двери у правого края кадра
+- time: day
+- avoid: 0.30 0.05 0.42 0.85; 0.33 0.17 0.27 0.41; 0.84 0.28 0.13 0.34
+- papik: 0.46 0.42
+- kuni: 0.90 0.42
+
 ### mei_writes_first_oldphone
 Прежняя `mei_writes_first` (файл в `art/base/ch4/`): телефон не по канону (две камеры вертикально (X/XS)); база правки телефона (автор, 2026-11-22).
 - gen: ref, 1216x832
@@ -91,6 +104,16 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - refs: data/img/ch4/face_flattered.webp docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
 - prompt: New panel for the same anime manga. {STYLE} A tall vertical medium-long shot of exactly the young man from the first image (the same face, hair with undercut and fringe, black shirt with rolled sleeves, thin gold chain, silver wristwatch on his left wrist, thin gold bracelet on his right wrist): he sits deep in an old-gold velvet armchair in the living room from the third image, legs crossed, the phone in his left hand at chest height, its screen turned away from the viewer. He is still smiling at it, a small soft involuntary smile, a faint blush, eyes on the phone, unaware of anyone. Behind him burgundy damask walls with white mouldings and a tall window with red curtains and grey rainy daylight, the white marble fireplace at the edge. Calm daytime light. {NOTEXT} {IPHONE}
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
+
+### mei_writes_first_gold
+«Мэй пишет первой. Опять.» on the same old-gold velvet armchair as p5–6 of the scene (smile_phone, kuni_reads): the burgundy leather sofa of mei_writes_first made it two places in one scene (w19 c, author).
+- gen: edit mei_writes_first
+- refs: data/img/ch4/smile_phone.webp data/img/ch4/kuni_reads.webp
+- prompt: {EDIT_STYLE} Change ONLY the dark burgundy leather sofa he sits on: replace it with the old-gold (mustard-yellow) velvet armchair from the second and third images, the same tufted old-gold velvet, carved dark wooden legs and the same rounded arm, so it is clearly the same piece of furniture. He sits in it exactly as he sits now: the same pose, one knee pulled up, the phone in his hand, its glow on his face. Keep EVERYTHING else exactly as it is: the man's face, brown eyes, dark chestnut-brown hair with the undercut, black shirt, watch, bracelet, the phone, the window with rain, the red curtains, the walls, the light and the framing. {NOTEXT}
+- shows: он в золотистом бархатном кресле с телефоном
+- time: day
+- avoid: 0.40 0.05 0.45 0.60
+- papik: 0.72 0.30
 
 ### smile_phone
 <!-- the tall frame of p5 «Он всё ещё улыбается в телефон» beside kuni_tray: face_flattered there made it three pages
@@ -241,8 +264,7 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - gen: ref, 1216x832
 - time: day
 - refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-full.png docs/characters/irina/irina-face.png docs/characters/yara/yara-full.png
-- prompt: New panel for the same anime manga. {STYLE} Saturday in exactly the airbrush workshop from the first image, the same camera angle from the entrance: Irina's long workbench with spray guns and respirators on hooks on the left, the grey-primered car hood on the paint stand in the centre, the compressor with the red hose, the small table with the blue metallic helmet, the lamp on an arm and the stencil board on the right, cold fluorescent light, paint-splattered concrete floor. In the left foreground, big and close to the camera, waist up, stands the woman from the second and third images ({IRINA_DESC}), looking towards the camera with a tired wry half-smile. Far in the background on the right, very small and easy to miss, at the helmet table, sits a young woman with a messy black bun in charcoal coveralls with the sleeves tied at the waist, bent over the helmet with an airbrush, exactly the girl from the fourth image. She must stay small and unimportant in the frame. {NOTEXT}
-- define IRINA_DESC: a 31-year-old woman, dark chestnut-brown hair in a low practical ponytail with loose strands, brown eyes, tired eyes with light shadows, dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck, paint spots
+- prompt: New panel for the same anime manga. {STYLE} Saturday in exactly the airbrush workshop from the first image, the same camera angle from the entrance: Irina's long workbench with spray guns and respirators on hooks on the left, the grey-primered car hood on the paint stand in the centre, the compressor with the red hose, the small table with the blue metallic helmet, the lamp on an arm and the stencil board on the right, cold fluorescent light, paint-splattered concrete floor. In the left foreground, big and close to the camera, waist up, stands the woman from the second and third images ({IRINA}; {IRINA_WORK}), looking towards the camera with a tired wry half-smile. Far in the background on the right, very small and easy to miss, at the helmet table, sits a young woman with a messy black bun in charcoal coveralls with the sleeves tied at the waist, bent over the helmet with an airbrush, exactly the girl from the fourth image. She must stay small and unimportant in the frame. {NOTEXT}
 - avoid: 0.02 0.05 0.36 0.60; 0.74 0.34 0.12 0.24
 - irina: 0.18 0.28
 - yara: 0.80 0.44
@@ -251,7 +273,7 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - gen: ref, 1216x832
 - time: day
 - refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-full.png docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
-- prompt: New panel for the same anime manga. {STYLE} Inside the airbrush workshop from the first image (the workbench with tools behind, cold fluorescent light, paint-splattered concrete floor). On the left, the woman from the second image ({IRINA_DESC}) stands with her arms crossed, frowning and looking down at the girl in front of her with open disbelief. On the right, {KUNI} stands straight with her hands folded on her apron, chin up, calm and a little proud, looking up at the woman. The catgirl is noticeably shorter. Both shown from the knees up, faces clearly visible. The same girl as in the third and fourth images. {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} Inside the airbrush workshop from the first image (the workbench with tools behind, cold fluorescent light, paint-splattered concrete floor). On the left, the woman from the second image ({IRINA}; {IRINA_WORK}) stands with her arms crossed, frowning and looking down at the girl in front of her with open disbelief. On the right, {KUNI} stands straight with her hands folded on her apron, chin up, calm and a little proud, looking up at the woman. The catgirl is noticeably shorter. Both shown from the knees up, faces clearly visible. The same girl as in the third and fourth images. {NOTEXT}
 - avoid: 0.10 0.04 0.32 0.42; 0.58 0.18 0.28 0.38
 - irina: 0.26 0.22
 - kuni: 0.71 0.33
@@ -418,6 +440,7 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - time: day
 - refs: docs/locations/car/car.webp docs/characters/irina/irina-face.png
 - prompt: New panel for the same anime manga. {STYLE} Extreme close-up of the rear-view mirror in the middle of the windscreen of the car from the first image, the plain air freshener without any print hanging under it, the wet road blurred behind the glass. In the narrow mirror we see only the eyes and eyebrows of the woman from the second image (brown eyes, tired eyes with light shadows, dark chestnut hair strands), looking back at the rear seat: one eyebrow is raised high, sceptical and amused. Nothing else of her is visible. {NOTEXT}
+- irina_look: hidden
 - avoid: 0.20 0.25 0.60 0.40
 - irina: 0.50 0.45
 
@@ -426,6 +449,7 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - time: evening
 - refs: docs/characters/irina/irina-face.png
 - prompt: {EDIT_STYLE} Keep the rear-view mirror, the air freshener, the framing and the woman's eyes and raised eyebrow in the mirror exactly as they are. Change only the light: it is a grey overcast EVENING, dusk, the wet road and the trees behind the windscreen dark slate-blue and dim, the sky a dark bluish grey, the car interior darker and bluish, no daylight. {NOTEXT}
+- irina_look: hidden
 - avoid: 0.20 0.25 0.60 0.40; 0.28 0.26 0.48 0.21
 - irina: 0.50 0.40
 
@@ -609,8 +633,7 @@ Base of `irina_paint_back`: the old frame with a gravity spray gun in her hand, 
 - phone: other
 - time: day
 - refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-full.png
-- prompt: New panel for the same anime manga. {STYLE} Exactly the airbrush workshop from the first image, cold fluorescent light. The woman from the second image ({IRINA_DESC}, respirator pulled up over her mouth and nose) stands with her back three-quarters to us at the grey-primered car hood on the paint stand, spray gun raised, a thin mist of grey paint; her shoulders slumped, head slightly lowered, we see only the edge of her cheek, no smile. A smartphone lies face up on the workbench beside her, its screen lit. Only her in the frame. {HANDS} {NOTEXT}
-- define IRINA_DESC: a 31-year-old woman, dark chestnut-brown hair in a low practical ponytail with loose strands, brown eyes, tired eyes with light shadows, dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck, paint spots
+- prompt: New panel for the same anime manga. {STYLE} Exactly the airbrush workshop from the first image, cold fluorescent light. The woman from the second image ({IRINA}; {IRINA_WORK}) stands with her back three-quarters to us, the shaved left side of her head and her long braid visible at the grey-primered car hood on the paint stand, spray gun raised, a thin mist of grey paint; her shoulders slumped, head slightly lowered, we see only the edge of her cheek, no smile. A smartphone lies face up on the workbench beside her, its screen lit. Only her in the frame. {HANDS} {NOTEXT}
 - frozen: the old picture, kept as the base of the edit
 
 ### irina_paint_back
@@ -619,10 +642,9 @@ Base of `irina_paint_back`: the old frame with a gravity spray gun in her hand, 
 - phone: other
 - world: house
 - refs: hand_over_hand
-- prompt: {EDIT_STYLE} Keep the workshop, the woman (her pose from behind, her ponytail, the respirator over her mouth and nose, her coveralls), the grey car hood on its stand, the smartphone on the workbench and the framing exactly as they are. Change only the tool in her raised right hand: replace the big spray gun with a small AIRBRUSH, exactly like the one in the second image: a slim metal airbrush the size of a fat pen, held like a pen between her thumb and fingers, her index finger on the small trigger button on top, a tiny paint cup on top near the front, a thin black air hose running from its back end down to the floor. She holds it very close to the hood, a few centimetres from the metal, and sprays a thin fine line of grey mist. No big spray gun anywhere in her hands. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} Keep the workshop, the woman (her pose from behind, her hair with the shaved left temple and the long braid, her orange coveralls), the grey car hood on its stand, the smartphone on the workbench and the framing exactly as they are. Change only the tool in her raised right hand: replace the big spray gun with a small AIRBRUSH, exactly like the one in the second image: a slim metal airbrush the size of a fat pen, held like a pen between her thumb and fingers, her index finger on the small trigger button on top, a tiny paint cup on top near the front, a thin black air hose running from its back end down to the floor. She holds it very close to the hood, a few centimetres from the metal, and sprays a thin fine line of grey mist. No big spray gun anywhere in her hands. {HANDS} {NOTEXT}
 - purpose: «Аэрограф шипит / замолкает» — в руке у неё аэрограф (карандаш с чашечкой и шлангом), не краскопульт (reader wave w2-C, п. 10); база с краскопультом — art/base/ch4/irina_paint_back_gun.webp
 - shows: аэрограф-«ручка» с тонким шлангом у неё в руке; телефон на верстаке
-- define IRINA_DESC: a 31-year-old woman, dark chestnut-brown hair in a low practical ponytail with loose strands, brown eyes, tired eyes with light shadows, dark navy work coveralls unzipped over a grey t-shirt, a half-face paint respirator hanging around her neck, paint spots
 - avoid: 0.55 0.02 0.43 0.40; 0.68 0.27 0.10 0.16
 - irina: 0.72 0.34
 - time: day
@@ -632,7 +654,7 @@ Base of `irina_paint_back`: the old frame with a gravity spray gun in her hand, 
 - gen: edit irina_paint_back
 - phone: other
 - world: house
-- prompt: {EDIT_STYLE} The airbrush has just stopped: remove the whole cone of paint spray and mist between the airbrush tip and the grey car hood, so the air there is clear and the hood shows no fresh wet spray. Her index finger is lifted OFF the small trigger button on top of the airbrush and rests straight beside it; the airbrush stays in her raised right hand at exactly the same place and angle. Keep the workshop, the woman (her pose from behind, her ponytail, the respirator over her mouth and nose, her coveralls), the grey car hood on its stand, the smartphone on the workbench and the framing exactly as they are. {NOTEXT}
+- prompt: {EDIT_STYLE} The airbrush has just stopped: remove the whole cone of paint spray and mist between the airbrush tip and the grey car hood, so the air there is clear and the hood shows no fresh wet spray. Her index finger is lifted OFF the small trigger button on top of the airbrush and rests straight beside it; the airbrush stays in her raised right hand at exactly the same place and angle. Keep the workshop, the woman (her pose from behind, her hair with the shaved left temple and the long braid, her orange coveralls), the grey car hood on its stand, the smartphone on the workbench and the framing exactly as they are. {NOTEXT}
 - purpose: «Аэрограф замолкает» — струи нет, палец снят с курка (w13 c)
 - shows: аэрограф в поднятой руке без струи; телефон на верстаке
 - avoid: 0.55 0.02 0.43 0.40; 0.68 0.27 0.10 0.16

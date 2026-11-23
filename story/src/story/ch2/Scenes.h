@@ -21,6 +21,7 @@ kn::Scene<Inv2Result> interlude2(Ledger& L, const Ch3Result& ch3);
 kn::Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result& inv1);   // 2.1 + ■■■■
 kn::Scene<ch2::Jabs> ch2Jabs(Ledger& L);                                                       // 2.2
 kn::Scene<ch2::List> ch2List(Ledger& L);                                                       // 2.3
+kn::Scene<> ch2Sister();                                                                        // 2.3б «Ира» rejected: the sister, the workshop
 kn::Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1);                                  // 2.4
 kn::Scene<> ch2Friday(Ledger& L);                                                              // 2.5
 kn::Scene<ch2::Dare> ch2Dare(Ledger& L);                                                       // 2.6
@@ -29,6 +30,7 @@ kn::Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear);            
 // Scenes of chapter 3
 
 kn::Scene<ch3::Peek> ch3Breakfast(Ledger& L);                                          // 3.1 + ■■■■
+kn::Scene<> ch3Later();                                                                // 3.1б Irina's «суббота», his «потом»
 kn::Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1);              // 3.2
 kn::Scene<ch3::Advice> ch3Gallery(Ledger& L);                                          // 3.3
 kn::Scene<> ch3Records(Ledger& L);                                              // 3.3б «посмотри в записях»

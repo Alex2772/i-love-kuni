@@ -54,7 +54,7 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
     sound("shimmer");
     co_await narrate("Зеркало у двери. За её плечом на миг кто-то в сером.", Point { 0.83f, 0.2222f });   // off the edge: the wider English box was cut by the page side (layout pass 1)
     co_await sfx("вздрог!", Point { 0.3f, 0.56f });   // the jolt of the startle (w8a p68: a calm frame)
-    co_await kuni(Say { .text = "…что за херня?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.6f }, .tailAt = Point { 0.62f, 0.5f } });
+    co_await kuni(Say { .text = "…что за херня?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.7f }, .tailAt = Point { 0.64f, 0.64f } });   // lower, the trail to her cheek: the dots lay on her sweat drops (w22 a)
     co_await narrate("Она оборачивается. Никого.", Point { 0.25f, 0.8f });
     sound("pop");
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::inv1::phone_hold, .focus = { 0.5f, 0.5f }, .zoom = 1.5f });

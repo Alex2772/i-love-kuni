@@ -17,7 +17,7 @@ Scene<> c8Quiet(Ledger& L) {
     sound("rain_to_fans");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch7::m_dry_window, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Утро. Тихо.", Point { 0.869f, 0.074f });
+    co_await narrate("Утро. Тихо.", Point { 0.88f, 0.1f }, 0.14f);   // a narrow column: one line across read as a strip (w23 e)
     co_await narrate("Дождя нет. Будто и не было никогда.", Point { 0.158f, 0.163f });   // not «мокрый»: a wet garden after «его нет» (wave w1 H#5)
     co_await papik(Say { .text = "Гул. Под полом. Как кулер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.33f, 0.68f } });   // the trail to the bed he wakes in: down it hung in the gutter (w20 e)   // he wakes in the bed, the camera
 
@@ -53,7 +53,7 @@ Scene<> c8Quiet(Ledger& L) {
 Scene<> c8Clock(const Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch7::m_clock_cat, .focus = { 0.5f, 0.24f } });   // the cat on top in the frame (wave s)
-    co_await narrate("Стрелки стоят. Как всегда.", Point { 0.8f, 0.22f });
+    co_await narrate("Стрелки стоят.", Point { 0.8f, 0.22f }, 0.2f);   // no «Как всегда»: his line under it says that (w23 e, the pessimist reader)
     co_await papik(Say { .text = "они же всегда стоят", .at = Point { 0.22f, 0.65f }, .tailAt = Point { -0.05f, 0.75f } });   // the tail off his left edge, as «что решу?»: down it ran into her frame (w16 e)   // he looks up at the clock, the camera
     // her lines on her face: on the clock panel «они стоят, пока ты не решишь» had nobody to come from (h3). The
     // question in one panel, his look and the answer in a closer one: five clouds on one face were a pile (BubbleCrowdTest)

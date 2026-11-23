@@ -139,7 +139,8 @@ BubbleText measureBubble(const Bubble& b, const BubbleFonts& fonts, float maxWid
     // English word instead of cutting it by letters («YOU'-RE», «CONVERSATI-ON»), up to the panel width
     const float widestWord = lang() == Lang::EN ? glm::min(widestWordOf(text, fs), maxWidth) : 0.f;
     textMax = glm::max(textMax, widestWord);
-    if (b.kind == BubbleKind::SFX) textMax = maxWidth;
+    // sfx letters span the frame unless the author narrowed them (w22 b)
+    if (b.kind == BubbleKind::SFX) textMax = b.width ? *b.width * maxWidth : maxWidth;
     if (b.width && b.kind != BubbleKind::SFX) {
         // the author (or `--edit`) fixed the box width: wrap to it, no balancing, the box is exactly that wide
         const float pad = bubblePadding(b.kind, float(fs.size)).x * 2.f;

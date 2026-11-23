@@ -50,7 +50,7 @@ Scene<> prNight() {
     panel({ .rect = { 0, 0.45f, 0.55f, 0.55f }, .bg = img::prologue::face, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });   // his face in the crop: his lines have their tails
     co_await he(Say { .text = "…ладно. Считается.", .at = Point { 0.7726f, 0.0889f }, .tailAt = Point { 0.7735f, 0.584f } });
     co_await he(Say { .text = "Спи давай. Тебе завтра никуда не надо.", .at = Point { 0.23f, 0.33f }, .width = 0.4f, .tailAt = Point { 0.4f, 0.4f } });   // on his hair, top left: at the top right it lay on his eye (FaceZoneTest); lower: its top was level with «…ладно. Считается.» read before it (w16 a); lower still: its corner touched that one's, two outlines that almost merged (w17 a)
-    co_await he(Say { .text = "Мне тоже. Но я же не сплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.33f, 0.9f }, .tailAt = Point { 0.7735f, 0.584f } });
+    co_await he(Say { .text = "Мне тоже. Но я же не сплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.33f, 0.88f }, .width = 0.4f, .tailAt = Point { 0.7735f, 0.584f } });   // a column, as in English: two long lines lay as a strip (w22 a)
 }
 
 }   // namespace story

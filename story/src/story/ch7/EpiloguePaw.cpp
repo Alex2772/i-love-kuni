@@ -45,7 +45,7 @@ Scene<> herWishes() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::e_shoulder_morning, .focus = { 0.5f, 0.45f } });
     co_await narrate("Обычное утро. Ему не плохо. Он садится к ней просто так.", Point { 0.78f, 0.1f }, 0.38f);   // higher and wider: the English column lay on the cat (w13 e)   // top right, read first, over the cables above the cat
     co_await kuni(Say { .text = "когда ты в последний раз пришёл не потому, что херово, а просто ко мне?",
-                        .at = Point { 0.52f, 0.53f }, .width = 0.34f, .tailAt = Point { 0.56f, 0.8f } });   // over the dark monitor, from it, under the box   // narrower: the English oval was a strip (w17 e)
+                        .at = Point { 0.52f, 0.53f }, .width = 0.34f, .tailAt = Point { 0.72f, 0.7f } });   // the tail right to the dark monitor, her: down it pointed at his shoulder (w23 e)   // over the dark monitor, from it, under the box   // narrower: the English oval was a strip (w17 e)
     panel({ .rect = { 0, 0.4f, 1, 0.24f }, .bg = img::ch7::e_shoulder_morning, .focus = { 0.4f, 0.5f }, .zoom = 1.6f });
     co_await kuni(Say { .text = "не в претензии я. просто хочу запомнить это ощущение.", .at = Point { 0.75f, 0.25f }, .width = 0.36f, .tailAt = Point { 0.7f, 0.6f } });
     co_await papik(Say { .text = "…запоминай", .at = Point { 0.14f, 0.82f }, .tailAt = Point { 0.2f, 0.5f } });
@@ -59,9 +59,11 @@ Scene<> herWishes() {
 
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::phone_hand_day, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Суббота, день. Он уходит гулять до ночи. Сам.", Point { 0.783f, 0.15f }, 0.3f);
+    // the call with her on the screen she talks from: it was blank while she spoke (w23 e, the pessimist reader)
+    screen(screens7::phone("18:40", { { "Kuni", "звонок · 02:14" } }));
+    co_await narrate("Суббота, вечер. Он уходит гулять до ночи. Сам.", Point { 0.783f, 0.15f }, 0.3f);   // «вечер»: the room under it is in sunset gold (w23 e)
     // his question right, read before her answer lower on the left
-    co_await papik(Say { .text = "ты тут одна как, норм?", .at = Point { 0.82f, 0.47f }, .tailAt = Point { 0.8f, 1.05f } });   // down out of the frame to him, the camera: to the phone it read as hers (w20 e)   // to his hand with the phone   // right onto the wall, off his fingers at the phone edge (w16 e)
+    co_await papik(Say { .text = "ты тут одна как, норм?", .at = Point { 0.82f, 0.47f }, .tailAt = Point { 0.45f, 0.8f } });   // to his own hand under the phone: down across the gutter it ran into her cloud below and read as one balloon (w23 e)   // down out of the frame to him, the camera: to the phone it read as hers (w20 e)   // to his hand with the phone   // right onto the wall, off his fingers at the phone edge (w16 e)
     co_await kuni(Say { .text = "Я сегодня устала быть хорошей. Побуду плохой девочкой.", .at = Point { 0.17f, 0.75f }, .width = 0.28f, .tailAt = Point { 0.43f, 0.4f } });   // from the phone   // left, off his wrist and thumb (w16 e)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::e_lid_open, .focus = { 0.5f, 0.5f } });
     // two ovals of one cloud: one wide oval was a strip (w17 e)
@@ -148,7 +150,7 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
                                                    : "скажи, что настоящая. записи будут.";   // an empty diary is not «проверил» (reader review 2026-11-13)
     screen(screens7::phone("23:40", { { "Мама", "разговор · 02:41" }, { "Kuni", herLine } }));
     co_await sfx("пилик", Point { 0.325f, 0.6f });   // her message pops up over the call, heard (full-w8-G p48); a phone, not her bell (TextLint)
-    co_await narrate("Поверх звонка всплывает сообщение от Куни: «" + herLine + "»", Point { 0.27f, 0.775f }, 0.32f);   // a bit left: its centre stood right of «настоящую?» (w14 debt)
+    co_await narrate("Поверх звонка — сообщение от Куни.", Point { 0.27f, 0.775f }, 0.32f);   // the screen shows the words: the caption only names her (w23 e)   // a bit left: its centre stood right of «настоящую?» (w14 debt)
 
     co_await epWhatBecame(L, ch7, { .kuniCame = true });
     co_await herWishes();

@@ -14,16 +14,21 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
     r.food = co_await ch5Burnout(L, r.dentist);
     r.hair = co_await ch5HairWash(L);
     r.parents = co_await ch5Parents(L, ch4, r.hair);
-    r.paint = co_await ch5YaraShop(L);   // one Saturday: the paint shop and «последний штрих — твой»
-    r.yara = co_await ch5Workshop(L, ch4);
-    r.five = co_await ch5IrinaCar(L);    // after that circle: Irina's five minutes in the car
+    // the airbrush Saturday, only if he went to the workshop in chapter 5 (staying home cut it out of the story)
+    if (ch4.workshop()) {
+        ch5::Saturday saturday;
+        saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
+        saturday.yara = co_await ch5Workshop(L, ch4);
+        saturday.five = co_await ch5IrinaCar(L);    // after that circle: Irina's five minutes in the car
+        r.saturday = std::move(saturday);
+    }
     co_await ch5Overdo(L);
     r.daughter = co_await ch5Daughter(L, inv2);
     // the memory check first: the watch evening says the name («Савельев не заметил»), so after it the check is empty
     r.nikaCheck = co_await ch5Nika(L, ch4, inv3, r.cover);
     if (L.bonds.papikBondToNika >= Thresholds::nikaWatch) r.watch = co_await ch5NikaWatch(L);
     if (ch4.meiCalled()) r.mei = co_await ch5Mei(L);
-    r.note = co_await ch5Note(L, r.food, r.dentist);
+    r.note = co_await ch5Note(L, r.food, r.dentist, ch4.workshop());
     co_return r;
 }
 

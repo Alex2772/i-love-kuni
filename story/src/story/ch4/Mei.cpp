@@ -47,8 +47,8 @@ Scene<> video() {
     co_await mei(Say { .text = "я шила весь день. но сначала хотела увидеть тебя.", .at = Point { 0.8f, 0.68f }, .tailAt = Point { 0.6f, 0.5f } });
 
     // his answer on his own face: in her laptop frame its tail ran into her (reader wave w2-C)
-    panel({ .rect = { 0, 0.45f, 1, 0.25f }, .quad = { { 0, 0 }, { 1, 0.1795f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch4::face_flattered, .focus = { 0.5f, 0.4f } });   // his side of the call: днём
-    co_await papik(Say { .text = "Ты тоже… ничего себе.", .at = Point { 0.84f, 0.32f }, .tailAt = Point { 0.56f, 0.66f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.25f }, .quad = { { 0, 0 }, { 1, 0.1795f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch4::face_flattered_peek, .focus = { 0.5f, 0.4f } });   // his side of the call: днём   // Kuni peeks in from the door at the right edge: later she quotes «ой. ты настоящий», a call she was not at (w20 c, author)
+    co_await papik(Say { .text = "Ты тоже… ничего себе.", .at = Point { 0.66f, 0.22f }, .width = 0.2f, .tailAt = Point { 0.52f, 0.6f } });   // on the window, off Kuni at the door (w20 c)
     co_await papik(Say { .text = "Не просит. Не льстит. Ей правда интересно?", .kind = BubbleKind::THOUGHT,
                          .at = Point { 0.19f, 0.55f }, .tailAt = Point { 0.44f, 0.46f } });
     panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = img::ch4::mei_call, .focus = { 0.45f, 0.4f } });   // not zoomed: room beside her face for her line   // back to her вечер
@@ -68,7 +68,7 @@ Scene<> video() {
     // his answer on his own face, hers on hers: his tail out of the laptop down to the next frame passed by her
     // «тогда звони мне…» and gave it to him (reader wave w3-C, п. 5)
     panel({ .rect = { 0.58f, 0.5f, 0.42f, 0.22f }, .bg = img::ch4::face_flattered, .focus = { 0.38f, 0.4f } });   // his днём
-    co_await papik(Say { .text = "Это не глупость", .at = Point { 0.2f, 0.22f }, .width = 0.4f, .tailAt = Point { 0.45f, 0.6f } });   // on the mirror left of his face, high: the right panel is read first, low it came after her «тогда звони» (w16 c)
+    co_await papik(Say { .text = "Это не глупость", .at = Point { 0.2f, 0.22f }, .width = 0.4f, .tailAt = Point { 0.45f, 0.6f } });   // on the mirror left of his face, high: the right panel is read first, low it came after her «тогда звони» (w16 c)   // «ГЛУПОС-ТЬ» was the engine: no vowelless part of a word now (Wrap.NoVowellessPartsNorClusterBreaks); wider it lay on his face (w20 c, all three)
     panel({ .rect = { 0, 0.5f, 0.58f, 0.22f }, .bg = img::ch4::mei_call, .focus = { 0.38f, 0.4f }, .zoom = 1.3f });   // her вечер
     co_await mei(Say { .text = "тогда звони. когда захочется, а не когда надо. ладно?", .at = Point { 0.26f, 0.58f }, .tailAt = Point { 0.58f, 0.38f } });
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch4::face_flattered, .focus = { 0.5f, 0.4f } });   // his днём
@@ -90,7 +90,7 @@ Scene<ch4::Mei> ch4Mei(Ledger& L, const Ch3Result& ch3) {
     // the buzz heard on the page (reader wave w8-C), and a click to look at it: in landscape the camera frames the newest
     // panel (Story.NoPanelIsPassedByTheCamera)
     co_await sfx("вжжж", Point { 0.16f, 0.15f });   // over the window, off the chat
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::mei_writes_first, .focus = { 0.6f, 0.4f } });   // him on the sofa, not his call face: that one is on both pages of the call (Story.NoFrameIsStuckForThreePages); not a blank phone close-up
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::mei_writes_first_gold, .focus = { 0.6f, 0.4f } });   // the old-gold armchair of the next pages, not a burgundy sofa (w19 c, author)   // him on the sofa, not his call face: that one is on both pages of the call (Story.NoFrameIsStuckForThreePages); not a blank phone close-up
     co_await narrate("Мэй пишет первой. Опять.");
 
     auto mei = co_await pick<ch4::Mei>(L, {

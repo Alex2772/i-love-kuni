@@ -113,7 +113,8 @@ struct YaraStay {   // till the morning: sandpaper, primer, lacquer (yara_night 
     static constexpr Delta delta { .papikBondToKuni = -2, .papikBondToYara = +3, .papikOpenToWorld = +2 };
     static constexpr Moment moment = Moment::CAT_STENCIL;
 };
-using Yara = std::variant<YaraNotOffered, YaraHome, YaraStay>;
+struct YaraNeverMet {};     // he stayed home in ch5 (Ch4Result.workshop): Yara is not in his story at all, her ending locked
+using Yara = std::variant<YaraNotOffered, YaraHome, YaraStay, YaraNeverMet>;
 
 // 7.5 «мама говорит, восстановят. может, и правда вернуться?» — what he answers decides her line in «что стало с ними»
 struct FutureOpen {   // «открывайся»
@@ -181,6 +182,7 @@ struct Result {
 
     [[nodiscard]] bool invested() const { return std::holds_alternative<MeiInvest>(mei); }
     [[nodiscard]] bool yaraNight() const { return std::holds_alternative<YaraStay>(yara); }
+    [[nodiscard]] bool yaraMet() const { return !std::holds_alternative<YaraNeverMet>(yara); }
     [[nodiscard]] bool wentToMoscow() const { return std::holds_alternative<MoscowBuy>(moscow); }
     [[nodiscard]] bool invitedNika() const { return std::holds_alternative<MoscowInvite>(moscow); }
     [[nodiscard]] bool tookKuni() const { return std::holds_alternative<PartyWithKuni>(party); }

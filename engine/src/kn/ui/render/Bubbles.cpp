@@ -282,6 +282,12 @@ bool GameView::drawOnomatopoeia(const kn::Bubble& b, const BubbleLayout& l, IRen
     if (size.y > maxHeight) size *= maxHeight / size.y;
     // black ink with the alpha of the lettering (ImageCache "multiply"), drawn normally: Blending::INVERSE_SRC is
     // `src * (1 - src)` in the GL renderer, which turned the white paper of the picture into a black box
+    // a white rim under the ink first: black lettering over dark art was unreadable (w23 e); the plain-text sounds have
+    // their white stroke in drawText
+    if (auto* halo = mImages.get(kn::ImageCache::haloKey(*key), render)) {
+        render.rectangle(ATexturedBrush { .texture = halo->texture, .imageRendering = ImageRendering::SMOOTH }, -size * 0.5f,
+                         size);
+    }
     render.rectangle(ATexturedBrush { .texture = img->texture, .imageRendering = ImageRendering::SMOOTH }, -size * 0.5f,
                      size);
     return true;

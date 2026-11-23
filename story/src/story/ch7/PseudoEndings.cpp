@@ -18,12 +18,13 @@ namespace story {
 // his flat, and the prologue's night again, frame for frame (prologue/Night.cpp, Loop.cpp): every picture is an edit of a
 // prologue frame with its camera, a brush and a canvas instead of the IDE; the captions quote the prologue. He thinks he
 // has changed («я теперь художник»), the pictures say he has not. The ending card returns to the save: «хм, ну ладно».
-Scene<> pseudoKamori(const Ledger&) {
+Scene<> pseudoKamori(const Ledger&, bool workshop) {
     stopMusic();
     const Screen phone { .kind = ScreenKind::PHONE, .title = "03:12", .notifications = {   // newest on top, as in Loop
         { "Ника", "ты живой вообще? неделю молчишь" },
         { "Барсук", "пятница через две недели. ты так и не ответил" },   // a week after his evening, as Nika's «неделю молчишь» (full-w6-I1 p30)
-        { "Яра", "в субботу кружок. тебя ждать?" },
+        // the circle asks either way; Yara only if he ever went (ch5 «Мастерская»), otherwise his sister
+        workshop ? Notification { "Яра", "в субботу кружок. тебя ждать?" } : Notification { "Ира", "в субботу кружок. опять не придёшь? :D" },
         { "Мама", "ну как, нашёл кого-нибудь?" },
     } };
 

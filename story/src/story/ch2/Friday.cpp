@@ -26,12 +26,13 @@ Scene<> ch2Friday(Ledger& L) {
     co_await sfx("хлоп", Point { 0.16f, 0.53f });   // left-down onto his back: the «!» lay on Kuni's hair peeking out (w18 b)   // lower: the English «smack» lay on «got yourself a maid» (layout pass 3); higher: it covered the top of «Хлоп по плечу» (layout pass 2)   // left, off Kuni's face peeking out (layout pass 1)   // by his shoulder (full-w8-B p. 14)   // later: on the art he still stands in the door (full-w6-B p. 14)
 
     page();
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.35f }, .bg = img::ch2::friday_door, .focus = { 0.4f, 0.4f }, .zoom = 1.3f });
-    // a wide balloon over both heads, the tail to his (he stands right of Varya, no room right of him)
-    co_await barsuk(Say { .text = "ну наконец-то хоть кто-то тебя кормит. ты в зеркало смотрелся вообще? суповой набор.", .at = Point { 0.48f, 0.17f }, .width = 0.9f, .tailAt = Point { 0.8f, 0.38f } });
+    // re-cropped to the right: the couple on the left half, his column on the wall right of him (author 2026-11-22:
+    // «перекадрировать»; a wide balloon over both heads was a strip, w22 b reader 02 p. 28)
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.35f }, .bg = img::ch2::friday_door, .focus = { 0.62f, 0.42f }, .zoom = 1.1f });
+    co_await barsuk(Say { .text = "ну наконец-то хоть кто-то тебя кормит. ты в зеркало смотрелся вообще? суповой набор.", .at = Point { 0.8f, 0.42f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.36f } });
     // his answer on his own back in the doorway: from the door frame its tail went off the top to nobody (full-w8-B p. 15)
     panel({ .rect = { 0, 0, 0.5f, 0.35f }, .bg = img::ch2::friday_door_in, .focus = { 0.22f, 0.35f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "и тебе привет", .at = Point { 0.8f, 0.13f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.22f } });   // his head at (0.48, 0.26) of this crop
+    co_await papik(Say { .text = "и тебе привет", .at = Point { 0.8f, 0.22f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.22f } });   // his head at (0.48, 0.26) of this crop   // lower than Barsuk's column across the gutter (w22 b)
     // not a lie: Barsuk really loves driving, and he really loves these Fridays. He is not avoiding him, he is torn
     // between his wife and his friend (docs/CAST.md, Барсук)
     co_await papik(Say { .text = "вам не впадлу через весь город ко мне переться?", .at = Point { 0.3f, 0.62f }, .width = 0.58f, .tailAt = Point { 0.4f, 0.34f } });   // not joined to «и тебе привет»: brought up to it, the oval lay on his head (w18 b)   // on his back, left of Kuni peeking out; wider: the narrow column ran out of the frame onto the strip below (layout pass 1)

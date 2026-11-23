@@ -32,21 +32,27 @@ docs раньше не говорили, как она там оказалась
 
 ## Внешность
 
-Семейное сходство с братом: тёмно-каштановые волосы, карие глаза, такой же прямой нос и брови. Волосы до плеч,
-убраны в низкий практичный хвост, пара прядей выбилась. Усталые глаза с лёгкими тенями, кривая усталая полуулыбка.
-На кружке: тёмно-синий рабочий комбинезон, расстёгнут на груди, под ним серая футболка, полумаска-респиратор на шее,
-пятна краски, стоптанные кроссовки. Вне мастерской — то же лицо и хвост, одежда по сцене (офисно-повседневная).
+Редизайн 2026-11-23 (игроки её не запоминали рядом с Куней). Семейное сходство с братом: тёмно-каштановые волосы,
+карие глаза, такой же прямой нос и брови. **Причёска — её примета:** левый висок чётко выбрит, как у брата (короткий ёжик,
+видна кожа, резкая граница; на рефе это правая сторона картинки), остальные волосы зачёсаны направо и заплетены в одну
+длинную свободную косу через правое плечо до груди. Седины нет, очков нет. Гвоздик в ухе. Спокойная кривая полуулыбка,
+лёгкие тени под глазами. На кружке: ярко-рыжий (жжёный оранжевый) рабочий комбинезон с закатанными рукавами, под ним
+светлая футболка, мелкие брызги краски, стоптанные серые кеды. **Респиратора нет** нигде, и в сценах покраски тоже (автор 2026-11-23). Вне мастерской — та же причёска,
+одежда по сцене (офисно-повседневная). Прежний канон (низкий хвост, тёмно-синий комбинезон, респиратор на шее) — в git.
 
 ## Референсы
 
 | Файл | Что фиксирует | Где |
 | --- | --- | --- |
-| `irina-face.png` | лицо, хвост, респиратор на шее, ворот комбинезона | гл. 4 (в т.ч. глаза в зеркале), гл. 7 |
-| `irina-full.png` | полный рост: комбинезон в краске, руки скрещены | мастерская гл. 4, 7, эпилог |
+| `irina-face.png` | лицо, бритый висок + коса, ворот рыжего комбинезона | гл. 4 (в т.ч. глаза в зеркале), гл. 7 |
+| `irina-full.png` | полный рост: рыжий комбинезон в брызгах, рука в кармане, кеды | мастерская гл. 4, 7, эпилог |
 
 **appearance prompt:**
 ```
-a 31-year-old woman, older sister of the dark-haired protagonist with the same family features (dark chestnut-brown hair, brown eyes, straight nose and brows), shoulder-length hair in a low practical ponytail with loose strands, tired eyes with light shadows, wry tired half-smile; dark navy work coveralls unzipped over a grey t-shirt, half-face paint respirator hanging around her neck, paint spots, worn sneakers
+a 31-year-old woman, older sister of the dark-haired protagonist with the same family features (dark chestnut-brown hair, brown eyes, straight nose and brows); her LEFT temple cleanly shaved (very short buzzed undercut on her left side, scalp visible, crisp edge), the rest of the hair swept to her right side and braided into one long loose braid over her right shoulder down to her chest, no grey hair, no glasses; small stud earring, light shadows under the eyes, calm wry half-smile; burnt-orange work coveralls with rolled-up sleeves over a light t-shirt, small paint specks, worn grey sneakers
 ```
 
-Как получены (`openrouter-image`, `google/gemini-3.1-flash-image`, 2K): лицо — текстом по описанию, в `--image` как образец стиля `kuni/kuni-face.png` + `owner/papik-dream-face.png`, 1:1, 2 варианта; полный рост — по выбранному лицу + `kuni/kuni-maid.png` (формат листа), 9:16, 2 варианта. Варианты и montage — в scratchpad агента «референсы персонажей».
+Как получены (редизайн 2026-11-23, `openrouter-image`, `google/gemini-3.1-flash-image`, 2K): коллаж из 4 вариантов в
+стиле `kuni/kuni-maid.png` + `kuni/kuni-face.png`, выбран вариант A (рыжий комбинезон) с причёской
+«бритый висок + коса» по скриншоту автора; лицо 1:1 и полный рост 9:16 по кропу варианта A + скриншоту причёски,
+затем правкой (`--image`) убраны седая прядь и очки, висок сделан чётко выбритым. Вид утверждён автором 2026-11-23.

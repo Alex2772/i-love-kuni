@@ -21,7 +21,7 @@ Scene<> irinaPie(const Ledger& L) {
     co_await narrate("Днём звонок в дверь. Он не открывает. Ирина звонит по видео — с пирогом.", Point { 0.83f, 0.3f }, 0.32f);   // on the hall right of the phone, off her face
     // the doorbell heard, not only told (full-w7-E2); «динь» is her bell only. Its two notes on both sides of Irina: in one
     // word it lay across her chest and ran off the page (full-w7-F)
-    co_await sfx("дзынь-", Point { 0.5f, 0.12f });   // right of «дон!», read first right to left: left of it the bell rang backwards (w20 e)   // inside the page: at 0.14 it ran off the left edge (layout pass 2)
+    co_await sfx("дзынь-", Point { 0.44f, 0.12f });   // left: at 0.5 its tail lay under the box «Днём звонок» (w20 e)   // right of «дон!», read first right to left: left of it the bell rang backwards (w20 e)   // inside the page: at 0.14 it ran off the left edge (layout pass 2)
     co_await sfx("дон!", Point { 0.17f, 0.13f });   // top left, after «дзынь-» (w20 e)   // in: at 0.88 it ran off the page right (layout pass 2)
     co_await irina(Say { .text = "ты на сообщения не отвечаешь. решила, что ты тут сдох. пирог под дверью. ешь.", .at = Point { 0.18f, 0.64f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.5f } });   // from her face on the screen; wider and lower: the balloon grown to hold its lines reached «дзынь-» (rr4)
     // Kuni meets her with the joke she had ready
@@ -88,7 +88,7 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route) {
     page(Transition::FADE);   // time passes (w14: through the black)
     // the light changes with the text of this panel: «Вечер.»
     panel({ .rect = { 0, 0, 1, 0.15f }, .bg = img::ch6::crisis_night, .focus = { 0.4853f, 0.3771f }, .zoom = 1.219f });
-    co_await narrate("Вечер. Она пробует ещё раз. Громче.", Point { 0.2f, 0.325f });
+    co_await narrate("Вечер. Она пробует ещё раз. Громче.", Point { 0.45f, 0.4f }, 0.28f);   // right of her burst below, over the shelves: at the left the burst covered «Громче» (w23 e)
     // her line on her panel, his answer on his (reader review w2 E #16: her bubble pointed at his chin)
     panel({ .rect = { 0, 0.15f, 1, 0.42f }, .bg = hair(L, img::ch6::kuni_tease_night, img::ch6::kuni_tease_night_pink), .focus = { 0.6138f, 0.4564f }, .zoom = 1.4f });
     co_await kuni(Say { .text = "создатель, а ты вообще замечаешь, что я тут? или я у тебя как плагин?", .kind = BubbleKind::SHOUT, .at = Point { 0.26f, 0.5f }, .width = 0.34f, .tailAt = Point { 0.6125f, 0.3375f } });   // narrower: half a page wide it was a strip (w20 e)

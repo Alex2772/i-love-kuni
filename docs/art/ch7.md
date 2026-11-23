@@ -24,6 +24,8 @@
 - define BLANKSCREEN: the screen is completely blank, plain flat dark grey-blue, with no text, no icons and no reflections of text
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+- define IRINA_WORK: burnt-orange work coveralls with the sleeves rolled up over a light t-shirt, small paint specks, worn grey sneakers, no respirator anywhere on her
 
 
 ## 7.1 Четыре пары и он
@@ -458,12 +460,25 @@ icebreaker_irl kept his eyeglasses through two edits (waves o, p: three readers)
 - avoid: 0.30 0.30 0.40 0.50
 - papik: 0.45 0.40
 
-### icebreaker_irl2
-The same Barsuk as on the balcony (w3 G#2): one grey streak in front, a dark beard.
+### icebreaker_irl2_crowd
+The previous `icebreaker_irl2` (file in `art/base/ch7/`): the same Barsuk as on the balcony (w3 G#2), but a crowd of ~20
+in the kitchen of a party of four couples; the base of the smaller-crowd edit below (w23 e).
 - gen: edit icebreaker_irl2_grey
 - world: irl
 - refs: docs/characters/barsuk/barsuk-face.png
 - prompt: {EDIT_STYLE} Change only Barsuk, the big bearded man in the red-and-black plaid flannel: he is about 25 years old, as in the second image: his short hair is DARK brown-black all over, with ONE single grey-white streak only at the front of his hair like a badger stripe; NO grey temples, NO grey sides, NO salt-and-pepper; his short full beard is completely DARK with NO grey in it; a young face without wrinkles. The same pose, the same place in the frame, the same expression and action. Everything else stays exactly the same: the young man in the open black hoodie (NO glasses), the crowd, the kitchen, the light, the composition. {NOTEXT}
+- avoid: 0.30 0.30 0.40 0.50; 0.37 0.28 0.07 0.11; 0.54 0.29 0.06 0.11
+- papik: 0.41 0.34
+- barsuk: 0.56 0.34
+- time: evening
+- frozen: the old picture with the crowd of ~20, kept as the base of the edit (w23 e)
+
+### icebreaker_irl2
+The kitchen of Barsuk's flat at the «четыре пары» party: about nine people, not a crowd of twenty (w23 e, the pessimist
+reader p87/88: 4–5 in the living room, then ~20 in the kitchen). Tight because the kitchen is small, not because it is full.
+- gen: edit icebreaker_irl2_crowd
+- world: irl
+- prompt: {EDIT_STYLE} Change only the crowd on the LEFT half of the picture: it is a small home party of about nine people, not a crowd. On the left keep only THREE young people in casual clothes standing together by the window with drinks, with clear empty floor and the lit room visible around them; remove all the other people on the left and paint the room behind them: the window with the night city, the curtains, the floor lamp, the string lights. Keep EVERYTHING on the right exactly as it is: the young man in the open black hoodie pulling the bearded man in the red plaid flannel by the hand (faces, hair, clothes, poses, hands, place in the frame), the startled man in the dark blue jacket in the front right reaching out his hand, the surprised man by the fridge in the kitchen doorway, the girl at the right edge, the fridge and the kitchen. The young man in the black hoodie has NO eyeglasses: bare brown eyes, no frames. The same light, the same camera and composition. {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.50; 0.37 0.28 0.07 0.11; 0.54 0.29 0.06 0.11
 - papik: 0.41 0.34
 - barsuk: 0.56 0.34
@@ -554,12 +569,12 @@ The same party night in the hoodie he wears below on alone_drink_irl (wave o: ta
 - gen: edit ep_party_yara
 - world: irl
 - refs: docs/characters/owner/papik-irl-out.png docs/characters/irina/irina-face.png
-- prompt: {EDIT_STYLE} Change only two things. The young man with the phone who is clapped on the shoulder is now the real-life man from the second image: {PAPIK_OUT}; the same pose, the same tight forced smile, the same glowing phone. In the doorway at the back stands Irina from the third image (dark hair in a ponytail, work overalls, a respirator hanging at her neck) with a paper cup of coffee, looking away, clearly visible. Everything else stays exactly the same: the other people, the room, the light, the composition. {NOTEXT} {IPHONE}
+- prompt: {EDIT_STYLE} Change only two things. The young man with the phone who is clapped on the shoulder is now the real-life man from the second image: {PAPIK_OUT}; the same pose, the same tight forced smile, the same glowing phone. In the doorway at the back stands Irina from the third image ({IRINA}; {IRINA_WORK}) with a paper cup of coffee, looking away, clearly visible. Everything else stays exactly the same: the other people, the room, the light, the composition. {NOTEXT} {IPHONE}
 - avoid: 0.30 0.30 0.40 0.50
 - time: evening
 
 ### e_yara_site
-🪂 Яра, «те же грабли, что с Верой» (`docs/characters/owner/README.md`, концовки): три ночи он верстает ей сайт мастерской, ебашит как лошадь; она спит на его диване в комбинезоне. «Я был не тут» из гл. 6 — снова, только теперь в одной комнате. Вторые грабли, «первая, кто согласилась. я боялся, что ничего получше в моей жизни не будет», — его мысль кадром выше, на `alone_drink_irl2` (QA.md w1 №5).
+🪂 Яра, «те же грабли, что с Верой» (`docs/characters/owner/README.md`, концовки): три ночи он верстает ей сайт мастерской, ебашит как лошадь; она спит на его диване в комбинезоне. «Я был не тут» из гл. 6 — снова, только теперь в одной комнате. Вторые грабли, «первая, кто согласилась. я боялся, что ничего получше в моей жизни не будет», — его мысль кадром выше, на `alone_drink_irl2` (EDITS.md w1 №5).
 - gen: ref, 1216x832
 - world: irl
 - time: night
@@ -1236,13 +1251,13 @@ The first e_lid_open (ginger cat, no monitor): the base of its edit.
 The first drawing of wb_irina, her hair came out reddish-light (w3 G#3); the base of the hair-only edit.
 - gen: ref, 1216x832
 - refs: docs/characters/irina/irina-full.png docs/locations/workshop/workshop.webp
-- prompt: New panel for the same anime manga. {STYLE} Irina (first image) painting a car hood with an airbrush in the workshop of the second image, relaxed, no respirator problem, concentrated. Warm light, a quiet vignette. {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} Irina (first image: {IRINA}; {IRINA_WORK}) painting a car hood with an airbrush in the workshop of the second image, relaxed, concentrated. Warm light, a quiet vignette. {HANDS} {NOTEXT}
 
 ### wb_irina
 Irina's canon hair is dark chestnut, as in ch7 Irina (w3 G#3: on wb_irina it was reddish-light; full-w5-G p48, both readers: still red-haired after the first edit). Hair-only edit.
 - gen: edit wb_irina_draw
 - refs: docs/characters/irina/irina-face.png
-- prompt: {EDIT_STYLE} Change ONLY the colour of the woman's hair: it is now a cool very dark brown, almost black-brown, matte, with NO red or copper sheen at all, exactly like the woman in the second image, NOT light, NOT red, NOT auburn, NOT ginger, NOT blonde; the same hairstyle, the same loose strands, the same ponytail. Everything else stays exactly the same: her face, the airbrush, the hood, the coveralls, the headphones on her neck, the workshop, the light, the composition. {NOTEXT}
+- prompt: {EDIT_STYLE} Change ONLY the colour of the woman's hair: it is now a cool very dark brown, almost black-brown, matte, with NO red or copper sheen at all, exactly like the woman in the second image, NOT light, NOT red, NOT auburn, NOT ginger, NOT blonde; the same hairstyle: the shaved left temple and the long braid over her right shoulder. Everything else stays exactly the same: her face, the airbrush, the hood, the coveralls, the headphones on her neck, the workshop, the light, the composition. {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.50; 0.58 0.18 0.11 0.20
 - shows: dark chestnut hair
 - irina: 0.63 0.27
@@ -1413,7 +1428,7 @@ nobody's face in the frame (full-w8-H p54, romantichka: «ждала его кр
 - gen: ref, 1216x832
 - world: irl
 - refs: docs/characters/irina/irina-full.png docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga. {STYLE} A video-call frame: Irina (first image, low ponytail, a respirator hanging on her neck, no respirator on her face) on her own small balcony in the evening, a lit cigarette held awkwardly, not looking into the camera. In the small self-view picture in the corner of the call: {PAPIK_IRL} at home in the evening, not Irina: exactly the young man of the second image, PALE skin (not tanned), tired face (the readers saw a different, tanned man there). {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} A video-call frame: Irina (first image: {IRINA}; a dark work jacket over a grey t-shirt) on her own small balcony in the evening, a lit cigarette held awkwardly, not looking into the camera. In the small self-view picture in the corner of the call: {PAPIK_IRL} at home in the evening, not Irina: exactly the young man of the second image, PALE skin (not tanned), tired face (the readers saw a different, tanned man there). {HANDS} {NOTEXT}
 - avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30
 - irina: 0.32 0.22
 - papik: 0.85 0.14
@@ -1422,7 +1437,7 @@ nobody's face in the frame (full-w8-H p54, romantichka: «ждала его кр
 A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves): the same frame without it.
 - gen: edit irina_call_hand
 - world: irl
-- prompt: {EDIT_STYLE} Change only one thing: REMOVE the stray hand holding a pen in the foreground at the far left edge of the picture; there is no hand, no pen and no fingers there any more, only the evening balcony railing and the city lights continue behind. Everything else stays exactly the same: Irina, her cigarette, the respirator on her neck, the self-view inset with the young man in the corner, the city, the light, the composition. {NOTEXT}
+- prompt: {EDIT_STYLE} Change only one thing: REMOVE the stray hand holding a pen in the foreground at the far left edge of the picture; there is no hand, no pen and no fingers there any more, only the evening balcony railing and the city lights continue behind. Everything else stays exactly the same: Irina, her hair with the shaved temple and the braid, her cigarette, the self-view inset with the young man in the corner, the city, the light, the composition. {NOTEXT}
 - avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30; 0.26 0.14 0.15 0.26; 0.82 0.14 0.09 0.10
 - irina: 0.34 0.29
 - papik: 0.86 0.20
@@ -1434,7 +1449,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - gen: edit irina_call
 - world: irl
 - refs: docs/characters/irina/irina-face.png
-- prompt: {EDIT_STYLE} Change only Irina's head and gaze: she has turned her face to the camera and looks straight at the viewer, frank and a little sly, one eyebrow slightly raised, the corner of her mouth tucked in, as if she has just asked an awkward question and waits. Everything else stays exactly the same: her face, hair, low ponytail, the dark work jacket, the respirator on her neck, the cigarette in her fingers, the self-view inset with the young man in the corner, the balcony, the evening city, the light, the camera and the composition. {NOTEXT}
+- prompt: {EDIT_STYLE} Change only Irina's head and gaze: she has turned her face to the camera and looks straight at the viewer, frank and a little sly, one eyebrow slightly raised, the corner of her mouth tucked in, as if she has just asked an awkward question and waits. Everything else stays exactly the same: her face, hair with the shaved left temple and the long braid, the dark work jacket, the cigarette in her fingers, the self-view inset with the young man in the corner, the balcony, the evening city, the light, the camera and the composition. {NOTEXT}
 - avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30
 - irina: 0.32 0.22
 - papik: 0.85 0.14
@@ -1446,7 +1461,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - gen: edit irina_call
 - world: irl
 - refs: docs/characters/irina/irina-face.png
-- prompt: {EDIT_STYLE} Change only Irina's expression: her eyes are lowered, half closed, and a small, tired, warm smile has come to her lips, the first one in the whole call; the cigarette in her fingers has a long untouched ash on it. The sky stays the same deep dark evening blue with a thin dusky glow at the horizon, exactly as dark as in the first image: no daylight. Everything else stays exactly the same: her face, hair, low ponytail, the dark work jacket, the respirator on her neck, the cigarette in her fingers, the self-view inset with the young man in the corner, the balcony, the evening city, the light, the camera and the composition. {NOTEXT}
+- prompt: {EDIT_STYLE} Change only Irina's expression: her eyes are lowered, half closed, and a small, tired, warm smile has come to her lips, the first one in the whole call; the cigarette in her fingers has a long untouched ash on it. The sky stays the same deep dark evening blue with a thin dusky glow at the horizon, exactly as dark as in the first image: no daylight. Everything else stays exactly the same: her face, hair with the shaved left temple and the long braid, the dark work jacket, the cigarette in her fingers, the self-view inset with the young man in the corner, the balcony, the evening city, the light, the camera and the composition. {NOTEXT}
 - avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30
 - irina: 0.32 0.22
 - papik: 0.85 0.14
@@ -1603,7 +1618,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - gen: ref, 1216x832
 - world: irl
 - refs: docs/locations/barsuk/barsuk.webp docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga. {STYLE} Barsuk's living room (first image): the girls lead Yara (second image, paint on her hands) away to the kitchen, the guys clap {PAPIK_IRL} (third image) on the shoulder, he smiles with a tight forced smile and holds a glowing smartphone in his other hand. Irina in the doorway with a coffee looks away. {HANDS} {NOTEXT} {IPHONE}
+- prompt: New panel for the same anime manga. {STYLE} Barsuk's living room (first image): the girls lead Yara (second image, paint on her hands) away to the kitchen, the guys clap {PAPIK_IRL} (third image) on the shoulder, he smiles with a tight forced smile and holds a glowing smartphone in his other hand. Irina ({IRINA}; a dark grey jacket) in the doorway with a coffee looks away. {HANDS} {NOTEXT} {IPHONE}
 
 ### ep_party_phone
 - gen: ref, 1216x832

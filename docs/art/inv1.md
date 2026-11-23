@@ -240,12 +240,18 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - screen: 0.392 0.145 0.218 0.66
 - time: night
 
-### phone_hold
+### phone_hold_daylight
 Правка `phone_glow` (рецензия w7a, стр 67–68: пальцы лежали поверх экрана, и чат, нарисованный движком, ложился на
 них, «пальцы просвечивают»). Те же руки держат телефон за края и снизу, экран открыт целиком.
 - gen: edit phone_glow
 - refs: docs/characters/kuni/kuni-maid.png
 - prompt: {EDIT_STYLE} Redraw her two hands: REMOVE all the fingers that now lie across the front of the phone screen. Instead she cradles the phone from BELOW: the bottom edge of the black phone rests in her two cupped hands, her fingers are hidden behind the phone, only her two thumbs rest on the black bottom corners of the phone frame. Her hands are entirely BELOW the lower third of the phone and at its bottom corners; the upper two thirds and the middle of the screen have no hand on them at all. The whole grey-white glowing screen stays fully visible, plain and blank, nothing on it. Keep the phone exactly the same size, shape and position in the frame, the same dress with short puffy sleeves and white frills, the apron, the dark study and moonlight. {HANDS}. {IPHONE}
+- time: night
+
+### phone_hold
+Тот же предрассветный свет, что `phone_huh` (w22 a): окно справа было белым днём.
+- gen: edit phone_hold_daylight
+- prompt: {EDIT_STYLE} Change ONLY the light: it is five in the morning before dawn, still dark outside. The tall windows show a deep dark-blue pre-dawn sky, not white daylight; the patches of window light on the floor become faint, cold and dark blue; the whole room is dim navy-blue night. The only bright light is the white glow of the phone screen. Keep EVERYTHING else exactly: her dark navy-blue hair with lighter blue tips (not teal, not lighter), the cat ears, the maid headdress, the phone, the hands, the framing.
 - avoid: 0.25 0.05 0.50 0.90
 - screen: 0.392 0.145 0.218 0.66
 - time: night
@@ -257,12 +263,18 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - prompt: {EDIT_STYLE} The same extreme close-up of the girl, but now her eyes are OPEN and look down at a phone she holds below the frame: the warm golden lamp glow on the left is gone, instead her face is lit coldly from below by the white glow of a phone screen, the room behind her is dark with pale moonlight. Her expression: disgusted and creeped out, a sour grimace, upper lip pulled up on one side, eyes narrowed, eyebrows knitted; both cat ears pressed flat back against her head. Add manga effects drawn by hand: a few thin vertical blue-grey gloom hatching lines over her upper face (the «ew» shade) and one small cold sweat drop at her temple. Keep her hair exactly dark navy-blue with lighter sky-blue ends (as in the second image, not teal, not lighter), the maid headband, the choker with the small golden bell, the whiskers and the camera angle. {IPHONE}
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
 
-### phone_ew
+### phone_ew_daylight
 Реакция на «ну и не только ушек))» (`ch1/Pubert.cpp`; рецензия w1a: «хочется её лица»). Правка `purr`: тот же
 крупный план, свет телефона снизу вместо тёплой лампы.
 - gen: edit phone_ew_oldphone
 - refs: docs/props/iphone/iphone-back.webp
 - prompt: {EDIT_STYLE} Change ONLY the smartphone she holds at the bottom of the picture: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same SMALL size, the same place and the same angle as the old phone: only its upper part peeks in at the very bottom edge of the picture, below her chin; it does NOT grow and does NOT cover her mouth, chin or choker. Dark graphite titanium like the old phone (not gold, not beige), dimly lit. Keep EVERYTHING else exactly as it is: the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; her disgusted face, the cold light from below, the dark room, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: night
+
+### phone_ew
+Тот же предрассветный свет, что `phone_huh` (w22 a).
+- gen: edit phone_ew_daylight
+- prompt: {EDIT_STYLE} Change ONLY the light: it is five in the morning before dawn, still dark outside. The tall windows show a deep dark-blue pre-dawn sky, not white daylight; the patches of window light on the floor become faint, cold and dark blue; the whole room is dim navy-blue night. The only bright light is the white glow of the phone screen. Keep EVERYTHING else exactly: her face and expression, her dark navy-blue hair with lighter blue tips (not teal, not lighter), the cat ears, the maid headdress, the phone, the hands, the framing.
 - shows: брезгливость, уши прижаты, свет телефона
 - purpose: её реакция на «и не только ушек»
 - avoid: 0.00 0.15 0.60 0.80
@@ -350,11 +362,17 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - prompt: {EDIT_STYLE} Change only her expression: she is puzzled and surprised, eyes wide open and round, blinking at the phone below the frame, eyebrows raised, mouth a small open "o", head tilted a little, both cat ears perked straight up. Remove the disgust: no grimace, no gloom hatching, no sweat drop. Add one small hand-inked manga confusion mark (a little loose spiral squiggle) beside her head. Keep the cold phone light from below, her hair exactly dark navy-blue with lighter sky-blue ends, the maid headband, the choker with the golden bell, the whiskers, the dark room and the camera. No text, no letters, no question marks. {IPHONE}
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
 
-### phone_huh
+### phone_huh_daylight
 «Телефон? Откуда у меня телефон?» (`ch1/Pubert`): её лицо, а не кабинет.
 - gen: edit phone_huh_oldphone
 - refs: docs/props/iphone/iphone-back.webp
 - prompt: {EDIT_STYLE} Change ONLY the smartphone she holds at the bottom of the picture: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; her puzzled face, the swirl mark, the cold light from below, the dark room, the window, the light and the framing. Exactly one such phone. No text, no letters.
+- time: night
+
+### phone_huh
+Под утро, 05:12 (w22 a, автор): окна были как днём, теперь тёмно-синие предрассветные.
+- gen: edit phone_huh_daylight
+- prompt: {EDIT_STYLE} Change ONLY the light: it is five in the morning before dawn, still dark outside. The tall windows show a deep dark-blue pre-dawn sky, not white daylight; the patches of window light on the floor become faint, cold and dark blue; the whole room is dim navy-blue night. The only bright light is the white glow of the phone screen. Keep EVERYTHING else exactly: her face and expression, her dark navy-blue hair with lighter blue tips (not teal, not lighter), the cat ears, the maid headdress, the phone, the hands, the framing.
 - shows: удивление, свет телефона
 - avoid: 0.00 0.15 0.60 0.80; 0.15 0.42 0.36 0.43
 - kuni: 0.35 0.67

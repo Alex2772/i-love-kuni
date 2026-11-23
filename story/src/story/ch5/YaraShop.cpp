@@ -272,7 +272,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::bench_line, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
     fx(Fx::FOCUS);
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.8f, 0.68f });   // by his hip, where his arm comes from: on the airbrush close-up it read as the airbrush (w20 c reader)
+    co_await sfx("вжжж", Point { 0.86f, 0.34f });   // at the frame edge by his shoulder, where his pocket is, off the airbrush: on the airbrush close-up it read as the airbrush (w20 c reader)
     co_await papik(Say { .text = "Глянуть? Одна секунда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8466f, 0.107f }, .tailAt = Point { 1.05f, 0.2f } });   // his arm with the airbrush from the upper right
     day.stroke = co_await choose<ch5::Stroke>(L, {
         { .text = "Глянуть на телефон", .pick = ch5::StrokeLook {} },

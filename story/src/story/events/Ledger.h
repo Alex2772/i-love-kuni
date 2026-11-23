@@ -208,6 +208,7 @@ enum class Note {
     YARA_HELMET,      // «Яра — шлем, синий металлик, уши на трафарете»
     IRINA_30,         // «Ирина к 30 не знает, чего хочет»
     KUNI_CAR_LAP,     // «спит у меня на коленях в машине»
+    KUNI_HOME_DAY,    // «целый день дома, и ей не скучно» (instead of the car: he stayed home, ch4/Morning.cpp)
     // ch5
     KUNI_ATE,         // «спросил, ела ли она. она не знает, надо ли ей»
     KUNI_HAIR,        // «моет голову лучше всех»
@@ -225,6 +226,7 @@ constexpr bool isAboutKuni(Note n) noexcept {
         case Note::KUNI_DELETER:
         case Note::KUNI_LAUGHS:
         case Note::KUNI_CAR_LAP:
+        case Note::KUNI_HOME_DAY:
         case Note::KUNI_ATE:
         case Note::KUNI_HAIR: return true;
         default: return false;

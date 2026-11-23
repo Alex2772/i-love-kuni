@@ -125,7 +125,10 @@ struct NoteIrina {
 struct NoteKuni {
     static constexpr Note note = Note::KUNI_CAR_LAP;
 };
-using NoteChoice = std::variant<NoteKuni, NoteNika, NoteYara, NoteIrina>;
+struct NoteKuniHome {   // the Kuni note when he stayed home (no car, no lap): AirbrushStay
+    static constexpr Note note = Note::KUNI_HOME_DAY;
+};
+using NoteChoice = std::variant<NoteKuni, NoteNika, NoteYara, NoteIrina, NoteKuniHome>;
 
 // 4.4 the answer to Irina's «к тридцати буду знать, чего хочу» (her back to him): it decides whether she jumps in ch7
 struct IrinaToo {     // «я тоже не знаю» — his first honest sentence to her
@@ -139,12 +142,26 @@ struct IrinaLeave {   // «так уйди оттуда»
 struct IrinaFine {};  // «да нормально всё будет» → ch7 «ну в целом норм»
 using Irina30 = std::variant<IrinaToo, IrinaLeave, IrinaFine>;
 
+/**
+ * Chapter 5 «Мастерская» opens on a typical morning: «ну чё, идёшь на аэрографию? тебе собираться пора» (ch4/Morning.cpp).
+ * Staying home cuts the airbrush out of the story whole: no workshop, hood, paint shop, Irina's car, Yara never appears
+ * again and her ending is locked (story/tests/AirbrushTest.cpp). Irina stays his sister: a message, the pie in ch8.
+ */
+struct AirbrushGo {   // «да, собираемся, выходим»: the trip, and what happened there
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
+    Yara yara;
+    Lap lap;
+};
+struct AirbrushStay {   // «да нее, дома остаёмся»: a day at home instead
+    static constexpr Delta delta { .papikOpenToWorld = -1 };
+};
+using Airbrush = std::variant<AirbrushGo, AirbrushStay>;
+
 struct Result {
     Mei mei;
     OnlyOption onlyOption;
     NikaCall nikaCall;
-    Yara yara;
-    Lap lap;
+    Airbrush airbrush;
     Evening evening;
     NotReal notReal;
     NoteChoice note;
@@ -152,10 +169,19 @@ struct Result {
     [[nodiscard]] bool meiCalled() const { return !std::holds_alternative<MeiNotOffered>(mei); }
     [[nodiscard]] bool meiSawFace() const { return std::holds_alternative<MeiVideo>(mei); }
     [[nodiscard]] bool nikaHeard() const { return std::holds_alternative<NikaHeard>(nikaCall); }
-    [[nodiscard]] bool yaraHelmet() const { return std::holds_alternative<YaraHelmet>(yara); }
-    [[nodiscard]] bool irinaSawLap() const { return std::holds_alternative<LapStay>(lap); }
+    /// He went to the workshop: Irina's circle, the hood and Yara exist on this route.
+    [[nodiscard]] bool workshop() const { return std::holds_alternative<AirbrushGo>(airbrush); }
+    [[nodiscard]] bool yaraHelmet() const { return went([](const AirbrushGo& go) { return std::holds_alternative<YaraHelmet>(go.yara); }); }
+    [[nodiscard]] bool irinaSawLap() const { return went([](const AirbrushGo& go) { return std::holds_alternative<LapStay>(go.lap); }); }
     [[nodiscard]] bool paintedKamori() const { return std::holds_alternative<EveningPortrait>(evening); }
     [[nodiscard]] bool list14() const { return std::holds_alternative<NotRealList14>(notReal); }
+
+private:
+    template <typename F>
+    [[nodiscard]] bool went(F&& f) const {
+        const auto* go = std::get_if<AirbrushGo>(&airbrush);
+        return go && f(*go);
+    }
 };
 
 }   // namespace ch4

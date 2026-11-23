@@ -48,6 +48,39 @@ _<AImage> toned(_<AImage> img, const AString& tone) {
     }
 
     auto& f = reinterpret_cast<AFormattedImage<APixelFormat::RGBA_BYTE>&>(*img);
+    if (tone == "halo") {
+        // the white rim drawn under black lettering (ImageCache::haloKey): the ink's alpha grown by a few pixels, white,
+        // so a sound drawn over dark art reads (w23 e, the pessimist reader: black «ВЖЖЖ» on the dark build frame)
+        constexpr float PAPER = 225.f;
+        const int w = int(img->width()), h = int(img->height());
+        const int r = std::max(2, w / 70);
+        std::vector<std::uint8_t> ink(size_t(w) * h), wide(size_t(w) * h);
+        {
+            size_t i = 0;
+            for (const auto& p : f) {
+                const float l = 0.299f * p.r + 0.587f * p.g + 0.114f * p.b;
+                ink[i++] = std::uint8_t(glm::clamp((PAPER - l) / PAPER, 0.f, 1.f) * 255.f);
+            }
+        }
+        // a separable max filter: rows, then columns
+        for (int y = 0; y < h; ++y) {
+            for (int x = 0; x < w; ++x) {
+                std::uint8_t m = 0;
+                for (int k = std::max(0, x - r); k <= std::min(w - 1, x + r); ++k) m = std::max(m, ink[size_t(y) * w + k]);
+                wide[size_t(y) * w + x] = m;
+            }
+        }
+        size_t i = 0;
+        for (auto& p : f) {
+            const int x = int(i % size_t(w)), y = int(i / size_t(w));
+            std::uint8_t m = 0;
+            for (int k = std::max(0, y - r); k <= std::min(h - 1, y + r); ++k) m = std::max(m, wide[size_t(k) * w + x]);
+            p.r = p.g = p.b = 255;
+            p.a = std::uint8_t(std::min(255, m * 2));   // a solid rim even around the soft edge of the brush
+            ++i;
+        }
+        return img;
+    }
     if (tone == "multiply") {
         // lettering on white paper as black ink whose alpha is its darkness: drawn over the art with normal blending it
         // is MULTIPLY for black-and-white ink (white paper changes nothing, black ink darkens what lies under it)

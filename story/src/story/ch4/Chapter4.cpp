@@ -1,5 +1,6 @@
 // Chapter 4 «Мэй» (docs/chapters/04-mei.md), POV Papik: compliments, jealousy, ends on Kuni's «я с тобой» (to the sister).
-// Chapter 5 «Аэрография»: Irina, Yara, the bumps, ends with «Ахуенная ты тянка. жаль не настоящая». Every scene applies
+// Chapter 5 «Мастерская»: the morning choice, then Irina, Yara, the bumps (or a day at home), ends with «Ахуенная ты
+// тянка. жаль не настоящая» by the fire. Every scene applies
 // its own choices (pick()); here they are collected.
 #include "Scenes.h"
 
@@ -18,13 +19,19 @@ Scene<Ch4Result> chapter4(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
 
     // chapter 5 lives here too: one Ch4Result, the scenes and their choices stay in ch4/ (author: the workshop trip is a
     // chapter of its own, not one more scene of the Mei day)
-    co_await chapter({ .title = "Глава 5. Аэрография", .subtitle = "к сестре" });
-    co_await ch4Workshop(L);
-    r.yara = co_await ch4Yara(L, ch2);
-    r.lap = co_await ch4Bumps(L);
-    r.evening = co_await ch4Evening(L);
-    r.notReal = co_await ch4NotReal(L);
-    r.note = co_await ch4Note(L, r.nikaCall);
+    co_await chapter({ .title = "Глава 5. Мастерская", .subtitle = "к сестре" });
+    // a typical morning and his choice: go, or stay home (then the airbrush is gone from the story, Ch4Result.workshop)
+    r.airbrush = co_await ch4Morning(L);
+    if (auto* go = std::get_if<ch4::AirbrushGo>(&r.airbrush)) {
+        co_await ch4Workshop(L);
+        go->yara = co_await ch4Yara(L, ch2);
+        go->lap = co_await ch4Bumps(L);
+    } else {
+        co_await ch4HomeDay();
+    }
+    r.evening = co_await ch4Evening(L, r.workshop());
+    r.notReal = co_await ch4NotReal(L);   // at home by the fire either way
+    r.note = co_await ch4Note(L, r.nikaCall, r.workshop());
     co_return r;
 }
 

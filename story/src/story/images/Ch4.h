@@ -15,7 +15,9 @@ KN_IMAGE(ch4, mei_call_shy);     // the same call: she looks away, tucks a stran
 KN_IMAGE(ch4, mei_cat);   // his camera turned to the cat on the sill: «Кот на подоконнике открывает один глаз»
 KN_IMAGE(ch4, face_suspect);
 KN_IMAGE(ch4, face_flattered);
+KN_IMAGE(ch4, face_flattered_peek);
 KN_IMAGE(ch4, mei_writes_first);   // on the sofa reading her first message: his face of the call was there too (three pages)
+KN_IMAGE(ch4, mei_writes_first_gold);   // the same, in the old-gold armchair of smile_phone and kuni_reads (w19 c)
 KN_IMAGE(ch4, smile_phone);   // in the armchair, still smiling at the phone (p5 beside kuni_tray, w7-C)
 // 4.2 the wedding
 KN_IMAGE(ch4, kuni_tray);

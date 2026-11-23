@@ -74,14 +74,14 @@ Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     page();
     // the crop to the right edge: her lines stand in the column right of her, over the lamp and the wall (FACE_ZONE: at
     // focus 0.65 the second one lay on her)
-    panel({ .rect = { 0, 0, 1, 0.44f }, .bg = img::ch5::workshop_yara, .focus = { 0.72f, 0.36f }, .zoom = 1.2f });   // wider: her palm on the helmet in the frame, under her lines (w20 c, letterer and reader)
+    panel({ .rect = { 0, 0, 1, 0.44f }, .bg = img::ch5::workshop_yara, .focus = { 0.75f, 0.45f }, .zoom = 1.6f });   // her palm on the helmet free: her first line on the board right of her, the second on his side under his face, with a tail of its own (w20 c, letterer and reader)
     // «только про восстановление»: the call she declined in the car (wave 5 D: «полгода не разговаривают» vs mom calling)
     // her line over her own head on the right, the box on the left wall (wave 3 D: it stood on his side, its tail in his face)
-    co_await yara(Say { .text = "родители со мной полгода только про восстановление. говорят, я себе жизнь сломала.", .at = Point { 0.82f, 0.14f }, .width = 0.34f, .tailAt = Point { 0.72f, 0.45f } });   // wider, so shorter (w20 c)   // one tail for the chain, to her bun, not between the two heads (w13 c)
+    co_await yara(Say { .text = "родители со мной полгода только про восстановление. говорят, я себе жизнь сломала.", .at = Point { 0.85f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.68f, 0.4f } });   // wider, so shorter (w20 c)   // one tail for the chain, to her bun, not between the two heads (w13 c)
     // what she wants herself, and the tab from the paint shop: without it ch7 «я всё-таки открываюсь» answered a doubt
     // nobody had heard (author 2026-11-20)
-    co_await yara(Say { .text = "а я хочу своё. бокс у Валеры. язычок неделю в кармане ношу.", .at = Point { 0.5f, 0.2f }, .join = true, .width = 0.26f, .noTail = true });   // left of the first, over the bench: right of it, it lay on her face, lower on her hand on the helmet (w20 c)   // touching the first: in Russian two clouds, two tails (w13 c)
-    co_await narrate("Яра не убирает ладонь со шлема. Ждёт ответа. Или нет.", Point { 0.16f, 0.84f }, 0.3f);   // inside the page in both languages (layout pass 1)   // what the art shows: her palm on the helmet, not squeezing it (w13 c RU)
+    co_await yara(Say { .text = "а я хочу своё. бокс у Валеры. язычок неделю в кармане ношу.", .at = Point { 0.2f, 0.45f }, .width = 0.38f, .tailAt = Point { 0.56f, 0.6f } });   // left under his face, its own tail to her: joined right of the first it lay on her face, lower on her hand on the helmet (w20 c)   // touching the first: in Russian two clouds, two tails (w13 c)
+    co_await narrate("Яра не убирает ладонь со шлема. Ждёт ответа. Или нет.", Point { 0.2f, 0.84f }, 0.38f);   // inside the page in both languages (layout pass 1)   // what the art shows: her palm on the helmet, not squeezing it (w13 c RU)
 
     auto yaraChoice = co_await choose<ch5::Yara>(L, {
         { .text = "(Яре) «Ты правильно сделала»", .pick = ch5::YaraRight {} },
@@ -110,5 +110,5 @@ Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
 KN_SANDBOX(ch5_workshop) {
     story::Ledger L;
     L.notes.add(story::Note::YARA_HELMET);
-    co_await story::ch5Workshop(L, story::Ch4Result { .yara = story::ch4::YaraHelmet {} });
+    co_await story::ch5Workshop(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } });
 }

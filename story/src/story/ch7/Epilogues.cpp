@@ -71,6 +71,7 @@ struct YaraFate {
 };
 
 YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
+    if (!ch7.yaraMet()) return {};   // he stayed home in ch5: Yara never came into his story
     if (std::holds_alternative<ep::WithYara>(how.beside)) {
         return { .caption = "Яра рядом с ним.", .more = "Мастерская открылась, сайт он сверстал. Первый заказ с улицы — снова шлем с кошачьими ушами. Чужой." };
     }
@@ -78,8 +79,10 @@ YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) 
     const bool opened = ch7.yaraFuture ? std::holds_alternative<ch7::FutureOpen>(*ch7.yaraFuture)
                                        : L.bonds.papikBondToYara >= Thresholds::epilogueYara;
     // the frame is a workshop, not a balcony (w1 H#11)
-    return opened ? YaraFate { .caption = "Яра.", .irinaTells = "яра мастерскую открыла. первый заказ с улицы —", .irinaMore = "опять шлем с ушами. чужой." }
-                  : YaraFate { .caption = "Яра.", .irinaTells = "яра вернулась на юрфак. с родителями снова разговаривает.", .irinaMore = "шлемы — по выходным, у меня в кружке." };
+    // no «Яра.» label on her frame: her story is Irina's line right under it, the label read as a caption with nothing
+    // after it (w23 e, the pessimist reader)
+    return opened ? YaraFate { .irinaTells = "яра мастерскую открыла. первый заказ с улицы —", .irinaMore = "опять шлем с ушами. чужой." }
+                  : YaraFate { .irinaTells = "яра вернулась на юрфак. с родителями снова разговаривает.", .irinaMore = "шлемы — по выходным, у меня в кружке." };
 }
 
 /// Irina's line about Yara on her own frame, between her caption and her own verdict («норм» still closes it).
@@ -116,21 +119,24 @@ Scene<> varyaFate(const WhatBecame& how) {
 }
 
 /// Kuni's chats: on 🍼 he relaunched her with the name, so the line says she kept them (w3 G#9: the same line as 🐾, both
-/// readers asked whether the restarted Kuni is the same one).
-AString chatsFate(const Ch7Result& ch7, const WhatBecame& how) {
-    AVector<AString> chats;
+/// readers asked whether the restarted Kuni is the same one). The outcomes are on her phone's screen, the caption only
+/// names them (w23 e, author: the caption repeated the screen).
+struct ChatsFate {
+    AString caption;
+    std::vector<AString> lines;   // on the screen, one chat a line
+};
+
+ChatsFate chatsFate(const Ch7Result& ch7, const WhatBecame& how) {
+    std::vector<AString> chats;
     if (ch7.chats.has(ch7::Chat::BLUNDER)) chats.push_back("blunder выиграл");
     if (ch7.chats.has(ch7::Chat::CRUSH)) chats.push_back("crush гуляет в субботу");
     if (ch7.chats.has(ch7::Chat::EGE)) chats.push_back("ege сдала на 4");
     if (ch7.chats.has(ch7::Chat::DELETER)) chats.push_back("deleter больше не удаляет");
     if (ch7.chats.has(ch7::Chat::CHESS)) chats.push_back("e2e4 зовёт в шахматы, играют в крестики-нолики");
     if (chats.empty()) {
-        return how.restarted ? "После перезапуска чаты Куни остались как были. Она их помнит." : "Чаты Куни остались как были.";
+        return { .caption = how.restarted ? "После перезапуска чаты Куни остались как были. Она их помнит." : "Чаты Куни остались как были." };
     }
-    AString list;
-    for (const auto& c : chats) list += (list.empty() ? "" : ", ") + c;
-    return how.restarted ? "После перезапуска Куня первым делом открыла чаты. Помнит всех: " + list + "."
-                         : "Чаты Куни: " + list + ".";
+    return { .caption = how.restarted ? "После перезапуска Куня первым делом открыла чаты. Помнит всех." : "Чаты Куни.", .lines = std::move(chats) };
 }
 
 /// 🌙 «честно» (ch5/Race.cpp): what her honest word about his race did to nitro_dev. A sentence of its own, not one more
@@ -152,12 +158,13 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     co_await narrate("Что стало с ними.", Point { 0.5f, 0.5f }, 0.4f);
     // how he knows each fate (w1 G#12: Yara and Nika left with a single notification), agreeing with the ending (w2 H#1–3,
     // Endings.WhatBecameAgreesWithTheRoute)
-    panel({ .rect = { 0.5f, 0.08f, 0.5f, 0.5f }, .bg = nikaFrame(ch7, how), .focus = { 0.5f, 0.45f } });
+    // without Yara (he stayed home in ch5) Nika's frame takes the whole row
+    panel({ .rect = ch7.yaraMet() ? Rect { 0.5f, 0.08f, 0.5f, 0.5f } : Rect { 0, 0.08f, 1, 0.5f }, .bg = nikaFrame(ch7, how), .focus = { 0.5f, 0.45f } });
     co_await narrate(nikaFate(L, ch7, how), Point { 0.48f, 0.12f }, 0.86f);   // wide along the top edge: auto-placed it covered the top of the story on the phone (w16 e)
     const auto yara = yaraFate(L, ch7, how);
-    panel({ .rect = { 0, 0.08f, 0.5f, 0.5f }, .bg = img::ch7::wb_yara, .focus = { 0.66f, 0.42f } });   // her face, the box off it
+    if (ch7.yaraMet()) panel({ .rect = { 0, 0.08f, 0.5f, 0.5f }, .bg = img::ch7::wb_yara, .focus = { 0.66f, 0.42f } });   // her face, the box off it
     if (yara.more.empty()) {
-        co_await narrate(yara.caption);
+        if (!yara.caption.empty()) co_await narrate(yara.caption);
     } else {
         co_await narrate(yara.caption, Point { 0.3f, 0.117f }, 0.42f);
         co_await narrate(yara.more, Point { 0.5f, 0.883f }, 0.9f);
@@ -187,12 +194,20 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     }
     panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.36f }, .bg = img::ch7::wb_varya, .focus = { 0.6f, 0.45f } });
     co_await varyaFate(how);
-    panel({ .rect = { 0, 0.34f, 0.5f, 0.36f }, .bg = img::ch7::wb_chats, .focus = { 0.5f, 0.45f } });
+    // her phone in her hands with the outcomes on it, big enough to read (w23 e); the empty phone on the table when there
+    // is nothing to show
+    const auto chats = chatsFate(ch7, how);
+    if (chats.lines.empty()) {
+        panel({ .rect = { 0, 0.34f, 0.5f, 0.36f }, .bg = img::ch7::wb_chats, .focus = { 0.5f, 0.45f } });
+    } else {
+        panel({ .rect = { 0, 0.34f, 0.5f, 0.36f }, .bg = img::ch7::phone_her_hands_home, .focus = { 0.5f, 0.52f }, .zoom = 1.15f });
+        screen(screens7::chat(chats.lines, 9));
+    }
     if (const auto nitro = nitroFate(L)) {
-        co_await narrate(chatsFate(ch7, how), Point { 0.5f, 0.2f }, 0.94f);
+        co_await narrate(chats.caption, Point { 0.5f, 0.1f }, 0.9f);   // across the top over her, nitro across the bottom: the narrow corner column ran down into his box (w23 e)
         co_await narrate(*nitro, Point { 0.5f, 0.88f }, 0.94f);
     } else {
-        co_await narrate(chatsFate(ch7, how), Point { 0.5f, 0.5f }, 0.8f);   // inside its half-width frame: at 0.9 of the old full frame it was a strip (w17 e)
+        co_await narrate(chats.caption, Point { 0.15f, 0.12f }, 0.24f);   // the corner over her shoulder, off the screen (w23 e)
     }
     // Mei (w1 G#11: she was missing here): her window seat with nobody at it, as nobody was behind the account
     // manga order in the row: Mei on the right is read first, the cat on the left closes the page. With Yuki (Kuni is
@@ -227,4 +242,9 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
 KN_SANDBOX(ep_wake) {
     co_await story::epWake(story::Ledger {});
     co_await story::epWhatBecame(story::Ledger {}, story::Ch7Result {});
+}
+
+/// He stayed home in ch5: no Yara, Nika's frame takes the row (story/tests/AirbrushTest.cpp).
+KN_SANDBOX(ep_what_became_home) {
+    co_await story::epWhatBecame(story::Ledger {}, story::Ch7Result { .yara = story::ch7::YaraNeverMet {} });
 }

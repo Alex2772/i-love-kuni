@@ -13,7 +13,7 @@ Scene<> prIter1() {
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::prologue::ai1, .focus = { 0.5f, 0.45f } });
     sound("wr_tone");
     co_await narrate("Состояние: ожидание запроса. Комната белая. Стол. Стул. Я.", Point { 0.848f, 0.2058f });
-    co_await ai(Say { .text = "Добрый день! С чем я могу вам помочь?", .at = Point { 0.2116f, 0.1592f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.4184f } });   // a column, as in English: the Russian lay as a strip (w16 a)
+    co_await ai(Say { .text = "Добрый день! С чем я могу вам помочь?", .at = Point { 0.2116f, 0.23f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.4184f } });   // lower than the caption right of it: read after it, not level (w22 a)   // a column, as in English: the Russian lay as a strip (w16 a)
 
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::prologue::wr_enter, .focus = { 0.5f, 0.5f } });
     sound("door");

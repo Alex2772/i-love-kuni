@@ -133,6 +133,8 @@ Line narrate(AString text, Point at, float width, Where where = Where::current()
 /// Huge outlined sound-effect letters over the panel.
 Line sfx(AString text, Where where = Where::current());
 Line sfx(AString text, Point at, Where where = Where::current());
+/// The letters wrapped to `width` of the panel (a share, as Say::width): a long word stacks instead of spanning the frame.
+Line sfx(AString text, Point at, float width, Where where = Where::current());
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Art

@@ -13,9 +13,9 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
     music("daily");
     co_await narrate("Утро. Кресло пустое.", Point { 0.8146f, 0.275f });
     sound("dishes");
-    co_await sfx("дзынь… бряк", Point { 0.55f, 0.62f });   // higher: the turned word's left end went under «Куни?», «д» lost its foot and read «л» (rr2 p52)
-    co_await narrate("Рубашка на нём новая. Старая осталась у неё. Насовсем.", Point { 0.8f, 0.76f }, 0.34f);   // his shirt in his own room, before he calls: in the kitchen panel she is in the uniform and he is not there (w20 a)
-    co_await papik(Say { .text = "Куни?", .at = Point { 0.175f, 0.85f }, .tailAt = Point { -0.05f, 0.85f } });   // he calls her, out loud: a balloon, not a cloud (rr3, both readers); from off the frame by the page edge, not down into the kitchen
+    co_await sfx("дзынь… бряк", Point { 0.5f, 0.5f });   // up to the middle: the shirt box below needs the bottom right (w20 a); higher: the turned word's left end went under «Куни?», «д» lost its foot and read «л» (rr2 p52)
+    co_await narrate("Рубашка на нём новая. Старая осталась у неё. Насовсем.", Point { 0.82f, 0.79f }, 0.32f);   // a step up, «Куни?» a step down: level, the call read first (w22 a); his shirt in his own room, before he calls: in the kitchen panel she is in the uniform and he is not there (w20 a)
+    co_await papik(Say { .text = "Куни?", .at = Point { 0.175f, 0.9f }, .tailAt = Point { -0.05f, 0.9f } });   // under the shirt box's top, read after it (w22 a)   // he calls her, out loud: a balloon, not a cloud (rr3, both readers); from off the frame by the page edge, not down into the kitchen
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch1::kitchen_maid, .focus = { 0.5f, 0.35f } });
     // co_await narrate("На кухне. В чёрном платье, белом фартуке и чокере. Рукава в муке.", Point { 0.8441f, 0.2091f });
@@ -50,7 +50,7 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
             co_await kuni(Say { .text = "Я знаю", .at = Point { 0.2f, 0.56f }, .tailAt = Point { 0.38f, 0.72f } });   // beside her face, not under the ceiling
             co_await kuni(Say { .text = "Хочу", .at = Point { 0.22f, 0.66f }, .join = true });
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch1::kitchen_maid_worry_close1, .focus = { 0.5000f, 0.5194f }, .zoom = 1.0983f });   // her hands on the edge of the table: the whole kitchen again was the face panel repeated (w5a)
-            co_await narrate("Завтрак стынет. Она так и не садится.", Point { 0.2f, 0.2f });   // the art has no hands on the table (w6a)
+            co_await narrate("Завтрак стынет. Она так и не садится.", Point { 0.2f, 0.15f });   // up off the toasts (w22 a); the art has no hands on the table (w6a)
         },
         [](ch1::MaidOk) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch1::kitchen_maid, .focus = { 0.5f, 0.25f } });

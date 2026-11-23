@@ -12,7 +12,7 @@ the full text of which follows below. This covers in particular:
 - data/: images, music, sounds and other game data (except data/lang/, and data/fonts/, see THIRD_PARTY.md);
 - art/, assets/, kuni_cover_630x500.webp, web/cover.jpg: art, art specs and base images;
 - docs/art/, docs/characters/, docs/locations/, docs/props/, docs/chapters/, docs/random-stories/,
-  docs/readme/, docs/STORY.md, docs/CHAPTERS.md, docs/CAST.md, PLAN.md, QA.md, EDITS.md, reports/:
+  docs/readme/, docs/STORY.md, docs/CHAPTERS.md, docs/CAST.md, PLAN.md, EDITS.md, reports/:
   the story bible, character and location references and art prompts.
 
 Third-party fonts keep their own licenses (THIRD_PARTY.md).

@@ -21,7 +21,7 @@ Scene<> edgeEvening() {
     co_await narrate("Вечер. Он приходит домой в хорошем настроении.", Point { 0.14f, 0.3f });
     music("fans");   // the same hum the prologue ends on: the one she came from under the rain
     panel({ .rect = { 0.4f, 0.3f, 0.6f, 0.35f }, .bg = img::prologue::fans, .focus = { 0.5f, 0.5f } });
-    co_await sfx("ШШШШ", Point { 0.3605f, 0.5f });
+    co_await sfx("шшшшшш", Point { 0.3605f, 0.5f });   // the lettered word of the fans (GameView::onomatopoeiaKey): «ШШШШ» had no picture and was printed (w22 d)
     panel({ .rect = { 0, 0.3f, 0.4f, 0.35f }, .bg = img::prologue::fans, .focus = { 0.3f, 0.5f }, .zoom = 1.6f });
     co_await narrate("Комп ревёт кулерами. Кот слез с системника на пол: горячо.", Point { 0.6351f, 0.3511f });
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::edge::pc_hot, .focus = { 0.4f, 0.5f } });
@@ -150,7 +150,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     screen(sc::terminal({ "$ rm ~/Videos/" + AString(edge::disk::FILE), "$ df -h /", edge::disk::DF_AFTER_RM }, 10));
     if (!held) {
         // under the three rows, over the empty screen: at the top it covered the end of the df line (reader review w3 F #8)
-        co_await papik(Say { .text = "Опять тупорылая нейронка заглючила.", .at = Point { 0.8f, 0.55f }, .tailAt = Point { 0.8f, 1.05f } });
+        co_await papik(Say { .text = "Опять тупорылая нейронка заглючила.", .at = Point { 0.8f, 0.55f }, .tailAt = Point { 0.78f, 0.86f } });   // to the keyboard under it: off the frame bottom it ran the whole frame down (w22 d)
         // both boxes under the screen: on it they covered the df line (reader review w2 F)
         // layout pass 2: left of his cloud, off its trail (under it they overlapped); one row with «Кинчик», right first
         co_await narrate("Её слова в логе он видит, но не читает.", Point { 0.5f, 0.6f }, 0.28f);   // up in the taller frame (w20 d)   // a step up: «Кинчик стёрт» beside it was taller, its top higher, and was read first (w14 d)
@@ -166,7 +166,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         // the clouds under the command row: at the top the first one covered «restart kuni» (reader review full-w8-E)
         constexpr float chair = 0.97f;   // he sits at the monitor: the trails go down to the frame bottom, to him; inside it: past it the circles hung in the gutter (w20 d, TRAIL_OUT)
         co_await papik(Say { .text = "место есть, а она всё крутится. круг изнутри не разорвать. сначала вытащить, чинить потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.683f }, .width = 0.36f, .tailAt = Point { 0.64f, chair } });
-        co_await papik(Say { .text = "перезапущу, и всё, что она не записала, пропадёт. вся эта ночь. и два дня до неё.", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.68f }, .width = 0.42f, .tailAt = Point { 0.24f, chair } });
+        co_await papik(Say { .text = "перезапущу, и всё, что она не записала, пропадёт. вся эта ночь. и два дня до неё.", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.68f }, .width = 0.42f, .tailAt = Point { 0.3f, 0.92f } });   // shorter, a bit right: its last circle hung on the frame bottom (w22 d, TRAIL_OUT)
         co_await papik(Say { .text = "и это тоже я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.383f, 1.f }, .tailAt = Point { 0.6f, chair } });   // the trail right along the bottom, inside the frame (w20 d)
         // the Enter itself, big: it was a word in the caption below (reader review full-w8-E, both readers)
         panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::edge::enter_night, .focus = { 0.62f, 0.5f }, .zoom = 1.2f });

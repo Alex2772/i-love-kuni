@@ -158,9 +158,9 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
         // his reaction on his own face: on her frame the shout read as hers (Story.ShoutStandsOnItsSpeaker)
         // the shout a bit right: at 0.4 its spikes ran off the page edge (layout pass 1)
         const bool shout = std::holds_alternative<NameExplode>(r);
-        panel({ .rect = { 0, 0.5f, 0.5f, 0.27f }, .bg = shout ? img::ch3::papik_kitchen_shout : img::ch3::papik_kitchen, .focus = { 0.29f, 0.4167f }, .zoom = 1.2f });   // he further right: the shout lay on his mouth (reader review w11 c, both)
+        panel({ .rect = { 0, 0.5f, 0.5f, 0.27f }, .bg = shout ? img::ch3::papik_kitchen_shout : img::ch3::papik_kitchen, .focus = { 0.2f, 0.4167f }, .zoom = 1.2f });   // more of the room on his left: the shout moved in off the page margin, his face moved right with the art (w20 c)   // he further right: the shout lay on his mouth (reader review w11 c, both)
         co_await match(r,
-                       [](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.31f, 0.72f }, .tailAt = Point { 0.6f, 0.5f } }); },   // further right: at 0.44 the spikes still ran off the page left (layout pass 3)
+                       [](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.43f, 0.74f }, .width = 0.56f, .tailAt = Point { 0.6f, 0.5f } }); },   // further right: at 0.44 the spikes still ran off the page left (layout pass 3)   // narrower and in: its rays still left the page, they stay inside its margin (w20 c, author)
                        [](NamePlay) { return papik(Say { .text = "окей, кошатина. форму надень.", .at = Point { 0.28f, 0.66f }, .tailAt = Point { 0.5f, 0.45f } }); },
                        [](NameSilent) { return narrate("Он молчит.", Point { 0.2f, 0.12f }); });
         // her face big on the left, her answer right beside it (wave 6 D: small Kuni far off, the tail into the room read

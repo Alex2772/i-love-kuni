@@ -240,7 +240,7 @@ float faceShare(const Box& box, BubbleKind kind, const Box& face) {
     return float(hit) / float(N * N);
 }
 
-glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail) {
+glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail, glm::vec2 panel) {
     const glm::vec2 c = box.center(), ray = target - c;
     float enter = 1.f;   // along the ray from the box centre to the target
     for (const auto& [who, f] : faces) {
@@ -265,19 +265,27 @@ glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std:
     if (length < 1e-3f) return target;
     // a speaker in the frame always gets a tail that shows (w17 a): never shorter than the outline plus minTail
     const glm::vec2 dir = ray / length;
-    const auto stub = [&](glm::vec2 d) { return c + d * (tailShape(kind, box.size * 0.5f, d, 0, false).outline + minTail); };
+    const auto stub = [&](glm::vec2 d, float share = 1.f) { return c + d * (tailShape(kind, box.size * 0.5f, d, 0, false).outline + minTail * share); };
     if (length * enter >= glm::distance(c, stub(dir))) return c + ray * enter;
     // so short a tail, straight, pokes into the face by the balloon: it turns a little to end beside it, by the cheek
-    // rather than on the eyes (FaceZoneTest TAIL_FACE)
-    const auto offFaces = [&](glm::vec2 at) { return std::ranges::none_of(faces, [&](const auto& f) { return contains(f.second, at); }); };
+    // rather than on the eyes (FaceZoneTest TAIL_FACE); with no room for the whole stub anywhere it gets shorter, down
+    // to half of it, before it lies on the face (w22 a: the stub grew to a font size, ch6/Instrument «Чем ещё могу помочь»)
+    // and stays in its frame: a stub longer than the way to a point by the border went past it into the gutter (w22 a,
+    // ch5/EdgeEvening «перезапущу…», TRAIL_OUT)
+    const auto inFrame = [&](glm::vec2 at) { return panel.x <= 0 || (at.x >= 0 && at.y >= 0 && at.x <= panel.x && at.y <= panel.y); };
+    const auto offFaces = [&](glm::vec2 at) { return inFrame(at) && std::ranges::none_of(faces, [&](const auto& f) { return contains(f.second, at); }); };
     constexpr std::array TURNS = { 0.f, 10.f, 20.f, 30.f, 40.f, 50.f, 60.f };   // degrees, the least first
-    for (float turn : TURNS) {
-        for (float side : { 1.f, -1.f }) {
-            const float a = glm::radians(turn * side);
-            const glm::vec2 d { dir.x * std::cos(a) - dir.y * std::sin(a), dir.x * std::sin(a) + dir.y * std::cos(a) };
-            if (const auto at = stub(d); offFaces(at)) return at;
+    for (float share : { 1.f, 0.8f, 0.65f, 0.5f }) {   // half: the old least, still over FaceZoneTest TAIL_SHOWS
+        for (float turn : TURNS) {
+            for (float side : { 1.f, -1.f }) {
+                const float a = glm::radians(turn * side);
+                const glm::vec2 d { dir.x * std::cos(a) - dir.y * std::sin(a), dir.x * std::sin(a) + dir.y * std::cos(a) };
+                if (const auto at = stub(d, share); offFaces(at)) return at;
+            }
         }
     }
+    // no stub off the faces anywhere: where the tail stops short of the face, as before the stub (ch6/Instrument: her collar)
+    if (const auto own = c + ray * enter; inFrame(own)) return own;
     return stub(dir);
 }
 
@@ -413,7 +421,7 @@ PanelLayout layoutPanel(const Panel& p, const Measure& measure, const ArtLookup&
     // a tail points at the speaker but stops at the face: aimed at the head mark (the eyes) it ran onto them
     for (size_t i = 0; i < out.bubbles.size(); ++i) {
         auto& b = out.bubbles[i];
-        if (b.tail && !offPanel[i] && i < p.bubbles.size()) b.tail = tailStop(b.box, p.bubbles[i].kind, *b.tail, out.faces, pageSize.x * MIN_TAIL);
+        if (b.tail && !offPanel[i] && i < p.bubbles.size()) b.tail = tailStop(b.box, p.bubbles[i].kind, *b.tail, out.faces, pageSize.x * MIN_TAIL, size);
     }
     // one outline, one tail: a tail that runs into another balloon of its join chain hides in it, so it leaves from that
     // one, the nearer to the speaker (w17 a p52: «Я знаю» aimed down through «Хочу» under it and had none)
@@ -426,7 +434,7 @@ PanelLayout layoutPanel(const Panel& p, const Measure& measure, const ArtLookup&
             if (!into || glm::distance(out.bubbles[j].box.center(), *tails[i]) < glm::distance(out.bubbles[*into].box.center(), *tails[i])) into = j;
         }
         if (!into) continue;
-        out.bubbles[*into].tail = tailStop(out.bubbles[*into].box, p.bubbles[*into].kind, *tails[i], out.faces, pageSize.x * MIN_TAIL);
+        out.bubbles[*into].tail = tailStop(out.bubbles[*into].box, p.bubbles[*into].kind, *tails[i], out.faces, pageSize.x * MIN_TAIL, size);
         out.bubbles[i].tail.reset();
     }
     return out;

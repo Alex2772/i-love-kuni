@@ -19,6 +19,8 @@
 - define GOVERNESS: an ageless strict assistant, pale smooth ageless face, pale grey-blue eyes, polite thin closed-lip smile that does not reach the eyes, perfect posture, desaturated dark slate blue-grey hair in a tight low bun, normal human ears, no animal ears, no tail, plain dove-grey floor-length Victorian dress with a high buttoned collar, grey gloves, no colour at all
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the input image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+- define IRINA_WORK: burnt-orange work coveralls with the sleeves rolled up over a light t-shirt, small paint specks, worn grey sneakers, no respirator anywhere on her
 
 ## 2.1 Доброе утро, мой господин~
 
@@ -712,3 +714,18 @@
 - kuni: 0.500 0.539
 - prompt: the same as the first image.
 
+
+## 2.3б «Сестра» (ch2/Sister.cpp)
+
+### irina_photo
+Фото на его телефоне, которое он показывает Куне («у тебя есть сестра? покажи»): Ирина в мастерской у его капота. Первое
+появление Ирины и первый намёк, что он сам красит (капот его).
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
+- prompt: {STYLE} A casual phone snapshot taken by her brother in exactly the airbrush workshop from the first image (cold fluorescent light, paint-splattered concrete floor, the compressor with the red hose). {IRINA}, in {IRINA_WORK}. She stands at the matte grey primed hood of an old American car laid on two trestles, an airbrush in her right hand, half turned to the camera with a dry amused look as if saying "put the phone away and paint". Medium shot, waist up and the hood in front of her. On the bench behind her a few motorcycle helmets with fresh glossy paint. Nobody else in the picture. No text, no letters, no speech bubbles.
+- purpose: читатель видит сестру раньше гл. 5 и что капот — его
+- shows: Ирина у капота с аэрографом; шлемы на верстаке
+- phone: none
+- avoid: 0.52 0.12 0.24 0.32; 0.82 0.44 0.17 0.2
+- irina: 0.63 0.33

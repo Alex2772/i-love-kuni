@@ -1,4 +1,4 @@
-// 7.4 «Ирина»: a video call, he is at home. Irina without the respirator smokes on her balcony (she doesn't smoke). «я ушла» if he
+// 7.4 «Ирина»: a video call, he is at home. Irina smokes on her balcony (she doesn't smoke). «я ушла» if he
 // wrote down «к 30 не знает, чего хочет» and went out to people; otherwise «ну в целом норм» — and he may answer «это не норм, Ир».
 // The hood is said out loud: «давай докрасим, а по субботам — просто так» or «ещё месяц». The
 // circle is only in her words (IRL it is not drawn). The phone is in his hand: she sees him and hears «мяу», not Kuni.
@@ -146,7 +146,7 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
     } else {
         co_await papik(Say { .text = "ещё месяц", .at = Point { 0.24f, 0.8f }, .tailAt = Point { 0.5f, 0.55f } });
         panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch7::irina_call_smile, .focus = { 0.3f, 0.35f }, .zoom = 2.f });   // her first smile of the call, not the third page of its frame
-        co_await irina(Say { .text = "ещё месяц", .at = Point { 0.75f, 0.2f }, .tailAt = Point { 0.54f, 0.109f } });
+        co_await irina(Say { .text = "ещё месяц", .at = Point { 0.8f, 0.22f }, .tailAt = Point { 0.54f, 0.109f } });   // right, off its tail: the tail ended inside the balloon (TAILLESS, w20 e)
         co_await narrate("Оба знают, что не месяц. Оба не против.", Point { 0.2f, 0.64f }, 0.36f);   // wider and up: in English it ran off the page bottom (layout pass 1)
     }
 }
@@ -156,10 +156,10 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
 // one branch per sandbox: glued together they read to a reviewer as one call told twice
 KN_SANDBOX(c7_irina) {
     story::Ledger L;
-    co_await story::c7Irina(L, story::Ch4Result { .lap = story::ch4::LapStay {} }, true);
+    co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapStay {} } }, true);
 }
 
 KN_SANDBOX(c7_irina_stay) {
     story::Ledger L;
-    co_await story::c7Irina(L, story::Ch4Result { .lap = story::ch4::LapBack {} }, false);
+    co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapBack {} } }, false);
 }

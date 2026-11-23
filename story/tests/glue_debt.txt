@@ -2,14 +2,14 @@
 # Story.OneSpeakersTouchingBalloonsJoined, both languages). Fix the balloons, delete the line. Format: file:line.
 ch1/Bell.cpp:78
 ch1/Fireplace.cpp:72
-ch1/Oracle.cpp:188
+ch1/Oracle.cpp:204
 ch2/List.cpp:128
-ch2/Morning.cpp:57
+ch2/Morning.cpp:59
 ch2/Nika.cpp:39
 ch4/NikaCall.cpp:64
 ch4/Wedding.cpp:99
-ch4/Workshop.cpp:61
-ch4/Workshop.cpp:98
+ch4/Workshop.cpp:63
+ch4/Workshop.cpp:100
 ch5/EdgeDay.cpp:108
 ch5/EdgeEvening.cpp:170
 ch5/EdgeEvening.cpp:230
@@ -22,9 +22,8 @@ ch5/Warmth.cpp:114
 ch5/Warmth.cpp:132
 ch5/Warmth.cpp:99
 ch5/YaraShop.cpp:180
-ch5/YaraShop.cpp:228
 ch5/YaraShop.cpp:32
-ch6/Cabinet.cpp:169
+ch6/Cabinet.cpp:170
 ch6/Crisis.cpp:74
 ch6/Hug.cpp:81
 ch6/Peek.cpp:47
@@ -33,14 +32,13 @@ ch7/Mei.cpp:60
 ch7/Mei.cpp:96
 ch7/Mei.cpp:98
 ch7/Nika.cpp:79
-ch7/Party.cpp:192
+ch7/Party.cpp:193
 ch7/Porch.cpp:24
 ch7/PseudoEndings.cpp:68
 ch7/Workshop.cpp:57
 prologue/Iter2.cpp:38
 prologue/Iter2.cpp:40
 prologue/Loop.cpp:47
-prologue/Name.cpp:38
 prologue/NikaCall.cpp:59
 prologue/Persona.cpp:62
 prologue/Sleep.cpp:33

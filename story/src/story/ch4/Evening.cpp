@@ -7,11 +7,12 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch4::Evening> ch4Evening(Ledger& L) {
+Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop) {
     music("tender_fire");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0.45f, 0, 0.55f, 0.4f }, .bg = img::ch4::fireplace_empty, .focus = { 0.4f, 0.5f } });
-    co_await narrate("Вечер. Дом тёплый. Кружок аэрографии, сестра, колени. День удался.", Point { 0.75f, 0.3f }, 0.45f);   // which «кружок»: told only on p. 57 (reader review w10 c, both readers)
+    co_await narrate(workshop ? "Вечер. Дом тёплый. Кружок аэрографии, сестра, колени. День удался."
+                              : "Вечер. Дом тёплый. Весь день никуда не выходили. День удался.", Point { 0.75f, 0.3f }, 0.45f);   // which «кружок»: told only on p. 57 (reader review w10 c, both readers)
     // the easel the choice names, in its own frame, and who Kamori is: her name came out of nowhere over the living room
     // (reader wave w6-C, both readers); the «созвон» was yesterday
     panel({ .rect = { 0, 0, 0.45f, 0.4f }, .bg = img::ch4::portrait_study, .focus = { 0.66f, 0.5f } });   // the canvas right, the window left for the caption (w13 c)
@@ -49,5 +50,5 @@ Scene<ch4::Evening> ch4Evening(Ledger& L) {
 
 KN_SANDBOX(ch4_evening) {
     story::Ledger L;
-    co_await story::ch4Evening(L);
+    co_await story::ch4Evening(L, true);
 }

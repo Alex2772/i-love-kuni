@@ -51,7 +51,7 @@ Scene<Ch3Result> sandboxCh3Route(Ledger& L) {
     Ch3Result r;
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::sofa_phones, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
-    co_await narrate("Ранее. Куня спросила, что отвечать deleter'у на «умри».", Point { 0.21f, 0.15f }, 0.38f);   // over the fireplace wall, off his head
+    co_await narrate("Ранее. Куня спросила, что отвечать deleter'у на «умри».", Point { 0.17f, 0.2f }, 0.26f);   // a column, not a strip (w22 b, reader 02 p. 77)   // over the fireplace wall, off his head
     r.advice = co_await replay<ch3::Advice>(L, ch3AdviceOptions());
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::study_night, .focus = { 0.45f, 0.45f }, .zoom = 1.6f });
     co_await narrate("А ночью он думал про Нику. Звать ещё раз?", Point { 0.17f, 0.17f }, 0.28f);   // over the bookshelf, a column on the wall top-left (w17 b)

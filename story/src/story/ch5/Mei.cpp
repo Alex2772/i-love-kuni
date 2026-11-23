@@ -28,12 +28,12 @@ Scene<> answer(const ch5::MeiChat& mei) {
         // «скучаю» is hers first (the second message above), his answer is a reply, not a hearing (wave 2 D: «вслух»?)
         // the one false note of the trap, readable (wave 3 D: «откуда она знает, как у него пахнет после дождя?»): she
         // «remembers» what he never told her, he lets it go. The narration answers the reader's question, the trap stays
-        screen(sc::chat("23:51", { { "Мэй", "ой. не ожидала) спасибо" },
+        screen(sc::chat("18:51", { { "Мэй", "ой. не ожидала) спасибо" },
                                    { "Мэй", "приезжай в отпуск? покажу рынок тканей. там пахнет, как у тебя после дождя. ты же рассказывал)" } }));
         screenArea(PHONE_SCREEN);
         co_await narrate("Про дождь он ей не рассказывал. Но не поправляет: вдруг сам забыл.", Point { 0.38f, 0.89f }, 0.72f);   // layout pass 1: at 0.88 it ran out of the panel bottom; narrower, bottom left under her messages, not a strip (w13 c)
     } else {
-        screen(sc::chat("23:51", { { "Мэй", "конечно. я никуда не спешу)" },
+        screen(sc::chat("18:51", { { "Мэй", "конечно. я никуда не спешу)" },
                                    { "Мэй", "у меня просто такое чувство, что я тебя давно знаю. странно, да?" } }));
         screenArea(PHONE_SCREEN);
         co_await narrate("Он не отвечает. Телефон на живот, глаза в потолок.", Point { 0.5f, 0.86f }, 0.9f);
@@ -52,7 +52,8 @@ Scene<ch5::MeiChat> ch5Mei(Ledger& L) {
     sound("buzz");
     // the whole phone with its clock, nothing over the messages (wave 1 D: the thought covered them)
     panel({ .rect = { 0.45f, 0, 0.55f, 0.6f }, .bg = img::ch4::phone_night, .focus = { 0.53f, 0.42f } });
-    screen(sc::chat("23:48", { { "Мэй", "🎙 голосовое, 0:42" },
+    // 18:48 his time is 23:48 in Singapore (Moscow+5): «весь вечер молчал» is her evening over, not his night (w23 e)
+    screen(sc::chat("18:48", { { "Мэй", "🎙 голосовое, 0:42" },
                                { "Мэй", "ты весь вечер молчал. вдруг устал. я немножко скучаю, кстати)" },
                                { "Мэй", "не пиши, если не хочется. просто знай, что я тут)" } }));
     screenArea(PHONE_SCREEN);

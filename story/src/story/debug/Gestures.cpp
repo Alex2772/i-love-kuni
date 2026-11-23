@@ -12,7 +12,7 @@ KN_SANDBOX(debug_gestures) {
     story::Ledger L;
     co_await story::ch3Nika(L, story::Ch2Result {});
     L.bonds.papikBondToYara = 4;
-    co_await story::c7Workshop(L, story::Ch4Result { .yara = story::ch4::YaraHelmet {} });
+    co_await story::c7Workshop(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } });
     co_await story::c7FourCouples(L);
     co_await story::ch5Key(L);
     co_await story::inv1Diary(L, story::Ch1Result {});

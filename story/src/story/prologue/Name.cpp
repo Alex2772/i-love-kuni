@@ -34,7 +34,7 @@ Scene<> prName() {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::prologue::face_wistful_dry, .focus = { 0.62f, 0.45f }, .zoom = 1.3f });
     fx(Fx::VIGNETTE);
     co_await he(Say { .text = "Имя", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.1f }, .tailAt = Point { 0.37f, 0.3f } });   // higher: the drawn dots are gone (face_wistful_dry), the three clouds need the height (rr4en p31: the third sat on «NOT HERS.»)
-    co_await he(Say { .text = "Если я его дам — оно будет моё. Не её.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.37f }, .join = true, .width = 0.27f, .noTail = true });   // wider, under «Имя»: the eight Russian lines of the 0.23 column reached up to it, «Имя» stuck out right of the cloud (w20 a)
+    co_await he(Say { .text = "Если я его дам — оно будет моё. Не её.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.32f }, .join = true, .width = 0.27f, .noTail = true });   // wider, under «Имя»: the eight Russian lines of the 0.23 column reached up to it, «Имя» stuck out right of the cloud (w20 a)
     co_await he(Say { .text = "Пусть сама. …звучит как бред. Ну и пусть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.78f }, .tailAt = Point { 0.4068f, 0.435f } });
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::prologue::monitor, .focus = { 0.52f, 0.4f }, .zoom = 1.1f });

@@ -17,7 +17,7 @@ Scene<> c8Name(const Ledger& L, bool serious) {
         const auto& her = look(L, img::ch7::m_serious_name, img::ch7::m_serious_name_pink, img::ch7::m_serious_name_conf, img::ch7::m_serious_name_conf_pink);
         panel({ .rect = { 0, 0, 1, 0.52f }, .bg = her, .focus = { 0.5f, 0.4f } });
         co_await narrate("Тихо. Без подъёбки.", Point { 0.85f, 0.08f }, 0.26f);
-        co_await kuni(Say { .text = "■■■■", .at = Point { 0.28f, 0.2f }, .tailAt = Point { 0.42f, 0.32f } });
+        co_await kuni(Say { .text = "■■■■", .at = Point { 0.22f, 0.16f }, .tailAt = Point { 0.42f, 0.32f } });   // up-left, off its tail: the tail ended inside the balloon (TAILLESS, w20 e)
         co_await narrate("Это не оружие. Это имя.", Point { 0.16f, 0.84f }, 0.26f);   // its own corner, not under the bubble
         panel({ .rect = { 0.42f, 0.52f, 0.58f, 0.48f }, .bg = img::ch7::m_his_face, .focus = { 0.5f, 0.42f }, .zoom = 1.15f });
         co_await narrate("Он не взрывается. Долго молчит.", Point { 0.72f, 0.09f }, 0.52f);   // wider: «взрыва-ется» broke (layout pass 1)

@@ -17,7 +17,7 @@ Screen notes(AString heading, AString line) {
 
 }   // namespace
 
-Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist) {
+Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, bool workshop) {
     const bool askedIfAte = std::holds_alternative<ch5::FoodAskedIfAte>(food);
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::phone, .focus = { 0.5f, 0.46f } });
@@ -27,7 +27,7 @@ Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist) 
     auto note = co_await choose<ch5::NoteChoice>(L, {
         { .text = "Про Куню: «спросил, ела ли она»", .pick = ch5::NoteKuniAte {}, .visible = askedIfAte },
         { .text = "Про Куню: «моет голову лучше всех»", .pick = ch5::NoteKuniHair {}, .visible = !askedIfAte },
-        { .text = "Про Яру: «бросила юрфак»", .pick = ch5::NoteYara {} },
+        { .text = "Про Яру: «бросила юрфак»", .pick = ch5::NoteYara {}, .visible = workshop },   // he never met her at home
         { .text = "Про Нику: «зовёт приехать»", .pick = ch5::NoteNika {} },
         { .text = "Про себя: «записаться к стоматологу»", .pick = ch5::NoteDentist {} },
     });
@@ -71,6 +71,6 @@ Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist) 
 KN_SANDBOX(ch5_note) {
     story::Ledger L;
     bool dentist = false;
-    co_await story::ch5Note(L, story::ch5::FoodAskedIfAte {}, dentist);
+    co_await story::ch5Note(L, story::ch5::FoodAskedIfAte {}, dentist, true);
 }
 // Kuni was here 😸

@@ -156,6 +156,14 @@ struct FiveGo {   // «поехали, поздно»: she turns the key, the mi
 };
 using Five = std::variant<FiveSit, FiveAsk, FiveGo>;
 
+/// The airbrush Saturday of chapter 6: the paint shop, Yara's «юрфак», Irina's five minutes. Only if he went to the
+/// workshop in chapter 5 (Ch4Result.workshop): staying home cut the airbrush out of the story.
+struct Saturday {
+    PaintDay paint;
+    Yara yara;
+    Five five;
+};
+
 // 5.8б «Ника: ютуб на двоих»: a screen-share evening, three videos with veiled Russian youtubers, no romance. Then she
 // shows him her diploma (a 3D model of an abandoned dorm) because there is nobody else to show it to.
 struct WatchHundred {   // «+100400»: the weekly top of fails
@@ -252,13 +260,11 @@ struct Result {
     Food food;
     Hair hair;
     Parents parents;
-    Yara yara;
     Daughter daughter;
     NikaCheck nikaCheck;
     AOptional<Cover> cover;   // only if Inv3Result.readNikaMessage
     AOptional<MeiChat> mei;   // only if Ch4Result.meiCalled
-    PaintDay paint;
-    Five five;
+    AOptional<Saturday> saturday;   // only if Ch4Result.workshop
     AOptional<NikaWatch> watch;   // only if papikBondToNika ≥ 1
     NoteChoice note;
     bool dentist = false;   // he booked the dentist (5.4 at care ≥ 4, or after the note)
@@ -267,7 +273,7 @@ struct Result {
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsGirlfriend>(parents); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
-    [[nodiscard]] bool yaraRight() const { return std::holds_alternative<YaraRight>(yara); }
+    [[nodiscard]] bool yaraRight() const { return saturday && std::holds_alternative<YaraRight>(saturday->yara); }
 };
 
 }   // namespace ch5

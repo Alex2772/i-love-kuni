@@ -66,8 +66,8 @@ Scene<ch5::Five> ch5IrinaCar(Ledger& L) {
     screen(Screen { .kind = ScreenKind::PHONE, .title = "19:41",
                     .notifications = { { "Куня", "ты скоро?" }, mine("пять минут. сестра."), { "Куня", "сестра — это важно. сиди." } } });
     panel({ .rect = { 0, 0.22f, 1, 0.24f }, .bg = img::ch5::irina_car_wait, .focus = { 0.65f, 0.3f }, .zoom = 1.5f });
-    co_await irina(Say { .text = "Яра бросила чужое. и живая.", .at = Point { 0.34f, 0.34f }, .width = 0.24f, .tailAt = Point { 0.52f, 0.45f } });   // wide, on the window left of her: the longer English ran off the strip (layout pass 1)   // split in two joined clouds: in English the one cloud was taller than the strip (w20 c)
-    co_await irina(Say { .text = "а что, так можно было?", .at = Point { 0.12f, 0.62f }, .join = true, .width = 0.22f, .noTail = true });   // the second half, left and lower (w20 c)
+    co_await irina(Say { .text = "Яра бросила чужое. и живая.", .at = Point { 0.33f, 0.42f }, .width = 0.32f, .tailAt = Point { 0.52f, 0.45f } });   // wide, on the window left of her: the longer English ran off the strip (layout pass 1)   // split in two joined clouds: in English the one cloud was taller than the strip (w20 c)
+    co_await irina(Say { .text = "а что, так можно было?", .at = Point { 0.1f, 0.64f }, .join = true, .width = 0.2f, .noTail = true });   // the second half, left and lower (w20 c)
     // his thought sets up the choice on a strip of rain; the answer gets the big frame below, no beat squeezed
     panel({ .rect = { 0, 0.46f, 1, 0.14f }, .bg = img::ch5::irina_car_wait, .focus = { 0.25f, 0.35f }, .zoom = 2.f });
     co_await papik(Say { .text = "Она не меня спрашивает", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.5f }, .tailAt = Point { 0.25f, 1.05f } });   // from the passenger seat, the camera

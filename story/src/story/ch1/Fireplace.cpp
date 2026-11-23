@@ -27,8 +27,8 @@ Scene<ch1::Lap> ch1Fireplace(Ledger& L) {
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch1::towel, .focus = { 0.486f, 0.42f }, .zoom = 1.5f });   // his head and her whole face: in a strip 0.23 high the bottom cut her under the eyes (rr2, rr3 p46), and zoomed out three lines had no room off their faces
     // her answer high in the middle, his «Кого?» under it and not to its right (a staircase to the right was read
     // «Кого?» first: the author's «грубая ошибка», Story.NoBoxRightOfOrAboveAnEarlierOne)
-    co_await kuni(Say { .text = "Не знаю. Ждала, наверное.", .at = Point { 0.5f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.52f, 0.6f } });
-    co_await papik(Say { .text = "Кого?", .at = Point { 0.64f, 0.48f }, .tailAt = Point { 0.72f, 0.25f } });   // w20 a: her line a column (0.36 was a strip), «Кого?» a step left with it: its EN right edge was on his jaw   // on his chest, off her head (three readers: it hid her face). rr4en: touches her ear; right/lower breaks the order or the tail (Story.NoBoxRightOfOrAboveAnEarlierOne, TailEndsNearestItsSpeaker)
+    co_await kuni(Say { .text = "Не знаю. Ждала, наверное.", .at = Point { 0.52f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.52f, 0.6f } });
+    co_await papik(Say { .text = "Кого?", .at = Point { 0.585f, 0.5f }, .tailAt = Point { 0.72f, 0.25f } });   // w22 a: under her line, not right of it (a ladder to the right); over the tip of her ear, off her face   // w20 a: her line a column (0.36 was a strip), «Кого?» a step left with it: its EN right edge was on his jaw   // on his chest, off her head (three readers: it hid her face). rr4en: touches her ear; right/lower breaks the order or the tail (Story.NoBoxRightOfOrAboveAnEarlierOne, TailEndsNearestItsSpeaker)
     co_await kuni(Say { .text = "Того, кто выйдет", .at = Point { 0.25f, 0.85f }, .tailAt = Point { 0.48f, 0.8f } });
 
     page();

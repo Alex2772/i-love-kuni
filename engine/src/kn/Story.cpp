@@ -55,6 +55,10 @@ Line sfx(AString text, Point at, Where where) {
     return { Bubble { .kind = BubbleKind::SFX, .text = std::move(text), .at = at, .origin = originOf(where) } };
 }
 
+Line sfx(AString text, Point at, float width, Where where) {
+    return { Bubble { .kind = BubbleKind::SFX, .text = std::move(text), .at = at, .width = width, .origin = originOf(where) } };
+}
+
 
 
 void page(Transition enter) {

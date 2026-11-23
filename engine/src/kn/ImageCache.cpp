@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <array>
+#include <coroutine>   // load() is a coroutine: Apple clang finds no coroutine_traits through AFuture alone
 
 #if AUI_PLATFORM_EMSCRIPTEN
 #include <AUI/Platform/emscripten/JsPromise.h>

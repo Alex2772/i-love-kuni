@@ -830,3 +830,33 @@ TEST(Director, CreditsAreOneChoiceThatStartsTheirSong) {
     EXPECT_FALSE(again.replayDiverged());
     EXPECT_EQ(again.page().panels.back().bubbles.back().text, "после титров");
 }
+
+namespace {
+/// Its stamp is wiped on destruction (a volatile store, so the optimizer keeps it): a lambda that reads a closure
+/// already gone sees no stamp — or the garbage the stack got since, which is not the stamp either.
+struct Liveness {
+    static constexpr std::uint64_t STAMP = 0x6b756e695f6b756eull;
+    std::uint64_t stamp = STAMP;
+    ~Liveness() { *static_cast<volatile std::uint64_t*>(&stamp) = 0; }
+    bool alive() const { return *static_cast<const volatile std::uint64_t*>(&stamp) == STAMP; }
+};
+
+Scene<> coroutineBranch(bool& seenAlive) {
+    co_await match(Fork { WentLeft {} },
+                   [&seenAlive, l = Liveness {}](WentLeft) -> Scene<> {
+                       co_await alice("в ветке");
+                       seenAlive = l.alive();
+                   },
+                   [](WentRight) { return fallsOff(); },
+                   [](Shrugged) { return fallsOff(); });
+}
+}   // namespace
+
+// inv1Diary: a capturing coroutine lambda in match() read ch1 through a dead closure (segfault in RelWithDebInfo CI)
+TEST(Director, MatchKeepsACoroutineLambdaAliveUntilItsSceneEnds) {
+    bool seenAlive = false;
+    Director d;
+    clickThrough(d, d.start([&] { return coroutineBranch(seenAlive); }));
+    EXPECT_TRUE(seenAlive) << "the overload set died with match()'s full expression, before its scene ran";
+}
+

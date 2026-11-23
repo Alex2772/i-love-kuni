@@ -681,18 +681,40 @@ struct Overloaded : Fs... {
     using Fs::operator()...;
 };
 
+namespace detail {
+template <typename T>
+constexpr bool IS_SCENE = false;
+template <typename T>
+constexpr bool IS_SCENE<Scene<T>> = true;
+
+/// The overload set lives in this frame for the whole scene: a lambda that is a coroutine itself (`-> Scene<> {
+/// co_return; }`) reads its captures through `this` when it resumes, long after match() returned — with the overload
+/// set as match()'s temporary that was a dangling read (a segfault in RelWithDebInfo, silent luck in Debug).
+template <typename S, typename O, typename V>
+S matchScene(O overloads, V variant) {
+    co_return co_await std::visit(overloads, variant);
+}
+}   // namespace detail
+
 /**
  * @brief Exhaustive dispatch on an event variant; a forgotten alternative is a compile error.
  * ```cpp
  * co_await match(night,
  *     [&](VisitedKuniRoom)  { return a1_room(score); },
- *     [&](StayedCoding s)   { return a1_coding(s, score); });
+ *     [&](StayedCoding s)   { return a1_coding(s, score); },
+ *     [&](Slept) -> Scene<> { co_await narrate(score > 0 ? "Спит." : "Не спит."); });
  * ```
- * The lambdas must *return* scenes, not be coroutines themselves.
+ * The lambdas may return scenes or be coroutines themselves, capturing by reference included.
  */
 template <typename V, typename... Fs>
 decltype(auto) match(V&& variant, Fs&&... fs) {
-    return std::visit(Overloaded<std::decay_t<Fs>...> { std::forward<Fs>(fs)... }, std::forward<V>(variant));
+    using O = Overloaded<std::decay_t<Fs>...>;
+    using R = decltype(std::visit(std::declval<O&>(), std::forward<V>(variant)));
+    if constexpr (detail::IS_SCENE<R>) {
+        return detail::matchScene<R>(O { std::forward<Fs>(fs)... }, std::decay_t<V>(std::forward<V>(variant)));
+    } else {
+        return std::visit(O { std::forward<Fs>(fs)... }, std::forward<V>(variant));
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

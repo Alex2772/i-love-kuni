@@ -273,6 +273,7 @@ struct Result {
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsGirlfriend>(parents); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
+    [[nodiscard]] bool workshop() const { return saturday.has_value(); }   // Ch4Result.workshop: he went in ch5
     [[nodiscard]] bool yaraRight() const { return saturday && std::holds_alternative<YaraRight>(saturday->yara); }
 };
 

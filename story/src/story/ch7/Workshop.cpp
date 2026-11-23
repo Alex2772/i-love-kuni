@@ -34,12 +34,12 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
     music("jump");
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.42f } });
-    screen(screens7::phone("22:40", { { "Ирина", "Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай" },
+    screen(screens7::phone("22:40", { { "Ирина", "Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай :D" },
                                       { "Яра", "я у подъезда. выручишь? шлем к утру" } }));
     sound("buzz");
     // the phone text is too small to read: the boxes say both messages, Irina's first right of the phone (read first),
     // Yara's a minute later low on the left (Story.BubblesAppearInMangaOrder: the other way round the left one went first)
-    co_await narrate("22:40. Ирина: «Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай».", Point { 0.81f, 0.45f }, 0.34f);
+    co_await narrate("22:40. Ирина: «Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай :D».", Point { 0.81f, 0.45f }, 0.34f);
     co_await narrate("Через минуту Яра: «я у подъезда. выручишь?»", Point { 0.19f, 0.72f }, 0.32f);
     // the message comes through the phone, so she reads it first (docs/STORY.md «Что Куня видит»)
     panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = hair(L, img::ch7::phone_irl_kuni, img::ch7::phone_irl_kuni_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.3f });

@@ -1,5 +1,6 @@
 // 5.7 «Кружок, вторая неделя»: Yara at her table, she quit law school, her parents don't talk to her. Irina watches
-// her brother over the respirator. 🔍 the «синий металлик» note from ch4. ⭐ Ch5Yara.
+// her brother over the respirator. 🔍 the «синий металлик» note from ch4. ⭐ Ch5Yara. Then the parents call, and with
+// Irina's push she answers (parentsCall).
 #include "Scenes.h"
 #include "story/images/Ch4.h"
 #include "story/images/Ch5.h"
@@ -36,6 +37,36 @@ Scene<> topic() {
     co_await papik(Say { .text = "А шлем какой будет?", .at = Point { 0.7f, 0.1f }, .tailAt = Point { 0.4196f, 0.332f } });
     co_await yara(Say { .text = "металлик.", .at = Point { 0.49f, 0.5f }, .tailAt = Point { 0.63f, 0.5f } });   // as «может» in goBack()
     co_await narrate("Нормально. Но не то. Она это знает, и он, кажется, тоже.", Point { 0.16f, 0.7f }, 0.28f);   // under her answer, like in goBack()
+}
+
+/// The parents call while she paints, and this time she picks up (Kuni's idea, the author's lines, 2026-11-23): Irina
+/// makes her, without turning round, and then lets her off. Hard, but she did it; her next calls she may decline again.
+Scene<> parentsCall() {
+    page();
+    // the phone lies on the table in the front of irina_paint_back, Irina at the hood with her back to it
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch4::irina_paint_back, .focus = { 0.4f, 0.6f } });
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.42f, 0.8f });
+    co_await narrate("На столе жужжит телефон Яры. «Родители». Она не берёт.", Point { 0.2f, 0.18f }, 0.3f);
+    panel({ .rect = { 0, 0.3f, 1, 0.36f }, .bg = img::ch4::irina_paint_back, .focus = { 0.66f, 0.4f }, .zoom = 1.5f });
+    co_await narrate("Ирина не оборачивается.", Point { 0.85f, 0.88f }, 0.24f);
+    co_await irina(Say { .text = "Трубку возьми, а то я им отвечу", .at = Point { 0.2f, 0.14f }, .width = 0.28f, .tailAt = Point { 0.55f, 0.3f } });
+    co_await irina(Say { .text = "и скажу, что ты уже открываешь свой бизнес :D", .at = Point { 0.2f, 0.6f }, .join = true, .width = 0.28f });
+    // she answers: monosyllables with her mother; the airbrush goes quiet
+    panel({ .rect = { 0.5f, 0.66f, 0.5f, 0.34f }, .bg = img::ch5::workshop_yara, .focus = { 0.76f, 0.45f }, .zoom = 2.f });
+    co_await yara(Say { .text = "да, мам.", .at = Point { 0.8f, 0.14f }, .tailAt = Point { 0.55f, 0.3f } });
+    co_await yara(Say { .text = "нормально. нет. ем.", .at = Point { 0.82f, 0.72f }, .join = true, .width = 0.3f });
+    panel({ .rect = { 0, 0.66f, 0.5f, 0.34f }, .bg = img::ch4::irina_paint_still, .focus = { 0.68f, 0.4f }, .zoom = 1.6f });
+    co_await narrate("Ирина красит тише.", Point { 0.25f, 0.15f }, 0.4f);
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::irina_paint_still, .focus = { 0.6f, 0.4f }, .zoom = 1.3f });
+    co_await narrate("Яра кладёт трубку.", Point { 0.18f, 0.1f }, 0.28f);
+    co_await irina(Say { .text = "Молодец. Могла бы и не брать.", .at = Point { 0.25f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await yara(Say { .text = "Сама сказала взять.", .at = Point { 0.2f, 0.82f }, .tailAt = Point { -0.05f, 0.9f } });   // she is at her table, off the frame
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::yara_helmet, .focus = { 0.5f, 0.4f } });
+    co_await irina(Say { .text = "Сказала и сказала, ты же не обязана меня слушать.", .at = Point { 0.85f, 0.15f }, .width = 0.26f, .tailAt = Point { 1.05f, 0.1f } });   // Irina at the hood, off the frame
+    co_await narrate("Яра улыбается. Шлему.", Point { 0.14f, 0.85f }, 0.24f);
 }
 
 }   // namespace
@@ -102,6 +133,7 @@ Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
                    },
                    [](ch5::YaraReturn) { return goBack(); },
                    [](ch5::YaraTopic) { return topic(); });
+    co_await parentsCall();
     co_return yaraChoice;
 }
 

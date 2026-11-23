@@ -25,14 +25,13 @@ Ledger ch6SandboxLedger() {
 
 Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5, ch6::Loop loop, edge::Route route) {
     (void)ch2;
-    (void)ch5;
     co_await chapter({ .title = "Глава 8. Кризис" });
 
     Ch6Result r;
     r.loop = loop;
     r.route = route;
     co_await ch6Erased(L, r);
-    co_await ch6Crisis(L, route);
+    co_await ch6Crisis(L, route, ch5.workshop());   // Kuni met Irina at the workshop, or only saw her photo
 
     r.choice = co_await ch6Choose(L);
     if (std::holds_alternative<ch6::ChoosePerfect>(r.choice)) {

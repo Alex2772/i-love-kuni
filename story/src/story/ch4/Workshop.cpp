@@ -23,7 +23,7 @@ Scene<> ch4Workshop(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch4::workshop, .focus = { 0.35f, 0.5f } });
     co_await narrate("Ирине тридцать один.", Point { 0.45f, 0.2f }, 0.26f);
-    co_await irina(Say { .text = "ты похудел", .at = Point { 0.55f, 0.55f }, .tailAt = Point { 0.25f, 0.3625f } });
+    co_await irina(Say { .text = "ну чё, живой? похудел, по роже видно", .at = Point { 0.55f, 0.55f }, .tailAt = Point { 0.25f, 0.3625f } });
     // his answer on his own face (the tall right column, read first), her answer on her close-up above, his thought on
     // him and the hood below it: from her frame his tail ran across the gutter into his (w20 c, both readers and the
     // letterer); next to her face the thought read as hers, on the hood alone too (reader waves w1-C, w2-C, w3-C;

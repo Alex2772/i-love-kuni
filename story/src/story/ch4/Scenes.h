@@ -29,7 +29,7 @@ kn::Scene<inv3::Phrase> inv3Alarm(Ledger& L);                                   
 kn::Scene<> inv3Potion();                                                                    // Б.1–Б.2
 kn::Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen& seen);                      // Б.3–Б.4
 kn::Scene<inv3::Freeze> inv3Centimetre(Ledger& L);                                           // Б.5
-kn::Scene<> inv3Shirt(const Inv3Result& r);                                                  // Б.6
+kn::Scene<> inv3Shirt(const Inv3Result& r, bool workshop);   // `workshop`: Ch4Result.workshop (Yara is in his life)                                                  // Б.6
 
 /// Chapter 4 (docs/chapters/04-mei.md). Ends with «Ахуенная ты тянка. жаль не настоящая».
 kn::Scene<Ch4Result> chapter4(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Inv2Result& inv2);

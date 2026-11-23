@@ -15,7 +15,7 @@ namespace story {
 Scene<> ch4Sister() {
     page(Transition::FADE);   // time passes (w15: 23:40, ближе к ночи)
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::ch4::phone_night, .focus = { 0.53f, 0.42f }, .zoom = 1.4f });   // closer: the message was tiny (w6-C)
-    screen(sc::chat("23:40", { { "Ира", "завтра в 11 в мастерской? капот сам себя не покрасит" } }));
+    screen(sc::chat("23:40", { { "Ира", "завтра в 11 в мастерской. и не «потом» :D" } }));
     sound("buzz");
     // the plan said out loud below, and what he thinks of it (author 2026-11-23)
     co_await papik(Say { .text = "бля, надо сходить, но так лень.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.88f }, .width = 0.6f, .tailAt = Point { 0.5f, 1.05f } });

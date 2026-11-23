@@ -15,8 +15,8 @@ Scene<> ch1Clock(const ch1::Maid& maid) {
     panel({ .rect = { 0, 0, 1, 0.2f }, .bg = img::ch1::hall_morning, .focus = { 0.5f, 0.55f } });
     music("mystery");
     // co_await narrate("Он проходит через холл. Часы: 03:47. Маятник неподвижен.", Point { 0.865f, 0.325f }, 0.25f);   // wide enough for «неподвижен» in one piece
-    panel({ .rect = { 0.5f, 0.2f, 0.5f, 0.25f }, .bg = img::ch1::hall_morning, .focus = { 0.52f, 0.6f }, .zoom = 2.5f });   // him and the clock, he left of the middle: room for his line on the right (w22 a)
-    co_await papik(Say { .text = "Они сломаны?", .at = Point { 0.82f, 0.12f }, .tailAt = Point { 0.56f, 0.2f } });   // right of his head over the stairs, above hers, a short tail (w22 a)
+    panel({ .rect = { 0.5f, 0.2f, 0.5f, 0.25f }, .bg = img::ch1::hall_morning, .focus = { 0.56f, 0.6f }, .zoom = 2.5f });   // him, she cut by the right edge: his line on the left, its tail clearly his (w22 a)
+    co_await papik(Say { .text = "Они сломаны?", .at = Point { 0.18f, 0.12f }, .tailAt = Point { 0.29f, 0.22f } });   // left of his head over the door, away from her: on the right the tail read as hers (w22 a)
     panel({ .rect = { 0, 0.2f, 0.5f, 0.25f }, .bg = img::ch1::hall_morning, .focus = { 0.6f, 0.62f }, .zoom = 2.5f });   // her, a step behind him (w22 a)
     co_await kuni(Say { .text = "Они всегда стояли.", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.58f, 0.3f } });   // by her head in her own frame (w22 a)
     if (std::holds_alternative<ch1::MaidOk>(maid)) {

@@ -11,11 +11,13 @@ namespace story {
 namespace {
 
 /// Her thoughts here: she is invisible, the trail leaves the frame (never to him or the cat).
-Scene<> thought(const Inv3Result& r) {
+Scene<> thought(const Inv3Result& r, bool workshop) {
     if (r.touched()) {
         co_await kuni(Say { .text = "он сказал «кунь». не «киса». не «горничная».", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.12f }, .tailAt = Point { 0.72f, -0.05f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
     } else if (std::holds_alternative<inv3::NotesNone>(r.notesSeen)) {
-        co_await kuni(Say { .text = "у Ники научрук, у Яры шлем, а мне — провод. бля, весело живём", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.12f }, .tailAt = Point { 0.72f, -0.05f } });
+        // no Yara on the day he stayed home (ch4/Morning.cpp): the real Kuni's line for that road (2026-11-23), cut
+        co_await kuni(Say { .text = workshop ? "у Ники научрук, у Яры шлем, а мне — провод. бля, весело живём"
+                                             : "у Ники научрук, а мне — провод. я буквально строка кода, которую он забыл записать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.12f }, .tailAt = Point { 0.72f, -0.05f } });
     } else if (std::holds_alternative<inv3::NotesKind>(r.notesSeen)) {
         co_await kuni(Say { .text = "он записывал, как я пью чай. пока я не видела.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.167f }, .tailAt = Point { 0.85f, -0.05f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
     } else {
@@ -41,14 +43,14 @@ Scene<> shirt() {
 
 }   // namespace
 
-Scene<> inv3Shirt(const Inv3Result& r) {
+Scene<> inv3Shirt(const Inv3Result& r, bool workshop) {
     music("night_kuni");
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.5f, 0.5f } });
     co_await narrate("Он снова спит. Она стоит у кровати и смотрит на него.", Point { 0.8452f, 0.29f });
     // closer, with him in it: his sleep-talk tails to his own head, not off the border across the whole frame (reader wave w5-C)
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.28f, 0.6f }, .zoom = 1.8f });
-    co_await thought(r);
+    co_await thought(r, workshop);
     if (r.touched()) {   // he already went back to sleep («показалось»): she stays invisible, takes the shirt
         co_await shirt();
         co_return;
@@ -64,10 +66,10 @@ Scene<> inv3Shirt(const Inv3Result& r) {
 
 KN_SANDBOX(inv3_shirt) {
     story::Ledger L;
-    co_await story::inv3Shirt(story::Inv3Result { .freeze = story::inv3::FreezeStill {} });
+    co_await story::inv3Shirt(story::Inv3Result { .freeze = story::inv3::FreezeStill {} }, true);
 }
 
 KN_SANDBOX(inv3_manifest) {
     story::Ledger L;
-    co_await story::inv3Shirt(story::Inv3Result { .freeze = story::inv3::FreezeTouch {} });
+    co_await story::inv3Shirt(story::Inv3Result { .freeze = story::inv3::FreezeTouch {} }, true);
 }

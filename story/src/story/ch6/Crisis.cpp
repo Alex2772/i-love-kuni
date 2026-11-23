@@ -13,7 +13,7 @@ namespace {
 /// Irina is never in the mansion: she rings at his real door, he doesn't open, she calls him by video from the landing,
 /// and sees Kuni only in his phone (ch7 Irina.cpp: «ты мне её тогда в телефоне показал…»; full-w9 programmer: «Ирина
 /// в холле особняка»). Kuni's lines are the real Kuni's (ask_plot_coauthor_kuni, 2026-11-14).
-Scene<> irinaPie(const Ledger& L) {
+Scene<> irinaPie(const Ledger& L, bool metIrina) {
     page(Transition::FADE);   // time passes (w14: through the black)
     // one wide strip each: in the narrow columns her boxes grew tall and covered her face
     panel({ .rect = { 0, 0, 1, 0.33f }, .bg = img::ch6::irina_pie, .focus = { 0.5f, 0.4f } });
@@ -26,9 +26,11 @@ Scene<> irinaPie(const Ledger& L) {
     co_await irina(Say { .text = "ты на сообщения не отвечаешь. решила, что ты тут сдох. пирог под дверью. ешь.", .at = Point { 0.18f, 0.64f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.5f } });   // from her face on the screen; wider and lower: the balloon grown to hold its lines reached «дзынь-» (rr4)
     // Kuni meets her with the joke she had ready
     panel({ .rect = { 0, 0.33f, 1, 0.22f }, .bg = hair(L, img::ch6::kuni_tease_close, img::ch6::kuni_tease_close_pink), .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
-    co_await kuni(Say { .text = "ирина! я тебя помню. ты тогда спросила, кто я такая.", .at = Point { 0.4f, 0.28f }, .width = 0.38f, .tailAt = Point { 0.68f, 0.42f } });   // wider: in English the join ran over its text (layout pass 1)
+    // never met her when he stayed home in chapter 5 (ch4/Morning.cpp): only her photo in ch2/Sister.cpp
+    // (the real Kuni's lines for that road, 2026-11-23)
+    co_await kuni(Say { .text = metIrina ? "ирина! я тебя помню. ты тогда спросила, кто я такая." : "ой, это та, с фото. сестра твоя. приехала, бля, с пирогом.", .at = Point { 0.4f, 0.28f }, .width = 0.38f, .tailAt = Point { 0.68f, 0.42f } });   // wider: in English the join ran over its text (layout pass 1)
     // one outline with her first line: apart under it, it read as Irina's answer (full-w5-F p6, two readers)
-    co_await kuni(Say { .text = "до сих пор не знаю. но пирог давай.", .at = Point { 0.22f, 0.74f }, .join = true, .width = 0.32f, .tailAt = Point { 0.67f, 0.5f } });   // by her, not across the corridor
+    co_await kuni(Say { .text = metIrina ? "до сих пор не знаю. но пирог давай." : "а ты сидишь как сыч и даже не открываешь.", .at = Point { 0.22f, 0.74f }, .join = true, .width = 0.32f, .tailAt = Point { 0.67f, 0.5f } });   // by her, not across the corridor
     // her answer to him, on her face: she names what the loud jokes are (docs/characters/irina/README.md «Кризис»)
     panel({ .rect = { 0, 0.55f, 1, 0.22f }, .bg = img::ch6::irina_pie, .focus = { 0.53f, 0.42f }, .zoom = 1.4f });   // her face on the call
     co_await irina(Say { .text = "громкая — значит, боится. ты в школе так же шутил.", .at = Point { 0.8f, 0.425f }, .width = 0.34f, .tailAt = Point { 0.56f, 0.45f } });
@@ -55,7 +57,7 @@ AString jab(edge::Route route) {
 
 }   // namespace
 
-Scene<> ch6Crisis(Ledger& L, edge::Route route) {
+Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     // her loud, teasing self on frames of her own (reader review w3 E #16: «заведённая» over her asleep on the floor of
     // ch5/kuni_at_door); the hair ends follow the cabinet (Moment::PINK_HAIR)
     music("tender");
@@ -83,7 +85,7 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route) {
     co_await kuni(Say { .text = "…ладно. тишина так тишина.", .at = Point { 0.4f, 0.2f }, .tailAt = Point { 0.57f, 0.26f } });   // the tail to her head (w3 F #9: it pointed away)
     co_await narrate("Следующую шутку она готовит заранее. Это слышно по паузе.", Point { 0.25f, 0.75f });
 
-    if (L.bonds.papikOpenToWorld >= Thresholds::witnessWorld) co_await irinaPie(L);
+    if (L.bonds.papikOpenToWorld >= Thresholds::witnessWorld) co_await irinaPie(L, metIrina);
 
     page(Transition::FADE);   // time passes (w14: through the black)
     // the light changes with the text of this panel: «Вечер.»
@@ -138,4 +140,11 @@ KN_SANDBOX(ch6_crisis_irina) {
     story::Ledger L;
     L.bonds.papikOpenToWorld = story::Thresholds::witnessWorld;
     co_await story::ch6Crisis(L, story::edge::Route::NIKA);
+}
+
+/// `witnessWorld` on the road where he stayed home in chapter 5: Kuni knows Irina only from the photo.
+KN_SANDBOX(ch6_crisis_irina_photo) {
+    story::Ledger L;
+    L.bonds.papikOpenToWorld = story::Thresholds::witnessWorld;
+    co_await story::ch6Crisis(L, story::edge::Route::NIKA, false);
 }

@@ -95,7 +95,7 @@ Scene<> answer(PaperPlace, const Round& round) {
 Scene<> answer(PaperWarm, const Round& round) {
     const Rect lamp = round.lamp;
     const Point warmAt = slipAt(round, Point { 0.8f, 0.76f });
-    co_await kuni(Say { .text = "«" + Q_WARM + ".»", .kind = BubbleKind::THOUGHT, .at = warmAt, .width = 0.33f, .tailAt = slipTail(round, warmAt) });   // her thought, as the fourth slip (w22 a); down onto the brass body and the gears: at 0.5 it hid the right lamp, the one that lights unsat (w22 a); lower, under the lamps: at the top it was read before «Ещё одну. Что теперь?» in the tall column; a column, not an English strip (w16 a)
+    co_await kuni(Say { .text = "«" + Q_WARM + ".»", .kind = BubbleKind::THOUGHT, .at = warmAt, .width = round.paper.w < 1 ? 0.5f : 0.33f, .tailAt = slipTail(round, warmAt) });   // her thought, as the fourth slip; wider in a part-width slip panel: a cloud is narrower inside than a box, 0.33 was a syllable column (w22 a); down onto the brass body and the gears: at 0.5 it hid the right lamp, the one that lights unsat (w22 a); lower, under the lamps: at the top it was read before «Ещё одну. Что теперь?» in the tall column; a column, not an English strip (w16 a)
     co_await pull({ .rect = lamp, .focus = { 0.55f, 0.55f } }, img::inv1::oracle_lever_unsat, "oracle_unsat");
     co_await narrate("Правая лампа: unsat.", Point { 0.775f, 0.1375f });
     co_await kuni(Say { .text = "Я проверяла", .at = lineAt(lamp, 0.88f), .width = 0.44f, .tailAt = tailTo(lamp, 0.88f) });   // two lines, not a one-line strip (w20 a)

@@ -4532,24 +4532,28 @@ ru Ира
 en Irina
 
 @ ch4/Sister.cpp:17
-ru завтра в 11 в мастерской? капот сам себя не покрасит
-en tomorrow 11 at the shop? the hood won't paint itself
+ru завтра в 11 в мастерской. и не «потом» :D
+en tomorrow 11 at the shop. and not “later” :D
 
 @ ch4/Sister.cpp:23
 ru Куня в коридоре. Будто только что подошла.
 en Kuni's in the hallway. Like she just walked up.
 
 @ ch4/Sister.cpp:24 papik
-ru Завтра меня до вечера не будет. Сгоняю к сестре, в мастерскую.
-en I'm out till evening tomorrow. Going to my sister's shop.
+ru Завтра на аэрографию. К сестре, в мастерскую. До вечера.
+en Airbrushing tomorrow. My sister's shop. Till evening.
 
 @ ch4/Sister.cpp:25 kuni
-ru ага, «к сестре». конечно.
-en yeah, “to your sister.” sure.
+ru ага, «к сестре». теперь я хотя бы знаю, что сестра реальная.
+en yeah, “to your sister.” at least now i know she's real.
 
 @ ch4/Sister.cpp:29 kuni
-ru ну всё, я с тобой. посмотрю на эту твою «сестру».
-en alright, i'm coming. let's see this “sister” of yours.
+ru но мастерская эта твоя… шлемы там, молчаливые девочки. подозрительно.
+en but that shop of yours… helmets, quiet girls. suspicious.
+
+@ ch4/Sister.cpp:29 kuni
+ru ну всё, я с тобой. посмотрю, что там за мастерская, и кто там шлемы красит.
+en alright, i'm coming. let's see that shop and who paints helmets there.
 
 @ ch4/Sister.cpp:30 papik
 ru Там растворитель и компрессор. Скучно будет.
@@ -4560,8 +4564,8 @@ ru а мне не скучно, мне интересно~
 en i won't be bored, i'm curious~
 
 @ chapter
-ru Глава 5. Аэрография
-en Chapter 5. Airbrush
+ru Глава 5. Мастерская
+en Chapter 5. The Shop
 
 @ chapter
 ru к сестре
@@ -4588,8 +4592,8 @@ ru Ирина
 en Irina
 
 @ ch4/Workshop.cpp:26 irina
-ru ты похудел
-en you've lost weight
+ru ну чё, живой? похудел, по роже видно
+en so, alive? lost weight, it's all over your face
 
 @ ch4/Workshop.cpp:27 papik
 ru Я жру как обычно
@@ -9560,16 +9564,16 @@ ru 22:40
 en 22:40
 
 @ ch7/Workshop.cpp:37
-ru Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай
-en Yara rented valera's unit, from monday. but the helmet's due by morning, the club's locked. gave her your address, don't kill me
+ru Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай :D
+en Yara rented valera's unit, from monday. but the helmet's due by morning, the club's locked. gave her your address, don't kill me :D
 
 @ ch7/Workshop.cpp:37
 ru я у подъезда. выручишь? шлем к утру
 en I'm at your door. help me out? helmet by morning
 
 @ ch7/Workshop.cpp:42
-ru 22:40. Ирина: «Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай».
-en 22:40. Irina: “Yara rented valera's unit from monday. helmet's due by morning, club's locked. gave her your address, don't kill me.”
+ru 22:40. Ирина: «Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай :D».
+en 22:40. Irina: “Yara rented valera's unit from monday. helmet's due by morning, club's locked. gave her your address, don't kill me :D”
 
 @ ch7/Workshop.cpp:43
 ru Через минуту Яра: «я у подъезда. выручишь?»
@@ -23820,3 +23824,275 @@ en After the restart Kuni opened the chats first thing. Remembers them all.
 @! ui
 ru Мне есть 18 лет
 en I am 18 or older
+
+@ ch2/Sister.cpp
+ru 20:14
+en 20:14
+
+@ ch2/Sister.cpp
+ru Вечер. Диван. Они вдвоём над его телефоном.
+en Evening. The sofa. The two of them over his phone.
+
+@ ch2/Sister.cpp
+ru входящий вызов
+en incoming call
+
+@ ch2/Sister.cpp
+ru Звонит «Ира». Он сбрасывает.
+en “Irina” calling. He declines.
+
+@ ch2/Sister.cpp
+ru а чё сбросил?
+en why'd you hang up?
+
+@ ch2/Sister.cpp
+ru не могу заставить себя пойти на аэрографию.
+en can't make myself go to airbrushing.
+
+@ ch2/Sister.cpp
+ru сходить-то хочу, поболтать с сестрой, жопу размять.
+en i do want to go, chat with my sister, get off my ass.
+
+@ ch2/Sister.cpp
+ru но в моменте накатывает — и хочется остаться дома.
+en but when it's time, it hits, and i just want to stay home.
+
+@ ch2/Sister.cpp
+ru у тебя есть сестра? покажи
+en you have a sister? show me
+
+@ ch2/Sister.cpp
+ru Ира. Старшая.
+en Irina. Older.
+
+@ ch2/Sister.cpp
+ru Капот этот — мой. Третий месяц крашу.
+en That hood's mine. Third month painting it.
+
+@ ch2/Sister.cpp
+ru нихуя себе у тебя сестра. бля, она крутая.
+en holy shit, that's your sister? damn, she's cool.
+
+@ ch2/Sister.cpp
+ru скажи спасибо, что она за тебя взялась. а то так и ездил бы на ведре с ржавым капотом
+en thank her for taking you on. or you'd still drive a bucket with a rusty hood
+
+@ ch2/Sister.cpp
+ru Там ещё Яра. Шлемы красит. Молчит весь день.
+en Yara's there too. Paints helmets. Silent all day.
+
+@ ch2/Sister.cpp
+ru молчит весь день… блять, да это же буквально я,
+en silent all day… fuck, that's literally me,
+
+@ ch2/Sister.cpp
+ru только я не молчу и шлемы не крашу
+en except i'm not silent and don't paint helmets
+
+@ ch2/Sister.cpp
+ru Телефон гаснет. Суббота опять без него.
+en The screen goes dark. Another Saturday without him.
+
+@ ch2/Later.cpp
+ru 09:05
+en 09:05
+
+@ ch2/Later.cpp
+ru суббота. капот сам себя не покрасит :D
+en saturday. the hood won't paint itself :D
+
+@ ch2/Later.cpp
+ru → Ира
+en → Irina
+
+@ ch2/Later.cpp
+ru Его телефон тоже жужжит. Один раз.
+en His phone buzzes too. Once.
+
+@ ch2/Later.cpp
+ru Он отвечает одним словом.
+en He answers in one word.
+
+@ ch2/Later.cpp
+ru «потом». угу.
+en “later.” uh-huh.
+
+@ ch2/Later.cpp
+ru ты и капот этот третий месяц красишь, тоже «потом».
+en that hood's been “later” for three months too.
+
+@ ch2/Later.cpp
+ru Угу.
+en Uh-huh.
+
+@ ch4/Sister.cpp
+ru бля, надо сходить, но так лень.
+en fuck, i should go, but i'm so lazy.
+
+@ ch4/Morning.cpp
+ru Суббота. Утро как утро: тосты, чай.
+en Saturday. A morning like any: toast, tea.
+
+@ ch4/Morning.cpp
+ru ну чё, идёшь на аэрографию? тебе собираться пора
+en so, going airbrushing? time to get ready
+
+@ ch4/Morning.cpp
+ru Он смотрит в чай. Вчера он сам сказал «завтра».
+en He stares into his tea. Yesterday he said “tomorrow” himself.
+
+@ ch4/Morning.cpp
+ru «да, собираемся, выходим»
+en “yeah, get ready, we're going”
+
+@ ch4/Morning.cpp
+ru «да нее, дома остаёмся»
+en “nah, we're staying home”
+
+@ ch4/Morning.cpp
+ru о, чудо! шевели булками, а то Ира опять напишет, что ты всё просрёшь
+en a miracle! move your buns, or Irina texts again that you blew it
+
+@ ch4/Morning.cpp
+ru ха, так и знала. ну сиди, ленивая жопа.
+en ha, knew it. sit then, lazy ass.
+
+@ ch4/Morning.cpp
+ru В мастерской сегодня без него. Он полчаса листает каналы.
+en The shop goes on without him today. He flips channels for half an hour.
+
+@ ch4/Morning.cpp
+ru полчаса уже листаешь, ни хера не выбрал.
+en half an hour of flipping and you picked fuck all.
+
+@ ch4/Morning.cpp
+ru давай сюда пульт, пока я не озверела
+en give me the remote before i go feral
+
+@ ch4/Morning.cpp
+ru Потом он варит кофе. Она стоит рядом и комментирует.
+en Then he makes coffee. She stands by and comments.
+
+@ ch4/Morning.cpp
+ru ты уверен, что это съедобно?
+en you sure that's edible?
+
+@ ch4/Morning.cpp
+ru выглядит, как будто я в это плюнула. хотя я не плюю, я культурная.
+en looks like i spat in it. not that i spit, i'm cultured.
+
+@ ch4/Morning.cpp
+ru 15:20
+en 15:20
+
+@ ch4/Morning.cpp
+ru ну и где ты? я так и знала :D
+en so where are you? knew it :D
+
+@ ch4/Morning.cpp
+ru Днём пишет Ира.
+en Irina texts in the afternoon.
+
+@ ch4/Morning.cpp
+ru хахахахаха, а я чё говорила?
+en hahahahaha, what did i say?
+
+@ ch4/Morning.cpp
+ru давай, придумай что-нибудь получше, чем «заболел»
+en go on, think of something better than “i'm sick”
+
+@ ch4/Morning.cpp
+ru 15:22
+en 15:22
+
+@ ch4/Morning.cpp
+ru ага. ленью :D
+en sure. with lazy :D
+
+@ ch4/Morning.cpp
+ru в следующую субботу не придёшь — приеду сама. с пирогом
+en skip next saturday and i'm coming over. with a pie
+
+@ ch4/Morning.cpp
+ru Он всё равно пишет «заболел».
+en He writes “i'm sick” anyway.
+
+@ ch4/Morning.cpp
+ru Не стыдно. Почти.
+en Not ashamed. Almost.
+
+@ ch4/Morning.cpp
+ru Вечер. Дом тёплый. Весь день никуда не выходили. День удался.
+en Evening. The house is warm. They never went out. A good day.
+
+@ ch4/Morning.cpp
+ru Про Куню: «целый день дома, и ей не скучно»
+en About Kuni: “home all day, and she isn't bored”
+
+@ ch4/Morning.cpp
+ru целый день дома, и ей не скучно
+en home all day, and she isn't bored
+
+@ ch4/Inv3Shirt.cpp
+ru у Ники научрук, а мне — провод. я буквально строка кода, которую он забыл записать.
+en nika gets a supervisor, i get a cable. i'm literally a line of code he forgot to write.
+
+@ ch6/Crisis.cpp
+ru ой, это та, с фото. сестра твоя. приехала, бля, с пирогом.
+en oh, the one from the photo. your sister. came with a fucking pie.
+
+@ ch6/Crisis.cpp
+ru а ты сидишь как сыч и даже не открываешь.
+en and you sit here like an owl and won't open the door.
+
+@ ch7/PseudoEndings.cpp
+ru в субботу кружок. опять не придёшь? :D
+en club on saturday. skipping again? :D
+
+@ ch5/Workshop.cpp
+ru На столе жужжит телефон Яры. «Родители». Она не берёт.
+en Yara's phone buzzes on the table. “Parents.” She doesn't pick up.
+
+@ ch5/Workshop.cpp
+ru Ирина не оборачивается.
+en Irina doesn't turn round.
+
+@ ch5/Workshop.cpp
+ru Трубку возьми, а то я им отвечу
+en Pick up, or I'll answer
+
+@ ch5/Workshop.cpp
+ru и скажу, что ты уже открываешь свой бизнес :D
+en and tell them you're opening your own business :D
+
+@ ch5/Workshop.cpp
+ru да, мам.
+en yeah, mom.
+
+@ ch5/Workshop.cpp
+ru нормально. нет. ем.
+en fine. no. i'm eating.
+
+@ ch5/Workshop.cpp
+ru Ирина красит тише.
+en Irina paints quieter.
+
+@ ch5/Workshop.cpp
+ru Яра кладёт трубку.
+en Yara hangs up.
+
+@ ch5/Workshop.cpp
+ru Молодец. Могла бы и не брать.
+en Well done. You didn't have to pick up.
+
+@ ch5/Workshop.cpp
+ru Сама сказала взять.
+en You told me to.
+
+@ ch5/Workshop.cpp
+ru Сказала и сказала, ты же не обязана меня слушать.
+en So I did. You don't have to listen to me.
+
+@ ch5/Workshop.cpp
+ru Яра улыбается. Шлему.
+en Yara smiles. At the helmet.

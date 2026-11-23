@@ -225,7 +225,7 @@ Race::Race(const Track& track, Setup setup) : mTrack(track), mSetup(setup) {
     // the best bot on the pole, the slowest last; the player in its own slot. «The bots are on hard»: the best one is
     // nearly as fast as the player, a clean drive just gets by it (a knock or two costs the first place), the inside
     // line and the air pockets more surely; the last ones are there to be passed
-    constexpr std::array SKILLS { 0.995f, 0.98f, 0.96f, 0.9f, 0.816f, 0.8f, 0.79f, 0.78f };
+    constexpr std::array SKILLS { 0.985f, 0.98f, 0.96f, 0.9f, 0.816f, 0.8f, 0.79f, 0.78f };
     size_t bot = 0;
     for (size_t slot = 0; slot < count; ++slot) {
         const size_t i = slot == setup.playerGrid ? PLAYER : ++bot;

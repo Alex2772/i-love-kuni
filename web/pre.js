@@ -55,16 +55,23 @@ Module.preRun.push(function () {
     });
 })();
 
-// The game's files (kn/Resources.h): data.zip and extras.zip next to the page (cmake/Pack.cmake: stored ZIPs). Each is
-// kept in Cache Storage and asked for anew on every start with If-None-Match/If-Modified-Since: 304, the copy is used;
+// The game's files (kn/Resources.h): the packs of data/ (data-img_ch1.zip, data-music_menu.zip..., Module.knDataPacks
+// from index.html: CMakeLists.txt cuts data/ so that an update downloads the changed packs only) and extras.zip next to
+// the page (cmake/Pack.cmake: stored ZIPs). To the engine the packs of data/ are one pack "data". Each is kept in Cache
+// Storage and asked for anew on every start with If-None-Match/If-Modified-Since: 304, the copy is used;
 // 200, the new one replaces it; no network, the copy is played. A Blob of Cache Storage lies on disk, and so does a
 // slice of it: a picture is read from there when a page needs it (kn/ImageCache.cpp hands the slice to the browser's
 // image decoder), the tab never holds the whole archive. The rest (music, sounds, fonts, layouts, translations) is
-// copied into the in-memory /kn/<pack>/ before main(): the engine reads it synchronously. extras.zip may be absent.
+// copied into the in-memory /kn/data/ (/kn/extras/) before main(): the engine reads it synchronously. extras.zip may be
+// absent. A cached pack the page no longer names (data.zip of the builds before the cut) is deleted.
 Module.knPacks = (function () {
     var CACHE = 'kn-packs';
     var IMAGE = /\.(webp|png|jpg)$/;
-    var packs = {};             // name -> { blob, entries: Map(path -> { size, local, data }) }
+    var SIZES = Module.knDataPacks || { data: 0 };   // pack -> its size, 0 if not known
+    var DATA = Object.keys(SIZES);
+    var packs = {};             // pack -> { blob, entries: Map(path -> { size, local, data }) }
+    // what the engine sees: "data" (all of DATA) and "extras", each its packs in the order a file is looked for
+    var groups = { data: DATA, extras: ['extras'] };
     var extrasOn = true;        // «Цензурировать наготу» turns it off (kn::res::setExtras)
     var progress = { done: {}, total: {} };
 
@@ -113,6 +120,11 @@ Module.knPacks = (function () {
             console.warn('packs: no Cache Storage, ' + url + ' is kept in memory', e);
         }
         var cached = cache ? await cache.match(url) : undefined;
+        if (!cached && SIZES[name]) {
+            // to be downloaded for sure: the bar counts it from the start, not once the server gets to it
+            progress.total[name] = SIZES[name];
+            progress.done[name] = 0;
+        }
         var headers = {};
         if (cached) {
             var etag = cached.headers.get('ETag'), modified = cached.headers.get('Last-Modified');
@@ -138,7 +150,7 @@ Module.knPacks = (function () {
             if (cached) return cached.blob();
             throw new Error(url + ': HTTP ' + response.status);
         }
-        progress.total[name] = +response.headers.get('Content-Length') || 0;
+        progress.total[name] = +response.headers.get('Content-Length') || SIZES[name] || 0;
         progress.done[name] = 0;
         var counted = response.body.pipeThrough(new TransformStream({
             transform: function (chunk, out) {
@@ -154,7 +166,7 @@ Module.knPacks = (function () {
     }
 
     function find(path) {
-        var order = extrasOn ? ['extras', 'data'] : ['data'];
+        var order = extrasOn ? ['extras'].concat(DATA) : DATA;
         for (var i = 0; i < order.length; ++i) {
             var pack = packs[order[i]];
             var entry = pack && pack.entries.get(path);
@@ -179,18 +191,28 @@ Module.knPacks = (function () {
     }
 
     // started at once, in parallel with the .wasm; main() waits for it (preRun below)
-    var ready = Promise.all([load('data'), load('extras')]).then(function () {
-        if (!packs.data) throw new Error('data.zip');
+    var ready = Promise.all(DATA.concat(['extras']).map(load)).then(function () {
+        DATA.forEach(function (name) { if (!packs[name]) throw new Error(name + '.zip'); });
+        if (!self.caches) return;
         // the art of the builds before the packs, picture by picture (kn-art): not used any more
-        if (self.caches) caches.delete('kn-art').catch(function () {});
+        caches.delete('kn-art').catch(function () {});
+        // packs of the older builds (data.zip before the cut, a folder gone from data/)
+        var keep = DATA.concat(['extras']).map(function (name) { return new URL(name + '.zip', location.href).href; });
+        caches.open(CACHE).then(function (cache) {
+            return cache.keys().then(function (requests) {
+                return Promise.all(requests.filter(function (r) { return keep.indexOf(r.url) < 0; })
+                    .map(function (r) { return cache.delete(r); }));
+            });
+        }).catch(function () {});
     });
 
     function copyToMemory() {
         var jobs = [];
         Object.keys(packs).forEach(function (name) {
+            var group = name === 'extras' ? 'extras' : 'data';
             packs[name].entries.forEach(function (entry, path) {
                 if (IMAGE.test(path)) return;
-                var file = '/kn/' + name + '/' + path;
+                var file = '/kn/' + group + '/' + path;
                 jobs.push(slice(packs[name], entry).then(function (blob) { return blob.arrayBuffer(); }).then(function (bytes) {
                     FS.mkdirTree(file.slice(0, file.lastIndexOf('/')));
                     FS.writeFile(file, new Uint8Array(bytes));
@@ -212,8 +234,10 @@ Module.knPacks = (function () {
     });
 
     return {
-        loaded: function (name) { return !!packs[name]; },
-        contains: function (name, path) { return !!(packs[name] && packs[name].entries.has(path)); },
+        loaded: function (group) { return groups[group].some(function (name) { return !!packs[name]; }); },
+        contains: function (group, path) {
+            return groups[group].some(function (name) { return !!(packs[name] && packs[name].entries.has(path)); });
+        },
         setExtras: function (on) { extrasOn = on; },
         // the Blob of a file of the packs (extras first, unless turned off); rejects if there is none
         file: async function (path) {

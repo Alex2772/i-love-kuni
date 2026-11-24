@@ -241,8 +241,7 @@ void addSourceFolders(Packs& packs) {
 #endif
 
 #if !AUI_PLATFORM_EMSCRIPTEN
-AOptional<_unique<Pack>> zipNextToExecutable(const char* name) {
-    const auto file = AProcess::self()->getPathToExecutable().parent().file(name);
+AOptional<_unique<Pack>> openZip(const APath& file) {
     if (!file.isRegularFileExists()) return std::nullopt;
     try {
         return Pack::zip(file);
@@ -253,8 +252,12 @@ AOptional<_unique<Pack>> zipNextToExecutable(const char* name) {
 }
 
 void addZips(Packs& packs) {
-    if (auto extras = zipNextToExecutable("extras.zip")) packs.extras = std::move(*extras);
-    if (auto data = zipNextToExecutable("data.zip")) packs.data << std::move(*data);
+    if (auto extras = openZip(AProcess::self()->getPathToExecutable().parent().file("extras.zip"))) {
+        packs.extras = std::move(*extras);
+    }
+    for (const auto& file : dataZips()) {
+        if (auto data = openZip(file)) packs.data << std::move(*data);
+    }
 }
 #endif
 
@@ -271,7 +274,7 @@ Packs findPacks() {
     addZips(packs);
 #ifdef KN_SOURCE_DATA_DIR
     if (packs.data.empty()) {
-        ALogger::warn(LOG_TAG) << "no data.zip next to the executable, reading the source tree";
+        ALogger::warn(LOG_TAG) << "no data-*.zip next to the executable, reading the source tree";
         addSourceFolders(packs);
     }
 #endif
@@ -311,6 +314,17 @@ AByteBuffer readFrom(AStringView path, AOptional<size_t> limit) {
 }
 
 }   // namespace
+
+#if !AUI_PLATFORM_EMSCRIPTEN
+AVector<APath> dataZips() {
+    AVector<APath> zips;
+    for (const auto& file : AProcess::self()->getPathToExecutable().parent().listDir(AFileListFlags::REGULAR_FILES)) {
+        if (const auto name = file.filename(); name.startsWith("data-") && name.endsWith(".zip")) zips << file;
+    }
+    std::sort(zips.begin(), zips.end());
+    return zips;
+}
+#endif
 
 _unique<Pack> Pack::folder(APath root) { return std::make_unique<FolderPack>(std::move(root)); }
 

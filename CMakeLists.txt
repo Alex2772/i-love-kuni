@@ -57,44 +57,93 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${_kn_generated})
 # Compile assets
 aui_compile_assets(${PROJECT_NAME})
 
-# The game's files as packs next to the executable or the web page (kn/Resources.h, cmake/Pack.cmake): bin/data.zip of
-# data/ and bin/extras.zip of extras/, if there is one (not in the repository: the art that goes to itch.io only). A
-# native Debug build reads the folders themselves and builds the packs on request only (`cmake --build build -t kn_packs`).
-block()
-    set(_kn_packs)
-    set(_kn_stamps)
-    foreach (_kn_pack data extras)
-        set(_kn_src ${CMAKE_CURRENT_SOURCE_DIR}/${_kn_pack})
+# The game's files as packs next to the executable or the web page (kn/Resources.h, cmake/Pack.cmake): data/ cut into
+# bin/data-<group>.zip (_kn_data_group: an update downloads the changed packs only, not all 200 MB) and bin/extras.zip
+# of extras/, if there is one (not in the repository: the art that goes to itch.io only). bin/packs.txt names them all
+# (deploy.sh), the web page gets their sizes (cmake/WebPage.cmake). A native Debug build reads the folders themselves
+# and builds the packs on request only (`cmake --build build -t kn_packs`).
+set(KN_DATA_PACKS "")
+set(KN_PACK_STAMPS "")
+block(PROPAGATE KN_DATA_PACKS KN_PACK_STAMPS)
+    include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/PackSkip.cmake)
+    # The pack of a file of data/ (REL, relative to it): a folder of img/ each (img_ch1: a chapter's art changes
+    # together), a track of music/ each (music_menu), the rest by its top folder (sound, fonts, lang)
+    function(_kn_data_group REL OUT)
+        string(REPLACE "/" ";" _parts "${REL}")
+        list(LENGTH _parts _n)
+        list(GET _parts 0 _group)
+        if (_n EQUAL 1)
+            set(_group "root")
+        elseif (_group STREQUAL "img" AND _n GREATER 2)
+            list(GET _parts 1 _sub)
+            string(APPEND _group "_${_sub}")
+        elseif (_group STREQUAL "music")
+            get_filename_component(_stem "${REL}" NAME_WE)
+            string(APPEND _group "_${_stem}")
+        endif ()
+        string(MAKE_C_IDENTIFIER "${_group}" _group)
+        set(${OUT} "${_group}" PARENT_SCOPE)
+    endfunction()
+
+    set(_kn_zips)
+    foreach (_kn_dir data extras)
+        set(_kn_src ${CMAKE_CURRENT_SOURCE_DIR}/${_kn_dir})
         if (NOT IS_DIRECTORY ${_kn_src})
             continue()
         endif ()
-        # the same files as the pack takes (cmake/PackSkip.cmake): a Krita autosave appearing must not rebuild it
-        include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/PackSkip.cmake)
-        file(GLOB_RECURSE _kn_files CONFIGURE_DEPENDS RELATIVE ${_kn_src} ${_kn_src}/*)
-        list(FILTER _kn_files EXCLUDE REGEX "${KN_PACK_SKIP}")
-        list(TRANSFORM _kn_files PREPEND ${_kn_src}/)
-        set(_kn_zip ${CMAKE_BINARY_DIR}/bin/${_kn_pack}.zip)
-        # the stamp is the output: Pack.cmake leaves an unchanged archive as it was, its date too (web/pre.js asks for
-        # it with If-Modified-Since: a new date is a download of the whole pack by every player)
-        set(_kn_stamp ${CMAKE_BINARY_DIR}/${_kn_pack}.zip.stamp)
-        add_custom_command(OUTPUT ${_kn_stamp}
-                BYPRODUCTS ${_kn_zip}
-                COMMAND ${CMAKE_COMMAND} -DSRC=${_kn_src} -DOUT=${_kn_zip} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Pack.cmake
-                COMMAND ${CMAKE_COMMAND} -E touch ${_kn_stamp}
-                WORKING_DIRECTORY ${_kn_src}
-                DEPENDS ${_kn_files} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Pack.cmake ${CMAKE_CURRENT_SOURCE_DIR}/cmake/PackSkip.cmake
-                COMMENT "Pack ${_kn_pack}.zip"
-                VERBATIM)
-        list(APPEND _kn_packs ${_kn_zip})
-        list(APPEND _kn_stamps ${_kn_stamp})
+        # without the author's work files (cmake/PackSkip.cmake): a Krita autosave appearing must not rebuild a pack
+        file(GLOB_RECURSE _kn_rel CONFIGURE_DEPENDS RELATIVE ${_kn_src} ${_kn_src}/*)
+        list(FILTER _kn_rel EXCLUDE REGEX "${KN_PACK_SKIP}")
+        list(SORT _kn_rel)
+        set(_kn_names)
+        foreach (_kn_f ${_kn_rel})
+            set(_kn_name extras)
+            if (_kn_dir STREQUAL "data")
+                _kn_data_group("${_kn_f}" _kn_g)
+                set(_kn_name data-${_kn_g})
+            endif ()
+            list(APPEND _kn_names ${_kn_name})
+            list(APPEND _kn_files_${_kn_name} ${_kn_f})
+        endforeach ()
+        list(REMOVE_DUPLICATES _kn_names)
+        foreach (_kn_name ${_kn_names})
+            # the pack's paths, rewritten only when they change (a dependency of the pack)
+            set(_kn_list ${CMAKE_BINARY_DIR}/packs/${_kn_name}.txt)
+            list(JOIN _kn_files_${_kn_name} "\n" _kn_text)
+            file(CONFIGURE OUTPUT ${_kn_list} CONTENT "${_kn_text}\n" @ONLY)
+            set(_kn_deps ${_kn_files_${_kn_name}})
+            list(TRANSFORM _kn_deps PREPEND ${_kn_src}/)
+            set(_kn_zip ${CMAKE_BINARY_DIR}/bin/${_kn_name}.zip)
+            # the stamp is the output: Pack.cmake leaves an unchanged archive as it was, its date too (web/pre.js asks
+            # for it with If-Modified-Since: a new date is a download of the whole pack by every player)
+            set(_kn_stamp ${CMAKE_BINARY_DIR}/${_kn_name}.zip.stamp)
+            add_custom_command(OUTPUT ${_kn_stamp}
+                    BYPRODUCTS ${_kn_zip}
+                    COMMAND ${CMAKE_COMMAND} -DSRC=${_kn_src} -DOUT=${_kn_zip} -DLIST=${_kn_list}
+                            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Pack.cmake
+                    COMMAND ${CMAKE_COMMAND} -E touch ${_kn_stamp}
+                    WORKING_DIRECTORY ${_kn_src}
+                    DEPENDS ${_kn_deps} ${_kn_list} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Pack.cmake
+                    COMMENT "Pack ${_kn_name}.zip"
+                    VERBATIM)
+            list(APPEND _kn_zips ${_kn_zip})
+            list(APPEND KN_PACK_STAMPS ${_kn_stamp})
+            if (_kn_dir STREQUAL "data")
+                list(APPEND KN_DATA_PACKS ${_kn_name})
+            endif ()
+        endforeach ()
     endforeach ()
+    set(_kn_text ${_kn_zips})
+    list(TRANSFORM _kn_text REPLACE ".*/" "")
+    list(JOIN _kn_text "\n" _kn_text)
+    file(CONFIGURE OUTPUT ${CMAKE_BINARY_DIR}/bin/packs.txt CONTENT "${_kn_text}\n" @ONLY)
     if (CMAKE_BUILD_TYPE STREQUAL "Debug" AND NOT AUI_PLATFORM_EMSCRIPTEN)
-        add_custom_target(kn_packs DEPENDS ${_kn_stamps})
+        add_custom_target(kn_packs DEPENDS ${KN_PACK_STAMPS})
     else ()
-        add_custom_target(kn_packs ALL DEPENDS ${_kn_stamps})
+        add_custom_target(kn_packs ALL DEPENDS ${KN_PACK_STAMPS})
         add_dependencies(${PROJECT_NAME} kn_packs)
         if (NOT AUI_PLATFORM_EMSCRIPTEN)
-            install(FILES ${_kn_packs} DESTINATION ".")   # next to the executable (aui_app installs it to ".")
+            install(FILES ${_kn_zips} DESTINATION ".")   # next to the executable (aui_app installs it to ".")
         endif ()
     endif ()
 endblock()
@@ -108,7 +157,7 @@ aui_app(TARGET ${PROJECT_NAME}
 )
 
 if (AUI_PLATFORM_EMSCRIPTEN)
-    # Web build (see docs/WEB.md): bin/index.html + i_love_kuni.{js,wasm,data} + the packs (data.zip, extras.zip), which
+    # Web build (see docs/WEB.md): bin/index.html + i_love_kuni.{js,wasm,data} + the packs (data-*.zip, extras.zip), which
     # the page keeps in the browser's Cache Storage (web/pre.js); saves go to IndexedDB (web/pre.js too).
     set(_kn_web ${CMAKE_CURRENT_SOURCE_DIR}/web)
     # AUI's sockets and UI-test helpers don't compile under emscripten (no <sys/time.h> timeval, no gtest) and the game
@@ -132,7 +181,20 @@ if (AUI_PLATFORM_EMSCRIPTEN)
     # deploys (a stale .data under a fresh .js got into EM_PRELOAD_CACHE under the new UUID and stayed there). Every
     # configure (deploy.sh runs one) gives a new stamp.
     string(TIMESTAMP KN_WEB_BUILD_ID "%Y%m%d%H%M%S" UTC)
-    configure_file(${_kn_web}/index.html.in ${CMAKE_BINARY_DIR}/bin/index.html @ONLY)
+    # after the packs: it has their sizes (cmake/WebPage.cmake)
+    list(JOIN KN_DATA_PACKS "," _kn_web_packs)
+    add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/web_page.stamp
+            BYPRODUCTS ${CMAKE_BINARY_DIR}/bin/index.html
+            COMMAND ${CMAKE_COMMAND} -DIN=${_kn_web}/index.html.in -DOUT=${CMAKE_BINARY_DIR}/bin/index.html
+                    -DBIN=${CMAKE_BINARY_DIR}/bin -DPACKS=${_kn_web_packs} -DPROJECT_NAME=${PROJECT_NAME}
+                    -DKN_WEB_BUILD_ID=${KN_WEB_BUILD_ID} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/WebPage.cmake
+            COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_BINARY_DIR}/web_page.stamp
+            DEPENDS ${KN_PACK_STAMPS} ${_kn_web}/index.html.in ${CMAKE_CURRENT_SOURCE_DIR}/cmake/WebPage.cmake
+                    ${CMAKE_BINARY_DIR}/CMakeCache.txt
+            COMMENT "Page index.html"
+            VERBATIM)
+    add_custom_target(kn_web_page ALL DEPENDS ${CMAKE_BINARY_DIR}/web_page.stamp)
+    add_dependencies(${PROJECT_NAME} kn_web_page)
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/assets/img/icon.svg ${CMAKE_BINARY_DIR}/bin/icon.svg COPYONLY)
     # the Now Playing card and the home screen icon: a square crop of data/img/ui/kuni_cover.webp
     configure_file(${_kn_web}/cover.jpg ${CMAKE_BINARY_DIR}/bin/cover.jpg COPYONLY)

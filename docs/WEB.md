@@ -15,7 +15,8 @@ ninja -C build-web i_love_kuni
 ```
 
 Результат — `build-web/bin/`: `index.html`, `i_love_kuni.js`, `i_love_kuni.wasm` (~6 МБ), `i_love_kuni.data`
-(~2.5 МБ: запасные шрифты), паки `data.zip` (~160 МБ, весь `data/`) и `extras.zip` (нагота, если есть `extras/`),
+(~2.5 МБ: запасные шрифты), паки `data-*.zip` (~210 МБ на всех, `data/` по кускам, список — `packs.txt`) и `extras.zip` (нагота, если есть
+`extras/`),
 `icon.svg`, `cover.jpg`. Выкладываются они (`i_love_kuni.html` — страница emscripten по умолчанию, не нужна), `deploy.sh`
 делает это rsync'ом. Открывать по HTTP: `python3 -m http.server -d build-web/bin`, не через `file://`.
 
@@ -29,14 +30,20 @@ ninja -C build-web i_love_kuni
 
 - **Страница** — `web/index.html.in` (CMake кладёт её в `bin/index.html`): холст на весь экран, экран загрузки с
   прогрессом по мегабайтам, понятная ошибка без WebAssembly/WebGL.
-- **Данные** — те же паки, что у нативной игры (`kn/Resources.h`, `cmake/Pack.cmake`): ZIP без сжатия, запись =
-  файл как есть. `web/pre.js` до `main()` качает `data.zip` и `extras.zip` целиком (прогресс на экране загрузки) и
+- **Данные** — паки, как у нативной игры (`kn/Resources.h`, `cmake/Pack.cmake`): ZIP без сжатия, запись = файл как
+  есть. `data/` порезан на паки (`CMakeLists.txt`, `_kn_data_group`; у нативной игры те же): папка `img/<…>` — пак (`data-img_ch1.zip`),
+  трек `music/` — пак (`data-music_menu.zip`), остальное — по верхней папке (`data-sound.zip`, `data-fonts.zip`,
+  `data-lang.zip`). Обнова качает только изменившиеся паки, а не все 200 МБ. Имена и размеры паков вписаны в
+  `index.html` (`Module.knDataPacks`, `cmake/WebPage.cmake`: страница собирается после паков) — полоса загрузки сразу
+  знает весь объём. Движку все `data-*` — один пак `data` (`/kn/data/`). Новая папка в `data/` — новый пак сам (glob с
+  `CONFIGURE_DEPENDS`). `web/pre.js` до `main()` качает все паки и `extras.zip` (прогресс на экране загрузки) и
   кладёт их в Cache Storage (`kn-packs`, только https/localhost); дальше игра идёт без сети — читатель в метро листает
   дальше. Каждый заход спрашивает паки заново с `If-None-Match`/`If-Modified-Since`: 304 — берётся копия, 200 — новая
   её заменяет, сети нет — играется копия. Поэтому дата архива должна меняться только с его содержимым: `Pack.cmake`
   не пересобирает пак, если файлы те же (`<pack>.zip.files`), `deploy.sh` выкладывает с `rsync -t`. `extras.zip` нет
   на сервере (404) — нагота не показывается и старая копия удаляется из кэша, галочки «Цензурировать наготу» нет.
-  Без Cache Storage (http не на localhost) паки лежат в памяти вкладки до её закрытия.
+  Пак, которого страница больше не называет (`data.zip` до распила, удалённая папка), из кэша удаляется. Без Cache
+  Storage (http не на localhost) паки лежат в памяти вкладки до её закрытия.
 - **Память** — Blob из Cache Storage лежит на диске, его срез тоже: картинку браузер читает с диска, когда она нужна
   странице, в памяти только арт текущей и прошлой страницы. Всё остальное (музыка, звуки, шрифты, разметка, перевод,
   ~50 МБ) копируется в `/kn/<pack>/` в памяти: движок читает его синхронно. Перезагрузка без сети не откроет и саму
@@ -83,6 +90,7 @@ ninja -C build-web i_love_kuni
 Headless Chromium (playwright) с `--use-angle=swiftshader`: меню, новая игра, листание кликом/тапом/пробелом, меню
 игры, сохранение в слот с превью, перезагрузка страницы → «Продолжить» и слот на месте, сигнал звука через
 `AnalyserNode` на `Module.auiAudio.node`. Телефон — эмуляция Pixel 7 (тач, DPR 2.6).
-Паки: второй заход — оба `.zip` 304; `context.setOffline(true)` после старта — арт новых страниц на месте;
+Паки: первый заход — 47 `.zip` 200, полоса с первого кадра «x / 212 MB»; второй — все 304, подложенный в
+`kn-packs` старый `data.zip` удалён; `context.setOffline(true)` после старта — арт новых страниц на месте;
 `Module.knPacks.file('img/ch1/tail.webp')` с `setExtras(true/false)` — оригинал из extras и закрашенный из data;
-без `extras.zip` на сервере — 404, в `caches.open('kn-packs')` остался только `data.zip`.
+без `extras.zip` на сервере — 404, в `caches.open('kn-packs')` остались только `data-*.zip`.

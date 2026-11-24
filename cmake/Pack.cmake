@@ -1,10 +1,8 @@
-# A pack of the game's files (kn/Resources.h): every file of SRC, by its path in SRC, into the ZIP OUT.
-#   cmake -DSRC=<folder> -DOUT=<file.zip> -P Pack.cmake   (run in SRC)
-# The author's work files are left out (cmake/PackSkip.cmake).
+# A pack of the game's files (kn/Resources.h): the files of SRC that LIST names (one path relative to SRC per line,
+# CMakeLists.txt makes it without the author's work files, cmake/PackSkip.cmake), by those paths, into the ZIP OUT.
+#   cmake -DSRC=<folder> -DOUT=<file.zip> -DLIST=<file> -P Pack.cmake   (run in SRC)
 
-include(${CMAKE_CURRENT_LIST_DIR}/PackSkip.cmake)
-file(GLOB_RECURSE _files RELATIVE "${SRC}" "${SRC}/*")
-list(FILTER _files EXCLUDE REGEX "${KN_PACK_SKIP}")
+file(STRINGS "${LIST}" _files)
 list(SORT _files)
 # Files the same as last time (paths and contents, OUT.files): the archive stays as it is, its date too: the web build
 # asks for it with If-Modified-Since, a new date is a download of the whole pack by every player. The archive itself

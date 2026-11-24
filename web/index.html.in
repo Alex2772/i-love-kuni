@@ -115,6 +115,8 @@
             // .js/.wasm/.data of one deploy only (CMakeLists.txt, KN_WEB_BUILD_ID): the URL changes with every deploy,
             // so the HTTP cache can't hand a stale file to a fresh one
             locateFile: function (path, prefix) { return prefix + path + '?v=@KN_WEB_BUILD_ID@'; },
+            // the packs of data/ of this build and their sizes (CMakeLists.txt, cmake/WebPage.cmake; web/pre.js)
+            knDataPacks: {@KN_WEB_PACKS@},
             printErr: function (text) {
                 console.error(text);
                 errLines.push(String(text));

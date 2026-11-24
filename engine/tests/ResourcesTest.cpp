@@ -1,5 +1,5 @@
 // The packs of the game's files (kn/Resources.h): a ZIP gives back exactly what was put into it, stored or deflated,
-// whole or its head; bin/data.zip of the build is data/; the nudity is in extras/ only (tools/art/split_extras.py).
+// whole or its head; bin/data-*.zip of the build are data/; the nudity is in extras/ only (tools/art/split_extras.py).
 #include <gtest/gtest.h>
 
 #include <AUI/IO/AFileInputStream.h>
@@ -125,37 +125,46 @@ TEST(Resources, GameFilesAreThere) {
     EXPECT_TRUE(same(bytes, AByteBuffer::fromStream(AFileInputStream(dataDir().file("lang/en.txt")))));
 }
 
-/// cmake/Pack.cmake: bin/data.zip (a Release build has it, a Debug one after `-t kn_packs`) has every file of data/,
-/// byte for byte, under its path in data/.
-TEST(Resources, DataZipIsDataFolder) {
-    const auto zipFile = AProcess::self()->getPathToExecutable().parent().file("data.zip");
-    if (!zipFile.isRegularFileExists()) GTEST_SKIP() << "no " << zipFile;
-    const auto zip = res::Pack::zip(zipFile);
+/// The packs of data/ next to the test (cmake/Pack.cmake: a Release build has them, a Debug one after `-t kn_packs`).
+static AVector<_unique<res::Pack>> openDataZips() {
+    AVector<_unique<res::Pack>> zips;
+    for (const auto& file : res::dataZips()) zips << res::Pack::zip(file);
+    return zips;
+}
+
+/// bin/data-*.zip have every file of data/, byte for byte, under its path in data/, each in one pack only.
+TEST(Resources, DataZipsAreDataFolder) {
+    const auto zips = openDataZips();
+    if (zips.empty()) GTEST_SKIP() << "no data-*.zip next to the test";
     const auto folder = res::Pack::folder(dataDir());
     size_t files = 0;
     for (const auto& f : dataDir().listDir(AFileListFlags::REGULAR_FILES | AFileListFlags::RECURSIVE)) {
         const auto path = f.relativelyTo(dataDir());
         if (packSkips(path)) continue;   // the author's Krita autosave in data/img broke it (w17 d)
-        ASSERT_TRUE(zip->contains(path)) << path << " is not in " << zipFile << ": rebuild it";
-        EXPECT_TRUE(same(zip->read(path), folder->read(path))) << path << " differs: rebuild " << zipFile;
+        const auto in = std::count_if(zips.begin(), zips.end(), [&](const auto& z) { return z->contains(path); });
+        ASSERT_EQ(in, 1) << path << " is in " << in << " packs: rebuild them (-t kn_packs)";
+        const auto& zip = *std::find_if(zips.begin(), zips.end(), [&](const auto& z) { return z->contains(path); });
+        EXPECT_TRUE(same(zip->read(path), folder->read(path))) << path << " differs in " << zip->describe() << ": rebuild it";
         ++files;
     }
     EXPECT_GT(files, 100u);
 }
 
-/// The author's work files in data/ are not the game's: data.zip has none of them and DataZipIsDataFolder does not ask
-/// for them (a Krita autosave in data/img/ch5 failed it, w17 d).
+/// The author's work files in data/ are not the game's: no pack has them and DataZipsAreDataFolder does not ask for
+/// them (a Krita autosave in data/img/ch5 failed it, w17 d).
 TEST(Resources, PackSkipsTheAuthorsWorkFiles) {
     EXPECT_TRUE(packSkips("img/ch5/.kitchen_shirt_tail.webp-autosave.kra"));
     EXPECT_TRUE(packSkips("img/ch5/kitchen_shirt_tail.webp~"));
     EXPECT_TRUE(packSkips(".hidden"));
     EXPECT_FALSE(packSkips("img/ch5/kitchen_shirt_tail.webp"));
     EXPECT_FALSE(packSkips("lang/en.txt"));
-    const auto zipFile = AProcess::self()->getPathToExecutable().parent().file("data.zip");
-    if (!zipFile.isRegularFileExists()) GTEST_SKIP() << "no " << zipFile;
-    const auto zip = res::Pack::zip(zipFile);
+    const auto zips = openDataZips();
+    if (zips.empty()) GTEST_SKIP() << "no data-*.zip next to the test";
     for (const auto& f : dataDir().listDir(AFileListFlags::REGULAR_FILES | AFileListFlags::RECURSIVE)) {
         const auto path = f.relativelyTo(dataDir());
-        if (packSkips(path)) EXPECT_FALSE(zip->contains(path)) << path << " is a work file, cmake/PackSkip.cmake leaves it out";
+        if (!packSkips(path)) continue;
+        for (const auto& zip : zips) {
+            EXPECT_FALSE(zip->contains(path)) << path << " is a work file, cmake/PackSkip.cmake leaves it out of " << zip->describe();
+        }
     }
 }

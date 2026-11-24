@@ -139,6 +139,9 @@ jobs:
 
       - name: Run AUI tests asan
         working-directory: ${{github.workspace}}/build/bin
+        # one process: valgrind would not follow the child processes Tests spreads the suite over (TestMain.cpp)
+        env:
+          KN_TEST_THREADS: 1
         # the engine's own tests only: the story ones walk every route (~30 s natively, hours under memcheck) and check
         # the content, not the memory; a test file that walks the story is left out too
         run: |

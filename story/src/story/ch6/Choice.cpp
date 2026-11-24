@@ -26,8 +26,10 @@ Scene<ch6::Choice> ch6Choose(Ledger& L) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = hair(L, img::ch6::stairs_diary_night, img::ch6::stairs_diary_night_pink), .focus = { 0.5f, 0.55f } });
     // only a hint at the second fear: the cabinet says it in full and she cries it out in the Hug (reader review w1 E: the
     // same words three times)
-    co_await narrate("и пустая страница в дневнике. и «позови меня», которого не помню.");
-    co_await kuni(Say { .text = "он сегодня сказал «хочу дома тишины». может, тихая я — лучше?", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.62f }, .tailAt = Point { 0.55f, 0.42f } });
+    // her thought top right by her head, read first; the box, a continuation with «и», lower left after it: the other way
+    // round the box was read first (w32 e p25)
+    co_await kuni(Say { .text = "он сегодня сказал «хочу дома тишины». может, тихая я — лучше?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.27f }, .width = 0.25f, .tailAt = Point { 0.66f, 0.36f } });   // narrower, right: its edge lay on her ear (w34 e p25)
+    co_await narrate("и пустая страница в дневнике. и «позови меня», которого не помню.", Point { 0.16f, 0.5f }, 0.3f);
 
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = hair(L, img::ch6::stairs_diary_night, img::ch6::stairs_diary_night_pink), .focus = { 0.5f, 0.55f }, .zoom = 1.4f });

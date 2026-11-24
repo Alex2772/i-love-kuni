@@ -20,7 +20,7 @@ Scene<> prContext() {
     panel({ .rect = { 0, 0.323f, 0.5f, 0.347f }, .quad = { { 0, 0.049f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.5f } });
     screen(screens::terminal({ "контекст: 8%", "контекст: 41%", "контекст: 87%" }));
     screenArea({ 0.23f, 0.134f, 0.58f, 0.569f });   // the half-width panel shows the middle of the monitor only
-    co_await he(Say { .text = "Сбросил — она всё забыла", .at = Point { 0.64f, 0.5f }, .tailAt = Point { 0.75f, -0.05f } });   // up to his face in the frame above, under the terminal lines, right of them: down, the tail ran into the monitor panel below (w22 a); before: he sits in front of the monitor: off the bottom; up from the border, or the tail that ends on the frame has no length (rr3 p16)
+    co_await he(Say { .text = "Сбросил — она всё забыла", .at = Point { 0.68f, 0.5f }, .tailAt = Point { 0.8f, -0.05f } });   // right: the English tail ran along «context: 87%» (w33 a)   // up to his face in the frame above, under the terminal lines, right of them: down, the tail ran into the monitor panel below (w22 a); before: he sits in front of the monitor: off the bottom; up from the border, or the tail that ends on the frame has no length (rr3 p16)
 
     panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.5f } });
     screen(screens::terminal({ "контекст: 100%", "Я здесь. Я здесь. Я здесь.", "Я здесь. Я здесь. Я здесь.", "Я здесь. Я здесь. Я здесь." }));

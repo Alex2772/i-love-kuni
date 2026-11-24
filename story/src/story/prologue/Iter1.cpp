@@ -17,11 +17,11 @@ Scene<> prIter1() {
 
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::prologue::wr_enter, .focus = { 0.5f, 0.5f } });
     sound("door");
-    co_await narrate("Дверь. Пользователь.", Point { 0.7166f, 0.0716f });
+    co_await narrate("Дверь. Пользователь.", Point { 0.525f, 0.8f });
 
     panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::prologue::wr_leave, .focus = { 0.5f, 0.5f } });
-    co_await he(Say { .text = "Не так!", .kind = BubbleKind::SHOUT, .at = Point { 0.5f, 0.2f }, .tailAt = Point { 0.55f, 0.45f } });   // down and left, inside its panel: it stood higher than «Дверь. Пользователь.» and half across the gutter (w16 a)
-    co_await narrate("Запрос не распознан.", Point { 0.3f, 0.8f });   // on the floor, under «Не так!» (w16 a)
+    co_await he(Say { .text = "Не так!", .kind = BubbleKind::SHOUT, .at = Point { 0.55f, 0.2f }, .tailAt = Point { 0.55f, 0.45f } });   // down and left, inside its panel: it stood higher than «Дверь. Пользователь.» and half across the gutter (w16 a)
+    co_await narrate("Запрос не распознан.", Point { 0.525f, 0.7f }, 0.375f);   // on the floor, under «Не так!» (w16 a)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::prologue::hands_blur, .focus = { 0.6f, 0.5f } });

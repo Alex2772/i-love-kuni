@@ -2,12 +2,13 @@
 
 #include <kn/Story.h>
 
-/// Chapter 3 «Чужие чаты». Files: data/img/ch3/, prompts and layout hints: docs/art/ch3.md.
+/// Chapter 4 «Чужие чаты». Files: data/img/ch3/, prompts and layout hints: docs/art/ch3.md.
 namespace story::img::ch3 {
 
 KN_IMAGE(ch3, phone_buzz);       // her phone buzzing on the breakfast table, the cup creeps away (screen)
 KN_IMAGE(ch3, phone_buzz_grey);  // the same in the grey morning light of `breakfast`, candles out (full-w6-B p. 27-30)
 KN_IMAGE(ch3, breakfast);        // she answers with one hand and butters his toast with the other
+KN_IMAGE(ch3, sofa_glance);    // 3.2б: evening on the sofa, she with her phone, he glancing at it (the first jealousy)
 KN_IMAGE(ch3, papik_kitchen);    // his face at the island, morning: his frame for the ■■■■ reaction (nameBeat)
 KN_IMAGE(ch3, papik_kitchen_shout);   // the same, «НЕ НАЗЫВАЙ МЕНЯ ТАК» (ch3 Breakfast, ch5 Morning)
 KN_IMAGE(ch3, papik_kitchen_laugh);   // the same, choking on his tea with laughter (ch3 Pubert, roasted)

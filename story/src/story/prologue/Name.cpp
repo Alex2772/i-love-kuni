@@ -9,14 +9,14 @@ namespace story {
 
 Scene<> prName() {
     page();
-    panel({ .rect = { 0, 0, 1, 0.32f }, .bg = img::prologue::room, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.32f }, .bg = img::prologue::room, .focus = { 0.5f, 0.38f } });   // a little higher: the cat goes down, off the second cloud (w32 a p. 29)
     co_await he(Say { .text = "Ей не надо никому помогать. Ей надо… быть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.2f }, .tailAt = Point { 0.52f, 0.4296f } });
-    co_await he(Say { .text = "Чтоб её не выключить одной вежливой фразой", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.66f }, .join = true, .width = 0.28f, .noTail = true });   // right, onto the screen: it lay on the cat (w16 a)   // one column on the right, top to bottom: «ей надо быть» → «чтобы…»
+    co_await he(Say { .text = "Чтоб её не выключить одной вежливой фразой", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.62f }, .join = true, .width = 0.28f, .noTail = true });   // a step up, the cat a step down: it lay on the cat's back (w32 a p. 29)   // right, onto the screen: it lay on the cat (w16 a)   // one column on the right, top to bottom: «ей надо быть» → «чтобы…»
 
     // the tail is drawn over the screen (reader review w2a, item 3: on `cat` it lay on the PC case, no screen in sight)
     panel({ .rect = { 0.5f, 0.32f, 0.5f, 0.33f }, .bg = img::prologue::cat_tail, .focus = { 0.8f, 0.4f }, .zoom = 1.3f });
     co_await sfx("шлёп", Point { 0.6f, 0.5f });   // inside the frame: at x 0.8 «ШЛЁП»/«THWAP» ran off the page edge (layout pass 1)
-    co_await he(Say { .text = "Хвост убери. Я не вижу.", .at = Point { 0.292f, 0.8f }, .tailAt = Point { 0.0853f, 0.5f } });
+    co_await he(Say { .text = "Хвост убери. Я не вижу.", .at = Point { 0.305f, 0.825f }, .width = 0.55f, .tailAt = Point { 0.0853f, 0.5f } });
 
     panel({ .rect = { 0, 0.32f, 0.5f, 0.33f }, .bg = img::prologue::face_smirk, .focus = { 0.4974f, 0.4885f }, .zoom = 1.3f });
     co_await he(Say { .text = "Вот. Даже он неудобный. Учись.", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.75f }, .width = 0.575f, .tailAt = Point { 0.475f, 0.4375f } });

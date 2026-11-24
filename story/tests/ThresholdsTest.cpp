@@ -78,6 +78,7 @@ TEST(Thresholds, Jump) {
     L.bonds.papikBondToNika = 6;
     L.bonds.papikBondToYara = 6;
     L.bonds.papikOpenToWorld = 6;
+    L.moves = Thresholds::jumpNikaMoves;
     ch7::Result moscow { .moscow = ch7::MoscowBuy {} };
     ch7::Result yara { .yara = ch7::YaraStay {} };
     EXPECT_TRUE(std::holds_alternative<ch8::EndJumpNika>(resolve(L, moscow, ch8::FinalWake {})));
@@ -121,6 +122,24 @@ TEST(Thresholds, PawPartyHasBothAnswers) {
     L.add({ .papikBondToKuni = +10 });
     EXPECT_GE(L.bonds.papikBondToKuni, Thresholds::pawBoldKuni) << "the bold answer is reachable";
     EXPECT_TRUE(std::holds_alternative<ch8::EndPaw>(resolve(L, {}, ch8::FinalSee {})));
+}
+
+/// «Переехать» is offered three times (ch5 «приезжай как-нибудь», ch7 «переезжай», the ticket) and 🪂 Ника needs the «да» three
+/// times (the author 2026-11-22: it breaks him): the ticket alone with the bonds in order is 🍼.
+TEST(Thresholds, MoscowNeedsThreeYes) {
+    Ledger L;
+    L.bonds.papikBondToNika = 6;
+    L.bonds.papikOpenToWorld = 6;
+    const ch7::Result moscow { .moscow = ch7::MoscowBuy {} };
+    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, moscow, ch8::FinalWake {})));
+    L.apply(ch5::MoveYes {});
+    L.apply(ch5::MoveLater {});   // «Посмотрим.» is not a «да»
+    L.apply(ch7::MoveYes {});
+    EXPECT_EQ(L.moves, 2);
+    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, moscow, ch8::FinalWake {})));
+    L.apply(ch7::MoscowBuy {});   // the ticket is the third
+    EXPECT_EQ(L.moves, Thresholds::jumpNikaMoves);
+    EXPECT_TRUE(std::holds_alternative<ch8::EndJumpNika>(resolve(L, moscow, ch8::FinalWake {})));
 }
 
 /// Clash of Nika and Yara (7.9) cuts both below the clash threshold and closes 🪂 (chapter7 uses Thresholds::routesClash).

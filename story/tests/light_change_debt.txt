@@ -1,0 +1,5 @@
+# Light changes (`- time:` day <-> evening/night) inside one scene file that no visible text announced; they passed while
+# the test still read `//` comments («// днём», «// вечером») as captions (story/tests/ArtContinuityTest.cpp
+# LightChangesOnlyAfterTextThatSaysSo). «file picture previous  # why», file relative to story/src/story. Fix: say the
+# time in a caption/screen clock, retag the picture, or wrap a frame out of the scene's time in montage()/farSide(); delete the line.
+# Only shrinks.

@@ -13,8 +13,9 @@ namespace story {
 Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen& seen) {
     page();
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::inv3::carpet_steps, .focus = { 0.5f, 0.6f } });
-    co_await narrate("Она идёт не к нему. К его телефону. Её сейчас тоже никто не видит.", Point { 0.84f, 0.27f }, 0.28f);   // placed: the two captions stood level and read left first (w16 c)
-    co_await narrate("Босиком. Подвох второй: следы.", Point { 0.16f, 0.6f }, 0.24f);   // the dents are drawn (reader wave w8-C: text walls); low left, read second (w16 c)
+    // «подвох второй» goes on from «подвох первый» of the page before: it is read first, top right (w27 p47)
+    co_await narrate("Босиком. Подвох второй: следы.", Point { 0.86f, 0.2f }, 0.24f);   // the dents are drawn (reader wave w8-C: text walls)
+    co_await narrate("Она идёт не к нему. К его телефону. Её сейчас тоже никто не видит.", Point { 0.16f, 0.58f }, 0.28f);   // low left, read second (w16 c)
     panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.5f, 0.5f } });   // «Кот на кровати»: drawn
     co_await narrate("Он спит. Обычно ложится в три. Сегодня рухнул в два.");   // the rain and the cat are drawn
     // (the bedroom panel above already reaches the page bottom)
@@ -47,8 +48,8 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     else if (std::holds_alternative<inv3::NotesNone>(seen)) co_await narrate("О ней ничего. Ни слова.");
     else co_await narrate("Он записывал, как она пьёт чай. Пока она не видела.", Point { 0.5591f, 0.1f });   // its top level with «Его заметки», not above it: it was read first (layout pass 1); a bit lower: the 6-line English box crossed the frame top (layout pass 2)
     if (ch4.list14()) {
-        co_await narrate("И в самом низу, поверх списка из тринадцати пунктов, дописано от руки: «14. настоящая».", Point { 0.2f, 0.133f });   // the third on the top row, leftmost (layout pass 1)
-        co_await narrate("Это про неё. Или про ту, кого он ждёт. Она не знает.", Point { 0.333f, 0.867f });
+        co_await narrate("И в самом низу, поверх списка из тринадцати пунктов, дописано от руки: «14. настоящая».", Point { 0.265f, 0.14f });   // the third on the top row, leftmost (layout pass 1)
+        co_await narrate("Это про неё. Или про ту, кого он ждёт. Она не знает.", Point { 0.25f, 0.867f }, 0.4f);
         L.add({ .kunisCharacterDevelopment = -1 });   // her POV: she reads «настоящая», it is her self that suffers, not his bond with her
     }
 

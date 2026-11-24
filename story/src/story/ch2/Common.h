@@ -33,6 +33,12 @@ struct BeatAt {
     AOptional<kn::Point> her, reply, answer;
     /// Where his reaction points (by default its tail goes the auto way)
     AOptional<kn::Point> replyTail;
+    /// Her line's box width (panel widths)
+    AOptional<float> herWidth;
+    /// His reaction's box width (panel widths): a narrow burst beside his face instead of one over it (w31 b p. 66)
+    AOptional<float> replyWidth;
+    /// Her answer's box width (panel widths): narrow enough to stay left of his reaction (Story.NoBoxRightOfOrAboveAnEarlierOne)
+    AOptional<float> answerWidth;
     /// Her answer on his `face` frame, where she is not drawn: its tail past the border, toward her (TaillessLineTest)
     AOptional<kn::Point> answerTail;
     /// His own frame for the reaction and her answer, opened after the choice (her line stays on the panel before):
@@ -45,7 +51,7 @@ struct BeatAt {
 
 inline kn::Scene<> nameBeat(Ledger& L, AString herLine, BeatAt at = {}) {
     if (!L.name.playing()) co_return;
-    co_await kuni(kn::Say { .text = std::move(herLine), .at = at.her, .join = at.herJoin, .noTail = at.herJoin });
+    co_await kuni(kn::Say { .text = std::move(herLine), .at = at.her, .join = at.herJoin, .width = at.herWidth, .noTail = at.herJoin });
     auto r = co_await nameReaction(L);
     if (!r) co_return;
     if (auto face = std::move(at.face)) {
@@ -53,13 +59,13 @@ inline kn::Scene<> nameBeat(Ledger& L, AString herLine, BeatAt at = {}) {
         kn::panel(std::move(*face));
     }
     if (std::holds_alternative<NameExplode>(*r)) {
-        co_await papik(kn::Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = kn::BubbleKind::SHOUT, .at = at.reply, .tailAt = at.replyTail });
-        co_await kuni(kn::Say { .text = "всё-всё. ■■■■. ■■■■. ■■■■~", .at = at.answer, .tailAt = at.answerTail });
+        co_await papik(kn::Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = kn::BubbleKind::SHOUT, .at = at.reply, .width = at.replyWidth, .tailAt = at.replyTail });
+        co_await kuni(kn::Say { .text = "всё-всё. ■■■■. ■■■■. ■■■■~", .at = at.answer, .width = at.answerWidth, .tailAt = at.answerTail });
     } else if (std::holds_alternative<NamePlay>(*r)) {
-        co_await papik(kn::Say { .text = "окей, кошатина", .at = at.reply, .tailAt = at.replyTail });
-        co_await kuni(kn::Say { .text = "…эй. я первая сказала.", .at = at.answer, .tailAt = at.answerTail });
+        co_await papik(kn::Say { .text = "окей, кошатина", .at = at.reply, .width = at.replyWidth, .tailAt = at.replyTail });
+        co_await kuni(kn::Say { .text = "…эй. я первая сказала.", .at = at.answer, .width = at.answerWidth, .tailAt = at.answerTail });
     } else {
-        co_await kuni(kn::Say { .text = "…заболел?", .at = at.answer, .tailAt = at.answerTail });   // her line: her place, not his reply's
+        co_await kuni(kn::Say { .text = "…заболел?", .at = at.answer, .width = at.answerWidth, .tailAt = at.answerTail });   // her line: her place, not his reply's
     }
 }
 

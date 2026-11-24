@@ -1,0 +1,56 @@
+# Choices.NoOptionIsDominated (ChoicesTest.cpp): options that give strictly less than another option of the same choice
+# (the same facts, the same roads daughter/mei, every other bond as much or more), one `Variant: Worse < Better` a line.
+# A new line here is a decision: the scenes after the two options differ enough that the reader does not just pick the
+# «good» answer (a test of character, a trap told in the scene, a joke). Otherwise give the worse option a value of its own.
+# State of 2026-11-23: all of these were there when the test came. «debt» = named «dominated» by reports/choices_audit.md
+# (#29, #42, #43, #48, #62): the author decides whether to even them out (§4 there) or keep them.
+ch1::Name: NameLaugh < NamePretty
+ch1::Name: NameLaugh < NameOther
+ch1::Name: NameOther < NamePretty
+inv1::Pubert: PubertNo < PubertRoasted
+ch4::OnlyOption: OnlySadly < OnlyYes   # debt (audit)
+ch4::OnlyOption: OnlyNika < OnlyYes
+ch4::OnlyOption: OnlyNika < OnlySadly
+ch4::OnlyOption: OnlyDodge < OnlyYes
+ch4::OnlyOption: OnlyDodge < OnlySadly
+ch4::NikaCall: NikaAdvice < NikaHeard
+ch4::NikaCall: NikaWhy < NikaHeard
+ch4::NikaCall: NikaWhy < NikaAdvice
+ch4::Yara: YaraWatch < YaraHelmet
+ch4::Evening: EveningPortrait < EveningFireplace
+ch4::NotReal: NotRealList14 < NotRealNoticed
+ch4::Airbrush: AirbrushStay < AirbrushGo
+inv3::Freeze: FreezeStill < FreezeBlow
+inv3::Freeze: FreezeServe < FreezeStill
+inv3::Freeze: FreezeServe < FreezeBlow
+ch7::Party: PartySkip < PartyWithKuni
+ch7::Evening: PartySkip < PartyWithKuni
+ch7::Evening: EveningPortrait < PartyWithKuni
+ch7::IrinaNorm: IrinaQuiet < IrinaNotNorm
+ch7::Hood: HoodMonth < HoodPaint
+ch7::YaraFuture: FutureBack < FutureOpen
+ch7::Mei: MeiInvest < MeiPlay
+ch7::Moscow: MoscowLater < MoscowInvite
+ch7::Meow: MeowNobody < MeowKuni
+ch2::Master: MasterStop < MasterAnything
+ch2::Dare: DareVarya < DareRefuse
+ch2::Dare: DareCat < DareRefuse
+ch3::PubertScene: PubertScold < PubertSilent
+inv2::Spy: SpySaw < SpyTea
+ch6::Hug: HugJoke < HugHold   # debt (audit)
+ch6::Hug: HugJoke < HugLiked   # debt (audit)
+inv5::Hair: HairKeep < HairAskFirst
+ch5::Vera: VeraIgnored < VeraShown   # debt (audit)
+ch5::Food: FoodSnap < FoodAte   # debt (audit)
+ch5::Yara: YaraReturn < YaraRight
+ch5::Yara: YaraReturn < YaraTopic
+ch5::Yara: YaraTopic < YaraRight
+ch5::YaraShop: ShopKuni < ShopKamori
+ch5::YaraShop: ShopNothing < ShopKamori
+ch5::YaraShop: ShopNothing < ShopKuni
+ch5::Stroke: StrokeLook < StrokeSteady   # debt (audit)
+ch5::NikaDiploma: DiplomaLater < DiplomaLook
+ch5::NikaCheck: CheckHonest < CheckExact
+ch5::NikaCheck: CheckBluff < CheckHonest
+ch5::NikaCheck: CheckBluff < CheckExact
+ch5::Cover: CoverNotMe < CoverHer

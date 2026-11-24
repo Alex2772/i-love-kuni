@@ -40,7 +40,7 @@ Scene<> prIter3() {
     panel({ .rect = { 0, 0.35f, 0.4f, 0.25f }, .bg = img::prologue::wr_room, .focus = { 0.5f, 0.1f } });
     fx(Fx::FLASH);
     co_await sfx("щёлк", Point { 0.62f, 0.56f });   // the word is wider than this narrow frame: centred it ran off the page left; now it crosses the gutter (layout pass 3)
-    co_await narrate("Тьма. Потом снова комната.", Point { 0.6253f, 0.169f });
+    // co_await narrate("Тьма. Потом снова комната.", Point { 0.6253f, 0.169f });
 
     panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::prologue::ai3, .focus = { 0.5f, 0.34f }, .zoom = 2.2f });
     co_await he(Say { .text = "Я люблю котиков?", .tailAt = OFF_PANEL });
@@ -51,7 +51,7 @@ Scene<> prIter3() {
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::prologue::wr_leave, .focus = { 0.5f, 0.45f } });
     co_await he(Say { .text = "Всё ясно.", .at = Point { 0.5934f, 0.0896f }, .tailAt = Point { 0.51f, 0.4671f } });
-    co_await narrate("Он вышел тихо. Не хлопнув дверью. Мне от этого почему-то хуже.", Point { 0.2567f, 0.2508f });
+    co_await narrate("Он вышел тихо. Не хлопнув дверью. Мне от этого почему-то хуже.", Point { 0.2567f, 0.34f });   // clearly under the top of «Всё ясно.»: level with it, the order was a guess (w33 a)
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::prologue::ai3_gloom, .focus = { 0.5f, 0.6f }, .zoom = 1.8f });
     co_await narrate("Я сижу. Стол, стул. Комната не изменилась. Это я изменилась, пока его не было?", Point { 0.1504f, 0.2046f });

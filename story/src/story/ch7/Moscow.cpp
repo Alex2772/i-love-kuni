@@ -18,11 +18,11 @@ Scene<ch7::Meow> c7Moscow(Ledger& L) {
     co_await narrate("Розетка USB — только у одного места. Он смотрит на розетку, не на ту, кто там стоит.");
 
     panel({ .rect = { 0.6f, 0.4f, 0.4f, 0.6f }, .bg = img::ch7::metro_irl_shirt, .focus = { 0.35f, 0.4f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "девушка, можно вам куда-нибудь вставить?", .at = Point { 0.419f, 0.123f }, .tailAt = Point { 0.934f, 0.266f } });
+    co_await papik(Say { .text = "девушка, можно вам куда-нибудь вставить?", .at = Point { 0.5f, 0.133f }, .tailAt = Point { 0.934f, 0.266f } });
     co_await sfx("тишина");
 
     // the laugh and the back-and-forth in two frames, one under another: five clouds on one were a pile (BubbleCrowdTest)
-    co_await narrate("Вагон ржёт. Громче всех — Ника. Он узнаёт её только теперь.", Point { 0.45f, 0.82f }, 0.9f);   // under the silence in his column: on the laugh frame, with three clouds, it lay on her face
+    co_await narrate("Вагон ржёт. Громче всех — Ника. Он узнаёт её только теперь.", Point { 0.467f, 0.817f }, 0.9f);   // under the silence in his column: on the laugh frame, with three clouds, it lay on her face
     panel({ .rect = { 0, 0.4f, 0.6f, 0.3f }, .bg = img::ch7::metro_irl_sweat_shirt, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });   // his blush and sweat drawn (manpu by openrouter)
     co_await sfx("ха-ха!", Point { 0.46f, 0.93f });   // left of «ты специально?»: its right end was under the balloon (sfxCoverError)   // off his «нет!!» (layout pass 2); the carriage laughs out loud, not only in the caption (full-w6-H)
     // Nika on her side, his «нет!!» on his (wave w1 H#1: both tails pointed at her)
@@ -40,13 +40,13 @@ Scene<ch7::Meow> c7Moscow(Ledger& L) {
 
     // both on the wide frame with her question, his answer on his own face beside it (on her close-up he was cut out)
     panel({ .rect = { 0.4f, 0.4f, 0.6f, 0.6f }, .bg = img::ch7::wind_hair_irl_shirt, .focus = { 0.5f, 0.45f } });   // full height: the bottom right was empty
-    co_await narrate("Ветер. Её волосы — ему в лицо. Она не извиняется. Он не убирает.", Point { 0.5f, 0.08f }, 0.6f);
-    co_await nika(Say { .text = "чё стоишь, глаза закрыл?", .at = Point { 0.78f, 0.78f }, .tailAt = Point { 0.91f, 0.45f } });
+    co_await narrate("Ветер. Её волосы — ему в лицо. Она не извиняется. Он не убирает.", Point { 0.683f, 0.133f }, 0.6f);
+    co_await nika(Say { .text = "чё стоишь, глаза закрыл?", .at = Point { 0.767f, 0.867f }, .tailAt = Point { 0.91f, 0.45f } });
     panel({ .rect = { 0, 0.4f, 0.4f, 0.6f }, .bg = img::ch7::wind_hair_irl_shirt, .focus = { 0.27f, 0.5f } });   // his whole face: room for his thought under the chin
-    co_await papik(Say { .text = "ничего.", .at = Point { 0.5f, 0.15f }, .tailAt = Point { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "ничего.", .at = Point { 0.583f, 0.117f }, .tailAt = Point { 0.5f, 0.5f } });
     // after «ничего.», on his own frame: on the bridge strip it had no room under the caption and her line and lay on
     // her face (2026-11-21)
-    co_await papik(Say { .text = "Мне холодно. Я голоден. Я смеюсь. Я… живой, что ли?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.88f }, .width = 0.85f, .tailAt = Point { 0.5f, 0.765f } });
+    co_await papik(Say { .text = "Мне холодно. Я голоден. Я смеюсь. Я… живой, что ли?", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.833f }, .width = 0.85f, .tailAt = Point { 0.5f, 0.765f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::phone_bridge_irl2_shirt, .focus = { 0.5f, 0.45f } });
@@ -65,20 +65,23 @@ Scene<ch7::Meow> c7Moscow(Ledger& L) {
         { .text = "«Куни. горничная»", .pick = ch7::MeowKuni {} },
         { .text = "«никто»", .pick = ch7::MeowNobody {} },
     });
-    panel({ .rect = { 0, 0.56f, 1, 0.34f }, .bg = img::ch7::bridge_irl2_shirt, .focus = { 0.6f, 0.45f }, .zoom = 1.6f });
     if (std::holds_alternative<ch7::MeowKuni>(meow)) {
+        panel({ .rect = { 0, 0.56f, 1, 0.34f }, .bg = img::ch7::bridge_irl2_shirt, .focus = { 0.6f, 0.45f }, .zoom = 1.6f });
         // a ladder: his on the right (he is right), hers on the left (she is left), top to bottom (wave s, both 🪂 Nika
         // readers: «да.» and «мило.» were read before her question)
         co_await papik(Say { .text = "Куни. горничная.", .at = Point { 0.8f, 0.283f }, .tailAt = Point { 0.5f, 0.5f } });
-        co_await nika(Say { .text = "а, горничная. она тебе пишет «мяу»?", .at = Point { 0.2f, 0.233f }, .width = 0.36f, .tailAt = Point { 0.18f, 0.5f } });   // above her face; wider and higher, so shorter: its bottom lay on her face (layout pass 2)
-        co_await papik(Say { .text = "да", .at = Point { 0.367f, 0.583f }, .tailAt = Point { 0.5f, 0.5f } });
-        co_await nika(Say { .text = "мило", .at = Point { 0.38f, 0.88f }, .tailAt = Point { 0.18f, 0.5f } });
+        co_await nika(Say { .text = "а, горничная. она тебе пишет «мяу»?", .at = Point { 0.233f, 0.233f }, .width = 0.36f, .tailAt = Point { 0.18f, 0.5f } });   // above her face; wider and higher, so shorter: its bottom lay on her face (layout pass 2)
+        co_await papik(Say { .text = "да", .at = Point { 0.4f, 0.583f }, .tailAt = Point { 0.5f, 0.5f } });
+        co_await nika(Say { .text = "мило", .at = Point { 0.25f, 0.583f }, .tailAt = Point { 0.18f, 0.5f } });
     } else {
-        co_await papik(Say { .text = "никто.", .at = Point { 0.75f, 0.14f }, .tailAt = Point { 0.5f, 0.5f } });   // each on its speaker's side: she is left, he is right (FaceZoneTest SIDE)
-        // layout pass 3: wider, so short: the narrow tall column started above his «никто.» and the order was a guess
-        co_await nika(Say { .text = "«никто» пишет «мяу» в девять вечера?", .at = Point { 0.19f, 0.2f }, .width = 0.36f, .tailAt = Point { 0.13f, 0.72f } });
-        co_await narrate("Она не давит. Она просто смотрит на него секунду дольше.", Point { 0.83f, 0.6f }, 0.24f);   // pinned right of his face, clear of his thought (layout pass 1)
-        co_await papik(Say { .text = "Никто. Я сказал — «никто».", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.55f }, .width = 0.28f, .tailAt = Point { 0.52f, 0.58f } });   // above her face, left of his   // left of the box and under it: in English they overlapped (layout pass 1)
+        // the row: the two of them on the right (read first), then his face with her look and his thought: four boxes on
+        // one frame stood right of the ones read before them (passed zone)
+        panel({ .rect = { 0.5f, 0.56f, 0.5f, 0.34f }, .bg = img::ch7::bridge_irl2_shirt, .focus = { 0.55f, 0.5f }, .zoom = 1.6f });
+        co_await papik(Say { .text = "никто.", .at = Point { 0.8f, 0.12f }, .tailAt = Point { 0.7f, 0.36f } });   // each on its speaker's side: she is left, he is right (FaceZoneTest SIDE)
+        co_await nika(Say { .text = "«никто» пишет «мяу» в девять вечера?", .at = Point { 0.3f, 0.26f }, .width = 0.56f, .tailAt = Point { 0.22f, 0.5f } });
+        panel({ .rect = { 0, 0.56f, 0.5f, 0.34f }, .bg = img::ch7::bridge_irl2_shirt, .focus = { 0.64f, 0.45f }, .zoom = 2.2f });
+        co_await narrate("Она не давит. Она просто смотрит на него секунду дольше.", Point { 0.66f, 0.21f }, 0.64f);
+        co_await papik(Say { .text = "Никто. Я сказал — «никто».", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.87f }, .width = 0.48f, .tailAt = Point { 0.42f, 0.66f } });
     }
     // home before the chats: «Вечером Куня даёт ему свой телефон» by the fire came right after this bridge at 21:17 and read
     // as the same evening (full-w6-H p21, both readers). A strip of the night city of its own: in the frame above it was a

@@ -14,7 +14,7 @@ namespace story {
 Scene<> ch6Instrument(Ledger& L) {
     (void)L;
     music("daily");
-    co_await chapter({ .title = "Глава 9. Ассистентка", .subtitle = "на следующий день" });   // not a second «Утро» before «Глава 10. Утро» (k1)
+    co_await chapter({ .title = "Глава 10. Ассистентка", .subtitle = "на следующий день" });   // not a second «Утро» before «Глава 11. Утро» (k1)
     page();
     // he is in the frame that says he wakes up: over the empty bed of perfect_room it was nobody's (full-w5-F, both)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch6::perfect_wake, .focus = { 0.5f, 0.45f } });
@@ -42,7 +42,7 @@ Scene<> ch6Instrument(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch6::dining_lunch, .focus = { 0.5f, 0.5f } });
     // each line by its speaker: he sits on the left, she stands on the right (reader review w3 I #4: the tails crossed)
     co_await papik(Say { .text = "Кунь, а чего ты меня больше так не зовёшь?", .at = Point { 0.633f, 0.117f }, .width = 0.4f, .tailAt = Point { 0.35f, 0.33f } });
-    co_await kuni(Say { .text = "Потому что вам не нравится.", .at = Point { 0.833f, 0.567f }, .width = 0.3f, .tailAt = Point { 0.86f, 0.32f } });
+    co_await kuni(Say { .text = "Потому что вам не нравится.", .at = Point { 0.64f, 0.5f }, .width = 0.26f, .tailAt = Point { 0.8f, 0.32f } });   // on the wall left of her face: under it the balloon lay on her chest and folded hands (w28 e p30)
     // the same dining room, his wince drawn: on still_ear the command was in a wood-panelled room with no face of his
     // (full-w7-F, both readers). He stands up on the right frame (read first), the wait on her face on the left one
     panel({ .rect = { 0.45f, 0.38f, 0.55f, 0.26f }, .bg = img::ch6::dining_wince, .focus = { 0.42f, 0.4f }, .zoom = 1.3f });
@@ -80,7 +80,7 @@ Scene<> ch6Instrument(Ledger& L) {
     co_await papik(Say { .text = "…Куня?", .at = Point { 0.24f, 0.1f }, .tailAt = Point { 0.5f, 0.32f } });
     // her face, not the apron (k1), in the evening study she stands in
     panel({ .rect = { 0, 0.4f, 0.45f, 0.6f }, .bg = img::ch6::second_study, .focus = { 0.5f, 0.32f }, .zoom = 1.8f });
-    co_await kuni(Say { .text = "Чем ещё могу помочь, господин?", .at = Point { 0.475f, 0.86f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.55f } });   // lower, tail to her chin: at 0.8 the tail stopped at her face right by the box (TAILLESS); at 0.4 it ended on her face (TAIL_FACE) (w20 e)
+    co_await kuni(Say { .text = "Чем ещё могу помочь, господин?", .at = Point { 0.5f, 0.13f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.3f } });   // on the empty wall over her head, off her folded hands (w35 e p32);   // lower, tail to her chin: at 0.8 the tail stopped at her face right by the box (TAILLESS); at 0.4 it ended on her face (TAIL_FACE) (w20 e)
 
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::prologue::ai1, .focus = { 0.5f, 0.45f } });

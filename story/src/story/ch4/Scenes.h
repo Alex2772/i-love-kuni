@@ -1,6 +1,6 @@
 #pragma once
 
-/// Folder `ch4/` (one author): chapter 4 «Мэй» + interlude III «жаль» / «Невидимка». Ownership: docs/STORY_ARCH.md.
+/// Folder `ch4/` (one author): chapter 5 «Мэй» + interlude III «жаль» / «Невидимка». Ownership: docs/STORY_ARCH.md.
 #include "story/events/Ch4.h"
 
 namespace story {
@@ -14,8 +14,9 @@ kn::Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv
 AStringView quoteOf(const Ch3Result& ch3, const ch4::Mei& mei);
 kn::Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3);                       // 4.3
 kn::Scene<> ch4Sister();                                                                     // 4.3б «к сестре»: Kuni decides «я с тобой»
-/// Chapter 5 «Мастерская» opens here: the morning, «ну чё, идёшь на аэрографию?», go or stay home.
+/// Chapter 6 «Мастерская» opens here: the morning, «ну чё, идёшь на аэрографию?», go or stay home.
 kn::Scene<ch4::Airbrush> ch4Morning(Ledger& L);
+kn::Scene<ch4::Airbrush> ch4Door(Ledger& L);   // 6.0б «Сборы»: the clicker «лень» at the front door
 kn::Scene<> ch4HomeDay();                                                                    // AirbrushStay: the day at home instead
 kn::Scene<> ch4Workshop(Ledger& L);                                                          // AirbrushGo
 kn::Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2);                               // 4.5

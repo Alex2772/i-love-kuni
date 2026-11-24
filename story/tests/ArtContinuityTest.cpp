@@ -5,7 +5,11 @@
 //    may use such a picture (the cat left, the next panel still shows him).
 //  - `- time: morning|day|evening|night|none`: the light in the picture; inside one scene file the light may change from
 //    day to dark (or back) only after a line of text that says so («Вечером», «к ночи», «рассвело»): the text sets the
-//    time of day, the art follows it, never the other way round.
+//    time of day, the art follows it, never the other way round. Only the text the reader sees counts: words in string
+//    literals, phone clocks and the scene helpers called in between, not in `//`/`/* */` comments; each top-level
+//    function starts afresh (file order is not story order). A frame out of the scene's time is wrapped in
+//    `montage(img::…)` (the «Помнишь?» memories, a sepia flashback, the epilogue fates) or `farSide(img::…)` (the far
+//    end of a call in another time zone) and skipped: its light is its own. Debt: story/tests/light_change_debt.txt.
 //    Every picture the story uses carries the tag (`none` = no light cue, e.g. the white room), so these checks can't
 //    skip it silently: EveryUsedPictureSaysItsTimeOfDay, debt in story/tests/untimed_art_debt.txt.
 //  - `- world: house|irl`: Kuni's house or the real world; one page never mixes them (a mansion phone shot on a page of
@@ -13,7 +17,7 @@
 //  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::PINK_HAIR). Every picture of her in the chapters
 //    after the cabinet (docs/art/ch7.md) has the twin unless `- hair: hidden`, and the code shows either one only
 //    through story::hair(L, id, id_pink): «в зеркале розовые, через страницу опять голубые» can't come back.
-//  - `<id>_conf`: her own look from Глава 9 8.1 on (Moment::CONFIDENT_LOOK, only at high self). Every picture of her
+//  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::CONFIDENT_LOOK, only at high self). Every picture of her
 //    in the scenes after the reveal has the twin unless `- outfit: hidden`, and is shown only through
 //    story::look(L, id, id_pink, id_conf, id_conf_pink) (a missing pink twin passes the picture itself).
 //  - `- screen:` of a picture that `screen()` draws on is big enough to read the text (area >= 1.2% of the picture).
@@ -127,6 +131,83 @@ std::map<std::string, Art> readArt(const fs::path& root) {
 
 size_t indentOf(const std::string& l) { return l.find_first_not_of(' '); }
 
+/// What the reader sees of each line: the contents of its string literals, joined by spaces. Comments (`//`, `/* */`
+/// across lines) and code are dropped: a «// вечером у камина» note is not a caption.
+std::vector<std::string> literalsOf(const std::vector<std::string>& lines) {
+    std::vector<std::string> r;
+    bool blockComment = false;
+    for (const auto& l : lines) {
+        std::string text;
+        for (size_t k = 0; k < l.size(); ++k) {
+            if (blockComment) {
+                if (l.compare(k, 2, "*/") == 0) {
+                    blockComment = false;
+                    ++k;
+                }
+                continue;
+            }
+            if (l.compare(k, 2, "//") == 0) break;
+            if (l.compare(k, 2, "/*") == 0) {
+                blockComment = true;
+                ++k;
+                continue;
+            }
+            if (l[k] == '\'') {   // a char literal: '"' is not a string
+                for (++k; k < l.size() && l[k] != '\''; ++k) k += l[k] == '\\';
+                continue;
+            }
+            if (l[k] != '"') continue;
+            text += ' ';
+            for (++k; k < l.size() && l[k] != '"'; ++k) {
+                if (l[k] == '\\') ++k;
+                if (k < l.size()) text += l[k];
+            }
+        }
+        r.push_back(std::move(text));
+    }
+    return r;
+}
+
+/// The `img::act::id` uses of a line that stand in the scene's time: not inside `montage(…)` / `farSide(…)`, frames of
+/// their own time.
+/// A top-level definition opens on this line (`Scene<> video() {`, `KN_SANDBOX(x) {`): the order of functions in a file
+/// is not the order of the story (YaraShop's Saturday workshop stands below the evening homecoming it comes before).
+bool opensDefinition(const std::string& l) {
+    return !l.empty() && l[0] != ' ' && l[0] != '/' && l[0] != '#' && l[0] != '}' && l.find('(') != std::string::npos && l.ends_with("{");
+}
+
+/// The visible text of each scene helper defined in the file, by name (`catBack` → «К утру кулеры стихают.»): a call
+/// to it between two pictures shows its captions there.
+std::map<std::string, std::string> helperTexts(const std::vector<std::string>& lines, const std::vector<std::string>& text) {
+    static const std::regex def(R"(^(?:static )?Scene<[^>]*> (\w+)\()");
+    std::map<std::string, std::string> r;
+    for (size_t i = 0; i < lines.size(); ++i) {
+        std::smatch m;
+        if (!std::regex_search(lines[i], m, def)) continue;
+        auto& t = r[m[1]];
+        for (size_t j = i; j < lines.size() && (j == i || lines[j].rfind('}', 0) != 0); ++j) t += text[j];
+    }
+    return r;
+}
+
+std::vector<std::smatch> presentUses(const std::string& line) {
+    static const std::regex use(R"(img::(\w+)::(\w+))");
+    std::vector<std::pair<size_t, size_t>> montages;   // [from, to) of each `montage(…)`
+    for (const std::string wrap : { "montage(", "farSide(" }) {
+        for (size_t at = line.find(wrap); at != std::string::npos; at = line.find(wrap, at + 1)) {
+            size_t end = at + wrap.size();
+            for (int depth = 1; end < line.size() && depth > 0; ++end) depth += line[end] == '(' ? 1 : line[end] == ')' ? -1 : 0;
+            montages.emplace_back(at, end);
+        }
+    }
+    std::vector<std::smatch> r;
+    for (std::sregex_iterator it(line.begin(), line.end(), use), end; it != end; ++it) {
+        const auto pos = size_t(it->position());
+        if (std::ranges::none_of(montages, [&](const auto& m) { return m.first <= pos && pos < m.second; })) r.push_back(*it);
+    }
+    return r;
+}
+
 }   // namespace
 
 TEST(ArtContinuity, PictureDoesNotShowWhatIsIntroducedLater) {
@@ -229,27 +310,56 @@ TEST(ArtContinuity, LightChangesOnlyAfterTextThatSaysSo) {
     const std::regex marker(R"((утр|Утр|вечер|Вечер|ночь|Ночь|ночи|ночью|стемнел|смеркал|рассвел|рассвет|закат|днём|Днём|полдень|через час|Через час|\d\d:\d\d))");
     const auto dark = [](const std::string& t) { return t == "evening" || t == "night"; };
     constexpr size_t CAPTION_REACH = 8;   // lines after the panel() where its first caption may stand
+    // known since comments stopped counting, `file picture previous  # why` (story/tests/light_change_debt.txt): say the
+    // change in a caption (or tag/wrap the picture) and delete the line; a listed one that passes fails
+    const auto storyDir = root / "story" / "src" / "story";
+    std::set<std::string> debt, debtSeen;
+    for (const auto& l : linesOf(root / "story" / "tests" / "light_change_debt.txt")) {
+        const auto entry = l.substr(0, l.find("  #"));
+        if (!entry.empty() && entry[0] != '#') debt.insert(entry);
+    }
     for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src")) {
         if (e.path().extension() != ".cpp") continue;
         const auto lines = linesOf(e.path());
+        const auto text = literalsOf(lines);
+        const auto file = fs::relative(e.path(), storyDir).generic_string();
+        const auto helpers = helperTexts(lines, text);
+        static const std::regex call(R"((\w+)\()");
+        const auto saysIt = [&](size_t j) {
+            if (std::regex_search(text[j], marker)) return true;
+            const auto code = lines[j].substr(0, lines[j].find("//"));
+            for (std::sregex_iterator it(code.begin(), code.end(), call), end; it != end; ++it) {
+                if (auto h = helpers.find((*it)[1]); h != helpers.end() && std::regex_search(h->second, marker)) return true;
+            }
+            return false;
+        };
         std::string prevTime, prevName;
         size_t prevLine = 0;
         for (size_t i = 0; i < lines.size(); ++i) {
-            std::smatch m;
-            if (!std::regex_search(lines[i], m, use)) continue;
+            if (opensDefinition(lines[i])) prevTime.clear();
+            const auto uses = presentUses(lines[i]);
+            if (uses.empty()) continue;
+            const auto& m = uses.front();
             auto a = art.find(m[1].str() + "::" + m[2].str());
             if (a == art.end() || a->second.time.empty()) continue;
             if (!prevTime.empty() && dark(prevTime) != dark(a->second.time)) {
                 bool said = false;
                 for (size_t j = prevLine; j <= i && !said; ++j) {
-                    said = std::regex_search(lines[j], marker);
+                    said = saysIt(j);
                 }
                 // …or the first caption on the new picture says it («Утром. Пустая половина кровати.» on the morning
-                // bed after the night balcony): the caption is read with the picture, not after it
+                // bed after the night balcony), or the clock of a phone drawn on it (`screen(phone("14:02", …))`): they
+                // are read with the picture, not after it
                 for (size_t j = i + 1; j < lines.size() && j <= i + CAPTION_REACH && !said && !std::regex_search(lines[j], use); ++j) {
+                    if (lines[j].find("screen(") != std::string::npos) said = std::regex_search(text[j], marker);
                     if (lines[j].find("narrate(") == std::string::npos) continue;
-                    said = std::regex_search(lines[j], marker);
+                    said = std::regex_search(text[j], marker);
                     break;
+                }
+                const auto key = file + " " + m[2].str() + " " + prevName;
+                if (!said && debt.contains(key)) {
+                    debtSeen.insert(key);
+                    said = true;
                 }
                 EXPECT_TRUE(said) << e.path().string() << ":" << i + 1 << ": «" << m[2] << "» is " << a->second.time << ", the previous picture «"
                                   << prevName << "» (line " << prevLine + 1 << ") is " << prevTime
@@ -259,6 +369,9 @@ TEST(ArtContinuity, LightChangesOnlyAfterTextThatSaysSo) {
             prevName = m[2];
             prevLine = i;
         }
+    }
+    for (const auto& d : debt) {
+        EXPECT_TRUE(debtSeen.contains(d)) << "«" << d << "» passes now: delete it from story/tests/light_change_debt.txt";
     }
 }
 
@@ -565,7 +678,7 @@ TEST(ArtContinuity, PinkHairTwinsGoThroughHair) {
 TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
     const auto root = repoRoot();
     const auto art = readArt(root);
-    // the scenes after Глава 9 8.1 (Quiet.cpp reveals the look; Remember.cpp is flashbacks to before it). Party and Balcony are
+    // the scenes after «Утро» 8.1 (Quiet.cpp reveals the look; Remember.cpp is flashbacks to before it). Party and Balcony are
     // the 🐾 epilogue's evening: she was back in the maid dress on his phone there (full-w5-G p39–44)
     for (const char* f : { "Quiet", "Clock", "Porch", "Name", "WhoAmI", "Final", "Epilogues", "EpiloguePaw", "EpilogueJumpNika",
                            "EpilogueJumpYara", "Stinger", "Party", "Balcony" }) {

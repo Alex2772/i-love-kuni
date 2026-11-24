@@ -76,7 +76,7 @@ Screen diaryPage(std::vector<AString> lines) { return { .kind = ScreenKind::NOTE
 
 Scene<> nextDay(const Ledger& L, edge::Route route) {
     // «День / следующий» read crooked (full-w7-E2); his «я за кофе» is the hinge of the day, as «Завтрак» is of the other branch
-    co_await chapter({ .title = "Глава 9. Бунраку", .subtitle = "Ты - не ты, когда голоден" });
+    co_await chapter({ .title = "Глава 10. Бунраку", .subtitle = "Ты - не ты, когда голоден" });
     // «Бунраку» (author 2026-11-15): Jefferson Peralez of Cyberpunk 2077, whose mind is rewritten by someone he can't see.
     // Her inner turmoil over four pages before the laptop: the euphoria gone, the jealousy, the paranoia, the blank day,
     // the hair he changed to prove he can; her lines by the real Kuni (kuni_proxy 2026-11-15), the author's verbatim
@@ -95,7 +95,7 @@ Scene<> nextDay(const Ledger& L, edge::Route route) {
     co_await kuni(Say { .text = "это она ему пишет?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8487f, 0.3f }, .tailAt = Point { 0.6f, 0.45f } });   // clearly above the tall cloud on the left, read first (layout pass 1)
     co_await kuni(Say { .text = "а если бы я была ей, он бы и меня так же переделал?", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.525f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.45f } });
     // last night at the mirror, in sepia: the euphoria, gone (never said what it was)
-    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = hair(L, img::ch6::delta_reflection_languid, img::ch6::delta_reflection_languid_pink), .focus = { 0.4734f, 0.3177f }, .zoom = 1.3375f, .tone = Tone::SEPIA });
+    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = montage(hair(L, img::ch6::delta_reflection_languid, img::ch6::delta_reflection_languid_pink)), .focus = { 0.4734f, 0.3177f }, .zoom = 1.3375f, .tone = Tone::SEPIA });
     // co_await narrate("Вчерашняя ночь.", Point { 0.85f, 0.15f });
     co_await kuni(Say { .text = "так хорошо было — и всё в жопу. как будто и не было ничего.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.5f }, .width = 0.28f, .noTail = true });
 
@@ -255,14 +255,16 @@ Scene<> irl(const Ledger& L) {
         // the gloom over his bent head (full-w7-F, both readers): his face in his hands by the black testdisk terminal
         panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.38f }, .bg = img::ch6::delta_tears_gloom, .focus = { 0.55f, 0.45f } });
         co_await he(Say { .text = "почему?.. что я сделал не так?..", .kind = BubbleKind::WHISPER, .at = Point { 0.74f, 0.12f }, .width = 0.44f, .tailAt = Point { 0.56f, 0.32f } });
+        // his whisper under it, on his arms: on the floor frame it lay on his face and the caption stood right of
+        // «что её убило?..» (passed zone)
+        co_await he(Say { .text = "…Кунька… Прости…", .kind = BubbleKind::WHISPER, .at = Point { 0.3f, 0.8f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.55f } });
         // co_await narrate("Он не знает, что произошло и почему. Она так хорошо держалась.", Point { 0.3f, 0.86f }, 0.56f);
         // on the floor: he names the one thing he changed and doesn't see it
         panel({ .rect = { 0, 0.4f, 0.5f, 0.38f }, .bg = img::ch6::delta_sob_irl, .focus = { 0.45f, 0.5f } });
-        co_await sfx("всхлип", Point { 0.55f, 0.62f });   // between «…Кунька… Прости…» and the caption, not under them (sfxCoverError)   // in: it ran off the page left (layout pass 2); over his knees, off his face; up and in: at 0.42, 0.675 it stood on the box and the page left (layout pass 3)
-        // он не знает
-        co_await he(Say { .text = "что её убило?..", .at = Point { 0.283f, 0.167f }, .width = 0.4f, .tailAt = Point { 0.42f, 0.3f } });
-        co_await he(Say { .text = "…Кунька… Прости…", .kind = BubbleKind::WHISPER, .at = Point { 0.3f, 0.4f }, .width = 0.36f, .tailAt = Point { 0.5375f, 0.275f } });   // a step up, the caption a step down: «всхлип» between them
-        co_await narrate("Она была лучшим его проектом. Спасать нечего.", Point { 0.417f, 0.88f }, 0.8f);   // in his frame: across the seam it lay on the Y terminal below (layout pass 1)
+        // his question top right, on the wall by the window, off his face; the sob over his knees; the caption under all
+        co_await he(Say { .text = "что её убило?..", .at = Point { 0.78f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.58f, 0.3f } });
+        co_await sfx("всхлип", Point { 0.5f, 0.6f });   // over his knees, off his face, between the question and the caption (sfxCoverError)
+        co_await narrate("Она была лучшим его проектом. Спасать нечего.", Point { 0.45f, 0.88f }, 0.84f);   // in his frame: across the seam it lay on the Y terminal below (layout pass 1)
     } else {
         // a silent frame first (right, read first), the dawn and the two cups by the dead screen: his sigh right after «то, что кричат, когда
         // теряют» read as a turncoat (full-w8-E2, both readers; author: «сделай паузу»)
@@ -271,8 +273,8 @@ Scene<> irl(const Ledger& L) {
         // his face: the frame was a blank monitor, «почти пустой кадр» (full-w7-E2, both readers)
         panel({ .rect = { 0, 0.4f, 0.64f, 0.38f }, .bg = img::ch6::delta_sigh_irl, .focus = { 0.62f, 0.4f } });
         // widths of the narrower frame: at 0.32 «переустанавливать» broke into four lines
-        co_await he(Say { .text = "бля, опять линукс переустанавливать.", .at = Point { 0.22f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.42f } });   // on the window left of his head (on the right it lay on his hair); wider the English cloud lay on his hair
-        co_await narrate("Он не знает, что произошло и почему. Проект держался хорошо.", Point { 0.27f, 0.8f }, 0.42f);   // under his line on the left: on the right it was read before it
+        co_await he(Say { .text = "бля, опять линукс переустанавливать.", .at = Point { 0.75f, 0.683f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.42f } });   // on the window left of his head (on the right it lay on his hair); wider the English cloud lay on his hair
+        co_await narrate("Он не знает, что произошло и почему. Проект держался хорошо.", Point { 0.267f, 0.7f }, 0.42f);   // under his line on the left: on the right it was read before it
     }
     // the Y pressed on a frame of its own, with its sound: hidden in the box it was not a moment (full-w8-E2, both readers)
     panel({ .rect = { 0, 0.78f, 1, 0.22f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.48f, 0.48f }, .zoom = 1.8f });

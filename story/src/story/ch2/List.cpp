@@ -55,61 +55,66 @@ Scene<> listTease() {
     co_await beat();   // he looks at the phone
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch2::list_papik_stunned, .focus = { 0.5f, 0.35f } });
     co_await papik(Say { .text = "египетская сила…", .at = Point { 0.575f, 0.15f }, .tailAt = Point { 0.46f, 0.33f } });   // a short tail towards his mouth, stops by his cheek: it ended on his face (the face mark was off his head) (w14 debt)
-    co_await papik(Say { .text = "от такого ахуя я аж баян вспомнил", .at = Point { 0.2f, 0.75f }, .width = 0.3f, .tailAt = Point { 0.3625f, 0.325f } });
+    co_await papik(Say { .text = "от такого ахуя я аж баян вспомнил", .at = Point { 0.15f, 0.47f }, .width = 0.27f, .tailAt = Point { 0.3625f, 0.325f } });   // on his shoulder by his jaw: on his chest the short tail stopped far under his mouth (w27 b p. 21)
 }
 
 }   // namespace
 
 Scene<ch2::List> ch2List(Ledger& L) {
-    music("assertive");   // her cheeky one (tools/music/aggro.py), from «В руках его телефон. Опять.» to «…особенно когда злится.» in 2.4, where `tender` takes over
+    music("assertive");   // her cheeky one (tools/music/aggro.py), from «В руках его телефон. Опять.» to the end of the list; ch2Sister stops it before «Вечер. Диван…» (author 2026-11-23)
     page(Transition::FADE);   // time passes (w15: вечер после утренней кухни)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::list_upside, .focus = { 0.5f, 0.45f } });
     // co_await narrate("Вечер. Она лежит на диване вверх ногами. Ноги на спинке, уши почти на полу.");
     co_await narrate("В руках его телефон. Опять.", Point { 0.1599f, 0.1196f });
-    co_await kuni(Say { .text = "а это чё за список?", .at = Point { 0.1599f, 0.65f }, .tailAt = Point { 0.5f, 0.55f } });
-
+    co_await kuni(Say { .text = "а это чё за список?", .at = Point { 0.1907f, 0.5f }, .tailAt = Point { 0.5f, 0.55f } });
+    // one breath with the question, on her side: on the phone frame it stuck out right of the question and its tail ran up through the frame (w29 b p. 10)
+    co_await kuni(Say { .text = "итак! участник номер один! требования к невесте!", .at = Point { 0.1599f, 0.725f }, .join = true, .noTail = true });
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::ch2::phone_kuni, .focus = { 0.5096f, 0.3716f }, .zoom = 1.4859f });
     screen(sc::list13(2, 0));
-    co_await kuni(Say { .text = "итак! участник номер один! требования к невесте!", .at = Point { 0.725f, 0.0359f }, .tailAt = Point { 0.73f, -0.05f } });   // her hands hold the phone from below
 
     panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::ch2::list_upside, .focus = { 0.3572f, 0.4989f }, .zoom = 1.6f });
     co_await kuni(Say { .text = "пункт первый. «не курит».", .at = Point { 0.375f, 0.1356f }, .tailAt = Point { 0.975f, 0.4125f } });
     co_await kuni(Say { .text = "я не курю. плюс.", .at = Point { 0.275f, 0.3f }, .join = true, .noTail = true });
     // under her lines, read after them: at the bottom of the phone frame it was read before «пункт первый» (w17b letterer p. 6)
-    co_await papik(Say { .text = "положи", .at = Point { 0.5f, 0.88f }, .tailAt = Point { 0.5f, 1.05f } });   // he is off the frame, below
+    co_await papik(Say { .text = "положи", .at = Point { 0.38f, 0.88f }, .tailAt = Point { 0.5f, 1.05f } });   // he is off the frame, below
 
     // two pages, cut after «а что такое «си»?»: on one page the nine boxes lay on the gutters and over the list (w17b letterer p. 7)
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch2::phone_kuni, .focus = { 0.5f, 0.45f } });
     screen(sc::list13(6, 1));
-    co_await kuni(Say { .text = "«живёт в моём городе». я живу в твоём доме. плюс плюс~", .at = Point { 0.8f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.45f } });   // to her hands
     // he speaks from off the frame: the box says whose voice it is, her rhyme answers him (reader review full-w1-B)
-    co_await narrate("Он, не поднимая глаз:", Point { 0.17f, 0.15f }, 0.24f);
-    co_await papik(Say { .text = "си", .at = Point { 0.15f, 0.38f }, .tailAt = Point { -0.05f, 0.6f } });   // off the left edge: he is not in the frame
+    // her «плюс плюс» first, top right; his «си» answers it (C++ → C), so his box and «си» go left and lower: with them
+    // on the right on top his answer was read before her joke (w36 b p. 11)
+    co_await kuni(Say { .text = "«живёт в моём городе». я живу в твоём доме. плюс плюс~", .at = Point { 0.8f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.45f } });   // to her hands
+    co_await narrate("Он, не поднимая глаз:", Point { 0.17f, 0.5f }, 0.24f);
+    co_await papik(Say { .text = "си", .at = Point { 0.15f, 0.7f }, .tailAt = Point { -0.05f, 0.85f } });   // off the left edge: he is not in the frame
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch2::list_upside_close, .focus = { 0.5f, 0.54f } });
-    co_await kuni(Say { .text = "хуй соси! а что такое «си»?", .at = Point { 0.1f, 0.5f }, .width = 0.18f, .tailAt = Point { 0.2f, 0.2f } });
+    co_await kuni(Say { .text = "хуй соси! а что такое «си»?", .at = Point { 0.13f, 0.28f }, .width = 0.18f, .tailAt = Point { 0.34f, 0.05f } });   // high on her hair, level with her (upside-down) grin: lower down the short tail pointed up the frame edge (w27 b p. 11)
+
+    // two pages: on one the six clouds lay around the phone and «хм» on his fingertips (w26b letterer p. 12); his line
+    // goes on her upside down on the sofa with the phone up, her reading on the phone, the answer about Izya on the next
+    // page
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::cs_lime, .focus = { 0.55f, 0.3f }, .zoom = 1.5f });
+    // the same tag as on the page before, right then left: nothing of hers follows in this frame
+    co_await narrate("Он, не поднимая глаз:", Point { 0.83f, 0.1f }, 0.24f);
+    co_await papik(Say { .text = "губой тряси! язык. у него тоже есть плюсы.", .at = Point { 0.17f, 0.45f }, .width = 0.26f, .tailAt = Point { -0.05f, 0.6f } });   // off the left edge, as «си» on the page before
+    // the phone at the crop of the page before (a third page of it would be a stuck frame: RepeatedFrameTest)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::phone_kuni, .focus = { 0.5f, 0.45f } });
+    screen(sc::list13(9, 7));
+    co_await kuni(Say { .text = "хм", .at = Point { 0.86f, 0.08f }, .noTail = true });
+    co_await kuni(Say { .text = "«не ебёт мозг». ну… плюс. на сегодня.", .at = Point { 0.83f, 0.325f }, .join = true, .width = 0.28f, .tailAt = Point { 0.62f, 0.3f } });   // above his fingers, to her hands
+    screen(sc::list13(13, 12));
+    co_await kuni(Say { .text = "«смотрит еврея Изю»", .at = Point { 0.15f, 0.42f }, .width = 0.24f, .noTail = true });   // under the height of «не ебёт мозг» (read after it), left of the phone, off line 13 it reads (w17b letterer); one cloud with «это кто?», its tail is there
+    co_await kuni(Say { .text = "это кто?", .at = Point { 0.125f, 0.6f }, .join = true, .width = 0.18f, .tailAt = Point { 0.32f, 0.62f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::ch2::phone_kuni, .focus = { 0.5f, 0.45f } });
-    screen(sc::list13(6, 1));
-    // the same tag as on the page before: off the right edge alone the reader lost whose it is (w18b reader); on the
-    // left it broke the order, everything after it is on the right
-    co_await narrate("Он, не поднимая глаз:", Point { 0.83f, 0.08f }, 0.24f);
-    co_await papik(Say { .text = "губой тряси! язык. у него тоже есть плюсы.", .at = Point { 0.83f, 0.33f }, .width = 0.26f, .tailAt = Point { 1.04f, 0.42f } });   // off the right edge, inside the page: off the top it left the page (w17b letterer)
-    co_await kuni(Say { .text = "хм", .at = Point { 0.85f, 0.55f }, .noTail = true });
-    screen(sc::list13(9, 7));
-    co_await kuni(Say { .text = "«не ебёт мозг». ну… плюс. на сегодня.", .at = Point { 0.84f, 0.75f }, .join = true, .width = 0.24f, .tailAt = Point { 0.66f, 0.68f } });   // to her hands
-    screen(sc::list13(13, 12));
-    co_await kuni(Say { .text = "«смотрит еврея Изю»", .at = Point { 0.17f, 0.78f }, .width = 0.24f, .noTail = true });   // left of the phone, off line 13 it reads (w17b letterer); one cloud with «это кто?», its tail is there
-    co_await kuni(Say { .text = "это кто?", .at = Point { 0.17f, 0.93f }, .join = true, .width = 0.18f, .tailAt = Point { 0.36f, 0.9f } });
-
-    panel({ .rect = { 0.5f, 0.62f, 0.5f, 0.38f }, .bg = img::ch2::list_upside, .focus = { 0.35f, 0.5f }, .zoom = 1.8f });
-    // co_await narrate("Пауза.", Point { 0.1761f, 0.0631f });
-    co_await papik(Say { .text = "блогер. чтоб было о чём поговорить.", .at = Point { 0.42f, 0.33f }, .width = 0.56f, .tailAt = Point { 1.05f, 0.12f } });   // he is off the right edge (the page edge): to the left the tail went to the panel with only her (w18b letterer)
-    co_await kuni(Say { .text = "это вообще требование или фетиш?", .at = Point { 0.35f, 0.825f }, .tailAt = Point { 0.925f, 0.65f } });
-    panel({ .rect = { 0, 0.62f, 0.5f, 0.38f }, .bg = img::ch2::list_upside, .focus = { 0.6f, 0.4f }, .zoom = 1.5f });
-    co_await kuni(Say { .text = "о. а «настоящая» нету.", .at = Point { 0.625f, 0.2f }, .noTail = true });
-    co_await kuni(Say { .text = "значит, подхожу~", .at = Point { 0.55f, 0.4f }, .join = true, .tailAt = Point { 0.32f, 0.6f } });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch2::list_upside, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "блогер. чтоб было о чём поговорить.", .at = Point { 0.84f, 0.17f }, .width = 0.28f, .tailAt = Point { 1.05f, 0.25f } });   // he is off the right edge (the page edge), the tail out of it (author 2026-11-23: it reads as his line)
+    co_await kuni(Say { .text = "это вообще требование или фетиш?", .at = Point { 0.2f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.44f, 0.52f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch2::list_upside, .focus = { 0.5f, 0.55f }, .zoom = 1.8f });
+    co_await kuni(Say { .text = "о. а «настоящая» нету.", .at = Point { 0.85f, 0.2f }, .width = 0.22f, .noTail = true });
+    co_await kuni(Say { .text = "значит, подхожу~", .at = Point { 0.84f, 0.46f }, .join = true, .width = 0.2f, .tailAt = Point { 0.66f, 0.62f } });
     // the one honest beat: why she cannot be «the one» on his list (reader review full-w3-B, reader 03); the thought
     // trails off the frame to him on the right
     // co_await papik(Say { .text = "Пункт ноль не записывают. Он и так понятен: настоящая.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.74f }, .width = 0.7f, .tailAt = Point { 0.9f, 1.05f } });   // wide and higher: the narrow cloud ran off the page; its dots go off the bottom: to the right they ran into «фетиш?» of the next frame (full-w5-B p. 8)
@@ -148,7 +153,7 @@ Scene<ch2::List> ch2List(Ledger& L) {
         co_await papik(Say { .text = "а тебе всё сразу расскажи", .at = Point { 0.4f, 0.175f }, .tailAt = Point { 0.22f, -0.05f } });   // she looks at him: off the bottom
         co_await kuni(Say { .text = "ну да. я ж тут живу.", .at = Point { 0.35f, 0.475f }, .tailAt = Point { 0.625f, 0.5625f } });
         // she turns the phone to him, upside down on the sofa: phone_kuni was the frame of the two pages before
-        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::list_show, .focus = { 0.5f, 0.5f } });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::list_show, .focus = { 0.553f, 0.5f } });
         screen(sc::list13(13, 10));
         co_await kuni(Say { .text = "так. не курю, живу тут, дома сижу, аниме — я сама аниме.", .at = Point { 0.85f, 0.235f }, .tailAt = Point { 0.7125f, 0.8f } });   // to her upside-down face under the phone
         co_await kuni(Say { .text = "готовлю, чистая, мозг не ебу, про деньги не спрашиваю. и первая сказала тебе «доброе утро».", .at = Point { 0.7883f, 0.625f }, .join = true, .width = 0.42f, .noTail = true });   // wider, so shorter: the narrow cloud climbed over «я сама аниме» (layout pass 1)

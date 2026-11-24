@@ -15,7 +15,7 @@ Scene<tarot::Result> tarotCh2(TarotArgs args) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::tarot::table, .focus = { 0.5f, 0.5f } });
     co_await narrate("Вечером она зовёт его к себе в комнатку.", Point { 0.8926f, 0.2f });
     co_await kuni(Say { .text = "смотри, что я нашла в тумбочке! таро!", .at = Point { 0.575f, 0.2f }, .tailAt = Point { 0.75f, 0.45f } });   // left of the caption: at 0.634 it lay over it (layout pass 1)
-    co_await papik("Я в эту хуйню не верю", Point { 0.2f, 0.8f }, 0.2f);
+    co_await papik(Say { .text = "Я в эту хуйню не верю", .at = Point { 0.45f, 0.47f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.3f } });   // on the window between them, a short tail to his face: under his crossed arms the tail ran over the whole figure (w28b2 p. 29, third run)
     // her close-up on the right (read first), his answer on his own frame left of it: on her close-up it had nobody to
     // come from (SpeakerInFrameTest, w14 debt)
     panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::tarot::table, .focus = { 0.73f, 0.45f }, .zoom = 1.5f });

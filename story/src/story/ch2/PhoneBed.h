@@ -13,22 +13,16 @@ namespace story {
 struct BedShot {
     kn::Ref<kn::Image> bed;    // Kuni in bed, the phone in her hands
     kn::Ref<kn::Image> flat;   // the same phone straight on, the chat on it
+    bool chatFirst = false;    // the chat on the right, read before her face (phoneBedChatFirst())
 };
 inline const BedShot WIDE { .bed = img::inv2::phone_bed, .flat = img::inv2::phone_flat };
-inline const BedShot CLOSE { .bed = img::inv2::phone_bed_close, .flat = img::inv2::phone_flat_hand };
+/// The answer page: her own message is on the chat, so the chat goes first (right), her face reacts after it. On the left
+/// it was read after the face (w24 d: her sad face before «игра классная, но сыровата»).
+inline const BedShot CLOSE { .bed = img::inv2::phone_bed_close, .flat = img::inv2::phone_flat_hand, .chatFirst = true };
 /// The wide shot without her smile: a message that hurts (full-w8-B pp. 56, 60: she smiled at «я тупая?»).
 inline const BedShot WORRIED { .bed = img::inv2::phone_bed_worried, .flat = img::inv2::phone_flat };
 
-/// A panel row at `r`: the flat phone (left, shows `chat`) and Kuni in bed (right). The bubbles that follow land on Kuni.
-inline void phoneBed(kn::Rect r, kn::Screen chat, float zoom = 1.f, kn::Point focus = { 0.5f, 0.5f }, const BedShot& shot = WIDE) {
-    const float flatW = r.w * 0.4f;
-    // manga order: right to left; the phone is silent, so the bubbles that follow stay on Kuni
-    kn::panel({ .rect = { r.x + flatW, r.y, r.w - flatW, r.h }, .bg = shot.bed, .focus = focus, .zoom = zoom });
-    kn::panel({ .rect = { r.x, r.y, flatW, r.h }, .bg = shot.flat, .focus = { 0.5f, 0.5f }, .silent = true });
-    kn::screen(std::move(chat));
-}
-
-/// phoneBed() with the chat on the right, read first: for a thought that answers the chat (letterer w17 b p. 64: on the
+/// A phone-in-bed row with the chat on the right, read first: for a thought that answers the chat (letterer w17 b p. 64: on the
 /// left the chat was read after her answer to it).
 inline void phoneBedChatFirst(kn::Rect r, kn::Screen chat, float zoom = 1.f, kn::Point focus = { 0.5f, 0.5f }, const BedShot& shot = WIDE) {
     const float flatW = r.w * 0.4f;
@@ -36,6 +30,19 @@ inline void phoneBedChatFirst(kn::Rect r, kn::Screen chat, float zoom = 1.f, kn:
     kn::panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = shot.flat, .focus = { 0.5f, 0.5f }, .silent = true });
     kn::screen(std::move(chat));
     kn::panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = shot.bed, .focus = focus, .zoom = zoom });
+}
+
+/// A panel row at `r`: the flat phone (left, shows `chat`) and Kuni in bed (right). The bubbles that follow land on Kuni.
+inline void phoneBed(kn::Rect r, kn::Screen chat, float zoom = 1.f, kn::Point focus = { 0.5f, 0.5f }, const BedShot& shot = WIDE) {
+    if (shot.chatFirst) {
+        phoneBedChatFirst(r, std::move(chat), zoom, focus, shot);
+        return;
+    }
+    const float flatW = r.w * 0.4f;
+    // manga order: right to left; the phone is silent, so the bubbles that follow stay on Kuni
+    kn::panel({ .rect = { r.x + flatW, r.y, r.w - flatW, r.h }, .bg = shot.bed, .focus = focus, .zoom = zoom });
+    kn::panel({ .rect = { r.x, r.y, flatW, r.h }, .bg = shot.flat, .focus = { 0.5f, 0.5f }, .silent = true });
+    kn::screen(std::move(chat));
 }
 
 /// A panel row at `r`: the hand-held phone of `bg` on the right (its glass stays blank), the same phone flat and straight

@@ -117,13 +117,17 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, bool kuniGone) {
         co_await narrate("Она не говорит «всё будет хорошо». Она просто сидит рядом, пока он не начинает говорить.");
         co_await narrate("Это тоже было «нет» — «нет, я не уйду».");
     } else {
-        panel({ .rect = { 0, 0, 1, 0.55f }, .bg = look(L, img::ch7::nika_holds_phone, img::ch7::nika_holds_phone_pink, img::ch7::nika_holds_phone_conf, img::ch7::nika_holds_phone_conf_pink), .focus = { 0.48f, 0.5f } });
-        // top left, then hers on her shoulder under her face, then Kuni's by the phone
-        co_await narrate("Она берёт телефон. Долго смотрит на экран.", Point { 0.617f, 0.133f }, 0.36f);
-        co_await nika(Say { .text = "привет. я Ника. мне сказали, ты умеешь говорить «нет».", .at = Point { 0.767f, 0.4f }, .width = 0.36f, .tailAt = Point { 0.87f, 0.15f } });
-        co_await kuni(Say { .text = "научилась у одной москвички. привет.", .at = Point { 0.17f, 0.45f }, .tailAt = Point { 0.44f, 0.45f } });
+        const auto holds = look(L, img::ch7::nika_holds_phone, img::ch7::nika_holds_phone_pink, img::ch7::nika_holds_phone_conf, img::ch7::nika_holds_phone_conf_pink);
+        // the screen she looks at, a strip of its own with the caption: in the wide shot the caption stood left of her
+        // line, and her line ran out right of it (passed zone)
+        panel({ .rect = { 0, 0, 1, 0.22f }, .bg = holds, .focus = { 0.52f, 0.45f }, .zoom = 1.8f });
+        co_await narrate("Она берёт телефон. Долго смотрит на экран.", Point { 0.8f, 0.5f }, 0.32f);
+        // hers top right under her head, then Kuni's by the phone
+        panel({ .rect = { 0, 0.22f, 1, 0.36f }, .bg = holds, .focus = { 0.48f, 0.5f } });
+        co_await nika(Say { .text = "привет. я Ника. мне сказали, ты умеешь говорить «нет».", .at = Point { 0.83f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.86f, 0.22f } });   // right of the phone, under her head: at 0.3 it lay on her face
+        co_await kuni(Say { .text = "научилась у одной москвички. привет.", .at = Point { 0.17f, 0.5f }, .tailAt = Point { 0.44f, 0.5f } });
         // not too smooth: a pause and her blush before she takes it (full-w8-H p44, both readers)
-        panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch7::e_tell_nika_blush, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
+        panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch7::e_tell_nika_blush, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
         co_await narrate("Она молчит. Дольше, чем надо.", Point { 0.84f, 0.1f }, 0.26f);
         co_await nika(Say { .text = "…ладно. вы мне нравитесь.", .at = Point { 0.8f, 0.36f }, .tailAt = Point { 0.56f, 0.42f } });
     }

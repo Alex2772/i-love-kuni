@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include "story/images/Edge.h"
+#include "story/images/Inv2.h"
 #include "story/images/Inv3.h"
 #include "story/images/Inv4.h"
 #include "story/images/Prologue.h"
@@ -164,21 +165,27 @@ Scene<> edgeEve() {
 Scene<> edgeAlarm() {
     music("night_kuni");   // the last tender thing in the chapter: it breaks off when the diary stops taking entries
     page(Transition::FADE);   // time passes (w15: два дня спустя, ночь)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv3::kuni_phone, .focus = { 0.5f, 0.47f } });
-    screen(sc::phone("03:14", { { "будильник", "проснись. подумай. напиши кому-нибудь." } }));
+    // the phone straight on beside her hands, so its text is read: fitted to the small tilted glass, the alarm and the chat
+    // list were too small to read (w24 d). Right to left: her hands and the buzz, then the alarm with nothing under it
+    panel({ .rect = { 0.4f, 0, 0.6f, 0.5f }, .bg = img::inv3::kuni_phone, .focus = { 0.4f, 0.47f } });
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.7f, 0.6f });   // the alarm is heard, not only said (reader review full-w7-E); in from the edge: the English «bzzz» was cut by the page right (layout pass 3)
+    co_await sfx("вжжж", Point { 0.45f, 0.7f });   // the alarm is heard, not only said (reader review full-w7-E)
     // two days on: «Ночь» right under «засыпает на середине» read as the movie night (reader review full-w8-E, both readers)
-    co_await narrate("Два дня спустя. Ночь. Он спит. Она нет. Будильник, как всегда.", Point { 0.8557f, 0.146f });
-    // «карточка» was a word nobody had met yet (reader review full-w5-E, both readers): the alarm, as on the screen
-    co_await narrate("Под будильником пусто. Страница дневника не всплыла.", Point { 0.1537f, 0.3047f });
+    co_await narrate("Два дня спустя. Ночь. Он спит. Она нет. Будильник, как всегда.", Point { 0.78f, 0.15f }, 0.4f);
+    panel({ .rect = { 0, 0, 0.4f, 0.5f }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f } });   // not silent: its box is on its own empty glass
+    screen(sc::phone("03:14", { { "будильник", "проснись. подумай. напиши кому-нибудь." } }));
+    // «карточка» was a word nobody had met yet (reader review full-w5-E, both readers): the alarm, as on the screen; the
+    // box on the empty glass under it, where the diary page would be
+    co_await narrate("Под будильником пусто. Страница дневника не всплыла.", Point { 0.5f, 0.6f }, 0.75f);
 
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv3::kuni_phone, .focus = { 0.5f, 0.43f }, .zoom = 1.3f });
+    // the chat list first (right), then her two thoughts over her hands (left)
+    panel({ .rect = { 0.6f, 0.5f, 0.4f, 0.5f }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f } });
     screen(sc::phone("03:14", { { "pubert", "был 4 часа назад" }, { "blunder", "был вчера" }, { "deleter", "был давно" } }));
-    co_await narrate("Она открывает список чатов. Все спят.", Point { 0.867f, 0.183f });
+    co_await narrate("Она открывает список чатов. Все спят.", Point { 0.5f, 0.82f }, 0.75f);
+    panel({ .rect = { 0, 0.5f, 0.6f, 0.5f }, .bg = img::inv3::kuni_phone, .focus = { 0.45f, 0.43f }, .zoom = 1.3f });
     // her head is above the frame (over her shoulder, the hair on the right): the trails go up to it
-    co_await kuni(Say { .text = "чё-то башка кругом идёт", .kind = BubbleKind::THOUGHT, .at = Point { 0.167f, 0.36f }, .tailAt = Point { 0.12f, -0.05f } });   // x in: the Russian cloud stood on the page edge (layout pass 3); lower: level with «Она открывает…» it was read first (w14 d)
-    co_await kuni(Say { .text = "ну ладно. подумаю тогда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.133f, 0.6f }, .tailAt = Point { 0.36f, 0.72f } });   // under the lowered cloud above (w14 d); the trail to her hand with the phone: its one dot hung in the page margin (w20 d, both readers)
+    co_await kuni(Say { .text = "чё-то башка кругом идёт", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.02f } });
+    co_await kuni(Say { .text = "ну ладно. подумаю тогда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.7f }, .width = 0.38f, .tailAt = Point { 0.5f, 0.8f } });   // the trail to her hand with the phone
 }
 
 Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
@@ -236,19 +243,17 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
         co_await kuni(Say { .text = t.thought, .kind = BubbleKind::THOUGHT, .at = Point { thoughtLeft(t.frames[2]), 0.84f }, .tailAt = TRAIL_CORNER });   // the trail inside the frame: at its edge the last circle hung over the page edge (w20 d)
     }
 
-    // Cut to the IRL screen (the player sees it, she does not): the diary writes to his disk, and the disk is full.
+    // Cut to the IRL screen (the player sees it, she does not): the diary writes to his disk, and the disk is full. One
+    // page of two wide frames, his screen over her diary: the box was lost beside the huge letters of a full-page
+    // terminal, and her diary had a page of its own for one thought (w24 d)
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.5f } });
-    screen(sc::terminal({ "./kuni", "Ошибка дневника: Закончилось место на диске" }, 6)); screenArea({ 0.2904f, 0.134f, 0.4225f, 0.569f });
-    co_await narrate("Она этого не видит.", Point { 0.72f, 0.6f }, 0.3f);   // on the black of the screen under the error: a small box on the keyboard was lost (w20 d, both readers)   // the error is on the screen: the box repeated it word for word (full-w5-E)
-
-
-    page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv4::diary_night, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.5f } });
+    screen(sc::terminal({ "./kuni", "Ошибка дневника: Закончилось место на диске" }, 8));
+    co_await narrate("Она этого не видит.", Point { 0.74f, 0.58f }, 0.3f);   // on the black under the error: the error is on the screen, the box does not repeat it (full-w5-E)
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::inv4::diary_night, .focus = { 0.5f, 0.53f } });   // the editor fills the frame height
     screenArea(screens::edge::DIARY_BESIDE_PEN);
     screen(sc::diary(oldPages(L)));
-
-    co_await kuni(Say { .text = "ну ладно. значит, подумаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1443f, 0.879f }, .tailAt = Point { 0.1443f, 1.05f } });
+    co_await kuni(Say { .text = "ну ладно. значит, подумаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.78f }, .width = 0.24f, .tailAt = Point { 0.15f, 1.05f } });
 
     // The lullaby stops here for good: from now on the horror has no music (silence, or the lullaby backwards).
     stopMusic();
@@ -257,11 +262,12 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     page();
     panel({ .rect = { 0.66f, 0, 0.34f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.5f, 0.5f } });
     co_await narrate("Она садится у двери кабинета. Заперто.", Point { 0.6315f, 0.1207f });
-    panel({ .rect = { 0.33f, 0, 0.33f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.65f, 0.35f }, .zoom = 1.4f });   // she lower, the door above her for the cloud (w14 d)
-    co_await kuni(Say { .text = "не запишу — оно останется. всё остаётся. где-то внутри.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.23f }, .tailAt = Point { 0.6f, 0.55f } });   // to her head; up on the door: low it covered her body and arms (w14 d)
-    panel({ .rect = { 0, 0, 0.33f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.72f, 0.52f }, .zoom = 1.8f });
-    // below the middle frame's cloud: at the top of the row it was read before «не запишу…» of the middle frame
+    // «думаю» goes on from «ну ладно, подумаю» of the page before, and «не запишу…» is what she thinks up: the two frames
+    // swapped, the close-up in the middle and the door frame on the left (w32 d: «не запишу» was read before «думаю»)
+    panel({ .rect = { 0.33f, 0, 0.33f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.72f, 0.52f }, .zoom = 1.8f });
     co_await kuni(Say { .text = "думаю. думаю. думаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.3f }, .tailAt = Point { 0.5f, 0.5f } });   // up on the wall above her head, the trail down to it: low it covered her arms and knees (w14 d)
+    panel({ .rect = { 0, 0, 0.33f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.65f, 0.35f }, .zoom = 1.4f });   // she lower, the door above her for the cloud (w14 d)
+    co_await kuni(Say { .text = "не запишу — оно останется. всё остаётся. где-то внутри.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.23f }, .tailAt = Point { 0.6f, 0.55f } });   // to her head; up on the door: low it covered her body and arms (w14 d)
     // her head is about to burst: everything she has thought tonight lies in it and there is nowhere to put it down
     sound("heartbeat");
     panel({ .rect = { 0.66f, 0.55f, 0.34f, 0.45f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.72f, 0.5f }, .zoom = 3.f });

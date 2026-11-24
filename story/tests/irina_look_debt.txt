@@ -4,23 +4,3 @@
 #   python3 -I tools/art/generate.py ch4/irina_paint_back_gun ch4/irina_paint_back ch4/irina_paint_still
 # check her face, hair (shaved LEFT temple + braid over the right shoulder) and coveralls, delete the line, lower
 # kDebtCeiling in the test. Only shrinks.
-ch4/workshop
-ch4/workshop_kuni          # edit of workshop
-ch4/irina_who
-ch4/irina_paint_back_gun   # base
-ch4/irina_paint_back
-ch4/irina_paint_still
-ch5/irina_look_old         # base
-ch5/irina_look
-ch5/irina_car_wait
-ch5/irina_keys_star        # only her sleeve: navy -> orange
-ch5/car_phone              # she is blurred behind the phone
-ch6/irina_pie
-ch7/ep_party_yara
-ch7/ep_party_yara_out
-ch7/wb_irina_draw          # base
-ch7/wb_irina
-ch7/irina_call_hand        # base
-ch7/irina_call
-ch7/irina_call_ask
-ch7/irina_call_smile

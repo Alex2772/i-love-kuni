@@ -8,7 +8,7 @@ using namespace kn;
 namespace story {
 
 Scene<> inv1Walk() {
-    page();
+    page(Transition::FADE);   // the next night: «Ночь.» opens the page now, the jump goes through the black (w22 a, Story.TimeJumpsFadeToBlack)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv1::chairs, .focus = { 0.5f, 0.45f } });
     // the night after ch1's morning: she wears the uniform she found that morning (w6a: «какая это ночь?»)
     // co_await narrate("Следующая ночь. Луна в окнах. Дом спит. Она — нет.", Point { 0.8864f, 0.15f });

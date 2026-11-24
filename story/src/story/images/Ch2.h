@@ -2,7 +2,7 @@
 
 #include <kn/Story.h>
 
-/// Chapter 2 «Тринадцать пунктов». Files: data/img/ch2/, prompts and layout hints: docs/art/ch2.md.
+/// Chapters 2 «Тринадцать пунктов» and 3 «Правда или действие». Files: data/img/ch2/, prompts and layout hints: docs/art/ch2.md.
 namespace story::img::ch2 {
 
 KN_IMAGE(ch2, tray);          // «доброе утро, мой господин~»: she is in his bedroom door with the tray (kuni-chapter-1)
@@ -44,6 +44,7 @@ KN_IMAGE(ch2, varya_asks);    // Varya asks Kuni her name, ears forward
 KN_IMAGE(ch2, palm);          // her palm: she counts her fingers
 KN_IMAGE(ch2, group);         // the four of them on the rug at the fireplace, pizza, cards
 KN_IMAGE(ch2, group_quiet);   // the same, Kuni has gone quiet over her cards (ch2/Dare, DareVarya)
+KN_IMAGE(ch2, group_grenade);  // the same, Barsuk eyes the card in his hand like a grenade (ch2/Dare, truth round)
 KN_IMAGE(ch2, group_silent);  // the same, everyone frozen: she kneels with the ring, Barsuk drops his pizza (ch2/Dare, round 3)
 KN_IMAGE(ch2, group_hug);     // Barsuk hugs Papik and Varya together (ch2/Dare)
 KN_IMAGE(ch2, kiss_close);    // Papik kisses Varya on the cheek, Barsuk behind them (ch2/Dare)

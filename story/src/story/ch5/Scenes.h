@@ -1,6 +1,6 @@
 #pragma once
 
-/// Folder `ch5/` (one author): chapter 5 «Запертая комната» (+ «На краю контекста», see Edge.h). Ownership: docs/STORY_ARCH.md.
+/// Folder `ch5/` (one author): chapter 8 «Запертая комната» (+ «На краю контекста», see Edge.h). Ownership: docs/STORY_ARCH.md.
 #include "story/events/Ch5.h"
 
 namespace story {
@@ -14,10 +14,10 @@ kn::Scene<> inv4Warmth(Ledger& L);
 
 kn::Scene<> ch5Overdo(Ledger& L);                                              // 5.7б the jab that goes too far (the crisis seed)
 
-/// Chapter 5 «Забота»: everything of the old chapter 5 except the locked room. Returns the part of the result that is filled here.
+/// Chapter 7 «Забота»: everything of the old chapter 5 except the locked room. Returns the part of the result that is filled here.
 kn::Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv2, const Inv3Result& inv3);
 
-/// Chapter 6 «Запертая комната»: another morning, the key, Vera. Right after the warmth, right before «На краю контекста»:
+/// Chapter 8 «Запертая комната»: another morning, the key, Vera. Right after the warmth, right before «На краю контекста»:
 /// all of it happens after her last diary entry, so she forgets it. Fills `door` and `vera` of the result.
 kn::Scene<> chapterLockedRoom(Ledger& L, Ch5Result& ch5);
 

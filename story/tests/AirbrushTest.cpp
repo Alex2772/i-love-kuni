@@ -1,0 +1,145 @@
+// Chapter 6 «Мастерская» opens with a choice (ch4/Morning.cpp, author 2026-11-23): go to the airbrush circle or stay
+// home. Staying home takes the airbrush out of the story entirely: no workshop, no paint shop, no Irina's car, no ch7
+// hood or Yara night, Yara never appears again and her ending is locked. Irina stays a person on the phone.
+#include <gtest/gtest.h>
+
+#include <kn/Director.h>
+#include <kn/Registry.h>
+
+#include "SharedWalk.h"
+
+#include <array>
+#include <filesystem>
+#include <fstream>
+#include <memory>
+#include <string_view>
+
+namespace {
+
+/// The options of the morning choice (Choice::text, without quotes, as the reader sees them).
+constexpr std::string_view STAY = "«да нее, дома остаёмся»";
+constexpr std::string_view GO = "«да, собираемся, выходим»";
+/// «да, собираемся, выходим», and then «…а, ну его» at the front door (the clicker «лень», ch4Door): home after all.
+constexpr std::string_view GAVE_UP = "Кликер: сдался";
+
+/// The scenes of the airbrush set: a panel made in one of them is the workshop line (Panel::origin).
+constexpr std::array AIRBRUSH_SCENES = {
+    "/ch4/Workshop.cpp:", "/ch4/Yara.cpp:",         "/ch4/Bumps.cpp:",  "/ch5/YaraShop.cpp:",
+    "/ch5/IrinaCar.cpp:", "/ch5/Workshop.cpp:",     "/ch7/Workshop.cpp:", "/ch7/Irina.cpp:",
+    "/ch7/Clash.cpp:",    "/ch7/EpilogueJumpYara.cpp:",
+};
+
+/// Her name in any case (not «ярко», «ярость»).
+bool namesYara(const AString& text) {
+    for (const char* form : { "Яра", "Яру", "Яре", "Ярой", "Яры" }) {
+        if (text.contains(form)) return true;
+    }
+    return false;
+}
+
+struct Seen {
+    size_t stayWalks = 0;
+    size_t goWalks = 0;
+    size_t gaveUpWalks = 0;   // of the stayWalks: said «выходим», then gave up at the door
+};
+
+/// Which road the current walk took: read once per page from the choices made before it (PageRecord::start).
+struct Road {
+    size_t page = 0;
+    bool stay = false;
+    bool go = false;
+
+    void update(const kn::Director& d, Seen& seen) {
+        const auto& pages = d.pages();
+        if (pages.size() == page) return;
+        if (pages.size() < page) *this = {};   // a new path
+        page = pages.size();
+        if (pages.empty() || stay) return;
+        for (const auto& c : pages.back().start.choices) {
+            if (c.text == STAY.data()) {
+                stay = true;
+                ++seen.stayWalks;
+            }
+            if (c.text == GO.data() && !go) {
+                go = true;
+                ++seen.goWalks;
+            }
+            if (go && c.text == GAVE_UP.data()) {
+                // «лень» won at the door: the road home, the first clicker after the morning choice is this one
+                go = false;
+                stay = true;
+                --seen.goWalks;
+                ++seen.stayWalks;
+                ++seen.gaveUpWalks;
+                return;
+            }
+        }
+    }
+};
+
+auto seen = std::make_shared<Seen>();
+
+kn::ExploreCheck airbrushGone() {
+    return [road = Road {}](const kn::Director& d) mutable -> AString {
+        road.update(d, *seen);
+        if (!road.stay) return {};
+        for (const auto& p : d.page().panels) {
+            for (const auto* scene : AIRBRUSH_SCENES) {
+                if (p.origin.contains(scene)) return "he stayed home in ch5, yet " + p.origin + " is on the page";
+            }
+            for (const auto& b : p.bubbles) {
+                if (b.speaker == "yara") return "he stayed home in ch5, yet Yara speaks: «" + b.text + "» (" + b.origin + ")";
+                if (namesYara(b.text)) return "he stayed home in ch5, yet Yara is named: «" + b.text + "» (" + b.origin + ")";
+            }
+            if (p.screen) {
+                for (const auto& n : p.screen->notifications) {
+                    if (n.from == "Яра" || namesYara(n.text)) return "he stayed home in ch5, yet Yara writes: «" + n.text + "»";
+                }
+            }
+        }
+        return {};
+    };
+}
+
+const size_t AIRBRUSH = walk::add("Airbrush.StayingHomeTakesTheWorkshopOut", airbrushGone, walk::startOnly);
+
+}   // namespace
+
+/// story::start() in coverage mode: on every path that answered «да нее, дома остаёмся» no airbrush scene is reached,
+/// Yara neither speaks nor is named, and her ending (EpilogueJumpYara) never comes. Both roads are walked.
+TEST(Airbrush, StayingHomeTakesTheWorkshopOut) {
+    const auto& r = walk::reports(AIRBRUSH).front().second;
+    for (const auto& e : r.errors) ADD_FAILURE() << e;
+    EXPECT_GT(seen->stayWalks, 0u) << "no walk stayed home: the choice in ch4/Morning.cpp is gone";
+    EXPECT_GT(seen->goWalks, 0u) << "no walk went to the workshop";
+    EXPECT_GT(seen->gaveUpWalks, 0u) << "no walk gave up to «лень» at the door (ch4Door)";
+}
+
+namespace {
+
+std::string sourceOf(const std::string& scene) {
+    for (std::filesystem::path p = std::filesystem::current_path();; p = p.parent_path()) {
+        const auto file = p / "story" / "src" / "story" / scene;
+        if (std::filesystem::exists(file)) {
+            std::ifstream f(file);
+            return { std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>() };
+        }
+        if (p == p.root_path()) break;
+    }
+    ADD_FAILURE() << scene << " not found above " << std::filesystem::current_path();
+    return {};
+}
+
+}   // namespace
+
+/// Before the morning choice of chapter 4 the reader learns twice that he airbrushes (author 2026-11-22: «до гл. 4 добавить 2+
+/// намёка»): Irina's «капот сам себя не покрасит» (ch2/Later.cpp), the hood on her photo and «не могу заставить себя пойти на
+/// аэрографию» (ch2/Sister.cpp), the plan «завтра на аэрографию» (ch4/Sister.cpp).
+TEST(Airbrush, HintsComeBeforeTheMorningChoice) {
+    size_t hints = 0;
+    for (const char* scene : { "ch2/Later.cpp", "ch2/Sister.cpp", "ch4/Sister.cpp" }) {
+        const auto text = sourceOf(scene);
+        if (text.find("капот") != std::string::npos || text.find("аэрографи") != std::string::npos) ++hints;
+    }
+    EXPECT_GE(hints, 2u);
+}

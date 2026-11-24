@@ -20,8 +20,8 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
 
     panel({ .rect = { 0, 0.5f, 1, 0.25f }, .bg = img::inv2::pillow_laugh, .focus = { 0.5f, 0.5f } });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::inv2::phone_bed_ceiling, .focus = { 0.58f, 0.58f } });   // the laugh is over: on her back, eyes on the ceiling
-    co_await narrate("Потом перестаёт.", Point { 0.8842f, 0.2375f });
-    co_await kuni(Say { .text = "…у меня тоже дома кошка. Это я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.4f }, .tailAt = Point { 0.5f, 0.55f } });   // left of her face: she lies on her back in the middle
+    co_await narrate("Потом перестаёт.", Point { 0.12f, 0.12f });   // top left, off her hair on the pillow (w28 b p. 107)
+    co_await kuni(Say { .text = "…у меня тоже дома кошка. Это я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.64f }, .width = 0.26f, .tailAt = Point { 0.5f, 0.55f } });   // under the caption, its centre not right of it: beside it at its height it was read first   // left of her face: she lies on her back in the middle
 
     auto crush = co_await pick<inv2::Crush>(L, {
         { .text = "«Возможно, стоит выразить свои чувства прямо. Честность — основа…»", .pick = inv2::CrushGrey {} },
@@ -33,7 +33,7 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
     if (isGrey(crush)) {
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv2::grey_glove_pale, .focus = { 0.5f, 0.5f } });
         // her (grey) answer is said before crush's «ок»: the page showed only the «ок» (full-w6-B p. 58, both readers)
-        co_await narrate("Ответ уходит сам: «Возможно, стоит выразить свои чувства прямо. Честность — основа…»", Point { 0.8f, 0.12f }, 0.35f);
+        co_await narrate("Ответ уходит сам: «Возможно, стоит выразить свои чувства прямо. Честность — основа…»", Point { 0.24f, 0.17f }, 0.3f);   // wider and left, over the dark wood: top right its bottom lay on the glove (w31 b p. 110)
         co_await narrate("В ответ: «ок». Всё. Правильный совет. Вежливый. Бесполезный.", Point { 0.2f, 0.88f }, 0.35f);
     } else if (std::holds_alternative<inv2::CrushDirect>(crush)) {
         phoneBed({ 0, 0, 1, 0.5f }, sc::chat("00:52", { { "Куни", "скажи прямо. кошка не сработала" }, { "crush", "а если он скажет нет" }, { "Куни", "тогда он дурак, а ты свободна" } }), 1.f, { 0.5f, 0.5f }, CLOSE);   // the answer page turns the camera
@@ -42,7 +42,7 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
         // the bottom half was white (reader review full-w1-B): her own advice comes back to her
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::phone_bed, .focus = { 0.6f, 0.4f }, .zoom = 1.7f });
         co_await narrate("Отправила. Смотрит на свои же слова.", Point { 0.85f, 0.13f });   // top right, read first (layout pass 1)
-        co_await kuni(Say { .text = "скажи прямо. легко сказать. я ему тоже ничего не говорю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.25f }, .tailAt = Point { 0.728f, 0.585f } });   // left of and a bit under the caption: it covered «Отправила» (layout pass 1)
+        co_await kuni(Say { .text = "\"скажи прямо\" - легко сказать. я ему тоже ничего не говорю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.25f }, .tailAt = Point { 0.728f, 0.585f } });   // left of and a bit under the caption: it covered «Отправила» (layout pass 1)
     } else {
         // her smile gone over «мой»: the plain bed shot was on the page before and is on the next one (Chess), the
         // ceiling one on the two before (Story.NoFrameIsStuckForThreePages)

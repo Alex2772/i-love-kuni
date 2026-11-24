@@ -2,8 +2,8 @@
 
 /**
  * @file
- * @brief Events of folder `ch2/`: chapter 2 «Тринадцать пунктов», chapter 3 «Чужие чаты», interlude II
- * «чем я могу вам помочь».
+ * @brief Events of folder `ch2/`: chapter 2 «Тринадцать пунктов», chapter 3 «Правда или действие», chapter 4 «Чужие
+ * чаты», interlude II «чем я могу вам помочь».
  * @details Docs: docs/chapters/02-thirteen.md, 03-chats.md, 02n-help.md. The first alternative is the canon one.
  */
 #include "story/events/Ch1.h"
@@ -38,6 +38,7 @@ struct ListAdmitted {   // «да хуйня это всё. защита» → Y
 };
 struct ListSnap {   // «отдай телефон»
     static constexpr Delta delta { .papikBondToKuni = -1 };
+    static constexpr Moment moment = Moment::LIST_SNAP;
 };
 struct ListScore9 {   // «а тебе всё сразу расскажи» — she scores herself 9 of 13
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -47,10 +48,12 @@ using List = std::variant<ListAdmitted, ListSnap, ListScore9>;
 // 2.4 «Ушко» — отступить / подразнить / остаться. «мяу» and «кс кс кс» always work after ch2 (ch6 checks them).
 struct EarBack {};
 struct EarTease {
+    static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
 struct EarScratch {
+    static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +1, .papikPerceivesKuniAsDaughter = +1 };
     static constexpr Moment moment = Moment::EAR_SCRATCH;
@@ -59,6 +62,7 @@ using Ear = std::variant<EarScratch, EarTease, EarBack>;
 
 // 2.6 «Поцелуй любого» (the truth-or-dare deck). Kuni's proposal with Varya's ring always follows.
 struct DareKuni {   // a kiss on the top of her head
+    static constexpr bool flirt = true;
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = +2, .papikPerceivesKuniAsDaughter = +1 };
     static constexpr Moment moment = Moment::KISS_HEAD;
@@ -112,6 +116,7 @@ struct PeekAsk {
 struct PeekSpy {   // she sees him in the spoon: «интересно?»
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
+    static constexpr Moment moment = Moment::PEEK_SPOON;
 };
 struct PeekLeave {
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -132,6 +137,7 @@ struct PubertSilent {};
 struct PubertExcused {   // «ну и правильно, чё ты»
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = -1 };
+    static constexpr Moment moment = Moment::PUBERT_EXCUSED;
 };
 using PubertScene = std::variant<PubertClean, PubertRoastLaugh, PubertScold, PubertSilent, PubertExcused>;
 
@@ -175,10 +181,12 @@ struct FlourBack {
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = +1 };
 };
 struct FlourTease {   // flour war
+    static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +1, .papikSelfCare = +1 };
 };
 struct FlourStay {   // «а вторая рука где была?»
+    static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +2 };
 };

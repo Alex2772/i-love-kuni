@@ -99,12 +99,13 @@ Scene<> loopRow(Ledger& L, Ch6Result& r) {
     // her frown over the empty page: the diary close-up was the frame of the page before and of the page after
     // the big diary of every other frame, not a small notebook (full-w7-E2, both readers)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = hair(L, img::ch6::stairs_frown_book, img::ch6::stairs_frown_book_pink), .focus = { 0.5f, 0.4f } });
-    co_await kuni(Say { .text = "…странный был день. как будто его не было.", .at = Point { 0.717f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.4f } });
+    co_await kuni(Say { .text = "…странный был день. как будто его не было.", .at = Point { 0.783f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.4f } });
     if (r.loop != ch6::Loop::HELD) co_return;
-    co_await narrate("Он помнит, как держал её на кухне. Как она сказала про рубашку.", Point { 0.84f, 0.64f }, 0.28f);   // higher: in English it ran off the page bottom (layout pass 1)   // right onto the wall, off the diary edge and her hand (w17 e)
+    co_await narrate("Он помнит, как держал её на кухне. Как она сказала про рубашку.", Point { 0.80f, 0.64f }, 0.28f);   // higher: in English it ran off the page bottom (layout pass 1)   // right onto the wall, off the diary edge and her hand (w17 e)
     r.loopTold = co_await choose<ch6::LoopTold>(L, {
-        { .text = "«вчера тебе было плохо. а я гулял»", .pick = ch6::LoopConfess {} },
-        { .text = "«вчера тебе было плохо. я был рядом»", .pick = ch6::LoopTell {} },
+        // the labels say which one is the truth: «я был рядом» is a lie (reports/choices_audit.md #63)
+        { .text = "«вчера тебе было плохо. а я гулял» (правду)", .pick = ch6::LoopConfess {} },
+        { .text = "«вчера тебе было плохо. я был рядом» (соврать)", .pick = ch6::LoopTell {} },
         { .text = "(промолчать)", .pick = ch6::LoopKeep {} },
     });
     page();
@@ -128,7 +129,7 @@ Scene<> ch6Erased(Ledger& L, Ch6Result& r) {
     // the time is said: the cabinet was the night before (🌙, author 2026-11-14), the day after this one is «Утро
     // следующего дня» in Crisis (reader review w1 E: the stairs and the morning after read in either order; full-w5-E2:
     // «тот же день, после кабинета» over the day hall after the night study)
-    co_await narrate("Утро после кабинета. Куня листает дневник.");
+    co_await narrate("Утро после кабинета. Куня листает дневник.", Point { 0.875f, 0.15f }, 0.22f);   // a narrow column in the corner: wider, the English lay on her ear (w34 e p15)
     // he is there, by her step (full-w5-E2: «он стоит рядом» and never drawn in his own chapter)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = hair(L, img::ch6::stairs_papik, img::ch6::stairs_papik_pink), .focus = { 0.72f, 0.4f }, .zoom = 1.6f });
     // top right, read first

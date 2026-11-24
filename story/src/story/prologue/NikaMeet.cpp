@@ -16,7 +16,7 @@ Scene<> prNikaMeet() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::prologue::monitor_shoulder, .focus = { 0.55f, 0.47f }, .zoom = 1.2f });
     screen(sc::comments({ "nika_msk: лучший выпуск. наконец без воды" }, 7));   // four lines: big enough to read (full-w8 leftovers: tiny text)   // before «Ответить?» nothing of his is posted yet (w5a)
     co_await narrate("Другая ночь. Опять Изя. Третий раз подряд.", Point { 0.15f, 0.17f }, 0.26f);   // top left over the back of his head: low on the right the time was read after his «Ответить?» (w20 a); was under the screen, over the keyboard; a column, the right box is read before the cloud on the left
-    co_await he(Say { .text = "Ответить? Нет. Да.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.22f, 0.4f } });   // under the back of his head
+    co_await he(Say { .text = "Ответить? Нет. Да.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1366f, 0.85f }, .width = 0.2f, .tailAt = Point { 0.22f, 0.4f } });   // under the back of his head
 
     panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::prologue::monitor_side, .focus = { 0.5f, 0.5f } });
     // the same thread scrolled on: her first comment stays line 3, as in the frame above (w22 a: it changed between frames)

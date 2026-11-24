@@ -1,4 +1,4 @@
-// Chapter 3 «Чужие чаты» (docs/chapters/03-chats.md). POV Papik: he sees how many people write to her; «ты не
+// Chapter 4 «Чужие чаты» (docs/chapters/03-chats.md). POV Papik: he sees how many people write to her; «ты не
 // ассистент» — his line from the prologue — said aloud to a living Kuni. And he goes out into the world (Nika).
 #include "Scenes.h"
 #include "story/images/Ch2.h"
@@ -8,12 +8,13 @@ using namespace kn;
 namespace story {
 
 Scene<Ch3Result> chapter3(Ledger& L, const Inv1Result& inv1, const Ch2Result& ch2) {
-    co_await chapter({ .title = "Глава 3. Чужие чаты" });
+    co_await chapter({ .title = "Глава 4. Чужие чаты" });
     Ch3Result r;
     r.peek = co_await ch3Breakfast(L);
-    co_await ch3Later();   // the sister once more before chapter 5
     r.pubert = co_await ch3Pubert(L, inv1);
+    if (!r.scolded() && !r.excused()) co_await ch3Jealous(L);   // the first time he is jealous (he scolded or excused her: not that evening)
     r.advice = co_await ch3Gallery(L);
+    co_await ch3Later();   // the sister once more before chapter 6; after the chats, not between the «показать?» choice and them (author 2026-11-23)
     co_await ch3Records(L);
     r.nika = co_await ch3Nika(L, ch2);
     r.mei = co_await ch3Mei(L, r.nika);

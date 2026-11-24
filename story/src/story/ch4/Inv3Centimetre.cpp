@@ -17,10 +17,10 @@ void cableInHand() { panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::cabl
 Scene<> still() {
     // the cable in his fist: cable_hand still has it hanging in the air over an empty hand (reader review w1-C)
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::cable_caught, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Она отпускает провод. Он падает ему в руку.", Point { 0.1476f, 0.1039f });
-    co_await he(Say { .text = "…а, вот", .at = Point { 0.12f, 0.28f }, .tailAt = Point { -0.05f, 0.3f } });   // his arm comes in from the left
-    co_await narrate("Он втыкает телефон, ложится. Капля стекает вниз и исчезает.", Point { 0.1383f, 0.4701f });
-    co_await kuni(Say { .text = "не видит меня. ну и чудненько — я ж это и проверяла.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.19f, 0.985f } });   // invisible: the trail goes down, never to his hand; it stops at the frame edge, below it it hung off the page (layout pass 1)
+    co_await narrate("Она отпускает провод. Он падает ему в руку.", Point { 0.15f, 0.117f });
+    co_await he(Say { .text = "…а, вот", .at = Point { 0.167f, 0.283f }, .tailAt = Point { -0.05f, 0.3f } });   // his arm comes in from the left
+    co_await narrate("Он втыкает телефон, ложится. Капля стекает вниз и исчезает.", Point { 0.15f, 0.467f });
+    co_await kuni(Say { .text = "не видит меня. ну и чудненько — я ж это и проверяла.", .kind = BubbleKind::THOUGHT, .at = Point { 0.167f, 0.85f }, .tailAt = Point { 0.19f, 0.985f } });   // invisible: the trail goes down, never to his hand; it stops at the frame edge, below it it hung off the page (layout pass 1)
 }
 
 Scene<> blow() {
@@ -73,7 +73,7 @@ Scene<inv3::Freeze> inv3Centimetre(Ledger& L) {
     co_await he(Say { .text = "…куда я зарядку дел", .at = Point { 0.5f, 0.66f }, .tailAt = Point { 0.33f, 0.55f } });   // he sits up in the double bed on the left: the box on the blanket right of him, after the caption
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::cable_air, .focus = { 0.5f, 0.5f } });
     co_await narrate("Провод у неё в руке. Телефон в другой. Оба видимые. Она успевает только одно: телефон на стол, экраном вниз.", Point { 0.833f, 0.25f });
-    co_await narrate("Провод так и висит в воздухе. Папик встаёт с кровати. Идёт прямо на неё.", Point { 0.4f, 0.167f }, 0.3f);
+    co_await narrate("Провод так и висит в воздухе. Папик встаёт с кровати. Идёт прямо на неё.", Point { 0.483f, 0.167f }, 0.3f);
     co_await kuni(Say { .text = "не дышать. не дышать. я горничная, я умею не существовать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.533f, 0.5f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.7f } });   // invisible: the trail leaves the frame by the right edge, away from his back; by his head it read as his (ThoughtOwnerTest, layout pass 2)
 
     // her thoughts are invisible like her: a cloud with no tail at the edge of the frame, never next to the cat or his

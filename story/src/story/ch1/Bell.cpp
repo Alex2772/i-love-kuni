@@ -70,8 +70,8 @@ Scene<ch1::Approach> ch1Bell(Ledger& L) {
 
     panel({ .rect = { 0.45f, 0.55f, 0.55f, 0.45f }, .bg = img::ch1::kuni_look, .focus = { 0.5f, 0.46f } });
     fx(Fx::FOCUS);
-    co_await narrate("Смотрит по-кошачьи. Оценивает.", Point { 0.26f, 0.1f }, 0.46f);   // in her close-up, where she looks: hung over the panel above, it lay on her curled up, face in her knees (rr2, rr3 p40)
-    co_await narrate("Не боится. Ни капли.", Point { 0.26f, 0.9f }, 0.48f);
+    co_await narrate("Смотрит по-кошачьи. Оценивает.", Point { 0.475f, 0.09f }, 0.62f);   // wide between her ears, on the crown: top left it lay on her left ear (w30 a p. 38)   // in her close-up, where she looks: hung over the panel above, it lay on her curled up, face in her knees (rr2, rr3 p40)
+    co_await narrate("Не боится. Ни капли.", Point { 0.22f, 0.87f }, 0.4f);   // left of the bell: the English box lay on it (w32 a p. 38)
 
     panel({ .rect = { 0, 0.55f, 0.45f, 0.45f }, .bg = img::ch1::porch_alert, .focus = { 0.45f, 0.5f } });   // attention lines, not gloom: «Проверим» is interest (w8a p40); his head in the frame: the trail ends on him, not by her in the panel above
     co_await papik(Say { .text = "Так. Так. Так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.3f }, .width = 0.5f, .tailAt = Point { 0.4f, 0.2f } });   // right of his head over the gate, inside the panel: «Не боится» next door stays readable

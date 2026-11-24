@@ -23,7 +23,7 @@ Scene<> c8Name(const Ledger& L, bool serious) {
         co_await narrate("Он не взрывается. Долго молчит.", Point { 0.72f, 0.09f }, 0.52f);   // wider: «взрыва-ется» broke (layout pass 1)
         co_await papik(Say { .text = "…да?", .at = Point { 0.14f, 0.9f }, .tailAt = Point { 0.42f, 0.66f } });
         panel({ .rect = { 0, 0.52f, 0.42f, 0.48f }, .bg = her, .focus = { 0.5f, 0.6f }, .zoom = 1.6f });   // her face up the frame (focus 0.6: still on her chin in w12 e): her answer lay on her mouth (full-w11 e)
-        co_await kuni(Say { .text = "ничего. просто послушай, как это звучит, когда не шутка.", .at = Point { 0.5f, 0.87f }, .width = 0.86f, .tailAt = Point { 0.5f, 0.55f } });
+        co_await kuni(Say { .text = "ничего. просто послушай, как это звучит, когда не шутка.", .at = Point { 0.5f, 0.87f }, .width = 0.86f, .tailAt = Point { 0.28f, 0.6f } });   // the tail up left of the collar: to the middle it ran into the bell (w33 e p71)
         co_return;
     }
     panel({ .rect = { 0, 0, 1, 1 }, .bg = look(L, img::ch7::m_serious_name, img::ch7::m_serious_name_pink, img::ch7::m_serious_name_conf, img::ch7::m_serious_name_conf_pink), .focus = { 0.5f, 0.4f } });
@@ -32,7 +32,7 @@ Scene<> c8Name(const Ledger& L, bool serious) {
         co_await narrate("Слово лежит между ними, как лишняя ступенька.");
     } else {
         co_await kuni(Say { .text = "эй", .at = Point { 0.683f, 0.067f }, .tailAt = Point { 0.6f, 0.3f } });
-        co_await papik(Say { .text = "что?", .at = Point { 0.433f, 0.067f }, .tailAt = Point { -0.05f, 0.66f } });
+        co_await papik(Say { .text = "что?", .at = Point { 0.5f, 0.067f }, .tailAt = Point { -0.05f, 0.66f } });
         co_await kuni(Say { .text = "ничего. эй.", .at = Point { 0.5f, 0.733f }, .tailAt = Point { 0.6f, 0.58f } });
     }
 }

@@ -27,10 +27,12 @@ struct LapBack {
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = +1 };
 };
 struct LapTease {
+    static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
 struct LapStay {   // the first purr
+    static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +1 };
     static constexpr Moment moment = Moment::FIRST_PURR;
@@ -55,6 +57,7 @@ struct MaidFree {   // «тебе не надо ничего отрабатыв�
 struct MaidOk {   // «ну давай» — she nods too fast, grey dress in the mirror
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
+    static constexpr Moment moment = Moment::MAID_GREY;
 };
 struct MaidNot {   // «оставайся, но не горничной» — she insists
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = -1 };

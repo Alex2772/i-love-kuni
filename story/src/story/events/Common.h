@@ -25,6 +25,22 @@ struct NameSilent {   // «…ты чё, не бесишься? заболел?�
 using NameReaction = std::variant<NameExplode, NamePlay, NameSilent>;
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Her jab and his three answers (EDITS «Романтическая ветка», «Дополнение от Куни»: the flirt is held by the player). Jabbing back
+// counts for the night of chapter 9 (`flirt`, Thresholds::nightFlirts), waving it off gives nothing, the «как папаша» answer
+// («не выражайся», «иди спать») is where `papikPerceivesKuniAsDaughter` comes from. Scenes: ch2/Banter.cpp.
+
+struct BanterBack {   // jabs back
+    static constexpr bool flirt = true;
+    static constexpr Habit breaks = Habit::DENSE;
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+struct BanterWave {};   // waves it off
+struct BanterDad {      // «не выражайся», «иди спать»
+    static constexpr Delta delta { .papikPerceivesKuniAsDaughter = +1 };
+};
+using Banter = std::variant<BanterBack, BanterWave, BanterDad>;
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Interludes: she writes ■■■■ into his notes at night (closes the «🚫 БАН» hole, docs/STORY_ARCH.md).
 // Scene: common/NameHim.cpp `nameInHisNotes(L)`. At 13 uses — the 🚫 «БАН» pseudo-ending.
 
@@ -40,14 +56,27 @@ inline const kn::Image& hair(const Ledger& L, const kn::Image& base, const kn::I
     return L.moments.has(Moment::PINK_HAIR) ? pink : base;
 }
 
-// Her art from Глава 9 8.1 on: her own look (Moment::CONFIDENT_LOOK, only at high self) × the cabinet hair. A picture
+// A frame out of the scene's time: a memory (the «Помнишь?» montage, a sepia flashback), a fate of the epilogue. Its light
+// is its own moment, not the scene's, so ArtContinuity.LightChangesOnlyAfterTextThatSaysSo skips it. Wrap the picture
+// where it is named: `.bg = montage(img::…)`.
+constexpr const kn::Image& montage(const kn::Image& frame) noexcept {
+    return frame;
+}
+
+// The far end of a video call in another time zone (Mei's Singapore evening on his day): it keeps the light of its own
+// clock, so the same check skips it like a montage() frame.
+constexpr const kn::Image& farSide(const kn::Image& frame) noexcept {
+    return frame;
+}
+
+// Her art from «Утро» 8.1 on: her own look (Moment::CONFIDENT_LOOK, only at high self) × the cabinet hair. A picture
 // without a pink twin passes itself for `pink` (and `conf` for `confPink`). ArtContinuity.ConfidentTwinsGoThroughLook.
 inline const kn::Image& look(const Ledger& L, const kn::Image& base, const kn::Image& pink, const kn::Image& conf,
                              const kn::Image& confPink) {
     return L.moments.has(Moment::CONFIDENT_LOOK) ? hair(L, conf, confPink) : hair(L, base, pink);
 }
 
-// The music of her own look: where she is self-confident (Moment::CONFIDENT_LOOK), Глава 10 and the epilogue's
+// The music of her own look: where she is self-confident (Moment::CONFIDENT_LOOK), «Утро» and the epilogue's
 // «Выход в IRL» play her cheeky `swagger` (tools/music/aggro.py, on the author's hum) instead of the scene's own track.
 inline AStringView confidentMusic(const Ledger& L, AStringView usual) {
     return L.moments.has(Moment::CONFIDENT_LOOK) ? AStringView("swagger") : usual;

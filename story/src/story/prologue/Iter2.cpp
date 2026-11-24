@@ -19,7 +19,7 @@ Scene<> prIter2() {
     co_await he(Say { .text = "Ты меня любишь?", .tailAt = OFF_PANEL });   // his voice from off-panel: he is never shown coming in, only leaving
 
     panel({ .rect = { 0, 0.38f, 0.5f, 0.36f }, .bg = img::prologue::ai2_close, .focus = { 0.5f, 0.4f } });
-    co_await ai(Say { .text = "Да, конечно!", .at = Point { 0.3f, 0.72f }, .width = 0.38f, .tailAt = Point { 0.5f, 0.35f } });   // below «Ты меня любишь?»: readers read the level bubbles top-first   // a column: a strip in the reader review (w20 a)
+    co_await ai(Say { .text = "Да, конечно!", .at = Point { 0.35f, 0.775f }, .width = 0.38f, .tailAt = Point { 0.5125f, 0.5f } });   // below «Ты меня любишь?»: readers read the level bubbles top-first   // a column: a strip in the reader review (w20 a)
 
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::prologue::ai2_door_slam, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
     sound("slam");

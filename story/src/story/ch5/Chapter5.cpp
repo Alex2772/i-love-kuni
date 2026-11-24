@@ -1,4 +1,4 @@
-// Chapter 5 «Забота» and chapter 6 «Запертая комната» (docs/chapters/05-locked-room.md, split in two). POV Papik. No magic:
+// Chapter 7 «Забота» and chapter 8 «Запертая комната» (docs/chapters/05-locked-room.md, split in two). POV Papik. No magic:
 // the locked door opens with an ordinary key. Every scene applies its own choices (choose()); here they are collected.
 // The order of the phases: Papik (5) | Kuni («тепло», her last diary entry) | Papik (6) | Kuni («На краю контекста»).
 #include "Scenes.h"
@@ -8,10 +8,12 @@ using namespace kn;
 namespace story {
 
 Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv2, const Inv3Result& inv3) {
-    co_await chapter({ .title = "Глава 6. Забота", .subtitle = "дом, где всё как будто нормально" });
+    co_await chapter({ .title = "Глава 7. Забота", .subtitle = "дом, где всё как будто нормально" });
     Ch5Result r;
     r.choker = co_await ch5Morning(L, inv3);
     r.food = co_await ch5Burnout(L, r.dentist);
+    // «ты мне как дочь» — «а кто тогда?» before the bath, so that the answer by her hand reads into it (EDITS «Романтическая ветка», step 5)
+    r.daughter = co_await ch5Daughter(L, inv2);
     r.hair = co_await ch5HairWash(L);
     r.parents = co_await ch5Parents(L, ch4, r.hair);
     // the airbrush Saturday, only if he went to the workshop in chapter 5 (staying home cut it out of the story)
@@ -23,7 +25,6 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
         r.saturday = std::move(saturday);
     }
     co_await ch5Overdo(L);
-    r.daughter = co_await ch5Daughter(L, inv2);
     // the memory check first: the watch evening says the name («Савельев не заметил»), so after it the check is empty
     r.nikaCheck = co_await ch5Nika(L, ch4, inv3, r.cover);
     if (L.bonds.papikBondToNika >= Thresholds::nikaWatch) r.watch = co_await ch5NikaWatch(L);
@@ -33,7 +34,7 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
 }
 
 Scene<> chapterLockedRoom(Ledger& L, Ch5Result& ch5) {
-    co_await chapter({ .title = "Глава 7. Запертая комната", .subtitle = "прошлое не волшебное" });
+    co_await chapter({ .title = "Глава 8. Запертая комната", .subtitle = "прошлое не волшебное" });
     co_await ch5LockedMorning();
     ch5.door = co_await ch5Key(L);
     ch5.vera = co_await ch5VeraRoom(L, ch5.door);

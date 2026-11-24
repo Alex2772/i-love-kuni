@@ -2,7 +2,7 @@
 
 /**
  * @file
- * @brief Events of folder `ch5/`: chapter 5 «Запертая комната» and interlude IV «Вторая».
+ * @brief Events of folder `ch5/`: chapter 8 «Запертая комната» and interlude IV «Вторая».
  * @details Docs: docs/chapters/05-locked-room.md, 05n-second.md. The first alternative is the canon one.
  */
 #include "story/events/Ch4.h"
@@ -27,6 +27,7 @@ struct DoorTold {   // open and tell (vera_told)
 struct DoorNotYours {   // «не твоё дело» — she sits at the door all night
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
+    static constexpr Moment moment = Moment::DOOR_NOT_YOURS;
 };
 struct DoorSilent {   // opens and steps away, tells through the door
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -66,10 +67,12 @@ struct DentistBooked {
 
 // 5.5 «Ванная» — отступить / подразнить / остаться / тормоз (stay blocked at daughter ≥ 6)
 struct HairStay {   // she dries his hair: «не дёргайся» — «сам не дёргайся»
+    static constexpr bool flirt = true;
     static constexpr Delta delta { .papikBondToKuni = +2 };
     static constexpr Moment moment = Moment::HAIR_MIRROR;
 };
 struct HairTease {
+    static constexpr bool flirt = true;
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
 struct HairBack {
@@ -203,6 +206,14 @@ struct CheckBluff {      // «Уверенно: Сергеев» and the other l
     AStringView name;
 };
 using NikaCheck = std::variant<CheckHonest, CheckExact, CheckBluff>;
+
+// 5.9 the end of her call: «приезжай как-нибудь». The first time he is offered the move (ch7.h Move is the second, the
+// ticket the third); the button «Переехать» runs away from the cursor (kn::runaway). He thinks «херовая идея» either way.
+struct MoveLater {};   // «Посмотрим.»
+struct MoveYes {       // «Переехать»
+    static constexpr bool moves = true;
+};
+using NikaMove = std::variant<MoveLater, MoveYes>;
 
 // 5.9 if Inv3Result.readNikaMessage: «ты в ту ночь прочитал и не ответил»
 struct CoverNotMe {};   // «это не я» — «а кто, кот?»

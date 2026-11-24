@@ -27,14 +27,15 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     co_await narrate("Куня не роняет. Только замирает.", Point { 0.183f, 0.85f });
     // the mirror stays in the frame: the Assistant speaks from it (reader review full-w2-B #5: the crop lost her and the
     // tails went off the frame)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.3f, 0.4f }, .zoom = 1.3f });
-    // one cloud along the top, read right to left, its tail from the left half down into the mirror to the Assistant's
-    // face: from the right it ended on Kuni and read as her line (reader review full-w3-B #2)
-    // the question and the lesson in one cloud with one tail into the mirror: as two clouds the tailless one read as
-    // Kuni's (full-w6-B p. 53, both readers)
-    // two joined ovals right to left, the tail on the left one into the mirror: one wide oval was a strip (w18 b)
-    co_await assistant(Say { .text = "Чем я могу вам помочь?", .at = Point { 0.78f, 0.1f }, .width = 0.24f, .noTail = true });   // right with the pair: room for a long tail (w22 b)
-    co_await assistant(Say { .text = "Это не вопрос вам. Это урок. Повторите.", .at = Point { 0.53f, 0.14f }, .join = true, .width = 0.26f, .tailAt = Point { 0.31f, 0.33f } });   // right, the tail longer into the mirror to her mouth: the stub was barely seen (w22 b, reader 02 p. 79)   // a little lower: the English cloud touched «Kuni doesn't drop it» above the gutter (layout pass 2)
+    // two frames, each cloud with its own tail into the mirror: the tailless one of the joined pair stood over Kuni and
+    // read as her line, the lesson as the answer to it (w26b p. 101; full-w6-B p. 53 the same)
+    // right (read first): the mirror close, the question on the glass over the Assistant's head
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.2f, 0.3f }, .zoom = 1.83f });
+    co_await assistant(Say { .text = "Чем я могу вам помочь?", .at = Point { 0.5f, 0.14f }, .width = 0.5f, .tailAt = Point { 0.53f, 0.33f } });
+    // left: Kuni close, frozen with the brush; the lesson over her head, its tail out of the right edge back to the mirror
+    // frame: by the glass in her frame there was no place off both faces (FaceZoneTest)
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.42f, 0.28f }, .zoom = 1.8f });
+    co_await assistant(Say { .text = "Это не вопрос вам. Это урок. Повторите.", .at = Point { 0.5f, 0.17f }, .width = 0.62f, .tailAt = Point { 1.05f, 0.28f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });

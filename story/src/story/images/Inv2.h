@@ -12,7 +12,7 @@ KN_IMAGE(inv2, phone_bed);         // in bed in the dark, the phone lights her f
 KN_IMAGE(inv2, notebook_bed);      // the same bed at dawn, the leather notebook on her knees instead of the phone
 KN_IMAGE(inv2, pillow_laugh);      // laughing into the pillow
 KN_IMAGE(inv2, grey_glove_bed);    // close-up of the phone in bed, a grey glove presses her finger onto the grey «Готовый ответ» button
-KN_IMAGE(inv2, grey_hover_bed);    // the same, no glove: her finger hovers over the button
+KN_IMAGE(inv2, grey_hover_bed);    // the same, no glove: only her hand with the phone (a second hand read as an artifact)
 KN_IMAGE(inv2, grey_glove);        // her finger over the phone, a grey glove over it
 KN_IMAGE(inv2, grey_glove_pale);   // the same, her own small fair hand under the glove (full-w6-B p. 56, 58)
 KN_IMAGE(inv2, hall_tail);         // the dark hall at the study door, light from it, tail down
@@ -24,8 +24,8 @@ KN_IMAGE(inv2, notebook_dawn);     // the notebook on the blanket, a pen, dawn l
 
 // other angles of Kuni in bed with the phone (Story.NoFrameIsStuckForThreePages)
 KN_IMAGE(inv2, phone_bed_close);   // her face close up, lit by the phone
-KN_IMAGE(inv2, phone_bed_top);     // from above: on her back, the phone over her face, eyes on the ceiling
-KN_IMAGE(inv2, phone_bed_ceiling); // phone_bed_top with her canon dark navy hair (the edit drifted to teal, full-w6-B p. 56-57)
+KN_IMAGE(inv2, phone_bed_top);     // from above: on her back, the phone held up in both hands, eyes on its screen
+KN_IMAGE(inv2, phone_bed_ceiling); // the same frame, her eyes drifted off the phone to the ceiling (both redrawn whole, author 2026-11-23)
 KN_IMAGE(inv2, phone_bed_worried); // phone_bed without the smile, a sweat drop: «я тупая?» (full-w8-B pp. 56, 60)
 KN_IMAGE(inv2, phone_flat_hand);   // phone_flat in her hands, the shirt cuffs over her fingers (screen)
 KN_IMAGE(inv2, hall_tail_gloom);   // gloom in the dark hall: «Хвост вниз» (full-w8 L1)

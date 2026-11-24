@@ -57,11 +57,12 @@ Scene<ch5::MeiChat> ch5Mei(Ledger& L) {
                                { "Мэй", "ты весь вечер молчал. вдруг устал. я немножко скучаю, кстати)" },
                                { "Мэй", "не пиши, если не хочется. просто знай, что я тут)" } }));
     screenArea(PHONE_SCREEN);
-    co_await narrate("Мэй из Сингапура. Голосовое. Ни одной просьбы.", Point { 0.8f, 0.1f }, 0.36f);   // a column top right, above his fingers, off the screen (w20 c)
+    co_await narrate("Мэй из Сингапура. Голосовое. Ни одной просьбы.", Point { 0.87f, 0.15f }, 0.28f);   // a column top right, above his fingers, right of the screen: wider, it hid «голосовое, 0:42» (w20 c, w25 c)
     co_await sfx("вжжж", Point { 0.3f, 0.88f });   // on his sleeve under the phone: at the top-left corner it was cut by the page edge in both languages (layout pass 3)
-    panel({ .rect = { 0, 0, 0.45f, 0.3f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.33f }, .zoom = 2.2f });
-    panel({ .rect = { 0, 0.3f, 0.45f, 0.3f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.5f }, .zoom = 2.f });
-    co_await papik(Say { .text = "Спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.62f }, .width = 0.86f, .tailAt = Point { 1.05f, 0.62f } });   // from him: off the right, to his hand with the phone (w20 c: after her messages)
+    panel({ .rect = { 0, 0, 0.45f, 0.25f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.33f }, .zoom = 2.2f });
+    // her face high in a taller frame, his thought under her chin: on the close-up it lay on her mouth (w25 c)
+    panel({ .rect = { 0, 0.25f, 0.45f, 0.35f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.49f }, .zoom = 1.4f });
+    co_await papik(Say { .text = "Спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.7f }, .width = 0.86f, .tailAt = Point { 1.05f, 0.7f } });   // from him: off the right, to his hand with the phone (w20 c: after her messages)
     auto mei = co_await choose<ch5::MeiChat>(L, {
         { .text = "«И я скучаю»", .pick = ch5::MeiMissed {} },
         { .text = "«Давай не торопиться»", .pick = ch5::MeiSlow {} },

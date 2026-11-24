@@ -19,9 +19,9 @@ Scene<> thought(const Inv3Result& r, bool workshop) {
         co_await kuni(Say { .text = workshop ? "у Ники научрук, у Яры шлем, а мне — провод. бля, весело живём"
                                              : "у Ники научрук, а мне — провод. я буквально строка кода, которую он забыл записать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.12f }, .tailAt = Point { 0.72f, -0.05f } });
     } else if (std::holds_alternative<inv3::NotesKind>(r.notesSeen)) {
-        co_await kuni(Say { .text = "он записывал, как я пью чай. пока я не видела.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.167f }, .tailAt = Point { 0.85f, -0.05f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
+        co_await kuni(Say { .text = "он записывал, как я пью чай. пока я не видела.", .kind = BubbleKind::THOUGHT, .at = Point { 0.833f, 0.15f }, .tailAt = Point { 0.85f, -0.05f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
     } else {
-        co_await kuni(Say { .text = "одна строчка. может, и этого достаточно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.12f }, .tailAt = Point { 0.72f, -0.05f } });
+        co_await kuni(Say { .text = "одна строчка. может, и этого достаточно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.833f, 0.15f }, .tailAt = Point { 0.72f, -0.05f } });
     }
 }
 
@@ -55,9 +55,9 @@ Scene<> inv3Shirt(const Inv3Result& r, bool workshop) {
         co_await shirt();
         co_return;
     }
-    co_await narrate("Правило зелья: невидимость держится, пока она сама не захочет, чтобы её увидели.", Point { 0.25f, 0.2f }, 0.3f);   // on the curtain top left, over nobody: on the right it lay on the cat and on her thought (layout pass 2)
+    co_await narrate("Правило зелья: невидимость держится, пока она сама не захочет, чтобы её увидели.", Point { 0.533f, 0.2f }, 0.3f);   // on the curtain top left, over nobody: on the right it lay on the cat and on her thought (layout pass 2)
     // said in his sleep, but read as a line, at the size of a line: a whisper was set much smaller (reader wave w3-C, п. 11)
-    co_await he(Say { .text = "…не настоящая, а чай нормально заварила.", .at = Point { 0.4f, 0.5f }, .tailAt = Point { 0.27f, 0.6f } });   // to his head on the pillow; clearly below the rule's top, read after it (layout pass 1)
+    co_await he(Say { .text = "…не настоящая, а чай нормально заварила.", .at = Point { 0.383f, 0.5f }, .tailAt = Point { 0.27f, 0.6f } });   // to his head on the pillow; clearly below the rule's top, read after it (layout pass 1)
     co_await narrate("Во сне. Обычном, не сне во сне. Шутка это была или упрёк, она так и не поймёт.", Point { 0.24f, 0.83f }, 0.4f);   // on the blanket, off his face (on it since w5-C refocused the frame on him); wider and higher: the English ran over the frame bottom (layout pass 1)
     co_await shirt();
 }

@@ -35,12 +35,19 @@ Scene<> sorry() {
     co_await kuni(Say { .text = "я знаю, что ты хотел.", .at = Point { 0.68f, 0.2f }, .width = 0.5f, .tailAt = Point { 0.4549f, 0.368f } });
 }
 
-Scene<> whoThen() {
+Scene<> whoThen(bool byHand) {
     hisFace();
     co_await papik(Say { .text = "А кто тогда?", .at = Point { 0.6f, 0.36f }, .tailAt = Point { 0.34f, 0.56f } });
     herFace();
-    co_await narrate("Она открывает рот.", Point { 0.7032f, 0.0925f });
-    co_await narrate("Закрывает.", Point { 0.7704f, 0.31f });   // clear below «открывает рот», no overlap (layout pass 2)
+    co_await narrate("Она открывает рот.", Point { 0.733f, 0.133f });
+    if (!byHand) {
+        co_await narrate("Закрывает.", Point { 0.25f, 0.217f });   // clear below «открывает рот», no overlap (layout pass 2)
+        co_return;
+    }
+    // close to her already (Thresholds::whoThenByHand): she answers with an action, not a word (EDITS «Романтическая ветка», step 5)
+    panel({ .rect = { 0, 0.45f, 1, 0.27f }, .bg = img::ch5::choker_neck, .focus = { 0.5f, 0.5f } });
+    co_await narrate("Закрывает. Молча берёт его руку и кладёт себе на шею. На чокер, под самый колокольчик.", Point { 0.82f, 0.2f }, 0.34f);
+    co_await kuni(Say { .text = "вот кто.", .at = Point { 0.2f, 0.7f }, .tailAt = Point { 0.5f, 0.55f } });
 }
 
 }   // namespace
@@ -81,12 +88,14 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     co_await match(daughter,
                    [](ch5::DaughterSorry) { return sorry(); },
                    [](ch5::DaughterInsist) { return insist(); },
-                   [](ch5::DaughterWhoThen) { return whoThen(); });
+                   [byHand = L.bonds.papikBondToKuni >= Thresholds::whoThenByHand](ch5::DaughterWhoThen) { return whoThen(byHand); });
 
     // «Извиниться»: she is gone, the strip of light from the door and him in bed looking at it; otherwise she is at the door
     const bool sorry = std::holds_alternative<ch5::DaughterSorry>(daughter);
+    const bool byHand = std::holds_alternative<ch5::DaughterWhoThen>(daughter) && L.bonds.papikBondToKuni >= Thresholds::whoThenByHand;   // her hand on the choker took the strip above (whoThen)
+    const float top = byHand ? 0.72f : 0.45f;
     // door_light: the open door is at the left edge, the crop keeps it in (wave 2 D: «дверь открытой» without a door)
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = sorry ? img::ch5::door_light : img::ch5::bedroom_door_bed, .focus = { sorry ? 0.42f : 0.5f, 0.55f } });
+    panel({ .rect = { 0, top, 1, 1 - top }, .bg = sorry ? img::ch5::door_light : img::ch5::bedroom_door_bed, .focus = { sorry ? 0.42f : 0.5f, 0.55f } });
     if (std::holds_alternative<ch5::DaughterInsist>(daughter)) {
         // a staircase down to the left (layout pass 1: three boxes on one level overlapped in English, «Хуже.» stood the
         // highest and was read first)
@@ -100,7 +109,7 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     } else {
         co_await narrate("Не отвечает. Уходит. Дверь открыта, в коридоре затихает колокольчик.", Point { 0.8f, 0.15f });
         if (inv2.saidMine()) co_await narrate("Ответ у неё есть. Одно слово. Она уже однажды его написала. И не стёрла.", Point { 0.3f, 0.45f });
-        co_await papik(Say { .text = "…а правда. Кто.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.825f }, .tailAt = Point { 0.175f, 1.05f } });   // from his bed, the camera
+        co_await papik(Say { .text = "…а правда. Кто.", .kind = BubbleKind::THOUGHT, .at = byHand ? Point { 0.4f, 0.62f } : Point { 0.175f, 0.825f }, .tailAt = byHand ? Point { 0.3f, 0.65f } : Point { 0.175f, 1.05f } });   // from his bed, the camera
     }
     co_return daughter;
 }

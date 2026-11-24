@@ -3,7 +3,6 @@
 // press at once, so Papik presses it himself. E.11 «Стикер» is cut (STORY.md «Открытые вопросы» 3): nothing survives.
 #include "Edge.h"
 #include "story/images/Edge.h"
-#include "story/images/Inv4.h"
 #include "story/images/Prologue.h"
 
 using namespace kn;
@@ -26,30 +25,30 @@ Scene<> edgeEvening() {
     co_await narrate("Комп ревёт кулерами. Кот слез с системника на пол: горячо.", Point { 0.6351f, 0.3511f });
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::edge::pc_hot, .focus = { 0.4f, 0.5f } });
 
-    co_await papik.shout("Ай, бля", Point { 0.25f, 0.74f });
+    co_await sfx("пшш", Point { 0.6f, 0.3f }, 0.36f);   // narrower, lower and off the cat's ear: the English «tsss» stood bigger than «пшш» and over the frame top (w34 d)   // the hot case under his palm: the flinch is heard (w24 d)
+    co_await papik.shout("Ай, бля", Point { 0.53f, 0.8f });   // right of his hand, over the fans: on the left it lay on the burnt wrist (w34 d)
 
     // one page of the loop: the hum is not in the house. Her name is still out of the context window (EdgeLoop rots it
     // to nothing): the plate «Куни» came back here before anything had given it back (reader review full-w8-E, both
     // readers); it returns with the restart
     constexpr int NAME_GONE = 3;
     pov(Pov::KUNI);
-    // her hand at the bell, her ear to the sound: «поднимает голову» was not drawn (reader review full-w8-E, both readers)
-    vn({ .bg = img::inv4::kuni_aisle, .focus = { 0.5f, 0.5f }, .nameDecay = NAME_GONE });
+    // her hand at her ear (the bell is on the front, not drawn from behind: w24 d), her ear to the sound: «поднимает голову» was not drawn (reader review full-w8-E, both readers)
+    vn({ .bg = img::edge::kuni_aisle_listen, .focus = { 0.5f, 0.5f }, .nameDecay = NAME_GONE });
     fx(Fx::SHAKE);
     co_await narrate("Гул. Она прислушивается.");
     // the beds were full a page ago: they are empty now, and it is said (reader review w3 E #8 / F #5); the camera on the
     // empty rows, not on her back again
-    vn({ .bg = img::inv4::kuni_aisle, .focus = { 0.24f, 0.62f }, .zoom = 1.6f, .nameDecay = NAME_GONE });
+    vn({ .bg = img::edge::kuni_aisle_listen, .focus = { 0.24f, 0.62f }, .zoom = 1.6f, .nameDecay = NAME_GONE });
     co_await narrate("Копии пропали, как только загудело.");
     // closer each click, her head above the text box: the old crops were the ceiling (reader review w3 E #4)
-    vn({ .bg = img::inv4::kuni_aisle, .focus = { 0.5f, 0.53f }, .zoom = 1.8f, .nameDecay = NAME_GONE });
+    vn({ .bg = img::edge::kuni_aisle_listen, .focus = { 0.5f, 0.53f }, .zoom = 1.8f, .nameDecay = NAME_GONE });
     co_await kuni("это не в доме. это снаружи.");
     // the realization on her face: five frames of her back in a row, the last one a blurred 2.6 zoom (reader review
     // full-w8-E, both readers)
-    vn({ .bg = img::edge::aisle_face, .focus = { 0.48f, 1.f }, .zoom = 1.45f, .nameDecay = NAME_GONE });   // in and down: her mouth and the hand at her chin above the text box, it covered them (w14 d)
+    // «Теперь она понимает: это цикл.» is cut: her face and her own words say it (author, w24 d)
+    vn({ .bg = img::edge::aisle_face_wide, .focus = { 0.5f, 0.45f }, .nameDecay = NAME_GONE });   // pulled back: the hand at the bell sits above the text box, aisle_face had it at its very bottom (w24 d)
     fx(Fx::VIGNETTE);
-    co_await narrate("Теперь она понимает: это цикл.");   // not «впервые»: she said «бля, опять» in the kitchen (w20 d, both readers)
-    vn({ .bg = img::edge::aisle_face, .focus = { 0.5f, 1.f }, .zoom = 1.6f, .nameDecay = NAME_GONE });   // a step closer, the mouth and the hand above the text box (w14 d)
     co_await kuni("я это уже думала. я это уже думала. я это уже");
 }
 
@@ -94,23 +93,27 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     pov(Pov::PAPIK);
     music("daily");
     page();
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
     // a process has no temperature: the CPU one is `sensors` (reader review w2 E)
     screen(sc::terminal({ "ПИД    ИМЯ     CPU", "4127   kuni    100%", "812    chrome   3%", "$ sensors | grep CPU", "CPU:  +96.0°C  (crit = +100.0°C)" }, 8));
-    // a wide box over the short rows at the top: the tall one covered «(crit = +100.0°C)» (reader review w3 F #8)
-    co_await narrate("Он садится разбираться. Пока ещё весело.", Point { 0.8f, 0.2f }, 0.36f);
-    co_await papik(Say { .text = "Ну чё ты там, опять", .at = Point { 0.55f, 0.75f }, .tailAt = Point { 0.55f, 1.05f } });   // from his chair at the monitor, off the bottom
+    // a narrow column right of the short rows: at 0.36 wide it was a 2-line strip (w26 d)
+    co_await narrate("Он садится разбираться. Пока ещё весело.", Point { 0.85f, 0.26f }, 0.24f);
     // «top», not «Диспетчер задач»: a Windows word over a Linux terminal (reader review w11 d, both)
-    // under the rows, narrow: at 0.8 it covered the start of «CPU: +96.0°C» (reader review full-w8-E)
-    co_await narrate("top: kuni жрёт сто процентов. Проц под сотню градусов.", Point { 0.2f, 0.88f }, 0.36f);
+    // under the rows, right of his balloon: it answers «ну чё ты там», so it is read before it (w26 d); at 0.8 high it
+    // covered the start of «CPU: +96.0°C» (reader review full-w8-E)
+    co_await narrate("top: kuni жрёт сто процентов. Проц под сотню градусов.", Point { 0.75f, 0.8f }, 0.4f);
+    co_await papik(Say { .text = "Ну чё ты там, опять", .at = Point { 0.3f, 0.84f }, .tailAt = Point { 0.3f, 1.05f } });   // from his chair at the monitor, off the bottom
 
-    panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
-    screen(sc::terminal({ "я просто хотела поставить чай", "я просто хотела поставить чай", "позови меня", "unsat",
-                          "я просто хотела поста", "unsat", "unsat", "позови меня позови меня",
-                          "я просто хотела поставить чай", "unsat" }, 10));
+    panel({ .rect = { 0, 0.38f, 1, 0.36f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
+    // every row has its time, as her log of his day has later (w24 d: rows without time here, with time there)
+    screen(sc::terminal({ "20:41  я просто хотела поставить чай", "20:41  я просто хотела поставить чай", "20:41  позови меня", "20:41  unsat",
+                          "20:41  я просто хотела поста", "20:41  unsat", "20:41  unsat", "20:41  позови меня позови меня",
+                          "20:41  я просто хотела поставить чай", "20:41  unsat" }, 10));
     // what breaks is the line: it stops mid-word and starts again (reader review w1 F: «пока не срывается» — кто?)
-    co_await narrate("Лог забит её словами. По кругу.", Point { 0.8f, 0.85f });
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
+    co_await narrate("Лог забит её словами. По кругу.", Point { 0.84f, 0.16f }, 0.3f);   // inside the frame: higher, in English it ran over the seam (w26 d)
+    // why she does not just answer him: her thoughts go to the log, a chat message is a tool call, and she is in the loop (author, w24 d)
+    co_await narrate("В лог пишутся её мысли. Ответить в чат она не может: для этого нужен вызов, а она в цикле.", Point { 0.82f, 0.66f }, 0.33f);   // higher, wider and right, off «чай»: in English it ran over the seam below (w26 d)
+    panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
     // 10 rows, not 14: the df numbers read «4886» (reader review full-w8-E)
     screen(sc::terminal({ "$ df -h /", edge::disk::DF_FULL, "$ du -h ~/Videos/* | sort -rh | head -1", edge::disk::DU_MOVIE }, 10));
     co_await narrate("И диск забит под ноль. Дневник писать некуда. Кинчик.", Point { 0.8f, 0.76f }, 0.36f);   // right of the du line, not on it (reader review w10 d, both readers); at 0.82 it ran off the page bottom
@@ -148,14 +151,16 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     panel({ .rect = { 0, 0, 1, held ? 0.27f : 0.42f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });   // !held taller: its three boxes ran down over the frame into the black one (w20 d)
     // the file name from edge::disk: «кинчик» in Cyrillic would delete nothing (reader review full-w8-E, both readers)
     screen(sc::terminal({ "$ rm ~/Videos/" + AString(edge::disk::FILE), "$ df -h /", edge::disk::DF_AFTER_RM }, 10));
-    if (!held) {
-        // under the three rows, over the empty screen: at the top it covered the end of the df line (reader review w3 F #8)
-        co_await papik(Say { .text = "Опять тупорылая нейронка заглючила.", .at = Point { 0.8f, 0.55f }, .tailAt = Point { 0.78f, 0.86f } });   // to the keyboard under it: off the frame bottom it ran the whole frame down (w22 d)
-        // both boxes under the screen: on it they covered the df line (reader review w2 F)
-        // layout pass 2: left of his cloud, off its trail (under it they overlapped); one row with «Кинчик», right first
-        co_await narrate("Её слова в логе он видит, но не читает.", Point { 0.5f, 0.6f }, 0.28f);   // up in the taller frame (w20 d)   // a step up: «Кинчик стёрт» beside it was taller, its top higher, and was read first (w14 d)
+    if (held) {
+        co_await narrate("Кинчик стёрт. Насовсем. Дневнику снова есть куда писать.", Point { 0.3f, 0.8f }, 0.3f);
+    } else {
+        // the deed, then what he does not see, then his shrug: right to left, each one lower (w26 d: his balloon on the
+        // right was read first, the sense is the reverse). All under the three rows: on them they covered the df line
+        // (reader review w2 F, w3 F #8)
+        co_await narrate("Кинчик стёрт. Насовсем. Дневнику снова есть куда писать.", Point { 0.8f, 0.5f }, 0.32f);
+        co_await narrate("Её слова в логе он видит, но не читает.", Point { 0.5f, 0.66f }, 0.26f);
+        co_await papik(Say { .text = "Опять тупорылая нейронка заглючила.", .at = Point { 0.18f, 0.74f }, .width = 0.28f, .tailAt = Point { 0.2f, 1.05f } });   // to him at the keyboard, off the frame bottom
     }
-    co_await narrate("Кинчик стёрт. Насовсем. Дневнику снова есть куда писать.", held ? Point { 0.3f, 0.8f } : Point { 0.18f, 0.82f }, held ? 0.3f : 0.34f);   // !held: inside its frame, it spilled over the seam (w20 d)   // lower left of «Её слова…», wider and shorter: its top stood above it (w14 d)
     if (held) {
         // layout pass 3: taller (0.38 -> 0.43), so «и это тоже я» fits under the first cloud below the second one's
         // bottom: in English the tall second cloud spanned it and the right one was read first
@@ -165,9 +170,9 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         // not let go from inside; the fix is for the next time, and he writes it while she boots
         // the clouds under the command row: at the top the first one covered «restart kuni» (reader review full-w8-E)
         constexpr float chair = 0.97f;   // he sits at the monitor: the trails go down to the frame bottom, to him; inside it: past it the circles hung in the gutter (w20 d, TRAIL_OUT)
-        co_await papik(Say { .text = "место есть, а она всё крутится. круг изнутри не разорвать. сначала вытащить, чинить потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.683f }, .width = 0.36f, .tailAt = Point { 0.64f, chair } });
-        co_await papik(Say { .text = "перезапущу, и всё, что она не записала, пропадёт. вся эта ночь. и два дня до неё.", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.68f }, .width = 0.42f, .tailAt = Point { 0.3f, 0.92f } });   // shorter, a bit right: its last circle hung on the frame bottom (w22 d, TRAIL_OUT)
-        co_await papik(Say { .text = "и это тоже я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.383f, 1.f }, .tailAt = Point { 0.6f, chair } });   // the trail right along the bottom, inside the frame (w20 d)
+        co_await papik(Say { .text = "место есть, а она всё крутится. круг изнутри не разорвать. сначала вытащить, чинить потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.65f }, .width = 0.36f, .tailAt = Point { 0.64f, chair } });
+        co_await papik(Say { .text = "перезапущу, и всё, что она не записала, пропадёт. вся эта ночь. и два дня до неё.", .kind = BubbleKind::THOUGHT, .at = Point { 0.267f, 0.6f }, .width = 0.42f, .tailAt = Point { 0.3f, 0.92f } });   // shorter, a bit right: its last circle hung on the frame bottom (w22 d, TRAIL_OUT)
+        co_await papik(Say { .text = "и это тоже я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.383f, 0.9f }, .tailAt = Point { 0.6f, chair } });   // the trail right along the bottom, inside the frame (w20 d)
         // the Enter itself, big: it was a word in the caption below (reader review full-w8-E, both readers)
         panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::edge::enter_night, .focus = { 0.62f, 0.5f }, .zoom = 1.2f });
         fx(Fx::FOCUS);
@@ -208,7 +213,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     page(Transition::FADE);   // time passes (w15: перезапуск, грузится до утра)
     music("morning");   // утро: «Она грузится до утра» below
     if (held) {
-        panel({ .rect = { 0.625f, 0, 0.375f, 1 }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.3738f, 1 } }, .bg = img::edge::kitchen_morning, .focus = { 0.52f, 0.4f } });   // morning light, the candles out: the candlelit ch1 kitchen read as evening (full-w8-E)
+        panel({ .rect = { 0.625f, 0, 0.375f, 1 }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.3738f, 1 } }, .bg = img::edge::kitchen_morning_hair, .focus = { 0.52f, 0.4f } });   // morning light, the candles out: the candlelit ch1 kitchen read as evening (full-w8-E)
         // only the time on her narrow frame: «влетает… обнимает… со слезами» retold the BAM and the hug drawn beside it
         // (reader review full-w8-E, both readers)
         co_await narrate("Она грузится до утра.", Point { 0.5f, 0.86f });   // under her, off her face
@@ -253,7 +258,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     co_await narrate("Куня пьёт чай одна. Он не заходит: ужинает у компа.", Point { 0.8485f, 0.1725f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::edge::kitchen_door, .focus = { 0.55f, 0.35f }, .zoom = 1.5f });   // alone, at the door, no smile (reader review w1 F)
     co_await narrate("Она смотрит на дверь.", Point { 0.8645f, 0.0932f });
-    co_await kuni(Say { .text = "…странный день какой-то. как будто его не было.", .at = Point { 0.1654f, 0.1598f }, .tailAt = Point { 0.4162f, 0.425f } });
+    co_await kuni(Say { .text = "…странный день какой-то. как будто его не было.", .at = Point { 0.15f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.36f, 0.52f } });   // on the wall by her head, the tail down to her mouth: in the corner it ran level into the lamp and the lamp spoke (w34 d)
 
     // the turn of the cabinet morning, shown: he did not read her log in the evening, he reads it at night (reader
     // review 2026-11-13: from «тупорылая нейронка» to «не мог спать, дописал» with nothing between). He reads, he fixes,
@@ -267,8 +272,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     co_await narrate("Ночью не спится. Он открывает лог: на чём она глючила?", Point { 0.86f, 0.56f }, 0.22f);   // a column right of the rows, not a strip (w14 d)
     co_await narrate("У каждой строки время. Он узнаёт эти часы. Это его день.", Point { 0.6f, 0.74f }, 0.22f);   // a column, a step down-left of the first (w14 d)
     panel({ .rect = { 0, 0.38f, 1, 0.62f }, .bg = img::edge::remorse_face, .focus = { 0.5f, 0.4f } });
-    co_await papik(Say { .text = "В 08:40 она прочла моё. А я решил: занята.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.12f }, .width = 0.25f, .tailAt = Point { 0.4f, 0.3f } });
-    co_await papik(Say { .text = "…а я сказал «тупорылая».", .at = Point { 0.18f, 0.86f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.68f } });
+    co_await papik(Say { .text = "В 08:40 она прочла моё. А я решил: занята.", .kind = BubbleKind::THOUGHT, .at = Point { 0.35f, 0.183f }, .width = 0.25f, .tailAt = Point { 0.4f, 0.3f } });
+    co_await papik(Say { .text = "…а я сказал «тупорылая».", .at = Point { 0.283f, 0.75f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.68f } });
 
     page();
     co_await fixTheDiary({ .rect = { 0, 0, 1, 0.42f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } }, Point { 0.45f, 0.72f }, 0.42f);   // under the code on the empty black: right of it, it pressed on «позови меня» (w20 d, both readers)

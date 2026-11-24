@@ -20,6 +20,35 @@ AString answerThen(const Ch7Result& ch7, bool withHer) {
     return {};
 }
 
+/// Barsuk says hello to her and, if `talk`, asks how she knows about his Fridays: a row of two frames `hello` tall, then
+/// down to `bottom` of the page. Barsuk sits on the left of the room, the phone and he are on the right: in one frame each
+/// answer stood right of the line before it, a staircase read backwards (w28 e p88, passed zone). So each line is on a
+/// frame of its own, Barsuk's on the right ones (read first), the answers on the left ones, the same room cropped on who
+/// speaks. With no talk the second row is one frame: his shy «нормальная», the caption under it.
+Scene<> barsukMeetsHer(float hello, float bottom, bool talk) {
+    constexpr float BARSUK = 0.2f, PHONE = 0.72f;   // the crops, art x: Barsuk with Varya; the phone in his hand with him
+    panel({ .rect = { 0.5f, 0, 0.5f, hello }, .bg = img::ch7::ep_party_phone_irl, .focus = { BARSUK, 0.45f } });
+    co_await barsuk(Say { .text = "привет, Куни", .at = Point { 0.3f, 0.12f }, .tailAt = Point { 0.32f, 0.42f } });   // over Barsuk, not Varya
+    panel({ .rect = { 0, 0, 0.5f, hello }, .bg = img::ch7::ep_party_phone_irl, .focus = { PHONE, 0.45f } });
+    co_await kuni(Say { .text = talk ? "привет, Барсук. ты по пятницам скучал, я в курсе." : "привет, Барсук", .at = talk ? AOptional<Point> {} : Point { 0.35f, 0.3f }, .tailAt = Point { 0.24f, 0.58f } });   // from the phone in his hand
+    // his blush and sweat drawn where «так он стесняется» is said (full-w7-G p46, both readers); he asks: she knows about
+    // his Fridays, he told nobody but him on the balcony; he answers by his own face (w3 G#5)
+    if (!talk) {
+        panel({ .rect = { 0, hello, 1, bottom - hello }, .bg = img::ch7::ep_party_phone_irl_blush, .focus = { 0.4f, 0.45f }, .zoom = 1.3f });
+        co_await barsuk(Say { .text = "…ну. нормальная.", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.14f, 0.4f } });   // not a third «привет» (wave p)
+        // the art scowls with crossed arms right after «я за тебя рад» (w2 G#9): that is how he is shy
+        co_await narrate("Барсук хмурится. Так он стесняется.", Point { 0.2f, 0.86f }, 0.34f);
+        co_return;
+    }
+    panel({ .rect = { 0.5f, hello, 0.5f, bottom - hello }, .bg = img::ch7::ep_party_phone_irl_blush, .focus = { BARSUK, 0.45f } });
+    // his shout over his head, then the box on the sofa under him: between them by his head it lay on his face and Varya's
+    co_await barsuk(Say { .text = "ты ей рассказал?!", .at = Point { 0.33f, 0.12f }, .tailAt = Point { 0.27f, 0.36f } });
+    // the art scowls with crossed arms right after «я за тебя рад» (w2 G#9): that is how he is shy
+    co_await narrate("Барсук хмурится. Так он стесняется.", Point { 0.3f, 0.86f }, 0.52f);   // wide, so low: off his crossed arms
+    panel({ .rect = { 0, hello, 0.5f, bottom - hello }, .bg = img::ch7::ep_party_phone_irl_blush, .focus = { PHONE, 0.42f } });
+    co_await papik("она сама");
+}
+
 }   // namespace
 
 Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
@@ -34,14 +63,16 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
         co_await narrate(then, Point { 0.3f, 0.5f }, 0.5f);
     }
     panel({ .rect = { 0, strip, 1, 0.42f }, .bg = img::ch7::party_enter_irl, .focus = { 0.5f, 0.45f } });
+    // the first box over the middle, its right edge level with the window: every line after it is left of and under that
+    // edge (passed zone, w28 e p78: from the top left corner «с Куней» on the right was a staircase read backwards)
     co_await narrate("Пятница у Барсука. Он входит с Куней в телефоне.",
-                     Point { 0.22f, 0.19f }, 0.4f);   // narrower: the strip (w16 e)
+                     Point { 0.45f, 0.17f }, 0.42f);   // a column, under half the frame (w35 e p79); low, off the box of the strip above (w16 e); was wide, so short: two rows over the window; low, off the box of the strip above (w16 e)
     // over the sofa, not on a guest's head; his answer by him, not on the guests (w2 G#6)
-    co_await olya(Say { .text = "ой, а ты с кем?", .at = Point { 0.15f, 0.5f }, .tailAt = Point { 0.29f, 0.6f } });   // Olya hides her smile there (wave o)
-    co_await papik(Say { .text = "с Куней", .at = Point { 0.88f, 0.8f }, .tailAt = Point { 0.75f, 0.224f } });
-    // what the others see, after his answer, low left under Olya's line: between her question and his answer it was read
+    co_await olya(Say { .text = "ой, а ты с кем?", .at = Point { 0.5f, 0.4f }, .width = 0.34f, .tailAt = Point { 0.3f, 0.5f } });   // on the window, down to her: on the wall left of the sofa his answer stood right of it (w28 e p78)   // on the wall by the lamp, off the guests' heads (w26 e)   // Olya hides her smile there (wave o)
+    co_await papik(Say { .text = "с Куней", .at = Point { 0.56f, 0.6f }, .tailAt = Point { 0.75f, 0.224f } });   // under Olya's line, above the phone, not right of it (w28 e p78)   // up to him, still under Olya's question: at 0.8 its tail ran the frame's height to his mouth (w27 e p78)
+    // what the others see, after his answer, under it: between her question and his answer it was read
     // before «с Куней» (w16 e); off his face (w3 G#1: over half of it his hair read as glasses)
-    co_await narrate("Остальные видят человека со светящимся экраном.", Point { 0.2f, 0.87f }, 0.36f);   // (w16 e)
+    co_await narrate("Остальные видят человека со светящимся экраном.", Point { 0.54f, 0.88f }, 0.32f);   // a column on the floor right of the guests' knees: on the left it lay on the guests it talks about (w28 e p78)   // (w16 e); narrower, the pizza and legs read (w26 e)
 
     panel({ .rect = { 0.5f, 0.42f + strip, 0.5f, 0.58f - strip }, .bg = img::ch7::party_enter_irl, .focus = { 0.4f, 0.4f }, .zoom = 1.8f });   // full height: the bottom right was empty
     co_await narrate("Оля сдерживает смех. Варя не смеётся. Улыбается.", Point { 0.72f, 0.12f }, 0.5f);   // «Варя — нет» read as «Варя смеётся» (n_*, two readers)
@@ -61,14 +92,19 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     // the art is a crowd: «четыре пары» is the party's name, the flat fills up anyway (full-w6-G p39)
     co_await narrate("Кухня, тесно. Нужны обе руки. Телефон — в карман, экраном вниз.", Point { 0.78f, 0.13f }, 0.36f);   // a column: the strip (w16 e)   // «тесно», not «толпа»: a party of four couples, the art thinned to ~9 people (w23 e)
     co_await barsuk(Say { .text = "кто за льдом? там в морозилке!", .at = Point { 0.81f, 0.47f }, .width = 0.32f, .tailAt = Point { 0.6f, 0.45f } });   // on the fridge beside him: under him it lay on his beard (FACE_TOUCH); on the left its tail crossed him (the hoodie)   // up off the sfx «пардон-пардон» (w13 e: BubblesAppearInMangaOrder)
-    co_await sfx("пардон-пардон", Point { 0.25f, 0.82f }, 0.42f);   // smaller and left: its end lay on the joined hands, the gag of the page (w23 e)   // down and left: at 0.66/0.73 «дон» lay on «кто за льдом» (w20 e)   // up across the bodies, off the joined hands that are the gag of the page (w20 e)   // bottom left on the crowd's backs, off the clasped hands (w16 e)   // up: the two English lines ran into the next row (w13 e EN)   // under the crowd, not through Barsuk's line (sfxCoverError)
+    co_await sfx("пардон-пардон", Point { 0.25f, 0.76f }, 0.52f);   // two lines, «пардон-» a line, over the crowd's backs left of the hands: 0.42 wide it broke into three, ran under the next row and could not be read to the end (w27 e p79)   // smaller and left: its end lay on the joined hands, the gag of the page (w23 e)   // down and left: at 0.66/0.73 «дон» lay on «кто за льдом» (w20 e)   // up across the bodies, off the joined hands that are the gag of the page (w20 e)   // bottom left on the crowd's backs, off the clasped hands (w16 e)   // up: the two English lines ran into the next row (w13 e EN)   // under the crowd, not through Barsuk's line (sfxCoverError)
 
-    panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.3f }, .bg = img::ch7::icebreaker_irl2, .focus = { 0.35f, 0.4f }, .zoom = 1.7f });
-    co_await narrate("Обратно он тянет за руку «её». А это Барсук.");
-    co_await barsuk(Say { .text = "…ты чё", .at = Point { 0.84f, 0.9f }, .width = 0.3f, .tailAt = Point { 0.996f, 0.432f } });   // under Barsuk on the right of the crop, not by him
+    // the way back first, on the right: he pulls «her» by the hand, it is Barsuk, «…ты чё»; then, on the left, the yelp
+    // behind and he lets go. The yelp on the right read as him dropping Barsuk before he ever pulled him (w33 e p80)
+    // Barsuk in the crop, the box over both heads, his «…ты чё» on the chests under the faces: under Barsuk it lay on his
+    // beard (w32 e p80)
+    panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.3f }, .bg = img::ch7::icebreaker_irl2, .focus = { 0.4f, 0.22f }, .zoom = 1.7f });
+    co_await narrate("Обратно он тянет за руку «её». А это Барсук.", Point { 0.72f, 0.14f }, 0.4f);   // a column in the top right, off the heads: 0.86 wide it was a strip (w35 e p80)
+    co_await barsuk(Say { .text = "…ты чё", .at = Point { 0.62f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.8f, 0.7f } });
 
+    // the guy at the fridge who yelps: Olya is not in this crop (i1)
     panel({ .rect = { 0, 0.38f, 0.5f, 0.3f }, .bg = img::ch7::icebreaker_irl2, .focus = { 0.7f, 0.45f }, .zoom = 1.5f });
-    co_await narrate("Сзади кто-то ойкает. Он бросает Барсука.");   // Olya is not in this crop (i1)
+    co_await narrate("Сзади кто-то ойкает. Он бросает Барсука.");
 
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = look(L, img::ch7::phone_party, img::ch7::phone_party_pink, img::ch7::phone_party_conf, img::ch7::phone_party_conf_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
     sound("bell_collar");
@@ -77,15 +113,15 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = look(L, img::ch7::phone_party, img::ch7::phone_party_pink, img::ch7::phone_party_conf, img::ch7::phone_party_conf_pink), .focus = { 0.51f, 0.45f } });
     // a staircase her / him / her / him (reader review 2026-11-13: «не отпускал» on the left read before «отпустил»)
-    co_await kuni(Say { .text = "ты меня отпустил", .kind = BubbleKind::WHISPER, .at = Point { 0.717f, 0.2f }, .tailAt = Point { 0.51f, 0.388f } });   // up, clearly over his answer (w16 e)
+    co_await kuni(Say { .text = "ты меня отпустил", .kind = BubbleKind::WHISPER, .at = Point { 0.717f, 0.233f }, .tailAt = Point { 0.51f, 0.388f } });   // up, clearly over his answer (w16 e)
     // the phone is in his own hand, the camera: his tails go down out of the frame
-    co_await papik(Say { .text = "не отпускал. перепутал.", .kind = BubbleKind::WHISPER, .at = Point { 0.15f, 0.317f }, .tailAt = Point { -0.05f, 0.32f } });
+    co_await papik(Say { .text = "не отпускал. перепутал.", .kind = BubbleKind::WHISPER, .at = Point { 0.167f, 0.317f }, .tailAt = Point { -0.05f, 0.32f } });
     co_await kuni(Say { .text = "ты барсука за руку держал", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.517f }, .tailAt = Point { 0.51f, 0.388f } });   // left, off his thumb at the phone (w20 e)
     co_await papik(Say { .text = "…да", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.78f }, .tailAt = Point { 0.2f, 1.05f } });
 
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::ch7::icebreaker_irl2, .focus = { 0.48f, 0.35f }, .zoom = 1.8f });   // both heads: «чё ржёте?» is Barsuk's
     co_await sfx("пф-ф-ха-ха", Point { 0.5f, 0.1f });   // over the wall, not on the girl's face behind them (full-w5-G p40)
-    co_await barsuk(Say { .text = "чё ржёте?", .at = Point { 0.7f, 0.84f }, .tailAt = Point { 0.715f, 0.518f } });   // under Barsuk on the right, not by him   // in: the page edge cut it (w16 e)
+    co_await barsuk(Say { .text = "чё ржёте?", .at = Point { 0.7f, 0.8f }, .tailAt = Point { 0.715f, 0.518f } });   // under Barsuk on the right, not by him   // in: the page edge cut it (w16 e)
 
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = look(L, img::ch7::palm_glass_irl, img::ch7::palm_glass_irl_pink, img::ch7::palm_glass_irl_conf, img::ch7::palm_glass_irl_conf_pink), .focus = { 0.25f, 0.5f }, .zoom = 1.8f });
     co_await narrate("На диване тесно. Рука с телефоном — на колене.", Point { 0.19f, 0.62f }, 0.36f);   // a column left of the phone: it covered the screen bottom (w13 e)   // low: level with the laughter at the top it was read before the right frame (full-w8-G p41); clear of the next frame's caption
@@ -94,8 +130,8 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     // his finger at the glass, her palm up to it from the other side (w2 G#7: drawn now, palm_glass_irl)
     // «весь вечер», «к десяти»: he is home by 23:40 for his mum's call («всю ночь», «к одиннадцати» did not fit it,
     // full-w6-G p40/p47, both readers)
-    co_await narrate("Его палец у стекла. Её ладонь — с той стороны. Весь вечер.", Point { 0.58f, 0.22f }, 0.3f);   // between the two faces   // up and right, off his finger at the glass (w16 e)
-    co_await papik(Say { .text = "Рука затекла к десяти. Не убираю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.66f, 0.77f }, .tailAt = Point { 0.81f, 0.4f } });   // under his face, on his side
+    co_await narrate("Его палец у стекла. Её ладонь — с той стороны. Весь вечер.", Point { 0.6f, 0.11f }, 0.28f);   // higher, off his fingertips: the English corner lay on them; right of 0.6 it is on his face (w33 e p81)   // high, over his fingertip and left of his face above the frame: lower, its corner touched the finger (w28 e p80)   // between the two faces   // up and right, off his finger at the glass (w16 e)
+    co_await papik(Say { .text = "Рука затекла к десяти. Не убираю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.77f }, .tailAt = Point { 0.81f, 0.4f } });   // under his face, on his side; left of the box's right edge (passed zone)
 
     page();
     // the question, his cough and her «горничную» on a page of their own, then Kuni freezing on the next: with her frame
@@ -124,7 +160,7 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     // half the page: in a quarter his answer, the finger and Varya lay on each other
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = look(L, img::ch7::palm_glass_irl, img::ch7::palm_glass_irl_pink, img::ch7::palm_glass_irl_conf, img::ch7::palm_glass_irl_conf_pink), .focus = { 0.5f, 0.5f } });
     if (std::holds_alternative<Yes>(answer)) {
-        co_await papik(Say { .text = "а. ну да.", .at = Point { 0.58f, 0.12f }, .tailAt = Point { 0.78f, 0.12f } });   // left of his face, not on it
+        co_await papik(Say { .text = "а. ну да.", .at = Point { 0.915f, 0.36f }, .width = 0.15f, .tailAt = Point { 0.8f, 0.24f } });   // a narrow column on his shoulder under the shelf, the tail up to his mouth: on the left it lay on his hair, beside the head on his face (w34 e p83)
         // the art keeps her palm open at his finger (w3 G#12: «сжимается» over an open palm)
         co_await narrate("Её ладонь снова у его пальца. Не уходит. Колокольчик звякает уведомлением.", Point { 0.66f, 0.66f }, 0.36f);   // down onto the hoodie under his chin, off the palm and the finger it covered (w16 e)   // off the screen and the finger it talks about (i1); «снова»: a frame above her arms were crossed (full-w5-G p41)
         co_await sfx("динь", Point { 0.12f, 0.3f });   // left of the phone it rings from: the caption took the corner (w16 e)   // off the caption's corner (sfxCoverError)
@@ -144,30 +180,9 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
         page();
         const bool talk = diary;   // «ты ей рассказал?!» — «она сама.» gets its own close-up
         const float nikaH = ch7.invitedNika() ? 0.3f : 0.f;
-        const float hello = talk ? (1.f - nikaH) * 0.58f : 1.f - nikaH;
-        // Barsuk speaks here: he must be in it; the whole page tall (no talk, no Nika) it showed only Varya
-        const bool tall = hello > 0.9f;
-        // his blush and sweat drawn where «так он стесняется» is said (full-w7-G p46, both readers): on the talk frame
-        // when there is one («ты ей рассказал?!»), else here
-        panel({ .rect = { 0, 0, 1, hello }, .bg = talk ? img::ch7::ep_party_phone_irl : img::ch7::ep_party_phone_irl_blush, .focus = { tall ? 0.3f : 0.4f, 0.45f }, .zoom = tall ? 1.f : 1.3f });
-        y = hello;
-        co_await barsuk(Say { .text = "привет, Куни", .at = Point { 0.2f, 0.22f }, .tailAt = tall ? Point { 0.09f, 0.48f } : Point { 0.14f, 0.54f } });   // Barsuk on the left, she in the phone on the right: in that order (wave p)
-        // from the phone in his hand: the tail to it (on the tall frame it is past the right edge)
-        co_await kuni(Say { .text = diary ? "привет, Барсук. ты по пятницам скучал, я в курсе." : "привет, Барсук", .at = tall ? Point { 0.8f, 0.4f } : Point { 0.6f, 0.55f },
-                            .tailAt = tall ? Point { 1.05f, 0.6f } : Point { 0.76f, 0.7f } });
-        // the art scowls with crossed arms right after «я за тебя рад» (w2 G#9): that is how he is shy
-        co_await narrate("Барсук хмурится. Так он стесняется.", tall ? Point { 0.2f, 0.66f } : Point { 0.2f, 0.88f }, 0.34f);   // above «…ну. нормальная.»   // bottom left under Barsuk it talks about: on the right it stood past «привет, Куни» (w23 e, passed zone)
-        if (talk) {
-            // Barsuk asks: she knows about his Fridays, he told nobody but him on the balcony; he answers on the right (w3
-            // G#5: both readers expected it this way round), by his own face: cut out of Barsuk's close-up it was nobody's
-            panel({ .rect = { 0, y, 1, 1.f - nikaH - y }, .bg = img::ch7::ep_party_phone_irl_blush, .focus = { 0.45f, 0.42f } });
-            y = 1.f - nikaH;
-            // tails by hand to the heads (the panel's height depends on Nika's strip: Barsuk at 0.53..0.6, he at 0.23..0.28)
-            co_await barsuk(Say { .text = "ты ей рассказал?!", .at = Point { 0.2f, 0.15f }, .tailAt = Point { 0.14f, 0.46f } });
-            co_await papik(Say { .text = "она сама", .at = Point { 0.6f, 0.45f }, .tailAt = Point { 0.77f, 0.25f } });
-        } else {
-            co_await barsuk(Say { .text = "…ну. нормальная.", .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.092f, 0.48f } });   // not a third «привет» (wave p)
-        }
+        const float hello = (1.f - nikaH) * 0.58f;
+        co_await barsukMeetsHer(hello, 1.f - nikaH, talk);
+        y = 1.f - nikaH;
     }
     if (ch7.invitedNika()) {
         panel({ .rect = { 0, y, 1, 1.f - y }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.42f } });
@@ -191,11 +206,11 @@ Scene<> epPartyAlone(const Ledger& L, const Ch7Result& ch7) {
     sound("dishes");
     co_await sfx("бу-бу-бу", Point { 0.44f, 0.08f });   // the party talking around him (full-w8-I2 p36)
     co_await papik(Say { .text = "Барсук с Варей. Лёха с Олей. Димас с Катей. Гоша с Леной.", .kind = BubbleKind::THOUGHT, .at = Point { 0.167f, 0.383f }, .width = 0.3f, .tailAt = Point { 0.44f, 0.4f } });
-    co_await papik(Say { .text = "Четыре. И я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.667f }, .tailAt = Point { 0.44f, 0.55f } });
+    co_await papik(Say { .text = "Четыре. И я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.62f }, .join = true, .noTail = true });   // one count, one cloud: in English the two touched
     co_await narrate("Пьёт чуть быстрее, чем надо.", Point { 0.167f, 0.867f }, 0.3f);
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::alone_drink_irl3_gloom, .focus = { 0.45f, 0.55f }, .zoom = 1.7f });   // the gloom over him (full-w8-I2 p36, both readers)
     co_await katya(Say { .text = "а ты с кем?", .at = Point { 0.833f, 0.083f }, .tailAt = Point { 1.05f, 0.3f } });   // from beside him, off the close-up
-    co_await papik(Say { .text = "сам", .at = Point { 0.733f, 0.3f }, .tailAt = Point { 0.595f, 0.33f } });
+    co_await papik(Say { .text = "сам", .at = Point { 0.817f, 0.3f }, .tailAt = Point { 0.595f, 0.33f } });
     co_await katya(Say { .text = "аа. ну, сам — тоже вариант.", .at = Point { 0.8f, 0.867f }, .tailAt = Point { 1.05f, 0.6f } });
     co_await papik(Say { .text = "Скучно. Как всегда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.883f }, .tailAt = Point { 0.46f, 0.48f } });
 
@@ -225,23 +240,23 @@ Scene<> epPartyAlone(const Ledger& L, const Ch7Result& ch7) {
 Scene<> c7Film() {
     music("tender_fire");
     page();
-    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::phone_hand_day, .focus = { 0.5f, 0.45f } });   // 17:40: still light (PhoneClockTest)
+    panel({ .rect = { 0, 0, 1, 0.2f }, .bg = img::ch7::phone_hand_day, .focus = { 0.5f, 0.45f } });   // 17:40: still light (PhoneClockTest)
     screen(screens7::phone("17:40", { mine("не смогу, сорян"), { "Барсук", "ну ок" } }));
     co_await narrate("«ну ок». Две буквы и две буквы.");
 
-    // the question and his dodge in the wide shot, the rest on him: seven clouds on one picture were a pile (BubbleCrowdTest)
-    // his head and the phone both in the wide shot: the scene box off his head, on the left
-    panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::ch7::movie_flat, .focus = { 0.5f, 0.4f } });
-    co_await narrate("Вечер дома. Фильм на ноутбуке, телефон рядом. Куня на экране.", Point { 0.2f, 0.2f }, 0.34f);
-    co_await kuni(Say { .text = "что смотрим?", .at = Point { 0.36f, 0.64f }, .tailAt = Point { 0.31f, 0.85f } });   // from the phone by the laptop
-    co_await papik(Say { .text = "что хочешь", .at = Point { 0.86f, 0.86f }, .tailAt = Point { 0.75f, 0.223f } });
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch7::movie_flat, .focus = { 0.55f, 0.42f }, .zoom = 1.5f });
-    co_await kuni(Say { .text = "я хочу, чтобы ты выбрал. а то опять я удобная.", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.13f, 0.86f } });
-    co_await papik(Say { .text = "…ладно. про космос.", .at = Point { 0.58f, 0.42f }, .tailAt = Point { 0.8f, 0.163f } });
-    co_await kuni(Say { .text = "опять космос. ладно. мне нравится, как ты на него смотришь.", .at = Point { 0.28f, 0.68f }, .width = 0.36f, .tailAt = Point { 0.13f, 0.86f } });
-    // up: the box was cut by the page bottom; her cloud wider so it ends above it (layout pass 1); layout pass 3: wider,
-    // so short and lower: the tall English column stood level with her cloud and was read first
-    co_await narrate("Хорошо. Тихо. Как будто никуда и не надо было.", Point { 0.78f, 0.84f }, 0.4f);
+    // one exchange a strip, each right to left: his line by his head (right) first, her answer from the phone (left)
+    // under it. Her question and his answer on one frame, then the next pair, stood right of what was read before them
+    // (passed zone); seven clouds on one picture were a pile (BubbleCrowdTest)
+    panel({ .rect = { 0, 0.2f, 1, 0.24f }, .bg = img::ch7::movie_flat, .focus = { 0.5f, 0.4f } });
+    co_await narrate("Вечер дома. Фильм на ноутбуке, телефон рядом. Куня на экране.", Point { 0.2f, 0.22f }, 0.34f);
+    co_await kuni(Say { .text = "что смотрим?", .at = Point { 0.18f, 0.74f }, .width = 0.26f, .tailAt = Point { 0.31f, 0.85f } });   // from the phone by the laptop
+    panel({ .rect = { 0, 0.44f, 1, 0.26f }, .bg = img::ch7::movie_flat, .focus = { 0.55f, 0.38f }, .zoom = 1.2f });
+    co_await papik(Say { .text = "что хочешь", .at = Point { 0.52f, 0.2f }, .tailAt = Point { 0.68f, 0.25f } });
+    co_await kuni(Say { .text = "я хочу, чтобы ты выбрал. а то опять я удобная.", .at = Point { 0.24f, 0.62f }, .width = 0.34f, .tailAt = Point { 0.21f, 0.98f } });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch7::movie_flat, .focus = { 0.45f, 0.42f }, .zoom = 1.1f });
+    co_await papik(Say { .text = "…ладно. про космос.", .at = Point { 0.62f, 0.15f }, .tailAt = Point { 0.8f, 0.2f } });
+    co_await kuni(Say { .text = "опять космос. ладно. мне нравится, как ты на него смотришь.", .at = Point { 0.22f, 0.36f }, .width = 0.36f, .tailAt = Point { 0.3f, 0.85f } });   // narrower: at 0.5 of the strip it was a horizontal bar over half the page (w31 e2d p. 64)
+    co_await narrate("Хорошо. Тихо. Как будто никуда и не надо было.", Point { 0.24f, 0.84f }, 0.38f);   // on the desk between the laptop and his hand
 }
 
 }   // namespace story

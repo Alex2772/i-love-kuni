@@ -29,6 +29,7 @@ enum class Route { NIKA, YARA, MEI };
 struct LoopHeld {
     static constexpr auto remembers = &he;
     static constexpr Delta delta { .papikBondToKuni = +1 };
+    static constexpr Moment moment = Moment::LOOP_HELD;
 };
 // E.10б: «опять тупорылая нейронка заглючила». Nobody but the player knows what happened. No toast.
 struct LoopIgnored {

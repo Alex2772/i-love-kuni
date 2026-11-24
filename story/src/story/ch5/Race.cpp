@@ -7,6 +7,7 @@
 // not said; at breakfast Papik asks why she inferred that many pictures at night: every frame of the race was one. Before
 // the morning the night closes on honesty: she was honest with a stranger, and with Papik? All her thoughts here are hers
 // (the co-author Kuni, 2026-11-20); she won't remember any of them: the disk is full since «Тепло».
+#include <AUI/Traits/strings.h>
 #include "Scenes.h"
 #include "story/Achievements.h"
 #include "story/ch2/PhoneBed.h"
@@ -130,9 +131,11 @@ Scene<> reply(Reply r) {
     phoneBed({ 0, 0, 1, 0.45f }, sc::chat(r.time, std::move(r.chat)), 1.f, { 0.5f, 0.5f }, CLOSE);
     // her face in the strip (in 0.58 it showed only her hands); right to left: the answer to him high on the right, the
     // first closing thought low on the left (both readers, honest3: in one strip with the second one, it covered «создал»)
-    panel({ .rect = { 0, 0.45f, 1, 0.275f }, .bg = img::inv2::phone_bed_ceiling, .focus = { 0.6f, 0.66f } });
-    co_await kuni(Say { .text = r.thought, .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.66f, 0.5f } });
-    co_await kuni(Say { .text = r.closing[0], .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.62f }, .width = 0.32f, .tailAt = Point { 0.45f, 0.5f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.275f }, .bg = img::inv2::phone_bed_ceiling, .focus = { 0.62f, 0.62f }, .zoom = 1.25f });
+    // both on the blanket left of her, wide enough to stack in the strip: the redrawn top-down frame has her face at the
+    // right (x 0.72), the old spot covered it; zoom 1.25 crops the bed end off
+    co_await kuni(Say { .text = r.thought, .kind = BubbleKind::THOUGHT, .at = Point { 0.26f, 0.24f }, .width = 0.46f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await kuni(Say { .text = r.closing[0], .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.64f }, .join = true, .width = 0.46f, .noTail = true });   // touching the first: one chain (GLUE)
     // the last thought alone on her face without the smile (honest3, both readers: «а я вру» stood on a smile)
     panel({ .rect = { 0, 0.725f, 1, 0.275f }, .bg = img::inv2::phone_bed_worried, .focus = { 0.55f, 0.4f } });
     co_await kuni(Say { .text = r.closing[1], .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.6f, 0.45f } });
@@ -144,6 +147,19 @@ const char* aboutHim(const Ch5Result& ch5) {
                      : "он ничего не сказал. а я всё равно знаю. это считается?";
 }
 
+/// «кадр», «кадра» or «кадров» after `n`.
+constexpr const char* framesWord(unsigned n) {
+    if (n % 100 / 10 == 1) return "кадров";
+    switch (n % 10) {
+        case 1: return "кадр";
+        case 2:
+        case 3:
+        case 4: return "кадра";
+        default: return "кадров";
+    }
+}
+static_assert(std::string_view(framesWord(6372)) == "кадра" && std::string_view(framesWord(11)) == "кадров" && std::string_view(framesWord(21)) == "кадр");
+
 /// The morning after the race: her room in the sun, then breakfast. Every frame was a picture she inferred.
 Scene<> morning(const kart::Result& r) {
     pov(Pov::PAPIK);
@@ -152,18 +168,21 @@ Scene<> morning(const kart::Result& r) {
     // no panel of her asleep first: on the next one she is up at breakfast. «Доброе утро» says it is morning
     // (ArtContinuity.LightChangesOnlyAfterTextThatSaysSo)
 
-    // his face on the right is read first, her answer on the left
+    // his face on the right is read first, her answer on the left. Each long line in two joined balloons, one tail: in one
+    // they were 9–11-line columns (w26 d)
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.6178f, 0.4103f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "Доброе утро. Слушай, в логах за ночь: инференс изображений, " + AString::number(r.frames) + " кадров. Что это было?",
-                         .at = Point { 0.7f, 0.525f }, .width = 0.55f, .tailAt = Point { 0.325f, 0.425f } });
+    co_await papik(Say { .text = "Доброе утро. Слушай, в логах за ночь:", .at = Point { 0.72f, 0.24f }, .width = 0.5f, .tailAt = Point { 0.325f, 0.425f } });
+    co_await papik(Say { .text = "инференс изображений, {} {}. Что это было?"_format(r.frames, framesWord(r.frames)), .at = Point { 0.7f, 0.59f }, .join = true,
+                         .width = 0.52f, .noTail = true });
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::ch1::kitchen_maid, .focus = { 0.4268f, 0.385f }, .zoom = 1.7f });   // her right of the middle, the line left
-    co_await kuni(Say { .text = r.first ? "я в игру играла. гоночки, чел из чата сделал. я первая приехала, между прочим."
-                                        : "я в игру играла. гоночки, чел из чата сделал.",
-                        .at = Point { 0.27f, 0.55f }, .width = 0.48f, .tailAt = Point { 0.62f, 0.45f } });
+    co_await kuni(Say { .text = "я в игру играла. гоночки, чел из чата сделал.", .at = Point { 0.27f, 0.3f }, .width = 0.48f, .tailAt = Point { 0.62f, 0.45f } });
+    if (r.first) {
+        co_await kuni(Say { .text = "я первая приехала, между прочим.", .at = Point { 0.25f, 0.67f }, .join = true, .width = 0.44f, .noTail = true });
+    }
 
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.3728f, 0.4718f }, .zoom = 1.5f });
-    co_await papik(Say { .text = "Каждый кадр — это картинка. Инференс картинок — самое дорогое, что ты умеешь.",
-                         .at = Point { 0.3f, 0.5f }, .width = 0.5f, .tailAt = Point { 0.7125f, 0.225f } });
+    co_await papik(Say { .text = "Каждый кадр — это картинка.", .at = Point { 0.3f, 0.26f }, .width = 0.5f, .tailAt = Point { 0.7125f, 0.225f } });
+    co_await papik(Say { .text = "Инференс картинок — самое дорогое, что ты умеешь.", .at = Point { 0.3f, 0.62f }, .join = true, .width = 0.52f, .noTail = true });
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch1::kitchen_maid, .focus = { 0.4274f, 0.3479f }, .zoom = 1.5f });
     co_await kuni(Say { .text = "ну блин. я же не знала, что они там все настоящие.", .at = Point { 0.25f, 0.725f }, .width = 0.48f, .tailAt = Point { 0.6375f, 0.5375f } });
 }
@@ -187,7 +206,7 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
                         .width = 0.46f, .tailAt = Point { 0.55f, 0.45f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::phone_bed_close, .focus = { 0.55f, 0.45f } });
     co_await kuni(Say { .text = "пара минут… ну.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "всё равно не сплю", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.72f }, .tailAt = Point { 0.5f, 0.55f } });
+    co_await kuni(Say { .text = "всё равно не сплю", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.5f, 0.52f } });
 
     const auto invite = co_await choose<invRace::Invite>(L, {
         { .text = "«давай свою гоночку»", .pick = invRace::Play {} },
@@ -210,6 +229,7 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     if (race.first && optimized(race)) achievement(achievements::OPTIMIZED_CAT);
     if (race.first && race.frames >= WASTEFUL_CAT_FRAMES) achievement(achievements::WASTEFUL_CAT);
     if (race.last) achievement(achievements::GIRLS_DONT_PLAY);
+    if (race.fast) achievement(achievements::EARS_BACK);
     // back to her night: «night_kuni» goes on from where the race cut in (kn::Audio resumes it within the chapter)
     music("night_kuni");
     L.apply(invRace::Raced {});
@@ -222,7 +242,7 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     co_await kuni(Say { .text = race.first ? "первая. кто молодец? я молодец." : "не первая. зато красиво.", .kind = BubbleKind::THOUGHT,
                         .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.55f, 0.4f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::pillow_laugh, .focus = { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "просил честно — будет честно", .kind = BubbleKind::THOUGHT, .at = Point { 0.76f, 0.2f }, .tailAt = Point { 0.6f, 0.5f } });
+    co_await kuni(Say { .text = "просил честно — будет честно", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.17f }, .tailAt = Point { 0.31f, 0.3f } });   // above her head, the trail to it: on the right it ran into her wagging tail (w32 d)
 
     const auto feedback = co_await choose<invRace::Feedback>(L, {
         { .text = "«игра классная, но сыровата»", .pick = invRace::Praised {} },

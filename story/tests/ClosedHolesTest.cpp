@@ -30,7 +30,7 @@ kn::Scene<> eveningPair(bool ch4Evening) {
     Ledger L;
     Ch4Result ch4;
     if (ch4Evening) {
-        auto e = co_await story::ch4Evening(L, ch4.workshop());   // as Chapter4.cpp passes it
+        auto e = co_await story::ch4Evening(L, true);
         ch4.evening = e;
     }
     co_await c7Evening(L, ch4);

@@ -23,20 +23,23 @@ Scene<> notYourBusiness() {
     co_await narrate("Утром он выходит в коридор.", Point { 0.8798f, 0.1525f });
     co_await narrate("Она сидит на полу у той двери. Спиной к ней. Колени к груди. Спит.", Point { 0.4119f, 0.2199f });
 
+    // the mirror of her plaid on his door handle (ch3 Nika, ch5 Nika): now he covers her (EDITS «Романтическая ветка»: «зеркальные жесты»)
+    co_await narrate("Он молча приносит плед. Тот самый, с ручки. Укрывает ей плечи. Она не просыпается.", Point { 0.2f, 0.75f }, 0.3f);
+
     panel({ .rect = { 0.5f, 0.75f, 0.5f, 0.25f }, .bg = img::ch5::kuni_at_door, .focus = { 0.5f, 0.4f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "Всю ночь, что ли", .kind = BubbleKind::THOUGHT, .at = Point { 0.731f, 0.1965f }, .tailAt = Point { 1.f, 0.2f } });   // to the frame edge: he is off it (the engine keeps the trail inside, w20 d); at 1.05 the dots hung in the page margin (layout pass 3); he looks down at her from the corridor
+    co_await papik(Say { .text = "Всю ночь, что ли", .kind = BubbleKind::THOUGHT, .at = Point { 0.731f, 0.1965f }, .tailAt = Point { 1.f, 0.2f } });
 
     // the ring out of his pocket, not the palm of the kitchen and of the question again (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0, 0.75f, 0.5f, 0.25f }, .bg = img::ch5::key_pocket, .focus = { 0.45f, 0.5f } });
-    co_await narrate("Он ничего не говорит. Достаёт ключ.", Point { 0.22f, 0.2f });   // over the corridor, off his hand
+    co_await narrate("Он ничего не говорит. Достаёт ключ.", Point { 0.22f, 0.65f });   // over the corridor, off his hand
 }
 
 Scene<> openAndStepAway() {
     page();
     // ✋ the player turns the key himself (kn::interact): half a turn, tight; the room is on the next frame
-    panel({ .rect = { 0.6f, 0, 0.4f, 0.45f }, .bg = img::ch5::key_lock, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.6f, 0, 0.4f, 0.45f }, .bg = img::ch5::key_lock_dark, .focus = { 0.5f, 0.5f } });
     co_await narrate("Ключ проворачивается туго. Как будто тоже отвык.", Point { 0.5f, 0.1f }, 0.85f);
-    co_await interact(gesture::Stir { .zone = KEY_HEAD, .turns = 0.5f, .frames = { img::ch5::key_lock_turned }, .sound = "key_turn" }, "провернуть ключ");
+    co_await interact(gesture::Stir { .zone = KEY_HEAD, .turns = 0.5f, .frames = { img::ch5::key_lock_turned_dark }, .sound = "key_turn" }, "провернуть ключ");
     panel({ .rect = { 0, 0, 0.6f, 0.45f }, .bg = img::ch5::door_open, .focus = { 0.5f, 0.5f } });
     sound("door");
     co_await sfx("скр-р-р", Point { 0.6f, 0.85f });   // on the floor of the room: at 0.27 of this narrower frame it ran off its left edge
@@ -81,7 +84,7 @@ Scene<ch5::Door> ch5Key(Ledger& L) {
     } else {
         page();
         // the lock on the door first, then the room (full-w8-D p. 53: «скр-р-р» and the key stood on the room, no door in it)
-        panel({ .rect = { 0, 0, 1, 0.24f }, .bg = img::ch5::key_lock_turned, .focus = { 0.5f, 0.5f } });   // the key in the lock: door_hall_close showed only her palm under «Ключ идёт туго» (w14 d)
+        panel({ .rect = { 0, 0, 1, 0.24f }, .bg = img::ch5::key_lock_turned_dark, .focus = { 0.5f, 0.5f } });   // the key in the lock: door_hall_close showed only her palm under «Ключ идёт туго» (w14 d)
         sound("door");
         co_await sfx("скр-р-р", Point { 0.22f, 0.78f });   // on the door panels left of the lock, off the key and its tag (w14 d)
         co_await narrate("Ключ идёт туго.", Point { 0.17f, 0.27f }, 0.26f);   // on the door left of the lock, off the key and his hand (w14 d)

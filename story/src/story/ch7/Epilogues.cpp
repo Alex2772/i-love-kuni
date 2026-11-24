@@ -53,12 +53,12 @@ AString nikaFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
 /// Nika gone quiet: his phone with her story, not the happy frame of the ending where she is beside him (full-w5-H p65).
 const Image& nikaFrame(const Ch7Result& ch7, const WhatBecame& how) {
     const bool quiet = !std::holds_alternative<ep::WithNika>(how.beside) && std::holds_alternative<ch7::MoscowNotOffered>(ch7.moscow);
-    return quiet ? img::ch7::wb_nika_story : img::ch7::wb_nika;
+    return montage(quiet ? img::ch7::wb_nika_story : img::ch7::wb_nika);
 }
 
 /// The cat on the tower: in the Moscow room when he moved there with Nika (full-w5-H p47: the old flat's window).
 const Image& catFrame(const WhatBecame& how) {
-    return std::holds_alternative<ep::WithNika>(how.beside) ? img::ch7::wb_cat_moscow : img::ch7::wb_cat;
+    return montage(std::holds_alternative<ep::WithNika>(how.beside) ? img::ch7::wb_cat_moscow : img::ch7::wb_cat);
 }
 
 /// Yara's fate: beside him, the workshop he built the site for (a caption on her frame); otherwise Irina tells it
@@ -68,6 +68,8 @@ struct YaraFate {
     AString more;         // a second box under her, so a long fate stays off her face (full-w8-H p65)
     AString irinaTells;   // Irina's line about her, on Irina's frame
     AString irinaMore;    // its second balloon: one wide oval of twenty words lay over the painted piece (w16 e)
+    float moreAt = 0.52f;     // where `irinaMore` sits, touching the first balloon (it is shorter on the opened-workshop road)
+    float verdictAt = 0.7f;   // where her own verdict closes the chain, right under `irinaMore` (it is longer on the юрфак road)
 };
 
 YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
@@ -81,17 +83,23 @@ YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) 
     // the frame is a workshop, not a balcony (w1 H#11)
     // no «Яра.» label on her frame: her story is Irina's line right under it, the label read as a caption with nothing
     // after it (w23 e, the pessimist reader)
-    return opened ? YaraFate { .irinaTells = "яра мастерскую открыла. первый заказ с улицы —", .irinaMore = "опять шлем с ушами. чужой." }
+    return opened ? YaraFate { .irinaTells = "яра мастерскую открыла. первый заказ с улицы —", .irinaMore = "опять шлем с ушами. чужой.", .moreAt = 0.48f, .verdictAt = 0.7f }
                   : YaraFate { .irinaTells = "яра вернулась на юрфак. с родителями снова разговаривает.", .irinaMore = "шлемы — по выходным, у меня в кружке." };
 }
 
-/// Irina's line about Yara on her own frame, between her caption and her own verdict («норм» still closes it).
-Scene<> irinaTellsYara(const YaraFate& yara) {
-    if (yara.irinaTells.empty()) co_return;
+/// Irina's line about Yara on her own frame, between her caption and her own verdict («норм» still closes it): the verdict
+/// the last balloon of her chain, not a balloon of its own with a tail to the airbrush (w32 e p91).
+Scene<> irinaTellsYara(const YaraFate& yara, AString verdict) {
+    if (yara.irinaTells.empty()) {
+        co_await irina(Say { .text = std::move(verdict), .at = Point { 0.35f, 0.833f }, .tailAt = Point { 0.66f, 0.267f } });
+        co_return;
+    }
     // a chain of two balloons down the left edge under her caption, the tail on the first (w16 e); the two variants split
 // into a longer first and a shorter second, so the chain fits between the caption and «норм» either way
-    co_await irina(Say { .text = yara.irinaTells, .at = Point { 0.22f, 0.5f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.2f } });   // lower and wider: the long «юрфак» balloon rose over Irina's box above it (layout pass 3)
-    co_await irina(Say { .text = yara.irinaMore, .at = Point { 0.2f, 0.725f }, .join = true, .width = 0.36f, .noTail = true });
+    // up beside her face, the caption top right: low on the left the tail stopped in the air half the frame from her (w27 e p90)
+    co_await irina(Say { .text = yara.irinaTells, .at = Point { 0.28f, 0.24f }, .width = 0.38f, .tailAt = Point { 0.62f, 0.26f } });   // lower and wider: the long «юрфак» balloon rose over Irina's box above it (layout pass 3)
+    co_await irina(Say { .text = yara.irinaMore, .at = Point { 0.25f, yara.moreAt }, .join = true, .width = 0.32f, .noTail = true });   // left of the airbrush nozzle
+    co_await irina(Say { .text = std::move(verdict), .at = Point { 0.28f, yara.verdictAt + 0.03f }, .join = true, .width = 0.26f, .noTail = true });
 
    // its centre above the top of «норм», read after it (w16 e)
 }
@@ -107,7 +115,7 @@ Scene<> varyaFate(const WhatBecame& how) {
         co_return;
     }
     if (how.kuniCame) {
-        co_await narrate("Варя по-прежнему первой спрашивает, как зовут новеньких. Даже тех, кто в телефоне.", Point { 0.29f, 0.45f }, 0.56f);   // off her face
+        co_await narrate("Варя по-прежнему первой спрашивает, как зовут новеньких. Даже тех, кто в телефоне.", Point { 0.27f, 0.45f }, 0.5f);   // off her face; narrower, off her hair (w34 e p92)
         co_return;
     }
     if (std::holds_alternative<ep::WithNika>(how.beside)) {
@@ -119,24 +127,21 @@ Scene<> varyaFate(const WhatBecame& how) {
 }
 
 /// Kuni's chats: on 🍼 he relaunched her with the name, so the line says she kept them (w3 G#9: the same line as 🐾, both
-/// readers asked whether the restarted Kuni is the same one). The outcomes are on her phone's screen, the caption only
-/// names them (w23 e, author: the caption repeated the screen).
-struct ChatsFate {
-    AString caption;
-    std::vector<AString> lines;   // on the screen, one chat a line
-};
-
-ChatsFate chatsFate(const Ch7Result& ch7, const WhatBecame& how) {
-    std::vector<AString> chats;
+/// readers asked whether the restarted Kuni is the same one).
+AString chatsFate(const Ch7Result& ch7, const WhatBecame& how) {
+    AVector<AString> chats;
     if (ch7.chats.has(ch7::Chat::BLUNDER)) chats.push_back("blunder выиграл");
     if (ch7.chats.has(ch7::Chat::CRUSH)) chats.push_back("crush гуляет в субботу");
     if (ch7.chats.has(ch7::Chat::EGE)) chats.push_back("ege сдала на 4");
     if (ch7.chats.has(ch7::Chat::DELETER)) chats.push_back("deleter больше не удаляет");
     if (ch7.chats.has(ch7::Chat::CHESS)) chats.push_back("e2e4 зовёт в шахматы, играют в крестики-нолики");
     if (chats.empty()) {
-        return { .caption = how.restarted ? "После перезапуска чаты Куни остались как были. Она их помнит." : "Чаты Куни остались как были." };
+        return how.restarted ? "После перезапуска чаты Куни остались как были. Она их помнит." : "Чаты Куни остались как были.";
     }
-    return { .caption = how.restarted ? "После перезапуска Куня первым делом открыла чаты. Помнит всех." : "Чаты Куни.", .lines = std::move(chats) };
+    AString list;
+    for (const auto& c : chats) list += (list.empty() ? "" : ", ") + c;
+    return how.restarted ? "После перезапуска Куня первым делом открыла чаты. Помнит всех: " + list + "."
+                         : "Чаты Куни: " + list + ".";
 }
 
 /// 🌙 «честно» (ch5/Race.cpp): what her honest word about his race did to nitro_dev. A sentence of its own, not one more
@@ -159,31 +164,29 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     // how he knows each fate (w1 G#12: Yara and Nika left with a single notification), agreeing with the ending (w2 H#1–3,
     // Endings.WhatBecameAgreesWithTheRoute)
     // without Yara (he stayed home in ch5) Nika's frame takes the whole row
-    panel({ .rect = ch7.yaraMet() ? Rect { 0.5f, 0.08f, 0.5f, 0.5f } : Rect { 0, 0.08f, 1, 0.5f }, .bg = nikaFrame(ch7, how), .focus = { 0.5f, 0.45f } });
-    co_await narrate(nikaFate(L, ch7, how), Point { 0.48f, 0.12f }, 0.86f);   // wide along the top edge: auto-placed it covered the top of the story on the phone (w16 e)
+    panel({ .rect = ch7.yaraMet() ? Rect { 0.5f, 0.08f, 0.5f, 0.5f } : Rect { 0, 0.08f, 1, 0.5f }, .bg = nikaFrame(ch7, how), .focus = { 0.5f, ch7.yaraMet() ? 0.3f : 0.45f }, .zoom = ch7.yaraMet() ? 1.15f : 1.f });   // the half frame a bit closer and lower: the tall English box lay on the phone top (w33 e p91)
+    co_await narrate(nikaFate(L, ch7, how), ch7.yaraMet() ? Point { 0.48f, 0.12f } : Point { 0.74f, 0.12f }, ch7.yaraMet() ? 0.86f : 0.43f);   // in the whole-row frame a column in its corner, not a strip across the page (w23 e)   // wide along the top edge: auto-placed it covered the top of the story on the phone (w16 e)
     const auto yara = yaraFate(L, ch7, how);
-    if (ch7.yaraMet()) panel({ .rect = { 0, 0.08f, 0.5f, 0.5f }, .bg = img::ch7::wb_yara, .focus = { 0.66f, 0.42f } });   // her face, the box off it
+    if (ch7.yaraMet()) panel({ .rect = { 0, 0.08f, 0.5f, 0.5f }, .bg = montage(img::ch7::wb_yara), .focus = { 0.66f, 0.42f } });   // her face, the box off it
     if (yara.more.empty()) {
         if (!yara.caption.empty()) co_await narrate(yara.caption);
     } else {
-        co_await narrate(yara.caption, Point { 0.3f, 0.117f }, 0.42f);
+        co_await narrate(yara.caption, Point { 0.683f, 0.117f }, 0.42f);
         co_await narrate(yara.more, Point { 0.5f, 0.883f }, 0.9f);
     }
     // Irina, Barsuk and Varya get a frame of their own and say their line themselves: the fates were all captions
     // (w1 G#12, w3 G#13)
-    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch7::wb_irina, .focus = { 0.5f, 0.4f } });
+    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = montage(img::ch7::wb_irina), .focus = { 0.5f, 0.4f } });
     if (ch7.irinaQuit) {
-        co_await narrate("Ирина ушла с работы. Красит капоты на заказ.", Point { 0.2f, 0.2f }, 0.34f);   // lower: at 0.12 it met Yara's wide caption over the seam (layout pass 2)
-        co_await irinaTellsYara(yara);
-        co_await irina(Say { .text = "в этот раз стало лучше", .at = Point { 0.85f, 0.88f }, .tailAt = Point { 0.66f, 0.267f } });
+        co_await narrate("Ирина ушла с работы. Красит капоты на заказ.", Point { 0.883f, 0.283f }, 0.2f);   // a column top right past her bun: in the top left it kept her chain off her face, its tail stopped half the frame short of her (w27 e p90)
+        co_await irinaTellsYara(yara, "в этот раз стало лучше");
     } else {
-        co_await narrate("Ирина не ушла. Кружок по субботам.", Point { 0.2f, 0.2f }, 0.34f);   // lower: at 0.12 it met Yara's wide caption over the seam (layout pass 2)
-        co_await irinaTellsYara(yara);
-        co_await irina(Say { .text = "ну в целом норм", .at = Point { 0.85f, 0.88f }, .tailAt = Point { 0.66f, 0.267f } });
+        co_await narrate("Ирина не ушла. Кружок по субботам.", Point { 0.883f, 0.25f }, 0.2f);   // a column top right past her bun: in the top left it kept her chain off her face, its tail stopped half the frame short of her (w27 e p90)
+        co_await irinaTellsYara(yara, "ну в целом норм");
     }
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch7::wb_barsuk, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = montage(img::ch7::wb_barsuk), .focus = { 0.5f, 0.45f } });
     // the pizza box is between them on the sofa, nobody holds it (w1 G#13)
     if (ch7.barsukAccepts) {
         // top right, past her face: the bottom right sat on Varya's frame under it
@@ -192,29 +195,21 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     } else {
         co_await narrate("У Барсука пятничные вечера — раз в месяц. Всё равно лучше, чем ноль.", Point { 0.86f, 0.3f }, 0.26f);   // top right, past her face
     }
-    panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.36f }, .bg = img::ch7::wb_varya, .focus = { 0.6f, 0.45f } });
+    panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.36f }, .bg = montage(img::ch7::wb_varya), .focus = { 0.6f, 0.45f } });
     co_await varyaFate(how);
-    // her phone in her hands with the outcomes on it, big enough to read (w23 e); the empty phone on the table when there
-    // is nothing to show
-    const auto chats = chatsFate(ch7, how);
-    if (chats.lines.empty()) {
-        panel({ .rect = { 0, 0.34f, 0.5f, 0.36f }, .bg = img::ch7::wb_chats, .focus = { 0.5f, 0.45f } });
-    } else {
-        panel({ .rect = { 0, 0.34f, 0.5f, 0.36f }, .bg = img::ch7::phone_her_hands_home, .focus = { 0.5f, 0.52f }, .zoom = 1.15f });
-        screen(screens7::chat(chats.lines, 9));
-    }
+    panel({ .rect = { 0, 0.34f, 0.5f, 0.36f }, .bg = montage(img::ch7::wb_chats), .focus = { 0.5f, 0.45f } });
     if (const auto nitro = nitroFate(L)) {
-        co_await narrate(chats.caption, Point { 0.5f, 0.1f }, 0.9f);   // across the top over her, nitro across the bottom: the narrow corner column ran down into his box (w23 e)
+        co_await narrate(chatsFate(ch7, how), Point { 0.5f, 0.2f }, 0.94f);
         co_await narrate(*nitro, Point { 0.5f, 0.88f }, 0.94f);
     } else {
-        co_await narrate(chats.caption, Point { 0.15f, 0.12f }, 0.24f);   // the corner over her shoulder, off the screen (w23 e)
+        co_await narrate(chatsFate(ch7, how), Point { 0.5f, 0.5f }, 0.8f);   // inside its half-width frame: at 0.9 of the old full frame it was a strip (w17 e)
     }
     // Mei (w1 G#11: she was missing here): her window seat with nobody at it, as nobody was behind the account
     // manga order in the row: Mei on the right is read first, the cat on the left closes the page. With Yuki (Kuni is
     // there to keep her voice message) Mei has the row and the cat closes the next page, under Yuki
-    // her seat by day: the fates are a montage, «пятничные вечера» above are Barsuk's and Varya's (LightChanges)
+    // her seat by day: every fate frame is a montage() of its own moment (ArtContinuity.LightChangesOnlyAfterTextThatSaysSo)
     const bool yuki = !how.kuniGone;
-    panel({ .rect = yuki ? kn::Rect { 0, 0.7f, 1, 0.3f } : kn::Rect { 0.4f, 0.7f, 0.6f, 0.3f }, .bg = img::ch7::wb_mei, .focus = { 0.4f, 0.5f } });
+    panel({ .rect = yuki ? kn::Rect { 0, 0.7f, 1, 0.3f } : kn::Rect { 0.4f, 0.7f, 0.6f, 0.3f }, .bg = montage(img::ch7::wb_mei), .focus = { 0.4f, 0.5f } });
     co_await narrate(match(ch7.mei,
                            [](ch7::MeiPlay) { return AString("Аккаунт mei.designs.sg пропал через неделю. Вместе с «платформой». Ателье, похоже, не было никогда."); },
                            [](ch7::MeiBlock) { return AString("Мэй ещё месяц писала с новых аккаунтов. Потом перестала. Ателье, похоже, не было никогда."); },
@@ -224,7 +219,7 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     if (yuki) {
         // Yuki (docs/characters/yuki), the sister from Kuni's chats (Chats.cpp): only where Kuni lives to keep it
         page();
-        panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch7::wb_yuki, .focus = { 0.5f, 0.45f } });
+        panel({ .rect = { 0, 0, 1, 0.6f }, .bg = montage(img::ch7::wb_yuki), .focus = { 0.5f, 0.45f } });
         co_await narrate("Юки. Через два месяца владелец забросил проект. Последнее голосовое — 0:07. Куня его не удаляет.", Point { 0.22f, 0.15f }, 0.36f);
     }
     // full width under Yuki: close on the sleeping cat and the hand, not the whole picture again that ended the wake-up page

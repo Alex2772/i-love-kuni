@@ -46,7 +46,7 @@ Scene<> bluff(AStringView name) {
     co_await papik(Say { .text = AString(name) + ".", .at = Point { 0.27f, 0.11f }, .width = 0.5f, .tailAt = Point { 0.6f, 0.4f } });
     // the silence after his name, on the shelves beside him: on her frame every place of the box covered her face
     // layout pass 3: wider and higher: at 0.52 the English column grew up into his name and down off the page
-    co_await narrate("Секунда тишины. Ника смотрит в камеру поверх очков, которых у неё нет.", Point { 0.46f, 0.8f }, 0.88f);
+    co_await narrate("Секунда тишины. Ника смотрит в камеру поверх очков, которых у неё нет.", Point { 0.133f, 0.767f }, 0.88f);
     herCheckFrame(img::ch5::nika_call_skeptic);
     co_await nika(Say { .text = "…Савельев", .at = Point { 0.3f, 0.86f }, .tailAt = Point { 0.5f, 0.6f } });
 }
@@ -145,8 +145,24 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
     panel({ .rect = { 0.45f, lastY, 0.55f, 1 - lastY }, .bg = img::ch5::nika_call_soft, .focus = { 0.5f, 0.34f }, .zoom = 1.6f });   // her face lower: the cloud lay on her fringe (reader review w11 c)
     co_await nika(Say { .text = "приезжай как-нибудь", .at = Point { 0.27f, 0.12f }, .tailAt = Point { 0.5f, 0.468f } });
     panel({ .rect = { 0, lastY, 0.45f, 1 - lastY }, .bg = img::ch5::laptop_night, .focus = { 0.58f, 0.4f } });   // both boxes under his head (FaceZoneTest)
-    co_await papik(Say { .text = "Посмотрим.", .at = Point { 0.78f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.64f, 0.42f } });   // on the window over his head, off his face: beside it the short frame made it a letter column (NARROW)
-    co_await narrate("Она отключается первой.", Point { 0.27f, 0.88f }, 0.5f);   // one line along the bottom: in the short frame (she read his message) the narrow box ran up onto «Посмотрим.» in English and off the bottom; bottom-left on his sleeve, off his hands (w13 c)
+    // the first of the three times he is offered the move (the author 2026-11-22): the button runs away from the cursor, he
+    // breaks himself to press it; the second is ch7 «переезжай», the third the ticket (Ledger::moves, Thresholds::jumpNikaMoves)
+    auto move = co_await chooseRunaway<ch5::NikaMove>(L, {
+        { .text = "«Посмотрим.»", .pick = ch5::MoveLater {} },
+        { .text = "«Переехать»", .pick = ch5::MoveYes {} },
+    }, { .text = "«Переехать»", .dodges = 2 });
+    if (std::holds_alternative<ch5::MoveLater>(move)) {
+        co_await papik(Say { .text = "Посмотрим.", .at = Point { 0.78f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.64f, 0.42f } });   // on the window over his head, off his face: beside it the short frame made it a letter column (NARROW)
+        co_await narrate("Она отключается первой.", Point { 0.5f, 0.92f }, 0.9f);   // wide on the desk edge: the narrow one broke «отключа-ется» and lay on his arm (w31 c p116)   // one line along the bottom: in the short frame (she read his message) the narrow box ran up onto «Посмотрим.» in English and off the bottom; bottom-left on his sleeve, off his hands (w13 c)
+        co_return check;
+    }
+    co_await papik(Say { .text = "А если не как-нибудь. Переехать.", .at = Point { 0.78f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.64f, 0.42f } });
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    co_await nika(Say { .text = "ха. ты сейчас серьёзно? или после двух часов ни о чём?", .at = Point { 0.2f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.5f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::laptop_night, .focus = { 0.58f, 0.4f } });
+    co_await papik(Say { .text = "Херовая идея. Куда я, с котом, с Куней, с этим всем. Ломаю себя об колено.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.3f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.45f } });
+    co_await narrate("Она отключается первой. Не сказав «да». Но и «нет» тоже.", Point { 0.26f, 0.88f }, 0.44f);
     co_return check;
 }
 

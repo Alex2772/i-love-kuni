@@ -17,7 +17,7 @@ inline bool fading(const Ledger& L) { return L.bonds.kunisCharacterDevelopment <
 /// In ch5 «Родители» he told mum «у меня есть девушка… Куни». His mum remembers it even when ch6 took the moment from Kuni.
 inline bool toldMumHerName(const Ledger& L) { return L.moments.has(Moment::TOLD_PARENTS) || L.diary.has(Diary::PARENTS); }
 
-// Chapter 7 «Прыгнуть ещё раз» (docs/chapters/07-jump.md)
+// Chapter 10 «Прыгнуть ещё раз» (docs/chapters/07-jump.md)
 kn::Scene<> c7FourCouples(Ledger& L);                                           // 7.1 + the ■■■■ of the chapter
 kn::Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4);               // 7.1 ⭐ party / 🖼 portrait loop
 kn::Scene<> c7Portrait(const Ledger& L, int streak);                                             // 🖼 he paints Kamori again
@@ -31,7 +31,7 @@ kn::Scene<> c7Clash(bool moscow);                                               
 kn::Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, const Ch6Result& ch6,
                     Flags<ch7::Chat> chats);                                    // 7.10 💬 how the chats ended
 
-// Chapter 8 «Утро» (docs/chapters/08-morning.md)
+// Chapter 11 «Утро» (docs/chapters/08-morning.md)
 kn::Scene<> c8Quiet(Ledger& L);                                                          // 8.1 the rain has stopped
 kn::Scene<> c8Clock(const Ledger& L);                                                          // 8.2 03:48, 03:49
 kn::Scene<> c8Porch(const Ledger& L);                                                          // 8.3 «тут хорошо» — «тут ты»

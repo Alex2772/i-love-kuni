@@ -88,7 +88,8 @@ TEST(Prologue, TheNameIsNotSaidBeforeChapterOne) {
 /// IRL props (cat, monitor, plaid) in their art descriptions: they all come later (docs/characters/ai-girl/README.md, ArtContinuity).
 TEST(Prologue, AiGirlArtHasNoKuniTraits) {
     fs::path root = prologueDir();
-    while (!fs::is_directory(root / "docs" / "art")) root = root.parent_path();
+    while (!fs::is_directory(root / "docs" / "art") && root != root.parent_path()) root = root.parent_path();   // empty/unknown root ends the climb (an empty path is its own parent: it hung build-d Tests 2026-11-23)
+    ASSERT_TRUE(fs::is_directory(root / "docs" / "art")) << "docs/art not found above " << prologueDir();
     const auto text = read(root / "docs" / "art" / "prologue.md");
     std::istringstream in(text);
     std::string line, id;

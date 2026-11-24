@@ -43,11 +43,11 @@ Scene<> blaster() {
 }
 
 Scene<> horror() {
-    co_await narrate("лучшийфнафер31 проходит хоррор и обещает «не страшно». Через три минуты — первый скример.", Point { 0.85f, 0.17f }, 0.28f);   // layout pass 1: at 0.2 wide it ran off the page top
-    co_await narrate("Ника визжит в микрофон. Он вздрагивает так, что где-то за его спиной кот открывает один глаз.", Point { 0.5f, 0.2f }, 0.36f);
-    co_await nika(Say { .text = "ты вскрикнул", .at = Point { 0.225f, 0.5f }, .width = 0.24f, .tailAt = Point { 0.44f, 0.57f } });
-    co_await papik(Say { .text = "Я чихнул", .at = Point { 0.15f, 0.65f }, .tailAt = Point { 0, 0.65f } });
-    co_await nika(Say { .text = "ага. чихнул. на три октавы.", .at = Point { 0.225f, 0.875f }, .tailAt = Point { 0.475f, 0.6375f } });
+    co_await narrate("лучшийфнафер31 проходит хоррор и обещает «не страшно». Через три минуты — первый скример.", Point { 0.833f, 0.15f }, 0.28f);   // layout pass 1: at 0.2 wide it ran off the page top
+    co_await narrate("Ника визжит в микрофон. Он вздрагивает так, что где-то за его спиной кот открывает один глаз.", Point { 0.2f, 0.117f }, 0.36f);
+    co_await nika(Say { .text = "ты вскрикнул", .at = Point { 0.183f, 0.533f }, .width = 0.24f, .tailAt = Point { 0.44f, 0.57f } });
+    co_await papik(Say { .text = "Я чихнул", .at = Point { 0.183f, 0.75f }, .tailAt = Point { 0, 0.65f } });
+    co_await nika(Say { .text = "ага. чихнул. на три октавы.", .at = Point { 0.217f, 0.933f }, .tailAt = Point { 0.475f, 0.6375f } });
 }
 
 Scene<> look() {
@@ -78,8 +78,8 @@ Scene<> look() {
 Scene<> later() {
     co_await papik(Say { .text = "Давай завтра. Глаза слипаются.", .at = Point { 0.5f, 0.15f }, .tailAt = Point { 0.3759f, 0.41f } });
     panel({ .rect = { 0, 0.4f, 0.6f, 0.6f }, .bg = img::ch5::nika_call, .focus = { 0.5f, 0.3f }, .zoom = 1.1f });   // her face higher and smaller than herFrame: the long caption under it lay on her mouth
-    co_await nika(Say { .text = "ага. давай. я всё равно ещё не дорисовала лестницу.", .at = Point { 0.267f, 0.15f }, .tailAt = Point { 0.5125f, 0.35f } });
-    co_await narrate("Она не обижается. Просто закрывает окно с моделью, и в динамике слышно, как она отхлёбывает из кружки.", Point { 0.5f, 0.817f }, 0.7f);   // under her chin, not on her mouth; 0.62: at 0.92 it was over half the page wide (layout pass 1); 0.7 and higher: it ran off the page bottom (layout pass 2)
+    co_await nika(Say { .text = "ага. давай. я всё равно ещё не дорисовала лестницу.", .at = Point { 0.733f, 0.15f }, .tailAt = Point { 0.5125f, 0.35f } });
+    co_await narrate("Она не обижается. Просто закрывает окно с моделью, и в динамике слышно, как она отхлёбывает из кружки.", Point { 0.367f, 0.817f }, 0.7f);   // under her chin, not on her mouth; 0.62: at 0.92 it was over half the page wide (layout pass 1); 0.7 and higher: it ran off the page bottom (layout pass 2)
 }
 
 }   // namespace

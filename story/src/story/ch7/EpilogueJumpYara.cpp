@@ -35,20 +35,20 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
     // only hands in these two frames: every tail to its own hand (full-w6-H p62: four tails off the edges, whose?), Yara's
     // are the paint-stained ones from below, his comes from the black sleeve on the right
     panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch7::e_stencil_fade, .focus = { 0.5f, 0.5f } });
-    co_await yara(Say { .text = "не переоделась. некогда было.", .at = Point { 0.4f, 0.333f }, .tailAt = Point { 0.38f, 0.66f } });
+    co_await yara(Say { .text = "не переоделась. некогда было.", .at = Point { 0.617f, 0.333f }, .tailAt = Point { 0.38f, 0.66f } });
     co_await papik(Say { .text = "…и хорошо", .at = Point { 0.7f, 0.6f }, .tailAt = Point { 0.84f, 0.36f } });
     panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::ch7::e_stencil_fade, .focus = { 0.6f, 0.45f }, .zoom = 1.5f });
-    co_await yara(Say { .text = "смывается. нарисовать заново?", .at = Point { 0.483f, 0.4f }, .tailAt = Point { 0.4f, 0.75f } });
+    co_await yara(Say { .text = "смывается. нарисовать заново?", .at = Point { 0.633f, 0.4f }, .tailAt = Point { 0.4f, 0.75f } });
     co_await papik(Say { .text = "нарисуй", .at = Point { 0.75f, 0.633f }, .tailAt = Point { 0.8f, 0.36f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::ep_party_yara_out, .focus = { 0.5f, 0.45f } });
     // what they cheer at first, then the cheers (full-w6-H p63: the shouts were read before the box); the box across the top,
     // off his face, the shouts under the heads
-    co_await narrate("Все радуются, что у него появилась тянка. Девчонки забирают Яру на кухню, пацаны хлопают его по плечу.", Point { 0.583f, 0.15f }, 0.5f);
+    co_await narrate("Все радуются, что у него появилась тянка. Девчонки забирают Яру на кухню, пацаны хлопают его по плечу.", Point { 0.583f, 0.167f }, 0.5f);
     co_await sfx("хлоп", Point { 0.8f, 0.4f });   // the slap on his shoulder (full-w7-H p63)
     co_await barsuk(Say { .text = "наконец-то", .at = Point { 0.183f, 0.233f }, .tailAt = Point { 0.5f, 0.36f } });
-    co_await varya(Say { .text = "ты нам не говорил!", .at = Point { 0.15f, 0.5f }, .tailAt = Point { 0.07f, 0.42f } });   // layout pass 3: higher, level with Barsuk's (his on the right is read first)
+    co_await varya(Say { .text = "ты нам не говорил!", .at = Point { 0.2f, 0.483f }, .tailAt = Point { 0.07f, 0.42f } });   // layout pass 3: higher, level with Barsuk's (his on the right is read first)
     // Irina is her brother's guest without a pair (our decision, see the header)
     // she is in this frame (wave o); layout pass 3: lower and wider: in English the tall column rose to Varya's level
     // and was read before her
@@ -66,14 +66,17 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
     // лошадь» below
     co_await papik(Say { .text = "Вторая, кто согласилась. Я боялся, что ничего получше в моей жизни не будет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.29f, 0.72f }, .width = 0.38f, .tailAt = Point { 0.7f, 0.421f } });
     // the rake of chapter 6, in its own words: «она как бы существовала. а я ебашил как лошадь», «я был не тут»
-    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch7::e_yara_site, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.4f, 1, 0.42f }, .bg = img::ch7::e_yara_site, .focus = { 0.5f, 0.5f } });
     // the list in its <ul> (w3 H#12); the line number says «три ночи» (full-w5-H p64: five lines read as an evening's work)
     screen(screens7::chat({ "index.html:1184", "", "<h1>Яра</h1>", "<ul class=\"works\">", "<li>шлемы", "<li>мотоциклы", "<li>аэрография", "</ul>" }, 8));
     // placed by hand: the auto thought sat by Yara and its dots ran over «шлемы» on the screen (w1 H#7)
     co_await narrate("Потом он три ночи верстает ей сайт мастерской. Ебашит как лошадь.", Point { 0.8f, 0.1f }, 0.34f);
     co_await sfx("тук-тук", Point { 0.74f, 0.8f });   // in from the page edge (layout pass 3)   // the keys at night (full-w7-H p64)
-    co_await narrate("Яра спит на диване, в комбинезоне. Ждала, когда он закончит.", Point { 0.18f, 0.12f }, 0.32f);
-    co_await papik(Say { .text = "Как с Верой, бывшей. Она тут. А я опять не тут.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.37f }, .tailAt = Point { 0.903f, 0.52f } });
+    co_await narrate("Яра спит на диване, в комбинезоне. Ждала, когда он закончит.", Point { 0.18f, 0.16f }, 0.32f);
+    // his face in the monitor light, a strip of its own: in the wide shot the thought stood right of «Яра спит…», read
+    // before it (passed zone)
+    panel({ .rect = { 0, 0.82f, 1, 0.18f }, .bg = img::ch7::e_yara_site, .focus = { 0.8f, 0.5f }, .zoom = 1.9f });
+    co_await papik(Say { .text = "Как с Верой, бывшей. Она тут. А я опять не тут.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.55f } });
 
     co_await epWhatBecame(L, ch7, { .beside = ep::WithYara {} });
 

@@ -75,8 +75,8 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch5::laptop_day, .focus = { 0.45f, 0.5f }, .zoom = 1.3f });
     // the text says what laptop_day and wake_lap draw (wave 3 D: «лицо на руке» over him typing with both hands, «голова
     // не на руке» over his cheek on his own palm in her lap)
-    co_await narrate("Серый день. Глаза слипаются. Код плывёт.", Point { 0.8f, 0.14f });
-    co_await papik(Say { .text = "Ещё одну функцию. И спать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.8055f }, .tailAt = Point { 0.6375f, 0.4f } });
+    co_await narrate("Серый день. Глаза слипаются. Код плывёт.", Point { 0.9f, 0.17f }, 0.19f);   // a column on the window right of his head: it lay on his hair (w28 p72)
+    co_await papik(Say { .text = "Ещё одну функцию. И спать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.445f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.6375f, 0.4f } });   // by his head over the shelves: low left it floated far off him (w34 c p75)
 
     panel({ .rect = { 0, 0.34f, 1, 0.46f }, .bg = img::ch5::wake_lap, .focus = { 0.5f, 0.5f } });
     music("tender");

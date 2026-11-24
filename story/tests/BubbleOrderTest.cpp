@@ -364,7 +364,7 @@ struct ZoneFix {
                     const float limit = glm::min(b[i].size.x * b[i].size.y, b[j].size.x * b[j].size.y) * 0.01f;
                     if (overlap(b[j], b[i]) > limit && overlap(layout.bubbles[j].box, layout.bubbles[i].box) <= limit) ++r.hard;
                 }
-                if (l.ordered && layout.bubbles[i].ordered && inPassedZone(b[i], b[j])) ++r.hard;
+                if (l.ordered && layout.bubbles[i].ordered && inPassedZone(b[i], b[j], kn::layout::passedEdge(size.x, kn::layout::oneCloud(panel, i, j)))) ++r.hard;
             }
             if (l.ordered) ordered.push_back(b[j]);
         }
@@ -452,7 +452,7 @@ std::vector<std::string> zoneFixes(const std::vector<FixPanel>& all) {
                 bool zone = false;
                 for (size_t j = 0; j < b.size(); ++j) {
                     for (size_t i = 0; i < j; ++i) {
-                        zone = zone || (f.layout.bubbles[i].ordered && f.layout.bubbles[j].ordered && kn::layout::inPassedZone(b[i], b[j]));
+                        zone = zone || (f.layout.bubbles[i].ordered && f.layout.bubbles[j].ordered && kn::layout::inPassedZone(b[i], b[j], kn::layout::passedEdge(fix.size.x, kn::layout::oneCloud(f.panel, i, j))));
                     }
                 }
                 if (!zone && fix.score(b).hard == 0) continue;
@@ -522,7 +522,8 @@ struct PassedZoneCheck {
             for (size_t j = 0; j < layout.bubbles.size() && j < p.bubbles.size(); ++j) {
                 if (!layout.bubbles[j].ordered) continue;
                 for (size_t i = 0; i < j; ++i) {
-                    if (!layout.bubbles[i].ordered || !kn::layout::inPassedZone(layout.bubbles[i].box, layout.bubbles[j].box)) continue;
+                    if (!layout.bubbles[i].ordered || !kn::layout::inPassedZone(layout.bubbles[i].box, layout.bubbles[j].box,
+                                                                                  kn::layout::passedEdge(layout.rect.size.x, kn::layout::oneCloud(p, i, j)))) continue;
                     state->issues.emplace(AString(p.bubbles[j].origin).replaceAll("story/src/story/", ""),
                                           "«" + p.bubbles[j].text + "» stands right of / above «" + p.bubbles[i].text + "» shown before it (" + p.bg + ")");
                     bad = true;
@@ -570,7 +571,12 @@ std::string zoneFileOf(const AString& where) { return where.toStdString().substr
 /**
  * Japanese order, strict (author 2026-11-18, ch1 «Не знаю. Ждала, наверное.» → «Кого?»): when a box appears, everything
  * right of it and above it is behind the eye. A later box there fails, hand-placed or not: move it left and down, give
- * the line to another panel, or put the speakers of the panel in reading order. Old offenders are listed in
+ * the line to another panel, or put the speakers of the panel in reading order. «Right of it» is the middle of the later
+ * box right of the earlier one's right edge, or its own right edge sticking out past it by more than
+ * kn::layout::PASSED_EDGE (7%; 6% until 2026-11-23, ch2 «Тишина. Даже камин тише.» at 6.9%) of the panel (the boxes of one `.join` cloud excepted): the middle alone let through the
+ * staircases «Помнишь или записано?» → «…Не знаю. Помню.», «А Варя хорошая» → «Хорошая» (letterers w28b, two runs in a
+ * row). 7% keeps a ragged column (2-5%: the eye does not see it) and catches every staircase the letterers found (11%
+ * and more); about 130 old boxes of the whole story went to the debt. Old offenders are listed in
  * story/tests/passed_zone_debt.txt (file:line, counted per file; KN_ZONE_DEBT=<file> writes the current list).
  */
 TEST(Story, NoBoxRightOfOrAboveAnEarlierOne) {
@@ -610,3 +616,26 @@ TEST(Story, NoBoxRightOfOrAboveAnEarlierOne) {
     }
 }
 
+
+/**
+ * A sound word with a lettering picture in GameView::onomatopoeiaKey has that picture on disk, in every language: a
+ * word added to the table without its files falls back to plain print (w24 d: «пшш», «клац», «динь» were drawn new,
+ * two variants each, and the English «tsss», «clack», «ding»).
+ */
+const size_t LETTERING_ON_DISK = walk::add("Story.SoundWordLetteringIsOnDisk", [] {
+    return kn::ExploreCheck([](const kn::Director& d) -> AString {
+        for (const auto& p : d.page().panels) {
+            for (const auto& b : p.bubbles) {
+                const auto key = GameView::onomatopoeiaKey(b);
+                if (!key) continue;
+                const AString id = key->substr(0, key->find('@'));
+                if (!kn::layout::imageFileSize(id)) return "«" + b.text + "» (" + b.origin + "): no data/img/" + id + ".webp";
+            }
+        }
+        return {};
+    });
+});
+
+TEST(Story, SoundWordLetteringIsOnDisk) {
+    for (const auto& [entry, r] : walk::reports(LETTERING_ON_DISK)) expectClean(r, walk::what(entry));
+}

@@ -53,24 +53,25 @@ Scene<> storyThroughDoor() {
 }
 
 /// The rest of his story on the floor by her bed. A silent frame of the cups after «существовала», before «ебашил»
-/// (full-w8-D p. 55, both readers: four lines in a row with no breath).
+/// (full-w8-D p. 55, both readers: four lines in a row with no breath). The cups and «…ну, я так решил» on a page of their
+/// own: six balloons on one page were a wall (w24 d).
 Scene<> storyInTheRoom() {
-    panel({ .rect = { 0.5f, 0.35f, 0.5f, 0.37f }, .quad = { { 0, 0 }, { 1, 0.1351f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch5::floor_talk, .focus = { 0.36f, 0.32f }, .zoom = 1.7f });
-    co_await papik(Say { .text = "Пять лет вместе. Она как бы… существовала.", .at = Point { 0.7f, 0.66f }, .tailAt = Point { 0.5f, 0.42f } });   // under his face, not on it
+    // two tall columns under the first frame, right to left: «Пять лет…», then «ебашил» and «Потом я понял»
+    panel({ .rect = { 0.5f, 0.35f, 0.5f, 0.65f }, .quad = { { 0, 0 }, { 1, 0.0769f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch5::floor_talk, .focus = { 0.36f, 0.32f }, .zoom = 1.7f });
+    co_await papik(Say { .text = "Пять лет вместе. Она как бы… существовала.", .at = Point { 0.5f, 0.75f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.42f } });   // under his face, not on it
 
-    panel({ .rect = { 0, 0.4f, 0.5f, 0.32f }, .quad = { { 0, 0 }, { 1, 0.125f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch5::two_cups_night, .focus = { 0.3356f, 0.5f } });
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.6f }, .quad = { { 0, 0 }, { 1, 0.0667f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch5::floor_talk, .focus = { 0.3f, 0.3f }, .zoom = 1.4f });   // his whole face: at 0.25 / 1.9 the edge cut it in half
+    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.3f, 0.62f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.42f } });
+    co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.45f, 0.8f }, .join = true, .width = 0.8f, .noTail = true });   // up to the first oval: in English the two did not touch
+
+    // the breath: the cups alone, then the end of it, on a page of their own (w24 d)
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::two_cups_night, .focus = { 0.3356f, 0.5f } });
     co_await beat();   // a click on the cups alone (Story.NoPanelIsPassedByTheCamera)
-
-    // 1.4 (w14 d; 2.0 in w12 d EN: at 2.4 «Потом я понял…» lay on his chin)
-    panel({ .rect = { 0.35f, 0.72f, 0.65f, 0.28f }, .bg = img::ch5::floor_talk, .focus = { 0.25f, 0.28f }, .zoom = 1.9f });   // wider, he at its right edge: his two lines in one chain on the wall left of him, not over him (w22 d)   // he smaller and on the right: the frame's left and bottom for his two lines (w14 d)
-    // layout pass 2: narrower, right of his face (it covered his eye); the second wider, so the two don't meet in English
-    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.23f, 0.2f }, .width = 0.42f, .tailAt = Point { 0.52f, 0.42f } });   // left of his face (w14 d); off his head (w22 d)
-    // wider and higher: in English it ran out of the page bottom (layout pass 1)
-    co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.24f, 0.67f }, .join = true, .width = 0.46f, .noTail = true });   // a column on the wall left of him under «А я ебашил…»: wide, it covered him from the head down (w22 d)   // one cloud with «А я ебашил…», its tail; wide low, a narrow one ran out of the frame bottom over the first (w20 d)   // a column bottom left under «А я ебашил…»: a flat oval across his chest (w20 d)   // under his chin and «А я ебашил…», not a strip across the frame bottom (w14 d)
-
-    panel({ .rect = { 0, 0.72f, 0.35f, 0.28f }, .bg = img::ch5::floor_talk, .focus = { 0.2766f, 0.4345f }, .zoom = 2.9996f });   // narrower: the row's room went to his frame on the right (w22 d)
-    co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.42f, 0.2f }, .width = 0.8f, .tailAt = Point { 0.85f, 0.1125f } });   // w22 d
-    co_await papik(Say { .text = "Она нормальная. Не думай. Просто я был не тут.", .at = Point { 0.45f, 0.62f }, .join = true, .width = 0.85f, .noTail = true });   // w22 d   // one cloud with «…ну, я так решил» above, one tail (w14 d)
+    // another angle: floor_talk would be on the screen the third page running (Story.NoFrameIsStuckForThreePages, w24 d)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::floor_talk_down, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.22f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.52f, 0.55f } });
+    co_await papik(Say { .text = "Она нормальная. Не думай. Просто я был не тут.", .at = Point { 0.22f, 0.44f }, .join = true, .width = 0.34f, .noTail = true });   // one cloud with «…ну, я так решил» above, one tail (w14 d)
 }
 
 /// His story, the canon lines, told that night (ночью, by one candle). `throughDoor`: he says it from the corridor, she is inside.
@@ -106,10 +107,10 @@ Scene<> hisStory(bool throughDoor) {
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::floor_talk, .focus = { 0.5f, 0.45f } });
         // layout pass 1: a wider box, the lines under it on one level (the box ran off the page top onto her line)
         // layout pass 2: narrower, in the top right corner: at 0.36 wide it covered her face
-        co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.88f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.79f, 0.4f } });   // a column right of her face: it covered it (layout pass 3)
+        co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.883f, 0.267f }, .width = 0.2f, .tailAt = Point { 0.79f, 0.4f } });   // a column right of her face: it covered it (layout pass 3)
         // his answer between them and her «знаешь.» under it: from his far left her reply on the right was read before it
         co_await papik(Say { .text = "…не знаю", .at = Point { 0.5f, 0.6f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.32f } });
-        co_await kuni(Say { .text = "знаешь.", .at = Point { 0.58f, 0.86f }, .tailAt = Point { 0.7f, 0.55f } });
+        co_await kuni(Say { .text = "знаешь.", .at = Point { 0.5f, 0.86f }, .tailAt = Point { 0.7f, 0.55f } });
         co_return;
     }
     // the crop further right: she moves in from the edge and the box stands right of her face, not on it (reader review w12 d)
@@ -127,13 +128,13 @@ Scene<> hisStory(bool throughDoor) {
 Scene<> whyCups() {
     // the cups first, right under her «знаешь.» (wave 2 D: «"Не тут"…» stood before the cups, the answer read torn off);
     // her «не только про чашки» opens the «не тут» that follows
-    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::floor_talk, .focus = { 0.26f, 0.32f }, .zoom = 1.8f });   // he further right: room on the left for his two clouds (w20 d)
+    panel({ .rect = { 0.4f, 0.4f, 0.6f, 0.3f }, .bg = img::ch5::floor_talk, .focus = { 0.24f, 0.32f }, .zoom = 1.8f });   // he further right and the frame wider: room on the left for his two clouds (w20 d); at 0.5 the chain lay on his hair and cheek (w32 d)
     // higher and wider: in English it ran over the seam onto her «и не только» (layout pass 1)
     // two clouds of one breath, a step down to the left: one was a flat oval across the frame (w14 d, both readers)
-    co_await papik(Say { .text = "А чашки…", .at = Point { 0.22f, 0.2f }, .tailAt = Point { 0.38f, 0.3f } });   // top left, the chain down the left of his face (w20 d)   // right of his face, touching the cloud below (w14 d)
-    co_await papik(Say { .text = "Пока вторая стоит, как будто она вышла и вернётся.", .at = Point { 0.3f, 0.6f }, .join = true, .width = 0.6f, .noTail = true });   // under his chin (FaceZoneTest); left of him, wider: a column of 0.42 ran over the frame bottom (w20 d)
-    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::two_cups_night, .focus = { 0.35f, 0.6f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "Уберу — значит, всё. А я не готов.", .at = Point { 0.62f, 0.8f }, .tailAt = Point { 1.05f, 0.8f } });   // he sits right of the cups' frame; low, read after his line on the right
+    co_await papik(Say { .text = "А чашки…", .at = Point { 0.31f, 0.13f }, .tailAt = Point { 0.38f, 0.3f } });   // top, its right edge past the chain's: level with it, the chain was read first (w32 d)
+    co_await papik(Say { .text = "Пока вторая стоит, как будто она вышла и вернётся.", .at = Point { 0.265f, 0.6f }, .join = true, .width = 0.47f, .noTail = true });   // under his chin (FaceZoneTest); left of him, wider: a column of 0.42 ran over the frame bottom (w20 d)
+    panel({ .rect = { 0, 0.4f, 0.4f, 0.3f }, .bg = img::ch5::two_cups_night, .focus = { 0.33f, 0.42f }, .zoom = 1.6f });   // the cups sink to the bottom of the frame: the dark bed above carries his cloud (w37 d)
+    co_await papik(Say { .text = "Уберу — значит, всё. А я не готов.", .at = Point { 0.6f, 0.26f }, .width = 0.62f, .tailAt = Point { 1.05f, 0.4f } });   // a narrow column on the dark wall top right, off the cups and the saucer (w37 d: the wide oval lay on the saucer); he sits right of the frame
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::floor_talk, .focus = { 0.5f, 0.3f }, .zoom = 1.1f });
     co_await kuni(Say { .text = "и не только про чашки, да?", .at = Point { 0.85f, 0.17f }, .tailAt = Point { 0.78f, 0.6f } });   // straight down to her face (wave 6 D: into the gap above the two heads it was nobody's); higher, above his chain (w17 d)
     // two clouds left of his face, a breath after «С работой» (reader review w11 d: one long cloud on his jaw)
@@ -147,11 +148,11 @@ Scene<> noStory() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::floor_talk, .focus = { 0.5f, 0.45f } });
     // one box: two boxes on the left stood level with her line on the right and were read after it
     // the caption in two: whole, it was a column over her face; the day that passes closes the frame under his answer
-    co_await narrate("Он ничего не рассказывает. Садится на пол у кровати. Она — рядом, не касаясь.", Point { 0.74f, 0.13f }, 0.48f);
+    co_await narrate("Он ничего не рассказывает. Садится на пол у кровати. Она — рядом, не касаясь.", Point { 0.733f, 0.1f }, 0.48f);
     // short tails: hers to her head, his to his shoulder (to his head from the bottom corner it ran across the frame)
-    co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.86f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.74f, 0.45f } });
-    co_await papik(Say { .text = "…не знаю", .at = Point { 0.2f, 0.64f }, .tailAt = Point { 0.34f, 0.45f } });
-    co_await narrate("Так они сидят весь день и потом ещё вечер.", Point { 0.3f, 0.88f }, 0.4f);
+    co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.85f, 0.7f }, .width = 0.2f, .tailAt = Point { 0.74f, 0.45f } });
+    co_await papik(Say { .text = "…не знаю", .at = Point { 0.25f, 0.55f }, .tailAt = Point { 0.34f, 0.45f } });
+    co_await narrate("Так они сидят весь день и потом ещё вечер.", Point { 0.217f, 0.85f }, 0.4f);
 }
 
 Scene<> replied() {

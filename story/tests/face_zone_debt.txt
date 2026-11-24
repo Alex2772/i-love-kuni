@@ -3,4 +3,3 @@ TAIL_FACE prologue/NikaCall.cpp:45
 FACE_TOUCH prologue/Sterile.cpp:15
 TAIL_FACE prologue/Sterile.cpp:15
 FACE_TOUCH prologue/NikaCall.cpp:45
-FACE_TOUCH prologue/Persona.cpp:39

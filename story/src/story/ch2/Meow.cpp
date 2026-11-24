@@ -14,9 +14,10 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
     panel({ .rect = { 0.4f, 0, 0.6f, 0.34f }, .bg = img::ch2::cs_corner, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await narrate("Ночью он работает. Глаз от ноутбука не поднимает:", Point { 0.325f, 0.2f });
     co_await papik(Say { .text = "мяу", .at = Point { 0.2f, 0.725f }, .tailAt = Point { 0.5125f, 0.4625f } });   // a bit lower: it touched the caption (layout pass 2)
-    panel({ .rect = { 0, 0, 0.4f, 0.34f }, .bg = img::ch2::kitchen_jab_night, .focus = { 0.5f, 0.4f }, .zoom = 1.7f });
-    co_await kuni({ .text = "мяу", .kind = BubbleKind::SHOUT, .at = Point { 0.62f, 0.72f }, .tailAt = Point { 0.5f, 0.5f } });   // under her face: from the corner its tail crossed the frame
-    co_await narrate("Из кухни. Сразу.", Point { 0.3f, 1.02f });   // inside the page, under the burst: at x 0.15 it was cut by the page edge and lay on the English burst (layout pass 1)
+    // the whole kitchen, she small in it: at zoom 1.7 the burst under her face lay on all of her below the chin (w26b p. 24)
+    panel({ .rect = { 0, 0, 0.4f, 0.34f }, .bg = img::ch2::kitchen_jab_night, .focus = { 0.5f, 0.4f } });
+    co_await kuni({ .text = "мяу", .kind = BubbleKind::SHOUT, .at = Point { 0.5f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.66f } });   // below her, on the counter: under her face its tail crossed the frame from the corner
+    co_await narrate("Из кухни. Сразу.", Point { 0.3f, 1.07f });   // inside the page, under the burst: at x 0.15 it was cut by the page edge and lay on the English burst (layout pass 1)
 
     panel({ .rect = { 0, 0.34f, 1, 0.3f }, .bg = img::ch2::cs_corner, .focus = { 0.5f, 0.45f } });
     co_await narrate("Через час. Через три. Каждый раз она отвечает.", Point { 0.8573f, 0.251f });
@@ -59,7 +60,7 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
         // each line by its speaker on the redrawn ear_scratch: he sits up right, her cheek is on his knee low left
         // his «укусила» first, from the top right by his face, her two answers down the left: her «квиты» before it on the
         // left put his line right of an earlier box (Story.NoBoxRightOfOrAboveAnEarlierOne)
-        co_await papik(Say { .text = "ты меня укусила", .at = Point { 0.5f, 0.32f }, .width = 0.22f, .tailAt = Point { 0.74f, 0.2f } });
+        co_await papik(Say { .text = "ты меня укусила", .at = Point { 0.46f, 0.32f }, .width = 0.22f, .tailAt = Point { 0.74f, 0.2f } });
         co_await kuni(Say { .text = "грызанула. теперь квиты~", .at = Point { 0.25f, 0.44f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.6f } });
         co_await kuni(Say { .text = "а ты щёлкнул. я в своём праве.", .at = Point { 0.2f, 0.85f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.72f } });   // her first line lower: the English cloud covered the end of the caption above it (layout pass 1)
     } else {

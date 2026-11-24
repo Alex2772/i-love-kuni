@@ -27,7 +27,7 @@ namespace {
 namespace fs = std::filesystem;
 
 /// The number of lines in irina_look_debt.txt: it only goes down.
-constexpr size_t kDebtCeiling = 20;
+constexpr size_t kDebtCeiling = 0;
 
 fs::path repoRoot() {
     for (fs::path p = fs::current_path();; p = p.parent_path()) {

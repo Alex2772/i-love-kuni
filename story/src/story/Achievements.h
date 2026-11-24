@@ -45,6 +45,16 @@ inline const kn::Achievement WASTEFUL_CAT {
     .hint = "Frames: 20000",
 };
 
+/// 🌙 «честно»: 200 km/h on the speedometer in the race (kart::FAST_KMH: over the top speed, only in an air pocket), given
+/// right at the finish (ch5/Race.cpp).
+inline const kn::Achievement EARS_BACK {
+    .id = "ears_back",
+    .title = "Уши назад",
+    .description = "Разгонитесь в гонке до 200 км/ч",
+    .icon = { .image = img::race::kart, .focus = { 0.5f, 0.3f }, .zoom = 2.f },
+    .hint = "Speed: 200 км/ч",
+};
+
 // --- gestures (kn::gesture::Overdo, gesture::Find::firstTry: the game window gives them, the story never waits) ---------
 
 /// Ch. 1 «Имя»: the tea stirred 30 turns without lifting the finger, 3 are needed (ch1/Name.cpp). There is no sugar.
@@ -278,7 +288,7 @@ inline kn::MachineAchievements machine() {
 
 /// All of the above, in the order of the «Концовки» screen of the main menu (src/main.cpp).
 inline const auto ALL = std::to_array({
-    THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, BEAT_E2E4, LOST_TO_E2E4,
+    THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, BEAT_E2E4, LOST_TO_E2E4,
     GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
     FIVE_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL,
 });

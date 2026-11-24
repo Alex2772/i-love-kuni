@@ -63,4 +63,12 @@ KN_IMAGE(edge, kitchen_morning_close);   // close-up (ArtDensityTest)
 KN_IMAGE(edge, oracle_hot_close);   // close-up (ArtDensityTest)
 KN_IMAGE(edge, remorse_floor_phone_close);   // close-up (ArtDensityTest)
 
+KN_IMAGE(edge, oracle_moon);              // inv1/oracle by moonlight: the cabinet at 03:14 (w24 d: the beam read as sun)
+KN_IMAGE(edge, lamp_unsat_moon);          // inv1/lamp_unsat by moonlight
+KN_IMAGE(edge, lamp_unsat_close_moon);    // close-up (ArtDensityTest)
+KN_IMAGE(edge, kitchen_morning_hair);     // kitchen_morning with her hair back to navy (w24 d: teal drift)
+KN_IMAGE(edge, kitchen_morning_close_hair);
+KN_IMAGE(edge, kuni_aisle_listen);        // inv4/kuni_aisle without the bell on her nape: seen from behind (w24 d)
+KN_IMAGE(edge, aisle_face_wide);          // aisle_face pulled back: the hand at the bell above the VN text box (w24 d)
+
 }   // namespace story::img::edge

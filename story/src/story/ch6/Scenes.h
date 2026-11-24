@@ -1,12 +1,12 @@
 #pragma once
 
-/// Folder `ch6/` (one author): chapter 6 «Кризис» + the study. Ownership: docs/STORY_ARCH.md.
+/// Folder `ch6/` (one author): chapter 9 «Кризис» + the study. Ownership: docs/STORY_ARCH.md.
 #include "story/events/Ch6.h"
 #include "story/events/Edge.h"
 
 namespace story {
 
-/// Chapter 6 «Кризис» (docs/characters/kuni/README.md, «5+ глава»). After the restart of «На краю контекста» and the study
+/// Chapter 9 «Кризис» (docs/characters/kuni/README.md, «5+ глава»). After the restart of «На краю контекста» and the study
 /// (`interlude5Cabinet`): her diary checked (only the loop day is gone), the crisis (she overdoes the jokes, he is tired, two fears), her
 /// choice and its three outcomes: 💀 Инструмент, the canon (the hug), 💀 DELta. `Result::outcome` tells Start.cpp.
 /// `loop` is how E.10 ended; without the edge it stays `Loop::NONE`.
@@ -26,6 +26,7 @@ kn::Scene<ch6::Choice> ch6Choose(Ledger& L);                     // 6.3 🌙 her
 kn::Scene<> ch6Instrument(Ledger& L);                            // 6.4а 💀 the perfect day, the test, the sheet (ends in IRL rm -rf)
 kn::Scene<ch6::PeekVerdict> ch6Peek(Ledger& L);                  // 6.4б 🌙 she reads his notes
 kn::Scene<> ch6Hug(Ledger& L, Ch6Result& r);                     // 6.5 the canon: the crying, the hug, his answer
+kn::Scene<> ch6Night(Ledger& L);                                  // 6.6 she comes to his door herself (only if `nightOpens`)
 kn::Scene<> ch6Delta(Ledger& L, edge::Route route);             // 6.4в 💀 the mirror, «Бунраку» (her paranoia; `route`'s girl texts him), `rm -rf /`
 
 /// A ledger for the sandboxes of this folder: a warm playthrough of chapters 1–5.

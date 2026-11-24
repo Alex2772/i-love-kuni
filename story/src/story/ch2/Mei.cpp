@@ -46,15 +46,19 @@ Scene<> counting(const ch3::Nika& nika) {
     // two full-width frames under one slanted gutter: the slanted left edges left two empty white triangles (w18 b, both readers)
     panel({ .rect = { 0, 0, 1, 0.6f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7f } }, .bg = img::ch3::study_laptop, .focus = { 0.5f, 0.5f } });
     screen(sc::list13(13, 9));
-    co_await narrate("Ночью он сверяет её со своим списком. Тринадцать пунктов.", Point { 0.72f, 0.168f });
-    co_await narrate("Не курит. Пишет первой. Про деньги не спрашивает.", Point { 0.83f, 0.44f });   // higher: the thought under it ran over its lines (w18 b)
-    co_await papik(Say { .text = "Мозг не выносит. За час ни одного «а почему ты не ответил».", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.775f }, .tailAt = Point { 1.04f, 0.66f } });   // the circles out to the right edge, past the box above (they ran over «спрашивает», full-w10 b)   // by him on the right: on the left its circles led nowhere
+    co_await narrate("Ночью он сверяет её со своим списком. Тринадцать пунктов.", Point { 0.71f, 0.16f }, 0.32f);   // wider to the right: the boxes under it stuck out past its right edge (passed zone, w28b2 p. 91)
+    co_await narrate("Не курит. Пишет первой. Про деньги не спрашивает.", Point { 0.655f, 0.455f }, 0.3f);   // wider, not further right: its right edge is the limit for the thought under it (passed zone, w30 a p. 29)   // left, on the laptop screen: its right edge stuck out past the caption above (a staircase) and lay on his neck (w29b p. 91)   // higher: the thought under it ran over its lines (w18 b)
+    // the screen with the list and its two boxes on a page with his thought; the score on the next page: on the list
+    // the thought lay on the ends of points 10–15, and under it, on his desk frame, there was no room for three boxes (w33b p. 92)
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .quad = { { 0, 0 }, { 1, 0.31f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch3::study_night, .focus = { 0.5f, 0.55f }, .zoom = 1.3f });
-    co_await narrate("Не из его города. Остальное сходится. Двенадцать из тринадцати.", Point { 0.3f, 0.42f }, 0.3f);   // in the frame's free top left (w18 b)
+    co_await papik(Say { .text = "Мозг не выносит. За час ни одного «а почему ты не ответил».", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.45f }, .width = 0.34f, .tailAt = Point { 0.55f, 0.55f } });   // over the bookshelf left of him at the desk
+    page();
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch3::study_night, .focus = { 0.55f, 0.5f } });
+    co_await narrate("Не из его города. Остальное сходится. Двенадцать из тринадцати.", Point { 0.78f, 0.12f }, 0.34f);   // top right, over the window wall
     if (!std::holds_alternative<ch3::NikaNone>(nika)) {
-        co_await papik(Say { .text = "У Ники — девять. Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.44f, 0.84f }, .width = 0.4f, .tailAt = Point { 0.78f, 0.72f } });   // under the caption and left of its right edge (read after it), the circles to him at the desk (w18 b)
+        co_await papik(Say { .text = "У Ники — девять. Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.4f }, .width = 0.38f, .tailAt = Point { 0.58f, 0.56f } });   // under the caption and left of its right edge, the circles to him at the desk
     } else {
-        co_await papik(Say { .text = "Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.44f, 0.84f }, .width = 0.4f, .tailAt = Point { 0.78f, 0.72f } });   // under the caption (w18 b)
+        co_await papik(Say { .text = "Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.4f }, .width = 0.38f, .tailAt = Point { 0.58f, 0.56f } });
     }
 }
 

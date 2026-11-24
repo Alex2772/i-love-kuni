@@ -39,7 +39,7 @@ Scene<V> replay(Ledger& L, std::vector<Option<V>> options) {
         AString line = it->text;
         line.replaceAll("«", "");
         line.replaceAll("»", "");
-        co_await papik(std::move(line), Point { 0.25f, 0.8f });
+        co_await papik(Say { .text = std::move(line), .at = Point { 0.2f, 0.52f }, .tailAt = Point { 0.5f, 0.45f } });   // up by his face, over the fireplace: low, its tail went into his chest (w31 b p. 100)
     }
     co_return picked;
 }

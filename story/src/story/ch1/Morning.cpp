@@ -13,7 +13,7 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
     music("daily");
     co_await narrate("Утро. Кресло пустое.", Point { 0.8146f, 0.275f });
     sound("dishes");
-    co_await sfx("дзынь… бряк", Point { 0.5f, 0.5f });   // up to the middle: the shirt box below needs the bottom right (w20 a); higher: the turned word's left end went under «Куни?», «д» lost its foot and read «л» (rr2 p52)
+    co_await sfx("дзынь… бряк", Point { 0.4f, 0.27f }, 0.6f);   // up onto the curtains, smaller: it ran over the empty armchair the caption is about (w26 a p53)   // up to the middle: the shirt box below needs the bottom right (w20 a); higher: the turned word's left end went under «Куни?», «д» lost its foot and read «л» (rr2 p52)
     co_await narrate("Рубашка на нём новая. Старая осталась у неё. Насовсем.", Point { 0.82f, 0.79f }, 0.32f);   // a step up, «Куни?» a step down: level, the call read first (w22 a); his shirt in his own room, before he calls: in the kitchen panel she is in the uniform and he is not there (w20 a)
     co_await papik(Say { .text = "Куни?", .at = Point { 0.175f, 0.9f }, .tailAt = Point { -0.05f, 0.9f } });   // under the shirt box's top, read after it (w22 a)   // he calls her, out loud: a balloon, not a cloud (rr3, both readers); from off the frame by the page edge, not down into the kitchen
 
@@ -21,9 +21,9 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
     // co_await narrate("На кухне. В чёрном платье, белом фартуке и чокере. Рукава в муке.", Point { 0.8441f, 0.2091f });
     // he is off the panel in the doorway: the tail to the left edge says whose line it is (reader review w1a, item 7)
     co_await papik(Say { .text = "Нашла форму, значит", .at = Point { 0.225f, 0.175f }, .width = 0.2f, .tailAt = Point { 0, 0.08f } });   // a column: in English it lay as a strip twice the Russian width (w16 a)   // no surprise: the house has maid clothes, so he takes it as a matter of course
-    co_await kuni(Say { .text = "В шкафу. Они всегда тут висели.", .at = Point { 0.2313f, 0.525f }, .tailAt = Point { 0.5f, 0.4f } });
+    co_await kuni(Say { .text = "В шкафу. Они всегда тут висели.", .at = Point { 0.215f, 0.5f }, .width = 0.22f, .tailAt = Point { 0.5f, 0.4f } });
     if (std::holds_alternative<ch1::NameOther>(name)) {
-        co_await papik(Say { .text = "Кнопка. Кнопка бы так не сказала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2466f, 0.7526f }, .tailAt = Point { -0.05f, 0.8f } });   // from the doorway, off the left edge, as his line above
+        co_await papik(Say { .text = "Кнопка. Кнопка бы так не сказала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2466f, 0.8126f }, .tailAt = Point { -0.05f, 0.8f } });   // from the doorway, off the left edge, as his line above
     }
 
     page();

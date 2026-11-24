@@ -23,8 +23,10 @@ Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch3::study_night_call, .focus = { 0.5f, 0.5f } });   // the headset on during the call: readers saw no voice chat («в войсе»)
     co_await narrate("Ночь. Кабинет. В углу Оракул. Он на него не смотрит.", Point { 0.8447f, 0.2495f });
+    // bottom left of the wide shot, over the armchair: on the close-up's top right corner it lay on his head, where the
+    // dots of «Ещё пять минут» go (w28 b p. 83)
+    co_await narrate("Второй час в войсе с Никой. Про ролик Изи давно забыли.", Point { 0.15f, 0.75f });
     panel({ .rect = { 0.15f, 0.4f, 0.85f, 0.6f }, .bg = img::ch3::study_laptop_call, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Второй час в войсе с Никой. Про ролик Изи давно забыли.", Point { 0.8654f, 0 });
     screen(sc::comments({ "nika_msk: а я говорила, что он всё перепутает", "ты: ладно. ты была права" }));
     co_await papik(Say { .text = "Ещё пять минут. Ещё пять.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.13f }, .tailAt = Point { 0.95f, 0.2375f } });   // over the dark wall: on the screen it hid the first comment (full-w6-B p. 39)
     screen(sc::comments({ "nika_msk: а я говорила, что он всё перепутает", "ты: ладно. ты была права",
@@ -43,7 +45,7 @@ Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
     page();
     panel({ .rect = { 0, 0, 1, 0.2889f }, .bg = img::ch3::plaid_door, .focus = { 0.5f, 0.5f } });
     // co_await narrate("В дверях кабинета Куня с пледом. Стоит. Смотрит на его спину.", Point { 0.875f, 0.1639f });
-    co_await narrate("Он не видит.", Point { 0.1483f, 0.8898f });
+    co_await narrate("Он не видит.", Point { 0.0898f, 0.775f }, 0.15f);
     panel({ .rect = { 0, 0.2889f, 1, 0.4611f }, .bg = img::ch3::plaid_door, .focus = { 0.2922f, 0.45f }, .zoom = 1.6f });
     co_await narrate("Созвон кончился. Он так и сидит.", Point { 0.85f, 0.15f });
     co_await narrate("Плед на ручку. Колокольчик она держит пальцем, чтоб не звякнул.", Point { 0.8384f, 0.7f });
@@ -62,7 +64,7 @@ Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
         co_await papik(Say { .text = "«Выбираю я». Конечно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.72f }, .width = 0.2f, .tailAt = Point { 0.9f, 0.3f } });   // on his back, under his head: it lay on his ear and cheek (full-w6-B p. 42)
         // the chat stays on his laptop: plaid_door has no screen to draw it on
         screen(sc::chat("04:10", { { "Вы", "завтра ещё созвон?" }, { "nika_msk", "давай. фильм выбираю я. без права вето. ты тоже не спишь, да?" } }));   // her answer one card: three ran off the laptop screen
-        co_await narrate("Четыре утра. Она тоже не спит.", Point { 0.25f, 0.85f }, 0.26f);   // a fixed width: the narrow English box ran out of the frame bottom (layout pass 1)
+        co_await narrate("Четыре утра. Она тоже не спит.", Point { 0.125f, 0.86f }, 0.22f);   // into the bottom left corner, under the candle: it lay on the keyboard and his left hand (w29b p. 88)   // a fixed width: the narrow English box ran out of the frame bottom (layout pass 1)
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::plaid_door_hung, .focus = { 0.15f, 0.5f }, .zoom = 1.3f });
         co_await narrate("Плед на ручке. Он так и не обернулся.");   // he never got up: whose warmth it is (full-w7-B p. 42)
     } else {

@@ -24,10 +24,10 @@ Scene<> c8Porch(const Ledger& L) {
     co_await kuni(Say { .text = "перестанет решать — и часы встанут", .kind = BubbleKind::THOUGHT, .at = Point { 0.833f, 0.78f }, .tailAt = Point { 0.5f, 0.5f } });   // lower, apart from the cloud above (w14 d)
 
     panel({ .rect = { 0.45f, 0.72f, 0.55f, 0.28f }, .bg = face, .focus = { 0.3f, 0.4f }, .zoom = 1.5f });   // her face on the right, the thought beside it
-    co_await kuni(Say { .text = "изменится что — я проверю. мы ж договорились))", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.7f }, .width = 0.55f, .tailAt = Point { 0.844f, 0.5f } });   // wider and up: the cloud was cut by the page bottom (layout pass 1)
+    co_await kuni(Say { .text = "изменится что — я проверю. мы ж договорились))", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.6f }, .width = 0.44f, .tailAt = Point { 0.844f, 0.5f } });   // wider and up: the cloud was cut by the page bottom (layout pass 1); narrower and left: it lay on her cheek (w25 e)
 
     panel({ .rect = { 0, 0.72f, 0.45f, 0.28f }, .bg = img::ch7::study_nobody_morning, .focus = { 0.75f, 0.5f } });   // by morning light, as the porch; nobody in it: they are on the porch (n_*: «кто в кабинете?»)
-    co_await narrate("В окне кабинета горит экран макбука. На нём страница: эта же.", Point { 0.325f, 0.3947f });
+    co_await narrate("В окне кабинета горит экран макбука. На нём страница: эта же.", Point { 0.31f, 0.22f }, 0.62f);   // up over the window, its top out of the frame: auto-placed lower its English lay on the laptop it names (w27 e p67)
 }
 
 }   // namespace story

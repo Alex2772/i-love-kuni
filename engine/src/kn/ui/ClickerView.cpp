@@ -2,12 +2,15 @@
 
 #include "kn/Audio.h"
 #include "kn/Lang.h"
+#include "kn/Resources.h"
 #include "kn/layout/BubbleText.h"
 #include "kn/layout/PageLayout.h"
 #include "kn/ui/render/Draw.h"
 
 #include <AUI/Render/RenderHints.h>
 #include <AUI/Thread/AEventLoop.h>
+#include <AUI/Util/UIBuildingHelpers.h>
+#include <AUI/View/AText.h>
 
 #include <algorithm>
 #include <array>
@@ -50,7 +53,7 @@ float ease(float t) { return 1.f - std::pow(1.f - glm::clamp(t, 0.f, 1.f), 3.f);
 }   // namespace
 
 ClickerView::ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio, std::function<void(clicks::Outcome)> onDone)
-    : mArgs(std::move(args)), mAudio(std::move(audio)), mOnDone(std::move(onDone)), mFight(mArgs.stats, mArgs.damage) {
+    : mArgs(std::move(args)), mFontFile(fontFile), mAudio(std::move(audio)), mOnDone(std::move(onDone)), mFight(mArgs.stats, mArgs.damage) {
     mFont.font = layout::loadFont(fontFile);
     mFont.fontRendering = FontRendering::ANTIALIASING;
     mFont.align = ATextAlign::LEFT;
@@ -90,6 +93,7 @@ void ClickerView::setPhase(Phase p) {
     mPhase = p;
     mPhaseStart = Clock::now();
     if (mGiveUp && p != Phase::FIGHT) mGiveUp->setVisibility(Visibility::GONE);   // the fight is over: no way out to press
+    if (mIntro && p != Phase::INTRO) mIntro->setVisibility(Visibility::GONE);
     redraw();
 }
 
@@ -440,13 +444,32 @@ void ClickerView::drawClock(IRenderer& render) {
          AColor(0, 0, 0, 0.9f));
 }
 
-void ClickerView::drawIntro(IRenderer& render) {
+void ClickerView::placeIntro(ARenderContext ctx, bool shown) {
+    if (mIntro) mIntro->setVisibility(shown ? Visibility::VISIBLE : Visibility::GONE);
+    if (!shown) return;
     const glm::vec2 view = getSize();
     const float u = std::min(view.x, view.y);
-    const float over = u * 0.06f, title = u * 0.17f;
-    const float top = view.y * 0.5f - (over * 1.25f + title) * 0.5f;
-    text(render, { view.x * 0.5f, top }, mArgs.intro->over, over, INTRO_INK, true);
-    text(render, { view.x * 0.5f, top + over * 1.25f }, mArgs.intro->title, title, INTRO_INK, true);
+    if (!mIntro || u != mIntroUnit) {
+        // styled once per window size (a second AUI_OVERRIDE_STYLE would wipe the first): the sizes are of the view
+        mIntroUnit = u;
+        using namespace declarative;
+        using namespace ass;
+        const auto line = [&](AString text, float size, float below) {
+            return AText::fromString(std::move(text)) AUI_OVERRIDE_STYLE {
+                Font { res::url("fonts/" + mFontFile) }, FontSize { AMetric(size, AMetric::T_PX) }, TextColor { INTRO_INK },
+                ATextAlign::CENTER, Expanding { 1, 0 }, Margin { 0, 0, AMetric(below, AMetric::T_PX), 0 } };
+        };
+        if (mIntro) removeView(mIntro);
+        mIntro = Vertical {
+            SpacerExpanding {},
+            line(mArgs.intro->over, u * 0.06f, u * 0.015f),
+            line(mArgs.intro->title, u * 0.17f, 0),
+            SpacerExpanding {},
+        } AUI_OVERRIDE_STYLE { Padding { 0, AMetric(view.x * 0.05f, AMetric::T_PX) } };
+        addViewCustomLayout(mIntro);
+    }
+    mIntro->layout({ 0, 0 }, glm::ivec2(view));   // the whole view, its two lines laid out in the middle
+    renderChildren(ctx);
 }
 
 void ClickerView::drawScene(IRenderer& render, const Geometry& g, bool live) {
@@ -485,6 +508,7 @@ void ClickerView::render(ARenderContext ctx) {
         if (mPhase == Phase::INTRO || mPhase == Phase::FADE_IN || mPhase == Phase::FADE_OUT || mPhase == Phase::DONE ||
             mPhase == Phase::BLACKOUT) {
             render.rectangle(ASolidBrush { AColor::BLACK }, { 0, 0 }, view);
+            placeIntro(ctx, false);
             return;
         }
         mGeometry = geometry(render);
@@ -498,7 +522,7 @@ void ClickerView::render(ARenderContext ctx) {
         const auto& intro = *mArgs.intro;
         if (phaseTime() < secs(intro.hold + intro.black)) {
             render.rectangle(ASolidBrush { AColor::BLACK }, { 0, 0 }, view);
-            if (phaseTime() < secs(intro.hold)) drawIntro(render);
+            placeIntro(ctx, phaseTime() < secs(intro.hold));
             mLastTick = Clock::now();
             redraw();
             return;

@@ -79,7 +79,7 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
             { .image = img::ch4::foe_laziness_impact, .scale = 1.15f, .nameY = 0.22f, .hold = 90ms },
         },
         // black, red «страх / ЛЕНЬ» for the intro of the music, black alone, then the fight cut in (author 2026-11-24)
-        .intro = ClickerIntro { .title = "ЛЕНЬ" },
+        .intro = ClickerIntro { .title = "ПОДНЯТЬ ЖОПУ С ДИВАНА" },
         .music = "fear_laziness",
     });
     minigame(false);

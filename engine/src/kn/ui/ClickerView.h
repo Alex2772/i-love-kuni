@@ -92,6 +92,7 @@ private:
     std::function<void(clicks::Outcome)> mOnDone;
     ImageCache mImages;
     AFontStyle mFont;
+    AString mFontFile;   // of the game, for the intro card's AText (ass::Font wants it by url)
     std::mt19937 mRng { std::random_device {}() };
 
     clicks::Fight mFight;
@@ -112,6 +113,8 @@ private:
     // what the last frame drew where, for the clicks
     Geometry mGeometry;
     _<AView> mGiveUp;
+    _<AView> mIntro;        // the card's two lines, AText so a long title wraps («ПОДНЯТЬ ЖОПУ С ДИВАНА»)
+    float mIntroUnit = 0;   // the view's short side the card was styled for
 
     [[nodiscard]] Geometry geometry(IRenderer& render);
     void setPhase(Phase p);
@@ -136,7 +139,8 @@ private:
     /// The give-up button where it is now, shown only while the fight is on; drawn over the scene.
     void placeGiveUp(ARenderContext ctx);
     void drawClock(IRenderer& render);
-    void drawIntro(IRenderer& render);
+    /// The intro card (over and title, red in the middle) laid out for the view now and drawn; hidden with `shown` false.
+    void placeIntro(ARenderContext ctx, bool shown);
     /// The fight has not ended yet (it may not have begun): the button, the clock and aui-remote can still end it.
     [[nodiscard]] bool open() const noexcept { return mPhase == Phase::INTRO || mPhase == Phase::FADE_IN || mPhase == Phase::FIGHT; }
     void text(IRenderer& render, glm::vec2 pos, AStringView s, float size, AColor color, bool centred = false,

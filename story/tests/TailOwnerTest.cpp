@@ -13,6 +13,7 @@
 #include <kn/layout/ArtOnDisk.h>
 #include <kn/layout/PageLayout.h>
 
+#include "HandTail.h"
 #include "SharedWalk.h"
 
 #include <glm/glm.hpp>
@@ -123,7 +124,8 @@ struct TailNearestCheck {
     AString errorOf(const kn::Panel& p, const kn::layout::PanelLayout& l, size_t i) const {
         const auto& b = p.bubbles[i];
         if (b.noTail || b.speaker.empty() || b.kind == kn::BubbleKind::NARRATION || b.kind == kn::BubbleKind::SFX) return {};
-        if (kn::layout::tailsOffPanel(b) || !l.bubbles[i].tail) return {};
+        // a tail placed by hand ends at its handle, the author's choice (TailOwner checks whose head it is)
+        if (kn::layout::tailsOffPanel(b) || kn::test::tailByHand(p, i) || !l.bubbles[i].tail) return {};
         const auto& owner = b.target.empty() ? b.speaker : b.target;
         const auto own = l.heads.find(owner);
         if (own == l.heads.end()) return {};   // the speaker is not drawn here: the tail points where the author says

@@ -172,7 +172,7 @@ void GameWindow::setOverlay(_<AView> content) {
 
 void GameWindow::throughBlack(std::function<void()> act) {
     // half of the fade: the page turn of a new chapter (Transition::FADE) is about as long
-    constexpr auto HALF = std::chrono::milliseconds(450);
+    static constexpr auto HALF = std::chrono::milliseconds(450);
     if (mState == "dump" || mEdit) {
         act();
         return;

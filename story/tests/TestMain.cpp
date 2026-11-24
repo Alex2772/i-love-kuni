@@ -150,7 +150,7 @@ struct Summary {
 /// gtest's own summary at the end of a child's output.
 Summary summaryOf(const std::string& out) {
     static const std::regex PASSED(R"(^\[  PASSED  \] (\d+) tests?\.)");
-    static const std::regex FAILED(R"(^\[  FAILED  \] (\S.*)$)");
+    static const std::regex FAILED_LINE(R"(^\[  FAILED  \] (\S.*)$)");
     Summary s;
     bool list = false;
     std::istringstream lines(out);
@@ -158,7 +158,7 @@ Summary summaryOf(const std::string& out) {
         if (!l.empty() && l.back() == '\r') l.pop_back();
         std::smatch m;
         if (std::regex_search(l, m, PASSED)) s.passed += std::stoul(m[1]);
-        if (!std::regex_match(l, m, FAILED)) continue;
+        if (!std::regex_match(l, m, FAILED_LINE)) continue;
         const std::string what = m[1];
         if (what.find("listed below:") != std::string::npos) {
             list = true;

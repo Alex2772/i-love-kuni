@@ -37,7 +37,7 @@ Scene<ch2::Jabs> ch2Jabs(Ledger& L) {
             co_await papik(Say { .text = "чё-то память девичья, ты в курсе?", .at = Point { 0.5f, 0.66f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.42f } });   // on his chest, under his face (w22 b)
             panel({ .rect = { 0, 0.5f, 0.62f, 0.3f }, .bg = img::ch2::kitchen_jab, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });
             co_await kuni(Say { .text = "у меня её вообще нет", .at = Point { 0.85f, 0.275f }, .width = 0.32f, .tailAt = Point { 0.56f, 0.3f } });   // right of her face over the stove, read first in her frame (w22 b)
-            co_await kuni(Say { .text = "зато у тебя есть. и что толку.", .at = Point { 0.19f, 0.6927f }, .join = true, .width = 0.32f, .tailAt = Point { 0.475f, 0.5375f } });   // under the first, on the stove: on the left it lay on her face (w22 b)
+            co_await kuni(Say { .text = "зато у тебя есть. и что толку.", .at = Point { 0.78f, 0.72f }, .join = true, .width = 0.32f, .tailAt = Point { 0.475f, 0.5375f } });   // under the first, on the stove: on the left it lay on her face (w22 b)
             panel({ .rect = { 0, 0.8f, 0.62f, 0.2f }, .bg = img::ch3::papik_kitchen, .focus = { 0.4f, 0.3f }, .zoom = 1.4f });
             co_await papik(Say { .text = "…справедливо, сука", .kind = BubbleKind::THOUGHT, .at = Point { 0.19f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.4f, 0.4f } });   // left of his face in a strip of his own (w22 b)
             break;

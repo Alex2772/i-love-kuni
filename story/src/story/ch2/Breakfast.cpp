@@ -28,7 +28,7 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     co_await papik(Say { .text = "У меня столько за месяц не набирается. И половина от банка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.36f, 0.35f } });   // left of his face, lower than the first (w22 b)
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::breakfast, .focus = { 0.613f, 0.6601f }, .zoom = 2.2967f });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::breakfast, .focus = { 0.613f, 0.6601f }, .zoom = 2.05f });
     co_await kuni(Say { .text = "потом", .at = Point { 0.1f, 0.65f }, .tailAt = Point { 0.22f, 0.5375f } });   // a short tail up to the toaster: she is off the frame above (author 2026-11-24)
     // the art says it itself: her phone in one hand, his toast in the other (author 2026-11-24)
     // co_await narrate("Одной рукой печатает. Другой мажет ему тост.", Point { 0.17f, 0.62f }, 0.28f);
@@ -67,7 +67,7 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     co_await kuni(Say { .text = "слушай, а кто мне вообще пишет?", .at = Point { 0.62f, 0.12f }, .width = 0.3f, .tailAt = Point { 0.76f, 0.3f } });   // by the back of her head on the right
     // two joined balloons left of him in the top frame: one 16-line column («дев-чо-нка») crossed the slanted gutter (w18 b)
     co_await papik(Say { .text = "мм. скажем так.", .at = Point { 0.15f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.27f, 0.28f } });
-    co_await papik(Say { .text = "я сделал пост, что у меня появилась девчонка.", .at = Point { 0.125f, 0.475f }, .join = true, .width = 0.25f, .noTail = true });   // narrower, off his face (w18 b)   // a column under-left of his head, not a strip over it (w17 b)   // across the island, above his face (FaceZoneTest): wider and higher, level with her question and left of it, read after it (layout pass 2)
+    co_await papik(Say { .text = "я сделал пост, что у меня появилась девчонка.", .at = Point { 0.125f, 0.435f }, .join = true, .width = 0.25f, .noTail = true });   // narrower, off his face (w18 b)   // a column under-left of his head, not a strip over it (w17 b)   // across the island, above his face (FaceZoneTest): wider and higher, level with her question and left of it, read after it (layout pass 2)
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .quad = { { 0, 0 }, { 1, 0.2364f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch3::phone_buzz_grey, .focus = { 0.5f, 0.5f } });
     co_await narrate("Пост разлетелся. Ей начали писать.", Point { 0.83f, 0.56f }, 0.24f);   // under her arm: at 0.4 it lay on her forearm over the phone (w31 b p. 69)
     co_await kuni(Say { .text = "…ты рассказал про меня. всем.", .at = Point { 0.72f, 0.85f }, .tailAt = Point { 1.05f, 0.85f } });   // lower, under the caption (w31 b p. 69); by her hand: she is off the right edge

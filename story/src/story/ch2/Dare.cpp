@@ -16,10 +16,10 @@ Scene<> proposal(const ch2::Dare& dare) {
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch2::card_kuni, .focus = { 0.5f, 0.35f } });   // higher: the card lower, the fire over it free for her lines (w28b2 p. 40)
     // co_await narrate("Куня тянет «Действие». Читает по слогам.", Point { 0.85f, 0.25f }, 0.3f);   // over her sleeve
     co_await kuni(Say { .text = "«сде-лай пред-ло-же-ние лю-бо-му»…", .at = Point { 0.525f, 0.275f }, .width = 0.3f, .tailAt = Point { 0.6375f, 0.2f } });   // over the card on the fire, the tail over its corner to her arm: lower left the oval and its tail lay on the card it reads (w28b2 p. 40)   // wider, 3 lines: the 4-line RU oval stood apart from its joined answer (w18 b)   // to her hand on the card: her face is off the top right
-    co_await kuni(Say { .text = "а чё это вообще?", .at = Point { 0.125f, 0.75f }, .join = true, .tailAt = Point { 0.425f, 0.6125f } });   // joined under the first, left of the card (w28b2 p. 40); one tail, the first's: two read as two voices (w36 b p. 40)   // under the first, to her arm   // closer under the first: the join fell apart (w18 b)
+    co_await kuni(Say { .text = "а чё это вообще?", .at = Point { 0.225f, 0.4f }, .join = true, .width = 0.3f, .tailAt = Point { 0.425f, 0.6125f } });   // joined under the first, left of the card (w28b2 p. 40); one tail, the first's: two read as two voices (w36 b p. 40)   // under the first, to her arm   // closer under the first: the join fell apart (w18 b)
     panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::ch2::group, .focus = { 0.598f, 0.3849f }, .zoom = 1.7496f });   // all four: Varya explains on her own face; wider and higher, room over the heads for two columns (w22 b)
     co_await varya(Say { .text = "ну это когда встаёшь на одно колено, даёшь кольцо", .at = Point { 0.79f, 0.11f }, .width = 0.4f, .tailAt = Point { 0.86f, 0.5f } });   // a column, not a flat strip (w22 b, reader 02 p. 34)   // over her own head (read first, right to left): one long box between the heads lay on Barsuk's eyes and its tail crossed his face (FaceZoneTest)
-    co_await varya(Say { .text = "и спрашиваешь: «выйдешь за меня?»", .at = Point { 0.625f, 0.575f }, .join = true, .width = 0.275f, .noTail = true });   // both wider and higher, fewer lines: their bottoms lay on Barsuk's hair (w29b p. 40)   // a column between the heads (w22 b)
+    co_await varya(Say { .text = "и спрашиваешь: «выйдешь за меня?»", .at = Point { 0.39f, 0.2f }, .join = true, .width = 0.36f, .noTail = true });   // both wider and higher, fewer lines: their bottoms lay on Barsuk's hair (w29b p. 40)   // a column between the heads (w22 b)
     co_await kuni(Say { .text = "а. поняла.", .at = Point { 0.0907f, 0.75f }, .width = 0.175f, .tailAt = Point { 0.4f, 0.725f } });   // to her chin in the wider crop (w22 b)
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch2::kneel_on_knee, .focus = { 0.5471f, 0.4033f }, .zoom = 1.1041f });
     co_await narrate("Снимает с Вари обручальное кольцо. Варя не успевает пикнуть.", Point { 0.834f, 0.2f }, 0.325f);
@@ -90,7 +90,7 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::ch2::deck, .focus = { 0.6389f, 0.5f } });   // the deck lower: room over it for the caption about its back (w28b2 p. 34)   // as tall as the deck frame: its two long captions did not fit in 0.25 (w17 b)
     co_await narrate("На обороте мелко, золотом: «Держащий Правду не лжёт». Никто не читает.", Point { 0.7f, 0.2f }, 0.7f);   // a strip over the deck: on it the box covered the deck it is about (w28b2 p. 34)   // inside its frame, under «Правда или действие»: over the top it read before «Варя ищет штопор» (w17 b)
     // we laugh at our own plot first: a human reader stumbles over an antique deck for a party game (author)
-    co_await narrate("И никого не смутила игра «Правда или действие» на старинных картах в золоте.", Point { 0.7f, 0.575f }, 0.65f);   // a column left of and under «На обороте», not a strip over the deck (w17 b)
+    co_await narrate("И никого не смутила игра «Правда или действие» на старинных картах в золоте.", Point { 0.7f, 0.595f }, 0.65f);   // a column left of and under «На обороте», not a strip over the deck (w17 b)
 
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::group, .focus = { 0.5f, 0.45f } });   // flush under the deck row: a gap left a white strip (full-w7-B p. 18)
     music("fireplace");
@@ -98,10 +98,10 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
     // «играем» and the question on Varya's own head: off the deck frame the voice was nobody's, and the question's tail
     // ended between her and Barsuk (full-w6-B p. 18, both readers)
     // she calls the game before he draws: with the caption first, four readers of four read the draw before «играем»
-    co_await varya(Say { .text = "о-о-о. играем.", .at = Point { 0.4103f, -0.0884f }, .width = 0.175f, .tailAt = Point { 0.8875f, 0.275f } });   // a tail down to her head right of the caption: tailless it belonged to nobody (w28 b p. 34)
-    co_await narrate("Барсук тянет «Правду».", Point { 0.84f, 0.1f }, 0.28f);   // under «играем», above the question: a column on the right (passed zone)
+    co_await varya(Say { .text = "о-о-о. играем.", .at = Point { 0.87f, 0.1f }, .width = 0.175f, .tailAt = Point { 0.8875f, 0.31f } });   // a tail down to her head right of the caption: tailless it belonged to nobody (w28 b p. 34)
+    co_await narrate("Барсук тянет «Правду».", Point { 0.62f, 0.1f }, 0.28f);   // under «играем», above the question: a column on the right (passed zone)
     // both readers gave the question to Barsuk (full-w7-B p. 18): its own cloud right over Varya, the tail down to her
-    co_await varya(Say { .text = "ты скучал по пятницам?", .at = Point { 0.825f, 0.825f }, .width = 0.2f, .tailAt = Point { 0.92f, 0.5f } });   // on her chest under her face: his answer goes up by his beard without crossing it (w17 b)   // wider and shorter: clearly under the caption, off her head (layout pass 2)
+    co_await varya(Say { .text = "ты скучал по пятницам?", .at = Point { 0.72f, 0.825f }, .width = 0.2f, .tailAt = Point { 0.92f, 0.5f } });   // on her chest under her face: his answer goes up by his beard without crossing it (w17 b)   // wider and shorter: clearly under the caption, off her head (layout pass 2)
     // the tail goes up to his own beard, not to the couple on the left (reader review full-w2-B #6)
     co_await barsuk(Say { .text = "не-е. вообще нет. я…", .at = Point { 0.5122f, 0.825f }, .width = 0.2f, .tailAt = Point { 0.7f, 0.47f } });   // near his mouth, a short tail (w17 b)
 
@@ -175,7 +175,7 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
         panel({ .rect = { 0, 0.4417f, 0.5f, 0.5583f }, .bg = img::ch2::group_nocat, .focus = { 0.38f, 0.45f }, .zoom = 1.2f });
         co_await kuni(Say { .text = "трус~", .at = Point { 0.72f, 0.24f }, .tailAt = Point { 0.7448f, 0.56f } });
         co_await papik(Say { .text = "кот?", .at = Point { 0.425f, 0.37f }, .tailAt = Point { 0.2552f, 0.56f } });   // a staircase with «трус~» above it: the English «a cat?» lay over «coward~» (layout pass 1)
-        co_await kuni(Say { .text = "ты", .at = Point { 0.425f, 0.614f }, .tailAt = Point { 0.7f, 0.525f } });
+        co_await kuni(Say { .text = "ты", .at = Point { 0.4f, 0.69f }, .tailAt = Point { 0.7f, 0.525f } });
     } else {
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch2::card_his, .focus = { 0.45f, 0.4f }, .zoom = 1.4f });   // closer on his hand: the dare frame before the menu is the same picture
         co_await papik(Say { .text = "пас", .at = Point { 0.85f, 0.1f }, .tailAt = Point { 0.6f, -0.05f } });   // his hand in the frame, his face above it; top centre-right, read first: at the top left it came after Varya's reply (layout pass 1)

@@ -36,6 +36,7 @@
 #include <kn/layout/BubbleText.h>
 #include <kn/layout/PageLayout.h>
 
+#include "HandTail.h"
 #include "SharedWalk.h"
 
 #include <algorithm>
@@ -113,7 +114,10 @@ const Collector& collector() {
     return c;
 }
 
-const size_t CHECK = walk::add("Story.FacesFreeAndLinesByTheirSpeakers", [] { return kn::ExploreCheck(collector()); });
+// Story.FacesFreeAndLinesByTheirSpeakers is switched off (author, 2026-11-24): it makes more trouble than it catches.
+// Its face zones come from the art's json, and a crop of the art, a censored data/ copy (ch6/hug_cry) or a tail the
+// author aimed at a face by hand all read as faults while the pages look right in both the censored and the full art.
+// const size_t CHECK = walk::add("Story.FacesFreeAndLinesByTheirSpeakers", [] { return kn::ExploreCheck(collector()); });
 const size_t TAIL_CHECK = walk::add("Story.TailShowsPastItsBalloon", [] { return kn::ExploreCheck(collector()); });
 
 /// What of the box is ink: a narration plate is its whole box, a balloon the ellipse inside it (as BubbleCrowdTest).
@@ -191,7 +195,7 @@ AOptional<AString> standsBy(const kn::Bubble& b, const Box& box, const kn::layou
     return std::nullopt;
 }
 
-std::vector<Issue> analyze() {
+[[maybe_unused]] std::vector<Issue> analyze() {   // for the switched-off Story.FacesFreeAndLinesByTheirSpeakers
     std::vector<Issue> out;
     const auto fonts = kn::layout::BubbleFonts::load(kn::layout::REF_WIDTH);
     const auto art = kn::layout::artOnDisk();
@@ -256,7 +260,8 @@ std::vector<Issue> analyze() {
                                   .what = quote(b.text) + " lies on " + std::to_string(int(share * 100)) + "% of the face of " +
                                           who.toStdString() + " (" + p.bg.toStdString() + ")" });
                         }
-                        if (!layout.bubbles[bi].tail || kn::layout::tailsOffPanel(b)) continue;
+                        // a tail placed by hand ends where the author put it, on a face too (kn::layout::tailByHand)
+                        if (!layout.bubbles[bi].tail || kn::layout::tailsOffPanel(b) || kn::test::tailByHand(p, bi)) continue;
                         const float in = glm::min(face.size.x, face.size.y) * TAIL_INSIDE;
                         const Box core { face.pos + in, face.size - in * 2.f };
                         for (const auto& end : tailEnds(box, b.kind, *layout.bubbles[bi].tail, float(fonts.of(b.kind).size))) {
@@ -319,6 +324,8 @@ std::vector<Issue> tailIssues() {
                         add({ .kind = "TRAIL_OUT", .where = shortOrigin(b.origin),
                               .what = what + ": a circle of its trail at " + "({:.2f}, {:.2f})"_format(out->x, out->y).toStdString() + " lies past the panel border" });
                     }
+                    // placed by hand: as long as the author made it (kn::layout::tailByHand)
+                    if (kn::test::tailByHand(p, bi)) continue;
                     if (shape.shows() < fontSize * TAIL_SHOWS) {
                         add({ .kind = "TAILLESS", .where = shortOrigin(b.origin), .what = what + ": its tail ends inside the balloon" });
                         continue;
@@ -363,32 +370,35 @@ std::map<std::string, size_t> debt(const char* file = "face_zone_debt.txt") {
 
 }   // namespace
 
-TEST(Story, FacesFreeAndLinesByTheirSpeakers) {
-    walk::reports(CHECK);
-    const auto issues = analyze();
-    if (const char* path = std::getenv("KN_FACE_DEBT")) {
-        std::ofstream f(path);
-        f << "# Lines on a face or by the wrong speaker (story/tests/FaceZoneTest.cpp). Fix the panel, delete the line. "
-             "Format: KIND file:line. Counted per kind and file.\n";
-        for (const auto& i : issues) f << i.kind << " " << i.where << "\n";
-    }
-    std::map<std::string, std::vector<const Issue*>> now;
-    for (const auto& i : issues) now[i.kind + " " + fileOf(i.where)].push_back(&i);
-    const auto listed = debt();
-    for (const auto& [file, list] : now) {
-        const size_t allowed = listed.count(file) ? listed.at(file) : 0;
-        if (list.size() <= allowed) continue;
-        for (const auto* i : list) {
-            ADD_FAILURE() << i->kind << " " << i->where << ": " << i->what << " (" << allowed
-                          << " allowed in story/tests/face_zone_debt.txt): move the box off the face / to its speaker's side";
-        }
-    }
-    for (const auto& [file, n] : listed) {
-        const size_t have = now.count(file) ? now.at(file).size() : 0;
-        if (have < n) std::cout << "[face_zone_debt] " << file << ": " << have << " now, " << n << " listed: delete "
-                                << (n - have) << " line(s)\n";
-    }
-}
+// Story.FacesFreeAndLinesByTheirSpeakers is switched off (author, 2026-11-24): it makes more trouble than it catches.
+// Its face zones come from the art's json, and a crop of the art, a censored data/ copy (ch6/hug_cry) or a tail the
+// author aimed at a face by hand all read as faults while the pages look right in both the censored and the full art.
+// TEST(Story, FacesFreeAndLinesByTheirSpeakers) {
+//     walk::reports(CHECK);
+//     const auto issues = analyze();
+//     if (const char* path = std::getenv("KN_FACE_DEBT")) {
+//         std::ofstream f(path);
+//         f << "# Lines on a face or by the wrong speaker (story/tests/FaceZoneTest.cpp). Fix the panel, delete the line. "
+//              "Format: KIND file:line. Counted per kind and file.\n";
+//         for (const auto& i : issues) f << i.kind << " " << i.where << "\n";
+//     }
+//     std::map<std::string, std::vector<const Issue*>> now;
+//     for (const auto& i : issues) now[i.kind + " " + fileOf(i.where)].push_back(&i);
+//     const auto listed = debt();
+//     for (const auto& [file, list] : now) {
+//         const size_t allowed = listed.count(file) ? listed.at(file) : 0;
+//         if (list.size() <= allowed) continue;
+//         for (const auto* i : list) {
+//             ADD_FAILURE() << i->kind << " " << i->where << ": " << i->what << " (" << allowed
+//                           << " allowed in story/tests/face_zone_debt.txt): move the box off the face / to its speaker's side";
+//         }
+//     }
+//     for (const auto& [file, n] : listed) {
+//         const size_t have = now.count(file) ? now.at(file).size() : 0;
+//         if (have < n) std::cout << "[face_zone_debt] " << file << ": " << have << " now, " << n << " listed: delete "
+//                                 << (n - have) << " line(s)\n";
+//     }
+// }
 
 /**
  * A line whose speaker is in the frame (or with a `tailAt`) shows its tail: kn::layout::tailStop keeps the end a

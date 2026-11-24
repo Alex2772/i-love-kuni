@@ -17,12 +17,12 @@ Scene<> ch2Sister() {
     music("tender_fire");   // a quiet evening by the fire after her cheeky `assertive` of the list (ch2/List.cpp); the scene had none (author 2026-11-24)
     // shown, not told (author 2026-11-24: «Вечер. Диван…» and «Звонит «Ира». Он сбрасывает.» were captions): his phone
     // close, the call on its screen with the button his thumb is on; the evening is the dark window behind it
-    panel({ .rect = { 0, 0, 0.4f, 0.42f }, .bg = img::ch3::phone_evening, .focus = { 0.5f, 0.44f } });
+    panel({ .rect = { 0.6f, 0, 0.4f, 0.42f }, .bg = img::ch3::phone_evening, .focus = { 0.5f, 0.44f } });
     screen(sc::chat("20:14", { { "Ира", "входящий вызов" } }, "сбросить"));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.2f, 0.12f }, 0.3f);   // over the window, off the screen
     // the two of them over his phone: his thumb on the button
-    panel({ .rect = { 0.4f, 0, 0.6f, 0.42f }, .bg = img::ch3::sofa_phones, .focus = { 0.55f, 0.5f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0, 0.6f, 0.42f }, .bg = img::ch3::sofa_phones, .focus = { 0.55f, 0.5f }, .zoom = 1.2f });
     co_await sfx("тык", Point { 0.85f, 0.15f }, 0.2f);
 
     // her question, his answer: three balloons joined, over the fire on the left, off both faces
@@ -46,13 +46,13 @@ Scene<> ch2Sister() {
     // `_night`: it is 20:14, the windows are dark (author 2026-11-24: there was daylight)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::sofa_quiet_night, .focus = { 0.45f, 0.4f } });
     co_await kuni(Say { .text = "нихуя себе у тебя сестра. бля, она крутая.", .at = Point { 0.409f, 0.15f }, .width = 0.32f, .tailAt = Point { 0.52f, 0.3f } });
-    co_await kuni(Say { .text = "скажи спасибо, что она за тебя взялась. а то так и ездил бы на ведре с ржавым капотом", .at = Point { 0.275f, 0.475f }, .join = true, .width = 0.4f, .noTail = true });
+    co_await kuni(Say { .text = "скажи спасибо, что она за тебя взялась. а то так и ездил бы на ведре с ржавым капотом", .at = Point { 0.29f, 0.42f }, .join = true, .width = 0.4f, .noTail = true });
     // Yara in one line: the helmets on the bench behind Irina are hers
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch2::irina_photo, .focus = { 0.8763f, 0.5496f }, .zoom = 1.8112f });
     co_await papik(Say { .text = "Там ещё Яра. Шлемы красит. Молчит весь день.", .at = Point { 0.525f, 0.1433f }, .width = 0.8f, .tailAt = Point { 1.05f, 0.1f } });   // he is off the frame
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch3::sofa_quiet_night, .focus = { 0.4f, 0.45f }, .zoom = 1.2f });
-    co_await kuni(Say { .text = "молчит весь день… блять, да это же буквально я,", .at = Point { 0.55f, 0.125f }, .width = 0.62f, .tailAt = Point { 0.7f, 0.275f } });
-    co_await kuni(Say { .text = "только я не молчу и шлемы не крашу", .at = Point { 0.275f, 0.375f }, .join = true, .width = 0.55f, .noTail = true });
+    co_await kuni(Say { .text = "молчит весь день… блять, да это же буквально я,", .at = Point { 0.5f, 0.1f }, .width = 0.8f, .tailAt = Point { 0.7f, 0.275f } });
+    co_await kuni(Say { .text = "только я не молчу и шлемы не крашу", .at = Point { 0.3f, 0.33f }, .join = true, .width = 0.6f, .noTail = true });
     co_await narrate("Телефон гаснет. Суббота опять без него.", Point { 0.3f, 0.88f }, 0.5f);
 }
 

@@ -25,7 +25,7 @@ Scene<> ch3Later() {
     // she reads over his shoulder: her line from behind him, off the frame
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "«потом». угу.", .at = Point { 0.85f, 0.175f }, .width = 0.15f, .tailAt = Point { 1.05f, 0.05f } });
-    co_await kuni(Say { .text = "ты и капот этот третий месяц красишь, тоже «потом».", .at = Point { 0.8092f, 0.525f }, .join = true, .width = 0.26f, .noTail = true });   // one cloud with the first: the ovals touch
+    co_await kuni(Say { .text = "ты и капот этот третий месяц красишь, тоже «потом».", .at = Point { 0.8092f, 0.45f }, .join = true, .width = 0.26f, .noTail = true });   // one cloud with the first: the ovals touch
     co_await papik(Say { .text = "Угу.", .at = Point { 0.1585f, 0.65f }, .tailAt = Point { 0.42f, 0.32f } });   // left and under her cloud: read after it
 }
 

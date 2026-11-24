@@ -14,25 +14,27 @@ using namespace kn;
 namespace story {
 
 Scene<> skullMorning(const Ledger& L, SkullCause cause) {
-    // 💀 «Инструмент» comes right after «Глава 8. Кризис» (chapter 9 never happens), SELF_LOW after «Глава 9» (w1 F#11)
-    co_await chapter({ .title = "Глава 10. Утро" });
+    // 💀 «Инструмент» comes right after «Глава 9. Кризис» (chapter 10 never happens), SELF_LOW after «Глава 10» (w1 F#11)
+    co_await chapter({ .title = "Глава 11. Утро" });
     music("bad_end");   // docs/AUDIO.md: the 💀 morning is perfect and empty, not the warm `morning`
     if (cause == SkullCause::SELF_LOW) {   // for «Инструмент» the perfect tea was already in chapter 6
         page();
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::m_dry_window, .focus = { 0.5f, 0.45f } });
         co_await narrate("Утро. Дождь кончился. Солнце. Сад. Тишина.");
-        panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch7::m_skull_tea_canon, .focus = { 0.4f, 0.45f } });
-        co_await narrate("Чай. Размешан. Ровно в той температуре, которую он любит.", Point { 0.6f, 0.1f }, 0.44f);   // over the canopy: right, it sat on «Ваш чай»
-        // she stands right of the middle with the tray, he sits on the bed left of her. «Пожалуйста» right of her,
-        // off the tray: over it the tea of «Ваш чай» was not in the frame (full-w5-I2 p26); the tails to the heads of
-        // the redrawn m_skull_tea (full-w5-F), not to the curtains; him as her world draws him, the undercut and the black
-        // shirt: in a grey t-shirt with a plain cut he read as a stranger (full-w6-I2 p26, both readers)
+        // she stands right of the middle with the tray, he sits on the bed left of her; the tails to the heads of the
+        // redrawn m_skull_tea (full-w5-F), not to the curtains; him as her world draws him, the undercut and the black
+        // shirt: in a grey t-shirt with a plain cut he read as a stranger (full-w6-I2 p26, both readers). Her «Пожалуйста»
+        // and the box on a closer frame of their own: on one frame it stood right of his «…спасибо» and ran off the
+        // page, the box under it right of «…спасибо» too (passed zone)
+        panel({ .rect = { 0, 0.4f, 1, 0.32f }, .bg = img::ch7::m_skull_tea_canon, .focus = { 0.45f, 0.45f } });
+        co_await narrate("Чай. Размешан. Ровно в той температуре, которую он любит.", Point { 0.74f, 0.13f }, 0.44f);
         sound("dishes");
-        co_await sfx("цок", Point { 0.6f, 0.68f });   // the cup on the saucer (full-w8-I2 p26); not «звяк»: bell words are hers (TextLint)
-        co_await kuni(Say { .text = "Ваш чай, мой господин.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.74f, 0.42f } });
-        co_await papik(Say { .text = "…спасибо", .at = Point { 0.24f, 0.36f }, .tailAt = Point { 0.39f, 0.45f } });   // left of his head: on it the bubble hid him (w2 I#10)
-        co_await kuni(Say { .text = "Пожалуйста.", .at = Point { 0.9f, 0.62f }, .tailAt = Point { 0.8f, 0.48f } });
-        co_await narrate("Нет колокольчика. Нет хвоста-вопроса. Нет ■■■■.", Point { 0.319f, 0.9f }, 0.4f);   // on the carpet, off his head (w1 I#5)
+        co_await sfx("цок", Point { 0.66f, 0.86f });   // the cup on the saucer (full-w8-I2 p26); not «звяк»: bell words are hers (TextLint)
+        co_await kuni(Say { .text = "Ваш чай, мой господин.", .at = Point { 0.78f, 0.42f }, .tailAt = Point { 0.6f, 0.5f } });
+        co_await papik(Say { .text = "…спасибо", .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.31f, 0.58f } });   // left of his head: on it the bubble hid him (w2 I#10)
+        panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch7::m_skull_tea_canon, .focus = { 0.68f, 0.45f }, .zoom = 1.6f });   // on her: he is left of this crop
+        co_await kuni(Say { .text = "Пожалуйста.", .at = Point { 0.62f, 0.18f }, .tailAt = Point { 0.42f, 0.35f } });
+        co_await narrate("Нет колокольчика. Нет хвоста-вопроса. Нет ■■■■.", Point { 0.62f, 0.76f }, 0.34f);   // under her line, right of her, on the window
     }
 
     page(Transition::FADE);   // time passes (w14: through the black)

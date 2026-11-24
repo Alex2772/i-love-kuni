@@ -2,7 +2,7 @@
 
 /**
  * @file
- * @brief Events of folder `ch7/`: chapter 7 «Прыгнуть ещё раз», chapter 8 «Утро», the endings and epilogues.
+ * @brief Events of folder `ch7/`: chapter 10 «Прыгнуть ещё раз», chapter 11 «Утро», the endings and epilogues.
  * @details Docs: docs/chapters/07-jump.md, 08-morning.md, 09-epilogues.md, docs/MECHANICS.md §9. The first
  * alternative is the canon one.
  */
@@ -113,7 +113,8 @@ struct YaraStay {   // till the morning: sandpaper, primer, lacquer (yara_night 
     static constexpr Delta delta { .papikBondToKuni = -2, .papikBondToYara = +3, .papikOpenToWorld = +2 };
     static constexpr Moment moment = Moment::CAT_STENCIL;
 };
-using Yara = std::variant<YaraNotOffered, YaraHome, YaraStay>;
+struct YaraNeverMet {};     // he stayed home in ch5 (Ch4Result.workshop): Yara is not in his story at all, her ending locked
+using Yara = std::variant<YaraNotOffered, YaraHome, YaraStay, YaraNeverMet>;
 
 // 7.5 «мама говорит, восстановят. может, и правда вернуться?» — what he answers decides her line in «что стало с ними»
 struct FutureOpen {   // «открывайся»
@@ -142,6 +143,14 @@ struct MeiBlock {
 };
 using Mei = std::variant<MeiNotOffered, MeiPlay, MeiInvest, MeiBlock>;
 
+// 7.7 before her call: her message «переезжай»; the second time he is offered the move (the first one is ch5.h NikaMove,
+// the third is the ticket). The button «Переехать» runs away from the cursor (kn::runaway)
+struct MoveLater {};   // «потом»
+struct MoveYes {       // «Переехать»: he breaks himself again, the thought stays «херовая идея»
+    static constexpr bool moves = true;
+};
+using Move = std::variant<MoveLater, MoveYes>;
+
 // 7.7 ⭐⭐ «Ника: приезжай» (only at nika ≥ Thresholds::nikaScene)
 struct MoscowNotOffered {};   // «ладно, я поняла»
 struct MoscowLater {          // «посмотрим»
@@ -149,6 +158,7 @@ struct MoscowLater {          // «посмотрим»
 };
 struct MoscowBuy {   // the ticket; she packs his black shirt (→ 7.8 Moscow, 🪂 Ника)
     static constexpr Delta delta { .papikBondToKuni = -2, .papikBondToNika = +2, .papikOpenToWorld = +3 };
+    static constexpr bool moves = true;   // the third «да» to the move
     static constexpr Moment moment = Moment::MOSCOW;
 };
 struct MoscowInvite {   // «приезжай ты» — «в твой дворец? ты ебанутый?» (→ 🐾: Nika visits as a friend)
@@ -181,6 +191,7 @@ struct Result {
 
     [[nodiscard]] bool invested() const { return std::holds_alternative<MeiInvest>(mei); }
     [[nodiscard]] bool yaraNight() const { return std::holds_alternative<YaraStay>(yara); }
+    [[nodiscard]] bool yaraMet() const { return !std::holds_alternative<YaraNeverMet>(yara); }
     [[nodiscard]] bool wentToMoscow() const { return std::holds_alternative<MoscowBuy>(moscow); }
     [[nodiscard]] bool invitedNika() const { return std::holds_alternative<MoscowInvite>(moscow); }
     [[nodiscard]] bool tookKuni() const { return std::holds_alternative<PartyWithKuni>(party); }
@@ -242,7 +253,7 @@ inline Ending resolveEnding(const Ledger& L, const ch7::Result& ch7, const Final
             },
             [&](FinalWake) -> Ending {
                 if (!ch7.routesClashed) {
-                    if (ch7.wentToMoscow() && b.papikBondToNika >= T::jumpNika && b.papikOpenToWorld >= T::jumpNikaWorld) return EndJumpNika {};
+                    if (ch7.wentToMoscow() && L.moves >= T::jumpNikaMoves && b.papikBondToNika >= T::jumpNika && b.papikOpenToWorld >= T::jumpNikaWorld) return EndJumpNika {};
                     if (ch7.yaraNight() && b.papikBondToYara >= T::jumpYara && b.papikOpenToWorld >= T::jumpYaraWorld) return EndJumpYara {};
                 }
                 return EndBaby {};

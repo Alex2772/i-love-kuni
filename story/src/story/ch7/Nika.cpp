@@ -27,13 +27,32 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
     }
 
     music("jump");
+    // the second time the move is offered (the first one: ch5 «приезжай как-нибудь», the third: the ticket below). «Переехать»
+    // runs away from the cursor three times: he breaks himself
+    page();
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch7::phone_hand, .focus = { 0.51f, 0.42f }, .zoom = 1.6f });
+    screen(screens7::phone("23:52", { { "Ника", "не «приезжай». переезжай. я серьёзно" } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.85f, 0.12f });
+    co_await narrate("Вечером она пишет не «приезжай». Она пишет «переезжай».", Point { 0.8f, 0.72f }, 0.32f);
+    panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::ch7::papik_bed_phone_irl, .focus = { 0.5f, 0.45f } });
+    auto move = co_await chooseRunaway<ch7::Move>(L, {
+        { .text = "«Переехать»", .pick = ch7::MoveYes {} },
+        { .text = "«потом»", .pick = ch7::MoveLater {} },
+    }, { .text = "«Переехать»", .dodges = 3 });
+    if (std::holds_alternative<ch7::MoveYes>(move)) {
+        co_await papik(Say { .text = "Переехать. Всё ещё херовая идея. А палец уже нажал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.8f }, .width = 0.34f, .tailAt = Point { 0.47f, 0.55f } });
+    } else {
+        co_await papik(Say { .text = "потом", .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.47f, 0.55f } });
+    }
+
     page();
     // one face per line (author 2026-11-14: one expression for the whole call): glad or flat about the defence, flat about her
     // mother, serious when she asks, sad on the last «просто приезжай»
     const bool passed = L.bonds.papikBondToNika >= Thresholds::epilogueNika;
     panel({ .rect = { 0.4f, 0, 0.6f, 0.5f }, .bg = passed ? img::ch7::nika_call_flat_smile : img::ch7::nika_call_flat, .focus = { 0.5f, 0.45f } });
     sound("buzz");
-    co_await narrate("Видеозвонок. Ника усталая, за спиной чужая кухня.", Point { 0.45f, 0.167f }, 0.5f);
+    co_await narrate("Видеозвонок. Ника усталая, за спиной чужая кухня.", Point { 0.6f, 0.167f }, 0.5f);
     // tailed to her on the laptop, not to his head (wave w1 H#2)
     co_await nika(Say { .text = passed ? "сдала! савельев чуть не плакал. по-настоящему." : "защиту перенесли. савельев сказал «ну, бывает». как будто это он перенёс.",
                         .at = Point { 0.6f, 0.78f }, .width = 0.6f, .tailAt = Point { 0.76f, 0.6f } });   // inside the frame: it hung into the row below (layout pass 1)
@@ -44,18 +63,19 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
     // her face, in reading order (reader review 2026-11-13: the echo was read before what it echoes, on his face)
     panel({ .rect = { 0, 0.5f, 1, 0.27f }, .bg = img::ch7::nika_call_flat_serious_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });   // her face on the laptop: on his back her lines read as his
     // the tail level to her face on the laptop, not down to the cat (wave s) or the keyboard (full-w5-H p16, both readers)
-    co_await nika(Say { .text = "слушай. приезжай.", .at = Point { 0.617f, 0.217f }, .tailAt = Point { 0.43f, 0.24f } });
+    co_await nika(Say { .text = "слушай. приезжай.", .at = Point { 0.7f, 0.217f }, .tailAt = Point { 0.43f, 0.24f } });
     // every line tailed to her face on the laptop (w3 H#4: the last one had no tail and «приезжай» was asked «чья?»)
     co_await nika(Say { .text = L.notes.has(Note::NIKA_COME) ? "только не говори опять «посмотрим»" : "я серьёзно. я устала писать «как-нибудь».",
-                        .at = Point { 0.733f, 0.683f }, .tailAt = Point { 0.58f, 0.5f } });
+                        .at = Point { 0.717f, 0.683f }, .join = true, .noTail = true });
     panel({ .rect = { 0, 0.77f, 1, 0.23f }, .bg = img::ch7::nika_call_flat_sad_close, .focus = { 0.5000f, 0.5001f }, .zoom = 1.1200f });
     co_await nika(Say { .text = "не «как-нибудь». просто приезжай.", .at = Point { 0.8f, 0.5f }, .tailAt = Point { 0.58f, 0.5f } });
 
-    auto m = co_await choose<ch7::Moscow>(L, {
+    // the third time: the button runs from the cursor, from the finger too (the author 2026-11-22: «ломает себя»)
+    auto m = co_await chooseRunaway<ch7::Moscow>(L, {
         { .text = "(купить билет, прямо сейчас)", .pick = ch7::MoscowBuy {} },
         { .text = "«посмотрим»", .pick = ch7::MoscowLater {} },
         { .text = "«приезжай ты»", .pick = ch7::MoscowInvite {} },
-    });
+    }, { .text = "(купить билет, прямо сейчас)", .dodges = 3 });
 
     page();
     if (std::holds_alternative<ch7::MoscowBuy>(m)) {
@@ -80,8 +100,8 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
     } else if (std::holds_alternative<ch7::MoscowLater>(m)) {
         // her sad face for «ну да» (the whole page was one flat frame)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::nika_call_flat_sad, .focus = { 0.4f, 0.45f } });
-        co_await papik(Say { .text = "посмотрим.", .at = Point { 0.683f, 0.25f }, .tailAt = Point { 0.31f, 0.32f } });
-        co_await nika(Say { .text = "ну да.", .at = Point { 0.817f, 0.433f }, .tailAt = Point { 0.67f, 0.5f } });
+        co_await papik(Say { .text = "посмотрим.", .at = Point { 0.717f, 0.25f }, .tailAt = Point { 0.31f, 0.32f } });
+        co_await nika(Say { .text = "ну да.", .at = Point { 0.817f, 0.467f }, .tailAt = Point { 0.67f, 0.5f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::nika_call_flat_sad_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1253f });
         co_await narrate("Она не обижается. Она просто устала ждать — это слышно по паузе.", Point { 0.8f, 0.2f }, 0.34f);
         co_await nika(Say { .text = "ладно. не пропадай совсем.", .at = Point { 0.35f, 0.7f }, .tailAt = Point { 0.525f, 0.425f } });
@@ -91,7 +111,7 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
         // his lines by his head (upper left), hers by the laptop (right of it)
         co_await papik(Say { .text = "приезжай ты. у меня однушка, зато кот.", .at = Point { 0.7f, 0.183f }, .tailAt = Point { 0.31f, 0.32f } });
         // layout pass 3: her reply clearly lower: the tall English bubble of his stood level with hers, the right one was read first
-        co_await nika(Say { .text = "в твою однушку? ты ебанутый?", .at = Point { 0.817f, 0.7f }, .tailAt = Point { 0.67f, 0.5f } });
+        co_await nika(Say { .text = "в твою однушку? ты ебанутый?", .at = Point { 0.73f, 0.7f }, .tailAt = Point { 0.67f, 0.5f } });
         co_await narrate("Пауза. Камера дёргается — она смеётся в кулак.", Point { 0.2f, 0.66f }, 0.3f);
         panel({ .rect = { 0.55f, 0.5f, 0.45f, 0.5f }, .bg = img::ch7::nika_call_flat_smile_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
         co_await nika(Say { .text = "…а чай там хоть нормальный?", .at = Point { 0.25f, 0.5f }, .width = 0.46f, .tailAt = Point { 0.5f, 0.36f } });   // under her face on the left: at the top it lay on her fringe   // top, right of his answer: low it was read after his «три сорта» (layout pass 3)

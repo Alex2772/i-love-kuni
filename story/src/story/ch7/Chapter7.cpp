@@ -1,4 +1,4 @@
-// Chapter 7 «Прыгнуть ещё раз» (docs/chapters/07-jump.md): the four couples and him, the party (or the portrait loop), Barsuk
+// Chapter 10 «Прыгнуть ещё раз» (docs/chapters/07-jump.md): the four couples and him, the party (or the portrait loop), Barsuk
 // on the balcony, Irina, Yara's night, Mei's 1%, Nika's «приезжай» and Moscow, the clash of both routes, Kuni's chats.
 // Every fork the endings depend on is here; the scenes are in the other files of the folder (Parts.h).
 #include "Parts.h"
@@ -22,9 +22,9 @@ Scene<> nameBeat(Ledger& L) {
     // (full-w7-I2 p9); «до пятницы ещё дни» then repeated the box before it and «второй раз за день» read as another day
     // (full-w8-H p8, both readers): the same evening, said
     // the house is gone, said: the IRL tank after the black shirt of the house read as another day (full-w11 e, filosof)
-    co_await narrate("Тот же вечер, без особняка. Она уже репетирует пятницу.", Point { 0.85f, 0.14f }, 0.26f);   // a column top right on the window: the strip (w20 e)
+    co_await narrate("Тот же вечер, без особняка. Она уже репетирует пятницу.", Point { 0.85f, 0.13f }, 0.3f);   // a column top right on the window: the strip (w20 e); a bit wider, so shorter: the balloon cut its last English line (w25 e)
 
-    co_await kuni(Say { .text = "значит так, ■■■■. телефон заряжен? экран не гасим? всё, живём.", .at = Point { 0.8f, 0.63f }, .tailAt = Point { 0.508f, 0.35f } });   // lower, under the column (w20 e)
+    co_await kuni(Say { .text = "значит так, ■■■■. телефон заряжен? экран не гасим? всё, живём.", .at = Point { 0.845f, 0.68f }, .width = 0.26f, .tailAt = Point { 0.508f, 0.35f } });   // narrower and right, off his fingers at the phone (w34 e p43)   // lower, under the column (w20 e, w25 e)
 
     auto r = co_await choose<NameReaction>(L, {
         { .text = "«НЕ НАЗЫВАЙ МЕНЯ ТАК»", .pick = NameExplode {} },
@@ -34,7 +34,7 @@ Scene<> nameBeat(Ledger& L) {
     const bool shout = std::holds_alternative<NameExplode>(r);
     panel({ .rect = { 0, 0.45f, 1, 0.3f }, .bg = shout ? img::ch7::papik_face_shout : img::ch7::papik_face2, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await match(r,
-                   [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.175f, 0.45f }, .width = 0.32f, .tailAt = Point { 0.5f, 0.5f } }); },   // in and wider: the spikes ran off the page left (layout pass 3)
+                   [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.19f, 0.47f }, .width = 0.26f, .tailAt = Point { 0.5f, 0.5f } }); },   // in and narrower: the spikes ran off the page left (layout pass 3, w25 e), off his ear
                    [&](NamePlay) { return papik(Say { .text = "окей, кошатина", .at = Point { 0.22f, 0.4f }, .tailAt = Point { 0.5f, 0.5f } }); },
                    [&](NameSilent) { return narrate("Он молчит.", Point { 0.22f, 0.4f }); });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = phone, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
@@ -119,7 +119,7 @@ Scene<> postBeat(const Ledger& L) {
     co_await papik(Say { .text = "Кунь. можно я выложу твой код? открыто. пусть другие собирают своих.", .at = Point { 0.825f, 0.5f }, .width = 0.32f, .tailAt = Point { 0.5f, 0.5f } });
     panel({ .rect = { 0, 0.26f, 1, 0.38f }, .bg = hair(L, img::ch7::kuni_door, img::ch7::kuni_door_pink), .focus = { 0.5f, 0.25f } });
     // the real Kuni's line, asked 2026-11-14, her pick of three; split in two breaths
-    co_await kuni(Say { .text = "открывай. пусть собирают своих кошкодевочек.", .at = Point { 0.8f, 0.27f }, .tailAt = Point { 0.5f, 0.243f } });
+    co_await kuni(Say { .text = "открывай. пусть собирают своих кошкодевочек.", .at = Point { 0.86f, 0.36f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.42f } });   // right, off her right ear (w33 e p45)
     co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.243f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
     co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .zoom = 1.8f });
 }
@@ -130,7 +130,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
                           const Ch5Result& ch5, const Ch6Result& ch6, const Inv2Result& inv2,
                           const Inv5Result& inv5) {
     using T = Thresholds;
-    co_await chapter({ .title = "Глава 9. Прыгнуть ещё раз" });
+    co_await chapter({ .title = "Глава 10. Прыгнуть ещё раз" });
     Ch7Result r;
 
     // 7.1 four couples and him: the invitation for a Friday three weeks ahead (the party itself is in the epilogues, the
@@ -141,15 +141,20 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
     co_await selfWarning(L);
     co_await postBeat(L);
 
-    // 7.4 Irina
-    // she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and he himself opened up to the world
-    r.irinaQuit = irinaQuits(L);   // ch4 «к тридцати…» or ch5 «Пять минут», and he opened up himself
-    co_await c7Irina(L, ch4, r.irinaQuit);
+    if (ch4.workshop()) {
+        // 7.4 Irina
+        // she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and he himself opened up to the world
+        r.irinaQuit = irinaQuits(L);   // ch4 «к тридцати…» or ch5 «Пять минут», and he opened up himself
+        co_await c7Irina(L, ch4, r.irinaQuit);
 
-    // 7.5 Yara
-    auto night = co_await c7Workshop(L, ch4);
-    r.yara = night.yara;
-    r.yaraFuture = night.future;
+        // 7.5 Yara
+        auto night = co_await c7Workshop(L, ch4);
+        r.yara = night.yara;
+        r.yaraFuture = night.future;
+    } else {
+        // he stayed home in ch5: no hood to talk over with Irina, no Yara at all (story/tests/AirbrushTest.cpp)
+        r.yara = ch7::YaraNeverMet {};
+    }
 
     // 7.6 Mei (not if he never answered her in ch3); «вложиться» → 7.6б → 💸 in Start.cpp
     if (!ch3.meiBlocked()) {

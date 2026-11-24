@@ -12,12 +12,15 @@ namespace story {
 Scene<> c7Portrait(const Ledger&, int streak) {
     music("mystery");
     page();
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch7::kamori_easel, .focus = { 0.5f, 0.45f } });
+    // the canvas by the window with the box, then him with his thought, a strip each: on one frame the thought by his
+    // head stood right of the box read before it (passed zone)
+    panel({ .rect = { 0, 0, 1, 0.17f }, .bg = img::ch7::kamori_easel, .focus = { 0.3f, 0.25f }, .zoom = 1.6f });
     // who she is, every time: readers entering here asked «кто эта седая с гарнитурой?» (m1, both)
     co_await narrate(streak <= 1 ? "Однушка. Мольберт у окна. Камори — из шутера, его крашесса. Холст, который он не показывает никому."
                                  : "Ещё слой Камори, его крашессы из шутера. Ещё полутон на скуле. За окном темнеет.",   // who she is here too (full-w8-I1 p28, both)
-                     Point { 0.21f, 0.27f }, 0.4f);   // lower and wider: both texts were cut by the page top (layout pass 1)
-    co_await papik(Say { .text = "Тут проще. Она не опаздывает. Не устаёт. Не спрашивает, где я работаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.83f, 0.7f }, .width = 0.32f, .tailAt = Point { 0.75f, 0.17f } });   // on his back under his head, off the canvas and his face
+                     Point { 0.27f, 0.5f }, 0.5f);   // on the window, left of the canvas
+    panel({ .rect = { 0, 0.17f, 1, 0.25f }, .bg = img::ch7::kamori_easel, .focus = { 0.75f, 0.3f }, .zoom = 1.4f });
+    co_await papik(Say { .text = "Тут проще. Она не опаздывает. Не устаёт. Не спрашивает, где я работаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.66f, 0.3f } });   // on the dark wall right of his head, off the canvas and his face
 
     panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.33f }, .bg = img::ch7::portrait, .focus = { 0.5f, 0.38f } });
     co_await kamori(Say { .text = "ну ещё один слой", .at = Point { 0.766f, 0.152f }, .tailAt = Point { 0.5f, 0.291f } });

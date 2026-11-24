@@ -2,7 +2,7 @@
 
 /**
  * @file
- * @brief Events of folder `ch5/`: chapter 5 «Запертая комната» and interlude IV «Вторая».
+ * @brief Events of folder `ch5/`: chapter 8 «Запертая комната» and interlude IV «Вторая».
  * @details Docs: docs/chapters/05-locked-room.md, 05n-second.md. The first alternative is the canon one.
  */
 #include "story/events/Ch4.h"
@@ -27,6 +27,7 @@ struct DoorTold {   // open and tell (vera_told)
 struct DoorNotYours {   // «не твоё дело» — she sits at the door all night
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
+    static constexpr Moment moment = Moment::DOOR_NOT_YOURS;
 };
 struct DoorSilent {   // opens and steps away, tells through the door
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -66,10 +67,12 @@ struct DentistBooked {
 
 // 5.5 «Ванная» — отступить / подразнить / остаться / тормоз (stay blocked at daughter ≥ 6)
 struct HairStay {   // she dries his hair: «не дёргайся» — «сам не дёргайся»
+    static constexpr bool flirt = true;
     static constexpr Delta delta { .papikBondToKuni = +2 };
     static constexpr Moment moment = Moment::HAIR_MIRROR;
 };
 struct HairTease {
+    static constexpr bool flirt = true;
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
 struct HairBack {
@@ -156,6 +159,14 @@ struct FiveGo {   // «поехали, поздно»: she turns the key, the mi
 };
 using Five = std::variant<FiveSit, FiveAsk, FiveGo>;
 
+/// The airbrush Saturday of chapter 6: the paint shop, Yara's «юрфак», Irina's five minutes. Only if he went to the
+/// workshop in chapter 5 (Ch4Result.workshop): staying home cut the airbrush out of the story.
+struct Saturday {
+    PaintDay paint;
+    Yara yara;
+    Five five;
+};
+
 // 5.8б «Ника: ютуб на двоих»: a screen-share evening, three videos with veiled Russian youtubers, no romance. Then she
 // shows him her diploma (a 3D model of an abandoned dorm) because there is nobody else to show it to.
 struct WatchHundred {   // «+100400»: the weekly top of fails
@@ -195,6 +206,14 @@ struct CheckBluff {      // «Уверенно: Сергеев» and the other l
     AStringView name;
 };
 using NikaCheck = std::variant<CheckHonest, CheckExact, CheckBluff>;
+
+// 5.9 the end of her call: «приезжай как-нибудь». The first time he is offered the move (ch7.h Move is the second, the
+// ticket the third); the button «Переехать» runs away from the cursor (kn::runaway). He thinks «херовая идея» either way.
+struct MoveLater {};   // «Посмотрим.»
+struct MoveYes {       // «Переехать»
+    static constexpr bool moves = true;
+};
+using NikaMove = std::variant<MoveLater, MoveYes>;
 
 // 5.9 if Inv3Result.readNikaMessage: «ты в ту ночь прочитал и не ответил»
 struct CoverNotMe {};   // «это не я» — «а кто, кот?»
@@ -252,13 +271,11 @@ struct Result {
     Food food;
     Hair hair;
     Parents parents;
-    Yara yara;
     Daughter daughter;
     NikaCheck nikaCheck;
     AOptional<Cover> cover;   // only if Inv3Result.readNikaMessage
     AOptional<MeiChat> mei;   // only if Ch4Result.meiCalled
-    PaintDay paint;
-    Five five;
+    AOptional<Saturday> saturday;   // only if Ch4Result.workshop
     AOptional<NikaWatch> watch;   // only if papikBondToNika ≥ 1
     NoteChoice note;
     bool dentist = false;   // he booked the dentist (5.4 at care ≥ 4, or after the note)
@@ -267,7 +284,8 @@ struct Result {
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsGirlfriend>(parents); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
-    [[nodiscard]] bool yaraRight() const { return std::holds_alternative<YaraRight>(yara); }
+    [[nodiscard]] bool workshop() const { return saturday.hasValue(); }   // Ch4Result.workshop: he went in ch5
+    [[nodiscard]] bool yaraRight() const { return saturday && std::holds_alternative<YaraRight>(saturday->yara); }
 };
 
 }   // namespace ch5

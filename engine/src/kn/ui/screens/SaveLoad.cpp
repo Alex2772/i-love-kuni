@@ -19,11 +19,20 @@ using namespace ass;
 namespace kn {
 
 namespace {
+/// The local time of `t`: localtime_r on POSIX, localtime_s (its arguments the other way round) on Windows.
+std::tm localTime(std::time_t t) {
+    std::tm local {};
+#ifdef _WIN32
+    localtime_s(&local, &t);
+#else
+    localtime_r(&t, &local);
+#endif
+    return local;
+}
+
 AString formatTime(int64_t seconds) {
     if (seconds == 0) return {};
-    std::time_t t = std::time_t(seconds);
-    std::tm local {};
-    localtime_r(&t, &local);
+    const std::tm local = localTime(std::time_t(seconds));
     char buf[32];
     std::strftime(buf, sizeof(buf), "%d.%m.%Y %H:%M", &local);
     return buf;
@@ -31,9 +40,7 @@ AString formatTime(int64_t seconds) {
 
 /// "i-love-kuni-2026-11-20.txt": the name an exported file is offered under.
 AString exportName() {
-    std::time_t t = std::time(nullptr);
-    std::tm local {};
-    localtime_r(&t, &local);
+    const std::tm local = localTime(std::time(nullptr));
     std::array<char, 16> date {};
     std::strftime(date.data(), date.size(), "%Y-%m-%d", &local);
     return "i-love-kuni-" + AString(date.data()) + ".txt";
@@ -124,7 +131,7 @@ void GameWindow::showSaveLoad(bool save) {
         connect(cell->clicked, this, [this, slot, save, occupied, enabled] {
             if (!enabled) return;
             if (!save) {
-                loadFrom(slot);
+                throughBlack([this, slot] { loadFrom(slot); });
                 return;
             }
             auto doSave = [this, slot] {

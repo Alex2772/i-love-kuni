@@ -32,7 +32,7 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::inv1::phone_huh, .focus = { 0.46f, 0.5576f }, .zoom = 1.219f });   // her face a step left: the English cloud chain covered her second eye (w16 a)
     music("night_kuni");
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.86f, 0.8f });   // in and up: the big English «bzzz» ran off the page right and bottom (layout pass 3); like his phone (Story.BuzzingPhoneHasSfx)
+    co_await sfx("вжжж", Point { 0.9f, 0.84f }, 0.16f);   // smaller, into the corner: the cloud covered its first letter, «ЖЖЖ»/«ZZZ» (w26 a p73)   // in and up: the big English «bzzz» ran off the page right and bottom (layout pass 3); like his phone (Story.BuzzingPhoneHasSfx)
     co_await narrate("Под утро в кармане фартука что-то вибрирует.", Point { 0.87f, 0.27f }, 0.24f);   // lower: the taller English box was cut by the page top (layout pass 1); right of her face, not on it (FaceZoneTest)
     co_await kuni(Say { .text = "Телефон? Чё, у меня вообще телефон есть?", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.3f }, .width = 0.22f, .tailAt = Point { 0.55f, 0.12f } });   // the trail to her hair, not onto her eye (w16 a)
     co_await kuni(Say { .text = "…бля. он всегда был.", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.74f }, .join = true, .width = 0.225f, .noTail = true });   // right of her cheek (FaceZoneTest)
@@ -52,9 +52,9 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
     co_await kuni(Say { .text = "…фу", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.5f }, .tailAt = Point { 0.56f, 0.5f } });
     panel({ .rect = { 0, 0.25f, 1, 0.4f }, .bg = img::inv1::grey_mirror_startle, .focus = { 0.5f, 0.4f } });
     sound("shimmer");
-    co_await narrate("Зеркало у двери. За её плечом на миг кто-то в сером.", Point { 0.83f, 0.2222f });   // off the edge: the wider English box was cut by the page side (layout pass 1)
+    co_await narrate("Зеркало у двери. За её плечом на миг кто-то в сером.", Point { 0.885f, 0.24f }, 0.22f);   // a column on the door right of the figure: wider, it lay on the shoulder of the grey one (w32 a p. 74)   // off the edge: the wider English box was cut by the page side (layout pass 1)
     co_await sfx("вздрог!", Point { 0.3f, 0.56f });   // the jolt of the startle (w8a p68: a calm frame)
-    co_await kuni(Say { .text = "…что за херня?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.6f }, .tailAt = Point { 0.62f, 0.5f } });
+    co_await kuni(Say { .text = "…что за херня?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.7f }, .tailAt = Point { 0.64f, 0.64f } });   // lower, the trail to her cheek: the dots lay on her sweat drops (w22 a)
     co_await narrate("Она оборачивается. Никого.", Point { 0.25f, 0.8f });
     sound("pop");
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::inv1::phone_hold, .focus = { 0.5f, 0.5f }, .zoom = 1.5f });

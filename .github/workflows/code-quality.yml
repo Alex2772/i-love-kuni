@@ -42,6 +42,17 @@ jobs:
           ninja-build \
           libpulse-dev \
 
+      - name: Restore AUI.BOOT deps
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.aui
+            !~/.aui/builds
+          key: ${{ runner.os }}-tidy-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-tidy-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-
+            ${{ runner.os }}-tidy-aui-boot-
+
       - name: clang-tidy verify config
         run: bash -c 'OUT=$(clang-tidy --dump-config 2>&1); echo "$OUT"; if echo "$OUT" | grep -q "error:"; then exit -1; fi'
 
@@ -50,6 +61,15 @@ jobs:
         # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
         run: CC=/usr/bin/clang CXX=/usr/bin/clang++  cmake -GNinja -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=OFF -DAUI_IGNORE_OPENSSL=TRUE  -DCMAKE_CXX_CLANG_TIDY=/usr/bin/clang-tidy ${{ matrix.compiler }}
 
+      - name: Save AUI.BOOT deps
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.aui
+            !~/.aui/builds
+          key: ${{ runner.os }}-tidy-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}
+
       - name: Run tidy
         # Build your program with the given configuration
         run: cd build && python3 ../.github/tidy-summary.py
@@ -57,6 +77,7 @@ jobs:
   valgrind:
     name: valgrind
     runs-on: ubuntu-latest
+    timeout-minutes: 90   # a hung memcheck ran into the 6 h default once: billed minutes for nothing
 
     steps:
       - uses: actions/checkout@v2
@@ -83,10 +104,30 @@ jobs:
           libpulse-dev \
 
 
+      - name: Restore AUI.BOOT deps
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.aui
+            !~/.aui/builds
+          key: ${{ runner.os }}-valgrind-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-valgrind-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-
+            ${{ runner.os }}-valgrind-aui-boot-
+
       - name: Configure CMake asan
         # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
         # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
         run: cmake -GNinja -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=OFF -DAUI_IGNORE_OPENSSL=TRUE  -DAUI_ENABLE_DEATH_TESTS=FALSE
+
+      - name: Save AUI.BOOT deps
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.aui
+            !~/.aui/builds
+          key: ${{ runner.os }}-valgrind-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}
 
       - name: Build project asan
         # Build your program with the given configuration
@@ -98,4 +139,11 @@ jobs:
 
       - name: Run AUI tests asan
         working-directory: ${{github.workspace}}/build/bin
-        run: valgrind --suppressions=${{github.workspace}}/valgrind_suppressions.supp --error-exitcode=1 --tool=memcheck --leak-check=full --track-origins=yes --gen-suppressions=all ${{github.workspace}}/build/bin/Tests
+        # one process: valgrind would not follow the child processes Tests spreads the suite over (TestMain.cpp)
+        env:
+          KN_TEST_THREADS: 1
+        # the engine's own tests only: the story ones walk every route (~30 s natively, hours under memcheck) and check
+        # the content, not the memory; a test file that walks the story is left out too
+        run: |
+          FILTER=$(cd ${{github.workspace}} && grep -L "walk::\|exploreCoverage" engine/tests/*.cpp | xargs grep -hoE '^TEST(_F)?\(\w+, *\w+' | sed -E 's/^TEST(_F)?\(//; s/, */./' | paste -sd:)
+          valgrind --suppressions=${{github.workspace}}/valgrind_suppressions.supp --error-exitcode=1 --tool=memcheck --leak-check=full --track-origins=yes --gen-suppressions=all ${{github.workspace}}/build/bin/Tests --gtest_filter="$FILTER"

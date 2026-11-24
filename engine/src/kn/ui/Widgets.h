@@ -17,6 +17,9 @@ inline const AColor SHADE { 0.05f, 0.05f, 0.06f, 0.9f };   // behind menu screen
 inline const AColor DIM_TEXT { 0.75f, 0.75f, 0.75f };
 
 inline const AColor KUNI_TEXT { 0.85f, 0.92f, 1.f };   // pale moonlight on the night-blue Kuni theme
+/// The hint under the text of a choice button (kn::Option::hint): a screentone gray on the paper, dimmer moonlight on Kuni's.
+inline const AColor HINT_TEXT { 0.38f, 0.38f, 0.4f };
+inline const AColor KUNI_HINT_TEXT { 0.66f, 0.74f, 0.86f };
 
 /// The white paper of the buttons, slots and cards under the pointer (on_state::Hovered) and under a press
 /// (on_state::Activated): it takes a screentone gray, darker while pressed.
@@ -36,8 +39,15 @@ inline ass::BackgroundImage kuniTexture(AStringView url) {
 }
 
 /// Big white button with an ink border (menus, choices). In Kuni's POV (interludes) it is the night-blue textured
-/// button (assets/img/ui/kuni_button.png, drawn with SPLIT_2X2: only the ends are ornamented).
-_<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov = kn::Pov::PAPIK);
+/// button (assets/img/ui/kuni_button.png, drawn with SPLIT_2X2: only the ends are ornamented). `hint` is a small line
+/// under the text (kn::Option::hint): where the road of a choice leads.
+_<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov = kn::Pov::PAPIK,
+                     AString hint = {});
+
+/// A mangaButton that runs away (kn::runaway): it is a row wider than the button, and the button jumps along it when the
+/// cursor comes, when it is clicked or when a finger taps it. `dodges` times; after that the button is a plain one and
+/// `onClick` fires. A touch tap is a «pseudo-click»: the button jumps out from under the finger, nothing is picked.
+_<AView> runawayButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov, AString hint, int dodges);
 
 /// A line of the VN menu (kn::vn() screens): a dark translucent bar with a pale frame, like the VN text box.
 _<AView> vnButton(const ass::Font& font, AString text, std::function<void()> onClick);

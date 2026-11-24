@@ -19,6 +19,8 @@
 - define GOVERNESS: an ageless strict assistant, pale smooth ageless face, pale grey-blue eyes, polite thin closed-lip smile that does not reach the eyes, perfect posture, desaturated dark slate blue-grey hair in a tight low bun, normal human ears, no animal ears, no tail, plain dove-grey floor-length Victorian dress with a high buttoned collar, grey gloves, no colour at all
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the input image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+- define IRINA_WORK: burnt-orange work coveralls with the sleeves rolled up over a light t-shirt, small paint specks, worn grey sneakers, no respirator anywhere on her
 
 ## 2.1 Доброе утро, мой господин~
 
@@ -201,7 +203,7 @@
 - time: evening
 - refs: docs/locations/mansion/hall_reverse.webp docs/characters/barsuk/barsuk-full.png docs/characters/varya/varya-full.png
 - prompt: {STYLE} The same entrance hall as in the first image, seen towards the entrance: the dark green double front door stands open to the evening, checkerboard marble floor, the tall gilt mirror on the left. On the threshold stand a big man ({BARSUK}) holding a tall stack of three pizza boxes, and beside him a woman ({VARYA}) holding a bottle of wine, both smiling, lit by the hall candles and the lantern outside. They are exactly the man and woman of the second and third images. {HANDS}
-- avoid: 0.30 0.20 0.40 0.70
+- avoid: 0.30 0.20 0.40 0.70; 0.53 0.32 0.07 0.16; 0.41 0.36 0.065 0.14
 - barsuk: 0.56 0.36
 - varya: 0.445 0.41
 
@@ -277,6 +279,20 @@
 - kuni: 0.46 0.50
 - barsuk: 0.66 0.45
 - varya: 0.84 0.50
+
+### group_grenade
+«Барсук смотрит на карту в руке как на гранату» (`ch2/Dare`, раунд «правда»): на `group` у него в руке нет карты, бокс говорил о том, чего нет в кадре (w27 b, стр. 35).
+- time: evening
+- has: cat
+- needs: deck
+- gen: edit group
+- prompt: {EDIT_STYLE} Change only the big bearded man in the red flannel shirt: his open right hand, held out in front of him, now holds exactly ONE single cream-and-gold card from the same antique deck, held up at chest height, large enough to notice, its gold filigree back towards the viewer. He is still grinning, but his eyes are on that card, eyebrows raised, leaning slightly back from it, holding it at arm's length between two fingers as if it were a live grenade. Keep exactly as they are: the three other people still laughing, their faces, clothes, poses and cards, the cards on the rug, the Bengal cat on the mantelpiece, the brown cardboard pizza boxes with pizza slices, the rug, the fireplace, the room and the camera angle. {HANDS}
+- shows: карта в руке Барсука
+- avoid: 0.10 0.20 0.80 0.55; 0.27 0.33 0.08 0.12; 0.45 0.39 0.06 0.09; 0.63 0.30 0.07 0.13; 0.80 0.39 0.08 0.13
+- papik: 0.31 0.39
+- kuni: 0.47 0.43
+- barsuk: 0.67 0.36
+- varya: 0.83 0.45
 
 ### group_silent_both_knees
 Основа `group_silent`: Куня стояла на обоих коленях, а не на одном («выйдешь за меня?», reader review).
@@ -523,13 +539,21 @@
 - time: evening
 - prompt: {EDIT_STYLE} New camera: a close-up insert. A small bare girl's hand with a bare forearm (the white frill of a short puffy black sleeve just visible at the top edge) pulls one card out of the same antique deck lying on the rug by the fireplace, holding it up between two fingers, the card back toward us: thick cream card with gilded edges and a thin gold border, only ornament. The other cards fanned out below on the rug, pizza boxes blurred at the edge, warm fireplace and candle glow. {HANDS} No text, no letters, no writing on the cards.
 
-### card_his
+### card_his_base
 «пас… Он тянет. Держит карту в руке»: his hand with the card (repeated_frame_debt: ch2/deck, 2026-11-14).
 - gen: edit deck
 - refs: docs/characters/owner/papik-dream-full.png
 - has: deck
 - time: evening
 - prompt: {EDIT_STYLE} New camera: a close-up insert. A man's hand ({HIM}: only his forearm and hand are seen, the black shirt sleeve rolled to the elbow, the silver steel wristwatch on that LEFT wrist) holds ONE single thin playing card (not the deck, not a stack: one thin card) from the same antique deck face down, a cream card with gilded edges and a thin gold border, only ornament, his thumb hesitating on its edge as if he does not want to turn it. The rest of the deck lies fanned on the rug below, warm fireplace and candle glow, blurred pizza boxes. {HANDS} No text, no letters, no writing on the cards.
+
+### card_his
+The same, his legs back: on the base he stood cut off at the belt, nothing below it (author 2026-11-24, Dare.cpp «Его очередь»).
+- gen: edit card_his_base
+- refs: docs/characters/owner/papik-dream-full.png
+- has: deck
+- time: evening
+- prompt: {EDIT_STYLE} Fix the man's body: below his belt his legs are missing. Draw his legs in the same black trousers continuing down from his waist, standing on the patterned rug in front of the chest of drawers, his knees and shins visible down to the bottom edge of the image, slightly apart, a natural standing pose matching his torso. Keep exactly the same: his torso, arms, hands, the card in his hand, the wristwatch, the bracelet, the chest of drawers, the candle, the sofa, the fireplace, the fanned deck on the rug and the camera. {HANDS} No text, no letters, no writing on the cards.
 
 ### ear_flick
 «ЩЁЛК» / «ай!» (`ch2/Meow`, EarTease): на `ear_scratch` он её гладил, а она дремала (оба читателя ch2_bubbles, стр. 35).
@@ -712,3 +736,19 @@
 - kuni: 0.500 0.539
 - prompt: the same as the first image.
 
+
+## 2.3б «Сестра» (ch2/Sister.cpp)
+
+### irina_photo
+Фото на его телефоне, которое он показывает Куне («у тебя есть сестра? покажи»): Ирина в мастерской у его капота. Первое
+появление Ирины и первый намёк, что он сам красит (капот его). `time: none`: это снимок на экране, его дневной свет — не
+свет вечера на диване.
+- gen: ref, 1216x832
+- time: none
+- refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
+- prompt: {STYLE} A casual phone snapshot taken by her brother in exactly the airbrush workshop from the first image (cold fluorescent light, paint-splattered concrete floor, the compressor with the red hose). {IRINA}, in {IRINA_WORK}. She stands at the matte grey primed hood of an old American car laid on two trestles, an airbrush in her right hand, half turned to the camera with a dry amused look as if saying "put the phone away and paint". Medium shot, waist up and the hood in front of her. On the bench behind her a few motorcycle helmets with fresh glossy paint. Nobody else in the picture. No text, no letters, no speech bubbles.
+- purpose: читатель видит сестру раньше гл. 5 и что капот — его
+- shows: Ирина у капота с аэрографом; шлемы на верстаке
+- phone: none
+- avoid: 0.52 0.12 0.24 0.32; 0.82 0.44 0.17 0.2
+- irina: 0.63 0.33

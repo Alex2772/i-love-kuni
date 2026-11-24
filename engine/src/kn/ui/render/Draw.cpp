@@ -1,5 +1,9 @@
 #include "Draw.h"
 #include "kn/Lang.h"
+#include "kn/layout/BubbleText.h"
+
+#include <AUI/Render/RenderHints.h>
+#include <glm/gtc/matrix_transform.hpp>
 
 #include <algorithm>
 
@@ -340,4 +344,27 @@ void kn::draw::strokeRect(IRenderer& render, const ABrush& brush, glm::vec2 pos,
     render.rectangle(brush, { pos.x, pos.y + size.y - width }, { size.x, width });      // bottom
     render.rectangle(brush, { pos.x, pos.y + width }, { width, size.y - width * 2.f }); // left
     render.rectangle(brush, { pos.x + size.x - width, pos.y + width }, { width, size.y - width * 2.f });   // right
+}
+
+void kn::draw::bubbleText(IRenderer& render, kn::BubbleKind kind, const TextLines& text) {
+    const float top = -text.lineHeight * float(text.lines.size()) * 0.5f;
+    for (size_t i = 0; i < text.lines.size(); ++i) {
+        // the whole state per line: the colour of the ink is not carried into the stroke of the next line
+        RenderHints::PushState line(render);
+        const float x = kind == kn::BubbleKind::NARRATION ? -text.size.x * 0.5f + text.font.size * 0.6f : -text.widths[i] * 0.5f;
+        const glm::vec2 baseline { x, top + text.lineHeight * float(i) + float(text.font.getAscenderHeight()) };
+        if (kind == kn::BubbleKind::SFX) {
+            // outlined SFX: white stroke behind black letters, slight tilt
+            render.setTransform(glm::rotate(glm::mat4(1.f), -kn::layout::SFX_TILT, glm::vec3(0, 0, 1)));
+            for (glm::vec2 o : { glm::vec2(-3, 0), glm::vec2(3, 0), glm::vec2(0, -3), glm::vec2(0, 3) }) {
+                RenderHints::PushState stroke(render);
+                render.translate(baseline + o);
+                render.setColor(AColor::WHITE);
+                text.lines[i]->draw();
+            }
+        }
+        render.translate(baseline);
+        render.setColor(INK);
+        text.lines[i]->draw();
+    }
 }

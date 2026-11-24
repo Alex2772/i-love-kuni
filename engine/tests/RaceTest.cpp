@@ -1,6 +1,6 @@
 // The racing minigame (kn::race) driven headless: the track is one smooth closed ribbon, a race lasts about a minute and a
-// half (game.ogg is two minutes and must not loop), the bots are on hard (holding the gas on their line wins only just,
-// a clean inside line wins well, no turn asks for the brake a phone does not have) and an idle player cannot win, the kart
+// half (game.ogg is two minutes and must not loop), the bots are on hard (holding the gas on their line is only just second,
+// a clean inside line wins, no turn asks for the brake a phone does not have) and an idle player cannot win, the kart
 // never drives backwards along the track and is put back when it is stuck.
 #include <gtest/gtest.h>
 
@@ -49,14 +49,17 @@ TEST(Race, BotsFinishBeforeTheMusicLoops) {
     EXPECT_LT(*race.player().finishedAt, 105.f);
 }
 
-TEST(Race, HoldingTheGasOnTheBotLineWinsOnlyNarrowly) {
-    // the player drives exactly like a bot, never a wall: the best bot is a little slower and the player gets by, but
-    // only just; one knock too many and it is the second place
+TEST(Race, HoldingTheGasOnTheBotLineLosesOnlyNarrowly) {
+    // the player drives exactly like a bot, never a wall: the best bot, nearly as fast and on the pole, keeps the first
+    // place, but only just; the first place takes a better line (TheInsideLineWins) or the air pockets
     const auto race = run([](const Race& r) { return r.autopilot(Race::PLAYER); });
-    ASSERT_EQ(race.place(Race::PLAYER), 1u);
-    float second = -1e9f;
-    for (size_t i = 1; i < race.cars().size(); ++i) second = std::max(second, race.cars()[i].s);
-    EXPECT_GT(second, race.player().s - 30) << "the best bot is close behind at the finish";
+    ASSERT_EQ(race.place(Race::PLAYER), 2u);
+    ASSERT_TRUE(race.player().finishedAt.hasValue());
+    float first = 1e9f;
+    for (size_t i = 1; i < race.cars().size(); ++i) {
+        if (race.cars()[i].finishedAt.hasValue()) first = std::min(first, *race.cars()[i].finishedAt);
+    }
+    EXPECT_LT(*race.player().finishedAt - first, 1.f) << "the best bot is only just ahead at the finish";
 }
 
 TEST(Race, TheInsideLineWins) {
@@ -126,10 +129,15 @@ TEST(Race, HitsAreReported) {
 
 TEST(Race, ResultGoesThroughTheChoiceIndex) {
     for (const Result r : { Result {}, Result { .first = true, .frames = 7342 }, Result { .frames = 1, .laggy = true },
-                            Result { .first = true, .frames = 123456, .laggy = true }, Result { .last = true, .frames = 20001 } }) {
+                            Result { .first = true, .frames = 123456, .laggy = true }, Result { .last = true, .frames = 20001 },
+                            Result { .last = true, .frames = 20001, .fast = true } }) {
         EXPECT_EQ(decode(encode(r)), r);
     }
     EXPECT_FALSE(decode((7342u << 2) | 1u).last);   // a save made before `last`
+    EXPECT_FALSE(decode((7342u << 2) | 1u).fast);   // and before `fast`
+    EXPECT_TRUE(result(2, 6, 3000, 100.f, 199.5f / KMH).fast);   // the speedometer shows 200
+    EXPECT_FALSE(result(2, 6, 3000, 100.f, TOP_SPEED).fast);     // 187 km/h: not without an air pocket
+    EXPECT_TRUE(result(2, 6, 3000, 100.f, TOP_SPEED * (1 + SLIP_BOOST)).fast);   // a full draft gets there
     EXPECT_TRUE(result(1, 6, 3000, 100.f).first);
     EXPECT_TRUE(result(6, 6, 3000, 100.f).last);
     EXPECT_FALSE(result(5, 6, 3000, 100.f).last);

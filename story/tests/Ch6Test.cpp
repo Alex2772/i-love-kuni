@@ -1,4 +1,4 @@
-// Chapter 6 «Кризис» (v5): her choice has three outcomes (💀 Инструмент, the canon hug, 💀 DELta). These tests keep the Assistant
+// Chapter 9 «Кризис» (v5): her choice has three outcomes (💀 Инструмент, the canon hug, 💀 DELta). These tests keep the Assistant
 // and the v3 Second out of the chapter and keep every outcome reachable with both verdicts of the peek.
 #include <gtest/gtest.h>
 #include <map>

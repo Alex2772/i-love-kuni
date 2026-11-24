@@ -2,7 +2,7 @@
 
 #include <kn/Story.h>
 
-/// Chapter 6 «Ассистент». Files: data/img/ch6/, prompts and layout hints: docs/art/ch6.md.
+/// Chapter 10 «Ассистент». Files: data/img/ch6/, prompts and layout hints: docs/art/ch6.md.
 /// v4: there is no Second. «The convenient Kuni» is Kuni herself after the restart: the same face, no bell, flat eyes
 /// (`curtsy`, `day_clean`, `second_study`, `dining_lunch`, `still_ear`, `fireplace_second` keep their v3 names); her head
 /// point is `kuni:` — the player is not told.
@@ -168,5 +168,10 @@ KN_IMAGE(ch6, kuni_tease_close_pink);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, stairs_diary_close1);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, stairs_diary_close2);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, stairs_diary_close2_pink);   // close-up (ArtDensityTest)
+// 6.6 the night she came herself (docs/art/ch6.md): pink ends always (the night needs Moment::PINK_HAIR)
+KN_IMAGE(ch6, night_door);        // she in the doorway of his bedroom, a hand on the frame
+KN_IMAGE(ch6, night_hand);        // her hand flat on his black shirt
+KN_IMAGE(ch6, night_bell);        // she unclasps her own choker, the bell in her fingers
+KN_IMAGE(ch6, night_door_shut);   // the closed door, a line of light, the cat with its back to us
 
 }   // namespace story::img::ch6

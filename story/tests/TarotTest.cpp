@@ -198,7 +198,9 @@ TEST(Tarot, MenuReadingIsSoloOneSpreadAndEndsInTheMenu) {
         kn::Director d;
         const auto seen = walk(d, sandbox("tarot_menu"), [&](const std::vector<AString>& o) { return spreadOrFirst(o, spread); });
         EXPECT_EQ(seen.last, kn::Wait::MENU) << spread;
-        EXPECT_TRUE(std::find(seen.speakers.begin(), seen.speakers.end(), "papik") == seen.speakers.end()) << spread;
+        for (size_t i = 0; i < seen.speakers.size(); ++i) {
+            EXPECT_NE(seen.speakers[i], "papik") << spread << ": " << seen.texts[i];
+        }
         EXPECT_TRUE(seen.unlocks.empty());
         for (const auto& options : seen.choices) {
             for (const auto& o : options) {

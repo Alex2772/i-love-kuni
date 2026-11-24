@@ -30,7 +30,10 @@ std::set<AString> artKeys(const kn::Page& page) {
         for (const auto& f : p.flicker) keys.insert(kn::ImageCache::key(f, p.tone));
         if (p.lag && !p.lag->face.empty()) keys.insert(kn::ImageCache::key(p.lag->face, p.tone));
         for (const auto& b : p.bubbles) {
-            if (auto key = GameView::onomatopoeiaKey(b)) keys.insert(*key);
+            if (auto key = GameView::onomatopoeiaKey(b)) {
+                keys.insert(*key);
+                keys.insert(kn::ImageCache::haloKey(*key));
+            }
         }
         if (p.screen) {
             for (const auto& n : p.screen->notifications) {
@@ -66,7 +69,7 @@ GameView::GameView(AStringView fontFile, AStringView shoutFontFile) {
     mShoutFont.font = shoutFont;
     mBubbleFonts = kn::layout::BubbleFonts::make(font, shoutFont, 1000.f);
     mReferenceFonts = kn::layout::BubbleFonts::make(font, shoutFont, kn::layout::REF_WIDTH);
-    mMonoFont = kn::layout::loadFont(kn::layout::MONO_FONT);
+    mMonoFont = kn::layout::loadFont(kn::layout::MONOSPACE_FONT);
     mToastFont.font = AFontManager::inst().getDefaultFont();
     mPlaceholderFont.font = AFontManager::inst().getDefaultFont();
 }

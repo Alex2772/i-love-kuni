@@ -46,9 +46,9 @@ Scene<> nightTouch() {
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch5::kitchen_shirt_sweat, .focus = { 0.42f, 0.45f }, .zoom = 1.6f });
     constexpr Point HER_HEAD { 0.4f, 0.3f };
-    co_await kuni(Say { .text = "бля.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.12f }, .tailAt = HER_HEAD });
-    co_await kuni(Say { .text = "я ж специально для хвоста прорезь делаю…", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.42f }, .width = 0.3f, .tailAt = HER_HEAD });
-    co_await kuni(Say { .text = "а в его рубашке — нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.75f }, .tailAt = HER_HEAD });
+    co_await kuni(Say { .text = "бля.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.12f }, .tailAt = HER_HEAD });
+    co_await kuni(Say { .text = "я ж специально для хвоста прорезь делаю…", .kind = BubbleKind::THOUGHT, .at = Point { 0.76f, 0.42f }, .width = 0.3f, .tailAt = HER_HEAD });
+    co_await kuni(Say { .text = "а в его рубашке — нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.75f }, .tailAt = HER_HEAD });
 }
 
 Scene<> nightServe() {
@@ -76,11 +76,11 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::study_empty_morning, .focus = { 0.55f, 0.55f } });
     co_await narrate("Утро. Его рубашки нет на кресле.", Point { 0.8694f, 0.15f });
 
-    panel({ .rect = { 0.4f, 0.4f, 0.6f, 0.3f }, .bg = img::inv3::door_stack_morning, .focus = { 0.45f, 0.72f }, .zoom = 1.3f });   // the pile low in the frame, the boxes over the wall
+    panel({ .rect = { 0.4f, 0.4f, 0.6f, 0.3f }, .bg = img::inv3::door_stack_morning, .focus = { 0.38f, 0.72f }, .zoom = 1.3f });   // the pile low and right in the frame, the boxes over the wall (w25 c)
     co_await narrate("А у двери кабинета — её форма.", Point { 0.84f, 0.2f });
     sound("bell_collar");
     co_await sfx("динь", Point { 0.74f, 0.6f });   // the same bell as on her neck later: one spelling (wave 7 D: «ДИН»/«ДИНЬ»); right, the caption beside it (w13 c)
-    co_await narrate("Колокольчик звякает на весь коридор.", Point { 0.24f, 0.42f }, 0.46f);   // inside its frame, under «А у двери»: on the gutter it stood level with it (w13 c)
+    co_await narrate("Колокольчик звякает на весь коридор.", Point { 0.22f, 0.6f }, 0.42f);   // inside its frame, left of «А у двери» and wholly under it: level with it, it was read first (w13 c, w25 c)
 
     panel({ .rect = { 0, 0.4f, 0.4f, 0.3f }, .bg = img::ch5::study_empty_morning, .focus = { 0.35f, 0.5f }, .zoom = 1.4f });
     // he stands in the empty study, the camera: the trails go down out of the frame
@@ -133,7 +133,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
         co_await papik(Say { .text = "Волосы подними", .at = Point { 0.825f, 0.15f }, .tailAt = Point { 0.95f, 0.2625f } });
         // co_await narrate("Она поднимает. Молча. Он возится с застёжкой дольше, чем нужно: пальцы не слушаются.", Point { 0.1537f, 0.2254f });
         sound("bell_collar");
-        co_await sfx("динь", Point { 0.675f, 0.325f });
+        co_await sfx("динь", Point { 0.64f, 0.28f });   // up in her hair, off the buckle (w31 c p70)
         co_await kuni(Say { .text = "…щекотно", .kind = BubbleKind::WHISPER, .at = Point { 0.25f, 0.525f }, .tailAt = Point { 0.4375f, 0.2875f } });
         co_await papik(Say { .text = "Терпи", .at = Point { 0.175f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.5f, 0.8f } });
     } else {
@@ -145,39 +145,38 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
         co_await narrate("Застёгивает с первого раза. Не глядя. Колокольчик на месте.", Point { 0.17f, 0.62f }, 0.28f);   // under «сама.», over the window and above his hand at the lower left (NoBoxRightOfOrAboveAnEarlierOne)
     }
 
-    if (L.name.playing()) {
-        // her «спасибо» tall on the right, then his reaction on his face and her answer on hers, top to bottom on the left
-        // (wave 2 D: «доброе утро, значит» stood in his frame)
-        panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::kitchen_shirt_bell, .focus = { 0.45f, 0.42f }, .zoom = 1.6f });
-        co_await kuni(Say { .text = "спасибо, ■■■■~", .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.3375f, 0.4625f } });
-        auto r = co_await choose<NameReaction>(L, {
-            { .text = "«НЕ НАЗЫВАЙ МЕНЯ ТАК»", .pick = NameExplode {} },
-            { .text = "«окей, кошатина. форму надень»", .pick = NamePlay {} },
-            { .text = "(промолчать)", .pick = NameSilent {} },
-        });
-        // his reaction on his own face: on her frame the shout read as hers (Story.ShoutStandsOnItsSpeaker)
-        // the shout a bit right: at 0.4 its spikes ran off the page edge (layout pass 1)
-        const bool shout = std::holds_alternative<NameExplode>(r);
-        panel({ .rect = { 0, 0.5f, 0.5f, 0.27f }, .bg = shout ? img::ch3::papik_kitchen_shout : img::ch3::papik_kitchen, .focus = { 0.29f, 0.4167f }, .zoom = 1.2f });   // he further right: the shout lay on his mouth (reader review w11 c, both)
-        co_await match(r,
-                       [](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.31f, 0.72f }, .tailAt = Point { 0.6f, 0.5f } }); },   // further right: at 0.44 the spikes still ran off the page left (layout pass 3)
-                       [](NamePlay) { return papik(Say { .text = "окей, кошатина. форму надень.", .at = Point { 0.28f, 0.66f }, .tailAt = Point { 0.5f, 0.45f } }); },
-                       [](NameSilent) { return narrate("Он молчит.", Point { 0.2f, 0.12f }); });
-        // her face big on the left, her answer right beside it (wave 6 D: small Kuni far off, the tail into the room read
-        // «доброе утро, значит» as his)
-        panel({ .rect = { 0, 0.77f, 0.5f, 0.23f }, .bg = img::ch5::kitchen_shirt_bell, .focus = { 0.45f, 0.42f }, .zoom = 2.6f });
-        constexpr Point HER_FACE { 0.33f, 0.36f };
-        // lower than her face: the big shout above spills over the seam and touched it (layout pass 1)
-        constexpr Point BESIDE_HER { 0.72f, 0.58f };
-        co_await match(r,
-                       [&](NameExplode) { return kuni(Say { .text = "доброе утро, значит", .at = BESIDE_HER, .tailAt = HER_FACE }); },
-                       [&](NamePlay) { return kuni(Say { .text = "а мне и так норм", .at = BESIDE_HER, .tailAt = HER_FACE }); },
-                       [&](NameSilent) { return kuni(Say { .text = "…ты чё, не бесишься? заболел?", .at = BESIDE_HER, .tailAt = HER_FACE }); });
-    } else {
-        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::kitchen_shirt_bell, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
+    // her thanks wide under the choker: his reaction got a page of its own (w29 c p69: in the small frame beside hers the
+    // shout lay on his chin and his whole figure, three shifts inside it did not help)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::kitchen_shirt_bell, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
+    if (!L.name.playing()) {
         co_await kuni(Say { .text = "спасибо.", .at = Point { 0.58f, 0.3f }, .tailAt = Point { 0.4f, 0.42f } });
         co_await narrate("Просто «спасибо». Без его имени. Ни правильного, ни запретного.", Point { 0.8f, 0.85f });
+        co_return choker;
     }
+    co_await kuni(Say { .text = "спасибо, ■■■■~", .at = Point { 0.58f, 0.3f }, .tailAt = Point { 0.4f, 0.42f } });
+    auto r = co_await choose<NameReaction>(L, {
+        { .text = "«НЕ НАЗЫВАЙ МЕНЯ ТАК»", .pick = NameExplode {} },
+        { .text = "«окей, кошатина. форму надень»", .pick = NamePlay {} },
+        { .text = "(промолчать)", .pick = NameSilent {} },
+    });
+
+    page();
+    // his reaction on his own face, wide: the shout over the window beside his head, not on it (Story.ShoutStandsOnItsSpeaker)
+    const bool shout = std::holds_alternative<NameExplode>(r);
+    panel({ .rect = { 0, 0, 1, 0.52f }, .bg = shout ? img::ch3::papik_kitchen_shout : img::ch3::papik_kitchen, .focus = { 0.42f, 0.4f } });   // he right of the middle, the window on the left free for the shout
+    co_await match(r,
+                   [](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.22f, 0.32f }, .width = 0.34f, .tailAt = Point { 0.55f, 0.34f } }); },
+                   [](NamePlay) { return papik(Say { .text = "окей, кошатина. форму надень.", .at = Point { 0.2f, 0.25f }, .tailAt = Point { 0.47f, 0.3f } }); },
+                   [](NameSilent) { return narrate("Он молчит.", Point { 0.84f, 0.12f }); });
+    // her face big, her answer right beside it (wave 6 D: small Kuni far off, the tail into the room read
+    // «доброе утро, значит» as his)
+    panel({ .rect = { 0, 0.52f, 1, 0.48f }, .bg = img::ch5::kitchen_shirt_bell, .focus = { 0.42f, 0.42f }, .zoom = 2.f });
+    constexpr Point HER_FACE { 0.4f, 0.36f };
+    constexpr Point BESIDE_HER { 0.76f, 0.3f };
+    co_await match(r,
+                   [&](NameExplode) { return kuni(Say { .text = "доброе утро, значит", .at = BESIDE_HER, .tailAt = HER_FACE }); },
+                   [&](NamePlay) { return kuni(Say { .text = "а мне и так норм", .at = BESIDE_HER, .tailAt = HER_FACE }); },
+                   [&](NameSilent) { return kuni(Say { .text = "…ты чё, не бесишься? заболел?", .at = BESIDE_HER, .tailAt = HER_FACE }); });
     co_return choker;
 }
 

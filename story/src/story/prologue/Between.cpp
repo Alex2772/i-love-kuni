@@ -9,7 +9,7 @@ namespace story {
 Scene<> prBetween() {
     page(Transition::FADE);   // time passes (w15: следующий день после ночи)
     panel({ .rect = { 0.5f, 0, 0.5f, 0.4f }, .bg = img::prologue::ceiling, .focus = { 0.4f, 0.4f } });
-    co_await narrate("День. «Прилягу на минуту».", Point { 0.711f, 0.1043f });
+    co_await narrate("День. «Прилягу на минуту».", Point { 0.72f, 0.12f }, 0.4f);   // a column: in English it lay as a strip over his pillow (w22 a)
 
     panel({ .rect = { 0, 0, 0.5f, 0.4f }, .bg = img::prologue::tea_cold, .focus = { 0.4f, 0.5f } });
     co_await narrate("Чай остыл. Он про него не вспомнил.", Point { 0.7323f, 0.26f }, 0.42f);   // a column over the monitor, not a strip (w16 a)

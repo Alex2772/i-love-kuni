@@ -30,23 +30,28 @@ jobs:
         with:
           fetch-depth: 0   # the version is derived from git tags (cmake/GitVersion.cmake)
 
-      # Cache AUI boot directory
-      - name: Cache AUI.BOOT deps
-        id: cache-aui-boot
-        uses: actions/cache@v3
-        env:
-          cache-name: aui-boot
+      # Cache AUI boot directory. restore/save are split so the deps are saved even when a later step fails: the
+      # combined actions/cache saves only on success, so every red run rebuilt all deps from scratch (~30 min).
+      # A key per run lets a later run save a more complete ~/.aui; restore-keys pick the newest one.
+      - name: Restore AUI.BOOT deps
+        uses: actions/cache/restore@v4
         with:
-          path: ~/.aui
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/CMakeLists.txt') }}
+          path: |
+            ~/.aui
+            !~/.aui/builds
+          key: ${{ runner.os }}-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}
           restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
+            ${{ runner.os }}-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-
+            ${{ runner.os }}-aui-boot-
 
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install cmake ninja
+        # AppleClang 17 is LLVM 19: AUI turns its C++20 coroutines off below Clang 21 (AFuture has no promise_type),
+        # so the engine is built with Homebrew's LLVM, as Linux and Windows are with Clang 22
+        run: |
+          brew install cmake ninja llvm
+          echo "CC=$(brew --prefix llvm)/bin/clang" >> $GITHUB_ENV
+          echo "CXX=$(brew --prefix llvm)/bin/clang++" >> $GITHUB_ENV
 
       - name: Install dependencies (Linux)
         if: runner.os == 'Linux'
@@ -81,13 +86,23 @@ jobs:
 
       - name: Setup Clang (Windows)
         if: runner.os == 'Windows'
+        # the runner's MSVC STL demands Clang 22+ (STL1000); a plain `choco install llvm` keeps the preinstalled 20.x
         run: |
-          choco install llvm -y
+          choco install llvm --version=22.1.8 --force -y
           echo "CC=clang" >> $env:GITHUB_ENV
           echo "CXX=clang++" >> $env:GITHUB_ENV
 
       - name: Configure CMake
         run: cmake -G "Ninja" -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=RelWithDebInfo ${{ runner.os == 'Windows' && '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded' || '' }} -DAUI_INSTALL_RUNTIME_DEPENDENCIES=TRUE
+
+      - name: Save AUI.BOOT deps
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.aui
+            !~/.aui/builds
+          key: ${{ runner.os }}-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}
 
       - name: Build Project
         run: cmake --build ${{github.workspace}}/build --config RelWithDebInfo

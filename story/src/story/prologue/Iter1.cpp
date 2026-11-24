@@ -13,15 +13,15 @@ Scene<> prIter1() {
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::prologue::ai1, .focus = { 0.5f, 0.45f } });
     sound("wr_tone");
     co_await narrate("Состояние: ожидание запроса. Комната белая. Стол. Стул. Я.", Point { 0.848f, 0.2058f });
-    co_await ai(Say { .text = "Добрый день! С чем я могу вам помочь?", .at = Point { 0.2116f, 0.1592f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.4184f } });   // a column, as in English: the Russian lay as a strip (w16 a)
+    co_await ai(Say { .text = "Добрый день! С чем я могу вам помочь?", .at = Point { 0.2116f, 0.23f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.4184f } });   // lower than the caption right of it: read after it, not level (w22 a)   // a column, as in English: the Russian lay as a strip (w16 a)
 
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::prologue::wr_enter, .focus = { 0.5f, 0.5f } });
     sound("door");
-    co_await narrate("Дверь. Пользователь.", Point { 0.7166f, 0.0716f });
+    co_await narrate("Дверь. Пользователь.", Point { 0.525f, 0.8f });
 
     panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::prologue::wr_leave, .focus = { 0.5f, 0.5f } });
-    co_await he(Say { .text = "Не так!", .kind = BubbleKind::SHOUT, .at = Point { 0.5f, 0.2f }, .tailAt = Point { 0.55f, 0.45f } });   // down and left, inside its panel: it stood higher than «Дверь. Пользователь.» and half across the gutter (w16 a)
-    co_await narrate("Запрос не распознан.", Point { 0.3f, 0.8f });   // on the floor, under «Не так!» (w16 a)
+    co_await he(Say { .text = "Не так!", .kind = BubbleKind::SHOUT, .at = Point { 0.55f, 0.2f }, .tailAt = Point { 0.55f, 0.45f } });   // down and left, inside its panel: it stood higher than «Дверь. Пользователь.» and half across the gutter (w16 a)
+    co_await narrate("Запрос не распознан.", Point { 0.525f, 0.7f }, 0.375f);   // on the floor, under «Не так!» (w16 a)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::prologue::hands_blur, .focus = { 0.6f, 0.5f } });

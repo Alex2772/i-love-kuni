@@ -14,8 +14,8 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     stopMusic();
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Барсук курит. Он просто стоит рядом.", Point { 0.85f, 0.4f });   // up, clearly over «Долгая пауза.» read after it (w16 e)
-    co_await narrate("Долгая пауза.", Point { 0.1f, 0.47f });   // down: level with «Барсук курит» it could be read first (w16 e)
+    co_await narrate("Барсук курит. Он просто стоит рядом.", Point { 0.85f, 0.467f });   // up, clearly over «Долгая пауза.» read after it (w16 e)
+    co_await narrate("Долгая пауза.", Point { 0.15f, 0.38f }, 0.19f);   // up off Barsuk's tail, two lines in English too: one wide line lay on his beard (w34 e p85)   // down: level with «Барсук курит» it could be read first (w16 e)
     co_await barsuk(Say { .text = "скучаю по пятницам. как раньше.", .at = Point { 0.15f, 0.717f }, .tailAt = Point { 0.309f, 0.37f } });
 
     // the two close-ups one under the other, full width: side by side, the half-width frames had no room for Barsuk's line
@@ -30,30 +30,32 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.35f, 0.6f }, .zoom = 1.2f });   // Barsuk down to the cigarette; the strip with both of them went to the next page
     co_await barsuk(Say { .text = L.notes.has(Note::BARSUK_FRIDAYS) ? "ты это запомнил?! ебать." : "мне норм. и скучаю. одно другому не мешает.", .at = Point { 0.61f, 0.28f }, .width = 0.3f, .tailAt = Point { 0.44f, 0.25f } });   // right of his face   // wider: in English the narrow column ran up into the frame above, over «like before» (reader review w10 e); off his face, over the window (FaceZoneTest after full-w8-G)
     if (L.notes.has(Note::BARSUK_FRIDAYS)) {
-        co_await narrate("Барсук обнимает его. Одной рукой, с сигаретой на отлёте. Неловко. Крепко.", Point { 0.64f, 0.76f }, 0.4f);   // right of the cigarette   // right of the cigarette, not on it (full-w8-G p43)   // the note about Barsuk's Fridays pays off
+        co_await narrate("Барсук обнимает его. Одной рукой, с сигаретой на отлёте. Неловко. Крепко.", Point { 0.217f, 0.733f }, 0.4f);   // right of the cigarette   // right of the cigarette, not on it (full-w8-G p43)   // the note about Barsuk's Fridays pays off
     } else {
-        co_await narrate("Барсук стряхивает пепел. Долго, тщательно, как будто это важно.", Point { 0.64f, 0.76f }, 0.4f);   // right of the cigarette   // right of the cigarette, not on it (full-w8-G p43); a bit lower, off his taller English line (layout pass 3)
+        co_await narrate("Барсук стряхивает пепел. Долго, тщательно, как будто это важно.", Point { 0.14f, 0.55f }, 0.24f);   // a column on the city left of the smoke: the wide box right of the cigarette was a strip over his arm and the rail (w28 e p84)   // right of the cigarette   // right of the cigarette, not on it (full-w8-G p43); a bit lower, off his taller English line (layout pass 3)
     }
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.4f, 0.32f }, .zoom = 1.3f });   // both heads in the strip (the redrawn balcony: his face is high)
-    co_await barsuk(Say { .text = "жена — это не значит, что ты всё.", .at = Point { 0.6f, 0.28f }, .width = 0.34f, .tailAt = Point { 0.43f, 0.5f } });   // over the gap between the heads, off his face on the right   // between the two heads: above his head it lay on his eyes (FaceZoneTest)   // above his head, not on it   // a chain of two: in English the seven-line oval was cut by the page top (w16 e)
-    co_await barsuk(Say { .text = "ну ты понял.", .at = Point { 0.63f, 0.57f }, .join = true, .width = 0.3f, .noTail = true });   // (w16 e)   // up onto the first oval: in Russian a gap drew two outlines (w17 e)
-    co_await papik(Say { .text = "понял.", .at = Point { 0.74f, 0.91f }, .tailAt = Point { 0.84f, 0.56f } });   // the tail right, away from the chain's end: the two met in one point (w20 e)
-   // under Barsuk's line: above it, it was read first (passed zone)   // lower right, off the chain's end (w16 e)
-
+    // the balcony beats in the order they are said (w23 e, the pessimist reader: «жена — это не значит…» was read before «у
+    // меня жена. Варя.»): his «на сиськи не променял», her «знаю.», then Barsuk's «а я так не могу. у меня жена. Варя.» and
+    // only then «жена — это не значит, что ты всё. ну ты понял», «понял», «лучший друг»
     // the imbalance of priorities, said out loud once: he would put Barsuk first even with a wife; Barsuk can't,
     // and he knows it. Not a fight: Barsuk is a hostage of the situation, not a bad friend.
-    panel({ .rect = { 0, 0.28f, 1, 0.34f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.4f }, .zoom = 1.f });
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.4f }, .zoom = 1.f });
     co_await papik(Say { .text = "я б тебя на сиськи не променял", .at = Point { 0.9f, 0.2f }, .tailAt = Point { 0.679f, 0.18f } });
     co_await barsuk(Say { .text = "знаю.", .at = Point { 0.12f, 0.64f }, .tailAt = Point { 0.288f, 0.37f } });   // beside his face: the redrawn Barsuk stands further left (w3 G#2)
-    // the two answers on the two faces, Barsuk's read first on the right (full-w8-G p43–46, both readers: four pages of the
-    // same two-shot). Each line tailed into its own face: with him cut off from a shared frame «лучшим другом» read as
-    // Barsuk's (j1)
-    panel({ .rect = { 0.5f, 0.62f, 0.5f, 0.38f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f });
-    co_await barsuk(Say { .text = "а я так не могу. у меня жена. Варя.", .at = Point { 0.64f, 0.1f }, .width = 0.6f, .tailAt = Point { 0.56f, 0.3f } });   // narrower, three lines over his head: the strip across the frame (w13 e)
-    panel({ .rect = { 0, 0.62f, 0.5f, 0.38f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.66f, 0.32f }, .zoom = 1.7f });
+    // both heads in the strip (the redrawn balcony: his face is high); Barsuk's chain of three between the heads
+    panel({ .rect = { 0, 0.3f, 1, 0.34f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.4f, 0.32f }, .zoom = 1.3f });
+    // the chain narrower, up out of the frame top: 0.36 wide it lay on Barsuk's brow and, in English, Papik's cheek (w27 e p85)
+    co_await barsuk(Say { .text = "а я так не могу. у меня жена. Варя.", .at = Point { 0.61f, 0.12f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.45f } });   // first of the chain now, between the heads (w23 e)
+    co_await barsuk(Say { .text = "жена — это не значит, что ты всё.", .at = Point { 0.61f, 0.47f }, .join = true, .width = 0.3f, .noTail = true });   // after «у меня жена» (w23 e)
+    co_await barsuk(Say { .text = "ну ты понял.", .at = Point { 0.61f, 0.74f }, .join = true, .width = 0.3f, .noTail = true });   // (w23 e)
+    co_await papik(Say { .text = "понял.", .at = Point { 0.72f, 0.96f }, .tailAt = Point { 0.82f, 0.62f } });   // under the chain, not right of its end (manga order) (w23 e)
+    // his answer on his face, then Barsuk's silence on his: each frame its own face (j1: with him cut off from a shared
+    // frame «лучшим другом» read as Barsuk's)
+    panel({ .rect = { 0.5f, 0.64f, 0.5f, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.66f, 0.32f }, .zoom = 1.7f });
     co_await papik(Say { .text = "ты всё равно остаёшься моим лучшим другом", .at = Point { 0.32f, 0.73f }, .width = 0.55f, .tailAt = Point { 0.45f, 0.47f } });   // a column bottom left: the strip (w13 e)   // under his chin: from the bottom the tail ran half the frame (TAIL)
+    panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f, .silent = true });   // Barsuk takes it in silence (w23 e)
 
     page();
     // with his turn (wave w1 G#10) his thought and answer get a row of his own face: five clouds crowded the balcony
@@ -80,7 +82,7 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
         // the turn shown as his own (wave w1 G#10): Barsuk's word against the pinky all night. Not «утром сам ей сказал:
         // жаль, не настоящая»: that line is gone from the morning (QA w7 #14)
         panel({ .rect = { 0, phoneH + balconyH, 1, 1 - phoneH - balconyH }, .bg = img::ch7::balcony_papik_irl, .focus = { 0.55f, 0.35f }, .zoom = 1.2f });
-        co_await papik(Say { .text = "«Ненастоящая». А палец у её ладони весь вечер держу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.25f }, .width = 0.34f, .tailAt = Point { 0.56f, 0.286f } });   // inside the frame top
+        co_await papik(Say { .text = "«Ненастоящая». А палец у её ладони весь вечер держу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.31f, 0.22f }, .width = 0.34f, .tailAt = Point { 0.52f, 0.1f } });   // inside the frame top   // the circles up to his hair: to his temple the last one sat on his eye (w27 e p86)
         co_await papik(Say { .text = "ей не нужно тело, чтобы я её любил.", .at = Point { 0.24f, 0.635f }, .width = 0.32f,   // a column: the strip (w13 e)
                              .tailAt = Point { 0.5f, 0.5f } });   // under the thought on his hoodie: it covered his mouth (reader review w10 e)
         co_await narrate("Барсук молчит.", Point { 0.36f, 0.91f });

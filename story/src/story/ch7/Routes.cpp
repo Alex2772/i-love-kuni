@@ -54,6 +54,7 @@ KN_SANDBOX(route_baby) {
 KN_SANDBOX(route_jump_nika) {
     auto L = warm();
     L.bonds.papikBondToNika = 4;
+    L.moves = 1;   // the first «да» was in ch5 (start() walks it)
     co_await run(L);
 }
 

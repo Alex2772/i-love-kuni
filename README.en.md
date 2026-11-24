@@ -78,7 +78,7 @@ cmake --build build
 ```
 
 On Linux, install the system libraries first (the list for Ubuntu is in
-[.github/workflows/build.yml](.github/workflows/build.yml)). Tests: `./build/bin/Tests`. Web build (WebAssembly):
+[.github/workflows/build.yml](.github/workflows/build.yml)). Tests: `./build/bin/Tests` (spreads itself over processes, half the cores by default; `KN_TEST_THREADS=1` for one). Web build (WebAssembly):
 [docs/WEB.md](docs/WEB.md).
 
 ## License

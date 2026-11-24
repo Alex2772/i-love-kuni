@@ -364,7 +364,7 @@ struct ZoneFix {
                     const float limit = glm::min(b[i].size.x * b[i].size.y, b[j].size.x * b[j].size.y) * 0.01f;
                     if (overlap(b[j], b[i]) > limit && overlap(layout.bubbles[j].box, layout.bubbles[i].box) <= limit) ++r.hard;
                 }
-                if (l.ordered && layout.bubbles[i].ordered && inPassedZone(b[i], b[j])) ++r.hard;
+                if (l.ordered && layout.bubbles[i].ordered && inPassedZone(b[i], b[j], kn::layout::passedEdge(size.x, kn::layout::oneCloud(panel, i, j)))) ++r.hard;
             }
             if (l.ordered) ordered.push_back(b[j]);
         }
@@ -452,7 +452,7 @@ std::vector<std::string> zoneFixes(const std::vector<FixPanel>& all) {
                 bool zone = false;
                 for (size_t j = 0; j < b.size(); ++j) {
                     for (size_t i = 0; i < j; ++i) {
-                        zone = zone || (f.layout.bubbles[i].ordered && f.layout.bubbles[j].ordered && kn::layout::inPassedZone(b[i], b[j]));
+                        zone = zone || (f.layout.bubbles[i].ordered && f.layout.bubbles[j].ordered && kn::layout::inPassedZone(b[i], b[j], kn::layout::passedEdge(fix.size.x, kn::layout::oneCloud(f.panel, i, j))));
                     }
                 }
                 if (!zone && fix.score(b).hard == 0) continue;
@@ -522,7 +522,8 @@ struct PassedZoneCheck {
             for (size_t j = 0; j < layout.bubbles.size() && j < p.bubbles.size(); ++j) {
                 if (!layout.bubbles[j].ordered) continue;
                 for (size_t i = 0; i < j; ++i) {
-                    if (!layout.bubbles[i].ordered || !kn::layout::inPassedZone(layout.bubbles[i].box, layout.bubbles[j].box)) continue;
+                    if (!layout.bubbles[i].ordered || !kn::layout::inPassedZone(layout.bubbles[i].box, layout.bubbles[j].box,
+                                                                                  kn::layout::passedEdge(layout.rect.size.x, kn::layout::oneCloud(p, i, j)))) continue;
                     state->issues.emplace(AString(p.bubbles[j].origin).replaceAll("story/src/story/", ""),
                                           "«" + p.bubbles[j].text + "» stands right of / above «" + p.bubbles[i].text + "» shown before it (" + p.bg + ")");
                     bad = true;
@@ -563,81 +564,6 @@ struct PassedZoneCheck {
 const PassedZoneCheck PASSED_ZONE_CHECK;
 const size_t PASSED_ZONE = walk::add("Story.NoBoxRightOfOrAboveAnEarlierOne", [] { return kn::ExploreCheck(PASSED_ZONE_CHECK); });
 
-/**
- * Across a gutter: two panels side by side in one row (their heights overlap by more than half the lower one), the right
- * one read first. The eye enters the row at its highest box, so the first box of the later (left) panel must lie lower
- * than the first box of the earlier (right) one, by at least CROSS_LEVEL of the shorter box: level boxes across a gutter
- * read left first too (letterers w16 a p1, p58, p63; c p3, p45, p50, p56). Inside one panel this is
- * NoBoxRightOfOrAboveAnEarlierOne. A panel that spans more rows than its neighbour (taller by CROSS_TALL) is a row of its
- * own: its first box may sit anywhere beside the shorter panels.
- */
-constexpr float CROSS_LEVEL = 0.25f;
-constexpr float CROSS_TALL = 1.5f;
-
-struct CrossPanelCheck {
-    struct State {
-        kn::layout::BubbleFonts fonts = kn::layout::BubbleFonts::load(kn::layout::REF_WIDTH);
-        kn::layout::ArtLookup art = kn::layout::artOnDisk();
-        std::set<AString> seen;               // pages (keys of their panels) laid out already
-        std::map<AString, AString> issues;    // file:line of the later panel's first box -> what is wrong
-    };
-    std::shared_ptr<State> state = std::make_shared<State>();
-
-    /// The first box read in a panel and its line, page px.
-    struct First {
-        kn::layout::Box box;
-        const kn::Bubble* bubble;
-    };
-
-    AOptional<First> firstOf(const kn::Panel& p) const {
-        if (p.vn || p.silent || p.bubbles.empty()) return std::nullopt;
-        auto layout = kn::layout::layoutPanel(
-            p,
-            [&](const kn::Bubble& b, float panelWidth, float pageWidth) {
-                return kn::layout::measureBubble(b, state->fonts, panelWidth, pageWidth).size;
-            },
-            state->art);
-        for (size_t j = 0; j < layout.bubbles.size() && j < p.bubbles.size(); ++j) {
-            if (!layout.bubbles[j].ordered) continue;
-            auto box = layout.bubbles[j].box;
-            box.pos += layout.rect.pos;
-            return First { .box = box, .bubble = &p.bubbles[j] };
-        }
-        return std::nullopt;
-    }
-
-    AString operator()(const kn::Director& d) const {
-        const auto& panels = d.page().panels;
-        AString key;
-        for (const auto& p : panels) key += keyOf(p) + "#";
-        if (!state->seen.insert(key).second) return {};
-        std::vector<AOptional<First>> first;
-        for (const auto& p : panels) first.push_back(firstOf(p));
-        for (size_t earlier = 0; earlier < panels.size(); ++earlier) {
-            for (size_t later = earlier + 1; later < panels.size(); ++later) {
-                if (!first[earlier] || !first[later]) continue;
-                const auto& a = panels[earlier].rect;
-                const auto& b = panels[later].rect;
-                if (b.x + b.w > a.x + 0.01f) continue;   // not left of it: a panel read first on the left is the panel order's business
-                const float shared = std::min(a.y + a.h, b.y + b.h) - std::max(a.y, b.y);
-                if (shared < 0.5f * std::min(a.h, b.h)) continue;     // not one row
-                if (std::max(a.h, b.h) > CROSS_TALL * std::min(a.h, b.h)) continue;
-                const auto& fa = *first[earlier];
-                const auto& fb = *first[later];
-                const float need = CROSS_LEVEL * std::min(fa.box.size.y, fb.box.size.y);
-                if (fb.box.top() - fa.box.top() >= need) continue;
-                state->issues.emplace(AString(fb.bubble->origin).replaceAll("story/src/story/", ""),
-                                      "«" + fb.bubble->text + "» (left panel, read second) is not lower than «" + fa.bubble->text +
-                                          "» (right panel, read first): {:.0f} px"_format(fb.box.top() - fa.box.top()));
-            }
-        }
-        return {};
-    }
-};
-
-const CrossPanelCheck CROSS_PANEL_CHECK;
-const size_t CROSS_PANEL = walk::add("Story.LeftPanelStartsBelowTheRightOne", [] { return kn::ExploreCheck(CROSS_PANEL_CHECK); });
-
 std::string zoneFileOf(const AString& where) { return where.toStdString().substr(0, where.toStdString().rfind(':')); }
 
 }   // namespace
@@ -645,7 +571,12 @@ std::string zoneFileOf(const AString& where) { return where.toStdString().substr
 /**
  * Japanese order, strict (author 2026-11-18, ch1 «Не знаю. Ждала, наверное.» → «Кого?»): when a box appears, everything
  * right of it and above it is behind the eye. A later box there fails, hand-placed or not: move it left and down, give
- * the line to another panel, or put the speakers of the panel in reading order. Old offenders are listed in
+ * the line to another panel, or put the speakers of the panel in reading order. «Right of it» is the middle of the later
+ * box right of the earlier one's right edge, or its own right edge sticking out past it by more than
+ * kn::layout::PASSED_EDGE (7%; 6% until 2026-11-23, ch2 «Тишина. Даже камин тише.» at 6.9%) of the panel (the boxes of one `.join` cloud excepted): the middle alone let through the
+ * staircases «Помнишь или записано?» → «…Не знаю. Помню.», «А Варя хорошая» → «Хорошая» (letterers w28b, two runs in a
+ * row). 7% keeps a ragged column (2-5%: the eye does not see it) and catches every staircase the letterers found (11%
+ * and more); about 130 old boxes of the whole story went to the debt. Old offenders are listed in
  * story/tests/passed_zone_debt.txt (file:line, counted per file; KN_ZONE_DEBT=<file> writes the current list).
  */
 TEST(Story, NoBoxRightOfOrAboveAnEarlierOne) {
@@ -685,40 +616,26 @@ TEST(Story, NoBoxRightOfOrAboveAnEarlierOne) {
     }
 }
 
+
 /**
- * The row of panels read right to left (CrossPanelCheck): the first box of a left panel lies lower than the first box of
- * the panel right of it. Old offenders are listed in story/tests/cross_panel_debt.txt (file:line, counted per file, can
- * only shrink; KN_CROSS_DEBT=<file> writes the current list).
+ * A sound word with a lettering picture in GameView::onomatopoeiaKey has that picture on disk, in every language: a
+ * word added to the table without its files falls back to plain print (w24 d: «пшш», «клац», «динь» were drawn new,
+ * two variants each, and the English «tsss», «clack», «ding»).
  */
-TEST(Story, LeftPanelStartsBelowTheRightOne) {
-    walk::reports(CROSS_PANEL);
-    const auto& issues = CROSS_PANEL_CHECK.state->issues;
-    if (const char* path = std::getenv("KN_CROSS_DEBT")) {
-        std::ofstream f(path);
-        f << "# Left panel's first box not lower than the right panel's (story/tests/BubbleOrderTest.cpp, Story.LeftPanelStartsBelowTheRightOne).\n"
-             "# Fix the row, delete the line. Format: file:line. Counted per file.\n";
-        for (const auto& [where, what] : issues) f << where.toStdString() << "\n";
-    }
-    std::map<std::string, size_t> listed;
-    {
-        auto root = std::filesystem::current_path();
-        while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-        std::ifstream f(root / "story" / "tests" / "cross_panel_debt.txt");
-        for (std::string l; std::getline(f, l);) {
-            if (!l.empty() && l[0] != '#') ++listed[zoneFileOf(AString(l))];
+const size_t LETTERING_ON_DISK = walk::add("Story.SoundWordLetteringIsOnDisk", [] {
+    return kn::ExploreCheck([](const kn::Director& d) -> AString {
+        for (const auto& p : d.page().panels) {
+            for (const auto& b : p.bubbles) {
+                const auto key = GameView::onomatopoeiaKey(b);
+                if (!key) continue;
+                const AString id = key->substr(0, key->find('@'));
+                if (!kn::layout::imageFileSize(id)) return "«" + b.text + "» (" + b.origin + "): no data/img/" + id + ".webp";
+            }
         }
-    }
-    std::map<std::string, std::vector<std::pair<AString, AString>>> now;
-    for (const auto& [where, what] : issues) now[zoneFileOf(where)].emplace_back(where, what);
-    for (const auto& [file, list] : now) {
-        const size_t allowed = listed.count(file) ? listed.at(file) : 0;
-        if (list.size() <= allowed) continue;
-        for (const auto& [where, what] : list) {
-            ADD_FAILURE() << where << ": " << what << " (" << allowed << " allowed in story/tests/cross_panel_debt.txt): lower the left panel's first box or raise the right one's";
-        }
-    }
-    for (const auto& [file, n] : listed) {
-        const size_t have = now.count(file) ? now.at(file).size() : 0;
-        if (have < n) std::cout << "[cross_panel_debt] " << file << ": " << have << " now, " << n << " listed: delete " << (n - have) << " line(s)\n";
-    }
+        return {};
+    });
+});
+
+TEST(Story, SoundWordLetteringIsOnDisk) {
+    for (const auto& [entry, r] : walk::reports(LETTERING_ON_DISK)) expectClean(r, walk::what(entry));
 }

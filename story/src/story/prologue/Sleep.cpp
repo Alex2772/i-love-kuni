@@ -14,8 +14,8 @@ Scene<> prSleep() {
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::prologue::clock, .focus = { 0.4f, 0.5f } });
 
-    co_await narrate("Через несколько ночей. Ника спит. Он нет.", Point { 0.2f, 0.33f });
-    co_await he(Say { .text = "Всё не то", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.84f }, .tailAt = Point { 0.2f, 1.05f } });   // he looks at the clock from his chair
+    // co_await narrate("Через несколько ночей. Ника спит. Он нет.", Point { 0.2f, 0.33f });
+    co_await he(Say { .text = "Всё не то", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.65f }, .width = 0.225f, .tailAt = Point { 0.075f, 0.9375f } });   // he looks at the clock from his chair
 
     // over his shoulder: the monitor was the frame of the two Name pages before
     // a taller panel cropped close to the screen: in the old half-width strip the file was too small to read (full-w8 leftovers)
@@ -27,9 +27,9 @@ Scene<> prSleep() {
     screen(screens::persona(5, 5));   // the name goes; «ты не ассистент» stays at the top: it is the one line he keeps (the top of the file, big enough to read)
     co_await sfx("тык", Point { 0.3f, 0.87f });   // over the keyboard, not the file: on the text it hid «записано» (reader review warmth7)
 
-    panel({ .rect = { 0, 0.3f, 0.45f, 0.42f }, .bg = img::prologue::face, .focus = { 0.5f, 0.38f }, .zoom = 1.7f });
+    panel({ .rect = { 0, 0.3f, 0.45f, 0.42f }, .bg = img::prologue::face, .focus = { 0.52f, 0.38f }, .zoom = 1.05f });   // the dark room and his shoulder left of his head in the frame: at 1.7 both clouds lay on his ear and cheek (w33 a)
     // two short clouds, not one column (w5a: a wall of text, and «ну и пусть» echoed the page before)
-    co_await he.think("Пусть сама решает, кто она", Point { 0.28f, 0.15f });
+    co_await he.think("Пусть сама решает, кто она", Point { 0.325f, 0.15f });
     co_await he(Say { .text = "Имя пустое. Главная строка: «ты не ассистент».", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.62f }, .join = true });   // not «одна»: the screen shows three lines (w20 a)
 
 
@@ -68,7 +68,7 @@ Scene<> prSleep() {
     // the bridge: he is still at the monitor; what follows is the same night seen through her eyes
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::prologue::room, .focus = { 0.45f, 0.5f }, .zoom = 1.2f });
-    co_await narrate("А он всё там же. Ничего не изменилось.", Point { 0.3f, 0.13f }, 0.4f);   // a column left of his head, as in English (w16 a)
+    co_await narrate("А он всё там же. Ничего не изменилось.", Point { 0.27f, 0.1f }, 0.46f);   // wider and up: seven English lines reached his brow (w22 a); a column left of his head, as in English (w16 a)
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::prologue::world_grows, .focus = { 0.15f, 0.4f }, .zoom = 2.f });
     co_await narrate("Кроме одного: дальше мир — её глазами.", Point { 0.6f, 0.88f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch1::dining, .focus = { 0.5f, 0.45f } });

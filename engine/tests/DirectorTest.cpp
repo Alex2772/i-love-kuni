@@ -67,6 +67,15 @@ Scene<> emptyChoice() {
     co_await choice<Fork>({ { .text = "нет", .pick = Shrugged {}, .visible = false } });
 }
 
+/// Two choices in a row; only the first one is announced as having a button that runs away.
+Scene<> runawayScene() {
+    page();
+    panel({});
+    runaway({ .text = "Налево", .dodges = 3 });
+    co_await choice<Fork>({ { .text = "Налево", .pick = WentLeft {} }, { .text = "Направо", .pick = Shrugged {} } });
+    co_await choice<Fork>({ { .text = "Налево", .pick = WentLeft {} }, { .text = "Направо", .pick = Shrugged {} } });
+}
+
 Scene<> fallsOff() { co_await alice("и всё"); }
 
 /// Rows of panels: the talking one, an art-only one beside it; two art-only panels side by side; a row with text.
@@ -198,6 +207,21 @@ TEST(Director, ChoiceFiltersHiddenReturnsTokenAndShowsRememberToasts) {
     EXPECT_EQ(r.wait, Wait::ENDING);
     EXPECT_EQ(r.ending.kind, EndingKind::BAD);
     EXPECT_EQ(r.ending.title, "Право");
+}
+
+/// kn::runaway is for the choice right after it: the UI asks the director how many times the button still jumps. It is
+/// not in the save: picking the option is an ordinary choice.
+TEST(Director, RunawayButtonBelongsToTheNextChoiceOnly) {
+    Director d;
+    auto r = clickThrough(d, d.start(runawayScene));
+    ASSERT_EQ(r.wait, Wait::CHOICE);
+    EXPECT_EQ(d.runawayDodges(0), 3);   // «Налево»
+    EXPECT_EQ(d.runawayDodges(1), 0);   // «Направо»: a plain button
+    EXPECT_EQ(d.runawayDodges(7), 0);
+    r = clickThrough(d, d.choose(0));
+    ASSERT_EQ(r.wait, Wait::CHOICE);
+    EXPECT_EQ(d.runawayDodges(0), 0) << "the second choice has no runaway button";
+    EXPECT_EQ(d.position().choices.size(), 1u);
 }
 
 TEST(Director, CosmeticChoiceHasNoToast) {
@@ -830,3 +854,33 @@ TEST(Director, CreditsAreOneChoiceThatStartsTheirSong) {
     EXPECT_FALSE(again.replayDiverged());
     EXPECT_EQ(again.page().panels.back().bubbles.back().text, "после титров");
 }
+
+namespace {
+/// Its stamp is wiped on destruction (a volatile store, so the optimizer keeps it): a lambda that reads a closure
+/// already gone sees no stamp — or the garbage the stack got since, which is not the stamp either.
+struct Liveness {
+    static constexpr std::uint64_t STAMP = 0x6b756e695f6b756eull;
+    std::uint64_t stamp = STAMP;
+    ~Liveness() { *static_cast<volatile std::uint64_t*>(&stamp) = 0; }
+    bool alive() const { return *static_cast<const volatile std::uint64_t*>(&stamp) == STAMP; }
+};
+
+Scene<> coroutineBranch(bool& seenAlive) {
+    co_await match(Fork { WentLeft {} },
+                   [&seenAlive, l = Liveness {}](WentLeft) -> Scene<> {
+                       co_await alice("в ветке");
+                       seenAlive = l.alive();
+                   },
+                   [](WentRight) { return fallsOff(); },
+                   [](Shrugged) { return fallsOff(); });
+}
+}   // namespace
+
+// inv1Diary: a capturing coroutine lambda in match() read ch1 through a dead closure (segfault in RelWithDebInfo CI)
+TEST(Director, MatchKeepsACoroutineLambdaAliveUntilItsSceneEnds) {
+    bool seenAlive = false;
+    Director d;
+    clickThrough(d, d.start([&] { return coroutineBranch(seenAlive); }));
+    EXPECT_TRUE(seenAlive) << "the overload set died with match()'s full expression, before its scene ran";
+}
+

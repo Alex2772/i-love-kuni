@@ -1,0 +1,6 @@
+# Pictures still drawn with Irina's OLD look (low ponytail, navy coveralls, respirator) after her redesign of 2026-11-23
+# (docs/characters/irina/README.md, story/tests/IrinaLookTest.cpp). Their prompts in docs/art already say {IRINA}, so
+# `generate.py --list` shows them STALE. Fix: regenerate by id, bases before their edits, e.g.
+#   python3 -I tools/art/generate.py ch4/irina_paint_back_gun ch4/irina_paint_back ch4/irina_paint_still
+# check her face, hair (shaved LEFT temple + braid over the right shoulder) and coveralls, delete the line, lower
+# kDebtCeiling in the test. Only shrinks.

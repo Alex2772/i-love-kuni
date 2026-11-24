@@ -1,4 +1,4 @@
-// Chapter 6 «Кризис»: after the restart (the study, her diary checked on the step) she overdoes the jokes, he is tired, and she
+// Chapter 9 «Кризис»: after the restart (the study, her diary checked on the step) she overdoes the jokes, he is tired, and she
 // has two fears. Her choice decides: 💀 Инструмент (she made herself convenient), the canon (she turned to him) or 💀 DELta.
 // The scenes live next to this file, one .cpp each.
 #include "Scenes.h"
@@ -25,14 +25,13 @@ Ledger ch6SandboxLedger() {
 
 Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5, ch6::Loop loop, edge::Route route) {
     (void)ch2;
-    (void)ch5;
-    co_await chapter({ .title = "Глава 8. Кризис" });
+    co_await chapter({ .title = "Глава 9. Кризис" });
 
     Ch6Result r;
     r.loop = loop;
     r.route = route;
     co_await ch6Erased(L, r);
-    co_await ch6Crisis(L, route);
+    co_await ch6Crisis(L, route, ch5.workshop());   // Kuni met Irina at the workshop, or only saw her photo
 
     r.choice = co_await ch6Choose(L);
     if (std::holds_alternative<ch6::ChoosePerfect>(r.choice)) {
@@ -56,6 +55,7 @@ Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5,
     }
     r.outcome = ch6::Outcome::HUG;
     co_await ch6Hug(L, r);
+    if (nightOpens(L)) co_await ch6Night(L);   // after the hug, a few days on: she comes herself (the ladder, step 7)
     co_return r;
 }
 

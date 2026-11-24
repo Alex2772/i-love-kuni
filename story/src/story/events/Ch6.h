@@ -2,7 +2,7 @@
 
 /**
  * @file
- * @brief Events of folder `ch6/`: chapter 6 «Кризис» (her choice: Инструмент / канон / DELta) and the study (interlude V).
+ * @brief Events of folder `ch6/`: chapter 9 «Кризис» (her choice: Инструмент / канон / DELta) and the study (interlude V).
  * @details Docs: docs/STORY.md. The first alternative is the canon one.
  * v4: there is no Second. The «convenient Kuni» of chapter 6 is Kuni herself after the restart of «На краю контекста»
  * (docs/chapters/05n-edge.md): polite, without edges, the bell off her choker.
@@ -104,5 +104,17 @@ struct Result {
 
 using Ch6Result = ch6::Result;
 using Inv5Result = inv5::Result;
+
+/**
+ * Chapter 9 «Ночь» (ch6/Night.cpp, EDITS «Романтическая ветка», step 7): she comes to his door herself. Her «да» is worth
+ * something only if she has a «нет», so every key is hers or his earned one: she decided herself in the study
+ * (`Moment::PINK_HAIR`: she kept the hair, or asked him to ask first), he is close to her and does not see a daughter in her,
+ * and he played back (jabbed, stayed, teased) at least `nightFlirts` times. Whoever never jabbed back does not get here.
+ */
+[[nodiscard]] constexpr bool nightOpens(const Ledger& L) noexcept {
+    using T = Thresholds;
+    return L.moments.has(Moment::PINK_HAIR) && L.bonds.papikBondToKuni >= T::nightBond &&
+           L.bonds.papikPerceivesKuniAsDaughter <= T::nightDaughterMax && L.flirts >= T::nightFlirts;
+}
 
 }   // namespace story

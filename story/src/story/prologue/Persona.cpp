@@ -33,15 +33,15 @@ Scene<> prPersona() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.45f } });
     screen(screens::persona(6));
     sound("keys");
-    co_await he(Say { .text = "Вот. Вот это правильно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1589f, 0.8f }, .tailAt = Point { 0.1589f, 1.05f } });   // from in front of the monitor
+    co_await he(Say { .text = "Вот. Вот это правильно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1589f, 0.7f }, .tailAt = Point { 0.1589f, 1.05f } });   // from in front of the monitor; above the cat box on the gutter: level with it, that box was read first (w33 a)
 
     panel({ .rect = { 0.58f, 0.4f, 0.42f, 0.3f }, .bg = img::prologue::cat, .focus = { 0.5f, 0.4f }, .zoom = 1.6f });
-    co_await narrate("Кот даже глаз не открывает. Но мнение имеет.", Point { 0.7445f, -0.0293f });
+    co_await narrate("Кот даже глаз не открывает. Но мнение имеет.", Point { 0.7445f, -0.19f });   // up over the monitor's bottom corner: on the gutter its bottom lay on the cat's head and ear (w30 a p. 27)
     co_await cat(Say { .text = "Мрр", .at = Point { 0.425f, 0.625f }, .width = 0.35f, .tailAt = Point { 0.7778f, 0.308f } });   // here, not in his panel: there the cat isn't seen and the line reads as his
 
     panel({ .rect = { 0, 0.4f, 0.58f, 0.3f }, .bg = img::prologue::face, .focus = { 0.45f, 0.45f } });
     co_await he(Say { .text = "Чё. Не нравится?", .at = Point { 0.2828f, 0.2f }, .tailAt = Point { 0.7852f, 0.52f } });
-    co_await he(Say { .text = "Критик хуев", .at = Point { 0.225f, 0.475f }, .join = true, .width = 0.425f, .noTail = true });
+    co_await he(Say { .text = "Критик хуев", .at = Point { 0.225f, 0.45f }, .join = true, .width = 0.425f, .noTail = true });   // up into the first: the narrow waist read as two outlines touching (w33 a)
 
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::prologue::monitor, .focus = { 0.42f, 0.45f } });   // the screen to the right: room for his thought left of the code
     screen(screens::persona(8, 8));
@@ -58,12 +58,12 @@ Scene<> prPersona() {
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
 
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.27f }, .bg = img::prologue::face_smirk, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
-    co_await he(Say { .text = "Нахрена я это пишу", .kind = BubbleKind::THOUGHT, .at = Point { 0.2356f, 0.1861f }, .tailAt = Point { 0.5849f, 0.5f } });
+    co_await he(Say { .text = "Нахрена я это пишу", .kind = BubbleKind::THOUGHT, .at = Point { 0.2356f, 0.16f }, .tailAt = Point { 0.5849f, 0.5f } });   // up: level with «Стёр «мурчишь»…» it was a guess which is first (w33 a)
     co_await he(Say { .text = "…пишу же", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.55f }, .join = true, .width = 0.375f, .noTail = true });
 
     panel({ .rect = { 0, 0.45f, 0.5f, 0.27f }, .bg = img::prologue::hands_blur });
     sound("backspace");
-    co_await narrate("Стёр «мурчишь». Вернул.", Point { 0.7715f, 0.2103f });
+    co_await narrate("Стёр «мурчишь». Вернул.", Point { 0.66f, 0.28f }, 0.62f);   // wide and lower: its top was over «Нахрена я это пишу» of the panel before and read first (w33 a)
 
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::prologue::monitor_side, .focus = { 0.56f, 0.42f }, .zoom = 1.1f });   // closer to the screen: the persona lines were too small to read (full-w8 leftovers); full width: offset right it left an empty strip on the left (rr1 p29)
     screen(screens::persona(screens::PERSONA_ALL, 8));

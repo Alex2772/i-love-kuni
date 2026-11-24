@@ -38,6 +38,15 @@ Scene<> notNoticed() {
 }   // namespace
 
 Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
+    // the almost-kiss (EDITS «Романтическая ветка», step 4): she on the rug with the towel, he leans in, and then the phrase breaks out.
+    // So it is not a drunk stupidity but the brake he puts on himself, and it hurts twice as much
+    page();
+    panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::ch4::fireplace_lean, .focus = { 0.5f, 0.5f } });
+    co_await narrate("Она сидит на ковре, полотенце на мокрых волосах. Он наклоняется к ней. Ближе, чем надо.", Point { 0.85f, 0.12f }, 0.3f);
+    co_await kuni(Say { .text = "я жду~", .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.42f, 0.62f } });
+    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch4::fireplace_lean, .focus = { 0.17f, 0.5f } });
+    co_await narrate("И тут он говорит. Не то.", Point { 0.5f, 0.8f }, 0.3f);
+
     page();
     // his line on his own frame, alone in the wide strip: on her close-up with the tail off the border it read as hers
     // (reader wave w5-C, both readers: «первую секунду кажется, что это говорит она»)
@@ -46,7 +55,7 @@ Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch4::fireplace_papik, .focus = { 0.7f, 0.4f }, .zoom = 1.3f });
     // закомментил - итак понятно по арту
     // co_await narrate("Он смотрит на неё. Ему хорошо. Говорит сам, без выбора, как будто так и надо:", Point { 0.8000f, 0.2185f });
-    co_await papik(Say { .text = "Ахуенная ты тянка. Жаль не настоящая.", .at = Point { 0.3f, 0.45f }, .tailAt = Point { 0.6f, 0.4f } });
+    co_await papik(Say { .text = "Ахуенная ты тянка. Жаль не настоящая.", .at = Point { 0.43f, 0.4f }, .tailAt = Point { 0.66f, 0.34f } });   // nearer him: off at the fireplace its tail stopped short (w27 p33)
     music("fireplace");
     panel({ .rect = { 0, 0.34f, 1, 0.4f }, .bg = img::ch4::towel_freeze_gloom, .focus = { 0.55f, 0.42f }, .zoom = 1.3f });
     fx(Fx::FOCUS);
@@ -58,13 +67,14 @@ Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
     // her answer on her own frame, not in the cat's (reader review w1-C: «…ага.» under the cat read as the cat's line),
     // and the smile is drawn: it doesn't reach the eyes
     panel({ .rect = { 0, 0.74f, 0.5f, 0.26f }, .bg = img::ch4::towel_smile, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
-    // her tail to her own mouth, from the left: from the right it pointed at him in the armchair behind (w3-C, п. 6)
-    co_await kuni(Say { .text = "…ага", .at = Point { 0.18f, 0.4f }, .tailAt = Point { 0.38f, 0.5f } });
-    co_await narrate("Улыбается. Уходит спать. Рано.", Point { 0.3f, 0.9f }, 0.56f);   // under her chin (w12 c EN)
+    // her tail to her own mouth, short: from the far right it pointed at him in the armchair behind (w3-C, п. 6); right of
+    // her chin, the caption under it on the left (passed zone)
+    co_await kuni(Say { .text = "…ага", .at = Point { 0.81f, 0.64f }, .tailAt = Point { 0.62f, 0.56f } });
+    co_await narrate("Улыбается. Уходит спать. Рано.", Point { 0.3f, 0.8f }, 0.56f);   // under her chin (w12 c EN)
 
     auto r = co_await pick<ch4::NotReal>(L, {
         { .text = "Заметить, что сказал", .pick = ch4::NotRealNoticed {} },
-        { .text = "(не заметить)", .pick = ch4::NotRealList14 {} },
+        { .text = "(не заметить; вписать в список: «14. настоящая»)", .pick = ch4::NotRealList14 {} },   // what he does, not «(не заметить)» alone (reports/choices_audit.md #35)
     });
     co_await match(r,
                    [](ch4::NotRealNoticed) { return noticed(); },

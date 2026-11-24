@@ -63,9 +63,9 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
     co_await narrate("Что стало с ними.", Point { 0.65f, 0.1f }, 0.3f);
     // a text, not a laugh at him (wave o). No «я ж говорил»: on this route nobody warned him, the warning is only on the
     // branch that blocks Mei (w2 I#7, both readers asked); Barsuk's «ага» to «заболел» did not believe it
-    co_await narrate("Барсук пишет вечером: «чё случилось-то?» Он отвечает: «развели. на всё». Без смайликов.", Point { 0.8f, 0.46f }, 0.3f);
+    co_await narrate("Барсук пишет вечером: «чё случилось-то?» Он отвечает: «развели. на всё». Без смайликов.", Point { 0.167f, 0.267f }, 0.3f);
     // Varya named on her frame: «девушка на диване без подписи» (full-w8-I1 p22)
-    co_await narrate("Потом Барсук зовёт в пятницу ещё раз. Варя приписывает: «приходи».", Point { 0.167f, 0.283f }, 0.28f);
+    co_await narrate("Потом Барсук зовёт в пятницу ещё раз. Варя приписывает: «приходи».", Point { 0.167f, 0.767f }, 0.28f);
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::wb_irina, .focus = { 0.5f, 0.45f } });
     // why without a word: the bare link read cold after their call (full-w8-I1 p22); «держись» is what they don't say (Irina.cpp)
     co_await narrate("Ирина присылает ссылку на статью «Как распознать скам». Без комментария. «Держись» она не пишет: знает, что не поможет.", Point { 0.2f, 0.22f }, 0.36f);   // over the tools on the wall, off her and the hood

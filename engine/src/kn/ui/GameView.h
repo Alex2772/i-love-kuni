@@ -46,6 +46,15 @@ public:
     /// Waits for the art to load. Used by `--dump` (kn/ui/PageDump.h).
     void showStatic(const kn::Page& page);
 
+    /// Forgets the page on the screen: the next showPage comes up as is, without a page turn from the old one. Under the
+    /// black of GameWindow::throughBlack (a load, a jump in the history), where the old page is another place in the story.
+    void clearPage() {
+        mCurrent = {};
+        mPrevious.reset();
+        mTurning = false;
+        mBubbleAnims.clear();
+    }
+
     /// The lettering picture of an SFX bubble (ImageCache key), if its word has one.
     static AOptional<AString> onomatopoeiaKey(const kn::Bubble& b);
     /// The picture of a chapter page, if it has one.

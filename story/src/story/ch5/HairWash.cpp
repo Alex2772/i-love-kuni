@@ -26,7 +26,7 @@ Scene<> stepBack() {
     co_await narrate("Смывает пену. Отходит. Молчит.", Point { 0.15f, 0.875f });
     // the throw itself, then where it landed (wave 3 D: on towel_head alone it lay on him already, she held the jug, nothing flew)
     panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::ch5::towel_throw_bare, .focus = { 0.6241f, 0.4049f }, .zoom = 1.8112f });
-    co_await sfx("шлёп", Point { 0.4f, 0.475f });   // between her hand and his head (wave 7 D: the throw had no sound)
+    co_await sfx("шлёп", Point { 0.32f, 0.42f });   // up and left: the English «THWAP» lay on his brow (w34 c p82)   // between her hand and his head (wave 7 D: the throw had no sound)
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::ch5::towel_head_bare, .focus = { 0.7f, 0.4f } });
 }
 
@@ -65,12 +65,12 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch5::bath_kneel_bare, .focus = { 0.3f, 0.22f }, .zoom = 2.f });   // her face in the frame: the order is hers
     co_await narrate("Третий день он не моется. Сам этого не замечает. Замечает она.", Point { 0.84f, 0.3f }, 0.32f);   // wider: the narrow column ran off the page top (layout pass 1)
     co_await kuni(Say { .text = "на колени. к ванной.", .at = Point { 0.38f, 0.45f }, .tailAt = Point { 0.56f, 0.42f } });
-    co_await kuni(Say { .text = "голову мыть будем", .at = Point { 0.325f, 0.775f }, .join = true, .tailAt = Point { 0.4125f, 0.3375f } });
+    co_await kuni(Say { .text = "голову мыть будем", .at = Point { 0.345f, 0.71f }, .join = true, .noTail = true });   // deeper into the first: touching at one point the chain read as two outlines (w31 c p78)
 
     panel({ .rect = { 0, 0.3f, 1, 0.42f }, .bg = img::ch5::bath_kneel_bare, .focus = { 0.5f, 0.5f } });
     fx(Fx::DOTS);
-    co_await narrate("Он почему-то слушается.", Point { 0.867f, 0.15f });
-    co_await narrate("Тёплая вода.", Point { 0.6f, 0.167f });
+    co_await narrate("Тёплая вода.", Point { 0.86f, 0.1f });   // the water first (top right), his obeying after (low left): level, the right one was read first (w27 p76)
+    co_await narrate("Он почему-то слушается.", Point { 0.58f, 0.24f });
 
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch5::fingers_hair, .focus = { 0.5f, 0.5f } });
     co_await narrate("Она не моет. Она массирует. Медленно.", Point { 0.8474f, 0.4543f });
@@ -101,7 +101,7 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
     auto hair = co_await choose<ch5::Hair>(L, {
         { .text = "Отступить", .pick = ch5::HairBack {} },
         { .text = "Подразнить", .pick = ch5::HairTease {} },
-        { .text = "Остаться", .pick = ch5::HairStay {}, .visible = stayAllowed },
+        { .text = "Остаться", .pick = ch5::HairStay {}, .visible = stayAllowed, .crossedOut = true },   // blocked: struck through (docs/MECHANICS.md §2)
         { .text = "«Ты не устала? Давай я сам, тебе ж тяжело»", .pick = ch5::HairBrake {} },
     });
     // backed off in every scene on the edge before, and now this
@@ -119,15 +119,18 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
 
     if (stays) {
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::towel_reverse_bare, .focus = { 0.5f, 0.45f } });
-        co_await narrate("Потом она сушит ему волосы полотенцем. Как он ей — в первую ночь, у камина.", Point { 0.875f, 0.3f }, 0.225f);
+        co_await narrate("Потом она сушит ему волосы полотенцем. Как он ей — в первую ночь, у камина.", Point { 0.867f, 0.317f }, 0.225f);
         // each tail on its own speaker: she stands on the left, he sits under the towel in the middle (layout pass 1: the
-        // two tails were crossed, hers on his head and his on her)
-        co_await kuni(Say { .text = "не дёргайся", .at = Point { 0.22f, 0.2f }, .width = 0.225f, .tailAt = Point { 0.353f, 0.337f } });
-        co_await papik(Say { .text = "Сам не дёргайся", .at = Point { 0.3f, 0.62f }, .tailAt = Point { 0.558f, 0.484f } });
-    } else {   // towelFrame() is already on the page
+        // two tails were crossed, hers on his head and his on her); hers over both heads, his under it on his chest: the
+        // passed zone
+        co_await kuni(Say { .text = "не дёргайся", .at = Point { 0.5f, 0.1f }, .width = 0.225f, .tailAt = Point { 0.42f, 0.24f } });
+        co_await papik(Say { .text = "Сам не дёргайся", .at = Point { 0.5f, 0.63f }, .tailAt = Point { 0.558f, 0.484f } });
+    } else if (std::holds_alternative<ch5::HairTease>(hair)) {   // towelFrame(), the whole row: left of and under «Специально»
+        co_await narrate("Полотенце на голове. Вода капает по голой спине.", Point { 0.3615f, 0.78f });
+    } else {   // the narrow frame of him with the towel: wide and low on the floor, off his bare back (w31 c p81)
         co_await narrate(std::holds_alternative<ch5::HairBrake>(hair)
                              ? "Он сам сушит голову. Неловко, полотенце всё время сползает."
-                             : "Полотенце на голове. Вода капает по голой спине.", Point { 0.3615f, 0.78f });   // higher: in the narrow frame the column ran out of the bottom
+                             : "Полотенце на голове. Вода капает по голой спине.", Point { 0.5f, 0.87f }, 0.9f);
     }
     co_return hair;
 }

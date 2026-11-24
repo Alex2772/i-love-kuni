@@ -19,6 +19,8 @@
 - define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+- define IRINA_WORK: burnt-orange work coveralls with the sleeves rolled up over a light t-shirt, small paint specks, worn grey sneakers, no respirator anywhere on her
 
 ## 6.1 Идеальное утро
 
@@ -218,9 +220,9 @@ full-w9 программист: «Ирина в холле особняка»). 
 - world: house
 - time: day
 - refs: ch7/phone_library_day docs/characters/irina/irina-face.png docs/locations/mansion/hall.webp
-- prompt: New panel for the same anime manga. {STYLE} A video call. Close to the camera, his LEFT hand comes in from the lower left (a silver steel wristwatch on the wrist) and holds by its left short edge the same black smartphone as in the first image, but turned sideways, in LANDSCAPE, big in the frame: the phone fills the middle two thirds of the picture, its screen faces the viewer straight-on; the hand grips only the left end of the phone: the thumb on the front near the left edge, the four fingers behind the phone, one hand with exactly one thumb. On the screen, with no interface, no captions and no words on it, live video from the phone's front camera: Irina from the second image (the same face, dark chestnut-brown hair in a low ponytail, brown eyes, tired eyes, a wry tired half-smile) in a plain dark grey jacket over a grey t-shirt, standing on the cold, grey-green stairwell landing of an ordinary apartment block with a closed metal flat door behind her, lit by a cold fluorescent light; she holds a homemade lattice pie in a dish up to the camera with one hand, looking straight into the camera, her eyebrows raised: she has just seen someone unexpected on the other end. Behind the phone, out of focus: the warm sunlit mansion hall from the third image (the staircase, the tall windows). The only person in the frame is Irina on the screen. {HANDS} {NOTEXT} {IPHONE}
-- avoid: 0.44 0.29 0.30 0.42
-- irina: 0.53 0.42
+- prompt: New panel for the same anime manga. {STYLE} A video call. Close to the camera, his LEFT hand comes in from the lower left (a silver steel wristwatch on the wrist) and holds by its left short edge the same black smartphone as in the first image, but turned sideways, in LANDSCAPE, big in the frame: the phone fills the middle two thirds of the picture, its screen faces the viewer straight-on and fills the whole front edge to edge (we see the FRONT of the phone: only the small Dynamic Island pill at the top end of the screen, NO camera bump, NO lenses anywhere on this side); the hand grips only the left end of the phone: the thumb on the front near the left edge, the four fingers behind the phone, one hand with exactly one thumb. On the screen, with no interface, no captions and no words on it, live video from the phone's front camera: {IRINA} (the woman of the second image, a wry tired half-smile) in a plain dark grey jacket over a grey t-shirt, standing on the cold, grey-green stairwell landing of an ordinary apartment block with a closed metal flat door behind her, lit by a cold fluorescent light; she stands in the exact CENTRE of the screen, her face in the middle of the phone, and holds a homemade lattice pie in a dish up to the camera with one hand low on the left of the screen, looking straight into the camera, both eyebrows raised high in surprise, mouth slightly open, no smile: she has just seen someone unexpected on the other end. Behind the phone, out of focus: the warm sunlit mansion hall from the third image (the staircase, the tall windows). The only person in the frame is Irina on the screen. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.46 0.22 0.20 0.28; 0.28 0.55 0.18 0.16
+- irina: 0.55 0.35
 
 ### kuni_pie_soft
 6.2 после Ирины: «посчитала меня за человека. приятно, блядь. даже не ожидала.» Тот же коридор, шутка сдулась, но не в обиду.
@@ -1121,14 +1123,27 @@ The frown over the same big diary she reads on every other frame of the stairs (
 - kuni: 0.50 0.40
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same.
 
-### stairs_ears_down_gloom
-«Уши опускаются. Пальцы так и держат уголок страницы.»: the ears down with the manga gloom, the diary open, a page corner
-between her fingers (stairs_ears_down_close hugged it shut).
+### stairs_ears_down_gloom_teal
+The previous `stairs_ears_down_gloom` (file in `art/base/ch6/`): the edit drifted her hair to light teal; the base of the
+hair-only fix below (w23 e, the pessimist reader p19; memory «Kuni hair drift»).
 - gen: edit stairs_ears_down_close
 - world: house
 - time: day
 - shows: опущенные уши; открытый дневник; пальцы на уголке страницы; штриховка уныния
 - prompt: {EDIT_STYLE} The same girl, the same face, the same drooping ears and the same camera. Change two things. First, the big brown diary in her arms is now OPEN, held low in front of her, and her fingers hold the corner of one cream page as if about to turn it but not turning it. Second, add the manga gloom: dark grey vertical hatching lines hanging down over her head from the top of the frame, a soft dark shadow over her eyes. Her small sad smile stays. {HANDS} {NOTEXT}
+- avoid: 0.02 0.02 0.30 0.25
+- kuni: 0.50 0.40
+- frozen: the old picture with the teal hair, kept as the base of the hair fix (w23 e)
+
+### stairs_ears_down_gloom
+«Уши опускаются. Пальцы так и держат уголок страницы.»: the ears down with the manga gloom, the diary open, a page corner
+between her fingers; her hair back to canon navy (w23 e: on stairs_ears_down_gloom_teal it was light teal).
+- gen: edit stairs_ears_down_gloom_teal
+- refs: docs/characters/kuni/kuni-face.png
+- world: house
+- time: day
+- shows: опущенные уши; открытый дневник; пальцы на уголке страницы; штриховка уныния
+- prompt: {EDIT_STYLE} Change ONLY her hair colour, nothing else: make her long hair dark navy-blue (deep dark blue, almost black-blue in the shadows) exactly like the hair of the girl in the second image, with only the last tips turning lighter sky-blue. No light teal, no cyan, no pale blue hair. Keep the same hair shape, the same face, eyes, drooping ears, the open diary, her fingers on the page corner, the dark gloom hatching over her head, the light and the composition. {HANDS} {NOTEXT}
 - avoid: 0.02 0.02 0.30 0.25
 - kuni: 0.50 0.40
 
@@ -1352,3 +1367,48 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - kuni: 0.496 0.638
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same.
 
+
+## 6.6 Ночь, когда она пришла сама
+
+Романтическая лестница, ступень 7 (EDITS «Романтическая ветка»): после «Объятия», если она сама решила (розовые кончики, `Moment::PINK_HAIR`), он ей не «папа» (`papikPerceivesKuniAsDaughter` низкий) и он подъёбывал в ответ. Без эротики в кадре (MECHANICS §7): дверь, её рука на его рубашке, колокольчик, который она снимает сама. Везде розовые кончики волос (`#ff7fb0`), форма с короткими рукавами.
+
+### night_door
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: docs/locations/mansion/bedroom_bed.webp docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} The bedroom from the first image seen from inside, at night, lit only by a dim warm lamp: the big double bed on the left side of the frame, the open door on the right. In the open doorway stands the petite catgirl from the second and third images ({KUNI}, black maid dress with SHORT PUFFED BLACK SLEEVES trimmed with a white frill at the shoulder, bare forearms, no cuffs, white frilled apron, black choker with a small golden bell), her long navy-blue hair now with BRIGHT PINK ends (#ff7fb0, only the hair tips, her tail and ears stay blue), one hand resting on the door frame, her blue eyes looking straight ahead into the room, serious and calm, a small unsure but decided smile, the corridor light behind her. Nobody else is in the frame. Nothing suggestive. {HANDS} {NOTEXT}
+- shows: она стоит в дверях его спальни, одна рука на косяке
+- avoid: 0.80 0.30 0.12 0.18
+- kuni: 0.86 0.40
+
+### night_hand
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: docs/characters/owner/papik-dream-full.png docs/characters/kuni/kuni-maid.png
+- prompt: New panel for the same anime manga. {STYLE} Extreme close-up in a dim warm lamp-lit bedroom: a small girl's bare hand (slender, five fingers, short neat nails; her wrist and bare forearm of a black short puff sleeve with a white frill) lies flat and still on the chest of a man's black button-up shirt, over his heart, the fabric slightly creased under her fingers. We see only the hand and the shirt, and at the very edge of the frame the man's collarbone and the thin gold chain; no faces. At the upper edge of the frame a few strands of her long dark navy hair with bright pink tips hang in. Quiet, tender, chaste. {HANDS} {NOTEXT}
+- shows: её ладонь на его чёрной рубашке; лиц нет
+- avoid: 0.30 0.30 0.40 0.40
+- papik: 0.50 0.15
+
+### night_bell
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up in a dim warm lamp-lit room: the catgirl from the images ({KUNI}, long navy hair with BRIGHT PINK ends #ff7fb0, black maid dress, short puff sleeve with a white frill, bare forearms) seen from the side-front, her head slightly bowed. Both her own small hands are at her own neck: she is unclasping her black choker herself, the small golden bell hangs still in her fingers. Her eyes are calm, lowered, a quiet decided half-smile; her blue cat ears relaxed. No one else touches her; nothing suggestive, she is fully dressed. {HANDS} {NOTEXT}
+- shows: она сама расстёгивает свой чокер, колокольчик в её пальцах
+- avoid: 0.40 0.20 0.30 0.45
+- kuni: 0.50 0.35
+
+### night_door_shut
+- gen: ref, 1216x832
+- time: night
+- world: house
+- has: cat
+- refs: docs/locations/mansion/corridor_cat_door.webp docs/characters/cat/cat.png
+- prompt: New panel for the same anime manga. {STYLE} The corridor of the mansion from the first image at night, seen from the corridor side: his bedroom door is now closed, only a thin line of warm lamp light shows under it. On the carpet in front of the door sits the Bengal cat from the second image with its back to us, calmly looking at the door, then clearly not going to stay. Dim cold moonlight from the end window, nobody else in the frame. {NOTEXT}
+- shows: закрытая дверь, полоска света под ней, кот сидит спиной
+- avoid: 0.40 0.50 0.25 0.40
+- cat: 0.50 0.75

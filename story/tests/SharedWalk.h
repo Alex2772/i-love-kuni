@@ -35,6 +35,10 @@ inline kn::ExploreCheck noCheck() { return {}; }
 using Reports = std::vector<std::pair<AString, kn::ExploreReport>>;
 const Reports& reports(size_t id);
 
+/// The tests whose check runs on the walk (not `noCheck`), in registration order. Each pays for a walk of its own and its
+/// check, the expensive part of the suite: the test runner (TestMain.cpp) gives each one a process of its own.
+std::vector<AString> checkedTests();
+
 inline AString what(const AString& entry) { return entry.empty() ? AString("main story") : "sandbox " + entry; }
 
 }   // namespace walk

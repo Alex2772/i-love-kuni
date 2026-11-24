@@ -3,6 +3,7 @@
 
 #include <AUI/Render/RenderHints.h>
 
+#include <array>
 #include <cmath>
 #include <numbers>
 
@@ -154,6 +155,23 @@ void GameView::drawFx(kn::Fx fx, IRenderer& render, const Rect& r, size_t seed, 
         }
         render.lines(ASolidBrush { AColor(0, 0, 0.02f, 0.92f) }, lines, ABorderStyle::Solid {},
                      AMetric(glm::max(2.f, r.size.x / 130.f), AMetric::T_PX));
+    } else if (fx == kn::Fx::CROSSED) {
+        // two pen strokes corner to corner, the way a struck-through choice button reads: a road that was not taken. Each
+        // is a filled quad (a wide line is drawn thin by some renderers), dark ink on a white edge: it reads on any art
+        const glm::vec2 inset = r.size * 0.05f;
+        auto stroke = [&](glm::vec2 a, glm::vec2 b, float width, const AColor& color) {
+            const glm::vec2 dir = glm::normalize(b - a);
+            const glm::vec2 side = glm::vec2(-dir.y, dir.x) * (width * 0.5f);
+            fillTriangle(render, ASolidBrush { color }, a - side, a + side, b + side);
+            fillTriangle(render, ASolidBrush { color }, a - side, b + side, b - side);
+        };
+        const float w = glm::max(4.f, r.size.x / 60.f);
+        const std::array<std::pair<glm::vec2, glm::vec2>, 2> strokes { {
+            { r.pos + glm::vec2(inset.x, r.size.y - inset.y), r.pos + glm::vec2(r.size.x - inset.x, inset.y) },
+            { r.pos + inset, r.pos + r.size - inset },
+        } };
+        for (const auto& [a, b] : strokes) stroke(a, b, w * 1.8f, AColor(1, 1, 1, 0.8f));
+        for (const auto& [a, b] : strokes) stroke(a, b, w, AColor(0.05f, 0.04f, 0.06f, 0.92f));
     } else if (fx == kn::Fx::HEARTS) {
         for (int i = 0; i < 9; ++i) {
             glm::vec2 p = r.pos + glm::vec2(rnd(seed, i), rnd(seed, i + 55)) * r.size;

@@ -4,6 +4,7 @@
 #include "kn/ui/RaceView.h"
 #include "kn/ui/CreditsView.h"
 #include "kn/ui/TicTacToeView.h"
+#include "kn/ui/ClickerView.h"
 #include "kn/ui/Widgets.h"
 #include "kn/Lang.h"
 
@@ -79,15 +80,17 @@ void GameWindow::showMenu() {
     };
     if (mPersist.autosave) {
         menu->addView(ui::mangaButton(mFont, tr("Продолжить"), [this] {
-            if (!load(*mPersist.autosave)) newGame();
+            throughBlack([this] {
+                if (!load(*mPersist.autosave)) newGame();
+            });
         }));
     }
-    menu->addView(ui::mangaButton(mFont, tr("Новая игра"), [this] { newGame(); }));
+    menu->addView(ui::mangaButton(mFont, tr("Новая игра"), [this] { throughBlack([this] { newGame(); }); }));
     if (!mPersist.slots.empty()) menu->addView(ui::mangaButton(mFont, tr("Загрузить"), [this] { showSaveLoad(false); }));
     if (!mPersist.chapterSaves.empty()) menu->addView(ui::mangaButton(mFont, tr("Главы"), [this] { showChapters(); }));
     for (const auto& x : mConfig.menuExtras) {
         if (!mPersist.unlocks.contains(x.unlock)) continue;   // a fresh machine sees none of them
-        menu->addView(ui::mangaButton(mFont, tr(x.label), [this, entry = x.entry] { newGame(entry); }));
+        menu->addView(ui::mangaButton(mFont, tr(x.label), [this, entry = x.entry] { throughBlack([this, entry] { newGame(entry); }); }));
     }
     menu->addView(ui::mangaButton(mFont, tr("Концовки"), [this] { showEndings(); }));
     menu->addView(ui::mangaButton(mFont, tr("Настройки"), [this] { showSettings(); }));
@@ -134,7 +137,9 @@ void GameWindow::showChapters() {
     _<AViewContainer> list = Vertical {};
     for (const auto& [title, slot] : mPersist.chapterSaves) {
         list->addView(ui::mangaButton(mFont, tr(title), [this, slot = slot] {
-            if (!load(slot)) showMenu();
+            throughBlack([this, slot] {
+                if (!load(slot)) showMenu();
+            });
         }));
     }
     list->addView(ui::mangaButton(mFont, tr("Назад"), [this] { mFromGame ? showGameMenu() : showMenu(); }));
@@ -157,6 +162,12 @@ void GameWindow::showEndings() {
     setOverlay(ui::screen(mFont, tr("Концовки и достижения"), ui::centeredScroll(list), [this] { back(); }, { .fullscreen = true }));
 }
 
+AString GameWindow::hintOf(size_t option) const {
+    const auto& hints = mDirector.choiceStyle().hints;
+    if (option >= hints.size() || hints[option].empty()) return {};
+    return shown(hints[option]);
+}
+
 void GameWindow::showChoices(const std::vector<AString>& options) {
     mState = "choice";
     // the player's own voice (the fourth wall): Windows 95 buttons; with a `prompt` they sit in a message window
@@ -166,6 +177,10 @@ void GameWindow::showChoices(const std::vector<AString>& options) {
     }
     if (const auto& race = mDirector.choiceStyle().race) {
         showRace(*race);
+        return;
+    }
+    if (const auto& fight = mDirector.choiceStyle().clicker) {
+        showClicker(*fight);
         return;
     }
     if (const auto& credits = mDirector.choiceStyle().credits) {
@@ -197,7 +212,11 @@ void GameWindow::showChoices(const std::vector<AString>& options) {
                             : from == ChoiceFrom::PAPIK ? kn::Pov::PAPIK
                             : mDirector.pages().empty() ? kn::Pov::PAPIK
                                                         : mDirector.pages().back().pov;
-        list->addView(ui::mangaButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov));
+        if (const int dodges = mDirector.runawayDodges(i); dodges > 0) {
+            list->addView(ui::runawayButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov, hintOf(i), dodges));
+            continue;
+        }
+        list->addView(ui::mangaButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov, hintOf(i)));
     }
     for (const auto& text : mDirector.crossedOutOptions()) {
         // struck through with U+0336 after every letter: a road the player can see and no longer take
@@ -242,7 +261,7 @@ void GameWindow::showInteraction(const Interaction& interaction) {
     const kn::Pov pov = mDirector.pages().empty() ? kn::Pov::PAPIK : mDirector.pages().back().pov;
     for (size_t i = 0; i < options.size(); ++i) {
         if (i == interaction.option && !mEdit) continue;   // `--edit`: the gesture can't be made, it is a button
-        strip->addView(Centered { ui::mangaButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov) });
+        strip->addView(Centered { ui::mangaButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov, hintOf(i)) });
     }
     mAside->addView(SpacerExpanding {});
     mAside->addView(Centered { strip AUI_OVERRIDE_STYLE {
@@ -287,6 +306,34 @@ void GameWindow::showRace(const RaceArgs& args) {
     // the page under a race is never seen: not drawn either (it was a third of the frame, docs/STORY_API.md «Миниигры»)
     view->onCovers = [this](bool covers) { mGame->setVisibility(covers && mRace ? Visibility::INVISIBLE : Visibility::VISIBLE); };
     mRace = view;
+    setOverlay(Stacked { view } AUI_OVERRIDE_STYLE { Expanding() });
+    view->focus();
+}
+
+void GameWindow::showClicker(const ClickerArgs& args) {
+    stopSkip();
+    mState = "minigame";   // no HUD: the fight is the whole screen; Esc opens the game menu over it (paused)
+    ClickerArgs shownArgs = args;
+    shownArgs.name = shown(args.name);
+    shownArgs.giveUp = shown(args.giveUp);
+    shownArgs.beaten = shown(args.beaten);
+    if (shownArgs.intro) {
+        shownArgs.intro->over = shown(args.intro->over);
+        shownArgs.intro->title = shown(args.intro->title);
+    }
+    auto view = _new<ui::ClickerView>(std::move(shownArgs), mConfig.fontFile, mAudio, [this](clicks::Outcome outcome) {
+        mState = "choice";
+        chooseOption(size_t(outcome));   // the options of kn::clicker are in the order of the enum
+        if (mState != "game" || mOverlay->getViews().size() != 0) return;   // the story asked for something else at once
+        setOverlay(ui::fadeFromBlack([this] {
+            if (mState == "game") setOverlay(nullptr);
+        }));
+    });
+    view->setGiveUpButton(ui::mangaButton(mFont, view->args().giveUp, [weak = view.weak()] {
+        if (auto v = weak.lock()) v->giveUp();
+    }));
+    view->setExpanding();
+    mClicker = view;
     setOverlay(Stacked { view } AUI_OVERRIDE_STYLE { Expanding() });
     view->focus();
 }

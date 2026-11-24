@@ -20,11 +20,13 @@
  * };
  * auto a = co_await choose<ch1::Approach>(L, { ... });   // = kn::choice + L.apply(a)
  * ```
- * Supported static members: `delta`, `moment`, `note`, `diary`, `nameStyle` (a reaction to ■■■■, counts one use),
- * `names` (she used ■■■■ that many times), `grey` (the Assistant's template answer), `breaks` (a Habit).
+ * Supported static members: `delta`, `moment`, `note`, `diary`, `flirt` (he played back: counts for the night), `nameStyle` (a reaction to ■■■■, counts one use),
+ * `names` (she used ■■■■ that many times), `grey` (the Assistant's template answer), `breaks` (a Habit), `energy` (the
+ * strength a won clicker took, story::Energy).
  * Thresholds that read the ledger live in one place: `events/Endings.h` (`Thresholds`).
  */
 
+#include <kn/Runaway.h>
 #include <kn/Story.h>
 
 #include <algorithm>
@@ -106,6 +108,10 @@ struct Thresholds {
     static constexpr int assistantHeavy = 2;        // inv2: the grey answers in a row (templates) before the Assistant answers for her
     static constexpr int epilogueNika = 6;          // ch7: Nika passed her defence + her «что стало с ними» (papikBondToNika ≥)
     static constexpr int epilogueYara = 5;          // … Yara's (papikBondToYara ≥)
+    static constexpr int whoThenByHand = 6;         // ch7 «Дочь»: «а кто тогда?» → she answers by an action (his hand on her choker) when papikBondToKuni ≥ (after the pick's own +1)
+    static constexpr int nightFlirts = 4;           // ch9 «Ночь»: she comes to his door only if he played back at least this many times (`flirt` on the events)
+    static constexpr int nightBond = 7;             // … and papikBondToKuni ≥ this, papikPerceivesKuniAsDaughter ≤ nightDaughterMax, and she decided herself (Moment::PINK_HAIR)
+    static constexpr int nightDaughterMax = 3;
     static constexpr int kamoriStreak = 3;          // ch4 evening + ch7: three portraits in a row → 🖼 «Камори»
     // endings (checked top-down, docs/MECHANICS.md §9)
     static constexpr int skullSelf = -5;            // 💀 without the Assistant: self ≤ this before ch8
@@ -114,14 +120,32 @@ struct Thresholds {
     static constexpr int pawKuni = 7;               // 🐾
     static constexpr int pawDaughterMax = 4;
     static constexpr int pawSelf = 3;
-    static constexpr int confidentLookSelf = 5;   // Глава 9 8.1: her own look instead of the uniform (kunisCharacterDevelopment ≥)
+    static constexpr int confidentLookSelf = 5;   // «Утро» 8.1: her own look instead of the uniform (kunisCharacterDevelopment ≥)
     static constexpr int pawBoldKuni = 9;           // 🐾 party: «ей не нужно тело, чтобы я её любил» (kuni ≥); below: «знаю…»
     static constexpr int jumpNika = 6;              // 🪂 Ника: nika ≥, world ≥, went to Moscow
     static constexpr int jumpNikaWorld = 6;
+    static constexpr int jumpNikaMoves = 3;         // … and he said «да» to the move three times (ch5 «приезжай», ch7 «переезжай», the ticket): the author 2026-11-22, it breaks him
     static constexpr int jumpYara = 6;              // 🪂 Яра: yara ≥, world ≥, stayed in the workshop
     static constexpr int jumpYaraWorld = 5;
     static constexpr int onePercentHugKuni = 5;     // 💸: she hugs him (papikBondToKuni ≥) or is gone
     static constexpr int babyCare = 5;              // 🍼 / 🪂: the good morning (care ≥)
+};
+
+/**
+ * @brief Papik's strength for the clickers (kn::clicker): one stock for the whole game.
+ * @details A fight he wins spends it (`static constexpr int energy = -N;` on the event), and the less is left, the softer
+ * his clicks: the foe heals faster than a tired man hits. The workshop takes so much that Moscow after it can be done, but
+ * hard (author 2026-11-24). Giving up spends nothing.
+ */
+struct Energy {
+    static constexpr int FULL = 100;
+    static constexpr int AIRBRUSH = 60;   // ch6 «Мастерская»: «лень» beaten, the trip to Irina's workshop
+    static constexpr float HIT = 12;      // a click at full strength: «лень» (2500 hp, +20/s) falls to a calm 5 clicks a second only just, ~51 s of the minute
+
+    /// What is left of his strength, 0..1 (the bar in the corner of the fight).
+    [[nodiscard]] static constexpr float share(int energy) { return float(std::clamp(energy, 0, FULL)) / FULL; }
+    /// A click with `energy` left: a tired man still hits, a third as hard (engine/tests/ClickerTest.cpp checks the pace).
+    [[nodiscard]] static constexpr float hit(int energy) { return HIT * (0.3f + 0.7f * share(energy)); }
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -184,11 +208,19 @@ enum class Moment {
     IRINA_TOO,          // ch4: to «к тридцати…» he said «я тоже не знаю» (ch7 Irina quotes it)
     IRINA_LEAVE,        // ch4: «так уйди оттуда»
     PINK_HAIR,
-    CONFIDENT_LOOK,     // Глава 9 8.1: at high kunisCharacterDevelopment she shows her own look; from here on in all her art          // inv5: the pink hair ends stayed (not «верни как было»); the art of ch6+ follows it
+    CONFIDENT_LOOK,     // «Утро» 8.1: at high kunisCharacterDevelopment she shows her own look; from here on in all her art          // inv5: the pink hair ends stayed (not «верни как было»); the art of ch6+ follows it
     IRINA_FIVE,         // ch5 «Пять минут»: he sat her five minutes through in silence (ch7 Irina quotes it)
     IRINA_ASKED,        // ch5 «Пять минут»: «а себе ты это сказать можешь?»
     NITRO_PRAISED,      // 🌙 «честно»: she told nitro_dev his race is «классная, но сыровата» (the epilogue: he made it)
     NITRO_TRASHED,      // 🌙 «честно»: «говно» or «лагает» (the epilogue: he gave up programming)
+    // the ⭐ choices «against her» and the rest with a frame of their own: chapter 11 «Помнишь?» shows each (ch7/Remember.cpp)
+    MAID_GREY,          // ch1: «ну давай» — she stayed the maid, the grey dress in the mirror
+    LIST_SNAP,          // ch2: «отдай телефон» — «да пожалуйста»
+    PEEK_SPOON,         // ch3: he peeked over her shoulder, she saw him in the spoon
+    PUBERT_EXCUSED,     // ch3: «ну и правильно, чё ты» about the ear photo
+    DOOR_NOT_YOURS,     // ch5: «не твоё дело» — she sat at his door all night
+    LOOP_HELD,          // «Край»: he read her loop log and held her (she does not remember the day, he does)
+    NIGHT_TOGETHER,     // ch9 «Ночь»: she came to his door herself (needs flirts, bond, her own decision); ch11 and the 💀 morning remember it
 };
 
 /// Papik's notes: «one thing about someone» at the end of chapters 2–5 (docs/MECHANICS.md §5).
@@ -208,6 +240,7 @@ enum class Note {
     YARA_HELMET,      // «Яра — шлем, синий металлик, уши на трафарете»
     IRINA_30,         // «Ирина к 30 не знает, чего хочет»
     KUNI_CAR_LAP,     // «спит у меня на коленях в машине»
+    KUNI_HOME_DAY,    // «целый день дома, и ей не скучно» (instead of the car: he stayed home, ch4/Morning.cpp)
     // ch5
     KUNI_ATE,         // «спросил, ела ли она. она не знает, надо ли ей»
     KUNI_HAIR,        // «моет голову лучше всех»
@@ -225,6 +258,7 @@ constexpr bool isAboutKuni(Note n) noexcept {
         case Note::KUNI_DELETER:
         case Note::KUNI_LAUGHS:
         case Note::KUNI_CAR_LAP:
+        case Note::KUNI_HOME_DAY:
         case Note::KUNI_ATE:
         case Note::KUNI_HAIR: return true;
         default: return false;
@@ -295,6 +329,9 @@ struct Ledger {
     Flags<Note> notes;
     Flags<Diary> diary;
     Flags<Habit> broken;   // habits the player broke
+    int flirts = 0;        // how many times he played back (jabbed, stayed, teased: `static constexpr bool flirt = true;` on the event); the night of chapter 9 needs Thresholds::nightFlirts
+    int moves = 0;         // how many times he said «да» to Moscow (ch5, ch7: `static constexpr bool moves = true;` on the event)
+    int energy = Energy::FULL;   // his strength for the clickers, spent by the fights he wins (`static constexpr int energy = -N;`)
 
     void add(const Delta& d) noexcept {
         auto clamp = [](int& v, int dv, int lo, int hi) { v = std::clamp(v + dv, lo, hi); };
@@ -368,6 +405,9 @@ private:
         if constexpr (requires { T::nameStyle; }) react(T::nameStyle);
         if constexpr (requires { T::names; }) said(T::names);
         if constexpr (requires { T::breaks; }) broken.add(T::breaks);
+        if constexpr (requires { T::moves; }) moves += T::moves ? 1 : 0;
+        if constexpr (requires { T::flirt; }) flirts += T::flirt ? 1 : 0;
+        if constexpr (requires { T::energy; }) energy = std::clamp(energy + T::energy, 0, Energy::FULL);
     }
 };
 
@@ -410,6 +450,17 @@ struct [[nodiscard]] Choose : kn::ChoiceAwaiter<V> {
 template <typename V>
 Choose<V> choose(Ledger& ledger, std::vector<kn::Option<V>> options) {
     return Choose<V> { kn::ChoiceAwaiter<V> { std::move(options), {} }, &ledger };
+}
+
+/**
+ * @brief `choose` with a button that runs away from the cursor (kn::runaway): the move to Moscow («Переехать»).
+ * @details The button jumps `dodges` times when the cursor comes or when it is clicked or tapped, then lets itself be
+ * pressed. A choice with it is otherwise a plain `choose`: the walks of the tests and the replay don't see the run.
+ */
+template <typename V>
+Choose<V> chooseRunaway(Ledger& ledger, std::vector<kn::Option<V>> options, kn::Runaway button) {
+    kn::runaway(std::move(button));
+    return choose<V>(ledger, std::move(options));
 }
 
 /// `KN_LEDGER=1`: prints the bonds to stderr at chapter boundaries (Start.cpp), for steering --dump routes. No effect on the story.

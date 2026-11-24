@@ -17,7 +17,7 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
     panel({ .rect = { 0.6f, 0, 0.4f, 0.45f }, .bg = img::ch1::tea_stir, .focus = { 0.5f, 0.45f } });
     sound("dishes");
     // co_await narrate("Чай. Две чашки. Ему лень вставать за сахаром, ей всё равно.", Point { 0.854f, 0.1919f });
-    co_await papik(Say { .text = "Сахара нет. Ну и ладно. Помешаю так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.13f }, .width = 0.85f, .tailAt = Point { 1.05f, 0.15f } });   // over the sofa, off the cup (the stir is on it); the trail out right to his hand with the spoon: under the cup it sat lower than «А имя у тебя есть?» read after it (w17 a)
+    co_await papik(Say { .text = "Сахара нет. Ну и ладно. Помешаю так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.47f, 0.17f }, .width = 0.6f, .tailAt = Point { 1.05f, 0.15f } });   // a column, still above the cup: 0.85 was a strip across the panel (w22 a)   // over the sofa, off the cup (the stir is on it); the trail out right to his hand with the spoon: under the cup it sat lower than «А имя у тебя есть?» read after it (w17 a)
     co_await interact(gesture::Stir { .zone = { 0.3f, 0.41f, 0.36f, 0.18f }, .turns = 3,
                                       // the tea swirls under the spoon as it goes round (the flat tea_stir is before the stir)
                                       .frames = { img::ch1::tea_stir_n, img::ch1::tea_stir_e, img::ch1::tea_stir_w },
@@ -41,8 +41,8 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
     // co_await narrate("Он давится чаем. Кот встаёт и молча уходит из комнаты.", Point { 0.875f, 0.75f });
 
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::ch1::kuni_name, .focus = { 0.48f, 0.3f }, .zoom = 1.5f });
-    co_await kuni(Say { .text = "Чё ржёшь-то, а?", .at = Point { 0.275f, 0.2f }, .width = 0.32f, .tailAt = Point { 0.6f, 0.375f } });   // wider: in English the joined cloud ran off the page bottom (layout pass 1)
-    co_await kuni(Say { .text = "Красиво же. Коротко. Как звук, когда колокольчик падает.", .at = Point { 0.2393f, 0.63f }, .join = true, .width = 0.36f, .tailAt = Point { 0.2625f, 0.5625f } });
+    // «Чё ржёшь-то, а?» moved into the laugh branch: before the choice it answered a laugh the player had not picked yet (the author, w22 a)
+    co_await kuni(Say { .text = "Красиво же. Коротко. Как звук, когда колокольчик падает.", .at = Point { 0.25f, 0.45f }, .width = 0.36f, .tailAt = Point { 0.47f, 0.5f } });   // alone now, its own tail (w22 a)
 
     auto name = co_await choose<ch1::Name>(L, {
         { .text = "(заржать)", .pick = ch1::NameLaugh {} },
@@ -55,10 +55,11 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
         [](ch1::NameLaugh) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch1::tea_choke, .focus = { 0.5f, 0.4f } });
             co_await sfx("ха-ха-ха", Point { 0.7f, 0.62f });   // x 0.7: at 0.82 it ran off the page edge (layout pass 1); beside his head, off his eyes (w3a, item 10)
-            co_await narrate("Ржёт до слёз. Из-за имени.", Point { 0.1432f, 0.1989f });
+            co_await narrate("Ржёт до слёз. Из-за имени.", Point { 0.14f, 0.2f }, 0.22f);   // a column, as in English: two long Russian lines were a strip (w22 a)
             // the pout gets its own small panel (full-w8 leftovers): a box said it, the picture only smiled
             panel({ .rect = { 0, 0.42f, 1, 0.2f }, .bg = img::ch1::kuni_name_pout, .focus = { 0.48f, 0.3f }, .zoom = 1.9f });
-            co_await narrate("Она обижается на полсекунды.", Point { 0.15f, 0.3f });
+            co_await kuni(Say { .text = "Чё ржёшь-то, а?", .at = Point { 0.88f, 0.4f }, .width = 0.2f, .tailAt = Point { 0.73f, 0.55f } });   // after his laugh, not before the choice (the author, w22 a)
+            co_await narrate("Она обижается на полсекунды.", Point { 0.15f, 0.7f });   // lower, under her line read first (w22 a)
             panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch1::kuni_name, .focus = { 0.48f, 0.35f } });
             co_await narrate("Потом улыбается тоже. Сама не знает чему.", Point { 0.85f, 0.23f }, 0.27f);   // lower and wider: at 0.14 its top crossed the gutter into the pout panel (w20 a)   // the right box first: nothing after it to its right or above (Story.NoBoxRightOfOrAboveAnEarlierOne)
             co_await kuni(Say { .text = "Ты странный~", .at = Point { 0.33f, 0.47f }, .width = 0.21f, .tailAt = Point { 0.52f, 0.5f } });   // beside her face: low by the fire the tail ran half the panel

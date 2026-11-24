@@ -89,3 +89,20 @@ TEST(ChromeLayout, PhotoMessageHoldsItsPictureAndText) {
     EXPECT_GT(l.cards[1].box.pos.y, photo.box.bottom());
     EXPECT_EQ(layout::screenOverflowError(s, { 300, 600 }, AFontManager::inst().getDefaultFont()), "");
 }
+
+/// The name line of a message is not cut by its card: his reply «→ Irina» over the one word «later» was drawn on a card
+/// as wide as «later», and the page cut it to «→ Irin» (ch2/Later, w24 b p. 79). The card is as wide as its name line.
+TEST(ChromeLayout, MessageCardHoldsItsNameLine) {
+    const auto font = AFontManager::inst().getDefaultFont();
+    for (const ScreenKind kind : { ScreenKind::PHONE, ScreenKind::CHAT }) {
+        for (const auto& [from, text] : { std::pair { "→ Irina", "later" }, std::pair { "→ Ира", "потом" }, std::pair { "→ Irina", "ok" } }) {
+            const Screen s { .kind = kind, .title = "09:05", .notifications = { { .from = from, .text = text, .mine = true } } };
+            const auto l = layoutPhone(s, { 300, 600 }, font);
+            ASSERT_EQ(l.cards.size(), 1u);
+            const auto& c = l.cards.front();
+            EXPECT_LE(draw::textWidth(l.from, c.from), c.box.size.x - l.inner * 2.f + 0.5f) << c.from << " over «" << text << "»";
+            EXPECT_LE(c.box.pos.x + c.box.size.x, 300.f) << c.from;
+            EXPECT_EQ(screenOverflowError(s, { 300, 600 }, font), "") << c.from;
+        }
+    }
+}

@@ -96,7 +96,7 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
     auto lap = co_await pick<ch4::Lap>(L, {
         { .text = "Отступить", .pick = ch4::LapBack {} },
         { .text = "Подразнить", .pick = ch4::LapTease {} },
-        { .text = "Остаться", .pick = ch4::LapStay {}, .visible = !blocked },
+        { .text = "Остаться", .pick = ch4::LapStay {}, .visible = !blocked, .crossedOut = true },   // blocked: struck through (docs/MECHANICS.md §2)
     });
     page();
     co_await match(lap,

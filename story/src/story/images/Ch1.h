@@ -19,12 +19,14 @@ KN_IMAGE(ch1, hall_clock);
 KN_IMAGE(ch1, stairs_slip);
 KN_IMAGE(ch1, stairs_catch);
 KN_IMAGE(ch1, stairs_catch_blush);
+KN_IMAGE(ch1, stairs_catch_calm);   // 1.3: he does not blush, he is busy catching her
 KN_IMAGE(ch1, tail);
 KN_IMAGE(ch1, towel);
 KN_IMAGE(ch1, lap);
 KN_IMAGE(ch1, towel_lean);   // «Давай ты сядешь»: she leans on his knee, the towel on her shoulders
 KN_IMAGE(ch1, purr);
 KN_IMAGE(ch1, face_red);
+KN_IMAGE(ch1, face_stoic);   // 1.4: he keeps a straight face (no blush)
 KN_IMAGE(ch1, face_red_hearts);
 KN_IMAGE(ch1, cat_paw);
 KN_IMAGE(ch1, kuni_name);

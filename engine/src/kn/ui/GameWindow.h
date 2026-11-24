@@ -15,12 +15,14 @@
 #include "kn/Director.h"
 #include "kn/Save.h"
 #include "kn/ui/GameView.h"
+#include "kn/ui/Veil.h"
 
 namespace kn {
 
 namespace ui {
 class TicTacToeView;
 class RaceView;
+class ClickerView;
 class CreditsView;
 class AchievementLayer;
 }
@@ -97,6 +99,7 @@ public:
     /// The tic-tac-toe being played, null when none is (aui-remote).
     [[nodiscard]] const _<ui::TicTacToeView>& ticTacToe() const noexcept { return mTicTacToe; }
     [[nodiscard]] const _<ui::RaceView>& raceView() const noexcept { return mRace; }
+    [[nodiscard]] const _<ui::ClickerView>& clicker() const noexcept { return mClicker; }
     /// Shows the «получено достижение» card of the achievement `id` of GameConfig without storing it (aui-remote);
     /// false if there is no such achievement.
     bool showAchievementCard(AStringView id);
@@ -184,10 +187,12 @@ private:
     _<GameView> mGame;
     _<ui::TicTacToeView> mTicTacToe;   // the minigame being played (aui-remote `game.tictactoe`)
     _<ui::RaceView> mRace;             // the race being driven (aui-remote `game.race`)
+    _<ui::ClickerView> mClicker;       // the clicker being fought (aui-remote `game.clicker`)
     _<ui::CreditsView> mCredits;       // the credits rolling (kn::credits)
     _<AViewContainer> mOverlay;   // menus / choices / ending card
     _<AView> mHud;                // quick menu strip
     _<ui::AchievementLayer> mAchievements;   // «получено достижение» cards at the bottom (kn::achievement)
+    _<ui::Veil> mVeil;            // the black of throughBlack, over everything
     _<AViewContainer> mAside;     // the buttons beside a gesture (Option::gesture): under the page, the page stays live
     _<AViewContainer> mSkipSlot;  // the «Пропуск» button of the strip (empty before the first ending)
     _<AViewContainer> mMenuSlot;  // the «Меню» button of the strip: made again when the language changes
@@ -236,6 +241,7 @@ private:
     void showPlayerChoice(const std::vector<AString>& options);
     void showInteraction(const Interaction& interaction);   // kn::interact: a gesture on the panel, no buttons
     void showRace(const RaceArgs& args);   // kn::race: the 3D race over the whole window
+    void showClicker(const ClickerArgs& args);   // kn::clicker: the fight over the whole window
     void showCredits(const CreditsArgs& args);   // kn::credits: the roll over the whole window, no HUD
     /// Forget the minigame on screen (kn::race, kn::ticTacToe): decided, or left for another chapter / the menu. A race
     /// left behind kept the page hidden under it (setOverlay: `mRace->covers()`), the next chapter came up black.
@@ -248,6 +254,10 @@ private:
     /// has no spaces to wrap at and stuck out of a phone.
     void showNotice(AString text, std::function<void()> onOk, AString path = {});
     void setOverlay(_<AView> content);
+    /// «Продолжить», «Загрузить», a chapter, a page of the history, a new game: the screen and the sound fade to black
+    /// and silence, `act` changes the scene there, then both fade in again. One after the other, never a cross-fade
+    /// (author, 2026-11-23). In `--dump` and `--edit` `act` runs at once.
+    void throughBlack(std::function<void()> act);
     void showGameMenu();
     void back();   // from a screen: to the game menu or the main menu
     void autosave();
@@ -256,6 +266,8 @@ private:
     void applySettings();
     /// `text` as the player sees it: starred out with the «Цензурировать мат» setting (kn::censorProfanity).
     [[nodiscard]] AString shown(AStringView text) const;
+    /// The hint under shown option `option` (kn::Option::hint) as the player sees it; empty when it has none.
+    [[nodiscard]] AString hintOf(size_t option) const;
     [[nodiscard]] bool inGame() const;
 };
 

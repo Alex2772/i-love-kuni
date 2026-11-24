@@ -17,9 +17,9 @@ Scene<> ch3Ignore(Ledger& L) {
 
     // the bottom row split, her anger then his smile (full-w8 leftovers: two strips again)
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::ch3::sofa_exam_night_vein, .focus = { 0.54f, 0.4f }, .zoom = 2.f });   // her anger vein
-    co_await kuni(Say { .text = "чё? ебанулся там совсем со своими кодами?", .at = Point { 0.3f, 0.14f }, .width = 0.5f, .tailAt = Point { 0.45f, 0.3f } });   // over her own head
+    co_await kuni(Say { .text = "чё? ебанулся там совсем со своими кодами?", .at = Point { 0.275f, 0.05f }, .width = 0.52f, .tailAt = Point { 0.45f, 0.3f } });   // left of her head: over it its bottom lay on her ear (w34 b p. 99)
     panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::ch3::sofa_exam_night, .focus = { 0.72f, 0.35f }, .zoom = 2.f });
-    co_await papik(Say { .text = "Да нет. Просто.", .at = Point { 0.3f, 0.12f }, .tailAt = Point { 0.5f, 0.3f } });
+    co_await papik(Say { .text = "Да нет. Просто.", .at = Point { 0.55f, 0.12f }, .tailAt = Point { 0.5f, 0.3f } });
     co_await narrate("Он смеётся. По-доброму. Как будто она сдала экзамен.", Point { 0.5f, 0.85f });
 }
 

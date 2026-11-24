@@ -150,8 +150,9 @@ struct Issue {
     std::string what;
 };
 
-/// The tail of a line shows less than this share of its font size past the balloon: the reader sees none.
-constexpr float TAIL_SHOWS = 0.3f;
+/// The tail of a line shows less than this share of its font size past the balloon: the reader sees none. 0.3 let
+/// through a nub, and her close-up line read as tailless (w22 a p51; kn::layout::MIN_TAIL is a font size now)
+constexpr float TAIL_SHOWS = 0.45f;
 
 /// How far past its panel border a trail circle may reach, px: the outline's antialiasing.
 constexpr float TRAIL_SLACK = 1.f;
@@ -312,7 +313,7 @@ std::vector<Issue> tailIssues() {
                     const auto& [box, tail, ordered] = layout.bubbles[bi];
                     if (!tail || b.noTail || kn::layout::balloonOval(b.kind).scale == 0) continue;
                     const float fontSize = float(fonts.of(b.kind).size);
-                    const auto shape = kn::layout::tailShape(b.kind, box.size * 0.5f, *tail - box.center(), fontSize, kn::layout::tailsOffPanel(b));
+                    const auto shape = kn::layout::tailShape(b.kind, box.size * 0.5f, *tail - box.center(), fontSize, kn::layout::tailByHand(b));
                     const auto what = quote(b.text) + " of " + b.speaker.toStdString() + " (" + p.bg.toStdString() + ")";
                     if (const auto out = trailLeavesPanel(shape, box, layout.rect.size)) {
                         add({ .kind = "TRAIL_OUT", .where = shortOrigin(b.origin),
@@ -331,7 +332,7 @@ std::vector<Issue> tailIssues() {
                         if (j >= layout.bubbles.size() || !layout.bubbles[j].tail || p.bubbles[j].noTail) return false;
                         const auto& o = layout.bubbles[j];
                         const float size = float(fonts.of(p.bubbles[j].kind).size);
-                        return kn::layout::tailShape(p.bubbles[j].kind, o.box.size * 0.5f, *o.tail - o.box.center(), size, kn::layout::tailsOffPanel(p.bubbles[j])).shows() >= size * TAIL_SHOWS;
+                        return kn::layout::tailShape(p.bubbles[j].kind, o.box.size * 0.5f, *o.tail - o.box.center(), size, kn::layout::tailByHand(p.bubbles[j])).shows() >= size * TAIL_SHOWS;
                     });
                     if (chainShows) continue;
                     for (size_t j : chain) {

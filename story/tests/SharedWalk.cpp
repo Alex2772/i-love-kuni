@@ -60,6 +60,15 @@ size_t add(const char* test, Factory factory, Where where) {
     return registry().size() - 1;
 }
 
+std::vector<AString> checkedTests() {
+    std::vector<AString> out;
+    for (const auto& c : registry()) {
+        const auto* fn = c.factory.target<kn::ExploreCheck (*)()>();
+        if (!fn || *fn != &noCheck) out.push_back(c.test);
+    }
+    return out;
+}
+
 const Reports& reports(size_t id) {
     static const std::vector<Reports> all = run();
     return all.at(id);

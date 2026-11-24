@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Story.h"
+#include "Runaway.h"
 
 #include <cstdint>
 #include <functional>
@@ -106,6 +107,8 @@ public:
     [[nodiscard]] const std::vector<AString>& crossedOutOptions() const noexcept { return mCrossedOut; }
     /// How the current choice is drawn (UI only, not in the save).
     [[nodiscard]] const ChoiceStyle& choiceStyle() const noexcept { return mChoiceStyle; }
+    /// How many times the button of shown option `option` still runs away (kn::runaway); 0: a plain button.
+    [[nodiscard]] int runawayDodges(size_t option) const;
     [[nodiscard]] const AString& music() const noexcept { return mMusic; }
     /// The toasts of the last step («Куни это запомнит.»), as StepResult::toasts gave them: the checks of a walk see them.
     [[nodiscard]] const std::vector<AString>& toasts() const noexcept { return mToasts; }
@@ -160,6 +163,7 @@ public:
     void suspendChoice(std::vector<AString> options, std::vector<AString> crossedOut, ChoiceStyle style,
                        std::coroutine_handle<> h);
     size_t takeChoice();
+    void setRunaway(Runaway button) { mRunawayNext.push_back(std::move(button)); }
     void suspendEnding(EndingArgs args, std::coroutine_handle<> h);
     void suspendMenu();
     void unlock(AString id) { mPending.unlocks.push_back(std::move(id)); }
@@ -195,6 +199,8 @@ private:
     std::vector<AString> mCrossedOut;
     std::vector<AString> mToasts;
     ChoiceStyle mChoiceStyle;
+    std::vector<Runaway> mRunawayNext;   // announced by kn::runaway, taken by the next choice
+    std::vector<Runaway> mRunaway;       // of the current choice
     AOptional<size_t> mChosen;
     AString mMusic;
     bool mLooping = false;   // a looping sound is on; ends with the panel
@@ -271,7 +277,8 @@ struct ExploreReport {
 /// processes ate 30 GB each and took the machine down (2026-11-21, KN_SANDBOX(race)).
 inline constexpr size_t MAX_CHOICES_PER_PATH = 2000;
 
-/// Walks all branches by replaying choice prefixes (DFS). Clicks are passed automatically.
+/// Walks all branches by replaying choice prefixes (DFS). Clicks are passed automatically. The paths are replayed on
+/// KN_TEST_THREADS threads (half the cores by default); the report is the same as of one thread.
 ExploreReport explore(const Director::Entry& entry, size_t maxPaths = 20000, uint64_t maxStepsPerPath = 1'000'000);
 
 /**

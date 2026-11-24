@@ -9,7 +9,7 @@ namespace sc = story::screens::ch4;
 
 namespace story {
 
-Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall) {
+Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall, bool workshop) {
     const bool heard = std::holds_alternative<ch4::NikaHeard>(nikaCall);
     page(Transition::FADE);   // time passes (w14: through the black)
     // one tall frame of the phone, the note is written on it: two frames cut it either at the top or at the bottom
@@ -19,17 +19,20 @@ Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall) {
     co_await narrate("Ночью он открывает заметки. Одна строчка.");
 
     auto note = co_await pick<ch4::NoteChoice>(L, {
-        { .text = "Про Куню: «спит у меня на коленях в машине»", .pick = ch4::NoteKuni {} },
+        // no car and no workshop when he stayed home: her note is that day, Yara is a stranger, Irina said nothing
+        { .text = "Про Куню: «спит у меня на коленях в машине»", .pick = ch4::NoteKuni {}, .visible = workshop },
+        { .text = "Про Куню: «целый день дома, и ей не скучно»", .pick = ch4::NoteKuniHome {}, .visible = !workshop },
         { .text = heard ? "Про Нику: «просто слушать, не советовать»" : "Про Нику: «научрук Савельев. ненавидит»",
           .pick = ch4::NoteNika {} },
-        { .text = "Про Яру: «шлем, синий металлик, уши на трафарете»", .pick = ch4::NoteYara {} },
-        { .text = "Про Ирину: «к 30 не знает, чего хочет»", .pick = ch4::NoteIrina {} },
+        { .text = "Про Яру: «шлем, синий металлик, уши на трафарете»", .pick = ch4::NoteYara {}, .visible = workshop },
+        { .text = "Про Ирину: «к 30 не знает, чего хочет»", .pick = ch4::NoteIrina {}, .visible = workshop },
     });
     const AString line = match(
         note,
         // no «Куня:» prefix: the note is «про Куню» (as in chapters 2–3), and she reads the very same line in
         // Inv3Notes.cpp (reader wave w5-C: p26 and p37 showed one note two ways)
         [](ch4::NoteKuni) -> AString { return "спит у меня на коленях в машине"; },
+        [](ch4::NoteKuniHome) -> AString { return "целый день дома, и ей не скучно"; },
         [&](ch4::NoteNika) -> AString {
             return heard ? "Ника: просто слушать, не советовать. научрук Савельев. ненавидит" : "Ника: научрук Савельев. ненавидит";
         },
@@ -45,5 +48,5 @@ Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall) {
 
 KN_SANDBOX(ch4_note) {
     story::Ledger L;
-    co_await story::ch4Note(L, story::ch4::NikaHeard {});
+    co_await story::ch4Note(L, story::ch4::NikaHeard {}, true);
 }

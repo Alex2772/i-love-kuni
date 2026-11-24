@@ -24,7 +24,7 @@ Scene<Inv3Result> interlude3(Ledger& L, const Ch1Result& ch1, const Ch4Result& c
     co_await nameInHisNotes(L);   // 🚫 «БАН» hook: the only place she can write ■■■■ into his notes
     r.freeze = co_await inv3Centimetre(L);
     // (the page above is one full panel: the notes screen)
-    co_await inv3Shirt(r);
+    co_await inv3Shirt(r, ch4.workshop());
     co_return r;
 }
 
@@ -40,4 +40,12 @@ KN_SANDBOX(inv3) {
     L.notes.add(story::Note::KUNI_CAR_LAP);
     L.said(4);
     co_await story::interlude3(L, story::Ch1Result {}, story::Ch4Result {});
+}
+
+/// He stayed home in chapter 5 (ch4/Morning.cpp): no car, no Yara in his notes.
+KN_SANDBOX(inv3_home) {
+    story::Ledger L;
+    L.notes.add(story::Note::KUNI_HOME_DAY);
+    L.said(4);
+    co_await story::interlude3(L, story::Ch1Result {}, story::Ch4Result { .airbrush = story::ch4::AirbrushStay {} });
 }

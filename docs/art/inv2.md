@@ -82,10 +82,11 @@
 - screen: 0.36 0.21 0.172 0.50 -18
 
 ### grey_hover_bed
+Only her hand with the phone: her second hand over the button read as an artifact (author 2026-11-24, Template.cpp:21).
 - gen: ref, 1216x832
 - time: night
 - refs: grey_glove_bed
-- prompt: {EDIT_STYLE} Remove the grey-gloved hand and grey sleeve completely. Instead her own other bare hand (black oversized shirt sleeve at the wrist, exactly five fingers) comes in from the right and its index finger hovers just above the grey button, hesitating. No gloves anywhere. {HANDS}
+- prompt: {EDIT_STYLE} Remove the grey-gloved hand and the grey sleeve completely, and no other hand comes in instead: only her one hand holding the smartphone stays, exactly as it is, with the oversized black shirt sleeve at its wrist in the bottom right. Where the glove and sleeve were, the brown blanket and the dark bedroom continue. No second hand, no extra fingers, no gloves anywhere. {HANDS} {IPHONE}
 - screen: 0.36 0.21 0.172 0.50 -18
 
 ### hall_tail
@@ -169,19 +170,18 @@ Her face close up over the phone in bed (repeated_frame_debt: inv2/phone_bed on 
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
 
 ### phone_bed_top
-She lies on her back holding the phone above her face, seen from above (repeated_frame_debt: inv2/phone_bed, 2026-11-14).
-- gen: edit phone_bed_top_oldphone
-- refs: docs/props/iphone/iphone-back.webp
-- prompt: {EDIT_STYLE} Change ONLY the smartphone in the girl's hands: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place and the same angle as the old phone, dark graphite titanium (not gold, not beige); the back is plain, with NO Apple logo and no other mark on it. Keep EVERYTHING else exactly as it is: the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; she lies on her back in the bed, her face, black shirt and hands; the pillow, the blanket, the candle, the bed, the light and the framing. Exactly one such phone. No text, no letters.
+She lies on her back holding the phone above her face, seen from above (repeated_frame_debt: inv2/phone_bed, 2026-11-14). Redrawn whole (author 2026-11-23: the old iPhone looked pasted on at the last moment): an edit of phone_bed_ceiling, her eyes on the screen instead of the ceiling.
+- gen: edit phone_bed_ceiling
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change ONLY her eyes: she now looks up at the phone screen she holds above her (her eyes turned up toward the phone, its glow in her eyes), calm, a little sleepy. Keep the phone, her hands, her hair colour (dark navy-blue with lighter sky-blue tips, exactly as in the input, not teal), the face, the bed and the light exactly as they are. {HANDS}
 - time: night
-- kuni: 0.6 0.5
-
+- kuni: 0.72 0.5
 ### phone_flat_hand
-The flat phone in her hands: the same straight-on screen as phone_flat, her fingers in the oversized black shirt sleeves on its edges, so the chat panel is not the same frame on every page (repeated_frame_debt: inv2/phone_flat, 2026-11-14).
+The flat phone in her hands: the same straight-on screen as phone_flat, her fingers in the oversized black shirt sleeves on its edges, so the chat panel is not the same frame on every page (repeated_frame_debt: inv2/phone_flat, 2026-11-14). w24 d: под телефоном вышли лишние кисти/тёмное пятно — только две руки, больше ничего.
 - gen: edit phone_flat
 - time: night
-- prompt: {EDIT_STYLE} Keep the phone exactly as it is: the same size, the same position, the same straight-on flat view and the same completely blank pale grey screen with nothing on it; the screen must not be covered anywhere. Add only her hands holding it from below: the phone is lifted a little, and the small fingertips of a girl's two hands hold it by its bottom corners and its bottom edge only, the fingers and thumbs stay entirely OUTSIDE the screen, below and beside the phone, nothing overlaps the glass; the cuffs of an oversized black men's shirt hanging over her hands up to the knuckles. A little more of the dark warm bedroom shadow and a soft rumpled blanket shows behind the bottom corners. {HANDS} No text, no letters. {IPHONE}
-- screen: 0.13 0.03 0.74 0.63
+- prompt: {EDIT_STYLE} Keep the phone exactly as it is: the same size, the same position, the same straight-on flat view and the same completely blank pale grey screen with nothing on it; the screen must not be covered anywhere. Add only her two hands holding it, and nothing else: exactly two hands, one at each bottom corner. Each hand shows only its thumb pressed on the bottom corner of the phone frame and the tip of one finger beside it, the rest of the hand hidden in the cuff of an oversized black men's shirt sleeve that comes in from the bottom-left and the bottom-right corner of the picture. Under and between the two sleeves, below the phone, there is only the dark warm bedroom shadow and a soft rumpled blanket: no other hands, no extra fingers, no dark shapes, no palms under the phone. The fingers and thumbs stay OUTSIDE the screen, nothing overlaps the glass. {HANDS} No text, no letters. {IPHONE}
+- screen: 0.235 0.035 0.53 0.72
 
 ## Дозаказ после читательского прогона full-w6-B
 
@@ -193,13 +193,12 @@ The flat phone in her hands: the same straight-on screen as phone_flat, her fing
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
 
 ### phone_bed_ceiling
-phone_bed_top with her canon hair: the edit drifted to light teal (full-w6-B, стр. 56–57; memory «Kuni hair drift»: hair-only edit).
-- gen: edit phone_bed_ceiling_oldphone
-- refs: docs/props/iphone/iphone-back.webp
-- prompt: {EDIT_STYLE} Change ONLY the smartphone in the girl's hands: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: the catgirl's long dark navy-blue hair with lighter blue tips keeps exactly its colour and shape (not teal, not lighter), her face, blue eyes, ears, maid headband, choker with the bell, clothes and pose stay the same; she lies on her back in the bed, her face, black shirt and hands; the pillow, the blanket, the candle, the bed, the light and the framing. Exactly one such phone. No text, no letters.
+She lies on her back in bed seen from straight above, the phone held up over her chest, her eyes drifted off it to the ceiling. Redrawn whole from references (author 2026-11-23: the old iPhone looked pasted flat onto her chest at the last moment, fingers around it not holding it); the old frames stay as `*_oldphone` bases.
+- gen: ref, 1216x832
+- refs: docs/locations/mansion/kuni_room.webp docs/characters/kuni/kuni-shirt.png docs/characters/kuni/kuni-face.png docs/props/iphone/iphone-back.webp
+- prompt: {STYLE} Kuni's bedroom as in the first image, at night in the dark, seen with the camera straight from above the bed: the bed with its dark iron head along the top edge, a brown pillow and a brown blanket, a night table with one low candle at the upper right, dark wooden floor around; her head on the pillow at the middle right of the frame, her body along the bed toward the left, the blanket covers her from the waist down to beyond her feet (no legs, no feet, no knees visible, only the smooth blanket). The girl ({KUNI}, {KSHIRT}) lies on her back under the blanket up to her waist, her long hair spread over the pillow. She holds the smartphone up in the air up in the air with BOTH small hands, about a forearm's length above her chest, elbows resting on the mattress at her sides, the phone tilted toward her face, so it is clearly in the air and not lying on her chest; the phone and her hands are drawn at their real small size, about as long as her face, no wide-angle distortion, no giant foreground hand; and casts a small soft shadow on the shirt. The phone's back faces the camera, held naturally: the fingers of both hands wrap around its back and sides, the thumbs out of sight on the screen side, the hands in correct perspective with the phone, part of one drawing, the same line work and the same shading. Its screen glow (we do not see the screen) lights her face, chin and fingers from below with a cold pale light. Her eyes have drifted off the phone up to the ceiling, thoughtful, a little sad, ears relaxed on the pillow. {IPHONE}: the back exactly like the phone in the fourth image, dark graphite titanium, a square camera bump with exactly three round lenses in a triangle and a small flash, no logo. Exactly one phone. {HANDS}
 - time: night
-- kuni: 0.6 0.5
-
+- kuni: 0.72 0.5
 ### grey_glove_pale_oldphone
 Прежняя `grey_glove_pale` (файл в `art/base/inv2/`): телефон не по канону (толстые рамки с прорезью динамика, коричнево-золотой корпус); база правки телефона (автор, 2026-11-22).
 - gen: edit grey_glove

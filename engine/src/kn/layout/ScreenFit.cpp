@@ -19,6 +19,12 @@ AFontStyle sized(const _<AFont>& font, float px) {
 }   // namespace
 
 namespace {
+/// The name line of a card: the name, and the time right-aligned a gap after it.
+float nameLineWidth(const PhoneLayout& l, const AString& from, const AString& time) {
+    if (time.empty()) return draw::textWidth(l.from, from);
+    return draw::textWidth(l.from, from) + float(l.from.size) + draw::textWidth(l.from, time);
+}
+
 PhoneLayout layoutPhoneAt(const Screen& s, glm::vec2 size, const _<AFont>& font, float k) {
     PhoneLayout l;
     l.scale = k;
@@ -67,9 +73,9 @@ PhoneLayout layoutPhoneAt(const Screen& s, glm::vec2 size, const _<AFont>& font,
         const AString from = chat && n.from == s.title ? AString {} : n.from;
         const bool nameLine = !from.empty() || !n.time.empty();
         const float nameH = nameLine ? float(l.from.size) * 1.3f : 0.f;
-        if (bubble && !n.time.empty()) {   // the name and the time side by side
-            const float gap = float(l.from.size);
-            w = glm::min(maxW, glm::max(w, draw::textWidth(l.from, from) + gap + draw::textWidth(l.from, n.time) + l.inner * 2.f + 1.f));
+        if (bubble && nameLine) {   // the name (and the time beside it) is not cut by a card as wide as a short text:
+            // «→ Irina» over «later» came out «→ Irin» (w24 b p. 79)
+            w = glm::min(full, glm::max(w, nameLineWidth(l, from, n.time) + l.inner * 2.f + 1.f));   // a long name may take the whole row
         }
         const float photoH = n.image.empty() ? 0.f : (w - l.inner * 2.f) / PHOTO_ASPECT;
         const float photoGap = photoH > 0 && !lines.empty() ? l.inner : 0.f;
@@ -103,6 +109,12 @@ AString screenOverflowError(const Screen& screen, glm::vec2 size, const _<AFont>
     auto l = layoutPhone(screen, size, font);
     for (size_t i = 0; i < l.cards.size(); ++i) {
         float bottom = l.cards[i].box.pos.y + l.cards[i].box.size.y;
+        const auto& c = l.cards[i];
+        if (!c.status && nameLineWidth(l, c.from, c.time) > c.box.size.x - l.inner * 2.f + 0.5f) {
+            return "phone screen: the name line «" + c.from + "» of message " + AString::number(i + 1) + " («" +
+                   screen.notifications[i].text + "») is cut by its card (" + AString::number(int(size.x)) + "x" +
+                   AString::number(int(size.y)) + "): a shorter name";
+        }
         if (bottom > (l.button.size.y > 0 ? l.button.pos.y : size.y)) {   // does not fit even at the smallest readable text
             return "phone screen: message " + AString::number(i + 1) + " of " + AString::number(l.cards.size()) + " («" +
                    screen.notifications[i].text + "») ends " + AString::number(int(bottom - size.y)) +

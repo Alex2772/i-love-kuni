@@ -37,7 +37,7 @@ Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
     screen(handLine({ "Записывай только то,", "что важно хозяину" }));
     sound("page");
     co_await narrate("Только на первой странице — чужой ровный почерк.", Point { 0.53f, 0.24f }, 0.45f);   // a column at the top, lower than «В ящике стола…» read before it, not a strip (w16 a)
-    co_await kuni(Say { .text = "Хозяину? Это кто тут хозяин-то нашёлся?", .at = Point { 0.7f, 0.84f }, .tailAt = Point { 1.f, 0.62f } });   // under the line, to her hand off the right edge
+    co_await kuni(Say { .text = "Хозяину? Это кто тут хозяин-то нашёлся?", .at = Point { 0.46f, 0.79f }, .width = 0.5f, .tailAt = Point { 1.f, 0.62f } });   // under the line, to her hand off the right edge; a column under «Только на первой странице…», not sticking out right of it (passed zone, 2026-11-23)
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::inv1::diary_written_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1199f });   // the line and its «мне» whole (w3a, item 5)
     // ✋ she strikes the word through herself (kn::interact): a stroke along «хозяину», then her «мне» after it
     screen(handLine({ "Записывай только то,", "что важно хозяину" }));

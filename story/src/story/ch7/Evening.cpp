@@ -51,10 +51,10 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
                 panel({ .rect = { 0, 0, 0.5f, 1 }, .bg = her, .focus = { 0.51f, 0.45f } });
                 if (with) {
                     // 💀 SELF_LOW: no flirt, as on the hands page
-                    co_await kuni(Say { .text = fading(L) ? "три недели. хорошо. буду на экране." : "три недели? успею придумать, как посимпотичнее висеть на экране~", .at = Point { 0.5f, 0.15f }, .width = 0.8f, .tailAt = Point { 0.45f, 0.25f } });   // wide and low over her head: the tall oval lay on her ears (w16 e)
+                    co_await kuni(Say { .text = fading(L) ? "три недели. хорошо. буду на экране." : "три недели? успею придумать, как посимпатичнее отображаться на экране~", .at = Point { 0.5f, 0.15f }, .width = 0.8f, .tailAt = Point { 0.45f, 0.25f } });   // wide and low over her head: the tall oval lay on her ears (w16 e)
                     co_await narrate("До пятницы ещё жить и жить.", Point { 0.5f, 0.92f }, 0.6f);
                 } else {
-                    co_await kuni(Say { .text = "…экраном вниз. поняла.", .kind = BubbleKind::WHISPER, .at = Point { 0.5f, 0.09f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.22f } });   // a column: at 0.85 the one-line whisper was a banner (layout pass 1)
+                    co_await kuni(Say { .text = "…экраном вниз. поняла.", .kind = BubbleKind::WHISPER, .at = Point { 0.567f, 0.1f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.22f } });   // a column: at 0.85 the one-line whisper was a banner (layout pass 1)
                     co_await narrate("До пятницы ещё три недели. Она уже считает.", Point { 0.5f, 0.93f }, 0.85f);
                 }
             }
@@ -67,8 +67,8 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         // the decision, shown: «сначала дорисую» and the phone face down → her gone (m1, both readers: «пошёл ли он?»)
         page();
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = hair(L, img::ch7::phone_irl_kuni_sit, img::ch7::phone_irl_kuni_sit_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
-        co_await papik(Say { .text = "сначала портрет дорисую. потом Барсуку отвечу.", .at = Point { 0.225f, 0.425f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.55f } });   // left of the phone, off her head on the screen
-        co_await kuni(Say { .text = "…ага, ну-ну", .kind = BubbleKind::WHISPER, .at = Point { 0.375f, 0.7f }, .tailAt = Point { 0.462f, 0.561f } });
+        co_await papik(Say { .text = "сначала портрет дорисую. потом Барсуку отвечу.", .at = Point { 0.167f, 0.383f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.55f } });   // left of the phone, off her head on the screen
+        co_await kuni(Say { .text = "…ага, ну-ну", .kind = BubbleKind::WHISPER, .at = Point { 0.217f, 0.65f }, .tailAt = Point { 0.462f, 0.561f } });
         // on the bed, where the portrait loop finds it (kamori_easel); the windowsill phone_down made it wander (w5 I1, both)
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::phone_down_bed, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });
         // «её больше нет» came a page before her «…ладно.» from this phone (full-w6-I1 p26→p27, both readers): only the edge
@@ -81,7 +81,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         for (;;) {
             co_await c7Portrait(L, streak);
             if (streak >= T::kamoriStreak) {
-                co_await pseudoKamori(L);
+                co_await pseudoKamori(L, ch4.workshop());
                 co_return ch7::Party {};
             }
             auto more = co_await choose<ch7::Kamori>(L, {

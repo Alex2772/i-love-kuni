@@ -28,12 +28,12 @@ Scene<> answer(const ch5::MeiChat& mei) {
         // «скучаю» is hers first (the second message above), his answer is a reply, not a hearing (wave 2 D: «вслух»?)
         // the one false note of the trap, readable (wave 3 D: «откуда она знает, как у него пахнет после дождя?»): she
         // «remembers» what he never told her, he lets it go. The narration answers the reader's question, the trap stays
-        screen(sc::chat("23:51", { { "Мэй", "ой. не ожидала) спасибо" },
+        screen(sc::chat("18:51", { { "Мэй", "ой. не ожидала) спасибо" },
                                    { "Мэй", "приезжай в отпуск? покажу рынок тканей. там пахнет, как у тебя после дождя. ты же рассказывал)" } }));
         screenArea(PHONE_SCREEN);
         co_await narrate("Про дождь он ей не рассказывал. Но не поправляет: вдруг сам забыл.", Point { 0.38f, 0.89f }, 0.72f);   // layout pass 1: at 0.88 it ran out of the panel bottom; narrower, bottom left under her messages, not a strip (w13 c)
     } else {
-        screen(sc::chat("23:51", { { "Мэй", "конечно. я никуда не спешу)" },
+        screen(sc::chat("18:51", { { "Мэй", "конечно. я никуда не спешу)" },
                                    { "Мэй", "у меня просто такое чувство, что я тебя давно знаю. странно, да?" } }));
         screenArea(PHONE_SCREEN);
         co_await narrate("Он не отвечает. Телефон на живот, глаза в потолок.", Point { 0.5f, 0.86f }, 0.9f);
@@ -52,15 +52,17 @@ Scene<ch5::MeiChat> ch5Mei(Ledger& L) {
     sound("buzz");
     // the whole phone with its clock, nothing over the messages (wave 1 D: the thought covered them)
     panel({ .rect = { 0.45f, 0, 0.55f, 0.6f }, .bg = img::ch4::phone_night, .focus = { 0.53f, 0.42f } });
-    screen(sc::chat("23:48", { { "Мэй", "🎙 голосовое, 0:42" },
+    // 18:48 his time is 23:48 in Singapore (Moscow+5): «весь вечер молчал» is her evening over, not his night (w23 e)
+    screen(sc::chat("18:48", { { "Мэй", "🎙 голосовое, 0:42" },
                                { "Мэй", "ты весь вечер молчал. вдруг устал. я немножко скучаю, кстати)" },
                                { "Мэй", "не пиши, если не хочется. просто знай, что я тут)" } }));
     screenArea(PHONE_SCREEN);
-    co_await narrate("Мэй из Сингапура. Голосовое. Ни одной просьбы.", Point { 0.8f, 0.1f }, 0.36f);   // a column top right, above his fingers, off the screen (w20 c)
+    co_await narrate("Мэй из Сингапура. Голосовое. Ни одной просьбы.", Point { 0.87f, 0.15f }, 0.28f);   // a column top right, above his fingers, right of the screen: wider, it hid «голосовое, 0:42» (w20 c, w25 c)
     co_await sfx("вжжж", Point { 0.3f, 0.88f });   // on his sleeve under the phone: at the top-left corner it was cut by the page edge in both languages (layout pass 3)
-    panel({ .rect = { 0, 0, 0.45f, 0.3f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.33f }, .zoom = 2.2f });
-    panel({ .rect = { 0, 0.3f, 0.45f, 0.3f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.5f }, .zoom = 2.f });
-    co_await papik(Say { .text = "Спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.62f }, .width = 0.86f, .tailAt = Point { 1.05f, 0.62f } });   // from him: off the right, to his hand with the phone (w20 c: after her messages)
+    panel({ .rect = { 0, 0, 0.45f, 0.25f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.33f }, .zoom = 2.2f });
+    // her face high in a taller frame, his thought under her chin: on the close-up it lay on her mouth (w25 c)
+    panel({ .rect = { 0, 0.25f, 0.45f, 0.35f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.49f }, .zoom = 1.4f });
+    co_await papik(Say { .text = "Спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.7f }, .width = 0.86f, .tailAt = Point { 1.05f, 0.7f } });   // from him: off the right, to his hand with the phone (w20 c: after her messages)
     auto mei = co_await choose<ch5::MeiChat>(L, {
         { .text = "«И я скучаю»", .pick = ch5::MeiMissed {} },
         { .text = "«Давай не торопиться»", .pick = ch5::MeiSlow {} },

@@ -30,9 +30,9 @@ Scene<> girlfriend() {
 }
 
 Scene<> drop() {
-    co_await narrate("Он сбрасывает. Не дослушав.", Point { 0.8436f, 0.0932f });
-    co_await kuni(Say { .text = "это мама была", .at = Point { 0.18f, 0.2f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.3f } });   // she, with the towel, left of the frame
-    co_await papik(Say { .text = "Я знаю", .at = Point { 0.3f, 0.6f }, .width = 0.2f, .tailAt = Point { 0.34f, 1.05f } });   // under hers, from his hand with the phone off the bottom: from the right it stood right of her line (Story.NoBoxRightOfOrAboveAnEarlierOne)
+    co_await narrate("Он сбрасывает. Не дослушав.", Point { 0.833f, 0.133f });
+    co_await kuni(Say { .text = "это мама была", .at = Point { 0.2f, 0.2f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.3f } });   // she, with the towel, left of the frame
+    co_await papik(Say { .text = "Я знаю", .at = Point { 0.3f, 0.917f }, .width = 0.2f, .tailAt = Point { 0.34f, 1.05f } });   // under hers, from his hand with the phone off the bottom: from the right it stood right of her line (Story.NoBoxRightOfOrAboveAnEarlierOne)
 }
 
 }   // namespace
@@ -59,7 +59,7 @@ Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair&
     panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::ch5::phone_speaker, .focus = { 0.5091f, 0.5711f }, .zoom = 1.3f });
     music("tension");
     co_await mom(Say { .text = "ну как ты там? нашёл кого-нибудь?", .at = Point { 0.625f, 0.23f }, .tailAt = Point { 0.675f, 0.7875f } });   // a bit lower, off the long caption of the towel frame above, now on the right (w16 c)
-    co_await mom(Say { .text = "когда уже настоящую найдёшь?", .at = Point { 0.41f, 0.37f }, .join = true, .noTail = true });   // joined to her first line: one voice, one tail (w13 c)
+    co_await mom(Say { .text = "когда уже настоящую найдёшь?", .at = Point { 0.385f, 0.4f }, .join = true, .noTail = true });   // joined to her first line: one voice, one tail (w13 c)
     co_await mom(Say { .text = "а работаешь-то ты кем, скажи наконец?", .at = Point { 0.25f, 0.69f }, .join = true, .noTail = true });   // the phone on the table; higher: ran out of the panel bottom (layout pass 1); the pair a bit apart: in English the two texts ran into each other (layout pass 3); touching the moved «когда уже…» (w13 c)
 
     // gloom over her, her hands stop (wave 7 D: «"Настоящую".» over a calm face)

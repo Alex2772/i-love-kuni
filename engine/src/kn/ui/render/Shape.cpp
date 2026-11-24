@@ -227,7 +227,7 @@ ShapeImage paint(const std::vector<SdLayer>& layers, float scale) {
     uint8_t* const data = reinterpret_cast<uint8_t*>(image.modifiableBuffer().data());
     auto tileRows = [&](uint32_t ty0, uint32_t ty1) {
         std::vector<Reach> reaches(shapes.size());
-        std::vector<std::vector<uint32_t>> near(shapes.size());   // per shape: its primitives near the tile
+        std::vector<std::vector<uint32_t>> nearParts(shapes.size());   // per shape: its primitives near the tile (not `near`: windef.h #defines it)
         std::vector<float> dist(shapes.size());
         for (uint32_t ty = ty0; ty < ty1; ++ty) {
             for (uint32_t tx = 0; tx < tiles.x; ++tx) {
@@ -240,7 +240,7 @@ ShapeImage paint(const std::vector<SdLayer>& layers, float scale) {
                 bool uniform = true;
                 for (size_t i = 0; i < shapes.size(); ++i) {
                     const auto& parts = shapes[i]->parts;
-                    near[i].clear();
+                    nearParts[i].clear();
                     reaches[i] = Reach::OUTSIDE;
                     for (uint32_t k = 0; k < parts.size(); ++k) {
                         // primitives are convex: the corners deep inside it are the whole tile deep inside
@@ -250,9 +250,9 @@ ShapeImage paint(const std::vector<SdLayer>& layers, float scale) {
                             reaches[i] = Reach::INSIDE;
                             break;
                         }
-                        if (boxGap(boxes[i][k].first, boxes[i][k].second, p0, p1) < reach) near[i].push_back(k);
+                        if (boxGap(boxes[i][k].first, boxes[i][k].second, p0, p1) < reach) nearParts[i].push_back(k);
                     }
-                    if (reaches[i] == Reach::OUTSIDE && !near[i].empty()) {
+                    if (reaches[i] == Reach::OUTSIDE && !nearParts[i].empty()) {
                         reaches[i] = Reach::EDGE;
                         uniform = false;
                     }
@@ -273,7 +273,7 @@ ShapeImage paint(const std::vector<SdLayer>& layers, float scale) {
                         for (size_t i = 0; i < shapes.size(); ++i) {
                             if (reaches[i] != Reach::EDGE) continue;
                             float d = std::numeric_limits<float>::max();
-                            for (uint32_t k : near[i]) d = glm::min(d, sd(shapes[i]->parts[k], p));
+                            for (uint32_t k : nearParts[i]) d = glm::min(d, sd(shapes[i]->parts[k], p));
                             dist[i] = d;
                         }
                         *out++ = painter(dist, p);

@@ -1,0 +1,10 @@
+# Choices.EveryFactWrittenIsRead (ChoicesTest.cpp): Notes / Moments / Diary entries that are written and read nowhere
+# (counting them in isAboutKuni is not reading them). A choice that writes one has no consequence: give each a reader
+# (ch6 Peek, ch7 Party, Remember, an epilogue) or drop it, then delete its line (reports/choices_audit.md §4 «Заметки», §5.6).
+# Note::KUNI_ATE is not here: Ledger::kept reads it (the edge offers her the moment she has not kept).
+Note::ASK_HER
+Note::DENTIST
+Note::GPU
+Note::KUNI_DELETER
+Note::NIKA_AVATAR
+Note::YARA_LAW

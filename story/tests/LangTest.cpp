@@ -9,7 +9,7 @@
 // KN_LANG_WRITE=1 rewrites the table: new texts are added in story order with an empty `en`, the translations are kept,
 // a translated text the story no longer has becomes `@!` (stale: kept to be reused for its edited twin, never shown).
 // Lang.TableCoversTheStory reports what is missing and untranslated; it fails on it once STRICT is on (the English
-// version ships).
+// version ships). Lang.EveryLiveEntryIsTranslated fails on an entry of the table with an empty `en` right away.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
@@ -75,6 +75,7 @@ struct Collector {
             }
             for (const auto& o : d.options()) texts->add(o, newest, "choice");
             for (const auto& o : d.crossedOutOptions()) texts->add(o, newest, "choice");
+            for (const auto& h : d.choiceStyle().hints) texts->add(h, newest, "choice");
         }
         if (d.wait() == kn::Wait::ENDING) texts->add(d.ending().title, "ending");
         return {};
@@ -344,7 +345,38 @@ bool hasChatBracket(std::string_view text) {
     return false;
 }
 
+/// The line each entry of parseLangTable starts on (its `@` header), 1-based, in the same order.
+std::vector<size_t> headerLines(const std::string& text) {
+    std::vector<size_t> out;
+    std::istringstream in(text);
+    size_t n = 0;
+    for (std::string line; std::getline(in, line);) {
+        ++n;
+        if (line.starts_with('@')) out.push_back(n);
+    }
+    return out;
+}
+
 }   // namespace
+
+/**
+ * An entry with an empty `en` shows its Russian text in the English game (letterer w34 d p24: Kuni's «первая. кто
+ * молодец? я молодец.» and nitro_dev's «стоп. ты первая??» of ch5/Race.cpp in the English column). Every live entry is
+ * translated, by hand (Kuni's lines by Kuni); a text that reads the same in English (a clock) repeats it in `en`.
+ * KN_LANG_WRITE=1 adds new texts with an empty `en`: they fail here until translated.
+ */
+TEST(Lang, EveryLiveEntryIsTranslated) {
+    std::ifstream in(repoRoot() / "data" / "lang" / "en.txt");
+    const std::string text { std::istreambuf_iterator<char>(in), {} };
+    const auto table = kn::parseLangTable(AString(text));
+    const auto lines = headerLines(text);
+    ASSERT_EQ(lines.size(), table.size()) << "every `@` line of data/lang/en.txt starts an entry";
+    for (size_t i = 0; i < table.size(); ++i) {
+        const auto& e = table[i];
+        if (e.stale || !e.en.empty()) continue;
+        ADD_FAILURE() << "data/lang/en.txt:" << lines[i] << " (" << e.where << "): no English for «" << e.ru << "»";
+    }
+}
 
 /**
  * Russian chats close a line with «)» or «))» for a smile; in English it reads as a stray bracket («jerking off?))»),

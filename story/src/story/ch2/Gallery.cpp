@@ -23,16 +23,16 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch3::sofa_phones, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Вечер. Она сама несёт ему телефон.", Point { 0.8593f, 0.3761f });
-    co_await kuni(Say { .text = "смотри. это deleter.", .at = Point { 0.6f, 0.8f }, .tailAt = Point { 0.66f, 0.6f } });   // under her face: from the left the tail ran over his
+    co_await narrate("Вечер. Она сама несёт ему телефон.", Point { 0.86f, 0.25f }, 0.28f);   // up in the corner, narrow: lower it touched her ear, in English worse (w26b p. 72)
+    co_await kuni(Say { .text = "смотри. это deleter.", .at = Point { 0.87f, 0.75f }, .tailAt = Point { 0.7f, 0.6f } });   // right of her, over the sofa: under her face it hid the hands with the phone (w28 b p. 73)   // under her face: from the left the tail ran over his
     panel({ .rect = { 0.5f, 0.3f, 0.5f, 0.68f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.5f } });
     screen(sc::chat("19:20", { { "deleter", "умри" }, { "deleter", "[сообщение удалено]" }, { "deleter", "[сообщение удалено]" } })); screenArea({ 0.415f, 0.1886f, 0.1624f, 0.4614f });
     // by hand: the bubbles stay above and below the phone, the chat on its screen stays readable
     // on both phone close-ups his tails go off the left edge, hers off the right: they sit so on the sofa above
     // (full-w6-B p. 32: «скороварка» read as nobody's)
-    co_await kuni(Say { .text = "он так каждый день. потом удаляет.", .at = Point { 0.55f, 0.06f }, .tailAt = Point { 1.05f, 0.08f } });   // apart from «смотри. это deleter.» over the gutter (layout pass 1)
+    co_await kuni(Say { .text = "он так каждый день. потом удаляет.", .at = Point { 0.5f, 0.085f }, .width = 0.72f, .tailAt = Point { 1.05f, 0.1f } });   // wider and flatter: it lay on the gutter, lower it covers the clock (w22 b, reader 02 p. 49)   // apart from «смотри. это deleter.» over the gutter (layout pass 1)
     co_await papik(Say { .text = "а ты?", .at = Point { 0.425f, 0.7628f }, .tailAt = Point { 0.0625f, 0.7625f } });
-    co_await kuni(Say { .text = "а я жду, пока удалит", .at = Point { 0.375f, 0.9161f }, .tailAt = Point { 0.9125f, 0.9125f } });
+    co_await kuni(Say { .text = "а я жду, пока удалит", .at = Point { 0.4f, 0.9f }, .width = 0.5f, .tailAt = Point { 0.9125f, 0.9125f } });   // narrower: a strip (w22 b, reader 02 p. 49)
     panel({ .rect = { 0, 0.3f, 0.5f, 0.68f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.5f } });
     screen(sc::chat("19:24", { { "sirens", "БАБАХНУЛО" }, { "sirens", "СИРЕНЫ ЗАВЫЛИ" }, { "sirens", "короче у соседа скороварка" } })); screenArea({ 0.415f, 0.15f, 0.1603f, 0.5f });
     co_await papik(Say { .text = "скороварка", .at = Point { 0.4f, 0.66f }, .tailAt = Point { -0.05f, 0.78f } });
@@ -45,16 +45,16 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
     screen(sc::chat("19:27", { { "e2e4", "сыграем партию?" }, { "e2e4", "блиц 3+2. могу дать фору ладью" },
                                { "Куни", "не играю, скучно и банально)" }, { "e2e4", "зря. e4!" } }));
     // right to left: hers at the top right (her tails go off the right edge, his off the left, as on the sofa above)
-    co_await kuni(Say { .text = "чувак шахматами бредит. e4 — типа он уже сходил, ждёт ответа.", .at = Point { 0.84f, 0.14f }, .tailAt = Point { 1.05f, 0.22f } });
+    co_await kuni(Say { .text = "чувак шахматами бредит. e4 — типа он уже сходил, ждёт ответа.", .at = Point { 0.85f, 0.2f }, .width = 0.34f, .tailAt = Point { 1.05f, 0.22f } });   // lower and a set width: in English its auto width made it a tall column, its top on the page edge (w34 b p. 75)
     co_await papik(Say { .text = "а чего не сыграешь?", .at = Point { 0.15f, 0.78f }, .tailAt = Point { -0.05f, 0.7f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch3::sofa_faces, .focus = { 0.5f, 0.45f } });
     co_await kuni(Say { .text = "мне этот цирк не нужен. я постоянно забываю кто кого ест.", .at = Point { 0.825f, 0.2f }, .width = 0.36f, .tailAt = Point { 0.7f, 0.4f } });
 
     page();
-    phoneBeside({ 0, 0, 1, 0.3f }, img::ch3::phone_kuni_eve,
+    phoneBesideChatFirst({ 0, 0, 1, 0.3f }, img::ch3::phone_kuni_eve,   // the messages first, then his laugh at them (w22 b, reader 02 p. 51)
                 sc::chat("19:31", { { "blunder", "я сдал ферзя на 4 ходу" }, { "blunder", "глупо очень но ладно" },
                                     { "blunder", "второй партии тоже ферзя" }, { "blunder", "глупо очень но ладно" } }));
-    co_await narrate("Он читает. Перечитывает. Плечи трясутся.", Point { 0.8f, 0.2455f });
+    co_await narrate("Он читает. Перечитывает. Плечи трясутся.", Point { 0.18f, 0.33f }, 0.34f);   // top left of his frame, after the chat on the right (w22 b)
     panel({ .rect = { 0, 0.3f, 1, 0.4f }, .bg = img::ch3::laugh_together_night, .focus = { 0.5f, 0.45f } });
     sound("pop");
     // co_await narrate("Он ржёт. А потом слышит второй смех. Рядом. Её.", Point { 0.9f, 0.2382f }, 0.225f);
@@ -75,13 +75,13 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::ch3::sofa_faces, .focus = { 0.5f, 0.45f } });
     co_await kuni(Say { .text = "чё это было?", .at = Point { 0.89f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.78f, 0.35f } });   // wider: the five-line English column stuck out over the frame top (layout pass 1)
     co_await papik(Say { .text = "…не знаю", .at = Point { 0.12f, 0.15f }, .tailAt = Point { 0.24f, 0.35f } });
-    co_await papik(Say { .text = "Знаю я, на чём она крутится. Им — не скажу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.11f, 0.72f }, .width = 0.2f, .tailAt = Point { 0.25f, 0.5f } });   // further from his cheek (full-w11 b)
+    co_await papik(Say { .text = "Знаю я, на чём она крутится. Им — не скажу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.12f, 0.7f }, .width = 0.25f, .tailAt = Point { 0.25f, 0.5f } });   // further from his cheek (full-w11 b)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::sofa_phones, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::sofa_phones, .focus = { 0.5f, 0.45f }, .zoom = 1.8f });   // close-up: the page was short
-    co_await kuni(Say { .text = "и что мне писать deleter'у, когда он шлёт «умри»?", .at = Point { 0.859f, 0.188f }, .tailAt = Point { 0.7375f, 0.4875f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::sofa_phones, .focus = { 0.53f, 0.4f }, .zoom = 1.5f });   // close-up: the page was short; the heads lower, room for her line over her ears (w31 b p. 77)
+    co_await kuni(Say { .text = "и что мне писать deleter'у, когда он шлёт «умри»?", .at = Point { 0.83f, 0.18f }, .width = 0.34f, .tailAt = Point { 0.74f, 0.58f } });   // wider and shorter: it lay on her ears and headdress (w31 b p. 77)
 
     auto advice = co_await pick<ch3::Advice>(L, ch3AdviceOptions());
 
@@ -98,18 +98,18 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
         // co_await narrate("Deleter не удаляет. Deleter пишет: «ок».", Point { 0.2548f, 0.1625f });
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::sofa_phones, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
         // a staircase down, hers first (layout pass 1: his «…» stood higher than hers and was read first)
-        co_await kuni(Say { .text = "…", .at = Point { 0.817f, 0.117f }, .tailAt = Point { 0.86f, 0.5f } });
-        co_await papik(Say { .text = "…", .at = Point { 0.783f, 0.25f }, .tailAt = Point { 0.5f, 0.3f } });
-        co_await kuni(Say { .text = "он прочитал?", .at = Point { 0.817f, 0.883f }, .tailAt = Point { 0.75f, 0.45f } });
+        co_await kuni(Say { .text = "…", .at = Point { 0.88f, 0.117f }, .tailAt = Point { 0.86f, 0.5f } });
+        co_await papik(Say { .text = "…", .at = Point { 0.845f, 0.25f }, .tailAt = Point { 0.5f, 0.3f } });   // the staircase a step right: «он прочитал?» under it stays left of it (w26b p. 78)
+        co_await kuni(Say { .text = "он прочитал?", .at = Point { 0.87f, 0.84f }, .width = 0.17f, .tailAt = Point { 0.84f, 0.62f } });   // on her apron at the right, off her fingers on the phone (w26b p. 78)
     } else if (std::holds_alternative<ch3::AdviceOwn>(advice)) {
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.5f } });
         co_await papik(Say { .text = "отвечай, как хочешь сама", .at = Point { 0.8516f, 0.119f }, .tailAt = Point { 1.05f, 0.119f } });   // both off the phone close-up, as on the first page
         co_await kuni(Say { .text = "а я хочу?..", .at = Point { 0.2535f, 0.14f }, .tailAt = Point { -0.05f, 0.14f } });   // a bit under his: its top sat above the line it answers (layout pass 1)
-        co_await narrate("Долгая пауза. Хвост замирает.", Point { 0.2556f, 0.37f });   // under her moved line (layout pass 1)
+        co_await narrate("Долгая пауза. Хвост замирает.", Point { 0.1626f, 0.8596f });   // under her moved line (layout pass 1)
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::sofa_phones, .focus = { 0.55f, 0.4f }, .zoom = 1.5f });
         co_await kuni(Say { .text = "я хочу ответить blunder'у", .at = Point { 0.873f, 0.1211f }, .tailAt = Point { 0.7401f, 0.575f } });
         screen(sc::chat("19:52", { { "Куни", "ферзя жалко. давай реванш" } })); screenArea({ 0.2985f, 0.2064f, 0.1867f, 0.492f });
-        co_await narrate("Телефон у него в руке, но печатает она. Сама. Не оглядываясь на него.", Point { 0.6202f, 0.16f });   // sofa_phones: he holds it (full-w3-B #12); its top no higher than her line's, read after it (layout pass 1)
+        co_await narrate("Телефон у него в руке, но печатает она. Сама. Не оглядываясь на него.", Point { 0.6f, 0.1612f });   // sofa_phones: he holds it (full-w3-B #12); its top no higher than her line's, read after it (layout pass 1)
     } else {
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.5f } });
         co_await papik(Say { .text = "давай я отвечать буду", .at = Point { 0.8373f, 0.119f }, .tailAt = Point { 1.05f, 0.2f } });   // off the phone close-up

@@ -7,6 +7,8 @@
 # w2f_crisis pp. 27–35 were the same pages twice). The pages are compared by their json (what the reader sees), not by choice
 # indices: two sandboxes ask different menus (w3h p46 named the Mei choice, the routes split at Workshop). Later runs of
 # ≥ 2 pages the previous route already showed become one «N стр. как в первой ветке» page (w3h pp. 52–73). `--keep-shared` keeps them.
+# After the page each choice of the route is asked on comes a choice page (tools/review/choice_card.py): all its options, the
+# taken one marked, the closed ones struck through, so the reviewer sees what the alternatives were.
 # Every page is PAGE_W×PAGE_H whatever the window got from the compositor (kn::DUMP_PAGE_SIZE, PageDumpTest).
 # The binary: $KN_BIN, build/bin/i_love_kuni by default. The language: $KN_LANG (ru|en), the system's by default.
 # The window opens in a headless mutter (tools/review/headless.sh), not on the desktop; KN_DUMP_VISIBLE=1 shows it.
@@ -136,15 +138,29 @@ if not shared and prev:
 # a sandbox opens with a «Ранее.» page that replays an earlier menu: it is not in the game, and three b readers of w11
 # read it as a flashback of the story (pp. 26, 53). A card before it says so.
 recap = lambda p: first_line(p).startswith(("Ранее.", "Previously."))
+# a choice page right after the page each choice of the route is asked on: all its options, the taken one marked, the
+# closed ones struck through (reports/choices_audit.md §5.9: the reviewer saw only the page after the pick). The choices
+# of the pages left out (the shared opening, the runs as in the first branch) are left out with them, except the one of
+# the last page left out before a page shown: that is the fork.
+sys.path.insert(0, "tools/review")
+from choice_card import card, after_pages
+after, last_due = after_pages(route, pages, lambda p: json.load(open(p[:-4] + ".json")))
+after = dict(zip(pages, after))
+def choice_pages(cs):
+    for c in cs: put(card(Image.open(pages[0]).size, c, LANG_EN, os.environ.get("KN_LANG") == "en"))
 i = shared
 for s, e in runs + [(len(pages), len(pages))]:
+    if i > 0 and i < s: choice_pages(after[pages[i - 1]])   # the fork: asked on the page before, which is left out
     for p in pages[i:s]:
         if recap(p): marker([("ПЕРЕСКАЗ", 0.075), ("", 0.03), ("следующая страница есть только в песочнице: она повторяет развилку, сыгранную раньше", 0.035)])
         put(Image.open(p))
+        choice_pages(after[p])
     if e > s:
         names = list(dict.fromkeys(scene(p) for p in pages[s:e] if scene(p) != "chapter"))   # chapter = a title page
         marker([(f"{e - s} стр. как в первой ветке", 0.06), ("", 0.03), ("сцены " + ", ".join(names), 0.035)])
     i = e
+# the choices after the last page (the walk ended on them): before the ending card
+if pages: choice_pages(last_due)
 # the ending card the game shows (the walk stops on it, no page of its own)
 if os.path.exists(f"{raw}/ending.json"):
     e = json.load(open(f"{raw}/ending.json"))

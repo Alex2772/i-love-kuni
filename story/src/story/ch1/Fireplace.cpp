@@ -18,7 +18,7 @@ Scene<ch1::Lap> ch1Fireplace(Ledger& L) {
 
     panel({ .rect = { 0, 0.38f, 1, 0.32f }, .bg = img::ch1::towel, .focus = { 0.655f, 0.4256f }, .zoom = 1.6f });   // tall enough for his thought, his line and the box
     co_await papik(Say { .text = "Она не знает, кто она. Спрашивать «кто ты» — глупо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.22f }, .tailAt = Point { 0.56f, 0.22f } });
-    co_await papik(Say { .text = "А почему ты тут сидела?", .at = Point { 0.84f, 0.7f }, .width = 0.24f, .tailAt = Point { 0.58f, 0.38f } });   // right over the sofa: at 0.68 it lay on his arm and the hand with the towel (w20 a)   // under his thought, on his side: her face is low on the left; a step lower, the four-line English thought touched it (layout pass 3)
+    co_await papik(Say { .text = "А почему ты тут сидела?", .at = Point { 0.84f, 0.75f }, .width = 0.28f, .tailAt = Point { 0.54f, 0.29f } });   // wider and lower, a gap under his thought: they touched, a thought and a line read as one (w32 a p. 45)   // the tail up to his mouth: at (0.58, 0.38) it ended on his shoulder (w30 a p. 45)   // right over the sofa: at 0.68 it lay on his arm and the hand with the towel (w20 a)   // under his thought, on his side: her face is low on the left; a step lower, the four-line English thought touched it (layout pass 3)
     
     // комментарий автора (Alex2772)
     // добавил, чтобы пояснить: папик УЖЕ знает, кто такая Куня (ИИ-тянка, которую он написал и запустил в прологе).
@@ -27,17 +27,17 @@ Scene<ch1::Lap> ch1Fireplace(Ledger& L) {
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch1::towel, .focus = { 0.486f, 0.42f }, .zoom = 1.5f });   // his head and her whole face: in a strip 0.23 high the bottom cut her under the eyes (rr2, rr3 p46), and zoomed out three lines had no room off their faces
     // her answer high in the middle, his «Кого?» under it and not to its right (a staircase to the right was read
     // «Кого?» first: the author's «грубая ошибка», Story.NoBoxRightOfOrAboveAnEarlierOne)
-    co_await kuni(Say { .text = "Не знаю. Ждала, наверное.", .at = Point { 0.5f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.52f, 0.6f } });
-    co_await papik(Say { .text = "Кого?", .at = Point { 0.64f, 0.48f }, .tailAt = Point { 0.72f, 0.25f } });   // w20 a: her line a column (0.36 was a strip), «Кого?» a step left with it: its EN right edge was on his jaw   // on his chest, off her head (three readers: it hid her face). rr4en: touches her ear; right/lower breaks the order or the tail (Story.NoBoxRightOfOrAboveAnEarlierOne, TailEndsNearestItsSpeaker)
-    co_await kuni(Say { .text = "Того, кто выйдет", .at = Point { 0.25f, 0.85f }, .tailAt = Point { 0.48f, 0.8f } });
+    co_await kuni(Say { .text = "Не знаю. Ждала, наверное.", .at = Point { 0.35f, 0.05f }, .width = 0.24f, .tailAt = Point { 0.25f, 0 } });   // the tail down its left side to her head, «Кого?» right of it with the tail up to his: both tails met in one point over her ear (w32 a p. 45)
+    co_await papik(Say { .text = "Кого?", .at = Point { 0.3f, 0.4f }, .tailAt = Point { 0.725f, 0.225f } });   // w22 a: under her line, not right of it (a ladder to the right); over the tip of her ear, off her face   // w20 a: her line a column (0.36 was a strip), «Кого?» a step left with it: its EN right edge was on his jaw   // on his chest, off her head (three readers: it hid her face). rr4en: touches her ear; right/lower breaks the order or the tail (Story.NoBoxRightOfOrAboveAnEarlierOne, TailEndsNearestItsSpeaker)
+    co_await kuni(Say { .text = "Того, кто выйдет", .at = Point { 0.2134f, 0.8f }, .tailAt = Point { 0.4625f, 0.9f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch1::lap, .focus = { 0.45f, 0.5f } });
     // she gets up from the rug onto the sofa: the art has her lying there (w3a, item 3)
     co_await kuni(Say { .text = "У тебя тут горячо~ и я не про камин", .at = Point { 0.42f, 0.84f }, .tailAt = Point { 0.7f, 0.58f } });   // the tail at her face: at 0.62/0.64 it ended at her legs (w20 a); on the rug under her head: a short tail
 
-    panel({ .rect = { 0.4083f, 0.5f, 0.5917f, 0.5f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.155f, 1 } }, .bg = img::ch1::face_red_hearts, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Она про ноги. От камина. Конечно про ноги.", Point { 0.82f, 0.19f });   // wholly in his panel, top right: half over the panel above it read with her line there (w17 a)
+    panel({ .rect = { 0.4083f, 0.5f, 0.5917f, 0.5f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.155f, 1 } }, .bg = img::ch1::face_stoic, .focus = { 0.5f, 0.45f } });
+    co_await narrate("Она про ноги. От камина. Конечно про ноги.", Point { 0.83f, 0.75f }, 0.32f);   // a column at the right edge, on his neck under the jaw: wide over his hair it was a strip (w32 a p. 46)   // wide over his hair: the English column lay on his left eye (w30 a p. 46)   // wholly in his panel, top right: half over the panel above it read with her line there (w17 a)
     co_await papik(Say { .text = "Спокойно. Это просто колени. Это просто кошка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.8f }, .tailAt = Point { 0.475f, 0.6f } });
 
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .quad = { { 0, 0 }, { 0.8f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch1::cat_paw, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });

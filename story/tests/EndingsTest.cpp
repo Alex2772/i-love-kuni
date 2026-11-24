@@ -15,7 +15,6 @@
 #include <map>
 #include <regex>
 #include <sstream>
-#include <thread>
 
 namespace {
 
@@ -30,27 +29,14 @@ const std::vector<story::EndingId> ALL = {
     story::EndingId::JUMP_YARA, story::EndingId::PAW, story::EndingId::KAMORI, story::EndingId::BAN,
 };
 
-kn::Director::Entry sandbox(const AString& name) {
-    for (const auto& [n, fn] : kn::sandboxes()) {
-        if (n == name) return fn;
-    }
-    ADD_FAILURE() << "no sandbox " << name;
-    return [] { return kn::Scene<>([]() -> kn::Scene<> { co_return; }()); };
-}
-
-/// Every route sandbox (`route_*`, `end_*`), walked once for all the tests below and side by side on threads: each walk
-/// takes tens of seconds, one after another they were 185 s of the suite (the story is per-Director, SharedWalk.cpp).
+/// Every route sandbox (`route_*`, `end_*`), walked once for all the tests below. Each walk is thousands of paths, one
+/// after another they were 185 s of the suite: kn::explore replays them on threads.
 const kn::ExploreReport& routeWalk(const AString& name) {
     static const auto walks = [] {
         std::map<AString, kn::ExploreReport> m;
         for (const auto& [n, fn] : kn::sandboxes()) {
-            if (n.startsWith("route_") || n.startsWith("end_")) m[n];
+            if (n.startsWith("route_") || n.startsWith("end_")) m[n] = kn::explore(fn);
         }
-        std::vector<std::jthread> pool;
-        for (auto& [n, report] : m) {
-            pool.emplace_back([&report, entry = sandbox(n)] { report = kn::explore(entry); });
-        }
-        pool.clear();   // joined
         return m;
     }();
     return walks.at(name);

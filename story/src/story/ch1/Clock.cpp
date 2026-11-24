@@ -10,24 +10,27 @@ namespace story {
 
 Scene<> ch1Clock(const ch1::Maid& maid) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch1::hall_morning, .focus = { 0.5f, 0.45f } });
+    // the hall as a strip, then his question and her answer each in its own close frame (the author, w22 a): on the one
+    // wide frame the tail of «Они сломаны?» ended at the chandelier, far from him
+    panel({ .rect = { 0, 0, 1, 0.2f }, .bg = img::ch1::hall_morning, .focus = { 0.5f, 0.55f } });
     music("mystery");
     // co_await narrate("Он проходит через холл. Часы: 03:47. Маятник неподвижен.", Point { 0.865f, 0.325f }, 0.25f);   // wide enough for «неподвижен» in one piece
-    // he walks on the left, she on the right: each box by its own head, short tails; read caption → his → hers → caption
-    co_await papik(Say { .text = "Они сломаны?", .at = Point { 0.64f, 0.18f }, .tailAt = Point { 0.46f, 0.36f } });   // nearer his head: from 0.72 the capped tail ended in the air by the chandelier (w20 a)   // a long tail down-left to his head: a short one read as the chandelier speaking (rr3, both readers)   // the right box first: nothing after it to its right or above (Story.NoBoxRightOfOrAboveAnEarlierOne)   // on this art he is the left one, she the right: the two lines had swapped sides and tails (TailOwnerTest, layout pass 2)
-    co_await kuni(Say { .text = "Они всегда стояли.", .at = Point { 0.72f, 0.71f }, .tailAt = Point { 0.68f, 0.48f } });   // by her on the right, clearly under his question
+    panel({ .rect = { 0.5f, 0.2f, 0.5f, 0.25f }, .bg = img::ch1::hall_morning, .focus = { 0.5f, 0.6f }, .zoom = 2.5f });   // him left of the middle, she on the right under his line (w22 a)
+    co_await papik(Say { .text = "Они сломаны?", .at = Point { 0.85f, 0.12f }, .tailAt = Point { 0.62f, 0.2f } });   // top right over the stairs, above her head, a short tail left to his (w22 a)
+    panel({ .rect = { 0, 0.2f, 0.5f, 0.25f }, .bg = img::ch1::hall_morning, .focus = { 0.6f, 0.62f }, .zoom = 2.5f });   // her, a step behind him (w22 a)
+    co_await kuni(Say { .text = "Они всегда стояли.", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.58f, 0.3f } });   // by her head in her own frame (w22 a)
     if (std::holds_alternative<ch1::MaidOk>(maid)) {
-        co_await narrate("Она говорит это слишком ровно. Как строчку из книги.", Point { 0.1689f, 0.9f });
+        co_await narrate("Она говорит это слишком ровно. Как строчку из книги.", Point { 0.22f, 0.86f });   // under her line in her frame (w22 a)
     }
 
     // his face in the frame under the dial: a trail off the frame left readers asking whose thought it is (w1–w3)
-    panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch1::clock_dial_papik_gloom, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch1::clock_dial_papik_gloom, .focus = { 0.43f, 0.5f } });   // the left edge of the case in the frame: the dark wood is the cloud's, the moon stays clear (w32 a p. 57)
     sound("clock_tick");
-    co_await papik(Say { .text = "Утро. А на часах ночь. Как у меня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.2f }, .tailAt = Point { 0.2f, 0.6f } });   // up on the dial over the hands, the trail down to his hair (a long one to his face was TAIL), clearly above «А если толкнуть?» across the gutter: at the bottom it was lower than «А если толкнуть?» read after it (w17 a)
+    co_await papik(Say { .text = "Утро. А на часах ночь. Как у меня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.115f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.2f, 0.7f } });   // left of the moon dial: on it, the cloud hid the «night on the clock» (w32 a p. 57)   // into the top left corner of the case, a column: in the middle it hid the moon-phase dial, the «night on the clock» itself (w22 a); before: up on the dial over the hands, the trail down to his hair (a long one to his face was TAIL), clearly above «А если толкнуть?» across the gutter: at the bottom it was lower than «А если толкнуть?» read after it (w17 a)
 
     // ✋ the whole clock, the pendulum in the frame: the player tries it himself (kn::interact); it stands. Chapter 8 starts it
     panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::ch1::clock_cat, .focus = { 0.5f, 0.5f } });
-    co_await papik(Say { .text = "А если толкнуть?", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.36f }, .width = 0.5f, .tailAt = Point { 1.05f, 0.76f } });   // the whole cloud in its panel, above «тук»: under it, across the gutter, it was level with «Утро. А на часах ночь…» (w16 a)   // right of the pendulum: the tap and its hint (left of it) stay clear
+    co_await papik(Say { .text = "А если толкнуть?", .kind = BubbleKind::THOUGHT, .at = Point { 0.87f, 0.36f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.76f } });   // on the wall right of the case, a column: it lay on the clock (w32 a p. 57)   // the whole cloud in its panel, above «тук»: under it, across the gutter, it was level with «Утро. А на часах ночь…» (w16 a)   // right of the pendulum: the tap and its hint (left of it) stay clear
     co_await interact(gesture::Tap { .zone = { 0.47f, 0.5f, 0.14f, 0.17f },
                                             // one swing, out and back, and it stops: «качнулся раз — и встал»
                                             .frames = { img::ch1::clock_cat_swing_r, img::ch1::clock_cat, img::ch1::clock_cat_swing_l,

@@ -60,8 +60,8 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
     // her face follows what she says: venting, the sardonic «задроты», then embarrassed (author: one face for the whole call)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::nika_call_annoyed, .focus = { 0.5f, 0.4f } });
     co_await narrate("Вечер. Видеосвязь с Никой.", Point { 0.8568f, 0.1f });
-    co_await nika(Say { .text = "научрук правит одно и то же третий раз. Савельев. ненавижу.", .at = Point { 0.17f, 0.17f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.3f } });   // wider, and the joined one lower: the English second cloud covered «I hate him» (layout pass 1)
-    co_await nika(Say { .text = "мать хочет «нормальную работу». фриланс платит «за спасибо».", .at = Point { 0.14f, 0.6f }, .join = true, .noTail = true });
+    co_await nika(Say { .text = "научрук правит одно и то же третий раз. Савельев. ненавижу.", .at = Point { 0.18f, 0.17f }, .width = 0.36f, .tailAt = Point { 0.38f, 0.3f } });   // wider, and the joined one lower: the English second cloud covered «I hate him» (layout pass 1)
+    co_await nika(Say { .text = "мать хочет «нормальную работу». фриланс платит «за спасибо».", .at = Point { 0.14f, 0.56f }, .join = true, .noTail = true });   // touching the first in Russian too: apart it read as a second, tailless cloud (w28 p10)
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch4::nika_call, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
     co_await nika(Say { .text = "а в дискорде ко мне слетаются задроты", .at = Point { 0.72f, 0.1f }, .tailAt = Point { 0.56f, 0.24f } });
     co_await narrate("Он ведь тоже задрот. Она знает. Ей, кажется, норм.", Point { 0.68f, 0.84f }, 0.62f);   // a column, not a strip (letterer lz2)
@@ -89,7 +89,7 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
     co_await narrate("Под дверью свет. Куня не стучит.", Point { 0.58f, 0.15f }, 0.66f);   // inside its own frame, level with «Он смотрит минуту» and left of it (layout pass 1); a column over the wall, not a strip (w13 c)
     // the screen goes off after she saw its light: «выключает сам» before the corridor frame put the light after it
     // (reader wave w8-C)
-    co_await narrate("Потом он выключает сам.", Point { 0.5f, 0.92f }, 0.8f);
+    co_await narrate("Потом он выключает сам.", Point { 0.47f, 0.935f }, 0.86f);   // wider and lower, off the light under the door (w33 c p12)
     co_return call;
 }
 

@@ -73,7 +73,7 @@ cmake --build build
 ```
 
 На Linux сначала поставь системные библиотеки (список для Ubuntu — в [.github/workflows/build.yml](.github/workflows/build.yml)).
-Тесты: `./build/bin/Tests`. Веб-сборка (WebAssembly) — [docs/WEB.md](docs/WEB.md).
+Тесты: `./build/bin/Tests` (раскладывает себя на процессы, по умолчанию половина ядер; `KN_TEST_THREADS=1` — в одном). Веб-сборка (WebAssembly) — [docs/WEB.md](docs/WEB.md).
 
 ## Лицензия
 

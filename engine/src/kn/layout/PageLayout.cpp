@@ -240,7 +240,7 @@ float faceShare(const Box& box, BubbleKind kind, const Box& face) {
     return float(hit) / float(N * N);
 }
 
-glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail) {
+glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail, glm::vec2 panel) {
     const glm::vec2 c = box.center(), ray = target - c;
     float enter = 1.f;   // along the ray from the box centre to the target
     for (const auto& [who, f] : faces) {
@@ -265,19 +265,27 @@ glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std:
     if (length < 1e-3f) return target;
     // a speaker in the frame always gets a tail that shows (w17 a): never shorter than the outline plus minTail
     const glm::vec2 dir = ray / length;
-    const auto stub = [&](glm::vec2 d) { return c + d * (tailShape(kind, box.size * 0.5f, d, 0, false).outline + minTail); };
+    const auto stub = [&](glm::vec2 d, float share = 1.f) { return c + d * (tailShape(kind, box.size * 0.5f, d, 0, false).outline + minTail * share); };
     if (length * enter >= glm::distance(c, stub(dir))) return c + ray * enter;
     // so short a tail, straight, pokes into the face by the balloon: it turns a little to end beside it, by the cheek
-    // rather than on the eyes (FaceZoneTest TAIL_FACE)
-    const auto offFaces = [&](glm::vec2 at) { return std::ranges::none_of(faces, [&](const auto& f) { return contains(f.second, at); }); };
+    // rather than on the eyes (FaceZoneTest TAIL_FACE); with no room for the whole stub anywhere it gets shorter, down
+    // to half of it, before it lies on the face (w22 a: the stub grew to a font size, ch6/Instrument «Чем ещё могу помочь»)
+    // and stays in its frame: a stub longer than the way to a point by the border went past it into the gutter (w22 a,
+    // ch5/EdgeEvening «перезапущу…», TRAIL_OUT)
+    const auto inFrame = [&](glm::vec2 at) { return panel.x <= 0 || (at.x >= 0 && at.y >= 0 && at.x <= panel.x && at.y <= panel.y); };
+    const auto offFaces = [&](glm::vec2 at) { return inFrame(at) && std::ranges::none_of(faces, [&](const auto& f) { return contains(f.second, at); }); };
     constexpr std::array TURNS = { 0.f, 10.f, 20.f, 30.f, 40.f, 50.f, 60.f };   // degrees, the least first
-    for (float turn : TURNS) {
-        for (float side : { 1.f, -1.f }) {
-            const float a = glm::radians(turn * side);
-            const glm::vec2 d { dir.x * std::cos(a) - dir.y * std::sin(a), dir.x * std::sin(a) + dir.y * std::cos(a) };
-            if (const auto at = stub(d); offFaces(at)) return at;
+    for (float share : { 1.f, 0.8f, 0.65f, 0.5f }) {   // half: the old least, still over FaceZoneTest TAIL_SHOWS
+        for (float turn : TURNS) {
+            for (float side : { 1.f, -1.f }) {
+                const float a = glm::radians(turn * side);
+                const glm::vec2 d { dir.x * std::cos(a) - dir.y * std::sin(a), dir.x * std::sin(a) + dir.y * std::cos(a) };
+                if (const auto at = stub(d, share); offFaces(at)) return at;
+            }
         }
     }
+    // no stub off the faces anywhere: where the tail stops short of the face, as before the stub (ch6/Instrument: her collar)
+    if (const auto own = c + ray * enter; inFrame(own)) return own;
     return stub(dir);
 }
 
@@ -286,7 +294,7 @@ float TailShape::shows() const {
     return glm::max(tip - outline, 0.f);
 }
 
-TailShape tailShape(BubbleKind kind, glm::vec2 half, glm::vec2 to, float fontSize, bool offPanel) {
+TailShape tailShape(BubbleKind kind, glm::vec2 half, glm::vec2 to, float fontSize, bool toTheEnd) {
     const auto oval = balloonOval(kind);
     const float reach = glm::length(to);
     if (oval.scale == 0 || reach < 1e-3f) return {};
@@ -294,10 +302,12 @@ TailShape tailShape(BubbleKind kind, glm::vec2 half, glm::vec2 to, float fontSiz
     out.edge = 1.f / glm::length(out.dir / (half * oval.scale));
     out.outline = out.edge;
     switch (kind) {
-        case BubbleKind::THOUGHT:
+        case BubbleKind::THOUGHT: {
             // the circles stop at the end: past it they sat on his eye (ch7/Irina «persona.md…») or in the next panel
+            // placed by hand, the last circle lies on the handle: the three spread over the whole way there
+            const float step = toTheEnd ? glm::max((reach - out.edge - fontSize * (0.6f + 0.17f)) / 2.f, fontSize * 0.75f) : fontSize * 0.75f;   // 0.17: the last circle's radius
             for (int i = 0; i < 3; ++i) {
-                const TailShape::Circle circle { .at = out.edge + fontSize * (0.6f + float(i) * 0.75f), .radius = fontSize * (0.35f - float(i) * 0.09f) };
+                const TailShape::Circle circle { .at = out.edge + fontSize * 0.6f + float(i) * step, .radius = fontSize * (0.35f - float(i) * 0.09f) };
                 if (circle.at + circle.radius > reach) break;
                 out.trail.push_back(circle);
             }
@@ -308,10 +318,11 @@ TailShape tailShape(BubbleKind kind, glm::vec2 half, glm::vec2 to, float fontSiz
                 out.trail.push_back({ .at = reach - radius, .radius = radius });
             }
             break;
+        }
         case BubbleKind::SHOUT: {
             out.outline = out.edge * 1.5f;   // the spikes reach 1.25–1.5 radii: the long one goes past them, or it hides among them
             out.base = out.edge * 0.85f;
-            const float length = out.edge * 0.75f + glm::clamp(reach * 0.3f, fontSize * 1.5f, fontSize * 3.f);
+            const float length = toTheEnd ? reach : out.edge * 0.75f + glm::clamp(reach * 0.3f, fontSize * 1.5f, fontSize * 3.f);
             out.tip = out.base + glm::min(length, glm::max(reach - out.base, 0.f));   // never past its end: the face edge (tailStop)
             break;
         }
@@ -320,10 +331,40 @@ TailShape tailShape(BubbleKind kind, glm::vec2 half, glm::vec2 to, float fontSiz
             float length = glm::clamp(reach * 0.35f, fontSize * 0.8f, fontSize * 2.5f);
             // a voice from off the frame: the tail runs out to the panel edge (offPanelTail) and ends there: a longer one
             // crossed the gutter into the next panel (rr3 p16)
-            if (offPanel) length = reach - out.base;
+            // placed by hand, it ends on the handle (tailByHand)
+            if (toTheEnd) length = reach - out.base;
             // never past its end either: the edge of the speaker's face (tailStop), aimed at the head mark it ran onto the eyes
             out.tip = out.base + glm::min(length, glm::max(reach - out.base, 0.f));
         }
+    }
+    return out;
+}
+
+CloudSeam cloudSeam(glm::vec2 half, glm::vec2 otherHalf, glm::vec2 offset, float fontSize) {
+    const float distance = glm::length(offset);
+    if (distance < 1e-3f) return {};
+    const glm::vec2 dir = offset / distance;
+    const float scale = balloonOval(BubbleKind::THOUGHT).scale;
+    const auto radiusAlong = [](glm::vec2 rad, glm::vec2 d) { return 1.f / glm::length(d / rad); };
+    const float tip = radiusAlong(half * scale, dir), otherTip = radiusAlong(otherHalf * scale, dir);
+    CloudSeam out { .gap = distance - tip - otherTip };
+    if (out.gap <= fontSize * SEAM_MERGE) {
+        // the bumps of two clouds meeting tip to tip leave small pockets between them: each got an ink ring and no
+        // fill, specks in the seam of one cloud (letterer, two passes in a row). A core across the seam fills them
+        const bool vertical = std::abs(offset.y) > std::abs(offset.x);
+        const glm::vec2 across = vertical ? glm::vec2(1, 0) : glm::vec2(0, 1);
+        const glm::vec2 along = vertical ? glm::vec2(0, 1) : glm::vec2(1, 0);
+        const float thick = 0.5f * glm::min(radiusAlong(half, across), radiusAlong(otherHalf, across));
+        const float open = glm::max(out.gap, 0.f);
+        out.core = CloudSeam::Ellipse { dir * (tip + open * 0.5f), across * thick + along * (open * 0.5f + fontSize * 0.8f) };
+        return out;
+    }
+    // apart: beads across the gap, as the trail of a thought, none of them touching either cloud
+    const int count = glm::clamp(int(out.gap / (fontSize * 0.9f)), 1, 4);
+    const float step = out.gap / float(count);
+    const float radius = glm::min(fontSize * SEAM_BEAD, step * 0.28f);
+    for (int i = 0; i < count; ++i) {
+        out.beads.push_back({ .center = dir * (tip + step * (float(i) + 0.5f)), .radii = glm::vec2(radius) });
     }
     return out;
 }
@@ -413,7 +454,7 @@ PanelLayout layoutPanel(const Panel& p, const Measure& measure, const ArtLookup&
     // a tail points at the speaker but stops at the face: aimed at the head mark (the eyes) it ran onto them
     for (size_t i = 0; i < out.bubbles.size(); ++i) {
         auto& b = out.bubbles[i];
-        if (b.tail && !offPanel[i] && i < p.bubbles.size()) b.tail = tailStop(b.box, p.bubbles[i].kind, *b.tail, out.faces, pageSize.x * MIN_TAIL);
+        if (b.tail && !offPanel[i] && i < p.bubbles.size() && !tailByHand(p.bubbles[i])) b.tail = tailStop(b.box, p.bubbles[i].kind, *b.tail, out.faces, pageSize.x * MIN_TAIL, size);
     }
     // one outline, one tail: a tail that runs into another balloon of its join chain hides in it, so it leaves from that
     // one, the nearer to the speaker (w17 a p52: «Я знаю» aimed down through «Хочу» under it and had none)
@@ -426,7 +467,8 @@ PanelLayout layoutPanel(const Panel& p, const Measure& measure, const ArtLookup&
             if (!into || glm::distance(out.bubbles[j].box.center(), *tails[i]) < glm::distance(out.bubbles[*into].box.center(), *tails[i])) into = j;
         }
         if (!into) continue;
-        out.bubbles[*into].tail = tailStop(out.bubbles[*into].box, p.bubbles[*into].kind, *tails[i], out.faces, pageSize.x * MIN_TAIL);
+        // placed by hand, it still ends on the handle: only the balloon it leaves from changes
+        out.bubbles[*into].tail = tailByHand(p.bubbles[i]) ? *tails[i] : tailStop(out.bubbles[*into].box, p.bubbles[*into].kind, *tails[i], out.faces, pageSize.x * MIN_TAIL, size);
         out.bubbles[i].tail.reset();
     }
     return out;
@@ -478,8 +520,8 @@ AString bubbleZoneError(const Panel& panel, const PanelLayout& layout) {
     for (size_t j = 0; j < bs.size() && j < panel.bubbles.size(); ++j) {
         if (!bs[j].ordered) continue;
         for (size_t i = 0; i < j; ++i) {
-            if (!bs[i].ordered || !inPassedZone(bs[i].box, bs[j].box)) continue;
-            const bool right = bs[j].box.center().x > bs[i].box.pos.x + bs[i].box.size.x;
+            if (!bs[i].ordered || !inPassedZone(bs[i].box, bs[j].box, passedEdge(layout.rect.size.x, oneCloud(panel, i, j)))) continue;
+            const bool right = bs[j].box.center().y >= bs[i].box.top();
             return "(" + panel.bg + "): «" + panel.bubbles[j].text + "» " + describe(bs[j].box) + " comes after «" +
                    panel.bubbles[i].text + "» " + describe(bs[i].box) + " but stands " + (right ? "right of" : "above") +
                    " it, where the eye has already been: put it left of and below every earlier box (panel " +

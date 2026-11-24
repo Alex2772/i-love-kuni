@@ -21,7 +21,7 @@ Scene<> phoneAtBreakfast(Rect r, Screen chat, AString line) {
     const float flatW = r.w * 0.36f;
     // her hand slides the phone to him: phone_buzz was the frame of the two breakfast pages before
     panel({ .rect = { r.x + flatW, r.y, r.w - flatW, r.h }, .bg = img::ch3::phone_push, .focus = { 0.5f, 0.5f } });
-    co_await narrate(std::move(line), Point { 0.75f, 0.2f });
+    co_await narrate(std::move(line), Point { 0.17f, 0.29f }, 0.3f);   // a column at the left edge, off her hand and the phone: the strip was a banner (w33b p. 73)   // a strip over the cup, off her arm: top right it lay on the arm pushing the phone (w31 b p. 72)
     panel({ .rect = { r.x, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f }, .silent = true });
     screen(std::move(chat));
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
@@ -35,8 +35,8 @@ Scene<ch3::PubertScene> scolding(Ledger& L) {
     // each line by its speaker: he is on the right, she on the left (FaceZoneTest SIDE)
     co_await narrate("Он не орёт. Говорит тихо. Это хуже.", Point { 0.85f, 0.1f });
     co_await papik(Say { .text = "ты не ассистент.", .at = Point { 0.825f, 0.525f }, .tailAt = Point { 0.78f, 0.419f } });   // lower: it covered the English caption's last line (layout pass 1)
-    co_await kuni(Say { .text = "он же просил…", .at = Point { 0.275f, 0.525f }, .tailAt = Point { 0.248f, 0.423f } });
-    co_await papik(Say { .text = "и чё?", .at = Point { 0.375f, 0.65f }, .width = 0.28f, .tailAt = Point { 0.706f, 0.397f } });
+    co_await kuni(Say { .text = "он же просил…", .at = Point { 0.33f, 0.525f }, .tailAt = Point { 0.248f, 0.423f } });
+    co_await papik(Say { .text = "и чё?", .at = Point { 0.42f, 0.65f }, .width = 0.17f, .tailAt = Point { 0.706f, 0.397f } });
 
     auto pubert = co_await pick<ch3::PubertScene>(L, {
         { .text = "(отчитать до конца)", .pick = ch3::PubertScold {} },
@@ -67,8 +67,8 @@ Scene<ch3::PubertScene> scolding(Ledger& L) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::scold, .focus = { 0.5f, 0.45f }, .zoom = 1.5f });
         // pinned: auto-placed, the English «…right?» jumped to the top left, level with the caption (layout pass 1)
         co_await papik(Say { .text = "ну и правильно, чё ты. ну уши и уши.", .at = Point { 0.617f, 0.25f }, .tailAt = Point { 0.75f, 0.38f } });
-        co_await narrate("Она смотрит на него долго.", Point { 0.7f, 0.883f });
-        co_await kuni(Say { .text = "…правильно?", .at = Point { 0.417f, 0.883f }, .tailAt = Point { 0.27f, 0.4f } });
+        co_await narrate("Она смотрит на него долго.", Point { 0.67f, 0.883f });
+        co_await kuni(Say { .text = "…правильно?", .at = Point { 0.4f, 0.883f }, .tailAt = Point { 0.27f, 0.4f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::spoon_grey, .focus = { 0.5f, 0.5f } });
         co_await narrate("В ложке на столе, за его плечом, отражение: серое платье.");
     }
@@ -112,4 +112,10 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
 KN_SANDBOX(ch3_pubert) {
     story::Ledger L;
     co_await story::ch3Pubert(L, story::Inv1Result {});
+}
+
+/// The scolding branch (interlude I: she sent the ear photo), for the dump and the letterer.
+KN_SANDBOX(ch3_pubert_scold) {
+    story::Ledger L;
+    co_await story::ch3Pubert(L, story::Inv1Result { .pubert = story::inv1::PubertGaveIn {} });
 }

@@ -21,15 +21,21 @@ Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear) {
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::ch2::dishes_tail, .focus = { 0.3f, 0.3f }, .zoom = 1.8f });   // the heads lower: room for his cloud over them (w17 b)
     co_await papik(Say { .text = "Часы в холле стоят. Зато маятник есть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.3f }, .width = 0.6f, .tailAt = Point { 0.6f, 0.58f } });   // inside the frame, under «Её хвост»: from the top it dropped on his face (w17 b)   // over the window, narrow: wide, its bottom lay on his hair: low, the cloud sat on his face
     // the six lines were half outside the panel, on the empty paper, and read out of order (reader review 2026-11-13):
-    // two panels now, three lines each, top to bottom
+    // two panels now, top to bottom; her «а Барсук…» and «а ты его?» with his «…ага» on a page of their own: three
+    // clouds crowded one frame, the last on her chin, and joined in the frame after it his «…ага» stood under her (w31 b p. 43)
     panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = img::ch2::dishes_tail, .focus = { 0.3f, 0.3f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "а Варя хорошая", .at = Point { 0.48f, 0.15f }, .width = 0.6f, .tailAt = Point { 0.33f, 0.5f } });   // over her head, left of his; inside its frame: at x 0.18 the English cloud crossed the gutter (layout pass 1)
-    co_await papik(Say { .text = "хорошая", .at = Point { 0.76f, 0.4f }, .tailAt = Point { 0.6f, 0.45f } });   // over his head, under her line: under her face it was right of hers (passed zone)
-    co_await kuni(Say { .text = "а Барсук тебя любит", .at = Point { 0.3f, 0.88f }, .tailAt = Point { 0.36f, 0.7f } });
     panel({ .rect = { 0, 0.7f, 0.5f, 0.3f }, .bg = img::ch2::dishes_tail, .focus = { 0.3f, 0.4f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "…ага", .at = Point { 0.85f, 0.15f }, .tailAt = Point { 0.65f, 0.4f } });
-    co_await kuni(Say { .text = "а ты его?", .at = Point { 0.375f, 0.15f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.52f } });   // over her head, off her face
-    co_await papik(Say { .text = "…ага", .at = Point { 0.62f, 0.88f }, .tailAt = Point { 0.62f, 0.55f } });
+    co_await papik(Say { .text = "хорошая", .at = Point { 0.62f, 0.15f }, .tailAt = Point { 0.6f, 0.4f } });   // over his own head (w31 b p. 43)
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::dishes_tail, .focus = { 0.3f, 0.42f }, .zoom = 1.8f });
+    // one «…ага» (to «а ты его?»): twice in a row it read as a tautology (author 2026-11-22, EDITS #42, w22 b)
+    co_await kuni(Say { .text = "а Барсук тебя любит", .at = Point { 0.466f, 0.15f }, .width = 0.275f, .noTail = true });   // top right, over his shoulder: read first; one breath with «а ты его?», whose tail is the chain's
+    co_await kuni(Say { .text = "а ты его?", .at = Point { 0.4f, 0.3f }, .join = true, .width = 0.2f, .tailAt = Point { 0.36f, 0.5f } });   // beside it on the left, over her head
+    // his answer on the pendulum of the page before: her tail at his leg (dishes_tail_close), he is above the frame
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::dishes_tail_close, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "…ага", .at = Point { 0.25f, 0.12f }, .tailAt = Point { 0.3f, -0.05f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::phone_his, .focus = { 0.5f, 0.5f } });

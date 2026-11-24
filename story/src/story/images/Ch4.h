@@ -2,8 +2,21 @@
 
 #include <kn/Story.h>
 
-/// Chapter 4 «Мэй». Files: data/img/ch4/, prompts and layout hints: docs/art/ch4.md.
+/// Chapter 5 «Мэй». Files: data/img/ch4/, prompts and layout hints: docs/art/ch4.md.
 namespace story::img::ch4 {
+
+// 6.0б «Сборы»: the clicker at the front door (kn::clicker)
+KN_IMAGE(ch4, clicker_hall);   // the hall towards the green front door, Papik small from behind on the left: the fight's background
+KN_IMAGE(ch4, foe_laziness);   // «лень»: the white brute of the «bigger fish» meme, maniac mask, nailed bat on his shoulder (cutout)
+KN_IMAGE(ch4, clicker_hall_empty);    // clicker_hall with nobody in it: the clicker's background
+KN_IMAGE(ch4, clicker_papik);         // him from clicker_hall, cut out (green screen), the same light
+KN_IMAGE(ch4, clicker_papik_punch);   // the same canvas: his right fist thrown forward
+KN_IMAGE(ch4, clicker_kuni);          // her by the door of clicker_hall, cut out
+KN_IMAGE(ch4, foe_laziness_windup);   // the clock ran out: the bat straight up over his head in both hands
+KN_IMAGE(ch4, foe_laziness_swing);    // it comes down at you
+KN_IMAGE(ch4, foe_laziness_impact);   // the nails in your face
+KN_IMAGE(ch4, hall_door_kuni);         // she waits by the green front door, arms crossed: «так, я знаю этот взгляд»
+KN_IMAGE(ch4, hall_door_kuni_stone);   // the same with a stony face after «Не. Не сегодня.»: «пизда рулю.»
 
 // 4.1 Mei
 KN_IMAGE(ch4, phone);         // his left hand with an empty phone screen: chats and notes are drawn by the engine
@@ -15,7 +28,9 @@ KN_IMAGE(ch4, mei_call_shy);     // the same call: she looks away, tucks a stran
 KN_IMAGE(ch4, mei_cat);   // his camera turned to the cat on the sill: «Кот на подоконнике открывает один глаз»
 KN_IMAGE(ch4, face_suspect);
 KN_IMAGE(ch4, face_flattered);
+KN_IMAGE(ch4, face_flattered_peek);
 KN_IMAGE(ch4, mei_writes_first);   // on the sofa reading her first message: his face of the call was there too (three pages)
+KN_IMAGE(ch4, mei_writes_first_gold);   // the same, in the old-gold armchair of smile_phone and kuni_reads (w19 c)
 KN_IMAGE(ch4, smile_phone);   // in the armchair, still smiling at the phone (p5 beside kuni_tray, w7-C)
 // 4.2 the wedding
 KN_IMAGE(ch4, kuni_tray);
@@ -36,6 +51,7 @@ KN_IMAGE(ch4, sister_door);   // «к сестре»: his door open, Kuni in the
 // 4.4–4.5 the workshop, Yara
 KN_IMAGE(ch4, workshop);   // Irina in front, Yara tiny in the background (the test: the player may miss her)
 KN_IMAGE(ch4, irina_who);
+KN_IMAGE(ch4, irina_kick);   // Irina alone on the left, arms crossed, turned to him: «по субботам — сюда» (kick)
 KN_IMAGE(ch4, workshop_kuni);   // workshop + Kuni by the hood: she came along to check the «sister»
 KN_IMAGE(ch4, irina_paint_back);   // 4.4: Irina at the hood, her back to him, «к тридцати…»
 KN_IMAGE(ch4, irina_paint_still);   // the same, the airbrush stopped: no spray («Аэрограф замолкает», w13 c)
@@ -56,6 +72,7 @@ KN_IMAGE(ch4, car_back_gloom);   // manpu: the same, her sulk with gloom lines (
 KN_IMAGE(ch4, mirror_brow);
 // 4.7 the evening
 KN_IMAGE(ch4, fireplace);
+KN_IMAGE(ch4, fireplace_lean);   // 4.7: the almost-kiss before «жаль не настоящая»
 KN_IMAGE(ch4, fireplace_empty);
 KN_IMAGE(ch4, fireplace_papik);
 KN_IMAGE(ch4, towel_freeze);

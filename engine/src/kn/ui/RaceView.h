@@ -128,6 +128,7 @@ private:
     int mCountdownShown = 4;   // the last «3, 2, 1» beeped
     unsigned mFrames = 0;    // drawn with the race on screen: the «Frames: N» counter
     float mSeconds = 0;      // wall-clock seconds of those frames (the pauses not counted)
+    float mTopSpeed = 0;     // m/s, the player's fastest from the start to the finish (kart::Result::fast)
     float mFrameSeconds = 0;   // the wall clock of this frame: the motion blur is the same length at any frame rate
     struct FpsMeter {
         unsigned frames = 0;   // since the last reading
@@ -150,6 +151,7 @@ private:
 
     struct Camera {
         glm::vec3 pos {}, target {}, up { 0, 1, 0 };
+        glm::vec3 offset {}, aim {};   // pos and target from the kart: smoothed there, so the lag does not grow with speed
         bool placed = false;
     } mCamera;
 

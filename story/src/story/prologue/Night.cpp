@@ -24,7 +24,7 @@ Scene<> prNight() {
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.9065f }, { 0, 1 } }, .bg = img::prologue::face, .focus = { 0.5f, 0.4f } });
     co_await narrate("Мешки под глазами — не от одной ночи. От всех сразу.", Point { 0.2427f, 0.2163f });
-    co_await narrate("Сколько он так сидит, он и сам не скажет.", Point { 0.2526f, 0.6056f });
+    co_await narrate("Сколько он так сидит, он и сам не скажет.", Point { 0.2391f, 0.6f });
 
     panel({ .rect = { 0.5f, 0.375f, 0.5f, 0.375f }, .quad = { { 0, 0.0667f }, { 1, 0 }, { 1, 1 }, { 0, 0.92f } }, .bg = img::prologue::cat });
 
@@ -32,7 +32,7 @@ Scene<> prNight() {
     panel({ .rect = { 0, 0.4f, 0.5f, 0.32f }, .quad = { { 0.0147f, 0.0781f }, { 1, 0 }, { 1, 1 }, { 0, 0.893f } }, .bg = img::prologue::hands, .focus = { 0.5f, 0.6f } });
     sound("keys");
     co_await sfx("тык. тык-тык.", Point { 0.56f, 0.3075f });   // a step right: the three Russian lines ran off the page left (layout pass 3)
-    co_await he(Say { .text = "Так", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.75f }, .tailAt = Point { 0.6f, 1.05f } });   // his hands: he is below the frame
+    co_await he(Say { .text = "Так", .kind = BubbleKind::THOUGHT, .at = Point { 0.9f, 0.14f }, .tailAt = Point { 0.9f, -0.1f } });   // up in the dark above the keys, off both hands: he is off the frame up (w38 a)
 
     panel({ .rect = { 0.2f, 0.7113f, 0.8f, 0.2887f }, .quad = { { 0, 0 }, { 1, 0.1732f }, { 1, 1 }, { 0, 1 } }, .bg = img::prologue::desk, .focus = { 0.45f, 0.6f } });
 
@@ -49,8 +49,8 @@ Scene<> prNight() {
 
     panel({ .rect = { 0, 0.45f, 0.55f, 0.55f }, .bg = img::prologue::face, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });   // his face in the crop: his lines have their tails
     co_await he(Say { .text = "…ладно. Считается.", .at = Point { 0.7726f, 0.0889f }, .tailAt = Point { 0.7735f, 0.584f } });
-    co_await he(Say { .text = "Спи давай. Тебе завтра никуда не надо.", .at = Point { 0.23f, 0.33f }, .width = 0.4f, .tailAt = Point { 0.4f, 0.4f } });   // on his hair, top left: at the top right it lay on his eye (FaceZoneTest); lower: its top was level with «…ладно. Считается.» read before it (w16 a); lower still: its corner touched that one's, two outlines that almost merged (w17 a)
-    co_await he(Say { .text = "Мне тоже. Но я же не сплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.33f, 0.9f }, .tailAt = Point { 0.7735f, 0.584f } });
+    co_await he(Say { .text = "Спи давай. Тебе завтра никуда не надо.", .at = Point { 0.2f, 0.35f }, .width = 0.37f, .tailAt = Point { 0.4f, 0.4f } });   // narrower and left: the English one lay on his temple (w32 a p. 3)   // on his hair, top left: at the top right it lay on his eye (FaceZoneTest); lower: its top was level with «…ладно. Считается.» read before it (w16 a); lower still: its corner touched that one's, two outlines that almost merged (w17 a)
+    co_await he(Say { .text = "Мне тоже. Но я же не сплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.86f }, .width = 0.37f, .tailAt = Point { 0.7735f, 0.584f } });   // under «Спи давай…», same column: further right it was a staircase right and down (author, 2026-11-23)   // a column, as in English: two long lines lay as a strip (w22 a)
 }
 
 }   // namespace story

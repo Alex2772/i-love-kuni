@@ -25,16 +25,16 @@ Scene<bool> inv2Template(Ledger& L, int greySoFar) {
         sound("glitch");
         screen(sc::chat("01:31", { { "Куни", "Если возникнут вопросы — обращайтесь!" } }));
         co_await assistant(Say { .text = "Если возникнут вопросы — обращайтесь!", .at = Point { 0.8477f, 0.3165f }, .tailAt = Point { 1.05f, 0.32f } });   // her lips: she holds the phone, off the bottom
-        co_await narrate("Это сказали её губы. Она заметила на секунду позже.", Point { 0.14f, 0.8f }, 0.26f);   // a column bottom-left: auto, it lay on «Куни» in the notification level with her line (w17 b)
+        co_await narrate("Это сказали её губы. Она заметила на секунду позже.", Point { 0.15f, 0.86f }, 0.28f);   // wider and lower, into the corner: it lay on her hand (w29b p. 113)   // a column bottom-left: auto, it lay on «Куни» in the notification level with her line (w17 b)
         co_return true;
     }
-    co_await narrate("Палец тянется к серому. Над ним замирает.", Point { 0.8529f, 0.0995f });
+    // co_await narrate("Палец тянется к серому. Над ним замирает.", Point { 0.8529f, 0.0995f });
     // her own answer is on the phone while the reader still looks at it (a screen() after the last click was never
     // shown, reader review full-w1-B: «нажала ли она?»; Story.NoScreenIsLostAtThePageTurn)
     screen(sc::chat("01:31", { { "nowarm", "ты тут?" }, { "nowarm", "ответь пожалуйста" }, { "Куни", "чё надо" } }));
-    co_await narrate("Мимо кнопки. Своими буквами.", Point { 0.1498f, 0.0995f });
+    // co_await narrate("Мимо кнопки. Своими буквами.", Point { 0.1498f, 0.0995f });
     screen(sc::chat("01:31", { { "Куни", "чё надо" }, { "nowarm", "…ты чего такая" } }));
-    co_await kuni(Say { .text = "не знаю. зато сама.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.88f }, .tailAt = Point { 0.33f, 0.76f } });   // to her hand at the phone: off the bottom the dots hung under the frame (full-w5-B p. 59)
+    co_await kuni(Say { .text = "не знаю. зато сама.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1599f, 0.825f }, .tailAt = Point { 0.25f, 0.9875f } });   // to her hand at the phone: off the bottom the dots hung under the frame (full-w5-B p. 59)
     L.add({ .kunisCharacterDevelopment = +1 });
     co_return false;
 }

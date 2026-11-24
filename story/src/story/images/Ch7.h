@@ -2,7 +2,7 @@
 
 #include <kn/Story.h>
 
-/// Chapter 7 «Прыгнуть ещё раз». Files: data/img/ch7/, prompts and layout hints: docs/art/ch7.md.
+/// Chapter 10 «Прыгнуть ещё раз». Files: data/img/ch7/, prompts and layout hints: docs/art/ch7.md.
 namespace story::img::ch7 {
 
 // 7.1 four couples and him, «подержи это», the phone rule (v4: she is seen only through the phone screen)
@@ -58,8 +58,12 @@ KN_IMAGE(ch7, movie_flat);    // a film at home, the phone on a mug, his flat //
 KN_IMAGE(ch7, balcony_barsuk);
 // 7.4 Irina, 7.9
 KN_IMAGE(ch7, irina_call);    // a video call: Irina on her balcony, a cigarette
+KN_IMAGE(ch7, irina_call_day);   // irina_call by day: her phone says 14:02 in «Стычка» (ch7/Clash.cpp)
 KN_IMAGE(ch7, irina_call_ask);     // 7.4 the same call, she looks into the camera («тоже не докрашиваешь?»)
 KN_IMAGE(ch7, irina_call_smile);   // 7.4 the same call, her tired smile at the end
+KN_IMAGE(ch7, irina_quit_kitchen);   // 7.4 the night before the call: Irina at the laptop, the resignation on the screen
+KN_IMAGE(ch7, irina_quit_keys);   // 7.4 her finger over Enter, the work chat lit beside it
+KN_IMAGE(ch7, irina_quit_balcony);   // 7.4 after «send»: the balcony, an unlit cigarette
 // 7.5 Yara
 KN_IMAGE(ch7, yara_balcony_lamp);   // his balcony desk at night, one lamp, the helmet, the airbrush
 KN_IMAGE(ch7, yara_balcony_sandpaper);   // 7.5 «не обязан, если что»: she sits back with the sandpaper, looks at him
@@ -94,7 +98,7 @@ KN_IMAGE(ch7, phone_bridge);  // «мяу» on his phone (screen: the engine)
 // 7.10 Kuni's chats
 KN_IMAGE(ch7, kuni_chats);    // she shows him her phone (screen: the engine)
 
-// chapter 8 «Утро» (m_*)
+// chapter 11 «Утро» (m_*)
 KN_IMAGE(ch7, m_dry_window);
 KN_IMAGE(ch7, m_tea_two_spoons);
 KN_IMAGE(ch7, m_clock_cat);

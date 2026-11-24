@@ -5,6 +5,7 @@
 #include <AUI/Common/AOptional.h>
 #include <glm/glm.hpp>
 
+#include <limits>
 #include <vector>
 
 #include "kn/Page.h"
@@ -38,13 +39,30 @@ inline constexpr float LEVEL = 0.5f;
 [[nodiscard]] std::vector<size_t> readingOrder(const std::vector<Box>& boxes, float level = LEVEL);
 
 /**
- * Japanese order, the strict form: once a box is read, the eye goes left and down, and everything to its right and
- * above it is behind. A box shown after `earlier` whose middle stands right of `earlier` or above its top is read
- * against the order even when readingOrder lets it through as «lower» (ch1 «Не знаю. Ждала, наверное.» → «Кого?»
- * low on the right: the author's «грубая ошибка», 2026-11-18).
+ * How far (a part of the panel width) a later box may stick out past the right edge of an earlier one. More is a
+ * staircase to the right and down even with the middle on the left: ch2 «Помнишь или записано?» → «…Не знаю. Помню.»
+ * and «А Варя хорошая» → «Хорошая» passed the middle-only check and were found by letterers two runs in a row. A few
+ * percent is a ragged column the eye does not see; 7% is about two letters of the bubble font (6% until 2026-11-23: the
+ * author let ch2 «Тишина. Даже камин тише.», 6.9% out under «да» and wholly below it, pass). The balloons of one
+ * `.join` chain are one cloud and may stick out of each other (passedEdge(…, joined = true)).
  */
-[[nodiscard]] constexpr bool inPassedZone(const Box& earlier, const Box& later) {
-    return later.center().x > earlier.pos.x + earlier.size.x || later.center().y < earlier.top();
+inline constexpr float PASSED_EDGE = 0.07f;
+
+/// The `rightSlack` of inPassedZone for a pair of boxes in a panel `panelWidth` wide.
+[[nodiscard]] constexpr float passedEdge(float panelWidth, bool joined = false) {
+    return joined ? std::numeric_limits<float>::infinity() : panelWidth * PASSED_EDGE;
+}
+
+/**
+ * Japanese order, the strict form: once a box is read, the eye goes left and down, and everything to its right and
+ * above it is behind. A box shown after `earlier` whose middle stands right of `earlier` or above its top, or whose
+ * right edge sticks out past the right edge of `earlier` by more than `rightSlack` (passedEdge), is read against the
+ * order even when readingOrder lets it through as «lower» (ch1 «Не знаю. Ждала, наверное.» → «Кого?» low on the
+ * right: the author's «грубая ошибка», 2026-11-18).
+ */
+[[nodiscard]] constexpr bool inPassedZone(const Box& earlier, const Box& later, float rightSlack) {
+    const float right = earlier.pos.x + earlier.size.x;
+    return later.center().x > right || later.pos.x + later.size.x > right + rightSlack || later.center().y < earlier.top();
 }
 
 /// readingOrder of two boxes: true if `b` is read after `a`.

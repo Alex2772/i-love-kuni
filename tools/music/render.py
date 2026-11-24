@@ -465,6 +465,94 @@ def bell_sfx():
     return fade(x, 0.001, 0.25)[: n_samples(1.5)]
 
 
+# ============================================================== kn::clicker «лень» (ch6 «Сборы»)
+# Clicker Heroes-style punches: a short pitch-dropping body thump under a bright slap, three takes so a run of
+# clicks does not machine-gun; a crit adds a metallic ring on top; the knock-out is a heavy thud and a rising sparkle.
+CLICKER_TAKES = [(150, 52, 1900), (170, 58, 2300), (135, 49, 1650)]   # (thump from Hz, to Hz, slap centre Hz)
+
+
+def _punch(f_from, f_to, slap_hz, seed, weight=1.0):
+    n = n_samples(0.26)
+    t = t_axis(n)
+    f = f_to + (f_from - f_to) * np.exp(-t / 0.025)
+    body = np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / (0.06 * weight))
+    body = np.tanh(2.2 * body)
+    slap = sos_filter(noise(n, seed), "bandpass", (slap_hz * 0.5, slap_hz * 2.2), 2) * np.exp(-t / 0.012)
+    click = noise(n, seed + 1) * np.exp(-t / 0.0015)
+    return body + 0.9 * slap + 0.35 * click
+
+
+def clicker_hit(k):
+    """One punch on «лень»: thump + slap, take k."""
+    f_from, f_to, slap = CLICKER_TAKES[k]
+    mono = _punch(f_from, f_to, slap, 300 + k)
+    return fade(room(stereo(mono), 0.12, 0.08), 0.0005, 0.03)[: n_samples(0.3)]
+
+
+def clicker_crit():
+    """A crit: a heavier punch with a bright metallic ring over it."""
+    n = n_samples(0.7)
+    t = t_axis(n)
+    mono = np.zeros(n)
+    p = _punch(190, 45, 2600, 310, weight=1.6)
+    mono[: len(p)] += 1.2 * p
+    ring = sum(a * np.sin(TAU * 1320 * r * t) * np.exp(-t / d)
+               for r, a, d in ((1.0, 1.0, 0.25), (2.76, 0.5, 0.12), (5.4, 0.25, 0.06)))
+    mono += 0.45 * ring
+    return fade(room(stereo(mono), 0.25, 0.15), 0.0005, 0.08)[: n_samples(0.75)]
+
+
+def clicker_whoosh():
+    """The clock ran out: the bat goes up and comes down, a heavy swish that rises then drops."""
+    n = n_samples(0.75)
+    t = t_axis(n)
+    x = noise(n, 330)
+    # the swish: a band of noise sweeping up while the bat rises, then down fast as it falls
+    centre = np.where(t < 0.42, 300 + 500 * t / 0.42, 800 + 1400 * np.clip((t - 0.42) / 0.2, 0, 1))
+    out = np.zeros(n)
+    hop = 512
+    for s in range(0, n, hop):
+        seg = x[s:s + hop * 2]
+        c = float(centre[min(s, n - 1)])
+        out[s:s + len(seg)] += sos_filter(seg, "bandpass", (c * 0.6, c * 1.6), 2) * np.hanning(len(seg))
+    env = np.where(t < 0.42, 0.35 * t / 0.42, 0.35 + 0.65 * np.exp(-((t - 0.55) / 0.08) ** 2))
+    mono = out * env
+    return fade(room(stereo(mono), 0.15, 0.1), 0.01, 0.05)[: n_samples(0.75)]
+
+
+def clicker_smash():
+    """The bat lands on you: a huge low boom, a bone crunch, a ringing whine over it."""
+    n = n_samples(1.4)
+    t = t_axis(n)
+    f = 32 + 140 * np.exp(-t / 0.04)
+    boom = np.tanh(4 * np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / 0.35))
+    crunch = sos_filter(noise(n, 340), "bandpass", (700, 5000), 2) * np.exp(-t / 0.05)
+    crunch *= 1 + 0.8 * (noise(n, 341) > 1.2)   # splinters
+    slap = noise(n, 342) * np.exp(-t / 0.004)
+    ring = np.sin(TAU * 2900 * t) * 0.12 * np.clip(t / 0.15, 0, 1) * np.exp(-t / 0.7)
+    mono = 1.3 * boom + 0.9 * crunch + 0.6 * slap + ring
+    return fade(room(stereo(mono), 0.3, 0.2), 0.0005, 0.3)[: n_samples(1.4)]
+
+
+def clicker_down():
+    """«лень» is down: a heavy body fall, then a short rising sparkle of the theme's key (A minor -> C major)."""
+    tl = Timeline(1.6, tail=1.0)
+    n = n_samples(0.6)
+    t = t_axis(n)
+    f = 40 + 80 * np.exp(-t / 0.05)
+    thud = np.tanh(3 * np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / 0.18))
+    thud += 0.6 * sos_filter(noise(n, 320), "lowpass", 900, 2) * np.exp(-t / 0.09)
+    tl.add(thud, 0.0, 1.0, 0.0)
+    for i, midi in enumerate((72, 76, 79, 84)):
+        nn = n_samples(0.6)
+        tt = t_axis(nn)
+        hz = 440 * 2 ** ((midi - 69) / 12)
+        tone = (np.sin(TAU * hz * tt) + 0.3 * np.sin(TAU * 2 * hz * tt)) * np.exp(-tt / 0.22)
+        tl.add(tone, 0.32 + 0.07 * i, 0.32, (-0.3, -0.1, 0.1, 0.3)[i])
+    x = reverb(tl.oneshot(), reverb_ir(1.1, predelay=0.015, damp_hz=6000, seed=33), wet=0.35, loop=False)
+    return fade(x, 0.0005, 0.25)[: n_samples(1.6)]
+
+
 # ============================================================== dream: chapters 1-8 and epilogues
 # The dream is a XVIII-century mansion, so its music is harpsichord, strings, flute, timpani.
 # Everything still grows out of Kuni's theme (MEL_A/MEL_B over PROG_A/PROG_B).
@@ -1868,6 +1956,16 @@ def clock_tick():
     return fade(x, 0.001, 0.3)[: n_samples(4.0)]
 
 
+def clock_beat(tock):
+    """One beat of the hall clock, for a clock counted second by second (the clicker's last ten): tick, or the lower
+    tock. The same voice and room as clock_tick."""
+    rng = np.random.default_rng(85 if tock else 86)
+    tl = Timeline(1.0, tail=1)
+    tl.add(tick_sound(rng, tock=tock), 0.0, 1.0, -0.1 if tock else 0.1)
+    x = reverb(tl.oneshot(), reverb_ir(1.2, damp_hz=5000, seed=16), wet=0.3, loop=False)
+    return fade(x, 0.001, 0.3)[: n_samples(1.0)]
+
+
 def clock_start():
     """The stuck clock starts: gears whirr, a clunk, the pendulum picks up. 'Часы пошли.'"""
     rng = np.random.default_rng(84)
@@ -2196,6 +2294,12 @@ LOOPS = {  # name: (fn, target LUFS)
     "swagger": (lambda: __import__("aggro").swagger(), -15.0),  # the author's hum (hum/aggro.json), half-time trap
     "assertive": (lambda: __import__("aggro").assertive(), -15.0),  # his hum as a band, Kuni circling the listener
 }
+# not loops: played once (the fights). Each fn returns the finished, mastered track (fight.finish).
+ONESHOT_MUSIC = {
+    "moscow_fight": lambda: __import__("fight").moscow_fight(),  # boss fight: organ, choir, drop-D guitars, D minor
+    "fear_laziness": lambda: __import__("fight").fear_laziness(),  # 140 techno-metal, breakdown: stabs over tritones
+    "fear_social": lambda: __import__("fight").fear_social(),  # the same, breakdown: supersaw line + organ triads
+}
 # finished but not used in the game: rendered into tools/music/unused/ (not data/, so not packed), kept to come back to
 UNUSED = {  # name: (fn, target LUFS)
 }
@@ -2453,6 +2557,7 @@ SFX = {
     # dream SFX; a tuple is (fn, peak dBFS) for sounds that are dense and would be too loud at -3
     "rain_to_fans": rain_to_fans, "pop": pop, "remember": (remember, -5.0), "bell_collar": (bell_collar, -7.0),
     "door": door, "door_close": door_close, "clock_tick": clock_tick, "clock_start": clock_start,
+    "clock_tick_1": lambda: clock_beat(False), "clock_tick_2": lambda: clock_beat(True),
     "thunder": thunder, "oracle_sat": (oracle_sat, -5.0), "oracle_unsat": oracle_unsat,
     "doorbell": (doorbell, -5.0), "dishes": (dishes, -5.0), "glitch": (glitch, -9.0),
     "shimmer": (shimmer, -5.0), "ringback": (ringback, -14.0),
@@ -2468,6 +2573,10 @@ SFX = {
     "race_warp": (race_warp, -9.0 + RACE_QUIETER), "race_finish": (race_finish, -6.0 + RACE_QUIETER),
     # kn::achievement
     "achievement": (achievement, -6.0),
+    # kn::clicker
+    **{f"clicker_hit_{k + 1}": (lambda k=k: clicker_hit(k), -4.0) for k in range(len(CLICKER_TAKES))},
+    "clicker_crit": (clicker_crit, -3.0), "clicker_down": (clicker_down, -4.0),
+    "clicker_whoosh": (clicker_whoosh, -5.0), "clicker_smash": (clicker_smash, -1.5),
 }
 
 
@@ -2495,6 +2604,16 @@ def main(names):
         print(f"{name:13s} loop  {len(x) / SR:6.2f}s  {measure_lufs(y, True):6.1f} LUFS  "
               f"peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS  seam {s_raw:.2f}/{s_ogg:.2f}  "
               f"[{probe(out)}]")
+    for name, fn in ONESHOT_MUSIC.items():
+        if names and name not in names:
+            continue
+        x = fn()
+        out = os.path.join(MUSIC, f"{name}.ogg")
+        encode_ogg(x, out)
+        y = decode(out)
+        assert len(y) == len(x), f"{name}: decoded length {len(y)} != {len(x)}"
+        print(f"{name:13s} once  {len(x) / SR:6.2f}s  {measure_lufs(y, False):6.1f} LUFS  "
+              f"peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS  [{probe(out)}]")
     for name, fn in SFX.items():
         if names and name not in names:
             continue

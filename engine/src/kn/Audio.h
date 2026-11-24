@@ -22,7 +22,19 @@ namespace kn {
 /// How long data/music/<id>.ogg plays (kn::credits times its roll by it); nothing if there is no such music.
 [[nodiscard]] AOptional<std::chrono::milliseconds> musicLength(AStringView id);
 
-/// Background music with crossfade + one-shot sounds. Missing files are silently ignored (art/music may lag behind
+/// The fade of one music track in a tick: where it is and where it goes (1 = on, 0 = off).
+struct TrackLevel {
+    AString id;
+    float volume = 0;
+    float target = 0;
+};
+
+/// One fade tick of the music: every track moves `step` toward its target. No cross-fade (author, 2026-11-23): a track
+/// fading in waits at its volume while another one, not of its sync group (Audio::sameGroup), is still heard, so the
+/// old music is gone before the new one starts. Members of one group (the same melody in other arrangements) do cross.
+[[nodiscard]] std::vector<float> musicFadeStep(std::span<const TrackLevel> tracks, float step);
+
+/// Background music (one track at a time: fade out, then fade in, see musicFadeStep) + one-shot sounds. Missing files are silently ignored (art/music may lag behind
 /// the script). Fading uses a coarse timer that touches only volumes, it never causes redraws.
 ///
 /// Tracks of one sync group (SYNC_GROUPS in Audio.cpp, e.g. `tender` and `tender_fire`: the same music with and without
@@ -36,6 +48,9 @@ class Audio : public AObject {
 public:
     Audio();
     void music(const AString& id);   // "stop" or "" = silence
+    /// `id` from its very beginning at full volume at once, the music before it off at once (no fades): a track that
+    /// opens on a beat the screen shows (the clicker's intro card, ClickerArgs::music). Played once, not looped.
+    void musicCut(const AString& id);
     /// The faded-out tracks are forgotten: going back to one starts it over (a new chapter). The playing ones play on.
     void forgetParked();
     void sound(const AString& id);
@@ -53,6 +68,13 @@ public:
     void stutter(bool on) noexcept { mStutter->store(on); }
 
     [[nodiscard]] const AString& currentMusic() const noexcept { return mMusicId; }
+
+    /// The volume of everything (music, sounds, loops, the stream) goes to `level` (0..1) over `length`: the sound side of
+    /// a fade through black (GameWindow::throughBlack).
+    void veil(float level, std::chrono::milliseconds length);
+    /// At the black of a fade: the music heard so far is off at once (parked) and the one-shot sounds stop, so that what
+    /// comes up with the veil is only the new scene, never a cross-fade with the old one.
+    void hush();
 
     /// Both ids are one sync group (or the same track): switching between them does not restart the melody.
     static bool sameGroup(const AString& a, const AString& b);
@@ -79,6 +101,9 @@ private:
     _<std::atomic_bool> mStutter = _new<std::atomic_bool>(false);   // read by the streams on the audio thread
     float mMusicVolume = 1;
     float mSoundVolume = 1;
+    float mVeil = 1;         // a multiplier of every volume (veil)
+    float mVeilTarget = 1;
+    float mVeilStep = 1;     // per tick
 
     void tick();
     /// `loop`: the stream starts the file over itself (a player made from a stream can't rewind).

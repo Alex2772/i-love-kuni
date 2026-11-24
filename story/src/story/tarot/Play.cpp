@@ -123,8 +123,10 @@ Scene<Question> askAloud(Area area, bool solo) {
     co_return spoken;
 }
 
+/// `solo` is captured by value: a match() over scenes calls the lambda lazily, after this function has returned, so a
+/// `[&]` read its dead parameter (the menu reading got Papik's voice, TarotTest.MenuReadingIsSoloOneSpreadAndEndsInTheMenu).
 Scene<Question> askQuestion(Topic topic, bool solo) {
-    return match(topic, [&](Area area) { return askAloud(area, solo); }, [](InHisHead) { return askInHisHead(); });
+    return match(topic, [solo](Area area) { return askAloud(area, solo); }, [](InHisHead) { return askInHisHead(); });
 }
 
 /// A place in a spread: its name on the reading («Что мешает») and what the verdict says of a card that hit there.
@@ -290,7 +292,7 @@ Scene<Verdict> reading(Question question, Spread spread, bool explain) {
     co_await kuni(Say { .text = saidBackOf(question), .at = Point { 0.27f, 0.12f }, .width = 0.52f, .tailAt = Point { 0.6f, 0.3f } });
     const auto [where, what] = verdictBoxesOf(cards, spread, hit, question);
     co_await kuni(Say { .text = where, .at = Point { 0.225f, 0.35f }, .join = true, .width = 0.46f, .tailAt = Point { 0.3625f, 0 } });
-    co_await kuni(Say { .text = what, .at = Point { 0.305f, 0.614f }, .width = 0.45f, .tailAt = Point { 0.6f, 0.4f } });
+    co_await kuni(Say { .text = what, .at = Point { 0.285f, 0.614f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.4f } });   // narrower, left: its right edge stood 8% past «where» read before it (passed zone, 2026-11-23)
     co_await kuni(Say { .text = "так что " + AString(fitOf(question, verdict)) + " решаешь всё равно ты",
                         .at = Point { 0.2f, 0.8548f }, .join = true, .width = 0.42f });
     co_return verdict;
@@ -337,7 +339,7 @@ Scene<> wallJoke() {
     // her with the cards on the right (read first), his verdict on his own frame left of it: on her crop it had nobody
     // to come from (SpeakerInFrameTest, w14 debt)
     panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::tarot::table, .focus = { 0.65f, 0.6f }, .zoom = 1.6f });
-    co_await kuni(Say { .text = "неет! я разговаривала с внутренним голосом у себя в голове и делала для него расклад.", .at = Point { 0.3f, 0.3f }, .width = 0.55f, .tailAt = Point { 0.6f, 0.3f } });   // left of her face, over the window (w14 debt)
+    co_await kuni(Say { .text = "неет! я разговаривала с внутренним голосом у себя в голове и делала для него расклад.", .at = Point { 0.25f, 0.3f }, .width = 0.475f, .tailAt = Point { 0.6f, 0.3f } });   // left of her face, over the window (w14 debt)
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::tarot::table, .focus = { 0.2f, 0.3f }, .zoom = 1.6f });
     co_await papik(Say { .text = "Куня, это называется шиза", .at = Point { 0.5f, 0.8f }, .tailAt = Point { 0.55f, 0.52f } });   // under his crossed arms, the tail up to him (w14 debt)
 }

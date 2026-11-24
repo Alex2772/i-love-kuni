@@ -13,13 +13,13 @@ Scene<> prIter2() {
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::prologue::ai2, .focus = { 0.5f, 0.45f } });
     sound("wr_tone");
     co_await narrate("Мне двадцать. Я девушка. Это написано в первой строке.", Point { 0.8573f, 0.2279f });
-    co_await ai(Say { .text = "Привет! Ты мой парень, да? Чем займёмся?", .at = Point { 0.2301f, 0.2112f }, .tailAt = Point { 0.5f, 0.371f } });
+    co_await ai(Say { .text = "Привет! Ты мой парень, да? Чем займёмся?", .at = Point { 0.2301f, 0.27f }, .tailAt = Point { 0.5f, 0.371f } });   // lower than the caption right of it: read after it, not level (w22 a)
 
     panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.36f }, .bg = img::prologue::ai2, .focus = { 0.5f, 0.38f }, .zoom = 2.2f });
     co_await he(Say { .text = "Ты меня любишь?", .tailAt = OFF_PANEL });   // his voice from off-panel: he is never shown coming in, only leaving
 
     panel({ .rect = { 0, 0.38f, 0.5f, 0.36f }, .bg = img::prologue::ai2_close, .focus = { 0.5f, 0.4f } });
-    co_await ai(Say { .text = "Да, конечно!", .at = Point { 0.3f, 0.72f }, .width = 0.38f, .tailAt = Point { 0.5f, 0.35f } });   // below «Ты меня любишь?»: readers read the level bubbles top-first   // a column: a strip in the reader review (w20 a)
+    co_await ai(Say { .text = "Да, конечно!", .at = Point { 0.35f, 0.775f }, .width = 0.38f, .tailAt = Point { 0.5125f, 0.5f } });   // below «Ты меня любишь?»: readers read the level bubbles top-first   // a column: a strip in the reader review (w20 a)
 
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::prologue::ai2_door_slam, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
     sound("slam");

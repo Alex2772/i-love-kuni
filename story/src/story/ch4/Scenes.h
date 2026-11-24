@@ -1,6 +1,6 @@
 #pragma once
 
-/// Folder `ch4/` (one author): chapter 4 «Мэй» + interlude III «жаль» / «Невидимка». Ownership: docs/STORY_ARCH.md.
+/// Folder `ch4/` (one author): chapter 5 «Мэй» + interlude III «жаль» / «Невидимка». Ownership: docs/STORY_ARCH.md.
 #include "story/events/Ch4.h"
 
 namespace story {
@@ -14,19 +14,23 @@ kn::Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv
 AStringView quoteOf(const Ch3Result& ch3, const ch4::Mei& mei);
 kn::Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3);                       // 4.3
 kn::Scene<> ch4Sister();                                                                     // 4.3б «к сестре»: Kuni decides «я с тобой»
-kn::Scene<> ch4Workshop(Ledger& L);                                                          // chapter 5 «Аэрография» opens here
+/// Chapter 6 «Мастерская» opens here: the morning, «ну чё, идёшь на аэрографию?», go or stay home.
+kn::Scene<ch4::Airbrush> ch4Morning(Ledger& L);
+kn::Scene<ch4::Airbrush> ch4Door(Ledger& L);   // 6.0б «Сборы»: the clicker «лень» at the front door
+kn::Scene<> ch4HomeDay();                                                                    // AirbrushStay: the day at home instead
+kn::Scene<> ch4Workshop(Ledger& L);                                                          // AirbrushGo
 kn::Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2);                               // 4.5
 kn::Scene<ch4::Lap> ch4Bumps(Ledger& L);                            // 4.6
-kn::Scene<ch4::Evening> ch4Evening(Ledger& L);                                               // 4.6б
+kn::Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop);                                               // 4.6б
 kn::Scene<ch4::NotReal> ch4NotReal(Ledger& L);                                               // 4.7
-kn::Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall);                // 4.8
+kn::Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall, bool workshop);                // 4.8
 
 // Interlude III scenes (docs/chapters/04n-invisible.md)
 kn::Scene<inv3::Phrase> inv3Alarm(Ledger& L);                                                // А
 kn::Scene<> inv3Potion();                                                                    // Б.1–Б.2
 kn::Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen& seen);                      // Б.3–Б.4
 kn::Scene<inv3::Freeze> inv3Centimetre(Ledger& L);                                           // Б.5
-kn::Scene<> inv3Shirt(const Inv3Result& r);                                                  // Б.6
+kn::Scene<> inv3Shirt(const Inv3Result& r, bool workshop);   // `workshop`: Ch4Result.workshop (Yara is in his life)                                                  // Б.6
 
 /// Chapter 4 (docs/chapters/04-mei.md). Ends with «Ахуенная ты тянка. жаль не настоящая».
 kn::Scene<Ch4Result> chapter4(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Inv2Result& inv2);

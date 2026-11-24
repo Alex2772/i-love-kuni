@@ -171,9 +171,9 @@
 - gen: edit stairs_slip_clean
 - frozen: approved by the author; gemini refuses to remake it (fanservice filter): do not regenerate
 - prompt: {EDIT_STYLE} Do not redraw faces. Change only one thing: add a manga-style motion effect to show the girl slipping and falling down the marble stairs in a split second. No text, no letters, no frames. The effect: directional motion blur and ghosted afterimages of her arms, hair and tail trailing in the direction of the fall, like a motion-streak in anime, the face and the man's hands stay sharp.
-- avoid: 0.30 0.05 0.50 0.40
-- kuni: 0.50 0.22
-- papik: 0.50 0.62
+- avoid: 0.30 0.05 0.50 0.40; 0.54 0.12 0.10 0.13
+- kuni: 0.59 0.19
+- papik: 0.22 0.72
 - time: night
 
 ### stairs_catch
@@ -193,6 +193,16 @@
 - refs: docs/characters/owner/papik-dream-full.png
 - prompt: {EDIT_STYLE} Two changes only. 1) HIS ARMS: his right arm is wrapped firmly around the girl's WAIST — his bare forearm runs horizontally across the small of her back and his open hand lies flat on her side at the waist, on the black fabric of her shirt, just above her hip, clearly holding her by the waist; his other hand is not on her chest or shoulder at all: it rests on her back between her shoulder blades. Nothing of his hands touches her chest. Her small hands stay on his bare shoulders. 2) Manga embarrassment effects on HIM only: a strong red blush across his cheeks and nose, two or three large hand-inked teardrop sweat drops with a white highlight flying off beside his temple, his eyes strictly looking away from her, jaw tense. Keep exactly as they are: both faces, her black shirt and its hem, her legs and bare feet on the wet step, the tail, his black trousers, the silver watch on his LEFT wrist, the thin gold bracelet on his RIGHT wrist, the stairs and the background. {HANDS}.
 - shows: его рука на её талии; румянец и пот у него на лице
+- he: 0.50 0.30
+- avoid: 0.30 0.10 0.40 0.50
+- time: night
+
+### stairs_catch_calm
+Романтическая лестница, ступень 1 (EDITS «Романтическая ветка»): гл. 1 остывает, он не краснеет: ему не до того, он ловит падающую девчонку. `stairs_catch_blush` без его румянца и пота.
+- gen: edit stairs_catch_blush
+- refs: docs/characters/owner/papik-dream-full.png
+- prompt: {EDIT_STYLE} Change ONLY his face: remove the red blush from his cheeks and nose completely and remove all the sweat drops around his temple; his skin is its normal colour. His expression is serious and focused, jaw set, eyes on her face, the look of a man who has just caught someone falling and is concentrating on not dropping her. Keep exactly as they are: his arm around her waist, his other hand on her back, her face, her black shirt and its hem, her legs and bare feet on the wet step, the tail, his black trousers, the silver watch on his LEFT wrist, the thin gold bracelet on his RIGHT wrist, the stairs and the background. {HANDS}.
+- shows: он собран и серьёзен, без румянца и пота; его рука на её талии
 - he: 0.50 0.30
 - avoid: 0.30 0.10 0.40 0.50
 - time: night
@@ -283,6 +293,15 @@
 - prompt: {STYLE} Close-up of the man from the first image ({HIM}, {TOPLESS}) by the fireplace at night, firelight from the left: his whole face is deep crimson red, a comic manga blush up to the ears, eyes wide and fixed on nothing, lips pressed together, a drop of sweat on his temple, trying very hard to keep a straight face. Manga reaction shot.
 - avoid: 0.25 0.05 0.50 0.90
 - papik: 0.50 0.45
+- time: night
+
+### face_stoic
+Ступень 1: у камина он не краснеет, держит лицо (`face_red` без румянца и сердечек): «Это просто колени. Это просто кошка.»
+- gen: edit face_red
+- prompt: {EDIT_STYLE} Change ONLY his face: remove the red blush from his face completely, his skin is its normal warm colour in the firelight, no sweat drop, no hearts. His expression is a stiff deadpan poker face: lips pressed together, eyebrows level, eyes fixed straight ahead on nothing, a man very deliberately keeping a straight face. Nothing else changes: keep his hair, shoulders, watch, bracelet, the fireplace and the background exactly.
+- shows: каменное лицо без румянца
+- avoid: 0.35 0.10 0.38 0.52
+- papik: 0.52 0.35
 - time: night
 
 ### cat_paw
@@ -414,7 +433,7 @@
 - refs: docs/locations/mansion/hall.webp
 - prompt: {EDIT_STYLE} Redraw exactly this picture with every object in exactly the same place and size — the mirror, the dining-room door and the small grandfather clock in the far left corner on the left wall, the far double door with no windows, the staircase on the right, the chandelier, the floor — and change only the light: a grey rainy morning, soft cold-grey daylight from behind the camera and from the landing window, all candles in the sconces and the chandelier are out (unlit white candles). No people, no animals.
 
-### hall_morning
+### hall_morning_grey
 Первая панель 1.8. Раньше здесь и на второй панели стоял ночной `hall_clock` (свечи горят) — а на дворе утро, и рядом
 утренний `clock_cat`: три кадра одних и тех же часов одним планом, два из них при разном свете в один и тот же
 момент. Теперь: общий план холла утром с того же ракурса, что `hall.webp` (часы маленькие в дальнем левом углу, на северной стене окон нет). `gen: ref` с героями дважды перенёс часы на передний план; помогло в два шага: `hall_morning_clean` — тот же `hall.webp` с утренним светом, потом `edit` добавляет людей, оба героя в кадре. Кота на часах ещё нет — он появляется только на
@@ -422,10 +441,18 @@
 - gen: edit hall_morning_clean
 - refs: clock_cat docs/characters/owner/papik-dream-full.png docs/characters/kuni/kuni-maid.png
 - prompt: {EDIT_STYLE} Add two people and change nothing else: the room, the camera, the light and every object stay exactly where they are, the grandfather clock stays small in the far left corner and has nothing on top of it (no cat). In the middle of the hall on the chessboard floor walks the man from the third image ({HIM}, {SHIRT}) from right to left, he slows down and glances at the far clock; a step behind him walks the girl from the fourth image ({KUNI}, {MAID}), the maid uniform exactly as in the fourth image, looking straight ahead, calm. Both full figures, medium-small in the frame. {HANDS}
+- time: morning
+
+### hall_morning
+Холл в одном стиле с особняком столовой (`dining`, автор w22 a: серо-белый холл выглядел другим домом). Стены по канону
+(docs/locations/mansion: кремовая штукатурка, белые филёнки), как вокруг часов на `clock_cat`, а не зелёные обои столовой.
+- gen: edit hall_morning_grey
+- refs: dining clock_cat
+- prompt: {EDIT_STYLE} Make this hall look like the same rich old mansion as the dining room in the second image: the same warm, detailed painterly rendering, warm ivory tones instead of the cold grey-white. The walls are warm cream plaster with white panels and pilasters and a subtle damask pattern exactly like the wall around the grandfather clock in the third image; dark polished mahogany wainscot along the bottom of the walls like in the second image; the doors white with gilded trim, the mirror in a gilded carved frame, the grandfather clock in dark walnut. Keep EXACTLY: the camera, the room shape, the staircase with white marble steps, the black wrought-iron railing with a mahogany handrail, the black-and-white chessboard marble floor, the crystal chandelier, the small grandfather clock in the far left corner with nothing on top of it, the two people, their poses, faces, hair and clothes. A soft grey rainy morning light, all candles unlit.
 - shows: утро, часы в углу, оба героя, кота нет
-- avoid: 0.33 0.38 0.09 0.36; 0.45 0.38 0.12 0.14; 0.59 0.44 0.11 0.13
-- papik: 0.51 0.43
-- kuni: 0.64 0.51
+- avoid: 0.33 0.38 0.07 0.34; 0.46 0.44 0.07 0.10; 0.57 0.52 0.07 0.09
+- papik: 0.495 0.49
+- kuni: 0.605 0.56
 - time: morning
 
 ### clock_dial_base

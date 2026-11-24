@@ -9,7 +9,6 @@
 #include <source_location>
 #include "story/common/Oracle.h"
 #include "story/images/Ch1.h"
-#include "story/images/Inv1.h"
 #include "story/images/Edge.h"
 #include "story/images/Inv3.h"
 #include "story/images/Inv4.h"
@@ -92,6 +91,7 @@ Scene<> unsatRun() {
     // printed thrice (Story.NoSfxRepeatsOnAPage)
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::edge::oracle_hot, .focus = { 0.66f, 0.52f }, .zoom = 2.4f });   // the fist
     sound("oracle_unsat");
+    co_await sfx("клац", Point { 0.32f, 0.24f }, 0.4f);   // as wide as «клац»: the English «CLACK» was twice its size and stuck out over the seam and the top (w34 d)   // the jerk of the lever (w24 d); left of the fist: the English «CLACK» at 0.72 ran off the page
     co_await sfx("UNSAT!", Point { 0.5f, 0.85f });
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::edge::oracle_hot, .focus = { 0.45f, 0.48f }, .zoom = 2.2f });   // the red lamps
     sound("oracle_unsat");
@@ -127,9 +127,9 @@ Scene<> edgeLap1() {
     // and she read his «доброе» at 08:40 (her log in E.9), so the next «он скоро проснётся» shows what she lost (reader
     // review full-w6-E, both readers)
     // daylight and the candles out: on ch1/kitchen_maid they burned and «утро» read as evening (reader review full-w7-E)
-    vn({ .bg = img::edge::kitchen_morning, .focus = { 0.48f, 0.5f }, .zoom = 1.15f });   // the wide kitchen, the window in sight
+    vn({ .bg = img::edge::kitchen_morning_hair, .focus = { 0.48f, 0.5f }, .zoom = 1.15f });   // the wide kitchen, the window in sight
     co_await narrate("Кухня. За окном уже утро, а в холле ночь.");
-    vn({ .bg = img::edge::kitchen_morning_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });   // her, from the waist up
+    vn({ .bg = img::edge::kitchen_morning_close_hair, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });   // her, from the waist up
     co_await kuni.think("поставлю чай и сразу отвечу");   // her own line, word for word as in her log (EdgeEvening.cpp)
     // a hard cut back to the corridor, no «Чайник закипает. Она идёт обратно»: the jump is the loop (reader review
     // full-w7-E, both readers leafed through 15–31). The same line, word for word: the player may not notice, and that is fine
@@ -171,21 +171,21 @@ Scene<> edgeOracle() {
     pov(Pov::KUNI);
     stopMusic();   // the lullaby ends mid-phrase; only the Oracle's own sounds are left
     // the Oracle and her are on the right of the wide frame (reader review w1 F: the centre crop showed neither)
-    vn({ .bg = img::inv1::oracle, .focus = { 0.78f, 0.62f }, .zoom = 1.2f, .nameDecay = 2 });   // the whole Oracle above the VN text box, it covered its bottom (w17 d)
+    vn({ .bg = img::edge::oracle_moon, .focus = { 0.81f, 0.62f }, .zoom = 1.2f, .nameDecay = 2 });   // the whole Oracle above the VN text box, it covered its bottom (w17 d)
     // the frame is the study (reader review 2026-11-13: «в коридоре» over the study); the glitch is the door, locked at E.3
     co_await narrate("Дверь кабинета открыта. Она же была заперта. Оракул на месте, лампы тёмные.");
-    vn({ .bg = img::inv1::oracle, .focus = { 0.76f, 0.6f }, .zoom = 1.6f, .nameDecay = 2 });   // closer on her and the Oracle (full-w5-E); lower in the picture: the text box covered the Oracle (w17 d)
+    vn({ .bg = img::edge::oracle_moon, .focus = { 0.8f, 0.6f }, .zoom = 1.6f, .nameDecay = 2 });   // closer on her and the Oracle (full-w5-E); lower in the picture: the text box covered the Oracle (w17 d)
     co_await kuni.think("раз открыто, значит, надо");
     vn({ .bg = img::edge::paper_real, .focus = { 0.5f, 0.5f }, .nameDecay = 2 });   // her hands and the slip with the line written on it (reader review w10 d: a blank slip under «пишет»)
     co_await narrate("Она пишет бумажку: «" + Q_REAL + "». Кладёт в Оракул.");   // the lever is on the next frame (full-w6-E)
     // the first unsat is a splash: the red lamp fills the screen (reader review w2 E: seven pages of the same Oracle)
     // on the red lamp itself: the old crop showed the lever's knob washed white by the flash (reader review full-w5-E)
-    vn({ .bg = img::inv1::lamp_unsat_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f, .nameDecay = 2 });
+    vn({ .bg = img::edge::lamp_unsat_close_moon, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f, .nameDecay = 2 });
     sound("oracle_unsat");
     fx(Fx::VIGNETTE);   // not FLASH: its white veil stays on the frame, the red lamp came out washed grey (full-w7-E)
     co_await narrate("unsat. Так не бывает.");   // the plaque of ch1 said once more: four chapters later «unsat» meant nothing to a non-programmer (reader review w10 d)
-    vn({ .bg = img::inv1::lamp_unsat, .focus = { 0.5f, 0.5f }, .nameDecay = 2 });
-    co_await narrate("Она тянет рычаг снова. unsat. Снова. unsat. Снова. unsat.");
+    vn({ .bg = img::edge::lamp_unsat_moon, .focus = { 0.5f, 0.5f }, .nameDecay = 2 });
+    co_await narrate("Она тянет рычаг. unsat. Снова. unsat. Снова. unsat.");   // not «снова»: the first pull was not shown (w24 d)
     fx(Fx::GLITCH);
     sound("glitch");
     // the brass glows and her hand is on the lever: the text said so over a cold frame (reader review 2026-11-13)
@@ -359,7 +359,7 @@ Scene<> edgeLapN(const Inv3Result& inv3, const Ch5Result& ch5) {
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::edge::nursery_face_scared, .focus = { 0.5f, 0.5f }, .border = false });
     fx(Fx::VIGNETTE);
-    co_await kuni(Say { .text = "позови меня позови меня позови", .at = Point { 0.13f, 0.9f }, .width = 0.2f, .tailAt = Point { 0.42f, 0.8f } });   // a column low left by the collar, the tail to her mouth: it lay on her chin and tear (w14 d)
+    co_await kuni(Say { .text = "позови меня позови меня позови", .at = Point { 0.15f, 0.89f }, .width = 0.26f, .tailAt = Point { 0.42f, 0.8f } });   // wider: at 0.2 «позови» did not fit and the text shrank (w22 d)   // a column low left by the collar, the tail to her mouth: it lay on her chin and tear (w14 d)
 }
 
 }   // namespace story

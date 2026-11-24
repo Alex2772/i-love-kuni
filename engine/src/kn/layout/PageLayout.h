@@ -6,6 +6,7 @@
 
 #include <AUI/Common/AString.h>
 
+#include <algorithm>
 #include <functional>
 #include <map>
 #include <vector>
@@ -45,6 +46,10 @@ using Measure = std::function<glm::vec2(const Bubble& bubble, float panelWidth, 
 [[nodiscard]] constexpr bool tailsOffPanel(const Bubble& b) {
     return b.tailAt && !b.noTail && (b.tailAt->x <= 0.f || b.tailAt->x >= 1.f || b.tailAt->y <= 0.f || b.tailAt->y >= 1.f);
 }
+
+/// A tail placed by hand (`Say::tailAt`, the editor's red handle): it ends right there, the author's decision: not cut
+/// short at a face (tailStop), not a stub aimed that way (tailShape).
+[[nodiscard]] constexpr bool tailByHand(const Bubble& b) { return b.tailAt && !b.noTail; }
 
 /// Where the tail of an off-panel voice ends (panel px): on the panel edge nearest to the box `box`, straight out of it,
 /// so it leaves the frame and never points into the art or at the figure in it (reader wave 2, full-w2-A #1: the
@@ -105,11 +110,14 @@ inline constexpr float FACE_TOUCH = 0.08f;
 /// right by the balloon stopped the tail inside the oval and the tail vanished, a line of the girl in her close-up read
 /// as narration (w17 a p51 «Я хочу остаться горничной…», p54 «…двенадцать»; w17 c p54, w17 e p7, p16). Its point
 /// rather touches the face edge than goes missing.
-[[nodiscard]] glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail);
+/// With `panel` (its size, px) the end rather stays inside the frame too.
+[[nodiscard]] glm::vec2 tailStop(const Box& box, BubbleKind kind, glm::vec2 target, const std::map<AString, Box>& faces, float minTail, glm::vec2 panel = {});
 
-/// The least of a tail that shows past its balloon, of the page width: half a speech font size. A tail that short ends
-/// at the face edge rather than on the eyes (FaceZoneTest TAIL_FACE); a thought's trail gets one smaller circle there.
-inline constexpr float MIN_TAIL = 0.016f;
+/// The least of a tail that shows past its balloon, of the page width: a speech font size. A tail that short ends
+/// at the face edge rather than on the eyes (FaceZoneTest TAIL_FACE); a thought's trail gets one full circle there.
+/// Half a font size drew a nub the reader did not see: her close-up line read as tailless (w22 a p51 «Я хочу остаться
+/// горничной…», p54 «…двенадцать»).
+inline constexpr float MIN_TAIL = 0.032f;
 
 /// What a balloon of `kind` with half size `half` draws towards the end of its tail `to` (relative to its centre, px):
 /// ui/render/Bubbles.cpp bodyOf draws it, the tests measure it.
@@ -126,10 +134,38 @@ struct TailShape {
     /// How far it shows past the balloon's own outline, px: 0 is a balloon with no tail.
     [[nodiscard]] float shows() const;
 };
-[[nodiscard]] TailShape tailShape(BubbleKind kind, glm::vec2 half, glm::vec2 to, float fontSize, bool offPanel);
+/// `toTheEnd`: the tail runs all the way to `to` (an off-panel voice, a tail placed by hand: tailByHand); otherwise it
+/// is a stub aimed there.
+[[nodiscard]] TailShape tailShape(BubbleKind kind, glm::vec2 half, glm::vec2 to, float fontSize, bool toTheEnd);
+
+/// Two clouds of one `.join` chain this far apart (of the font size, between the tips of their bumps) or nearer are
+/// one outline: a core across the seam fills the pockets between the bumps. Farther apart they are a chain of clouds
+/// bridged by small beads: a core across a real gap was a fat trunk that read as one more, empty cloud (w33 a p5 EN
+/// «No energy because I do nothing.» → «Do nothing because no energy.»).
+inline constexpr float SEAM_MERGE = 0.35f;
+/// The biggest bead between two clouds of a chain, of the font size: the first circle of a trail is 0.35.
+inline constexpr float SEAM_BEAD = 0.28f;
+
+/// What joins a cloud of half size `half` to another one of its chain (half size `otherHalf`, centre at `offset` from
+/// its own): ui/render/Bubbles.cpp draws it, the tests measure it. Coordinates are relative to the first cloud's centre.
+struct CloudSeam {
+    struct Ellipse {
+        glm::vec2 center, radii;
+    };
+    float gap = 0;                 // between the outlines along the line of the centres, px; < 0 is an overlap
+    AOptional<Ellipse> core;       // (nearly) touching: fills the seam
+    std::vector<Ellipse> beads;    // apart: small circles across the gap
+};
+[[nodiscard]] CloudSeam cloudSeam(glm::vec2 half, glm::vec2 otherHalf, glm::vec2 offset, float fontSize);
 
 /// The other balloons of the join chain of bubble `i` of the panel (Bubble::join: drawn as one outline with it).
 [[nodiscard]] std::vector<size_t> joinChain(const Panel& p, size_t i);
+
+/// Bubbles `i` < `j` of the panel are one cloud: every balloon after `i` up to `j` is joined (Bubble::join) to the one before.
+[[nodiscard]] inline bool oneCloud(const Panel& p, size_t i, size_t j) {
+    return i < j && j < p.bubbles.size() &&
+           std::all_of(p.bubbles.begin() + i + 1, p.bubbles.begin() + j + 1, [](const Bubble& b) { return b.join; });
+}
 
 /// Is `at` inside the balloon of `box` as drawn (the oval of balloonOval; a narration plate, an SFX: the box)?
 [[nodiscard]] bool inBalloon(const Box& box, BubbleKind kind, glm::vec2 at);

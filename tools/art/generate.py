@@ -115,6 +115,12 @@ def parse_docs():
                     if val != "hidden":
                         sys.exit(f"{where}: hair is hidden")
                     cur["hair"] = val
+                elif key == "irina_look":
+                    # `irina_look: hidden` = Irina is in the picture, but not her hair or clothes (eyes in a mirror):
+                    # no {IRINA} needed (story/tests/IrinaLookTest.cpp); not in spec
+                    if val != "hidden":
+                        sys.exit(f"{where}: irina_look is hidden")
+                    cur["irina_look"] = val
                 elif key == "bell":
                     # `bell: none` = Kuni's choker in the picture has no bell; a line that rings it may not be shown
                     # over it (story/tests/EdgeTest.cpp TheBellRingsOnlyOverAPictureWithTheBell); not in spec

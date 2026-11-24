@@ -15,9 +15,6 @@ using namespace kn::draw;
 
 namespace {
 
-/// Distance from the center of an ellipse to its edge along a unit direction.
-float radiusAlong(glm::vec2 rad, glm::vec2 dir) { return 1.f / glm::length(dir / rad); }
-
 /// Geometry of a balloon (around its center, px): the body (ellipse, cloud, burst) with the tail and, for a thought,
 /// the trail of small circles apart.
 struct Body {
@@ -46,7 +43,7 @@ Body bodyOf(const kn::Bubble& b, float fontSize, glm::vec2 half, AOptional<glm::
             // object in the art and reads as that object thinking. Its end is the frame or, for a thinker in it, the edge
             // of his face (kn::layout::tailStop, kn::layout::tailShape)
             if (tailTo) {
-                const auto shape = kn::layout::tailShape(b.kind, half, *tailTo, fontSize, kn::layout::tailsOffPanel(b));
+                const auto shape = kn::layout::tailShape(b.kind, half, *tailTo, fontSize, kn::layout::tailByHand(b));
                 for (const auto& c : shape.trail) trail.parts.push_back(SdEllipse { shape.dir * c.at, glm::vec2(c.radius) });
             }
             break;
@@ -67,7 +64,7 @@ Body bodyOf(const kn::Bubble& b, float fontSize, glm::vec2 half, AOptional<glm::
             }
             // one long spike to the speaker: without it a shout on her panel read as hers (reader i1, both)
             if (tailTo) {
-                const auto shape = kn::layout::tailShape(b.kind, half, *tailTo, fontSize, kn::layout::tailsOffPanel(b));
+                const auto shape = kn::layout::tailShape(b.kind, half, *tailTo, fontSize, kn::layout::tailByHand(b));
                 const glm::vec2 perp(-shape.dir.y, shape.dir.x), base = shape.dir * shape.base;
                 const float bw = fontSize * 0.6f;
                 body.parts.push_back(SdTriangle { base + perp * bw, base - perp * bw, shape.dir * shape.tip });
@@ -79,7 +76,7 @@ Body bodyOf(const kn::Bubble& b, float fontSize, glm::vec2 half, AOptional<glm::
             body.parts.push_back(SdEllipse { {}, rad });
             if (tailTo) {
                 // its end: the face edge (kn::layout::tailStop) or, from off the frame, the panel edge (kn::layout::tailShape)
-                const auto shape = kn::layout::tailShape(b.kind, half, *tailTo, fontSize, kn::layout::tailsOffPanel(b));
+                const auto shape = kn::layout::tailShape(b.kind, half, *tailTo, fontSize, kn::layout::tailByHand(b));
                 const glm::vec2 perp(-shape.dir.y, shape.dir.x), base = shape.dir * shape.base;
                 const float bw = fontSize * 0.45f;
                 body.parts.push_back(SdTriangle { base + perp * bw, base - perp * bw, shape.dir * shape.tip });
@@ -98,20 +95,12 @@ struct Merged {
     AOptional<glm::vec2> tailTo;   // relative to its own center
 };
 
-/// The bumps of two clouds meeting tip to tip leave small pockets between them: each got an ink ring and no fill,
-/// specks in the seam of one cloud (letterer, two passes in a row). A core across the seam fills them; only around
-/// the seam itself and only for clouds that (nearly) touch: a core between far clouds is a trunk, not a cloud.
-AOptional<SdEllipse> seamCore(float fontSize, glm::vec2 half, glm::vec2 otherHalf, glm::vec2 offset) {
-    const glm::vec2 dir = glm::normalize(offset);
-    const float tip = radiusAlong(half * 1.08f, dir), otherTip = radiusAlong(otherHalf * 1.08f, dir);
-    const float gap = glm::length(offset) - tip - otherTip;
-    if (gap > fontSize) return std::nullopt;   // apart: a chain of separate clouds, nothing to fill
-    const bool vertical = std::abs(offset.y) > std::abs(offset.x);
-    const glm::vec2 across = vertical ? glm::vec2(1, 0) : glm::vec2(0, 1);
-    const glm::vec2 along = vertical ? glm::vec2(0, 1) : glm::vec2(1, 0);
-    const float thick = 0.5f * glm::min(radiusAlong(half, across), radiusAlong(otherHalf, across));
-    const float reach = glm::max(gap, 0.f) * 0.5f + fontSize * 0.8f;
-    return SdEllipse { dir * (tip + glm::max(gap, 0.f) * 0.5f), across * thick + along * reach };
+/// What joins two clouds of a chain (kn::layout::cloudSeam), `at` px from our centre: their seam filled when they
+/// touch, beads across the gap when they are apart.
+void addSeam(SdShape& body, float fontSize, glm::vec2 at, glm::vec2 half, glm::vec2 otherHalf, glm::vec2 offset) {
+    const auto seam = kn::layout::cloudSeam(half, otherHalf, offset, fontSize);
+    if (seam.core) body.parts.push_back(SdEllipse { at + seam.core->center, seam.core->radii });
+    for (const auto& bead : seam.beads) body.parts.push_back(SdEllipse { at + bead.center, bead.radii });
 }
 
 /// Silhouette of a balloon (around the center, in px) and its paint, rasterized with antialiased edges. `merged`
@@ -131,9 +120,15 @@ ShapeTexture balloon(const kn::Bubble& b, float fontSize, IRenderer& render, glm
             }
             mine.body.parts.push_back(part);
         }
-        if (b.kind == kn::BubbleKind::THOUGHT && m.bubble->kind == kn::BubbleKind::THOUGHT) {
-            if (auto core = seamCore(fontSize, half, m.half, m.offset)) mine.body.parts.push_back(*core);
-        }
+    }
+    // the seams of the chain, each cloud with the one before it: ours with the first merged, the merged ones with each
+    // other. Only ours with each of them drew the seam of the earlier pair again with no core, and our outline ran
+    // across it: specks between the first two clouds of three (w33 a p5)
+    for (size_t i = 0; i < merged.size(); ++i) {
+        const auto& later = i == 0 ? Merged { .bubble = &b, .half = half } : merged[i - 1];
+        const auto& earlier = merged[i];
+        if (later.bubble->kind != kn::BubbleKind::THOUGHT || earlier.bubble->kind != kn::BubbleKind::THOUGHT) break;
+        addSeam(mine.body, fontSize, later.offset, later.half, earlier.half, earlier.offset - later.offset);
     }
     auto& [body, trail] = mine;
     std::vector<SdLayer> layers;
@@ -246,9 +241,11 @@ AOptional<AString> GameView::onomatopoeiaKey(const kn::Bubble& b) {
         { "тык", { "tyk" } },     { "щёлк", { "schelk" } },   { "щелк", { "schelk" } }, { "тр-р-р-р", { "trrrr" } },
         { "шшшшш", SHSHSH },      { "шшшшшш", SHSHSH },       { "бззз", { "bzzz" } },  { "бзз", { "bzzz" } },
         { "тинь", { "tin" } },    { "вжжж", { "vzhzh" } },    { "вжж", { "vzhzh" } },
+        { "динь", { "din" } },    { "клац", { "klats" } },    { "пшш", { "pshsh", { 1 } } },   // w24 d: the bell, the lever, the hot case
         // English (kn::tr has run by now): the same lettering drawn in Latin letters, `en_` files
         { "bam", { "en_bam" } },  { "bzzz", { "en_bzzz" } },  { "click", { "en_click" } }, { "rrrrt", { "en_rrrrt" } },
         { "tap", { "en_tap" } },  { "slam", { "en_slam" } },  { "smack", { "en_smack" } }, { "shhhhhh", { "en_shhhhhh" } },
+        { "ding", { "en_ding" } }, { "clack", { "en_clack" } }, { "tsss", { "en_tsss" } },
     };
     std::string word;
     for (char32_t c : b.text.toUtf32()) {   // code points: AString walks UTF-8 bytes, so no Cyrillic word ever matched
@@ -282,6 +279,12 @@ bool GameView::drawOnomatopoeia(const kn::Bubble& b, const BubbleLayout& l, IRen
     if (size.y > maxHeight) size *= maxHeight / size.y;
     // black ink with the alpha of the lettering (ImageCache "multiply"), drawn normally: Blending::INVERSE_SRC is
     // `src * (1 - src)` in the GL renderer, which turned the white paper of the picture into a black box
+    // a white rim under the ink first: black lettering over dark art was unreadable (w23 e); the plain-text sounds have
+    // their white stroke in drawText
+    if (auto* halo = mImages.get(kn::ImageCache::haloKey(*key), render)) {
+        render.rectangle(ATexturedBrush { .texture = halo->texture, .imageRendering = ImageRendering::SMOOTH }, -size * 0.5f,
+                         size);
+    }
     render.rectangle(ATexturedBrush { .texture = img->texture, .imageRendering = ImageRendering::SMOOTH }, -size * 0.5f,
                      size);
     return true;
@@ -302,28 +305,9 @@ void GameView::drawBubble(const kn::Panel& p, const kn::Bubble& b, BubbleLayout&
     const float stroke = glm::max(1.5f, float(l.font->size) * 0.09f);
 
     // the lines of a text box centered on the current origin (the box center)
-    auto drawText = [&render](const kn::Bubble& tb, const auto& tl) {
-    const glm::vec2 half = tl.size * 0.5f;
-    float totalH = tl.lineHeight * float(tl.lines.size());
-    float y = -totalH * 0.5f;
-    for (size_t i = 0; i < tl.lines.size(); ++i) {
-        RenderHints::PushMatrix m(render);
-        float x = tb.kind == kn::BubbleKind::NARRATION ? -half.x + tl.font->size * 0.6f : -tl.lineWidths[i] * 0.5f;
-        float baseline = y + tl.lineHeight * float(i) + float(tl.font->getAscenderHeight());
-        if (tb.kind == kn::BubbleKind::SFX) {
-            // outlined SFX: white stroke behind black letters, slight tilt
-            render.setTransform(glm::rotate(glm::mat4(1.f), -kn::layout::SFX_TILT, glm::vec3(0, 0, 1)));
-            for (glm::vec2 o : { glm::vec2(-3, 0), glm::vec2(3, 0), glm::vec2(0, -3), glm::vec2(0, 3) }) {
-                RenderHints::PushState s2(render);
-                render.translate(glm::vec2(x, baseline) + o);
-                render.setColor(AColor::WHITE);
-                tl.lines[i]->draw();
-            }
-        }
-        render.translate({ x, baseline });
-        render.setColor(INK);
-        tl.lines[i]->draw();
-    }
+    auto drawText = [&render](const kn::Bubble& tb, const BubbleLayout& tl) {
+        bubbleText(render, tb.kind,
+                   { .lines = tl.lines, .widths = tl.lineWidths, .lineHeight = tl.lineHeight, .font = *tl.font, .size = tl.size });
     };
 
     // tail target: the speaker's head found by ensureLayout (art hints or a layer marked with as=<speaker>)

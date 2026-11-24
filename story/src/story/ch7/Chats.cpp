@@ -85,8 +85,8 @@ Scene<> sisterAndUnread(const Ledger& L) {
     screen(screens7::chat({ "(declare-const kuni Bool)", "(declare-const yuki Bool)", "(assert (= kuni yuki))", "(check-sat)", "sat" }, 6));
     sound("pop");
     // back to his second post (Chapter7.cpp postBeat): «после его поста про Куню» had no setup (w4 new #2)
-    co_await narrate("После того поста с её кодом люди начали собирать своих кошкодевочек.", Point { 0.83f, 0.28f }, 0.34f);   // lower and wider: the Russian column was cut by the page top (layout pass 1)
-    co_await narrate("Юки — одна из первых. Голосовое, 0:07. Потом формула.", Point { 0.17f, 0.28f }, 0.3f);   // on the level of the box right of it, read after it
+    co_await narrate("После того поста с её кодом люди начали собирать своих кошкодевочек.", Point { 0.84f, 0.29f }, 0.33f);   // right, off the fingers at the phone (w32 e p62)   // lower and wider: the Russian column was cut by the page top (layout pass 1)
+    co_await narrate("Юки — одна из первых. Голосовое, 0:07. Потом формула.", Point { 0.17f, 0.32f }, 0.3f);   // on the level of the box right of it, read after it
     // the «sat» is heard, and read on the screen; drawn as an SFX too it read as a sound word that is not one (full-w8-G
     // p21, both readers)
     sound("oracle_sat");   // the Oracle's «sat» (interlude I): the reader hears where he heard it first

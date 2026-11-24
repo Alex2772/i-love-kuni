@@ -2,7 +2,7 @@
 
 #include <kn/Story.h>
 
-/// Chapter 5 «Запертая комната». Files: data/img/ch5/, prompts and layout hints: docs/art/ch5.md.
+/// Chapter 8 «Запертая комната». Files: data/img/ch5/, prompts and layout hints: docs/art/ch5.md.
 namespace story::img::ch5 {
 
 // 5.1 the morning after «Невидимка»
@@ -27,6 +27,8 @@ KN_IMAGE(ch5, kuni_at_door_ear_night);   // kuni_at_door_ear at night
 KN_IMAGE(ch5, door_open);       // the key turns, the door opens inwards, dust
 KN_IMAGE(ch5, key_lock);          // the key in that lock, his hand on it: the player turns it (kn::interact, gesture::Stir)
 KN_IMAGE(ch5, key_lock_turned);   // … turned
+KN_IMAGE(ch5, key_lock_dark);          // key_lock with his black sleeve: the white cuff was not his shirt (w24 d)
+KN_IMAGE(ch5, key_lock_turned_dark);   // … turned
 KN_IMAGE(ch5, vera_room_kuni);  // the open room in the morning light, Kuni in the middle of it, touching nothing
 // 5.3 Vera
 KN_IMAGE(ch5, two_cups);        // two cups on the nightstand, one with lipstick
@@ -35,6 +37,7 @@ KN_IMAGE(ch5, two_cups_low);     // 5.3: the cups from the floor, «Чашки �
 KN_IMAGE(ch5, two_cups_taken);   // 5.3: her hands take both cups away («Ответить»)
 KN_IMAGE(ch5, floor_talk);      // night, the two of them on the floor of the room
 KN_IMAGE(ch5, floor_talk_ask);   // 5.3: «Чё отвечать?», he holds the phone out to her
+KN_IMAGE(ch5, floor_talk_down);   // closer, eyes on the floor: «…ну, я так решил» on its own page (w24 d)
 KN_IMAGE(ch5, floor_talk_sweat);   // floor_talk, his shock at Vera's message
 KN_IMAGE(ch5, floor_kuni_check);   // her face close, «а ты проверь»
 KN_IMAGE(ch5, phone);           // his phone in his hand (screen drawn by the engine)
@@ -72,9 +75,11 @@ KN_IMAGE(ch5, ears_up);         // Kuni: her ears go up
 KN_IMAGE(ch5, towel_alone);     // Kuni alone in the bathroom, the wet towel in her hands
 KN_IMAGE(ch5, towel_alone_hurt);   // towel_alone, no smile: empty eyes, ears flat, the towel limp
 // 5.7 the workshop
+KN_IMAGE(ch5, irina_breaks);    // Irina stops painting, «Работа» buzzing in her pocket: «я тоже человек, блядь»
+KN_IMAGE(ch5, irina_snort);     // Irina snorts at Yara's joke, eyes still red: «…ужасно.»
 KN_IMAGE(ch5, workshop_yara);   // Yara at her table with the helmet, him next to her
 KN_IMAGE(ch5, yara_eyes);       // Yara looks up at him
-KN_IMAGE(ch5, irina_look);      // Irina, arms crossed, respirator on her neck
+KN_IMAGE(ch5, irina_look);      // Irina, arms crossed, shaved temple + braid
 KN_IMAGE(ch5, bench_tape);      // two pairs of hands tape the hood edge
 KN_IMAGE(ch5, bench_line);      // his hand alone, the airbrush, one line
 KN_IMAGE(ch5, bench_thermos);   // two stools, one thermos cap

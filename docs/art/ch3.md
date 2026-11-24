@@ -35,6 +35,16 @@
 - avoid: 0.55 0.08 0.35 0.55; 0.60 0.17 0.12 0.20
 - kuni: 0.66 0.27
 
+### sofa_glance
+Романтическая лестница, ступень 3 (EDITS «Романтическая ветка»): первый раз он ревнует, молча. Вечер, диван; она листает телефон, он смотрит на её экран боком.
+- gen: ref, 1216x832
+- time: evening
+- refs: docs/locations/mansion/living.webp docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png
+- prompt: {STYLE} The same living room as in the first image in the evening: the white marble fireplace with a low fire, the old-gold velvet sofa, warm candlelight, dark rain on the tall windows. On the sofa side by side with a hand's width between them sit the petite catgirl ({KUNI}, {MAID}, exactly as in the second and third images, with the short puffy black sleeves with a white frill at the shoulders and bare forearms) on the left, curled sideways with her legs up, thumbs typing on a smartphone, a little smug smile, one ear turned towards him, and the man ({HIM}, {SHIRT}) on the right holding a book he is clearly not reading: his head is turned and his eyes slide sideways at her phone screen, jaw set, a stiff offended face, eyebrows drawn together. Both faces are clearly visible. {HANDS} {IPHONE}
+- avoid: 0.43 0.27 0.20 0.25; 0.67 0.15 0.17 0.30
+- kuni: 0.50 0.40
+- papik: 0.75 0.30
+
 ### papik_kitchen
 His face at the kitchen island in the morning: his own frame for the ■■■■ reaction at breakfast (nameBeat), where his line sat on her close-up.
 - gen: ref, 1216x832

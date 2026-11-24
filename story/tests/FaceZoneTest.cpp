@@ -36,6 +36,7 @@
 #include <kn/layout/BubbleText.h>
 #include <kn/layout/PageLayout.h>
 
+#include "HandTail.h"
 #include "SharedWalk.h"
 
 #include <algorithm>
@@ -257,7 +258,7 @@ std::vector<Issue> analyze() {
                                           who.toStdString() + " (" + p.bg.toStdString() + ")" });
                         }
                         // a tail placed by hand ends where the author put it, on a face too (kn::layout::tailByHand)
-                        if (!layout.bubbles[bi].tail || kn::layout::tailsOffPanel(b) || kn::layout::tailByHand(b)) continue;
+                        if (!layout.bubbles[bi].tail || kn::layout::tailsOffPanel(b) || kn::test::tailByHand(p, bi)) continue;
                         const float in = glm::min(face.size.x, face.size.y) * TAIL_INSIDE;
                         const Box core { face.pos + in, face.size - in * 2.f };
                         for (const auto& end : tailEnds(box, b.kind, *layout.bubbles[bi].tail, float(fonts.of(b.kind).size))) {
@@ -321,7 +322,7 @@ std::vector<Issue> tailIssues() {
                               .what = what + ": a circle of its trail at " + "({:.2f}, {:.2f})"_format(out->x, out->y).toStdString() + " lies past the panel border" });
                     }
                     // placed by hand: as long as the author made it (kn::layout::tailByHand)
-                    if (kn::layout::tailByHand(b)) continue;
+                    if (kn::test::tailByHand(p, bi)) continue;
                     if (shape.shows() < fontSize * TAIL_SHOWS) {
                         add({ .kind = "TAILLESS", .where = shortOrigin(b.origin), .what = what + ": its tail ends inside the balloon" });
                         continue;

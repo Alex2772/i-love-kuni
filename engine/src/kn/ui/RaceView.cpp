@@ -37,12 +37,17 @@ constexpr float COUNTDOWN = 3.f;        // 3, 2, 1
 constexpr float FINISH_CARD = 3.5f;     // the place is shown, the karts drive on
 constexpr float MAX_FRAME = 0.1f;       // a longer frame is a hitch: the race slows down rather than jumps
 constexpr size_t MAX_PARTICLES = 700;
-constexpr float KMH = 3.6f;
-constexpr float RUSH_FROM = 140, RUSH_FULL = 200;   // km/h: the air streaks come in and are all there
+using kart::KMH;
+// km/h: the air streaks and the shake come in and are all there; full at the top in an air pocket, as the camera
+// (cameraShare)
+constexpr float RUSH_FROM = 140, RUSH_FULL = kart::TOP_SPEED_WITH_BONUSES * KMH;
 constexpr size_t MAX_STREAKS = 160;
+constexpr float AIR_BASE = 0.8f;
 // the air (updateStreaks): metres ahead it comes from, the hole around the camera axis and the tube it fills; its wind
 // against the kart (×speed: past the camera it goes 1 + AIR_WIND times as fast as the road), the seconds of its blur
-constexpr float AIR_NEAR = 12, AIR_FAR = 80, AIR_HOLE = 5, AIR_RADIUS = 15, AIR_WIND = 1.5f, AIR_BLUR = 0.03f;
+// (the length of its triangle: ~1.2 m at the top speed; 0.03 s drew 4 m needles, read as lines) and how much wider than
+// the speck its base is (AIR_BASE)
+constexpr float AIR_NEAR = 12, AIR_FAR = 80, AIR_HOLE = 5, AIR_RADIUS = 15, AIR_WIND = 1.5f, AIR_BLUR = 0.01f;
 // the rings of the air pocket (updateRings): shed every RING_EVERY s while the player's draft is over RING_FROM_DRAFT,
 // RING_LIFE s each, growing from RING_RADIUS.x to .y metres, RING_ALPHA at most (the author: 10..20%)
 // RING_ALPHA where the alpha map (air.webp) is white; RING_TILES times the map goes round a ring
@@ -50,7 +55,7 @@ constexpr float RING_EVERY = 0.1f, RING_LIFE = 0.9f, RING_FROM_DRAFT = 0.15f, RI
 constexpr float RING_TILES = 3;
 constexpr glm::vec2 RING_RADIUS { 0.9f, 1.9f };
 // the camera shake at full rush: metres of the nudge, radians of roll per metre of it
-constexpr float SHAKE = 0.042f, SHAKE_ROLL = 0.12f;
+constexpr float SHAKE = 0.045f, SHAKE_ROLL = 0.14f;
 constexpr float AIR_SPREAD = 0.6f;   // radians either side of the left, the right and the top: the air goes by around, not at the eyes
 const bool FRAME_LOG = [] {
     const char* v = std::getenv("KN_FRAME_LOG");
@@ -236,13 +241,14 @@ void main() { gl_FragColor = vec4(texture2D(uTex, vUv).rgb, 1.0); }
 // --- the motion blur (Gpu::Blur): a velocity buffer drawn by the objects, then the picture smeared along it ------------------
 
 // how far each pixel moved since the last frame, in texture units (half of NDC), stretched to the shutter (uScale) and
-// packed into RGBA8 as 16 bits a component (WebGL 1 has no float targets); a jump of a quarter of the screen in one
-// frame (a teleport, the camera placed anew) is no motion
+// packed into RGBA8 as 16 bits a component (WebGL 1 has no float targets). A teleport is no motion, but that is seen
+// on the CPU (Gpu::velocities, TELEPORT): here a jump of a quarter of the screen was taken for one, and at the top
+// speed with a wide lens the road near the camera goes faster: its blur was cut off along a line across the screen
 const std::string VELOCITY_ENCODE = R"(
 uniform float uScale;
 uniform float uMax;
 vec4 encode(vec2 perFrame) {
-    vec2 v = length(perFrame) > 0.25 ? vec2(0.0) : perFrame * uScale;
+    vec2 v = perFrame * uScale;
     v = clamp(v / uMax, -1.0, 1.0) * 0.5 + 0.5;
     vec2 hi = floor(v * 255.0) / 255.0;
     return vec4(hi, (v - hi) * 255.0);
@@ -327,6 +333,10 @@ const gl::Program::Uniform U_VEL("uVel");
 // the shutter of the motion blur: the smear is the way a pixel goes in this many seconds, whatever the frame rate;
 // no longer than BLUR_MAX of the screen (texture units) either way
 constexpr float SHUTTER = 1.f / 90.f, BLUR_MAX = 0.1f;
+/// Metres the camera or a kart may go in a frame and still be moving: past it they were put somewhere (a teleport back
+/// onto the track), no motion. The fastest goes TOP_SPEED_WITH_BONUSES × MAX_FRAME ≈ 6 m.
+constexpr float TELEPORT = 15;
+bool jumped(glm::vec3 from, glm::vec3 to) { return glm::distance(from, to) > TELEPORT; }
 const bool MOTION_BLUR = [] {
     const char* v = std::getenv("KN_MOTION_BLUR");
     return !v || *v != '0';
@@ -444,6 +454,14 @@ struct FlatMesh {
     std::vector<glm::vec4> color;
     std::vector<float> s;
     std::vector<uint16_t> index;
+
+    void triangle(glm::vec3 a, glm::vec3 b, glm::vec3 c, glm::vec4 col) {
+        const auto first = uint16_t(pos.size());
+        for (const glm::vec3 p : { a, b, c }) pos.push_back(p);
+        for (int i = 0; i < 3; ++i) color.push_back(col);
+        s.insert(s.end(), { -1.f, -1.f, -1.f });
+        index.insert(index.end(), { first, uint16_t(first + 1), uint16_t(first + 2) });
+    }
 
     void quad(glm::vec3 a, glm::vec3 b, glm::vec3 c, glm::vec3 d, glm::vec4 col, std::array<float, 4> ss = { -1, -1, -1, -1 }) {
         const auto first = uint16_t(pos.size());
@@ -672,8 +690,10 @@ struct KartPose {
 /// What moved, as the velocity pass needs it: the camera and the karts of a frame.
 struct Motion {
     glm::mat4 vp, skyVp;
+    glm::vec3 eye;
     std::vector<AOptional<KartPose>> karts;   // none: not drawn (blinking after a teleport)
     AOptional<glm::mat4> overlay;              // the turn arrows (a finger): drawn still
+    bool air = false;                          // the air streaks (Gpu::air) are drawn: still too, the blur keeps them sharp
 };
 
 }   // namespace
@@ -787,7 +807,8 @@ struct RaceView::Gpu {
     void velocities(const Motion& now, float seconds) {
         auto& b = *blur;
         // after a hitch (or the first frame) there is no last frame to compare with: nothing moved
-        const Motion& was = b.last && seconds <= MAX_FRAME ? *b.last : now;
+        // a teleport of the camera (hers): the whole picture jumped, nothing moved either
+        const Motion& was = b.last && seconds <= MAX_FRAME && !jumped(b.last->eye, now.eye) ? *b.last : now;
         b.target.fb.bind();
         glDisable(GL_BLEND);   // the velocities are written as they are
         glDepthMask(GL_TRUE);
@@ -818,10 +839,19 @@ struct RaceView::Gpu {
         for (size_t i = 0; i < now.karts.size(); ++i) {
             if (!now.karts[i]) continue;
             const auto& k = *now.karts[i];
-            const auto& p = i < was.karts.size() && was.karts[i] ? *was.karts[i] : k;
+            const bool moved = i < was.karts.size() && was.karts[i] && !jumped(glm::vec3(was.karts[i]->model[3]), glm::vec3(k.model[3]));
+            const auto& p = moved ? *was.karts[i] : k;
             draw(body.vao, now.vp * k.model, was.vp * p.model);
             draw((k.kuni ? helmetKuni : helmetBot).vao, now.vp * k.model, was.vp * p.model);
             for (size_t w = 0; w < k.wheels.size(); ++w) draw(wheel.vao, now.vp * k.wheels[w], was.vp * p.wheels[w]);
+        }
+        // the air streaks stand still for the blur: it neither smears them nor drags them over what is around (a sample
+        // counts as much as it moves): sharp as if laid over the blurred picture, but still behind the walls and the
+        // karts (author, 2026-11-24: the blur smeared them)
+        if (now.air) {
+            glDepthMask(GL_FALSE);
+            draw(air, now.vp, now.vp);
+            glDepthMask(GL_TRUE);
         }
         if (now.overlay) {
             glDisable(GL_DEPTH_TEST);
@@ -902,7 +932,7 @@ void RaceView::finish(kart::Result result) {
 
 kart::Result RaceView::result() const {
     if (mForced) return *mForced;
-    return kart::result(mRace.place(kart::Race::PLAYER), unsigned(mRace.cars().size()), mFrames, mSeconds);
+    return kart::result(mRace.place(kart::Race::PLAYER), unsigned(mRace.cars().size()), mFrames, mSeconds, mTopSpeed);
 }
 
 // --- input -------------------------------------------------------------------------------------------------------------------
@@ -1001,6 +1031,7 @@ void RaceView::update(float dt) {
         }
         case Phase::RACE:
             stepRace(dt);
+            mTopSpeed = std::max(mTopSpeed, mRace.player().speed);
             if (mRace.over()) {
                 setPhase(Phase::FINISH);
                 if (mAudio) mAudio->sound("race_finish");
@@ -1179,15 +1210,21 @@ void RaceView::updateParticles(float dt) {
 
 namespace {
 /// The camera by speed: standing it sits close behind the kart with a narrow lens, the faster the further back it
-/// falls and the wider the lens gets: the speed is felt (0..1 of kart::TOP_SPEED).
+/// falls and the wider the lens gets: the speed is felt (0..1 of kart::TOP_SPEED). The lens as wide as the first
+/// version and then some (52° → 115°), the pull-back a little past it (4.3 → 7.35 m, 1.8 → 2.7 m); a dolly zoom
+/// (closer, 92°) lost the pull-back, half of the first one was too little (author, 2026-11-24).
 struct CameraBySpeed {
     float back, height, fovY;   // metres behind the kart and over the road; degrees, vertical
 };
 constexpr CameraBySpeed CAMERA_STILL { .back = 4.3f, .height = 1.8f, .fovY = 52.f };
-constexpr CameraBySpeed CAMERA_TOP { .back = 7.f, .height = 2.6f, .fovY = 80.f };
+constexpr CameraBySpeed CAMERA_TOP { .back = 7.35f, .height = 2.7f, .fovY = 125.f };
+
+/// 0..1 of the way from CAMERA_STILL to CAMERA_TOP at `speed` m/s: the top is the speed in an air pocket. One for the
+/// lens and the distance alike: the lens went by kart::TOP_SPEED, the distance by this, and the two parted.
+constexpr float cameraShare(float speed) { return std::clamp(speed / kart::TOP_SPEED_WITH_BONUSES, 0.f, 1.f); }
 
 constexpr CameraBySpeed cameraBySpeed(float speed) {
-    const float k = std::clamp(speed, 0.f, 1.f);
+    const float k = cameraShare(speed);
     const auto mix = [k](float a, float b) { return a + (b - a) * k; };
     return { .back = mix(CAMERA_STILL.back, CAMERA_TOP.back),
              .height = mix(CAMERA_STILL.height, CAMERA_TOP.height),
@@ -1197,7 +1234,7 @@ constexpr CameraBySpeed cameraBySpeed(float speed) {
 
 void RaceView::updateCamera(float dt) {
     const auto car = shown(kart::Race::PLAYER);
-    const auto cam = cameraBySpeed(mRace.player().speed / kart::TOP_SPEED);
+    const auto cam = cameraBySpeed(mRace.player().speed);
     const auto& t = mRace.track();
     const auto f = t.at(car.s);
     // the camera looks the way the track goes, a little the way the kart is turned
@@ -1206,9 +1243,13 @@ void RaceView::updateCamera(float dt) {
     const glm::vec3 at = t.point(car.s, car.x);
     const glm::vec3 pos = at - heading * cam.back + f.up * cam.height;
     const glm::vec3 target = at + heading * 4.f + f.up * 0.9f;
+    // smoothed relative to the kart, not in the world: a world lag of 1/9 s put the camera v/9 further back (5-6 m at
+    // the top speed), and the speed was felt as the camera falling behind, not as speed (author, 2026-11-23)
     const float k = mCamera.placed ? 1.f - std::exp(-dt * 9.f) : 1.f;
-    mCamera.pos = glm::mix(mCamera.pos, pos, k);
-    mCamera.target = glm::mix(mCamera.target, target, k);
+    mCamera.offset = glm::mix(mCamera.offset, pos - at, k);
+    mCamera.aim = glm::mix(mCamera.aim, target - at, k);
+    mCamera.pos = at + mCamera.offset;
+    mCamera.target = at + mCamera.aim;
     mCamera.up = glm::normalize(glm::mix(mCamera.up, f.up, mCamera.placed ? 1.f - std::exp(-dt * 6.f) : 1.f));
     mCamera.placed = true;
 }
@@ -1360,12 +1401,13 @@ void RaceView::drawScene(IRenderer& render, glm::vec2 view) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     // the camera: wider when fast (cameraBySpeed); on a tall phone screen at least 65° across standing, 85° at the top
-    // speed: it widens there too
+    // speed: it widens there too. At most MAX_FOV_Y: 180° is no lens at all
+    constexpr float MAX_FOV_Y = 170;
     const float aspect = float(size.x) / float(size.y);
-    const float speed = std::clamp(mRace.player().speed / kart::TOP_SPEED, 0.f, 1.f);
-    const float minAcross = glm::radians(65.f + 20.f * speed);
+    const float speed = mRace.player().speed;
+    const float minAcross = glm::radians(65.f + 20.f * cameraShare(speed));
     float fovY = glm::radians(cameraBySpeed(speed).fovY);
-    fovY = std::min(std::max(fovY, 2.f * std::atan(std::tan(minAcross * 0.5f) / aspect)), glm::radians(110.f));
+    fovY = std::min(std::max(fovY, 2.f * std::atan(std::tan(minAcross * 0.5f) / aspect)), glm::radians(MAX_FOV_Y));
     const glm::mat4 proj = glm::perspective(fovY, aspect, 0.3f, 3000.f);
     // seconds of this view, not of the clock's epoch: a float of the uptime (days) steps by tens of milliseconds
     const float time = secs(Clock::now() - mBorn);
@@ -1399,7 +1441,7 @@ void RaceView::drawScene(IRenderer& render, glm::vec2 view) {
 
     // the karts
     const auto& t = mRace.track();
-    Motion motion { .vp = vp, .skyVp = proj * glm::mat4(glm::mat3(viewM)), .karts = std::vector<AOptional<KartPose>>(mRace.cars().size()) };
+    Motion motion { .vp = vp, .skyVp = proj * glm::mat4(glm::mat3(viewM)), .eye = mCamera.pos, .karts = std::vector<AOptional<KartPose>>(mRace.cars().size()) };
     for (size_t i = 0; i < mRace.cars().size(); ++i) {
         const auto c = shown(i);
         if (c.ghostFor > 0 && std::fmod(c.ghostFor, 0.2f) < 0.1f) continue;   // blinking after a teleport
@@ -1492,7 +1534,8 @@ void RaceView::drawScene(IRenderer& render, glm::vec2 view) {
     }
 
     // the air rushing past over 140 km/h: specks in the world the kart flies through, stretched along the way they move
-    // past the camera (motion blur), lit brighter the closer they are
+    // past the camera (motion blur), lit brighter the closer they are. Each is a thin triangle pointed forward, at the
+    // vanishing point: the way the kart goes, its wide base at the camera end (author, 2026-11-23; before, a line)
     if (const float on = rush(); on > 0 && !mStreaks.empty()) {
         const glm::vec3 camVel = glm::normalize(mCamera.target - mCamera.pos) * mRace.player().speed;
         FlatMesh air;
@@ -1503,8 +1546,8 @@ void RaceView::drawScene(IRenderer& render, glm::vec2 view) {
             const float dist = glm::length(toEye);
             const glm::vec3 side = glm::normalize(glm::cross(seen, toEye)) * st.width;
             const float fade = glm::clamp((AIR_FAR - dist) / (AIR_FAR - AIR_NEAR), 0.f, 1.f) * glm::clamp(dist / 3.f, 0.f, 1.f);
-            const glm::vec4 col { 0.85f, 0.93f, 1, on * fade * 0.6f };
-            air.quad(tail - side * 0.3f, st.pos - side, st.pos + side, tail + side * 0.3f, col);
+            const glm::vec4 col { 0.85f, 0.93f, 1, on * fade * 0.9f };
+            air.triangle(tail, st.pos - side * AIR_BASE, st.pos + side * AIR_BASE, col);   // the tip is ahead: it is where the air comes from
         }
         glDepthMask(GL_FALSE);
         render.setBlending(Blending::ADDITIVE);
@@ -1513,6 +1556,7 @@ void RaceView::drawScene(IRenderer& render, glm::vec2 view) {
         g.flat.use();
         g.flat.set(U_MVP, vp);
         g.air.drawElements();
+        motion.air = true;
         render.setBlending(Blending::NORMAL);
         glDepthMask(GL_TRUE);
     }

@@ -67,6 +67,15 @@ Scene<> emptyChoice() {
     co_await choice<Fork>({ { .text = "нет", .pick = Shrugged {}, .visible = false } });
 }
 
+/// Two choices in a row; only the first one is announced as having a button that runs away.
+Scene<> runawayScene() {
+    page();
+    panel({});
+    runaway({ .text = "Налево", .dodges = 3 });
+    co_await choice<Fork>({ { .text = "Налево", .pick = WentLeft {} }, { .text = "Направо", .pick = Shrugged {} } });
+    co_await choice<Fork>({ { .text = "Налево", .pick = WentLeft {} }, { .text = "Направо", .pick = Shrugged {} } });
+}
+
 Scene<> fallsOff() { co_await alice("и всё"); }
 
 /// Rows of panels: the talking one, an art-only one beside it; two art-only panels side by side; a row with text.
@@ -198,6 +207,21 @@ TEST(Director, ChoiceFiltersHiddenReturnsTokenAndShowsRememberToasts) {
     EXPECT_EQ(r.wait, Wait::ENDING);
     EXPECT_EQ(r.ending.kind, EndingKind::BAD);
     EXPECT_EQ(r.ending.title, "Право");
+}
+
+/// kn::runaway is for the choice right after it: the UI asks the director how many times the button still jumps. It is
+/// not in the save: picking the option is an ordinary choice.
+TEST(Director, RunawayButtonBelongsToTheNextChoiceOnly) {
+    Director d;
+    auto r = clickThrough(d, d.start(runawayScene));
+    ASSERT_EQ(r.wait, Wait::CHOICE);
+    EXPECT_EQ(d.runawayDodges(0), 3);   // «Налево»
+    EXPECT_EQ(d.runawayDodges(1), 0);   // «Направо»: a plain button
+    EXPECT_EQ(d.runawayDodges(7), 0);
+    r = clickThrough(d, d.choose(0));
+    ASSERT_EQ(r.wait, Wait::CHOICE);
+    EXPECT_EQ(d.runawayDodges(0), 0) << "the second choice has no runaway button";
+    EXPECT_EQ(d.position().choices.size(), 1u);
 }
 
 TEST(Director, CosmeticChoiceHasNoToast) {

@@ -1,0 +1,570 @@
+#include "ClickerView.h"
+
+#include "kn/Audio.h"
+#include "kn/Lang.h"
+#include "kn/layout/BubbleText.h"
+#include "kn/layout/PageLayout.h"
+#include "kn/ui/render/Draw.h"
+
+#include <AUI/Render/RenderHints.h>
+#include <AUI/Thread/AEventLoop.h>
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <numbers>
+
+using namespace std::chrono_literals;
+
+namespace kn::ui {
+namespace {
+
+constexpr auto FADE = 700ms;           // black in, black out: each half of a crossing
+constexpr auto FLINCH = 140ms;         // he squashes and shakes after a hit
+constexpr auto FLASH = 90ms;           // and goes red this long
+constexpr auto POPUP = 850ms;          // a number flies up this long
+constexpr auto BURST = 220ms;          // the ink burst of a hit
+constexpr auto DOWN = 1400ms;          // he sinks and fades, «повержен»
+constexpr auto PUNCH = 150ms;          // the hero's punch frame, and his body back in his stance
+constexpr glm::vec2 HERO_LUNGE { 0.05f, 0.025f };   // how far his body goes forward and up into a punch, of his size
+constexpr auto SMASH = 450ms;          // the blow lands: white, shake
+constexpr auto BLACKOUT = 1200ms;      // and then nothing (the ringing in the ears)
+constexpr int TICKING = 10;            // the clock goes red and ticks for its last seconds
+constexpr auto HINT = 2500ms;          // «жми на него» under the bar, until the first hit or this long into the fight
+constexpr std::array HIT_SOUNDS = { "clicker_hit_1", "clicker_hit_2", "clicker_hit_3" };
+
+const AColor BACKDROP { 0.13f, 0.12f, 0.14f };     // no picture yet
+const AColor BAR_BACK { 0.08f, 0.07f, 0.08f, 0.85f };
+const AColor HP_RED { 0.86f, 0.16f, 0.14f };
+const AColor GHOST { 1.f, 0.86f, 0.55f };          // the part of the bar just taken: Clicker Heroes' light trail
+const AColor REGEN { 0.45f, 0.9f, 0.45f };
+const AColor CRIT_INK { 1.f, 0.62f, 0.1f };
+const AColor INTRO_INK { 0.86f, 0.06f, 0.06f };   // the red of the fight's title card
+const AColor CPS_INK { 1.f, 0.82f, 0.2f };
+constexpr auto CPS_WINDOW = 2s;   // the clicks a second are counted over the last of these
+
+float secs(std::chrono::steady_clock::duration d) { return std::chrono::duration<float>(d).count(); }
+float since(ClickerView::Clock::time_point t) { return secs(ClickerView::Clock::now() - t); }
+float ease(float t) { return 1.f - std::pow(1.f - glm::clamp(t, 0.f, 1.f), 3.f); }
+
+}   // namespace
+
+ClickerView::ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio, std::function<void(clicks::Outcome)> onDone)
+    : mArgs(std::move(args)), mAudio(std::move(audio)), mOnDone(std::move(onDone)), mFight(mArgs.stats, mArgs.damage) {
+    mFont.font = layout::loadFont(fontFile);
+    mFont.fontRendering = FontRendering::ANTIALIASING;
+    mFont.align = ATextAlign::LEFT;
+    mGhost = mFight.hp();
+    mImages.onLoaded = [this] { redraw(); };
+    std::set<AString> keys;
+    for (const auto& image : { mArgs.background, mArgs.foe, mArgs.hero.image, mArgs.hero.hit, mArgs.witness.image }) {
+        if (image) keys.insert(ImageCache::key(AString(image->id), Tone::NONE));
+    }
+    for (const auto& frame : mArgs.swing) {
+        if (frame.image) keys.insert(ImageCache::key(AString(frame.image->id), Tone::NONE));
+    }
+    mImages.request(keys);
+    if (mArgs.intro) {
+        // the card comes at once, on the music's first beat
+        mPhase = Phase::INTRO;
+        if (mAudio && !mArgs.music.empty()) mAudio->musicCut(mArgs.music);
+    }
+}
+
+AString ClickerView::phaseName() const {
+    switch (mPhase) {
+        case Phase::INTRO: return "intro";
+        case Phase::FADE_IN: return "fade_in";
+        case Phase::FIGHT: return "fight";
+        case Phase::DOWN: return "down";
+        case Phase::SWING: return "swing";
+        case Phase::SMASH: return "smash";
+        case Phase::BLACKOUT: return "blackout";
+        case Phase::FADE_OUT: return "fade_out";
+        case Phase::DONE: return "done";
+    }
+    return {};
+}
+
+void ClickerView::setPhase(Phase p) {
+    mPhase = p;
+    mPhaseStart = Clock::now();
+    if (mGiveUp && p != Phase::FIGHT) mGiveUp->setVisibility(Visibility::GONE);   // the fight is over: no way out to press
+    redraw();
+}
+
+float ClickerView::phaseTime() const { return since(mPhaseStart); }
+
+float ClickerView::cps() {
+    const auto now = mPausedAt ? *mPausedAt : Clock::now();
+    std::erase_if(mClicks, [&](Clock::time_point t) { return now - t > CPS_WINDOW; });
+    // over the whole window, or over the time the fight has been on if it is shorter
+    const float window = std::min(secs(CPS_WINDOW), mPhase == Phase::FIGHT ? std::max(0.5f, phaseTime()) : secs(CPS_WINDOW));
+    return float(mClicks.size()) / window;
+}
+
+float ClickerView::timeLeft() const {
+    if (mPhase == Phase::INTRO || mPhase == Phase::FADE_IN) return mArgs.timeLimit;
+    if (mPhase != Phase::FIGHT) return 0;
+    return std::max(0.f, mArgs.timeLimit - (mPausedAt ? secs(*mPausedAt - mPhaseStart) : phaseTime()));
+}
+
+const ClickerSwing* ClickerView::swingFrame() const {
+    if (mArgs.swing.empty()) return nullptr;
+    if (mPhase == Phase::SMASH) return &mArgs.swing.back();
+    if (mPhase != Phase::SWING) return nullptr;
+    auto t = std::chrono::duration_cast<std::chrono::milliseconds>((mPausedAt ? *mPausedAt : Clock::now()) - mPhaseStart);
+    for (const auto& f : mArgs.swing) {
+        if (t < f.hold) return &f;
+        t -= f.hold;
+    }
+    return &mArgs.swing.back();
+}
+
+void ClickerView::done() {
+    mPhase = Phase::DONE;
+    if (std::exchange(mDoneCalled, true)) return;
+    // not from inside our own render: the callback replaces this overlay
+    getThread()->enqueue([done = mOnDone, outcome = mOutcome] { done(outcome); });
+}
+
+float ClickerView::dice() { return std::uniform_real_distribution<float>(0.f, 1.f)(mRng); }
+
+void ClickerView::setPaused(bool paused) {
+    if (paused) {
+        if (!mPausedAt) mPausedAt = Clock::now();
+        return;
+    }
+    if (!mPausedAt) return;
+    // every clock of the fight moves on by the time the menu was open: he did not heal under it
+    const auto away = Clock::now() - *std::exchange(mPausedAt, {});
+    mPhaseStart += away;
+    mLastTick += away;
+    if (mLastHit) *mLastHit += away;
+    for (auto& p : mPopups) p.since += away;
+    for (auto& b : mBursts) b.since += away;
+    redraw();
+}
+
+void ClickerView::strike(glm::vec2 at) {
+    if (mPhase != Phase::FIGHT || mPausedAt) return;
+    tick();   // the healing up to this moment first, then the hit
+    const auto hit = mFight.hit(dice(), dice());
+    mLastHit = Clock::now();
+    mClicks.push_back(*mLastHit);
+    const AString number = "-" + AString::number(int(std::lround(hit.amount)));
+    mPopups.push_back({ .text = hit.crit ? number + "!" : number, .at = at, .crit = hit.crit, .since = Clock::now(),
+                        .drift = (dice() - 0.5f) * 0.06f });
+    mBursts.push_back({ .at = at, .crit = hit.crit, .since = Clock::now(), .seed = ++mBurstSeed });
+    if (mAudio) mAudio->sound(hit.crit ? "clicker_crit" : HIT_SOUNDS[size_t(dice() * float(std::size(HIT_SOUNDS))) % std::size(HIT_SOUNDS)]);
+    if (mFight.down()) {
+        if (mAudio) mAudio->sound("clicker_down");
+        mOutcome = clicks::Outcome::WON;
+        setPhase(Phase::DOWN);
+    }
+    redraw();
+}
+
+void ClickerView::setGiveUpButton(_<AView> button) {
+    if (mGiveUp) removeView(mGiveUp);
+    mGiveUp = std::move(button);
+    mGiveUp->setVisibility(Visibility::GONE);
+    addViewCustomLayout(mGiveUp);
+}
+
+void ClickerView::placeGiveUp(ARenderContext ctx) {
+    if (!mGiveUp) return;
+    const bool shown = mPhase == Phase::FIGHT && !mPausedAt;
+    mGiveUp->setVisibility(shown ? Visibility::VISIBLE : Visibility::GONE);
+    if (!shown) return;
+    // in the middle, over his shins: in sight, out of the way of his chest the clicks go to
+    const glm::vec2 view = getSize();
+    mGiveUp->pack();   // as small as its text lets
+    const glm::vec2 size = mGiveUp->getSize();
+    mGiveUp->setPosition({ int((view.x - size.x) * 0.5f), int(view.y * 0.8f - size.y * 0.5f) });
+    renderChildren(ctx);
+}
+
+void ClickerView::hitMiddle() { strike(mGeometry.foePos + mGeometry.foeSize * glm::vec2(0.5f, 0.45f)); }
+
+void ClickerView::giveUp() {
+    if (!open()) return;
+    mOutcome = clicks::Outcome::GAVE_UP;
+    setPhase(Phase::FADE_OUT);
+}
+
+void ClickerView::finish(clicks::Outcome outcome) {
+    if (outcome == clicks::Outcome::GAVE_UP) {
+        giveUp();
+        return;
+    }
+    if (!open()) return;
+    mFight.knockOut();
+    mOutcome = clicks::Outcome::WON;
+    setPhase(Phase::DOWN);
+}
+
+void ClickerView::timeOut() {
+    if (!open()) return;
+    mOutcome = clicks::Outcome::GAVE_UP;   // knocked down = as good as giving up (author 2026-11-24)
+    mLastHit.reset();
+    if (mAudio) mAudio->sound("clicker_whoosh");
+    setPhase(mArgs.swing.empty() ? Phase::SMASH : Phase::SWING);
+    if (mArgs.swing.empty() && mAudio) mAudio->sound("clicker_smash");
+}
+
+void ClickerView::onPointerPressed(const APointerPressedEvent& event) {
+    AViewContainerBase::onPointerPressed(event);   // the button gets its own press
+    const auto on = [&](const _<AView>& v) {
+        return v && v->getVisibility() == Visibility::VISIBLE && glm::all(glm::greaterThanEqual(event.position, glm::vec2(v->getPosition()))) &&
+               glm::all(glm::lessThan(event.position, glm::vec2(v->getPosition() + v->getSize())));
+    };
+    if (on(mGiveUp)) return;
+    strike(event.position);
+}
+
+void ClickerView::tick() {
+    const auto now = Clock::now();
+    const float dt = std::min(0.25f, secs(now - std::exchange(mLastTick, now)));   // a long frame (a drag of the window) heals no more than that
+    if (mPhase == Phase::FIGHT && !mPausedAt) mFight.tick(dt);
+    // the light trail runs after the bar a beat late, then catches up fast
+    if (mFight.hp() > mGhost) mGhost = mFight.hp();
+    else if (!mLastHit || since(*mLastHit) > 0.25f) mGhost += (mFight.hp() - mGhost) * std::min(1.f, dt * 6.f);
+}
+
+glm::vec2 ClickerView::imageSize(IRenderer& render, const Ref<Image>& image, glm::vec2 fallback) {
+    if (!image) return fallback;
+    const auto* e = mImages.get(ImageCache::key(AString(image->id), Tone::NONE), render);
+    return e ? glm::vec2(e->size) : fallback;
+}
+
+void ClickerView::image(IRenderer& render, const Ref<Image>& image, glm::vec2 pos, glm::vec2 size) {
+    if (!image) return;
+    const auto* e = mImages.get(ImageCache::key(AString(image->id), Tone::NONE), render);
+    if (!e || !e->texture) return;
+    render.rectangle(ATexturedBrush { .texture = e->texture, .imageRendering = ImageRendering::SMOOTH }, pos, size);
+}
+
+ClickerView::Geometry ClickerView::geometry(IRenderer& render) {
+    Geometry g;
+    const glm::vec2 view = getSize();
+    // he stands in the middle, as tall as the window lets: his feet near the bottom, his head under the bar
+    const glm::vec2 image = imageSize(render, mArgs.foe, { 2.f, 3.f });
+    // (no wider than two thirds of a tall window: the witness behind him on the right must still be seen)
+    const float h = std::min(view.y * 0.76f, view.x * (mArgs.witness.image ? 0.66f : 0.9f) * image.y / image.x);
+    g.foeSize = { h * image.x / image.y, h };
+    g.foePos = { (view.x - g.foeSize.x) * 0.5f, view.y * 0.965f - h };
+    g.barSize = { std::min(view.x * 0.7f, 760.f), std::max(14.f, view.y * 0.034f) };
+    g.barPos = { (view.x - g.barSize.x) * 0.5f, view.y * 0.075f };
+
+    // the hero in front, close to the camera, from behind: the bottom left corner, his canvas cut by the window's bottom
+    const glm::vec2 hero = imageSize(render, mArgs.hero.image, { 3.f, 4.f });
+    const float heroH = std::min(view.y * 0.7f, view.x * 0.52f * hero.y / hero.x);
+    g.heroSize = { heroH * hero.x / hero.y, heroH };
+    // sunk below the window's edge by more than his punch lifts him (HERO_LUNGE, with easeOutBack's overshoot), so the cut
+    // bottom of his canvas never shows
+    g.heroPos = { -g.heroSize.x * 0.14f, view.y - heroH * (1.f - HERO_LUNGE.y * 1.4f) };
+
+    // the witness further back, on the floor behind him to the right, inside the window whatever its shape
+    const glm::vec2 witness = imageSize(render, mArgs.witness.image, { 2.f, 5.f });
+    const float witnessH = h * 0.5f;
+    g.witnessSize = { witnessH * witness.x / witness.y, witnessH };
+    const float feet = g.foePos.y + h * 0.86f;
+    const float x = std::min(view.x * 0.5f + g.foeSize.x * 0.42f, view.x * 0.97f - g.witnessSize.x);
+    g.witnessPos = { x, feet - witnessH };
+    return g;
+}
+
+void ClickerView::text(IRenderer& render, glm::vec2 pos, AStringView s, float size, AColor color, bool centred,
+                       AOptional<AColor> outline) {
+    mFont.size = unsigned(std::max(9.f, size));
+    const float w = draw::textWidth(mFont, s);
+    const glm::vec2 at { centred ? pos.x - w * 0.5f : pos.x, pos.y + float(mFont.getAscenderHeight()) };
+    RenderHints::PushColor c(render);
+    const AColor base = render.getColor();   // setColor multiplies: the rim and the letters each set from the base
+    if (outline) {
+        // the meme caption's thick rim: the text drawn around itself
+        const float r = std::max(1.5f, size * 0.07f);
+        render.setColorForced(base * *outline);
+        for (int k = 0; k < 12; ++k) {
+            const float a = float(k) / 12.f * 2.f * std::numbers::pi_v<float>;
+            render.string(at + glm::vec2(std::cos(a), std::sin(a)) * r, AString(s), mFont);
+        }
+    }
+    render.setColorForced(base * color);
+    render.string(at, AString(s), mFont);
+}
+
+void ClickerView::drawFoe(IRenderer& render, const Geometry& g) {
+    glm::vec2 pos = g.foePos, size = g.foeSize;
+    float alpha = 1.f;
+    if (mLastHit) {
+        // the flinch: squashed into the floor and shaken, back to his stance in FLINCH
+        const float k = 1.f - glm::clamp(since(*mLastHit) / secs(FLINCH), 0.f, 1.f);
+        const glm::vec2 squash { 1.f + 0.045f * k, 1.f - 0.04f * k };
+        const glm::vec2 foot = pos + size * glm::vec2(0.5f, 1.f);
+        size *= squash;
+        pos = foot - size * glm::vec2(0.5f, 1.f);
+        pos.x += (dice() - 0.5f) * size.x * 0.03f * k;
+    }
+    if (mPhase == Phase::DOWN || (mPhase == Phase::FADE_OUT && mOutcome == clicks::Outcome::WON) || mPhase == Phase::DONE) {
+        // down: he sinks and is gone
+        const float t = mPhase == Phase::DOWN ? ease(phaseTime() / secs(DOWN)) : 1.f;
+        pos.y += size.y * 0.12f * t;
+        alpha = 1.f - t;
+    }
+    if (alpha <= 0) return;
+    const bool flash = mLastHit && since(*mLastHit) < secs(FLASH) && mPhase == Phase::FIGHT;
+    // a faint pink for a blink: a strong one at 5+ clicks a second strobes white-red and hurts the eyes (author 2026-11-24)
+    const AColor tint = flash ? AColor(1.f, 0.88f, 0.88f, alpha) : AColor(1.f, 1.f, 1.f, alpha);
+    RenderHints::PushColor c(render);
+    render.setColor(tint);
+    const auto* frame = swingFrame();
+    const auto& image = frame ? frame->image : mArgs.foe;
+    float nameY = 0.34f;
+    if (frame) {
+        // his swing, frame by frame, standing where he stood; the blow grows at you as it lands
+        float scale = frame->scale;
+        if (mPhase == Phase::SMASH) scale *= 1.f + 0.35f * ease(phaseTime() / secs(SMASH) * 3.f);
+        const glm::vec2 foot = pos + size * glm::vec2(0.5f, 1.f);
+        if (const auto* fe = mImages.get(ImageCache::key(AString(image->id), Tone::NONE), render)) {
+            size = glm::vec2(size.y * scale * float(fe->size.x) / float(fe->size.y), size.y * scale);
+        } else {
+            size *= scale;
+        }
+        pos = foot - size * glm::vec2(0.5f, mPhase == Phase::SMASH ? 0.85f : 1.f);
+        nameY = frame->nameY;
+    }
+    const auto* e = image ? mImages.get(ImageCache::key(AString(image->id), Tone::NONE), render) : nullptr;
+    if (e && e->texture) {
+        render.rectangle(ATexturedBrush { .texture = e->texture, .imageRendering = ImageRendering::SMOOTH }, pos, size);
+    } else {
+        render.rectangle(ASolidBrush { AColor(0.92f, 0.92f, 0.92f) }, pos + size * glm::vec2(0.2f, 0.05f), size * glm::vec2(0.6f, 0.95f));
+    }
+    // his name right on his chest, black with a white rim, as the meme labels its brutes
+    text(render, pos + size * glm::vec2(0.5f, nameY), mArgs.name, size.y * 0.1f, AColor(0.05f, 0.05f, 0.05f, alpha), true,
+         AColor(1.f, 1.f, 1.f, alpha));
+}
+
+void ClickerView::drawHero(IRenderer& render, const Geometry& g) {
+    // a click is his punch: the punch frame for a blink, his body thrown into it, back to his stance in PUNCH
+    const bool punching = mLastHit && since(*mLastHit) < secs(PUNCH) && mArgs.hero.hit;
+    glm::vec2 pos = g.heroPos;
+    if (mLastHit) {
+        const float k = 1.f - glm::clamp(since(*mLastHit) / secs(PUNCH), 0.f, 1.f);
+        pos += glm::vec2(HERO_LUNGE.x, -HERO_LUNGE.y) * g.heroSize * draw::easeOutBack(k);
+    }
+    image(render, punching ? mArgs.hero.hit : mArgs.hero.image, pos, g.heroSize);
+}
+
+void ClickerView::drawBar(IRenderer& render, const Geometry& g) {
+    const float border = std::max(2.f, g.barSize.y * 0.12f);
+    render.rectangle(ASolidBrush { BAR_BACK }, g.barPos - border, g.barSize + border * 2.f);
+    const float max = mFight.maxHp();
+    const glm::vec2 inner = g.barSize;
+    render.rectangle(ASolidBrush { GHOST }, g.barPos, { inner.x * glm::clamp(mGhost / max, 0.f, 1.f), inner.y });
+    render.rectangle(ASolidBrush { HP_RED }, g.barPos, { inner.x * glm::clamp(mFight.hp() / max, 0.f, 1.f), inner.y });
+    // the shine on its top third
+    render.rectangle(ASolidBrush { AColor(1.f, 1.f, 1.f, 0.14f) }, g.barPos, { inner.x * glm::clamp(mFight.hp() / max, 0.f, 1.f), inner.y * 0.33f });
+    const float size = inner.y * 0.78f;
+    text(render, g.barPos + glm::vec2(inner.x * 0.5f, (inner.y - size) * 0.35f - inner.y * 0.08f),
+         "{} / {}"_format(int(std::ceil(mFight.hp())), int(max)), size, AColor::WHITE, true, AColor(0, 0, 0, 0.8f));
+    // over it: who he is on the left, how fast he heals on the right
+    const float label = inner.y * 1.05f;
+    text(render, g.barPos + glm::vec2(0, -label * 1.45f), mArgs.name, label, AColor::WHITE, false, AColor(0, 0, 0, 0.85f));
+    const AString regen = "+" + AString::number(int(std::lround(mFight.regen()))) + " " + tr("хп/с");
+    mFont.size = unsigned(std::max(9.f, label * 0.75f));
+    text(render, g.barPos + glm::vec2(inner.x - draw::textWidth(mFont, regen), -label * 1.2f), regen, label * 0.75f, REGEN,
+         false, AColor(0, 0, 0, 0.85f));
+}
+
+void ClickerView::drawEffects(IRenderer& render) {
+    const float vh = getSize().y;
+    std::erase_if(mBursts, [](const Burst& b) { return since(b.since) >= secs(BURST); });
+    for (const auto& b : mBursts) {
+        // a comic impact star: spikes thrown out from the hit, thinning as they fly
+        const float t = since(b.since) / secs(BURST);
+        const float reach = vh * (b.crit ? 0.11f : 0.07f) * ease(t);
+        const AColor ink = b.crit ? AColor(CRIT_INK.r, CRIT_INK.g, CRIT_INK.b, 1.f - t) : AColor(0.05f, 0.05f, 0.05f, 1.f - t);
+        constexpr int SPIKES = 9;
+        for (int k = 0; k < SPIKES; ++k) {
+            const float a = (float(k) + draw::rnd(b.seed, size_t(k)) * 0.6f) / SPIKES * 2.f * std::numbers::pi_v<float>;
+            const glm::vec2 dir { std::cos(a), std::sin(a) }, side { -dir.y, dir.x };
+            const float len = reach * (0.6f + 0.4f * draw::rnd(b.seed, size_t(k) + 31));
+            const glm::vec2 base = b.at + dir * len * 0.35f;
+            const float w = vh * 0.006f * (1.f - t) * (b.crit ? 1.6f : 1.f);
+            draw::fillTriangle(render, ASolidBrush { ink }, base + side * w, base - side * w, b.at + dir * len);
+        }
+    }
+    std::erase_if(mPopups, [](const Popup& p) { return since(p.since) >= secs(POPUP); });
+    for (const auto& p : mPopups) {
+        const float t = since(p.since) / secs(POPUP);
+        const float rise = vh * 0.1f * ease(t);
+        const float alpha = t < 0.6f ? 1.f : 1.f - (t - 0.6f) / 0.4f;
+        const float pop = t < 0.18f ? draw::easeOutBack(t / 0.18f) : 1.f;   // it jumps out of the hit, then floats
+        const float size = vh * (p.crit ? 0.085f : 0.058f) * std::max(0.3f, pop);
+        const AColor ink = p.crit ? AColor(CRIT_INK.r, CRIT_INK.g, CRIT_INK.b, alpha) : AColor(1.f, 1.f, 1.f, alpha);
+        text(render, p.at + glm::vec2(p.drift * vh * t, -rise - size * 0.9f), p.text, size, ink, true, AColor(0, 0, 0, alpha * 0.9f));
+    }
+}
+
+void ClickerView::drawHud(IRenderer& render) {
+    const glm::vec2 view = getSize();
+    const float u = std::min(view.x, view.y);
+    // how fast he clicks, in the corner: what the player can change (his strength is the story's, it is not shown)
+    const float size = u * 0.042f;
+    text(render, { u * 0.04f, view.y - u * 0.05f - size }, "CPS: {:.1f}"_format(cps()), size, CPS_INK, false,
+         AColor(0, 0, 0, 0.85f));
+
+    if (mPhase == Phase::FADE_IN || mPhase == Phase::FIGHT) drawClock(render);
+    if (mPhase != Phase::FIGHT) return;
+    if ((mFight.hits() == 0 && phaseTime() < secs(HINT) * 4.f) || phaseTime() < secs(HINT)) {
+        // what to do, once: under the clock, blinking softly
+        const float a = 0.65f + 0.35f * std::sin(phaseTime() * 5.f);
+        text(render, mGeometry.barPos + glm::vec2(mGeometry.barSize.x * 0.5f, mGeometry.barSize.y * 3.9f), tr("жми на него!"),
+             u * 0.04f, AColor(1.f, 1.f, 1.f, a), true, AColor(0, 0, 0, 0.85f * a));
+    }
+}
+
+void ClickerView::drawClock(IRenderer& render) {
+    // under the bar: how long he has, «0:42»; red, ticking and throbbing for its last seconds
+    const float left = timeLeft();
+    const int whole = int(std::ceil(left));
+    const bool late = whole <= TICKING && mPhase == Phase::FIGHT;
+    if (late && whole != mLastSecond && whole > 0 && !mPausedAt && mAudio) mAudio->sound(whole % 2 ? "clock_tick_1" : "clock_tick_2");   // tick, tock
+    mLastSecond = whole;
+    const float u = std::min(getSize().x, getSize().y);
+    const float beat = late ? 1.f + 0.18f * std::pow(1.f - (float(whole) - left), 4.f) : 1.f;   // a jump on each second
+    text(render, mGeometry.barPos + glm::vec2(mGeometry.barSize.x * 0.5f, mGeometry.barSize.y * 1.5f),
+         "{}:{:02}"_format(whole / 60, whole % 60), u * 0.055f * beat, late ? HP_RED : AColor::WHITE, true,
+         AColor(0, 0, 0, 0.9f));
+}
+
+void ClickerView::drawIntro(IRenderer& render) {
+    const glm::vec2 view = getSize();
+    const float u = std::min(view.x, view.y);
+    const float over = u * 0.06f, title = u * 0.17f;
+    const float top = view.y * 0.5f - (over * 1.25f + title) * 0.5f;
+    text(render, { view.x * 0.5f, top }, mArgs.intro->over, over, INTRO_INK, true);
+    text(render, { view.x * 0.5f, top + over * 1.25f }, mArgs.intro->title, title, INTRO_INK, true);
+}
+
+void ClickerView::drawScene(IRenderer& render, const Geometry& g, bool live) {
+    const glm::vec2 view = getSize();
+    render.rectangle(ASolidBrush { BACKDROP }, { 0, 0 }, view);
+    if (mArgs.background) {
+        if (const auto* e = mImages.get(ImageCache::key(AString(mArgs.background->id), Tone::NONE), render); e && e->texture) {
+            const auto fit = layout::coverFit({ 0, 0 }, view, glm::vec2(e->size), { 0.5f, 0.5f }, 1.f);
+            render.rectangle(ATexturedBrush { .texture = e->texture, .imageRendering = ImageRendering::SMOOTH }, fit.pos, fit.size);
+        }
+    }
+    image(render, mArgs.witness.image, g.witnessPos, g.witnessSize);
+    // the hall goes a step darker behind him (she is in it), so the white brute stands out
+    render.rectangle(ASolidBrush { AColor(0, 0, 0, 0.32f) }, { 0, 0 }, view);
+    drawFoe(render, g);
+    drawHero(render, g);
+    drawBar(render, g);
+    if (live) drawEffects(render);
+    drawHud(render);
+    if (mPhase == Phase::DOWN) {
+        const float t = phaseTime() / secs(DOWN);
+        const float pop = draw::easeOutBack(std::min(1.f, t * 3.f));
+        text(render, view * glm::vec2(0.5f, 0.42f), mArgs.beaten, std::min(view.x, view.y) * 0.09f * pop, CRIT_INK, true,
+             AColor(0, 0, 0, 0.9f));
+    }
+}
+
+void ClickerView::render(ARenderContext ctx) {
+    AView::render(ctx);
+    auto& render = ctx.render;
+    const glm::vec2 view = getSize();
+    const float fade = secs(FADE);
+
+    if (mPausedAt) {
+        // under the game menu: the fight as it was, nothing moves (the clocks are moved on by setPaused(false))
+        if (mPhase == Phase::INTRO || mPhase == Phase::FADE_IN || mPhase == Phase::FADE_OUT || mPhase == Phase::DONE ||
+            mPhase == Phase::BLACKOUT) {
+            render.rectangle(ASolidBrush { AColor::BLACK }, { 0, 0 }, view);
+            return;
+        }
+        mGeometry = geometry(render);
+        drawScene(render, mGeometry, false);
+        placeGiveUp(ctx);   // hidden under the menu
+        return;
+    }
+
+    if (mPhase == Phase::INTRO) {
+        // black, the red title on it; then black alone; then the fight, cut in with no fade
+        const auto& intro = *mArgs.intro;
+        if (phaseTime() < secs(intro.hold + intro.black)) {
+            render.rectangle(ASolidBrush { AColor::BLACK }, { 0, 0 }, view);
+            if (phaseTime() < secs(intro.hold)) drawIntro(render);
+            mLastTick = Clock::now();
+            redraw();
+            return;
+        }
+        setPhase(Phase::FIGHT);
+        mLastTick = Clock::now();
+    }
+    if (mPhase == Phase::FADE_IN && phaseTime() < fade) {
+        // the manga page is under this view: it goes dark
+        render.rectangle(ASolidBrush { AColor(0, 0, 0, phaseTime() / fade) }, { 0, 0 }, view);
+        mLastTick = Clock::now();
+        redraw();
+        return;
+    }
+    if (mPhase == Phase::FADE_IN && phaseTime() >= fade * 2.f) setPhase(Phase::FIGHT);
+    if (mPhase == Phase::DOWN && phaseTime() >= secs(DOWN)) setPhase(Phase::FADE_OUT);
+    if (mPhase == Phase::FIGHT && phaseTime() >= mArgs.timeLimit) timeOut();
+    if (mPhase == Phase::SWING) {
+        std::chrono::milliseconds total {};
+        for (const auto& f : mArgs.swing) total += f.hold;
+        if (phaseTime() >= secs(total)) {
+            if (mAudio) mAudio->sound("clicker_smash");
+            setPhase(Phase::SMASH);
+        }
+    }
+    if (mPhase == Phase::SMASH && phaseTime() >= secs(SMASH)) {
+        if (mAudio) mAudio->sound("tinnitus");   // knocked out: only the ringing is left
+        setPhase(Phase::BLACKOUT);
+    }
+    if (mPhase == Phase::BLACKOUT) {
+        // no fade: the blow cuts it to black
+        render.rectangle(ASolidBrush { AColor::BLACK }, { 0, 0 }, view);
+        if (phaseTime() >= secs(BLACKOUT)) {
+            done();
+            return;
+        }
+        redraw();
+        return;
+    }
+
+    tick();
+    mGeometry = geometry(render);
+    {
+        RenderHints::PushState s(render);
+        if (mPhase == Phase::SMASH) {
+            // the blow shakes the whole screen, hard, then less
+            const float k = 1.f - glm::clamp(phaseTime() / secs(SMASH), 0.f, 1.f);
+            render.translate(glm::vec2(dice() - 0.5f, dice() - 0.5f) * std::min(view.x, view.y) * 0.08f * k);
+        }
+        drawScene(render, mGeometry, true);
+    }
+    if (mPhase == Phase::SMASH) {
+        // white the moment it lands, then red, as the eyes go
+        const float t = phaseTime() / secs(SMASH);
+        const AColor flash = t < 0.25f ? AColor(1.f, 1.f, 1.f, 1.f - t * 2.f) : AColor(0.6f, 0.f, 0.f, std::min(0.7f, (t - 0.25f) * 1.5f));
+        render.rectangle(ASolidBrush { flash }, { 0, 0 }, view);
+    }
+    placeGiveUp(ctx);
+
+    float black = 0;
+    if (mPhase == Phase::FADE_IN) black = 1.f - (phaseTime() - fade) / fade;
+    if (mPhase == Phase::FADE_OUT || mPhase == Phase::DONE) black = phaseTime() / fade;
+    if (black > 0) render.rectangle(ASolidBrush { AColor(0, 0, 0, glm::clamp(black, 0.f, 1.f)) }, { 0, 0 }, view);
+
+    if (mPhase == Phase::FADE_OUT && phaseTime() >= fade) done();
+    if (mPhase != Phase::DONE) redraw();
+}
+
+}   // namespace kn::ui

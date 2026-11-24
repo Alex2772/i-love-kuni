@@ -467,6 +467,9 @@ AOptional<glm::vec2> GameView::editTailHandle() const {
     auto it = mCurrent.layouts.find({ pi, bi });
     if (it == mCurrent.layouts.end()) return std::nullopt;
     const auto panel = panelRect(pageRect(), p);
+    // a place chosen by hand: the handle stays on it and the drawn tail ends right there (tailByHand). An off-panel
+    // voice keeps its edge point
+    if (b.tailAt && !kn::layout::tailsOffPanel(b)) return panel.pos + glm::vec2(b.tailAt->x, b.tailAt->y) * panel.size;
     if (it->second.tail) return panel.pos + *it->second.tail;
     // no head in the panel: the handle waits under the box, drag it to where the tail should point
     const auto box = editBubbleRect(pi, bi);

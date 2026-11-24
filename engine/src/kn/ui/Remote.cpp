@@ -2,6 +2,7 @@
 #include "GameWindow.h"
 #include "TicTacToeView.h"
 #include "RaceView.h"
+#include "ClickerView.h"
 
 #if AUI_DEBUG && __has_include(<AUI/Remote/ARemoteDebug.h>)
 #include <AUI/Json/AJson.h>
@@ -177,6 +178,33 @@ void startRemoteDebug(const _<GameWindow>& window) {
                 { "lost", int(game->lost()) },
             });
         });
+    remote->registerFunction(
+        "game.clicker",
+        "arguments: { hits?: int, giveUp?: bool, finish?: \"won\"|\"gave_up\"|\"timeout\" } - hits the foe that many "
+        "times (in the middle of him), presses the button under him or ends the fight at once (timeout: the clock runs out, "
+        "he swings); returns { phase, hp, maxHp, hits, timeLeft } or {} when no clicker is on",
+        [weak](const AJson& args) {
+            auto w = weak.lock();
+            auto fight = w ? w->clicker() : nullptr;
+            if (!fight) return AFuture<AJson>::fromValue(AJson {});
+            if (args.contains("hits")) {
+                for (int i = 0; i < args["hits"].asInt(); ++i) fight->hitMiddle();
+            }
+            if (args.contains("giveUp") && args["giveUp"].asBool()) fight->giveUp();
+            if (args.contains("finish")) {
+                const auto how = args["finish"].asString();
+                if (how == "timeout") fight->timeOut();
+                else fight->finish(how == "gave_up" ? clicks::Outcome::GAVE_UP : clicks::Outcome::WON);
+            }
+            const auto& f = fight->fight();
+            return AFuture<AJson>::fromValue(AJson {
+                { "phase", fight->phaseName() },
+                { "hp", int(std::ceil(f.hp())) },
+                { "maxHp", int(f.maxHp()) },
+                { "hits", int(f.hits()) },
+                { "timeLeft", fight->timeLeft() },
+            });
+        });
     remote->registerFunction("game.achievement",
                              "arguments: { id: string } - shows the «получено достижение» card of that achievement "
                              "without storing it; returns { ok }",
@@ -187,7 +215,7 @@ void startRemoteDebug(const _<GameWindow>& window) {
                              });
     remote->registerFunction(
         "game.race",
-        "arguments: { finish?: { first: bool, frames: int } } - ends the race at once with that result (fades out); "
+        "arguments: { finish?: { first: bool, frames: int, fast?: bool } } - ends the race at once with that result (fades out); "
         "returns { phase, place, lap, speed, s, frames, touch, focused } or {} when no race is on",
         [weak](const AJson& args) {
             auto w = weak.lock();
@@ -197,7 +225,8 @@ void startRemoteDebug(const _<GameWindow>& window) {
                 const auto& f = args["finish"];
                 const unsigned frames = unsigned(f.contains("frames") ? f["frames"].asInt() : 0);
                 race->finish({ .first = f.contains("first") && f["first"].asBool(), .frames = frames,
-                               .laggy = frames > 0 && float(frames) / 100.f < kart::LAGGY_FPS });
+                               .laggy = frames > 0 && float(frames) / 100.f < kart::LAGGY_FPS,
+                               .fast = f.contains("fast") && f["fast"].asBool() });
             }
             const auto& r = race->race();
             return AFuture<AJson>::fromValue(AJson {

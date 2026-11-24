@@ -17,6 +17,7 @@
 #include "kn/Resources.h"
 #include "kn/ui/AchievementLayer.h"
 #include "kn/ui/RaceView.h"
+#include "kn/ui/ClickerView.h"
 #include "kn/ui/CreditsView.h"
 #include "kn/ui/TicTacToeView.h"
 #include "kn/ui/Widgets.h"
@@ -125,6 +126,7 @@ GameWindow::GameWindow(GameConfig config)
         mOverlay,
         mHud,
         mAchievements,   // over the menus too: a card never waits for the player to close them
+        mVeil = _new<ui::Veil>(),
     } AUI_OVERRIDE_STYLE {
         BackgroundSolid { AColor(0.13f, 0.12f, 0.14f) },
         Padding { 0 },   // setContents gives this style to the window: no default AWindow padding, the page goes up to the edges
@@ -166,6 +168,22 @@ void GameWindow::setOverlay(_<AView> content) {
     const bool minigame = mState == "minigame";
     mHud->setVisibility(mState == "game" || mState == "choice" || minigame ? Visibility::VISIBLE : Visibility::GONE);
     mSkipSlot->setVisibility(minigame ? Visibility::GONE : Visibility::VISIBLE);
+}
+
+void GameWindow::throughBlack(std::function<void()> act) {
+    // half of the fade: the page turn of a new chapter (Transition::FADE) is about as long
+    constexpr auto HALF = std::chrono::milliseconds(450);
+    if (mState == "dump" || mEdit) {
+        act();
+        return;
+    }
+    mAudio->veil(0, HALF);
+    mVeil->through(HALF, [this, act = std::move(act)] {
+        mAudio->hush();   // the old music is off before the new scene asks for its own: no cross-fade
+        mGame->clearPage();   // and the old page does not turn into the new one
+        act();
+        mAudio->veil(1, HALF);
+    });
 }
 
 void GameWindow::prepareForDump() {
@@ -351,6 +369,7 @@ void GameWindow::chooseOption(size_t index) {
 void GameWindow::dropMinigame() {
     mTicTacToe = nullptr;
     mRace = nullptr;
+    mClicker = nullptr;
     mCredits = nullptr;
 }
 
@@ -361,6 +380,10 @@ void GameWindow::focusOnTop() {
     }
     if (mTicTacToe) {
         mTicTacToe->focus();
+        return;
+    }
+    if (mClicker) {
+        mClicker->focus();
         return;
     }
     if (mCredits) {
@@ -379,8 +402,8 @@ bool GameWindow::isExtra() const {
 }
 
 void GameWindow::autosave() {
-    if (isExtra()) return;   // a reading from the menu is not the story: «Продолжить» must still lead to it
-    mPersist.autosave = SaveSlot { .entry = mEntry, .position = mDirector.position() };
+    // a reading from the menu is not the story: «Продолжить» must still lead to it; the clicks seen there are stored
+    if (!isExtra()) mPersist.autosave = SaveSlot { .entry = mEntry, .position = mDirector.position() };
     mPersist.store();
 }
 
@@ -547,13 +570,19 @@ void GameWindow::handle(StepResult result) {
     mGame->showToasts(toasts);
 
     switch (result.wait) {
-        case Wait::CLICK:
-            mClickSeen = !mPersist.seen.insert(seenKey(mDirector.page())).second;   // stored with the next autosave
+        case Wait::CLICK: {
+            const bool fresh = mPersist.seen.insert(seenKey(mDirector.page())).second;
+            mClickSeen = !fresh;
             if (result.newPage) {
-                autosave();
+                autosave();   // stores the click too
                 saveChapterStart();
+            } else if (fresh) {
+                // on the disk at once, not with the next page: «Продолжить» starts this page over, and the skip stopped
+                // at its second panel when the clicks read on it before quitting were lost
+                mPersist.store();
             }
             break;
+        }
         case Wait::CHOICE:
             autosave();
             mSafeSave = mPersist.autosave;

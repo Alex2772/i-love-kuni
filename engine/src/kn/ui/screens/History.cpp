@@ -69,13 +69,34 @@ void GameWindow::showHistory() {
             if (pages[lo].minigameBy == kn::MinigameBy::KUNI) {
                 // the player plays for her (the tic-tac-toe): one card of her interludes, signed with her name
                 auto card = kuniCard(head, { name + " (" + tr("Куни") + ")" });
-                connect(card->clicked, this, [this, lo] { jumpToPage(lo); });
+                connect(card->clicked, this, [this, lo] { throughBlack([this, lo] { jumpToPage(lo); }); });
+                if (here) currentCard = card;
+                list->addView(card);
+                continue;
+            }
+            if (pages[lo].minigameBy == kn::MinigameBy::PAPIK) {
+                // he fights it himself (the clicker): a paper card of his chapters, signed with his name
+                _<AViewContainer> card = Vertical {
+                    Label { head } AUI_OVERRIDE_STYLE { mFont, FontSize { 10_pt }, TextColor { AColor(0.45f, 0.45f, 0.45f) }, Margin { 0, 0, 2_dp, 0 } },
+                    AText::fromString(name + " (" + tr("Папик") + ")") AUI_OVERRIDE_STYLE { mFont, FontSize { 12_pt }, TextColor { ui::INK }, Expanding { 1, 0 } },
+                };
+                card AUI_OVERRIDE_STYLE {
+                    BackgroundSolid { ahead ? AColor(0.8f, 0.8f, 0.8f) : AColor::WHITE },
+                    Border { here ? 3_dp : 1_dp, ui::INK },
+                    Padding { 6_dp, 10_dp },
+                    Margin { 4_dp, 0 },
+                    Expanding { 1, 0 },
+                    ACursor::POINTER,
+                    on_state::Hovered { BackgroundSolid { ahead ? AColor(0.7f, 0.7f, 0.71f) : ui::PAPER_HOVER } },
+                    on_state::Activated { BackgroundSolid { ahead ? AColor(0.6f, 0.6f, 0.62f) : ui::PAPER_PRESSED } },
+                };
+                connect(card->clicked, this, [this, lo] { throughBlack([this, lo] { jumpToPage(lo); }); });
                 if (here) currentCard = card;
                 list->addView(card);
                 continue;
             }
             auto card = ui::win95Card(head, name + " (" + tr("Игрок") + ")", here);
-            connect(card->clicked, this, [this, lo] { jumpToPage(lo); });
+            connect(card->clicked, this, [this, lo] { throughBlack([this, lo] { jumpToPage(lo); }); });
             if (here) currentCard = card;
             list->addView(card AUI_OVERRIDE_STYLE { Padding { 8_dp, 12_dp }, Margin { 4_dp, 0 }, Expanding { 1, 0 } });
             continue;
@@ -92,7 +113,7 @@ void GameWindow::showHistory() {
             std::vector<AString> lines;
             for (const auto& line : page.lines) lines.push_back(shown(lineText(line)));
             auto card = kuniCard(head, lines);
-            connect(card->clicked, this, [this, i] { jumpToPage(i); });
+            connect(card->clicked, this, [this, i] { throughBlack([this, i] { jumpToPage(i); }); });
             if (i == current) currentCard = card;
             list->addView(card);
             continue;
@@ -117,7 +138,7 @@ void GameWindow::showHistory() {
             on_state::Hovered { BackgroundSolid { future ? AColor(0.7f, 0.7f, 0.71f) : ui::PAPER_HOVER } },
             on_state::Activated { BackgroundSolid { future ? AColor(0.6f, 0.6f, 0.62f) : ui::PAPER_PRESSED } },
         };
-        connect(card->clicked, this, [this, i] { jumpToPage(i); });
+        connect(card->clicked, this, [this, i] { throughBlack([this, i] { jumpToPage(i); }); });
         if (i == current) currentCard = card;
         list->addView(card);
     }

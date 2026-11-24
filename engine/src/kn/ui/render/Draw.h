@@ -8,6 +8,7 @@
 
 #include <array>
 #include <chrono>
+#include <span>
 #include <string_view>
 #include <vector>
 
@@ -89,6 +90,20 @@ void strokeQuad(IRenderer& render, const ABrush& brush, const std::array<glm::ve
 /// Corners of a panel on screen: `r` is its rectangle on screen, the quad is in fractions of it.
 std::array<glm::vec2, 4> quadPoints(glm::vec2 pos, glm::vec2 size, const kn::Quad& q);
 void strokeRect(IRenderer& render, const ABrush& brush, glm::vec2 pos, glm::vec2 size, float width);
+
+/// The set lines of a text box (GameView::BubbleLayout) as bubbleText draws them.
+struct TextLines {
+    std::span<const _<IRenderer::IPrerenderedString>> lines;
+    std::span<const float> widths;
+    float lineHeight = 0;
+    const AFontStyle& font;
+    glm::vec2 size {};   // the box: narration starts its lines at its left edge
+};
+/// The lines of a box of `kind`, centred on the current origin. A lettered SFX is turned by kn::layout::SFX_TILT and gets
+/// a white stroke under its black letters, every line the same: the ink colour of a line must not leak into the stroke
+/// of the next one (IRenderer::setColor multiplies), or the 2nd line of the English «KNOCK KNOCK» came out dark on the
+/// dark arch (w24 b p. 114).
+void bubbleText(IRenderer& render, kn::BubbleKind kind, const TextLines& text);
 
 /// Where a cover-fitted image lands in a box (shared with the bubble layout, kn/layout/PageLayout.h).
 using kn::layout::Fit;

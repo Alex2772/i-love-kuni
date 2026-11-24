@@ -129,10 +129,15 @@ TEST(Race, HitsAreReported) {
 
 TEST(Race, ResultGoesThroughTheChoiceIndex) {
     for (const Result r : { Result {}, Result { .first = true, .frames = 7342 }, Result { .frames = 1, .laggy = true },
-                            Result { .first = true, .frames = 123456, .laggy = true }, Result { .last = true, .frames = 20001 } }) {
+                            Result { .first = true, .frames = 123456, .laggy = true }, Result { .last = true, .frames = 20001 },
+                            Result { .last = true, .frames = 20001, .fast = true } }) {
         EXPECT_EQ(decode(encode(r)), r);
     }
     EXPECT_FALSE(decode((7342u << 2) | 1u).last);   // a save made before `last`
+    EXPECT_FALSE(decode((7342u << 2) | 1u).fast);   // and before `fast`
+    EXPECT_TRUE(result(2, 6, 3000, 100.f, 199.5f / KMH).fast);   // the speedometer shows 200
+    EXPECT_FALSE(result(2, 6, 3000, 100.f, TOP_SPEED).fast);     // 187 km/h: not without an air pocket
+    EXPECT_TRUE(result(2, 6, 3000, 100.f, TOP_SPEED * (1 + SLIP_BOOST)).fast);   // a full draft gets there
     EXPECT_TRUE(result(1, 6, 3000, 100.f).first);
     EXPECT_TRUE(result(6, 6, 3000, 100.f).last);
     EXPECT_FALSE(result(5, 6, 3000, 100.f).last);

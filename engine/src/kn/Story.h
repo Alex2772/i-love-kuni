@@ -9,6 +9,7 @@
  */
 
 #include "Race.h"
+#include "Clicker.h"
 #include "TicTacToe.h"
 #include "Page.h"
 #include "Scene.h"
@@ -269,7 +270,7 @@ inline Chapter chapter(ChapterArgs args) { return { std::move(args) }; }
 // ---------------------------------------------------------------------------------------------------------------------
 // Sound
 
-void music(AStringView id, std::source_location where = std::source_location::current());   // loops data/music/<id>.ogg with crossfade
+void music(AStringView id, std::source_location where = std::source_location::current());   // loops data/music/<id>.ogg: the old track fades out, then this one fades in (no cross-fade)
 void stopMusic(std::source_location where = std::source_location::current());
 void sound(AStringView id, std::source_location where = std::source_location::current());   // one-shot data/sound/<id>.ogg
 /// `intro` once, then `loop` repeated, for as long as the reader stays on the current panel (until the next panel(),
@@ -351,6 +352,49 @@ struct RaceArgs {
     Ref<Image> air;    // the rings of the air pocket: an alpha map (white = seen), u around a ring, v across it
     AString title;     // the game's name on the start screen
     unsigned laps = 3;
+};
+
+/// The clicker minigame (kn::clicker): who stands in the way and how hard he is to beat.
+/// A frame of the foe's swing at the one who did not beat him in time (kn::clicker): shown for `hold`, `scale` times
+/// his height (a raised bat makes the cutout taller, the lunge brings him closer), the name written at `nameY` of it.
+struct ClickerSwing {
+    Ref<Image> image;
+    float scale = 1;
+    float nameY = 0.34f;
+    std::chrono::milliseconds hold { 150 };
+};
+
+/// Someone at the fight besides the foe (kn::clicker), a cutout over the background, placed by the engine for any window
+/// shape (the background is cropped in a tall one, so nobody stands in it).
+struct ClickerFigure {
+    Ref<Image> image;
+    Ref<Image> hit;   // the hero's frame at each click (his punch), on the same canvas as `image` so they line up
+};
+
+/// The black card a fight opens with instead of the fade (kn::clicker), on the first beat of its music (ClickerArgs::music):
+/// `over` small and `title` big, red in the middle, for `hold`; then black alone for `black`; then the fight at once.
+struct ClickerIntro {
+    AString over = "страх";
+    AString title;
+    std::chrono::milliseconds hold { 2000 };
+    std::chrono::milliseconds black { 500 };
+};
+
+struct ClickerArgs {
+    Ref<Image> background;   // the whole window behind him, nobody in it
+    Ref<Image> foe;          // the foe himself, a cutout over the background: he flinches at each click
+    ClickerFigure hero;      // the one who fights, in front at the bottom left, from behind (his canvas cut at the bottom)
+    ClickerFigure witness;   // who watches, behind the foe on the right, full height on the floor
+    AString name;            // written right over him, meme style («лень»)
+    clicks::Foe stats;
+    float damage = 12;       // a click's base (the story makes it of Papik's energy; not shown: the corner shows CPS)
+    AString giveUp = "…а, ну его";   // the button in the middle (ui::mangaButton) that lets him win
+    AString beaten = "повержен!";    // over him as he sinks (the story agrees it with his name: «лень» — «повержена!»)
+    float timeLimit = clicks::TIME_LIMIT;   // seconds; not beaten by then: he swings (`swing`), a smash, black: GAVE_UP
+    AVector<ClickerSwing> swing;            // the frames of that swing, the last one is the blow
+    AOptional<ClickerIntro> intro;          // the black card instead of the fade in
+    AString music;                          // started from its beginning with the card (Audio::musicCut); the story also
+                                            // calls music() with it before the fight, so saves and dumps know it
 };
 
 /// One line of the credits roll (kn::credits): how it is set.
@@ -507,9 +551,14 @@ struct ChoiceStyle {
     AOptional<RaceArgs> race;
     /// Not buttons but the credits roll (kn::credits): its only option is «rolled» (to the end, or skipped by a click).
     AOptional<CreditsArgs> credits;
+    /// Not buttons but the clicker (kn::clicker): option `k` is clicks::Outcome `k`.
+    AOptional<ClickerArgs> clicker;
 
-    /// The tic-tac-toe, the race or the credits: they cover the whole window, the manga page under them stays dark.
-    [[nodiscard]] bool fullScreen() const noexcept { return ticTacToe || race || credits; }
+    /// Option::hint of each shown option, in their order (kn::choice fills it).
+    std::vector<AString> hints;
+
+    /// The tic-tac-toe, the race, the clicker or the credits: they cover the whole window, the manga page under them stays dark.
+    [[nodiscard]] bool fullScreen() const noexcept { return ticTacToe || race || credits || clicker; }
     /// The index chosen is a value, not one of the options (kn::race): option 0 is its guard in the save.
     [[nodiscard]] bool indexIsValue() const noexcept { return race.hasValue(); }
 };
@@ -536,6 +585,9 @@ struct Option {
     /// Picked by this gesture on the art of the current panel, not by a button: the other options stay buttons under
     /// the page, ChoiceStyle::prompt over them (docs/STORY_API.md «Жесты на панели»). One such option per choice.
     AOptional<Gesture> gesture;
+    /// One short line under the button: where this road leads, on the choices that cut a route (docs/MECHANICS.md §2).
+    /// The narrator's words, never Kuni's. UI only, like ChoiceStyle.
+    AString hint;
 };
 
 /// Awaitable: shows the options, returns `pick` of the chosen one and shows its `remembers` toasts.
@@ -556,6 +608,7 @@ struct [[nodiscard]] ChoiceAwaiter {
             if (auto& g = options[i].gesture) style.interact = detail::interactionHere(std::move(*g), texts.size());
             shown.push_back(i);
             texts.push_back(options[i].text);
+            style.hints.push_back(options[i].hint);
         }
         detail::suspendChoice(std::move(texts), std::move(crossed), std::move(style), h);
     }
@@ -599,6 +652,22 @@ ChoiceAwaiter<V> choice(std::vector<Option<V>> options, ChoiceStyle style = {}) 
  * ```
  */
 ChoiceAwaiter<ttt::Outcome> ticTacToe(TicTacToeArgs args);
+
+/**
+ * @brief The clicker minigame (docs/STORY_API.md «Миниигры»): the screen fades out, `args.foe` stands over
+ * `args.background` with his name on him and an HP bar that heals itself, the player clicks him down (each click a
+ * number off the bar, with a sound and a flinch) or presses `args.giveUp` under him, the screen fades back.
+ * @details To the story it is one choice, one option per clicks::Outcome: the save, the replay and the walks of the tests
+ * see only how it ended, `--dump` wins it without taking an index of its route. Call it on a page of its own inside
+ * `minigame(true, …, MinigameBy::PAPIK)`: he fights, the point of view stays his.
+ * ```cpp
+ * minigame(true, "Лень", MinigameBy::PAPIK);
+ * page();
+ * const auto r = co_await clicker({ .background = img::ch4::clicker_hall, .foe = img::ch4::foe_laziness, .name = "лень" });
+ * minigame(false);
+ * ```
+ */
+ChoiceAwaiter<clicks::Outcome> clicker(ClickerArgs args);
 
 /// Awaitable of kn::race.
 struct [[nodiscard]] RaceAwaiter {

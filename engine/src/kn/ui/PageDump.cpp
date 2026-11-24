@@ -274,6 +274,9 @@ PageWalk kn::walkPages(const Director::Entry& entry, const AOptional<std::vector
                     // a minigame is not part of the dump, nor of its route: the match is won (option 0) without taking
                     // an index of `--choices`, so the routes of the reader reviews stay what they were before it
                     r = director.choose(size_t(ttt::Outcome::KUNI_WON));
+                } else if (r.wait == Wait::CHOICE && director.choiceStyle().clicker) {
+                    // the clicker likewise: won, without an index of `--choices` (the walks of the tests take both ends)
+                    r = director.choose(size_t(clicks::Outcome::WON));
                 } else if (r.wait == Wait::CHOICE && director.choiceStyle().credits) {
                     r = director.choose(0);   // the credits roll is not a page of the dump nor a choice of its route
                 } else if (r.wait == Wait::CHOICE && director.choiceStyle().race) {
@@ -283,8 +286,21 @@ PageWalk kn::walkPages(const Director::Entry& entry, const AOptional<std::vector
                     const size_t i = next < route->size() ? (*route)[next] : 0;
                     AJson::Array options;
                     for (const auto& o : r.options) options.push_back(o);
+                    AJson::Array crossed, hints;
+                    for (const auto& c : director.crossedOutOptions()) crossed.push_back(c);
+                    for (const auto& h : director.choiceStyle().hints) hints.push_back(h);
                     AJson::Object o;
                     o["options"] = std::move(options);
+                    o["crossedOut"] = std::move(crossed);   // the roads closed (kn::Option::crossedOut): struck through
+                    o["hints"] = std::move(hints);          // kn::Option::hint of each option ("" = none)
+                    // the choices taken before this one, minigames and gestures included: the pages of the dump asked
+                    // here are the ones whose `choices` are this many (tools/review/dump.sh puts its choice page after them)
+                    o["at"] = int(director.position().choices.size());
+                    AJson::Array asked;   // the texts on the page the choice is asked on: dump.sh finds that page by them
+                    for (const auto& p : director.page().panels) {
+                        for (const auto& b : p.bubbles) asked.push_back(b.text);
+                    }
+                    o["asked"] = std::move(asked);
                     o["taken"] = int(i);
                     o["given"] = next < route->size();
                     walk.route.push_back(std::move(o));

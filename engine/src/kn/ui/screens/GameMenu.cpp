@@ -1,5 +1,6 @@
 #include "kn/ui/GameWindow.h"
 #include "kn/ui/RaceView.h"
+#include "kn/ui/ClickerView.h"
 #include "kn/ui/TicTacToeView.h"
 #include "kn/ui/Widgets.h"
 #include "kn/Lang.h"
@@ -34,6 +35,7 @@ void GameWindow::openGameMenu() {
     stopSkip();
     if (mState == "minigame" && mTicTacToe) mTicTacToe->setPaused(true);   // the table waits under the menu
     if (mState == "minigame" && mRace) mRace->setPaused(true);
+    if (mState == "minigame" && mClicker) mClicker->setPaused(true);
     captureShot();   // before the menu covers the page
     mFromGame = true;
     showGameMenu();
@@ -75,6 +77,12 @@ void GameWindow::showGameMenu() {
                        AUI_OVERRIDE_STYLE { Expanding() });
         return;
     }
+    if (mClicker && mDirector.wait() == Wait::CHOICE && mDirector.choiceStyle().clicker) {
+        // the paused fight stays under the menu
+        setOverlay(Stacked { mClicker, Stacked { std::move(menu) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { ui::SHADE } } }
+                       AUI_OVERRIDE_STYLE { Expanding() });
+        return;
+    }
     if (mTicTacToe && mDirector.wait() == Wait::CHOICE && mDirector.choiceStyle().ticTacToe) {
         // the paused table stays under the menu, not the manga page under the minigame
         setOverlay(Stacked { mTicTacToe, Stacked { std::move(menu) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { ui::SHADE } } }
@@ -103,6 +111,14 @@ void GameWindow::closeGameMenu() {
         setOverlay(Stacked { mRace } AUI_OVERRIDE_STYLE { Expanding() });
         mRace->setPaused(false);
         mRace->focus();
+        return;
+    }
+    if (mClicker && mDirector.wait() == Wait::CHOICE && mDirector.choiceStyle().clicker) {
+        // back to the same fight, where it stopped
+        mState = "minigame";
+        setOverlay(Stacked { mClicker } AUI_OVERRIDE_STYLE { Expanding() });
+        mClicker->setPaused(false);
+        mClicker->focus();
         return;
     }
     if (mTicTacToe && mDirector.wait() == Wait::CHOICE && mDirector.choiceStyle().ticTacToe) {

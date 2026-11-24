@@ -12,8 +12,9 @@ namespace kn {
 enum class Pov { PAPIK, KUNI };
 
 /// Who plays a minigame (kn::minigame), as the history log signs its card: the player (the fourth wall, a Windows 95
-/// card «(Игрок)», the tarot) or Kuni, the player playing for her (her night-blue card «(Куни)», the tic-tac-toe).
-enum class MinigameBy { PLAYER, KUNI };
+/// card «(Игрок)», the tarot), Kuni, the player playing for her (her night-blue card «(Куни)», the tic-tac-toe), or Papik
+/// (a paper card «(Папик)», the clicker: the point of view stays his).
+enum class MinigameBy { PLAYER, KUNI, PAPIK };
 
 /// Kind of text box. Decides the bubble shape and font.
 enum class BubbleKind { SPEECH, WHISPER, THOUGHT, SHOUT, NARRATION, SFX };
@@ -32,7 +33,8 @@ enum class Fx { FOCUS, DOTS, RAIN, SPARKLE, VIGNETTE, DARK, FLASH, HEARTS,
                 VEIN,     // manpu: the anger mark (a red «#») above the head
                 GLOOM,    // manpu: dark vertical hatching hanging from the top of the panel (shock, dread, gloom)
                 SHAKE,    // VN: the picture jitters and settles (only for the first moments after it appears)
-                GLITCH }; // VN: sliced, shifted layers with a red fringe (the same: short, then still)
+                GLITCH,   // VN: sliced, shifted layers with a red fringe (the same: short, then still)
+                CROSSED }; // the frame is struck through, as a locked option (docs/MECHANICS.md §2): what did not happen
 
 /// How a page replaces the previous one. TURN is the manga page turn; the other two are for the VN mode (`vn()`).
 enum class Transition {

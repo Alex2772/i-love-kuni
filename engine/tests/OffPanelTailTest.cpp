@@ -82,6 +82,27 @@ TEST(OffPanelTail, TailByAFaceStillShows) {
     }
 }
 
+// A tail placed by hand ends where the author put it (the editor's red handle): stopped at the face edge or drawn as a
+// stub a third of the way, it pointed somewhere else than the handle (author 2026-11-24 «хочу поставить хвост туда,
+// куда указываю»).
+TEST(OffPanelTail, TailPlacedByHandEndsOnTheHandle) {
+    Panel p { .rect = { 0, 0, 1, 1 } };
+    p.bubbles.push_back({ .speaker = "her", .text = "а", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.8f, 0.85f } });
+    const auto layout = layoutPanel(p, [](const Bubble&, float, float) { return glm::vec2(80, 40); }, [](const AString&) { return std::nullopt; });
+    ASSERT_EQ(layout.bubbles.size(), 1u);
+    ASSERT_TRUE(layout.bubbles[0].tail.hasValue());
+    const auto& b = layout.bubbles[0];
+    const glm::vec2 panel = layout.rect.size;
+    EXPECT_NEAR(b.tail->x, 0.8f * panel.x, 0.5f);
+    EXPECT_NEAR(b.tail->y, 0.85f * panel.y, 0.5f);
+    for (auto kind : { BubbleKind::SPEECH, BubbleKind::SHOUT, BubbleKind::THOUGHT }) {
+        const glm::vec2 to = *b.tail - b.box.center();
+        const auto shape = tailShape(kind, b.box.size * 0.5f, to, 20, tailByHand(p.bubbles[0]));
+        const float end = shape.trail.empty() ? shape.tip : shape.trail.back().at + shape.trail.back().radius;
+        EXPECT_NEAR(end, glm::length(to), 20.f) << "kind " << int(kind) << ": the tail stops short of the handle";
+    }
+}
+
 // One outline, one tail: the tail of the first balloon of a join chain aimed through the second hid in it (w17 a p52
 // «Я знаю / Хочу»); it leaves from the second.
 TEST(OffPanelTail, JoinedChainTailLeavesFromTheBalloonItRunsInto) {
@@ -92,4 +113,34 @@ TEST(OffPanelTail, JoinedChainTailLeavesFromTheBalloonItRunsInto) {
     ASSERT_EQ(layout.bubbles.size(), 2u);
     EXPECT_FALSE(layout.bubbles[0].tail.hasValue());
     EXPECT_TRUE(layout.bubbles[1].tail.hasValue());
+}
+
+// Two clouds of one `.join` chain: touching, one outline; apart, small beads across the gap. A core across a real gap
+// was a fat trunk, one more empty cloud between them (w33 a p5 EN «No energy because I do nothing.» → «Do nothing…»).
+TEST(CloudSeam, TouchingCloudsMergeAndApartOnesGetSmallBeads) {
+    const float font = 20;
+    const glm::vec2 half { 70, 45 }, otherHalf { 65, 50 };
+    const float scale = balloonOval(BubbleKind::THOUGHT).scale;
+    for (const glm::vec2 dir : { glm::vec2(0, 1), glm::normalize(glm::vec2(0.3f, 1)), glm::vec2(1, 0) }) {
+        const float tips = (1.f / glm::length(dir / (half * scale))) + (1.f / glm::length(dir / (otherHalf * scale)));
+        for (float gap = -2 * font; gap <= 6 * font; gap += font * 0.05f) {
+            const glm::vec2 offset = dir * (tips + gap);
+            const auto seam = cloudSeam(half, otherHalf, offset, font);
+            SCOPED_TRACE(testing::Message() << "gap " << gap / font << " font sizes, dir " << dir.x << "," << dir.y);
+            EXPECT_NEAR(seam.gap, gap, 0.01f);
+            EXPECT_TRUE(seam.core || !seam.beads.empty()) << "a joined cloud with nothing between it and the chain";
+            if (seam.core) {
+                EXPECT_LE(gap, font * SEAM_MERGE) << "a core across a gap: a trunk that reads as an empty cloud";
+                EXPECT_TRUE(seam.beads.empty());
+                continue;
+            }
+            for (const auto& bead : seam.beads) {
+                EXPECT_LE(bead.radii.x, font * SEAM_BEAD) << "a bead as big as a cloud";
+                // off both clouds: a bead in the cloud is a speck in its fill
+                const glm::vec2 inMine = bead.center / (half * scale), inOther = (bead.center - offset) / (otherHalf * scale);
+                EXPECT_GT(glm::length(inMine), 1.f);
+                EXPECT_GT(glm::length(inOther), 1.f);
+            }
+        }
+    }
 }

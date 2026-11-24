@@ -109,7 +109,7 @@ std::vector<Box> nextSlots(const PanelSpace& panel, const std::vector<Box>& orde
     for (int iy = 0; iy <= steps; ++iy) {
         for (int ix = 0; ix <= steps; ++ix) {
             Box c { glm::mix(lo, hi, glm::vec2(ix, iy) / float(steps)), size };
-            const bool passed = std::any_of(ordered.begin(), ordered.end(), [&](const Box& e) { return inPassedZone(e, c); });
+            const bool passed = std::any_of(ordered.begin(), ordered.end(), [&](const Box& e) { return inPassedZone(e, c, passedEdge(panel.size.x)); });
             if (readsNext(ordered, c) && !passed) slots.push_back(c);
         }
     }
@@ -171,7 +171,7 @@ glm::vec2 place(const PanelSpace& panel, const std::vector<Placed>& placed, cons
             // the rule, not a preference: a bubble read before an earlier line breaks the dialogue. A stricter and a
             // laxer reader must agree too, or the order depends on how the player's eye moves
             if (!readsNext(before, c)) cost += 1000.f;
-            if (std::any_of(before.begin(), before.end(), [&](const Box& e) { return inPassedZone(e, c); })) cost += 1000.f;
+            if (std::any_of(before.begin(), before.end(), [&](const Box& e) { return inPassedZone(e, c, passedEdge(panel.size.x)); })) cost += 1000.f;
             if (!readsNext(before, c, nullptr, LEVEL * 0.6f)) cost += 300.f;
             if (!readsNext(before, c, nullptr, LEVEL * 1.4f)) cost += 300.f;
             if (spot) {
@@ -181,7 +181,7 @@ glm::vec2 place(const PanelSpace& panel, const std::vector<Placed>& placed, cons
                 bool room = false;
                 // (slots are read after the earlier lines already; pairwise is enough for a guess)
                 for (const auto& slot : slots) {
-                    if (readsAfter(c, slot) && !inPassedZone(c, slot)) {
+                    if (readsAfter(c, slot) && !inPassedZone(c, slot, passedEdge(panel.size.x))) {
                         room = true;
                         break;
                     }

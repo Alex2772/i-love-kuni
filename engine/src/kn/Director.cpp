@@ -1,7 +1,11 @@
 #include "Director.h"
 
 #include <algorithm>
+#include <condition_variable>
+#include <cstdlib>
+#include <mutex>
 #include <stdexcept>
+#include <thread>
 
 namespace kn {
 
@@ -329,6 +333,7 @@ void Director::suspendChoice(std::vector<AString> options, std::vector<AString> 
     mOptions = std::move(options);
     mCrossedOut = std::move(crossedOut);
     mChoiceStyle = std::move(style);
+    mRunaway = std::exchange(mRunawayNext, {});
     mResume = h;
     auto show = [this] {
         // the tic-tac-toe has a page of its own with no text: its choice is that page's first wait, or the history
@@ -341,6 +346,14 @@ void Director::suspendChoice(std::vector<AString> options, std::vector<AString> 
     wait([this, show] {
         if (!holdArtBeforeChoice(show)) show();
     });
+}
+
+int Director::runawayDodges(size_t option) const {
+    if (option >= mOptions.size()) return 0;
+    for (const auto& r : mRunaway) {
+        if (r.text == mOptions[option]) return r.dodges;
+    }
+    return 0;
 }
 
 size_t Director::takeChoice() {
@@ -588,63 +601,119 @@ AString toString(EndingKind kind) {
     return "NORMAL";
 }
 
-ExploreReport explore(const Director::Entry& entry, size_t maxPaths, uint64_t maxStepsPerPath) {
-    ExploreReport report;
-    std::vector<std::vector<ChoiceRecord>> stack { {} };
-    while (!stack.empty()) {
-        if (report.paths >= maxPaths) {
-            report.truncated += stack.size();
-            break;
-        }
-        auto prefix = std::move(stack.back());
-        stack.pop_back();
-        auto describe = [&] {
-            AString s;
-            for (const auto& r : prefix) s += " → «" + r.text + "»";
-            return s.empty() ? AString(" (start)") : s;
-        };
+namespace {
 
-        Director director;
-        Position pos { .choices = prefix, .steps = maxStepsPerPath };
-        try {
-            auto r = director.start(entry, &pos);
-            if (director.replayDiverged() && r.wait != Wait::CLICK) {
-                report.errors.push_back("non-deterministic story: replay diverged after" + describe());
-                ++report.paths;
+/// How one prefix of `explore` ends: a choice to branch on, or a complete path (an ending, an error...).
+struct PathEnd {
+    bool choice = false;   // not a path yet: `branches` go on
+    std::vector<std::vector<ChoiceRecord>> branches;   // the prefixes after the choice, the first option last
+    AOptional<AString> ending;
+    bool fellOff = false;
+    AOptional<AString> error;
+};
+
+PathEnd explorePath(const Director::Entry& entry, const std::vector<ChoiceRecord>& prefix, uint64_t maxStepsPerPath) {
+    auto describe = [&] {
+        AString s;
+        for (const auto& r : prefix) s += " → «" + r.text + "»";
+        return s.empty() ? AString(" (start)") : s;
+    };
+    PathEnd end;
+    Director director;
+    Position pos { .choices = prefix, .steps = maxStepsPerPath };
+    try {
+        auto r = director.start(entry, &pos);
+        if (director.replayDiverged() && r.wait != Wait::CLICK) {
+            end.error = "non-deterministic story: replay diverged after" + describe();
+            return end;
+        }
+        switch (r.wait) {
+            case Wait::CHOICE:
+                if (prefix.size() >= MAX_CHOICES_PER_PATH) {
+                    end.error = "more than " + AString::number(MAX_CHOICES_PER_PATH) +
+                                " choices on one path (an endless loop?) after" + describe();
+                    break;
+                }
+                end.choice = true;
+                for (size_t i = r.options.size(); i-- > 0;) {
+                    auto next = prefix;
+                    next.push_back({ .index = uint32_t(i), .text = r.options[i] });
+                    end.branches.push_back(std::move(next));
+                }
+                break;
+            case Wait::ENDING:
+                end.ending = toString(r.ending.kind) + ":" + r.ending.title;
+                break;
+            case Wait::MENU:
+                break;
+            case Wait::FINISHED:
+                end.fellOff = true;
+                break;
+            case Wait::CLICK:
+            case Wait::NONE:
+                end.error = "more than " + AString::number(maxStepsPerPath) +
+                            " clicks without a choice (infinite loop?) after" + describe();
+                break;
+        }
+    } catch (const std::exception& e) {
+        end.error = AString(e.what()) + " after" + describe();
+    }
+    return end;
+}
+
+/// KN_TEST_THREADS, or half the cores: the test suite runs other processes beside.
+size_t exploreThreads() {
+    if (const char* t = std::getenv("KN_TEST_THREADS")) return std::max(1, std::atoi(t));
+    return std::max(1u, std::thread::hardware_concurrency() / 2);
+}
+
+}   // namespace
+
+ExploreReport explore(const Director::Entry& entry, size_t maxPaths, uint64_t maxStepsPerPath) {
+    // every path is replayed from the start by a Director of its own: the paths go to threads, the report is the same
+    // as walked one by one (the errors are put back in the depth-first order, by their choice path)
+    std::mutex mutex;
+    std::condition_variable changed;
+    std::vector<std::vector<ChoiceRecord>> stack { {} };
+    size_t walking = 0;
+    ExploreReport report;
+    std::vector<std::pair<std::vector<uint32_t>, AString>> errors;
+    auto work = [&] {
+        std::unique_lock lock(mutex);
+        for (;;) {
+            changed.wait(lock, [&] { return !stack.empty() || walking == 0; });
+            if (stack.empty()) return;
+            auto prefix = std::move(stack.back());
+            stack.pop_back();
+            if (report.paths + walking >= maxPaths) {
+                ++report.truncated;
+                changed.notify_all();
                 continue;
             }
-            switch (r.wait) {
-                case Wait::CHOICE:
-                    if (prefix.size() >= MAX_CHOICES_PER_PATH) {
-                        report.errors.push_back("more than " + AString::number(MAX_CHOICES_PER_PATH) +
-                                                " choices on one path (an endless loop?) after" + describe());
-                        break;
-                    }
-                    for (size_t i = r.options.size(); i-- > 0;) {
-                        auto next = prefix;
-                        next.push_back({ .index = uint32_t(i), .text = r.options[i] });
-                        stack.push_back(std::move(next));
-                    }
-                    continue;
-                case Wait::ENDING:
-                    report.endings.insert(toString(r.ending.kind) + ":" + r.ending.title);
-                    break;
-                case Wait::MENU:
-                    break;
-                case Wait::FINISHED:
-                    ++report.fellOffEnd;
-                    break;
-                case Wait::CLICK:
-                case Wait::NONE:
-                    report.errors.push_back("more than " + AString::number(maxStepsPerPath) +
-                                            " clicks without a choice (infinite loop?) after" + describe());
-                    break;
+            ++walking;
+            lock.unlock();
+            auto end = explorePath(entry, prefix, maxStepsPerPath);
+            lock.lock();
+            --walking;
+            if (!end.choice) ++report.paths;
+            if (end.ending) report.endings.insert(std::move(*end.ending));
+            if (end.fellOff) ++report.fellOffEnd;
+            if (end.error) {
+                std::vector<uint32_t> at;
+                for (const auto& r : prefix) at.push_back(r.index);
+                errors.emplace_back(std::move(at), std::move(*end.error));
             }
-        } catch (const std::exception& e) {
-            report.errors.push_back(AString(e.what()) + " after" + describe());
+            for (auto& b : end.branches) stack.push_back(std::move(b));
+            changed.notify_all();
         }
-        ++report.paths;
-    }
+    };
+    {
+        std::vector<std::jthread> helpers;
+        for (size_t i = 1; i < exploreThreads(); ++i) helpers.emplace_back(work);
+        work();
+    }   // joined
+    std::ranges::sort(errors, {}, &std::pair<std::vector<uint32_t>, AString>::first);
+    for (auto& [at, e] : errors) report.errors.push_back(std::move(e));
     return report;
 }
 

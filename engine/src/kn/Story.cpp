@@ -170,6 +170,17 @@ ChoiceAwaiter<ttt::Outcome> ticTacToe(TicTacToeArgs args) {
     return choice(std::move(outcomes), { .from = ChoiceFrom::PLAYER, .ticTacToe = std::move(args) });
 }
 
+ChoiceAwaiter<clicks::Outcome> clicker(ClickerArgs args) {
+    if (args.stats.hp <= 0 || args.damage <= 0) throw std::logic_error("kn::clicker: a foe with no hp or hits that do nothing");
+    // one option per outcome, in the order of the enum (the UI chooses `size_t(outcome)`): the texts are the replay guard
+    // of the save, never shown
+    std::vector<Option<clicks::Outcome>> outcomes {
+        { .text = "Кликер: победа", .pick = clicks::Outcome::WON },
+        { .text = "Кликер: сдался", .pick = clicks::Outcome::GAVE_UP },
+    };
+    return choice(std::move(outcomes), { .from = ChoiceFrom::PLAYER, .clicker = std::move(args) });
+}
+
 RaceAwaiter race(RaceArgs args) {
     if (args.laps == 0) throw std::logic_error("kn::race: no laps to drive");
     return { std::move(args) };
@@ -239,6 +250,8 @@ void achievement(const Achievement& a) { Director::current().achievement(a); }
 void Ending::await_suspend(std::coroutine_handle<> h) { Director::current().suspendEnding(std::move(args), h); }
 
 void ToMenu::await_suspend(std::coroutine_handle<>) { Director::current().suspendMenu(); }
+
+void runaway(Runaway button) { Director::current().setRunaway(std::move(button)); }
 
 void unlock(AStringView id) { Director::current().unlock(AString(id)); }
 bool unlocked(AStringView id) { return Director::current().unlocked(AString(id)); }

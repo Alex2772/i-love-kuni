@@ -131,7 +131,7 @@ void GameWindow::showSaveLoad(bool save) {
         connect(cell->clicked, this, [this, slot, save, occupied, enabled] {
             if (!enabled) return;
             if (!save) {
-                loadFrom(slot);
+                throughBlack([this, slot] { loadFrom(slot); });
                 return;
             }
             auto doSave = [this, slot] {

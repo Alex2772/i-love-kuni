@@ -3,6 +3,7 @@
 
 #include <AUI/Layout/AStackedLayout.h>
 #include <array>
+#include <chrono>
 #include <AUI/Platform/AWindow.h>
 #include <AUI/Render/IRenderer.h>
 #include <AUI/Util/UIBuildingHelpers.h>
@@ -20,10 +21,24 @@ using namespace ass;
 
 namespace kn::ui {
 
-_<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov) {
+namespace {
+
+/// The label of a manga button: its text, and under it the hint in small letters when there is one (kn::Option::hint).
+_<AView> buttonLabel(const ass::Font& font, AString text, AString hint, AColor color, AColor hintColor) {
+    auto label = AText::fromString(std::move(text)) AUI_OVERRIDE_STYLE { font, FontSize { 15_pt }, TextColor { color }, ATextAlign::CENTER, Expanding { 1, 0 } };
+    if (hint.empty()) return label;
+    return Vertical {
+        label,
+        AText::fromString(std::move(hint)) AUI_OVERRIDE_STYLE {
+            font, FontSize { 11_pt }, TextColor { hintColor }, ATextAlign::CENTER, Expanding { 1, 0 }, Margin { 2_dp, 0, 0, 0 } },
+    } AUI_OVERRIDE_STYLE { Expanding { 1, 0 } };
+}
+
+}   // namespace
+
+_<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov, AString hint) {
     if (pov == kn::Pov::KUNI) {
-        return Button { AText::fromString(std::move(text)) AUI_OVERRIDE_STYLE { font, FontSize { 15_pt }, TextColor { KUNI_TEXT }, ATextAlign::CENTER, Expanding { 1, 0 } },
-                        std::move(onClick) }
+        return Button { buttonLabel(font, std::move(text), std::move(hint), KUNI_TEXT, KUNI_HINT_TEXT), std::move(onClick) }
             AUI_OVERRIDE_STYLE {
                 // AButton's stock style paints a white square (BackgroundSolid) and a shadow under the image: it shows
                 // through the transparent rounded corners of the PNG
@@ -40,8 +55,7 @@ _<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> 
                 on_state::Activated { BorderRadius { KUNI_RADIUS }, BoxShadow { nullptr }, BoxShadowInner { 0, 2_dp, 12_dp, 2_dp, KUNI_PRESSED_SHADE }, Padding { 6_dp, 28_dp, 2_dp, 28_dp } },
             };
     }
-    return Button { AText::fromString(std::move(text)) AUI_OVERRIDE_STYLE { font, FontSize { 15_pt }, TextColor { INK }, ATextAlign::CENTER, Expanding { 1, 0 } },
-                    std::move(onClick) }
+    return Button { buttonLabel(font, std::move(text), std::move(hint), INK, HINT_TEXT), std::move(onClick) }
         AUI_OVERRIDE_STYLE {
             BackgroundSolid { AColor::WHITE },
             Border { 2_dp, INK },
@@ -53,6 +67,42 @@ _<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> 
             // pressed: darker screentone, the text sinks by 2dp
             on_state::Activated { BackgroundSolid { PAPER_PRESSED }, Padding { 12_dp, 18_dp, 8_dp, 18_dp } },
         };
+}
+
+_<AView> runawayButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov, AString hint, int dodges) {
+    struct State {
+        int left;
+        size_t jumps = 0;
+        std::chrono::steady_clock::time_point lastJump {};   // a finger tap is «enter», «pressed» and «clicked» at once: one jump
+        std::function<void()> onClick;
+    };
+    auto state = std::make_shared<State>(State { .left = dodges, .onClick = std::move(onClick) });
+    auto spacer = _new<AView>();
+    spacer->setFixedSize({ 0, 1 });
+    _<AViewContainer> row = Horizontal { spacer } AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, MinSize { 400_dp, {} } };   // room to run along
+    // while it still runs a click only makes it jump
+    auto button = mangaButton(font, std::move(text), [state] {
+        if (state->left <= 0) state->onClick();
+    }, pov, std::move(hint));
+    auto run = [state, spacer, button, rowPtr = row.get()] {
+        if (state->left <= 0) return;
+        const auto now = std::chrono::steady_clock::now();
+        if (now - state->lastJump < std::chrono::milliseconds(250)) return;
+        state->lastJump = now;
+        constexpr std::array FRACTIONS = { 1.0f, 0.0f, 0.78f, 0.12f, 0.95f };   // far from where it was, never one place
+        const auto parent = rowPtr->getParent();
+        const int room = parent ? std::min(rowPtr->getWidth(), parent->getWidth()) : rowPtr->getWidth();
+        const float slack = float(std::max(0, room - button->getWidth() - 8));
+        spacer->setFixedSize({ int(slack * FRACTIONS[state->jumps++ % std::size(FRACTIONS)]), 1 });
+        --state->left;
+    };
+    AObject::connect(button->mouseEnter, row, run);
+    AObject::connect(button->clicked, row, run);
+    AObject::connect(button->pressed, row, [run](APointerIndex index) {
+        if (index.isFinger()) run();   // the tap: out from under the finger before it lets go
+    });
+    row->addView(button);
+    return row;
 }
 
 namespace {

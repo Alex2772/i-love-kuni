@@ -36,7 +36,7 @@ Scene<> masterOk() {
     co_await kuni(Say { .text = "как скажете, господин~", .at = Point { 0.5f, 0.117f }, .tailAt = Point { 0.6607f, 0.44f } });
     co_await narrate("Секунда.", Point { 0.333f, 0.283f });
     fx(Fx::SPARKLE);
-    co_await kuni(Say { .text = "шучу. ■■■■.", .at = Point { 0.38f, 0.45f }, .tailAt = Point { 0.6607f, 0.44f } });
+    co_await kuni(Say { .text = "шучу. ■■■■.", .at = Point { 0.32f, 0.45f }, .tailAt = Point { 0.6607f, 0.44f } });
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     co_await papik(Say { .text = "откуда.", .at = Point { 0.7f, 0.15f }, .tailAt = Point { 0.5f, 0.435f } });
     co_await kuni(Say { .text = "ещё ночью нашла. пароль у тебя — четыре нуля. гений, бля.", .at = Point { 0.1517f, 0.24f }, .tailAt = Point { -0.05f, 0.24f } });   // he looks at her: she is the camera, off the bottom; its top under «откуда.», read after it (layout pass 1)

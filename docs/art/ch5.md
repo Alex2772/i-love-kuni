@@ -173,6 +173,22 @@
 - prompt: {EDIT_STYLE} One change only: the key in the lock is turned a quarter turn clockwise, its head now lies horizontal, sideways, the man's hand turned with it, the wrist rotated. The leather tag swings. Keep exactly the same: the door, the lock plate, the knob, the light, the camera and the framing. {HANDS}
 - avoid: 0.30 0.20 0.40 0.60
 
+### key_lock_dark
+`key_lock` с белой манжетой, а он у двери в чёрной рубашке (`door_hall`, reader review w18 d + автор w24 d): рукав чёрный.
+- gen: edit key_lock
+- time: day
+- refs: docs/characters/owner/papik-dream-full.png
+- prompt: {EDIT_STYLE} Change only his sleeve: the white shirt cuff at the right edge becomes the sleeve of his black shirt from the second image, rolled up to the middle of the forearm, so the forearm below it is bare skin up to the wrist. No white cuff, no white fabric anywhere on his arm. Keep exactly the same: the hand, the fingers, the key, the leather tag, the lock plate, the knob, the door, the light, the camera and the framing. {HANDS} {NOTEXT}
+- avoid: 0.30 0.20 0.40 0.60
+
+### key_lock_turned_dark
+- frozen: выровнен по `key_lock_dark` и вклеен в него только по ключу и руке (`tools/art/merge_frame.py data/img/ch5/key_lock_dark.webp data/img/ch5/key_lock_turned_dark.webp 0.4 0.25 0.6 0.6`)
+- gen: edit key_lock_turned
+- time: day
+- refs: docs/characters/owner/papik-dream-full.png
+- prompt: {EDIT_STYLE} Change only his sleeve: the white shirt cuff at the right edge becomes the sleeve of his black shirt from the second image, rolled up to the middle of the forearm, so the forearm below it is bare skin up to the wrist. No white cuff, no white fabric anywhere on his arm. Keep exactly the same: the hand, the fingers, the key, the leather tag, the lock plate, the knob, the door, the light, the camera and the framing. {HANDS} {NOTEXT}
+- avoid: 0.30 0.20 0.40 0.60
+
 ### vera_room_kuni
 5.3: «Пыль висит в луче из окна. Куня стоит посреди комнаты и не трогает ничего.» Утро, в которое открыли дверь.
 - gen: edit door_open
@@ -254,6 +270,16 @@
 - avoid: 0.30 0.10 0.45 0.85
 - papik: 0.36 0.20
 - kuni: 0.63 0.28
+
+### floor_talk_down
+«…ну, я так решил / Она нормальная…» на своей странице (w24 d): `floor_talk` стоял бы третью страницу подряд
+(story/tests/RepeatedFrameTest.cpp) — другой ракурс: ближе, он смотрит в пол.
+- gen: edit floor_talk
+- time: night
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} A new closer shot of the same man in the same candlelit room at night: only his head and shoulders now, seen from a little lower and from his left, his face in three-quarter view turned to the left of the picture, his eyes cast down at the floor, a tired crooked half-smile, the same dark brown hair and the same face as the second image, the same black shirt. He is in the right half of the picture; the left half is the dim warm blurred room with the candle glow, empty, room for words. {HANDS} {NOTEXT}
+- avoid: 0.55 0.10 0.40 0.80
+- papik: 0.70 0.40
 
 ### floor_talk_ask
 «Показать Куне», «Чё отвечать?» (5.3): он поворачивается к ней и протягивает ей телефон. `floor_talk` с тем же кадром на
@@ -565,7 +591,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 ### towel_reverse_bare_gloom
 Манпу к «"Настоящую".» (5.4): её руки с полотенцем замирают, над ней мрак (волна 7 D: лицо спокойное). Вариант `towel_reverse_bare`.
 - gen: edit towel_reverse_bare
-- prompt: {EDIT_STYLE} The first image is the base: keep the bathroom, the catgirl with the towel on his head, the shirtless young man, both poses and the framing exactly as they are. Add only a classic manga gloom effect on the catgirl: dark vertical hatching lines hanging down over the top of her head and her forehead, the upper half of her face in deep shadow, her eyes wide and blank, her cat ears drooping flat; her hands frozen on the towel. His face stays as it is. Her hair keeps exactly its dark navy-blue colour with lighter blue ends. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The first image is the base: keep the bathroom, the catgirl with the towel on his head, the shirtless young man, both poses and the framing exactly as they are. Add only a classic manga gloom effect on the catgirl: a few dark vertical hatching lines hanging down over her forehead and the top of her head only, a soft shadow over her forehead and brow; her face stays fully drawn and clearly visible: both wide blank blue eyes with pupils and highlights, her nose and her small mouth, her skin tone, all clearly drawn with their outlines, never covered by a black band or blob; her cat ears drooping flat; her hands frozen on the towel. His face stays as it is. Her hair keeps exactly its dark navy-blue colour with lighter blue ends. {HANDS} {NOTEXT}
 - shows: она сушит ему голову полотенцем; он без рубашки
 - has: towel
 - time: night
@@ -714,6 +740,27 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - time: evening
 - papik: 0.93 0.06
 
+### irina_breaks
+7, `irinaBreaks`: «Работа» звонит ей в субботу, «отъебись.» / «я тоже человек, блядь.» и «Тишина. Только компрессор за стеной.» (раньше стояли `ch4/irina_paint_still` / `irina_paint_back`, там она спокойна).
+- gen: ref, 1216x832
+- phone: other
+- time: day
+- refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
+- prompt: New panel for the same anime manga. {STYLE} Inside exactly the airbrush workshop from the first image, cold fluorescent light, the grey-primered car hood on its paint stand. Irina — exactly the woman of the second and third images: {IRINA}; {IRINA_WORK} — has stopped painting: the airbrush lowered in her right hand by her hip, a smartphone buzzing in the chest pocket of her coveralls (its edge sticking out, lit). Her shoulders tense, jaw clenched, eyes wet and tired, no smile at all; she stands half turned towards her brother off the frame on the right, not looking at him. Waist up, her face clearly visible. Only her in the frame. {HANDS} {NOTEXT}
+- shows: аэрограф опущен; телефон в нагрудном кармане комбинезона; она не улыбается
+- avoid: 0.58 0.05 0.22 0.36
+- irina: 0.67 0.22
+
+### irina_snort
+7, `irinaBreaks`: «…ужасно.» — после анекдота Яры она хмыкает в нос.
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up, head and shoulders: Irina — exactly the woman of the second and third images: {IRINA}; {IRINA_WORK} — lets out a reluctant snort of a laugh through her nose, her eyes still red-rimmed and wet, a crooked half-smile she is trying to hold back, her head slightly lowered. Behind her, out of focus, the airbrush workshop of the first image with cold fluorescent light. {NOTEXT}
+- shows: она хмыкает, глаза красные, кривая полуулыбка
+- avoid: 0.36 0.08 0.36 0.56
+- irina: 0.54 0.36
+
 ### workshop_yara
 - gen: ref, 1216x832
 - time: day
@@ -736,15 +783,14 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - gen: ref, 1216x832
 - refs: docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png docs/locations/workshop/workshop.webp
 - prompt: New panel for the same anime manga. {STYLE} Irina — exactly the woman from the first two images, same face: {IRINA}; {IRINA_WORK}. She stands in the same workshop from the third image, arms crossed, looking at the viewer with a sharp, sceptical, slightly amused wry half-smile. The long workbench with airbrushes behind her. {NOTEXT}
-- frozen: the previous irina_look kept as the base of its border edit; do not regenerate
 
 ### irina_look
 Без белой рамки по краю (волна 1 D: «белая полоса над артом Ирины»).
 - gen: edit irina_look_old
 - time: day
 - prompt: {EDIT_STYLE} The first image is the base: keep Irina, her face, hair, pose, coveralls and the whole workshop exactly as they are. Change only this: remove the thin light grey and white border frame that runs around all four edges of the picture; the workshop scene continues right up to every edge of the image (the ceiling beams and lamps at the top, the floor at the bottom, the walls at the sides), full bleed, no frame, no margin. {NOTEXT}
-- avoid: 0.35 0.05 0.30 0.70; 0.46 0.14 0.09 0.19
-- irina: 0.50 0.26
+- avoid: 0.58 0.05 0.30 0.70; 0.64 0.12 0.15 0.24
+- irina: 0.71 0.25
 
 ### bench_tape
 - gen: ref, 1216x832
@@ -786,7 +832,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 После кружка Ирина за рулём, ключ в замке не повёрнут: «эти пять минут — мои». Та же машина, что в гл. 4 (`ch4/car_lap`), но с переднего пассажирского.
 - gen: ref, 1216x832
 - refs: ch4/car_lap docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png ch4/mirror_brow
-- prompt: New panel for the same anime manga. {STYLE} Inside exactly the car of the first image (grey fabric upholstery, the same rear-view mirror with the plain pine-tree air freshener as in the fourth image), but now the camera is in the front passenger seat looking left at the driver. Evening, the car is parked and the engine is off: through the windscreen an empty wet lot by a garage under one yellow streetlight, dusk. Irina — exactly the woman of the second and third images: {IRINA}; {IRINA_WORK} — sits behind the steering wheel on the LEFT, both hands resting loosely on the bottom of the wheel, the car key in the ignition, NOT turned. She leans her head back on the headrest, eyes half closed, a tiny tired private half-smile: she is resting, not driving. Only the edge of the passenger: his knee in black trousers at the lower right corner. Quiet, warm-grey light. {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} Inside exactly the car of the first image (grey fabric upholstery, the same rear-view mirror with the plain pine-tree air freshener as in the fourth image), but now the camera is in the front passenger seat looking left at the driver. Evening, the car is parked and the engine is off: through the windscreen an empty wet lot by a garage under one yellow streetlight, dusk. Use the first image ONLY for the car interior; whoever sits in it there is not Irina, ignore her look. Irina — exactly the woman of the second and third images: {IRINA}; {IRINA_WORK}; hair not tied back: the shaved left temple and the long braid over her right shoulder; the coveralls bright burnt orange, NOT dark, NOT navy; nothing around her neck — sits behind the steering wheel on the LEFT side of the car (left-hand drive, the wheel in front of her), both hands resting loosely on the bottom of the wheel, the car key in the ignition, NOT turned. She leans her head back on the headrest, eyes half closed, a tiny tired private half-smile: she is resting, not driving. Only the edge of the passenger: his knee in black trousers at the lower right corner. Quiet, warm-grey light. {HANDS} {NOTEXT}
 - shows: ключ в замке; руки на руле
 - avoid: 0.50 0.05 0.30 0.45; 0.65 0.21 0.12 0.19
 - irina: 0.70 0.30
@@ -807,7 +853,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - gen: edit irina_car_wait
 - refs: ch4/phone
 - prompt: New panel for the same anime manga. {STYLE} Close-up inside exactly the parked car of the first image, evening, from the passenger seat: a man's LEFT hand holds a modern black smartphone upright in the middle of the frame, screen facing the viewer; we see only his hand and forearm with the rolled-up black shirt sleeve and the silver steel wristwatch on this LEFT wrist (exactly as in the second image). The phone screen is completely blank, plain flat dark grey, evenly lit, nothing on it, no interface. Behind the phone, out of focus, the woman at the steering wheel from the first image with her head back on the headrest, the grey upholstery, the wet lot with the streetlight through the windscreen. The phone takes the middle two thirds of the frame height and stands straight, not tilted. {HANDS} {NOTEXT} {IPHONE}
-- screen: 0.43 0.23 0.16 0.47
+- screen: 0.42 0.185 0.17 0.53
 - avoid: 0.40 0.15 0.22 0.60; 0.62 0.08 0.26 0.40
 - time: evening
 

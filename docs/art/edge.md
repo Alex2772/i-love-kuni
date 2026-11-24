@@ -66,9 +66,9 @@
 
 ### paper_real
 E.5 «Она пишет бумажку: «я настоящая». Кладёт в Оракул.» (ch5/EdgeLoop.cpp). На `inv1/paper` бумажка пустая (она только
-начинает писать), а здесь фраза уже написана (reader review w10 d). Почерк читать не обязательно: видно, что строка есть.
+начинает писать), а здесь фраза уже написана (reader review w10 d). Строка — кириллицей «Я настоящая» (латинские каракули читались чужими, автор w24 d); свет — луна (03:14).
 - gen: edit inv1/paper
-- prompt: {EDIT_STYLE} Change only the slip of paper under her hands: on the uncovered white part of the slip, in the gap between her left fingertips and her writing hand, there is now one short line of handwriting in dark grey pencil: a quick looping cursive scribble like two words, with no readable letters and no English words; large and thick for the slip (the loops as tall as her fingernail), filling the whole width of the uncovered paper, bold and dark enough to be seen at a glance. The line is written ON THE PAPER only: it disappears under her writing hand, which lies on top of it and covers it; nothing at all is drawn on her skin, her hand stays clean and opaque. Keep exactly as they are: both hands and every finger, the pencil, the stack of blank slips, the pencil stub, the cabinet, the brass Oracle machine with its lamps and slot, the window, the night light, her sleeve and dress. Only that one slip has writing; the other slips stay blank. No readable text anywhere.
+- prompt: {EDIT_STYLE} Change only two things. First, the slip of paper under her hands: on the uncovered white part of the slip, in the gap between her left fingertips and her writing hand, there is now one short line of neat girlish handwriting in dark grey pencil, in RUSSIAN CYRILLIC letters: the two words Я настоящая (capital Я, then настоящая), without any quotation marks. The line is written the right way up for the viewer of the picture (not upside down, not mirrored), from left to right, and it is fully visible: it lies on the uncovered paper between her left fingertips and the pencil tip, ending right at the pencil tip, as if she has just written the last letter; nothing covers the words. Large and thick for the slip, clearly readable. The line is written ON THE PAPER only, nothing at all is drawn on her skin. Second, the light: it is 3 a.m., deep night: the bright pale diagonal shafts of light that look like sunbeams are gone; the room is dark and lit only by dim cold silver-blue MOONLIGHT; in the tall window a clear thin crescent moon and a few small stars in a deep navy-black night sky; the moonlight lies faint and soft on the windowsill and the floor, no sharp bright beams, deep blue shadows everywhere. Keep exactly as they are: both hands and every finger, the pencil, the stack of blank slips, the pencil stub, the cabinet, the brass Oracle machine with its lamps and slot, her sleeve and dress. Only that one slip has writing; the other slips stay blank. No other text anywhere.
 - shows: бумажка, карандаш
 - avoid: 0.25 0.20 0.50 0.60
 - time: night
@@ -327,8 +327,8 @@ E.10а: то же, его глазами — ноут на коленях, эк�
 
 ### oracle_hot
 E.6 «Латунь начинает светиться, как раскалённая… обжигает пальцы о рычаг и не отпускает» (reader review 2026-11-13: на кадре
-`lamp_unsat` латунь холодная и руки нет).
-- gen: edit inv1/lamp_unsat
+`lamp_unsat` латунь холодная и руки нет). С лунного `lamp_unsat_moon`: в 03:14 луч из окна читался солнцем (автор, w24 d).
+- gen: edit lamp_unsat_moon
 - time: night
 - refs: docs/characters/kuni/kuni-maid.png
 - prompt: {EDIT_STYLE} The same automaton from the same camera. Now its brass body glows red-hot, orange and dull red like metal in a forge, heat shimmer in the air above it, both round glass lamps flashing a harsh red. On the right side a small slender bare hand and bare forearm of the girl from the second image (pale skin, no sleeve, no cuff) grips the brass lever hard, knuckles white, the fingertips reddened from the heat. Only the hand and forearm, entering from the right edge. {HANDS} {NOTEXT}
@@ -597,6 +597,70 @@ E.8 «Первый раз она понимает, что она в цикле»
 - shows: лицо; широкие глаза; рука у колокольчика; пустые кровати
 - avoid: 0.30 0.05 0.40 0.80
 - kuni: 0.50 0.40
+
+## Луна в кабинете (автор, w24 d)
+Кабинет в EdgeLoop — 03:14 ночи, а светлые косые лучи `inv1/oracle`/`lamp_unsat` читались солнцем. Лунные двойники для
+этой главы (inv1 остаётся как есть: там другие сцены).
+
+### oracle_moon
+- gen: edit inv1/oracle
+- time: night
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} Change only the light: it is 3 a.m., deep night: the bright pale diagonal shafts of light that look like sunbeams are gone; the room is dark and lit only by dim cold silver-blue MOONLIGHT; in the tall window a clear thin crescent moon and a few small stars in a deep navy-black night sky; the moonlight lies faint and soft on the windowsill and the floor, no sharp bright beams, deep blue shadows everywhere. Keep exactly as they are: the girl, her pose, her hair exactly the same deep dark navy blue with sky-blue ends, the brass automaton on its cabinet with its dark lamps, the desk, the bookcases, the globe, the camera. {NOTEXT}
+- avoid: 0.55 0.15 0.35 0.65
+- kuni: 0.62 0.32
+
+### lamp_unsat_moon
+- gen: edit inv1/lamp_unsat
+- time: night
+- prompt: {EDIT_STYLE} Change only the light: it is 3 a.m., deep night: the bright pale diagonal shafts of light that look like sunbeams are gone; the room is dark and lit only by dim cold silver-blue MOONLIGHT; in the tall window a clear thin crescent moon and a few small stars in a deep navy-black night sky; the moonlight lies faint and soft on the windowsill and the floor, no sharp bright beams, deep blue shadows everywhere. The right round glass lamp of the automaton keeps its dull deep red glow, the left one stays dark. Keep exactly as they are: the automaton, its gears, lever and slot, the desk, the bookcases, the camera. {NOTEXT}
+- avoid: 0.20 0.05 0.60 0.85
+
+### lamp_unsat_close_moon
+- gen: closeup lamp_unsat_moon 0.2946 0.3101 0.4308 0.4197
+- time: night
+- avoid: 0.000 0.000 1.000 1.000
+- prompt: the same as the first image.
+
+## Дозаказ w24 d
+
+### kitchen_morning_hair
+Волосы на `kitchen_morning` уехали в бирюзу (w24 d): правка только волос, последней, картинка берётся целиком.
+- gen: edit kitchen_morning
+- time: morning
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the colour of the girl's hair: make it exactly the hair of the girl in the second image: deep dark navy blue, almost black-blue, over the whole length, with only the last tips turning lighter sky blue. Not teal, not turquoise, not light blue, not cyan. Keep everything else exactly as it is: her face, ears, dress, pose, the kitchen and the morning light. {NOTEXT}
+- avoid: 0.40 0.25 0.20 0.45
+- kuni: 0.50 0.32
+
+### kitchen_morning_close_hair
+- gen: edit kitchen_morning_close
+- time: morning
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the colour of the girl's hair: make it exactly the hair of the girl in the second image: deep dark navy blue, almost black-blue, over the whole length, with only the last tips turning lighter sky blue. Not teal, not turquoise, not light blue, not cyan. Keep everything else exactly as it is: her face, smile, ears, the golden bell on the choker, the maid dress, the kitchen and the morning light. {NOTEXT}
+- shows: колокольчик
+- avoid: 0.304 0.157 0.393 0.843
+- kuni: 0.500 0.298
+
+### aisle_face_wide
+`aisle_face` снизу обрезан по руке у колокольчика: VN-окно её закрывало (story/tests/vn_text_box_debt.txt). Тот же кадр
+дальше: под рукой есть место (автор, w24 d: «outpaint с местом снизу»).
+- gen: edit aisle_face
+- time: none
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The same girl at the same moment, the same expression (wide still eyes, lips slightly parted), the same pale white room with the empty white cots behind her, but the camera is pulled back: the picture now shows her from the top of her ears down to her waist. Her right hand is raised to her throat, two fingers touching the small golden bell on her black choker, and this hand is now in the upper middle of the picture, with plenty of room below it: below the hand we see her black maid dress with short puffed sleeves with a white frill, bare forearms, the white frilled apron bib down to the waist. Her hair stays exactly the same deep dark navy blue with sky-blue ends. {HANDS} {NOTEXT}
+- shows: лицо; широкие глаза; рука у колокольчика; пустые кровати
+- avoid: 0.30 0.05 0.40 0.70
+- kuni: 0.50 0.30
+
+### kuni_aisle_listen
+`inv4/kuni_aisle` со спины, а колокольчик нарисован на затылке (он спереди на чокере, со спины его не видно; автор, w24 d).
+- gen: edit inv4/kuni_aisle
+- time: none
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The girl is seen from behind. Remove the golden bell from the back of her head and neck completely: the bell hangs on the FRONT of her choker and cannot be seen from behind. Her raised hand stays by her head, now cupped behind her cat ear, listening to a far sound; her fingers hold nothing. Behind, her long hair covers her neck. Keep everything else exactly as it is: her pose, her dress with short puffed sleeves, the bow on her back, the tail, the long aisle of empty white cots, the camera. {HANDS} {NOTEXT}
+- avoid: 0.40 0.35 0.20 0.45
+- kuni: 0.50 0.55
 
 ## Крупные планы (story/tests/ArtDensityTest.cpp)
 

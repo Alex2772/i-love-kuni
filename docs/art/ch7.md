@@ -1257,7 +1257,7 @@ The first drawing of wb_irina, her hair came out reddish-light (w3 G#3); the bas
 Irina's canon hair is dark chestnut, as in ch7 Irina (w3 G#3: on wb_irina it was reddish-light; full-w5-G p48, both readers: still red-haired after the first edit). Hair-only edit.
 - gen: edit wb_irina_draw
 - refs: docs/characters/irina/irina-face.png
-- prompt: {EDIT_STYLE} Change ONLY the colour of the woman's hair: it is now a cool very dark brown, almost black-brown, matte, with NO red or copper sheen at all, exactly like the woman in the second image, NOT light, NOT red, NOT auburn, NOT ginger, NOT blonde; the same hairstyle: the shaved left temple and the long braid over her right shoulder. Everything else stays exactly the same: her face, the airbrush, the hood, the coveralls, the headphones on her neck, the workshop, the light, the composition. {NOTEXT}
+- prompt: {EDIT_STYLE} Change ONLY the colour of the woman's hair: it is now dark chestnut-brown, exactly the hair colour of the woman in the second image (not black), with NO red or copper sheen, NOT light, NOT red, NOT auburn, NOT ginger, NOT blonde; the same hairstyle: the shaved left temple and the long braid over her right shoulder. Everything else stays exactly the same: her face, her warm brown eyes, the airbrush, the hood, the coveralls, the headphones on her neck, the workshop, the light, the composition. {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.50; 0.58 0.18 0.11 0.20
 - shows: dark chestnut hair
 - irina: 0.63 0.27
@@ -1428,20 +1428,31 @@ nobody's face in the frame (full-w8-H p54, romantichka: «ждала его кр
 - gen: ref, 1216x832
 - world: irl
 - refs: docs/characters/irina/irina-full.png docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga. {STYLE} A video-call frame: Irina (first image: {IRINA}; a dark work jacket over a grey t-shirt) on her own small balcony in the evening, a lit cigarette held awkwardly, not looking into the camera. In the small self-view picture in the corner of the call: {PAPIK_IRL} at home in the evening, not Irina: exactly the young man of the second image, PALE skin (not tanned), tired face (the readers saw a different, tanned man there). {HANDS} {NOTEXT}
-- avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30
-- irina: 0.32 0.22
-- papik: 0.85 0.14
+- prompt: New panel for the same anime manga. {STYLE} A video-call frame: Irina (first image: {IRINA}; a dark work jacket over a grey t-shirt; her look comes ONLY from the first image: hair not tied back, the shaved left temple and the long braid over her right shoulder; nothing around her neck) on her own small balcony in the evening, in the LEFT half of the frame, waist up, the evening city behind her on the right, a lit cigarette held awkwardly, not looking into the camera: her face turned a little to the LEFT side of the picture, so that her shaved LEFT temple is on the RIGHT side of the picture (as on the first image) and her braid hangs over her right shoulder on the LEFT side of the picture. No other hands, no pen, nobody else in the foreground. In the small self-view picture in the TOP RIGHT corner of the call: {PAPIK_IRL} at home in the evening, not Irina: exactly the young man of the second image, PALE skin (not tanned), tired face (the readers saw a different, tanned man there). {HANDS} {NOTEXT}
+- avoid: 0.24 0.04 0.26 0.42; 0.70 0.03 0.29 0.41; 0.05 0.40 0.12 0.10
+- irina: 0.36 0.28
+- papik: 0.86 0.14
+- time: night
 
 ### irina_call
 A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves): the same frame without it.
 - gen: edit irina_call_hand
 - world: irl
 - prompt: {EDIT_STYLE} Change only one thing: REMOVE the stray hand holding a pen in the foreground at the far left edge of the picture; there is no hand, no pen and no fingers there any more, only the evening balcony railing and the city lights continue behind. Everything else stays exactly the same: Irina, her hair with the shaved temple and the braid, her cigarette, the self-view inset with the young man in the corner, the city, the light, the composition. {NOTEXT}
-- avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30; 0.26 0.14 0.15 0.26; 0.82 0.14 0.09 0.10
-- irina: 0.34 0.29
-- papik: 0.86 0.20
+- avoid: 0.24 0.04 0.26 0.42; 0.70 0.03 0.29 0.41; 0.05 0.40 0.12 0.10; 0.29 0.12 0.15 0.30; 0.79 0.05 0.12 0.18
+- irina: 0.36 0.28
+- papik: 0.86 0.14
 - time: night
+
+### irina_call_day
+7 «Стычка» (`ch7/Clash.cpp`): её телефон в этом звонке показывает 14:02, так что свет дневной; вечерний `irina_call` остаётся звонку гл. 7 «Вечер. Ирина звонит по видео» (`ch7/Irina.cpp`).
+- gen: edit irina_call
+- world: irl
+- prompt: {EDIT_STYLE} Change only the time of day: it is now the early afternoon, plain bright overcast daylight. The sky over the city is a pale grey-blue daytime sky, no dusk, no sunset glow, no lit windows, no city lights; Irina's face and the balcony are lit by soft even daylight. The self-view inset in the corner is lit by day too. Everything else stays exactly the same: Irina, her face, her hair with the shaved left temple and the long braid, the dark work jacket, the cigarette, the self-view inset with the young man, the balcony, the camera and the composition. {NOTEXT}
+- avoid: 0.24 0.04 0.26 0.42; 0.70 0.03 0.29 0.41; 0.05 0.40 0.12 0.10
+- irina: 0.36 0.28
+- papik: 0.86 0.14
+- time: day
 
 ### irina_call_ask
 7.4 «я тоже тяну. молча.» / «а эту свою… в телефоне… тоже не докрашиваешь?»: она повернулась и смотрит прямо в камеру.
@@ -1450,9 +1461,9 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - world: irl
 - refs: docs/characters/irina/irina-face.png
 - prompt: {EDIT_STYLE} Change only Irina's head and gaze: she has turned her face to the camera and looks straight at the viewer, frank and a little sly, one eyebrow slightly raised, the corner of her mouth tucked in, as if she has just asked an awkward question and waits. Everything else stays exactly the same: her face, hair with the shaved left temple and the long braid, the dark work jacket, the cigarette in her fingers, the self-view inset with the young man in the corner, the balcony, the evening city, the light, the camera and the composition. {NOTEXT}
-- avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30
-- irina: 0.32 0.22
-- papik: 0.85 0.14
+- avoid: 0.24 0.04 0.26 0.42; 0.70 0.03 0.29 0.41; 0.05 0.40 0.12 0.10
+- irina: 0.36 0.28
+- papik: 0.86 0.14
 - time: night
 
 ### irina_call_smile
@@ -1462,10 +1473,45 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - world: irl
 - refs: docs/characters/irina/irina-face.png
 - prompt: {EDIT_STYLE} Change only Irina's expression: her eyes are lowered, half closed, and a small, tired, warm smile has come to her lips, the first one in the whole call; the cigarette in her fingers has a long untouched ash on it. The sky stays the same deep dark evening blue with a thin dusky glow at the horizon, exactly as dark as in the first image: no daylight. Everything else stays exactly the same: her face, hair with the shaved left temple and the long braid, the dark work jacket, the cigarette in her fingers, the self-view inset with the young man in the corner, the balcony, the evening city, the light, the camera and the composition. {NOTEXT}
-- avoid: 0.20 0.06 0.24 0.40; 0.72 0.04 0.26 0.30
-- irina: 0.32 0.22
-- papik: 0.85 0.14
+- avoid: 0.24 0.04 0.26 0.42; 0.70 0.03 0.29 0.41; 0.05 0.40 0.12 0.10
+- irina: 0.36 0.28
+- papik: 0.86 0.14
 - time: night
+
+### irina_quit_kitchen
+7.4, ночь перед звонком (`ch7/Irina.cpp` `irinaDecides`): Ирина одна на своей кухне, заявление на экране ноутбука, рядом блокнот с эскизами и остывший кофе, на телефоне горит рабочий чат. Показано, а не пересказано, как она решается.
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- phone: other
+- refs: docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
+- prompt: {IRL7} A small ordinary Russian kitchen at night, only the cold light of a laptop and a small lamp. Irina (first and second images: {IRINA}; in a grey home hoodie and a light t-shirt, NOT work coveralls, no respirator) sits at the kitchen table in the LEFT half of the frame, waist up, close to the camera, in three-quarter view, both hands over the laptop keyboard, her tired eyes on the laptop screen in front of her; the screen is turned away from us, we see only its cold glow on her face. On the table: a cold cup of coffee, an open sketchbook with pencil sketches of an airbrushed car hood and a helmet, and a smartphone lying face up with its screen lit. Her jaw is tight, a deep breath, no smile. Only her in the frame. {HANDS} {NOTEXT}
+- shows: Ирина ночью на кухне за ноутбуком; блокнот с эскизами; телефон лежит экраном вверх
+- avoid: 0.00 0.70 0.50 0.30; 0.55 0.85 0.25 0.15
+- irina: 0.58 0.30
+
+### irina_quit_keys
+7.4, ночь перед звонком (`ch7/Irina.cpp` `irinaDecides`): крупно её палец над клавишей Enter, на экране ноутбука белое поле письма без читаемого текста; рядом лежит телефон, рабочий чат светится.
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- phone: other
+- refs: docs/characters/irina/irina-face.png
+- prompt: {IRL7} Extreme close-up at night, cold light: a woman's hand (Irina's: slender, a few small old paint specks on the knuckles, short plain nails, a plain grey hoodie sleeve) hovering with one finger a centimetre over the Enter key of a laptop keyboard, not pressing. Above the keyboard the laptop screen shows a plain white blank letter field with a few short dark grey lines drawn as unreadable abstract smudges, no legible letters. At the right edge a smartphone with a lit screen shows a work chat drawn as plain grey bars, no legible text. Dark kitchen blurred behind. Only the hand, the keyboard, the screen and the phone, no face. {HANDS} {NOTEXT}
+- shows: палец над Enter; письмо на экране; телефон с чатом справа
+- irina_look: hidden
+- avoid: 0.28 0.52 0.50 0.35; 0.77 0.58 0.23 0.30
+
+### irina_quit_balcony
+7.4, ночь перед звонком (`ch7/Irina.cpp` `irinaDecides`): после «отправить» она вышла на балкон, в руке незажжённая сигарета, плечи опустились, взгляд в ночной город; в окне позади неё на кухне светится ноутбук.
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
+- prompt: {IRL7} Irina (first and second images: {IRINA}; a grey home hoodie over a light t-shirt, NOT work coveralls, no respirator) stands on her small apartment balcony at night in the RIGHT half of the frame, waist up in three-quarter view, leaning her forearms on the railing, an unlit cigarette held awkwardly between her fingers, her face turned to the left towards the sleeping night city with a few lit windows, and a tired, shaky, relieved half-smile with wet eyes, a sense of a heavy weight just put down. Behind her through the open balcony door the kitchen is dark, only a laptop glows on the table. Only her in the frame. {HANDS} {NOTEXT}
+- shows: Ирина на балконе ночью; незажжённая сигарета; свет ноутбука на кухне позади
+- avoid: 0.46 0.80 0.14 0.12; 0.85 0.50 0.15 0.15
+- irina: 0.64 0.28
 
 ### nika_kitchen_moscow
 Эпилог 🪂 Ника: признание про Куню — уже в Москве, вживую, у неё на кухне (раньше был созвон из его квартиры = дыра).
@@ -1617,8 +1663,8 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 ### ep_party_yara
 - gen: ref, 1216x832
 - world: irl
-- refs: docs/locations/barsuk/barsuk.webp docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga. {STYLE} Barsuk's living room (first image): the girls lead Yara (second image, paint on her hands) away to the kitchen, the guys clap {PAPIK_IRL} (third image) on the shoulder, he smiles with a tight forced smile and holds a glowing smartphone in his other hand. Irina ({IRINA}; a dark grey jacket) in the doorway with a coffee looks away. {HANDS} {NOTEXT} {IPHONE}
+- refs: docs/locations/barsuk/barsuk.webp docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-full.png docs/characters/irina/irina-face.png
+- prompt: New panel for the same anime manga. {STYLE} Barsuk's living room (first image): the girls lead Yara (second image, paint on her hands) away to the kitchen, the guys clap {PAPIK_IRL} (third image) on the shoulder, he smiles with a tight forced smile and holds a glowing smartphone in his other hand. Irina (fourth image: {IRINA}; a dark grey jacket) in the doorway with a coffee looks away. {HANDS} {NOTEXT} {IPHONE}
 
 ### ep_party_phone
 - gen: ref, 1216x832

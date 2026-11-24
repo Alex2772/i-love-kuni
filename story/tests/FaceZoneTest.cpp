@@ -256,7 +256,8 @@ std::vector<Issue> analyze() {
                                   .what = quote(b.text) + " lies on " + std::to_string(int(share * 100)) + "% of the face of " +
                                           who.toStdString() + " (" + p.bg.toStdString() + ")" });
                         }
-                        if (!layout.bubbles[bi].tail || kn::layout::tailsOffPanel(b)) continue;
+                        // a tail placed by hand ends where the author put it, on a face too (kn::layout::tailByHand)
+                        if (!layout.bubbles[bi].tail || kn::layout::tailsOffPanel(b) || kn::layout::tailByHand(b)) continue;
                         const float in = glm::min(face.size.x, face.size.y) * TAIL_INSIDE;
                         const Box core { face.pos + in, face.size - in * 2.f };
                         for (const auto& end : tailEnds(box, b.kind, *layout.bubbles[bi].tail, float(fonts.of(b.kind).size))) {
@@ -319,6 +320,8 @@ std::vector<Issue> tailIssues() {
                         add({ .kind = "TRAIL_OUT", .where = shortOrigin(b.origin),
                               .what = what + ": a circle of its trail at " + "({:.2f}, {:.2f})"_format(out->x, out->y).toStdString() + " lies past the panel border" });
                     }
+                    // placed by hand: as long as the author made it (kn::layout::tailByHand)
+                    if (kn::layout::tailByHand(b)) continue;
                     if (shape.shows() < fontSize * TAIL_SHOWS) {
                         add({ .kind = "TAILLESS", .where = shortOrigin(b.origin), .what = what + ": its tail ends inside the balloon" });
                         continue;

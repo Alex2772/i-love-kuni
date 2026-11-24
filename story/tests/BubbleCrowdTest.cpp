@@ -360,7 +360,7 @@ Analysis analyze(kn::Lang lang) {
                     if (!p.bubbles[bi].join || bi == 0) ++clouds;
                     boxes.push_back({ .box = drawnBox(p.bubbles[bi], layout.bubbles[bi].box, layout.rect, fonts),
                                       .bubble = &p.bubbles[bi], .panel = pi, .index = bi });
-                    if (const auto& tip = layout.bubbles[bi].tail; tip && !p.bubbles[bi].noTail &&
+                    if (const auto& tip = layout.bubbles[bi].tail; tip && !p.bubbles[bi].noTail && !kn::layout::tailByHand(p.bubbles[bi]) &&
                                                                   p.bubbles[bi].kind != kn::BubbleKind::NARRATION && p.bubbles[bi].kind != kn::BubbleKind::SFX) {
                         const auto& box = layout.bubbles[bi].box;
                         const float gap = glm::length(*tip - glm::clamp(*tip, box.pos, box.pos + box.size));

@@ -1356,7 +1356,10 @@ def lead_guitar(notes, vel=0.8, seed=0):
         a, b = int(s * sr2), min(n, int((s + d) * sr2))
         tt = t[a:b] - s
         p = np.full(b - a, float(m))
-        if art in ("b", "h"):  # bend up into the note
+        if art == "B":  # a slow bend from the previous note over the whole value, not picked again
+            u = np.clip(tt / d, 0, 1)
+            p += (prev_m - m) * (1 - u * u * (3 - 2 * u))
+        elif art in ("b", "h"):  # bend up into the note
             depth = 2.0 if art == "b" else 1.0
             p -= depth * np.clip(1 - tt / 0.11, 0, 1) ** 2
         elif art == "s" or i > 0:  # slide (long) or a quick legato glide from the previous note
@@ -1366,8 +1369,9 @@ def lead_guitar(notes, vel=0.8, seed=0):
             p += 0.3 * np.clip((tt - 0.18) / 0.3, 0, 1) * np.sin(TAU * 5.6 * tt)
         pitch[a:b] = p
         # each note is picked: quick attack, settles, sustains (overdrive compresses it anyway)
-        e = 0.75 + 0.25 * np.exp(-tt / 0.15)
-        e *= 1 - 0.5 * np.exp(-tt / 0.004)
+        e = 0.75 + 0.25 * np.exp(-tt / 0.15) if art != "B" else np.full(len(tt), env[a - 1] if a else 0.75)
+        if art != "B":
+            e *= 1 - 0.5 * np.exp(-tt / 0.004)
         env[a:b] = e * np.exp(-tt / 6.0)
         prev_m = m
     s, m, d, art = notes[-1]
@@ -2296,7 +2300,7 @@ LOOPS = {  # name: (fn, target LUFS)
 }
 # not loops: played once (the fights). Each fn returns the finished, mastered track (fight.finish).
 ONESHOT_MUSIC = {
-    "moscow_fight": lambda: __import__("fight").moscow_fight(),  # boss fight: organ, choir, drop-D guitars, D minor
+    "fear_moscow": lambda: __import__("fight").fear_moscow(),  # boss fight: organ, choir, drop-D guitars, D minor
     "fear_laziness": lambda: __import__("fight").fear_laziness(),  # 140 techno-metal, breakdown: stabs over tritones
     "fear_social": lambda: __import__("fight").fear_social(),  # the same, breakdown: supersaw line + organ triads
 }

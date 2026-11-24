@@ -3,7 +3,8 @@ fighting-game music. Not loops: each opens on a 1 s horror hit (a title card on 
 track ends on a final hit that rings out.
 
 - fear_laziness / fear_social: 140 bpm techno-metal, A minor; the two differ only in the breakdown (0:35-0:42).
-- moscow_fight: boss fight, 100 bpm drop-D half time -> double time, pipe organ + choir + guitars, D minor.
+- fear_moscow: the hero's fear of moving to Moscow as a boss fight, 100 bpm drop-D half time -> double time, pipe organ +
+  choir + guitars, D minor; a break in the middle quotes the chorus of «Моя Москва» (Dunayevsky, the city's anthem).
 
 Shared instruments here: metal kit (kick_h, snare_h, crash_h, china), saw bass, supersaw lead, drawbar organ, choir,
 the horror pieces (boom, cluster_guitar, growl, screech), and riff()/guitar_line() to write guitar parts.
@@ -20,6 +21,7 @@ from synth import *  # noqa: F403
 
 human = R.human
 CARD_GAIN = 1.7  # the title card hits ~4.5 dB over the fight
+CARD_LOWS = 0.35  # the card's lows (<220 Hz) at -9 dB: at full they hit ~10 dB over the fight's bass
 T0 = 1.0  # the title card is 1 s: the fight starts here
 
 # ============================================================== instruments
@@ -254,16 +256,34 @@ HARM_B = [46, 45, 38, 40, 46, 45, 38, 40]        # Bb Am Dm E
 MEL_B_MINOR = R.MEL_B  # already sits in A minor over Bb Am Dm E
 
 
-def moscow_fight():
-    """Boss fight (not a loop, 76.6 s): drop-D half-time chugs, the mansion's pipe organ and a choir take the theme in
-    D minor; the last section doubles the tempo feel. Mastered here (finish), at -15 LUFS."""
+# «Моя Москва» (И. Дунаевский, 1941), the chorus «До-ро-га-я мо-я сто-ли-ца, зо-ло-та-я мо-я Моск-ва»: the soprano of
+# the choral score (E major there, ends on C#) a semitone up, so it ends on the fight's D. (beat from bar 11, midi,
+# beats)
+ANTHEM = [(3, 76, 0.75), (3.75, 74, 0.25),
+          (4, 74, 1), (5, 74, 0.75), (5.75, 74, 0.25), (6, 72, 1.5), (7.5, 70, 0.5),
+          (8, 74, 1), (9, 69, 2), (11, 68, 0.5), (11.5, 69, 0.5),
+          (12, 72, 1), (13, 70, 0.75), (13.75, 69, 0.25), (14, 76, 1.5), (15.5, 77, 0.5),
+          (16, 74, 4)]
+# its harmony, Bb | Dm E7 | Gm A7 | Dm: (beat, root as a guitar note, chord tones over the root)
+ANTHEM_HARM = [(4, 46, (0, 4, 7)), (8, 38, (0, 3, 7)), (11, 40, (0, 4, 7, 10)), (12, 43, (0, 3, 7)),
+               (14, 45, (0, 4, 7, 10)), (16, 38, (0, 3, 7))]
+
+
+def fear_moscow():
+    """Boss fight (not a loop, ~81 s): drop-D half-time chugs, the mansion's pipe organ and a choir take the theme in
+    D minor; bar 11 is cut to 3 beats and the breakdown (~29.2-39.4 s) starts on the pickup: the fight falls silent
+    and the whole chorus of «Моя Москва» is played by the lead guitar alone over the choir: the city he is afraid of. Then theme B, and the last section doubles the tempo feel: he fights back.
+    Mastered here (finish), at -15 LUFS."""
     bpm = 100
     spb = 60 / bpm
     rng = np.random.default_rng(3)
     TR = -7  # A minor -> D minor
     harm_a = [r + TR if r + TR >= 38 else r + TR + 12 for r in HARM_A]
     harm_b = [r + TR if r + TR >= 38 else r + TR + 12 for r in HARM_B]
-    END = 28
+    BRK = 12  # the anthem breakdown: its pickup on bar 11 beat 4, then bars 12-15
+    THB = BRK + 4  # theme B after it
+    DBL = THB + 8  # double time
+    END = DBL + 8
     tl = Timeline(T0 + END * 4 * spb + 6, tail=6)
     at = lambda beat: T0 + beat * spb
 
@@ -310,33 +330,64 @@ def moscow_fight():
         riff(tl, rng, bar * 4, spb, DOOM if bar % 2 == 0 else DOOM2, 38, vel=0.9, bass=0.55)
         for m in (50, 57, 62):
             tl.add(organ(m, 4 * spb, 0.6), at(bar * 4), 0.35)
-    # 4-11: theme on the organ (ornamented, like the mansion's harpsichord), choir pad on the chord
-    th = mel_abs(R.ornament(R.TEN_MEL, rng), 4, TR)
+    # 4-11: theme on the organ (ornamented, like the mansion's harpsichord), choir pad on the chord. Bar 11 is cut to 3
+    # beats: its 4th beat is already the anthem's pickup, so the fight just ends there, no stops and no fill
+    PU = BRK * 4 - 1  # the breakdown starts on the pickup «До-ро»
+    th = [(b, m, min(ln, PU - b)) for b, m, ln in mel_abs(R.ornament(R.TEN_MEL, rng), 4, TR) if b < PU]
     inst_line(tl, rng, th, spb, organ, gain=0.8, legato=0.98)
-    for bi in range(8):
+    for bi in range(7):
         drums(4 + bi, "half")
         riff(tl, rng, (4 + bi) * 4, spb, "o--m..mo--mm.mm.", harm_a[bi], vel=0.8, gain=0.4, bass=0.5)
+    b11 = (BRK - 1) * 4
+    for b in (0, 0.75, 1.5):
+        tl.add(kick_h(0.95), at(b11 + b), 0.7)
+    tl.add(snare_h(1.0, 11), at(b11 + 2), 0.7)
+    for q in range(6):
+        tl.add(china(0.35) if q % 2 == 0 else hat_c(0.3, q), at(b11 + q * 0.5), 0.3, 0.35)
+    riff(tl, rng, b11, spb, "o--m..mo--mm", harm_a[7], vel=0.8, gain=0.4, bass=0.5)
+    for bi in range(8):
         r = harm_a[bi] + 12
         for m in (r, r + 7):
-            tl.add(choir(m + 12, 4 * spb, 0.5, seed=bi), at((4 + bi) * 4), 0.25)
-    # 12-19: theme B on guitar, organ under it, choir
-    guitar_line(tl, mel_abs(MEL_B_MINOR, 12, TR), spb, gain=0.6, seed=9)
+            tl.add(choir(m + 12, (4 if bi < 7 else 3) * spb, 0.5, seed=bi), at((4 + bi) * 4), 0.25)
+    # the breakdown, PU..THB (bar 11 beat 4 - bar 15, ~29.2-39.4 s): the whole chorus «Дорогая моя столица», nothing of
+    # the fight under it. The lead guitar plays it, the choir holds its chords (Dm | Bb | Dm E7 | Gm A7 | Dm), the
+    # organ's 16' pedal and a timpani on the roots. The held «Москва» ends the bar before theme B
+    b0 = (BRK - 1) * 4  # ANTHEM counts from bar 11
+    # The fight's lead guitar alone, an octave down: he plays it to himself. Each note is picked on its own and stopped
+    # before the next (~80% of its value, at least 50 ms of air): the repeated «до-ро-га-я» D's must not merge into one
+    # The last «Моск-вааа» is not stopped: it holds the D, then for its last 1.5 beats sinks a tone to C (natural
+    # minor, a sigh) and rings right into theme B's downbeat
+    for b, m, ln in ANTHEM[:-1]:
+        d = min(ln * spb * 0.8, ln * spb - 0.05)
+        tl.add(R.lead_guitar([(0.0, m - 12, d, "")], vel=0.8, seed=12), at(b0 + b), 0.35)
+    b, m, ln = ANTHEM[-1]
+    FALL = 1.5  # beats
+    held = (ln - FALL) * spb
+    tl.add(R.lead_guitar([(0.0, m - 12, held, ""), (held, m - 14, FALL * spb, "B")], vel=0.8, seed=12), at(b0 + b), 0.35)
+    harm = [(3, 38, (0, 3, 7))] + ANTHEM_HARM
+    for (b, root, chord), e in zip(harm, [h[0] for h in harm[1:]] + [20]):
+        for k, iv in enumerate(chord):
+            tl.add(choir(root + 24 + iv, (e - b) * spb, 0.5, seed=k + b), at(b0 + b), 0.22)
+        tl.add(organ(root, (e - b) * spb * 0.98, 0.6), at(b0 + b), 0.3)
+        tl.add(timpani(root, 0.7), at(b0 + b), 0.4)
+    # theme B on guitar, organ under it, choir
+    guitar_line(tl, mel_abs(MEL_B_MINOR, THB, TR), spb, gain=0.6, seed=9)
     for bi in range(8):
-        drums(12 + bi, "half")
-        riff(tl, rng, (12 + bi) * 4, spb, "o--m..mo--mm.mm.", harm_b[bi], vel=0.8, gain=0.4, bass=0.5)
+        drums(THB + bi, "half")
+        riff(tl, rng, (THB + bi) * 4, spb, "o--m..mo--mm.mm.", harm_b[bi], vel=0.8, gain=0.4, bass=0.5)
         r = harm_b[bi] + 12
         for m in (r, r + 7, r + 12):
-            tl.add(organ(m, 4 * spb, 0.45), at((12 + bi) * 4), 0.3)
-    # 20-27: double time, theme on guitar + organ an octave up, choir, the boss is losing
-    guitar_line(tl, mel_abs(R.TEN_MEL, 20, TR + 12), spb, gain=0.55, seed=10)
-    inst_line(tl, rng, mel_abs(R.TEN_MEL, 20, TR), spb, organ, gain=0.5)
+            tl.add(organ(m, 4 * spb, 0.45), at((THB + bi) * 4), 0.3)
+    # double time, theme on guitar + organ an octave up, choir: he is winning
+    guitar_line(tl, mel_abs(R.TEN_MEL, DBL, TR + 12), spb, gain=0.55, seed=10)
+    inst_line(tl, rng, mel_abs(R.TEN_MEL, DBL, TR), spb, organ, gain=0.5)
     for bi in range(8):
-        drums(20 + bi, "double")
-        riff(tl, rng, (20 + bi) * 4, spb, "omomomomomomomom" if bi < 7 else "o-m-1-m-3-m-t---", harm_a[bi],
+        drums(DBL + bi, "double")
+        riff(tl, rng, (DBL + bi) * 4, spb, "omomomomomomomom" if bi < 7 else "o-m-1-m-3-m-t---", harm_a[bi],
              vel=0.8, gain=0.4, bass=0.5)
         r = harm_a[bi] + 24
         for m in (r, r + 3 if harm_a[bi] % 12 in (2, 9) else r + 4, r + 7):
-            tl.add(choir(m, 4 * spb, 0.5, seed=bi + 20), at((20 + bi) * 4), 0.2)
+            tl.add(choir(m, 4 * spb, 0.5, seed=bi + 20), at((DBL + bi) * 4), 0.2)
     # the final D: organ, choir, everything
     fin = END * 4
     riff(tl, rng, fin, spb, "o---------------", 38, vel=1.0, bass=0.6)
@@ -431,7 +482,7 @@ def fear(social):
     c = card.buf[: n_samples(total)]
     lows = np.stack([sos_filter(c[:, k], "lowpass", 220, 2) for k in range(2)], axis=1)
     gate = np.clip((T0 + 0.12 - t_axis(len(c))) / 0.12, 0, 1)[:, None]  # lows out by 1.12 s
-    card.buf[: len(c)] = c - lows * (1 - gate)
+    card.buf[: len(c)] = c - lows * (1 - CARD_LOWS * gate)  # lows tamed on the card, out after it
     rc = reverse_crash(0.75)
     card.add(rc, T0 - len(rc) / SR, 0.7, -0.2)
 

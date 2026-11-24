@@ -2161,15 +2161,15 @@ en She nods respectfully. And sips his tea.
 
 @ ch2/Banter.cpp:33
 ru Он впихивает в себя тост.
-en 
+en He forces the toast down.
 
 @ ch2/Banter.cpp:36 kuni
 ru ты всегда жрёшь с такой миной?
-en 
+en you always eat with that face?
 
 @ ch2/Banter.cpp:37 kuni
 ru лицо попроще сделай~
-en 
+en try a less miserable look~
 
 @ ch2/Banter.cpp:37 choice
 ru «а ты на кошку-то похожа только по хвосту»
@@ -2189,7 +2189,7 @@ en and you only look like a cat by the tail
 
 @ ch2/Banter.cpp:54 kuni
 ru ой всё, уделал.
-en 
+en okay fine, you got me.
 
 @ ch2/Banter.cpp:55 kuni
 ru запиши в список побед, он у тебя негустой~
@@ -3149,7 +3149,7 @@ en Now he's got Varya. That's good. Really, it's good.
 
 @ ch2/Friday.cpp:78 papik
 ru Но я б его на бабу не променял. Кентов на сиськи не меняют.
-en 
+en But I'd never ditch him for a girl. Bros before tits.
 
 @ ch2/Friday.cpp:79 papik
 ru Ну и ладно. Ну и норм.
@@ -3185,7 +3185,7 @@ en On the back, tiny, in gold: “Who Holds the Truth tells no lies”. Nobody r
 
 @ ch2/Dare.cpp:93
 ru И никого не смутила игра «Правда или действие» на старинных картах в золоте.
-en 
+en And nobody found it odd: Truth or Dare on antique gilded cards.
 
 @ ch2/Dare.cpp:101 varya
 ru о-о-о. играем.
@@ -4697,7 +4697,7 @@ en Airbrushing tomorrow. My sister's shop. Till evening.
 
 @ ch4/Sister.cpp:30 kuni
 ru ты поедешь со мной
-en 
+en you're coming with me
 
 @ ch4/Sister.cpp:37 papik
 ru Там растворитель и компрессор. Скучно будет.
@@ -4789,7 +4789,7 @@ en good boy. i believed in you.
 
 @ ch4/Morning.cpp:96 kuni
 ru не заставляй меня сомневаться в тебе.
-en 
+en don't make me doubt you.
 
 @ ch4/Workshop.cpp:37
 ru Мастерская. Пахнет растворителем. На стойке капот его старого американца.
@@ -10245,7 +10245,7 @@ en it's the same thing. but sounds prettier. proud of you :)
 
 @ ch7/Nika.cpp:34
 ru 23:52
-en 
+en 23:52
 
 @ ch7/Nika.cpp:34
 ru не «приезжай». переезжай. я серьёзно
@@ -13165,7 +13165,7 @@ en Sent. She looks at her own words.
 
 @ ch2/Crush.cpp:45 kuni
 ru "скажи прямо" - легко сказать. я ему тоже ничего не говорю.
-en 
+en "just say it" — easy to say. i don't tell him anything either.
 
 @ ch2/PhoneBed.h:31
 ru ты не тупая. ты уставшая

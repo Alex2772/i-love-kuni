@@ -103,7 +103,7 @@ Scene<ch2::List> ch2List(Ledger& L) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::phone_kuni, .focus = { 0.5f, 0.45f } });
     screen(sc::list13(9, 7));
     co_await kuni(Say { .text = "хм", .at = Point { 0.86f, 0.08f }, .noTail = true });
-    co_await kuni(Say { .text = "«не ебёт мозг». ну… плюс. на сегодня.", .at = Point { 0.83f, 0.325f }, .join = true, .width = 0.28f, .tailAt = Point { 0.62f, 0.3f } });   // above his fingers, to her hands
+    co_await kuni(Say { .text = "«не ебёт мозг». ну… плюс. на сегодня.", .at = Point { 0.84f, 0.27f }, .join = true, .width = 0.28f, .tailAt = Point { 0.62f, 0.3f } });   // above his fingers, to her hands
     screen(sc::list13(13, 12));
     co_await kuni(Say { .text = "«смотрит еврея Изю»", .at = Point { 0.15f, 0.42f }, .width = 0.24f, .noTail = true });   // under the height of «не ебёт мозг» (read after it), left of the phone, off line 13 it reads (w17b letterer); one cloud with «это кто?», its tail is there
     co_await kuni(Say { .text = "это кто?", .at = Point { 0.125f, 0.6f }, .join = true, .width = 0.18f, .tailAt = Point { 0.32f, 0.62f } });

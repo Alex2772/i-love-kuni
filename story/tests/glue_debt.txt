@@ -28,7 +28,6 @@ ch7/Workshop.cpp:57
 prologue/Iter2.cpp:38
 prologue/Iter2.cpp:40
 prologue/Loop.cpp:47
-prologue/NikaCall.cpp:59
 prologue/Persona.cpp:62
 prologue/Sleep.cpp:33
 prologue/Sterile.cpp:16

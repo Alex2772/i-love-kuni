@@ -29,15 +29,15 @@ Scene<> ch2Friday(Ledger& L) {
     // a tall column on the right over two rows (read first): his two joined ovals over and right of the couple. In the
     // half-width frame of one row the nine-line column stuck out over the page top (w24 b p. 48); re-cropped before
     // (author 2026-11-22: «перекадрировать»; a wide balloon over both heads was a strip, w22 b reader 02 p. 28)
-    panel({ .rect = { 0.6f, 0, 0.4f, 0.55f }, .bg = img::ch2::friday_door, .focus = { 0.5625f, 0.4407f }, .zoom = 1.4859f });
-    co_await barsuk(Say { .text = "ну наконец-то хоть кто-то тебя кормит.", .at = Point { 0.525f, 0.125f }, .width = 0.775f, .tailAt = Point { 0.6125f, 0.3f } });
-    co_await barsuk(Say { .text = "ты в зеркало смотрелся вообще? суповой набор.", .at = Point { 0.425f, 0.8115f }, .join = true, .width = 0.7f, .tailAt = Point { 0.575f, 0.475f } });
+    panel({ .rect = { 0.6f, 0, 0.4f, 0.55f }, .bg = img::ch2::friday_door, .focus = { 0.5625f, 0.55f }, .zoom = 1.4859f });
+    co_await barsuk(Say { .text = "ну наконец-то хоть кто-то тебя кормит.", .at = Point { 0.5f, 0.5f }, .width = 0.775f, .tailAt = Point { 0.62f, 0.28f } });
+    co_await barsuk(Say { .text = "ты в зеркало смотрелся вообще? суповой набор.", .at = Point { 0.45f, 0.8f }, .join = true, .width = 0.7f, .noTail = true });
     // his answer on his own back in the doorway: from the door frame its tail went off the top to nobody (full-w8-B p. 15)
     panel({ .rect = { 0, 0, 0.6f, 0.35f }, .bg = img::ch2::friday_door_in, .focus = { 0.3133f, 0.3774f }, .zoom = 1.6f });
     co_await papik(Say { .text = "и тебе привет", .at = Point { 0.8f, 0.19f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.22f } });   // his head at (0.48, 0.26) of this crop   // lower than Barsuk's column across the gutter (w22 b)
     // not a lie: Barsuk really loves driving, and he really loves these Fridays. He is not avoiding him, he is torn
     // between his wife and his friend (docs/CAST.md, Барсук)
-    co_await papik(Say { .text = "вам не впадлу через весь город ко мне переться?", .at = Point { 0.7f, 0.7f }, .width = 0.55f, .tailAt = Point { 0.35f, 0.3625f } });   // apart from «и тебе привет»: the two ovals touched (w28b2 p. 31)   // not joined to «и тебе привет»: brought up to it, the oval lay on his head (w18 b)   // on his back, left of Kuni peeking out; wider: the narrow column ran out of the frame onto the strip below (layout pass 1)
+    co_await papik(Say { .text = "вам не впадлу через весь город ко мне переться?", .at = Point { 0.27f, 0.72f }, .width = 0.5f, .tailAt = Point { 0.35f, 0.3625f } });   // apart from «и тебе привет»: the two ovals touched (w28b2 p. 31)   // not joined to «и тебе привет»: brought up to it, the oval lay on his head (w18 b)   // on his back, left of Kuni peeking out; wider: the narrow column ran out of the frame onto the strip below (layout pass 1)
     // left under his frame, close on Barsuk: the strip was as wide as the page before his column took the right (w24 b p. 48)
     panel({ .rect = { 0, 0.35f, 0.6f, 0.2f }, .bg = img::ch2::friday_door, .focus = { 0.5746f, 0.3994f }, .zoom = 2.2081f });   // on the couple: the empty door filled the strip (full-w8-B p. 15)
     co_await barsuk(Say { .text = "да не ссы, я просто люблю водить", .at = Point { 0.825f, 0.475f }, .width = 0.34f, .tailAt = Point { 0.58f, 0.55f } });   // over his head on the right: from the left its tail ran past Varya
@@ -74,9 +74,9 @@ Scene<> ch2Friday(Ledger& L) {
     co_await papik(Say { .text = "Раньше Барсук приходил один. CS до утра, ор в микрофон.", .kind = BubbleKind::THOUGHT, .at = Point { 0.525f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.4125f } });   // narrower (w17 b)   // inside the frame: at x 0.2 it ran off the page
     // a zigzag down: each next cloud clearly lower than the one before (layout pass 1: «Теперь» stood higher than «Раньше»
     // and was read first)
-    co_await papik(Say { .text = "Теперь у него Варя. Это хорошо. Правда хорошо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.3f }, .width = 0.28f, .noTail = true });   // a bit higher, still under the top of «Раньше»: room for the joined column under it (w18 b)
+    co_await papik(Say { .text = "Теперь у него Варя. Это хорошо. Правда хорошо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.3f }, .join = true, .width = 0.28f, .noTail = true });   // a bit higher, still under the top of «Раньше»: room for the joined column under it (w18 b)
     co_await papik(Say { .text = "Но я б его на бабу не променял. Кентов на сиськи не меняют.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.62f }, .join = true, .width = 0.36f, .noTail = true });   // a column joined under «Теперь»: one train of thought, two touching outlines were a strip (w18 b)   // narrower, under half the page (w17 b)   // wide under «Теперь», not right of it: the zigzag back right was read before it (Story.NoBoxRightOfOrAboveAnEarlierOne)
-    co_await papik(Say { .text = "Ну и ладно. Ну и норм.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.875f }, .join = true, .width = 0.3f, .noTail = true });   // joined: it touched the cloud above (w18 b)   // narrower (w17 b)
+    co_await papik(Say { .text = "Ну и ладно. Ну и норм.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.84f }, .join = true, .width = 0.3f, .noTail = true });   // joined: it touched the cloud above (w18 b)   // narrower (w17 b)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::cs_lime_close, .focus = { 0.5327f, 0.5000f }, .zoom = 1.0705f });
     // the glass has its lime wedge in the art: she sees that it is the last one (reader review full-w3-B #4)
     co_await narrate("Куня замечает: лайм у него последний. И он один.", Point { 0.85f, 0.1725f });

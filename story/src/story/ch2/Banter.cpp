@@ -22,7 +22,7 @@ constexpr Point CHIN = { 0.5f, 0.72f };    // where its tail ends: below the chi
 // her long jab in two joined bubbles on the body under the face (one very narrow column ran off the bottom of the frame, w38 b)
 Scene<> kuniTwo(AStringView first, AStringView second) {
     co_await kuni(Say { .text = first, .at = Point { 0.5f, 0.72f }, .width = 0.7f, .tailAt = Point { 0.52f, 0.6f } });
-    co_await kuni(Say { .text = second, .at = Point { 0.425f, 0.8585f }, .join = true, .width = 0.7f, .noTail = true });
+    co_await kuni(Say { .text = second, .at = Point { 0.425f, 0.83f }, .join = true, .width = 0.7f, .noTail = true });
 }
 
 }   // namespace
@@ -34,7 +34,7 @@ Scene<Banter> ch2Banter(Ledger& L) {
     panel({ .rect = HERS, .bg = img::ch2::kitchen_jab_sugar, .focus = { 0.55f, 0.5f } });
     // two joined bubbles up on the empty wall and window by her mouth: one narrow column ran off the bottom of the frame onto the table
     co_await kuni(Say { .text = "ты всегда жрёшь с такой миной?", .at = Point { 0.55f, 0.065f }, .width = 0.7f, .tailAt = Point { 0.84f, 0.3f } });
-    co_await kuni(Say { .text = "лицо попроще сделай~", .at = Point { 0.42f, 0.185f }, .join = true, .width = 0.7f, .noTail = true });
+    co_await kuni(Say { .text = "лицо попроще сделай~", .at = Point { 0.42f, 0.16f }, .join = true, .width = 0.7f, .noTail = true });
 
     auto banter = co_await choose<Banter>(L, {
         { .text = "«а ты на кошку-то похожа только по хвосту»", .pick = BanterBack {} },
@@ -65,7 +65,7 @@ Scene<Banter> ch3Jealous(Ledger& L) {
     co_await narrate("Вечер. Она листает телефон. Он — книгу. Не читает.", Point { 0.5f, 0.06f }, 0.45f);
     // two joined thoughts on his shirt under the face: one narrow column ran off the bottom of the frame
     co_await papik(Say { .text = "Сколько им лет? Пятнадцать? Шестнадцать?", .kind = BubbleKind::THOUGHT, .at = Point { 0.38f, 0.66f }, .width = 0.65f, .tailAt = Point { 0.5f, 0.55f } });
-    co_await papik(Say { .text = "Почему я вообще это читаю. Это не про возраст. Нет. Совсем не про возраст.", .kind = BubbleKind::THOUGHT, .at = Point { 0.35f, 0.8342f }, .join = true, .width = 0.65f, .noTail = true });
+    co_await papik(Say { .text = "Почему я вообще это читаю. Это не про возраст. Нет. Совсем не про возраст.", .kind = BubbleKind::THOUGHT, .at = Point { 0.35f, 0.805f }, .join = true, .width = 0.65f, .noTail = true });
     panel({ .rect = HERS, .bg = img::ch3::sofa_glance, .focus = { 0.5f, 0.5f } });
     co_await kuniTwo("ой, смотри, кто-то экран прожигает взглядом.", "я тебе мешаю? или тексты малолеток читать будешь?~");
 

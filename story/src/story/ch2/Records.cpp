@@ -25,7 +25,7 @@ Scene<> ch3Records(Ledger& L) {
     // the shout on a face that shouts, not on the calm one (reader review full-w1-B)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch3::sofa_shout, .focus = { 0.6f, 0.42f }, .zoom = 1.2f });   // wider again, room on the curtains over the heads: at 1.6 his question lay on his mouth (w17 b)   // wider: at 1.9 the two faces filled the frame and every line lay on a cheek or an ear (full-w11 b, two readers)
     co_await papik(Say { .text = "Помнишь или записано?", .at = Point { 0.7f, 0.1f }, .width = 0.42f, .tailAt = Point { 0.47f, 0.22f } });   // more to the right: her answer under it stuck out past its right edge, a staircase (w28b2 p. 81)   // narrower: a strip over both heads (w22 b, reader 02 p. 56)   // over the heads, off his mouth (w17 b)   // over his head: on the right it stood over hers
-    co_await kuni(Say { .text = "…не знаю. помню.", .at = Point { 0.6836f, 0.325f }, .width = 0.3f, .tailAt = Point { 0.64f, 0.38f } });   // over her ears, under his question (w17 b)   // a bit lower: the English pair touched (w22 b)
+    co_await kuni(Say { .text = "…не знаю. помню.", .at = Point { 0.73f, 0.285f }, .width = 0.4f, .tailAt = Point { 0.64f, 0.38f } });   // over her ears, under his question (w17 b)   // a bit lower: the English pair touched (w22 b)
     // the shout on a page of its own: in one frame with the question and her answer it lay on his torso and her
     // «ты чё орёшь?» stood right of it at its height and was read first (w28 b p. 81)
     page();
@@ -40,7 +40,7 @@ Scene<> ch3Records(Ledger& L) {
     // why he exploded, said to himself on his own half of the sofa (reader review full-w2-B #11: the shout had no motive);
     // one short thought, no caption: the picture shows her with the diary (author 2026-11-15: «перегружено, слог тяжёлый»)
     co_await papik(Say { .text = "Зря наорал. Но пусть сверяется.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.15f }, .tailAt = Point { 0.0999f, 0.3f } });
-    panel({ .rect = { 0, 0, 0.5f, 0.4f }, .bg = img::ch3::sofa_sulk, .focus = { 0.7795f, 0.4562f }, .zoom = 2.6916f });
+    panel({ .rect = { 0, 0, 0.5f, 0.4f }, .bg = img::ch3::sofa_sulk, .focus = { 0.7795f, 0.4562f }, .zoom = 2.3f });
     // one thought by the co-author Kuni (2026-11-15), instead of two heavy ones
     co_await kuni(Say { .text = "Самой себе так уверенно наврала", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.175f }, .width = 0.5f, .tailAt = Point { 0.5727f, 0.34f } });   // left and up: the wide English cloud lay on her headband (w18 b)
 

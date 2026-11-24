@@ -1,9 +1,13 @@
 name: Build
 
+# Minutes cost money (the repository is private; macOS bills x10, Windows x2): a PR and master get the Linux build and
+# the unit tests only; macOS, Windows, the packages and the release draft run on a version tag (`0.4.0`, `v0.4.0`).
 on:
   push:
     branches:
       - master
+    tags:
+      - '*'
   pull_request:
 
 concurrency:
@@ -23,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, windows-latest]
+        os: ${{ fromJSON(startsWith(github.ref, 'refs/tags/') && '["ubuntu-latest", "macos-15", "windows-latest"]' || '["ubuntu-latest"]') }}
     steps:
       - name: Fetch sources
         uses: actions/checkout@v4
@@ -121,7 +125,7 @@ jobs:
         run: ${{github.workspace}}/build/bin/Tests
 
       - name: Pack Windows Setup
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/')
         working-directory: ${{github.workspace}}/build
         run: |
           cmake . -DAUI_APP_PACKAGING=INNOSETUP
@@ -129,6 +133,7 @@ jobs:
           cpack . -C RelWithDebInfo -B artifacts
 
       - name: Pack Portable
+        if: startsWith(github.ref, 'refs/tags/')
         working-directory: ${{github.workspace}}/build
         run: |
           cmake . -DAUI_APP_PACKAGING=${{ runner.os == 'Linux' && 'AUI_PORTABLE_TGZ' || 'AUI_PORTABLE_ZIP' }}
@@ -136,6 +141,7 @@ jobs:
           cpack . -C RelWithDebInfo -B artifacts
 
       - name: Upload
+        if: startsWith(github.ref, 'refs/tags/')
         uses: actions/upload-artifact@v4
         with:
           path: ${{github.workspace}}/build/artifacts/*.*
@@ -145,7 +151,7 @@ jobs:
   release-draft:
     runs-on: ubuntu-latest
     permissions: write-all
-    if: github.event_name != 'pull_request'
+    if: startsWith(github.ref, 'refs/tags/')
     needs: [ build-desktop ]
     name: "Release draft"
     steps:

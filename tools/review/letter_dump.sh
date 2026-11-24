@@ -20,25 +20,44 @@ for spec in "$@"; do
   done
 done
 python3 -I - "$out" "$@" <<'PY'
-import glob, json, sys
+import glob, json, os, sys
 from PIL import Image, ImageDraw
+sys.path.insert(0, "tools/review")
+from choice_card import card, after_pages
 out, specs = sys.argv[1], sys.argv[2:]
+# the English of the options: the route lists them by their Russian key (data/lang/en.txt)
+EN, key = {}, None
+for line in open("data/lang/en.txt", encoding="utf-8"):
+    if line.startswith("ru "): key = line[3:].rstrip("\n")
+    elif line.startswith("en ") and key is not None: EN.setdefault(key, line[3:].rstrip("\n")); key = None
 n, index = 0, []
+def pair(a, b):
+    global n
+    n += 1
+    w, h = a.size
+    page = Image.new("RGB", (w * 2 + 16, h + 26), "white")
+    page.paste(a, (0, 26)); page.paste(b, (w + 16, 26))
+    d = ImageDraw.Draw(page); d.text((6, 6), f"стр {n}   RU", fill="black"); d.text((w + 22, 6), "EN", fill="black")
+    page.save(f"{out}/letter/{n:03d}.jpg", quality=86)
+# the buttons of a choice are lettering too: a choice page (tools/review/choice_card.py) after the page it is asked on
+def choices(cs, size):
+    for c in cs:
+        pair(card(size, c), card(size, c, EN, True))
+        index.append(f"стр {n}: выбор\n" + "\n".join(f"   [{'взято' if i == c['taken'] else '-'}] {o}" for i, o in enumerate(c["options"])))
 for spec in specs:
     sb = spec.split(":")[0]
     ru = sorted(glob.glob(f"{out}/lraw_ru_{sb}/*.png")); en = sorted(glob.glob(f"{out}/lraw_en_{sb}/*.png"))
-    for r, e in zip(ru, en):
+    route_file = f"{out}/lraw_ru_{sb}/route.json"
+    route = json.load(open(route_file)) if os.path.exists(route_file) else []
+    after, last = after_pages(route, ru, lambda p: json.load(open(p[:-4] + ".json")))
+    for (r, e), cs in zip(zip(ru, en), after):
         j = json.load(open(r[:-4] + ".json"))
-        if not j.get("bubbles"): continue   # chapter cards and pictures without text: nothing to letter
-        n += 1
-        a, b = Image.open(r).convert("RGB"), Image.open(e).convert("RGB")
-        w, h = a.size
-        page = Image.new("RGB", (w * 2 + 16, h + 26), "white")
-        page.paste(a, (0, 26)); page.paste(b, (w + 16, 26))
-        d = ImageDraw.Draw(page); d.text((6, 6), f"стр {n}   RU", fill="black"); d.text((w + 22, 6), "EN", fill="black")
-        page.save(f"{out}/letter/{n:03d}.jpg", quality=86)
-        panels = ", ".join(p.replace("story/src/story/", "") for p in j["panels"])
-        index.append(f"стр {n}: {panels}\n" + "\n".join(f"   [{x['speaker'] or '-'}] {x['text']}" for x in j["bubbles"]))
+        if j.get("bubbles"):   # chapter cards and pictures without text: nothing to letter
+            pair(Image.open(r).convert("RGB"), Image.open(e).convert("RGB"))
+            panels = ", ".join(p.replace("story/src/story/", "") for p in j["panels"])
+            index.append(f"стр {n}: {panels}\n" + "\n".join(f"   [{x['speaker'] or '-'}] {x['text']}" for x in j["bubbles"]))
+        choices(cs, Image.open(r).size)
+    if ru: choices(last, Image.open(ru[0]).size)   # the choices the walk ended on
 open(f"{out}/letter_index.txt", "w").write("\n".join(index) + "\n")
 print(n, "pages")
 PY

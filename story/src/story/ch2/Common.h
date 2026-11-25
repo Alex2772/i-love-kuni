@@ -47,6 +47,8 @@ struct BeatAt {
     kn::Ref<kn::Image> shout;
     /// Her line joined to the cloud before it, without a tail of its own: two of her clouds in a row (w13 c)
     bool herJoin = false;
+    /// Her own frame for her answer, opened after his reaction: his frame stays his, her comeback sits by her face
+    AOptional<kn::PanelArgs> answerFace;
 };
 
 inline kn::Scene<> nameBeat(Ledger& L, AString herLine, BeatAt at = {}) {
@@ -58,13 +60,19 @@ inline kn::Scene<> nameBeat(Ledger& L, AString herLine, BeatAt at = {}) {
         if (std::holds_alternative<NameExplode>(*r) && at.shout) face->bg = at.shout;
         kn::panel(std::move(*face));
     }
+    const auto herFrame = [&] {
+        if (auto f = std::move(at.answerFace)) kn::panel(std::move(*f));
+    };
     if (std::holds_alternative<NameExplode>(*r)) {
         co_await papik(kn::Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = kn::BubbleKind::SHOUT, .at = at.reply, .width = at.replyWidth, .tailAt = at.replyTail });
+        herFrame();
         co_await kuni(kn::Say { .text = "всё-всё. ■■■■. ■■■■. ■■■■~", .at = at.answer, .width = at.answerWidth, .tailAt = at.answerTail });
     } else if (std::holds_alternative<NamePlay>(*r)) {
         co_await papik(kn::Say { .text = "окей, кошатина", .at = at.reply, .width = at.replyWidth, .tailAt = at.replyTail });
+        herFrame();
         co_await kuni(kn::Say { .text = "…эй. я первая сказала.", .at = at.answer, .width = at.answerWidth, .tailAt = at.answerTail });
     } else {
+        herFrame();
         co_await kuni(kn::Say { .text = "…заболел?", .at = at.answer, .width = at.answerWidth, .tailAt = at.answerTail });   // her line: her place, not his reply's
     }
 }

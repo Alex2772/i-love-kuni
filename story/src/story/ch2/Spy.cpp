@@ -17,10 +17,10 @@ namespace {
 Scene<> knock() {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::inv2::knock_door, .focus = { 0.35f, 0.45f }, .zoom = 1.2f });
     sound("door");
-    co_await sfx("тук-тук", Point { 0.42f, 0.1f }, 0.25f);   // high on the open door leaf, off her face
+    co_await sfx("тук-тук", Point { 0.42f, 0.1f });   // high on the open door leaf, off her face
     co_await kuni(Say { .text = "Господину что-нибудь нужно?", .at = Point { 0.53f, 0.6f }, .width = 0.24f, .tailAt = Point { 0.32f, 0.3f } });   // on the back wall between them, under the knock
     panel({ .rect = { 0, 0.45f, 1, 0.3f }, .bg = img::inv2::knock_door, .focus = { 0.8f, 0.4f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "не, всё ок", .at = Point { 0.25f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await papik(Say { .text = "не, всё ок", .at = Point { 0.225f, 0.45f }, .width = 0.2f, .tailAt = Point { 0.4125f, 0.5f } });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::inv2::hall_tail_gloom, .focus = { 0.6f, 0.5f }, .zoom = 1.4f });
     sound("door_close");
     co_await sfx("клац", Point { 0.82f, 0.35f });   // the study door at the right edge
@@ -40,7 +40,7 @@ Scene<> makeTea(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::inv2::kitchen_kettle, .focus = { 0.5f, 0.5f } });
     co_await interact(gesture::Tap { .zone = { 0.66f, 0.42f, 0.17f, 0.32f }, .sound = "kettle_click" }, "включить чайник", "Включите чайник");
-    co_await sfx("щёлк", Point { 0.6f, 0.85f }, 0.16f);   // under the switch, small: a click, not a bang
+    co_await sfx("щёлк", Point { 0.825f, 0.35f });   // under the switch, small: a click, not a bang
     // it doesn't boil at once: the light on, then her waiting, a long panel
     panel({ .rect = { 0.65f, 0.45f, 0.35f, 0.55f }, .bg = img::inv2::kettle_close, .focus = { 0.62f, 0.55f } });
     co_await beat();
@@ -50,8 +50,8 @@ Scene<> makeTea(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv2::kettle_boil, .focus = { 0.5f, 0.45f } });
     sound("kettle_boil");
-    co_await sfx("шшш", Point { 0.72f, 0.15f }, 0.25f);   // the steam over the kettle
-    co_await sfx("щёлк", Point { 0.75f, 0.88f }, 0.16f);   // the switch snaps off, under it
+    co_await sfx("шшш", Point { 0.72f, 0.15f });   // the steam over the kettle
+    co_await sfx("щёлк", Point { 0.7322f, 0.7f });   // the switch snaps off, under it
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::inv2::tea_pour, .focus = { 0.5f, 0.5f } });
     co_await interact(gesture::Drag { .zone = { 0.47f, 0.2f, 0.28f, 0.4f }, .along = { -0.08f, 0.12f },
                                       .frames = { img::inv2::tea_pour_mid, img::inv2::tea_pour_full }, .sound = "tea_pour" },
@@ -154,7 +154,7 @@ Scene<inv2::Spy> inv2Spy(Ledger& L, const Ch3Result& ch3) {
         // co_await narrate("«ахаха ты дебил». Его ответ: «сама такая».");
         co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::hall_tail, .focus = { 0.5f, 0.7f }, .zoom = 1.5f });
-        co_await kuni(Say { .text = "Он так со мной разговаривает. То есть… так же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.8375f, 0.125f } });
+        co_await kuni(Say { .text = "Он так со мной разговаривает. То есть… так же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.8f, 0.1375f } });
         co_await narrate("Она уходит. Босиком по мрамору, неслышно. Он не оборачивается.", Point { 0.175f, 0.6892f });   // its top under the thought's: on the border it sat higher and was read first (layout pass 1)
     } else if (std::holds_alternative<inv2::SpyTea>(spy)) {
         co_await makeTea(L);

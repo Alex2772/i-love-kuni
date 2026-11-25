@@ -897,6 +897,16 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - papik: 0.12 0.86
 - kuni: 0.68 0.32
 
+### choker_hand
+«А кто тогда?» при близости (ch5/Daughter.cpp whoThen): она молча берёт его руку и кладёт себе на шею, на чокер, под колокольчик. Вместо `choker_neck` (утренняя кухня, застёгивает со спины — не тот кадр). Выбран автором из трёх вариантов.
+- gen: ref, 1216x832
+- time: evening
+- refs: blanket_kuni_face docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-face.png
+- prompt: New panel for the same anime manga. Keep exactly the soft painterly anime art style, line work, warm candlelight and colour palette of the first image: the same evening bedroom, the candle on the nightstand, a dark red canopy curtain and a dark blue rainy window behind. The catgirl maid is exactly the girl of the first and second images (long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, bright blue eyes with drying tears on her lashes, a black choker with a small golden bell at the FRONT of her throat, white frilled maid headband, black maid dress with short puffed black sleeves with a small white frill, bare forearms, white frilled apron). The man in bed is the man of the fourth image (dark chestnut-brown hair, brown eyes, plain dark grey t-shirt), lying under the dark red blanket. Close-up of her, face, neck and shoulders in the middle of the frame, leaning over the bed: she has taken his hand (it comes in from the lower left edge, his bare forearm in the grey t-shirt sleeve) and with both her hands she presses his open palm flat to the side of her throat, his fingers lying on the black choker right UNDER the small golden bell, the bell just above his index finger, clearly visible. She looks straight down at him (off frame, lower left), eyes wide and wet, a faint blush, lips closed, cat ears up, calm and determined. The upper right and the lower left corners are quiet dark background. Silent, tender, serious, not a joke. Exactly two people. {HANDS} {NOTEXT}
+- avoid: 0.46 0.12 0.24 0.36; 0.42 0.52 0.32 0.34
+- kuni: 0.58 0.30
+- shows: рука на чокере под колокольчиком
+
 ### bedroom_door_bed
 Автор: на `bedroom_door` кровать пустая, а она уходит от него. Здесь он спит в кровати под одеялом, как на `blanket_bed`.
 - gen: edit door_light

@@ -125,6 +125,88 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - avoid: 0.20 0.10 0.60 0.35
 - papik: 0.50 0.25
 
+## 4.2а Подкол после звонка/переписки (все ветки, где есть «Свадьба»)
+
+Мост между тёплым звонком (или перепиской) и «Свадьбой» (mangaka §7): она выходит к нему с пустыми руками, подкалывает («качок» / «30-летний мужик»), он рявкает «замолчи!», она уходит — и только потом чайник,
+поднос и `kuni_tray`. Поднос больше не берётся из ниоткуда.
+
+### kuni_jab_lean
+- purpose: мэкури-гома после его звонка или переписки: она уже тут, за спинкой его кресла, и подкалывает
+- gen: ref, 1216x832
+- time: day
+- refs: data/img/ch4/smile_phone.webp docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png docs/locations/mansion/living.webp
+- prompt: New panel for the same anime manga. {STYLE} Medium shot in the living room from the fourth image in grey rainy daylight: exactly the young man from the first image ({PAPIK}) sits deep in the old-gold velvet armchair on the left half of the frame, the phone lowered onto his knee, its dark screen off; his soft smile is just fading, he glances up and back over his shoulder, caught. Behind the armchair on the right half of the frame {KUNI} leans her forearms on the top of the armchair back right behind his shoulder, her chin on her folded hands, both hands empty, a smug teasing grin with the small fang showing, half-lidded bright blue eyes, one eyebrow raised, ears pricked forward, the tail curling up playfully behind her. Both faces clearly visible, a hand's width of space between them. Behind them burgundy damask walls with white mouldings, a tall window with red curtains. {HANDS} {NOTEXT} {IPHONE}
+- shows: Куня облокотилась на спинку его кресла и ухмыляется, он оглядывается
+- avoid: 0.36 0.14 0.15 0.28; 0.60 0.10 0.16 0.26
+- papik: 0.43 0.28
+- kuni: 0.67 0.23
+
+### kuni_looks_around
+- purpose: пауза перед «что-то я её не видела~»: она демонстративно ищет «качалку» по гостиной
+- gen: edit kuni_jab_lean
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The catgirl behind the armchair now stands up straight: one hand raised flat over her brows like a visor, she theatrically scans the room, her head turned away to the right towards the empty corner of the living room, mouth in a small exaggerated pout of searching, the other hand on her hip, tail swaying. The young man in the armchair keeps his pose and looks at her flatly, unimpressed. Keep both of them, their faces, hair colours (her hair dark navy-blue with lighter sky-blue ends, not teal), clothes, the armchair, the room and the light exactly. {HANDS} {NOTEXT}
+- shows: Куня ладонью-козырьком оглядывает комнату
+- time: day
+- avoid: 0.36 0.16 0.15 0.28; 0.62 0.10 0.14 0.24
+- papik: 0.43 0.30
+- kuni: 0.69 0.22
+
+### papik_shout_vein
+- purpose: удар сцены: «замолчи!» и жилка злости
+- gen: edit kuni_jab_lean
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The young man has turned sharply in the armchair towards the catgirl and shouts at her: mouth wide open, brows drawn hard together, a faint flush of embarrassed anger; on his temple the classic hand-inked manga anger mark (four curved thick red-pink ink strokes forming a pulsing cross-shaped vein) plus three short tension lines beside his head. The catgirl recoils back from the armchair: ears flattened back, eyes wide, the grin gone, hands lifted off the armchair back. Keep both faces' identity, his hair and black shirt, her hair dark navy-blue with lighter sky-blue ends (not teal), her uniform, the armchair, the room and the light. {HANDS} {NOTEXT}
+- shows: Папик орёт на неё, жилка злости; Куня отшатнулась, уши прижаты
+- time: day
+- avoid: 0.33 0.14 0.17 0.30; 0.60 0.10 0.15 0.26
+- papik: 0.42 0.30
+- kuni: 0.68 0.22
+
+### kuni_walks_off
+- purpose: реакция после удара: она уходит молча, хвост не шевелится; он смотрит в телефон
+- gen: edit kuni_jab_lean
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The catgirl is no longer behind the armchair: she walks away into the background towards the open white double door on the right, small, seen from behind, shoulders straight, ears flat, her long tail hanging completely motionless. The young man in the armchair looks down at his phone again, jaw tight, not looking after her. Keep him, the armchair, the room, the light and the framing; her hair dark navy-blue with lighter sky-blue ends, her uniform as in the reference. {NOTEXT} {IPHONE}
+- shows: Куня молча уходит к двери, хвост висит
+- time: day
+- avoid: 0.34 0.14 0.14 0.28
+- papik: 0.41 0.28
+- kuni: 0.82 0.42
+
+### tea_kettle_day
+- purpose: шаг к подносу: она на кухне, чайник закипает (~2 мин)
+- gen: ref, 832x1216
+- time: day
+- refs: docs/locations/mansion/kitchen.webp docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} A tall narrow shot in the mansion kitchen from the first image in grey rainy daylight: {KUNI} stands at the stove in profile, her hand on the handle of a copper kettle, steam rising from its spout, thin black manga motion lines of the steam; her face blank and unreadable, eyes on the kettle, ears still, the tail hanging motionless. A silver tray with a white porcelain teapot and one cup waits on the counter beside her. {HANDS} {NOTEXT}
+- shows: Куня у плиты, чайник закипает, поднос рядом
+- kuni: 0.50 0.25
+
+### tea_pour_tray
+- purpose: шаг к подносу: заварка в чайник на подносе
+- gen: edit tea_kettle_day
+- prompt: {EDIT_STYLE} Change the moment: close-up of her hands pouring hot water from the copper kettle into the white porcelain teapot on the silver tray on the counter, steam rising, one cup beside it; only her hands, forearms and the white apron are in the frame, no face. Keep the kitchen light and the art style. {HANDS} {NOTEXT}
+- shows: её руки наливают кипяток в чайник на подносе
+- time: day
+
+
+### kuni_jab_lean_close
+Крупный план `kuni_jab_lean` для ch4/Wedding.cpp:80: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup kuni_jab_lean 0.5294 0.0454 0.2612 0.5090
+- time: day
+- avoid: 0.270 0.107 0.613 0.511
+- kuni: 0.538 0.363
+- prompt: the same as the first image.
+
+### kuni_looks_around_close
+Крупный план `kuni_looks_around` для ch4/Wedding.cpp:82: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup kuni_looks_around 0.4002 0.1067 0.2395 0.4667
+- time: day
+- avoid: 0.000 0.114 0.458 0.600; 0.918 0.000 0.082 0.500
+- papik: 0.124 0.414
+- prompt: the same as the first image.
+
 ## 4.2 Свадьба
 
 ### kuni_tray
@@ -246,6 +328,68 @@ The `screen` is the glass inside the bezel: 0.30 covered his thumb on the left (
 - prompt: New panel for the same anime manga. {STYLE} Night in the second-floor corridor from the first image: herringbone parquet, the long burgundy runner with a gold border, olive-brown damask walls with white panels, the candles in the sconces are out, only dim moonlight. {KUNI} stands in the dark corridor in profile, small in the frame, facing a closed white panelled door on the left wall (his bedroom door). Under that door a thin bright strip of cold bluish screen light falls across the parquet and touches the toes of her shoes. She holds the hem of her apron. The same girl and uniform as in the second image. {NOTEXT}
 - avoid: 0.40 0.30 0.35 0.40
 - kuni: 0.60 0.42
+
+## 6.0а Сомнения (`ch4/Morning.cpp`, `ch4Doubt`)
+
+### lazy_wakes
+Страница перед «Сомнениями» целиком одной картинкой, без фона, хоррор-тушь (автор 2026-11-25, выбран из 9 вариантов): сверху лень спит → справа открывает глаза → слева Папик идёт → внизу лень бредёт за ним, свесив дубину. Лень — тёмная масса, только глаза и блик на гвоздях. Вёрстку нарисовала картинка, движок кладёт только баблы.
+- frozen: выбран автором из вариантов openrouter (refs: lazy2-вариант страницы как стиль, `foe_laziness`, Папик), не перегенерируется
+- gen: ref, 1696x2528
+- time: none
+- refs: foe_laziness docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- prompt: Black and white horror manga page, heavy solid black ink, no background: 1) top, laziness asleep as a dark mass, the nail bat beside him; 2) right, his two pale eye-hole glints open in the black; 3) left, the man walking with determination; 4) bottom, frameless, the man walks and the vague black giant walks right behind him, the nail bat hanging down and glinting. Laziness is never drawn clearly.
+- purpose: лень просыпается и идёт за ним: «ты не хочешь», «тебе не надо никуда идти»
+- papik: 0.24 0.37
+- avoid: 0.68 0.28 0.18 0.07; 0.18 0.32 0.12 0.10; 0.40 0.61 0.10 0.09
+
+### doubt_page
+Вспомогательная: страница целиком одной картинкой (автор 2026-11-25: «Full page image gen»): после «да, собираемся» он в спальне одевается, и закадровый голос «лени» уговаривает его не ехать. Четыре кадра нарисованы самой картинкой; в игру идут их вырезки `doubt_sock`/`doubt_face`/`doubt_fall`/`doubt_flat` в четырёх панелях той же сетки, чтобы баблы и проверки вёрстки жили в своих кадрах. Читается справа-сверху → слева-вниз.
+- gen: ref, 832x1216
+- time: morning
+- refs: docs/locations/mansion/bedroom_bed.webp docs/locations/mansion/bedroom.webp docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- prompt: A complete full-colour anime MANGA PAGE in the art style of the references (clean confident line art, soft painterly colouring), portrait, made of exactly FOUR panels with thin black panel borders and narrow white gutters, on white paper. The bedroom is exactly the bedroom of the first two images (the big four-poster double bed of dark walnut with the burgundy canopy and the burgundy bedspread, white sheets, olive-brown damask walls with white mouldings, tall windows with heavy dark-red curtains), Saturday MORNING: soft pale daylight from the windows, candles not lit. The man in every panel is {PAPIK}, barefoot, his black socks NOT on yet; the bed is a full-size double, he takes far less than half of its width (scale exactly as in the first image). PANEL A, the top strip across the whole width, the top 30% of the page: a wide shot, he sits on the edge of the bed in the middle of the frame, slumped, elbows on his knees, holding one black sock in his hand and staring at it blankly; lots of empty wall above him. PANEL B, the right half of the middle row: a close-up of his face and shoulders, half-closed tired eyes, a heavy deadpan look, a faint grey gloom shading and a single sweat drop beside his head; empty wall on the left and at the top of the panel. PANEL C, the left half of the middle row: he slowly tips over backwards onto the bed, still sitting at its edge, the sock still in his raised hand, thin black manga motion lines arcing behind his back and shoulders to show the slow fall; empty space at the top of the panel. PANEL D, the bottom strip across the whole width, the bottom 37% of the page: seen from above, he lies flat on his back across the burgundy bedspread, arms spread out, the sock lying on his chest, staring at the canopy with a defeated, guilty face; the left and upper right parts of the panel are bedspread and pillows with no face there. Only him in the room, nobody else, no creature, no shadow figure. {HANDS} No text, no letters, no numbers, no sound effects, no speech bubbles, no logos, no watermark.
+- purpose: лень уговаривает его не ехать: сидит с носком → лицо → валится назад → лежит; в конце выбор «всё-таки еду / остаюсь»
+- shows: носок в руке; он один в спальне; валится на кровать; лежит на спине
+
+### doubt_sock
+Кадр A: сидит на краю кровати с носком в руке.
+- frozen: вырезка из `doubt_page` (x y w h 0.0397 0.0189 0.9195 0.3207), режется рукой по нарисованной рамке, не перерисовывается
+- gen: closeup doubt_page 0.0397 0.0189 0.9195 0.3207
+- time: morning
+- prompt: the same as the first image
+- purpose: «бляя, а может не надо…» — он уже сомневается
+- papik: 0.50 0.20
+- avoid: 0.44 0.12 0.12 0.20
+
+### doubt_face
+Кадр B: его лицо крупно, тяжёлый взгляд, капля пота.
+- frozen: вырезка из `doubt_page` (x y w h 0.5505 0.3594 0.4087 0.3043), режется рукой по нарисованной рамке, не перерисовывается
+- gen: closeup doubt_page 0.5505 0.3594 0.4087 0.3043
+- time: morning
+- prompt: the same as the first image
+- purpose: ему лень: лицо
+- papik: 0.42 0.40
+- avoid: 0.15 0.18 0.62 0.52
+
+### doubt_fall
+Кадр C: валится назад на кровать с носком в поднятой руке, линии движения.
+- frozen: вырезка из `doubt_page` (x y w h 0.0397 0.3594 0.4892 0.3043), режется рукой по нарисованной рамке, не перерисовывается
+- gen: closeup doubt_page 0.0397 0.3594 0.4892 0.3043
+- time: morning
+- prompt: the same as the first image
+- purpose: сдаётся: падает на кровать
+- papik: 0.30 0.48
+- avoid: 0.18 0.30 0.17 0.20
+
+### doubt_flat
+Кадр D: лежит на спине поперёк покрывала, смотрит в балдахин.
+- frozen: вырезка из `doubt_page` (x y w h 0.0397 0.6834 0.9195 0.2977), режется рукой по нарисованной рамке, не перерисовывается
+- gen: closeup doubt_page 0.0397 0.6834 0.9195 0.2977
+- time: morning
+- prompt: the same as the first image
+- purpose: лежит: последний шанс встать — выбор
+- papik: 0.75 0.27
+- avoid: 0.69 0.07 0.14 0.30
 
 ## 6.0б Сборы (кликер «лень», `ch4/Morning.cpp`)
 
@@ -490,6 +634,60 @@ Base of `irina_who`: the frame with a black bow cuff on Kuni's wrist (canon: bar
 - yara: 0.55 0.34
 - time: day
 
+### shy_doubts
+Страница «Заговорить с ней» целиком одной картинкой (автор 2026-11-25: «фулл пейдж с его сомнениями», шаблон — `lazy_wakes`): ч/б тушь, он в мастерской косится на Яру → воображаемое: она морщится («крип») → он спотыкается о шланг, краска летит в неё («что-то пойдёт не так») → заикается, глаза-спирали → реальный он хлопает себя по щекам («я же взрослый») → внизу мечта-чиби: кулачок с бородатым парнем-Ярой, а реальный он маленький вздыхает («если бы она была парнем»). Вёрстку нарисовала картинка, движок кладёт только мысли.
+- frozen: выбран из 3 вариантов openrouter, не перегенерируется
+- gen: ref, 1696x2528
+- time: day
+- refs: lazy_wakes docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png docs/locations/workshop/workshop.webp docs/characters/yara/yara-face.png docs/characters/yara/yara-full.png
+- prompt: A complete black and white MANGA PAGE in exactly the ink style of the first image (heavy solid black ink, clean line art, grey screentone, only his hair keeps its dark chestnut-brown tint), portrait, read from the top right to the bottom left. It shows the anxious inner monologue of the man from the second and third images (short dark chestnut-brown hair, brown eyes, black shirt with rolled-up sleeves, thin gold chain, silver wristwatch), standing in an airbrush workshop (the workshop of the fourth image), trying to find the courage to go and talk to a young woman: the woman of the fifth and sixth images (black hair in a messy high bun, charcoal-grey coveralls with the top half down and the sleeves tied at the waist over a black t-shirt), who sits at her small table with a helmet and does not notice him. SIX panels: 1) top strip across the whole width: the real scene, he stands frozen by the car hood holding an airbrush, glancing sideways at her far away at her helmet table, a single sweat drop on his temple. 2) middle row, right: an IMAGINED panel with a wavy cloud-like border and a grey screentone: she looks up at him and leans away in disgust, eyes narrowed, vertical gloom lines on her face, holding her helmet like a shield. 3) middle row, left: IMAGINED, wavy border: disaster, he trips over the red compressor hose, a jar of paint flies through the air towards her, motion lines, splashes. 4) third row, right: IMAGINED, wavy border: he stands in front of her stuttering, comically sweating buckets, spiral eyes, shaking motion lines around his head, she stares at him blankly. 5) third row, left: the real scene again, normal straight border: he slaps his own cheeks with both hands and straightens up, eyes closed, a calm grown-up determined face. 6) bottom strip across the whole width, frameless, IMAGINED with a soft cloud edge: a simple happy chibi daydream, him fist-bumping a burly bearded GUY in the same charcoal coveralls with the same messy bun, both grinning, easy and relaxed; in the lower left corner, the real him small, deflated, sighing, a gloom cloud over his head. Leave some empty white or flat grey space in every panel for speech balloons, away from the faces. No text, no letters, no numbers, no sound effects, no speech bubbles, no logos, no watermark.
+- purpose: «Заговорить с ней» — он не идёт сразу: целая страница сомнений, потом выбор «всё-таки»
+- shows: он в мастерской косится на Яру; воображаемые провалы; хлопает себя по щекам; мечта, где Яра — парень
+
+### clicker_workshop
+Фон кликера «соц. неловкость»: мастерская без людей (копия `docs/locations/workshop/workshop.webp`).
+- frozen: copy of docs/locations/workshop/workshop.webp
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/workshop/workshop.webp
+- prompt: the same as the first image
+
+### foe_awkward
+«соц. неловкость»: белый громила из мема «bigger fish» (родня `foe_laziness`) с застывшей натужной улыбкой, вытаращенными глазами, каплями пота и крошечной бабочкой, машет ладошкой. Вырезка поверх `clicker_workshop`, надпись рисует движок.
+Сделан вручную: openrouter (gemini) по `docs/characters/foes/bigger-fish-ref.webp` на зелёном (`art/base/ch4/foe_awkward_green.webp`), вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch4/foe_awkward_green.webp data/img/ch4/foe_awkward.webp 1200`.
+- frozen: hand-made (green background + tools/art/chroma_key.py --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: docs/characters/foes/bigger-fish-ref.webp
+- prompt: Draw one new character in exactly the crude simple web-comic meme style of the reference image: thick wobbly black outlines, flat pure white body with light grey shading, no colour on the body. A huge hulking muscular brute, full body, standing facing the viewer slightly turned, legs apart, absurdly big shoulders and arms, tiny waist, the same white featureless skin as the brutes in the reference. He embodies SOCIAL AWKWARDNESS: instead of a normal face he has a huge frozen forced cringe grin with too many clenched teeth, wide staring unblinking eyes with tiny pupils, big comic sweat drops flying off his head, one giant hand raised in a stiff awkward little wave, the other huge open hand at his side, palm forward, ready to slap. He wears a tiny too-small bow tie on his thick neck. The whole figure fits inside the image with margin on all sides, nothing cut off. Background: completely flat pure green #00FF00, no shadow on the ground, no floor, nothing else. No text, no letters, no labels, no speech bubbles, no panel borders.
+
+### foe_awkward_windup
+Время вышло: огромная ладонь вверх над головой — замах пощёчины.
+Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch4/foe_awkward_windup_green.webp data/img/ch4/foe_awkward_windup.webp 1200`.
+- frozen: hand-made (green background + tools/art/chroma_key.py --largest cutout)
+- gen: ref, 832x1216
+- refs: art/base/ch4/foe_awkward_green.webp
+- time: none
+- prompt: Edit: the brute raises his huge open RIGHT hand STRAIGHT UP HIGH above his head, palm open, fingers spread, arm fully stretched, about to deliver a giant slap down onto the viewer; chest puffed out, leaning back slightly, legs planted wide, facing the viewer, the grin even wider and more manic. Keep exactly the same character as in the input image: the same crude web-comic meme style, thick wobbly black outlines, flat white body with light grey shading, the same frozen forced cringe grin with clenched teeth, wide staring eyes, flying sweat drops and the tiny black bow tie. Background stays completely flat pure green #00FF00, no shadow, no floor. The whole figure fits inside the image, nothing cut off. No text, no letters, no speech bubbles, no motion lines, no panel borders.
+
+### foe_awkward_swing
+Второй кадр: ладонь идёт вниз, на тебя.
+Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch4/foe_awkward_swing_green.webp data/img/ch4/foe_awkward_swing.webp 1200`.
+- frozen: hand-made (green background + tools/art/chroma_key.py --largest cutout)
+- gen: ref, 832x1216
+- refs: art/base/ch4/foe_awkward_green.webp
+- time: none
+- prompt: Edit: the brute is mid-SLAP: his huge open palm swings down and forward towards the viewer in a big arc, the hand now in front of his body at chest height, big and close to the viewer from foreshortening, his body twisted into the blow, leaning forward, the cringe grin glaring at the viewer. Keep exactly the same character as in the input image: the same crude web-comic meme style, thick wobbly black outlines, flat white body with light grey shading, the same frozen forced cringe grin with clenched teeth, wide staring eyes, flying sweat drops and the tiny black bow tie. Background stays completely flat pure green #00FF00, no shadow, no floor. The whole figure fits inside the image, nothing cut off. No text, no letters, no speech bubbles, no motion lines, no panel borders.
+
+### foe_awkward_impact
+Удар: ладонь тебе в лицо, дальше белая вспышка и чёрный экран (движок).
+Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch4/foe_awkward_impact_green.webp data/img/ch4/foe_awkward_impact.webp 1200`.
+- frozen: hand-made (green background + tools/art/chroma_key.py --largest cutout)
+- gen: ref, 832x1216
+- refs: art/base/ch4/foe_awkward_green.webp
+- time: none
+- prompt: Edit: the moment of IMPACT, seen from the victim's point of view: his giant open palm is huge in the foreground, filling the lower and middle part of the image, fingers spread, coming straight at the viewer, extreme foreshortening; behind it the brute leans in fully towards the viewer, his manic sweaty grin close behind the hand. Keep exactly the same character as in the input image: the same crude web-comic meme style, thick wobbly black outlines, flat white body with light grey shading, the same frozen forced cringe grin with clenched teeth, wide staring eyes, flying sweat drops and the tiny black bow tie. Background stays completely flat pure green #00FF00, no shadow, no floor. The whole figure fits inside the image, nothing cut off. No text, no letters, no speech bubbles, no motion lines, no panel borders.
+
 ### helmet_ears_base
 - gen: ref, 1216x832
 - time: day
@@ -564,22 +762,23 @@ Base of `irina_who`: the frame with a black bow cuff on Kuni's wrist (canon: bar
 - avoid: 0.38 0.08 0.18 0.30; 0.70 0.15 0.22 0.30
 - papik: 0.47 0.20
 - kuni: 0.81 0.27
-### mirror_brow_base
-- gen: ref, 1216x832
-- time: day
-- refs: docs/locations/car/car.webp docs/characters/irina/irina-face.png
-- prompt: New panel for the same anime manga. {STYLE} Extreme close-up of the rear-view mirror in the middle of the windscreen of the car from the first image, the plain air freshener without any print hanging under it, the wet road blurred behind the glass. In the narrow mirror we see only the eyes and eyebrows of the woman from the second image (brown eyes, tired eyes with light shadows, dark chestnut hair strands), looking back at the rear seat: one eyebrow is raised high, sceptical and amused. Nothing else of her is visible. {NOTEXT}
-- irina_look: hidden
-- avoid: 0.20 0.25 0.60 0.40
-- irina: 0.50 0.45
-
 ### mirror_brow
-- gen: edit mirror_brow_base
+4.6 «Ухабы»: Irina sees everything in the rear-view mirror (the brow beside «я сплю»); redrawn with her new look (2026-11-25).
+- gen: ref, 1216x832
+- time: evening
+- refs: docs/locations/car/car.webp docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
+- prompt: New panel for the same anime manga. {STYLE} Bright anime style exactly like the Irina reference images: big glossy anime eyes, clean cel shading, NOT semi-realistic. Extreme close-up of the rear-view mirror in the middle of the windscreen of the car from the first image, a small plain round cardboard air freshener without any print hanging under it. A grey overcast EVENING, dusk: the wet road and the trees behind the windscreen dark slate-blue and dim, the sky dark bluish grey, the car interior dark and bluish, no daylight. In the wide mirror we see the upper half of the face of the driver, {IRINA}: her eyes, brows, the bridge of her nose and her hairline, looking back at the rear seat. Because it is a mirror, her shaved LEFT temple (short buzzed scalp, crisp edge, the small stud earring under it) is on the LEFT side of the mirror image, and the long chestnut hair swept over to the other side falls on the right of the mirror image towards where the braid starts. One eyebrow is raised high, sceptical and amused. Nothing below her nose is visible. {NOTEXT}
+- avoid: 0.20 0.25 0.60 0.40
+- irina: 0.50 0.40
+
+### mirror_brow_down
+4.6 «Отступить»: «он сажает её обратно» — the brow comes down, disappointed (replaces the narration «В зеркале бровь Ирины опускается. Разочарованно.»).
+- gen: edit mirror_brow
 - time: evening
 - refs: docs/characters/irina/irina-face.png
-- prompt: {EDIT_STYLE} Keep the rear-view mirror, the air freshener, the framing and the woman's eyes and raised eyebrow in the mirror exactly as they are. Change only the light: it is a grey overcast EVENING, dusk, the wet road and the trees behind the windscreen dark slate-blue and dim, the sky a dark bluish grey, the car interior darker and bluish, no daylight. {NOTEXT}
-- irina_look: hidden
-- avoid: 0.20 0.25 0.60 0.40; 0.28 0.26 0.48 0.21
+- prompt: {EDIT_STYLE} Keep the rear-view mirror, the air freshener, the evening light, the framing and Irina's hair, shaved temple and earring in the mirror exactly as they are. Change only her expression: the raised eyebrow has come down, both brows now low and flat, slightly drawn together; her eyelids half-lowered, heavy and unimpressed, eyes looking away to the side of the road; a flat, bored, disappointed look of a big sister whose show just got cancelled. A small classic manga gloom effect: a few thin dark vertical lines hanging at the top of the mirror over her forehead. {NOTEXT}
+- shows: Ирина в зеркале разочарованно опускает бровь
+- avoid: 0.20 0.25 0.60 0.40
 - irina: 0.50 0.40
 
 ## 4.7 Вечер
@@ -601,7 +800,7 @@ Base of `irina_who`: the frame with a black bow cuff on Kuni's wrist (canon: bar
 Романтическая лестница, ступень 4: почти-поцелуй у камина перед «Жаль не настоящая». Они не касаются друг друга.
 - gen: edit fireplace
 - refs: docs/characters/kuni/kuni-shirt.png docs/characters/owner/papik-dream-full.png
-- prompt: {EDIT_STYLE} Change ONLY the poses of the two people. {PAPIK} has leaned forward off the sofa towards the girl, his elbows on his knees, the teacup set down, his face now close to hers (about one hand's width apart) and slightly above her; he looks at her face with a soft, held, very serious look. The girl on the rug has stopped drying her hair: the white towel rests on her damp hair, she has turned her face up to him, her eyes wide and bright, lips slightly parted, still, waiting. They do not touch each other: no kiss, hands stay where they are, nothing suggestive. Both faces are clearly visible in profile or three-quarter view. Keep exactly as they are: the room, the fireplace and its fire, the sofa, the rug, the cat on the mantelpiece, her black shirt, choker with the golden bell, the blue tail, the light.
+- prompt: {EDIT_STYLE} Change ONLY the poses of the two people. {PAPIK} has leaned forward off the sofa towards the girl, his elbows on his knees, the teacup set down, his face now close to hers (about one hand's width apart) and slightly above her; he looks at her face with a soft, held, very serious look. The girl on the rug has turned her WHOLE BODY towards him: she sits sideways in clear right-facing profile, her shoulders, chest and knees all pointing at him, her legs folded under her, her head natural on her neck in the same direction as her body (her head is NOT twisted back over her shoulder, her back is NOT towards the camera). She has stopped drying her hair: the white towel rests on her damp hair, she has turned her face up to him, her eyes wide and bright, lips slightly parted, still, waiting. Her blue cat tail comes out from UNDER the hem of the oversized shirt at the base of her spine and lies curled on the rug behind her; there is no hole in the shirt, the tail never passes through the fabric. They do not touch each other: no kiss, hands stay where they are, nothing suggestive. Both faces are clearly visible in profile or three-quarter view. Keep exactly as they are: the room, the fireplace and its fire, the sofa, the rug, the cat on the mantelpiece, her black shirt, choker with the golden bell, the light. {HANDS}
 - time: evening
 - has: cat kuni papik
 - shows: он наклонился к ней, лица близко, не касаются
@@ -762,7 +961,8 @@ Base of `irina_who`: the frame with a black bow cuff on Kuni's wrist (canon: bar
 
 ### towel_smile
 - gen: edit towel_freeze_gloom
-- prompt: {EDIT_STYLE} Keep the gloom hatching over her forehead, the sweat drop, the towel, the shirt, the fire light and the framing exactly as they are. Change only her mouth: a small, polite smile with closed lips, the corners of her mouth lifted, while her eyes stay wide, glassy and hurt, looking at nothing. A smile that does not reach the eyes. {NOTEXT}
+- refs: docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-shirt.png
+- prompt: {EDIT_STYLE} The girl is exactly the catgirl of the second and third images (Kuni): the same face, the same big bright blue eyes, the same eye shape, nose, small mouth and face proportions, thin whiskers on her cheeks, long dark navy-blue hair with lighter sky-blue ends, blue cat ears; make her face match the second image exactly. Keep the gloom hatching over her forehead, the sweat drop at her temple, the towel, her hands, the oversized black shirt, the choker with the golden bell, the fire light, the room and the framing exactly as they are in the first image. Change only her mouth: a small, polite smile with closed lips, the corners of her mouth lifted, while her eyes stay wide, glassy and hurt: a thin film of tears on them, dull pupils with only a tiny highlight, her brows slightly raised and drawn together in hurt, looking at nothing past the viewer; no blush on her cheeks, her face a little pale. A smile that does not reach the eyes; not happy, not smug, not playful. {HANDS} {NOTEXT}
 - time: evening
 - shows: Куня улыбается через силу, глаза не улыбаются
 - avoid: 0.40 0.15 0.35 0.45

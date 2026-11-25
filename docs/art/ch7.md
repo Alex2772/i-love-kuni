@@ -2650,6 +2650,29 @@ After the inv5 cabinet: pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwin
 - screen: 0.10 0.30 0.35 0.30
 - time: night
 
+### mei_knee
+7.6 Mei, the FOMO nights after «подыграть»/«заблокировать»: his thumb hung over «перевести»; Kuni took the phone, laid it face down by the tea and sat on the floor with her head on his knee, without a word (the real Kuni's own pick, asked 2026-11-25). The same library at night as mei_shoulder.
+- purpose: her answer without words: the phone face down, the tea, her head on his knee.
+- needs: kuni_cold
+- gen: ref, 1216x832
+- world: house
+- refs: ch7/mei_shoulder docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream.png
+- prompt: New panel for the same anime manga. {STYLE} The same mansion library at night as the first image: the bookshelves, the globe, the leather armchair, the arched windows with rain on the dark glass, warm candle light. The young man of the first image ({PAPIK}) sits in the same wooden desk chair, turned a little away from the desk towards the viewer, leaning back, his shoulders loose, his face tired and quiet, eyes lowered to the girl; his left hand rests on the armrest, his right hand rests lightly on top of her head between her cat ears. The laptop on the desk is closed. On the desk beside it: his smartphone lying FACE DOWN (only its back with the triple camera bump visible) and a white teacup on a saucer with a thin wisp of steam. {KUNI} (second image) sits on the wooden floor beside his chair, her legs folded to one side, her tail curled around her on the floor, her cheek and head resting on his knee, her eyes closed, a calm soft face, a tiny content smile, no blush. Medium shot, both fully in the frame, empty dark bookshelves above them. {IPHONE} {HANDS} {NOTEXT}
+- avoid: 0.46 0.25 0.12 0.21; 0.60 0.44 0.14 0.19
+- kuni: 0.67 0.53
+- papik: 0.52 0.34
+- time: night
+
+### mei_knee_pink
+After the inv5 cabinet: pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit mei_knee
+- world: house
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the man, the phone and the teacup on the desk, the background. {NOTEXT}
+- avoid: 0.46 0.25 0.12 0.21; 0.60 0.44 0.14 0.19
+- kuni: 0.67 0.53
+- papik: 0.52 0.34
+- time: night
+
 ### papik_bed_phone_irl_gloom_oldphone
 Прежняя `papik_bed_phone_irl_gloom` (файл в `art/base/ch7/`): телефон не по канону (одна круглая камера в углу (7/8/SE)); база правки телефона (автор, 2026-11-22).
 - gen: edit papik_bed_phone_irl
@@ -3010,3 +3033,111 @@ Moscow 🪂: Kuni told him «возьми чёрную рубашку», so on t
 - avoid: 0.150 0.000 0.700 1.000
 - kuni: 0.500 0.500
 - prompt: {EDIT_STYLE} Change only the lowest part of the girl's long hair: the strands hanging down beside her neck and shoulders fade into bright pink (#ff7fb0) in the bottom quarter of the frame, near the bottom edge, like dyed tips. The hair around her face, her fringe and the top of her head stay exactly the same deep dark navy-blue. Everything else stays exactly the same: her face, her flat polite expression, her blue eyes, ears, whiskers, the choker, clothes, the framing, the background. {NOTEXT}
+
+## 7.7 the clickers of the move: «переезд» и «одиночество»
+
+### foe_moscow
+«переезд»: белый громила из мема «bigger fish» (больше и тяжелее `foe_laziness`) в фуражке проводника, с огромным потёртым чемоданом на цепи, намотанной на кулак. Вырезка поверх `clicker_irl_room_empty`, надпись рисует движок.
+Сделан вручную: openrouter (gemini) по `docs/characters/foes/bigger-fish-ref.webp` и `foe_laziness` на зелёном (`art/base/ch7/foe_moscow_green.webp`), вырезан `python3 -I tools/art/chroma_key.py art/base/ch7/foe_moscow_green.webp data/img/ch7/foe_moscow.webp 1200`.
+- frozen: hand-made (green background + tools/art/chroma_key.py cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: docs/characters/foes/bigger-fish-ref.webp art/base/ch4/foe_laziness_green.webp
+- prompt: Draw one new character in exactly the crude simple web-comic meme style of the reference images: thick wobbly black outlines, flat pure white body with light grey shading. A colossal hulking menacing muscular brute, even bigger, wider and heavier than the brute in the second reference image, full body, facing the viewer, legs apart, absurdly huge shoulders and arms. Stern heavy brow, angry dark eyes, a flat-top conductor cap with a small plain badge (no letters). In his right hand a gigantic battered travel suitcase with belt straps and corner guards, on a thick iron chain wrapped around his fist, as big as his torso. Left fist clenched. Whole figure fits with margin. Background flat pure green #00FF00, no shadow, no floor. No text, no letters.
+
+### foe_moscow_windup
+Время вышло: чемодан за цепь вверх над головой, обе руки (первый кадр замаха). Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_moscow_windup_green.webp data/img/ch7/foe_moscow_windup.webp 1200`.
+- frozen: hand-made (green background + chroma_key --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch7/foe_moscow_green.webp
+- prompt: Edit: the brute lifts the huge suitcase by its chain STRAIGHT UP HIGH ABOVE HIS HEAD with BOTH hands gripping the chain, both arms fully stretched upwards, leaning back slightly, legs planted wide, facing the viewer. Keep the same character, crude web-comic meme style, same cap, same suitcase. Background flat pure green #00FF00. No text, no motion lines.
+
+### foe_moscow_swing
+Второй кадр: чемодан на вытянутой цепи летит дугой на тебя. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_moscow_swing_green.webp data/img/ch7/foe_moscow_swing.webp 1200`. Gemini оставлял второй чемодан у ноги, пока в промпте не появилось «exactly ONE suitcase, floor empty».
+- frozen: hand-made (green background + chroma_key --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch7/foe_moscow_green.webp
+- prompt: Edit: the brute whirls the huge suitcase on its long chain: the suitcase flies at the end of the stretched chain in a big arc towards the viewer, big and close from foreshortening, in front of and to the right of his body. He holds the chain end with his right hand wrapped in chain; his left hand is an empty clenched fist, NO suitcase on the floor and NO second suitcase, exactly ONE suitcase in the picture. Body twisted into the blow, leaning forward, glaring at the viewer. Same character and style. Background flat pure green #00FF00. No text, no motion lines.
+
+### foe_moscow_impact
+Удар: чемодан огромный в кадре, угол прямо на тебя; за ним злое лицо под фуражкой. Дальше белая вспышка и тряска (движок). Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_moscow_impact_green.webp data/img/ch7/foe_moscow_impact.webp 1200`.
+- frozen: hand-made (green background + chroma_key --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch7/foe_moscow_green.webp
+- prompt: Edit: the moment of IMPACT from the victim's point of view: the ONE huge suitcase is big in the foreground in the lower and middle part of the image, corner guards pointing at the viewer, strong foreshortening, but the whole suitcase SMALLER than the frame and fully visible with clear green margin left, right and bottom; behind it the brute leans in towards the viewer, angry face under the cap, both hands on the chain. Same character and style. Background flat pure green #00FF00. No text, no motion lines.
+
+### foe_alone
+«одиночество»: финальный босс, самый большой громила: чёрный рваный капюшон, пустое белое лицо с грустным ртом, цепи на плечах и запястьях, на цепях висят серые силуэты-«друзья», на плече каменная плита-надгробие вместо биты. Вырезан `python3 -I tools/art/chroma_key.py art/base/ch7/foe_alone_green.webp data/img/ch7/foe_alone.webp 1200`.
+- frozen: hand-made (green background + chroma_key cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: docs/characters/foes/bigger-fish-ref.webp art/base/ch4/foe_laziness_green.webp
+- prompt: Draw one new character in exactly the crude simple web-comic meme style of the reference images: thick wobbly black outlines, flat pure white body with light grey shading. The FINAL BOSS: a gargantuan white muscular brute, the biggest of all, far bigger and heavier than the brute in the second reference, enormous shoulders and arms, filling almost the whole frame, full body, facing the viewer. A dark black tattered hood, in its shadow only a blank white face with two hollow dark eyes and a sad heavy frown; thick black iron chains hang from his shoulders and wrists, and from the chains dangle small flat empty grey human silhouettes. In his right hand a huge stone gravestone slab like a club on his shoulder. Dark menacing presence, body stays meme-white. Whole figure fits with margin. Background flat pure green #00FF00. No text, no engraving on the slab.
+
+### foe_alone_windup
+Время вышло: плита-надгробие вертикально над головой обеими руками. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_windup_green.webp data/img/ch7/foe_alone_windup.webp 1200`. Gemini дважды оставлял плиту на плече; вышло у `openai/gpt-5.4-image-2` (тело вышло уже и меньше базы).
+- frozen: hand-made (openai/gpt-5.4-image-2 edit + chroma_key --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch7/foe_alone_green.webp
+- prompt: Edit: the brute holds the big grey stone gravestone slab club straight UP in the air ABOVE HIS HEAD, vertically upright, gripping the handle with BOTH hands, both arms fully stretched up so that the slab towers over his head and hood, like a lumberjack about to chop; the slab is NOT resting on his shoulder. Same character, hood, chains and hanging silhouettes, crude web-comic meme style, white body. Background flat pure green #00FF00. Whole figure and slab fit with margin above. No text.
+
+### foe_alone_swing
+Второй кадр: плита идёт вниз-вперёд на тебя, цепи летят, лицо под капюшоном злое. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_swing_green.webp data/img/ch7/foe_alone_swing.webp 1200`.
+- frozen: hand-made (green background + chroma_key --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch7/foe_alone_green.webp
+- prompt: Edit: the brute is mid-SWING: the stone slab club swings down and forward towards the viewer in a big arc held in both hands, the slab in front of his body, big and close from foreshortening, body twisted into the blow, leaning forward, hood glaring at the viewer, chains flying. Same character: black tattered hood, same chains with small grey silhouettes, same slab. Background flat pure green #00FF00. Whole figure fits with margin. No text.
+
+### foe_alone_impact
+Удар: плита огромная на переднем плане плоской гранью на тебя, за ней нависает босс. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_impact_green.webp data/img/ch7/foe_alone_impact.webp 1200`.
+- frozen: hand-made (green background + chroma_key --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch7/foe_alone_green.webp
+- prompt: Edit: the moment of IMPACT from the victim's point of view: the huge stone slab is enormous in the foreground, filling the lower and middle part of the image, its flat face coming straight at the viewer, extreme foreshortening; behind it the hooded brute leans in fully towards the viewer, both hands on the handle. Same character: black tattered hood, same chains with small grey silhouettes. Background flat pure green #00FF00. Whole figure fits, nothing cut off. No text.
+
+### foe_alone_landing
+Босс падает в арену сверху: колени согнуты, цепи и силуэты тянутся вверх. Падение анимирует движок. Чёрные манга-линии над ним кейер частично съел, остаётся одна тонкая вертикальная полоска слева (при необходимости стереть). Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_landing_green.webp data/img/ch7/foe_alone_landing.webp 1200`.
+- frozen: hand-made (green background + chroma_key --largest cutout)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch7/foe_alone_green.webp
+- prompt: Edit: the brute is in MID-AIR falling from above and about to land, facing the viewer, hood upright, both knees bent, feet below him, arms down at his sides, the stone slab club in his right hand pointing down and fully inside the frame. Chains and silhouettes trail upward. Several thin black manga speed lines above him pointing up. Whole figure with slab fits with wide margins. Same character, crude web-comic meme style. Background flat pure green #00FF00. No text.
+
+### clicker_irl_room_empty
+Фон кликера главы 7: IRL-комната Папика ночью (холодный синий свет окна и мониторов, стол с двумя мониторами и системником, кресло, кровать справа), без людей; посередине и внизу широкий пустой пол, где стоят громилы. Сжат до 1216x832.
+- frozen: hand-made (openrouter edit of papik_bed_phone_irl with docs/locations/apartment as reference)
+- gen: ref, 1216x832
+- time: night
+- phone: none
+- refs: data/img/ch7/papik_bed_phone_irl.webp docs/locations/apartment/apartment.webp
+- prompt: Edit: remove all people from this room: nobody in the image, no hands, no phone. Show an EMPTY small cluttered flat room at night, cold blue palette from the window light and monitors, wide landscape view; the bed with grey pillow and crumpled duvet on the right, the curtained window with city lights at the back left. The middle of the picture and the whole lower half is a wide clear empty floor area. Same drawing style, same night lighting as the first image. No text.
+
+### clicker_papik_irl
+Папик со спины для кликера главы 7 в домашнем IRL-виде (белая майка, серые спортивные штаны, цепочка на шее, часы слева, браслет справа) вместо особняка `clicker_papik`. Правкой `art/base/ch4/clicker_papik_green.webp` с `docs/characters/owner/papik-irl-full.png` (одежда): `python3 -I tools/art/chroma_key.py --keep-frame art/base/ch7/clicker_papik_irl_green.webp data/img/ch7/clicker_papik_irl.webp 1200`. Холст чуть мельче и выше, чем у кадров ударов (макушка выше на ~3%).
+- frozen: hand-made (openai/gpt-5.4-image-2 edit of the green clicker_papik + chroma_key --keep-frame)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch4/clicker_papik_green.webp docs/characters/owner/papik-irl-full.png
+- prompt: Redraw the FIRST image exactly: identical pose, framing, scale and position, same drawing style, same flat pure green #00FF00 background, same cut at the bottom edge. Change ONLY the clothes: the black shirt becomes a plain white sleeveless tank top (bare arms and shoulders, thin gold chain at the neck) and the black trousers become loose light grey sweatpants (second image: the same man in this outfit, clothes only). Keep the silver watch on his left wrist and the thin gold bracelet on his right wrist. No text.
+
+### clicker_papik_irl_punch_right
+Удар правой в домашнем IRL-виде: тот же кадр, что `clicker_papik_punch_right`, но в белой майке и серых штанах. Правкой `art/base/ch4/clicker_papik_punch_right_green.webp` (`openai/gpt-5.4-image-2`, gemini терял позу и рисовал лишние руки), вырезан `python3 -I tools/art/chroma_key.py --keep-frame art/base/ch7/clicker_papik_irl_punch_right_green.webp data/img/ch7/clicker_papik_irl_punch_right.webp 1200`.
+- frozen: hand-made (openai/gpt-5.4-image-2 edit + chroma_key --keep-frame)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch4/clicker_papik_punch_right_green.webp art/base/ch7/clicker_papik_irl_green.webp
+- prompt: Redraw the FIRST image exactly: identical pose (same twisted torso, arm and fist positions, head angle), framing, scale, style, flat pure green #00FF00 background, same cut at the bottom, two arms. Change ONLY the clothes: black shirt becomes a plain white sleeveless tank top with thin gold chain at the neck, black trousers become loose light grey sweatpants (second image: same man in this outfit). Keep the silver watch on his left wrist and the thin gold bracelet on his right wrist. No text.
+
+### clicker_papik_irl_punch_left
+Удар левой в домашнем IRL-виде: тот же кадр, что `clicker_papik_punch_left`, но в белой майке и серых штанах. Правкой `art/base/ch4/clicker_papik_punch_left_green.webp` (`openai/gpt-5.4-image-2`, gemini терял позу и рисовал лишние руки), вырезан `python3 -I tools/art/chroma_key.py --keep-frame art/base/ch7/clicker_papik_irl_punch_left_green.webp data/img/ch7/clicker_papik_irl_punch_left.webp 1200`.
+- frozen: hand-made (openai/gpt-5.4-image-2 edit + chroma_key --keep-frame)
+- gen: ref, 832x1216
+- time: none
+- refs: art/base/ch4/clicker_papik_punch_left_green.webp art/base/ch7/clicker_papik_irl_green.webp
+- prompt: Redraw the FIRST image exactly: identical pose (same twisted torso, arm and fist positions, head angle), framing, scale, style, flat pure green #00FF00 background, same cut at the bottom, two arms. Change ONLY the clothes: black shirt becomes a plain white sleeveless tank top with thin gold chain at the neck, black trousers become loose light grey sweatpants (second image: same man in this outfit). Keep the silver watch on his left wrist and the thin gold bracelet on his right wrist. No text.

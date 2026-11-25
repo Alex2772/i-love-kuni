@@ -135,7 +135,12 @@ void GameWindow::showWelcome() {
 void GameWindow::showChapters() {
     mState = "chapters";
     _<AViewContainer> list = Vertical {};
-    for (const auto& [title, slot] : mPersist.chapterSaves) {
+    const auto& saves = mPersist.chapterSaves;
+    for (auto it = saves.begin(); it != saves.end(); ++it) {
+        const auto& [title, slot] = *it;
+        // a chapter renumbered since: the save written later stands for it (the next pass through the card leaves one)
+        const auto same = [name = chapterName(title)](const auto& s) { return chapterName(s.first) == name; };
+        if (std::any_of(std::next(it), saves.end(), same)) continue;
         list->addView(ui::mangaButton(mFont, tr(title), [this, slot = slot, title = title] {
             throughBlack([this, slot, title] {
                 if (!load(slot, title)) showMenu();

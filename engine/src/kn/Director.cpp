@@ -55,10 +55,17 @@ void Director::reset() {
     mReplayChoice = 0;
     mReplayDiverged = false;
     mReplayChapter.reset();
+    mReplayGuesses = 0;
     mDraws = 0;
     mMinigames = 0;
     mMinigame = false;
     mMinigameTitle.clear();
+}
+
+AStringView chapterName(AStringView title) {
+    if (!title.startsWith("Глава ")) return title;
+    const auto dot = title.find(". ");
+    return dot == AStringView::NPOS ? title : title.substr(dot + 2);
 }
 
 StepResult Director::start(Entry entry, const Position* resume) {
@@ -100,8 +107,29 @@ AOptional<size_t> Director::replayedOption(const ChoiceRecord& rec) const {
     return std::nullopt;   // reworded: the player chooses again
 }
 
+AOptional<size_t> Director::replayedChoice() {
+    const auto& log = mReplay->choices;
+    if (mReplayChoice < log.size()) {
+        if (auto option = replayedOption(log[mReplayChoice])) {
+            ++mReplayChoice;
+            return option;
+        }
+    }
+    if (!mReplayChapter) return std::nullopt;
+    // the jump to a chapter goes on through a story edited since the save: a choice dropped since then is skipped...
+    for (size_t i = mReplayChoice + 1; i < log.size(); ++i) {
+        if (auto option = replayedOption(log[i])) {
+            mReplayChoice = i + 1;
+            return option;
+        }
+    }
+    // ...and a new one the save has no answer to takes its first option
+    if (++mReplayGuesses > MAX_REPLAY_GUESSES) return std::nullopt;
+    return size_t(0);
+}
+
 bool Director::atReplayChapter() const {
-    return mReplayChapter && mReplayChoice == mReplay->choices.size() && mPage.chapterTitle == *mReplayChapter;
+    return mReplayChapter && mPage.chapterTitle && chapterName(*mPage.chapterTitle) == chapterName(*mReplayChapter);
 }
 
 StepResult Director::advance() {
@@ -163,9 +191,8 @@ StepResult Director::run() {
             ++mSteps;
             continue;
         }
-        if (mWait == Wait::CHOICE && mReplayChoice < mReplay->choices.size()) {
-            if (const auto option = replayedOption(mReplay->choices[mReplayChoice])) {
-                ++mReplayChoice;
+        if (mWait == Wait::CHOICE) {
+            if (const auto option = replayedChoice()) {
                 mChoices.push_back({ .index = uint32_t(*option), .text = mOptions[mChoiceStyle.indexIsValue() ? 0 : *option] });
                 mChosen = *option;
                 continue;

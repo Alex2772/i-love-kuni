@@ -896,31 +896,52 @@ Scene<> editedTwoChapters() {
         { .text = "Налево", .pick = Shrugged {} },
     });
     co_await alice("два");
-    co_await chapter({ .title = "Глава 2" });
+    co_await choice<Shrugged>({
+        { .text = "Выбор, которого не было", .pick = Shrugged {} },
+        { .text = "Второй", .pick = Shrugged {} },
+    });
+    co_await chapter({ .title = "Глава 2. Вторая" });
     co_await bob("тут");
 }
 }   // namespace
 
 /// «К началу главы» lands on the card of that chapter, not on the click count the save was written with.
 TEST(Director, ChapterSaveSurvivesStoryEdits) {
-    // written when «Налево» was the first option and the card was the 4th click
-    const Position saved { .choices = { { .index = 0, .text = "Налево" } }, .steps = 3 };
+    // written when a choice since cut came first, «Налево» was the first option, there was no choice after «два»
+    // and the card was the 4th click
+    const Position saved { .choices = { { .index = 1, .text = "Вырезанный" }, { .index = 0, .text = "Налево" } }, .steps = 3 };
     Director d;
-    auto r = d.startAtChapter(editedTwoChapters, saved, "Глава 2");
+    auto r = d.startAtChapter(editedTwoChapters, saved, "Глава 2. Вторая");
     EXPECT_FALSE(d.replayDiverged());
     ASSERT_EQ(r.wait, Wait::CLICK);
     ASSERT_TRUE(d.page().chapterTitle);
-    EXPECT_EQ(*d.page().chapterTitle, "Глава 2");
-    ASSERT_EQ(d.position().choices.size(), 1u);
+    EXPECT_EQ(*d.page().chapterTitle, "Глава 2. Вторая");
+    ASSERT_EQ(d.position().choices.size(), 2u);
     EXPECT_EQ(d.position().choices[0].index, 1u) << "the choice follows its text to its new place";
+    EXPECT_EQ(d.position().choices[1].text, "Выбор, которого не было") << "a new choice takes its first option";
 }
 
 /// A plain save follows a moved option by its text too.
 TEST(Director, ReplayFindsMovedOption) {
+    const Position saved { .choices = { { .index = 0, .text = "Налево" } }, .steps = 5 };
+    Director d;
+    auto r = d.start(editedTwoChapters, &saved);
+    ASSERT_GE(d.position().choices.size(), 1u);
+    EXPECT_EQ(d.position().choices[0].index, 1u);
+    EXPECT_EQ(r.wait, Wait::CHOICE) << "a plain save stops at the new choice: the player answers it";
+}
+
+/// A chapter renumbered since the save is found by its name.
+TEST(Director, ChapterSaveFindsRenumberedChapter) {
+    EXPECT_EQ(chapterName("Глава 5. Свадьба"), "Свадьба");
+    EXPECT_EQ(chapterName("🌙 II. чем я могу вам помочь"), "🌙 II. чем я могу вам помочь");
     const Position saved { .choices = { { .index = 0, .text = "Налево" } }, .steps = 3 };
     Director d;
-    d.start(editedTwoChapters, &saved);
+    d.startAtChapter(editedTwoChapters, saved, "Глава 5. Вторая");
     EXPECT_FALSE(d.replayDiverged());
-    ASSERT_EQ(d.position().choices.size(), 1u);
-    EXPECT_EQ(d.position().choices[0].index, 1u);
+    ASSERT_TRUE(d.page().chapterTitle);
+    EXPECT_EQ(*d.page().chapterTitle, "Глава 2. Вторая");
+    Director e;
+    e.startAtChapter(editedTwoChapters, saved, "Глава 2. Нет такой");
+    EXPECT_TRUE(e.replayDiverged()) << "no such chapter: the window falls back to the plain replay";
 }

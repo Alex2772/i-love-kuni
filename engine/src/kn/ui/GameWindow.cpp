@@ -231,8 +231,15 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
     setOverlay(nullptr);
     bool fresh = slot.position == Position {};
     guarded([&] {
-        auto result = chapter && !fresh ? mDirector.startAtChapter(*fn, slot.position, std::move(*chapter))
-                                        : mDirector.start(*fn, fresh ? nullptr : &slot.position);
+        auto result = [&] {
+            if (chapter && !fresh) {
+                auto r = mDirector.startAtChapter(*fn, slot.position, *chapter);
+                if (!mDirector.replayDiverged()) return r;
+                // not on the saved path any more: as far as the save still matches, not on to wherever choices lead
+                ALogger::warn(LOG_TAG) << "no chapter \"" << *chapter << "\" on the saved path";
+            }
+            return mDirector.start(*fn, fresh ? nullptr : &slot.position);
+        }();
         if (mDirector.replayDiverged()) {
             ALogger::warn(LOG_TAG) << "the story changed since the save; resumed at the last matching point";
         }
@@ -414,15 +421,16 @@ void GameWindow::autosave() {
 void GameWindow::saveChapterStart() {
     const auto& page = mDirector.page();
     if (!page.chapterTitle || mEntry != AString {}) return;   // sandboxes don't write real saves
-    SaveSlot slot { .entry = mEntry, .position = mDirector.position() };
-    for (auto& [title, s] : mPersist.chapterSaves) {
-        if (title == *page.chapterTitle) {
-            s = std::move(slot);
-            mPersist.store();
-            return;
-        }
+    std::pair<AString, SaveSlot> save { *page.chapterTitle, SaveSlot { .entry = mEntry, .position = mDirector.position() } };
+    // one save per chapter: a renumbered chapter takes its new title, the copies under its old ones go
+    auto& saves = mPersist.chapterSaves;
+    const auto same = [name = chapterName(save.first)](const auto& s) { return chapterName(s.first) == name; };
+    if (auto it = std::ranges::find_if(saves, same); it != saves.end()) {
+        *it = std::move(save);
+        saves.erase(std::remove_if(std::next(it), saves.end(), same), saves.end());
+    } else {
+        saves.push_back(std::move(save));
     }
-    mPersist.chapterSaves.push_back({ *page.chapterTitle, std::move(slot) });
     mPersist.store();
 }
 

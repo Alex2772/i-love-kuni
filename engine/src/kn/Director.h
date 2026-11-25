@@ -32,6 +32,10 @@ struct Position {
     bool operator==(const Position&) const = default;
 };
 
+/// A chapter's name without its number («Глава 5. Свадьба» → «Свадьба»): chapters get renumbered, and a chapter save
+/// made before that still finds its chapter.
+[[nodiscard]] AStringView chapterName(AStringView title);
+
 /// A page as the history log shows it; `start` replays right to its first text box.
 struct PageRecord {
     Position start;
@@ -93,7 +97,8 @@ public:
     StepResult start(Entry entry, const Position* resume = nullptr);
 
     /// Replays the choices of `choices` and reads on to the card of `chapter`: a chapter save survives story edits
-    /// that add or drop clicks before it (its step count is not trusted).
+    /// before it. Its step count is not trusted, a choice dropped since the save is skipped, a new one takes its first
+    /// option.
     StepResult startAtChapter(Entry entry, const Position& choices, AString chapter);
 
     /// The player clicked (only valid in Wait::CLICK).
@@ -266,7 +271,12 @@ private:
 
     /// The option a recorded choice picks now: the same text wherever it moved; none if it was reworded.
     [[nodiscard]] AOptional<size_t> replayedOption(const ChoiceRecord& rec) const;
-    /// startAtChapter: the replay is on its card with every recorded choice made.
+    unsigned mReplayGuesses = 0;         // startAtChapter: choices the save has no answer to
+    static constexpr unsigned MAX_REPLAY_GUESSES = 64;   // a loop of new choices does not run forever
+
+    /// The option the replay picks at this choice, none to stop and let the player choose.
+    [[nodiscard]] AOptional<size_t> replayedChoice();
+    /// startAtChapter: the replay is on its card.
     [[nodiscard]] bool atReplayChapter() const;
 
     StepResult run();

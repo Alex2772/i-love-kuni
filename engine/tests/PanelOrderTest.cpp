@@ -60,3 +60,15 @@ TEST(PanelOrder, SlantedGutterIsNotAnOverlap) {
     EXPECT_EQ(kn::layout::panelOrderError({ a, b }), "");
     EXPECT_NE(kn::layout::panelOrderError({ b, a }), "");
 }
+
+TEST(PanelOrder, ClearPanelMayLieALittleOverThePanelBefore) {
+    // a transparent «BZZZ» panel under a wide one, its top edge a bit over it: an elegant transition
+    std::vector<Panel> p { { .rect = { 0, 0, 1, 0.5f } }, { .rect = { 0.6f, 0.45f, 0.4f, 0.2f }, .clear = true } };
+    EXPECT_TRUE(panelOrderError(p).empty()) << panelOrderError(p);
+    // half of it over the panel before: no longer «a little»
+    p[1].rect = { 0.6f, 0.3f, 0.4f, 0.4f };
+    EXPECT_FALSE(panelOrderError(p).empty());
+    // an ordinary panel may not overlap at all
+    p[1] = { .rect = { 0.6f, 0.45f, 0.4f, 0.2f } };
+    EXPECT_FALSE(panelOrderError(p).empty());
+}

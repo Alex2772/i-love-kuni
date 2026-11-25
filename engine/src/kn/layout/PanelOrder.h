@@ -18,7 +18,12 @@ namespace kn::layout {
  */
 [[nodiscard]] bool panelReadsAfter(const Rect& a, const Rect& b);
 
-/// The upright rectangle a panel with slanted corners (Panel::quad) is read by; the rect itself for a rectangle.
+/// How far a clear panel (Panel::clear) may lie over its neighbours, in page fractions on each side: a sound or a
+/// cut-out slightly over the panel before it is an elegant transition, a panel stacked on another one is not.
+constexpr float CLEAR_OVERLAP = 0.06f;
+
+/// The upright rectangle a panel with slanted corners (Panel::quad) is read by; the rect itself for a rectangle. A clear
+/// panel is read by its rect without the CLEAR_OVERLAP margin.
 [[nodiscard]] Rect panelCore(const Panel& p);
 
 /// Empty if every panel is read after every panel added before it; otherwise what is wrong.

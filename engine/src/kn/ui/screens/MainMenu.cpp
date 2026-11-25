@@ -250,7 +250,7 @@ void GameWindow::showInteraction(const Interaction& interaction) {
     mGame->setInteraction(interaction, [this, option = interaction.option] { chooseOption(option); });
     mGame->focus();
     const auto& options = mDirector.options();
-    if (options.size() < 2) return;
+    if (options.size() < 2 && mDirector.choiceStyle().prompt.empty()) return;
     // the other options (Option::gesture): buttons under the page, the prompt over them; nothing covers the art
     _<AViewContainer> strip = Vertical {};
     if (const auto& prompt = mDirector.choiceStyle().prompt; !prompt.empty()) {

@@ -629,7 +629,7 @@ void GameView::drawPage(PageState& state, IRenderer& render, const Rect& page, b
             });
             drawPanelArt(p, render, r, pi);
         }
-        if (p.border) {
+        if (p.border && !p.clear) {
             const float w = glm::max(2.f, page.size.x * 0.004f);
             if (p.quad.isRect()) strokeRect(render, ASolidBrush { INK }, r.pos, r.size, w);
             else strokeQuad(render, ASolidBrush { INK }, quad, w);

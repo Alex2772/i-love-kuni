@@ -10,7 +10,7 @@
 using namespace kn::draw;
 
 void GameView::drawPanelArt(const kn::Panel& p, IRenderer& render, const Rect& r, size_t panelIndex) {
-    render.rectangle(ASolidBrush { AColor::WHITE }, r.pos, r.size);
+    if (!p.clear) render.rectangle(ASolidBrush { AColor::WHITE }, r.pos, r.size);   // a clear panel shows the page under it
     size_t seed = std::hash<AString> {}(p.bg) + panelIndex * 31;
 
     if (!p.bg.empty()) {

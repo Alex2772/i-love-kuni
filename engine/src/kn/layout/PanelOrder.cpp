@@ -20,6 +20,11 @@ bool panelReadsAfter(const Rect& a, const Rect& b) {
 }
 
 Rect panelCore(const Panel& p) {
+    if (p.clear) {
+        // its edge may lie over the neighbour: only the inner part keeps the order
+        const float dx = std::min(CLEAR_OVERLAP, p.rect.w * 0.5f), dy = std::min(CLEAR_OVERLAP, p.rect.h * 0.5f);
+        return { p.rect.x + dx, p.rect.y + dy, p.rect.w - 2 * dx, p.rect.h - 2 * dy };
+    }
     if (p.quad.isRect()) return p.rect;
     // the biggest upright rectangle inside the corners: a slanted gutter makes the boxes of two neighbours overlap,
     // the panels themselves don't

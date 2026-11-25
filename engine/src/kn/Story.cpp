@@ -77,6 +77,7 @@ void panel(PanelArgs a, std::source_location where) {
         .zoom = a.zoom,
         .border = a.border,
         .silent = a.silent,
+        .clear = a.clear,
         .ignoreValidationErrors = a.ignoreValidationErrors,
         .origin = originOf(where),
     });
@@ -220,7 +221,7 @@ Interaction interactionHere(Gesture gesture, size_t option) {
 }
 }   // namespace detail
 
-InteractAwaiter interact(Gesture gesture, AStringView what) {
+InteractAwaiter interact(Gesture gesture, AStringView what, AString prompt) {
     // what was rubbed, pulled or held stays so: its last frame is the panel's art from now on
     const auto* frames = match(
         gesture, [](const gesture::Rub& g) { return &g.frames; }, [](const gesture::Drag& g) { return &g.frames; },
@@ -230,7 +231,7 @@ InteractAwaiter interact(Gesture gesture, AStringView what) {
     AOptional<AString> after;
     if (frames && !frames->empty()) after = AString(frames->back()->id);
     std::vector<Option<Interacted>> done { { .text = "Жест: " + AString(what), .pick = Interacted {}, .gesture = std::move(gesture) } };
-    return { .choice = choice(std::move(done)), .after = std::move(after) };
+    return { .choice = choice(std::move(done), { .prompt = std::move(prompt) }), .after = std::move(after) };
 }
 
 void InteractAwaiter::await_resume() {

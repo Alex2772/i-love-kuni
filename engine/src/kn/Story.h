@@ -183,6 +183,8 @@ struct PanelArgs {
     Tone tone = Tone::NONE;
     bool border = true;   // false = full-bleed
     bool silent = false;  // no bubbles here: they go to the nearest earlier panel (screen()/fx()/layer() still target this one)
+    bool clear = false;   // a transparent panel: no paper, no border, only what is drawn in it (a cut-out, a layer, a sound);
+                          // it may lie a little over the panel before it (kn::layout::CLEAR_OVERLAP), never more
     bool ignoreValidationErrors = false;   // the author placed this panel on purpose: the story checks (setup line before a choice, ...) skip it
 };
 void panel(PanelArgs args, std::source_location where = std::source_location::current());
@@ -744,7 +746,9 @@ struct [[nodiscard]] InteractAwaiter {
  * co_await interact(gesture::Tap { .zone = { 0.45f, 0.38f, 0.18f, 0.24f } }, "маятник");
  * ```
  */
-InteractAwaiter interact(Gesture gesture, AStringView what);
+/// `prompt` («Включите чайник»): a line over the page that tells what to do; it is also the setup of the gesture
+/// (Story.ChoicesHaveSetupBeat), so the panel needs no line of its own.
+InteractAwaiter interact(Gesture gesture, AStringView what, AString prompt = {});
 
 /// Lambda overload set for std::visit.
 template <typename... Fs>

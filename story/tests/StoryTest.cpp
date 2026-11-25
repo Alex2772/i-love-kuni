@@ -139,6 +139,8 @@ AString choiceSetupError(const kn::Director& d) {
     // the tic-tac-toe (kn::ticTacToe) and the race (kn::race) are not options over a panel: their page is empty on
     // purpose, the manga page before it (with the setup) stays under the fade
     if (d.choiceStyle().fullScreen()) return {};
+    // a gesture with its prompt («Включите чайник», kn::interact) is told what to do by the prompt itself
+    if (d.choiceStyle().interact && !d.choiceStyle().prompt.empty()) return {};
     const auto& panels = d.page().panels;
     AString options;
     for (const auto& o : d.options()) options += (options.empty() ? "«" : ", «") + o + "»";

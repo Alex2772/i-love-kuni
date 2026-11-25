@@ -172,6 +172,7 @@ struct Panel {
     bool border = true;
     bool vn = false;       // VN screen (kn::vn()): full-bleed background, one sprite and a text box at the bottom with the latest line
     bool silent = false;   // a picture beside another panel: bubbles go to the nearest earlier panel that is not silent
+    bool clear = false;    // see PanelArgs
     bool ignoreValidationErrors = false;   // see PanelArgs
     std::vector<Layer> layers;
     std::vector<AString> flicker;   // VN: images that replace the first layer for 20..50 ms, now and then (kn::vn())

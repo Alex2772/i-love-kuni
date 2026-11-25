@@ -150,6 +150,26 @@ TEST(Resources, DataZipsAreDataFolder) {
     EXPECT_GT(files, 100u);
 }
 
+/// Every picture of data/ is a still WebP: the engine's decoder does not read an animated one, and the picture is just
+/// not there in the game. An editor saves a retouch so even with one frame (ch4/clicker_papik_punch, 2026-11-25): the
+/// VP8X chunk then has its animation flag and an ANIM chunk follows.
+TEST(Resources, PicturesAreStillWebp) {
+    size_t pictures = 0;
+    for (const auto& f : dataDir().listDir(AFileListFlags::REGULAR_FILES | AFileListFlags::RECURSIVE)) {
+        const auto path = f.relativelyTo(dataDir());
+        if (packSkips(path) || !path.endsWith(".webp")) continue;
+        const auto bytes = AByteBuffer::fromStream(AFileInputStream(f));
+        const std::string_view head(bytes.data(), std::min<size_t>(bytes.size(), 21));
+        ASSERT_TRUE(head.size() == 21 && head.starts_with("RIFF") && head.substr(8, 4) == "WEBP") << path << " is not a WebP";
+        constexpr char ANIMATION = 0x02;   // of the VP8X flags
+        EXPECT_FALSE(head.substr(12, 4) == "VP8X" && (head[20] & ANIMATION))
+            << path << " is an animated WebP, the game does not load it; save it still: python3 -c \"from PIL import Image; "
+            << "p='data/" << path << "'; Image.open(p).convert('RGBA').save(p, quality=92, alpha_quality=100)\"";
+        ++pictures;
+    }
+    EXPECT_GT(pictures, 100u);
+}
+
 /// The author's work files in data/ are not the game's: no pack has them and DataZipsAreDataFolder does not ask for
 /// them (a Krita autosave in data/img/ch5 failed it, w17 d).
 TEST(Resources, PackSkipsTheAuthorsWorkFiles) {

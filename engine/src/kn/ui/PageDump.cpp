@@ -240,14 +240,17 @@ PageWalk kn::walkPages(const Director::Entry& entry, const AOptional<std::vector
     Node root;
     // The page waiting for a gesture (kn::interact) is the same page as the one after it, only the frame of its panel is
     // swapped: a different token, so not a prefix, and the readers saw it twice, half empty (full-w10 ch1 Oracle).
+    // Only while the story stays on that page: a gesture that ends its page (page() right after it) leaves the page
+    // before it the last look at it, and dropping it lost the page (inv2 Spy: the kettle boils, then the pour).
     Node* beforeGesture = nullptr;
+    size_t gesturePage = 0;   // d.pages().size() when the gesture was made
     Node* lastRecorded = nullptr;
     auto record = [&](const Director& d) {
         if (d.page().minigame) return;   // a minigame is not part of the dump
         ++walk.states;
         Node* n = &root;
         for (const auto& t : tokensOf(d.page())) n = n->child(t);
-        if (auto* g = std::exchange(beforeGesture, nullptr); g && g != n && g->children.empty()) g->page.reset();
+        if (auto* g = std::exchange(beforeGesture, nullptr); g && g != n && g->children.empty() && d.pages().size() == gesturePage) g->page.reset();
         if (!n->page) n->firstVisit = walk.states;
         n->page = d.page();
         lastRecorded = n;
@@ -268,6 +271,7 @@ PageWalk kn::walkPages(const Director::Entry& entry, const AOptional<std::vector
                     ++clicks;
                 } else if (r.wait == Wait::CHOICE && director.choiceStyle().interact && r.options.size() == 1) {
                     beforeGesture = lastRecorded;
+                    gesturePage = director.pages().size();
                     r = director.choose(0);   // a gesture on the panel (kn::interact): made, not part of the route
                     // (a gesture that is one of several options, Option::gesture, is a choice of the route like any)
                 } else if (r.wait == Wait::CHOICE && director.choiceStyle().ticTacToe) {

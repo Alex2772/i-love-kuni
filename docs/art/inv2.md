@@ -244,3 +244,140 @@ grey_glove with her own small fair hand under the glove: the hand under it looke
 - refs: docs/characters/kuni/kuni-face.png
 - prompt: {STYLE} A square game profile picture: a head-and-shoulders portrait of the catgirl of the first image (exactly her face, her hair colour and length, her eyes, cat ears and whiskers), a small confident smile with the small fang, the black maid dress collar with the white frill and the black choker with the small golden bell, centred, on a plain soft night-blue background. No text, no letters, no frame.
 - shows: Куни, лицо, для аватарки
+
+## II.5 «Подсмотреть»: стук без подноса и чай своими руками (автор, 2026-11-25)
+
+Серый ответ — только стук и формула, без формы и подноса: откуда бы им взяться. Чай — отдельной сценой на кухне:
+чайник, ожидание, кипяток, сахар ложками, размешать или нет; правильно — две ложки, не размешивать.
+Кухня ночью (интерлюдия, дом спит): свечи погашены, лунный свет из высокого окна на востоке и маленький огонёк
+чайника; рубашка Папика на ней, рукава закатаны до локтей, чтобы не макать их в чай.
+- define KSHIRT_ROLLED: she wears only his oversized men's black button-up shirt, far too big, buttoned up, the sleeves pushed up to her elbows so her forearms and hands are bare, hem at mid-thigh, barefoot, modest
+
+### knock_door_base
+Серый ответ: она постучала и стоит в дверях кабинета, руки пустые, вежливая пустая улыбка; он с телефоном за столом.
+- gen: ref, 1216x832
+- time: night
+- refs: tray_formula docs/characters/kuni/kuni-shirt.png docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png
+- prompt: {STYLE} The same dim study at night as in the first image, the same green leather desk, green banker's lamps and candles, the same man ({HIM}, {SHIRT}) sitting at the desk on the right, half turned towards the door, a smartphone in his right hand lowered onto the desk, its screen glowing, his face politely neutral. On the left the study door stands open and the girl ({KUNI}, {KSHIRT}, exactly as in the second and third images) stands in the doorway, the knuckles of one small hand still raised at the door frame where she has just knocked, the other hand at her side; she stands a little too straight, ears pressed flat, tail still, a polite empty servant's smile that does not reach her eyes. Her hands are empty: NO tray, NO teacup, no cup anywhere on the desk. She is NOT in a maid uniform: only the big black shirt. Exactly two people. {HANDS} {IPHONE}
+- shows: она в его рубашке в дверях, костяшки у косяка, пустые руки; он с телефоном
+- time: night
+
+### knock_door
+`knock_door_base` с телефоном экраном вверх: на базе он лежал задником с логотипом.
+- gen: edit knock_door_base
+- time: night
+- prompt: {EDIT_STYLE} Change only the smartphone under his right hand on the desk: it now lies FACE UP, its screen lit with a soft pale glow, the back with the cameras is not visible, no logo anywhere. His hand rests on it as before. Keep everything else exactly: the girl in the doorway, her raised knuckles, her face, the man, the desk, the candles, the globe, the study. {IPHONE}
+- shows: она в его рубашке в дверях, костяшки у косяка, пустые руки; он с телефоном
+- kuni: 0.23 0.25
+
+### kitchen_kettle
+Она пришла на кухню: электрический чайник на столешнице, её палец над кнопкой (`interact(Tap)` — «включите чайник»).
+- gen: ref, 1216x832
+- time: night
+- refs: docs/locations/mansion/kitchen.webp docs/characters/kuni/kuni-shirt.png docs/characters/kuni/kuni-face.png
+- prompt: {STYLE} The same kitchen as in the first image at night, the house asleep: no candles lit, cold silver moonlight falls from the tall east window in long pale stripes across the terracotta floor and the cream tiles, deep warm brown shadows. Closer view of the south counter under the open shelves with white crockery: the modern electric kettle stands on the tiled counter in the right half of the picture, big and clear, its switch at the base dark. The girl ({KUNI}, {KSHIRT_ROLLED}, exactly as in the second and third images) stands at the counter seen from the side, sleepy and quiet, one bare forefinger reaching towards the kettle's switch, not yet pressing it; a white teacup on a saucer waits on the counter beside the kettle. {HANDS}
+- shows: кухня ночью, чайник на столешнице, её палец над кнопкой, пустая чашка рядом
+- kuni: 0.35 0.30
+
+### kettle_close
+Чайник включён: горит огонёк, пока тихо. Первый кадр ожидания.
+- gen: closeup kitchen_kettle 0.50 0.25 0.40 0.55
+- time: night
+- prompt: the same electric kettle on the tiled counter at night, close up: exactly the same opaque brushed stainless-steel kettle with the black handle, black lid and black base as in the image (NOT a glass kettle, the water is not visible); it has just been switched on, her finger has left the switch: a small warm orange indicator light glows at the base of its handle and casts a little orange glow on the tiles; the water inside is still quiet, no steam yet. Moonlight from the side.
+- shows: огонёк чайника горит, пара нет
+
+### kettle_wait
+Чайник не закипает сразу: она ждёт у столешницы, скучает.
+- gen: edit kitchen_kettle
+- time: night
+- prompt: {EDIT_STYLE} Change only the girl's pose and the kettle's light: a few minutes later, she waits for the kettle to boil — she leans back against the counter beside it, arms loosely crossed, head tilted back and looking up at the dark ceiling beams, bored and sleepy, one bare foot rubbing the other, her tail curling slowly behind her; a small warm orange light glows at the base of the kettle and the first thin wisp of steam rises from its spout. Keep the kitchen, the moonlight, the teacup, her face, hair and shirt exactly. {HANDS}
+- shows: она ждёт, задрав голову; огонёк, первая струйка пара
+- kuni: 0.35 0.25
+
+### kettle_boil
+Закипел: клубы пара, пузыри; щелчок выключателя.
+- gen: edit kettle_close
+- time: night
+- prompt: {EDIT_STYLE} Change only one thing: the kettle has come to a rolling boil — thick white clouds of steam billow out of its spout and from under the lid and rise in curls, the lid rattles, a few thin black manga vibration strokes around the kettle body. The orange indicator light at the base has just gone dark. Keep the kettle, the counter, the tiles, the moonlight and the framing exactly. No text, no letters.
+- shows: клубы пара, кипит, огонёк погас
+
+### tea_pour
+Наливает кипяток (`interact(Drag)`, кадры `tea_pour_mid`, `tea_pour_full`): чайник ещё прямо над пустой чашкой.
+- gen: ref, 1216x832
+- time: night
+- refs: kitchen_kettle docs/characters/kuni/kuni-face.png
+- prompt: {STYLE} Close-up on the tiled kitchen counter at night, moonlight and the soft glow from the kettle: a white porcelain teacup on a white saucer in the lower middle of the picture, EMPTY, the string and small paper tag of a tea bag hanging over its rim. Above it on the right her small bare hand and bare forearm (the black shirt sleeve pushed up to the elbow) hold the electric kettle by its handle, still upright, its spout just above the cup, not pouring yet, a thin wisp of steam from the spout. Only her hand and forearm, no face. The light is ONLY cold silver moonlight from the kitchen window and the faint glow of the kettle: NO fireplace, NO fire, NO candles, NO lamps anywhere; behind is only the dark cream-tiled kitchen wall and the open shelves with white crockery, in deep shadow. {HANDS}
+- shows: чайник над пустой чашкой, её рука, пакетик
+- avoid: 0.30 0.45 0.35 0.45
+
+### tea_pour_mid
+Кадр наливания: чайник наклонён, струя кипятка, чашка наполовину.
+- gen: edit tea_pour
+- time: night
+- prompt: {EDIT_STYLE} Change only the kettle and the tea: her hand tilts the electric kettle forward and a steady clear stream of boiling water pours from its spout into the cup; the cup is half full of amber-brown tea rising round the tea bag, steam rising from the cup. Keep the cup's place, the saucer, the counter, the moonlight, her hand's look and the framing exactly. {HANDS}
+- shows: струя кипятка, чашка наполовину
+- avoid: 0.30 0.45 0.35 0.45
+
+### tea_pour_full
+Кадр наливания: чашка полная, чайник снова прямо.
+- gen: edit tea_pour
+- time: night
+- prompt: {EDIT_STYLE} Change only the kettle and the tea: the cup is now full to just under the rim of dark amber tea, steam curling from it, the tea bag tag still hanging over the rim; her hand has tilted the kettle back upright above the cup, a last drop at the spout. Keep the cup's place, the saucer, the counter, the moonlight, her hand's look and the framing exactly. {HANDS}
+- shows: полная чашка чая, пар
+- avoid: 0.30 0.45 0.35 0.45
+
+### tea_sugar_bowl
+Сахарница рядом с чашкой: выбор, сыпать ли сахар.
+- gen: ref, 1216x832
+- time: night
+- refs: tea_pour_full kitchen_kettle
+- prompt: {STYLE} Close-up from above at an angle onto the tiled kitchen counter at night, moonlight: the white porcelain teacup full of steaming dark amber tea on its saucer on the left, the tea bag gone; on the right a small round white porcelain sugar bowl with its lid set aside, full of white granulated sugar, a small silver teaspoon stuck in the sugar. No hands, no people. The light is ONLY cold silver moonlight from the kitchen window and the faint glow of the kettle: NO fireplace, NO fire, NO candles, NO lamps anywhere; behind is only the dark cream-tiled kitchen wall and the open shelves with white crockery, in deep shadow. {HANDS}
+- shows: полная чашка, сахарница с ложкой
+- avoid: 0.10 0.30 0.40 0.55
+
+### tea_sugar
+Ложка сахара в чай (каждая ложка — этот кадр, крупность разная).
+- gen: edit tea_sugar_bowl
+- time: night
+- prompt: {EDIT_STYLE} Add only her small bare hand (from the top right, bare forearm, a bit of the pushed-up black shirt sleeve at the edge) holding the silver teaspoon heaped with white sugar and tipping it over the cup: a little cascade of sugar grains falls into the tea with a few tiny ripples. Keep the cup, the tea, the saucer, the sugar bowl, the counter, the moonlight and the framing exactly. {HANDS}
+- shows: её рука сыплет ложку сахара в чай
+- avoid: 0.10 0.30 0.40 0.55
+
+### tea_stir_k
+Размешать (`interact(Stir)`, кадры `tea_stir_k_n/e/w`): ложка в чашке, её пальцы держат ручку, ложка внизу (6 часов).
+- gen: closeup tea_sugar_bowl 0.05 0.20 0.55 0.75
+- time: night
+- prompt: the same teacup full of dark amber tea on its saucer, close up from above at a steep angle, moonlight; her small bare fingers hold the handle of the silver teaspoon dipped in the tea, the bowl of the spoon at the NEAR side of the cup (the bottom of the cup in the picture, 6 o'clock). The round cup is in the middle and fills half of the picture width. Only moonlight, no candles, no fire. {HANDS}
+- shows: ложка в чашке, её пальцы
+- avoid: 0.25 0.25 0.50 0.50
+
+### tea_stir_k_n
+Кадр размешивания `tea_stir_k`: ложка у дальнего края (12 часов).
+- gen: edit tea_stir_k
+- time: night
+- prompt: {EDIT_STYLE} One change only: she is stirring the tea, and the bowl of the teaspoon is now at the FAR side of the cup (the top of the cup in the picture, 12 o'clock), her fingers reaching a little further over the cup. The tea surface swirls round the spoon in a soft spiral. Keep the cup, the saucer, the tea's colour, the counter, the moonlight, the camera and the framing exactly. Only her fingers and the teaspoon move, the spoon stays IN the tea. {HANDS}
+- avoid: 0.25 0.25 0.50 0.50
+
+### tea_stir_k_e
+Кадр размешивания `tea_stir_k`: ложка справа (3 часа).
+- gen: edit tea_stir_k
+- time: night
+- prompt: {EDIT_STYLE} One change only: she is stirring the tea, and the bowl of the teaspoon is now at the RIGHT side of the cup (3 o'clock in the picture), close to the rim. The tea surface swirls round the spoon in a soft spiral. Keep the cup, the saucer, the tea's colour, the counter, the moonlight, the camera and the framing exactly. Only her fingers and the teaspoon move, the spoon stays IN the tea. {HANDS}
+- avoid: 0.25 0.25 0.50 0.50
+
+### tea_stir_k_w
+Кадр размешивания `tea_stir_k`: ложка слева (9 часов).
+- gen: edit tea_stir_k
+- time: night
+- prompt: {EDIT_STYLE} One change only: she is stirring the tea, and the bowl of the teaspoon is now at the LEFT side of the cup (9 o'clock in the picture), the spoon's handle lying across the middle of the cup. The tea surface swirls round the spoon in a soft spiral. Keep the cup, the saucer, the tea's colour, the counter, the moonlight, the camera and the framing exactly. Only her fingers and the teaspoon move, the spoon stays IN the tea. {HANDS}
+- avoid: 0.25 0.25 0.50 0.50
+
+### tea_carry
+Несёт ему чай: тёмный холл, свет из кабинета, чашка на блюдце в обеих руках.
+- gen: edit hall_tail
+- time: night
+- refs: tea_pour_full docs/characters/kuni/kuni-shirt.png
+- prompt: {EDIT_STYLE} Change only the girl: she now walks slowly and carefully across the dark hall towards the lit study door at the right, seen from the side, carrying the white teacup on its saucer (the one in the second image, full of steaming tea) in both small bare hands in front of her chest, eyes on the cup so as not to spill, the sleeves of the big black shirt pushed up to her elbows, her tail held up for balance. Keep the dark hall, the golden light from the door gap on the floor, her face, hair and shirt exactly. {HANDS}
+- shows: несёт чашку обеими руками к кабинету
+- avoid: 0.62 0.33 0.18 0.62
+- kuni: 0.71 0.40

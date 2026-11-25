@@ -17,7 +17,7 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
     panel({ .rect = { 0.6f, 0, 0.4f, 0.45f }, .bg = img::ch1::tea_stir, .focus = { 0.5f, 0.45f } });
     sound("dishes");
     // co_await narrate("Чай. Две чашки. Ему лень вставать за сахаром, ей всё равно.", Point { 0.854f, 0.1919f });
-    co_await papik(Say { .text = "Сахара нет. Ну и ладно. Помешаю так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.47f, 0.17f }, .width = 0.6f, .tailAt = Point { 1.05f, 0.15f } });   // a column, still above the cup: 0.85 was a strip across the panel (w22 a)   // over the sofa, off the cup (the stir is on it); the trail out right to his hand with the spoon: under the cup it sat lower than «А имя у тебя есть?» read after it (w17 a)
+    co_await papik(Say { .text = "Положила две ложки, но не размешала. Пусть так и будет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.47f, 0.17f }, .width = 0.6f, .tailAt = Point { 1.05f, 0.15f } });   // a column, still above the cup: 0.85 was a strip across the panel (w22 a)   // over the sofa, off the cup (the stir is on it); the trail out right to his hand with the spoon: under the cup it sat lower than «А имя у тебя есть?» read after it (w17 a)
     co_await interact(gesture::Stir { .zone = { 0.3f, 0.41f, 0.36f, 0.18f }, .turns = 3,
                                       // the tea swirls under the spoon as it goes round (the flat tea_stir is before the stir)
                                       .frames = { img::ch1::tea_stir_n, img::ch1::tea_stir_e, img::ch1::tea_stir_w },
@@ -33,7 +33,7 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
 
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.3f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.15f, 1 } }, .bg = img::ch1::kuni_name_sparkle, .focus = { 0.48f, 0.3f }, .zoom = 1.8f });
     // sparkles drawn into the art (openrouter manpu), not fx(Fx::SPARKLE)
-    co_await kuni(Say { .text = "Куни", .at = Point { 0.225f, 0.175f }, .tailAt = Point { 0.625f, 0.4f } });
+    co_await kuni(Say { .text = "Куни", .at = Point { 0.3f, 0.25f }, .tailAt = Point { 0.625f, 0.4f } });
 
     panel({ .rect = { 0, 0.45f, 0.575f, 0.3f }, .quad = { { 0, 0 }, { 0.8696f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch1::tea_choke_sweat, .focus = { 0.5f, 0.4f } });
     sound("dishes");
@@ -58,11 +58,11 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
             co_await narrate("Ржёт до слёз. Из-за имени.", Point { 0.14f, 0.2f }, 0.22f);   // a column, as in English: two long Russian lines were a strip (w22 a)
             // the pout gets its own small panel (full-w8 leftovers): a box said it, the picture only smiled
             panel({ .rect = { 0, 0.42f, 1, 0.2f }, .bg = img::ch1::kuni_name_pout, .focus = { 0.48f, 0.3f }, .zoom = 1.9f });
-            co_await kuni(Say { .text = "Чё ржёшь-то, а?", .at = Point { 0.88f, 0.4f }, .width = 0.2f, .tailAt = Point { 0.73f, 0.55f } });   // after his laugh, not before the choice (the author, w22 a)
+            co_await kuni(Say { .text = "Чё ржёшь-то, а?", .at = Point { 0.9f, 0.4f }, .width = 0.2f, .tailAt = Point { 0.75f, 0.6375f } });   // after his laugh, not before the choice (the author, w22 a)
             co_await narrate("Она обижается на полсекунды.", Point { 0.15f, 0.7f });   // lower, under her line read first (w22 a)
             panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch1::kuni_name, .focus = { 0.48f, 0.35f } });
             co_await narrate("Потом улыбается тоже. Сама не знает чему.", Point { 0.85f, 0.23f }, 0.27f);   // lower and wider: at 0.14 its top crossed the gutter into the pout panel (w20 a)   // the right box first: nothing after it to its right or above (Story.NoBoxRightOfOrAboveAnEarlierOne)
-            co_await kuni(Say { .text = "Ты странный~", .at = Point { 0.33f, 0.47f }, .width = 0.21f, .tailAt = Point { 0.52f, 0.5f } });   // beside her face: low by the fire the tail ran half the panel
+            co_await kuni(Say { .text = "Ты странный~", .at = Point { 0.33f, 0.47f }, .width = 0.21f, .tailAt = Point { 0.525f, 0.425f } });   // beside her face: low by the fire the tail ran half the panel
         },
         [](ch1::NameOther) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch1::tea_choke, .focus = { 0.5f, 0.4f } });
@@ -75,7 +75,7 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
         },
         [](ch1::NamePretty) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch1::tea_choke, .focus = { 0.5f, 0.4f } });
-            co_await papik(Say { .text = "Красивое имя", .at = Point { 0.2872f, 0.175f }, .width = 0.225f, .tailAt = Point { 0.625f, 0.2875f } });
+            co_await papik(Say { .text = "Красивое имя", .at = Point { 0.2872f, 0.175f }, .width = 0.225f, .tailAt = Point { 0.525f, 0.2625f } });
             // co_await narrate("Лицо каменное. Ни одной мышцы не дрогнуло.", Point { 0.1449f, 0.2935f });
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch1::kuni_name_sparkle, .focus = { 0.48f, 0.3f } });
             co_await beat();

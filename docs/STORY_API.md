@@ -221,7 +221,7 @@ KN_SANDBOX(act1_said_hello) { co_await story::act1(story::SaidHello {}); }
 
 ```cpp
 panel({ .rect = { 0.6f, 0, 0.4f, 0.45f }, .bg = img::ch1::tea_stir });
-co_await papik.think("Сахара нет. Ну и ладно. Помешаю так.");   // подводка: что делать
+co_await papik.think("Положила две ложки, но не размешала. Пусть так и будет.");   // подводка: что делать
 co_await interact(gesture::Stir { .zone = { 0.3f, 0.41f, 0.36f, 0.18f }, .turns = 3 }, "размешать чай");
 ```
 

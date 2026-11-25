@@ -324,7 +324,7 @@
 
 ### tea_stir
 Его чай перед вопросом об имени: игрок размешивает его круговыми движениями (`kn::interact(gesture::Stir)`, зона —
-чашка). Сахара нет: ему лень вставать.
+чашка). Куня положила две ложки сахара и не размешала; он крутит ложку просто так, как фиджет.
 - gen: ref, 832x1216
 - refs: docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
 - prompt: {STYLE} Close-up seen from above at a steep angle of a white porcelain teacup full of dark amber tea on a white saucer, held on the man's bare knee in black trousers, by warm firelight in the living room of the second image (the old-gold velvet sofa and the fire blurred behind). His bare LEFT hand with the silver steel wristwatch holds the saucer; his bare RIGHT hand with a very thin delicate gold chain bracelet holds a small silver teaspoon dipped in the tea. The round cup is in the middle of the picture and fills a third of its width, the surface of the tea calm with the fire reflected in it. Only hands and forearms, bare (he is shirtless), no face. {HANDS}

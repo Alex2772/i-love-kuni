@@ -50,6 +50,7 @@ struct Bonds {
     // Fields in this order (designated initializers). Whose POV may move a field:
     //   Papik's chapters 1–8:  everything except kunisCharacterDevelopment;
     //   Kuni's interludes inv1–inv5: only kunisCharacterDevelopment (Papik only opens options for it, never moves it).
+    //   the one exception: the tea of II.5 (inv2::TeaRight/TeaWrong) moves papikBondToKuni (the author, 2026-11-25).
     int papikBondToKuni = 3;                    // 0..10   how close Papik is to Kuni: earned only by Papik. [Papik]
     int papikPerceivesKuniAsDaughter = 2;       // 0..10   he sees a daughter in her. [Papik]
     int kunisCharacterDevelopment = 0;          // -10..10 Kuni is her own (+) or convenient (−). [KUNI ONLY]

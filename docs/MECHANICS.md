@@ -97,6 +97,9 @@
 - **Тест:** `story/tests/PovTest.cpp` на каждом событии и прямом `L.add(...)` проверяет, что интерлюдии (`inv1`–`inv5`)
   не двигают `papikBondToKuni`/`papikPerceivesKuniAsDaughter`, а главы папика не двигают `kunisCharacterDevelopment`. Комментарии у полей `Bonds`/`Delta`
   (`story/src/story/events/Ledger.h`) говорят то же самое.
+- **Единственное исключение (автор, 2026-11-25):** чай в II.5 «Подсмотреть» (`ch2/Spy.cpp`). Это не ответ, а дело
+  её рук, и отвечает на него он сам: две ложки, не размешивать — «спасибо, Кунь <3», `papikBondToKuni +1`, ачивка
+  `HIS_TEA`; иначе сухое «спасибо.» и `−1` (`inv2::TeaRight`/`TeaWrong`, белый список в `PovTest.cpp`).
 - Таблицы выборов в `docs/chapters/*.md` писались до этого правила: если там у выбора папика стоит `kunisCharacterDevelopment`, ориентируйся
   на код (`events/*.h`) и `PovTest`, а не на таблицу.
 

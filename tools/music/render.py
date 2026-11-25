@@ -2547,6 +2547,135 @@ def achievement():
     return fade(x, 0.002, 0.6)[: n_samples(2.4)]
 
 
+# ---- the night kitchen: the kettle, the tea, the sugar ----
+
+def _plastic_click(rng, f=2400, decay=0.012, relay=True):
+    """One dry plastic switch click: a bandpassed noise snap, a short body knock, optionally a tiny relay tick after."""
+    n = n_samples(0.15)
+    t = t_axis(n)
+    snap = sos_filter(noise(n, int(rng.integers(1 << 30))), "bandpass", (f * 0.6, f * 2.2), 2) * np.exp(-t / decay)
+    body = np.sin(TAU * 520 * t) * np.exp(-t / 0.008) * 0.5 + np.sin(TAU * 1100 * t) * np.exp(-t / 0.004) * 0.3
+    x = snap + body
+    if relay:
+        k = n_samples(0.07)
+        tick = sos_filter(noise(n, int(rng.integers(1 << 30))), "bandpass", (3000, 6500), 2) * np.exp(-np.maximum(t - 0.07, 0) / 0.002) * (t >= 0.07) * 0.35
+        x = x + tick
+    return x
+
+
+def kettle_click():
+    """The plastic switch of the kettle flipped on (~0.15 s)."""
+    rng = np.random.default_rng(401)
+    x = _plastic_click(rng, 2400, 0.012, True)
+    return fade(x, 0.0003, 0.02)
+
+
+def kettle_boil():
+    """The kettle heating up to the boil (~4 s): a low hush, a rising hiss, then rolling bubbles; the switch snaps off."""
+    dur, off = 3.5, 3.25
+    n = n_samples(dur)
+    t = t_axis(n)
+    u = t / off
+    swell = np.clip(u, 0, 1) ** 1.6
+    # the hush of the water and the element, a soft low body
+    hush = sos_filter(noise(n, 410), "bandpass", (180, 900), 2) * (0.25 + 0.5 * swell)
+    # hiss rising with the heat (brightness fixed, level swells)
+    hiss = sos_filter(noise(n, 411), "bandpass", (2500, 6500), 2) * (0.04 + 0.35 * swell ** 1.3)
+    # pinging of the heating plastic: faint, early
+    # rolling bubbles from ~1.2 s, denser and louder to the end
+    rng = np.random.default_rng(412)
+    bub = np.zeros(n)
+    tt = 1.0
+    while tt < off:
+        p = np.clip((tt - 1.0) / (off - 1.0), 0, 1)
+        f0 = rng.uniform(140, 330) * (1 + 0.5 * p)
+        ln = n_samples(0.07)
+        tb = t_axis(ln)
+        sweep = f0 * (1 + 2.2 * tb / 0.07)
+        b = np.sin(TAU * np.cumsum(sweep) / SR) * np.exp(-tb / 0.02) * (1 - np.exp(-tb / 0.002))
+        i = n_samples(tt)
+        bub[i:i + ln] += b[: n - i] * (0.15 + 0.5 * p) * rng.uniform(0.5, 1.0)
+        tt += rng.exponential(0.22 - 0.17 * p) + 0.01
+    roll = sos_filter(noise(n, 413), "lowpass", 400, 2) * (0.3 + 0.7 * smooth_random(n, 24, seed=414, circular=False)) ** 2 * swell * 0.9
+    body = hush + hiss + bub * 1.2 + roll
+    env = np.clip(t / 0.3, 0, 1)
+    gate = np.where(t < off, 1.0, np.exp(-(t - off) / 0.05) * 0.0 + 0.0)  # sound ends at the click
+    gate = np.where(t < off, 1.0, np.exp(-(t - off) / 0.15))
+    body = sos_filter(body, "lowpass", 7000, 2) * env * gate
+    rng2 = np.random.default_rng(415)
+    off_click = np.zeros(n)
+    c = _plastic_click(rng2, 2000, 0.014, False)
+    i = n_samples(off)
+    off_click[i:i + len(c)] += c[: n - i] * 1.6
+    # the water ticks down after the click
+    x = body * 0.55 + off_click
+    return fade(x, 0.15, 0.2)
+
+
+def tea_pour():
+    """Hot water from the kettle into a porcelain cup (~1.5 s): the stream rises in pitch as the cup fills."""
+    dur = 1.5
+    n = n_samples(dur)
+    t = t_axis(n)
+    u = t / dur
+    rng = np.random.default_rng(420)
+    stream = sos_filter(noise(n, 421), "bandpass", (500, 4500), 2)
+    flutter = 0.75 + 0.25 * np.clip(smooth_random(n, 60, seed=422, circular=False), -1, 1)
+    env = np.clip((t - 0.05) / 0.12, 0, 1) * np.clip((dur - t) / 0.3, 0, 1) ** 1.2
+    # resonant column in the cup: a narrowband whistle-free "glug" rising with fill (formant sweep)
+    f = 330 + 900 * u ** 1.2
+    ph = np.cumsum(f) / SR * TAU
+    col = np.sin(ph) * (0.5 + 0.5 * np.sin(TAU * 17 * t + 1.0)) * 0.12 + np.sin(ph * 2.01) * 0.04
+    # sweep the noise band upwards too: carve with a moving comb-ish lowpass by crossfading two bands
+    low = sos_filter(noise(n, 423), "bandpass", (300, 1500), 2)
+    high = sos_filter(noise(n, 424), "bandpass", (1500, 5500), 2)
+    sweepmix = low * (1 - u) + high * u
+    liquid = (stream * 0.35 + sweepmix * 0.7) * flutter
+    # the soft splash at the start
+    sp_n = n_samples(0.25)
+    ts = t_axis(sp_n)
+    splash = sos_filter(noise(sp_n, 425), "bandpass", (700, 5000), 2) * np.exp(-ts / 0.05) * (1 - np.exp(-ts / 0.004))
+    x = (liquid + col) * env
+    x[:sp_n] += splash * 0.9
+    # a faint porcelain ring from the cup
+    ring = porcelain(rng, 1900, 0.18, 0.5)[: n_samples(0.5)] * 0.05
+    x[n_samples(0.03):n_samples(0.03) + len(ring)] += ring
+    x = sos_filter(x, "lowpass", 8000, 2)
+    return fade(room(x, 0.25, 0.1)[: n_samples(1.6)], 0.004, 0.2)
+
+
+def sugar_pour(take):
+    """A heaped teaspoon of sugar tipped into the tea (~0.5 s): a grainy crystalline patter, a small plip at the end."""
+    rng = np.random.default_rng(430 + 7 * take)
+    dur = (0.48, 0.55, 0.42)[take]
+    n = n_samples(dur)
+    t = t_axis(n)
+    u = t / dur
+    # grains: a dense random shower of tiny ticks, front-loaded and thinning out
+    rate = (1500, 1250, 1700)[take]
+    dens = (1 - u) ** (1.2 + 0.4 * take) * np.clip(u / 0.04, 0, 1)
+    ticks = (rng.random(n) < dens * rate / SR).astype(float) * rng.uniform(0.3, 1.0, n)
+    ker_n = n_samples(0.004)
+    kt = t_axis(ker_n)
+    f_k = (4200, 3600, 4800)[take]
+    ker = np.sin(TAU * f_k * kt) * np.exp(-kt / 0.0008)
+    grains = np.convolve(ticks, ker)[:n]
+    grains = sos_filter(grains, "bandpass", (1800, 9000), 2)
+    # the paper-like whisper of the pour under the grains
+    sh = sos_filter(noise(n, 431 + take), "bandpass", (3000, 8000), 2) * dens ** 0.7 * 0.12
+    # grains hitting the tea: a few soft low plips
+    plips = np.zeros(n)
+    for _ in range(3 + take):
+        i = n_samples(rng.uniform(0.05, dur * 0.85))
+        ln = n_samples(0.05)
+        tp = t_axis(ln)
+        f0 = rng.uniform(500, 900)
+        p = np.sin(TAU * np.cumsum(f0 * (1 + 3 * tp / 0.05)) / SR) * np.exp(-tp / 0.012)
+        plips[i:i + ln] += p[: n - i] * rng.uniform(0.1, 0.25)
+    x = grains * 1.0 + sh + plips
+    return fade(room(x, 0.2, 0.1), 0.003, 0.08)[:n]
+
+
 RACE_QUIETER = 20 * np.log10(0.8)   # dB: -20 % of the amplitude, the race's sounds
 
 SFX = {
@@ -2554,6 +2683,8 @@ SFX = {
     "spoon_done": (spoon_done, -4.0),
     "porcelain_lid": porcelain_lid, "pendulum_nudge": pendulum_nudge,
     **{f"glass_wipe_{k + 1}": (lambda k=k: glass_wipe(k), -9.0) for k in range(3)},
+    "kettle_click": (kettle_click, -4.0), "kettle_boil": (kettle_boil, -9.0), "tea_pour": (tea_pour, -6.0),
+    **{f"sugar_pour_{k + 1}": (lambda k=k: sugar_pour(k), -9.0) for k in range(3)},
     "fur_rub": (fur_rub, -9.0), "pencil_strike": (pencil_strike, -6.0),
     "key_turn": key_turn, "airbrush": (airbrush, -9.0), "laptop_shut": laptop_shut,
     "keys": keys, "backspace": backspace, "enter": enter, "fans_to_rain": fans_to_rain,

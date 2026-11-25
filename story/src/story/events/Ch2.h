@@ -276,6 +276,27 @@ struct SpyGrey {   // «принести господину чай и спрос
 };
 using Spy = std::variant<SpyTea, SpySaw, SpyGrey, SpyNotThere>;
 
+// II.5 SpyTea: the cup she brings him. Made right (two spoons, not stirred: «чай: две ложки, НЕ размешивать») he says
+// «спасибо, Кунь <3», otherwise a dry «спасибо.». ⚠ The only Kuni pick that moves papikBondToKuni (the author,
+// 2026-11-25: his tea is his, she earns it with her hands, not with words); the exception is listed in PovTest.cpp.
+struct TeaRight {   // no «Он это запомнит.» toast: the achievement HIS_TEA is the card (ch2 is at its toast limit)
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+struct TeaWrong {
+    static constexpr Delta delta { .papikBondToKuni = -1 };
+};
+using Tea = std::variant<TeaRight, TeaWrong>;
+
+/// The cup as she made it: right only with two spoons and no stirring.
+struct Cup {
+    int spoons = 0;
+    bool stirred = false;
+    [[nodiscard]] constexpr Tea tea() const noexcept {
+        if (spoons == 2 && !stirred) return TeaRight {};
+        return TeaWrong {};
+    }
+};
+
 // II.6 📝
 struct DiaryEge {
     static constexpr Diary diary = Diary::EGE;

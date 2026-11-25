@@ -32,6 +32,10 @@ std::vector<std::string> linesOf(const fs::path& p) {
 
 bool isKuniNamespace(const std::string& ns) { return ns.rfind("inv", 0) == 0; }
 
+/// Kuni's events the author let move Papik's field on purpose (2026-11-25): the tea she makes for him in II.5 is a
+/// deed, not an answer, and he answers it «спасибо, Кунь <3» or a dry «спасибо.». Nothing else, ever.
+const std::set<std::string> KUNI_DEEDS_FOR_PAPIK = { "inv2::TeaRight", "inv2::TeaWrong" };
+
 }   // namespace
 
 /// Typed events: `static constexpr Delta delta { ... }` inside `namespace invN` is Kuni's, inside `namespace chN` Papik's.
@@ -52,6 +56,7 @@ TEST(Pov, EventDeltasMoveOnlyTheFieldsOfTheirOwnPov) {
             const bool papikField = lines[i].find(".papikBondToKuni") != std::string::npos || lines[i].find(".papikPerceivesKuniAsDaughter") != std::string::npos;
             const bool kuniField = lines[i].find(".kunisCharacterDevelopment") != std::string::npos;
             if (kuni) {
+                if (KUNI_DEEDS_FOR_PAPIK.count(ns + "::" + cur)) continue;
                 EXPECT_FALSE(papikField) << e.path().string() << ":" << i + 1 << ": " << ns << "::" << cur
                                          << " is Kuni's pick but moves papikBondToKuni/papikPerceivesKuniAsDaughter (Papik's fields)";
             } else {

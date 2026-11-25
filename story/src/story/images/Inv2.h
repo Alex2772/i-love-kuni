@@ -18,7 +18,22 @@ KN_IMAGE(inv2, grey_glove_pale);   // the same, her own small fair hand under th
 KN_IMAGE(inv2, hall_tail);         // the dark hall at the study door, light from it, tail down
 KN_IMAGE(inv2, over_shoulder);     // over his shoulder: his phone in the dark (screen)
 KN_IMAGE(inv2, tea_left);          // a cup of tea left by his elbow
-KN_IMAGE(inv2, tray_formula);      // she stands stiff with an empty tray, he looks at a cup that is not his tea
+KN_IMAGE(inv2, knock_door);        // she knocked: in his shirt in the study door, empty hands, a blank servant's smile
+// II.5 the tea she makes herself in the night kitchen (author 2026-11-25)
+KN_IMAGE(inv2, kitchen_kettle);    // the night kitchen, her finger over the kettle switch (Tap)
+KN_IMAGE(inv2, kettle_close);      // the kettle on: its light glows, no steam yet
+KN_IMAGE(inv2, kettle_wait);       // she waits by it, head back, bored
+KN_IMAGE(inv2, kettle_boil);       // it boils: clouds of steam, the light off
+KN_IMAGE(inv2, tea_pour);          // the kettle over the empty cup (Drag)
+KN_IMAGE(inv2, tea_pour_mid);      // pouring, half full
+KN_IMAGE(inv2, tea_pour_full);     // full cup, kettle upright
+KN_IMAGE(inv2, tea_sugar_bowl);    // the cup and the sugar bowl with a spoon
+KN_IMAGE(inv2, tea_sugar);         // her hand tips a spoon of sugar in
+KN_IMAGE(inv2, tea_stir_k);        // the spoon in the cup at 6 o'clock (Stir)
+KN_IMAGE(inv2, tea_stir_k_n);
+KN_IMAGE(inv2, tea_stir_k_e);
+KN_IMAGE(inv2, tea_stir_k_w);
+KN_IMAGE(inv2, tea_carry);         // she carries the cup across the dark hall to the study
 KN_IMAGE(inv2, notebook_page);     // close straight down on the left page, her pen at the edge: the entry in big handwriting (QA w3/w4 №3)
 KN_IMAGE(inv2, notebook_dawn);     // the notebook on the blanket, a pen, dawn light: she has just written a line
 

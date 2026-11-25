@@ -57,7 +57,7 @@ inline const kn::Achievement EARS_BACK {
 
 // --- gestures (kn::gesture::Overdo, gesture::Find::firstTry: the game window gives them, the story never waits) ---------
 
-/// Ch. 1 «Имя»: the tea stirred 30 turns without lifting the finger, 3 are needed (ch1/Name.cpp). There is no sugar.
+/// Ch. 1 «Имя»: the tea stirred 30 turns without lifting the finger, 3 are needed (ch1/Name.cpp). Two spoons she left unstirred: he stirs for the fidget, not the sugar.
 inline const kn::Achievement SUGAR_DISSOLVED {
     .id = "sugar_dissolved",
     .title = "Сахар давно растворился",
@@ -102,6 +102,15 @@ inline const kn::Achievement BEAT_E2E4 {
     .description = "Выиграйте у e2e4 в крестики-нолики",
     .icon = { .image = img::inv2::ttt_table, .focus = { 0.5f, 0.5f } },
     .hint = "e2e4 тоже ошибается.",
+};
+
+/// Interlude II «Подсмотреть»: the tea made for him the way he drinks it, two spoons and not stirred (ch2/Spy.cpp).
+inline const kn::Achievement HIS_TEA {
+    .id = "his_tea",
+    .title = "Две ложки, не размешивать",
+    .description = "Сделайте Папику чай так, как он пьёт",
+    .icon = { .image = img::inv2::tea_left, .focus = { 0.4f, 0.55f }, .zoom = 2.f },   // the cup at his elbow
+    .hint = "Он пьёт его по-своему.",
 };
 
 /// Interlude II: the tic-tac-toe match against e2e4 lost (ch2/Chess.cpp): «буду делать вид что поддалась».
@@ -288,7 +297,7 @@ inline kn::MachineAchievements machine() {
 
 /// All of the above, in the order of the «Концовки» screen of the main menu (src/main.cpp).
 inline const auto ALL = std::to_array({
-    THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, BEAT_E2E4, LOST_TO_E2E4,
+    THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, HIS_TEA, BEAT_E2E4, LOST_TO_E2E4,
     GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
     FIVE_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL,
 });

@@ -884,3 +884,43 @@ TEST(Director, MatchKeepsACoroutineLambdaAliveUntilItsSceneEnds) {
     EXPECT_TRUE(seenAlive) << "the overload set died with match()'s full expression, before its scene ran";
 }
 
+
+namespace {
+/// A story edited after the chapter save: the options swapped places and a page grew a click before the second chapter.
+Scene<> editedTwoChapters() {
+    co_await chapter({ .title = "Глава 1" });
+    co_await alice("раз");
+    co_await alice("вставили позже");
+    co_await choice<Shrugged>({
+        { .text = "Новый вариант", .pick = Shrugged {} },
+        { .text = "Налево", .pick = Shrugged {} },
+    });
+    co_await alice("два");
+    co_await chapter({ .title = "Глава 2" });
+    co_await bob("тут");
+}
+}   // namespace
+
+/// «К началу главы» lands on the card of that chapter, not on the click count the save was written with.
+TEST(Director, ChapterSaveSurvivesStoryEdits) {
+    // written when «Налево» was the first option and the card was the 4th click
+    const Position saved { .choices = { { .index = 0, .text = "Налево" } }, .steps = 3 };
+    Director d;
+    auto r = d.startAtChapter(editedTwoChapters, saved, "Глава 2");
+    EXPECT_FALSE(d.replayDiverged());
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    ASSERT_TRUE(d.page().chapterTitle);
+    EXPECT_EQ(*d.page().chapterTitle, "Глава 2");
+    ASSERT_EQ(d.position().choices.size(), 1u);
+    EXPECT_EQ(d.position().choices[0].index, 1u) << "the choice follows its text to its new place";
+}
+
+/// A plain save follows a moved option by its text too.
+TEST(Director, ReplayFindsMovedOption) {
+    const Position saved { .choices = { { .index = 0, .text = "Налево" } }, .steps = 3 };
+    Director d;
+    d.start(editedTwoChapters, &saved);
+    EXPECT_FALSE(d.replayDiverged());
+    ASSERT_EQ(d.position().choices.size(), 1u);
+    EXPECT_EQ(d.position().choices[0].index, 1u);
+}

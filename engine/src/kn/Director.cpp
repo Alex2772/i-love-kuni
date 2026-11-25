@@ -54,6 +54,7 @@ void Director::reset() {
     mReplay.reset();
     mReplayChoice = 0;
     mReplayDiverged = false;
+    mReplayChapter.reset();
     mDraws = 0;
     mMinigames = 0;
     mMinigame = false;
@@ -71,6 +72,36 @@ StepResult Director::start(Entry entry, const Position* resume) {
     if (resume) mReplay = *resume;
     mPending.newPage = true;
     return run();
+}
+
+StepResult Director::startAtChapter(Entry entry, const Position& choices, AString chapter) {
+    Position replay { .choices = choices.choices, .steps = ALL_STEPS };
+    reset();
+    mEntry = std::move(entry);
+    {
+        CurrentGuard guard(this);
+        mRoot.emplace(mEntry());
+    }
+    mResume = mRoot->handle();
+    mReplay = std::move(replay);
+    mReplayChapter = std::move(chapter);
+    mPending.newPage = true;
+    return run();
+}
+
+AOptional<size_t> Director::replayedOption(const ChoiceRecord& rec) const {
+    if (mChoiceStyle.indexIsValue()) {
+        // a race result: any number, guarded by the one option
+        if (!mOptions.empty() && mOptions[0] == rec.text) return size_t(rec.index);
+        return std::nullopt;
+    }
+    if (rec.index < mOptions.size() && mOptions[rec.index] == rec.text) return size_t(rec.index);
+    if (const auto it = std::ranges::find(mOptions, rec.text); it != mOptions.end()) return size_t(it - mOptions.begin());
+    return std::nullopt;   // reworded: the player chooses again
+}
+
+bool Director::atReplayChapter() const {
+    return mReplayChapter && mReplayChoice == mReplay->choices.size() && mPage.chapterTitle == *mReplayChapter;
 }
 
 StepResult Director::advance() {
@@ -127,17 +158,16 @@ StepResult Director::run() {
         if (!mReplay) break;
 
         // replaying a save: pass recorded inputs without showing anything
+        if (mWait == Wait::CLICK && atReplayChapter()) break;
         if (mWait == Wait::CLICK && mSteps < mReplay->steps) {
             ++mSteps;
             continue;
         }
         if (mWait == Wait::CHOICE && mReplayChoice < mReplay->choices.size()) {
-            const auto& rec = mReplay->choices[mReplayChoice];
-            const bool value = mChoiceStyle.indexIsValue();
-            if ((value || rec.index < mOptions.size()) && mOptions[value ? 0 : rec.index] == rec.text) {
+            if (const auto option = replayedOption(mReplay->choices[mReplayChoice])) {
                 ++mReplayChoice;
-                mChoices.push_back(rec);
-                mChosen = rec.index;
+                mChoices.push_back({ .index = uint32_t(*option), .text = mOptions[mChoiceStyle.indexIsValue() ? 0 : *option] });
+                mChosen = *option;
                 continue;
             }
         }
@@ -146,8 +176,10 @@ StepResult Director::run() {
 
     if (mReplay) {
         // Stopped before consuming the whole log: the story was edited since the save. Stay where we are.
-        mReplayDiverged = mReplayChoice < mReplay->choices.size() || (mWait == Wait::CLICK && mSteps < mReplay->steps);
+        mReplayDiverged = mReplayChapter ? !atReplayChapter()
+                                         : mReplayChoice < mReplay->choices.size() || (mWait == Wait::CLICK && mSteps < mReplay->steps);
         mReplay.reset();
+        mReplayChapter.reset();
         mPending.toasts.clear();   // already seen before the save
         mPending.achievements.clear();   // stored when it was got, before the save
         mPending.sounds.clear();

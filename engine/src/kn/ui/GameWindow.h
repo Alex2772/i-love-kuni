@@ -78,7 +78,8 @@ public:
     bool newGame(const AString& entry = {});
 
     /// Starts `slot.entry` and replays it to `slot.position`.
-    bool load(const SaveSlot& slot);
+    /// With `chapter` (a chapter save), the replay reads on to that chapter's card whatever the slot's click count.
+    bool load(const SaveSlot& slot, AOptional<AString> chapter = std::nullopt);
 
     /// Only the page on the window: no menu, no quick menu strip, the page gets the whole window (`--dump`).
     void prepareForDump();

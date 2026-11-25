@@ -212,7 +212,7 @@ void GameWindow::guarded(F&& f) {
 
 bool GameWindow::newGame(const AString& entry) { return load({ .entry = entry, .position = {} }); }
 
-bool GameWindow::load(const SaveSlot& slot) {
+bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
     auto fn = resolve(slot.entry);
     if (!fn) {
         ALogger::err(LOG_TAG) << "no such entry: \"" << slot.entry << "\"";
@@ -231,7 +231,8 @@ bool GameWindow::load(const SaveSlot& slot) {
     setOverlay(nullptr);
     bool fresh = slot.position == Position {};
     guarded([&] {
-        auto result = mDirector.start(*fn, fresh ? nullptr : &slot.position);
+        auto result = chapter && !fresh ? mDirector.startAtChapter(*fn, slot.position, std::move(*chapter))
+                                        : mDirector.start(*fn, fresh ? nullptr : &slot.position);
         if (mDirector.replayDiverged()) {
             ALogger::warn(LOG_TAG) << "the story changed since the save; resumed at the last matching point";
         }
@@ -291,7 +292,7 @@ void GameWindow::advance() {
 }
 
 void GameWindow::startSkip(bool toggled) {
-    if (!mPersist.skipUnlocked() || mEdit || mState != "game") return;
+    if (!mPersist.skipUnlocked() || mState != "game") return;
     mSkipToggled = mSkipToggled || toggled;
     if (!mSkipTimer) {
         mSkipTimer = _new<ATimer>(std::chrono::milliseconds(60));   // Ren'Py's skip delay is 75 ms
@@ -321,7 +322,9 @@ void GameWindow::skipTick() {
     advance();
     mSkipStep = false;
     mGame->skipAnimations();
-    if (mState != "game" || !mClickSeen) stopSkip();   // the first new line is shown and read
+    // the first new line is shown and read; `--edit` marks only the first click of a page seen and the author knows
+    // the text: the skip there runs on to a choice
+    if (mState != "game" || (!mClickSeen && !mEdit)) stopSkip();
 }
 
 void GameWindow::updateSkipButton() {

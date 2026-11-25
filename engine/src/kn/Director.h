@@ -92,6 +92,10 @@ public:
     /// Starts the story from the beginning; with `resume`, replays it up to that position.
     StepResult start(Entry entry, const Position* resume = nullptr);
 
+    /// Replays the choices of `choices` and reads on to the card of `chapter`: a chapter save survives story edits
+    /// that add or drop clicks before it (its step count is not trusted).
+    StepResult startAtChapter(Entry entry, const Position& choices, AString chapter);
+
     /// The player clicked (only valid in Wait::CLICK).
     StepResult advance();
 
@@ -258,6 +262,12 @@ private:
     AOptional<Position> mReplay;
     size_t mReplayChoice = 0;
     bool mReplayDiverged = false;
+    AOptional<AString> mReplayChapter;   // startAtChapter: the card the replay stops at
+
+    /// The option a recorded choice picks now: the same text wherever it moved; none if it was reworded.
+    [[nodiscard]] AOptional<size_t> replayedOption(const ChoiceRecord& rec) const;
+    /// startAtChapter: the replay is on its card with every recorded choice made.
+    [[nodiscard]] bool atReplayChapter() const;
 
     StepResult run();
     void reset();

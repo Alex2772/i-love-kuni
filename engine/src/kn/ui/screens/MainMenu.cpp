@@ -136,9 +136,9 @@ void GameWindow::showChapters() {
     mState = "chapters";
     _<AViewContainer> list = Vertical {};
     for (const auto& [title, slot] : mPersist.chapterSaves) {
-        list->addView(ui::mangaButton(mFont, tr(title), [this, slot = slot] {
-            throughBlack([this, slot] {
-                if (!load(slot)) showMenu();
+        list->addView(ui::mangaButton(mFont, tr(title), [this, slot = slot, title = title] {
+            throughBlack([this, slot, title] {
+                if (!load(slot, title)) showMenu();
             });
         }));
     }

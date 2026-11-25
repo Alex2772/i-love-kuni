@@ -213,6 +213,7 @@ private:
     _<ATimer> mSkipTimer;         // runs while skipping
     bool mSkipToggled = false;    // on until turned off (button, Tab); otherwise only while Ctrl is held
     bool mClickSeen = false;      // the click on screen had been shown before it came now
+    bool mMouse = false;          // the last press was a mouse click, not a tap: «Пропуск (ctrl)»
     void skipTick();
     void updateSkipButton();
     /// The buttons of the quick menu strip in the current language.

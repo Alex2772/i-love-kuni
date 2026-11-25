@@ -80,6 +80,14 @@ GameWindow::GameWindow(GameConfig config)
         ALogger::info(LOG_TAG) << "edit: " << status;
         mGame->setEditStatus(status);
     });
+    // the mouse has Ctrl to hint on «Пропуск», a finger does not. `pressed` comes before the press goes down to the
+    // views, and the strip is laid out at once: the press on the button itself finds the new one in place and clicks
+    connect(pressed, [this](APointerIndex index) {
+        const bool mouse = !index.isFinger();
+        if (std::exchange(mMouse, mouse) == mouse) return;
+        updateSkipButton();
+        mHud->forceUpdateLayoutRecursively();
+    });
     connect(keyDown, [this](AInput::Key key) {
         if (key == AInput::TAB) {
             if (mSkipToggled) stopSkip();
@@ -337,7 +345,7 @@ void GameWindow::skipTick() {
 void GameWindow::updateSkipButton() {
     mSkipSlot->removeAllViews();
     if (!mPersist.skipUnlocked()) return;
-    mSkipSlot->addView(ui::smallButton(mFont, tr("Пропуск"), [this] {
+    mSkipSlot->addView(ui::smallButton(mFont, mMouse ? tr("Пропуск (ctrl)") : tr("Пропуск"), [this] {
         if (mSkipToggled) stopSkip();
         else startSkip(true);
     }, skipping()));

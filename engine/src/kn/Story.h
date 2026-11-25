@@ -370,7 +370,10 @@ struct ClickerSwing {
 /// shape (the background is cropped in a tall one, so nobody stands in it).
 struct ClickerFigure {
     Ref<Image> image;
-    Ref<Image> hit;   // the hero's frame at each click (his punch), on the same canvas as `image` so they line up
+    // the hero's frames at each click, his punch, on the same canvas as `image` so they line up: the left fist for the left
+    // mouse button or a tap on the left half of the window, the right one for the right button or the right half
+    Ref<Image> hitLeft;
+    Ref<Image> hitRight;
 };
 
 /// The black card a fight opens with instead of the fade (kn::clicker), on the first beat of its music (ClickerArgs::music):

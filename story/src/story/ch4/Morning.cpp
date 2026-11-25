@@ -65,7 +65,7 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
     const auto fight = co_await clicker({
         .background = img::ch4::clicker_hall_empty,
         .foe = img::ch4::foe_laziness,
-        .hero = { .image = img::ch4::clicker_papik, .hit = img::ch4::clicker_papik_punch },
+        .hero = { .image = img::ch4::clicker_papik, .hitLeft = img::ch4::clicker_papik_punch_left, .hitRight = img::ch4::clicker_papik_punch_right },
         .witness = { .image = img::ch4::clicker_kuni },
         .name = "лень",
         .stats = ch4::LAZINESS,
@@ -98,10 +98,10 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
     }
     L.apply(ch4::LazinessWon {});
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
-    co_await papik(Say { .text = "Не. Не сегодня.", .at = Point { 0.43f, 0.22f }, .width = 0.2f, .tailAt = Point { 0.2f, 0.42f } });
+    co_await papik(Say { .text = "Не. Не сегодня.", .at = Point { 0.4f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.25f, 0.375f } });
     co_await narrate("Он снимает кроссовки.", Point { 0.3f, 0.9f }, 0.28f);   // over his back, under his words
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni_stone, .focus = { 0.6f, 0.4f } });
-    co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.26f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.35f } });
+    co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.375f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.35f } });
     co_return ch4::AirbrushStay {};
 }
 
@@ -113,9 +113,9 @@ Scene<> ch4HomeDay() {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.35f } });
     co_await narrate("В мастерской сегодня без него. Он варит кофе, она стоит рядом и комментирует.", Point { 0.84f, 0.15f }, 0.28f);   // on the copper hood
     co_await kuni(Say { .text = "ты уверен, что это съедобно?", .at = Point { 0.17f, 0.2f }, .width = 0.28f, .tailAt = Point { -0.05f, 0.3f } });   // she is beside him, off the frame
-    co_await kuni(Say { .text = "выглядит, как будто я в это плюнула. хотя я не плюю, я культурная.", .at = Point { 0.17f, 0.5f }, .join = true, .width = 0.3f, .noTail = true });   // one cloud with the first, on the window
+    co_await kuni(Say { .text = "выглядит, как будто я в это плюнула. хотя я не плюю, я культурная.", .at = Point { 0.16f, 0.5f }, .join = true, .width = 0.3f, .noTail = true });   // one cloud with the first, on the window
     // the sister, as sarcastic as she is (author 2026-11-23: «:D» is her signature)
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch4::phone, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch4::phone, .focus = { 0.535f, 0.3018f }, .zoom = 2.1735f });
     screen(sc::chat("15:20", { { "Ира", "ну и где ты? я так и знала :D" } }));
     sound("buzz");
     co_await narrate("Днём пишет Ира.", Point { 0.5f, 0.06f }, 0.4f);
@@ -126,7 +126,7 @@ Scene<> ch4HomeDay() {
     co_await kuni(Say { .text = "давай, придумай что-нибудь получше, чем «заболел»", .at = Point { 0.32f, 0.39f }, .join = true, .width = 0.6f, .noTail = true });
 
     page();
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::ch4::phone, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::ch4::phone, .focus = { 0.5466f, 0.38f }, .zoom = 1.783f });
     screen(sc::chat("15:22", { { .from = "→ Ира", .text = "заболел", .mine = true }, { "Ира", "ага. ленью :D" },
                                { "Ира", "в следующую субботу не придёшь — приеду сама. с пирогом" } }));
     co_await narrate("Он всё равно пишет «заболел».", Point { 0.55f, 0.075f }, 0.55f);   // over the phone, off its clock and the sent «заболел»

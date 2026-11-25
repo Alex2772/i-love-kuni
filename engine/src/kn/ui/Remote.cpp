@@ -180,15 +180,17 @@ void startRemoteDebug(const _<GameWindow>& window) {
         });
     remote->registerFunction(
         "game.clicker",
-        "arguments: { hits?: int, giveUp?: bool, finish?: \"won\"|\"gave_up\"|\"timeout\" } - hits the foe that many "
-        "times (in the middle of him), presses the button under him or ends the fight at once (timeout: the clock runs out, "
+        "arguments: { hits?: int, hand?: \"left\"|\"right\", giveUp?: bool, finish?: \"won\"|\"gave_up\"|\"timeout\" } - "
+        "hits the foe that many times (in the middle of him, with that fist, left by default), presses the button under him or ends the fight at once (timeout: the clock runs out, "
         "he swings); returns { phase, hp, maxHp, hits, timeLeft } or {} when no clicker is on",
         [weak](const AJson& args) {
             auto w = weak.lock();
             auto fight = w ? w->clicker() : nullptr;
             if (!fight) return AFuture<AJson>::fromValue(AJson {});
             if (args.contains("hits")) {
-                for (int i = 0; i < args["hits"].asInt(); ++i) fight->hitMiddle();
+                const auto hand = args.contains("hand") && args["hand"].asString() == "right" ? ui::ClickerView::Hand::RIGHT
+                                                                                              : ui::ClickerView::Hand::LEFT;
+                for (int i = 0; i < args["hits"].asInt(); ++i) fight->hitMiddle(hand);
             }
             if (args.contains("giveUp") && args["giveUp"].asBool()) fight->giveUp();
             if (args.contains("finish")) {

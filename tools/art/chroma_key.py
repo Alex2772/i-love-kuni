@@ -12,7 +12,7 @@ the figure (ch4/foe_laziness_windup), half green, so the key makes them half tra
     python3 -I tools/art/chroma_key.py --largest green.png data/img/ch4/foe_laziness_windup.webp 1200
 
 `--keep-frame` keeps the whole canvas instead of trimming it to the sprite: the frames of one animation, generated on
-one canvas size (ch4/clicker_papik and clicker_papik_punch), stay aligned.
+one canvas size (ch4/clicker_papik and clicker_papik_punch_right), stay aligned.
 """
 import sys
 from collections import deque

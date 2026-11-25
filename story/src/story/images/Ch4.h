@@ -10,7 +10,8 @@ KN_IMAGE(ch4, clicker_hall);   // the hall towards the green front door, Papik s
 KN_IMAGE(ch4, foe_laziness);   // «лень»: the white brute of the «bigger fish» meme, maniac mask, nailed bat on his shoulder (cutout)
 KN_IMAGE(ch4, clicker_hall_empty);    // clicker_hall with nobody in it: the clicker's background
 KN_IMAGE(ch4, clicker_papik);         // him from clicker_hall, cut out (green screen), the same light
-KN_IMAGE(ch4, clicker_papik_punch);   // the same canvas: his right fist thrown forward
+KN_IMAGE(ch4, clicker_papik_punch_right);   // the same canvas: his right fist thrown forward
+KN_IMAGE(ch4, clicker_papik_punch_left);   // the same canvas: his left fist (the watch) thrown across at him
 KN_IMAGE(ch4, clicker_kuni);          // her by the door of clicker_hall, cut out
 KN_IMAGE(ch4, foe_laziness_windup);   // the clock ran out: the bat straight up over his head in both hands
 KN_IMAGE(ch4, foe_laziness_swing);    // it comes down at you

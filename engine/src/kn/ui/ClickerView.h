@@ -4,7 +4,8 @@
 /// The screen fades to black, the foe comes up over the background with his name written on him and his HP bar over the
 /// top, healing itself. Every click on the screen is a hit: the number it took flies up from the finger, an ink burst,
 /// a thwack, the foe flinches and goes red for a blink (Clicker Heroes), and the hero in front (ClickerArgs::hero, from
-/// behind) throws a punch at him; the witness (ClickerArgs::witness) watches from behind the foe. Down, he sinks and fades; the game's white button in the middle (setGiveUpButton)
+/// behind) throws a punch at him: the left mouse button or a tap on the left half is his left fist, the right button or
+/// the right half his right one (a mouse player clicking only the left button is told to use the right one too); the witness (ClickerArgs::witness) watches from behind the foe. Down, he sinks and fades; the game's white button in the middle (setGiveUpButton)
 /// lets him win at any moment. A minute on the clock (ClickerArgs::timeLimit) under the bar, red and ticking in its last
 /// ten seconds: not beaten by then, he swings at you (ClickerArgs::swing, frame by frame), a smash that shakes the screen
 /// white, and black at once: GAVE_UP, as the button. Then the screen fades to black and `onDone(outcome)` is called; the
@@ -42,8 +43,11 @@ public:
     /// The way out («…а, ну его»), the game's own button (ui::mangaButton, made by the window with its font): shown in the
     /// middle under him while the fight is on; its click is not a hit.
     void setGiveUpButton(_<AView> button);
-    /// aui-remote: a hit on the middle of him, as a click there.
-    void hitMiddle();
+    /// Which fist a click throws.
+    enum class Hand { LEFT, RIGHT };
+
+    /// aui-remote: a hit on the middle of him, as a click there with `hand`.
+    void hitMiddle(Hand hand = Hand::LEFT);
     /// The give-up button pressed (it and aui-remote call it).
     void giveUp();
     /// aui-remote: ends at once with `outcome` (WON knocks him out first, then he sinks as usual).
@@ -101,6 +105,9 @@ private:
     Clock::time_point mPhaseStart = Clock::now();
     Clock::time_point mLastTick = Clock::now();
     AOptional<Clock::time_point> mLastHit;   // he flinches since
+    Hand mLastHand = Hand::LEFT;             // of that hit: the hero's punch frame
+    unsigned mLeftButtonHits = 0;            // mouse clicks of the left button, with no right one yet: the hint asks for it
+    bool mRightButtonUsed = false;
     float mGhost = 0;                        // the light part of the bar that runs after the hp
     AVector<Popup> mPopups;
     AVector<Clock::time_point> mClicks;   // the hits of the last CPS_WINDOW
@@ -122,7 +129,9 @@ private:
     /// Clicks a second, of the last two seconds.
     [[nodiscard]] float cps();
     [[nodiscard]] float dice();
-    void strike(glm::vec2 at);
+    /// The fist of a press, counting the mouse player's left-button clicks for the hint.
+    [[nodiscard]] Hand handOf(const APointerPressedEvent& event);
+    void strike(glm::vec2 at, Hand hand);
     void tick();
     /// The swing frame shown now (SWING, SMASH), if any.
     [[nodiscard]] const ClickerSwing* swingFrame() const;

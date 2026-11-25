@@ -34,6 +34,7 @@ constexpr auto SMASH = 450ms;          // the blow lands: white, shake
 constexpr auto BLACKOUT = 1200ms;      // and then nothing (the ringing in the ears)
 constexpr int TICKING = 10;            // the clock goes red and ticks for its last seconds
 constexpr auto HINT = 2500ms;          // «жми на него» under the bar, until the first hit or this long into the fight
+constexpr unsigned ONE_BUTTON = 8;     // left mouse clicks with no right one, and the hint asks for the right one too
 constexpr std::array HIT_SOUNDS = { "clicker_hit_1", "clicker_hit_2", "clicker_hit_3" };
 
 const AColor BACKDROP { 0.13f, 0.12f, 0.14f };     // no picture yet
@@ -60,7 +61,7 @@ ClickerView::ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio,
     mGhost = mFight.hp();
     mImages.onLoaded = [this] { redraw(); };
     std::set<AString> keys;
-    for (const auto& image : { mArgs.background, mArgs.foe, mArgs.hero.image, mArgs.hero.hit, mArgs.witness.image }) {
+    for (const auto& image : { mArgs.background, mArgs.foe, mArgs.hero.image, mArgs.hero.hitLeft, mArgs.hero.hitRight, mArgs.witness.image }) {
         if (image) keys.insert(ImageCache::key(AString(image->id), Tone::NONE));
     }
     for (const auto& frame : mArgs.swing) {
@@ -150,11 +151,12 @@ void ClickerView::setPaused(bool paused) {
     redraw();
 }
 
-void ClickerView::strike(glm::vec2 at) {
+void ClickerView::strike(glm::vec2 at, Hand hand) {
     if (mPhase != Phase::FIGHT || mPausedAt) return;
     tick();   // the healing up to this moment first, then the hit
     const auto hit = mFight.hit(dice(), dice());
     mLastHit = Clock::now();
+    mLastHand = hand;
     mClicks.push_back(*mLastHit);
     const AString number = "-" + AString::number(int(std::lround(hit.amount)));
     mPopups.push_back({ .text = hit.crit ? number + "!" : number, .at = at, .crit = hit.crit, .since = Clock::now(),
@@ -189,7 +191,7 @@ void ClickerView::placeGiveUp(ARenderContext ctx) {
     renderChildren(ctx);
 }
 
-void ClickerView::hitMiddle() { strike(mGeometry.foePos + mGeometry.foeSize * glm::vec2(0.5f, 0.45f)); }
+void ClickerView::hitMiddle(Hand hand) { strike(mGeometry.foePos + mGeometry.foeSize * glm::vec2(0.5f, 0.45f), hand); }
 
 void ClickerView::giveUp() {
     if (!open()) return;
@@ -224,7 +226,20 @@ void ClickerView::onPointerPressed(const APointerPressedEvent& event) {
                glm::all(glm::lessThan(event.position, glm::vec2(v->getPosition() + v->getSize())));
     };
     if (on(mGiveUp)) return;
-    strike(event.position);
+    strike(event.position, handOf(event));
+}
+
+ClickerView::Hand ClickerView::handOf(const APointerPressedEvent& event) {
+    // a finger: the half of the window it tapped (four fingers on a phone, two per fist)
+    if (event.pointerIndex.isFinger()) return event.position.x < float(getSize().x) * 0.5f ? Hand::LEFT : Hand::RIGHT;
+    // a mouse: its button. Both are clicked hard (the author's ~13 a second, story/tests/ClickerTest.cpp), and the one
+    // who clicks only the left one is told about the right
+    if (event.asButton == AInput::RBUTTON) {
+        mRightButtonUsed = true;
+        return Hand::RIGHT;
+    }
+    if (mPhase == Phase::FIGHT && !mPausedAt) ++mLeftButtonHits;
+    return Hand::LEFT;
 }
 
 void ClickerView::tick() {
@@ -352,13 +367,15 @@ void ClickerView::drawFoe(IRenderer& render, const Geometry& g) {
 
 void ClickerView::drawHero(IRenderer& render, const Geometry& g) {
     // a click is his punch: the punch frame for a blink, his body thrown into it, back to his stance in PUNCH
-    const bool punching = mLastHit && since(*mLastHit) < secs(PUNCH) && mArgs.hero.hit;
+    const auto& punch = mLastHand == Hand::LEFT ? mArgs.hero.hitLeft : mArgs.hero.hitRight;
+    const bool punching = mLastHit && since(*mLastHit) < secs(PUNCH) && punch;
     glm::vec2 pos = g.heroPos;
     if (mLastHit) {
+        // forward and up, at him: both fists go at him
         const float k = 1.f - glm::clamp(since(*mLastHit) / secs(PUNCH), 0.f, 1.f);
         pos += glm::vec2(HERO_LUNGE.x, -HERO_LUNGE.y) * g.heroSize * draw::easeOutBack(k);
     }
-    image(render, punching ? mArgs.hero.hit : mArgs.hero.image, pos, g.heroSize);
+    image(render, punching ? punch : mArgs.hero.image, pos, g.heroSize);
 }
 
 void ClickerView::drawBar(IRenderer& render, const Geometry& g) {
@@ -427,6 +444,15 @@ void ClickerView::drawHud(IRenderer& render) {
         const float a = 0.65f + 0.35f * std::sin(phaseTime() * 5.f);
         text(render, mGeometry.barPos + glm::vec2(mGeometry.barSize.x * 0.5f, mGeometry.barSize.y * 3.9f), tr("жми на него!"),
              u * 0.04f, AColor(1.f, 1.f, 1.f, a), true, AColor(0, 0, 0, 0.85f * a));
+        return;
+    }
+    if (mLeftButtonHits >= ONE_BUTTON && !mRightButtonUsed) {
+        // a mouse player on the left button alone: the right one is the other fist, until he clicks it
+        const float a = 0.65f + 0.35f * std::sin(phaseTime() * 5.f);
+        AColor ink = CPS_INK;
+        ink.a = a;
+        text(render, mGeometry.barPos + glm::vec2(mGeometry.barSize.x * 0.5f, mGeometry.barSize.y * 3.9f),
+             tr("Используй правую кнопку тоже!"), u * 0.04f, ink, true, AColor(0, 0, 0, 0.85f * a));
     }
 }
 

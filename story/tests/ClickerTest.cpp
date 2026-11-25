@@ -1,6 +1,10 @@
 // The pace of the clickers (kn::clicker, story::Energy; author 2026-11-24): «лень» at the front door of ch6 is only just
 // beaten under the minute by the author's calm 5 clicks a second at full strength (two thumbs on a phone win easily); the workshop spends so much of it that a fight of Moscow's size after it can be done,
 // but only clicking hard. Played here click by click with seeded dice, as kn::ui::ClickerView plays it.
+//
+// Reference paces the clickers' difficulty is reckoned against (the author's own record, 2026-11-25): both mouse buttons
+// hit, so a PC player clicking hard with LMB and RMB does ~13 clicks a second, and an iPhone tapped with four fingers
+// does ~30. RMB evens out PC and phone a little.
 #include <gtest/gtest.h>
 
 #include "story/events/Ch4.h"

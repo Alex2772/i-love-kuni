@@ -70,6 +70,14 @@ His face at the kitchen island in the morning: his own frame for the ■■■�
 - avoid: 0.38 0.03 0.25 0.42
 - papik: 0.50 0.22
 
+### papik_kitchen_stir
+His nervous stir under «Одиннадцать сообщений» at breakfast (ch3 Breakfast, «звяк-звяк-звяк»): he stirs his tea for the fidget, not the sugar (the author, 2026-11-25); in papik_kitchen the frame had no spoon at all.
+- gen: edit papik_kitchen
+- time: morning
+- prompt: {EDIT_STYLE} Change only his hands and the cup. Exactly two hands, two arms, no third hand anywhere. His RIGHT hand with the very thin gold chain bracelet (on the LEFT of the picture, the hand that held the cup) now holds a small silver teaspoon in the tea by its handle and stirs it round and round absent-mindedly, the spoon clearly visible in the cup, the cup standing on its saucer on the island. His LEFT hand with the silver steel wristwatch (on the RIGHT of the picture) rests flat on the island beside the saucer exactly as before, it does not move, a small swirl on the surface of the tea, thin black manga motion lines circling around the spoon in the cup. He still looks across the island to the right with the same sleepy deadpan face, one eyebrow slightly raised. Everything else stays exactly the same: his hair, the black shirt, the chain, the watch, the cup and saucer, the kitchen, the grey morning light. No text, no letters, no speech bubbles.
+- avoid: 0.38 0.03 0.25 0.42
+- papik: 0.50 0.22
+
 ### spoon_base
 Основа `spoon` (рука была его, с часами; отражение не перевёрнуто, reader review full-w1-B п.12).
 - gen: ref, 1216x832
@@ -225,6 +233,29 @@ His face at the kitchen island in the morning: his own frame for the ■■■�
 - papik: 0.62 0.32
 - kuni: 0.25 0.30
 
+### study_night_laugh
+`ch2/Nika`, низ 2-й страницы: «Он смеётся. Негромко.» было плашкой над тем же общим планом, что открывал сцену. Смех
+нарисован, плашка убрана; следующая страница — Куня в дверях, которого он не видит.
+- purpose: он смеётся над шуткой Ники, тихо, один в ночном кабинете
+- needs: study_night_call
+- gen: edit study_night_call
+- time: night
+- prompt: {EDIT_STYLE} One change only: the man at the desk is now laughing quietly: he leans back a little in the chair, his head tilted down and turned slightly to the left so a sliver of his face in profile shows (closed eyes, a wide grin), one hand raised to his mouth, his shoulders shaking, with a few short thin black manga shake lines beside his shoulders and head. He still wears the dark over-ear headset. Keep everything else exactly as it is: the room, the Oracle machine in the corner, the green lamp, the candles, the blank laptop screen, his black shirt, the night light, the camera and the framing. {HANDS} No text, no letters, no logos.
+- avoid: 0.35 0.35 0.30 0.35
+- papik: 0.60 0.53
+
+### plaid_door_hanging
+`ch2/Nika`: «Плед на ручку. Колокольчик она держит пальцем, чтоб не звякнул.» было плашкой над повешенным пледом без неё.
+Теперь это видно: она вешает плед и зажимает колокольчик в горсти (несколькими пальцами), чтобы не звенел: с одним указательным казалось, что она нарочно брынькает.
+- purpose: она оставляет ему плед и уходит тихо, чтобы он не услышал
+- needs: plaid_door
+- gen: edit plaid_door
+- time: night
+- prompt: {EDIT_STYLE} One change only: the girl in the doorway now hangs the folded red-green plaid blanket over the handle of the open door with one hand, and with her other hand she cups the small golden bell on her black choker: three fingers wrapped gently around it and pressing it flat against her throat, the bell almost hidden inside her loosely closed hand, clearly holding it still so it cannot ring (not touching or flicking it with a single fingertip, no pointing finger), her ears lowered, her eyes still on the man's back, a quiet sad little face. Keep exactly as they are: her long dark navy-blue hair with lighter sky-blue ends, her blue eyes, her oversized black shirt, the man at the desk seen from behind, the chair, the open laptop, the green banker's lamp, the candle, the study, the door, the warm hall light, the camera angle. {HANDS} No text, no letters.
+- avoid: 0.12 0.15 0.22 0.55; 0.45 0.15 0.40 0.45
+- papik: 0.62 0.32
+- kuni: 0.25 0.30
+
 ### plaid_door_hung
 Та же панель, но Куни в дверях уже нет («Плед на двери. Тёплый ещё», `ch2/Nika`): она ушла, плед висит на ручке.
 - gen: edit plaid_door
@@ -232,6 +263,15 @@ His face at the kitchen island in the morning: his own frame for the ■■■�
 - prompt: {EDIT_STYLE} Remove the girl completely: nobody stands in the open doorway any more, only the empty doorway with the warm light of the hall behind it. The folded red-green plaid blanket now hangs over the door handle of the open west door, in plain view, nobody holds it. Keep exactly as they are: the man at the desk seen from behind, the chair, the laptop, the green banker's lamp, the candle, the study, the door, the lighting and the camera angle. No other person anywhere.
 - avoid: 0.12 0.15 0.22 0.55; 0.45 0.15 0.40 0.45
 - papik: 0.62 0.32
+
+### plaid_door_take
+`ch2/Nika`, ветка «не писать Нике»: «Он берёт с ручки плед» было плашкой над пледом на ручке и им за столом.
+- purpose: он закрыл ноутбук, встал и берёт её плед: выбрал дом
+- needs: plaid_door_hanging
+- gen: edit plaid_door_hung
+- time: night
+- prompt: {EDIT_STYLE} The man has got up from the desk: the dark wooden chair now stands empty and pushed back, the laptop on the desk is CLOSED (a thin flat grey slab, no screen, no glow). He ({HIM}, {SHIRT}) now stands at the open west door on the left, in three-quarter view from behind, lifting the folded red-green plaid blanket off the door handle with both hands, his head bowed, looking down at the plaid, a soft tired face. Keep exactly as they are: the study, the green banker's lamp, the candle, the door, the empty doorway with the warm light of the hall behind it, the lighting and the camera angle. No other person anywhere. {HANDS} No text, no letters.
+- avoid: 0.40 0.05 0.55 0.40
 
 ## 3.5 Мука
 
@@ -359,6 +399,25 @@ Her request comes in the evening (`ch3/Mei`): ch4/mei_profile behind the phone h
 - prompt: {EDIT_STYLE} Change only the room behind the phone: it is late evening, the tall windows are dark deep blue night outside, the room is lit warmly by the fireplace and candles only. Keep exactly as they are: the hand, the sleeve, the wristwatch, the phone and the photo on its screen (the woman by a bright window, unchanged). No text, no letters, no numbers, no logos, no watermark. {IPHONE}
 - avoid: 0.28 0.16 0.44 0.66
 - screen: 0.36 0.37 0.285 0.265
+
+### papik_phone_eve
+«херасе.» (`ch2/Mei`, after the 19:20 chat): his own face over the phone, he cannot believe a girl wrote first.
+- purpose: his reaction to Mei writing first, shown on his face, not in a caption
+- gen: ref, 832x1216
+- time: evening
+- refs: phone_evening docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png docs/locations/mansion/living.webp
+- prompt: {STYLE} The same evening living room as in the first and fourth images: dark deep blue night with rain in the tall windows, the room lit warmly only by the fireplace and a few candles. Medium close-up, head and shoulders, of the man from the second and third images ({HIM}, {SHIRT}) sitting alone on the old-gold velvet sofa, holding the smartphone low in his LEFT hand (silver wristwatch), the phone seen from the back, its screen light faintly on his face. He stares at the phone with his eyes wide, eyebrows raised high, mouth slightly open: a stunned, disbelieving face. His face in the upper middle of the frame, empty dark wall and window space above and to the sides of his head. No other people, no cat. {HANDS} {IPHONE}
+- papik: 0.50 0.35
+- shows: он один на диване вечером; телефон в руке; ошарашенное лицо
+
+### papik_phone_eve_squint
+«с каких пор тянки первыми пишут?»: the same frame, the shock gone into suspicion.
+- gen: edit papik_phone_eve
+- time: evening
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} Change only his face: his eyes narrowed into a suspicious squint, one eyebrow raised high, the other drawn down, lips pressed into a skeptical crooked line, his head tilted slightly. Keep exactly as they are: his hair, the shirt, the hand with the phone, the wristwatch, the room, the light, the camera.
+- papik: 0.50 0.35
+- needs: papik_phone_eve
 
 
 ## Дозаказ после читательского прогона full-w1-B (текст требовал кадра, которого не было)

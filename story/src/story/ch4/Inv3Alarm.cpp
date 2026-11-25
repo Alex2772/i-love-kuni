@@ -47,10 +47,10 @@ Scene<inv3::Phrase> inv3Alarm(Ledger& L) {
     // the study door she listens at: the uniform will lie here (Inv3Potion.cpp, floor_stack is this door)
     panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::inv3::study_door, .focus = { 0.4f, 0.45f } });   // the big frame: she listens
     co_await narrate("Кабинет заперт. Под дверью свет: он опять не выключил. Ни звука.", Point { 0.8441f, 0.2213f }, 0.3f);   // he sleeps in the bedroom since two: whose light it is, said (reader review w10 c, both readers)
-    co_await kuni(Say { .text = "писать некому.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.19f }, .tailAt = Point { 0.36f, 0.32f } });   // a step under the box top: level with it, the order was unclear (w17 c)
+    co_await kuni(Say { .text = "писать некому.", .kind = BubbleKind::THOUGHT, .at = Point { 0.7601f, 0.475f }, .tailAt = Point { 0.5625f, 0.4375f } });   // a step under the box top: level with it, the order was unclear (w17 c)
 
     // the glass close, not the wide shot: that one is on the pages before and after (Story.NoFrameIsStuckForThreePages)
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::inv3::kuni_phone_glass, .focus = { 0.5f, 0.4f } });
+    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::inv3::kuni_phone_glass, .focus = { 0.4888f, 0.3226f }, .zoom = 1.219f });
     screen({ .kind = ScreenKind::PHONE, .title = "03:17", .notifications = { { "nowarm", "я не заслуживаю тепла" } } });
     co_await narrate("Из чатов отвечает только nowarm. Как будто это она сама себе пишет.", Point { 0.855f, 0.22f }, 0.27f);   // a column on the dark wall top right, above her right hand: low left it covered the hand holding the phone (w16 c)
 
@@ -72,7 +72,7 @@ Scene<inv3::Phrase> inv3Alarm(Ledger& L) {
         screen(diary({ "…" }));
         co_await narrate("Она стирает черновик. Если не записать, оно, может быть, не случилось. Может быть.", Point { 0.16f, 0.12f });
     }
-    co_await kuni(Say { .text = "интересно, что он про меня пишет. когда я не вижу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.125f, 0.72f }, .width = 0.21f, .tailAt = Point { 0.1f, 0.92f } });   // up: the last dot of the trail hung under the frame (w20 c)   // her own hands: she is off the bottom; the dots end inside the frame, below it they hung off the page (layout pass 1); a column left of her hand, off the thumb (w16 c)
+    co_await kuni(Say { .text = "интересно, что он про меня пишет. когда я не вижу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.125f, 0.72f }, .width = 0.21f, .tailAt = Point { 0.1875f, 0.9875f } });   // up: the last dot of the trail hung under the frame (w20 c)   // her own hands: she is off the bottom; the dots end inside the frame, below it they hung off the page (layout pass 1); a column left of her hand, off the thumb (w16 c)
     co_return phrase;
 }
 

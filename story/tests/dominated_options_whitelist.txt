@@ -16,10 +16,10 @@ ch4::OnlyOption: OnlyDodge < OnlySadly
 ch4::NikaCall: NikaAdvice < NikaHeard
 ch4::NikaCall: NikaWhy < NikaHeard
 ch4::NikaCall: NikaWhy < NikaAdvice
-ch4::Yara: YaraWatch < YaraHelmet
 ch4::Evening: EveningPortrait < EveningFireplace
 ch4::NotReal: NotRealList14 < NotRealNoticed
 ch4::Airbrush: AirbrushStay < AirbrushGo
+ch4::Doubt: DoubtStay < DoubtGo   # like Airbrush: home cuts the workshop, Irina's circle and Yara out (author 2026-11-25)
 inv3::Freeze: FreezeStill < FreezeBlow
 inv3::Freeze: FreezeServe < FreezeStill
 inv3::Freeze: FreezeServe < FreezeBlow
@@ -31,6 +31,10 @@ ch7::Hood: HoodMonth < HoodPaint
 ch7::YaraFuture: FutureBack < FutureOpen
 ch7::Mei: MeiInvest < MeiPlay
 ch7::Moscow: MoscowLater < MoscowInvite
+ch7::MoscowOffer: MoscowLater < MoscowInvite
+# «(купить билет)» gives nothing itself: it is the fight with «переезд», and only beating it is MoscowBuy (ch7/Nika.cpp)
+ch7::MoscowOffer: MoscowLater < MoscowTry
+ch7::MoscowOffer: MoscowTry < MoscowInvite
 ch7::Meow: MeowNobody < MeowKuni
 ch2::Master: MasterStop < MasterAnything
 ch2::Dare: DareVarya < DareRefuse

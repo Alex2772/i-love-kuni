@@ -14,6 +14,7 @@ KN_IMAGE(ch5, kitchen_shirt_sweat);   // kitchen_shirt, caught lying: a sweat dr
 KN_IMAGE(ch5, kitchen_shirt_cat);
 KN_IMAGE(ch5, kitchen_shirt_bell);   // kitchen_shirt after the choker: the bell at her throat   // the same, the cat on the windowsill turns his head to her
 KN_IMAGE(ch5, choker_neck);     // his fingers at the clasp on her neck, the bell
+KN_IMAGE(ch5, choker_hand);   // 5.8 «А кто тогда?» by hand: she presses his palm to her throat under the bell, evening bedroom
 KN_IMAGE(ch5, choker_self);   // 5.1 «Отдать в руки»: she fastens it herself, his hand going back
 // 5.2 the key
 KN_IMAGE(ch5, key);             // his key ring, one old copper key

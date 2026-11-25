@@ -17,12 +17,12 @@ Scene<> forwards(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::phone_night, .focus = { 0.5f, 0.5f } });
     screen(sc::chat("19:02", { { "Барсук", "ты Нике не писал? она спрашивала, куда ты делся" } }));
     sound("buzz");
-    co_await narrate("Он ей больше не писал. Не со зла. Просто не знал, как второй раз.", Point { 0.8000f, 0.1517f });
+    co_await narrate("Он ей больше не писал. Не со зла. Просто не знал, как второй раз.", Point { 0.85f, 0.2f });
     L.apply(ch4::BarsukForwards {});
     screen(sc::chat("19:20", { { "nika", "эй. ты пропал. живой?" }, { "nika", "созвонимся? мне надо выговориться" } }));
     sound("buzz");
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::phone_night_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1198f });   // close-up: the page was short
-    co_await narrate("Через двадцать минут она пишет сама.");
+    co_await narrate("Через двадцать минут она пишет сама.", Point { 0.8579f, 0.146f });
 }
 
 /// The answer page's call frame: her face follows the answer (author: one face for the whole call).
@@ -31,23 +31,23 @@ void answerFrame(const Image& face) { panel({ .rect = { 0, 0, 1, 0.4f }, .bg = f
 Scene<> advice() {
     answerFrame(img::ch4::nika_call_sheepish);   // «кивает куда-то мимо камеры»
     co_await papik(Say { .text = "Напиши научруку письмо по пунктам, и…", .at = Point { 0.84f, 0.2f }, .tailAt = Point { 1.1f, 0.2f } });   // off the call
-    co_await nika(Say { .text = "да. да, я знаю.", .at = Point { 0.16f, 0.12f }, .tailAt = Point { 0.4f, 0.26f } });
+    co_await nika(Say { .text = "да. да, я знаю.", .at = Point { 0.16f, 0.12f }, .tailAt = Point { 0.325f, 0.2375f } });
     co_await narrate("Голос становится тише.", Point { 0.1548f, 0.4291f });
 }
 
 Scene<> heard() {
     answerFrame(img::ch4::nika_call_laugh);
     co_await papik(Say { .text = "Это пиздец", .at = Point { 0.8325f, 0.125f }, .tailAt = Point { 1.1f, 0.125f } });   // off the call, as in advice()
-    co_await nika(Say { .text = "вот да!", .at = Point { 0.825f, 0.32f }, .tailAt = Point { 0.6f, 0.32f } });
+    co_await nika(Say { .text = "вот да!", .at = Point { 0.825f, 0.32f }, .tailAt = Point { 0.65f, 0.45f } });
     co_await narrate("Она говорит ещё десять минут. Он молчит и кивает.", Point { 0.775f, 0.7179f }, 0.375f);
-    co_await nika(Say { .text = "спасибо. мне никто так не говорит.", .at = Point { 0.1905f, 0.79f }, .tailAt = Point { 0.42f, 0.56f } });   // higher: the English cloud ran over the frame bottom (layout pass 1)
+    co_await nika(Say { .text = "спасибо. мне никто так не говорит.", .at = Point { 0.1905f, 0.79f }, .tailAt = Point { 0.3875f, 0.6375f } });   // higher: the English cloud ran over the frame bottom (layout pass 1)
 }
 
 Scene<> why() {
     answerFrame(img::ch4::nika_call_frown);   // «Она хмурится»
     co_await papik(Say { .text = "А зачем ты мне это рассказываешь?", .at = Point { 0.83f, 0.2f }, .tailAt = Point { 1.1f, 0.2f } });   // off the call, as in advice()
-    co_await nika(Say { .text = "…не знаю. думала, тебе можно.", .at = Point { 0.15f, 0.15f }, .tailAt = Point { 0.4f, 0.28f } });
-    co_await narrate("Она хмурится. Не обиженно. Будто проверяет, всё ли с ним в порядке.");
+    co_await nika(Say { .text = "…не знаю. думала, тебе можно.", .at = Point { 0.15f, 0.15f }, .tailAt = Point { 0.3375f, 0.275f } });
+    co_await narrate("Она хмурится. Не обиженно. Будто проверяет, всё ли с ним в порядке.", Point { 0.1815f, 0.7174f });
 }
 
 }   // namespace
@@ -61,9 +61,9 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::nika_call_annoyed, .focus = { 0.5f, 0.4f } });
     co_await narrate("Вечер. Видеосвязь с Никой.", Point { 0.8568f, 0.1f });
     co_await nika(Say { .text = "научрук правит одно и то же третий раз. Савельев. ненавижу.", .at = Point { 0.18f, 0.17f }, .width = 0.36f, .tailAt = Point { 0.38f, 0.3f } });   // wider, and the joined one lower: the English second cloud covered «I hate him» (layout pass 1)
-    co_await nika(Say { .text = "мать хочет «нормальную работу». фриланс платит «за спасибо».", .at = Point { 0.14f, 0.56f }, .join = true, .noTail = true });   // touching the first in Russian too: apart it read as a second, tailless cloud (w28 p10)
+    co_await nika(Say { .text = "мать хочет «нормальную работу». фриланс платит «за спасибо».", .at = Point { 0.1377f, 0.725f }, .join = true, .tailAt = Point { 0.2f, 0.25f } });   // touching the first in Russian too: apart it read as a second, tailless cloud (w28 p10)
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch4::nika_call, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
-    co_await nika(Say { .text = "а в дискорде ко мне слетаются задроты", .at = Point { 0.72f, 0.1f }, .tailAt = Point { 0.56f, 0.24f } });
+    co_await nika(Say { .text = "а в дискорде ко мне слетаются задроты", .at = Point { 0.72f, 0.1f }, .width = 0.55f, .tailAt = Point { 0.55f, 0.275f } });
     co_await narrate("Он ведь тоже задрот. Она знает. Ей, кажется, норм.", Point { 0.68f, 0.84f }, 0.62f);   // a column, not a strip (letterer lz2)
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch4::nika_call_sheepish, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
     co_await nika(Say { .text = "…извини. я чё-то вывалила.", .at = Point { 0.3f, 0.1f }, .tailAt = Point { 0.44f, 0.24f } });

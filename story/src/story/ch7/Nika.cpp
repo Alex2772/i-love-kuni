@@ -2,11 +2,125 @@
 // (Kuni helps pack, his black shirt goes into the bag), «посмотрим» (she's just tired of waiting), or «приезжай ты».
 #include "Parts.h"
 #include "Screens.h"
+#include "story/Achievements.h"
 #include "story/images/Ch7.h"
 
 using namespace kn;
+using namespace std::chrono_literals;
 
 namespace story {
+
+namespace {
+
+/// The IRL Papik on the arena of his room, from behind (ClickerArgs::hero).
+const ClickerFigure IRL_PAPIK { .image = img::ch7::clicker_papik_irl, .hitLeft = img::ch7::clicker_papik_irl_punch_left,
+                                .hitRight = img::ch7::clicker_papik_irl_punch_right };
+
+/// «одиночество»: the boss after «переезд», on a page of his own, so the one who lost replays him from the history
+/// (his card there) without «переезд» and the talk before him. Beaten: «читериш?».
+Scene<clicks::Outcome> aloneFight(Ledger& L) {
+    minigame(true, "Одиночество", MinigameBy::PAPIK);
+    page();
+    music("fear_alone");   // on the beat of the talk's loop: its card waits for it
+    const auto fight = co_await clicker({
+        .background = img::ch7::clicker_irl_room_empty,
+        .foe = img::ch7::foe_alone,
+        .hero = IRL_PAPIK,
+        .name = "одиночество",
+        .stats = ch7::ALONE,
+        .damage = Energy::hit(L.energy),
+        .giveUp = "…а, ну его",
+        .beaten = "повержено!",
+        .swing = {
+            { .image = img::ch7::foe_alone_windup, .scale = 1.25f, .nameY = 0.5f, .hold = 420ms },
+            { .image = img::ch7::foe_alone_swing, .scale = 1.05f, .nameY = 0.32f, .hold = 110ms },
+            { .image = img::ch7::foe_alone_impact, .scale = 1.15f, .nameY = 0.24f, .hold = 90ms },
+        },
+        .intro = ClickerIntro { .title = "УЕХАТЬ ОТ СВОИХ" },
+        .music = "fear_alone",
+        .strength = float(L.energy),
+    });
+    minigame(false);
+    if (fight == clicks::Outcome::WON) achievement(achievements::CHEATIN);
+    co_return fight;
+}
+
+/// The ticket on the screen and «переезд» in the way (a clicker, author 2026-11-25). Beaten: MoscowBuy; after the
+/// workshop the one after him lands and talks (ClickerSequel), and only beating him too buys the ticket. Lost, let win or
+/// «ладно, ты прав»: «посмотрим» after all.
+Scene<ch7::Moscow> moveFight(Ledger& L) {
+    const bool workshop = L.moments.has(Moment::LAZINESS_BEATEN);
+    AOptional<ClickerSequel> sequel;
+    if (workshop) {
+        // the talk on the arena: the lines are the author's (2026-11-25); the music grows with it, stem by stem
+        AVector<ClickerLine> lines {
+            { .text = "ты же пошёл на аэрографию." },
+            { .text = "ты сделал над собой огромное усилие." },
+            { .text = "ты хочешь это..." },
+            { .text = "...потерять?" },
+            { .who = ClickerLine::Who::HERO, .text = "замолчи!", .layers = { { .stem = "theme", .level = 0.6f } } },
+        };
+        if (L.moments.has(Moment::AWKWARDNESS_BEATEN)) {
+            lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
+        }
+        lines << ClickerLine { .text = "Останься в своём городе.", .layers = { { .stem = "theme", .level = 1 } } };
+        lines << ClickerLine { .text = "Тебе же придётся привыкать к новому городу." };
+        sequel = ClickerSequel {
+            .heroLine = "Почему я слышу музыку босса?",
+            .music = "fear_moscow_talk",
+            .heroLayers = { { .stem = "pulse", .level = 1 } },
+            .foe = img::ch7::foe_alone,
+            .landing = img::ch7::foe_alone_landing,
+            .landLayers = { { .stem = "drums", .level = 1 }, { .stem = "riff", .level = 1 } },
+            .lines = std::move(lines),
+            .fight = "Я ТЕБЯ УЕЕЕБУ!!",
+            .backDown = "ладно, ты прав. останусь здесь",
+        };
+    }
+    minigame(true, "Переезд", MinigameBy::PAPIK);
+    page();
+    music("fear_moscow");   // the clicker restarts it with its card
+    auto fight = co_await clicker({
+        .background = img::ch7::clicker_irl_room_empty,
+        .foe = img::ch7::foe_moscow,
+        .hero = IRL_PAPIK,
+        .name = "переезд",
+        .stats = ch7::MOVE,
+        .damage = Energy::hit(L.energy),
+        .giveUp = "…а, ну его",
+        .beaten = "повержен!",
+        .swing = {
+            { .image = img::ch7::foe_moscow_windup, .scale = 1.2f, .nameY = 0.45f, .hold = 420ms },
+            { .image = img::ch7::foe_moscow_swing, .scale = 1.05f, .nameY = 0.3f, .hold = 110ms },
+            { .image = img::ch7::foe_moscow_impact, .scale = 1.15f, .nameY = 0.22f, .hold = 90ms },
+        },
+        .intro = ClickerIntro { .title = "ПЕРЕЕХАТЬ В МОСКВУ" },
+        .music = "fear_moscow",
+        .strength = float(L.energy),
+        .reward = Energy::MOSCOW,
+        .sequel = std::move(sequel),
+    });
+    minigame(false);
+    if (fight == clicks::Outcome::WON || fight == clicks::Outcome::FIGHT_ON || fight == clicks::Outcome::BACK_DOWN) {
+        L.apply(ch7::MoveBeaten {});
+    }
+    if (fight == clicks::Outcome::FIGHT_ON) fight = co_await aloneFight(L);
+    if (fight == clicks::Outcome::WON) {
+        L.apply(ch7::MoscowBuy {});
+        co_return ch7::MoscowBuy {};
+    }
+    music("jump");
+    // the fear won: the ticket is not paid, the phone goes face down
+    page();
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.38f }, .zoom = 1.5f });
+    screen(screens7::phone("00:12", { { "Москва · сегодня 07:40", "Оплатить" } }));
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch7::papik_bed_phone_irl_gloom, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "…завтра куплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.84f }, .tailAt = Point { 0.47f, 0.6f } });
+    L.apply(ch7::MoscowLater {});
+    co_return ch7::MoscowLater {};
+}
+
+}   // namespace
 
 Scene<ch7::Moscow> c7Nika(Ledger& L) {
     using T = Thresholds;
@@ -71,11 +185,16 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
     co_await nika(Say { .text = "не «как-нибудь». просто приезжай.", .at = Point { 0.8f, 0.5f }, .tailAt = Point { 0.58f, 0.5f } });
 
     // the third time: the button runs from the cursor, from the finger too (the author 2026-11-22: «ломает себя»)
-    auto m = co_await chooseRunaway<ch7::Moscow>(L, {
-        { .text = "(купить билет, прямо сейчас)", .pick = ch7::MoscowBuy {} },
+    const auto offer = co_await chooseRunaway<ch7::MoscowOffer>(L, {
+        { .text = "(купить билет, прямо сейчас)", .pick = ch7::MoscowTry {} },
         { .text = "«посмотрим»", .pick = ch7::MoscowLater {} },
         { .text = "«приезжай ты»", .pick = ch7::MoscowInvite {} },
     }, { .text = "(купить билет, прямо сейчас)", .dodges = 3 });
+    // and the ticket is not bought at once: «переезд» first (the one after it, if he went to the workshop)
+    const ch7::Moscow m = co_await match(offer,
+        [&](ch7::MoscowTry) -> Scene<ch7::Moscow> { return moveFight(L); },
+        [](ch7::MoscowLater later) -> Scene<ch7::Moscow> { co_return later; },
+        [](ch7::MoscowInvite invite) -> Scene<ch7::Moscow> { co_return invite; });
 
     page();
     if (std::holds_alternative<ch7::MoscowBuy>(m)) {
@@ -127,6 +246,16 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
 KN_SANDBOX(c7_nika_buy) {
     story::Ledger L;
     L.bonds.papikBondToNika = 6;
+    co_await story::c7Nika(L);
+}
+
+// the ticket with the workshop and Yara behind him: «переезд», then «одиночество» lands and talks
+KN_SANDBOX(c7_nika_buy_workshop) {
+    story::Ledger L;
+    L.bonds.papikBondToNika = 6;
+    L.moments.add(story::Moment::LAZINESS_BEATEN);
+    L.moments.add(story::Moment::AWKWARDNESS_BEATEN);
+    L.energy = story::Energy::START + story::Energy::LAZINESS + story::Energy::AWKWARDNESS;
     co_await story::c7Nika(L);
 }
 

@@ -22,7 +22,7 @@
  * ```
  * Supported static members: `delta`, `moment`, `note`, `diary`, `flirt` (he played back: counts for the night), `nameStyle` (a reaction to ■■■■, counts one use),
  * `names` (she used ■■■■ that many times), `grey` (the Assistant's template answer), `breaks` (a Habit), `energy` (the
- * strength a won clicker took, story::Energy).
+ * strength a won clicker gave, story::Energy).
  * Thresholds that read the ledger live in one place: `events/Endings.h` (`Thresholds`).
  */
 
@@ -133,20 +133,25 @@ struct Thresholds {
 };
 
 /**
- * @brief Papik's strength for the clickers (kn::clicker): one stock for the whole game.
- * @details A fight he wins spends it (`static constexpr int energy = -N;` on the event), and the less is left, the softer
- * his clicks: the foe heals faster than a tired man hits. The workshop takes so much that Moscow after it can be done, but
- * hard (author 2026-11-24). Giving up spends nothing.
+ * @brief Papik's strength for the clickers (kn::clicker): one stock for the whole game, shown in the corner of a fight.
+ * @details A fight he wins gives him some (`static constexpr int energy = +N;` on the event): «чтобы начать что-то
+ * делать, нужны силы», and doing it is where they come from (author 2026-11-25). A few points a win, so the player sees
+ * it grow while the balance barely moves: a click is a little harder with it. Giving up gives nothing.
  */
 struct Energy {
-    static constexpr int FULL = 100;
-    static constexpr int AIRBRUSH = 60;   // ch6 «Мастерская»: «лень» beaten, the trip to Irina's workshop
-    static constexpr float HIT = 12;      // a click at full strength: «лень» (2500 hp, +20/s) falls to a calm 5 clicks a second only just, ~51 s of the minute
+    static constexpr int START = 50;
+    static constexpr int MAX = 100;
+    static constexpr float HIT = 12;   // a click at START: «лень» (2500 hp, +20/s) falls to a calm 5 clicks a second only just, ~51 s of the minute
+    // what the wins give
+    static constexpr int LAZINESS = 5;     // ch6 «Мастерская»: out of the door
+    static constexpr int AWKWARDNESS = 4;  // talked to Yara
+    static constexpr int MOSCOW = 4;       // ch7: the move beaten (and then the one after it)
 
-    /// What is left of his strength, 0..1 (the bar in the corner of the fight).
-    [[nodiscard]] static constexpr float share(int energy) { return float(std::clamp(energy, 0, FULL)) / FULL; }
-    /// A click with `energy` left: a tired man still hits, a third as hard (engine/tests/ClickerTest.cpp checks the pace).
-    [[nodiscard]] static constexpr float hit(int energy) { return HIT * (0.3f + 0.7f * share(energy)); }
+    /// A click with `energy`: HIT at START, a quarter of it more for every START more (engine/tests/ClickerTest.cpp,
+    /// story/tests/ClickerTest.cpp check the pace).
+    [[nodiscard]] static constexpr float hit(int energy) { return HIT * (0.75f + 0.25f * float(std::clamp(energy, 0, MAX)) / START); }
+    /// The most he can have at a fight: every win before it.
+    [[nodiscard]] static constexpr int most() { return START + LAZINESS + AWKWARDNESS + MOSCOW; }
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -206,6 +211,8 @@ enum class Moment {
     TOLD_PARENTS,       // ch5: «у меня есть девушка»
     CAT_STENCIL,        // ch7: Yara painted a cat on his wrist
     MOSCOW,             // ch7: he went to Moscow
+    LAZINESS_BEATEN,    // ch6: «лень» down, out of the door to the workshop (the clicker)
+    AWKWARDNESS_BEATEN, // ch6: «соц. неловкость» down, he talked to Yara (the clicker; ch7 «одиночество» quotes it)
     IRINA_TOO,          // ch4: to «к тридцати…» he said «я тоже не знаю» (ch7 Irina quotes it)
     IRINA_LEAVE,        // ch4: «так уйди оттуда»
     PINK_HAIR,
@@ -332,7 +339,7 @@ struct Ledger {
     Flags<Habit> broken;   // habits the player broke
     int flirts = 0;        // how many times he played back (jabbed, stayed, teased: `static constexpr bool flirt = true;` on the event); the night of chapter 9 needs Thresholds::nightFlirts
     int moves = 0;         // how many times he said «да» to Moscow (ch5, ch7: `static constexpr bool moves = true;` on the event)
-    int energy = Energy::FULL;   // his strength for the clickers, spent by the fights he wins (`static constexpr int energy = -N;`)
+    int energy = Energy::START;   // his strength for the clickers, given by the fights he wins (`static constexpr int energy = +N;`)
 
     void add(const Delta& d) noexcept {
         auto clamp = [](int& v, int dv, int lo, int hi) { v = std::clamp(v + dv, lo, hi); };
@@ -408,7 +415,7 @@ private:
         if constexpr (requires { T::breaks; }) broken.add(T::breaks);
         if constexpr (requires { T::moves; }) moves += T::moves ? 1 : 0;
         if constexpr (requires { T::flirt; }) flirts += T::flirt ? 1 : 0;
-        if constexpr (requires { T::energy; }) energy = std::clamp(energy + T::energy, 0, Energy::FULL);
+        if constexpr (requires { T::energy; }) energy = std::clamp(energy + T::energy, 0, Energy::MAX);
     }
 };
 

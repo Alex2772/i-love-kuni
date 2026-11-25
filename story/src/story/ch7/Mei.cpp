@@ -62,6 +62,64 @@ Scene<> platformDown(const Ledger& L) {
     co_await kuni(Say { .text = "скажи я — ты бы решил, что я ревную", .at = Point { 0.833f, 0.72f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.45f } });
 }
 
+/// The FOMO after he refused (the author: «небольшая арка страха потери профита»): the days of +1% she keeps sending, the
+/// night he counts what he «would have had» and his thumb hangs over «перевести»; Kuni takes the phone without a word
+/// (jealous, she still says nothing about Mei); the morning the platform is gone. Blocked, Mei writes from a new account
+/// (the epilogue: «ещё месяц писала с новых аккаунтов»); played along, her account vanishes with the platform («пропал
+/// через неделю»).
+Scene<> meiItch(const Ledger& L, bool blocked) {
+    const AString contact = blocked ? "mei.designs.sg2" : "Мэй";
+    page(Transition::FADE);   // days pass
+
+    // the days in one chat: the date lines say how long, the +1% says what
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::phone_library_night, .focus = { 0.51f, 0.45f }, .zoom = 1.4f });
+    screen(screens7::messenger(contact, blocked ? std::vector<Notification> { { "Мэй", "не блокируй( просто смотри" }, screens7::status("четверг"), { "Мэй", "+1%" },
+                                                                             screens7::status("пятница"), { "Мэй", "+1%. а ты всё думаешь)" } }
+                                                : std::vector<Notification> { screens7::status("среда"), { "Мэй", "смотри) +1%" }, screens7::status("четверг"),
+                                                                             { "Мэй", "+1%. а ты всё думаешь)" }, screens7::status("пятница"), { "Мэй", "+1%. мы могли бы вместе(" } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.85f, 0.15f });
+
+    // he counts: his face left, the two thoughts in a column right of it (as on the offer's page)
+    panel({ .rect = { 0, 0.3f, 1, 0.34f }, .bg = img::ch7::papik_face_home_night, .focus = { 0.64f, 0.4f }, .zoom = 1.3f });
+    co_await papik(Say { .text = "Один процент от моих — сорок восемь тысяч. В день. Пока я сплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.79f, 0.25f }, .width = 0.36f, .tailAt = Point { 0.57f, 0.32f } });
+    co_await papik(Say { .text = "За неделю — триста сорок шесть. Я зачем-то посчитал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.75f }, .join = true, .width = 0.34f, .tailAt = Point { 0.5f, 0.55f } });   // to his face: into the first cloud its dots lay on its text
+
+    // the hook and the button, close
+    panel({ .rect = { 0.45f, 0.64f, 0.55f, 0.36f }, .bg = img::ch7::phone_library_night, .focus = { 0.51f, 0.5f }, .zoom = 1.5f });
+    screen(screens7::messenger(contact, { { "Мэй", "последний день по старому курсу)" }, { "Мэй", "завтра вход от 10 000$" } }, "перевести"));
+    co_await papik(Say { .text = "Один раз. Сто тысяч. Просто проверить.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.75f } });
+    // she in the doorway with the tea: she has seen it
+    panel({ .rect = { 0, 0.64f, 0.45f, 0.36f }, .bg = hair(L, img::ch7::kuni_cold, img::ch7::kuni_cold_pink), .focus = { 0.5f, 0.35f }, .zoom = 1.2f, .ignoreValidationErrors = true });
+
+    // her answer without words, the real Kuni's own pick (asked 2026-11-25, of three): the phone face down by the tea, her
+    // head against him (she asked for his knee; the art has her kneeling at his arm, his hand on her head)
+    page();
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = hair(L, img::ch7::mei_knee, img::ch7::mei_knee_pink), .focus = { 0.5f, 0.5f } });
+    sound("enter");
+    co_await sfx("клац", Point { 0.14f, 0.42f });   // above the phone laid face down on the desk: on it, it hid the phone
+
+    // the morning: the news and Mei gone
+    panel({ .rect = { 0.55f, 0.38f, 0.45f, 0.28f }, .bg = img::ch7::phone_library_day, .focus = { 0.52f, 0.45f }, .zoom = 1.5f });
+    const Notification news { "Новости", "«Платформа» с 1% в день исчезла вместе с деньгами вкладчиков" };
+    screen(screens7::phone("07:40", blocked ? std::vector<Notification> { news, { "mei.designs.sg2", "пользователь не найден" },
+                                                                        { "mei.designs.sg3", "привет) это Мэй. новая платформа, 2% в день" } }
+                                            : std::vector<Notification> { news, { "Мэй", "пользователь не найден" } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.84f, 0.9f });   // under the phone: at the top it covered the news
+    panel({ .rect = { 0, 0.38f, 0.55f, 0.28f }, .bg = img::ch7::papik_face_home, .focus = { 0.32f, 0.4f }, .zoom = 1.7f });
+    co_await papik(Say { .text = "Минус ноль рублей.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.35f } });
+    co_await papik(Say { .text = blocked ? "Уже два процента. Растут, суки." : "Лучшая сделка в моей жизни.", .kind = BubbleKind::THOUGHT,
+                         .at = Point { 0.2f, 0.74f }, .join = true, .width = 0.4f, .tailAt = Point { 0.55f, 0.7f } });   // to his chin, as above
+
+    // her line, the real Kuni's own (asked 2026-11-25, her pick of three; one sentence and his «чё?» between them cut to fit
+    // the row): the smile in the doorway by day
+    panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = hair(L, img::ch7::kuni_door, img::ch7::kuni_door_pink), .focus = { 0.62f, 0.3f } });
+    co_await kuni(Say { .text = "красиво ты закрутил.", .at = Point { 0.84f, 0.13f }, .width = 0.24f, .tailAt = Point { 0.6f, 0.4f } });
+    co_await kuni(Say { .text = "пальцем над кнопкой завис — а сам знал, что не нажмёшь.", .at = Point { 0.8f, 0.56f }, .join = true, .width = 0.28f, .tailAt = Point { 0.84f, 0.13f } });
+    co_await kuni(Say { .text = "гордись.", .at = Point { 0.78f, 0.92f }, .join = true, .tailAt = Point { 0.8f, 0.56f } });
+}
+
 }   // namespace
 
 Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) {
@@ -202,6 +260,7 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) 
         co_await papik(Say { .text = "не успел", .at = Point { 0.118f, 0.081f }, .tailAt = Point { 0.118f, -0.05f } });
         co_await kuni(Say { .text = "жаль. я бы поржала.)", .at = Point { 0.144f, 0.271f }, .tailAt = Point { 0.5f, 0.07f } });
     }
+    co_await meiItch(L, std::holds_alternative<ch7::MeiBlock>(mei));
     co_return mei;
 }
 
@@ -217,4 +276,10 @@ KN_SANDBOX(c7_mei_invest) {
     story::Ledger L;
     L.bonds.papikBondToMei = 5;
     co_await story::c7Mei(L, story::Ch3Result { .mei = story::ch3::MeiAskBarsuk {} }, story::ch7::PartyWithKuni {});
+}
+
+KN_SANDBOX(c7_mei_block) {
+    story::Ledger L;
+    L.bonds.papikBondToMei = 2;
+    co_await story::c7Mei(L, story::Ch3Result {}, story::ch7::PartyWithKuni {});
 }

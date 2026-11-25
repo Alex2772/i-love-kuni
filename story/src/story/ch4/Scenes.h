@@ -5,6 +5,9 @@
 
 namespace story {
 
+/// The voice of his laziness, off the frame (ch4Doubt); the clicker «лень» of ch4Door is the same one, given a body.
+inline constexpr kn::Character laziness { .id = "laziness", .name = "Лень" };
+
 // Chapter 4 scenes, in order (one .cpp each). They apply their choices to the ledger themselves (pick()).
 kn::Scene<ch4::Mei> ch4Mei(Ledger& L, const Ch3Result& ch3);                                 // 4.1 the call with Mei
 kn::Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2,
@@ -16,6 +19,7 @@ kn::Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3);          
 kn::Scene<> ch4Sister();                                                                     // 4.3б «к сестре»: Kuni decides «я с тобой»
 /// Chapter 6 «Мастерская» opens here: the morning, «ну чё, идёшь на аэрографию?», go or stay home.
 kn::Scene<ch4::Airbrush> ch4Morning(Ledger& L);
+kn::Scene<ch4::Doubt> ch4Doubt(Ledger& L);  // 6.0а «Сомнения»: a whole drawn page, «лень» talks him out of the trip
 kn::Scene<ch4::Airbrush> ch4Door(Ledger& L);   // 6.0б «Сборы»: the clicker «лень» at the front door
 kn::Scene<> ch4HomeDay();                                                                    // AirbrushStay: the day at home instead
 kn::Scene<> ch4Workshop(Ledger& L);                                                          // AirbrushGo

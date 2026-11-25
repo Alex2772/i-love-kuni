@@ -4,6 +4,6 @@ ch2/Morning.cpp:58
 ch5/EdgeEvening.cpp:175
 ch5/Vera.cpp:90
 ch7/Mei.cpp:62
-ch7/Nika.cpp:99
+ch7/Nika.cpp:218
 ch7/Porch.cpp:24
 ch7/Workshop.cpp:57

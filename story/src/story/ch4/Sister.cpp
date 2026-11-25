@@ -27,7 +27,7 @@ Scene<> ch4Sister() {
     co_await narrate("Куня в коридоре. Будто только что подошла.", Point { 0.65f, 0.083f }, 0.55f);   // a column over the door, not a strip (w27 p13)
     co_await papik(Say { .text = "Завтра на аэрографию. К сестре, в мастерскую. До вечера.", .at = Point { 0.73f, 0.538f }, .width = 0.48f, .tailAt = Point { 0.7875f, 0.375f } });   // on his chest, under his face
     // she has seen the sister's photo (ch2/Sister.cpp): the jealousy is about the place and its quiet girl now
-    co_await kuni(Say { .text = "ты поедешь со мной", .at = Point { 0.29f, 0.68f }, .width = 0.52f, .tailAt = Point { 0.3f, 0.5f } });   // under her chin, the short tail to her mouth: on her skirt it tailed into her crossed arms (w28 p13)
+    co_await kuni(Say { .text = "ты поедешь со мной", .at = Point { 0.29f, 0.68f }, .width = 0.52f, .tailAt = Point { 0.275f, 0.525f } });   // under her chin, the short tail to her mouth: on her skirt it tailed into her crossed arms (w28 p13)
 
     page();
     // RTL, two rows: his «скучно» (top right) → her «не скучно» (top left) → her suspicion on her close-up (bottom
@@ -40,9 +40,9 @@ Scene<> ch4Sister() {
     panel({ .rect = { 0, 0, 0.5f, 0.42f }, .bg = img::ch4::sister_door, .focus = { 0.32f, 0.4f }, .zoom = 2.f });
     co_await kuni(Say { .text = "а мне не скучно, мне интересно~", .at = Point { 0.3f, 0.15f }, .width = 0.5f, .tailAt = Point { 0.45f, 0.4f } });
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::ch4::sister_door, .focus = { 0.35f, 0.45f }, .zoom = 1.6f });
-    co_await kuni(Say { .text = "но мастерская эта твоя… шлемы там, молчаливые девочки. подозрительно.", .at = Point { 0.45f, 0.15f }, .width = 0.85f, .tailAt = Point { 0.45f, 0.34f } });   // over her head on the door and the lamp
+    co_await kuni(Say { .text = "но мастерская эта твоя… шлемы там, молчаливые девочки. подозрительно.", .at = Point { 0.45f, 0.15f }, .width = 0.75f, .tailAt = Point { 0.45f, 0.34f } });   // over her head on the door and the lamp
     panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::ch4::sister_door, .focus = { 0.3f, 0.6f }, .zoom = 1.3f });
-    co_await kuni(Say { .text = "ну всё, я с тобой. посмотрю, что там за мастерская, и кто там шлемы красит.", .at = Point { 0.3f, 0.8f }, .width = 0.6f, .tailAt = Point { 0.4f, 0.45f } });   // on her skirt, the exit of the page
+    co_await kuni(Say { .text = "ну всё, я с тобой. посмотрю, что там за мастерская, и кто там шлемы красит.", .at = Point { 0.3f, 0.7637f }, .width = 0.6f, .tailAt = Point { 0.475f, 0.4625f } });   // on her skirt, the exit of the page
 }
 
 }   // namespace story

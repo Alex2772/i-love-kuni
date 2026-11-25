@@ -283,6 +283,15 @@ inline const kn::Achievement BILINGUAL {
     .hint = "Куни говорит не только по-русски.",
 };
 
+/// ch7 «приезжай»: «одиночество», the boss after «переезд», beaten: it takes ~50 clicks a second (ch7/Nika.cpp).
+inline const kn::Achievement CHEATIN {
+    .id = "cheatin",
+    .title = "читериш?",
+    .description = "Набери больше 50 кликов в секунду в кликере",
+    .icon = { .image = img::ch7::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .hint = "CPS: 50",
+};
+
 /// What the game window gives (GameConfig::machine, src/main.cpp). Named in full: AchievementsTest reads them here.
 inline kn::MachineAchievements machine() {
     return {
@@ -299,7 +308,7 @@ inline kn::MachineAchievements machine() {
 inline const auto ALL = std::to_array({
     THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, HIS_TEA, BEAT_E2E4, LOST_TO_E2E4,
     GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
-    FIVE_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL,
+    FIVE_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN,
 });
 
 }   // namespace story::achievements

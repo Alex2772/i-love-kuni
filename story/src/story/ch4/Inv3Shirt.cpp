@@ -13,7 +13,7 @@ namespace {
 /// Her thoughts here: she is invisible, the trail leaves the frame (never to him or the cat).
 Scene<> thought(const Inv3Result& r, bool workshop) {
     if (r.touched()) {
-        co_await kuni(Say { .text = "он сказал «кунь». не «киса». не «горничная».", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.12f }, .tailAt = Point { 0.72f, -0.05f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
+        co_await kuni(Say { .text = "он сказал «кунь». не «киса». не «горничная».", .kind = BubbleKind::THOUGHT, .at = Point { 0.3346f, 0.175f }, .tailAt = Point { 0.625f, 0.275f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
     } else if (std::holds_alternative<inv3::NotesNone>(r.notesSeen)) {
         // no Yara on the day he stayed home (ch4/Morning.cpp): the real Kuni's line for that road (2026-11-23), cut
         co_await kuni(Say { .text = workshop ? "у Ники научрук, у Яры шлем, а мне — провод. бля, весело живём"
@@ -28,17 +28,17 @@ Scene<> thought(const Inv3Result& r, bool workshop) {
 Scene<> shirt() {
     page();
     // low enough for the shirt on the armchair, the one she takes below (QA w3/w4 №2: it stood upright, now it lies)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv3::silhouette_back, .focus = { 0.5f, 0.46f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv3::silhouette_back, .focus = { 0.5f, 0.5664f } });
     sound("shimmer");
-    co_await narrate("Её желание быть увиденной включается само. В свете окна проступает силуэт со спины. Волосы до поясницы.", Point { 0.8452f, 0.3047f });
+    co_await narrate("Её желание быть увиденной включается само. В свете окна проступает силуэт со спины. Волосы до поясницы.", Point { 0.8599f, 0.325f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv3::shirt, .focus = { 0.5f, 0.5f } });
     // the shirt she wore by the fire: before the night she changed back into the uniform and hung it here; said at the
     // start of the night (Inv3Alarm.cpp), not only here (reader waves w1-C, w2-C: «ночью в форме» was a hole until p41)
     co_await narrate("Она берёт с кресла его чёрную рубашку. Ту, вечернюю. Надевает: она в ней тонет. Теперь сухая.", Point { 0.859f, 0.2518f });
-    co_await kuni(Say { .text = "…настоящая", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.07f }, .tailAt = Point { 0.44f, 0.2f } });
+    co_await kuni(Say { .text = "…настоящая", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.07f }, .tailAt = Point { 0.3875f, 0.175f } });
     // where ch5 Morning finds them: at the study door, where she undressed (inv3/door_stack_morning);
     // not carried into the study to the dresser (author 2026-11-15)
-    co_await narrate("Форма и чокер так и остаются у двери кабинета. Надеть их обратно она забывает.", Point { 0.2128f, 0.5712f });
+    co_await narrate("Форма и чокер так и остаются у двери кабинета. Надеть их обратно она забывает.", Point { 0.175f, 0.7f });
 }
 
 }   // namespace

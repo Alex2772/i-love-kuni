@@ -17,29 +17,29 @@ Scene<> ate() {
     panel({ .rect = { 0.5f, 0.8f, 0.5f, 0.2f }, .bg = img::ch5::soup_eat, .focus = { 0.3f, 0.4f }, .zoom = 1.2f });   // both heads stay in: a lone head turns the whole frame into its face
     co_await papik(Say { .text = "Чё", .at = Point { 0.6f, 0.45f }, .tailAt = Point { 0.45f, 0.6f } });   // between their faces (w20 c)
     panel({ .rect = { 0, 0.8f, 0.5f, 0.2f }, .bg = img::ch5::soup_eat, .focus = { 0.7f, 0.3f }, .zoom = 1.2f });
-    co_await kuni(Say { .text = "ничё. жуй.", .at = Point { 0.5f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.35f } });   // under her face, a short tail (w20 c)
+    co_await kuni(Say { .text = "ничё. жуй.", .at = Point { 0.375f, 0.7501f }, .width = 0.2f, .tailAt = Point { 0.5625f, 0.5f } });   // under her face, a short tail (w20 c)
 }
 
 /// Two frames: the refusal, then the soup coming back until he gives in.
 Scene<> snapped() {
     panel({ .rect = { 0, 0.4155f, 1, 0.3345f }, .bg = img::ch5::soup_stare, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
-    co_await papik(Say { .text = "Я не хочу.", .at = Point { 0.55f, 0.15f }, .tailAt = Point { 0.26f, 0.3353f } });
-    co_await kuni(Say { .text = "ок.", .at = Point { 0.5f, 0.5f }, .tailAt = Point { 0.74f, 0.1212f } });
+    co_await papik(Say { .text = "Я не хочу.", .at = Point { 0.55f, 0.15f }, .tailAt = Point { 0.375f, 0.325f } });
+    co_await kuni(Say { .text = "ок.", .at = Point { 0.5f, 0.5f }, .tailAt = Point { 0.6125f, 0.35f } });
     // co_await narrate("Она уносит тарелку. Через час приносит снова. Через час — снова. Тот же суп, горячий.", Point { 0.5f, 0.86f }, 0.5f);
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::ch5::soup_stare, .focus = { 0.6f, 0.35f }, .zoom = 1.4f });
-    co_await narrate("На третий раз он ест. Чтобы она отстала.", Point { 0.8529f, 0.2424f });
-    co_await kuni(Say { .text = "ну вот. видишь. живой. почти.", .at = Point { 0.4f, 0.68f }, .tailAt = Point { 0.64f, 0.1701f } });
+    co_await narrate("На третий раз он ест. Чтобы она отстала.", Point { 0.9f, 0.25f });
+    co_await kuni(Say { .text = "ну вот. видишь. живой. почти.", .at = Point { 0.325f, 0.675f }, .tailAt = Point { 0.5125f, 0.3875f } });
 }
 
 /// His question, her pause, her answer: a close frame of the two of them; the shared bowl gets its own frame below.
 Scene<> askedIfAte() {
     panel({ .rect = { 0, 0.4155f, 1, 0.3345f }, .bg = img::ch5::soup_stare, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
-    co_await papik(Say { .text = "А сама-то ела?", .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.26f, 0.3353f } });
+    co_await papik(Say { .text = "А сама-то ела?", .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.3875f, 0.3375f } });
     // co_await narrate("Она замирает. Её об этом никто никогда не спрашивал.", Point { 0.5f, 0.45f }, 0.3f);
-    co_await kuni(Say { .text = "…а я не знаю, положено ли мне", .at = Point { 0.5f, 0.7f }, .tailAt = Point { 0.74f, 0.1212f } });
+    co_await kuni(Say { .text = "…а я не знаю, положено ли мне", .at = Point { 0.5f, 0.7f }, .tailAt = Point { 0.6625f, 0.325f } });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::ch5::one_bowl, .focus = { 0.5f, 0.5f } });
     co_await narrate("Он молча двигает к ней вторую ложку.", Point { 0.84f, 0.25f });
-    co_await narrate("Они едят из одной тарелки. Молча. Она — осторожно, как будто суп может укусить.", Point { 0.19f, 0.64f }, 0.38f);   // wider: the column ran out of the panel bottom
+    co_await narrate("Они едят из одной тарелки. Молча. Она — осторожно, как будто суп может укусить.", Point { 0.175f, 0.575f }, 0.325f);   // wider: the column ran out of the panel bottom
 }
 
 }   // namespace
@@ -68,7 +68,7 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
     // the box up in the corner, his «потом» clearly under its top, the punchline under that (layout pass 1: his line
     // stood higher than the box and was read first)
     co_await narrate("Зуб болит вторую неделю. Жуёт на одну сторону.", Point { 0.8584f, 0.32f });
-    co_await papik(Say { .text = "Потом схожу", .at = Point { 0.13f, 0.42f }, .width = 0.2f, .tailAt = Point { 0.5f, 0.55f } });
+    co_await papik(Say { .text = "Потом схожу", .at = Point { 0.1762f, 0.425f }, .width = 0.2f, .tailAt = Point { 0.4125f, 0.575f } });
     co_await narrate("«Потом» не наступает.", Point { 0.1564f, 0.78f });
 
     page();
@@ -94,7 +94,7 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
     panel({ .rect = { 0, 0, 1, 0.4155f }, .bg = img::ch5::soup_stare, .focus = { 0.5f, 0.45f } });
     sound("dishes");
     co_await narrate("Потом она приносит суп. Встаёт рядом, руки скрещены.", Point { 0.905f, 0.3f }, 0.18f);   // a column top right, off her crossed arms (w16 c)
-    co_await narrate("Смотрит.", Point { 0.1059f, 0.5f });
+    // co_await narrate("Смотрит.", Point { 0.1059f, 0.5f });
 
     auto food = co_await choose<ch5::Food>(L, {
         { .text = "Принять", .pick = ch5::FoodAte {} },
@@ -118,7 +118,7 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
         } }); screenArea({ 0.34f, 0.15f, 0.38f, 0.54f });
         sound("buzz");
         co_await sfx("вжжж", Point { 0.18f, 0.85f });   // the confirmation comes in (full-w8-D p. 9)
-        co_await narrate("Записался сам.", Point { 0.56f, 0.6f });   // left onto the screen, off the thumb holding the phone (w16 c)   // whose booking (wave 5 D: a bare «…» left it to Kuni); under the card: top right it covered «подтверждена» (layout pass 3)
+        co_await narrate("Записался сам.", Point { -0.4846f, 0.848f });   // left onto the screen, off the thumb holding the phone (w16 c)   // whose booking (wave 5 D: a bare «…» left it to Kuni); under the card: top right it covered «подтверждена» (layout pass 3)
         // his face at the laptop, then the wide shot under it (wave 7 D: the tooth still from the page before, again, with a
         // differently drawn face)
         panel({ .rect = { 0, 0, 0.4f, 0.3f }, .bg = img::ch5::laptop_day, .focus = { 0.57f, 0.36f }, .zoom = 2.4f });

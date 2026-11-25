@@ -1,6 +1,8 @@
-// The pace of the clickers (kn::clicker, story::Energy; author 2026-11-24): «лень» at the front door of ch6 is only just
-// beaten under the minute by the author's calm 5 clicks a second at full strength (two thumbs on a phone win easily); the workshop spends so much of it that a fight of Moscow's size after it can be done,
-// but only clicking hard. Played here click by click with seeded dice, as kn::ui::ClickerView plays it.
+// The pace of the clickers (kn::clicker, story::Energy): «лень» at the front door of ch6 is only just beaten under the
+// minute by the author's calm 5 clicks a second (two thumbs on a phone win easily); every win gives Papik a few points of
+// strength (author 2026-11-25: they grow, never spent), so the fights after it are made a little bigger instead; and
+// «одиночество», the boss after «переезд», takes ~50 a second at all his strength: a program, not a hand. Played here
+// click by click with seeded dice, as kn::ui::ClickerView plays it.
 //
 // Reference paces the clickers' difficulty is reckoned against (the author's own record, 2026-11-25): both mouse buttons
 // hit, so a PC player clicking hard with LMB and RMB does ~13 clicks a second, and an iPhone tapped with four fingers
@@ -8,6 +10,7 @@
 #include <gtest/gtest.h>
 
 #include "story/events/Ch4.h"
+#include "story/events/Ch7.h"
 
 #include <random>
 
@@ -30,18 +33,24 @@ AOptional<float> fight(clicks::Foe foe, float damage, float cps, float limit = c
     return std::nullopt;
 }
 
-/// A fight of Moscow's size: bigger than «лень», heals faster (its foe is not in the story yet).
-constexpr clicks::Foe MOSCOW { .hp = 2400, .regen = 25 };
-
 /// The paces (clicks a second): the author's calm one-finger clicking only just beats «лень» before the clock; an iPhone
-/// with two thumbs does it easily; clicking hard is what a tired Papik needs (author 2026-11-24).
-constexpr float CALM = 5, TWO_FINGERS = 8, HARD = 10;
+/// with two thumbs does it easily; «соц. неловкость» needs clicking hard. PC = both mouse buttons hard, PHONE = four fingers.
+constexpr float CALM = 5, TWO_FINGERS = 8, HARD = 10, PC = 13, PHONE = 30, PROGRAM = 50;
+
+using story::Energy;
+
+/// His strength at each fight on the way that has the most of it: every win before it.
+constexpr int AT_LAZINESS = Energy::START;
+constexpr int AT_AWKWARDNESS = AT_LAZINESS + Energy::LAZINESS;
+constexpr int AT_MOVE_NO_WORKSHOP = Energy::START;
+constexpr int AT_MOVE = AT_AWKWARDNESS + Energy::AWKWARDNESS;
+constexpr int AT_ALONE = AT_MOVE + Energy::MOSCOW;
 
 }   // namespace
 
 /// Fresh, a calm hand (5 a second) beats «лень» only just, under a minute; slower loses to the clock; two thumbs win easily.
 TEST(Clicker, LazinessIsOnlyJustBeatenByACalmHand) {
-    const float damage = story::Energy::hit(story::Energy::FULL);
+    const float damage = Energy::hit(AT_LAZINESS);
     const auto mean = clicks::timeToWin(story::ch4::LAZINESS, damage, CALM);
     ASSERT_TRUE(mean);
     EXPECT_GE(*mean, clicks::TIME_LIMIT * 0.75f) << "a calm hand should only just make it";
@@ -57,28 +66,66 @@ TEST(Clicker, LazinessIsOnlyJustBeatenByACalmHand) {
 
 /// Too slow a click does nothing against him: only the button or the clock ends the fight then.
 TEST(Clicker, ALazyClickLosesToHisHealing) {
-    EXPECT_FALSE(clicks::timeToWin(story::ch4::LAZINESS, story::Energy::hit(story::Energy::FULL), 1));
-    EXPECT_FALSE(fight(story::ch4::LAZINESS, story::Energy::hit(story::Energy::FULL), 1));
+    EXPECT_FALSE(clicks::timeToWin(story::ch4::LAZINESS, Energy::hit(AT_LAZINESS), 1));
+    EXPECT_FALSE(fight(story::ch4::LAZINESS, Energy::hit(AT_LAZINESS), 1));
 }
 
-/// After the workshop (Energy::AIRBRUSH spent) a Moscow-sized fight cannot be clicked down calmly, but can be hard.
-TEST(Clicker, MoscowAfterTheWorkshopIsHardButPossible) {
-    const int left = story::Energy::FULL - story::Energy::AIRBRUSH;
-    const float tired = story::Energy::hit(left);
-    EXPECT_FALSE(fight(MOSCOW, tired, CALM)) << "calm clicking should not beat the clock after the workshop";
-    const auto hard = fight(MOSCOW, tired, HARD);
-    ASSERT_TRUE(hard) << HARD << " clicks a second should still win after the workshop";
-    EXPECT_LE(*hard, clicks::TIME_LIMIT * 0.75f) << "hard clicking should beat the clock with a margin";
-    // fresh, the same fight is what «лень» is: a calm hand only just makes it
-    EXPECT_TRUE(fight(MOSCOW, story::Energy::hit(story::Energy::FULL), CALM));
-}
-
-/// The ledger keeps the strength between 0 and full, and a won fight spends it.
-TEST(Clicker, TheWorkshopSpendsHisStrength) {
+/// A win gives strength, a few points: the player sees it grow (the corner of the fight, «+N силы»), and the ledger keeps
+/// it between 0 and Energy::MAX.
+TEST(Clicker, WinsGiveStrength) {
     story::Ledger L;
-    EXPECT_EQ(L.energy, story::Energy::FULL);
+    EXPECT_EQ(L.energy, Energy::START);
     L.apply(story::ch4::LazinessBeaten {});
-    EXPECT_EQ(L.energy, story::Energy::FULL - story::Energy::AIRBRUSH);
-    L.apply(story::ch4::LazinessBeaten {});
-    EXPECT_EQ(L.energy, 0);
+    EXPECT_EQ(L.energy, AT_AWKWARDNESS);
+    EXPECT_TRUE(L.moments.has(story::Moment::LAZINESS_BEATEN));
+    L.apply(story::ch4::AwkwardnessBeaten {});
+    EXPECT_EQ(L.energy, AT_MOVE);
+    EXPECT_TRUE(L.moments.has(story::Moment::AWKWARDNESS_BEATEN));
+    L.apply(story::ch7::MoveBeaten {});
+    EXPECT_EQ(L.energy, Energy::most());
+    for (int i = 0; i < 100; ++i) L.apply(story::ch7::MoveBeaten {});
+    EXPECT_EQ(L.energy, Energy::MAX);
+    for (int k : { Energy::LAZINESS, Energy::AWKWARDNESS, Energy::MOSCOW }) {
+        EXPECT_GE(k, 3) << "a win should be seen";
+        EXPECT_LE(k, 5) << "a win should barely move the balance";
+    }
+    // and a click is a little harder for it, not much
+    EXPECT_GT(Energy::hit(Energy::most()), Energy::hit(Energy::START));
+    EXPECT_LT(Energy::hit(Energy::most()), Energy::hit(Energy::START) * 1.1f);
+}
+
+/// «соц. неловкость» at the workshop is bigger than «лень»: a calm hand loses to the clock and only clicking hard (or two
+/// thumbs) gets him to Yara's table, with the strength «лень» gave.
+TEST(Clicker, AwkwardnessNeedsAHardHand) {
+    const float damage = Energy::hit(AT_AWKWARDNESS);
+    EXPECT_FALSE(fight(story::ch4::AWKWARDNESS, damage, CALM)) << "calm clicking should not beat the clock";
+    const auto thumbs = fight(story::ch4::AWKWARDNESS, damage, TWO_FINGERS);
+    ASSERT_TRUE(thumbs) << TWO_FINGERS << " clicks a second should get him there";
+    EXPECT_GE(*thumbs, clicks::TIME_LIMIT * 0.6f) << "two thumbs should only just make it";
+    const auto hard = fight(story::ch4::AWKWARDNESS, damage, HARD);
+    ASSERT_TRUE(hard);
+    EXPECT_LE(*hard, clicks::TIME_LIMIT * 0.75f) << "hard clicking should win with a margin";
+}
+
+/// «переезд» is a boss as «лень» is, a little more hp: a calm hand only just, with whatever strength he comes with.
+TEST(Clicker, TheMoveIsLikeLaziness) {
+    for (int energy : { AT_MOVE_NO_WORKSHOP, AT_MOVE }) {
+        const auto calm = fight(story::ch7::MOVE, Energy::hit(energy), CALM);
+        ASSERT_TRUE(calm) << "a calm hand should beat «переезд» at " << energy;
+        EXPECT_GE(*calm, clicks::TIME_LIMIT * 0.75f) << "only just";
+        EXPECT_FALSE(fight(story::ch7::MOVE, Energy::hit(energy), CALM - 1));
+    }
+    EXPECT_GT(story::ch7::MOVE.hp, story::ch4::LAZINESS.hp);
+}
+
+/// «одиночество» after «переезд»: even with all his strength only ~50 clicks a second win, which nobody does by hand
+/// (the «читериш?» achievement): PC and phone hands lose, and so does a hand just short of it.
+TEST(Clicker, AloneTakesAProgram) {
+    const float most = Energy::hit(AT_ALONE);
+    const auto program = fight(story::ch7::ALONE, most, PROGRAM);
+    ASSERT_TRUE(program) << PROGRAM << " clicks a second should beat «одиночество» at full strength";
+    EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "and only just";
+    for (float cps : { PC, PHONE, PROGRAM * 0.9f }) {
+        EXPECT_FALSE(fight(story::ch7::ALONE, most, cps)) << cps << " clicks a second should lose to «одиночество»";
+    }
 }

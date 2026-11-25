@@ -512,6 +512,9 @@ struct PassedZoneCheck {
     AString operator()(const kn::Director& d) const {
         for (const auto& p : d.page().panels) {
             if (p.bubbles.size() < 2 || p.vn || !state->seen.insert(keyOf(p)).second) continue;
+            // a whole page drawn with its own frames in one picture (ch4/lazy_wakes): the zone of a box ends at a frame
+            // this check can't see, the author marks such a panel
+            if (p.ignoreValidationErrors) continue;
             auto layout = kn::layout::layoutPanel(
                 p,
                 [&](const kn::Bubble& b, float panelWidth, float pageWidth) {

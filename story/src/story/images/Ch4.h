@@ -6,6 +6,12 @@
 namespace story::img::ch4 {
 
 // 6.0б «Сборы»: the clicker at the front door (kn::clicker)
+KN_IMAGE(ch4, lazy_wakes);   // a whole page drawn as it is, horror ink: «лень» wakes up and walks after him (ch4Doubt)
+// ch4Doubt: one page drawn whole (art/base/ch4/doubt_page), cut into its four panels
+KN_IMAGE(ch4, doubt_sock);   // sits on the bed with a sock
+KN_IMAGE(ch4, doubt_face);   // his face, lazy
+KN_IMAGE(ch4, doubt_fall);   // tips over backwards onto the bed
+KN_IMAGE(ch4, doubt_flat);   // lies flat on his back
 KN_IMAGE(ch4, clicker_hall);   // the hall towards the green front door, Papik small from behind on the left: the fight's background
 KN_IMAGE(ch4, foe_laziness);   // «лень»: the white brute of the «bigger fish» meme, maniac mask, nailed bat on his shoulder (cutout)
 KN_IMAGE(ch4, clicker_hall_empty);    // clicker_hall with nobody in it: the clicker's background
@@ -16,8 +22,14 @@ KN_IMAGE(ch4, clicker_kuni);          // her by the door of clicker_hall, cut ou
 KN_IMAGE(ch4, foe_laziness_windup);   // the clock ran out: the bat straight up over his head in both hands
 KN_IMAGE(ch4, foe_laziness_swing);    // it comes down at you
 KN_IMAGE(ch4, foe_laziness_impact);   // the nails in your face
+KN_IMAGE(ch4, shy_doubts);            // «Заговорить с ней»: a whole drawn page of his doubts about Yara, b/w ink (ch4Yara)
+KN_IMAGE(ch4, clicker_workshop);      // the workshop with nobody in it: the clicker «соц. неловкость»
+KN_IMAGE(ch4, foe_awkward);           // «соц. неловкость»: the white «bigger fish» brute, a frozen cringe grin, sweat, a bow tie (cutout)
+KN_IMAGE(ch4, foe_awkward_windup);    // the clock ran out: the open palm up over his head
+KN_IMAGE(ch4, foe_awkward_swing);     // it comes down at you
+KN_IMAGE(ch4, foe_awkward_impact);    // the palm in your face
 KN_IMAGE(ch4, hall_door_kuni);         // she waits by the green front door, arms crossed: «так, я знаю этот взгляд»
-KN_IMAGE(ch4, hall_door_kuni_stone);   // the same with a stony face after «Не. Не сегодня.»: «пизда рулю.»
+KN_IMAGE(ch4, hall_door_kuni_stone);   // the same with a stony face after «Не. Не сегодня.» / «Кунь. Я не еду.»: «пизда рулю.»
 
 // 4.1 Mei
 KN_IMAGE(ch4, phone);         // his left hand with an empty phone screen: chats and notes are drawn by the engine
@@ -33,6 +45,15 @@ KN_IMAGE(ch4, face_flattered_peek);
 KN_IMAGE(ch4, mei_writes_first);   // on the sofa reading her first message: his face of the call was there too (three pages)
 KN_IMAGE(ch4, mei_writes_first_gold);   // the same, in the old-gold armchair of smile_phone and kuni_reads (w19 c)
 KN_IMAGE(ch4, smile_phone);   // in the armchair, still smiling at the phone (p5 beside kuni_tray, w7-C)
+// 4.2а the jab after the video call: from the door to the armchair, «замолчи!», then the tea is made, not conjured
+KN_IMAGE(ch4, kuni_jab_lean);       // she leans on his armchair back, smug; he glances up, caught
+KN_IMAGE(ch4, kuni_looks_around);   // her hand a visor over her brows: looking for the «качалка»
+KN_IMAGE(ch4, papik_shout_vein);    // «замолчи!»: his anger mark, she recoils, ears flat
+KN_IMAGE(ch4, kuni_walks_off);      // she walks off to the door, the tail motionless; he back to the phone
+KN_IMAGE(ch4, tea_kettle_day);      // the kitchen: the kettle on, the tray waiting
+KN_IMAGE(ch4, tea_pour_tray);       // her hands pour the water into the teapot on the tray
+KN_IMAGE(ch4, kuni_jab_lean_close);       // close-up (ArtDensityTest)
+KN_IMAGE(ch4, kuni_looks_around_close);   // close-up (ArtDensityTest)
 // 4.2 the wedding
 KN_IMAGE(ch4, kuni_tray);
 KN_IMAGE(ch4, kuni_reads);
@@ -71,6 +92,7 @@ KN_IMAGE(ch4, car_lap);
 KN_IMAGE(ch4, car_back);   // «Отступить»: she sits up beside him and buckles in
 KN_IMAGE(ch4, car_back_gloom);   // manpu: the same, her sulk with gloom lines (her face when she is seated back)
 KN_IMAGE(ch4, mirror_brow);
+KN_IMAGE(ch4, mirror_brow_down);   // «Отступить»: the brow comes down, disappointed
 // 4.7 the evening
 KN_IMAGE(ch4, fireplace);
 KN_IMAGE(ch4, fireplace_lean);   // 4.7: the almost-kiss before «жаль не настоящая»

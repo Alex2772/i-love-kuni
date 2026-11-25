@@ -33,21 +33,21 @@ Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop) {
         panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::ch4::portrait_study, .focus = { 0.55f, 0.4f } });
         // two boxes: as one it grew taller than the strip onto the canvas face (2026-11-21)
         co_await narrate("Он берёт кисть. Час, второй.", Point { 0.85f, 0.12f }, 0.28f);
-        co_await narrate("Лицо на холсте не похоже ни на кого. Это и хорошо.", Point { 0.56f, 0.24f }, 0.24f);   // between the two faces
+        // co_await narrate("Лицо на холсте не похоже ни на кого. Это и хорошо.", Point { 0.56f, 0.24f }, 0.24f);   // between the two faces
         co_await kamori(Say { .text = "ты опять не про меня", .at = Point { 0.533f, 0.817f }, .tailAt = Point { 0.74f, 0.66f } });
         co_await papik(Say { .text = "Молчи, дорисую", .at = Point { 0.2f, 0.86f }, .tailAt = Point { 0.33f, 0.5f } });
         // two boxes off her face: as one it ran off the strip and the page
         panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::ch4::kuni_wet_door_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
-        co_await narrate("В дверях Куня. Волосы мокрые. На ней его чёрная рубашка.", Point { 0.84f, 0.5f }, 0.3f);
-        co_await narrate("Кисть в банку, и оба идут к камину.", Point { 0.16f, 0.58f }, 0.3f);   // a bit lower than «В дверях Куня», read after it (layout pass 1)
+        // co_await narrate("В дверях Куня. Волосы мокрые. На ней его чёрная рубашка.", Point { 0.84f, 0.5f }, 0.3f);
+        // co_await narrate("Кисть в банку, и оба идут к камину.", Point { 0.16f, 0.58f }, 0.3f);   // a bit lower than «В дверях Куня», read after it (layout pass 1)
     } else {
         music("tender_fire");
         // manga order: the right panel is read first. First he sits alone (the picture has no Kuni yet), then she walks in.
-        panel({ .rect = { 0.325f, 0.4f, 0.675f, 0.6f }, .quad = { { 0.2593f, 0 }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch4::fireplace_papik, .focus = { 0.6f, 0.45f }, .zoom = 1.3f });
+        panel({ .rect = { 0.325f, 0.4f, 0.675f, 0.6f }, .quad = { { 0.2593f, 0 }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch4::fireplace_papik, .focus = { 0.7059f, 0.46f }, .zoom = 1.3f });
         // down to the page bottom along the slant of the right frame: the box hung in a white corner under a shorter
         // frame (reader wave w7-C)
         panel({ .rect = { 0, 0.4f, 0.475f, 0.6f }, .quad = { { 0, 0 }, { 1, 0 }, { 0.63f, 1 }, { 0, 1 } }, .bg = img::ch4::fireplace, .focus = { 0.45f, 0.5f }, .zoom = 1.3f });
-        co_await narrate("Куня после душа. В его чёрной рубашке.", Point { 0.28f, 0.14f }, 0.5f);   // on the wall over her head, off the shirt it is about (w27 p31)
+        // co_await narrate("Куня после душа. В его чёрной рубашке.", Point { 0.45f, 0.15f }, 0.5f);   // on the wall over her head, off the shirt it is about (w27 p31)
     }
     co_return evening;
 }

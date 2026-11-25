@@ -18,10 +18,10 @@ Scene<> kick() {
     co_await irina(Say { .text = "так. хватит про меня. ты сам когда из дома выходил? суббота не считается.", .at = Point { 0.64f, 0.38f }, .width = 0.34f, .tailAt = Point { 0.42f, 0.3f } });
     // his answer on his own face, a strip; her verdict on her close-up under it, the face left, the lines right of it
     panel({ .rect = { 0, 0.38f, 1, 0.24f }, .bg = img::ch4::papik_hood, .focus = { 0.4f, 0.35f }, .zoom = 1.3f });
-    co_await papik(Say { .text = "Мне и дома нормально.", .at = Point { 0.75f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "Мне и дома нормально.", .at = Point { 0.775f, 0.425f }, .width = 0.25f, .tailAt = Point { 0.525f, 0.425f } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch4::irina_kick, .focus = { 0.45f, 0.4f }, .zoom = 1.15f });
-    co_await irina(Say { .text = "нормально — это когда тебя не надо спрашивать, живой ли ты.", .at = Point { 0.75f, 0.22f }, .width = 0.34f, .tailAt = Point { 0.3f, 0.3f } });
-    co_await irina(Say { .text = "ладно. живи как знаешь. но по субботам — сюда. это не обсуждается.", .at = Point { 0.69f, 0.62f }, .join = true, .width = 0.34f, .noTail = true });   // right of her face; one breath with «нормально — это…»: touching they were two outlines (w31 c p23)
+    co_await irina(Say { .text = "нормально — это когда тебя не надо спрашивать, живой ли ты.", .at = Point { 0.75f, 0.225f }, .width = 0.34f, .tailAt = Point { 0.3875f, 0.3625f } });
+    co_await irina(Say { .text = "ладно. живи как знаешь. но по субботам — сюда. это не обсуждается.", .at = Point { 0.65f, 0.775f }, .join = true, .width = 0.34f, .tailAt = Point { 0.75f, 0.2125f } });   // right of her face; one breath with «нормально — это…»: touching they were two outlines (w31 c p23)
 }
 
 }   // namespace
@@ -34,16 +34,16 @@ Scene<> ch4Workshop(Ledger& L) {
     page();
     // a wide establishing strip, then a taller frame on her: two equal halves were a monotone page (reader wave w7-C)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch4::workshop_kuni, .focus = { 0.55f, 0.5f } });
-    co_await narrate("Мастерская. Пахнет растворителем. На стойке капот его старого американца.", Point { 0.55f, 0.14f }, 0.44f);   // up under the ceiling lamps: on the floor it covered the hood it names (w31 c p17)   // on the ceiling between the two of them, over the hood, wide enough to stay short: on the floor it covered her in the back (w16 c)   // a column on the floor under the hood stand, between Irina and Kuni: the 4-line strip read as a banner, and between the three faces there is no room for a column (w20 c)
+    co_await narrate("Мастерская. Пахнет растворителем. На стойке капот его старого американца.", Point { 0.775f, 0.2f }, 0.4f);   // up under the ceiling lamps: on the floor it covered the hood it names (w31 c p17)   // on the ceiling between the two of them, over the hood, wide enough to stay short: on the floor it covered her in the back (w16 c)   // a column on the floor under the hood stand, between Irina and Kuni: the 4-line strip read as a banner, and between the three faces there is no room for a column (w20 c)
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::ch4::workshop_kuni, .focus = { 0.6f, 0.45f }, .zoom = 1.8f });   // close-up on her: she is here
     // Irina stands in this very frame: «на дверь, откуда выйдет сестра» read as a mistake, not a joke (reader wave w5-C)
     co_await narrate("Куня поехала с ним. Всю дорогу молчала.", Point { 0.82f, 0.14f }, 0.3f);
-    co_await narrate("Смотрит не на капот. На Ирину: вот она какая, «сестра».", Point { 0.2112f, 0.225f }, 0.32f);
+    co_await narrate("Смотрит не на капот. На Ирину: вот она какая, «сестра».", Point { 0.175f, 0.525f }, 0.32f);
 
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch4::workshop, .focus = { 0.35f, 0.5f } });
-    co_await narrate("Ирине тридцать один.", Point { 0.517f, 0.2f }, 0.26f);
-    co_await irina(Say { .text = "ну чё, живой? похудел, по роже видно", .at = Point { 0.55f, 0.533f }, .tailAt = Point { 0.25f, 0.3625f } });
+    co_await narrate("Ирине тридцать один.", Point { 0.85f, 0.175f }, 0.26f);
+    co_await irina(Say { .text = "ну чё, живой? похудел, по роже видно", .at = Point { 0.55f, 0.533f }, .tailAt = Point { 0.35f, 0.4125f } });
     // his answer on his own face (the tall right column, read first), her answer on her close-up above, his thought on
     // him and the hood below it: from her frame his tail ran across the gutter into his (w20 c, both readers and the
     // letterer); next to her face the thought read as hers, on the hood alone too (reader waves w1-C, w2-C, w3-C;
@@ -59,46 +59,46 @@ Scene<> ch4Workshop(Ledger& L) {
 
     page();
     panel({ .rect = { 0.35f, 0, 0.65f, 0.55f }, .bg = img::ch4::irina_who, .focus = { 0.5f, 0.4f } });
-    co_await narrate("Ирина оглядывает её с головы до ушей.", Point { 0.78f, 0.11f });
-    co_await irina(Say { .text = "ты кто вообще такая?", .at = Point { 0.47f, 0.32f }, .tailAt = Point { 0.27f, 0.22f } });   // up between the two heads, the tail to her mouth: it lay on her crossed arms (w17 c)
+    // co_await narrate("Ирина оглядывает её с головы до ушей.", Point { 0.78f, 0.11f });
+    co_await irina(Say { .text = "ты кто вообще такая?", .at = Point { 0.47f, 0.32f }, .tailAt = Point { 0.3f, 0.25f } });   // up between the two heads, the tail to her mouth: it lay on her crossed arms (w17 c)
     panel({ .rect = { 0, 0, 0.35f, 0.55f }, .bg = img::ch4::irina_who, .focus = { 0.6749f, 0.3575f } });   // her answer on her own close-up
     co_await kuni(Say { .text = "горничная. проверяю, что «сестра» — это сестра. а то мало ли.", .at = Point { 0.55f, 0.76f }, .width = 0.9f, .tailAt = Point { 0.6f, 0.45f } });   // under her chin: on the close-up it lay on her face (FaceZoneTest)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch4::workshop_kuni, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });   // «Куня и Ирина смотрят друг на друга»: both in the frame
-    co_await irina(Say { .text = "у моего брата?", .at = Point { 0.65f, 0.233f }, .tailAt = Point { 0.42f, 0.33f } });   // by her face, under the «тух-тух» (w27 p19: up on the right its tail never reached her)   // right on the ceiling, the «тух-тух» left of it over her head (w25 c)
-    co_await narrate("Обе молчат. Только компрессор за стеной.", Point { 0.6f, 0.52f }, 0.32f);   // the sound is named: the compressor is off the frame (reader review w10 c: «тук-тук-тук» without a source)
-    co_await sfx("тух-тух", Point { 0.2f, 0.08f });   // the compressor heard, not only told (w7-C); two beats of a motor on the ceiling over her head, from behind the wall: on her respirator it read as a knock (w20 c); her line moved right, the English «CHUG-CHUG» ran over it (w25 c)
+    co_await irina(Say { .text = "у моего брата?", .at = Point { 0.65f, 0.233f }, .tailAt = Point { 0.4625f, 0.2875f } });   // by her face, under the «тух-тух» (w27 p19: up on the right its tail never reached her)   // right on the ceiling, the «тух-тух» left of it over her head (w25 c)
+    // co_await narrate("Обе молчат. Только компрессор за стеной.", Point { 0.6f, 0.52f }, 0.32f);   // the sound is named: the compressor is off the frame (reader review w10 c: «тук-тук-тук» without a source)
+    co_await sfx("тух-тух", Point { 0.725f, 0.6f });   // the compressor heard, not only told (w7-C); two beats of a motor on the ceiling over her head, from behind the wall: on her respirator it read as a knock (w20 c); her line moved right, the English «CHUG-CHUG» ran over it (w25 c)
     // the suspicion is drawn on the frame above; here Irina already softens to the reader (w8-C: «с подозрением» under her smile)
-    co_await narrate("Потом обе смотрят на него.", Point { 0.594f, 0.8f });
-    co_await irina(Say { .text = "…ну наконец-то хоть кто-то его кормит", .at = Point { 0.1596f, 0.87f }, .tailAt = Point { 0.3f, 0.3f } });   // clearly lower than «Потом обе…»: its top stood higher, it was read first (layout pass 1)
+    // co_await narrate("Потом обе смотрят на него.", Point { 0.594f, 0.8f });
+    co_await irina(Say { .text = "…ну наконец-то хоть кто-то его кормит", .at = Point { 0.1596f, 0.87f }, .tailAt = Point { 0.275f, 0.4875f } });   // clearly lower than «Потом обе…»: its top stood higher, it was read first (layout pass 1)
 
     // he stands up for her (EDITS «Романтическая ветка»: «она не горничная» — «а кто?» — тишина)
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::ch4::irina_who, .focus = { 0.27f, 0.4f } });
-    co_await papik(Say { .text = "Она не горничная.", .at = Point { 0.5f, 0.62f }, .width = 0.45f, .tailAt = Point { -0.05f, 0.65f } });   // he is off the frame, left
-    co_await irina(Say { .text = "а кто?", .at = Point { 0.5f, 0.82f }, .width = 0.45f, .tailAt = Point { 0.7f, 0.52f } });
-    panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::ch4::workshop_kuni, .focus = { 0.67f, 0.5f } });
-    co_await narrate("Он открывает рот. Закрывает. Ответа нет ни у кого из троих.", Point { 0.5f, 0.8f }, 0.45f);
+    co_await papik(Say { .text = "Она не горничная.", .at = Point { 0.325f, 0.125f }, .width = 0.45f, .tailAt = Point { -0.05f, 0.65f } });   // he is off the frame, left
+    co_await irina(Say { .text = "а кто?", .at = Point { 0.255f, 0.45f }, .width = 0.325f, .tailAt = Point { 0.4625f, 0.325f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::ch4::workshop_kuni, .focus = { 0.581f, 0.5161f }, .zoom = 1.219f });
+    co_await narrate("Он открывает рот. Закрывает. Ответа нет ни у кого из троих.", Point { 0.255f, 0.25f }, 0.5f);
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch4::workshop, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Тишина.", Point { 0.55f, 0.5f }, 0.3f);
+    co_await narrate("Тишина.", Point { 0.85f, 0.125f }, 0.25f);
 
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch4::irina_paint_back, .focus = { 0.5f, 0.5f } });
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.42f, 0.75f });   // over the floor by the stand, up-right of the phone: on 0.825 it covered the phone it is about (w26 p20)
+    co_await sfx("вжжж", Point { 0.85f, 0.725f });   // over the floor by the stand, up-right of the phone: on 0.825 it covered the phone it is about (w26 p20)
     // co_await narrate("На верстаке жужжит её телефон. Рабочий чат: «Ирина, отчёт к понедельнику». Суббота.", Point { 0.2f, 0.22f }, 0.3f);   // off her head (her anchor was on the hood: w3-C)
-    co_await irina(Say { .text = "работа. в субботу. ну конечно.", .at = Point { 0.45f, 0.275f }, .tailAt = Point { 0.68f, 0.3f } });
+    co_await irina(Say { .text = "работа. в субботу. ну конечно.", .at = Point { 0.525f, 0.75f }, .tailAt = Point { 0.5875f, 0.5375f } });
     // her line by her mask, left of the box it follows: a box at the far corner dragged its tail across the frame
     // the mask is already on in the art when she speaks (w8-C): no «натягивает» after her first line
     // co_await narrate("Она красит. Из-под респиратора говорит глухо, спиной к нему.", Point { 0.8f, 0.62f });
-    co_await irina(Say { .text = "я думала, к тридцати буду знать, чего хочу", .at = Point { 0.33f, 0.47f }, .join = true, .noTail = true });   // left, off the airbrush nozzle the English one sat on (w34 c p20)   // up into the first: a hair apart with a tail of its own they read as two (w33 c p20)
+    co_await irina(Say { .text = "я думала, к тридцати буду знать, чего хочу", .at = Point { 0.25f, 0.8456f }, .join = true, .tailAt = Point { 0.475f, 0.725f } });   // left, off the airbrush nozzle the English one sat on (w34 c p20)   // up into the first: a hair apart with a tail of its own they read as two (w33 c p20)
     // the phone falls silent first (right, read first), then the airbrush hisses into his silence and he answers
     // (reader wave w6-C: the other way round the airbrush line was read before the phone)
     panel({ .rect = { 0.55f, 0.55f, 0.45f, 0.45f }, .bg = img::ch4::irina_paint_back, .focus = { 0.25f, 0.75f }, .zoom = 1.6f });
-    co_await narrate("Телефон на верстаке замолкает.", Point { 0.7336f, 0.2085f });   // its screen still glows in the art (reader wave w5-C: «гаснет»)
+    co_await narrate("Телефон на верстаке замолкает.", Point { 0.7f, 0.85f });   // its screen still glows in the art (reader wave w5-C: «гаснет»)
     // the hiss on the frame where the spray is drawn (reader wave w7-C: «замолкает» stood over a flying cloud)
     panel({ .rect = { 0, 0.55f, 0.55f, 0.45f }, .bg = img::ch4::irina_paint_back, .focus = { 0.3f, 0.5f }, .zoom = 1.6f });
-    co_await sfx("пшшш", Point { 0.7f, 0.85f });
-    co_await narrate("Он не знает, что сказать. Но надо.", Point { 0.27f, 0.2f }, 0.5f);
+    co_await sfx("пшшш", Point { 0.7f, 0.55f });
+    co_await narrate("Он не знает, что сказать. Но надо.", Point { 0.275f, 0.8613f }, 0.5f);
     auto answer = co_await choose<ch4::Irina30>(L, {
         { .text = "«я тоже не знаю»", .pick = ch4::IrinaToo {} },
         { .text = "«так уйди оттуда»", .pick = ch4::IrinaLeave {} },
@@ -118,18 +118,18 @@ Scene<> ch4Workshop(Ledger& L) {
             co_await papik(Say { .text = "я тоже не знаю", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.57f, 0.35f } });
             // the airbrush stops: no spray on this frame (w13 c RU p16)
             panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch4::irina_paint_still, .focus = { 0.85f, 0.3f }, .zoom = 1.2f });
-            co_await narrate("Аэрограф замолкает. Она не оборачивается.", Point { 0.24f, 0.15f }, 0.26f);   // a column, not a strip; right edge past her line below (w16 c EN)
-            co_await irina(Say { .text = "…ну хоть честно. первый раз за год.", .at = Point { 0.3f, 0.41f }, .width = 0.26f, .tailAt = Point { 0.58f, 0.4f } });   // on the hood over the airbrush, the tail to her mask (w27 p22: low, it pointed at her hand)   // a column under her arm, not a strip (w13 c)
+            co_await narrate("Аэрограф замолкает. Она не оборачивается.", Point { 0.84f, 0.15f }, 0.26f);   // a column, not a strip; right edge past her line below (w16 c EN)
+            co_await irina(Say { .text = "…ну хоть честно. первый раз за год.", .at = Point { 0.2f, 0.675f }, .width = 0.26f, .tailAt = Point { 0.375f, 0.475f } });   // on the hood over the airbrush, the tail to her mask (w27 p22: low, it pointed at her hand)   // a column under her arm, not a strip (w13 c)
         },
         [&](ch4::IrinaLeave) -> Scene<> {
             // three frames: he (right), she, his answer to himself on his own face again (Story.ThoughtHasItsThinker)
             panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch4::papik_hood, .focus = { 0.4f, 0.4f }, .zoom = 1.3f });
             co_await papik(Say { .text = "так уйди оттуда", .at = Point { 0.8f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.58f, 0.4f } });   // right of his face
             panel({ .rect = { 0, 0.3f, 1, 0.4f }, .bg = img::ch4::irina_paint_back, .focus = { 0.85f, 0.3f } });
-            co_await irina(Say { .text = "легко тебе говорить", .at = Point { 0.45f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.67f, 0.38f } });   // left of her head
-            co_await irina(Say { .text = "ты сам-то откуда-нибудь уходил?", .at = Point { 0.38f, 0.75f }, .join = true, .width = 0.4f, .noTail = true });   // wider, so shorter: the Russian bubble ran off the page bottom (layout pass 1)
+            co_await irina(Say { .text = "легко тебе говорить", .at = Point { 0.455f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.5875f, 0.35f } });   // left of her head
+            co_await irina(Say { .text = "ты сам-то откуда-нибудь уходил?", .at = Point { 0.3f, 0.775f }, .join = true, .width = 0.325f, .tailAt = Point { 0.4625f, 0.2f } });   // wider, so shorter: the Russian bubble ran off the page bottom (layout pass 1)
             panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch4::papik_hood, .focus = { 0.42f, 0.38f }, .zoom = 1.7f });
-            co_await papik(Say { .text = "Нет. Я только не приходил.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.35f } });
+            co_await papik(Say { .text = "Нет. Я только приходил.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.35f } });
         },
         [&](ch4::IrinaFine) -> Scene<> {
             reply();

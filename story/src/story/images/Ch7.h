@@ -286,6 +286,8 @@ KN_IMAGE(ch7, varya_armrest5_sweat);        // «а ты правда любиш
 KN_IMAGE(ch7, ep_party_phone_irl_blush);    // «так он стесняется»: Barsuk's blush and sweat
 KN_IMAGE(ch7, mei_shoulder_gloom);          // 7.6 Mei's «дядя»: gloom on him
 KN_IMAGE(ch7, mei_shoulder_gloom_pink);
+KN_IMAGE(ch7, mei_knee);                    // 7.6 Mei, the FOMO night: the phone face down, her head against him
+KN_IMAGE(ch7, mei_knee_pink);
 KN_IMAGE(ch7, papik_bed_phone_irl_gloom);   // 7.7 Nika «ладно, я поняла»: gloom on him in bed
 KN_IMAGE(ch7, m_palms_white);               // «края панелей белеют до конца»: the hands, the art fading into the paper
 KN_IMAGE(ch7, e_phone_bed_sun);             // 🍼 09:30: the phone in bed in the warm morning sun
@@ -312,5 +314,20 @@ KN_IMAGE(ch7, phone_hand_home_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch7, phone_shoulder_home_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch7, kuni_chats_flat_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch7, kuni_chats_flat_close_pink);   // close-up (ArtDensityTest)
+
+// 7.7 the clickers of the move: «переезд» and «одиночество»
+KN_IMAGE(ch7, foe_moscow);   // «переезд» the foe
+KN_IMAGE(ch7, foe_moscow_windup);   // foe moscow windup
+KN_IMAGE(ch7, foe_moscow_swing);   // foe moscow swing
+KN_IMAGE(ch7, foe_moscow_impact);   // foe moscow impact
+KN_IMAGE(ch7, foe_alone);   // «одиночество» the final boss
+KN_IMAGE(ch7, foe_alone_windup);   // foe alone windup
+KN_IMAGE(ch7, foe_alone_swing);   // foe alone swing
+KN_IMAGE(ch7, foe_alone_impact);   // foe alone impact
+KN_IMAGE(ch7, foe_alone_landing);   // the boss drops into the arena
+KN_IMAGE(ch7, clicker_irl_room_empty);   // clicker background: his empty IRL room
+KN_IMAGE(ch7, clicker_papik_irl);   // the hero from behind, IRL look
+KN_IMAGE(ch7, clicker_papik_irl_punch_right);   // clicker papik irl punch right
+KN_IMAGE(ch7, clicker_papik_irl_punch_left);   // clicker papik irl punch left
 
 }   // namespace story::img::ch7

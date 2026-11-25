@@ -18,11 +18,11 @@ void twoShotCloseUp() { panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::ku
 
 Scene<> yes() {
     answerFrame();
-    co_await papik(Say { .text = "Да", .at = Point { 0.725f, 0.625f }, .tailAt = Point { 0.7875f, 0.4875f } });   // on his side
+    co_await papik(Say { .text = "Да", .at = Point { 0.64f, 0.1f }, .tailAt = Point { 0.725f, 0.2375f } });   // over her head, a short tail to his mouth: low on her side it pointed at her
     // no joke to bounce off: her lines by the co-author Kuni (2026-11-15, variant 1 «сдулась»)
     answerCloseUp(img::ch4::kuni_reads_flustered);
-    co_await kuni(Say { .text = "…бля. ну и что мне с этим делать-то теперь?", .at = Point { 0.1877f, 0.175f }, .tailAt = Point { 0.38f, 0.3f } });
-    co_await kuni(Say { .text = "…ты не должен был говорить это так, идиот >.<", .at = Point { 0.15f, 0.725f }, .tailAt = Point { 0.4f, 0.45f } });
+    co_await kuni(Say { .text = "…бля. ну и что мне с этим делать-то теперь?", .at = Point { 0.1877f, 0.175f }, .tailAt = Point { 0.44f, 0.46f } });   // to her pouting mouth, not her hair
+    co_await kuni(Say { .text = "…ты не должен был говорить это так, идиот >.<", .at = Point { 0.15f, 0.725f }, .join = true, .width = 0.275f, .tailAt = Point { 0.225f, 0.1625f } });
 }
 
 Scene<> sadly(bool noMei) {
@@ -50,9 +50,9 @@ Scene<> nikaToo() {
 Scene<> dodge() {
     answerFrame();
     co_await papik(Say { .text = "Чай остыл", .at = Point { 0.85f, 0.12f }, .tailAt = Point { 0.85f, 0.33f } });   // on his side
-    co_await kuni(Say { .text = "я его только что принесла", .at = Point { 0.3f, 0.275f }, .width = 0.25f, .tailAt = Point { 0.35f, 0.3f } });
+    co_await kuni(Say { .text = "я его только что принесла", .at = Point { 0.25f, 0.325f }, .width = 0.25f, .tailAt = Point { 0.45f, 0.3875f } });
     twoShotCloseUp();
-    co_await papik(Say { .text = "Вот и остыл.", .at = Point { 0.75f, 0.7134f }, .width = 0.2f, .tailAt = Point { 0.8f, 0.32f } });   // by his head, not across her
+    co_await papik(Say { .text = "Вот и остыл.", .at = Point { 0.6f, 0.875f }, .width = 0.2f, .tailAt = Point { 0.6625f, 0.6f } });   // by his head, not across her
 }
 
 }   // namespace
@@ -65,14 +65,50 @@ AStringView quoteOf(const Ch3Result& ch3, const ch4::Mei& mei) {
                  [](const auto&) { return AStringView("«хочу услышать твой голос»."); });
 }
 
+/// 4.2а «Подкол» (every route into the wedding): after his call or his chat she is at his armchair with empty hands.
+/// The bridge from the warmth in his phone to the wedding's sting (mangaka §7): the jab, his
+/// «замолчи!», she walks off, and the tea of kuni_tray is made on the page, not conjured between two frames.
+Scene<> jab() {
+    page();   // the turn reveals her: the last frame before it was him with the phone
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch4::kuni_jab_lean, .focus = { 0.5f, 0.4f } });
+    co_await kuni(Say { .text = "почему если ты сидишь за компом, ты выглядишь как качок?", .at = Point { 0.875f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.72f, 0.3f } });   // on the curtain right of her face
+    co_await papik(Say { .text = "у меня дома качалка.", .at = Point { 0.16f, 0.36f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.34f } });   // on the wall over the fireplace, lower and left of her question
+    // the pause is a frame: she looks for the gym, he waits
+    panel({ .rect = { 0, 0.38f, 1, 0.17f }, .bg = img::ch4::kuni_looks_around, .focus = { 0.6f, 0.28f }, .zoom = 1.5f, .ignoreValidationErrors = true });
+    // her smug face (right, read first), then the rest of the jab lands on his face as it darkens: the last frame
+    // before the turn. One chain over two frames would cross her face with its tail, so his frame starts a new one
+    panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::ch4::kuni_jab_lean_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });   // close-up: the zoomed piece was a mosaic (ArtDensityTest)
+    co_await kuni(Say { .text = "что-то я её не видела~", .at = Point { 0.225f, 0.7881f }, .width = 0.35f, .tailAt = Point { 0.42f, 0.55f } });
+    panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::ch4::kuni_looks_around_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });   // close-up (ArtDensityTest)
+    co_await kuni(Say { .text = "а почему ты выглядишь как 30-летний мужик, а общаешься как студент?", .at = Point { 0.7f, 0.3f }, .width = 0.58f, .tailAt = Point { 1.05f, 0.2f } });   // she is right, off the frame
+    co_await kuni(Say { .text = "аватарку свою отретушировал? :)))", .at = Point { 0.4f, 0.825f }, .join = true, .width = 0.475f, .tailAt = Point { 0.7f, 0.3f } });
+
+    page();
+    // the blow opens the page: his shout over the fireplace, the anger mark is in the art
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::papik_shout_vein, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "замолчи!", .kind = BubbleKind::SHOUT, .at = Point { 0.17f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.36f } });
+    // after the blow: she goes without a word, he is back in the phone
+    panel({ .rect = { 0, 0.5f, 1, 0.25f }, .bg = img::ch4::kuni_walks_off, .focus = { 0.6f, 0.4f }, .zoom = 1.2f, .ignoreValidationErrors = true });
+    // the kitchen in two narrow steps, right to left: the kettle, then the teapot on the tray
+    panel({ .rect = { 0.5f, 0.75f, 0.5f, 0.25f }, .bg = img::ch4::tea_kettle_day, .focus = { 0.4f, 0.45f }, .zoom = 1.3f });
+    sound("kettle_boil");
+    co_await sfx("шшш", Point { 0.3f, 0.5f });   // over the kettle's steam
+    panel({ .rect = { 0, 0.75f, 0.5f, 0.25f }, .bg = img::ch4::tea_pour_tray, .focus = { 0.5f, 0.6f }, .ignoreValidationErrors = true });
+    sound("tea_pour");
+}
+
 Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, const ch4::Mei& mei) {
     if (ch3.meiBlocked() && ch3.noNika()) co_return ch4::OnlyDodge {};   // nobody to smile at in the phone: no jealousy scene
     music("daily");
+    co_await jab();
     page();
     // two tall frames: his smile (right, read first), then her at the door (reader wave w7-C, both readers: a lone strip
     // left a third of the page empty)
     panel({ .rect = { 0.58f, 0, 0.42f, 1 }, .bg = img::ch4::smile_phone, .focus = { 0.42f, 0.5f } });
-    co_await narrate("Он всё ещё улыбается.", Point { 0.5f, 0.88f }, 0.8f);   // on his legs, off his face
+    // after «замолчи!» the smile needs a cause: the phone writes again
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.5f, 0.6f });   // by the phone in his hand
+    co_await narrate("Он опять улыбается.", Point { 0.5f, 0.88f }, 0.8f);   // on his legs, off his face
     panel({ .rect = { 0, 0, 0.58f, 1 }, .bg = img::ch4::kuni_tray, .focus = { 0.5f, 0.4f } });
     co_await narrate("Хвост не шевелится. Лицо пустое.", Point { 0.25f, 0.9f }, 0.45f);   // inside the strip, by her tail (w6-C: it hung outside the panel)
     sound("dishes");
@@ -85,18 +121,23 @@ Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Res
                          .at = Point { 0.9f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.7f, 0.45f } });
     co_await kuni(Say { .text = inv2.sawNikaChat() && !ch3.meiBlocked() ? "я думала, у вас с Никой уже свадьба. а это кто, вторая жена?"
                                      : "я думала, у вас уже свадьба.", .at = Point { 0.175f, 0.53f }, .width = 0.275f, .tailAt = Point { 0.36f, 0.4f } });   // higher: the long English «wife number two?» cloud ran into the frame below (layout pass 3)
-    // both faces: his ■■■■ answers stand here too; both anger marks, his for «НЕ НАЗЫВАЙ МЕНЯ ТАК» (w8 leftovers: the shout had none)
-    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::ch4::kuni_reads_veins, .focus = { 0.5f, 0.37f }, .zoom = 1.5f });   // a little higher: his mark whole
+    // her quote and her ■■■■ on her frame (only her mark), his reaction and her comeback on his own frame after the
+    // choice: four clouds on one panel were too many, and the tails crossed both faces
+    panel({ .rect = { 0, 0.3f, 1, 0.33f }, .bg = img::ch4::kuni_reads_vein, .focus = { 0.52f, 0.36f }, .zoom = 1.6f });
     // she quotes word for word what Mei said or wrote on this route (Story.KuniQuotesMeiWordForWord);
     // without Mei (silenced in ch3) the chat on his phone is Nika's: she quotes Nika, not Singapore
-    co_await kuni(Say { .text = AString(quoteOf(ch3, mei)) + " ага.", .at = Point { 0.62f, 0.07f }, .tailAt = Point { 0.42f, 0.3f } });   // nearer her: at the right edge its tail ended nearer his head (TailOwnerTest, layout pass 2)
-    // co_await narrate("Она читает с интонацией робота. Без единой эмоции. Это хуже, чем если бы с эмоцией.", Point { 0.2273f, 0.15f });
+    co_await kuni(Say { .text = AString(quoteOf(ch3, mei)) + " ага.", .at = Point { 0.17f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.38f, 0.6f } });   // on the fireplace left of her
     co_await nameBeat(L, std::holds_alternative<ch4::MeiVideo>(mei) ? "■■■■, ты у нас теперь «настоящий». поздравляю."
                          : std::holds_alternative<ch4::MeiVoice>(mei) ? "■■■■, ты у нас теперь смеёшься «как человек». поздравляю."
                                                                       : "■■■■, твой голос теперь хотят «услышать». поздравляю.",
-                      { .her = Point { 0.555f, std::holds_alternative<ch4::MeiVideo>(mei) ? 0.212f : std::holds_alternative<ch4::MeiVoice>(mei) ? 0.27f : 0.25f }, .reply = Point { 0.55f, 0.7f }, .answer = Point { 0.14f, 0.68f },
-                        .replyTail = Point { 0.878f, 0.425f }, .herJoin = true });   // .her lower under the longer quotes, off them; .her and .reply right, over his shoulder and on his chest: the shout left of and under her cloud (passed zone); .her joined to the quote, touching it: two of her clouds, one tail; .answer higher, over the narrower «значит», the shout with it: «всё-всё» not above it (w13 c); .her lower: level with the quote cloud, the English one was read after it (layout pass 3); a little higher, off her ear (reader review w11 c, both)
-    co_await kuni(Say { .text = ch3.meiBlocked() ? "значит, я у тебя единственная не из телефона?" : "значит, я у тебя единственная не из Сингапура? как почётно, бля)", .at = Point { 0.15f, 0.9f }, .join = true, .width = 0.35f, .noTail = true });   // a wide second lobe below-right of «всё-всё…»: stacked under it the chain read as one cloud of nine lines (w28 p6)   // wider, so shorter: the narrow cloud ran off the page bottom (layout pass 1); a bit narrower, it read as a strip (w13 c)
+                      { .her = Point { 0.17f, 0.72f }, .reply = Point { 0.72f, 0.3f }, .answer = Point { 0.3f, 0.16f },
+                        .replyTail = Point { 0.42f, 0.55f }, .herWidth = 0.28f, .replyWidth = 0.5f, .answerWidth = 0.5f,
+                        .answerTail = Point { 0.7f, 0.45f },
+                        // his frame right (read first), the shout over her side of it; hers left, her comeback by her face
+                        .face = PanelArgs { .rect = { 0.45f, 0.63f, 0.55f, 0.37f }, .bg = img::ch4::kuni_reads_vein, .focus = { 0.68f, 0.2f }, .zoom = 1.8f },
+                        .shout = img::ch4::kuni_reads_veins, .herJoin = true,
+                        .answerFace = PanelArgs { .rect = { 0, 0.63f, 0.45f, 0.37f }, .bg = img::ch4::kuni_reads_vein, .focus = { 0.36f, 0.3f }, .zoom = 1.7f } });
+    co_await kuni(Say { .text = "значит, я у тебя единственная из твоего города?", .at = Point { 0.32f, 0.8f }, .join = true, .width = 0.6f, .tailAt = Point { 0.3f, 0.16f } });
 
     auto only = co_await pick<ch4::OnlyOption>(L, {
         { .text = "«Да.»", .pick = ch4::OnlyYes {} },

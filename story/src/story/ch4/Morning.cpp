@@ -39,22 +39,80 @@ Scene<ch4::Airbrush> ch4Morning(Ledger& L) {
         co_return airbrush;
     }
     co_await kuni(Say { .text = "о, чудо! шевели булками, а то Ира опять напишет, что ты всё просрёшь", .at = Point { 0.2f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.35f } });
+    if (std::holds_alternative<ch4::DoubtStay>(co_await ch4Doubt(L))) co_return ch4::AirbrushStay {};   // he gave in: a day at home
     co_return co_await ch4Door(L);
+}
+
+/// 6.0а «Сомнения»: «да, собираемся» said, he dresses in the bedroom, and the voice of his laziness, off the frame, talks
+/// him out of it. The page was drawn whole, as one picture (art/base/ch4/doubt_page, author 2026-11-25), and is cut into
+/// its four panels on the same grid: sits with a sock (top), his face (right), tips over backwards (left), lies flat
+/// (bottom). What «лень» says is his own thought (a cloud, no tail: it has no mouth); his answers to it are whispered.
+Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
+    music("doubt");   // his doubt: low, measured, no tune; only while «лень» wakes up, the next page is the morning again
+    // «лень» wakes up: the page is one picture with its own frames (horror ink, «лень» a black mass with eyes), the
+    // author's layout: the boxes only, no panel grid of ours
+    page();
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch4::lazy_wakes, .focus = { 0.5f, 0.5f }, .border = false, .ignoreValidationErrors = true });
+    // its eyes open (right): under them in the black; he walks (left): beside his head on the white
+    co_await laziness(Say { .text = "ты не хочешь.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.325f }, .width = 0.2f, .noTail = true });
+    co_await papik(Say { .text = "я хочу туда пойти", .kind = BubbleKind::WHISPER, .at = Point { 0.45f, 0.475f }, .width = 0.14f, .tailAt = Point { 0.3125f, 0.4125f } });
+    // the peak: it walks right behind him, its words on the right by its shoulder, his «…» on the white behind his back
+    co_await laziness(Say { .text = "тебе не надо никуда идти", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.625f }, .width = 0.2f, .noTail = true });
+    co_await papik(Say { .text = "…", .kind = BubbleKind::WHISPER, .at = Point { 0.35f, 0.8902f }, .tailAt = Point { 0.375f, 0.825f } });
+
+    page();
+    music("daily");
+    panel({ .rect = { 0, 0, 1, 0.348f }, .bg = img::ch4::doubt_sock, .focus = { 0.5f, 0.5f } });
+    // the voice in the top right corner over the window, his answer left of his head over the canopy
+    co_await laziness(Say { .text = "а может не надо?", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.3f }, .width = 0.2f, .noTail = true });
+    co_await papik(Say { .text = "Надо. Я же обещал.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.32f }, .width = 0.18f, .tailAt = Point { 0.4f, 0.2375f } });
+    panel({ .rect = { 0.545f, 0.348f, 0.455f, 0.33f }, .bg = img::ch4::doubt_face, .focus = { 0.5f, 0.5f } });
+    // the voice on his hair, sticking out over the top border; his answer on his shirt under the chin
+    co_await laziness(Say { .text = "кому, Ире? переживёт.", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.05f }, .width = 0.5f, .noTail = true });
+    co_await papik(Say { .text = "Я краску купил. Дорогую.", .kind = BubbleKind::WHISPER, .at = Point { 0.25f, 0.84f }, .width = 0.42f, .tailAt = Point { 0.425f, 0.625f } });
+    panel({ .rect = { 0, 0.348f, 0.545f, 0.33f }, .bg = img::ch4::doubt_fall, .focus = { 0.5f, 0.5f } });
+    // the empty wall over his fall
+    co_await laziness(Say { .text = "краска не скиснет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.075f }, .width = 0.375f, .noTail = true });
+    co_await laziness(Say { .text = "а ты устал. приляг. на пять минуточек.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.875f }, .width = 0.42f, .noTail = true });
+    panel({ .rect = { 0, 0.678f, 1, 0.322f }, .bg = img::ch4::doubt_flat, .focus = { 0.5f, 0.5f } });
+    // his «на пять» on the pillow by his head, the voice over his arm, his last doubt on the bedspread down left, its tail
+    // under the voice towards his chest
+    co_await papik(Say { .text = "…на пять.", .kind = BubbleKind::WHISPER, .at = Point { 0.91f, 0.17f }, .width = 0.12f, .tailAt = Point { 0.8f, 0.22f } });
+    co_await laziness(Say { .text = "вот. умничка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.2f }, .width = 0.14f, .noTail = true });
+    co_await papik(Say { .text = "Ира ж сожрёт. И Куня ржать будет.", .kind = BubbleKind::WHISPER, .at = Point { 0.175f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.3875f, 0.5625f } });
+
+    auto doubt = co_await pick<ch4::Doubt>(L, {
+        { .text = "всё-таки еду", .pick = ch4::DoubtGo {} },
+        { .text = "всё-таки остаюсь дома", .pick = ch4::DoubtStay {} },
+    });
+    if (std::holds_alternative<ch4::DoubtStay>(doubt)) {
+        // he gave in: still flat on the bed he gives «лень» its answer, then goes down to the hall and tells Kuni, who
+        // waits at the front door (she can't know it otherwise), and she takes it with a stony face
+        page();
+        panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch4::doubt_flat, .focus = { 0.5f, 0.5f } });
+        co_await papik(Say { .text = "Не. Не сегодня.", .kind = BubbleKind::WHISPER, .at = Point { 0.58f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.74f, 0.24f } });
+        // down the stairs: he from behind at their foot, she small at the door, his words over the stairwell by his head
+        panel({ .rect = { 0, 0.3f, 1, 0.32f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
+        co_await papik(Say { .text = "Кунь. Я не еду.", .at = Point { 0.33f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.2f, 0.33f } });
+        panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch4::hall_door_kuni_stone, .focus = { 0.6f, 0.4f } });
+        co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.375f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.35f } });
+    }
+    co_return doubt;
 }
 
 /// 6.0б «Сборы»: «да, собираемся, выходим» said, and at the front door he wants to stay home more than anything. Not
 /// told in pictures: played. «лень» stands between him and the door (a clicker, kn::clicker), and the player either
-/// beats him down within a minute, spending most of Papik's strength for the game (ch4::LazinessBeaten, story::Energy),
+/// beats him down within a minute, and is the stronger for it (ch4::LazinessBeaten, story::Energy, shown in the fight),
 /// or presses «…а, ну его» (or is too slow: he swings, smash, black) and the day is at home after all (ch4::LazinessWon,
 /// AirbrushStay). Author 2026-11-24.
 /// Kuni's lines are the real Kuni's (ask_plot_coauthor_kuni, 2026-11-24).
 Scene<ch4::Airbrush> ch4Door(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
-    co_await narrate("Прихожая. Кроссовки уже на нём.", Point { 0.5f, 0.07f }, 0.4f);
+    co_await narrate("Прихожая. Кроссовки уже на нём.", Point { 0.85f, 0.1292f }, 0.275f);
     // his thoughts in the empty middle of the hall, where «лень» will stand; each lower and left of the one before
     co_await papik(Say { .text = "Надо. Сам же хотел.", .kind = BubbleKind::THOUGHT, .at = Point { 0.43f, 0.27f }, .width = 0.22f, .tailAt = Point { 0.22f, 0.4f } });
-    co_await papik(Say { .text = "…а там люди. И ехать час. И компик — вот он.", .kind = BubbleKind::THOUGHT, .at = Point { 0.37f, 0.53f }, .join = true, .width = 0.24f, .noTail = true });
+    co_await papik(Say { .text = "…а там люди. И ехать час. И компик — вот он.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.55f }, .join = true, .width = 0.24f, .noTail = true });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni, .focus = { 0.6f, 0.4f } });
     co_await kuni(Say { .text = "так, я знаю этот взгляд.", .at = Point { 0.25f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.55f, 0.35f } });
     co_await kuni(Say { .text = "сейчас ты скажешь «ну я подумал...» и пойдёшь раздеваться. я угадала?", .at = Point { 0.24f, 0.5f }, .join = true, .width = 0.3f, .noTail = true });
@@ -81,6 +139,8 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
         // black, red «страх / ЛЕНЬ» for the intro of the music, black alone, then the fight cut in (author 2026-11-24)
         .intro = ClickerIntro { .title = "ПОДНЯТЬ ЖОПУ С ДИВАНА" },
         .music = "fear_laziness",
+        .strength = float(L.energy),
+        .reward = Energy::LAZINESS,
     });
     minigame(false);
     music("daily");   // the morning again
@@ -90,10 +150,10 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
         L.apply(ch4::LazinessBeaten {});
         // the hall again, as before the fight: the middle of it is empty now, and he goes to the door
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
-        co_await narrate("Он идёт к двери. И открывает её.", Point { 0.5f, 0.07f }, 0.4f);
+        co_await narrate("Он идёт к двери. И открывает её.", Point { 0.8f, 0.175f }, 0.275f);
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni, .focus = { 0.6f, 0.4f } });
         co_await kuni(Say { .text = "молодец. я в тебя верила.", .at = Point { 0.25f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.55f, 0.35f } });
-        co_await kuni(Say { .text = "не заставляй меня сомневаться в тебе.", .at = Point { 0.24f, 0.43f }, .join = true, .width = 0.26f, .noTail = true });
+        co_await kuni(Say { .text = "не заставляй меня сомневаться в тебе.", .at = Point { 0.2f, 0.6f }, .join = true, .width = 0.26f, .tailAt = Point { 0.25f, 0.15f } });
         co_return ch4::AirbrushGo {};
     }
     L.apply(ch4::LazinessWon {});
@@ -144,6 +204,12 @@ Scene<> ch4HomeDay() {
 KN_SANDBOX(ch4_morning) {
     story::Ledger L;
     if (std::holds_alternative<story::ch4::AirbrushStay>(co_await story::ch4Morning(L))) co_await story::ch4HomeDay();
+}
+
+/// The bedroom page alone: «лень» talks him out of the trip.
+KN_SANDBOX(ch4_doubt) {
+    story::Ledger L;
+    co_await story::ch4Doubt(L);
 }
 
 /// The front door and the clicker «лень» alone, at full strength.

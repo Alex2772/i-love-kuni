@@ -39,8 +39,12 @@ AOptional<AVector<AString>> facesAround(const kn::layout::ArtLookup& lookup, con
     if (!art || !art->layout) return std::nullopt;
     const auto& anchors = art->layout->anchors;
     if (anchors.contains(b.speaker)) return std::nullopt;   // drawn: SpeakerInFrameTest decides
-    // papik (Kuni's world) and he (IRL) are one man: his thought over his own IRL face is his
-    const auto same = [&](const AString& who) { return (b.speaker == "papik" && who == "he") || (b.speaker == "he" && who == "papik"); };
+    // papik (Kuni's world) and he (IRL) are one man: his thought over his own IRL face is his. «лень» (ch4Doubt) is his
+    // own inner voice, its clouds are his thoughts by design (author 2026-11-25): over his face they are read right
+    const auto same = [&](const AString& who) {
+        return (b.speaker == "papik" && who == "he") || (b.speaker == "he" && who == "papik") ||
+               (b.speaker == "laziness" && (who == "papik" || who == "he"));
+    };
     if (std::ranges::any_of(anchors, [&](const auto& a) { return same(a.first); })) return std::nullopt;
     const auto box = kn::layout::panelBox({ kn::layout::REF_WIDTH, kn::layout::REF_WIDTH * kn::layout::PAGE_ASPECT }, p);
     const auto fit = kn::layout::coverFit({}, box.size, art->size, p.focus, p.zoom);

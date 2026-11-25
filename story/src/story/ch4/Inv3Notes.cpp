@@ -15,14 +15,14 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::inv3::carpet_steps, .focus = { 0.5f, 0.6f } });
     // «подвох второй» goes on from «подвох первый» of the page before: it is read first, top right (w27 p47)
     co_await narrate("Босиком. Подвох второй: следы.", Point { 0.86f, 0.2f }, 0.24f);   // the dents are drawn (reader wave w8-C: text walls)
-    co_await narrate("Она идёт не к нему. К его телефону. Её сейчас тоже никто не видит.", Point { 0.16f, 0.58f }, 0.28f);   // low left, read second (w16 c)
+    // co_await narrate("Она идёт не к нему. К его телефону. Её сейчас тоже никто не видит.", Point { 0.16f, 0.58f }, 0.28f);   // low left, read second (w16 c)
     panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.5f, 0.5f } });   // «Кот на кровати»: drawn
-    co_await narrate("Он спит. Обычно ложится в три. Сегодня рухнул в два.");   // the rain and the cat are drawn
+    co_await narrate("Он спит. Обычно ложится в три. Сегодня рухнул в два.", Point { 0.8452f, 0.1323f });   // the rain and the cat are drawn
     // (the bedroom panel above already reaches the page bottom)
-    co_await kuni(Say { .text = "пароль я знаю. я уже лазила.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.9f }, .tailAt = Point { 1.05f, 0.9f } });   // invisible: the trail leaves the frame, not to him or the cat
+    co_await kuni(Say { .text = "пароль я знаю. я уже лазила.", .kind = BubbleKind::THOUGHT, .at = Point { 0.725f, 0.7879f }, .tailAt = Point { 0.9125f, 0.925f } });   // invisible: the trail leaves the frame, not to him or the cat
 
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv3::phone_air, .focus = { 0.5172f, 0.3865f }, .zoom = 1.8112f });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv3::phone_air, .focus = { 0.5166f, 0.3751f }, .zoom = 2.4375f });
     const int about = L.notesAboutKuni();
     std::vector<AString> lines;
     if (about >= Thresholds::notesKind) {
@@ -46,7 +46,7 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     L.apply(seen);
     if (std::holds_alternative<inv3::NotesOne>(seen)) co_await narrate("Одна строчка. Она перечитывает её пять раз.", Point { 0.57f, 0.11f }, 0.23f);   // narrower: the English one was a strip (w20 c)   // a column left of «Его заметки», not a strip (w13 c)
     else if (std::holds_alternative<inv3::NotesNone>(seen)) co_await narrate("О ней ничего. Ни слова.");
-    else co_await narrate("Он записывал, как она пьёт чай. Пока она не видела.", Point { 0.5591f, 0.1f });   // its top level with «Его заметки», not above it: it was read first (layout pass 1); a bit lower: the 6-line English box crossed the frame top (layout pass 2)
+    // else co_await narrate("Он записывал, как она пьёт чай. Пока она не видела.", Point { 0.5591f, 0.1f });   // its top level with «Его заметки», not above it: it was read first (layout pass 1); a bit lower: the 6-line English box crossed the frame top (layout pass 2)
     if (ch4.list14()) {
         co_await narrate("И в самом низу, поверх списка из тринадцати пунктов, дописано от руки: «14. настоящая».", Point { 0.265f, 0.14f });   // the third on the top row, leftmost (layout pass 1)
         co_await narrate("Это про неё. Или про ту, кого он ждёт. Она не знает.", Point { 0.25f, 0.867f }, 0.4f);
@@ -58,7 +58,7 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     // repeated the close-up below (reader wave w8-C, both readers; w7-C: two near-equal close-ups)
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.25f, 0.7f }, .zoom = 1.6f });
     // the close-up on the message under her finger (on the window it showed no phone at all)
-    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::phone_air, .focus = { 0.5f, 0.4f }, .zoom = 1.8f });
+    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::phone_air, .focus = { 0.5193f, 0.3207f }, .zoom = 3.5995f });
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:31", .notifications = { { "nika", "спишь? я тоже нет" } } });
     co_await narrate("Под заметками — непрочитанное от Ники.", Point { 0.8485f, 0.1725f });
     auto read = co_await choose<inv3::ReadNika>(L, {

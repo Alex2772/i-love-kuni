@@ -36,11 +36,12 @@ Scene<> nightTouch() {
     co_await papik(Say { .text = "…мне ночью снилось, что ты была рядом", .at = Point { 0.825f, 0.425f }, .tailAt = Point { 1.05f, 0.4f } });
     co_await kuni(Say { .text = "тебе снилось.", .at = Point { 0.42f, 0.6f }, .tailAt = Point { 0.25f, 0.5f } });
 
-    // the tail gives her away. Her own clothes have a slit for it, his shirt has none: it lifts the hem at the back. Told
-    // by lines and the drawn «!» only, no box (author 2026-11-22); the front view, nothing shows. Low and wide: the
+    // the tail gives her away. Her own clothes have a slit for it, his shirt has none: it lifts the hem at the back. The box
+    // tells it (back by the author 2026-11-25, was cut 2026-11-22); the front view, nothing shows. Low and wide: the
     // lifted hem at her hips is the point: centred on it, with the focus higher the panel bottom cut it
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch5::kitchen_shirt_tail, .focus = { 0.36f, 0.58f }, .zoom = 1.4f });
-    co_await papik(Say { .text = "Куня… жопу прикрой.", .at = OFF_RIGHT_AT, .tailAt = OFF_RIGHT });
+    co_await narrate("Хвост из-под рубашки предательски встаёт трубой.", Point { 0.85f, 0.0486f });
+    co_await papik(Say { .text = "Куня… жопу прикрой.", .at = Point { 0.825f, 0.375f }, .tailAt = Point { 1.05f, 0.12f } });
 
     // her thoughts: Kuni's own lines (ask_plot_coauthor_kuni, 2026-11-22)
     page();
@@ -76,16 +77,16 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::study_empty_morning, .focus = { 0.55f, 0.55f } });
     co_await narrate("Утро. Его рубашки нет на кресле.", Point { 0.8694f, 0.15f });
 
-    panel({ .rect = { 0.4f, 0.4f, 0.6f, 0.3f }, .bg = img::inv3::door_stack_morning, .focus = { 0.38f, 0.72f }, .zoom = 1.3f });   // the pile low and right in the frame, the boxes over the wall (w25 c)
-    co_await narrate("А у двери кабинета — её форма.", Point { 0.84f, 0.2f });
+    panel({ .rect = { 0.5376f, 0.4f, 0.4624f, 0.3f }, .bg = img::inv3::door_stack_morning, .focus = { 0.38f, 0.72f }, .zoom = 1.3f });   // the pile low and right in the frame, the boxes over the wall (w25 c)
+    co_await narrate("А у двери кабинета — её форма.", Point { 0.7029f, 0.2011f });
     sound("bell_collar");
-    co_await sfx("динь", Point { 0.74f, 0.6f });   // the same bell as on her neck later: one spelling (wave 7 D: «ДИН»/«ДИНЬ»); right, the caption beside it (w13 c)
-    co_await narrate("Колокольчик звякает на весь коридор.", Point { 0.22f, 0.6f }, 0.42f);   // inside its frame, left of «А у двери» and wholly under it: level with it, it was read first (w13 c, w25 c)
+    co_await sfx("динь", Point { 0.7f, 0.6f });   // the same bell as on her neck later: one spelling (wave 7 D: «ДИН»/«ДИНЬ»); right, the caption beside it (w13 c)
+    // co_await narrate("Колокольчик звякает на весь коридор.", Point { 0.225f, 0.625f }, 0.35f);   // inside its frame, left of «А у двери» and wholly under it: level with it, it was read first (w13 c, w25 c)
 
-    panel({ .rect = { 0, 0.4f, 0.4f, 0.3f }, .bg = img::ch5::study_empty_morning, .focus = { 0.35f, 0.5f }, .zoom = 1.4f });
+    panel({ .rect = { 0, 0.4f, 0.55f, 0.3f }, .bg = img::ch5::study_empty_morning, .focus = { 0.35f, 0.5f }, .zoom = 1.4f });
     // he stands in the empty study, the camera: the trails go down out of the frame
-    co_await papik(Say { .text = "Сама сняла. Сама сложила. Аккуратно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.56f, 0.26f }, .tailAt = Point { 0.25f, 0.58f } });   // inside its frame: above it, it was read before the door frame (w13 c)
-    co_await papik(Say { .text = "…и где тогда она сама?", .kind = BubbleKind::THOUGHT, .at = Point { 0.3536f, 0.835f }, .tailAt = Point { -0.05f, 0.85f } });   // off the left edge like the first: down, its dots ran into the kitchen (full-w8-D p. 2)
+    co_await papik(Say { .text = "Сама сняла. Сама сложила. Аккуратно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.56f, 0.26f }, .noTail = true });   // inside its frame: above it, it was read before the door frame (w13 c)
+    co_await papik(Say { .text = "…и где тогда она сама?", .kind = BubbleKind::THOUGHT, .at = Point { 0.525f, 0.725f }, .join = true, .width = 0.5f, .noTail = true });   // off the left edge like the first: down, its dots ran into the kitchen (full-w8-D p. 2)
 
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::kitchen_shirt, .focus = { 0.5f, 0.45f } });
     sound("dishes");
@@ -96,17 +97,17 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::kitchen_shirt, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "чё смотришь. постирала форму.", .at = Point { 0.6f, 0.22f }, .tailAt = Point { 0.4f, 0.42f } });   // down left by her head: from the top corner the tail ended far from her (w17 c)
-    co_await papik(Say { .text = "а рубашку ты не стираешь, что ли?", .at = Point { 0.1393f, 0.475f }, .tailAt = Point { -0.05f, 0.42f } });
-    co_await kuni(Say { .text = "стираю. и обратно надеваю.", .at = Point { 0.1393f, 0.8f }, .tailAt = Point { 0.42f, 0.55f } });
+    co_await papik(Say { .text = "а рубашку ты не стираешь, что ли?", .at = Point { 0.625f, 0.575f }, .tailAt = Point { 0.9875f, 0.6f } });
+    co_await kuni(Say { .text = "стираю. и обратно надеваю.", .at = Point { 0.1393f, 0.8f }, .tailAt = Point { 0.2625f, 0.625f } });
     // his thought on the uniform it is about, his answer back in the kitchen (wave 1 D: on one kitchen frame the two
     // read as anybody's)
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::inv3::door_stack_morning_taken, .focus = { 0.42f, 0.78f }, .zoom = 1.6f });   // the choker is in his hand by now
     // a box, not his thought: the frame has no face for a cloud to come from (Story.ThoughtHasItsThinker)
-    co_await narrate("Форма лежит сухая и сложенная. У двери кабинета.", Point { 0.5f, 0.2f });
+    co_await narrate("Форма лежит сухая и сложенная. У двери кабинета.", Point { 0.675f, 0.1823f });
     // caught: a sweat drop by her ear (wave 7 D: her face stayed calm under «Ага. Вижу.»)
-    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::kitchen_shirt_sweat, .focus = { 0.4f, 0.48f }, .zoom = 2.f });
-    // his voice off the right border like every line of his on her kitchen frames (wave 5 D: a tail off the bottom read as nobody's)
-    co_await papik(Say { .text = "Ага. Вижу.", .at = OFF_RIGHT_AT, .tailAt = OFF_RIGHT });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::kitchen_shirt_sweat, .focus = { 0.4131f, 0.5214f }, .zoom = 2 });
+    // his voice from the right, the tail to the frame's right edge (wave 5 D: a tail off the bottom read as nobody's)
+    co_await papik(Say { .text = "Ага. Вижу.", .at = Point { 0.75f, 0.325f }, .tailAt = Point { 0.925f, 0.45f } });
 
     page();
     // «Кот на подоконнике… поворачивает голову»: the cat is the punchline, so he is in the frame
@@ -119,7 +120,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     co_await narrate("Без колокольчика её совсем не слышно.", Point { 0.82f, 0.3f });
     // what «это моё» is about: the choker was nowhere on the page, both readers asked (w13 c p48)
     co_await narrate("Он достаёт из кармана её чокер.", Point { 0.83f, 0.72f }, 0.27f);   // a column, not a strip (w17 c)
-    co_await kuni(Say { .text = "…это моё", .at = Point { 0.18f, 0.72f }, .tailAt = Point { 0.35f, 0.4f } });
+    co_await kuni(Say { .text = "…это моё", .at = Point { 0.15f, 0.775f }, .width = 0.175f, .tailAt = Point { 0.25f, 0.5125f } });
 
     auto choker = co_await choose<ch5::Choker>(L, {
         { .text = "Застегнуть ей самому", .pick = ch5::ChokerByHim {} },
@@ -134,13 +135,13 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
         // co_await narrate("Она поднимает. Молча. Он возится с застёжкой дольше, чем нужно: пальцы не слушаются.", Point { 0.1537f, 0.2254f });
         sound("bell_collar");
         co_await sfx("динь", Point { 0.64f, 0.28f });   // up in her hair, off the buckle (w31 c p70)
-        co_await kuni(Say { .text = "…щекотно", .kind = BubbleKind::WHISPER, .at = Point { 0.25f, 0.525f }, .tailAt = Point { 0.4375f, 0.2875f } });
-        co_await papik(Say { .text = "Терпи", .at = Point { 0.175f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.5f, 0.8f } });
+        co_await kuni(Say { .text = "…щекотно", .kind = BubbleKind::WHISPER, .at = Point { 0.25f, 0.525f }, .tailAt = Point { 0.3875f, 0.3375f } });
+        co_await papik(Say { .text = "Терпи", .at = Point { 0.175f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.425f, 0.8125f } });
     } else {
         // her hands at her nape, his hand going back: the kitchen wide shot was on the two pages before (Story.NoFrameIsStuckForThreePages)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::choker_self, .focus = { 0.5f, 0.45f } });
         co_await narrate("Он кладёт чокер ей в ладонь.", Point { 0.875f, 0.125f });
-        co_await kuni(Say { .text = "сама", .at = Point { 0.2f, 0.225f }, .tailAt = Point { 0.44f, 0.38f } });
+        co_await kuni(Say { .text = "сама", .at = Point { 0.2f, 0.225f }, .tailAt = Point { 0.375f, 0.325f } });
         sound("bell_collar");
         co_await narrate("Застёгивает с первого раза. Не глядя. Колокольчик на месте.", Point { 0.17f, 0.62f }, 0.28f);   // under «сама.», over the window and above his hand at the lower left (NoBoxRightOfOrAboveAnEarlierOne)
     }

@@ -40,7 +40,7 @@ Scene<> prSleep() {
     co_await sfx("клак", Point { 0.8f, 0.62f });   // x 0.8: at 0.92 «КЛАК»/«CLACK» ran off the page edge (layout pass 1); Enter, not the erasing «тык» above: one sound per event (RepeatedSfxTest); in the empty lower right of the terminal
 
     panel({ .rect = { 0, 0.86f, 1, 0.14f }, .bg = img::prologue::cat, .focus = { 0.5f, 0.27f } });
-    co_await cat(Say { .text = "…мяу?", .at = Point { 0.2f, 0.45f }, .tailAt = Point { 0.66f, 0.5449f } });   // left in the dark, off the cat's body and paws (w20 a)
+    co_await cat(Say { .text = "…мяу?", .at = Point { 0.2f, 0.45f }, .tailAt = Point { 0.55f, 0.5375f } });   // left in the dark, off the cat's body and paws (w20 a)
 
     page();
     sound("fans_to_rain");

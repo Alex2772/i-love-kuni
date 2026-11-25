@@ -27,10 +27,10 @@ Scene<> prIter3() {
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.35f }, .bg = img::prologue::ai3, .focus = { 0.5f, 0.34f }, .zoom = 2.2f });
-    co_await he(Say { .text = "Хорошо. Я люблю котиков.", .tailAt = OFF_PANEL });
+    co_await he(Say { .text = "Хорошо. Я люблю котиков.", .at = Point { 0.6926f, 0.1773f }, .tailAt = OFF_PANEL });
 
     panel({ .rect = { 0, 0, 0.5f, 0.35f }, .bg = img::prologue::ai3_close, .focus = { 0.5f, 0.35f } });
-    co_await ai(Say { .text = "Ой, как круто! Я тоже люблю этих милых пушистиков!", .at = Point { 0.32f, 0.73f }, .tailAt = Point { 0.37f, 0.47f } });   // below his line, see Iter2; the tail to her chin, not across her face
+    co_await ai(Say { .text = "Ой, как круто! Я тоже люблю этих милых пушистиков!", .at = Point { 0.32f, 0.73f }, .tailAt = Point { 0.4375f, 0.4625f } });   // below his line, see Iter2; the tail to her chin, not across her face
 
     // the restart: she tears apart, then the empty room; the pair below is her, blank again. No calm «her» before the
     // glitch: both readers of w2a took a calm frame in this row for «the new one» and read the reset backwards
@@ -43,14 +43,14 @@ Scene<> prIter3() {
     // co_await narrate("Тьма. Потом снова комната.", Point { 0.6253f, 0.169f });
 
     panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::prologue::ai3, .focus = { 0.5f, 0.34f }, .zoom = 2.2f });
-    co_await he(Say { .text = "Я люблю котиков?", .tailAt = OFF_PANEL });
+    co_await he(Say { .text = "Я люблю котиков?", .at = Point { 0.6803f, 0.1216f }, .tailAt = OFF_PANEL });
 
     panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::prologue::ai3_close, .focus = { 0.5f, 0.35f } });
-    co_await ai(Say { .text = "Не знаю. Ты не говорил.", .at = Point { 0.7f, 0.625f }, .tailAt = Point { 0.6f, 0.52f } });   // up by her face: from the bottom the tail ran 40% of the panel (layout pass 2)
+    co_await ai(Say { .text = "Не знаю. Ты не говорил.", .at = Point { 0.7f, 0.625f }, .tailAt = Point { 0.5625f, 0.4625f } });   // up by her face: from the bottom the tail ran 40% of the panel (layout pass 2)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::prologue::wr_leave, .focus = { 0.5f, 0.45f } });
-    co_await he(Say { .text = "Всё ясно.", .at = Point { 0.5934f, 0.0896f }, .tailAt = Point { 0.51f, 0.4671f } });
+    co_await he(Say { .text = "Всё ясно.", .at = Point { 0.5934f, 0.0896f }, .tailAt = Point { 0.525f, 0.4f } });
     co_await narrate("Он вышел тихо. Не хлопнув дверью. Мне от этого почему-то хуже.", Point { 0.2567f, 0.34f });   // clearly under the top of «Всё ясно.»: level with it, the order was a guess (w33 a)
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::prologue::ai3_gloom, .focus = { 0.5f, 0.6f }, .zoom = 1.8f });

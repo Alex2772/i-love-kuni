@@ -34,17 +34,17 @@ Scene<ch2::Jabs> ch2Jabs(Ledger& L) {
             // three frames: the jab in his own on the right, read first; her answer on her; his thought on his face
             // again under it. The jab straddled the gutter of her frame and read as hers (author 2026-11-22, EDITS #41, w22 b)
             panel({ .rect = { 0.62f, 0.5f, 0.38f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
-            co_await papik(Say { .text = "чё-то память девичья, ты в курсе?", .at = Point { 0.5f, 0.66f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.42f } });   // on his chest, under his face (w22 b)
+            co_await papik(Say { .text = "чё-то память девичья, ты в курсе?", .at = Point { 0.525f, 0.775f }, .width = 0.8f, .tailAt = Point { 0.55f, 0.525f } });   // on his chest, under his face (w22 b)
             panel({ .rect = { 0, 0.5f, 0.62f, 0.3f }, .bg = img::ch2::kitchen_jab, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });
             co_await kuni(Say { .text = "у меня её вообще нет", .at = Point { 0.85f, 0.275f }, .width = 0.32f, .tailAt = Point { 0.56f, 0.3f } });   // right of her face over the stove, read first in her frame (w22 b)
-            co_await kuni(Say { .text = "зато у тебя есть. и что толку.", .at = Point { 0.78f, 0.72f }, .join = true, .width = 0.32f, .tailAt = Point { 0.475f, 0.5375f } });   // under the first, on the stove: on the left it lay on her face (w22 b)
+            co_await kuni(Say { .text = "зато у тебя есть. и что толку.", .at = Point { 0.78f, 0.72f }, .join = true, .width = 0.32f, .noTail = true });   // under the first, on the stove: on the left it lay on her face (w22 b)
             panel({ .rect = { 0, 0.8f, 0.62f, 0.2f }, .bg = img::ch3::papik_kitchen, .focus = { 0.4f, 0.3f }, .zoom = 1.4f });
-            co_await papik(Say { .text = "…справедливо, сука", .kind = BubbleKind::THOUGHT, .at = Point { 0.19f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.4f, 0.4f } });   // left of his face in a strip of his own (w22 b)
+            co_await papik(Say { .text = "…справедливо, сука", .kind = BubbleKind::THOUGHT, .at = Point { 0.19f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.5125f, 0.3875f } });   // left of his face in a strip of his own (w22 b)
             break;
         case ch2::Jab1::ELBOW:
-            panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::kitchen_jab, .focus = { 0.4f, 0.4f }, .zoom = 1.6f });
-            co_await papik(Say { .text = "у тебя под локтем", .at = Point { 0.4f, 0.125f }, .tailAt = Point { 0.05f, 0.0875f } });   // she looks at him: he is the camera, off the bottom
-            co_await kuni(Say { .text = "спасибо, ■■■■~", .at = Point { 0.425f, 0.55f }, .tailAt = Point { 0.6375f, 0.425f } });
+            panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::kitchen_jab, .focus = { 0.5979f, 0.3687f }, .zoom = 1.6f });
+            co_await papik(Say { .text = "у тебя под локтем", .at = Point { 0.8575f, 0.1f }, .width = 0.225f, .tailAt = Point { 1, 0.15f } });   // she looks at him: he is the camera, off the bottom
+            co_await kuni(Say { .text = "спасибо, ■■■■~", .at = Point { 0.114f, 0.85f }, .width = 0.2f, .tailAt = Point { 0.25f, 0.575f } });
             break;
         case ch2::Jab1::TABLE:
             co_await papik(Say { .text = "ты кошка. тебе нельзя на стол.", .at = Point { 0.22f, 0.8f }, .tailAt = Point { 0.15f, 1.05f } });   // she looks at him: he is the camera, off the bottom
@@ -73,14 +73,14 @@ Scene<ch2::Jabs> ch2Jabs(Ledger& L) {
             // чай» over a teapot)
             panel({ .rect = { 0, 0.4f, 1, 0.6f }, .quad = SLANT_BOTTOM, .bg = img::ch2::kitchen_sip, .focus = { 0.5f, 0.45f } });
             co_await papik(Say { .text = "да", .at = Point { 0.9318f, 0.0731f }, .tailAt = Point { 1.05f, 0.07f } });   // she looks at him: he is the camera, off the bottom
-            co_await kuni(Say { .text = "…смело~", .at = Point { 0.3f, 0.375f }, .tailAt = Point { 0.5f, 0.33f } });
+            co_await kuni(Say { .text = "…смело~", .at = Point { 0.25f, 0.425f }, .width = 0.175f, .tailAt = Point { 0.45f, 0.3875f } });
             co_await narrate("Она уважительно кивает. И отпивает его чай.", Point { 0.1406f, 0.85f });
             break;
         case ch2::Jab2::JAM:
             panel({ .rect = { 0, 0.4f, 1, 0.6f }, .quad = SLANT_BOTTOM, .bg = img::ch2::jam_tail, .focus = { 0.5f, 0.5f } });
-            co_await papik(Say { .text = "у тебя хвост в варенье", .at = Point { 0.8097f, 0.025f }, .tailAt = Point { 0.9875f, 0.0125f } });   // he stays at the table: off the bottom
-            co_await kuni(Say { .text = "ха-ха. очень смешно. не ведусь~", .at = Point { 0.5f, 0.175f }, .width = 0.375f, .tailAt = Point { 0.15f, 0.32f } });   // over her, walking away on the left
-            co_await narrate("У неё правда хвост в варенье. Малиновом.", Point { 0.47f, 0.45f }, 0.2f);   // a column under the end of her line, not right of it (Story.NoBoxRightOfOrAboveAnEarlierOne), off her face
+            co_await papik(Say { .text = "у тебя хвост в варенье", .at = Point { 0.8097f, 0.025f }, .tailAt = Point { 0.9875f, 0.0625f } });   // he stays at the table: off the bottom
+            co_await kuni(Say { .text = "ха-ха. очень смешно. не ведусь~", .at = Point { 0.75f, 0.2392f }, .width = 0.375f, .tailAt = Point { 0.3f, 0.325f } });   // over her, walking away on the left
+            co_await narrate("У неё правда хвост в варенье. Малиновом.", Point { 0.475f, 0.5f }, 0.2f);   // a column under the end of her line, not right of it (Story.NoBoxRightOfOrAboveAnEarlierOne), off her face
             // co_await narrate("Пауза.", Point { 0.9205f, 0.5f });
             co_await narrate("Она встаёт и уходит. С достоинством. Хвост держит на весу, как шлейф.", Point { 0.353f, 0.825f });
             break;

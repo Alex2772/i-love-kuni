@@ -14,14 +14,14 @@ Scene<tarot::Result> tarotCh2(TarotArgs args) {
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::tarot::table, .focus = { 0.5f, 0.5f } });
     co_await narrate("Вечером она зовёт его к себе в комнатку.", Point { 0.8926f, 0.2f });
-    co_await kuni(Say { .text = "смотри, что я нашла в тумбочке! таро!", .at = Point { 0.575f, 0.2f }, .tailAt = Point { 0.75f, 0.45f } });   // left of the caption: at 0.634 it lay over it (layout pass 1)
+    co_await kuni(Say { .text = "смотри, что я нашла в тумбочке! таро!", .at = Point { 0.575f, 0.2f }, .tailAt = Point { 0.65f, 0.375f } });   // left of the caption: at 0.634 it lay over it (layout pass 1)
     co_await papik(Say { .text = "Я в эту хуйню не верю", .at = Point { 0.45f, 0.47f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.3f } });   // on the window between them, a short tail to his face: under his crossed arms the tail ran over the whole figure (w28b2 p. 29, third run)
     // her close-up on the right (read first), his answer on his own frame left of it: on her close-up it had nobody to
     // come from (SpeakerInFrameTest, w14 debt)
     panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::tarot::table, .focus = { 0.73f, 0.45f }, .zoom = 1.5f });
     co_await kuni(Say { .text = "ну и бука! ну и пожалуйста! я тогда сделаю расклад игроку.", .at = Point { 0.72f, 0.14f }, .width = 0.56f, .tailAt = Point { 0.6f, 0.33f } });   // a block top-right over the window, not a strip over her head (w17 b)
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::tarot::table, .focus = { 0.2f, 0.3f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "Да как скажешь", .at = Point { 0.5f, 0.8f }, .tailAt = Point { 0.55f, 0.52f } });   // under his crossed arms, the tail up to him (w14 debt)
+    co_await papik(Say { .text = "Да как скажешь", .at = Point { 0.5f, 0.8f }, .tailAt = Point { 0.5875f, 0.625f } });   // under his crossed arms, the tail up to him (w14 debt)
     args.offerMenu = true;   // asked inside, before the chapter's music comes back
     co_return co_await tarotPlay(std::move(args));
 }

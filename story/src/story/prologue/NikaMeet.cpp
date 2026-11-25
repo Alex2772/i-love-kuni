@@ -26,11 +26,11 @@ Scene<> prNikaMeet() {
 
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::prologue::face_startle_flash, .focus = { 0.5f, 0.42f }, .zoom = 1.5f });
     co_await narrate("Она ему возражает. В комментариях, при всех.", Point { 0.44f, 0.3f }, 0.32f);   // right edge kept left of his brow, left edge past the cloud below and the box above (w20 a)   // narrower, on the flash left of his face: the 0.42 box lay as a strip (w16 a)   // left, on the flash: on the right it lay on his brow and eye (w12 a EN + FaceZoneTest)
-    co_await he(Say { .text = "Мне. Возразили. И никто не умер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.9f }, .tailAt = Point { 0.6f, 0.8f } });   // a step lower: the English cloud touched the box (w20 a); under and left of the box, the trail under it to his face (w16 a)
+    co_await he(Say { .text = "Мне. Возразили. И никто не умер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.9f }, .tailAt = Point { 0.4875f, 0.85f } });   // a step lower: the English cloud touched the box (w20 a); under and left of the box, the trail under it to his face (w16 a)
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.45f }, .bg = img::prologue::phone_lock, .focus = { 0.407f, 0.4256f }, .zoom = 1.45f });
-    screen(sc::chat("03:58", { { "Вы", "я тот, кто про Изю" }, { "nika_msk", "я поняла. у тебя аватарка — кот" } })); screenArea({ 0.2640f, 0.2539f, 0.2861f, 0.3432f });
+    screen(sc::chat("03:58", { { "Вы", "я тот, кто про Изю" }, { "nika_msk", "я поняла. у тебя аватарка — кот" } })); screenArea({ 0.264f, 0.2539f, 0.2861f, 0.3432f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.45f, 0.1f });   // left and down: at 0.66 the wider English «bzzz» ran off the page right, both off the top (layout pass 3)
     co_await narrate("Он пишет первым. В личку.", Point { 0.7962f, 0.2795f });
@@ -39,8 +39,8 @@ Scene<> prNikaMeet() {
     co_await he(Say { .text = "Аватарка — кот. Действительно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.17f }, .width = 0.44f, .tailAt = Point { 0.45f, 0.42f } });
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::prologue::phone_lock, .focus = { 0.407f, 0.4256f }, .zoom = 1.45f });
-    screen(sc::chat("04:10", { { "nika_msk", "ты тоже не спишь, да?" }, { "nika_msk", "вайб-чек проходит очень хорошо" } })); screenArea({ 0.2640f, 0.2539f, 0.2861f, 0.3432f });
-    co_await he(Say { .text = "Из Москвы. Мимо. …но смешная.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1396f, 0.1211f }, .tailAt = Point { 0.14f, -0.05f } });   // he looks down at the phone: off the bottom
+    screen(sc::chat("04:10", { { "nika_msk", "ты тоже не спишь, да?" }, { "nika_msk", "вайб-чек проходит очень хорошо" } })); screenArea({ 0.264f, 0.2539f, 0.2861f, 0.3432f });
+    co_await he(Say { .text = "Из Москвы. Мимо. …но смешная.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1158f, 0.15f }, .tailAt = Point { 0.1625f, 0 } });   // he looks down at the phone: off the bottom
 }
 
 }   // namespace story

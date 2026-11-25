@@ -45,23 +45,29 @@ inline void phoneBed(kn::Rect r, kn::Screen chat, float zoom = 1.f, kn::Point fo
     kn::screen(std::move(chat));
 }
 
+/// How the flat phone of phoneBeside() is framed in its narrow panel.
+struct FlatFrame {
+    kn::Point focus = { 0.5f, 0.5f };
+    float zoom = 1.f;
+};
+
 /// A panel row at `r`: the hand-held phone of `bg` on the right (its glass stays blank), the same phone flat and straight
 /// on the left with `chat` on it. A chat fitted to a small tilted glass is too small to read, one over the fingers is
 /// not on the phone (reader wave 3, full-w3-B #9).
 template <typename Image>
-void phoneBeside(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f, 0.5f }, float zoom = 1.f) {
+void phoneBeside(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f, 0.5f }, float zoom = 1.f, FlatFrame flat = {}) {
     const float flatW = r.w * 0.36f;
     kn::panel({ .rect = { r.x + flatW, r.y, r.w - flatW, r.h }, .bg = bg, .focus = focus, .zoom = zoom });
-    kn::panel({ .rect = { r.x, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f }, .silent = true });
+    kn::panel({ .rect = { r.x, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = flat.focus, .zoom = flat.zoom, .silent = true });
     kn::screen(std::move(chat));
 }
 
 /// phoneBeside() with the chat on the right, read first: for a caption that reacts to the chat (w22 b, reader 02 p. 51:
 /// «Он читает. Плечи трясутся.» on the right was read before the messages that made him laugh).
 template <typename Image>
-void phoneBesideChatFirst(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f, 0.5f }, float zoom = 1.f) {
+void phoneBesideChatFirst(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f, 0.5f }, float zoom = 1.f, FlatFrame flat = {}) {
     const float flatW = r.w * 0.36f;
-    kn::panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f }, .silent = true });
+    kn::panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = flat.focus, .zoom = flat.zoom, .silent = true });
     kn::screen(std::move(chat));
     kn::panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = bg, .focus = focus, .zoom = zoom });
 }

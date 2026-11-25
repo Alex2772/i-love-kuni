@@ -13,11 +13,11 @@ Scene<> inv1Walk() {
     // the night after ch1's morning: she wears the uniform she found that morning (w6a: «какая это ночь?»)
     // co_await narrate("Следующая ночь. Луна в окнах. Дом спит. Она — нет.", Point { 0.8864f, 0.15f });
     co_await narrate("Ночь. В окнах луна.", Point { 0.88f, 0.14f }, 0.2f);   // the scene first, in the first corner: bottom left it was read after her thought (w22 a); the light on the table is the moon: after the night title both readers took it for a sunny day (w20 a)
-    co_await kuni(Say { .text = "Большая. Зачем одному человеку столько места?", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.32f }, .width = 0.28f, .tailAt = Point { 0.68f, 0.55f } });   // a step left and down: under and left of the caption (w22 a); on the wall over her head: top left its trail stopped far from her (w17 a)
+    co_await kuni(Say { .text = "Большая. Зачем одному человеку столько места?", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.325f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.5375f } });   // a step left and down: under and left of the caption (w22 a); on the wall over her head: top left its trail stopped far from her (w17 a)
 
     panel({ .rect = { 0.4f, 0.4f, 0.6f, 0.3f }, .bg = img::inv1::chairs, .focus = { 0.48f, 0.5f }, .zoom = 1.8f });
     // co_await narrate("Двенадцать стульев. Она садится на каждый по очереди.", Point { 0.775f, 0 });
-    co_await kuni(Say { .text = "Раз. Два. Три…", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.825f }, .tailAt = Point { 0.825f, 0.5875f } });
+    co_await kuni(Say { .text = "Раз. Два. Три…", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.775f }, .tailAt = Point { 0.825f, 0.5875f } });
 
     panel({ .rect = { 0, 0.4f, 0.4f, 0.3f }, .bg = img::inv1::chairs_gloom_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });   // the gloom over her head in the frame (w8a p57)
     co_await kuni(Say { .text = "…двенадцать. Ни один, блядь, не тёплый.", .kind = BubbleKind::THOUGHT, .at = Point { 0.35f, 0.87f }, .tailAt = Point { 0.5f, 0.55f } });   // below her face, off the hatching above it
@@ -36,7 +36,7 @@ Scene<> inv1Walk() {
     co_await narrate("Трогает ухо. В отражении ухо дёргается. Чуть позже.", Point { 0.18f, 0.76f }, 0.3f);   // wider: the English box ran down over the panel below (layout pass 1)
 
     panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::inv1::mirror_turn, .focus = { 0.5f, 0.55f } });
-    co_await kuni(Say { .text = "Мм. Это я?", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.075f }, .width = 0.325f, .tailAt = Point { 0.6875f, 0.0125f } });
+    co_await kuni(Say { .text = "Мм. Это я?", .kind = BubbleKind::THOUGHT, .at = Point { 0.825f, -0.0115f }, .width = 0.325f, .tailAt = Point { 0.7625f, 0.1875f } });
     co_await narrate("Что-то за спиной. Она оборачивается.", Point { 0.3104f, 0.875f });
 
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::inv1::mirror_door, .focus = { 0.48f, 0.6f } });

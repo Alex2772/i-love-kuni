@@ -12,20 +12,26 @@ namespace story {
 namespace {
 
 Scene<> answered() {
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::phone_evening, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::phone_evening, .focus = { 0.4944f, 0.4916f }, .zoom = 1.2f });
     screen(sc::chat("19:20", { { "Вы", "Привет) не за что извиняться" }, { "Мэй", "Ура 😊 а кота как зовут?" },
                                { "Вы", "просто Кот" },
                                { "Мэй", "ахаха. у меня в детстве был Кот. тоже просто Кот" },
                                { "Мэй", "значит, у нас много общего))" } })); screenArea({ 0.3458f, 0.2821f, 0.3542f, 0.4177f });
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.15f, 0.6f });   // left of the screen, on his thumb: at 0.19 its last letter lay on «Вы / привет)» (letterer lz2)   // over the window, above his thumb: at the bottom it covered «Мэй» (full-w7-B p. 43)   // on his thumb left of the phone: under it on the right it hid Mei's last message (full-w6-B p. 43)   // under the phone: at the top it covered the clock (full-w5-B p. 43); the panel must be followed by a click, or the page turns past it
+    co_await sfx("вжжж", Point { 0.175f, 0.025f });   // left of the screen, on his thumb: at 0.19 its last letter lay on «Вы / привет)» (letterer lz2)   // over the window, above his thumb: at the bottom it covered «Мэй» (full-w7-B p. 43)   // on his thumb left of the phone: under it on the right it hid Mei's last message (full-w6-B p. 43)   // under the phone: at the top it covered the clock (full-w5-B p. 43); the panel must be followed by a click, or the page turns past it
     // co_await narrate("Она отвечает сразу, и не про деньги и не про дом. Про кота.", Point { 0.85f, 0 });
     // co_await papik(Say { .text = "Обычно такие пишут «hi handsome» через минуту. Эта — про кота.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.775f }, .noTail = true });
-    co_return;
+
+    // his own face after the chat: stunned on the right, suspicious on the left
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 1 }, .bg = img::ch3::papik_phone_eve, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "херасе.", .at = Point { 0.75f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.64f, 0.3f } });
+    panel({ .rect = { 0, 0, 0.5f, 1 }, .bg = img::ch3::papik_phone_eve_squint, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "с каких пор тянки первыми пишут?", .at = Point { 0.4f, 0.85f }, .width = 0.45f, .tailAt = Point { 0.525f, 0.5375f } });
 }
 
 Scene<> askedBarsuk() {
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::phone_evening, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::phone_evening, .focus = { 0.5142f, 0.4843f }, .zoom = 1.2f });
     screen(sc::chat("19:16", { { "Барсук", "ну норм. русский знает, про кота спросила, не про кошелёк" } }));
     sound("buzz");
     co_await barsuk(Say { .text = "пиши. только денег не давай, ладно?", .at = Point { 0.8472f, 0.1334f }, .tailAt = Point { 0.6f, 0.3f } });   // his voice is the phone
@@ -56,7 +62,7 @@ Scene<> counting(const ch3::Nika& nika) {
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch3::study_night, .focus = { 0.55f, 0.5f } });
     co_await narrate("Не из его города. Остальное сходится. Двенадцать из тринадцати.", Point { 0.78f, 0.12f }, 0.34f);   // top right, over the window wall
     if (!std::holds_alternative<ch3::NikaNone>(nika)) {
-        co_await papik(Say { .text = "У Ники — девять. Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.4f }, .width = 0.38f, .tailAt = Point { 0.58f, 0.56f } });   // under the caption and left of its right edge, the circles to him at the desk
+        co_await papik(Say { .text = "У Ники — девять. Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.4f }, .width = 0.38f, .tailAt = Point { 0.4875f, 0.5f } });   // under the caption and left of its right edge, the circles to him at the desk
     } else {
         co_await papik(Say { .text = "Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.4f }, .width = 0.38f, .tailAt = Point { 0.58f, 0.56f } });
     }
@@ -67,7 +73,7 @@ Scene<> counting(const ch3::Nika& nika) {
 Scene<ch3::MeiHello> ch3Mei(Ledger& L, const ch3::Nika& nika) {
     music("daily");
     page(Transition::FADE);   // time passes (w15: 19:12, вечер после ночного созвона)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::mei_profile_evening, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::mei_profile_evening, .focus = { 0.4941f, 0.4664f }, .zoom = 1.1041f });
     screen(sc::chat("19:12", { { "Мэй", "Привет! Извини, что пишу первая 🙈" },
                                { "Мэй", "увидела аватарку твою с котом и не смогла себя удержать" },
                                { "Мэй", "я Мэй. шью одежду в Сингапуре. русский у меня от бабушки, она в Томске преподавала" },

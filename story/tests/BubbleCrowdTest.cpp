@@ -16,7 +16,7 @@
 //            not a manga column (the author, 2026-11-15). Narrower `.width` with more lines, two boxes, or a tall narrow
 //            plate at a panel edge.
 //   GLUE     one speaker's balloons in a row in one panel whose ovals touch but are drawn as two outlines (join them,
-//            `.join = true, .noTail = true`), or a `.join` whose ovals don't touch: the «one cloud» falls apart into two
+//            `.join = true`, the tail `.tailAt` the earlier balloon's centre). A `.join` with a gap is a pause, not a bug
 //            (ch7/Balcony «ну ты понял.», the author's СКЛЕЙКА, w17).
 //   NARROW   a column so narrow that STARVED_RUN lines in a row hold at most STARVED_LETTERS letters each: the reader
 //            spells it letter by letter («я / н- / е / т- / о», ch6/Crisis, the author 2026-11-21). A narrow vertical
@@ -436,13 +436,10 @@ Analysis analyze(kn::Lang lang) {
                         if (!b.bubble->join && ovalsTouch(a.box, a.bubble->kind, b.box, b.bubble->kind, TOUCH_PX * 0.5f)) {
                             add({ .kind = Kind::GLUE, .where = shortOrigin(b.bubble->origin),
                                   .what = quote(b.bubble->text) + " touches " + quote(a.bubble->text) +
-                                          " of the same speaker as two outlines: `.join = true, .noTail = true`, or apart" });
+                                          " of the same speaker as two outlines: `.join = true` with `.tailAt` its centre, or apart" });
                         }
-                        if (b.bubble->join && !ovalsTouch(a.box, a.bubble->kind, b.box, b.bubble->kind, 0)) {
-                            add({ .kind = Kind::GLUE, .where = shortOrigin(b.bubble->origin),
-                                  .what = quote(b.bubble->text) + " is joined to " + quote(a.bubble->text) +
-                                          " but their ovals don't touch: two clouds, move it closer" });
-                        }
+                        // a `.join` whose ovals stand apart is a pause inside one speech, its tail into the earlier
+                        // balloon keeps the chain (the author, 2026-11-25): no check
                     }
                     // a `.join` chain is one cloud: its parts overlap on purpose
                     if (a.panel == b.panel) {
@@ -593,8 +590,8 @@ TEST(Story, BubblesReadableOrListed) {
     }
 }
 
-// СКЛЕЙКА (the author, w17): one speaker's balloons in a row whose ovals touch are one cloud (`.join`), a `.join` whose
-// ovals stand apart is two. Both languages at once, so the list holds whichever text shows it: «file:line» per offender,
+// СКЛЕЙКА (the author, w17): one speaker's balloons in a row whose ovals touch are one cloud (`.join`); a `.join` with a
+// gap between the ovals is a pause inside the speech (2026-11-25). Both languages at once, so the list holds whichever text shows it: «file:line» per offender,
 // story/tests/glue_debt.txt. Fix the balloons, delete the line.
 TEST(Story, OneSpeakersTouchingBalloonsJoined) {
     walk::reports(GLUED);
@@ -619,7 +616,7 @@ TEST(Story, OneSpeakersTouchingBalloonsJoined) {
     }
     if (const char* out = std::getenv("KN_GLUE_DEBT")) {
         std::ofstream d(out);
-        d << "# One speaker's balloons that touch as two outlines, or a `.join` that falls apart (story/tests/BubbleCrowdTest.cpp,\n"
+        d << "# One speaker's balloons that touch as two outlines (story/tests/BubbleCrowdTest.cpp,\n"
              "# Story.OneSpeakersTouchingBalloonsJoined, both languages). Fix the balloons, delete the line. Format: file:line.\n";
         for (const auto& [where, what] : now) d << where << "\n";
     }

@@ -37,10 +37,10 @@ Scene<> prPersona() {
 
     panel({ .rect = { 0.58f, 0.4f, 0.42f, 0.3f }, .bg = img::prologue::cat, .focus = { 0.5f, 0.4f }, .zoom = 1.6f });
     co_await narrate("Кот даже глаз не открывает. Но мнение имеет.", Point { 0.7445f, -0.19f });   // up over the monitor's bottom corner: on the gutter its bottom lay on the cat's head and ear (w30 a p. 27)
-    co_await cat(Say { .text = "Мрр", .at = Point { 0.425f, 0.625f }, .width = 0.35f, .tailAt = Point { 0.7778f, 0.308f } });   // here, not in his panel: there the cat isn't seen and the line reads as his
+    co_await cat(Say { .text = "Мрр", .at = Point { 0.425f, 0.625f }, .width = 0.35f, .tailAt = Point { 0.6375f, 0.425f } });   // here, not in his panel: there the cat isn't seen and the line reads as his
 
     panel({ .rect = { 0, 0.4f, 0.58f, 0.3f }, .bg = img::prologue::face, .focus = { 0.45f, 0.45f } });
-    co_await he(Say { .text = "Чё. Не нравится?", .at = Point { 0.2828f, 0.2f }, .tailAt = Point { 0.7852f, 0.52f } });
+    co_await he(Say { .text = "Чё. Не нравится?", .at = Point { 0.2828f, 0.2f }, .tailAt = Point { 0.5875f, 0.4375f } });
     co_await he(Say { .text = "Критик хуев", .at = Point { 0.225f, 0.45f }, .join = true, .width = 0.425f, .noTail = true });   // up into the first: the narrow waist read as two outlines touching (w33 a)
 
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::prologue::monitor, .focus = { 0.42f, 0.45f } });   // the screen to the right: room for his thought left of the code

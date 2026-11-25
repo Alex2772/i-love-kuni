@@ -31,8 +31,8 @@ Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::dishes_tail, .focus = { 0.3f, 0.42f }, .zoom = 1.8f });
     // one «…ага» (to «а ты его?»): twice in a row it read as a tautology (author 2026-11-22, EDITS #42, w22 b)
-    co_await kuni(Say { .text = "а Барсук тебя любит", .at = Point { 0.466f, 0.15f }, .width = 0.275f, .noTail = true });   // top right, over his shoulder: read first; one breath with «а ты его?», whose tail is the chain's
-    co_await kuni(Say { .text = "а ты его?", .at = Point { 0.4f, 0.3f }, .join = true, .width = 0.2f, .tailAt = Point { 0.36f, 0.5f } });   // beside it on the left, over her head
+    co_await kuni(Say { .text = "а Барсук тебя любит", .at = Point { 0.45f, 0.15f }, .width = 0.275f, .tailAt = Point { 0.35f, 0.3125f } });   // top right, over his shoulder: read first; one breath with «а ты его?», whose tail is the chain's
+    co_await kuni(Say { .text = "а ты его?", .at = Point { 0.3612f, 0.3f }, .join = true, .width = 0.2f, .tailAt = Point { 0.35f, 0.475f } });   // beside it on the left, over her head
     // his answer on the pendulum of the page before: her tail at his leg (dishes_tail_close), he is above the frame
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::dishes_tail_close, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "…ага", .at = Point { 0.25f, 0.12f }, .tailAt = Point { 0.3f, -0.05f } });

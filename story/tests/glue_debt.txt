@@ -1,34 +1,9 @@
-# One speaker's balloons that touch as two outlines, or a `.join` that falls apart (story/tests/BubbleCrowdTest.cpp,
+# One speaker's balloons that touch as two outlines (story/tests/BubbleCrowdTest.cpp,
 # Story.OneSpeakersTouchingBalloonsJoined, both languages). Fix the balloons, delete the line. Format: file:line.
-ch1/Bell.cpp:78
-ch1/Fireplace.cpp:72
-ch2/List.cpp:133
 ch2/Morning.cpp:58
-ch2/Nika.cpp:41
-ch4/Wedding.cpp:99
-ch4/Workshop.cpp:130
 ch5/EdgeEvening.cpp:175
-ch5/EdgeEvening.cpp:235
-ch5/HairWash.cpp:91
-ch5/Overdo.cpp:22
-ch5/Vera.cpp:42
 ch5/Vera.cpp:90
-ch5/Warmth.cpp:114
-ch5/Warmth.cpp:132
-ch5/Warmth.cpp:99
-ch5/YaraShop.cpp:32
-ch6/Crisis.cpp:76
-ch6/Hug.cpp:81
-ch6/Peek.cpp:47
 ch7/Mei.cpp:62
 ch7/Nika.cpp:99
 ch7/Porch.cpp:24
-ch7/PseudoEndings.cpp:69
 ch7/Workshop.cpp:57
-prologue/Iter2.cpp:38
-prologue/Iter2.cpp:40
-prologue/Loop.cpp:47
-prologue/Persona.cpp:62
-prologue/Sleep.cpp:33
-prologue/Sterile.cpp:16
-prologue/Sterile.cpp:20

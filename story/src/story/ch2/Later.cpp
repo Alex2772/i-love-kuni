@@ -15,7 +15,7 @@ namespace story {
 Scene<> ch3Later() {
     page(Transition::FADE);   // the next morning
     // his phone this time: one message against her dozens of chats
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::phone, .focus = { 0.5f, 0.44f } });   // the whole screen in the frame: zoomed, its top with Irina's message was cut (w24 b p. 79)
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::phone, .focus = { 0.5194f, 0.363f }, .zoom = 1.4859f });   // the whole screen in the frame: zoomed, its top with Irina's message was cut (w24 b p. 79)
     screen(sc::chat("09:05", { { "Ира", "суббота. капот сам себя не покрасит :D" }, { .from = "→ Ира", .text = "потом", .mine = true } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.13f, 0.2f });   // smaller, off his thumb tip (w34 b p. 81)   // left over the window, off the screen: on its top it hid Irina's message and stuck out over the page (w24 b p. 79)   // before the caption that says so (PhoneBuzzTest)
@@ -25,8 +25,8 @@ Scene<> ch3Later() {
     // she reads over his shoulder: her line from behind him, off the frame
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "«потом». угу.", .at = Point { 0.85f, 0.175f }, .width = 0.15f, .tailAt = Point { 1.05f, 0.05f } });
-    co_await kuni(Say { .text = "ты и капот этот третий месяц красишь, тоже «потом».", .at = Point { 0.8092f, 0.45f }, .join = true, .width = 0.26f, .noTail = true });   // one cloud with the first: the ovals touch
-    co_await papik(Say { .text = "Угу.", .at = Point { 0.1585f, 0.65f }, .tailAt = Point { 0.42f, 0.32f } });   // left and under her cloud: read after it
+    co_await kuni(Say { .text = "ты и капот этот третий месяц красишь, тоже «потом».", .at = Point { 0.775f, 0.65f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8625f, 0.175f } });   // one cloud with the first: the ovals touch
+    co_await papik(Say { .text = "Угу.", .at = Point { 0.175f, 0.85f }, .tailAt = Point { 0.3125f, 0.5875f } });   // left and under her cloud: read after it
 }
 
 }   // namespace story

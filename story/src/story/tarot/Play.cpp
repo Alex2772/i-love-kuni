@@ -71,7 +71,7 @@ AString questionOf(const Spoken& q) {
 
 Scene<Focus> askFocus(Area area) {
     tableBeat(THINK);
-    co_await kuni(Say { .text = "теперь про что именно. и помни: спрашиваем про твою часть, а не про чужую голову." });
+    co_await kuni(Say { .text = "теперь про что именно. и помни: спрашиваем про твою часть, а не про чужую голову.", .at = Point { 0.8147f, 0.2656f }, .tailAt = Point { 0.6375f, 0.3125f } });
     co_return co_await choice<Focus>({
         { .text = "Что мне изменить в себе", .pick = Focus::MY_PART },
         { .text = "Что я на самом деле чувствую", .pick = Focus::MY_FEELINGS },
@@ -84,7 +84,7 @@ Scene<Focus> askFocus(Area area) {
 
 Scene<Horizon> askHorizon() {
     tableBeat(LEAN);
-    co_await kuni(Say { .text = "и на какой срок. карты любят рамки, без них они отвечают туманом.", .at = Point { 0.845f, 0.2127f } });
+    co_await kuni(Say { .text = "и на какой срок. карты любят рамки, без них они отвечают туманом.", .at = Point { 0.845f, 0.2127f }, .tailAt = Point { 0.65f, 0.325f } });
     co_return co_await choice<Horizon>({
         { .text = "В ближайший месяц", .pick = Horizon::MONTH },
         { .text = "В этом году", .pick = Horizon::YEAR },
@@ -112,13 +112,13 @@ Scene<Question> askAloud(Area area, bool solo) {
     const AString question = questionOf(spoken);
 
     tableBeat();
-    co_await kuni(Say { .text = "ну всё. говори вопрос вслух. громко и с выражением~", .at = Point { 0.8313f, 0.1598f }, .tailAt = Point { 0.5375f, 0.6625f } });
+    co_await kuni(Say { .text = "ну всё. говори вопрос вслух. громко и с выражением~", .at = Point { 0.8313f, 0.1598f }, .tailAt = Point { 0.7125f, 0.425f } });
     if (solo) co_await narrate("Ты говоришь вопрос вслух: «" + question + "»", Point { 0.183f, 0.2518f });
     else co_await papik(Say { .text = question, .at = Point { 0.425f, 0.225f }, .tailAt = Point { -0.05f, 0.25f } });   // he is the camera across the desk: off the left edge, not a tailless line by her (w14 debt)
     if (spoken.horizon == Horizon::NO_LIMIT) {
         co_await kuni("без срока, ну ладно. ответ будет с туманом. зато честно.");
     } else {
-        co_await kuni(Say { .text = "хороший вопрос. открытый, про тебя и со сроком. мне нравится.", .at = Point { 0.225f, 0.75f }, .tailAt = Point { 0.525f, 0.825f } });
+        co_await kuni(Say { .text = "хороший вопрос. открытый, про тебя и со сроком. мне нравится.", .at = Point { 0.225f, 0.75f }, .tailAt = Point { 0.4125f, 0.8f } });
     }
     co_return spoken;
 }
@@ -253,11 +253,11 @@ Scene<Verdict> reading(Question question, Spread spread, bool explain) {
     spreadPage(cards, 0, SHUFFLE);
     sound("page");
     co_await kuni(Say { .text = spread == Spread::YES_NO ? "одна карта. карты не любят «да» и «нет», но ладно, спросим."
-                                           : "тасую… раскладываю. не подглядывай, пока не открою~" });
+                                           : "тасую… раскладываю. не подглядывай, пока не открою~", .at = Point { 0.1968f, 0.1702f }, .tailAt = Point { 0.375f, 0.3f } });
     // every card of this deck is a major arcana (a strong card): she says so once, not before each card
     spreadPage(cards, 0, LEAN);
-    co_await kuni(Say { .text = "в колоде только старшие арканы, сильные карты. просто так они не выпадают." });
-    if (explain) co_await kuni(Say { .text = "и помни: я только подсказываю. что это значит, решаешь ты.", .join = true });
+    co_await kuni(Say { .text = "в колоде только старшие арканы, сильные карты. просто так они не выпадают.", .at = Point { 0.1451f, 0.2337f }, .tailAt = Point { 0.35f, 0.3125f } });
+    if (explain) co_await kuni(Say { .text = "и помни: я только подсказываю. что это значит, решаешь ты.", .at = Point { 0.1605f, 0.6374f }, .join = true });
 
     int mood = 0;
     for (size_t i = 0; i < cards.size(); ++i) {
@@ -265,12 +265,12 @@ Scene<Verdict> reading(Question question, Spread spread, bool explain) {
         mood += moodOf(d);
         spreadPage(cards, i + 1, TURN);
         sound("shimmer");
-        co_await kuni(Say { .text = AString(places[i].name) + ": " + d.card().name + (d.reversed ? ", перевёрнутая." : "."), .at = Point { 0.3072f, 0.086f }, .width = 0.225f, .tailAt = Point { 0.95f, 0.225f } });
-        co_await kuni(Say { .text = d.text(), .at = Point { 0.275f, 0.425f }, .join = true });
+        co_await kuni(Say { .text = AString(places[i].name) + ": " + d.card().name + (d.reversed ? ", перевёрнутая." : "."), .at = Point { 0.3072f, 0.086f }, .width = 0.225f, .tailAt = Point { 0.475f, 0.2f } });
+        co_await kuni(Say { .text = d.text(), .at = Point { 0.25f, 0.425f }, .join = true, .tailAt = Point { 0.3375f, 0.0875f } });
         // the box that depends on the area and on the question: a page of its own (three long boxes do not fit under the
         // cards), with the spread as it lies on top of it
         spreadPage(cards, i + 1, THINK);
-        co_await kuni(Say { .text = interpretationLine(d, question, i), .at = Point { 0.225f, 0.45f }, .tailAt = Point { 0.925f, 0.2f } });
+        co_await kuni(Say { .text = interpretationLine(d, question, i), .at = Point { 0.225f, 0.45f }, .tailAt = Point { 0.4375f, 0.4125f } });
         if (spread == Spread::YES_NO) {
             co_await kuni(Say { .text = d.reversed ? "это скорее «нет». но не «никогда», а «не сейчас»." : "это скорее «да». но не «обязательно», а «можно»~", .join = true });
         }
@@ -279,7 +279,7 @@ Scene<Verdict> reading(Question question, Spread spread, bool explain) {
     // he has to lay it on himself, or the cards do not work: which card hit the closest
     const Verdict verdict = verdictOf(mood);
     spreadPage(cards, cards.size(), DESK_CARDS);
-    co_await kuni(Say { .text = "а теперь примерь на себя. какая карта попала точнее всего?", .at = Point { 0.675f, 0.2f }, .tailAt = Point { 0.925f, 0.175f } });
+    co_await kuni(Say { .text = "а теперь примерь на себя. какая карта попала точнее всего?", .at = Point { 0.675f, 0.2f }, .tailAt = Point { 0.8875f, 0.1875f } });
     AVector<Option<AOptional<size_t>>> hits;
     for (size_t i = 0; i < cards.size(); ++i) hits.push_back({ .text = cards[i].title(), .pick = i });
     hits.push_back({ .text = "Ни одна не подошла", .pick = std::nullopt });
@@ -289,18 +289,18 @@ Scene<Verdict> reading(Question question, Spread spread, bool explain) {
     // spread means, all on one page. Keep all three on it: every card face up, the question said back to him, and the
     // verdict (the card he picked × its place × his question, hitOf / missOf, then the mood of the whole spread, fitOf).
     spreadPage(cards, cards.size(), SMILE, 0.75f);
-    co_await kuni(Say { .text = saidBackOf(question), .at = Point { 0.27f, 0.12f }, .width = 0.52f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await kuni(Say { .text = saidBackOf(question), .at = Point { 0.27f, 0.12f }, .width = 0.52f, .tailAt = Point { 0.5f, 0.25f } });
     const auto [where, what] = verdictBoxesOf(cards, spread, hit, question);
-    co_await kuni(Say { .text = where, .at = Point { 0.225f, 0.35f }, .join = true, .width = 0.46f, .tailAt = Point { 0.3625f, 0 } });
-    co_await kuni(Say { .text = what, .at = Point { 0.285f, 0.614f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.4f } });   // narrower, left: its right edge stood 8% past «where» read before it (passed zone, 2026-11-23)
+    co_await kuni(Say { .text = where, .at = Point { 0.225f, 0.35f }, .join = true, .width = 0.46f, .tailAt = Point { 0.275f, 0.125f } });
+    co_await kuni(Say { .text = what, .at = Point { 0.285f, 0.614f }, .width = 0.42f, .tailAt = Point { 0.5125f, 0.4625f } });   // narrower, left: its right edge stood 8% past «where» read before it (passed zone, 2026-11-23)
     co_await kuni(Say { .text = "так что " + AString(fitOf(question, verdict)) + " решаешь всё равно ты",
-                        .at = Point { 0.2f, 0.8548f }, .join = true, .width = 0.42f });
+                        .at = Point { 0.2f, 0.875f }, .join = true, .width = 0.42f, .tailAt = Point { 0.275f, 0.65f } });
     co_return verdict;
 }
 
 Scene<Spread> askSpread() {
     tableBeat();
-    co_await kuni("осталось выбрать расклад. сколько карт спрашиваем?");
+    co_await kuni(Say { .text = "осталось выбрать расклад. сколько карт спрашиваем?", .at = Point { 0.1679f, 0.2166f }, .tailAt = Point { 0.325f, 0.45f } });
     co_return co_await choice<Spread>({
         { .text = "Три карты", .pick = Spread::THREE },
         { .text = "Пять карт", .pick = Spread::FIVE },
@@ -335,13 +335,13 @@ Scene<Topic> askTopic(const AVector<Topic>& asked) {
 Scene<> wallJoke() {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::tarot::table_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1199f });
-    co_await papik(Say { .text = "ну что, закончила со стеной разговаривать?", .at = Point { 0.825f, 0.3f }, .tailAt = Point { 0.3f, 0.5875f } });
+    co_await papik(Say { .text = "ну что, закончила со стеной разговаривать?", .at = Point { 0.825f, 0.3f }, .tailAt = Point { 0.6f, 0.475f } });
     // her with the cards on the right (read first), his verdict on his own frame left of it: on her crop it had nobody
     // to come from (SpeakerInFrameTest, w14 debt)
     panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::tarot::table, .focus = { 0.65f, 0.6f }, .zoom = 1.6f });
-    co_await kuni(Say { .text = "неет! я разговаривала с внутренним голосом у себя в голове и делала для него расклад.", .at = Point { 0.25f, 0.3f }, .width = 0.475f, .tailAt = Point { 0.6f, 0.3f } });   // left of her face, over the window (w14 debt)
+    co_await kuni(Say { .text = "неет! я разговаривала с внутренним голосом у себя в голове и делала для него расклад.", .at = Point { 0.25f, 0.3f }, .width = 0.475f, .tailAt = Point { 0.5625f, 0.325f } });   // left of her face, over the window (w14 debt)
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::tarot::table, .focus = { 0.2f, 0.3f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "Куня, это называется шиза", .at = Point { 0.5f, 0.8f }, .tailAt = Point { 0.55f, 0.52f } });   // under his crossed arms, the tail up to him (w14 debt)
+    co_await papik(Say { .text = "Куня, это называется шиза", .at = Point { 0.5f, 0.8f }, .tailAt = Point { 0.6f, 0.5875f } });   // under his crossed arms, the tail up to him (w14 debt)
 }
 
 /// Before the last of the three readings in the story.
@@ -365,7 +365,7 @@ Scene<Result> tarotPlay(TarotArgs args) {
     for (int round = 0; round < MAX_READINGS; ++round) {
         tableBeat();
         if (round == 0) {
-            co_await kuni(Say { .text = "садись. вопрос собираем по правилам: открытый, про твою часть и без «да» и «нет».", .at = Point { 0.25f, 0.575f }, .tailAt = Point { 0.525f, 0.775f } });
+            co_await kuni(Say { .text = "садись. вопрос собираем по правилам: открытый, про твою часть и без «да» и «нет».", .at = Point { 0.25f, 0.575f }, .tailAt = Point { 0.425f, 0.7f } });
         } else {
             co_await kuni("тогда новый вопрос. о чём теперь?");
         }

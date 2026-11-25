@@ -16,7 +16,7 @@ Scene<> shirtOn() {
     panel({ .rect = { 0.3f, 0, 0.7f, 0.55f }, .bg = img::ch1::shirt_run, .focus = { 0.5f, 0.35f } });
     fx(Fx::RAIN);
     co_await sfx("шлёп-шлёп", Point { 0.42f, 0.9f });   // down at his feet in the puddles, where the steps sound: at y 0.5 it lay across his torso and arm (w20 a)
-    co_await papik(Say { .text = "Холодно. Ну конечно холодно. Дождь.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .tailAt = Point { 0.38f, 0.28f } });   // inside his panel, not over the empty gate (w2a, item 5)
+    co_await papik(Say { .text = "Холодно. Ну конечно холодно. Дождь.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .tailAt = Point { 0.425f, 0.275f } });   // inside his panel, not over the empty gate (w2a, item 5)
 
     panel({ .rect = { 0, 0, 0.3f, 0.55f }, .bg = img::ch1::fence, .focus = { 0.37f, 0.55f }, .zoom = 1.2f });   // she waits, shivering, while he runs (w7a p41: the bare gatepost read as an empty panel)
     fx(Fx::RAIN);
@@ -47,7 +47,7 @@ Scene<ch1::Approach> ch1Bell(Ledger& L) {
 
     panel({ .rect = { 0.5f, 0.3f, 0.5f, 0.325f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.9231f }, { 0, 1 } }, .bg = img::ch1::eat, .focus = { 0.4738f, 0.6846f }, .zoom = 2.1326f });
     // co_await narrate("Он замирает с вилкой.", Point { 0.252f, 0.1429f });
-    co_await papik(Say { .text = "Показалось", .kind = BubbleKind::THOUGHT, .at = Point { 0.2695f, 0.56f }, .tailAt = Point { 0.4375f, 0.1625f } });   // closer to his arm: from the bottom the trail ran across the whole panel (layout pass 1)
+    co_await papik(Say { .text = "Показалось", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.575f }, .width = 0.35f, .tailAt = Point { 0.4125f, 0.1875f } });   // closer to his arm: from the bottom the trail ran across the whole panel (layout pass 1)
     sound("bell");
     co_await sfx("динь-динь", Point { 0.7462f, 0.1727f });   // the bell keeps ringing: each ring spelled louder, not the same word thrice (RepeatedSfxTest)
 

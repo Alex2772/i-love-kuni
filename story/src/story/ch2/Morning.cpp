@@ -9,16 +9,16 @@ namespace story {
 namespace {
 
 Scene<> masterStop() {
-    co_await papik(Say { .text = "не называй меня господином", .at = Point { 0.2f, 0.89f }, .tailAt = Point { 0.5f, 0.3878f } });   // under his thought, left: right of it, it was read in a staircase (passed zone); at 0.3 its right edge still stood past the thought's (w31 b p. 1)
+    co_await papik(Say { .text = "не называй меня господином", .at = Point { 0.2f, 0.89f }, .tailAt = Point { 0.4125f, 0.6875f } });   // under his thought, left: right of it, it was read in a staircase (passed zone); at 0.3 its right edge still stood past the thought's (w31 b p. 1)
     // her answer is on her own face, not a tail into the corner of his frame (reader review full-w1-B)
     page();
     panel({ .rect = { 0, 0, 1, 0.25f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.3f }, .zoom = 2.0f });
-    co_await kuni(Say { .text = "а как?", .at = Point { 0.883f, 0.3f }, .tailAt = Point { 0.66f, 0.3912f } });
+    co_await kuni(Say { .text = "а как?", .at = Point { 0.883f, 0.3f }, .tailAt = Point { 0.75f, 0.65f } });
     co_await narrate("Он не отвечает. Зря.", Point { 0.883f, 0.75f });
     // the phone in her hand, the tray on the other arm (reader review full-w3-B #11)
     panel({ .rect = { 0, 0.25f, 1, 0.35f }, .bg = img::ch2::tray_phone, .focus = { 0.45f, 0.4f }, .zoom = 1.5f });
     co_await narrate("Берёт с тумбочки его телефон. Как свой.", Point { 0.19f, 0.2f }, 0.34f);   // a column top-left, not a strip (w17 b)
-    co_await kuni(Say { .text = "так. паспорт… нету. «мама»…", .at = Point { 0.26f, 0.54f }, .tailAt = Point { 0.7f, 0.45f } });   // a bit higher: the English pair ran out of the panel bottom (layout pass 1)
+    co_await kuni(Say { .text = "так. паспорт… нету. «мама»…", .at = Point { 0.2641f, 0.525f }, .tailAt = Point { 0.6125f, 0.45f } });   // a bit higher: the English pair ran out of the panel bottom (layout pass 1)
     co_await kuni(Say { .text = "о. мама тебя знаешь как зовёт?", .at = Point { 0.2357f, 0.8f }, .join = true, .noTail = true });   // the pair under the caption column, off her face (w17 b); one breath, one tail (w29 b p. 3)
     // his «не смей» first (right), then the forbidden name (left): author 2026-11-23, the w22 b swap reverted
     panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.6f });
@@ -91,30 +91,30 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
         co_await papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.8f, 0.45f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.3677f } });   // lower and wider: the burst stuck out over the page top (layout pass 2)
         panel({ .rect = { 0, 0.24f, 1, 0.34f }, .bg = img::ch2::name_run, .focus = { 0.5f, 0.5f } });
         sound("bell_collar");
-        co_await kuni(Say { .text = "■■■■, ■■■■, ■■■■~", .at = Point { 0.785f, 0.08f }, .tailAt = Point { 0.52f, 0.392f } });
+        co_await kuni(Say { .text = "■■■■, ■■■■, ■■■■~", .at = Point { 0.8f, 0.25f }, .width = 0.25f, .tailAt = Point { 0.5625f, 0.375f } });
         co_await sfx("динь-динь-динь", Point { 0.35f, 0.9f });   // right of her, off her body (w35 b p. 5); was centred: at 0.4 the long word ran off the page left (layout pass 3); in English two «jingle»: three wrapped onto his panel below (w36 b p. 5)
         co_await narrate("Убегает по коридору. Звенит до самой лестницы.", Point { 0.2f, 0.15f });
         // his shout after her on his own frame: on her running back it read as hers (Story.ShoutStandsOnItsSpeaker)
         panel({ .rect = { 0, 0.58f, 1, 0.26f }, .bg = img::ch2::blanket_shout, .focus = { 0.62f, 0.35f }, .zoom = 1.1f });   // his face to the left: the burst lay on his mouth and cheek (full-w11 b, RU and EN)
         co_await papik(Say { .text = "МНЕ ТЕБЕ ЭТО В СИСТЕМНЫЙ ПРОМПТ ПРОПИСАТЬ?", .kind = BubbleKind::SHOUT, .at = Point { 0.82f, 0.5f }, .width = 0.4f, .noTail = true });   // wider, so shorter: the six-line English burst rose onto «jingle» above and ran off the page right (layout pass 3); lower: the burst covered the last «динь» of the frame above (both readers of ch2_bubbles p. 4)
-        co_await papik(Say { .text = "…а ведь и правда мог бы прописать", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.7f }, .tailAt = Point { 0.48f, 0.3214f } });
+        co_await papik(Say { .text = "…а ведь и правда мог бы прописать", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.7f }, .tailAt = Point { 0.4125f, 0.45f } });
         panel({ .rect = { 0, 0.84f, 1, 0.16f }, .bg = img::ch2::name_run, .focus = { 0.5f, 0.42f }, .zoom = 1.6f });
-        co_await kuni(Say { .text = "так приятно, когда ты бесишься~", .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.532f, 0.5f } });
+        co_await kuni(Say { .text = "так приятно, когда ты бесишься~", .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.4375f, 0.625f } });
     } else if (reaction && std::holds_alternative<NamePlay>(*reaction)) {
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.4f });
-        co_await papik(Say { .text = "окей, кошатина", .at = Point { 0.75f, 0.2f }, .tailAt = Point { 0.5f, 0.43f } });
+        co_await papik(Say { .text = "окей, кошатина", .at = Point { 0.75f, 0.2f }, .tailAt = Point { 0.625f, 0.4875f } });
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.55f }, .zoom = 1.4f });
-        co_await kuni(Say { .text = "…эй", .at = Point { 0.8f, 0.125f }, .tailAt = Point { 0.698f, 0.114f } });
+        co_await kuni(Say { .text = "…эй", .at = Point { 0.8373f, 0.1f }, .tailAt = Point { 0.7375f, 0.1875f } });
         co_await narrate("Хвост распушился вдвое.", Point { 0.32f, 0.141f }, 0.26f);   // on the door top, between her and the left edge: her line goes under it, by her
-        co_await kuni(Say { .text = "так нечестно. я первая начала.", .at = Point { 0.36f, 0.4f }, .width = 0.24f, .tailAt = Point { 0.6379f, 0.108f } });   // under the caption, by her: right of it, after it, it was read in a staircase (Story.NoBoxRightOfOrAboveAnEarlierOne)
+        co_await kuni(Say { .text = "так нечестно. я первая начала.", .at = Point { 0.2865f, 0.4123f }, .width = 0.24f, .tailAt = Point { 0.55f, 0.275f } });   // under the caption, by her: right of it, after it, it was read in a staircase (Story.NoBoxRightOfOrAboveAnEarlierOne)
         co_await papik(Say { .text = "ну вот и продолжай. кошатина.", .at = Point { 0.15f, 0.7f }, .tailAt = Point { 0.15f, 1.05f } });   // from his bed, off the bottom, left of and under her line
     } else {
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f } });
-        co_await narrate("Он просто встаёт.");
+        co_await narrate("Он просто встаёт.", Point { 0.8716f, 0.1037f });
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.3f }, .zoom = 1.8f });
-        co_await narrate("Она ждёт.", Point{0.883f, 0.064f});
+        co_await narrate("Она ждёт.", Point { 0.883f, 0.064f });
         co_await kuni(Say { .text = "…ты чё, не бесишься?", .at = Point { 0.6f, 0.16f }, .tailAt = Point { 0.6773f, 0.446f } });
-        co_await kuni(Say { .text = "заболел?", .at = Point { 0.38f, 0.32f }, .tailAt = Point { 0.6773f, 0.446f } });   // a staircase down from «Она ждёт»: the English «not pissed?» lay on it (layout pass 1)
+        co_await kuni(Say { .text = "заболел?", .at = Point { 0.409f, 0.3863f }, .width = 0.175f, .tailAt = Point { 0.5625f, 0.4875f } });   // a staircase down from «Она ждёт»: the English «not pissed?» lay on it (layout pass 1)
         co_await narrate("Трогает ему лоб. Тыльной стороной ладони, как в кино.", Point { 0.15f, 0.54f });   // a step lower: the English «you sick or something?» touched it (layout pass 3); under «заболел?»: at the top left it was read before both her lines (layout pass 1)
     }
 

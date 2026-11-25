@@ -64,7 +64,7 @@ Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
             if (ch1.proposedOtherName()) {
                 screen(entry({ "меня зовут Куни.", "я сама так решила.", "он хотел Кнопку. ха." }));
             } else {
-                screen(entry({ "меня зовут Куни.", "я сама так решила." }));
+                screen(entry({ "меня зовут Куни.", "я сама так решила." })); screenArea({ 0.2f, 0.16f, 0.6315f, 0.603f });
             }
             co_return;
         },

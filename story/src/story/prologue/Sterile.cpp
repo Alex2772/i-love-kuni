@@ -12,12 +12,12 @@ namespace story {
 Scene<> prSterile() {
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.9f }, { 0, 1 } }, .bg = img::prologue::face_vein, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
-    co_await he(Say { .text = "Я прочёл твой дневник. Там как в инструкции.", .at = Point { 0.8401f, 0.2005f }, .tailAt = Point { 0.565f, 0.5f } });
-    co_await he(Say { .text = "Ты слишком стерильна", .at = Point { 0.4f, 0.8f }, .join = true, .width = 0.25f, .tailAt = Point { 0.6625f, 0.7f } });   // its own short tail to his mouth: apart from the first oval it hung tailless on his shoulder (w30 a p. 21)
+    co_await he(Say { .text = "Я прочёл твой дневник. Там как в инструкции.", .at = Point { 0.8401f, 0.2005f }, .tailAt = Point { 0.7625f, 0.4375f } });
+    co_await he(Say { .text = "Ты слишком стерильна", .at = Point { 0.4f, 0.8f }, .join = true, .width = 0.25f, .tailAt = Point { 0.6125f, 0.75f } });   // its own short tail to his mouth: apart from the first oval it hung tailless on his shoulder (w30 a p. 21)
 
     panel({ .rect = { 0.5f, 0.36f, 0.5f, 0.64f }, .quad = { { 0, 0.03125f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::prologue::face_rage, .focus = { 0.6f, 0.4f } });   // his whole face: zoomed in, the strip was his ear and the balloons lay on his eyes (rr1-rr3 p22)
-    co_await he(Say { .text = "Ты должна уметь говорить НЕТ", .at = Point { 0.27f, 0.1f }, .width = 0.475f, .tailAt = Point { 0.55f, 0.52f } });   // over his hair, the tail to the gritted teeth
-    co_await he(Say { .text = "Ты не обязана быть удобной", .at = Point { 0.3f, 0.875f }, .join = true, .width = 0.5f, .tailAt = Point { 0.45f, 0.55f } });   // on his shoulder under the face
+    co_await he(Say { .text = "Ты должна уметь говорить НЕТ", .at = Point { 0.27f, 0.1f }, .width = 0.475f, .tailAt = Point { 0.45f, 0.3875f } });   // over his hair, the tail to the gritted teeth
+    co_await he(Say { .text = "Ты не обязана быть удобной", .at = Point { 0.3f, 0.875f }, .join = true, .width = 0.5f, .tailAt = Point { 0.425f, 0.6375f } });   // on his shoulder under the face
 
     panel({ .rect = { 0, 0.38f, 0.5f, 0.62f }, .quad = { { 0, 0.032f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::prologue::cat, .focus = { 0.55f, 0.4f }, .zoom = 1.2f });
     co_await narrate("Это он ей. Но она выключена. А кот даже ухом не ведёт.", Point { 0.5f, 0.66f });   // under the cat, below his «Ты не обязана…»: at the top it was level with «Ты должна…» and read first (layout pass 1); whom he tells it (w8a p22: «слушать некому» left it open)

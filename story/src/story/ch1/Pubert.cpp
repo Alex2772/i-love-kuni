@@ -32,10 +32,10 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::inv1::phone_huh, .focus = { 0.46f, 0.5576f }, .zoom = 1.219f });   // her face a step left: the English cloud chain covered her second eye (w16 a)
     music("night_kuni");
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.9f, 0.84f }, 0.16f);   // smaller, into the corner: the cloud covered its first letter, «ЖЖЖ»/«ZZZ» (w26 a p73)   // in and up: the big English «bzzz» ran off the page right and bottom (layout pass 3); like his phone (Story.BuzzingPhoneHasSfx)
+    co_await sfx("вжжж", Point { 0.9f, 0.84f });   // smaller, into the corner: the cloud covered its first letter, «ЖЖЖ»/«ZZZ» (w26 a p73)   // in and up: the big English «bzzz» ran off the page right and bottom (layout pass 3); like his phone (Story.BuzzingPhoneHasSfx)
     co_await narrate("Под утро в кармане фартука что-то вибрирует.", Point { 0.87f, 0.27f }, 0.24f);   // lower: the taller English box was cut by the page top (layout pass 1); right of her face, not on it (FaceZoneTest)
-    co_await kuni(Say { .text = "Телефон? Чё, у меня вообще телефон есть?", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.3f }, .width = 0.22f, .tailAt = Point { 0.55f, 0.12f } });   // the trail to her hair, not onto her eye (w16 a)
-    co_await kuni(Say { .text = "…бля. он всегда был.", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.74f }, .join = true, .width = 0.225f, .noTail = true });   // right of her cheek (FaceZoneTest)
+    co_await kuni(Say { .text = "Телефон? Чё, у меня вообще телефон есть?", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.3f }, .width = 0.22f, .tailAt = Point { 0.45f, 0.8f } });   // the trail to her hair, not onto her eye (w16 a)
+    co_await kuni(Say { .text = "…бля. он всегда был.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6375f, 0.75f }, .join = true, .width = 0.225f, .noTail = true });   // right of her cheek (FaceZoneTest)
 
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv1::phone_hold, .focus = { 0.5f, 0.5f } });
     screen(chat({ { "pubert", "привет кошкодевочка" }, { "pubert", "скинь фотку ушек" },
@@ -81,13 +81,13 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
             screen(chat({ { "kuni", "нет." }, { "pubert", "ну позязя" } }, { .time = "05:13" }));
             co_await narrate("Через минуту опять.", Point { 0.85f, 0.12f });   // the screen says what: no third «ну позязя» in the text
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::phone_no, .focus = { 0.5f, 0.5f } });   // her face, not only her hands
-            co_await kuni(Say { .text = "Я сказала нет.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.68f, 0.5f } });   // a short tail to her hair by the mouth: aimed at her face it was cut off to nothing (w16 a)   // lower, by her cheek: from the corner the tail ran 35% of the panel (layout pass 2)
+            co_await kuni(Say { .text = "Я сказала нет.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.6625f, 0.4875f } });   // a short tail to her hair by the mouth: aimed at her face it was cut off to nothing (w16 a)   // lower, by her cheek: from the corner the tail ran 35% of the panel (layout pass 2)
             co_await narrate("Она не блокирует. Просто выходит из чата.", Point { 0.16f, 0.6f }, 0.24f);   // a step left: the English box touched her eye (w20 a)   // under «Я сказала нет.»: in the top corner it was read first (layout pass 3)
             co_await sfx("пик", Point { 0.8f, 0.92f });   // the chat closes under her hands (w8a p69)
         },
         [](inv1::PubertRoasted) -> Scene<> {
             screen(chat({ { "kuni", "хаха, пубертат, иди у мамки своей сиську проси" } }, { .time = "05:13" })); screenArea({ 0.3939f, 0.1458f, 0.2154f, 0.6627f });
-            co_await kuni(Say { .text = "Стоп. Это я сейчас сказала?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8758f, 0.1334f }, .tailAt = Point { 0.8758f, -0.05f } });   // her face is above the phone, off the top
+            co_await kuni(Say { .text = "Стоп. Это я сейчас сказала?", .kind = BubbleKind::THOUGHT, .at = Point { 0.1422f, 0.8595f }, .tailAt = Point { 0.2f, 0.3625f } });   // her face is above the phone, off the top
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::phone_hold, .focus = { 0.4935f, 0.5269f }, .zoom = 1.8f });
             co_await narrate("Она сама пугается, что так умеет. И хихикает в кулак.", Point { 0.2f, 0.2f });
         },
@@ -95,7 +95,7 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
             screen(chat({ { "kuni", "[фото: одно ухо крупно]" }, { "pubert", "а теперь…" } }, { .time = "05:13" }));
             sound("pop");
             co_await narrate("Одно ухо, крупно. Больше ничего.", Point { 0.8452f, 0.1196f });
-            panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::phone_hold, .focus = { 0.5f, 0.45f }, .zoom = 1.8f });
+            panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::phone_hold, .focus = { 0.5f, 0.565f }, .zoom = 1.8f });
             co_await narrate("Она смотрит на экран и не понимает, почему ей так противно.", Point { 0.8535f, 0.1725f });
         });
     co_return pubert;

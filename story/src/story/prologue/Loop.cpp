@@ -43,7 +43,7 @@ Scene<> prLoop() {
 
     panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::prologue::face_gloom, .focus = { 0.5f, 0.42f } });
     fx(Fx::VIGNETTE);   // the hatching over the face is drawn in face_gloom
-    co_await he(Say { .text = "Сил нет, потому что ничего не делаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.375f, 0.07f }, .tailAt = Point { 0.5729f, 0.45f } });
+    co_await he(Say { .text = "Сил нет, потому что ничего не делаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.375f, 0.07f }, .tailAt = Point { 0.525f, 0.325f } });
     co_await he(Say { .text = "Ничего не делаю, потому что сил нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.365f, 0.285f }, .join = true });
     co_await he(Say { .text = "Охуенная схема. while (true) без break.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3384f, 0.465f }, .join = true });   // the chain a step higher: the English «Fingers on the keyboard…» touched its last cloud (2026-11-23)
     co_await narrate("Он знает эту петлю наизусть.", Point { 0.38f, 0.74f }, 0.18f);   // on his chest under the clouds, its right edge not past theirs: further right it stood right of «Охуенная схема» read before it (passed zone, 2026-11-23)   // under his jaw, on the hand: at 0.71 its top lay on his chin (w33 a); still above the next box and right of it: read first (w22 a)

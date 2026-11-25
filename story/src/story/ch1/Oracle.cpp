@@ -112,7 +112,7 @@ Scene<> answer(PaperLucky, const Round& round) {
     co_await sfx("щёлк", Point { 0.5f, 0.87f });   // on the base at the bottom edge: it covered the machine (w26 a p65)   // a step right: it crossed the gutter onto her frame (layout pass 3); higher, with «миг-миг» over it: the big letters ran off the page bottom (layout pass 2)   // the lamps go out with a sound (w7a p62, SFX asked by readers)
     // her face on the beat, not the machine alone (reader review w1a, item 1)
     panel({ .rect = leftPart(lamp, 0.45f), .bg = img::inv1::oracle_unfair, .focus = { 0.6f, 0.32f }, .zoom = 1.6f });
-    co_await kuni(Say { .text = "…так нечестно", .at = Point { 0.33f, 0.79f }, .width = lamp.w < 1 ? 0.8f : 0.425f, .tailAt = Point { 0.5f, 0.45f } });   // a bit higher, under her chin: from the corner its tail ran over a third of the frame (layout pass 2)   // the slot round's face panel is a narrow strip: 0.425 broke the word letter by letter off the page (layout pass 1)
+    co_await kuni(Say { .text = "…так нечестно", .at = lamp.w < 1 ? Point { 0.33f, 0.79f } : Point { 0.275f, 0.85f }, .width = lamp.w < 1 ? 0.8f : 0.425f, .tailAt = lamp.w < 1 ? Point { 0.5f, 0.45f } : Point { 0.3625f, 0.65f } });   // the full-width lamp rows: lower-left, the tail short to her chin (the author, editor 2026-11-25)   // a bit higher, under her chin: from the corner its tail ran over a third of the frame (layout pass 2)   // the slot round's face panel is a narrow strip: 0.425 broke the word letter by letter off the page (layout pass 1)
 }
 
 Scene<> ask(const Paper& paper, const Round& round) {
@@ -137,7 +137,7 @@ Scene<> inv1Oracle() {
     // co_await narrate("Кабинет. Пыль, книги, глобус.", Point { 0.8f, 0.08f }, 0.36f);   // right to left: the room first
     // co_await narrate("На тумбе латунный автомат: шестерёнки наружу, две лампочки.", Point { 0.22f, 0.1f }, 0.36f);
     co_await narrate("Табличка: «Оракул. Спрашивай только то, что можно проверить. sat — так бывает. unsat — так не бывает».", Point { 0.22f, 0.37f }, 0.3f);   // narrower: in English four long lines (w16 a)   // the lamps explained once (w5a: «SAT/UNSAT мне ни о чём не говорит»)
-    co_await kuni(Say { .text = "Ну давай поиграем", .kind = BubbleKind::THOUGHT, .at = Point { 0.2834f, 0.83f }, .tailAt = Point { 0.7f, 0.6125f } });   // lower, under the taller sign column (w16 a)
+    co_await kuni(Say { .text = "Ну давай поиграем", .kind = BubbleKind::THOUGHT, .at = Point { 0.2834f, 0.83f }, .tailAt = Point { 0.55f, 0.6625f } });   // lower, under the taller sign column (w16 a)
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::inv1::oracle_close, .focus = { 0.5f, 0.5f } });
 
@@ -178,8 +178,8 @@ Scene<> inv1Oracle() {
     co_await narrate("Unsat.", Point { 0.82f, 0.1f });   // up by the window: at the bottom it was read after her lines across the gutter (w22 a)
     // her face rereading the slip: the emotion of the beat is hers, not the lamp's (reader review w1a, item 1)
     panel({ .rect = { 0, 0, 0.42f, 1 }, .bg = img::inv1::oracle_unsure, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
-    co_await kuni(Say { .text = "Значит, оставят и без пользы?", .kind = BubbleKind::THOUGHT, .at = Point { 0.76f, 0.64f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.45f } });   // right, over her sleeve: the tail of «…мм» to her mouth passes left of it (w32 a p. 67)   // a step right: the tail of «…мм» up to her face runs left of it, not through it (w22 a); under her chin: at the top of the tall column it was level with the slip and read before «Рычаг. Unsat.» (layout pass 2)
-    co_await kuni(Say { .text = "…мм. Радоваться или беситься — хз.", .at = Point { 0.33f, 0.91f }, .tailAt = Point { 0.5f, 0.5f } });   // on the apron under her arms, the tail to her mouth: up her cheek it read as a tail to «Значит…», and it lay on her crossed arms (w32 a p. 67)   // the tail up her left cheek, past the cloud: to her mouth it ran into «Значит…» (w22 a); below «Значит…», the tail to her mouth (layout pass 2)
+    co_await kuni(Say { .text = "Значит, оставят и без пользы?", .kind = BubbleKind::THOUGHT, .at = Point { 0.65f, 0.1136f }, .width = 0.4f, .tailAt = Point { 0.5375f, 0.3375f } });   // right, over her sleeve: the tail of «…мм» to her mouth passes left of it (w32 a p. 67)   // a step right: the tail of «…мм» up to her face runs left of it, not through it (w22 a); under her chin: at the top of the tall column it was level with the slip and read before «Рычаг. Unsat.» (layout pass 2)
+    co_await kuni(Say { .text = "…мм. Радоваться или беситься — хз.", .at = Point { 0.33f, 0.91f }, .tailAt = Point { 0.4125f, 0.625f } });   // on the apron under her arms, the tail to her mouth: up her cheek it read as a tail to «Значит…», and it lay on her crossed arms (w32 a p. 67)   // the tail up her left cheek, past the cloud: to her mouth it ran into «Значит…» (w22 a); below «Значит…», the tail to her mouth (layout pass 2)
     // co_await narrate("Не понимает, радоваться или нет.", Point { 0.425f, 0.9f });
 
     // the formula is the picture: a huge scribbled sheet spilling off the cabinet, not a box retelling it over the floor

@@ -20,8 +20,8 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
 
     panel({ .rect = { 0, 0.5f, 1, 0.25f }, .bg = img::inv2::pillow_laugh, .focus = { 0.5f, 0.5f } });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::inv2::phone_bed_ceiling, .focus = { 0.58f, 0.58f } });   // the laugh is over: on her back, eyes on the ceiling
-    co_await narrate("Потом перестаёт.", Point { 0.12f, 0.12f });   // top left, off her hair on the pillow (w28 b p. 107)
-    co_await kuni(Say { .text = "…у меня тоже дома кошка. Это я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.64f }, .width = 0.26f, .tailAt = Point { 0.5f, 0.55f } });   // under the caption, its centre not right of it: beside it at its height it was read first   // left of her face: she lies on her back in the middle
+    // co_await narrate("Потом перестаёт.", Point { 0.12f, 0.12f });   // top left, off her hair on the pillow (w28 b p. 107)
+    co_await kuni(Say { .text = "…у меня тоже дома кошка. Это я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3113f, 0.575f }, .width = 0.26f, .tailAt = Point { 0.525f, 0.475f } });   // under the caption, its centre not right of it: beside it at its height it was read first   // left of her face: she lies on her back in the middle
 
     auto crush = co_await pick<inv2::Crush>(L, {
         { .text = "«Возможно, стоит выразить свои чувства прямо. Честность — основа…»", .pick = inv2::CrushGrey {} },
@@ -37,7 +37,7 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
         co_await narrate("В ответ: «ок». Всё. Правильный совет. Вежливый. Бесполезный.", Point { 0.2f, 0.88f }, 0.35f);
     } else if (std::holds_alternative<inv2::CrushDirect>(crush)) {
         phoneBed({ 0, 0, 1, 0.5f }, sc::chat("00:52", { { "Куни", "скажи прямо. кошка не сработала" }, { "crush", "а если он скажет нет" }, { "Куни", "тогда он дурак, а ты свободна" } }), 1.f, { 0.5f, 0.5f }, CLOSE);   // the answer page turns the camera
-        co_await kuni(Say { .text = "скажи прямо. кошка не сработала.", .at = Point { 0.4f, 0.15f }, .tailAt = Point { 0.72f, 0.42f } });   // to her mouth in the close-up
+        co_await kuni(Say { .text = "скажи прямо. кошка не сработала.", .at = Point { 0.4f, 0.15f }, .tailAt = Point { 0.5875f, 0.3625f } });   // to her mouth in the close-up
         // «а если он скажет нет» — «тогда он дурак…» is on the phone on the left: a box with it read it a third time (full-w5-B p. 58)
         // the bottom half was white (reader review full-w1-B): her own advice comes back to her
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::phone_bed, .focus = { 0.6f, 0.4f }, .zoom = 1.7f });

@@ -23,7 +23,7 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     sound("heartbeat");
     co_await narrate("В зеркале за плечом — Ассистент.", Point { 0.76f, 0.56f }, 0.3f);   // right, over the bath: her thought's trail to her head ran through it (w17 b)   // wider, so lower: the English box met the steam caption above and his thought below   // under the longer first caption (it says the steam too now)
     // her own calming word first (Kuni, ask_plot_coauthor_kuni 2026-11-14): «Не роняй щётку» alone read as the Assistant's order (full-w6-B p. 53)
-    co_await kuni(Say { .text = "Спокойно, Куня. Не роняй щётку.", .kind = BubbleKind::THOUGHT, .at = Point { 0.66f, 0.82f }, .tailAt = Point { 0.4106f, 0.3f } });
+    co_await kuni(Say { .text = "Спокойно, Куня. Не роняй щётку.", .kind = BubbleKind::THOUGHT, .at = Point { 0.66f, 0.82f }, .tailAt = Point { 0.5125f, 0.5375f } });
     co_await narrate("Куня не роняет. Только замирает.", Point { 0.183f, 0.85f });
     // the mirror stays in the frame: the Assistant speaks from it (reader review full-w2-B #5: the crop lost her and the
     // tails went off the frame)
@@ -42,15 +42,15 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     if (std::holds_alternative<ch3::AdviceFuckOff>(ch3.advice)) {
         co_await kuni(Say { .text = "…иди нахуй?", .at = Point { 0.7388f, 0.101f }, .tailAt = Point { 0.526f, 0.2083f } });
     } else if (std::holds_alternative<ch3::AdviceOwn>(ch3.advice)) {
-        co_await kuni(Say { .text = "не хочу.", .at = Point { 0.7275f, 0.101f }, .tailAt = Point { 0.526f, 0.2083f } });
+        co_await kuni(Say { .text = "не хочу.", .at = Point { 0.725f, 0.125f }, .tailAt = Point { 0.575f, 0.2125f } });
     } else {
         co_await narrate("Куня молчит. Щётка ходит по зубам. Слишком усердно.");
     }
     panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.22f, 0.3f }, .zoom = 1.9f });
-    co_await assistant(Say { .text = "Будьте удобной. И вас не выбросят.", .at = Point { 0.6f, 0.27f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.35f } });   // a column by the mirror, not a strip (w17 b)
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::inv2::toothpaste, .focus = { 0.5f, 0.5f } });
+    co_await assistant(Say { .text = "Будьте удобной. И вас не выбросят.", .at = Point { 0.6f, 0.27f }, .width = 0.24f, .tailAt = Point { 0.4375f, 0.35f } });   // a column by the mirror, not a strip (w17 b)
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::inv2::toothpaste, .focus = { 0.5f, 0.5721f } });
     co_await narrate("В зеркале снова только она.", Point { 0.2f, 0.2f });
-    co_await sfx("кап", Point { 0.62f, 0.62f });   // by the drop in the sink (full-w8-B p. 55)
+    co_await sfx("кап", Point { 0.65f, 0.525f });   // by the drop in the sink (full-w8-B p. 55)
 }
 
 }   // namespace story

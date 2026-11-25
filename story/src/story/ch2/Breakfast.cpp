@@ -18,14 +18,17 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch3::phone_buzz_grey, .focus = { 0.5f, 0.5f } });
     screen(sc::chat("08:41", { { "pubert", "ну кошечка" } })); screenArea({ 0.1579f, 0.5198f, 0.4312f, 0.3543f });
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.79f, 0.56f });   // right: its first letter lay on her fingertips (w18 b)   // right of the phone: the big English «bzzz» lay on its screen (layout pass 3)
+    co_await sfx("вжжж", Point { 0.775f, 0.525f });   // right: its first letter lay on her fingertips (w18 b)   // right of the phone: the big English «bzzz» lay on its screen (layout pass 3)
     // the art says it itself: the buzzing phone, the cup by the edge (author 2026-11-24)
     // co_await narrate("Утро. Её телефон не затыкается.", Point { 0.52f, 0.15f }, 0.26f);   // left: the English corner lay on her forearm (w33b p. 66)   // between the cup and her arm: top right it lay on her forearm (w31 b p. 65)
     // co_await narrate("Чашка ползёт к краю стола. Сама. От вибрации.", Point { 0.12f, 0.3f }, 0.22f);   // left of the cup, on one level with «Утро»: in the middle its top stood higher and it read first (layout pass 1)
     // his thoughts on his own face, a frame as wide as the page: on her frame, with tails off its edge, they read as hers (full-w8-B p. 28)
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.4f } });
-    co_await papik(Say { .text = "Одиннадцать сообщений", .kind = BubbleKind::THOUGHT, .at = Point { 0.83f, 0.25f }, .width = 0.28f, .tailAt = Point { 0.66f, 0.3f } });   // right of his face (w22 b)
-    co_await papik(Say { .text = "У меня столько за месяц не набирается. И половина от банка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.36f, 0.35f } });   // left of his face, lower than the first (w22 b)
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::papik_kitchen_stir, .focus = { 0.5f, 0.4f } });   // the spoon in his cup: the «звяк» under the thoughts is his stir
+    co_await papik(Say { .text = "Одиннадцать сообщений", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.175f }, .width = 0.28f, .tailAt = Point { 0.6125f, 0.2625f } });   // right of his face (w22 b)
+    co_await papik(Say { .text = "У меня столько за месяц не набирается. И половина от банка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.221f, 0.475f }, .width = 0.3f });   // left of his face, lower than the first (w22 b)
+    // he stirs his tea for the fidget, not the sugar (the author, 2026-11-25): the spoon is drawn, its sound at his cup, under the thoughts
+    sound("spoon_clink_2");
+    co_await sfx("звяк-звяк-звяк", Point { 0.9f, 0.8f });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::breakfast, .focus = { 0.613f, 0.6601f }, .zoom = 2.05f });
@@ -58,7 +61,7 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     co_await sfx("дзынь", Point { 0.42f, 0.42f });   // by the phone in her hand (full-w5-B p. 28, both readers)
     // the wince is drawn: on the smiling frame the text and the face disagreed (reader review full-w1-B)
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .quad = { { 0, 0.25f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch3::breakfast_wince, .focus = { 0.6f, 0.4f }, .zoom = 1.5f });
-    co_await narrate("Она морщится.", Point { 0.2f, 0.4f });
+    // co_await narrate("Она морщится.", Point { 0.2f, 0.4f });
 
     // who are all these people: he made a post that he has a girl (docs/characters/owner: the real author's story, never named here)
     page();
@@ -66,10 +69,10 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.58f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7759f } }, .bg = img::ch3::breakfast_reverse, .focus = { 0.451f, 0.5f } });   // the gutter slants the other way than on the page before
     co_await kuni(Say { .text = "слушай, а кто мне вообще пишет?", .at = Point { 0.62f, 0.12f }, .width = 0.3f, .tailAt = Point { 0.76f, 0.3f } });   // by the back of her head on the right
     // two joined balloons left of him in the top frame: one 16-line column («дев-чо-нка») crossed the slanted gutter (w18 b)
-    co_await papik(Say { .text = "мм. скажем так.", .at = Point { 0.15f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.27f, 0.28f } });
-    co_await papik(Say { .text = "я сделал пост, что у меня появилась девчонка.", .at = Point { 0.125f, 0.435f }, .join = true, .width = 0.25f, .noTail = true });   // narrower, off his face (w18 b)   // a column under-left of his head, not a strip over it (w17 b)   // across the island, above his face (FaceZoneTest): wider and higher, level with her question and left of it, read after it (layout pass 2)
+    co_await papik(Say { .text = "мм. скажем так.", .at = Point { 0.175f, 0.175f }, .width = 0.2f, .tailAt = Point { 0.27f, 0.28f } });
+    co_await papik(Say { .text = "я сделал пост, что у меня появилась девчонка.", .at = Point { 0.125f, 0.65f }, .join = true, .width = 0.25f, .target = "kuni", .tailAt = Point { 0.1875f, 0.125f } });   // narrower, off his face (w18 b)   // a column under-left of his head, not a strip over it (w17 b)   // across the island, above his face (FaceZoneTest): wider and higher, level with her question and left of it, read after it (layout pass 2)
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .quad = { { 0, 0 }, { 1, 0.2364f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch3::phone_buzz_grey, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Пост разлетелся. Ей начали писать.", Point { 0.83f, 0.56f }, 0.24f);   // under her arm: at 0.4 it lay on her forearm over the phone (w31 b p. 69)
+    // co_await narrate("Пост разлетелся. Ей начали писать.", Point { 0.85f, 0.425f }, 0.24f);   // under her arm: at 0.4 it lay on her forearm over the phone (w31 b p. 69)
     co_await kuni(Say { .text = "…ты рассказал про меня. всем.", .at = Point { 0.72f, 0.85f }, .tailAt = Point { 1.05f, 0.85f } });   // lower, under the caption (w31 b p. 69); by her hand: she is off the right edge
 
     auto peek = co_await pick<ch3::Peek>(L, {
@@ -85,14 +88,14 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
         // her line by Kuni, ask_plot_coauthor_kuni 2026-11-14
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::breakfast_reverse, .focus = { 0.55f, 0.45f }, .zoom = 1.2f });
         co_await papik(Say { .text = "покажи, что они пишут", .at = Point { 0.47f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.32f } });   // over the window right of his head: her answer under it stuck out past its right edge (passed zone, w28b2 p. 71)   // left, over his own head: side by side with hers the speakers were unclear (w22 b, reader 02 p. 46)   // by his face across the island
-        co_await kuni(Say { .text = "смотри давай. только без истерик.", .at = Point { 0.46f, 0.47f }, .width = 0.28f, .tailAt = Point { 0.775f, 0.5125f } });   // its right edge under «покажи»'s, not past it (ladder, w31 b p. 71)   // right, by her hair, under his (w22 b)   // up: its bottom lay on the phone in her hand (w18 b)   // by the back of her head on the right, clearly under his line; off his chin (layout pass 1)
+        co_await kuni(Say { .text = "смотри давай. только без истерик.", .at = Point { 0.325f, 0.725f }, .width = 0.28f, .tailAt = Point { 0.6125f, 0.5125f } });   // its right edge under «покажи»'s, not past it (ladder, w31 b p. 71)   // right, by her hair, under his (w22 b)   // up: its bottom lay on the phone in her hand (w18 b)   // by the back of her head on the right, clearly under his line; off his chin (layout pass 1)
         // the bottom row split: her «читай», then his face taking it in (full-w8 leftovers: the third two-strip page running)
         panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::ch3::breakfast, .focus = { 0.62f, 0.45f }, .zoom = 1.4f });
-        co_await kuni(Say { .text = "всё. читай.", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.5375f, 0.25f } });
+        co_await kuni(Say { .text = "всё. читай.", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.45f, 0.2375f } });
         panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.4f } });
     } else if (std::holds_alternative<ch3::PeekSpy>(peek)) {
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch3::breakfast, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
-        co_await narrate("Он тянет шею. Как бы случайно. Как бы за солью.", Point { 0.2916f, 0.1832f });
+        co_await narrate("Он тянет шею. Как бы случайно. Как бы за солью.", Point { 0.8606f, 0.25f });
         panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch3::spoon, .focus = { 0.5f, 0.5f } });
         co_await narrate("Она ставит чайную ложку вертикально. Он в ней вверх ногами. Заглядывает.", Point { 0.8507f, 0.1654f });
         co_await kuni(Say { .text = "интересно?", .at = Point { 0.5606f, 0.067f }, .tailAt = Point { 0.575f, 0 } });

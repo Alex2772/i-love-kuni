@@ -46,7 +46,7 @@ Scene<ttt::Outcome> inv2Chess(Ledger& L) {
     co_await kuni(Say { .text = "ну ок, это хоть не шахматы. тут я ёбаный гроссмейстер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.25f }, .tailAt = Point { 0.55f, 0.4f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::phone_bed_close, .focus = { 0.55f, 0.45f } });
     music("tictactoe");   // she says yes herself: the game's calm loop starts on her «давай»
-    co_await kuni(Say { .text = "ок. но если проиграешь — отстанешь.", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.5f, 0.5f } });   // a column like the English one, not a wide oval (w18 b)
+    co_await kuni(Say { .text = "ок. но если проиграешь — отстанешь.", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.3875f, 0.35f } });   // a column like the English one, not a wide oval (w18 b)
 
     minigame(true, "Крестики-нолики", MinigameBy::KUNI);
     page();

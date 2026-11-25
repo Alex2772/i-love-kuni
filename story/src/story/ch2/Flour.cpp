@@ -20,7 +20,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     // «…воды хотел» was read before the hug (reader review full-w3-B #5)
     panel({ .rect = { 0, 0.34f, 1, 0.25f }, .bg = img::ch3::flour_hug, .focus = { 0.55f, 0.3f }, .zoom = 1.3f });
     // co_await narrate("Она ему по грудь. Обнимает пониже.", Point { 0.833f, 0.283f }, 0.28f);
-    co_await kuni(Say { .text = "просто так", .at = Point { 0.85f, 0.25f }, .width = 0.25f, .tailAt = Point { 0.63f, 0.5f } });
+    co_await kuni(Say { .text = "просто так", .at = Point { 0.85f, 0.25f }, .width = 0.25f, .tailAt = Point { 0.7f, 0.5125f } });
     // the palm is where the text says, behind him (reader review full-w1-B: in the front shot it was at his groin)
     panel({ .rect = { 0.45f, 0.59f, 0.55f, 0.41f }, .bg = img::ch3::flour_hug_back, .focus = { 0.5f, 0.72f }, .zoom = 1.5f });
     co_await narrate("Ладонь на поясе. Вторая за боком. Ниже. Ещё ниже.", Point { 0.5f, 0.225f }, 0.475f);   // wider, shorter: the long English box ran down onto «Вся пятерня» (w28b2 p. 92)
@@ -54,11 +54,11 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     panel({ .rect = { 0.45f, 0, 0.55f, 0.5f }, .bg = img::ch3::mirror_butt, .focus = { 0.5f, 0.5f } });
     panel({ .rect = { 0, 0, 0.45f, 0.5f }, .bg = img::ch3::mirror_butt_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::ch3::mirror_butt_vein, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });   // the anger vein at his head (full-w8 leftovers)
-    co_await papik(Say { .text = "Куня", .kind = BubbleKind::SHOUT, .at = Point { 0.33f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.04f } });   // smaller, up-left: the huge burst filled his back, the anger vein stays clear (w22 b, reader 02 p. 70)   // to him in the mirror: up to his head off the top; its tail went left, to Kuni's frame (w18 b)
+    co_await papik(Say { .text = "Куня", .kind = BubbleKind::SHOUT, .at = Point { 0.33f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.4375f, 0.4875f } });   // smaller, up-left: the huge burst filled his back, the anger vein stays clear (w22 b, reader 02 p. 70)   // to him in the mirror: up to his head off the top; its tail went left, to Kuni's frame (w18 b)
     panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::ch3::flour_kitchen, .focus = { 0.57f, 0.4f } });
     co_await kuni(Say { .text = "?", .at = Point { 0.85f, 0.06f }, .tailAt = Point { 0.6f, 0.2f } });   // over her head
     // her answer to his jealousy of the chats (ch3Jealous): the palm was a mark (the ladder, step 3: «метка»); cut to fit the narrow strip, «чисто территориальное» stays in her diary
-    co_await kuni(Say { .text = "чтобы курьеры не пялились. я тебя пометила~", .at = Point { 0.225f, 0.7139f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.5f } });
+    co_await kuni(Say { .text = "чтобы курьеры не пялились. я тебя пометила~", .at = Point { 0.225f, 0.7139f }, .width = 0.5f, .tailAt = Point { 0.4375f, 0.4625f } });
 
     const bool blocked = L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::stayBlockedDaughter;
     if (blocked) {
@@ -87,7 +87,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::flour_war, .focus = { 0.5f, 0.5f }, .zoom = 1.1f });
         co_await sfx("ПУФ", Point { 0.375f, 0.425f });
         co_await narrate("Мучная война. Кот эвакуируется под стол. Потом из дома.", Point { 0.859f, 0.8011f });
-        co_await narrate("Он смеётся. Давно так не смеялся.", Point { 0.1619f, 0.7853f });
+        co_await narrate("Он смеётся. Давно так не смеялся.", Point { 0.15f, 0.725f });
     } else {
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch3::flour_kitchen, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
         co_await papik(Say { .text = "а вторая рука где была?", .at = Point { 0.8401f, 0.1341f }, .tailAt = Point { 0.84f, -0.05f } });   // she looks at him: off the bottom

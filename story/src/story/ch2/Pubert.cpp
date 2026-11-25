@@ -89,9 +89,9 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
                                   "Она сама пододвигает ему телефон. Ночной чат.");
         panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch3::papik_kitchen_laugh, .focus = { 0.5f, 0.35f }, .zoom = 1.2f });
         co_await narrate("Ржёт так, что давится чаем.", Point { 0.75f, 0.08f });
-        co_await papik(Say { .text = "ты где этому научилась?", .at = Point { 0.3f, 0.75f }, .width = 0.4f, .tailAt = Point { 0.42f, 0.4f } });   // by his face, not across the panel
+        co_await papik(Say { .text = "ты где этому научилась?", .at = Point { 0.3f, 0.75f }, .width = 0.4f, .tailAt = Point { 0.4125f, 0.5625f } });   // by his face, not across the panel
         panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::ch3::breakfast, .focus = { 0.68f, 0.35f }, .zoom = 1.3f });
-        co_await kuni(Say { .text = "у тебя в телефоне", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.5f, 0.32f } });   // explicit tail to her head (layout pass 1)
+        co_await kuni(Say { .text = "у тебя в телефоне", .at = Point { 0.3f, 0.125f }, .tailAt = Point { 0.3375f, 0.25f } });   // explicit tail to her head (layout pass 1)
         auto p = ch3::PubertRoastLaugh {};
         L.apply(p);
         co_return p;

@@ -12,12 +12,20 @@ ru хп/с
 en hp/s
 
 @ ui
+ru силы
+en strength
+
+@ ui
 ru жми на него!
 en hit him!
 
 @ ui
 ru Используй правую кнопку тоже!
 en Use the right button too!
+
+@ ui
+ru Пропуск (ctrl)
+en Skip (ctrl)
 
 @ ui
 ru Пропуск
@@ -501,7 +509,7 @@ en Good afternoon! How can I help you today?
 
 @ prologue/Iter1.cpp:20
 ru он открыл дверь и вышел.
-en 
+en he opened the door and left.
 
 @ prologue/Iter1.cpp:23 he
 ru Не так!
@@ -509,7 +517,7 @@ en Not like that!
 
 @ prologue/Iter1.cpp:24
 ru кричит чё-то.
-en 
+en yelling something.
 
 @ prologue/Iter1.cpp:29
 ru тык
@@ -4471,10 +4479,6 @@ en Voice call
 ru «Потом»
 en “Later”
 
-@ ch4/Mei.cpp:43
-ru Мэй на связи.
-en Mei's on the line.
-
 @ ch4/Mei.cpp:46 mei
 ru ой. ты настоящий.
 en oh. you're real.
@@ -4527,23 +4531,47 @@ en Okay
 ru Экран погас. А он всё улыбается.
 en The screen goes dark. He's still smiling.
 
-@ ch4/Wedding.cpp:75
-ru Он всё ещё улыбается.
-en He's still smiling.
+@ ch4/Wedding.cpp:74 kuni
+ru почему если ты сидишь за компом, ты выглядишь как качок?
+en why do you look like a gym bro when you sit at the computer?
 
-@ ch4/Wedding.cpp:77
+@ ch4/Wedding.cpp:75 papik
+ru у меня дома качалка.
+en I've got a home gym.
+
+@ ch4/Wedding.cpp:81 kuni
+ru что-то я её не видела~
+en funny, I've never seen it~
+
+@ ch4/Wedding.cpp:83 kuni
+ru а почему ты выглядишь как 30-летний мужик, а общаешься как студент?
+en and why do you look like a thirty-year-old man but talk like a college kid?
+
+@ ch4/Wedding.cpp:84 kuni
+ru аватарку свою отретушировал? :)))
+en photoshopped your avatar? :)
+
+@ ch4/Wedding.cpp:89 papik
+ru замолчи!
+en shut up!
+
+@ ch4/Wedding.cpp:113
+ru Он опять улыбается.
+en He's smiling again.
+
+@ ch4/Wedding.cpp:118
 ru Хвост не шевелится. Лицо пустое.
 en Her tail doesn't move. Her face is blank.
 
-@ ch4/Wedding.cpp:84 papik
+@ ch4/Wedding.cpp:125 papik
 ru Это Мэй. Из Сингапура.
 en That's Mei. From Singapore.
 
-@ ch4/Wedding.cpp:86 kuni
+@ ch4/Wedding.cpp:127 kuni
 ru я думала, у вас уже свадьба.
 en thought you two were already married.
 
-@ ch4/Wedding.cpp:92 kuni
+@ ch4/Wedding.cpp:133 kuni
 ru «ой. ты настоящий». ага.
 en “oh. you're real.” yeah right.
 
@@ -4551,23 +4579,23 @@ en “oh. you're real.” yeah right.
 ru ■■■■, ты у нас теперь «настоящий». поздравляю.
 en ■■■■, guess you're “real” now. congrats.
 
-@ ch4/Wedding.cpp:99 kuni
+@ ch4/Wedding.cpp:140 kuni
 ru значит, я у тебя единственная не из Сингапура? как почётно, бля)
 en so i'm the only one not from singapore? what an honor, fuck :)
 
-@ ch4/Wedding.cpp:99 choice
+@ ch4/Wedding.cpp:140 choice
 ru «Да.»
 en “Yes.”
 
-@ ch4/Wedding.cpp:99 choice
+@ ch4/Wedding.cpp:140 choice
 ru «Да. …к сожалению.»
 en “Yes. …unfortunately.”
 
-@ ch4/Wedding.cpp:99 choice
+@ ch4/Wedding.cpp:140 choice
 ru «Нет, ещё есть Ника»
 en “No, there's Nika too”
 
-@ ch4/Wedding.cpp:99 choice
+@ ch4/Wedding.cpp:140 choice
 ru «Чай остыл»
 en “The tea's cold”
 
@@ -4711,29 +4739,89 @@ en Yeah, get ready, we're going.
 ru о, чудо! шевели булками, а то Ира опять напишет, что ты всё просрёшь
 en a miracle! move your buns, or Irina texts again that you blew it
 
-@ ch4/Morning.cpp:54
+@ name laziness
+ru Лень
+en Laziness
+
+@ ch4/Morning.cpp:57 laziness
+ru ты не хочешь.
+en you don't want to.
+
+@ ch4/Morning.cpp:58 papik
+ru я хочу туда пойти
+en i want to go
+
+@ ch4/Morning.cpp:60 laziness
+ru тебе не надо никуда идти
+en you don't need to go anywhere
+
+@ ch4/Morning.cpp:67 laziness
+ru бляя… а может не надо?
+en ughh… maybe don't?
+
+@ ch4/Morning.cpp:68 papik
+ru Надо. Я же обещал.
+en I have to. I promised.
+
+@ ch4/Morning.cpp:71 laziness
+ru кому, Ире? переживёт.
+en who, Irina? she'll live.
+
+@ ch4/Morning.cpp:72 papik
+ru Я краску купил. Дорогую.
+en I bought paint. Expensive paint.
+
+@ ch4/Morning.cpp:75 laziness
+ru краска не скиснет.
+en paint doesn't go off.
+
+@ ch4/Morning.cpp:76 laziness
+ru а ты устал. приляг. на пять минуточек.
+en you're tired. lie down. five minutes.
+
+@ ch4/Morning.cpp:80 papik
+ru …на пять.
+en …just five.
+
+@ ch4/Morning.cpp:81 laziness
+ru вот. умничка.
+en there. good boy.
+
+@ ch4/Morning.cpp:82 papik
+ru Ира ж сожрёт. И Куня ржать будет.
+en Irina will kill me. Kuni will laugh.
+
+@ ch4/Morning.cpp:94 papik
+ru Кунь. Я не еду.
+en Kuni. I'm not going.
+
+@ ch4/Morning.cpp:82 choice
+ru всё-таки еду
+en I'm going after all
+
+@ ch4/Morning.cpp:82 choice
+ru всё-таки остаюсь дома
+en I'm staying home after all
+
+@ ch4/Morning.cpp:108
 ru Прихожая. Кроссовки уже на нём.
 en The front hall. His sneakers are already on.
 
-@ ch4/Morning.cpp:56 papik
+@ ch4/Morning.cpp:110 papik
 ru Надо. Сам же хотел.
 en Got to. I wanted this myself.
 
-@ ch4/Morning.cpp:57 papik
+@ ch4/Morning.cpp:111 papik
 ru …а там люди. И ехать час. И компик — вот он.
 en …but there are people there. And it's an hour's drive. And the PC is right here.
 
-@ ch4/Morning.cpp:59 kuni
+@ ch4/Morning.cpp:113 kuni
 ru так, я знаю этот взгляд.
 en yeah, i know that look.
 
-@ ch4/Morning.cpp:60 kuni
+@ ch4/Morning.cpp:114 kuni
 ru сейчас ты скажешь «ну я подумал...» и пойдёшь раздеваться. я угадала?
 en you're about to say "well i was thinking..." and go get undressed. am i right?
-
-@ minigame
-ru Лень
-en Laziness
 
 @  choice
 ru Кликер: победа
@@ -4743,15 +4831,15 @@ en Clicker: won
 ru Кликер: сдался
 en Clicker: gave up
 
-@ ch4/Morning.cpp:93
+@ ch4/Morning.cpp:149
 ru Он идёт к двери. И открывает её.
 en He walks to the door. And opens it.
 
-@ ch4/Morning.cpp:95 kuni
+@ ch4/Morning.cpp:151 kuni
 ru молодец. я в тебя верила.
 en good boy. i believed in you.
 
-@ ch4/Morning.cpp:96 kuni
+@ ch4/Morning.cpp:152 kuni
 ru не заставляй меня сомневаться в тебе.
 en don't make me doubt you.
 
@@ -4791,10 +4879,6 @@ en exactly
 ru Третий месяц крашу. Можно за неделю. Но тогда суббот не будет.
 en Three months on it now. Could finish in a week. But then no more Saturdays.
 
-@ ch4/Workshop.cpp:62
-ru Ирина оглядывает её с головы до ушей.
-en Irina looks her over, head to ears.
-
 @ ch4/Workshop.cpp:63 irina
 ru ты кто вообще такая?
 en and who the hell are you?
@@ -4807,17 +4891,9 @@ en the maid. checking if “sister” is actually a sister. just in case.
 ru у моего брата?
 en my brother's maid?
 
-@ ch4/Workshop.cpp:68
-ru Обе молчат. Только компрессор за стеной.
-en Neither says a word. Just the compressor behind the wall.
-
 @ ch4/Workshop.cpp:69
 ru тух-тух
 en chug-chug
-
-@ ch4/Workshop.cpp:71
-ru Потом обе смотрят на него.
-en Then they both look at him.
 
 @ ch4/Workshop.cpp:72 irina
 ru …ну наконец-то хоть кто-то его кормит
@@ -4899,137 +4975,145 @@ en fine is when nobody has to ask if you're alive.
 ru ладно. живи как знаешь. но по субботам — сюда. это не обсуждается.
 en alright. live how you like. but saturdays — here. not up for debate.
 
-@ ch4/Yara.cpp:75 irina
+@ ch4/Yara.cpp:139 irina
 ru держи свой капот. третий месяц, позор.
 en here, your hood. three months, shameful.
 
-@ ch4/Yara.cpp:76
-ru За соседним столом девушка в комбинезоне расписывает шлем. Её почти не замечают.
-en At the next table a girl in coveralls is painting a helmet. Hardly anyone notices her.
-
-@ ch4/Yara.cpp:81
+@ ch4/Yara.cpp:145
 ru Он красит. Плохо: облако мимо.
 en He paints. Badly: the spray misses.
-
-@ ch4/Yara.cpp:83
-ru Девушка подходит. Молча.
-en The girl comes over. Silently.
-
-@ ch4/Yara.cpp:85
-ru Пальцы в краске. Тёплые.
-en Fingers covered in paint. Warm.
 
 @ name yara
 ru Яра
 en Yara
 
-@ ch4/Yara.cpp:86 yara
+@ ch4/Yara.cpp:150 yara
 ru ближе к металлу. ты не стену красишь.
 en closer to the metal. you're not painting a wall.
 
-@ ch4/Yara.cpp:92 yara
+@ ch4/Yara.cpp:156 yara
 ru кнопку вниз — воздух. на себя — краска.
 en button down — air. pull back — paint.
 
-@ ch4/Yara.cpp:93
-ru Пошла краска. Тонко, как дыхание на стекле.
-en The paint flows. Thin, like breath on glass.
-
-@ ch4/Yara.cpp:96
-ru Пошло ровно, и рука ушла. Она снова со своим шлемом.
-en Once it goes on even, she lets go. She's back at her helmet.
-
-@ ch4/Yara.cpp:99 yara
+@ ch4/Yara.cpp:163 yara
 ru с тебя шаурма. шучу.
 en you owe me a shawarma. kidding.
 
-@ ch4/Yara.cpp:100 yara
+@ ch4/Yara.cpp:164 yara
 ru …не шучу.
 en …not kidding.
 
-@ ch4/Yara.cpp:105 papik
+@ ch4/Yara.cpp:169 papik
 ru …кто это?
 en …who's that?
 
-@ ch4/Yara.cpp:106 irina
+@ ch4/Yara.cpp:170 irina
 ru Яра. руки лучше моих, и это бесит. ручаюсь.
 en Yara. better hands than mine. annoying. I vouch.
 
-@ ch4/Yara.cpp:107 papik
+@ ch4/Yara.cpp:171 papik
 ru Я просто спросил
 en I was just asking
 
-@ ch4/Yara.cpp:108 irina
+@ ch4/Yara.cpp:172 irina
 ru а я просто ответила
 en and I was just answering
 
-@ ch4/Yara.cpp:114 yara
+@ ch4/Yara.cpp:178 yara
 ru ирин. можно я в воскресенье тут посижу? своё доделать.
 en irina, can I hang out here sunday? finish my own stuff.
 
-@ ch4/Yara.cpp:115
+@ ch4/Yara.cpp:179
 ru На работе Яра красит чужое. Здесь — своё.
 en At work Yara paints other people's things. Here, her own.
 
-@ ch4/Yara.cpp:121 irina
+@ ch4/Yara.cpp:185 irina
 ru сиди. ключ где всегда.
 en sure. key's where it always is.
 
-@ ch4/Yara.cpp:125
+@ ch4/Yara.cpp:189
 ru По его списку она мимо почти по всем пунктам.
 en By his checklist, she fails almost every point.
 
-@ ch4/Yara.cpp:127
+@ ch4/Yara.cpp:191
 ru И почему-то ему всё равно.
 en And somehow he doesn't care.
 
-@ ch4/Yara.cpp:132
+@ ch4/Yara.cpp:196
 ru Она работает. Он не знает, куда себя деть.
 en She works. He doesn't know what to do with himself.
 
-@ ch4/Yara.cpp:132 choice
-ru Спросить про шлем
-en Ask about the helmet
+@ ch4/Yara.cpp:196 choice
+ru Заговорить с ней
+en Talk to her
 
-@ ch4/Yara.cpp:132 choice
+@ ch4/Yara.cpp:196 choice
 ru Кивнуть и в телефон к Нике
 en Nod and text Nika
 
-@ ch4/Yara.cpp:132 choice
-ru Смотреть, как она работает
-en Watch her work
+@ ch4/Yara.cpp:68 papik
+ru а вдруг она посчитает меня крипом?
+en what if she thinks I'm a creep?
 
-@ ch4/Yara.cpp:23
-ru Трафарет: кошачьи уши.
-en Stencil: cat ears.
+@ ch4/Yara.cpp:70 papik
+ru вдруг что-то пойдёт не так…
+en what if something goes wrong…
 
-@ ch4/Yara.cpp:26 papik
+@ ch4/Yara.cpp:71 papik
+ru вдруг я начну заикаться?
+en what if I start stuttering?
+
+@ ch4/Yara.cpp:77 papik
+ru хотя нет.
+en no, wait.
+
+@ ch4/Yara.cpp:78 papik
+ru я же взрослый человек и давно через это прошёл.
+en I'm a grown man, I got over this long ago.
+
+@ ch4/Yara.cpp:79 papik
+ru если бы она была парнем, всё было бы намного проще
+en if she were a guy, it'd be so much easier
+
+@ ch4/Yara.cpp:79 choice
+ru всё-таки заговорить
+en talk to her after all
+
+@ ch4/Yara.cpp:79 choice
+ru …не. в телефон к Нике
+en …nah. text Nika
+
+@ minigame
+ru Соц. неловкость
+en Social awkwardness
+
+@ ch4/Yara.cpp:122 papik
+ru Просто спросить. Про шлем.
+en Just ask. About the helmet.
+
+@ ch4/Yara.cpp:27 papik
 ru Это ты кому?
 en Who's that for?
 
-@ ch4/Yara.cpp:27 yara
+@ ch4/Yara.cpp:28 yara
 ru себе. на продажу. не знаю.
 en me. to sell. dunno.
 
-@ ch4/Yara.cpp:32 papik
+@ ch4/Yara.cpp:33 papik
 ru Тут потекло
 en The paint ran here
 
-@ ch4/Yara.cpp:33 yara
+@ ch4/Yara.cpp:34 yara
 ru ага. теперь он такой.
 en yep. that's how it is now.
 
-@ ch4/Yara.cpp:37 papik
+@ ch4/Yara.cpp:38 papik
 ru Я бы стёр сразу, пока никто не видел.
 en I'd have wiped it right away, before anyone saw.
 
-@ ch4/Yara.cpp:38 papik
+@ ch4/Yara.cpp:39 papik
 ru А она оставила.
 en She left it.
-
-@ ch4/Bumps.cpp:64
-ru Обратно. Ирина гонит по просёлку.
-en The ride back. Irina tears down a dirt road.
 
 @ ch4/Bumps.cpp:66
 ru трях!
@@ -5038,10 +5122,6 @@ en BUMP!
 @ ch4/Bumps.cpp:67
 ru плюх
 en flump
-
-@ ch4/Bumps.cpp:68
-ru Ухаб. Куня у него на коленях. Как у камина в первый вечер. И не встаёт.
-en A pothole. Kuni's in his lap. Like by the fireplace that first night. And she doesn't get up.
 
 @ ch4/Bumps.cpp:89 papik
 ru Ты не спишь
@@ -5071,10 +5151,6 @@ en Stay
 ru Давай. Сядь нормально.
 en Come on. Sit up properly.
 
-@ ch4/Bumps.cpp:28
-ru В зеркале бровь Ирины опускается. Разочарованно.
-en In the mirror, Irina's eyebrow drops. Disappointed.
-
 @ ch4/Evening.cpp:14
 ru Вечер. Дом тёплый. Кружок аэрографии, сестра, колени. День удался.
 en Evening. The house is warm. Airbrush class, his sister, her in his lap. A good day.
@@ -5091,14 +5167,6 @@ en To the fireplace
 ru Дописывать портрет
 en Finish the portrait
 
-@ ch4/Evening.cpp:50
-ru Куня после душа. В его чёрной рубашке.
-en Kuni, fresh from the shower. In his black shirt.
-
-@ ch4/NotReal.cpp:45
-ru Она сидит на ковре, полотенце на мокрых волосах. Он наклоняется к ней. Ближе, чем надо.
-en She sits on the rug, a towel on her wet hair. He leans down to her. Closer than he should.
-
 @ ch4/NotReal.cpp:46 kuni
 ru я жду~
 en i'm waiting~
@@ -5111,23 +5179,15 @@ en And then he speaks. The wrong thing.
 ru Ахуенная ты тянка. Жаль не настоящая.
 en You're one hot chick. Shame you're not real.
 
-@ ch4/NotReal.cpp:62
-ru Полотенце в её руках замирает.
-en The towel in her hands stops.
-
 @ toast
 ru Куни это запомнит.
 en Kuni will remember that.
 
-@ ch4/NotReal.cpp:73
-ru Улыбается. Уходит спать. Рано.
-en She smiles. Goes to bed. Early.
-
-@ ch4/NotReal.cpp:73 choice
+@ ch4/NotReal.cpp:72 choice
 ru Заметить, что сказал
 en Notice what he said
 
-@ ch4/NotReal.cpp:73 choice
+@ ch4/NotReal.cpp:72 choice
 ru (не заметить; вписать в список: «14. настоящая»)
 en (don't notice; add to the list: “14. real”)
 
@@ -5331,10 +5391,6 @@ en weird feeling. like i got erased. except i'm still here.
 ru Босиком. Подвох второй: следы.
 en Barefoot. Catch number two: footprints.
 
-@ ch4/Inv3Notes.cpp:18
-ru Она идёт не к нему. К его телефону. Её сейчас тоже никто не видит.
-en She doesn't go to him. She goes to his phone. Nobody can see her now anyway.
-
 @ ch4/Inv3Notes.cpp:20
 ru Он спит. Обычно ложится в три. Сегодня рухнул в два.
 en He's asleep. Usually goes to bed at three. Tonight he crashed at two.
@@ -5354,10 +5410,6 @@ en tea: two spoons, DON'T stir
 @ ch4/Inv3Notes.cpp:45
 ru Его заметки. Она читает медленно. Как письмо.
 en His notes. She reads slowly. Like a letter.
-
-@ ch4/Inv3Notes.cpp:49
-ru Он записывал, как она пьёт чай. Пока она не видела.
-en He wrote down how she takes her tea. While she wasn't looking.
 
 @ ch4/Inv3Notes.cpp:62
 ru 03:31
@@ -5603,43 +5655,39 @@ en Chapter 7. Care
 ru дом, где всё как будто нормально
 en a house where everything seems fine
 
-@ ch5/Morning.cpp:77
+@ ch5/Morning.cpp:78
 ru Утро. Его рубашки нет на кресле.
 en Morning. His shirt's not on the chair.
 
-@ ch5/Morning.cpp:80
+@ ch5/Morning.cpp:81
 ru А у двери кабинета — её форма.
 en And by the study door: her uniform.
 
-@ ch5/Morning.cpp:83
-ru Колокольчик звякает на весь коридор.
-en The bell jingles down the whole hallway.
-
-@ ch5/Morning.cpp:87 papik
+@ ch5/Morning.cpp:88 papik
 ru Сама сняла. Сама сложила. Аккуратно.
 en Took it off herself. Folded it herself. Neatly.
 
-@ ch5/Morning.cpp:88 papik
+@ ch5/Morning.cpp:89 papik
 ru …и где тогда она сама?
 en …so where is she, then?
 
-@ ch5/Morning.cpp:98 kuni
+@ ch5/Morning.cpp:99 kuni
 ru чё смотришь. постирала форму.
 en the fuck you lookin at. washed the uniform.
 
-@ ch5/Morning.cpp:99 papik
+@ ch5/Morning.cpp:100 papik
 ru а рубашку ты не стираешь, что ли?
 en and the shirt doesn't need washing?
 
-@ ch5/Morning.cpp:100 kuni
+@ ch5/Morning.cpp:101 kuni
 ru стираю. и обратно надеваю.
 en i wash it. and put it back on.
 
-@ ch5/Morning.cpp:105
+@ ch5/Morning.cpp:106
 ru Форма лежит сухая и сложенная. У двери кабинета.
 en The uniform's dry and folded. By the study door.
 
-@ ch5/Morning.cpp:109 papik
+@ ch5/Morning.cpp:110 papik
 ru Ага. Вижу.
 en Uh-huh. I see.
 
@@ -5651,47 +5699,47 @@ en What are you so happy about?
 ru выспалась. впервые за неделю.
 en slept through. first time in a week.
 
-@ ch5/Morning.cpp:119
+@ ch5/Morning.cpp:120
 ru Без колокольчика её совсем не слышно.
 en Without the bell you can't hear her at all.
 
-@ ch5/Morning.cpp:121
+@ ch5/Morning.cpp:122
 ru Он достаёт из кармана её чокер.
 en He takes her choker out of his pocket.
 
-@ ch5/Morning.cpp:122 kuni
+@ ch5/Morning.cpp:123 kuni
 ru …это моё
 en …that's mine
 
-@ ch5/Morning.cpp:122 choice
+@ ch5/Morning.cpp:123 choice
 ru Застегнуть ей самому
 en Fasten it on her yourself
 
-@ ch5/Morning.cpp:122 choice
+@ ch5/Morning.cpp:123 choice
 ru Отдать в руки
 en Hand it to her
 
-@ ch5/Morning.cpp:133 papik
+@ ch5/Morning.cpp:134 papik
 ru Волосы подними
 en Lift your hair
 
-@ ch5/Morning.cpp:137 kuni
+@ ch5/Morning.cpp:138 kuni
 ru …щекотно
 en …ticklish
 
-@ ch5/Morning.cpp:138 papik
+@ ch5/Morning.cpp:139 papik
 ru Терпи
 en Hold still
 
-@ ch5/Morning.cpp:156 kuni
+@ ch5/Morning.cpp:157 kuni
 ru спасибо, ■■■■~
 en thanks, ■■■■~
 
-@ ch5/Morning.cpp:156 choice
+@ ch5/Morning.cpp:157 choice
 ru «окей, кошатина. форму надень»
 en “okay, furball. put your uniform on”
 
-@ ch5/Morning.cpp:177 kuni
+@ ch5/Morning.cpp:178 kuni
 ru доброе утро, значит
 en good morning, i see how it is
 
@@ -5755,19 +5803,15 @@ en Don't get up. One more minute.
 ru Потом она приносит суп. Встаёт рядом, руки скрещены.
 en Later she brings soup. Stands next to him, arms crossed.
 
-@ ch5/Burnout.cpp:97
-ru Смотрит.
-en Watches.
-
-@ ch5/Burnout.cpp:97 choice
+@ ch5/Burnout.cpp:96 choice
 ru Принять
 en Accept
 
-@ ch5/Burnout.cpp:97 choice
+@ ch5/Burnout.cpp:96 choice
 ru Огрызнуться
 en Snap at her
 
-@ ch5/Burnout.cpp:97 choice
+@ ch5/Burnout.cpp:96 choice
 ru «А сама-то ела?»
 en “Have you even eaten?”
 
@@ -5807,43 +5851,43 @@ en Booked it himself.
 ru Сегодня он сам закроет ноут вовремя. Впервые за две недели.
 en Tonight he'll shut the laptop on time, on his own. First time in two weeks.
 
-@ ch5/Daughter.cpp:59
+@ ch5/Daughter.cpp:60
 ru Вечер. Она укладывает его спать.
 en Evening. She's putting him to bed.
 
-@ ch5/Daughter.cpp:60
+@ ch5/Daughter.cpp:61
 ru Как мать. Или как жена.
 en Like a mother. Or a wife.
 
-@ ch5/Daughter.cpp:63 papik
+@ ch5/Daughter.cpp:64 papik
 ru …ты мне как дочь
 en …you're like a daughter to me
 
-@ ch5/Daughter.cpp:72
+@ ch5/Daughter.cpp:73
 ru Вырвалось. Он сам не понял, что сказал.
 en It slipped out. He didn't even get what he said.
 
-@ ch5/Daughter.cpp:77
+@ ch5/Daughter.cpp:78
 ru Пауза.
 en Pause.
 
-@ ch5/Daughter.cpp:78 kuni
+@ ch5/Daughter.cpp:79 kuni
 ru дочка — перебор
 en daughter's a bit much
 
-@ ch5/Daughter.cpp:79 kuni
+@ ch5/Daughter.cpp:80 kuni
 ru я сама кого хочешь воспитаю~
 en i'll raise anyone you want myself~
 
-@ ch5/Daughter.cpp:79 choice
+@ ch5/Daughter.cpp:80 choice
 ru Извиниться
 en Apologize
 
-@ ch5/Daughter.cpp:79 choice
+@ ch5/Daughter.cpp:80 choice
 ru Настоять
 en Insist
 
-@ ch5/Daughter.cpp:79 choice
+@ ch5/Daughter.cpp:80 choice
 ru «А кто тогда?»
 en “Then what are you?”
 
@@ -5855,11 +5899,11 @@ en That's not what I meant
 ru я знаю, что ты хотел.
 en i know what you meant.
 
-@ ch5/Daughter.cpp:107
+@ ch5/Daughter.cpp:108
 ru Она уходит. Но дверь оставляет открытой.
 en She goes. But leaves the door open.
 
-@ ch5/Daughter.cpp:108
+@ ch5/Daughter.cpp:109
 ru Он долго смотрит на свет из коридора.
 en He stares at the light from the hallway for a long time.
 
@@ -10119,191 +10163,287 @@ en Toward morning she falls asleep on his couch. Mid-sentence.
 ru Он укрывает её курткой. Кошка на запястье чешется.
 en He covers her with his jacket. The cat on his wrist itches.
 
-@ ch7/Mei.cpp:85
+@ ch7/Mei.cpp:143
 ru Поздно вечером пишет Мэй. Впервые просит. Легко, будто зовёт в кино.
 en Late in the evening Mei texts. Asks for something for the first time. Lightly, like asking him to a movie.
 
-@ ch7/Mei.cpp:88
+@ ch7/Mei.cpp:146
 ru ой, слушай! давай вместе вложим? я уже вложила, смотри скрин
 en oh, listen! let's invest together? I already did, look at the screenshot
 
-@ ch7/Mei.cpp:88
+@ ch7/Mei.cpp:146
 ru там 1% в день, и вывод в любой момент
 en it's 1% a day, and you can withdraw anytime
 
-@ ch7/Mei.cpp:88
+@ ch7/Mei.cpp:146
 ru давай вместе, а? будет наш общий)
 en let's do it together, ok? it'll be ours :)
 
-@ ch7/Mei.cpp:95
+@ ch7/Mei.cpp:153
 ru Куня читает через плечо. Не говорит ничего. Совсем.
 en Kuni reads over his shoulder. Says nothing. Nothing at all.
 
-@ ch7/Mei.cpp:104 papik
+@ ch7/Mei.cpp:162 papik
 ru Пункт десять: «не спрашивает, сколько я зарабатываю». Не спрашивала. Предложила заработать.
 en Point ten: “doesn't ask how much I make”. She didn't ask. She offered to make some.
 
-@ ch7/Mei.cpp:105 papik
+@ ch7/Mei.cpp:163 papik
 ru Месяц молчала. Теперь пишет. Значит, правда хочет вместе?
 en A month of silence. Now she texts. So she really wants “together”?
 
-@ ch7/Mei.cpp:105 choice
+@ ch7/Mei.cpp:163 choice
 ru «а как вывести? покажи сайт» (подыграть и слить)
 en “how do I withdraw? show me the site” (play along and expose her)
 
-@ ch7/Mei.cpp:105 choice
+@ ch7/Mei.cpp:163 choice
 ru «давай. вместе». (перевести ей все деньги)
 en “ok. together”. (send her all the money)
 
-@ ch7/Mei.cpp:105 choice
+@ ch7/Mei.cpp:163 choice
 ru (заблокировать)
 en (block)
 
-@ ch7/Mei.cpp:170
+@ ch7/Mei.cpp:228
 ru а как вывести? покажи сайт
 en how do I withdraw? show me the site
 
-@ ch7/Mei.cpp:170
+@ ch7/Mei.cpp:228
 ru Мэй печатает…
 en Mei is typing…
 
-@ ch7/Mei.cpp:173
+@ ch7/Mei.cpp:231
 ru зачем тебе выводить? мы же вместе
 en why would you withdraw? we're together
 
-@ ch7/Mei.cpp:173
+@ ch7/Mei.cpp:231
 ru ты мне не доверяешь?
 en don't you trust me?
 
-@ ch7/Mei.cpp:173
+@ ch7/Mei.cpp:231
 ru вывод только через 90 дней, дядя так сказал
 en withdrawal only after 90 days, my uncle said so
 
-@ ch7/Mei.cpp:180
+@ ch7/Mei.cpp:238
 ru Мэй путается. Раньше у неё не было дяди.
 en Mei slips up. She never mentioned an uncle before.
 
-@ ch7/Mei.cpp:182
+@ ch7/Mei.cpp:240
 ru я ж говорил
 en told you
 
-@ ch7/Mei.cpp:183
+@ ch7/Mei.cpp:241
 ru чик
 en snap
 
-@ ch7/Mei.cpp:185
+@ ch7/Mei.cpp:243
 ru Скрин уходит Барсуку. Ответ: «я ж говорил».
 en Screenshot, off to Badger. Reply: “told you”.
 
-@ ch7/Mei.cpp:187
+@ ch7/Mei.cpp:245
 ru Куня смотрит на него. Наконец выдыхает.
 en Kuni looks at him. Finally exhales.
 
-@ ch7/Mei.cpp:193 papik
+@ ch7/Mei.cpp:251 papik
 ru я не вывожу. я смотрю, куда выведет.
 en I'm not cashing out. I'm following the money.
 
-@ ch7/Mei.cpp:195 kuni
+@ ch7/Mei.cpp:253 kuni
 ru это одно и то же. но звучит красивее. горжусь тобой.)
 en it's the same thing. but sounds prettier. proud of you :)
 
-@ ch7/Nika.cpp:34
+@ ch7/Mei.cpp:76
+ru среда
+en Wednesday
+
+@ ch7/Mei.cpp:76
+ru смотри) +1%
+en look :) +1%
+
+@ ch7/Mei.cpp:76
+ru четверг
+en Thursday
+
+@ ch7/Mei.cpp:76
+ru +1%. а ты всё думаешь)
+en +1%. and you're still thinking :)
+
+@ ch7/Mei.cpp:76
+ru пятница
+en Friday
+
+@ ch7/Mei.cpp:76
+ru +1%. мы могли бы вместе(
+en +1%. we could have done it together :(
+
+@ ch7/Mei.cpp:85 papik
+ru Один процент от моих — сорок восемь тысяч. В день. Пока я сплю.
+en One percent of mine is forty-eight grand. A day. While I sleep.
+
+@ ch7/Mei.cpp:86 papik
+ru За неделю — триста сорок шесть. Я зачем-то посчитал.
+en Three hundred forty-six in a week. For some reason I did the math.
+
+@ ch7/Mei.cpp:90
+ru последний день по старому курсу)
+en last day at the old rate :)
+
+@ ch7/Mei.cpp:90
+ru завтра вход от 10 000$
+en from tomorrow the minimum is $10,000
+
+@ ch7/Mei.cpp:90
+ru перевести
+en transfer
+
+@ ch7/Mei.cpp:91 papik
+ru Один раз. Сто тысяч. Просто проверить.
+en Just once. A hundred grand. Just to check.
+
+@ ch7/Mei.cpp:105
+ru 07:40
+en 07:40
+
+@ ch7/Mei.cpp:105
+ru Новости
+en News
+
+@ ch7/Mei.cpp:105
+ru «Платформа» с 1% в день исчезла вместе с деньгами вкладчиков
+en A “platform” paying 1% a day has vanished along with its investors' money
+
+@ ch7/Mei.cpp:105
+ru пользователь не найден
+en user not found
+
+@ ch7/Mei.cpp:111 papik
+ru Минус ноль рублей.
+en Minus zero rubles.
+
+@ ch7/Mei.cpp:112 papik
+ru Лучшая сделка в моей жизни.
+en Best deal of my life.
+
+@ ch7/Mei.cpp:118 kuni
+ru красиво ты закрутил.
+en you played that beautifully.
+
+@ ch7/Mei.cpp:119 kuni
+ru пальцем над кнопкой завис — а сам знал, что не нажмёшь.
+en hovered over the button — knowing you wouldn't press it.
+
+@ ch7/Mei.cpp:120 kuni
+ru гордись.
+en be proud.
+
+@ ch7/Nika.cpp:149
 ru 23:52
 en 23:52
 
-@ ch7/Nika.cpp:34
+@ ch7/Nika.cpp:149
 ru не «приезжай». переезжай. я серьёзно
 en not “come visit”. move here. I'm serious
 
-@ ch7/Nika.cpp:37
+@ ch7/Nika.cpp:152
 ru Вечером она пишет не «приезжай». Она пишет «переезжай».
 en In the evening she doesn't write “come visit”. She writes “move here”.
 
-@ ch7/Nika.cpp:37 choice
+@ ch7/Nika.cpp:152 choice
 ru «потом»
 en “later”
 
-@ ch7/Nika.cpp:44 papik
+@ ch7/Nika.cpp:159 papik
 ru Переехать. Всё ещё херовая идея. А палец уже нажал.
 en Move there. Still a lousy idea. And the finger has already pressed.
 
-@ ch7/Nika.cpp:55
+@ ch7/Nika.cpp:170
 ru Видеозвонок. Ника усталая, за спиной чужая кухня.
 en Video call. Nika looks tired, someone else's kitchen behind her.
 
-@ ch7/Nika.cpp:57 nika
+@ ch7/Nika.cpp:172 nika
 ru защиту перенесли. савельев сказал «ну, бывает». как будто это он перенёс.
 en my defense got moved. savelyev said “well, it happens”. like he's the one who moved it.
 
-@ ch7/Nika.cpp:60 nika
+@ ch7/Nika.cpp:175 nika
 ru мать всё равно хочет «нормальную работу». мне в питере студию предлагали. или на фрилансе остаться.
 en mom still wants a “normal job”. a studio in piter offered me a spot. or I stay freelance.
 
-@ ch7/Nika.cpp:66 nika
+@ ch7/Nika.cpp:181 nika
 ru слушай. приезжай.
 en listen. come here.
 
-@ ch7/Nika.cpp:68 nika
+@ ch7/Nika.cpp:183 nika
 ru я серьёзно. я устала писать «как-нибудь».
 en I mean it. I'm tired of writing “somehow”.
 
-@ ch7/Nika.cpp:71 nika
+@ ch7/Nika.cpp:186 nika
 ru не «как-нибудь». просто приезжай.
 en not “somehow”. just come.
 
-@ ch7/Nika.cpp:71 choice
+@ ch7/Nika.cpp:186 choice
 ru (купить билет, прямо сейчас)
 en (buy a ticket, right now)
 
-@ ch7/Nika.cpp:71 choice
+@ ch7/Nika.cpp:186 choice
 ru «посмотрим»
 en “we'll see”
 
-@ ch7/Nika.cpp:71 choice
+@ ch7/Nika.cpp:186 choice
 ru «приезжай ты»
 en “you come here”
 
-@ ch7/Nika.cpp:85
+@ minigame
+ru Переезд
+en The move
+
+@  choice
+ru Кликер: в бой
+en Clicker: fight on
+
+@  choice
+ru Кликер: отступил
+en Clicker: backed down
+
+@ ch7/Nika.cpp:205
 ru 00:12
 en 00:12
 
-@ ch7/Nika.cpp:85
+@ ch7/Nika.cpp:205
 ru Билет оплачен
 en Ticket paid
 
-@ ch7/Nika.cpp:85
+@ ch7/Nika.cpp:205
 ru Москва · сегодня 07:40 · 1 пассажир
 en Moscow · today 07:40 · 1 passenger
 
-@ ch7/Nika.cpp:86
+@ ch7/Nika.cpp:206
 ru Он покупает. Сразу, пока не передумал. Палец сам нажимает «оплатить».
 en He buys it. Right away, before he changes his mind. His finger hits “pay” by itself.
 
-@ ch7/Nika.cpp:92
+@ ch7/Nika.cpp:212
 ru Билет — на том же экране, где она. Она видит.
 en The ticket's on the same screen she's on. She sees it.
 
-@ ch7/Nika.cpp:93 kuni
+@ ch7/Nika.cpp:213 kuni
 ru …один?
 en …alone?
 
-@ ch7/Nika.cpp:94 papik
+@ ch7/Nika.cpp:214 papik
 ru один.
 en alone.
 
-@ ch7/Nika.cpp:95 kuni
+@ ch7/Nika.cpp:215 kuni
 ru угу.
 en mm-hm.
 
-@ ch7/Nika.cpp:97
+@ ch7/Nika.cpp:217
 ru Она не спорит. Из телефона на столе подсказывает, что собрать: носки, зарядку, свитер.
 en She doesn't argue. From the phone on the table she tells him what to pack: socks, charger, sweater.
 
-@ ch7/Nika.cpp:98 kuni
+@ ch7/Nika.cpp:218 kuni
 ru чёрную рубашку возьми, не в майке же ехать
 en grab the black shirt, you're not riding in a tank top
 
-@ ch7/Nika.cpp:99 kuni
+@ ch7/Nika.cpp:219 kuni
 ru чтоб было что надеть, когда живой
 en so you got something to wear when you're alive
 
@@ -11063,27 +11203,59 @@ en nothing. hey.
 ru У Барсука пятничные вечера — раз в месяц. Всё равно лучше, чем ноль.
 en Badger's Friday nights are once a month now. Still better than zero.
 
-@ ch7/Nika.cpp:112 papik
+@ ch7/Nika.cpp:117
+ru Москва · сегодня 07:40
+en Moscow · today 07:40
+
+@ ch7/Nika.cpp:117
+ru Оплатить
+en Pay
+
+@ ch7/Nika.cpp:119 papik
+ru …завтра куплю.
+en …I'll buy it tomorrow.
+
+@ ch7/Nika.cpp:223 papik
+ru посмотрим.
+en we'll see.
+
+@ ch7/Nika.cpp:224 nika
+ru ну да.
+en yeah, sure.
+
+@ ch7/Nika.cpp:226
+ru Она не обижается. Она просто устала ждать — это слышно по паузе.
+en She's not offended. She's just tired of waiting. You can hear it in the pause.
+
+@ ch7/Nika.cpp:227 nika
+ru ладно. не пропадай совсем.
+en fine. don't disappear completely.
+
+@ minigame
+ru Одиночество
+en Loneliness
+
+@ ch7/Nika.cpp:232 papik
 ru приезжай ты. у меня однушка, зато кот.
 en you come here. I've got a studio flat, but there's a cat.
 
-@ ch7/Nika.cpp:114 nika
+@ ch7/Nika.cpp:234 nika
 ru в твою однушку? ты ебанутый?
 en to your studio flat? are you fucking nuts?
 
-@ ch7/Nika.cpp:115
+@ ch7/Nika.cpp:235
 ru Пауза. Камера дёргается — она смеётся в кулак.
 en Pause. The camera shakes: she's laughing into her fist.
 
-@ ch7/Nika.cpp:117 nika
+@ ch7/Nika.cpp:237 nika
 ru …а чай там хоть нормальный?
 en …is the tea there at least decent?
 
-@ ch7/Nika.cpp:119 papik
+@ ch7/Nika.cpp:239 papik
 ru три сорта. и один из них даже не просрочен.
 en three kinds. and one's not even expired.
 
-@ ch7/Nika.cpp:120 nika
+@ ch7/Nika.cpp:240 nika
 ru ну тогда я подумаю
 en well then I'll think about it
 
@@ -11095,95 +11267,99 @@ en (story) call screenshot, 03:12. “my night neighbor”
 ru Ирина показывает телефон. Ника выложила сторис: скрин их ночного созвона. В окошке — он. Смеётся.
 en Irina holds up her phone. Nika posted a story: a screenshot of their night call. In the little window: him. Laughing.
 
-@ ch7/Nika.cpp:103 papik
-ru посмотрим.
-en we'll see.
-
-@ ch7/Nika.cpp:104 nika
-ru ну да.
-en yeah, sure.
-
-@ ch7/Nika.cpp:106
-ru Она не обижается. Она просто устала ждать — это слышно по паузе.
-en She's not offended. She's just tired of waiting. You can hear it in the pause.
-
-@ ch7/Nika.cpp:107 nika
-ru ладно. не пропадай совсем.
-en fine. don't disappear completely.
-
-@ ch7/Mei.cpp:198
+@ ch7/Mei.cpp:256
 ru давай вместе, а?
 en let's do it together, ok?
 
-@ ch7/Mei.cpp:198
+@ ch7/Mei.cpp:256
 ru пользователь заблокирован
 en user blocked
 
-@ ch7/Mei.cpp:199
+@ ch7/Mei.cpp:257
 ru Он блокирует. Без слов. Рука задерживается на экране на секунду дольше, чем нужно.
 en He blocks her. No words. His hand stays on the screen a second longer than needed.
 
-@ ch7/Mei.cpp:201 kuni
+@ ch7/Mei.cpp:259 kuni
 ru а чё не поржал сначала?
 en why not laugh at her first?
 
-@ ch7/Mei.cpp:202 papik
+@ ch7/Mei.cpp:260 papik
 ru не успел
 en didn't get the chance
 
-@ ch7/Mei.cpp:203 kuni
+@ ch7/Mei.cpp:261 kuni
 ru жаль. я бы поржала.)
 en too bad. i would've laughed :)
+
+@ ch7/Mei.cpp:76
+ru mei.designs.sg2
+en mei.designs.sg2
+
+@ ch7/Mei.cpp:76
+ru не блокируй( просто смотри
+en don't block me :( just look
+
+@ ch7/Mei.cpp:76
+ru +1%
+en +1%
+
+@ ch7/Mei.cpp:105
+ru mei.designs.sg3
+en mei.designs.sg3
+
+@ ch7/Mei.cpp:105
+ru привет) это Мэй. новая платформа, 2% в день
+en hi :) it's Mei. new platform, 2% a day
+
+@ ch7/Mei.cpp:112 papik
+ru Уже два процента. Растут, суки.
+en Two percent already. Growing, the bastards.
 
 @ ch7/Epilogues.cpp:213
 ru Мэй ещё месяц писала с новых аккаунтов. Потом перестала. Ателье, похоже, не было никогда.
 en Mei kept texting from new accounts for another month. Then stopped. The atelier probably never existed.
 
-@ ch7/Mei.cpp:133
+@ ch7/Mei.cpp:191
 ru давай. вместе
 en ok. together
 
-@ ch7/Mei.cpp:133
+@ ch7/Mei.cpp:191
 ru 4 800 000 ₽ → 52 000 USDT
 en 4,800,000 ₽ → 52,000 USDT
 
-@ ch7/Mei.cpp:133
-ru перевести
-en transfer
-
-@ ch7/Mei.cpp:137
+@ ch7/Mei.cpp:195
 ru Он переводит всё, что есть, в крипту, на её платформу. Рука не дрожит — это страшнее всего.
 en He moves everything he has into crypto, onto her platform. His hand doesn't shake. That's the scariest part.
 
-@ ch7/Mei.cpp:142 kuni
+@ ch7/Mei.cpp:200 kuni
 ru «вместе»… да. только не со мной, получается.
 en "together"... yeah. just turns out not with me.
 
-@ ch7/Mei.cpp:146
+@ ch7/Mei.cpp:204
 ru на платформу: выполнено
 en to platform: complete
 
-@ ch7/Mei.cpp:146
+@ ch7/Mei.cpp:204
 ru ураа!! я так рада)
 en yaay!! I'm so happy :)
 
-@ ch7/Mei.cpp:146
+@ ch7/Mei.cpp:204
 ru баланс: +1%
 en balance: +1%
 
-@ ch7/Mei.cpp:152
+@ ch7/Mei.cpp:210
 ru Так — каждый день, неделю.
 en Like that every day, for a week.
 
-@ ch7/Mei.cpp:153 papik
+@ ch7/Mei.cpp:211 papik
 ru Работает. Ну вот. Работает же. Она не обманула. Она вложила со мной.
 en It works. See. It works. She didn't lie. She invested with me.
 
-@ ch7/Mei.cpp:157
+@ ch7/Mei.cpp:215
 ru Куня ставит чай рядом с ноутбуком.
 en Kuni puts tea by the laptop.
 
-@ ch7/Mei.cpp:159
+@ ch7/Mei.cpp:217
 ru Две ложки. Не размешано. И уходит.
 en Two spoons. Not stirred. And leaves.
 
@@ -11210,10 +11386,6 @@ en He refreshes. Again. Again.
 @ ch7/Mei.cpp:39
 ru 07:12
 en 07:12
-
-@ ch7/Mei.cpp:39
-ru пользователь не найден
-en user not found
 
 @ ch7/Mei.cpp:40
 ru Мэй — «пользователь не найден». Нигде. Ни в одном мессенджере.
@@ -12352,18 +12524,18 @@ ru Она открывает рот.
 en She opens her mouth.
 
 @ ch5/Daughter.cpp:49
-ru Закрывает. Молча берёт его руку и кладёт себе на шею. На чокер, под самый колокольчик.
-en Closes it. Silently takes his hand and puts it on her neck. On the choker, right under the bell.
+ru Закрывает.
+en Closes it.
 
-@ ch5/Daughter.cpp:50 kuni
+@ ch5/Daughter.cpp:51 kuni
 ru вот кто.
 en that's who.
 
-@ ch5/Daughter.cpp:110
+@ ch5/Daughter.cpp:111
 ru Не отвечает. Уходит. Дверь открыта, в коридоре затихает колокольчик.
 en No answer. She leaves. Door open, the bell fading down the hall.
 
-@ ch5/Daughter.cpp:112 papik
+@ ch5/Daughter.cpp:117 papik
 ru …а правда. Кто.
 en …really, though. What?
 
@@ -12375,15 +12547,15 @@ en Well, what else are you. Tiny, bratty, you feed me.
 ru Она ставит стакан. Аккуратно.
 en She sets the glass down. Carefully.
 
-@ ch5/Daughter.cpp:102
+@ ch5/Daughter.cpp:103
 ru Уходит. Дверью не хлопает.
 en Leaves. Doesn't slam the door.
 
-@ ch5/Daughter.cpp:104
+@ ch5/Daughter.cpp:105
 ru Закрывает за собой тихо-тихо. Колокольчик не звенит — она держит его рукой.
 en Shuts it very, very quietly. The bell doesn't ring: she holds it in her hand.
 
-@ ch5/Daughter.cpp:105
+@ ch5/Daughter.cpp:106
 ru Хуже.
 en Worse.
 
@@ -12451,27 +12623,27 @@ en On the third try he eats. To get her off his back.
 ru ну вот. видишь. живой. почти.
 en see. alive. almost.
 
-@ ch5/Morning.cpp:179 kuni
+@ ch5/Morning.cpp:180 kuni
 ru …ты чё, не бесишься? заболел?
 en …you're not pissed? you sick or what?
 
-@ ch5/Morning.cpp:169 papik
+@ ch5/Morning.cpp:170 papik
 ru окей, кошатина. форму надень.
 en okay, furball. put your uniform on.
 
-@ ch5/Morning.cpp:178 kuni
+@ ch5/Morning.cpp:179 kuni
 ru а мне и так норм
 en i'm good like this
 
-@ ch5/Morning.cpp:142
+@ ch5/Morning.cpp:143
 ru Он кладёт чокер ей в ладонь.
 en He puts the choker in her palm.
 
-@ ch5/Morning.cpp:143 kuni
+@ ch5/Morning.cpp:144 kuni
 ru сама
 en myself
 
-@ ch5/Morning.cpp:145
+@ ch5/Morning.cpp:146
 ru Застёгивает с первого раза. Не глядя. Колокольчик на месте.
 en Fastens it first try. Without looking. The bell's in place.
 
@@ -12523,19 +12695,23 @@ en …I dreamed you were next to me last night
 ru тебе снилось.
 en you dreamed it.
 
-@ ch5/Morning.cpp:43 papik
+@ ch5/Morning.cpp:43
+ru Хвост из-под рубашки предательски встаёт трубой.
+en Her tail betrays her, shooting straight up under the shirt.
+
+@ ch5/Morning.cpp:44 papik
 ru Куня… жопу прикрой.
 en Kuni… cover your butt.
 
-@ ch5/Morning.cpp:49 kuni
+@ ch5/Morning.cpp:50 kuni
 ru бля.
 en fuck.
 
-@ ch5/Morning.cpp:50 kuni
+@ ch5/Morning.cpp:51 kuni
 ru я ж специально для хвоста прорезь делаю…
 en i literally cut a slit for my tail on purpose…
 
-@ ch5/Morning.cpp:51 kuni
+@ ch5/Morning.cpp:52 kuni
 ru а в его рубашке — нет.
 en but in his shirt — i didn't.
 
@@ -12647,10 +12823,6 @@ en About her. Or about the one he's waiting for. She doesn't know.
 ru Он берёт кисть. Час, второй.
 en He picks up a brush. An hour, two.
 
-@ ch4/Evening.cpp:36
-ru Лицо на холсте не похоже ни на кого. Это и хорошо.
-en The face on the canvas looks like no one. That's good.
-
 @ ch4/Evening.cpp:37 kamori
 ru ты опять не про меня
 en it's not me again
@@ -12658,14 +12830,6 @@ en it's not me again
 @ ch4/Evening.cpp:38 papik
 ru Молчи, дорисую
 en Hush, let me finish
-
-@ ch4/Evening.cpp:41
-ru В дверях Куня. Волосы мокрые. На ней его чёрная рубашка.
-en Kuni in the doorway. Wet hair. Wearing his black shirt.
-
-@ ch4/Evening.cpp:42
-ru Кисть в банку, и оба идут к камину.
-en Brush in the jar, and they both head to the fireplace.
 
 @ ch4/Bumps.cpp:42
 ru Его рука ложится ей на волосы. Он сам не заметил, как.
@@ -12691,45 +12855,25 @@ en I'm sitting
 ru ну и сиди~
 en well sit there then~
 
-@ ch4/Yara.cpp:62
-ru Он молчит минуту. Смотрит на её руки.
-en He's quiet for a minute. Watching her hands.
+@ ch4/Yara.cpp:129 papik
+ru …потом. как-нибудь.
+en …later. some time.
 
-@ ch4/Yara.cpp:63 yara
-ru чего?
-en what?
-
-@ ch4/Yara.cpp:64 papik
-ru Ничего. Красиво.
-en Nothing. It's beautiful.
-
-@ ch4/Yara.cpp:65 yara
-ru это шлем
-en it's a helmet
-
-@ ch4/Yara.cpp:67
-ru За его спиной у Куни пальцы сжимаются на фартуке. Он не видит.
-en Behind him, Kuni's fingers clench on her apron. He doesn't see.
-
-@ ch4/Yara.cpp:50
+@ ch4/Yara.cpp:48
 ru Он решает написать Нике. Чтобы не стоять как дурак.
 en He decides to text Nika. So he's not standing around like an idiot.
 
-@ ch4/Yara.cpp:51 papik
+@ ch4/Yara.cpp:49 papik
 ru «я на кружке, тут воняет»
 en “I'm at the shop, it stinks here”
 
-@ ch4/Yara.cpp:53 nika
+@ ch4/Yara.cpp:51 nika
 ru фото!
 en pic!
 
-@ ch4/Yara.cpp:55
+@ ch4/Yara.cpp:53
 ru Он фоткает капот. Яра попадает в кадр: в углу, не в фокусе.
 en He snaps the hood. Yara gets in the shot: in the corner, out of focus.
-
-@ ch4/Yara.cpp:57
-ru Куня через плечо читает «фото!». Пальцы сжимаются на фартуке.
-en Kuni reads “pic!” over his shoulder. Fingers clench on her apron.
 
 @ ch4/Workshop.cpp:136 papik
 ru да нормально всё будет
@@ -12756,82 +12900,82 @@ ru ты сам-то откуда-нибудь уходил?
 en ever quit anything yourself?
 
 @ ch4/Workshop.cpp:132 papik
-ru Нет. Я только не приходил.
-en No. I just never showed up.
+ru Нет. Я только приходил.
+en No. I was only dropping by.
 
-@ ch4/Morning.cpp:101 papik
+@ ch4/Morning.cpp:157 papik
 ru Не. Не сегодня.
 en Nah. Not today.
 
-@ ch4/Morning.cpp:102
+@ ch4/Morning.cpp:158
 ru Он снимает кроссовки.
 en He takes his sneakers off.
 
-@ ch4/Morning.cpp:104 kuni
+@ ch4/Morning.cpp:160 kuni
 ru пизда рулю.
 en dick's in charge now.
 
-@ ch4/Morning.cpp:114
+@ ch4/Morning.cpp:170
 ru В мастерской сегодня без него. Он варит кофе, она стоит рядом и комментирует.
 en The shop goes on without him today. He makes coffee; she stands by and comments.
 
-@ ch4/Morning.cpp:115 kuni
+@ ch4/Morning.cpp:171 kuni
 ru ты уверен, что это съедобно?
 en you sure that's edible?
 
-@ ch4/Morning.cpp:116 kuni
+@ ch4/Morning.cpp:172 kuni
 ru выглядит, как будто я в это плюнула. хотя я не плюю, я культурная.
 en looks like i spat in it. not that i spit, i'm cultured.
 
-@ ch4/Morning.cpp:119
+@ ch4/Morning.cpp:175
 ru 15:20
 en 15:20
 
-@ ch4/Morning.cpp:119
+@ ch4/Morning.cpp:175
 ru ну и где ты? я так и знала :D
 en so where are you? knew it :D
 
-@ ch4/Morning.cpp:121
+@ ch4/Morning.cpp:177
 ru Днём пишет Ира.
 en Irina texts in the afternoon.
 
-@ ch4/Morning.cpp:125 kuni
+@ ch4/Morning.cpp:181 kuni
 ru хахахахаха, а я чё говорила?
 en hahahahaha, what did i say?
 
-@ ch4/Morning.cpp:126 kuni
+@ ch4/Morning.cpp:182 kuni
 ru давай, придумай что-нибудь получше, чем «заболел»
 en go on, think of something better than “i'm sick”
 
-@ ch4/Morning.cpp:130
+@ ch4/Morning.cpp:186
 ru 15:22
 en 15:22
 
-@ ch4/Morning.cpp:130
+@ ch4/Morning.cpp:186
 ru ага. ленью :D
 en sure. with lazy :D
 
-@ ch4/Morning.cpp:130
+@ ch4/Morning.cpp:186
 ru в следующую субботу не придёшь — приеду сама. с пирогом
 en skip next saturday and i'm coming over. with a pie
 
-@ ch4/Morning.cpp:132
+@ ch4/Morning.cpp:188
 ru Он всё равно пишет «заболел».
 en He writes “i'm sick” anyway.
 
-@ ch4/Morning.cpp:133 papik
+@ ch4/Morning.cpp:189 papik
 ru Не стыдно. Почти.
 en Not ashamed. Almost.
 
-@ ch4/Morning.cpp:136
+@ ch4/Morning.cpp:192
 ru Вечером он полчаса листает каналы.
 en In the evening he flips channels for half an hour.
 
-@ ch4/Morning.cpp:138 kuni
+@ ch4/Morning.cpp:194 kuni
 ru полчаса уже листаешь, ни хера не выбрал.
 en half an hour of flipping and you picked fuck all.
 
-@ ch4/Morning.cpp:139 kuni
+@ ch4/Morning.cpp:195 kuni
 ru давай сюда пульт, пока я не озверела
 en give me the remote before i go feral
 
@@ -12947,11 +13091,15 @@ en sure :) just don't disappear for good 🌸
 ru Он закрывает чат. Через минуту открывает снова: проверить, не написала ли ещё.
 en He closes the chat. A minute later opens it again: to check if she wrote more.
 
-@ ch4/Wedding.cpp:84 papik
+@ ch4/Wedding.cpp:115
+ru Он всё ещё улыбается.
+en He's still smiling.
+
+@ ch4/Wedding.cpp:125 papik
 ru Это… просто переписка.
 en It's… just texting.
 
-@ ch4/Wedding.cpp:92 kuni
+@ ch4/Wedding.cpp:133 kuni
 ru «хочу услышать твой голос». ага.
 en “i want to hear your voice.” yeah.
 
@@ -12979,7 +13127,7 @@ en oh. you laugh like a person who hasn't laughed in ages.
 ru Он действительно давно не смеялся над чем-то, что сказали ему, а не показали.
 en He really hasn't laughed in ages at something someone said, not showed him.
 
-@ ch4/Wedding.cpp:92 kuni
+@ ch4/Wedding.cpp:133 kuni
 ru «ты смеёшься как человек». ага.
 en “you laugh like a human.” yeah.
 
@@ -13055,7 +13203,7 @@ en He talks to me like that. I mean… the same way.
 ru Она уходит. Босиком по мрамору, неслышно. Он не оборачивается.
 en She leaves. Barefoot on marble, silent. He doesn't turn around.
 
-@ ch4/Wedding.cpp:86 kuni
+@ ch4/Wedding.cpp:127 kuni
 ru я думала, у вас с Никой уже свадьба. а это кто, вторая жена?
 en thought you and Nika were already married. who's this, wife number two?
 
@@ -13291,15 +13439,15 @@ en She doesn't text again. Not that night, not ever.
 ru Глава 5. Свадьба
 en Chapter 5. The Wedding
 
-@ ch4/Wedding.cpp:84 papik
+@ ch4/Wedding.cpp:125 papik
 ru Это Ника. Просто переписка.
 en That's Nika. Just texting.
 
-@ ch4/Wedding.cpp:92 kuni
+@ ch4/Wedding.cpp:133 kuni
 ru «спокойной ночи)». со скобочкой. ага.
 en “goodnight :)”. with a smiley. yeah.
 
-@ ch4/Wedding.cpp:99 kuni
+@ ch4/Wedding.cpp:140 kuni
 ru значит, я у тебя единственная не из телефона?
 en so i'm the only one of yours who's not from a phone?
 
@@ -15135,31 +15283,31 @@ en He's silent. So is she.
 ru Так проще обоим. Так было всегда.
 en Easier for both. Always was.
 
-@ ch7/Mei.cpp:111 papik
+@ ch7/Mei.cpp:169 papik
 ru «Только денег не давай, ладно?» — это сказал Барсук. Давно.
 en “Just don't give her money, ok?” Badger said that. Long ago.
 
-@ ch7/Nika.cpp:57 nika
+@ ch7/Nika.cpp:172 nika
 ru сдала! савельев чуть не плакал. по-настоящему.
 en passed! savelyev almost cried. for real.
 
-@ ch7/Nika.cpp:18
+@ ch7/Nika.cpp:133
 ru 00:20
 en 00:20
 
-@ ch7/Nika.cpp:18
+@ ch7/Nika.cpp:133
 ru ладно, я поняла
 en fine, I get it
 
-@ ch7/Nika.cpp:21
+@ ch7/Nika.cpp:136
 ru Она устала ждать, что он позовёт. Больше не пишет.
 en She got tired of waiting for him to ask. She's stopped texting.
 
-@ ch7/Nika.cpp:24
+@ ch7/Nika.cpp:139
 ru Он набирает «позвони». Стирает. «Как защита?» Стирает.
 en He types “call me”. Deletes it. “How was the defense?” Deletes it.
 
-@ ch7/Nika.cpp:25 papik
+@ ch7/Nika.cpp:140 papik
 ru Защиту она и без меня сдаст
 en She'll pass her defense without me
 
@@ -15307,31 +15455,27 @@ en anyway, nothing's changed since last time. he's still a nightmare.
 ru Ещё час ни о чём. Она ржёт над его котом, он — над её научруком.
 en Another hour about nothing. She cracks up at his cat, he at her advisor.
 
-@ ch5/Daughter.cpp:44
-ru Закрывает.
-en Closes it.
-
 @ ch5/Note.cpp:56
 ru Подумал. Открыл сайт клиники. Записался. Сразу, пока не передумал.
 en Thought about it. Opened the clinic site. Booked. Right away, before he could change his mind.
 
-@ ch5/Daughter.cpp:111
+@ ch5/Daughter.cpp:119
 ru Ответ у неё есть. Одно слово. Она уже однажды его написала. И не стёрла.
 en She has an answer. One word. She wrote it once already. And didn't erase it.
 
-@ ch5/Morning.cpp:55 papik
+@ ch5/Morning.cpp:56 papik
 ru Слушай. Кто-то мне ночью зарядку в руку дал.
 en Listen. Someone put a charger in my hand last night.
 
-@ ch5/Morning.cpp:56 kuni
+@ ch5/Morning.cpp:57 kuni
 ru тебе приснилось, господин~
 en you dreamed it, master~
 
-@ ch5/Morning.cpp:57
+@ ch5/Morning.cpp:58
 ru Он кивает и тянется за хлебом.
 en He nods and reaches for the bread.
 
-@ ch5/Morning.cpp:58
+@ ch5/Morning.cpp:59
 ru «Господин». Не ■■■■. Он не замечает.
 en “Master.” Not ■■■■. He doesn't notice.
 
@@ -17459,6 +17603,14 @@ en Switch the language mid-game
 ru Куни говорит не только по-русски.
 en Kuni speaks more than Russian.
 
+@ Achievements.h:289
+ru читериш?
+en cheatin?
+
+@ Achievements.h:290
+ru Набери больше 50 кликов в секунду в кликере
+en Click more than 50 times a second in a clicker
+
 @ Cast.h:33
 ru Оракул
 en Oracle
@@ -17647,21 +17799,21 @@ en nika gets an advisor, yara gets a helmet, and I get a cord. fuck, living the 
 ru у Ники научрук, а мне — провод. я буквально строка кода, которую он забыл записать.
 en nika gets a supervisor, i get a cable. i'm literally a line of code he forgot to write.
 
-@ ch4/Morning.cpp:70
+@ ch4/Morning.cpp:124
 ru лень
 en laziness
 
-@ ch4/Morning.cpp:73
+@ ch4/Morning.cpp:127
 ru …а, ну его
 en …ah, screw it
 
-@ ch4/Morning.cpp:74
+@ ch4/Morning.cpp:128
 ru повержена!
 en knocked out!
 
-@ ch4/Morning.cpp:82
+@ ch4/Morning.cpp:136
 ru ПОДНЯТЬ ЖОПУ С ДИВАНА
-en 
+en GET YOUR ASS OFF THE COUCH
 
 @ ch4/Wedding.cpp:61
 ru «спокойной ночи)». со скобочкой.
@@ -17679,9 +17831,17 @@ en “you laugh like a person”.
 ru «хочу услышать твой голос».
 en “I want to hear your voice”.
 
-@ ch4/Wedding.cpp:92
+@ ch4/Wedding.cpp:133
 ru  ага.
 en  uh-huh.
+
+@ ch4/Yara.cpp:97
+ru соц. неловкость
+en social awkwardness
+
+@ ch4/Yara.cpp:107
+ru ЗАГОВОРИТЬ С ДЕВУШКОЙ
+en TALK TO A GIRL
 
 @ ch5/EdgeAlarm.cpp:25
 ru он вышел под дождь без зонта
@@ -17771,7 +17931,7 @@ en he said kuni he said
 ru провернуть ключ
 en turn the key
 
-@ ch5/Morning.cpp:153
+@ ch5/Morning.cpp:154
 ru Просто «спасибо». Без его имени. Ни правильного, ни запретного.
 en Just “thanks.” Without his name. Neither the right one nor the forbidden one.
 
@@ -18083,11 +18243,75 @@ en you said “get out of there”. so here I am. happy?
 ru ты сказал «я тоже не знаю». и я перестала делать вид.
 en you said “I don't know either”. and I stopped pretending.
 
-@ ch7/Mei.cpp:142
+@ ch7/Mei.cpp:200
 ru я тебе даже не нужна была, чтобы брать с собой. просто лишняя в комнате.
 en you didn't even need me to come along. I was just extra in the room.
 
-@ ch7/Nika.cpp:68
+@ ch7/Nika.cpp:29
+ru одиночество
+en loneliness
+
+@ ch7/Nika.cpp:33
+ru повержено!
+en defeated!
+
+@ ch7/Nika.cpp:39
+ru УЕХАТЬ ОТ СВОИХ
+en LEAVE YOUR PEOPLE BEHIND
+
+@ ch7/Nika.cpp:57
+ru ты же пошёл на аэрографию.
+en you went to the airbrush thing, didn't you.
+
+@ ch7/Nika.cpp:58
+ru ты сделал над собой огромное усилие.
+en you made a huge effort for it.
+
+@ ch7/Nika.cpp:59
+ru ты хочешь это...
+en you want to...
+
+@ ch7/Nika.cpp:60
+ru ...потерять?
+en ...lose that?
+
+@ ch7/Nika.cpp:64
+ru ты же пересилил себя, чтобы заговорить с Ярой.
+en you forced yourself to talk to Yara, didn't you.
+
+@ ch7/Nika.cpp:66
+ru Останься в своём городе.
+en Stay in your own city.
+
+@ ch7/Nika.cpp:67
+ru Тебе же придётся привыкать к новому городу.
+en You'd have to get used to a new city.
+
+@ ch7/Nika.cpp:69
+ru Почему я слышу музыку босса?
+en Why do I hear boss music?
+
+@ ch7/Nika.cpp:77
+ru Я ТЕБЯ УЕЕЕБУ!!
+en I'M GONNA FUCKING WRECK YOU!!
+
+@ ch7/Nika.cpp:78
+ru ладно, ты прав. останусь здесь
+en fine, you're right. I'll stay here
+
+@ ch7/Nika.cpp:88
+ru переезд
+en the move
+
+@ ch7/Nika.cpp:92
+ru повержен!
+en defeated!
+
+@ ch7/Nika.cpp:98
+ru ПЕРЕЕХАТЬ В МОСКВУ
+en MOVE TO MOSCOW
+
+@ ch7/Nika.cpp:183
 ru только не говори опять «посмотрим»
 en just don't say “we'll see” again
 
@@ -18149,15 +18373,15 @@ en SHOUT!
 
 @ debug/Bubbles.cpp:24
 ru Прозрачная панель со звуком ниже
-en 
+en A clear panel with a sound below
 
 @ debug/Bubbles.cpp:26
 ru бжжж
-en 
+en bzzz
 
 @ debug/Bubbles.cpp:28
 ru …и только потом взгляд на телефон
-en 
+en …and only then a look at the phone
 
 @ debug/Bubbles.cpp:29
 ru Текстбоксы
@@ -24307,6 +24531,150 @@ en so
 ru  решаешь всё равно ты
 en you're still the one to decide
 
+@! ch4/Yara.cpp:73 papik
+ru хотя нет. я же взрослый человек
+en no, wait. I'm a grown man
+
+@! ch4/Yara.cpp:74 papik
+ru и давно через это прошёл.
+en and I got over this long ago.
+
+@! ch4/Workshop.cpp:62
+ru Ирина оглядывает её с головы до ушей.
+en Irina looks her over, head to ears.
+
+@! ch4/Workshop.cpp:68
+ru Обе молчат. Только компрессор за стеной.
+en Neither says a word. Just the compressor behind the wall.
+
+@! ch4/Workshop.cpp:71
+ru Потом обе смотрят на него.
+en Then they both look at him.
+
+@! ch4/Yara.cpp:76
+ru За соседним столом девушка в комбинезоне расписывает шлем. Её почти не замечают.
+en At the next table a girl in coveralls is painting a helmet. Hardly anyone notices her.
+
+@! ch4/Yara.cpp:83
+ru Девушка подходит. Молча.
+en The girl comes over. Silently.
+
+@! ch4/Yara.cpp:85
+ru Пальцы в краске. Тёплые.
+en Fingers covered in paint. Warm.
+
+@! ch4/Yara.cpp:93
+ru Пошла краска. Тонко, как дыхание на стекле.
+en The paint flows. Thin, like breath on glass.
+
+@! ch4/Yara.cpp:96
+ru Пошло ровно, и рука ушла. Она снова со своим шлемом.
+en Once it goes on even, she lets go. She's back at her helmet.
+
+@! ch4/Yara.cpp:132 choice
+ru Спросить про шлем
+en Ask about the helmet
+
+@! ch4/Yara.cpp:132 choice
+ru Смотреть, как она работает
+en Watch her work
+
+@! ch4/Yara.cpp:23
+ru Трафарет: кошачьи уши.
+en Stencil: cat ears.
+
+@! ch4/Bumps.cpp:64
+ru Обратно. Ирина гонит по просёлку.
+en The ride back. Irina tears down a dirt road.
+
+@! ch4/Bumps.cpp:68
+ru Ухаб. Куня у него на коленях. Как у камина в первый вечер. И не встаёт.
+en A pothole. Kuni's in his lap. Like by the fireplace that first night. And she doesn't get up.
+
+@! ch4/Bumps.cpp:28
+ru В зеркале бровь Ирины опускается. Разочарованно.
+en In the mirror, Irina's eyebrow drops. Disappointed.
+
+@! ch4/Evening.cpp:50
+ru Куня после душа. В его чёрной рубашке.
+en Kuni, fresh from the shower. In his black shirt.
+
+@! ch4/NotReal.cpp:45
+ru Она сидит на ковре, полотенце на мокрых волосах. Он наклоняется к ней. Ближе, чем надо.
+en She sits on the rug, a towel on her wet hair. He leans down to her. Closer than he should.
+
+@! ch4/NotReal.cpp:62
+ru Полотенце в её руках замирает.
+en The towel in her hands stops.
+
+@! ch4/NotReal.cpp:73
+ru Улыбается. Уходит спать. Рано.
+en She smiles. Goes to bed. Early.
+
+@! ch4/Inv3Notes.cpp:18
+ru Она идёт не к нему. К его телефону. Её сейчас тоже никто не видит.
+en She doesn't go to him. She goes to his phone. Nobody can see her now anyway.
+
+@! ch4/Inv3Notes.cpp:49
+ru Он записывал, как она пьёт чай. Пока она не видела.
+en He wrote down how she takes her tea. While she wasn't looking.
+
+@! ch5/Morning.cpp:83
+ru Колокольчик звякает на весь коридор.
+en The bell jingles down the whole hallway.
+
+@! ch5/Burnout.cpp:97
+ru Смотрит.
+en Watches.
+
+@! ch5/Daughter.cpp:49
+ru Закрывает. Молча берёт его руку и кладёт себе на шею. На чокер, под самый колокольчик.
+en Closes it. Silently takes his hand and puts it on her neck. On the choker, right under the bell.
+
+@! ch4/Evening.cpp:36
+ru Лицо на холсте не похоже ни на кого. Это и хорошо.
+en The face on the canvas looks like no one. That's good.
+
+@! ch4/Evening.cpp:41
+ru В дверях Куня. Волосы мокрые. На ней его чёрная рубашка.
+en Kuni in the doorway. Wet hair. Wearing his black shirt.
+
+@! ch4/Evening.cpp:42
+ru Кисть в банку, и оба идут к камину.
+en Brush in the jar, and they both head to the fireplace.
+
+@! ch4/Yara.cpp:62
+ru Он молчит минуту. Смотрит на её руки.
+en He's quiet for a minute. Watching her hands.
+
+@! ch4/Yara.cpp:63 yara
+ru чего?
+en what?
+
+@! ch4/Yara.cpp:64 papik
+ru Ничего. Красиво.
+en Nothing. It's beautiful.
+
+@! ch4/Yara.cpp:65 yara
+ru это шлем
+en it's a helmet
+
+@! ch4/Yara.cpp:67
+ru За его спиной у Куни пальцы сжимаются на фартуке. Он не видит.
+en Behind him, Kuni's fingers clench on her apron. He doesn't see.
+
+@! ch4/Yara.cpp:57
+ru Куня через плечо читает «фото!». Пальцы сжимаются на фартуке.
+en Kuni reads “pic!” over his shoulder. Fingers clench on her apron.
+
+@! ch4/Workshop.cpp:132 papik
+ru Нет. Я только не приходил.
+en No. I just never showed up.
+
+@! ch4/Mei.cpp:43
+ru Мэй на связи.
+en Mei's on the line.
+
 @! ch2/Spy.cpp:57
 ru Уже в форме. С подносом.
 en Already in uniform. With a tray.
@@ -24398,10 +24766,6 @@ en fear
 @! ch4/Morning.cpp:82
 ru ЛЕНЬ
 en LAZINESS
-
-@! ui
-ru силы
-en strength
 
 @! ch4/Morning.cpp:79 kuni
 ru не заставляй меня врать чаще.
@@ -24538,10 +24902,6 @@ en A message from Kuni pops up over the call: “
 @! ch2/List.cpp:27
 ru Она протягивает ему телефон.
 en She holds the phone out to him.
-
-@! ch5/Morning.cpp:39
-ru Хвост из-под рубашки предательски встаёт трубой.
-en Her tail betrays her, shooting straight up under the shirt.
 
 @! tarot/Play.cpp:294 kuni
 ru так что на работе тебе подбрасывают шанс. не мни его. решаешь всё равно ты.
@@ -24890,10 +25250,6 @@ en A message from Kuni pops up over the call: “
 @! ch2/List.cpp:27
 ru Она протягивает ему телефон.
 en She holds the phone out to him.
-
-@! ch5/Morning.cpp:39
-ru Хвост из-под рубашки предательски встаёт трубой.
-en Her tail betrays her, shooting straight up under the shirt.
 
 @! tarot/Play.cpp:294 kuni
 ru так что на работе тебе подбрасывают шанс. не мни его. решаешь всё равно ты.
@@ -25230,3 +25586,7 @@ en salary on the fifteenth. bonus. vacation. stability!
 @! ch7/Irina.cpp:35 irina
 ru а я за неё отдаю все субботы и тридцать один год.
 en and what I pay for it is every Saturday and thirty-one years.
+
+@! Achievements.h
+ru CPS: 50
+en CPS: 50

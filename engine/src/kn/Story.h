@@ -10,6 +10,7 @@
 
 #include "Race.h"
 #include "Clicker.h"
+#include "MusicCue.h"
 #include "TicTacToe.h"
 #include "Page.h"
 #include "Scene.h"
@@ -385,6 +386,34 @@ struct ClickerIntro {
     std::chrono::milliseconds black { 500 };
 };
 
+/// A line said on the arena of a fight that is over (ClickerSequel): by the hero or by the foe who came, in a bubble over
+/// his head; it waits for a click. `layers` of the sequel's music change with it, on its next beat.
+struct ClickerLine {
+    enum class Who { HERO, FOE };
+    Who who = Who::FOE;
+    AString text;
+    AVector<StemLevel> layers;
+};
+
+/// What comes after the foe is down instead of the fade out (kn::clicker, ClickerArgs::sequel): the boss after the boss.
+/// The fight's music ends with its end hit on the next beat (MusicGrid::end) and `music` comes in there with all its
+/// stems off; `pause` of the empty arena; `hero` says `heroLine` while `heroLayers` come in; at a click the new foe falls
+/// from the top of the screen and lands on the next bar, `landLayers` with him; the `lines`, one per click; then two
+/// buttons: `fight` (clicks::Outcome::FIGHT_ON, black at once: the story's next clicker opens with its card on the
+/// music's beat) and `backDown` (BACK_DOWN, the fade out).
+struct ClickerSequel {
+    std::chrono::milliseconds pause { 1600 };
+    AString heroLine;
+    AString music;                 // a layered loop (data/music/<id>.json with stems)
+    AVector<StemLevel> heroLayers;
+    Ref<Image> foe;                // standing, as ClickerArgs::foe
+    Ref<Image> landing;            // in the air, as he falls
+    AVector<StemLevel> landLayers;
+    AVector<ClickerLine> lines;
+    AString fight;
+    AString backDown;
+};
+
 struct ClickerArgs {
     Ref<Image> background;   // the whole window behind him, nobody in it
     Ref<Image> foe;          // the foe himself, a cutout over the background: he flinches at each click
@@ -399,7 +428,11 @@ struct ClickerArgs {
     AVector<ClickerSwing> swing;            // the frames of that swing, the last one is the blow
     AOptional<ClickerIntro> intro;          // the black card instead of the fade in
     AString music;                          // started from its beginning with the card (Audio::musicCut); the story also
-                                            // calls music() with it before the fight, so saves and dumps know it
+                                            // calls music() with it before the fight, so saves and dumps know it. After
+                                            // scored music it comes in on the beat and the card waits for it
+    AOptional<float> strength;              // his strength, shown in the corner under the CPS (story::Energy)
+    float reward = 0;                       // the strength a win gives: «+N силы» flies up as he falls
+    AOptional<ClickerSequel> sequel;        // after the win, instead of the fade out
 };
 
 /// One line of the credits roll (kn::credits): how it is set.

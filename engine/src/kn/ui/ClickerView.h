@@ -54,6 +54,12 @@ public:
     void finish(clicks::Outcome outcome);
     /// aui-remote: the clock runs out now: he swings.
     void timeOut();
+    /// The two buttons of the sequel's end (ClickerSequel::fight, ::backDown), the game's own; shown at its end.
+    void setSequelButtons(_<AView> fight, _<AView> backDown);
+    /// The sequel's next line (a click anywhere does it; aui-remote calls it): once the line now has been up long enough.
+    void advance();
+    /// The sequel's end: fight the one who came (FIGHT_ON, black at once) or let him be (BACK_DOWN, the fade out).
+    void answer(bool fight);
     /// The game menu (Esc) is over the fight: he does not heal and the animations wait.
     void setPaused(bool paused);
 
@@ -61,11 +67,16 @@ public:
     [[nodiscard]] const ClickerArgs& args() const noexcept { return mArgs; }
     /// Seconds left on the clock of the fight.
     [[nodiscard]] float timeLeft() const;
-    /// "intro", "fade_in", "fight", "down", "swing", "smash", "blackout", "fade_out" or "done".
+    /// "intro", "fade_in", "fight", "down", "swing", "smash", "blackout", "after", "hero_line", "fall", "talk", "choose",
+    /// "fade_out" or "done".
     [[nodiscard]] AString phaseName() const;
 
 private:
-    enum class Phase { INTRO, FADE_IN, FIGHT, DOWN, SWING, SMASH, BLACKOUT, FADE_OUT, DONE };
+    enum class Phase {
+        INTRO, FADE_IN, FIGHT, DOWN, SWING, SMASH, BLACKOUT,
+        AFTER, HERO_LINE, FALL, TALK, CHOOSE,   // the sequel (ClickerArgs::sequel), after DOWN
+        FADE_OUT, DONE,
+    };
 
     /// The number a hit took, flying up from where it landed.
     struct Popup {
@@ -122,6 +133,15 @@ private:
     _<AView> mGiveUp;
     _<AView> mIntro;        // the card's two lines, AText so a long title wraps («ПОДНЯТЬ ЖОПУ С ДИВАНА»)
     float mIntroUnit = 0;   // the view's short side the card was styled for
+    Clock::time_point mIntroAt = Clock::now();
+    Clock::time_point mStance = Clock::now();   // his stance goes from foot to foot since   // the card comes up then: on the beat its music comes in on
+
+    // the sequel
+    size_t mLine = 0;                       // of ClickerSequel::lines, in TALK
+    Clock::time_point mLandAt;              // the one who came lands then, on a bar of the music
+    bool mLanded = false;
+    bool mCut = false;                      // FIGHT_ON: black at once, no fade
+    _<AView> mFightButton, mBackDownButton;
 
     [[nodiscard]] Geometry geometry(IRenderer& render);
     void setPhase(Phase p);
@@ -136,10 +156,26 @@ private:
     /// The swing frame shown now (SWING, SMASH), if any.
     [[nodiscard]] const ClickerSwing* swingFrame() const;
     void done();
+    [[nodiscard]] bool inSequel() const noexcept { return mPhase >= Phase::AFTER && mPhase <= Phase::CHOOSE; }
+    /// The music of the win: its end hit on the beat, the sequel's music coming in there with its stems off.
+    void endMusic();
+    /// The sequel's music: `layers` on its next beat.
+    void layers(const AVector<StemLevel>& layers, std::chrono::milliseconds fade);
+    void land();
+    /// How much of the win's strength (ClickerArgs::reward) is shown: 0 before it, rising in DOWN, 1 after.
+    [[nodiscard]] float rewardShown() const;
 
     void drawScene(IRenderer& render, const Geometry& g, bool live);
     void drawFoe(IRenderer& render, const Geometry& g);
     void drawHero(IRenderer& render, const Geometry& g);
+    /// The one who came (ClickerSequel): falling, landing, standing.
+    void drawSequelFoe(IRenderer& render, const Geometry& g);
+    /// Where the one who came stands: as the foe did, by his own picture.
+    [[nodiscard]] std::pair<glm::vec2, glm::vec2> sequelFoeBox(IRenderer& render);
+    /// A speech bubble with `s` in it, its tail to `tip`, centred near `at` and kept inside the view.
+    void speech(IRenderer& render, glm::vec2 at, glm::vec2 tip, AStringView s);
+    void drawSequelText(IRenderer& render, const Geometry& g);
+    void placeSequelButtons(ARenderContext ctx);
     void image(IRenderer& render, const Ref<Image>& image, glm::vec2 pos, glm::vec2 size);
     [[nodiscard]] glm::vec2 imageSize(IRenderer& render, const Ref<Image>& image, glm::vec2 fallback);
     void drawBar(IRenderer& render, const Geometry& g);

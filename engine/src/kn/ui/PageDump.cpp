@@ -280,7 +280,8 @@ PageWalk kn::walkPages(const Director::Entry& entry, const AOptional<std::vector
                     r = director.choose(size_t(ttt::Outcome::KUNI_WON));
                 } else if (r.wait == Wait::CHOICE && director.choiceStyle().clicker) {
                     // the clicker likewise: won, without an index of `--choices` (the walks of the tests take both ends)
-                    r = director.choose(size_t(clicks::Outcome::WON));
+                    // (with a sequel, the one who came after him is fought: the dump shows his fight too)
+                    r = director.choose(size_t(director.choiceStyle().clicker->sequel ? clicks::Outcome::FIGHT_ON : clicks::Outcome::WON));
                 } else if (r.wait == Wait::CHOICE && director.choiceStyle().credits) {
                     r = director.choose(0);   // the credits roll is not a page of the dump nor a choice of its route
                 } else if (r.wait == Wait::CHOICE && director.choiceStyle().race) {

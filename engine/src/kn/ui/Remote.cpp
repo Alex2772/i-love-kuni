@@ -165,7 +165,7 @@ void startRemoteDebug(const _<GameWindow>& window) {
         [weak](const AJson& args) {
             auto w = weak.lock();
             auto game = w ? w->ticTacToe() : nullptr;
-            if (!game) return AFuture<AJson>::fromValue(AJson {});
+            if (!game) return AFuture<AJson>::fromValue(AJson(AJson::Object {}));
             if (args.contains("cell")) game->press(args["cell"].asInt());
             if (args.contains("next") && args["next"].asBool()) game->press(-1);
             AString board;
@@ -180,13 +180,14 @@ void startRemoteDebug(const _<GameWindow>& window) {
         });
     remote->registerFunction(
         "game.clicker",
-        "arguments: { hits?: int, hand?: \"left\"|\"right\", giveUp?: bool, finish?: \"won\"|\"gave_up\"|\"timeout\" } - "
+        "arguments: { hits?: int, hand?: \"left\"|\"right\", giveUp?: bool, finish?: \"won\"|\"gave_up\"|\"timeout\", "
+        "advance?: bool, answer?: \"fight\"|\"back\" } - "
         "hits the foe that many times (in the middle of him, with that fist, left by default), presses the button under him or ends the fight at once (timeout: the clock runs out, "
-        "he swings); returns { phase, hp, maxHp, hits, timeLeft } or {} when no clicker is on",
+        "he swings); after a win with a sequel, advance shows its next line and answer presses one of its two buttons; returns { phase, hp, maxHp, hits, timeLeft } or {} when no clicker is on",
         [weak](const AJson& args) {
             auto w = weak.lock();
             auto fight = w ? w->clicker() : nullptr;
-            if (!fight) return AFuture<AJson>::fromValue(AJson {});
+            if (!fight) return AFuture<AJson>::fromValue(AJson(AJson::Object {}));
             if (args.contains("hits")) {
                 const auto hand = args.contains("hand") && args["hand"].asString() == "right" ? ui::ClickerView::Hand::RIGHT
                                                                                               : ui::ClickerView::Hand::LEFT;
@@ -198,6 +199,9 @@ void startRemoteDebug(const _<GameWindow>& window) {
                 if (how == "timeout") fight->timeOut();
                 else fight->finish(how == "gave_up" ? clicks::Outcome::GAVE_UP : clicks::Outcome::WON);
             }
+            // the sequel (ClickerSequel): the next line, the buttons at its end
+            if (args.contains("advance") && args["advance"].asBool()) fight->advance();
+            if (args.contains("answer")) fight->answer(args["answer"].asString() == "fight");
             const auto& f = fight->fight();
             return AFuture<AJson>::fromValue(AJson {
                 { "phase", fight->phaseName() },
@@ -222,7 +226,7 @@ void startRemoteDebug(const _<GameWindow>& window) {
         [weak](const AJson& args) {
             auto w = weak.lock();
             auto race = w ? w->raceView() : nullptr;
-            if (!race) return AFuture<AJson>::fromValue(AJson {});
+            if (!race) return AFuture<AJson>::fromValue(AJson(AJson::Object {}));
             if (args.contains("finish")) {
                 const auto& f = args["finish"];
                 const unsigned frames = unsigned(f.contains("frames") ? f["frames"].asInt() : 0);
@@ -249,7 +253,7 @@ void startRemoteDebug(const _<GameWindow>& window) {
         "indices; stops at the first uncovered choice or an ending",
         [weak](const AJson& args) {
             auto w = weak.lock();
-            if (!w) return AFuture<AJson>::fromValue(AJson {});
+            if (!w) return AFuture<AJson>::fromValue(AJson(AJson::Object {}));
             w->newGame(args.contains("sandbox") ? args["sandbox"].asString().toStdString() : AString {});
             autoplay(*w, args.contains("choices") ? args["choices"] : AJson {}, 100000);
             return AFuture<AJson>::fromValue(stateJson(*w));

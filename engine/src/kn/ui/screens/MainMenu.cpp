@@ -321,6 +321,12 @@ void GameWindow::showClicker(const ClickerArgs& args) {
         shownArgs.intro->over = shown(args.intro->over);
         shownArgs.intro->title = shown(args.intro->title);
     }
+    if (auto& sequel = shownArgs.sequel) {
+        sequel->heroLine = shown(sequel->heroLine);
+        sequel->fight = shown(sequel->fight);
+        sequel->backDown = shown(sequel->backDown);
+        for (auto& line : sequel->lines) line.text = shown(line.text);
+    }
     auto view = _new<ui::ClickerView>(std::move(shownArgs), mConfig.fontFile, mAudio, [this](clicks::Outcome outcome) {
         mState = "choice";
         chooseOption(size_t(outcome));   // the options of kn::clicker are in the order of the enum
@@ -332,6 +338,14 @@ void GameWindow::showClicker(const ClickerArgs& args) {
     view->setGiveUpButton(ui::mangaButton(mFont, view->args().giveUp, [weak = view.weak()] {
         if (auto v = weak.lock()) v->giveUp();
     }));
+    if (const auto& sequel = view->args().sequel) {
+        const auto answer = [weak = view.weak()](bool fight) {
+            return [weak, fight] {
+                if (auto v = weak.lock()) v->answer(fight);
+            };
+        };
+        view->setSequelButtons(ui::mangaButton(mFont, sequel->fight, answer(true)), ui::mangaButton(mFont, sequel->backDown, answer(false)));
+    }
     view->setExpanding();
     mClicker = view;
     setOverlay(Stacked { view } AUI_OVERRIDE_STYLE { Expanding() });

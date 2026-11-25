@@ -57,7 +57,12 @@ void GameWindow::showHistory() {
             // a minigame is played by the player, not by Papik or Kuni: its pages fold into one Windows 95 card
             // (the same gray as the player's buttons, the fourth wall) instead of being retold line by line
             size_t lo = i;
-            while (lo > 0 && pages[lo - 1].minigame) --lo;
+            // one card per minigame: a fight that the next one follows at once (the boss after the boss, kn::ClickerSequel)
+            // is a card of its own, to be replayed from its card without the one before it
+            while (lo > 0 && pages[lo - 1].minigame && pages[lo - 1].minigameTitle == page.minigameTitle &&
+                   pages[lo - 1].minigameBy == page.minigameBy) {
+                --lo;
+            }
             const bool here = lo <= current && current <= i;
             const bool ahead = lo > current;
             AString head = i == lo ? tr("Стр.") + " " + AString::number(i + 1) : tr("Стр.") + " " + AString::number(lo + 1) + "–" + AString::number(i + 1);

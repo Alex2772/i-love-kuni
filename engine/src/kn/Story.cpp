@@ -179,6 +179,11 @@ ChoiceAwaiter<clicks::Outcome> clicker(ClickerArgs args) {
         { .text = "Кликер: победа", .pick = clicks::Outcome::WON },
         { .text = "Кликер: сдался", .pick = clicks::Outcome::GAVE_UP },
     };
+    if (args.sequel) {
+        // won, and then the one who came after him: fought, or let be (WON is never chosen then)
+        outcomes.push_back({ .text = "Кликер: в бой", .pick = clicks::Outcome::FIGHT_ON });
+        outcomes.push_back({ .text = "Кликер: отступил", .pick = clicks::Outcome::BACK_DOWN });
+    }
     return choice(std::move(outcomes), { .from = ChoiceFrom::PLAYER, .clicker = std::move(args) });
 }
 

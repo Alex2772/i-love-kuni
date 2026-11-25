@@ -10,8 +10,10 @@
 
 namespace kn::clicks {
 
-/// How the fight ended: the foe is down, or the player let it win (the button under it).
-enum class Outcome { WON, GAVE_UP };
+/// How the fight ended: the foe is down, or the player let it win (the button under it). With a sequel
+/// (kn::ClickerSequel) the foe down is not the end: the one who came after him is fought (FIGHT_ON) or let be
+/// (BACK_DOWN). New ones go last: the save keeps the index.
+enum class Outcome { WON, GAVE_UP, FIGHT_ON, BACK_DOWN };
 
 /// A hit's damage is the base of the fight times a spread of ±SPREAD; CRIT_CHANCE of the hits are crits, CRIT times that.
 inline constexpr float SPREAD = 0.15f;

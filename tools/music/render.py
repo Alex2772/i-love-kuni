@@ -9,6 +9,7 @@ Without arguments renders everything. Names are the keys of LOOPS and SFX at the
 from __future__ import annotations
 
 import functools
+import json
 import os
 import subprocess
 import sys
@@ -1006,6 +1007,48 @@ def bad_end():
     music = circ_filter(music, "highpass", 30, 2)
     music = reverb(music, reverb_ir(5.0, damp_hz=3000, seed=30), wet=0.5)
     return circ_filter(music, "lowpass", 7000, 2)
+
+
+# Papik's doubt (ch4 «Сомнения», «лень» talks him out of going): 64 bpm x 8 bars = 30 s, no lead at all.
+# The theme's PROG_A (F Em Am Dm-G) pushed two octaves down and emptied into minor: F(b6) - Em - Am - Dm(b5).
+DOUBT_CH = {
+    "F": ([41, 48, 53, 56], 29),   # F with Ab: Fm colour
+    "E": ([40, 47, 52, 55], 28),   # E minor, low
+    "Am": ([45, 48, 52, 57], 33),
+    "Dm": ([45, 50, 53, 56], 26),  # Dm with Ab: half-diminished, unresolved
+}
+
+
+def doubt():
+    """Papik's doubt: measured footsteps. A muffled lub-dub on beats 1 and 3, low cello chords swelling under it,
+    a dull pizz walking the roots, a sub drone on A and dark room air. Like the shadow walking next to him."""
+    bpm = 64
+    spb = 60 / bpm
+    prog = ["F", "E", "Am", "Dm"] * 2
+    rng = np.random.default_rng(901)
+    tl = Timeline(len(prog) * 4 * spb)
+    thud = lambda vel, dur: circ_filter(stereo(timpani(33, vel, dur)), "lowpass", 300, 2)
+    for bi, name in enumerate(prog):
+        notes, root = DOUBT_CH[name]
+        t0 = bi * 4 * spb
+        for k, m in enumerate(notes):
+            tl.add(strings(m, 4 * spb, 0.4, attack=1.4, rel=1.6, voices=3, seed=bi * 7 + k), t0, 0.22)
+        for beat in (0, 2):
+            at = t0 + beat * spb + human(rng, 0.004)
+            vel = 0.75 if beat == 0 else 0.55
+            tl.add(thud(vel, 1.5), at, 0.7)
+            tl.add(thud(vel * 0.6, 1.2), at + 0.28, 0.5)
+        for beat, m in ((0, root), (1, root + 12), (2, root + 7), (3, root + 12)):
+            tl.add(circ_filter(stereo(pizz(m, 0.55)), "lowpass", 900, 2), t0 + beat * spb + human(rng, 0.006),
+                   0.35, -0.15)
+    n = tl.n
+    drone = 0.05 * (tone_loop(midi_hz(33), n) + 0.4 * tone_loop(midi_hz(40), n, 1.0))
+    drone *= 0.8 + 0.2 * periodic_lfo(n, 2)
+    air = circ_filter(colored_noise(n, "brown", seed=77, channels=2, correlation=0.4), "bandpass", (60, 400), 2)
+    air *= (0.02 * (1 + 0.4 * periodic_lfo(n, 4, 0.5)))[:, None]
+    music = circ_filter(tl.loop() + stereo(drone) + air, "highpass", 28, 2)
+    music = reverb(music, reverb_ir(3.0, damp_hz=2500, seed=41), wet=0.35)
+    return circ_filter(music, "lowpass", 5000, 2)
 
 
 # ============================================================== ending song (credits page)
@@ -2290,6 +2333,7 @@ LOOPS = {  # name: (fn, target LUFS)
     "morning": (morning, -16.0),
     "jump": (jump, -15.0),
     "bad_end": (bad_end, -18.0),
+    "doubt": (doubt, -17.0),
     "ending": (ending, -16.0),
     "game": (game, -16.0),
     "tictactoe": (tictactoe, -17.0),
@@ -2303,6 +2347,23 @@ ONESHOT_MUSIC = {
     "fear_moscow": lambda: __import__("fight").fear_moscow(),  # boss fight: organ, choir, drop-D guitars, D minor
     "fear_laziness": lambda: __import__("fight").fear_laziness(),  # 140 techno-metal, breakdown: stabs over tritones
     "fear_social": lambda: __import__("fight").fear_social(),  # the same, breakdown: supersaw line + organ triads
+    "fear_alone": lambda: __import__("fight").fear_alone(),  # the boss after the boss: fear_moscow bigger, Eb at the end
+}
+# the beat grid of the music the engine switches on a beat (Audio::cue, kn::ClickerSequel): written next to it as
+# data/music/<id>.json, {"bpm", "beat": the first beat in seconds, "bar": beats in a bar, "stems", "loop", "end"}
+GRIDS = {  # name: (bpm, first beat s)
+    "fear_moscow": (100, 1.0),
+    "fear_alone": (100, 1.0),
+    "fear_moscow_talk": (100, 0.0),
+}
+# layered loops (docs/AUDIO.md «Слои»): fn returns {stem: stereo loop}; the sum is mastered, each stem gets its gain and
+# goes to data/music/<name>.<stem>.ogg (one pack with <name>.json: the packs group music/ by the name before the dot)
+LAYERED = {  # name: (fn, target LUFS of all the stems together)
+    "fear_moscow_talk": (lambda: __import__("fight").fear_moscow_talk(), -16.0),
+}
+# the hit that ends a piece on a beat (Audio::cue with the end): data/music/<name>.end.ogg, peak-mastered
+ENDS = {  # name: (fn, peak dBFS)
+    "fear_moscow": (lambda: __import__("fight").fear_moscow_end(), -8.5),   # the fight itself peaks at -8.1
 }
 # finished but not used in the game: rendered into tools/music/unused/ (not data/, so not packed), kept to come back to
 UNUSED = {  # name: (fn, target LUFS)
@@ -2749,6 +2810,48 @@ def main(names):
         assert len(y) == len(x), f"{name}: decoded length {len(y)} != {len(x)}"
         print(f"{name:13s} once  {len(x) / SR:6.2f}s  {measure_lufs(y, False):6.1f} LUFS  "
               f"peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS  [{probe(out)}]")
+    layered_stems = {}
+    for name, (fn, lufs) in LAYERED.items():
+        if names and name not in names:
+            continue
+        stems = {k: stereo(v) for k, v in fn().items()}
+        layered_stems[name] = list(stems)
+        total = sum(stems.values())
+        gain = db(lufs - measure_lufs(total, True))
+        peak = 20 * np.log10(np.max(np.abs(total * gain)))
+        assert peak < -1.0, f"{name}: the stems together peak at {peak:.1f} dBFS (they are mixed as they are, no limiter)"
+        for stem, x in stems.items():
+            x = x * gain
+            out = os.path.join(MUSIC, f"{name}.{stem}.ogg")
+            encode_ogg(x, out)
+            y = decode(out)
+            assert len(y) == len(x), f"{name}.{stem}: decoded length {len(y)} != {len(x)}"
+            s_raw, s_ogg = seam_ratio(x), seam_ratio(y)
+            assert s_raw < 1.5 and s_ogg < 1.5, f"{name}.{stem}: loop seam click ({s_raw:.2f}/{s_ogg:.2f})"
+            print(f"{name}.{stem:7s} layer {len(x) / SR:6.2f}s  {measure_lufs(y, True):6.1f} LUFS  peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS  "
+                  f"seam {s_raw:.2f}/{s_ogg:.2f}")
+        print(f"{name:13s} all   {len(total) / SR:6.2f}s  {measure_lufs(total * gain, True):6.1f} LUFS  peak {peak:5.1f} dBFS")
+    for name, (fn, peak) in ENDS.items():
+        if names and name not in names:
+            continue
+        x = master_peak(stereo(fn()), peak)
+        out = os.path.join(MUSIC, f"{name}.end.ogg")
+        encode_ogg(x, out)
+        y = decode(out)
+        print(f"{name}.end     hit   {len(x) / SR:6.2f}s  {measure_lufs(y, False):6.1f} LUFS  "
+              f"peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS")
+    for name, (bpm, beat) in GRIDS.items():
+        if names and name not in names:
+            continue
+        grid = {"bpm": bpm, "beat": beat, "bar": 4}
+        if name in LAYERED:
+            grid["stems"] = layered_stems[name]   # rendered together with it: the json lists what the oggs are
+            grid["loop"] = True
+        if name in ENDS:
+            grid["end"] = True
+        with open(os.path.join(MUSIC, f"{name}.json"), "w") as f:
+            json.dump(grid, f)
+            f.write("\n")
     for name, fn in SFX.items():
         if names and name not in names:
             continue

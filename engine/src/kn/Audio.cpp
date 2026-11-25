@@ -192,6 +192,12 @@ Audio::Audio() {
 void Audio::music(const AString& id) {
     AString next = id == "stop" ? AString {} : id;
     if (next == mMusicId) return;
+    if (const auto grid = musicGrid(next); grid && (!grid->stems.empty() || scoreOn())) {
+        // layered: only the score mixes its stems (a save loaded in the middle of the talk, a dump); after scored music
+        // a piece with a grid comes in on its beat, never cut in anywhere (the boss after the boss)
+        cue(next, { .on = Quantize::BEAT });
+        return;
+    }
     mMusicId = next;
     if (mDisabled) return;
     if (!next.empty()) {
@@ -228,7 +234,38 @@ void Audio::music(const AString& id) {
     mFadeTimer->start();
 }
 
-void Audio::musicCut(const AString& id) {
+namespace {
+/// `frames` of the score as time.
+Audio::Clock::duration seconds(uint64_t frames) {
+    return std::chrono::duration_cast<Audio::Clock::duration>(std::chrono::duration<double>(double(frames) / ScoreStream::RATE));
+}
+}   // namespace
+
+bool Audio::scoreOn() const {
+    return mScorePlayer && std::any_of(mTracks.begin(), mTracks.end(), [&](const Track& t) { return t.player == mScorePlayer && t.target > 0; });
+}
+
+Audio::Clock::time_point Audio::cue(const AString& id, MusicCue how) {
+    if (mDisabled) {
+        mMusicId = id;
+        return Clock::now();
+    }
+    if (scoreOn() && id == mMusicId && mScore->current() == id && !id.empty()) {
+        // already cued by the story's music() (the clicker cues it again with its card): the same switch
+        const auto beat = nextBeat(Quantize::NOW);
+        if (mScore->pending()) return Clock::now() + seconds(*mScore->pending() - mScore->frame()) + HEARD_AFTER;
+        return beat.heard;
+    }
+    mMusicId = id;
+    if (scoreOn()) {
+        // on the beat of what plays: the stream switches on that very frame
+        const auto frames = mScore->cue(id, how);
+        for (auto& t : mTracks) {
+            if (t.player == mScorePlayer) t.id = id;
+        }
+        return Clock::now() + seconds(frames) + HEARD_AFTER;
+    }
+    // not scored: off at once, the piece from its beginning at once
     for (const auto& t : mTracks) t.player->stop();
     mTracks.clear();
     std::erase_if(mParked, [&](const Track& t) {
@@ -236,13 +273,25 @@ void Audio::musicCut(const AString& id) {
         t.player->stop();   // it starts over, not from where it was
         return true;
     });
-    mMusicId = id;
-    if (mDisabled || id.empty()) return;
-    if (auto p = open("music", id)) {   // once: a fight's track is not a loop (docs/AUDIO.md)
-        p->play();
-        mTracks.push_back({ .id = id, .player = std::move(p), .volume = 1, .target = 1 });
-    }
+    mScore = _new<ScoreStream>();
+    mScore->cue(id, how);
+    mScorePlayer = IAudioPlayer::fromStream(mScore);
+    mScorePlayer->play();
+    mTracks.push_back({ .id = id, .player = mScorePlayer, .volume = 1, .target = 1 });
     tick();   // its volume now, not on the next fade tick
+    return Clock::now() + HEARD_AFTER;
+}
+
+void Audio::layer(const AString& stem, float level, std::chrono::milliseconds fade, AOptional<Beat> at) {
+    if (mScore) mScore->layer(stem, level, fade, at ? at->frame : 0);
+}
+
+Audio::Beat Audio::nextBeat(Quantize on, Clock::duration lead) {
+    if (mDisabled || !scoreOn()) return { .heard = Clock::now() + lead };
+    const auto leadFrames = uint64_t(std::chrono::duration<double>(lead).count() * ScoreStream::RATE);
+    const auto now = mScore->frame();
+    const auto at = mScore->gridAt(on, leadFrames);
+    return { .frame = at, .heard = Clock::now() + seconds(at - now) + HEARD_AFTER };
 }
 
 void Audio::forgetParked() {

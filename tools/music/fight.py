@@ -193,10 +193,11 @@ GTR = {"m": (0, True), "o": (0, False), "1": (1, False), "b": (1, True), "3": (3
        "5": (7, False), "7": (10, False), "8": (12, False), "2": (2, False)}
 
 
-def riff(tl, rng, beat0, spb, pattern, root, vel=0.8, bass=0.5, gain=0.5, step=0.25, bass_tl=None):
+def riff(tl, rng, beat0, spb, pattern, root, vel=0.8, bass=0.5, gain=0.5, step=0.25, bass_tl=None, t0=T0):
     """pattern: one char per `step` beats. m = palm-muted root, o = open power chord, digits = open chord that many
     semitones up (1 b2, 3 m3, t tritone, 5 fifth, 7 m7, 8 octave), b = muted b2, '.' rest, '-' hold the last.
-    The bass doubles it an octave down, on `bass_tl` when given (a separate bus to duck under the kick)."""
+    The bass doubles it an octave down, on `bass_tl` when given (a separate bus to duck under the kick). `t0`: where beat 0
+    is (a loop starts on its beat 0, a fight 1 s in, after its card)."""
     ons = [(i, c) for i, c in enumerate(pattern) if c not in ".-"]
     for k, (i, c) in enumerate(ons):
         off, muted = GTR[c]
@@ -212,10 +213,10 @@ def riff(tl, rng, beat0, spb, pattern, root, vel=0.8, bass=0.5, gain=0.5, step=0
         g = R.power_chord(root + off, dur, muted, v)
         g = g if g.ndim == 2 else stereo(g)
         # double-tracked: second take a few ms late, panned apart
-        tl.add(g[:, 0], T0 + at, gain, -0.75)
-        tl.add(g[:, 0], T0 + at + 0.009 + rng.uniform(0, 0.004), gain * 0.95, 0.75)
+        tl.add(g[:, 0], t0 + at, gain, -0.75)
+        tl.add(g[:, 0], t0 + at + 0.009 + rng.uniform(0, 0.004), gain * 0.95, 0.75)
         if bass:
-            (bass_tl or tl).add(saw_bass(root + off - 12, dur, 0.8), T0 + at, bass, 0.0)
+            (bass_tl or tl).add(saw_bass(root + off - 12, dur, 0.8), t0 + at, bass, 0.0)
 
 
 def mel_abs(bars, start_bar, transpose=0):
@@ -223,19 +224,19 @@ def mel_abs(bars, start_bar, transpose=0):
     return [((start_bar + bi) * 4 + b, m + transpose, ln) for bi, bar in enumerate(bars) for b, m, ln in bar]
 
 
-def guitar_line(tl, notes, spb, gain=0.5, pan_pos=0.0, vel=0.8, seed=0):
+def guitar_line(tl, notes, spb, gain=0.5, pan_pos=0.0, vel=0.8, seed=0, t0=T0):
     arted = [(b, m, ln, "b" if ln >= 1.5 and k % 3 == 0 else "") for k, (b, m, ln) in enumerate(notes)]
     phrases, starts = R.solo_phrases(arted, spb)
     for ph, st in zip(phrases, starts):
         x = R.lead_guitar(ph, vel=vel, seed=seed)
         if pan_pos:
             x = x * np.array([1 - max(0, pan_pos), 1 + min(0, pan_pos)])
-        tl.add(x, T0 + st * spb, gain)
+        tl.add(x, t0 + st * spb, gain)
 
 
-def inst_line(tl, rng, notes, spb, inst, gain=0.5, pan_pos=0.0, legato=0.95):
+def inst_line(tl, rng, notes, spb, inst, gain=0.5, pan_pos=0.0, legato=0.95, t0=T0):
     for b, m, ln in notes:
-        tl.add(inst(m, ln * spb * legato, 0.75 * rng.uniform(0.9, 1.0)), T0 + b * spb + human(rng, 0.004),
+        tl.add(inst(m, ln * spb * legato, 0.75 * rng.uniform(0.9, 1.0)), t0 + b * spb + human(rng, 0.004),
                gain, pan_pos)
 
 
@@ -638,3 +639,227 @@ def fear_laziness():
 
 def fear_social():
     return fear(social=True)
+
+
+# ============================================================== the move to Moscow, the boss after the boss (100, D minor)
+# Layered music (docs/AUDIO.md «Слои»): `fear_moscow_talk` is the talk on the arena after «переезд» is down and before
+# «одиночество» is fought, a loop of fear_moscow's own material without the anthem, cut into stems the engine turns on one
+# by one as the talk grows (kn::ClickerSequel). `fear_moscow_end` is the hit that ends fear_moscow on a beat when the foe
+# falls. `fear_alone` is the last fight, fear_moscow made bigger: double time from the start, the anthem on the organ
+# with the whole band, theme B a semitone up.
+
+MOSCOW_BPM = 100
+MOSCOW_TR = -7  # A minor -> D minor
+MOSCOW_HARM_A = [r + MOSCOW_TR if r + MOSCOW_TR >= 38 else r + MOSCOW_TR + 12 for r in HARM_A]   # Dm Bb Eb A Dm Bb Gm A
+MOSCOW_HARM_B = [r + MOSCOW_TR if r + MOSCOW_TR >= 38 else r + MOSCOW_TR + 12 for r in HARM_B]
+
+
+def moscow_drums(tl, at, bar, kind, gain=1.0):
+    """fear_moscow's kit, one bar: «half» (snare on 3, kick with the chugs) or «double» (kick and snare on every 8th);
+    a crash on every 4th bar. `at(beat)` is where a beat lands on the timeline."""
+    b0 = bar * 4
+    if kind == "half":
+        for b in (0, 0.75, 1.5, 2.75, 3.25, 3.5):
+            tl.add(kick_h(0.95), at(b0 + b), 0.7 * gain)
+        tl.add(snare_h(1.0, bar), at(b0 + 2), 0.7 * gain)
+        for q in range(8):
+            tl.add(china(0.35) if q % 2 == 0 else hat_c(0.3, q), at(b0 + q * 0.5), 0.3 * gain, 0.35)
+    elif kind == "double":
+        for e in range(8):
+            tl.add(kick_h(0.9), at(b0 + e * 0.5), 0.6 * gain)
+            tl.add(snare_h(0.85, e), at(b0 + e * 0.5 + 0.25), 0.5 * gain)
+            tl.add(hat_c(0.3, e), at(b0 + e * 0.5), 0.25 * gain, -0.3)
+        tl.add(crash_h(0.5, 5), at(b0 + 2), 0.3 * gain, 0.3)
+    if bar % 4 == 0:
+        tl.add(crash_h(0.8, bar % 5 + 1), at(b0), 0.45 * gain, -0.3)
+
+
+def gong_hit(dur=4.0):
+    n = n_samples(dur)
+    t = t_axis(n)
+    g = sum(a * np.sin(TAU * f * t) * np.exp(-t / d) for f, a, d in
+            ((82, 1, 2.5), (131, 0.7, 2.0), (199, 0.5, 1.6), (287, 0.35, 1.2), (413, 0.25, 0.9)))
+    return g * (1 - np.exp(-t / 0.004))
+
+
+TALK_STEMS = ("pulse", "drums", "riff", "theme")
+
+
+def fear_moscow_talk():
+    """The talk on the arena (kn::ClickerSequel), a loop of 16 bars (38.4 s) in stems, beat 0 at 0 s:
+    - pulse: the boss music as he first hears it, low: the organ's pedal on the roots, a timpani on 1 and 3, a low choir;
+    - drums: fear_moscow's half-time kit;
+    - riff: the drop-D chugs (DOOM) and the saw bass;
+    - theme: the mansion's theme on the organ, the second time round with the choir on top.
+    No anthem: that is the fight's. Returns {stem: stereo loop}, linear, unmastered: render.py masters the sum and puts
+    the same gain on each stem, so all of them at full are the mix."""
+    spb = 60 / MOSCOW_BPM
+    bars = 16
+    L = bars * 4 * spb
+    at = lambda beat: beat * spb
+    ir = reverb_ir(2.2, damp_hz=5000, seed=34)
+    stems = {}
+
+    tl = Timeline(L, tail=8)
+    for bar in range(bars):
+        r = MOSCOW_HARM_A[bar % 8]
+        tl.add(organ(r - 12, 4 * spb, 0.7), at(bar * 4), 0.5)
+        tl.add(organ(r - 5, 4 * spb, 0.5), at(bar * 4), 0.25)
+        tl.add(timpani(r, 0.75), at(bar * 4), 0.55)
+        tl.add(timpani(r, 0.45), at(bar * 4 + 2), 0.4)
+        if bar % 2 == 0:
+            for k, m in enumerate((r + 12, r + 19)):
+                tl.add(choir(m, 8 * spb, 0.45, seed=bar + k), at(bar * 4), 0.22)
+    stems["pulse"] = tl
+
+    tl = Timeline(L, tail=8)
+    for bar in range(bars):
+        moscow_drums(tl, at, bar, "half")
+    stems["drums"] = tl
+
+    tl = Timeline(L, tail=8)
+    rng = np.random.default_rng(41)
+    for bar in range(bars):
+        pattern = ("o--m..mo--mm.m3-" if bar % 2 == 0 else "o--m..mo--mm1-t-") if bar < 4 else "o--m..mo--mm.mm."
+        riff(tl, rng, bar * 4, spb, pattern, MOSCOW_HARM_A[bar % 8], vel=0.85, gain=0.42, bass=0.5, t0=0.0)
+    stems["riff"] = tl
+
+    tl = Timeline(L, tail=8)
+    rng = np.random.default_rng(42)
+    inst_line(tl, rng, mel_abs(R.ornament(R.TEN_MEL, rng), 0, MOSCOW_TR), spb, organ, gain=0.75, legato=0.98, t0=0.0)
+    inst_line(tl, rng, mel_abs(R.TEN_MEL, 8, MOSCOW_TR), spb, organ, gain=0.7, legato=0.98, t0=0.0)
+    for bi in range(8):
+        r = MOSCOW_HARM_A[bi] + 24
+        third = r + 3 if MOSCOW_HARM_A[bi] % 12 in (2, 7) else r + 4
+        for m in (r, third, r + 7):
+            tl.add(choir(m, 4 * spb, 0.5, seed=bi + 50), at((8 + bi) * 4), 0.2)
+    stems["theme"] = tl
+
+    # the pulse plays alone first and the theme is the tune: both up against the band
+    level = {"pulse": 2.2, "drums": 1.0, "riff": 1.0, "theme": 1.7}
+    return {name: level[name] * reverb(circ_filter(t.loop(), "highpass", 35, 2), ir, wet=0.2, loop=True) for name, t in stems.items()}
+
+
+def sos_filter_st(x, hp):
+    return np.stack([sos_filter(x[:, c], "highpass", hp, 2) for c in range(2)], axis=1)
+
+
+def moscow_final_hit(tl, at_s, root=38, gain=1.0):
+    """The last D of fear_moscow: the whole band and the organ on one chord, choir, boom, gong, crash, timpani."""
+    rng = np.random.default_rng(43)
+    riff(tl, rng, 0, 60 / MOSCOW_BPM, "o---------------", root, vel=1.0, bass=0.6, gain=0.5 * gain, t0=at_s)
+    for m in (root - 12, root, root + 12, root + 19, root + 24, root + 27, root + 31, root + 36):
+        tl.add(organ(m, 4.0, 0.9), at_s, 0.45 * gain)
+    for m in (root + 24, root + 27, root + 31):
+        tl.add(choir(m, 3.5, 0.7, seed=m), at_s, 0.3 * gain)
+    tl.add(boom(3.0), at_s, 0.8 * gain)
+    tl.add(gong_hit(), at_s, 0.5 * gain)
+    tl.add(crash_h(1.0, 9, 3.5), at_s, 0.6 * gain, -0.3)
+    tl.add(timpani(root, 1.0, 3.0), at_s, 0.6 * gain)
+
+
+def fear_moscow_end():
+    """The hit that ends fear_moscow on the beat «переезд» falls (Audio: the piece's `end`): the track's own last D,
+    rung out. Mastered by render.py to fear_moscow's peak."""
+    tl = Timeline(6.0, tail=4)
+    moscow_final_hit(tl, 0.0)
+    x = tl.oneshot()
+    x = sos_filter_st(x, 35)
+    x = reverb(x, reverb_ir(2.2, damp_hz=5000, seed=33), wet=0.2, loop=False)
+    x = np.tanh(x * 1.3) / 1.3
+    return fade(x, 0.0005, 1.5)
+
+
+def fear_alone():
+    """The last fight, «одиночество» (not a loop, ~70 s): fear_moscow made bigger. A bigger card (the organ's cluster,
+    choir, screech, growl, two booms), then double time from the first bar: the chugs, the organ and the choir; the theme
+    on the organ and a supersaw lead with the guitar an octave up; the anthem «Моя Москва» this time on the organ and the
+    lead guitar over the whole band in half time; theme B a semitone up (Eb minor), a snare roll, the final Eb.
+    Mastered here (finish), at -15 LUFS."""
+    spb = 60 / MOSCOW_BPM
+    rng = np.random.default_rng(44)
+    harm_a = MOSCOW_HARM_A
+    harm_b = [r + 1 for r in MOSCOW_HARM_B]   # a semitone up
+    BRK = 12
+    THB = BRK + 4
+    BUILD = THB + 8
+    END = BUILD + 2
+    tl = Timeline(T0 + END * 4 * spb + 7, tail=7)
+    at = lambda beat: T0 + beat * spb
+
+    card = Timeline(4.0, tail=6)
+    card.add(boom(3.0), 0.0, 1.0)
+    card.add(boom(2.0), 0.02, 0.6)
+    for m in (26, 38, 44, 50, 51, 56, 62, 63, 68):
+        card.add(organ(m, 0.95, 0.95), 0.0, 0.55)
+    for m in (62, 63, 68, 69):
+        card.add(choir(m, 0.9, 0.8, seed=m), 0.02, 0.5)
+    card.add(screech(90, 0.95, seed=4), 0.05, 0.25)
+    card.add(growl(0.95, 49.0, seed=7), 0.0, 0.35)
+    card.add(cluster_guitar([38, 44, 45, 51], 0.95), 0.0, 0.45)
+    card.add(gong_hit(), 0.0, 0.55, -0.2)
+    rc = reverse_crash(0.7, 15)
+    card.add(rc, T0 - len(rc) / SR, 0.6, 0.2)
+    tl.add(card.oneshot(), 0.0, CARD_GAIN)
+
+    # 0-3: double time at once, the organ on the chords, the choir
+    for bar in range(4):
+        moscow_drums(tl, at, bar, "double")
+        riff(tl, rng, bar * 4, spb, "omomomomomomo-3-" if bar % 2 else "omomomomomomomom", 38, vel=0.9, bass=0.55)
+        for m in (50, 57, 62):
+            tl.add(organ(m, 4 * spb, 0.65), at(bar * 4), 0.35)
+        for m in (62, 69):
+            tl.add(choir(m, 4 * spb, 0.5, seed=bar), at(bar * 4), 0.2)
+    # 4-11: the theme on the organ and a supersaw, the guitar an octave up; bar 11 cut to 3 beats for the anthem's pickup
+    PU = BRK * 4 - 1
+    th = [(b, m, min(ln, PU - b)) for b, m, ln in mel_abs(R.ornament(R.TEN_MEL, rng), 4, MOSCOW_TR) if b < PU]
+    inst_line(tl, rng, th, spb, organ, gain=0.7, legato=0.98)
+    inst_line(tl, rng, th, spb, supersaw, gain=0.35, legato=0.92)
+    guitar_line(tl, [(b, m + 12, ln) for b, m, ln in th], spb, gain=0.35, seed=13)
+    for bi in range(8):
+        bar = 4 + bi
+        moscow_drums(tl, at, bar, "double")
+        riff(tl, rng, bar * 4, spb, "omomomomomomomom" if bi < 7 else "omomomomomom", harm_a[bi], vel=0.85, gain=0.4, bass=0.5)
+        r = harm_a[bi] + 24
+        for m in (r, r + 3 if harm_a[bi] % 12 in (2, 7) else r + 4, r + 7):
+            tl.add(choir(m, (4 if bi < 7 else 3) * spb, 0.5, seed=bi + 60), at(bar * 4), 0.2)
+    # the anthem with the band: organ and lead guitar on the tune, power chords and the choir on its harmony, half time
+    b0 = (BRK - 1) * 4
+    for b, m, ln in ANTHEM:
+        tl.add(organ(m, ln * spb * 0.92, 0.85), at(b0 + b), 0.6)
+        d = min(ln * spb * 0.8, ln * spb - 0.05)
+        tl.add(R.lead_guitar([(0.0, m - 12, d, "")], vel=0.85, seed=14), at(b0 + b), 0.4)
+    harm = [(3, 38, (0, 3, 7))] + ANTHEM_HARM
+    for (b, root, chord), e in zip(harm, [h[0] for h in harm[1:]] + [20]):
+        for k, iv in enumerate(chord):
+            tl.add(choir(root + 24 + iv, (e - b) * spb, 0.6, seed=k + b + 70), at(b0 + b), 0.25)
+        tl.add(organ(root - 12, (e - b) * spb * 0.98, 0.7), at(b0 + b), 0.35)
+        tl.add(timpani(root, 0.9), at(b0 + b), 0.5)
+        pattern = "o" + "-" * (int((e - b) * 4) - 1)
+        riff(tl, rng, b0 + b, spb, pattern, root, vel=0.9, gain=0.38, bass=0.5)
+    for bar in range(BRK, THB):
+        moscow_drums(tl, at, bar, "half", 1.1)
+    # theme B a semitone up, double time, the supersaw and the guitar
+    guitar_line(tl, mel_abs(MEL_B_MINOR, THB, MOSCOW_TR + 1), spb, gain=0.55, seed=15)
+    inst_line(tl, rng, mel_abs(MEL_B_MINOR, THB, MOSCOW_TR + 1), spb, supersaw, gain=0.3, legato=0.92)
+    for bi in range(8):
+        bar = THB + bi
+        moscow_drums(tl, at, bar, "double")
+        riff(tl, rng, bar * 4, spb, "omomomomomomomom", harm_b[bi], vel=0.85, gain=0.4, bass=0.5)
+        r = harm_b[bi] + 12
+        for m in (r, r + 7, r + 12):
+            tl.add(organ(m, 4 * spb, 0.5), at(bar * 4), 0.3)
+    # two bars of build: a snare roll in 16ths growing, the chugs on the dominant (Bb)
+    for bi in range(2):
+        bar = BUILD + bi
+        for s in range(16):
+            v = 0.45 + 0.5 * (bi * 16 + s) / 32
+            tl.add(snare_h(v, s), at(bar * 4 + s * 0.25), 0.55)
+            if s % 2 == 0:
+                tl.add(kick_h(0.9), at(bar * 4 + s * 0.25), 0.55)
+        riff(tl, rng, bar * 4, spb, "mmmmmmmmmmmmo---" if bi else "mmmmmmmmmmmmmmmm", 46, vel=0.85, gain=0.4, bass=0.5)
+        for m in (58, 65, 70):
+            tl.add(organ(m, 4 * spb, 0.6), at(bar * 4), 0.3)
+    tl.add(reverse_crash(0.9, 17), at(END * 4) - 0.9, 0.7, 0.2)
+    moscow_final_hit(tl, at(END * 4), root=39)
+    return finish(tl, -15.0, verb=2.2, wet=0.2, seed=35)

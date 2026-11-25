@@ -7,6 +7,8 @@
 
 #include <AUI/Common/AString.h>
 #include <AUI/Common/AOptional.h>
+
+#include "Score.h"
 #include <atomic>
 #include <chrono>
 #include <cstddef>
@@ -46,11 +48,31 @@ struct TrackLevel {
 /// a new chapter forgets them (forgetParked), its tracks start from the beginning.
 class Audio : public AObject {
 public:
+    using Clock = std::chrono::steady_clock;
+    /// What the backend holds between the stream's read and the speaker, about: a cue's time is its frame plus this.
+    static constexpr auto HEARD_AFTER = std::chrono::milliseconds(60);
+
     Audio();
-    void music(const AString& id);   // "stop" or "" = silence
+    void music(const AString& id);   // "stop" or "" = silence; scored music with stems (a MusicGrid) is cue()d at once
     /// `id` from its very beginning at full volume at once, the music before it off at once (no fades): a track that
     /// opens on a beat the screen shows (the clicker's intro card, ClickerArgs::music). Played once, not looped.
-    void musicCut(const AString& id);
+    void musicCut(const AString& id) { cue(id); }
+    /// Scored music (kn::ScoreStream, docs/AUDIO.md «Слои»): `id` comes in on `how.on` of the grid of the scored music
+    /// playing now, the piece before it cut there (or ended by its end hit); after music that is not scored it starts
+    /// at once and that music is off at once. Empty `id`: silence from there. Returns when the switch will be heard,
+    /// for the screen to land on it.
+    Clock::time_point cue(const AString& id, MusicCue how = {});
+    /// A point of the grid of the scored music: its frame in the stream and when it is heard.
+    struct Beat {
+        uint64_t frame = 0;
+        Clock::time_point heard;
+    };
+    /// The first grid point `on` of the scored music at least `lead` from now (a fall that must land on it); now without
+    /// scored music.
+    [[nodiscard]] Beat nextBeat(Quantize on, Clock::duration lead = {});
+    /// A stem of the scored piece on (or coming in) goes to `level` (0..1) over `fade`, on `at` or at once.
+    void layer(const AString& stem, float level, std::chrono::milliseconds fade = std::chrono::milliseconds(600),
+               AOptional<Beat> at = std::nullopt);
     /// The faded-out tracks are forgotten: going back to one starts it over (a new chapter). The playing ones play on.
     void forgetParked();
     void sound(const AString& id);
@@ -96,6 +118,8 @@ private:
     _<IAudioPlayer> mStream;
     AString mMusicId;
     _<ATimer> mFadeTimer;
+    _<ScoreStream> mScore;          // the stream of the scored music; its player is a track of mTracks while on
+    _<IAudioPlayer> mScorePlayer;
     bool mMuted = false;
     bool mDisabled = false;
     _<std::atomic_bool> mStutter = _new<std::atomic_bool>(false);   // read by the streams on the audio thread
@@ -106,6 +130,7 @@ private:
     float mVeilStep = 1;     // per tick
 
     void tick();
+    [[nodiscard]] bool scoreOn() const;
     /// `loop`: the stream starts the file over itself (a player made from a stream can't rewind).
     _<IAudioPlayer> open(const char* dir, const AString& id, bool loop = false);
 };

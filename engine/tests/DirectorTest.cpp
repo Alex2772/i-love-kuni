@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include "kn/Audio.h"
 #include "kn/Director.h"
 #include "kn/Registry.h"
 #include "kn/Save.h"
@@ -944,4 +945,38 @@ TEST(Director, ChapterSaveFindsRenumberedChapter) {
     Director e;
     e.startAtChapter(editedTwoChapters, saved, "Глава 2. Нет такой");
     EXPECT_TRUE(e.replayDiverged()) << "no such chapter: the window falls back to the plain replay";
+}
+
+namespace {
+Scene<> darkChapter() {
+    co_await alice("до глав");
+    co_await chapter({ .title = "Глава 1" });
+    co_await alice("светло");
+    co_await chapter({ .title = "⚠ Тёмная", .pauseMusic = "pause_dark" });
+    co_await alice("темно");
+}
+}   // namespace
+
+/// The game menu's loop (Audio::pause) is the chapter's: the dark one only in its chapter, `pause` before and elsewhere,
+/// and a new start forgets the dark one.
+TEST(Director, PauseMusicFollowsTheChapter) {
+    Director d;
+    d.start(darkChapter);
+    EXPECT_EQ(d.pauseMusic(), PAUSE_MUSIC) << "before the first chapter";
+    d.advance();
+    EXPECT_EQ(d.pauseMusic(), PAUSE_MUSIC);
+    d.advance();
+    d.advance();
+    ASSERT_TRUE(d.page().chapterTitle);
+    EXPECT_EQ(*d.page().chapterTitle, "⚠ Тёмная");
+    EXPECT_EQ(d.pauseMusic(), "pause_dark");
+    d.start(darkChapter);
+    EXPECT_EQ(d.pauseMusic(), PAUSE_MUSIC) << "a new game does not keep the dark loop";
+}
+
+/// Both loops of the game menu are in the game's data: a missing one would leave the menu silent.
+TEST(Director, PauseMusicFilesAreThere) {
+    for (const AString id : { AString(PAUSE_MUSIC), AString("pause_dark") }) {
+        EXPECT_TRUE(musicLength(id)) << id;
+    }
 }

@@ -235,6 +235,7 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
     mSeenPages = 0;
     mSkimming = false;   // the chapter did not start under the skip mode here
     mState = "game";
+    mAudio->resume();   // loaded from the game menu: its loop off, whatever the save plays comes in
     dropMinigame();   // a race paused under the game menu must not hide the chapter loaded over it
     setOverlay(nullptr);
     bool fresh = slot.position == Position {};

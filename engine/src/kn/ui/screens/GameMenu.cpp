@@ -37,6 +37,8 @@ void GameWindow::openGameMenu() {
     if (mState == "minigame" && mRace) mRace->setPaused(true);
     if (mState == "minigame" && mClicker) mClicker->setPaused(true);
     captureShot();   // before the menu covers the page
+    // the story's music waits under the menu, a quiet loop in its place; the race goes on under it, only quieter
+    mAudio->pause(mState == "minigame" && mRace ? MenuSound { PauseDuck {} } : MenuSound { PauseBed { mDirector.pauseMusic() } });
     mFromGame = true;
     showGameMenu();
 }
@@ -99,12 +101,14 @@ void GameWindow::showGameMenu() {
 
 void GameWindow::restartRace() {
     mFromGame = false;
+    mAudio->resume();
     const RaceArgs args = mRace->args();
     showRace(args);   // a new race from the black, the old one goes with its view
 }
 
 void GameWindow::closeGameMenu() {
     mFromGame = false;
+    mAudio->resume();
     if (mRace && mDirector.wait() == Wait::CHOICE && mDirector.choiceStyle().race) {
         // back to the same race, where it stopped
         mState = "minigame";

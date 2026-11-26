@@ -51,6 +51,7 @@ void Director::reset() {
     mShownPanels = 0;
     mShownScreens.clear();
     mChapter.clear();
+    mPauseMusic = PAUSE_MUSIC;
     mReplay.reset();
     mReplayChoice = 0;
     mReplayDiverged = false;
@@ -302,6 +303,7 @@ void Director::chapterCard(ChapterArgs args) {
     if (!parkUnshownPage()) noteUnseen();
     stopLoopSound();
     mChapter = args.title;
+    mPauseMusic = std::move(args.pauseMusic);
     mPov = args.pov;
     mPending.chapter = true;
     mPage = { .chapterTitle = std::move(args.title), .chapterSubtitle = std::move(args.subtitle), .pov = args.pov, .minigame = mMinigame };

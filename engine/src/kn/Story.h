@@ -251,10 +251,14 @@ void screen(Screen s, Where where = Where::current());
 /// declares (`- screen:` in docs/art); the art's angle stays. Written by `--edit` after the first screen() of the panel.
 void screenArea(Rect area);
 
+/// The quiet loop under the game menu (Audio::pause) of a chapter that names no other (data/music/pause.ogg).
+inline constexpr const char* PAUSE_MUSIC = "pause";
+
 struct ChapterArgs {
     AString title;
     AString subtitle;
     Pov pov = Pov::PAPIK;   // KUNI for the interludes: the card and the history say whose chapter it is
+    AString pauseMusic = PAUSE_MUSIC;   // the game menu's loop while this chapter goes (a dark one for the horror)
 };
 
 /// Switches whose eyes the following pages are seen through, for a chapter that alternates (docs/chapters/05n-edge.md:

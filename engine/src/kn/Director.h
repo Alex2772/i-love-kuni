@@ -119,6 +119,8 @@ public:
     /// How many times the button of shown option `option` still runs away (kn::runaway); 0: a plain button.
     [[nodiscard]] int runawayDodges(size_t option) const;
     [[nodiscard]] const AString& music() const noexcept { return mMusic; }
+    /// The game menu's loop of the chapter going on (ChapterArgs::pauseMusic).
+    [[nodiscard]] const AString& pauseMusic() const noexcept { return mPauseMusic; }
     /// The toasts of the last step («Куни это запомнит.»), as StepResult::toasts gave them: the checks of a walk see them.
     [[nodiscard]] const std::vector<AString>& toasts() const noexcept { return mToasts; }
     [[nodiscard]] Position position() const { return { mChoices, mSteps }; }
@@ -254,6 +256,7 @@ private:
     void noteUnseen();            // the page is about to be replaced: panels shown by no wait are lost
     bool mPageRecorded = false;   // the current page already has its record
     AString mChapter;
+    AString mPauseMusic = PAUSE_MUSIC;   // ChapterArgs::pauseMusic of mChapter
     Pov mPov = Pov::PAPIK;
 
     DrawSource mDrawSource;

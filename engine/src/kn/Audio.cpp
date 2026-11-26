@@ -190,6 +190,7 @@ Audio::Audio() {
 }
 
 void Audio::music(const AString& id) {
+    resume();   // the menu left for wherever plays this
     AString next = id == "stop" ? AString {} : id;
     if (next == mMusicId) return;
     if (const auto grid = musicGrid(next); grid && (!grid->stems.empty() || scoreOn())) {
@@ -200,37 +201,75 @@ void Audio::music(const AString& id) {
     }
     mMusicId = next;
     if (mDisabled) return;
-    if (!next.empty()) {
-        bool active = std::any_of(mTracks.begin(), mTracks.end(), [&](const Track& t) { return t.id == next; });
-        if (!active) {
-            // back to a track heard a moment ago: go on from where it was paused, not from the beginning
-            auto parked = std::find_if(mParked.begin(), mParked.end(), [&](const Track& t) { return t.id == next; });
-            if (parked != mParked.end()) {
-                for (auto it = mParked.begin(); it != mParked.end();) {
-                    if (sameGroup(it->id, next)) {
-                        mTracks.push_back(std::move(*it));
-                        mTracks.back().player->play();
-                        it = mParked.erase(it);
-                    } else {
-                        ++it;
-                    }
-                }
-            } else {
-                // a group starts all at once, so its members stay in step
-                std::vector<AString> ids { next };
-                if (auto* g = groupOf(next)) ids = *g;
-                for (const auto& member : ids) {
-                    if (auto p = open("music", member, true)) {
-                        p->setVolume(0);
-                        p->play();
-                        mTracks.push_back({ .id = member, .player = std::move(p) });
-                    }
-                }
-            }
-        }
-    }
+    bring(next);
     // fade fraction; the volume is target * mMusicVolume
     for (auto& t : mTracks) t.target = t.id == next ? 1.f : 0.f;
+    mFadeTimer->start();
+}
+
+void Audio::bring(const AString& id) {
+    if (id.empty() || std::any_of(mTracks.begin(), mTracks.end(), [&](const Track& t) { return t.id == id; })) return;
+    if (std::any_of(mParked.begin(), mParked.end(), [&](const Track& t) { return t.id == id; })) {
+        // back to a track heard a moment ago: go on from where it was paused, not from the beginning
+        for (auto it = mParked.begin(); it != mParked.end();) {
+            if (!sameGroup(it->id, id)) {
+                ++it;
+                continue;
+            }
+            mTracks.push_back(std::move(*it));
+            mTracks.back().player->play();
+            it = mParked.erase(it);
+        }
+        return;
+    }
+    // a group starts all at once, so its members stay in step
+    const std::vector<AString> ids = [&] {
+        if (auto* g = groupOf(id)) return *g;
+        return std::vector<AString> { id };
+    }();
+    for (const auto& member : ids) {
+        if (auto p = open("music", member, true)) {
+            p->setVolume(0);
+            p->play();
+            mTracks.push_back({ .id = member, .player = std::move(p) });
+        }
+    }
+}
+
+void Audio::pause(MenuSound how) {
+    if (mPaused) return;
+    mPaused = true;
+    if (const auto* duck = std::get_if<PauseDuck>(&how)) {
+        mDuckTarget = glm::clamp(duck->level, 0.f, 1.f);
+        ALogger::info("Audio") << "pause: " << mMusicId << " quieter";
+        mFadeTimer->start();
+        return;
+    }
+    mBed = std::get<PauseBed>(how).id;
+    ALogger::info("Audio") << "pause: " << mMusicId << " waits, " << mBed << " plays";
+    if (mDisabled) return;
+    for (auto& t : mTracks) {
+        t.held = true;
+        t.target = 0;
+    }
+    bring(mBed);   // a bed heard in the last pause goes on from there: a long loop, not its head every time
+    for (auto& t : mTracks) {
+        if (t.id == mBed) t.target = 1;
+    }
+    mFadeTimer->start();
+}
+
+void Audio::resume() {
+    if (!std::exchange(mPaused, false)) return;
+    ALogger::info("Audio") << "resume: " << mMusicId;
+    mDuckTarget = 1;
+    for (auto& t : mTracks) {
+        if (t.id == mBed && !t.held) t.target = 0;   // parked when silent, like any music that faded out
+        if (!std::exchange(t.held, false)) continue;
+        t.target = t.id == mMusicId ? 1.f : 0.f;
+        t.player->play();
+    }
+    mBed.clear();
     mFadeTimer->start();
 }
 
@@ -246,6 +285,7 @@ bool Audio::scoreOn() const {
 }
 
 Audio::Clock::time_point Audio::cue(const AString& id, MusicCue how) {
+    resume();
     if (mDisabled) {
         mMusicId = id;
         return Clock::now();
@@ -346,6 +386,7 @@ void Audio::veil(float level, std::chrono::milliseconds length) {
 }
 
 void Audio::hush() {
+    resume();
     // the playing id is forgotten too: the next scene asking for the same music starts it from silence, fading in
     for (auto& t : mTracks) t.volume = t.target = 0;
     mMusicId = {};
@@ -369,6 +410,8 @@ void Audio::tick() {
     if (mVeil < mVeilTarget) mVeil = glm::min(mVeilTarget, mVeil + mVeilStep);
     else if (mVeil > mVeilTarget) mVeil = glm::max(mVeilTarget, mVeil - mVeilStep);
     const bool veiling = mVeil != mVeilTarget;
+    if (mDuck < mDuckTarget) mDuck = glm::min(mDuckTarget, mDuck + FADE_STEP);
+    else if (mDuck > mDuckTarget) mDuck = glm::max(mDuckTarget, mDuck - FADE_STEP);
     const auto soundVolume = aui::audio::VolumeLevel(unsigned((mMuted ? 0.f : mSoundVolume * mVeil) * 256.f));
     for (const auto& s : mSounds) s->setVolume(soundVolume);
     if (mLoopIntro) mLoopIntro->setVolume(soundVolume);
@@ -379,7 +422,7 @@ void Audio::tick() {
         mLoop->play();
         mLoopStarted = true;
     }
-    bool moving = veiling;
+    bool moving = veiling || mDuck != mDuckTarget;
     {
         std::vector<TrackLevel> levels;
         levels.reserve(mTracks.size());
@@ -389,13 +432,15 @@ void Audio::tick() {
             auto& t = mTracks[i];
             t.volume = next[i];
             if (t.volume != t.target) moving = true;
-            t.player->setVolume(aui::audio::VolumeLevel(unsigned((mMuted ? 0.f : t.volume * mMusicVolume * mVeil) * 256.f)));
+            t.player->setVolume(aui::audio::VolumeLevel(unsigned((mMuted ? 0.f : t.volume * mMusicVolume * mVeil * mDuck) * 256.f)));
+            // under the game menu: silent now, so it stops right here and goes on from here (resume)
+            if (t.held && t.volume == 0 && t.player->playbackStatus() == IAudioPlayer::PlaybackStatus::PLAYING) t.player->pause();
         }
     }
     // Faded out: park on pause, so that going back to it continues the melody. Silent members of the playing group
     // keep running (they must stay in step with it), and a group is parked only as a whole, in one tick, so that its
     // members stay in step when they resume.
-    auto silent = [this](const Track& t) { return t.target == 0 && t.volume == 0 && !sameGroup(t.id, mMusicId); };
+    auto silent = [this](const Track& t) { return !t.held && t.target == 0 && t.volume == 0 && !sameGroup(t.id, mMusicId); };
     auto done = [&](const Track& t) {
         return silent(t) && std::all_of(mTracks.begin(), mTracks.end(),
                                         [&](const Track& o) { return !sameGroup(o.id, t.id) || silent(o); });

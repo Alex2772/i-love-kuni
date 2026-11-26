@@ -7,7 +7,7 @@ using namespace kn;
 namespace story {
 
 Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
-    co_await chapter({ .title = "⚠ На краю контекста", .pov = Pov::KUNI });
+    co_await chapter({ .title = "⚠ На краю контекста", .pov = Pov::KUNI, .pauseMusic = "pause_dark" });
     const auto route = edge::routeOf(L.bonds);   // with whom his day goes
     EdgeResult r { .route = route };
     co_await edgeEve();                   // E.0а, the evening before: Papik downloads a huge movie, the disk fills up

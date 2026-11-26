@@ -13,6 +13,7 @@
 #include <chrono>
 #include <cstddef>
 #include <span>
+#include <variant>
 #include <vector>
 
 namespace kn {
@@ -35,6 +36,17 @@ struct TrackLevel {
 /// fading in waits at its volume while another one, not of its sync group (Audio::sameGroup), is still heard, so the
 /// old music is gone before the new one starts. Members of one group (the same melody in other arrangements) do cross.
 [[nodiscard]] std::vector<float> musicFadeStep(std::span<const TrackLevel> tracks, float step);
+
+/// How the game menu sounds over the story (Audio::pause).
+/// The music stops where it is (faded out, then paused) and `id`, a quiet loop with no lead, plays in its place.
+struct PauseBed {
+    AString id;
+};
+/// The music plays on, only quieter (the race: its theme goes on under the menu).
+struct PauseDuck {
+    float level = 0.35f;
+};
+using MenuSound = std::variant<PauseBed, PauseDuck>;
 
 /// Background music (one track at a time: fade out, then fade in, see musicFadeStep) + one-shot sounds. Missing files are silently ignored (art/music may lag behind
 /// the script). Fading uses a coarse timer that touches only volumes, it never causes redraws.
@@ -81,6 +93,12 @@ public:
     /// A sound the game makes itself as it goes (the engine of the race, kn::ui::RaceView): played at the volume of the
     /// sounds until the next call; null stops it.
     void stream(_<ISoundInputStream> source);
+    /// The game menu opened: the music goes quiet as `how` says, until resume() (or the next music(), cue() or hush():
+    /// the menu left for the main menu or a save). No fade crosses: the bed waits for the music to be gone, and back.
+    void pause(MenuSound how);
+    /// The game menu closed: the bed fades out and the music goes on from where it stopped. Nothing if not paused.
+    void resume();
+    [[nodiscard]] bool paused() const noexcept { return mPaused; }
     void setMuted(bool muted);
     /// No player is ever opened: music, sounds and loops are only remembered (`--dump`, tests).
     void disable() noexcept { mDisabled = true; }
@@ -108,6 +126,7 @@ private:
         float volume = 0;
         float target = 0;
         std::chrono::steady_clock::time_point parkedAt {};
+        bool held = false;   // the music under the game menu: faded out and paused, never parked, back on resume()
     };
     std::vector<Track> mTracks;
     std::vector<Track> mParked;   // faded out, paused; resumed if the story comes back to them
@@ -128,9 +147,15 @@ private:
     float mVeil = 1;         // a multiplier of every volume (veil)
     float mVeilTarget = 1;
     float mVeilStep = 1;     // per tick
+    bool mPaused = false;    // the game menu is open (pause)
+    AString mBed;            // the menu's loop playing in place of the held music
+    float mDuck = 1;         // a multiplier of the music under the menu over the race (PauseDuck)
+    float mDuckTarget = 1;
 
     void tick();
     [[nodiscard]] bool scoreOn() const;
+    /// The track `id` (with its sync group) among the playing ones: resumed if parked, opened from silence if not.
+    void bring(const AString& id);
     /// `loop`: the stream starts the file over itself (a player made from a stream can't rewind).
     _<IAudioPlayer> open(const char* dir, const AString& id, bool loop = false);
 };

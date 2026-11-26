@@ -1051,6 +1051,160 @@ def doubt():
     return circ_filter(music, "lowpass", 5000, 2)
 
 
+def pause_dark():
+    """Pause menu under «На краю контекста»: a bed with no lead. Low cellos (Dm Bb Gm A, 4 bars each x4), a sub drone with
+    a tritone Ab, a far timpani every other bar, and the pipe organ howling four times (D-ish against the Ab)."""
+    organ = __import__("fight").organ
+    bpm = 46
+    spb = 60 / bpm
+    prog = [([38, 45, 50, 53], 26), ([34, 41, 46, 50], 22), ([31, 38, 43, 46], 19), ([33, 40, 45, 49], 21)] * 4
+    rng = np.random.default_rng(1303)
+    tl = Timeline(len(prog) * 4 * spb)
+
+    def swell(x, n_attack, n_release):
+        env = np.ones(len(x))
+        env[:n_attack] = np.linspace(0, 1, n_attack) ** 2
+        env[-n_release:] = np.minimum(env[-n_release:], np.linspace(1, 0, n_release) ** 2)
+        return x * env[:, None]
+
+    for bi, (notes, root) in enumerate(prog):
+        t0 = bi * 4 * spb
+        for k, m in enumerate(notes):
+            tl.add(strings(m, 4 * spb, 0.5, attack=2.6, rel=2.4, voices=4, seed=bi * 7 + k), t0, 0.5)
+        tl.add(strings(root, 4 * spb, 0.6, attack=2.0, rel=2.0, voices=2, seed=bi), t0, 0.5)
+        if bi % 2 == 0:
+            tl.add(circ_filter(stereo(timpani(26 if bi % 4 == 0 else 33, 0.5, 4.0)), "lowpass", 220, 2),
+                   t0 + human(rng, 0.01), 0.7)
+    for bar, m in [(5, 74), (6, 77), (13, 75), (14, 69)]:
+        x = swell(organ(m, 4.0 * spb, 0.5), n_samples(2.8), n_samples(2.4))
+        tl.add(x, bar * 4 * spb + 0.5 * spb, 0.35, 0.3 if bar % 2 else -0.3)
+    n = tl.n
+    drone = 0.07 * (tone_loop(midi_hz(26), n) + 0.5 * tone_loop(midi_hz(33), n, 1.0)) * (0.7 + 0.3 * periodic_lfo(n, 2))
+    drone2 = 0.025 * tone_loop(midi_hz(32), n, 0.5) * (0.5 + 0.5 * periodic_lfo(n, 3, 0.4))
+    air = circ_filter(colored_noise(n, "brown", seed=14, channels=2, correlation=0.3), "bandpass", (50, 300), 2)
+    air *= (0.012 * (1 + 0.3 * periodic_lfo(n, 3, 0.2)))[:, None]
+    x = circ_filter(tl.loop() + stereo(drone + drone2) + air, "highpass", 30, 2)
+    x = reverb(x, reverb_ir(6.0, damp_hz=3000, seed=55), wet=0.5)
+    return circ_filter(x, "lowpass", 4500, 2)
+
+
+# ============================================================== pause menu bed (everything but «На краю»)
+# A quiet heaven with no lead, 4:06. Three parts on one bus under one reverb:
+#   0:00 «небо»   48 bpm, high «aah» choir + glass, F lydian swinging F <-> G/F, 2 bars a chord
+#   1:20 «тише»   52 bpm, back in F, the choir thinned out; 1-2 inner voices step in the middle of each chord
+#   2:15 «арфа»   52 bpm, the same moving voices, a slow harp roll on the chord heads, then the theme's harmony
+#                 (PROG_A) without the theme with a roll on every chord; E7sus4 -> Fmaj9 back to the top
+PAUSE_SKY = [  # (choir, bass root)
+    ([65, 69, 72, 76, 79], 41),  # Fmaj9
+    ([67, 71, 74, 76, 81], 41),  # G/F
+    ([64, 67, 71, 74, 79], 45),  # Am9
+    ([62, 65, 69, 72, 76], 38),  # Dm9
+]
+PAUSE_SKY_PROG = [0, 1, 0, 1, 2, 3, 0, 1]
+PAUSE_MOVES = [  # (first half, second half, root a, root b): the voices that differ step at the half
+    # тише
+    ([65, 69, 72, 76, 79], [65, 67, 72, 76, 79], 41, 41),   # Fmaj9 -> Fmaj9(no3)
+    ([62, 65, 69, 72, 77], [62, 65, 70, 74, 77], 41, 41),   # Bbmaj9/F -> Bb/F
+    ([64, 67, 69, 72, 76], [65, 67, 69, 72, 76], 41, 41),   # Fmaj9 -> F6/9
+    ([67, 71, 74, 76, 79], [67, 71, 72, 76, 79], 41, 41),   # G/F
+    ([64, 67, 71, 72, 76], [64, 67, 71, 74, 76], 45, 45),   # Am9 -> Am11
+    ([62, 65, 69, 70, 74], [62, 65, 67, 70, 74], 43, 36),   # Gm9 -> C9sus
+    # арфа, first half: F lydian, a roll on the 1st and the 4th chord
+    ([65, 69, 72, 76, 79], [65, 69, 72, 74, 79], 41, 41),   # Fmaj9 -> F6/9
+    ([67, 71, 74, 76, 81], [67, 69, 74, 76, 79], 41, 41),   # G/F
+    ([64, 67, 71, 72, 79], [64, 67, 71, 74, 79], 45, 45),   # Am9 -> Am11
+    ([62, 65, 69, 72, 76], [62, 67, 69, 72, 74], 38, 38),   # Dm9 -> Dm11
+    ([62, 65, 69, 72, 74], [62, 65, 67, 72, 74], 46, 46),   # Bbmaj9 -> Bb6/9
+    ([65, 67, 72, 74, 79], [64, 67, 72, 74, 79], 36, 36),   # C9sus4 -> C9
+    # арфа, second half: PROG_A, a roll on every chord
+    ([64, 67, 69, 72, 76], [64, 67, 69, 72, 74], 41, 41),   # Fmaj9
+    ([64, 67, 71, 74, 79], [64, 66, 71, 74, 79], 40, 40),   # Em7 -> Em9
+    ([64, 67, 71, 72, 76], [62, 67, 71, 72, 76], 45, 45),   # Am9
+    ([62, 65, 69, 72, 76], [62, 65, 69, 72, 74], 38, 43),   # Dm9 -> G9sus
+    ([62, 65, 69, 72, 77], [62, 65, 69, 74, 77], 46, 46),   # Bbmaj9 -> Bbmaj13
+    ([64, 67, 69, 72, 76], [64, 69, 71, 74, 76], 45, 40),   # Am7 -> E7sus4
+]
+PAUSE_SKY_SEG = 8 * 60 / 48
+PAUSE_MOVES_SEG = 8 * 60 / 52
+
+
+def choir_soft(m, dur, vel, attack, rel, seed):
+    """fight.choir with a slow attack: the «aah» formants on a detuned pad. Stereo."""
+    p = pad(m, dur, vel, attack=attack, rel=rel, seed=seed)
+    f = lambda c: sos_filter(c, "bandpass", (600, 1000), 2) + 0.6 * sos_filter(c, "bandpass", (1050, 1400), 2)
+    return np.stack([f(p[:, 0]), f(p[:, 1])], axis=1) * 2.2
+
+
+def pause_sparkles(tl, rng, start, end):
+    """Rare high glass tones at random, never a line."""
+    t = start
+    while t < end - 1:
+        tl.add(glass(rng.choice([84, 88, 91, 93, 96]), 0.3, 0.5, attack=0.01, rel=2.5), t, 0.04 * rng.uniform(0.6, 1.0),
+               rng.uniform(-0.7, 0.7))
+        t += 9.0 * rng.uniform(0.7, 1.5)
+
+
+def pause_bass(tl, ra, rb, t0, seg, seed):
+    if ra == rb:
+        tl.add(pad(ra, seg, 0.4, attack=2.5, rel=3.0, seed=seed), t0, 0.3)
+        tl.add(strings(ra - 12, seg, 0.35, attack=2.0, rel=3.0, voices=2, seed=seed), t0, 0.15)
+        return
+    for r, at in ((ra, t0), (rb, t0 + seg / 2 - 0.4)):
+        tl.add(pad(r, seg / 2, 0.4, attack=1.5, rel=2.5, seed=seed + r), at, 0.3)
+        tl.add(strings(r - 12, seg / 2, 0.35, attack=1.5, rel=2.5, voices=2, seed=seed + r), at, 0.15)
+
+
+def pause():
+    """Pause menu everywhere but «На краю контекста» (that one is pause_dark). See the table above."""
+    choir = __import__("fight").choir
+    rng = np.random.default_rng(46)
+    tl = Timeline(len(PAUSE_SKY_PROG) * PAUSE_SKY_SEG + len(PAUSE_MOVES) * PAUSE_MOVES_SEG)
+    seg = PAUSE_SKY_SEG
+    for ci, idx in enumerate(PAUSE_SKY_PROG):  # небо
+        notes, root = PAUSE_SKY[idx]
+        t0 = ci * seg
+        for k, m in enumerate(notes):
+            tl.add(choir(m, seg, 0.4, seed=ci * 7 + k), t0, 0.22, -0.5 + 0.25 * k)
+            if k % 2:
+                tl.add(stereo(glass(m + 12, seg, 0.3, attack=2.5, rel=3.0)), t0, 0.05)
+        pause_bass(tl, root, root, t0, seg, ci)
+    sky_end = len(PAUSE_SKY_PROG) * seg
+    pause_sparkles(tl, rng, rng.uniform(0.5, 9.0), sky_end)
+    seg, half, spb = PAUSE_MOVES_SEG, PAUSE_MOVES_SEG / 2, 60 / 52
+    for j, (a, b, ra, rb) in enumerate(PAUSE_MOVES):  # тише + арфа
+        ci = (j + 18) % 24   # the seeds of the take the author approved
+        calm = j < 6
+        t0 = sky_end + j * seg
+        gain = 0.15 if calm else 0.2
+        for k, (ma, mb) in enumerate(zip(a, b)):
+            p = -0.5 + 0.25 * k
+            if calm and k == 2 and ma == mb:
+                continue
+            if ma == mb:
+                tl.add(choir_soft(ma, seg, 0.4, 2.2, 3.0, ci * 7 + k), t0, gain, p)
+            else:
+                tl.add(choir_soft(ma, half, 0.4, 2.2, 1.8, ci * 7 + k), t0, gain, p)
+                tl.add(choir_soft(mb, half, 0.4, 1.4, 3.0, ci * 7 + k + 50), t0 + half - 0.6, gain, p)
+        if not calm:
+            for k in (1, 3):
+                tl.add(stereo(glass(a[k] + 12, half, 0.3, attack=2.0, rel=2.0)), t0, 0.045)
+                tl.add(stereo(glass(b[k] + 12, half, 0.3, attack=2.0, rel=3.0)), t0 + half - 0.5, 0.045)
+        pause_bass(tl, ra, rb, t0, seg, ci)
+        if j >= 12 or j in (6, 9):
+            for e, m in enumerate(sorted(sorted(set(a))[:4] + [max(a)])):
+                tl.add(pluck(m + 12, 3.0, 0.33, pos=0.3, t60=3.5, rolloff=1.3),
+                       t0 + 0.3 + e * 0.3 * spb + human(rng), 0.13, -0.45 + 0.22 * e)
+        if j == 5:
+            pause_sparkles(tl, rng, sky_end + 3.0, sky_end + 6 * seg)
+    pause_sparkles(tl, rng, sky_end + 6 * seg + 3.0, sky_end + 18 * seg)
+    n = tl.n
+    air = circ_filter(colored_noise(n, "pink", seed=21, channels=2, correlation=0.2), "bandpass", (3000, 9000), 2)
+    air *= (0.007 * (1 + 0.5 * periodic_lfo(n, 3, 0.3)))[:, None]
+    x = circ_filter(tl.loop() + air, "highpass", 45, 2)
+    x = reverb(x, reverb_ir(7.0, damp_hz=5000, seed=17), wet=0.6)
+    return circ_filter(x, "lowpass", 8000, 2)
+
+
 # ============================================================== ending song (credits page)
 # 166 bpm piano-pop band, 40 bars + 2 bars of ring-out before it loops:
 #   intro  8  E: staccato eighths, an E5 pedal over an inner voice sinking by semitones; bars 5-8 add the
@@ -2334,6 +2488,8 @@ LOOPS = {  # name: (fn, target LUFS)
     "jump": (jump, -15.0),
     "bad_end": (bad_end, -18.0),
     "doubt": (doubt, -17.0),
+    "pause": (pause, -35.0),  # pause-menu bed everywhere else: a quiet heaven, choir, glass, a harp in the last third
+    "pause_dark": (pause_dark, -35.0),  # pause-menu bed for «На краю контекста»: cellos, sub drone, far organ howls
     "ending": (ending, -16.0),
     "game": (game, -16.0),
     "tictactoe": (tictactoe, -17.0),

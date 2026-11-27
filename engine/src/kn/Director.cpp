@@ -51,7 +51,8 @@ void Director::reset() {
     mShownPanels = 0;
     mShownScreens.clear();
     mChapter.clear();
-    mPauseMusic = PAUSE_MUSIC;
+    mDoomed = false;
+    mHorror = false;
     mReplay.reset();
     mReplayChoice = 0;
     mReplayDiverged = false;
@@ -181,6 +182,10 @@ StepResult Director::run() {
             }
             break;
         }
+        if (mAutoResume) {
+            mAutoResume = false;   // a text box of a whole-art page: no click, the story reads on
+            continue;
+        }
         if (mWait == Wait::NONE) {
             throw std::logic_error("the story suspended on something that is not a kn awaitable");
         }
@@ -275,6 +280,7 @@ bool Director::parkUnshownPage() {
 
 void Director::newPage() {
     if (!parkUnshownPage()) noteUnseen();
+    mWholeArtPending = false;   // the parked page is shown once more for the click
     stopLoopSound();
     mPage = { .pov = mPov, .minigame = mMinigame };
     mPending.newPage = true;
@@ -301,10 +307,11 @@ Panel& Director::currentPanel() {
 
 void Director::chapterCard(ChapterArgs args) {
     if (!parkUnshownPage()) noteUnseen();
+    mWholeArtPending = false;
     stopLoopSound();
     mChapter = args.title;
-    mPauseMusic = std::move(args.pauseMusic);
     mPov = args.pov;
+    mHorror = args.horror;
     mPending.chapter = true;
     mPage = { .chapterTitle = std::move(args.title), .chapterSubtitle = std::move(args.subtitle), .pov = args.pov, .minigame = mMinigame };
     mPending.newPage = true;
@@ -313,6 +320,11 @@ void Director::chapterCard(ChapterArgs args) {
 }
 
 void Director::wait(std::function<void()> finish) {
+    if (std::exchange(mWholeArtPending, false)) {
+        // the whole-art page has all its text boxes up: one click on it, then whatever the story waits for
+        holdHere({ .finish = std::move(finish) });
+        return;
+    }
     if (!holdParkedPage(finish) && !holdPassedPanel(finish)) finish();
 }
 
@@ -368,10 +380,31 @@ void Director::recordPageStart() {
     // the first wait of a page: replaying to this position shows the page from its first text box
     mPages.push_back({ .start = position(), .chapter = mChapter, .chapterCard = mPage.chapterTitle.hasValue(), .pov = mPov, .minigame = mPage.minigame, .minigameTitle = mPage.minigame ? mMinigameTitle : AString {}, .minigameBy = mMinigameBy });
     mPageRecorded = true;
+    for (auto& line : std::exchange(mWholeArtLines, {})) mPages.back().lines.push_back(std::move(line));
 }
+
+namespace {
+/// A page that is one picture (a full-page panel with art, no sprites, no screen): see Director::mAutoResume.
+bool isWholeArtPage(const Page& page) {
+    if (page.chapterTitle || page.isVn() || page.blank || page.panels.size() != 1) return false;
+    const auto& p = page.panels.front();
+    return p.rect.x <= 0.01f && p.rect.y <= 0.01f && p.rect.w >= 0.99f && p.rect.h >= 0.99f && !p.bg.empty() &&
+           p.layers.empty() && !p.screen && !p.fog && !p.vn;
+}
+}   // namespace
 
 void Director::suspendClick(std::coroutine_handle<> h, AOptional<Bubble> bubble) {
     mResume = h;
+    if (bubble && !mParked && !mHeld && isWholeArtPage(mPage)) {
+        // all the text boxes of this picture at once: put it on the page and read on, the click comes later
+        bubble->seq = bubblesOn(mPage);
+        mWholeArtLines.push_back(*bubble);
+        mPage.panels.back().bubbles.push_back(std::move(*bubble));
+        mWholeArtPending = true;
+        mAutoResume = true;
+        mWait = Wait::CLICK;   // overwritten by the next wait; keeps run() from calling this a foreign suspension
+        return;
+    }
     auto finish = [this, bubble = std::move(bubble)]() mutable {
         recordPageStart();
         if (bubble) {

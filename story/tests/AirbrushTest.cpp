@@ -48,6 +48,7 @@ struct Road {
     size_t page = 0;
     bool stay = false;
     bool go = false;
+    bool lazinessDone = false;   // the first clicker after «выходим» is «лень»; later ones (ch7 «переезд») are not the door
 
     void update(const kn::Director& d, Seen& seen) {
         const auto& pages = d.pages();
@@ -64,7 +65,8 @@ struct Road {
                 go = true;
                 ++seen.goWalks;
             }
-            if (go && c.text == GAVE_UP.data()) {
+            if (go && !lazinessDone && c.text.starts_with("Кликер: ") && c.text != GAVE_UP.data()) lazinessDone = true;
+            if (go && !lazinessDone && c.text == GAVE_UP.data()) {
                 // «лень» won at the door: the road home, the first clicker after the morning choice is this one
                 go = false;
                 stay = true;
@@ -101,6 +103,23 @@ kn::ExploreCheck airbrushGone() {
     };
 }
 
+/// «соц. неловкость» (ch4/Yara.cpp) lost or never fought: he does not drive to the paint shop with Yara (ch5/YaraShop.cpp).
+/// A road that reaches it has won both clickers, «лень» and «соц. неловкость».
+kn::ExploreCheck shopNeedsAwkwardnessBeaten() {
+    return [](const kn::Director& d) -> AString {
+        if (d.pages().empty()) return {};
+        for (const auto& p : d.page().panels) {
+            if (!p.origin.contains("/ch5/YaraShop.cpp:")) continue;
+            size_t wins = 0;
+            for (const auto& c : d.pages().back().start.choices) wins += c.text == "Кликер: победа";
+            if (wins < 2) return "«соц. неловкость» was not beaten, yet he is at the paint shop with Yara: " + p.origin;
+        }
+        return {};
+    };
+}
+
+const size_t SHOP = walk::add("Airbrush.ShopNeedsAwkwardnessBeaten", shopNeedsAwkwardnessBeaten, walk::startOnly);
+
 const size_t AIRBRUSH = walk::add("Airbrush.StayingHomeTakesTheWorkshopOut", airbrushGone, walk::startOnly);
 
 }   // namespace
@@ -113,6 +132,23 @@ TEST(Airbrush, StayingHomeTakesTheWorkshopOut) {
     EXPECT_GT(seen->stayWalks, 0u) << "no walk stayed home: the choice in ch4/Morning.cpp is gone";
     EXPECT_GT(seen->goWalks, 0u) << "no walk went to the workshop";
     EXPECT_GT(seen->gaveUpWalks, 0u) << "no walk gave up to «лень» at the door (ch4Door)";
+}
+
+namespace { std::string sourceOf(const std::string& scene); }
+
+/// The walk above only samples roads, so the gate itself is pinned too: the shop call is guarded by the moment.
+TEST(Airbrush, ShopCallIsGuardedByTheMoment) {
+    const auto text = sourceOf("ch5/Chapter5.cpp");
+    const auto call = text.find("co_await ch5YaraShop(L)");
+    ASSERT_NE(call, std::string::npos);
+    const auto line = text.rfind('\n', call);
+    EXPECT_NE(text.find("Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA", line), std::string::npos);
+    EXPECT_LT(text.find("Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA", line), call) << "ch5YaraShop must be guarded by AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA";
+}
+
+/// No paint shop with Yara unless «соц. неловкость» was beaten.
+TEST(Airbrush, ShopNeedsAwkwardnessBeaten) {
+    for (const auto& e : walk::reports(SHOP).front().second.errors) ADD_FAILURE() << e;
 }
 
 namespace {

@@ -23,6 +23,7 @@ void died(Death d) {
     // asked before this one is stored: it counts as seen already
     const bool all = std::ranges::all_of(DEATHS, [d](Death other) { return other == d || kn::unlocked(unlockId(other)); });
     kn::unlock(unlockId(d));
+    kn::doom();
     if (all) kn::achievement(achievements::FIVE_LIVES_LEFT);
 }
 

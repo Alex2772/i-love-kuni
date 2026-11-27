@@ -46,7 +46,7 @@ inline const kn::Achievement WASTEFUL_CAT {
 };
 
 /// 🌙 «честно»: 200 km/h on the speedometer in the race (kart::FAST_KMH: over the top speed, only in an air pocket), given
-/// right at the finish (ch5/Race.cpp).
+/// the moment it shows (RaceArgs::fastAchievement, ch5/Race.cpp).
 inline const kn::Achievement EARS_BACK {
     .id = "ears_back",
     .title = "Уши назад",
@@ -292,6 +292,16 @@ inline const kn::Achievement CHEATIN {
     .hint = "CPS: 50",
 };
 
+/// A clicker's foe beaten with the left fist alone: the left mouse button, or the left half of a touchscreen (ClickerView
+/// ignores its own «Используй правую кнопку тоже!» hint). Given by the game window (MachineAchievements::leftHandOnly).
+inline const kn::Achievement LEFT_HAND_ONLY {
+    .id = "left_hand_only",
+    .title = "Я макодрочер, у меня тачпад!",
+    .description = "Одолейте кликер, используя только левую руку, несмотря на подсказку от геймдизайнера",
+    .icon = { .image = img::ch7::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .hint = "игнорируй подсказку в кликере",
+};
+
 /// What the game window gives (GameConfig::machine, src/main.cpp). Named in full: AchievementsTest reads them here.
 inline kn::MachineAchievements machine() {
     return {
@@ -301,6 +311,7 @@ inline kn::MachineAchievements machine() {
         .idle = achievements::FELL_ASLEEP,
         .otherLanguage = achievements::BILINGUAL,
         .night = achievements::NIGHT_0314,
+        .leftHandOnly = achievements::LEFT_HAND_ONLY,
     };
 }
 
@@ -308,7 +319,7 @@ inline kn::MachineAchievements machine() {
 inline const auto ALL = std::to_array({
     THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, HIS_TEA, BEAT_E2E4, LOST_TO_E2E4,
     GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
-    FIVE_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN,
+    FIVE_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, LEFT_HAND_ONLY,
 });
 
 }   // namespace story::achievements

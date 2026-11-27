@@ -297,7 +297,8 @@ namespace invRace {
 // before nitro_dev: a kid from the chats wants a joke since 01:08
 struct JokeTold {};      // the cat joke
 struct JokeRefused {};   // «я тебе чё, цирк по вызову? загугли, хз)»
-using Joke = std::variant<JokeTold, JokeRefused>;
+struct JokeName {};      // «куни — это типа пиздолиз?»: she answers the kid's pun with a deadpan
+using Joke = std::variant<JokeTold, JokeRefused, JokeName>;
 
 struct Play {};      // «давай свою гоночку»
 struct Decline {};   // «не, я спать»

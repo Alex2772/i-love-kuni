@@ -97,7 +97,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::kitchen_shirt, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "чё смотришь. постирала форму.", .at = Point { 0.6f, 0.22f }, .tailAt = Point { 0.4f, 0.42f } });   // down left by her head: from the top corner the tail ended far from her (w17 c)
-    co_await papik(Say { .text = "а рубашку ты не стираешь, что ли?", .at = Point { 0.625f, 0.575f }, .tailAt = Point { 0.9875f, 0.6f } });
+    co_await papik(Say { .text = "а рубашку ты не стираешь, что ли?", .at = Point { 0.575f, 0.575f }, .tailAt = Point { 0.9875f, 0.6f } });
     co_await kuni(Say { .text = "стираю. и обратно надеваю.", .at = Point { 0.1393f, 0.8f }, .tailAt = Point { 0.2625f, 0.625f } });
     // his thought on the uniform it is about, his answer back in the kitchen (wave 1 D: on one kitchen frame the two
     // read as anybody's)
@@ -136,7 +136,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
         sound("bell_collar");
         co_await sfx("динь", Point { 0.64f, 0.28f });   // up in her hair, off the buckle (w31 c p70)
         co_await kuni(Say { .text = "…щекотно", .kind = BubbleKind::WHISPER, .at = Point { 0.25f, 0.525f }, .tailAt = Point { 0.3875f, 0.3375f } });
-        co_await papik(Say { .text = "Терпи", .at = Point { 0.175f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.425f, 0.8125f } });
+        co_await papik(Say { .text = "Терпи", .at = Point { 0.175f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.4125f, 0.9f } });
     } else {
         // her hands at her nape, his hand going back: the kitchen wide shot was on the two pages before (Story.NoFrameIsStuckForThreePages)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::choker_self, .focus = { 0.5f, 0.45f } });

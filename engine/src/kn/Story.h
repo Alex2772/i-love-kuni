@@ -251,14 +251,12 @@ void screen(Screen s, Where where = Where::current());
 /// declares (`- screen:` in docs/art); the art's angle stays. Written by `--edit` after the first screen() of the panel.
 void screenArea(Rect area);
 
-/// The quiet loop under the game menu (Audio::pause) of a chapter that names no other (data/music/pause.ogg).
-inline constexpr const char* PAUSE_MUSIC = "pause";
 
 struct ChapterArgs {
     AString title;
     AString subtitle;
     Pov pov = Pov::PAPIK;   // KUNI for the interludes: the card and the history say whose chapter it is
-    AString pauseMusic = PAUSE_MUSIC;   // the game menu's loop while this chapter goes (a dark one for the horror)
+    bool horror = false;    // her pages of it get the bloody game menu (GameWindow::bloodyMenu), his stay calm
 };
 
 /// Switches whose eyes the following pages are seen through, for a chapter that alternates (docs/chapters/05n-edge.md:
@@ -359,6 +357,7 @@ struct RaceArgs {
     Ref<Image> air;    // the rings of the air pocket: an alpha map (white = seen), u around a ring, v across it
     AString title;     // the game's name on the start screen
     unsigned laps = 3;
+    AString fastAchievement;   // Achievement::id given the moment the speedometer shows kart::FAST_KMH (none: no one)
 };
 
 /// The clicker minigame (kn::clicker): who stands in the way and how hard he is to beat.
@@ -425,7 +424,7 @@ struct ClickerArgs {
     ClickerFigure witness;   // who watches, behind the foe on the right, full height on the floor
     AString name;            // written right over him, meme style («лень»)
     clicks::Foe stats;
-    float damage = 12;       // a click's base (the story makes it of Papik's energy; not shown: the corner shows CPS)
+    float damage = 12;       // a click's base = his strength (story::Strength), shown in the corner as «силы: N»; hits spread ±15%, now and then a crit
     AString giveUp = "…а, ну его";   // the button in the middle (ui::mangaButton) that lets him win
     AString beaten = "повержен!";    // over him as he sinks (the story agrees it with his name: «лень» — «повержена!»)
     float timeLimit = clicks::TIME_LIMIT;   // seconds; not beaten by then: he swings (`swing`), a smash, black: GAVE_UP
@@ -434,8 +433,7 @@ struct ClickerArgs {
     AString music;                          // started from its beginning with the card (Audio::musicCut); the story also
                                             // calls music() with it before the fight, so saves and dumps know it. After
                                             // scored music it comes in on the beat and the card waits for it
-    AOptional<float> strength;              // his strength, shown in the corner under the CPS (story::Energy)
-    float reward = 0;                       // the strength a win gives: «+N силы» flies up as he falls
+    float reward = 0;                       // the strength a win adds to `damage`: «+N силы» flies up as he falls
     AOptional<ClickerSequel> sequel;        // after the win, instead of the fade out
 };
 
@@ -481,6 +479,7 @@ struct MachineAchievements {
     AOptional<Achievement> idle;            // IDLE on one click of a page
     AOptional<Achievement> otherLanguage;   // the language changed in the settings in the middle of a story
     AOptional<Achievement> night;           // a chapter card of Kuni's (Pov::KUNI) shown at 03:xx of this machine's clock
+    AOptional<Achievement> leftHandOnly;    // a clicker's foe beaten with the left fist alone (left button / left half of a touchscreen)
 };
 
 /// Gestures the player makes right on the art of a panel (kn::interact). Zones are fractions of the image of the panel,
@@ -878,6 +877,13 @@ inline ToMenu toMenu() { return {}; }
  * replay, `explore()` and `--dump`: the Director only reports it, the game window stores it.
  */
 void unlock(AStringView id);
+
+/**
+ * @brief From here on she is sure to die on this playthrough (a 💀 ending is decided, nothing can turn it back): the game
+ * menu goes bloody (GameWindow::bloodyMenu) till the end of the game. Part of the playthrough, not of the machine: replay
+ * restores it, a new game forgets it.
+ */
+void doom();
 
 /**
  * @brief Whether `unlock(id)` already happened on this machine (in any playthrough), e.g. not to announce the extra twice.

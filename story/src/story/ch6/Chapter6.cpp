@@ -47,8 +47,7 @@ Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5,
         co_return r;
     }
     r.verdict = co_await ch6Peek(L);
-    if (r.verdict == ch6::PeekVerdict::WRONG) {   // «так я всё это время была неправильной»: back to the first option
-        died(Death::WRONG);
+    if (r.verdict == ch6::PeekVerdict::WRONG) {   // «так я всё это время была неправильной»: back to the first option (died in Peek)
         r.outcome = ch6::Outcome::INSTRUMENT;
         co_await ch6Instrument(L);
         co_return r;

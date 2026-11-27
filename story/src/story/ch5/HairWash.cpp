@@ -33,8 +33,8 @@ Scene<> stepBack() {
 Scene<> tease() {
     co_await papik(Say { .text = "Ты специально?", .at = Point { 0.85f, 0.15f }, .tailAt = Point { 0.7683f, 0.416f } });
     co_await kuni(Say { .text = "что специально?", .at = Point { 0.575f, 0.225f }, .tailAt = Point { 0.35f, 0.2375f } });
-    co_await papik(Say { .text = "…ничего", .at = Point { 0.525f, 0.575f }, .tailAt = Point { 0.7683f, 0.416f } });
-    co_await sfx("хи", Point { 0.2f, 0.225f });
+    co_await papik(Say { .text = "…ничего", .at = Point { 0.475f, 0.425f }, .tailAt = Point { 0.6625f, 0.4125f } });
+    co_await sfx("хи", Point { 0.325f, 0.525f });
     towelFrame();
     co_await kuni(Say { .text = "Специально", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.35f, 0.1875f } });
 }
@@ -64,8 +64,8 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
     // had its tail on her); his answer is that he obeys, in the next frame
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch5::bath_kneel_bare, .focus = { 0.3f, 0.22f }, .zoom = 2.f });   // her face in the frame: the order is hers
     co_await narrate("Третий день он не моется. Сам этого не замечает. Замечает она.", Point { 0.84f, 0.3f }, 0.32f);   // wider: the narrow column ran off the page top (layout pass 1)
-    co_await kuni(Say { .text = "на колени. к ванной.", .at = Point { 0.38f, 0.45f }, .tailAt = Point { 0.56f, 0.42f } });
-    co_await kuni(Say { .text = "голову мыть будем", .at = Point { 0.345f, 0.71f }, .join = true, .noTail = true });   // deeper into the first: touching at one point the chain read as two outlines (w31 c p78)
+    co_await kuni(Say { .text = "на колени. к ванной.", .at = Point { 0.375f, 0.375f }, .tailAt = Point { 0.56f, 0.42f } });
+    co_await kuni(Say { .text = "голову мыть будем", .at = Point { 0.325f, 0.8263f }, .join = true, .tailAt = Point { 0.3875f, 0.4625f } });   // deeper into the first: touching at one point the chain read as two outlines (w31 c p78)
 
     panel({ .rect = { 0, 0.3f, 1, 0.42f }, .bg = img::ch5::bath_kneel_bare, .focus = { 0.5f, 0.5f } });
     fx(Fx::DOTS);
@@ -92,7 +92,7 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
 
     // her hands in his hair while she asks (wave 2 D: on bath_kneel she stood at the basin with the jug): her fingers closer
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::bath_wash_lean, .focus = { 0.62f, 0.28f }, .zoom = 1.7f });   // her sly smile over his foam
-    co_await kuni(Say { .text = "чё напрягся-то?", .at = Point { 0.775f, 0.1741f }, .tailAt = Point { 0.3875f, 0.275f } });   // left of her face, away from his
+    co_await kuni(Say { .text = "чё напрягся-то?", .at = Point { 0.775f, 0.1741f }, .tailAt = Point { 0.4875f, 0.35f } });   // left of her face, away from his
 
     const bool stayAllowed = L.bonds.papikPerceivesKuniAsDaughter < Thresholds::stayBlockedDaughter;
     // by his foamy head, lower than her question: read after it

@@ -81,10 +81,10 @@ struct ShyGo {};     // «всё-таки заговорить»: the clicker
 struct ShyBack {};   // «…не. в телефон к Нике»
 using Shy = std::variant<ShyGo, ShyBack>;
 /// Harder than «лень»: a calm hand loses to the clock, clicking hard wins (story/tests/ClickerTest.cpp).
-inline constexpr kn::clicks::Foe AWKWARDNESS { .hp = 3200, .regen = 44 };
+inline constexpr kn::clicks::Foe AWKWARDNESS { .hp = 3640, .regen = 50 };   // made for 14 strength (LAZINESS beaten): a calm hand loses, ~10 clicks a second win
 struct AwkwardnessBeaten {   // he went over and talked to her: and is the stronger for it
-    static constexpr int energy = Energy::AWKWARDNESS;
-    static constexpr Moment moment = Moment::AWKWARDNESS_BEATEN;
+    static constexpr int strength = Strength::AWKWARDNESS;
+    static constexpr Moment moment = Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA;
 };
 struct AwkwardnessWon {   // «…а, ну его» or the slap: he hides in the phone, worse than going there straight away
     static constexpr Delta delta { .papikOpenToWorld = -1 };
@@ -184,9 +184,9 @@ using Doubt = std::variant<DoubtGo, DoubtStay>;
 
 // 6.0б «Сборы»: «да, собираемся, выходим» said, and at the door «лень» stands in the way (a clicker, ch4/Morning.cpp)
 inline constexpr kn::clicks::Foe LAZINESS { .hp = 2500, .regen = 20 };   // story/tests/ClickerTest.cpp: a calm 5 clicks a second only just, ~51 s
-struct LazinessBeaten {   // he is out of the door: and the stronger for it (Energy::LAZINESS)
-    static constexpr int energy = Energy::LAZINESS;
-    static constexpr Moment moment = Moment::LAZINESS_BEATEN;
+struct LazinessBeaten {   // he is out of the door: and the stronger for it (Strength::LAZINESS)
+    static constexpr int strength = Strength::LAZINESS;
+    static constexpr Moment moment = Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH;
 };
 struct LazinessWon {      // «…а, ну его»: AirbrushStay after all, and worse than saying so at breakfast (−1 in all with the +1)
     static constexpr Delta delta { .papikOpenToWorld = -2 };

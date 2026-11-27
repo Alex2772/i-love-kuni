@@ -7219,6 +7219,22 @@ en (tell a joke)
 ru «я тебе чё, цирк по вызову? загугли, хз)»
 en “what am i, a circus on call? google it, idk lol”
 
+@ ch5/Race.cpp:66 choice
+ru «куни — от Kuni. а не от того, что ты нагуглил. делай уроки)»
+en “kuni is from Kuni. not from whatever you googled. do your homework :)”
+
+@ ch5/Race.cpp:71
+ru куни — от Kuni. а не от того, что ты нагуглил. делай уроки)
+en kuni is from Kuni. not from whatever you googled. do your homework :)
+
+@ ch5/Race.cpp:84 kuni
+ru каждый второй. каждый.
+en every second one. every one.
+
+@ ch5/Race.cpp:60
+ru куни это типа пиздолиз))) ахахах
+en is kuni like a cunt-licker :))) hahaha
+
 @ ch5/Race.cpp:79
 ru У кошек есть два режима: «тыгыдык» в три часа ночи и «я мёртвый коврик» весь следующий день
 en Cats have two modes: “zoomies” at three in the morning and “I am a dead rug” all the next day
@@ -17611,6 +17627,18 @@ en cheatin?
 ru Набери больше 50 кликов в секунду в кликере
 en Click more than 50 times a second in a clicker
 
+@ Achievements.h:300
+ru Я макодрочер, у меня тачпад!
+en I'm a Mac guy, I've got a touchpad!
+
+@ Achievements.h:301
+ru Одолейте кликер, используя только левую руку, несмотря на подсказку от геймдизайнера
+en Beat a clicker using only your left hand, despite the game designer's hint
+
+@ Achievements.h:303
+ru игнорируй подсказку в кликере
+en ignore the hint in the clicker
+
 @ Cast.h:33
 ru Оракул
 en Oracle
@@ -24761,7 +24789,7 @@ en She catches his finger in her teeth. Doesn't hurt. A fang, a mark.
 
 @! ch4/Morning.cpp:82
 ru страх
-en fear
+en fear of
 
 @! ch4/Morning.cpp:82
 ru ЛЕНЬ

@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 #include "kn/Audio.h"
+#include "kn/ui/PauseSky.h"
 #include "kn/Director.h"
 #include "kn/Registry.h"
 #include "kn/Save.h"
@@ -140,6 +141,36 @@ TEST(Director, BuildsPagesAndWaitsForClicks) {
 
 /// A panel the author left without text (the art tells it) still gets its click: the landscape camera stops on it
 /// instead of going past it to the next row with text (author 2026-11-15, ch4 «Ухабы»: Irina's brow in the mirror).
+namespace {
+const Image fullArt { "test/full" };
+Scene<> wholeArt() {
+    page();
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = fullArt });
+    co_await alice("раз");
+    co_await bob("два");
+    co_await alice("три");
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f } });
+    co_await narrate("дальше");
+}
+}   // namespace
+
+/// A page drawn whole by its art shows all its text boxes at once, and one click turns it.
+TEST(Director, WholeArtPageShowsAllBubblesAtOnce) {
+    Director d;
+    auto r = d.start(wholeArt);
+    EXPECT_EQ(r.wait, Wait::CLICK);
+    ASSERT_EQ(d.page().panels.size(), 1u);
+    EXPECT_EQ(d.page().panels[0].bg, "test/full");
+    EXPECT_EQ(d.page().panels[0].bubbles.size(), 3u);
+    r = d.advance();
+    EXPECT_TRUE(r.newPage);
+    EXPECT_EQ(d.page().panels[0].bubbles.at(0).text, "дальше");
+    EXPECT_TRUE(d.unseenPanels().empty());
+    ASSERT_EQ(d.pages().size(), 2u);
+    EXPECT_EQ(d.pages()[0].lines.size(), 3u);
+}
+
 TEST(Director, StopsOnAnArtOnlyPanel) {
     Director d;
     auto r = d.start(silentRows);
@@ -948,35 +979,65 @@ TEST(Director, ChapterSaveFindsRenumberedChapter) {
 }
 
 namespace {
-Scene<> darkChapter() {
-    co_await alice("до глав");
-    co_await chapter({ .title = "Глава 1" });
-    co_await alice("светло");
-    co_await chapter({ .title = "⚠ Тёмная", .pauseMusic = "pause_dark" });
-    co_await alice("темно");
+Scene<> doomedRoute() {
+    co_await alice("ещё можно всё исправить");
+    doom();
+    co_await alice("уже нет");
+    co_await alice("до конца");
 }
 }   // namespace
 
-/// The game menu's loop (Audio::pause) is the chapter's: the dark one only in its chapter, `pause` before and elsewhere,
-/// and a new start forgets the dark one.
-TEST(Director, PauseMusicFollowsTheChapter) {
+/// doom() is the playthrough's: it holds from the call to the end, replay restores it, a new game forgets it.
+TEST(Director, DoomHoldsTillANewGame) {
     Director d;
-    d.start(darkChapter);
-    EXPECT_EQ(d.pauseMusic(), PAUSE_MUSIC) << "before the first chapter";
+    d.start(doomedRoute);
+    EXPECT_FALSE(d.doomed()) << "before the call";
     d.advance();
-    EXPECT_EQ(d.pauseMusic(), PAUSE_MUSIC);
+    EXPECT_TRUE(d.doomed());
     d.advance();
-    d.advance();
-    ASSERT_TRUE(d.page().chapterTitle);
-    EXPECT_EQ(*d.page().chapterTitle, "⚠ Тёмная");
-    EXPECT_EQ(d.pauseMusic(), "pause_dark");
-    d.start(darkChapter);
-    EXPECT_EQ(d.pauseMusic(), PAUSE_MUSIC) << "a new game does not keep the dark loop";
+    EXPECT_TRUE(d.doomed()) << "to the end";
+    const auto saved = d.position();
+    Director e;
+    e.start(doomedRoute, &saved);
+    EXPECT_TRUE(e.doomed()) << "a load replays it";
+    d.start(doomedRoute);
+    EXPECT_FALSE(d.doomed()) << "a new game does not keep it";
+}
+
+namespace {
+Scene<> horrorChapter() {
+    co_await chapter({ .title = "Глава 1" });
+    pov(Pov::KUNI);
+    co_await alice("её страница в обычной главе");
+    co_await chapter({ .title = "⚠ Тёмная", .pov = Pov::KUNI, .horror = true });
+    co_await alice("её страница");
+    pov(Pov::PAPIK);
+    co_await alice("его день");
+    pov(Pov::KUNI);
+    co_await alice("снова она");
+    co_await chapter({ .title = "Глава 2", .pov = Pov::KUNI });
+    co_await alice("после");
+}
+}   // namespace
+
+/// Director::kuniInHorror: only her pages of a horror chapter, not his days in it, not her pages elsewhere.
+TEST(Director, KuniInHorrorIsHerPagesOfIt) {
+    Director d;
+    auto step = d.start(horrorChapter);
+    std::vector<std::pair<std::string, bool>> seen;
+    for (; step.wait == Wait::CLICK; step = d.advance()) {
+        if (d.page().panels.empty() || d.page().panels.back().bubbles.empty()) continue;   // a chapter card
+        seen.emplace_back(d.page().panels.back().bubbles.back().text.toStdString(), d.kuniInHorror());
+    }
+    const std::vector<std::pair<std::string, bool>> expected {
+        { "её страница в обычной главе", false }, { "её страница", true }, { "его день", false }, { "снова она", true }, { "после", false },
+    };
+    EXPECT_EQ(seen, expected);
 }
 
 /// Both loops of the game menu are in the game's data: a missing one would leave the menu silent.
-TEST(Director, PauseMusicFilesAreThere) {
-    for (const AString id : { AString(PAUSE_MUSIC), AString("pause_dark") }) {
+TEST(Director, PauseThemeMusicIsThere) {
+    for (const AString id : { AString(ui::CALM_PAUSE.music), AString(ui::BLOODY_PAUSE.music) }) {
         EXPECT_TRUE(musicLength(id)) << id;
     }
 }

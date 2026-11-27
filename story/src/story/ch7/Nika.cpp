@@ -28,7 +28,7 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
         .hero = IRL_PAPIK,
         .name = "одиночество",
         .stats = ch7::ALONE,
-        .damage = Energy::hit(L.energy),
+        .damage = float(L.strength),
         .giveUp = "…а, ну его",
         .beaten = "повержено!",
         .swing = {
@@ -38,7 +38,6 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
         },
         .intro = ClickerIntro { .title = "УЕХАТЬ ОТ СВОИХ" },
         .music = "fear_alone",
-        .strength = float(L.energy),
     });
     minigame(false);
     if (fight == clicks::Outcome::WON) achievement(achievements::CHEATIN);
@@ -49,7 +48,7 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
 /// workshop the one after him lands and talks (ClickerSequel), and only beating him too buys the ticket. Lost, let win or
 /// «ладно, ты прав»: «посмотрим» after all.
 Scene<ch7::Moscow> moveFight(Ledger& L) {
-    const bool workshop = L.moments.has(Moment::LAZINESS_BEATEN);
+    const bool workshop = L.moments.has(Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH);
     AOptional<ClickerSequel> sequel;
     if (workshop) {
         // the talk on the arena: the lines are the author's (2026-11-25); the music grows with it, stem by stem
@@ -60,7 +59,7 @@ Scene<ch7::Moscow> moveFight(Ledger& L) {
             { .text = "...потерять?" },
             { .who = ClickerLine::Who::HERO, .text = "замолчи!", .layers = { { .stem = "theme", .level = 0.6f } } },
         };
-        if (L.moments.has(Moment::AWKWARDNESS_BEATEN)) {
+        if (L.moments.has(Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA)) {
             lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
         }
         lines << ClickerLine { .text = "Останься в своём городе.", .layers = { { .stem = "theme", .level = 1 } } };
@@ -86,7 +85,7 @@ Scene<ch7::Moscow> moveFight(Ledger& L) {
         .hero = IRL_PAPIK,
         .name = "переезд",
         .stats = ch7::MOVE,
-        .damage = Energy::hit(L.energy),
+        .damage = float(L.strength),
         .giveUp = "…а, ну его",
         .beaten = "повержен!",
         .swing = {
@@ -96,8 +95,7 @@ Scene<ch7::Moscow> moveFight(Ledger& L) {
         },
         .intro = ClickerIntro { .title = "ПЕРЕЕХАТЬ В МОСКВУ" },
         .music = "fear_moscow",
-        .strength = float(L.energy),
-        .reward = Energy::MOSCOW,
+        .reward = Strength::MOSCOW,
         .sequel = std::move(sequel),
     });
     minigame(false);
@@ -253,9 +251,9 @@ KN_SANDBOX(c7_nika_buy) {
 KN_SANDBOX(c7_nika_buy_workshop) {
     story::Ledger L;
     L.bonds.papikBondToNika = 6;
-    L.moments.add(story::Moment::LAZINESS_BEATEN);
-    L.moments.add(story::Moment::AWKWARDNESS_BEATEN);
-    L.energy = story::Energy::START + story::Energy::LAZINESS + story::Energy::AWKWARDNESS;
+    L.moments.add(story::Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH);
+    L.moments.add(story::Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA);
+    L.strength = story::Strength::START + story::Strength::LAZINESS + story::Strength::AWKWARDNESS;
     co_await story::c7Nika(L);
 }
 

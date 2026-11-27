@@ -202,3 +202,43 @@ TEST(Ch6, DeltaPausesBeforeTheLinuxSigh) {
     EXPECT_TRUE(shouted);
     EXPECT_TRUE(paused) << "a silent frame between «когда теряют» and «опять линукс»";
 }
+
+namespace {
+std::vector<std::string> gDoomErrors;   // routes of chapter 6 whose doom() disagrees with their outcome
+
+kn::Scene<> walkChapter6ForDoom() {
+    auto L = story::ch6SandboxLedger();
+    if (gColdNotes) L.notes = {};
+    const auto r = co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, story::ch6::Loop::HELD);
+    const bool dies = r.instrument() || r.delta();
+    if (kn::Director::current().doomed() != dies) {
+        gDoomErrors.push_back((gColdNotes ? "cold notes, " : "kind notes, ") + std::string(dies ? "a 💀 route is not doomed" : "the hug is doomed"));
+    }
+}
+}   // namespace
+
+/// Every 💀 of «Кризис» dooms the playthrough (kn::doom(), the bloody game menu), the hug does not: «перестать язвить»,
+/// «забить» and the cold notes of the peek.
+TEST(Ch6, DeathsDoomThePlaythrough) {
+    gDoomErrors.clear();
+    for (const bool cold : { false, true }) {
+        gColdNotes = cold;
+        (void)kn::exploreCoverage([] { return walkChapter6ForDoom(); });
+    }
+    gColdNotes = false;
+    for (const auto& e : gDoomErrors) ADD_FAILURE() << e;
+}
+
+/// The cold notes doom her the moment she reads «шумит», before the page of «так я была неправильной»: the menu opened
+/// on that page is already the bloody one.
+TEST(Ch6, ColdNotesDoomAtOnce) {
+    kn::Director d;
+    auto step = d.start([] -> kn::Scene<> {
+        auto L = story::ch6SandboxLedger();
+        L.notes = {};
+        (void)co_await story::ch6Peek(L);
+    });
+    while (!d.doomed() && step.wait == kn::Wait::CLICK) step = d.advance();
+    ASSERT_TRUE(d.doomed()) << "the cold notes did not doom her";
+    EXPECT_EQ(step.wait, kn::Wait::CLICK) << "doomed only after the peek ended";
+}

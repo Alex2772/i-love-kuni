@@ -260,6 +260,7 @@ void ToMenu::await_suspend(std::coroutine_handle<>) { Director::current().suspen
 void runaway(Runaway button) { Director::current().setRunaway(std::move(button)); }
 
 void unlock(AStringView id) { Director::current().unlock(AString(id)); }
+void doom() { Director::current().doom(); }
 bool unlocked(AStringView id) { return Director::current().unlocked(AString(id)); }
 
 namespace detail {

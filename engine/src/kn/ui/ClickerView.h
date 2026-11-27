@@ -65,6 +65,8 @@ public:
 
     [[nodiscard]] const clicks::Fight& fight() const noexcept { return mFight; }
     [[nodiscard]] const ClickerArgs& args() const noexcept { return mArgs; }
+    /// The foe is down and the right fist never hit him (MachineAchievements::leftHandOnly).
+    [[nodiscard]] bool beatenLeftHanded() const noexcept { return mFight.down() && !mRightHandUsed; }
     /// Seconds left on the clock of the fight.
     [[nodiscard]] float timeLeft() const;
     /// "intro", "fade_in", "fight", "down", "swing", "smash", "blackout", "after", "hero_line", "fall", "talk", "choose",
@@ -118,7 +120,7 @@ private:
     AOptional<Clock::time_point> mLastHit;   // he flinches since
     Hand mLastHand = Hand::LEFT;             // of that hit: the hero's punch frame
     unsigned mLeftButtonHits = 0;            // mouse clicks of the left button, with no right one yet: the hint asks for it
-    bool mRightButtonUsed = false;
+    bool mRightHandUsed = false;             // a hit of the right fist in this fight: the hint is off, no left-hand-only win
     float mGhost = 0;                        // the light part of the bar that runs after the hp
     AVector<Popup> mPopups;
     AVector<Clock::time_point> mClicks;   // the hits of the last CPS_WINDOW

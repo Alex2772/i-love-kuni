@@ -17,7 +17,8 @@ enum class Death {
 
 inline constexpr std::array DEATHS { Death::PERFECT, Death::WRONG, Death::FORGET, Death::SELF_LOW };
 
-/// She died this way: remembered on this machine; the last of DEATHS to be seen gives FIVE_LIVES_LEFT.
+/// She died this way: remembered on this machine; the last of DEATHS to be seen gives FIVE_LIVES_LEFT. Called the moment
+/// the death is decided, not when it is shown: it also dooms the playthrough (kn::doom(), the bloody game menu).
 void died(Death d);
 
 }   // namespace story

@@ -57,26 +57,26 @@ Scene<> phone() {
 
 /// «Заговорить с ней»: he does not go over at once (author 2026-11-25). A whole page of his doubts drawn as one picture,
 /// the «лень» page's twin (art: ch4/shy_doubts): what if she takes him for a creep, what if it goes wrong, what if he
-/// stutters; «хотя нет, я же взрослый», and «если бы она была парнем». Then «всё-таки», and if the player insists, the
+/// stutters; «если бы она была парнем» (his sigh on the page's last panel), then «хотя нет, я же взрослый». Then «всё-таки», and if the player insists, the
 /// clicker «соц. неловкость» (kn::clicker): beaten, he asks about the helmet (YaraHelmet); backed out, given up or
 /// slapped, he hides in the phone to Nika after all (YaraPhone). The lines are the author's.
 Scene<ch4::Yara> talk(Ledger& L) {
     music("doubt");   // the music of «лень»'s page: his doubt, low, no tune
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch4::shy_doubts, .focus = { 0.5f, 0.5f }, .border = false, .ignoreValidationErrors = true });
-    // the real him looking at her (top): the wall between the two of them
-    co_await papik(Say { .text = "а вдруг она посчитает меня крипом?", .kind = BubbleKind::THOUGHT, .at = Point { 0.665f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.5f, 0.09f } });
-    // the imagined disasters: on the speed lines over the flying jar, over her bun by the stutter
-    co_await papik(Say { .text = "вдруг что-то пойдёт не так…", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.31f }, .width = 0.24f, .tailAt = Point { 0.13f, 0.39f } });
-    co_await papik(Say { .text = "вдруг я начну заикаться?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.52f }, .width = 0.2f, .tailAt = Point { 0.72f, 0.555f } });
-    // the slap on his cheeks and the daydream of her as a guy speak without words here: the lines go on the next page
+    // the real him looking at her (top): the wall between the two of them, the curtain's empty wall by his head
+    co_await papik(Say { .text = "а вдруг она посчитает меня крипом?", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.13f }, .width = 0.2f, .tailAt = Point { 0.42f, 0.14f } });
+    // the imagined disasters: on the bench wall over the falling him, in the free corner over her bun by the stutter
+    co_await papik(Say { .text = "вдруг что-то пойдёт не так…", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.2563f }, .width = 0.22f, .noTail = true });
+    co_await papik(Say { .text = "вдруг я начну заикаться?", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.25f }, .width = 0.15f, .tailAt = Point { 0.9875f, 0.25f } });
+    // the slap on his cheeks speaks without words; then the daydream of an easy chat with her, and the real him's sigh
+    co_await papik(Say { .text = "если бы она была парнем, всё было бы намного проще", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.5324f }, .width = 0.275f, .noTail = true });
 
     // back to the real workshop in colour: his calm face, the grown man's answer and the daydream said out loud
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::papik_hood, .focus = { 0.45f, 0.4f } });
     co_await papik(Say { .text = "хотя нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.58f, 0.12f }, .width = 0.16f, .tailAt = Point { 0.46f, 0.24f } });
     co_await papik(Say { .text = "я же взрослый человек и давно через это прошёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.48f }, .join = true, .width = 0.3f, .tailAt = Point { 0.58f, 0.12f } });
-    co_await papik(Say { .text = "если бы она была парнем, всё было бы намного проще", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.76f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.5f } });
     // she paints on and has not noticed a thing
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::yara_helmet, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
 
@@ -86,6 +86,13 @@ Scene<ch4::Yara> talk(Ledger& L) {
     });
     auto fight = clicks::Outcome::GAVE_UP;
     if (std::holds_alternative<ch4::ShyGo>(shy)) {
+        // the brute is off frame (the clicker shows him): we see Papik meeting him, first taking him for «лень», then a second look
+        page();
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::papik_hood, .focus = { 0.45f, 0.4f } });
+        co_await papik(Say { .text = "бляя, опять этот накачанный пидр", .at = Point { 0.7f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.26f } });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::papik_hood, .focus = { 0.45f, 0.4f }, .zoom = 1.5f });
+        co_await papik(Say { .text = "погоди, это другой какой-то", .at = Point { 0.7f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.3875f } });
+
         minigame(true, "Соц. неловкость", MinigameBy::PAPIK);
         page();
         music("fear_laziness");   // «лень»'s fight music: the same fear
@@ -94,9 +101,9 @@ Scene<ch4::Yara> talk(Ledger& L) {
             .foe = img::ch4::foe_awkward,
             .hero = { .image = img::ch4::clicker_papik, .hitLeft = img::ch4::clicker_papik_punch_left, .hitRight = img::ch4::clicker_papik_punch_right },
             .witness = { .image = img::ch4::clicker_kuni },
-            .name = "соц. неловкость",
+            .name = "соц.неловкость",
             .stats = ch4::AWKWARDNESS,
-            .damage = Energy::hit(L.energy),   // harder than «лень»: only clicking hard wins (story/tests/ClickerTest.cpp)
+            .damage = float(L.strength),   // harder than «лень»: only clicking hard wins (story/tests/ClickerTest.cpp)
             .giveUp = "…а, ну его",
             .beaten = "повержена!",
             .swing = {
@@ -104,10 +111,9 @@ Scene<ch4::Yara> talk(Ledger& L) {
                 { .image = img::ch4::foe_awkward_swing, .scale = 1.05f, .nameY = 0.3f, .hold = 110ms },
                 { .image = img::ch4::foe_awkward_impact, .scale = 1.15f, .nameY = 0.22f, .hold = 90ms },
             },
-            .intro = ClickerIntro { .title = "ЗАГОВОРИТЬ С ДЕВУШКОЙ" },
-            .music = "fear_laziness",
-            .strength = float(L.energy),
-            .reward = Energy::AWKWARDNESS,
+            .intro = ClickerIntro { .title = "соц. неловкость" },
+            .music = "fear_social",
+            .reward = Strength::AWKWARDNESS,
         });
         minigame(false);
     }

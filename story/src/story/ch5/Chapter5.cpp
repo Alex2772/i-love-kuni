@@ -19,7 +19,9 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
     // the airbrush Saturday, only if he went to the workshop in chapter 5 (staying home cut it out of the story)
     if (ch4.workshop()) {
         ch5::Saturday saturday;
-        saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
+        // the paint shop with Yara is only for him who talked to her: «соц. неловкость» lost (or «…не. в телефон к Нике») = no
+        // drive with her, no shop, no «последний штрих» (author 2026-11-26; story/tests/AirbrushTest.cpp)
+        if (L.moments.has(Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA)) saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
         saturday.yara = co_await ch5Workshop(L, ch4);
         saturday.five = co_await ch5IrinaCar(L);    // after that circle: Irina's five minutes in the car
         r.saturday = std::move(saturday);

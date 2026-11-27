@@ -65,7 +65,7 @@ Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.348f }, .bg = img::ch4::doubt_sock, .focus = { 0.5f, 0.5f } });
     // the voice in the top right corner over the window, his answer left of his head over the canopy
     co_await laziness(Say { .text = "а может не надо?", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.3f }, .width = 0.2f, .noTail = true });
-    co_await papik(Say { .text = "Надо. Я же обещал.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.32f }, .width = 0.18f, .tailAt = Point { 0.4f, 0.2375f } });
+    co_await papik(Say { .text = "Надо. Я же обещал.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.32f }, .width = 0.18f, .tailAt = Point { 0.4f, 0.3f } });
     panel({ .rect = { 0.545f, 0.348f, 0.455f, 0.33f }, .bg = img::ch4::doubt_face, .focus = { 0.5f, 0.5f } });
     // the voice on his hair, sticking out over the top border; his answer on his shirt under the chin
     co_await laziness(Say { .text = "кому, Ире? переживёт.", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.05f }, .width = 0.5f, .noTail = true });
@@ -90,7 +90,7 @@ Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
         // waits at the front door (she can't know it otherwise), and she takes it with a stony face
         page();
         panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch4::doubt_flat, .focus = { 0.5f, 0.5f } });
-        co_await papik(Say { .text = "Не. Не сегодня.", .kind = BubbleKind::WHISPER, .at = Point { 0.58f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.74f, 0.24f } });
+        co_await papik(Say { .text = "Не. Не сегодня.", .kind = BubbleKind::WHISPER, .at = Point { 0.234f, 0.225f }, .width = 0.15f, .tailAt = Point { 0.4875f, 0.2625f } });
         // down the stairs: he from behind at their foot, she small at the door, his words over the stairwell by his head
         panel({ .rect = { 0, 0.3f, 1, 0.32f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
         co_await papik(Say { .text = "Кунь. Я не еду.", .at = Point { 0.33f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.2f, 0.33f } });
@@ -102,7 +102,7 @@ Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
 
 /// 6.0б «Сборы»: «да, собираемся, выходим» said, and at the front door he wants to stay home more than anything. Not
 /// told in pictures: played. «лень» stands between him and the door (a clicker, kn::clicker), and the player either
-/// beats him down within a minute, and is the stronger for it (ch4::LazinessBeaten, story::Energy, shown in the fight),
+/// beats him down within a minute, and is the stronger for it (ch4::LazinessBeaten, story::Strength, shown in the fight),
 /// or presses «…а, ну его» (or is too slow: he swings, smash, black) and the day is at home after all (ch4::LazinessWon,
 /// AirbrushStay). Author 2026-11-24.
 /// Kuni's lines are the real Kuni's (ask_plot_coauthor_kuni, 2026-11-24).
@@ -112,10 +112,10 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
     co_await narrate("Прихожая. Кроссовки уже на нём.", Point { 0.85f, 0.1292f }, 0.275f);
     // his thoughts in the empty middle of the hall, where «лень» will stand; each lower and left of the one before
     co_await papik(Say { .text = "Надо. Сам же хотел.", .kind = BubbleKind::THOUGHT, .at = Point { 0.43f, 0.27f }, .width = 0.22f, .tailAt = Point { 0.22f, 0.4f } });
-    co_await papik(Say { .text = "…а там люди. И ехать час. И компик — вот он.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.55f }, .join = true, .width = 0.24f, .noTail = true });
+    co_await papik(Say { .text = "…а там люди. И ехать час. А компик — вот он.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.55f }, .join = true, .width = 0.24f, .noTail = true });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni, .focus = { 0.6f, 0.4f } });
     co_await kuni(Say { .text = "так, я знаю этот взгляд.", .at = Point { 0.25f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.55f, 0.35f } });
-    co_await kuni(Say { .text = "сейчас ты скажешь «ну я подумал...» и пойдёшь раздеваться. я угадала?", .at = Point { 0.24f, 0.5f }, .join = true, .width = 0.3f, .noTail = true });
+    co_await kuni(Say { .text = "сейчас ты скажешь «ну я подумал...» и пойдёшь раздеваться. я угадала?", .at = Point { 0.2106f, 0.575f }, .join = true, .width = 0.3f, .tailAt = Point { 0.275f, 0.175f } });
 
     minigame(true, "Лень", MinigameBy::PAPIK);
     page();
@@ -127,7 +127,7 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
         .witness = { .image = img::ch4::clicker_kuni },
         .name = "лень",
         .stats = ch4::LAZINESS,
-        .damage = Energy::hit(L.energy),
+        .damage = float(L.strength),
         .giveUp = "…а, ну его",
         .beaten = "повержена!",
         // a minute (clicks::TIME_LIMIT), then he swings: knocked down is as good as «…а, ну его» (author 2026-11-24)
@@ -137,10 +137,9 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
             { .image = img::ch4::foe_laziness_impact, .scale = 1.15f, .nameY = 0.22f, .hold = 90ms },
         },
         // black, red «страх / ЛЕНЬ» for the intro of the music, black alone, then the fight cut in (author 2026-11-24)
-        .intro = ClickerIntro { .title = "ПОДНЯТЬ ЖОПУ С ДИВАНА" },
+        .intro = ClickerIntro { .title = "ЛЕНЬ" },
         .music = "fear_laziness",
-        .strength = float(L.energy),
-        .reward = Energy::LAZINESS,
+        .reward = Strength::LAZINESS,
     });
     minigame(false);
     music("daily");   // the morning again

@@ -119,8 +119,10 @@ public:
     /// How many times the button of shown option `option` still runs away (kn::runaway); 0: a plain button.
     [[nodiscard]] int runawayDodges(size_t option) const;
     [[nodiscard]] const AString& music() const noexcept { return mMusic; }
-    /// The game menu's loop of the chapter going on (ChapterArgs::pauseMusic).
-    [[nodiscard]] const AString& pauseMusic() const noexcept { return mPauseMusic; }
+    /// A page of Kuni's in a horror chapter (ChapterArgs::horror): her POV, not his days of it.
+    [[nodiscard]] bool kuniInHorror() const noexcept { return mHorror && mPov == Pov::KUNI; }
+    /// She is sure to die on this playthrough (kn::doom()).
+    [[nodiscard]] bool doomed() const noexcept { return mDoomed; }
     /// The toasts of the last step («Куни это запомнит.»), as StepResult::toasts gave them: the checks of a walk see them.
     [[nodiscard]] const std::vector<AString>& toasts() const noexcept { return mToasts; }
     [[nodiscard]] Position position() const { return { mChoices, mSteps }; }
@@ -178,6 +180,7 @@ public:
     void suspendEnding(EndingArgs args, std::coroutine_handle<> h);
     void suspendMenu();
     void unlock(AString id) { mPending.unlocks.push_back(std::move(id)); }
+    void doom() noexcept { mDoomed = true; }
     void achievement(const Achievement& a) { mPending.achievements.push_back(a); }
     /// `origin`: where the story called it; empty for the engine's own sounds (they are not listed by `--edit`).
     void setMusic(AString id, AString origin = {});
@@ -255,8 +258,15 @@ private:
     size_t mClickedPanels = 0;   // panels of the current page that were on screen at its last click
     void noteUnseen();            // the page is about to be replaced: panels shown by no wait are lost
     bool mPageRecorded = false;   // the current page already has its record
+    /// A page drawn whole by its art (one full-page panel with a background and no sprites): its text boxes all come up at
+    /// once, one click turns the page (author 2026-11-26). The story runs on past each box without a click (mAutoResume);
+    /// the one click is taken by whatever comes next (the page turn, a choice, a plain wait), see `wait()`.
+    bool mAutoResume = false;
+    bool mWholeArtPending = false;        // boxes were put on the current page without a click: the page still needs its one
+    std::vector<Bubble> mWholeArtLines;   // ...their lines for the history log, written to the page's record when it has one
     AString mChapter;
-    AString mPauseMusic = PAUSE_MUSIC;   // ChapterArgs::pauseMusic of mChapter
+    bool mDoomed = false;   // kn::doom()
+    bool mHorror = false;   // ChapterArgs::horror of mChapter
     Pov mPov = Pov::PAPIK;
 
     DrawSource mDrawSource;

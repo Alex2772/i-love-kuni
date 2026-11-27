@@ -58,9 +58,9 @@ Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair&
 
     panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::ch5::phone_speaker, .focus = { 0.5091f, 0.5711f }, .zoom = 1.3f });
     music("tension");
-    co_await mom(Say { .text = "ну как ты там? нашёл кого-нибудь?", .at = Point { 0.625f, 0.23f }, .tailAt = Point { 0.675f, 0.7875f } });   // a bit lower, off the long caption of the towel frame above, now on the right (w16 c)
-    co_await mom(Say { .text = "когда уже настоящую найдёшь?", .at = Point { 0.385f, 0.4f }, .join = true, .noTail = true });   // joined to her first line: one voice, one tail (w13 c)
-    co_await mom(Say { .text = "а работаешь-то ты кем, скажи наконец?", .at = Point { 0.25f, 0.69f }, .join = true, .noTail = true });   // the phone on the table; higher: ran out of the panel bottom (layout pass 1); the pair a bit apart: in English the two texts ran into each other (layout pass 3); touching the moved «когда уже…» (w13 c)
+    co_await mom(Say { .text = "ну как ты там? нашёл кого-нибудь?", .at = Point { 0.75f, 0.1979f }, .tailAt = Point { 0.7f, 0.6125f } });   // a bit lower, off the long caption of the towel frame above, now on the right (w16 c)
+    co_await mom(Say { .text = "когда уже настоящую найдёшь?", .at = Point { 0.425f, 0.375f }, .join = true, .tailAt = Point { 0.7f, 0.225f } });   // joined to her first line: one voice, one tail (w13 c)
+    co_await mom(Say { .text = "а работаешь-то ты кем, скажи наконец?", .at = Point { 0.1381f, 0.75f }, .join = true, .tailAt = Point { 0.4625f, 0.3f } });   // the phone on the table; higher: ran out of the panel bottom (layout pass 1); the pair a bit apart: in English the two texts ran into each other (layout pass 3); touching the moved «когда уже…» (w13 c)
 
     // gloom over her, her hands stop (wave 7 D: «"Настоящую".» over a calm face)
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::towel_reverse_bare_gloom, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });

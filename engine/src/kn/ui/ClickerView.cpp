@@ -183,6 +183,7 @@ void ClickerView::strike(glm::vec2 at, Hand hand) {
     const auto hit = mFight.hit(dice(), dice());
     mLastHit = Clock::now();
     mLastHand = hand;
+    if (hand == Hand::RIGHT) mRightHandUsed = true;
     mClicks.push_back(*mLastHit);
     const AString number = "-" + AString::number(int(std::lround(hit.amount)));
     mPopups.push_back({ .text = hit.crit ? number + "!" : number, .at = at, .crit = hit.crit, .since = Clock::now(),
@@ -339,10 +340,7 @@ ClickerView::Hand ClickerView::handOf(const APointerPressedEvent& event) {
     if (event.pointerIndex.isFinger()) return event.position.x < float(getSize().x) * 0.5f ? Hand::LEFT : Hand::RIGHT;
     // a mouse: its button. Both are clicked hard (the author's ~13 a second, story/tests/ClickerTest.cpp), and the one
     // who clicks only the left one is told about the right
-    if (event.asButton == AInput::RBUTTON) {
-        mRightButtonUsed = true;
-        return Hand::RIGHT;
-    }
+    if (event.asButton == AInput::RBUTTON) return Hand::RIGHT;
     if (mPhase == Phase::FIGHT && !mPausedAt) ++mLeftButtonHits;
     return Hand::LEFT;
 }
@@ -549,11 +547,9 @@ void ClickerView::drawHud(IRenderer& render) {
     const float size = u * 0.042f;
     text(render, { u * 0.04f, view.y - u * 0.05f - size }, "CPS: {:.1f}"_format(cps()), size, CPS_INK, false,
          AColor(0, 0, 0, 0.85f));
-    // and his strength over it: what the wins give (story::Energy)
-    if (mArgs.strength) {
-        text(render, { u * 0.04f, view.y - u * 0.05f - size * 2.25f }, "{}: {}"_format(tr("силы"), int(std::lround(*mArgs.strength + rewardShown() * mArgs.reward))),
-             size, STRENGTH_INK, false, AColor(0, 0, 0, 0.85f));
-    }
+    // and his strength over it, the base of a hit (what the wins give, story::Strength)
+    text(render, { u * 0.04f, view.y - u * 0.05f - size * 2.25f }, "{}: {}"_format(tr("силы"), int(std::lround(mArgs.damage + rewardShown() * mArgs.reward))),
+         size, STRENGTH_INK, false, AColor(0, 0, 0, 0.85f));
     if (inSequel()) return;
 
     if (mPhase == Phase::FADE_IN || mPhase == Phase::FIGHT) drawClock(render);
@@ -565,7 +561,7 @@ void ClickerView::drawHud(IRenderer& render) {
              u * 0.04f, AColor(1.f, 1.f, 1.f, a), true, AColor(0, 0, 0, 0.85f * a));
         return;
     }
-    if (mLeftButtonHits >= ONE_BUTTON && !mRightButtonUsed) {
+    if (mLeftButtonHits >= ONE_BUTTON && !mRightHandUsed) {
         // a mouse player on the left button alone: the right one is the other fist, until he clicks it
         const float a = 0.65f + 0.35f * std::sin(phaseTime() * 5.f);
         AColor ink = CPS_INK;
@@ -604,11 +600,29 @@ void ClickerView::placeIntro(ARenderContext ctx, bool shown) {
                 Font { res::url("fonts/" + mFontFile) }, FontSize { AMetric(size, AMetric::T_PX) }, TextColor { INTRO_INK },
                 ATextAlign::CENTER, Expanding { 1, 0 }, Margin { 0, 0, AMetric(below, AMetric::T_PX), 0 } };
         };
+        // the longest word must fit the width (a word is never broken: «НЕЛОВКОСТЬ» used to run off the screen);
+        // measured with the game's own font at 100 px and scaled, so the title stays as big as it can be
+        const auto fitted = [&](const AString& text, float size) {
+            constexpr unsigned REFERENCE = 100;
+            AFontStyle fs = mFont;
+            fs.size = REFERENCE;
+            float widest = 1.f;
+            AString word;
+            const auto flush = [&] {
+                if (!word.empty()) widest = std::max(widest, draw::textWidth(fs, word));
+                word.clear();
+            };
+            for (const auto c : text) {
+                if (c == U' ') flush(); else word += c;
+            }
+            flush();
+            return std::min(size, view.x * 0.88f * float(REFERENCE) / widest);
+        };
         if (mIntro) removeView(mIntro);
         mIntro = Vertical {
             SpacerExpanding {},
-            line(mArgs.intro->over, u * 0.06f, u * 0.015f),
-            line(mArgs.intro->title, u * 0.17f, 0),
+            line(mArgs.intro->over, fitted(mArgs.intro->over, u * 0.06f), u * 0.015f),
+            line(mArgs.intro->title, fitted(mArgs.intro->title, u * 0.17f), 0),
             SpacerExpanding {},
         } AUI_OVERRIDE_STYLE { Padding { 0, AMetric(view.x * 0.05f, AMetric::T_PX) } };
         addViewCustomLayout(mIntro);

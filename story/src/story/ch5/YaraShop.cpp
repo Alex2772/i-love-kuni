@@ -170,19 +170,19 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     // left of him and close under the box, the short tail up to his mouth (wave 5 D: from under the two heads it pointed
     // between them; wave 6 D: from 0.68 the clamped tail still ended in the gap)
     // layout pass 2: wider and right of the box, so it no longer lies on its bottom
-    co_await papik(Say { .text = "Блин. Грунт кончился. Надо за краской сгонять.", .at = Point { 0.3f, 0.75f }, .width = 0.29f, .tailAt = Point { 0.585f, 0.31f } });   // the tail up to his mouth: it ended between him and Yara (w20 c, two readers)   // narrower: the English one was a strip (w13 c); under the column, not right of it (w16 c)
+    co_await papik(Say { .text = "Блин. Грунт кончился. Надо за краской сгонять.", .at = Point { 0.3f, 0.75f }, .width = 0.29f, .tailAt = Point { 0.55f, 0.4f } });   // the tail up to his mouth: it ended between him and Yara (w20 c, two readers)   // narrower: the English one was a strip (w13 c); under the column, not right of it (w16 c)
     // both heads in the crop; her lines right above and below her face, his left of his (wave 6 D: «о. и мне» from the
     // top corner tailed toward his head, both readers asked whose lines these were)
     panel({ .rect = { 0.425f, 0.38f, 0.575f, 0.62f }, .bg = img::ch5::workshop_yara, .focus = { 0.7f, 0.42f }, .zoom = 1.6f });   // the row takes the rest of the page (w16 c)
-    co_await yara(Say { .text = "о. и мне. синий металлик на исходе.", .at = Point { 0.75f, 0.133f }, .tailAt = Point { 0.62f, 0.47f } });
+    co_await yara(Say { .text = "о. и мне. синий металлик на исходе.", .at = Point { 0.75f, 0.133f }, .tailAt = Point { 0.7125f, 0.45f } });
     // her «го» under his question and inside the frame (layout pass 1: at 0.925 it ran over the seam onto the car)
-    co_await papik(Say { .text = "Ну… погнали вместе?", .at = Point { 0.3f, 0.575f }, .width = 0.44f, .tailAt = Point { 0.3875f, 0.35f } });
-    co_await yara(Say { .text = "го. только Ирине скажу.", .at = Point { 0.3f, 0.86f }, .tailAt = Point { 0.74f, 0.62f } });   // the tail to her chin: it tailed into his hand (w28 p83); its centre left of his cloud (NoBoxRightOfOrAboveAnEarlierOne)
+    co_await papik(Say { .text = "Ну… погнали вместе?", .at = Point { 0.3f, 0.575f }, .width = 0.44f, .tailAt = Point { 0.35f, 0.425f } });
+    co_await yara(Say { .text = "го. только Ирине скажу.", .at = Point { 0.3f, 0.86f }, .tailAt = Point { 0.6375f, 0.7f } });   // the tail to her chin: it tailed into his hand (w28 p83); its centre left of his cloud (NoBoxRightOfOrAboveAnEarlierOne)
     // her face, not the coveralls: «не обидь её» has an owner
     panel({ .rect = { 0, 0.38f, 0.425f, 0.62f }, .bg = img::ch5::irina_look, .focus = { 0.62f, 0.5f } });   // the redrawn art has her at 0.7: the old crop showed the hood, her tails ended on it (w34 c p86)   // the row takes the rest of the page (w16 c)
-    co_await irina(Say { .text = "через час. и это…", .at = Point { 0.22f, 0.15f }, .width = 0.42f, .tailAt = Point { 0.65f, 0.3f } });   // a column in the corner over her shoulder, off her eye (w26 p83)
+    co_await irina(Say { .text = "через час. и это…", .at = Point { 0.22f, 0.15f }, .width = 0.42f, .tailAt = Point { 0.5625f, 0.275f } });   // a column in the corner over her shoulder, off her eye (w26 p83)
     // docs/CAST.md «Конфликт с Ириной»: her friend, and she is the one who will breathe paint with her afterwards
-    co_await irina(Say { .text = "не обидь её. мне с ней потом краской дышать.", .at = Point { 0.27f, 0.42f }, .join = true, .width = 0.5f, .tailAt = Point { 0.65f, 0.3f } });   // higher, off her crossed arms (w28 p83)
+    co_await irina(Say { .text = "не обидь её. мне с ней потом краской дышать.", .at = Point { 0.225f, 0.7f }, .join = true, .width = 0.5f, .tailAt = Point { 0.225f, 0.125f } });   // higher, off her crossed arms (w28 p83)
     // co_await narrate("Ирина, его сестра.", Point { 0.2f, 0.725f }, 0.36f);
     // the car on a big frame of its own, its lines on the garage wall; his question on his face, her answer by her and the
     // octopus (w16 c: on the bottom strip «бабушкина…» lay on him, «она плывёт» on the fish of the hood)
@@ -191,11 +191,11 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     // co_await narrate("Её машина. Аквариум на колёсах.", Point { 0.3f, 0.15f }, 0.54f);
     co_await yara(Say { .text = "бабушкина. расписала, чтоб не угнали. сигналки нет.", .at = Point { 0.36f, 0.15f }, .width = 0.34f, .tailAt = Point { 0.62f, 0.27f } });   // on the garage wall (w16 c)
     panel({ .rect = { 0.45f, 0.56f, 0.55f, 0.44f }, .bg = img::ch5::oka_aquarium, .focus = { 0.81f, 0.3f }, .zoom = 1.8f });   // his face (w16 c)
-    co_await papik(Say { .text = "Она едет?", .at = Point { 0.22f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.33f } });   // on the sky left of his face (w16 c)
+    co_await papik(Say { .text = "Она едет?", .at = Point { 0.22f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.425f, 0.2875f } });   // on the sky left of his face (w16 c)
     panel({ .rect = { 0, 0.56f, 0.45f, 0.44f }, .bg = img::ch5::oka_aquarium, .focus = { 0.6f, 0.42f }, .zoom = 1.4f });   // her and the octopus (w16 c)
-    co_await yara(Say { .text = "она плывёт", .at = Point { 0.24f, 0.16f }, .width = 0.44f, .tailAt = Point { 0.43f, 0.36f } });   // the chain up by her face, the octopus free (w31 c p86)   // left of her face, lower than his question across the gutter (w16 c)
+    co_await yara(Say { .text = "она плывёт", .at = Point { 0.24f, 0.16f }, .width = 0.44f, .tailAt = Point { 0.475f, 0.2875f } });   // the chain up by her face, the octopus free (w31 c p86)   // left of her face, lower than his question across the gutter (w16 c)
     // a pun on herself, the law school she dropped («плавать» on an exam): her jokes are a beat too much (the test reader)
-    co_await yara(Say { .text = "как я на сессии", .at = Point { 0.23f, 0.37f }, .join = true, .width = 0.44f, .noTail = true });
+    co_await yara(Say { .text = "как я на сессии", .at = Point { 0.25f, 0.775f }, .join = true, .width = 0.44f, .tailAt = Point { 0.225f, 0.1625f } });
 
     // her stake: the parents. The declined call is the first time it shows; she says it out loud in 5.7 («Кружок»)
     page();

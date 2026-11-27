@@ -167,14 +167,14 @@ struct MoscowInvite {   // «приезжай ты» — «в твой двор�
 using Moscow = std::variant<MoscowNotOffered, MoscowLater, MoscowBuy, MoscowInvite>;
 // «(купить билет, прямо сейчас)» is not bought at once: the fear of the move stands in the way (a clicker, ch7/Nika.cpp).
 // Beaten, the ticket (MoscowBuy); lost or let win, it is «посмотрим» after all (MoscowLater). After the workshop (he went:
-// Moment::LAZINESS_BEATEN) the one after it lands on the arena: «одиночество», a boss beaten only at ~50 clicks a second
+// Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH) the one after it lands on the arena: «одиночество», a boss beaten only at ~50 clicks a second
 // with all his strength (story/tests/ClickerTest.cpp): the airbrush keeps him here (author 2026-11-25)
 struct MoscowTry {};
 using MoscowOffer = std::variant<MoscowTry, MoscowLater, MoscowInvite>;
-inline constexpr kn::clicks::Foe MOVE { .hp = 2700, .regen = 22 };      // a calm hand only just, as «лень»
-inline constexpr kn::clicks::Foe ALONE { .hp = 4000, .regen = 660 };    // nobody without a program: the «читериш?» achievement
+inline constexpr kn::clicks::Foe MOVE { .hp = 2700, .regen = 22 };      // one for both ways, made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
+inline constexpr kn::clicks::Foe ALONE { .hp = 4000, .regen = 792 };   // made for 15 strength (the least with the workshop): nobody without a program, ~50 clicks a second
 struct MoveBeaten {   // «переезд» down: stronger for it, as after every win
-    static constexpr int energy = Energy::MOSCOW;
+    static constexpr int strength = Strength::MOSCOW;
 };
 
 // 7.8 «мяу» on his phone in Moscow: «кто это?»

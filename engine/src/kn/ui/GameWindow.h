@@ -15,6 +15,7 @@
 #include "kn/Director.h"
 #include "kn/Save.h"
 #include "kn/ui/GameView.h"
+#include "kn/ui/PauseSky.h"
 #include "kn/ui/Veil.h"
 
 namespace kn {
@@ -121,6 +122,14 @@ public:
     /// After handle(): a focus on the page there would take the race's controls away (it is under the race).
     void focusOnTop();
     void closeGameMenu();
+    /// Out of the game menu, wherever to: its loop and its sky go, the story's music comes back.
+    void leavePause();
+    /// The game menu goes bloody (ui::BLOODY_PAUSE): her disfigured face is under it (the horror rounds of «На краю
+    /// контекста»), a page of hers in a horror chapter (Director::kuniInHorror), or she is sure to die on this playthrough
+    /// (kn::doom()).
+    [[nodiscard]] bool bloodyMenu() const;
+    /// The minigame waiting under the game menu (a fight, the table), shown under its sky; the race has no sky.
+    [[nodiscard]] _<AView> pausedMinigame() const;
     void showHistory();
     void showSaveLoad(bool save);
     void showChapters();   // the saves the game makes itself at the start of every chapter
@@ -193,6 +202,8 @@ private:
     _<AViewContainer> mOverlay;   // menus / choices / ending card
     _<AView> mHud;                // quick menu strip
     _<ui::AchievementLayer> mAchievements;   // «получено достижение» cards at the bottom (kn::achievement)
+    _<ui::PauseSky> mMenuSky;    // under every screen opened from the main menu (its own sky, ui::MENU_SKY); the screens only darken it
+    _<ui::PauseSky> mPauseSky;   // under every screen of the game menu while its loop plays (Audio::pause)
     _<ui::Veil> mVeil;            // the black of throughBlack, over everything
     _<AViewContainer> mAside;     // the buttons beside a gesture (Option::gesture): under the page, the page stays live
     _<AViewContainer> mSkipSlot;  // the «Пропуск» button of the strip (empty before the first ending)

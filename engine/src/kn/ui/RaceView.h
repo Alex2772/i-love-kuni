@@ -22,6 +22,7 @@
 #include "kn/ImageCache.h"
 #include "kn/Race.h"
 #include "kn/Story.h"
+#include "kn/ui/RaceSound.h"
 
 #include <chrono>
 #include <functional>
@@ -61,6 +62,8 @@ public:
     [[nodiscard]] bool covers() const;
     /// Called when covers() changes, after the frame it changed on.
     std::function<void(bool covers)> onCovers;
+    /// Called once, the moment the speedometer shows kart::FAST_KMH (args().fastAchievement).
+    std::function<void()> onFast;
 
     /// "fade_in", "countdown", "race", "finish", "fade_out" or "done".
     [[nodiscard]] AString phaseName() const;
@@ -68,9 +71,6 @@ public:
     [[nodiscard]] const RaceArgs& args() const noexcept { return mArgs; }
     [[nodiscard]] unsigned frames() const noexcept { return mFrames; }
     [[nodiscard]] bool touchControls() const noexcept { return mTouch; }
-
-    /// What the engine sound (made on the fly) reads on the audio thread.
-    struct EngineVoice;
 
 private:
     enum class Phase { FADE_IN, COUNTDOWN, RACE, FINISH, FADE_OUT, DONE };
@@ -156,6 +156,18 @@ private:
     } mCamera;
 
     _<EngineVoice> mEngine;   // the parameters the engine sound reads on the audio thread
+
+    /// A point of the world as the camera hears it.
+    struct Heard {
+        float pan = 0;       // −1 left … 1 right
+        float gain = 0;      // 0..1 by the distance
+        float behind = 0;    // 0 in front … 1 right behind
+        float distance = 0;  // metres
+    };
+    [[nodiscard]] Heard heard(glm::vec3 at) const;
+    /// Every kart's engine put where the camera hears it, with the Doppler shift of its speed relative to hers
+    /// (EngineVoice::karts).
+    void updateEars();
 
     /// The next frame, every frame: asked for after this one is drawn (see render).
     void keepDrawing();

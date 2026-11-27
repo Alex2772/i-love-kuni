@@ -37,8 +37,14 @@ void GameWindow::openGameMenu() {
     if (mState == "minigame" && mRace) mRace->setPaused(true);
     if (mState == "minigame" && mClicker) mClicker->setPaused(true);
     captureShot();   // before the menu covers the page
-    // the story's music waits under the menu, a quiet loop in its place; the race goes on under it, only quieter
-    mAudio->pause(mState == "minigame" && mRace ? MenuSound { PauseDuck {} } : MenuSound { PauseBed { mDirector.pauseMusic() } });
+    if (mState == "minigame" && mRace) {
+        mAudio->pause(PauseDuck {});   // the race goes on under the menu, only quieter
+    } else {
+        // the story's music waits under the menu, a quiet loop in its place, and its sky behind the buttons
+        const auto& theme = bloodyMenu() ? ui::BLOODY_PAUSE : ui::CALM_PAUSE;
+        mAudio->pause(PauseBed { theme.music });
+        mPauseSky = _new<ui::PauseSky>(theme.sky);
+    }
     mFromGame = true;
     showGameMenu();
 }
@@ -55,13 +61,14 @@ void GameWindow::showGameMenu() {
         title(tr("Меню")),
         ui::mangaButton(mFont, tr("Продолжить"), [this] { closeGameMenu(); }),
         ui::mangaButton(mFont, tr("История"), [this] { showHistory(); }),
+        ui::mangaButton(mFont, tr("Концовки и достижения"), [this] { showEndings(); }),
         ui::mangaButton(mFont, tr("Сохранить"), [this] { showSaveLoad(true); }),
         ui::mangaButton(mFont, tr("Загрузить"), [this] { showSaveLoad(false); }),
         ui::mangaButton(mFont, tr("К началу главы…"), [this] { showChapters(); }),
         ui::mangaButton(mFont, tr("Настройки"), [this] { showSettings(); }),
         ui::mangaButton(mFont, tr("Главное меню"), [this] {
             autosave();   // "Продолжить" in the main menu brings the player right here
-            showMenu();
+            throughBlack([this] { showMenu(); });
         }),
     };
     if (race) {
@@ -77,6 +84,15 @@ void GameWindow::showGameMenu() {
         // the paused race stays under the menu
         setOverlay(Stacked { mRace, Stacked { std::move(menu) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { ui::SHADE } } }
                        AUI_OVERRIDE_STYLE { Expanding() });
+        return;
+    }
+    if (mPauseSky) {
+        // the see-through sky of the pause is under every screen of the menu, over the paused page or minigame (setOverlay)
+        if (face.empty()) {
+            setOverlay(Stacked { std::move(menu) } AUI_OVERRIDE_STYLE { Expanding() });
+        } else {
+            setOverlay(Stacked { _new<MenuFace>(mGame, face) AUI_OVERRIDE_STYLE { Expanding() }, std::move(menu) } AUI_OVERRIDE_STYLE { Expanding() });
+        }
         return;
     }
     if (mClicker && mDirector.wait() == Wait::CHOICE && mDirector.choiceStyle().clicker) {
@@ -101,14 +117,24 @@ void GameWindow::showGameMenu() {
 
 void GameWindow::restartRace() {
     mFromGame = false;
-    mAudio->resume();
+    leavePause();
     const RaceArgs args = mRace->args();
     showRace(args);   // a new race from the black, the old one goes with its view
 }
 
+bool GameWindow::bloodyMenu() const {
+    const bool disfigured = !mGame->menuFaceId().empty();   // her twin of the nursery under the menu (MenuFace)
+    return disfigured || mDirector.kuniInHorror() || mDirector.doomed();
+}
+
+void GameWindow::leavePause() {
+    mAudio->resume();
+    mPauseSky = nullptr;
+}
+
 void GameWindow::closeGameMenu() {
     mFromGame = false;
-    mAudio->resume();
+    leavePause();
     if (mRace && mDirector.wait() == Wait::CHOICE && mDirector.choiceStyle().race) {
         // back to the same race, where it stopped
         mState = "minigame";

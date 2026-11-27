@@ -70,6 +70,7 @@ void GameWindow::showMenu() {
     mState = "menu";
     mFromGame = false;
     dropMinigame();   // «В главное меню» from a paused race: its engine stops with it, the menu has no way back into it
+    leavePause();
     mAudio->music("menu");
     _<AViewContainer> menu = Vertical {
         Label { mConfig.menuTitle } AUI_OVERRIDE_STYLE { mFont, FontSize { 40_pt }, TextColor { AColor::WHITE },
@@ -92,7 +93,7 @@ void GameWindow::showMenu() {
         if (!mPersist.unlocks.contains(x.unlock)) continue;   // a fresh machine sees none of them
         menu->addView(ui::mangaButton(mFont, tr(x.label), [this, entry = x.entry] { throughBlack([this, entry] { newGame(entry); }); }));
     }
-    menu->addView(ui::mangaButton(mFont, tr("Концовки"), [this] { showEndings(); }));
+    menu->addView(ui::mangaButton(mFont, tr("Концовки и достижения"), [this] { showEndings(); }));
     menu->addView(ui::mangaButton(mFont, tr("Настройки"), [this] { showSettings(); }));
     if (!mLastError.empty()) {
         menu->addView(AText::fromString(tr("Ошибка в сюжете:") + " " + AString(mLastError)) AUI_OVERRIDE_STYLE {
@@ -102,7 +103,7 @@ void GameWindow::showMenu() {
         menu->addView(Label { mConfig.menuVersion } AUI_OVERRIDE_STYLE {
             FontSize { 9_pt }, TextColor { ui::DIM_TEXT }, ATextAlign::CENTER, Margin { 18_dp, 0, 0, 0 } });
     }
-    setOverlay(Stacked { ui::centeredScroll(menu) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { ui::SHADE } });
+    setOverlay(Stacked { ui::centeredScroll(menu) } AUI_OVERRIDE_STYLE { Expanding() });
 }
 
 void GameWindow::showWelcome() {
@@ -308,6 +309,11 @@ void GameWindow::showRace(const RaceArgs& args) {
         }));
     });
     view->setExpanding();
+    // the card the moment the speedometer shows 200, not at the finish
+    view->onFast = [this, id = args.fastAchievement] {
+        if (const auto it = std::ranges::find(mConfig.achievements, id, [](const Achievement& a) { return AString(a.id); });
+            it != mConfig.achievements.end()) award(*it);
+    };
     // the page under a race is never seen: not drawn either (it was a third of the frame, docs/STORY_API.md «Миниигры»)
     view->onCovers = [this](bool covers) { mGame->setVisibility(covers && mRace ? Visibility::INVISIBLE : Visibility::VISIBLE); };
     mRace = view;
@@ -334,6 +340,7 @@ void GameWindow::showClicker(const ClickerArgs& args) {
     }
     auto view = _new<ui::ClickerView>(std::move(shownArgs), mConfig.fontFile, mAudio, [this](clicks::Outcome outcome) {
         mState = "choice";
+        if (mClicker && mClicker->beatenLeftHanded()) award(mConfig.machine.leftHandOnly);
         chooseOption(size_t(outcome));   // the options of kn::clicker are in the order of the enum
         if (mState != "game" || mOverlay->getViews().size() != 0) return;   // the story asked for something else at once
         setOverlay(ui::fadeFromBlack([this] {

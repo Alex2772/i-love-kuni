@@ -202,7 +202,7 @@ struct Result {
     bool last = false;        // Kuni came last: every bot is ahead of her
     unsigned frames = 0;      // frames drawn from the countdown to the finish (the «Frames: N» counter)
     bool laggy = false;       // frames / seconds was under LAGGY_FPS
-    bool fast = false;        // the speedometer showed FAST_KMH at least once (only in an air pocket: see SLIP_BOOST)
+    bool fast = false;        // the speedometer showed FAST_KMH at least once (to the end of the finish card) (only in an air pocket: see SLIP_BOOST)
 
     bool operator==(const Result&) const = default;
 };

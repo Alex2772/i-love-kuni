@@ -1310,8 +1310,8 @@ def crash(vel=0.5, seed=1):
     return sos_filter(noise(n, seed), "highpass", 5000, 2) * np.exp(-t_axis(n) / 0.6) * vel
 
 
-def ending():
-    """Credits song: see the section comment above."""
+def ending_old():
+    """The previous credits song (E-major piano-pop band): see the section comment above. Kept as `ending_old`."""
     spb = END_SPB
     at = lambda beat: beat * spb
     rng = np.random.default_rng(1)
@@ -1387,6 +1387,97 @@ def ending():
                 tl.add(piano(m, ln * spb * 0.95, 0.5), at(beat) + k * 0.02, 0.3, -0.3 + 0.2 * k)
     music = circ_filter(tl.loop(), "highpass", 35, 2)
     return reverb(music, reverb_ir(2.0, damp_hz=5000, seed=7), wet=0.22)
+
+
+# ============================================================== ending song, v2 (credits page)
+# 88 bpm ballad in C, 28 bars = 76.4 s, one play under the credits roll:
+#   intro   2  the 03:47 motif alone on a bell (C Eb E G), a clock tick per beat, a quiet pad
+#   theme A 8  PROG_A: piano arpeggios, low strings, MEL_A on a solo violin: the theme as she is
+#   theme B 8  MEL_B on flute + low strings, brushes, a soft kick on 1 and "and of 3"
+#   theme A 8  the full band: violin + flute an octave up, kick/snare, Kuni's collar bell on 2 and 4
+#   outro   2  the motif turns major (C E F G), Fmaj9 -> Cmaj9 on glass and pads, bells sparkle up and hang (no cadence)
+
+def ending():
+    """Credits song: see the section comment above."""
+    bpm = 88
+    spb = 60 / bpm
+    bar = 4 * spb
+    tl = Timeline(28 * bar)
+    rng = np.random.default_rng(5)
+    at = lambda b, beat=0: (b * 4 + beat) * spb
+    violin = lambda m, d, v: strings(m, d, v, attack=0.1, rel=0.5, solo=True, seed=3)
+    flute_ = lambda m, d, v: flute(m, d, v, seed=5)
+
+    def prog(b0, n_bars):
+        """PROG_A looped: [(bar, beat, beats, voicing, bass root)]"""
+        out = []
+        for i in range(n_bars):
+            for _, beat, ln, name in segments([PROG_A[i % 4]]):
+                v, root = CH[name]
+                out.append((b0 + i, beat, ln, sorted(v), root))
+        return out
+
+    def accompany(b0, n_bars, strings_gain, brush=False, collar=False):
+        for bi, beat, ln, v, root in prog(b0, n_bars):
+            for e in range(int(ln * 2)):  # eighth arpeggio up and down the voicing
+                tl.add(piano(v[(0, 1, 2, 3, 2, 1, 2, 3)[e % 8]], 0.5 * spb * 2.2, 0.5 * rng.uniform(0.85, 1.0)),
+                       at(bi, beat + e * 0.5) + human(rng, 0.004), 0.3, -0.2 + 0.1 * (e % 4))
+            for k, m in enumerate(v):
+                tl.add(strings(m, ln * spb, 0.45, attack=0.5, rel=0.9, voices=3, seed=k), at(bi, beat), strings_gain)
+            tl.add(soft_bass(root - 12 if root > 38 else root, ln * spb * 0.97, 0.7), at(bi, beat), 0.45)
+        for bi in range(n_bars if brush else 0):
+            for e in range(8):
+                tl.add(hat(0.28 if e % 2 else 0.4, bi * 8 + e), at(b0 + bi, e * 0.5), 0.35)
+        for bi in range(n_bars if collar else 0):  # Kuni's collar bell on 2 and 4, a tone apart each bar
+            for beat in (1, 3):
+                tl.add(bell(100 + (bi % 2) * 2, 0.4, 0.55), at(b0 + bi, beat), 0.16, 0.35)
+
+    def melody(notes, b0, inst, gain, pan_=0.05):
+        for bi, barn in enumerate(notes):
+            for b, m, ln in barn:
+                tl.add(inst(m, ln * spb * 0.95, 0.72 * rng.uniform(0.9, 1.0)), at(b0 + bi, b) + human(rng, 0.006), gain, pan_)
+
+    # intro
+    for i, d in enumerate((0, 3, 4, 7)):
+        tl.add(bell(72 + d, 1.4 * spb, 0.7), at(0, i), 0.45, 0.15)
+    for i in range(8):
+        tl.add(woodblock(False, 0.2, i), at(0, i), 0.35)
+    for m in (48, 55, 60, 64):
+        tl.add(pad(m, 2 * bar, 0.4, attack=0.8, rel=1.5, seed=m), at(0), 0.16)
+    # theme A
+    accompany(2, 8, 0.05)
+    melody(MEL_A, 2, violin, 0.6)
+    # theme B
+    accompany(10, 8, 0.08, brush=True)
+    melody(MEL_B, 10, flute_, 0.5, 0.15)
+    melody(MEL_B, 10, lambda m, d, v: strings(m - 12, d, v * 0.8, attack=0.2, rel=0.5, voices=2, seed=9), 0.25, -0.15)
+    for b in range(10, 18):
+        tl.add(kick(0.55), at(b, 0), 0.4)
+        tl.add(kick(0.45), at(b, 2.5), 0.3)
+    # theme A again, the full band
+    accompany(18, 8, 0.1, brush=True, collar=True)
+    for b in range(18, 26):
+        tl.add(kick(0.6), at(b, 0), 0.45)
+        tl.add(snare(0.4, b), at(b, 1), 0.3)
+        tl.add(kick(0.5), at(b, 2.5), 0.35)
+        tl.add(snare(0.4, b + 40), at(b, 3), 0.3)
+    melody(MEL_A, 18, violin, 0.55)
+    melody([[(b, m + 12, ln) for b, m, ln in bar_] for bar_ in MEL_A], 18, flute_, 0.26, 0.25)
+    tl.add(crash(0.4, 4), at(18), 0.3)
+    # outro
+    for i, d in enumerate((0, 4, 5, 7)):
+        tl.add(bell(72 + d, 1.4 * spb, 0.75), at(26, i), 0.5, 0.15)
+    for m in (53, 57, 60, 64, 67):
+        tl.add(glass(m, 4 * spb, 0.5, attack=0.3, rel=2.0), at(26), 0.16)
+        tl.add(pad(m, 4 * spb, 0.5, attack=0.4, rel=2.0, seed=m), at(26), 0.12)
+    for m in (48, 55, 60, 64, 71):
+        tl.add(glass(m, 7 * spb, 0.5, attack=0.4, rel=3.0), at(27), 0.15)
+        tl.add(pad(m, 7 * spb, 0.5, attack=0.4, rel=3.0, seed=m + 1), at(27), 0.12)
+    for i, m in enumerate((84, 88, 91, 95, 98, 103)):
+        tl.add(bell(m, 3.0, 0.55), at(27, i * 0.5), 0.22, -0.3 + 0.12 * i)
+    tl.add(soft_bass(36, 6 * spb, 0.6), at(27), 0.3)
+    x = circ_filter(tl.loop(), "highpass", 35, 2)
+    return reverb(x, reverb_ir(2.6, damp_hz=5000, seed=7), wet=0.28)
 
 
 # ============================================================== game: the fast minigame loop (was the first tic-tac-toe loop)
@@ -2490,7 +2581,8 @@ LOOPS = {  # name: (fn, target LUFS)
     "doubt": (doubt, -17.0),
     "pause": (pause, -35.0),  # pause-menu bed everywhere else: a quiet heaven, choir, glass, a harp in the last third
     "pause_dark": (pause_dark, -35.0),  # pause-menu bed for «На краю контекста»: cellos, sub drone, far organ howls
-    "ending": (ending, -16.0),
+    "ending_old": (ending_old, -16.0),
+    "ending": (ending, -17.0),
     "game": (game, -16.0),
     "tictactoe": (tictactoe, -17.0),
     "fireplace": (fireplace, -20.0),

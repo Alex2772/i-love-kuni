@@ -4,7 +4,10 @@
 #include <AUI/Audio/ISoundInputStream.h>
 #include <AUI/Logging/ALogger.h>
 
+#include <AUI/Audio/AAudioFormat.h>
+
 #include <algorithm>
+#include <cmath>
 #include <span>
 
 using namespace std::chrono_literals;
@@ -90,6 +93,64 @@ private:
     }
 };
 
+/// A sound heard from one place (Audio::sound with Placed): the file mixed down to mono and laid over the two ears by
+/// kn::ears, times the gain; stereo F32 out. The place is fixed for the whole sound: one-shots are short.
+class PlacedStream : public ISoundInputStream {
+public:
+    PlacedStream(_<ISoundInputStream> source, Placed where)
+      : mSource(std::move(source)), mFormat(mSource->info()), mEars(ears(where.pan)) {
+        const float gain = std::isfinite(where.gain) ? std::clamp(where.gain, 0.f, 1.f) : 0.f;
+        mEars.left *= gain;
+        mEars.right *= gain;
+    }
+
+    AAudioFormat info() override {
+        return { .channelCount = AChannelFormat::STEREO, .sampleRate = mFormat.sampleRate, .sampleFormat = ASampleFormat::F32 };
+    }
+
+    size_t read(char* dst, size_t size) override {
+        if (mEnded) return 0;
+        const size_t channels = std::max<size_t>(1, size_t(mFormat.channelCount));
+        const size_t inFrame = aui::audio::bytesPerSample(mFormat.sampleFormat) * channels;
+        const size_t frames = size / (2 * sizeof(float));
+        mRaw.resize(frames * inFrame);
+        size_t got = 0;
+        while (got < mRaw.size()) {
+            const size_t r = mSource->read(mRaw.data() + got, mRaw.size() - got);
+            if (r == 0) break;
+            got += r;
+        }
+        const size_t gotFrames = got / inFrame;
+        mSamples.resize(gotFrames * channels);
+        aui::audio::convertSampleFormat(mFormat.sampleFormat, ASampleFormat::F32, mRaw.data(), reinterpret_cast<char*>(mSamples.data()),
+                                        mSamples.size());
+        auto* out = reinterpret_cast<float*>(dst);
+        for (size_t i = 0; i < gotFrames; ++i) {
+            float mono = 0;
+            for (size_t c = 0; c < channels; ++c) mono += mSamples[i * channels + c];
+            mono /= float(channels);
+            out[2 * i] = mono * mEars.left;
+            out[2 * i + 1] = mono * mEars.right;
+        }
+        if (gotFrames == 0) return 0;
+        if (gotFrames < frames) {
+            // the end in the middle of a block: the rest is silence and the next read ends it (a short read the resampler
+            // would pad with the old data of its buffer)
+            std::fill(out + 2 * gotFrames, out + 2 * frames, 0.f);
+            mEnded = true;
+        }
+        return frames * 2 * sizeof(float);
+    }
+
+private:
+    _<ISoundInputStream> mSource;
+    AAudioFormat mFormat;
+    Ears mEars;
+    bool mEnded = false;
+    std::vector<char> mRaw;
+    std::vector<float> mSamples;
+};
+
 /// Tracks that are one piece of music in different arrangements: same tempo, same length, rendered together by
 /// tools/music. Keep in sync with docs/AUDIO.md.
 const std::vector<std::vector<AString>> SYNC_GROUPS = {
@@ -104,14 +165,23 @@ const std::vector<AString>* groupOf(const AString& id) {
 }
 }   // namespace
 
-_<IAudioPlayer> Audio::open(const char* dir, const AString& id, bool loop) {
+Ears ears(float pan) noexcept {
+    // the far ear keeps a fifth of the power at the very side: hard-panned to silence sounds like a broken headphone
+    constexpr float SPREAD = 0.8f;
+    const float p = std::isfinite(pan) ? std::clamp(pan, -1.f, 1.f) * SPREAD : 0.f;
+    return { .left = std::sqrt(1 - p), .right = std::sqrt(1 + p) };
+}
+
+_<IAudioPlayer> Audio::open(const char* dir, const AString& id, bool loop, AOptional<Placed> where) {
     const AString path = "{}/{}.ogg"_format(dir, id);
     if (!res::exists(path)) {
         ALogger::warn("Audio") << "missing " << path;
         return nullptr;
     }
     try {
-        return IAudioPlayer::fromStream(_new<StutterStream>(res::url(path), loop, mStutter));
+        _<ISoundInputStream> stream = _new<StutterStream>(res::url(path), loop, mStutter);
+        if (where) stream = _new<PlacedStream>(std::move(stream), *where);
+        return IAudioPlayer::fromStream(std::move(stream));
     } catch (const AException& e) {
         ALogger::err("Audio") << "can't open " << path << ": " << e;
         return nullptr;
@@ -339,10 +409,14 @@ void Audio::forgetParked() {
     mParked.clear();
 }
 
-void Audio::sound(const AString& id) {
+void Audio::sound(const AString& id) { play(id, std::nullopt); }
+
+void Audio::sound(const AString& id, Placed where) { play(id, where); }
+
+void Audio::play(const AString& id, AOptional<Placed> where) {
     if (mMuted || mDisabled) return;
     std::erase_if(mSounds, [](const auto& s) { return s->playbackStatus() != IAudioPlayer::PlaybackStatus::PLAYING; });
-    if (auto p = open("sound", id)) {
+    if (auto p = open("sound", id, false, where)) {
         p->setVolume(aui::audio::VolumeLevel(unsigned(mSoundVolume * mVeil * 256.f)));
         p->play();
         mSounds.push_back(std::move(p));

@@ -60,17 +60,21 @@ Scene<> joke(Ledger& L) {
                                     { .from = KID, .text = "раскажи шутку", .time = "01:09" },
                                     { .from = KID, .text = "ау", .time = "01:12" },
                                     { .from = KID, .text = "ауууу", .time = "01:12" },
-                                    { .from = KID, .text = "чо не отвечаеш", .time = "01:21" } }),
+                                    { .from = KID, .text = "чо не отвечаеш", .time = "01:21" },
+                                    { .from = KID, .text = "куни это типа пиздолиз))) ахахах", .time = "01:34" } }),
                 1.2f, { 0.6f, 0.4f });
     co_await kuni(Say { .text = "опять малолетки пишут", .kind = BubbleKind::WHISPER, .at = Point { 0.27f, 0.15f }, .width = 0.42f, .tailAt = Point { 0.55f, 0.4f } });
     const auto joke = co_await choose<invRace::Joke>(L, {
         { .text = "(рассказать шутку)", .pick = invRace::JokeTold {} },
         { .text = "«я тебе чё, цирк по вызову? загугли, хз)»", .pick = invRace::JokeRefused {} },
+        { .text = "«куни — от Kuni. а не от того, что ты нагуглил. делай уроки)»", .pick = invRace::JokeName {} },
     });
     if (std::holds_alternative<invRace::JokeRefused>(joke) && !L.broken.has(Habit::FIRM)) achievement(achievements::REFUSED);
-    const AString answer = std::holds_alternative<invRace::JokeTold>(joke)
-                               ? "У кошек есть два режима: «тыгыдык» в три часа ночи и «я мёртвый коврик» весь следующий день"
-                               : "я тебе чё, цирк по вызову? загугли, хз)";
+    const AString answer = match(
+        joke,
+        [](invRace::JokeTold) -> AString { return "У кошек есть два режима: «тыгыдык» в три часа ночи и «я мёртвый коврик» весь следующий день"; },
+        [](invRace::JokeRefused) -> AString { return "я тебе чё, цирк по вызову? загугли, хз)"; },
+        [](invRace::JokeName) -> AString { return "куни — от Kuni. а не от того, что ты нагуглил. делай уроки)"; });
     // the camera turns: from above, her answer on the phone in her hand (phone_bed_close is on the next two pages:
     // Story.NoFrameIsStuckForThreePages)
     const Rect r { 0, 0.55f, 1, 0.45f };
@@ -78,6 +82,10 @@ Scene<> joke(Ledger& L) {
     panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = CLOSE.flat, .focus = { 0.5f, 0.5f }, .silent = true });
     screen(sc::chat("02:40", { { .from = "Куни", .text = answer, .time = "02:40" } }));
     panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = img::inv2::phone_bed_top, .focus = { 0.55f, 0.5f } });
+    if (std::holds_alternative<invRace::JokeName>(joke)) {
+        co_await kuni(Say { .text = "каждый второй. каждый.", .kind = BubbleKind::THOUGHT, .at = Point { 0.73f, 0.18f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.45f } });
+        co_return;
+    }
     if (std::holds_alternative<invRace::JokeTold>(joke)) {
         co_await kuni(Say { .text = "надеюсь, я удовлетворила его запрос", .kind = BubbleKind::WHISPER, .at = Point { 0.27f, 0.2f }, .width = 0.44f, .tailAt = Point { 0.5f, 0.45f } });
         co_return;
@@ -223,13 +231,13 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     music("game");
     minigame(true, "Star Drift", MinigameBy::KUNI);
     page();
-    const auto race = co_await kn::race({ .road = img::race::road, .sky = img::race::sky, .kart = img::race::kart, .air = img::race::air, .title = "Star Drift" });
+    const auto race = co_await kn::race({ .road = img::race::road, .sky = img::race::sky, .kart = img::race::kart, .air = img::race::air, .title = "Star Drift",
+                                  .fastAchievement = AString(achievements::EARS_BACK.id) });
     minigame(false);
     // right as the race ends: first across the line, on so few frames
     if (race.first && optimized(race)) achievement(achievements::OPTIMIZED_CAT);
     if (race.first && race.frames >= WASTEFUL_CAT_FRAMES) achievement(achievements::WASTEFUL_CAT);
     if (race.last) achievement(achievements::GIRLS_DONT_PLAY);
-    if (race.fast) achievement(achievements::EARS_BACK);
     // back to her night: «night_kuni» goes on from where the race cut in (kn::Audio resumes it within the chapter)
     music("night_kuni");
     L.apply(invRace::Raced {});

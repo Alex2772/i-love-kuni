@@ -161,6 +161,17 @@ AOptional<Director::Entry> GameWindow::resolve(const AString& entry) const {
 
 void GameWindow::setOverlay(_<AView> content) {
     mOverlay->removeAllViews();
+    if (content && mPauseSky) {
+        // the menu's see-through sky under all of its screens, over the paused game: the fight or the table, if one is on
+        if (auto game = pausedMinigame()) mOverlay->addView(std::move(game));
+        mOverlay->addView(mPauseSky);
+    } else if (content && !mFromGame && (mState == "menu" || mState == "settings" || mState == "chapters" ||
+                                         mState == "endings" || mState == "load" || mState == "confirm")) {
+        // the main menu's night stays under the screens that open from it (they darken it with their own shade)
+        if (!mMenuSky) mMenuSky = _new<ui::PauseSky>(ui::MENU_SKY);
+        mMenuSky->setGain(mState == "menu" ? 1.f : 3.5f);
+        mOverlay->addView(mMenuSky);
+    }
     mAside->removeAllViews();   // a gesture's buttons go with any screen change; showInteraction puts them back
     mAside->setVisibility(Visibility::GONE);
     if (content) {
@@ -176,6 +187,13 @@ void GameWindow::setOverlay(_<AView> content) {
     const bool minigame = mState == "minigame";
     mHud->setVisibility(mState == "game" || mState == "choice" || minigame ? Visibility::VISIBLE : Visibility::GONE);
     mSkipSlot->setVisibility(minigame ? Visibility::GONE : Visibility::VISIBLE);
+}
+
+_<AView> GameWindow::pausedMinigame() const {
+    if (mDirector.wait() != Wait::CHOICE) return nullptr;
+    if (mClicker && mDirector.choiceStyle().clicker) return mClicker;
+    if (mTicTacToe && mDirector.choiceStyle().ticTacToe) return mTicTacToe;
+    return nullptr;
 }
 
 void GameWindow::throughBlack(std::function<void()> act) {
@@ -235,7 +253,7 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
     mSeenPages = 0;
     mSkimming = false;   // the chapter did not start under the skip mode here
     mState = "game";
-    mAudio->resume();   // loaded from the game menu: its loop off, whatever the save plays comes in
+    leavePause();   // loaded from the game menu: whatever the save plays comes in
     dropMinigame();   // a race paused under the game menu must not hide the chapter loaded over it
     setOverlay(nullptr);
     bool fresh = slot.position == Position {};

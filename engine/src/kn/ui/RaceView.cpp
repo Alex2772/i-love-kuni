@@ -3,6 +3,7 @@
 #include "kn/Audio.h"
 #include "kn/Lang.h"
 #include "kn/layout/BubbleText.h"
+#include "kn/ui/RaceSound.h"
 #include "kn/ui/render/Draw.h"
 
 #include <AUI/GL/Framebuffer.h>
@@ -61,7 +62,13 @@ const bool FRAME_LOG = [] {
     const char* v = std::getenv("KN_FRAME_LOG");
     return v && *v == '1';
 }();   // the time of every frame into the log (render)
-constexpr float ENGINE_GAIN = 0.42f * 0.8f;   // the engine's voice, 20 % under what it was first made with
+// how the bots are heard from the camera (RaceView::updateEars): full up to HEAR_NEAR metres, then falling as 1/distance,
+// gone at HEAR_FAR, a little under her own engine (which is always full and in the middle: she sits in it)
+constexpr float HEAR_NEAR = 5, HEAR_FAR = 90, BOT_GAIN = 0.75f;
+// the Doppler shift: the karts go only a few m/s against each other, so the speed of sound is far slower than the real one
+// (343 m/s): 5 m/s closer is ~3 semitones up; DOPPLER_PITCH bounds it (a bot rammed from behind, a teleport)
+constexpr float DOPPLER_SOUND_SPEED = 25;
+constexpr std::pair DOPPLER_PITCH { 0.6f, 1.6f };
 
 const AColor HUD_TEXT { 1, 1, 1 };
 const AColor HUD_DIM { 1, 1, 1, 0.7f };
@@ -597,65 +604,6 @@ bool instancingSupported() {
     return !std::strstr(version, "OpenGL ES 2") && !std::strstr(version, "WebGL 1");
 }
 
-// --- the engine sound -------------------------------------------------------------------------------------------------------
-
-}   // namespace
-
-/// What the engine sound reads on the audio thread: the player's revs and gas, the pack's revs and nearness, how hard
-/// the player's tyres slide.
-struct RaceView::EngineVoice {
-    std::atomic<float> rpm { 0 }, throttle { 0 }, pack { 0 }, packRpm { 0 }, volume { 0 }, slide { 0 };
-};
-
-namespace {
-
-/// A two-stroke kart engine made on the fly: a pulse train at the firing frequency (with its harmonics shaped like a
-/// buzzy saw), a little noise for the intake, its pitch following the revs; the pack of the bots under it, lower.
-class EngineStream : public ISoundInputStream {
-public:
-    explicit EngineStream(_<RaceView::EngineVoice> voice) : mVoice(std::move(voice)) {}
-
-    AAudioFormat info() override { return { .channelCount = AChannelFormat::MONO, .sampleRate = RATE, .sampleFormat = ASampleFormat::I16 }; }
-
-    size_t read(char* dst, size_t size) override {
-        const size_t samples = size / 2;
-        auto* out = reinterpret_cast<int16_t*>(dst);
-        const float rpmTarget = mVoice->rpm.load(std::memory_order_relaxed), gas = mVoice->throttle.load(std::memory_order_relaxed);
-        const float packTarget = mVoice->packRpm.load(std::memory_order_relaxed), packNear = mVoice->pack.load(std::memory_order_relaxed);
-        const float volume = mVoice->volume.load(std::memory_order_relaxed);
-        const float slide = mVoice->slide.load(std::memory_order_relaxed);
-        for (size_t i = 0; i < samples; ++i) {
-            // the revs glide, not jump (the race updates them once a frame)
-            mRpm += (rpmTarget - mRpm) * 0.0008f;
-            mPackRpm += (packTarget - mPackRpm) * 0.0005f;
-            mVolume += (volume - mVolume) * 0.001f;
-            const float f = 55.f + 210.f * mRpm, fp = 48.f + 170.f * mPackRpm;
-            mPhase = std::fmod(mPhase + f / RATE, 1.f);
-            mPackPhase = std::fmod(mPackPhase + fp / RATE, 1.f);
-            const float saw = 2.f * mPhase - 1.f;
-            const float pulse = mPhase < 0.18f ? 1.f : -0.22f;
-            mNoise = mNoise * 0.97f + (float(mRandom()) / float(std::minstd_rand::max()) - 0.5f) * 0.03f;
-            const float own = (0.45f * saw + 0.4f * pulse) * (0.55f + 0.45f * gas) + mNoise * (1.5f + 3.f * gas);
-            const float pack = (2.f * mPackPhase - 1.f) * 0.35f * packNear;
-            // a gentle low-pass: the harshness off the top
-            mLow += ((own + pack) - mLow) * 0.35f;
-            // the tyres: a wavering whine over a hiss, past the low-pass
-            mSlide += (slide - mSlide) * 0.0015f;
-            mSqueal = std::fmod(mSqueal + (880.f + 140.f * std::sin(mPhase * 0.7f + mNoise * 40.f)) / RATE, 1.f);
-            const float tyres = (std::sin(mSqueal * glm::two_pi<float>()) * 0.5f + mNoise * 6.f) * mSlide * 0.35f;
-            out[i] = int16_t(std::clamp((mLow + tyres) * ENGINE_GAIN * mVolume, -1.f, 1.f) * 32000.f);
-        }
-        return samples * 2;
-    }
-
-private:
-    static constexpr uint32_t RATE = 44100;
-    _<RaceView::EngineVoice> mVoice;
-    float mRpm = 0, mPackRpm = 0, mVolume = 0;
-    float mPhase = 0, mPackPhase = 0, mNoise = 0, mLow = 0, mSlide = 0, mSqueal = 0;
-    std::minstd_rand mRandom { 7 };
-};
-
 }   // namespace
 
 // --- GPU resources ------------------------------------------------------------------------------------------------------------
@@ -1011,7 +959,7 @@ void RaceView::update(float dt) {
             if (phaseTime() >= FADE * 2) {
                 setPhase(Phase::COUNTDOWN);
                 mCountdownShown = 4;
-                if (mAudio) mAudio->stream(_new<EngineStream>(mEngine));
+                if (mAudio) mAudio->stream(makeEngineStream(mEngine));
             }
             break;
         case Phase::COUNTDOWN: {
@@ -1031,7 +979,6 @@ void RaceView::update(float dt) {
         }
         case Phase::RACE:
             stepRace(dt);
-            mTopSpeed = std::max(mTopSpeed, mRace.player().speed);
             if (mRace.over()) {
                 setPhase(Phase::FINISH);
                 if (mAudio) mAudio->sound("race_finish");
@@ -1047,27 +994,82 @@ void RaceView::update(float dt) {
             break;
         case Phase::DONE: break;
     }
+    // what the speedometer showed counts, the seconds after the line too (she drives on under the finish card)
+    if (mPhase == Phase::RACE || mPhase == Phase::FINISH || mPhase == Phase::FADE_OUT)
+        mTopSpeed = std::max(mTopSpeed, mRace.player().speed);
+    if (onFast && std::round(mRace.player().speed * KMH) >= kart::FAST_KMH) {
+        // not from inside our own step: the card is a view of the window
+        getThread()->enqueue([fast = std::exchange(onFast, nullptr)] { fast(); });
+    }
     updateParticles(dt);
     updateStreaks(dt);
     updateRings(dt);
     updateCamera(dt);
 
     const auto& p = mRace.player();
-    mEngine->rpm = p.rpm;
     mEngine->slide = mPhase == Phase::RACE ? p.slide : 0.f;
-    mEngine->throttle = mPhase == Phase::RACE ? controls().throttle : p.rpm;
+    mEngine->wind = rush();
     if (mPhase != Phase::FADE_OUT && mPhase != Phase::DONE) mEngine->volume = 1;
-    // the pack: the revs of the nearest bot, louder the closer it is
-    float nearest = 1e9f, packRpm = 0;
-    for (size_t i = 1; i < mRace.cars().size(); ++i) {
-        const float d = std::abs(mRace.cars()[i].s - p.s) + std::abs(mRace.cars()[i].x - p.x);
-        if (d < nearest) {
-            nearest = d;
-            packRpm = mRace.cars()[i].rpm;
+    updateEars();
+}
+
+RaceView::Heard RaceView::heard(glm::vec3 at) const {
+    const glm::vec3 forward = glm::normalize(mCamera.target - mCamera.pos);
+    const glm::vec3 right = glm::normalize(glm::cross(forward, mCamera.up));
+    const glm::vec3 to = at - mCamera.pos;
+    const float distance = glm::length(to);
+    if (distance < 1e-3f) return { .distance = distance };
+    const glm::vec3 dir = to / distance;
+    const float fade = std::clamp((HEAR_FAR - distance) / (HEAR_FAR * 0.3f), 0.f, 1.f);   // the last 30 %: out
+    return {
+        .pan = std::clamp(glm::dot(dir, right), -1.f, 1.f),
+        .gain = std::min(1.f, HEAR_NEAR / distance) * fade,
+        .behind = std::clamp(-glm::dot(dir, forward), 0.f, 1.f),
+        .distance = distance,
+    };
+}
+
+void RaceView::updateEars() {
+    const auto& cars = mRace.cars();
+    const auto& t = mRace.track();
+    // where a car is and how fast it goes in the world: its speed along its heading, the track's way turned by its yaw
+    const auto motion = [&](const kart::Car& car) {
+        const auto f = t.at(car.s);
+        const glm::vec3 heading = f.forward * std::cos(car.yaw) + f.right * std::sin(car.yaw);
+        return std::pair { t.point(car.s, car.x, 0.4f), heading * car.speed };
+    };
+    const auto [her, herVelocity] = motion(shown(kart::Race::PLAYER));
+    for (size_t i = 0; i < mEngine->karts.size(); ++i) {
+        auto& ear = mEngine->karts[i];
+        if (i >= cars.size()) {
+            ear.gain = 0;
+            continue;
         }
+        const auto car = shown(i);
+        ear.rpm = car.rpm;
+        if (i == kart::Race::PLAYER) {
+            // her own engine: she sits in it, so it is full, in the middle and never shifted; the camera lagging in a turn
+            // must not swing it (and its tyres) from ear to ear
+            ear.gas = mPhase == Phase::RACE ? controls().throttle : car.rpm;
+            ear.gain = 1;
+            ear.pan = 0;
+            ear.behind = 0;
+            ear.pitch = 1;
+            continue;
+        }
+        const auto [at, velocity] = motion(car);
+        const auto h = heard(at);
+        // the Doppler shift by how fast it comes closer to her, not by its own speed: a bot going as fast as she does is
+        // heard at its own pitch, one overtaking her goes up, then down as it pulls away (the camera rides with her)
+        const glm::vec3 toHer = her - at;
+        const float apart = glm::length(toHer);
+        const float approach = apart > 1e-3f ? glm::dot(velocity - herVelocity, toHer / apart) : 0.f;
+        ear.gas = car.rpm;
+        ear.gain = h.gain * BOT_GAIN;
+        ear.pan = h.pan;
+        ear.behind = h.behind;
+        ear.pitch = std::clamp(DOPPLER_SOUND_SPEED / std::max(1.f, DOPPLER_SOUND_SPEED - approach), DOPPLER_PITCH.first, DOPPLER_PITCH.second);
     }
-    mEngine->packRpm = packRpm;
-    mEngine->pack = std::clamp(1.f - nearest / 40.f, 0.f, 1.f);
 }
 
 void RaceView::stepRace(float dt) {
@@ -1085,9 +1087,13 @@ void RaceView::stepRace(float dt) {
     }
     for (const auto& hit : mRace.takeHits()) {
         spawnSparks(hit);
+        if (mSoundCooldown > 0 || !mAudio) continue;
+        // heard from where it was: her kart into the left wall in the left ear, the bots knocking ahead quieter
         const bool mine = hit.car == kart::Race::PLAYER || hit.other == kart::Race::PLAYER;
-        if (!mine || mSoundCooldown > 0 || !mAudio) continue;
-        mAudio->sound(hit.strength > 7 ? "race_crash" : "race_bump");
+        const auto h = heard(mRace.track().point(hit.s, hit.x, 0.4f));
+        const float gain = mine ? 1.f : h.gain * BOT_GAIN;
+        if (gain < 0.08f) continue;
+        mAudio->sound(hit.strength > 7 ? "race_crash" : "race_bump", { .pan = h.pan, .gain = gain });
         mSoundCooldown = 0.18f;
     }
     if (mRace.takeTeleport()) {

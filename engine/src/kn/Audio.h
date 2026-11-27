@@ -37,6 +37,20 @@ struct TrackLevel {
 /// old music is gone before the new one starts. Members of one group (the same melody in other arrangements) do cross.
 [[nodiscard]] std::vector<float> musicFadeStep(std::span<const TrackLevel> tracks, float step);
 
+/// The two ears of a sound heard from `pan` (−1 left … 1 right): the near ear louder, the far one quieter but never
+/// silent (a real head hears both), 1 and 1 in the middle, the power of the two always the same.
+struct Ears {
+    float left = 1;
+    float right = 1;
+};
+[[nodiscard]] Ears ears(float pan) noexcept;
+
+/// Where a one-shot sound comes from: −1 left … 1 right, and how loud (a multiplier of its amplitude, 0..1).
+struct Placed {
+    float pan = 0;
+    float gain = 1;
+};
+
 /// How the game menu sounds over the story (Audio::pause).
 /// The music stops where it is (faded out, then paused) and `id`, a quiet loop with no lead, plays in its place.
 struct PauseBed {
@@ -88,6 +102,8 @@ public:
     /// The faded-out tracks are forgotten: going back to one starts it over (a new chapter). The playing ones play on.
     void forgetParked();
     void sound(const AString& id);
+    /// The sound heard from a place: panned between the ears and quieter with the distance (a crash on the left).
+    void sound(const AString& id, Placed where);
     /// `intro` once, then `loop` forever, until the next soundLoop (empty ids = stop).
     void soundLoop(const AString& intro, const AString& loop);
     /// A sound the game makes itself as it goes (the engine of the race, kn::ui::RaceView): played at the volume of the
@@ -156,8 +172,11 @@ private:
     [[nodiscard]] bool scoreOn() const;
     /// The track `id` (with its sync group) among the playing ones: resumed if parked, opened from silence if not.
     void bring(const AString& id);
-    /// `loop`: the stream starts the file over itself (a player made from a stream can't rewind).
-    _<IAudioPlayer> open(const char* dir, const AString& id, bool loop = false);
+    /// `loop`: the stream starts the file over itself (a player made from a stream can't rewind). `where`: made stereo,
+    /// heard from there.
+    _<IAudioPlayer> open(const char* dir, const AString& id, bool loop = false, AOptional<Placed> where = std::nullopt);
+    /// A one-shot sound, from `where` or as the file is.
+    void play(const AString& id, AOptional<Placed> where);
 };
 
 }   // namespace kn

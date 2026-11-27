@@ -3070,44 +3070,44 @@ Moscow 🪂: Kuni told him «возьми чёрную рубашку», so on t
 - prompt: Edit: the moment of IMPACT from the victim's point of view: the ONE huge suitcase is big in the foreground in the lower and middle part of the image, corner guards pointing at the viewer, strong foreshortening, but the whole suitcase SMALLER than the frame and fully visible with clear green margin left, right and bottom; behind it the brute leans in towards the viewer, angry face under the cap, both hands on the chain. Same character and style. Background flat pure green #00FF00. No text, no motion lines.
 
 ### foe_alone
-«одиночество»: финальный босс, самый большой громила: чёрный рваный капюшон, пустое белое лицо с грустным ртом, цепи на плечах и запястьях, на цепях висят серые силуэты-«друзья», на плече каменная плита-надгробие вместо биты. Вырезан `python3 -I tools/art/chroma_key.py art/base/ch7/foe_alone_green.webp data/img/ch7/foe_alone.webp 1200`.
+«одиночество»: финальный босс, самый большой громила. Референс автора (мем Julius Augustus): белая кривая надетая маска со стежками, улыбка и чёрные дорожки слёз, на лысой белой голове видны край маски и резинка, шипастая деревянная дубина на плече. Цепи крестом на груди и кандалы на запястьях, на цепях висят серые силуэты-«друзья». Без капюшона. Вырезан `python3 -I tools/art/chroma_key.py art/base/ch7/foe_alone_green.webp data/img/ch7/foe_alone.webp 1200`. Остальные кадры — edit от этой базы (фрейм выбран автором из трёх вариантов, 2026-11-26).
 - frozen: hand-made (green background + chroma_key cutout)
 - gen: ref, 832x1216
 - time: none
 - refs: docs/characters/foes/bigger-fish-ref.webp art/base/ch4/foe_laziness_green.webp
-- prompt: Draw one new character in exactly the crude simple web-comic meme style of the reference images: thick wobbly black outlines, flat pure white body with light grey shading. The FINAL BOSS: a gargantuan white muscular brute, the biggest of all, far bigger and heavier than the brute in the second reference, enormous shoulders and arms, filling almost the whole frame, full body, facing the viewer. A dark black tattered hood, in its shadow only a blank white face with two hollow dark eyes and a sad heavy frown; thick black iron chains hang from his shoulders and wrists, and from the chains dangle small flat empty grey human silhouettes. In his right hand a huge stone gravestone slab like a club on his shoulder. Dark menacing presence, body stays meme-white. Whole figure fits with margin. Background flat pure green #00FF00. No text, no engraving on the slab.
+- prompt: Draw one character in exactly the crude simple web-comic meme style of the reference image (huge white brute with a mask and a spiked club): thick wobbly black outlines, flat white body with light grey shading, absurdly huge muscular shoulders and arms, small head. FINAL BOSS, filling almost the whole frame, full body, facing the viewer, legs apart, whole figure fits with margin. The mask is worn CROOKEDLY: tilted about 25 degrees, shifted off-centre so a strip of the white bald head shows past one edge, a thin black elastic strap around the side of the head. Smooth white mask with a vertical row of tiny stitch dots, two hollow black eye holes with short black tear streaks and a wide creepy fixed SMILE (thin black slit curved upward). No hood. Thick black iron chains with shackles on both wrists and crossed over the chest, small flat grey human silhouettes dangling from the chains. In his right hand, on his shoulder, a huge battered wooden club studded with black iron spikes. Background flat pure green #00FF00, no floor. No text.
 
 ### foe_alone_windup
-Время вышло: плита-надгробие вертикально над головой обеими руками. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_windup_green.webp data/img/ch7/foe_alone_windup.webp 1200`. Gemini дважды оставлял плиту на плече; вышло у `openai/gpt-5.4-image-2` (тело вышло уже и меньше базы).
+Время вышло: дубина вертикально над головой обеими руками. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_windup_green.webp data/img/ch7/foe_alone_windup.webp 1200`. Gemini держал дубину горизонтально одной рукой; вышло у `openai/gpt-5.4-image-2` (тело вышло уже и меньше базы).
 - frozen: hand-made (openai/gpt-5.4-image-2 edit + chroma_key --largest cutout)
 - gen: ref, 832x1216
 - time: none
 - refs: art/base/ch7/foe_alone_green.webp
-- prompt: Edit: the brute holds the big grey stone gravestone slab club straight UP in the air ABOVE HIS HEAD, vertically upright, gripping the handle with BOTH hands, both arms fully stretched up so that the slab towers over his head and hood, like a lumberjack about to chop; the slab is NOT resting on his shoulder. Same character, hood, chains and hanging silhouettes, crude web-comic meme style, white body. Background flat pure green #00FF00. Whole figure and slab fit with margin above. No text.
+- prompt: Edit: the brute raises the spiked wooden club straight UP, VERTICALLY upright with the spiked fat head at the TOP, gripping the handle with BOTH hands stacked in front of his face, both arms stretched up, like a lumberjack about to chop; NOT horizontal, NOT on his shoulder. Exactly ONE club. Same character: crookedly worn smiling mask, crossed chains, grey silhouettes. Background flat pure green #00FF00. Whole figure fits with margin. No text.
 
 ### foe_alone_swing
-Второй кадр: плита идёт вниз-вперёд на тебя, цепи летят, лицо под капюшоном злое. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_swing_green.webp data/img/ch7/foe_alone_swing.webp 1200`.
+Второй кадр: дубина идёт вниз-вперёд на тебя, цепи летят, маска скалится. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_swing_green.webp data/img/ch7/foe_alone_swing.webp 1200`. Без «ровно ОДНА дубина, плечо пустое» gemini оставляет вторую дубину на плече.
 - frozen: hand-made (green background + chroma_key --largest cutout)
 - gen: ref, 832x1216
 - time: none
 - refs: art/base/ch7/foe_alone_green.webp
-- prompt: Edit: the brute is mid-SWING: the stone slab club swings down and forward towards the viewer in a big arc held in both hands, the slab in front of his body, big and close from foreshortening, body twisted into the blow, leaning forward, hood glaring at the viewer, chains flying. Same character: black tattered hood, same chains with small grey silhouettes, same slab. Background flat pure green #00FF00. Whole figure fits with margin. No text.
+- prompt: Edit: the brute is mid-SWING: exactly ONE spiked club swings down and forward towards the viewer in a big arc held in both hands in front of his body, big and close from foreshortening, body twisted into the blow, leaning forward, grinning mask glaring at the viewer, chains flying. The shoulder is EMPTY: NO second club. Same character. Background flat pure green #00FF00. Whole figure fits with margin. No text.
 
 ### foe_alone_impact
-Удар: плита огромная на переднем плане плоской гранью на тебя, за ней нависает босс. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_impact_green.webp data/img/ch7/foe_alone_impact.webp 1200`.
-- frozen: hand-made (green background + chroma_key --largest cutout)
+Удар: шипастая голова дубины огромная на переднем плане шипами на тебя, за ней нависает босс. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_impact_green.webp data/img/ch7/foe_alone_impact.webp 1200`. Вышло у `openai/gpt-5.4-image-2` (gemini оставлял вторую дубину на плече).
+- frozen: hand-made (openai/gpt-5.4-image-2 edit + chroma_key --largest cutout)
 - gen: ref, 832x1216
 - time: none
 - refs: art/base/ch7/foe_alone_green.webp
-- prompt: Edit: the moment of IMPACT from the victim's point of view: the huge stone slab is enormous in the foreground, filling the lower and middle part of the image, its flat face coming straight at the viewer, extreme foreshortening; behind it the hooded brute leans in fully towards the viewer, both hands on the handle. Same character: black tattered hood, same chains with small grey silhouettes. Background flat pure green #00FF00. Whole figure fits, nothing cut off. No text.
+- prompt: Edit: the moment of IMPACT from the victim's point of view: exactly ONE huge spiked wooden club, its fat spiked head big in the foreground, spikes pointing at the viewer, strong foreshortening, but the whole club head smaller than the frame with green margin; behind it the brute leans in, both hands on the handle, smiling crooked mask above the club. His shoulder is EMPTY: no second club. Same character. Background flat pure green #00FF00. No text.
 
 ### foe_alone_landing
-Босс падает в арену сверху: колени согнуты, цепи и силуэты тянутся вверх. Падение анимирует движок. Чёрные манга-линии над ним кейер частично съел, остаётся одна тонкая вертикальная полоска слева (при необходимости стереть). Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_landing_green.webp data/img/ch7/foe_alone_landing.webp 1200`.
+Босс падает в арену сверху: колени согнуты, цепи и силуэты тянутся вверх, над головой тонкие манга-линии скорости. Падение анимирует движок. Вырезан `python3 -I tools/art/chroma_key.py --largest art/base/ch7/foe_alone_landing_green.webp data/img/ch7/foe_alone_landing.webp 1200`.
 - frozen: hand-made (green background + chroma_key --largest cutout)
 - gen: ref, 832x1216
 - time: none
 - refs: art/base/ch7/foe_alone_green.webp
-- prompt: Edit: the brute is in MID-AIR falling from above and about to land, facing the viewer, hood upright, both knees bent, feet below him, arms down at his sides, the stone slab club in his right hand pointing down and fully inside the frame. Chains and silhouettes trail upward. Several thin black manga speed lines above him pointing up. Whole figure with slab fits with wide margins. Same character, crude web-comic meme style. Background flat pure green #00FF00. No text.
+- prompt: Edit: the brute is in MID-AIR falling from above and about to land, facing the viewer, both knees bent, feet below him, arms down at his sides, the spiked club in his right hand pointing down and fully inside the frame. Chains and silhouettes trail upward. Several thin black manga speed lines above him pointing up. Same character. Background flat pure green #00FF00. No text.
 
 ### clicker_irl_room_empty
 Фон кликера главы 7: IRL-комната Папика ночью (холодный синий свет окна и мониторов, стол с двумя мониторами и системником, кресло, кровать справа), без людей; посередине и внизу широкий пустой пол, где стоят громилы. Сжат до 1216x832.

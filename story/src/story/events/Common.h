@@ -7,6 +7,14 @@
 namespace story {
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Kuni's death is decided: `L.apply(KuniDied {})` the moment it is (a pick, a threshold, his notes read), long before the
+// ending that shows it. What it does and which endings need it: events/KuniDies.cpp.
+
+struct KuniDied {
+    static constexpr bool dead = true;
+};
+
+// ---------------------------------------------------------------------------------------------------------------------
 // His reaction to ■■■■ (docs/MECHANICS.md §6). One per chapter 2–7, only while `L.name.playing()`.
 // Each reaction counts one use of the name. Two silences in a row — she stops.
 

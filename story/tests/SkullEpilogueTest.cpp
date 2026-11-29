@@ -15,6 +15,7 @@ namespace {
 
 /// Everything the reader gets to see during the epilogue: bubbles and the lines on the screens.
 kn::Scene<> runSkull(story::Ledger L, story::SkullCause cause) {   // by value: lives in the coroutine frame
+    L.apply(story::KuniDied {});   // decided before the epilogue, as on the way to it (events/KuniDies.cpp)
     co_await story::epilogueSkull(L, cause);
 }
 

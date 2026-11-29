@@ -6,7 +6,6 @@
 #include "../ch4/Screens.h"
 #include "story/images/Inv3.h"
 #include "story/images/Ch6.h"
-#include "story/common/Deaths.h"
 
 using namespace kn;
 namespace sc = story::screens::ch4;
@@ -33,7 +32,7 @@ Scene<ch6::PeekVerdict> ch6Peek(Ledger& L) {
     co_await narrate("«заметки». всё, что он записал. я читаю медленно, как письма.", Point { 0.8732f, 0.1654f });
 
     if (!kind) {
-        died(Death::WRONG);   // his notes have nothing kind: from here she is going to become convenient
+        L.apply(KuniDied {});   // his notes have nothing kind: from here she is going to become convenient
         co_await kuni(Say { .text = "пиздец. обо мне — одна строчка, и та «шумит».", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.88f }, .tailAt = Point { 0.55f, 0.7f } });   // her unseen hands hold the phone
         page();
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv3::bedroom_dark, .focus = { 0.4f, 0.55f }, .zoom = 1.6f });

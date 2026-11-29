@@ -79,8 +79,8 @@
 Тема паузы — музыка и небо парой (`ui::PauseTheme`): `CALM_PAUSE` (`pause`) или `BLOODY_PAUSE` (`pause_dark`).
 Кровавая — по `GameWindow::bloodyMenu()`: под меню изуродованное лицо Куни (`MenuFace`, хоррор-раунды «На краю
 контекста»), или страница её POV в хоррор-главе (`ChapterArgs::horror`, «На краю контекста»; дни Папика в
-ней спокойные, `Director::kuniInHorror`), или она гарантированно умрёт на этом прохождении (`kn::doom()`). `doom()` зовёт `story::died()` в момент,
-когда смерть решена: «перестать язвить», «забить. пойти подрочить», холодные заметки в «Подсмотреть» (на «шумит»),
+ней спокойные, `Director::kuniInHorror`), или она гарантированно умрёт на этом прохождении (`kn::doom()`). `doom()` зовёт слушатель `KN_ON(KuniDied)` в `story/src/story/events/KuniDies.cpp` в момент,
+когда смерть решена (`L.apply(KuniDied {})`): «перестать язвить», «забить. пойти подрочить», холодные заметки в «Подсмотреть» (на «шумит»),
 💀 SELF_LOW перед главой 10. Флаг — прохождения: загрузка его восстанавливает, новая игра сбрасывает (тесты
 `Director.DoomHoldsTillANewGame`, `Director.KuniInHorrorIsHerPagesOfIt`, `Ch6.DeathsDoomThePlaythrough`, `Ch6.ColdNotesDoomAtOnce`).
 

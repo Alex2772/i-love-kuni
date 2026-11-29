@@ -391,6 +391,11 @@ void GameWindow::showEnding(const EndingArgs& ending) {
         mPersist.endings.insert(endingKey(ending));
         const bool all = std::ranges::all_of(mConfig.endings, [this](const EndingCard& c) { return mPersist.endings.contains(endingKey(c.ending)); });
         if (all && !mConfig.endings.empty()) award(mConfig.machine.allEndings);
+        for (const auto& set : mConfig.machine.opened) {
+            if (std::ranges::none_of(set.endings, [&](const EndingArgs& e) { return endingKey(e) == endingKey(ending); })) continue;
+            if (!std::ranges::all_of(set.endings, [this](const EndingArgs& e) { return mPersist.endings.contains(endingKey(e)); })) continue;
+            award(set.achievement);
+        }
     }
     if (ending.pseudo && mSafeSave && mSafeSave->entry == mEntry) {
         mPersist.autosave = mSafeSave;   // «хм, ну ладно»: back to the last choice, the save survives

@@ -2,7 +2,6 @@
 // The graph is described in docs/STORY_ARCH.md. Owned by the architecture: chapter authors don't edit this file.
 #include "story/Entry.h"
 #include "story/Achievements.h"
-#include "story/common/Deaths.h"
 #include "story/ch1/Scenes.h"
 #include "story/ch2/Scenes.h"
 #include "story/ch4/Scenes.h"
@@ -74,7 +73,7 @@ Scene<> finale(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Ch4R
 
     // 💀 without the Assistant: he made her convenient himself
     if (auto cause = skullBefore8(L)) {
-        died(Death::SELF_LOW);
+        L.apply(KuniDied {});
         co_await skullMorning(L, *cause);
         co_await epilogueSkull(L, *cause);
         co_return;

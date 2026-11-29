@@ -227,13 +227,14 @@ inline const kn::Achievement FULL_CONTEXT {
     .hint = "Context: 100%",
 };
 
-/// Every way Kuni dies (common/Deaths.h, `Death`): a new death ending must go into `Death` too.
-inline const kn::Achievement FIVE_LIVES_LEFT {
+/// Every ending where Kuni dies opened: two of nine lives (events/KuniDies.cpp names those endings). The id is the old
+/// «five_lives_left»: machines that got it keep it.
+inline const kn::Achievement SEVEN_LIVES_LEFT {
     .id = "five_lives_left",
-    .title = "Осталось 5 жизней",
+    .title = "Осталось 7 жизней",
     .description = "У кошки 9 жизней",
     .icon = { .image = img::ch7::skull_last, .focus = { 0.5f, 0.25f } },
-    .hint = "Lives: 9 → 5",
+    .hint = "Lives: 9 → 7",
 };
 
 // --- around the story (the game window: MachineAchievements, machine() below) ---------------------------------------
@@ -302,6 +303,9 @@ inline const kn::Achievement LEFT_HAND_ONLY {
     .hint = "игнорируй подсказку в кликере",
 };
 
+/// The set of SEVEN_LIVES_LEFT: every ending where Kuni dies (events/KuniDies.cpp).
+kn::MachineAchievements::OpenedEndings sevenLivesLeft();
+
 /// What the game window gives (GameConfig::machine, src/main.cpp). Named in full: AchievementsTest reads them here.
 inline kn::MachineAchievements machine() {
     return {
@@ -312,6 +316,7 @@ inline kn::MachineAchievements machine() {
         .otherLanguage = achievements::BILINGUAL,
         .night = achievements::NIGHT_0314,
         .leftHandOnly = achievements::LEFT_HAND_ONLY,
+        .opened = { sevenLivesLeft() },
     };
 }
 
@@ -319,7 +324,7 @@ inline kn::MachineAchievements machine() {
 inline const auto ALL = std::to_array({
     THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, HIS_TEA, BEAT_E2E4, LOST_TO_E2E4,
     GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
-    FIVE_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, LEFT_HAND_ONLY,
+    SEVEN_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, LEFT_HAND_ONLY,
 });
 
 }   // namespace story::achievements

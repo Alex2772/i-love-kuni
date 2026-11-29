@@ -17568,8 +17568,8 @@ ru Откройте все концовки
 en Unlock every ending
 
 @ Achievements.h:233
-ru Осталось 5 жизней
-en 5 Lives Left
+ru Осталось 7 жизней
+en 7 Lives Left
 
 @ Achievements.h:234
 ru У кошки 9 жизней

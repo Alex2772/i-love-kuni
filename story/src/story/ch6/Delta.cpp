@@ -305,17 +305,20 @@ Scene<> ch6Delta(Ledger& L, edge::Route route) {
 
 KN_SANDBOX(ch6_delta) {
     auto L = story::ch6SandboxLedger();
+    L.apply(story::KuniDied {});   // «забыть» decided it, as chapter6() does
     co_await story::ch6Delta(L, story::edge::Route::NIKA);
 }
 
 KN_SANDBOX(ch6_delta_pink) {   // the cabinet's pink ends kept: every picture of her goes through its _pink twin
     auto L = story::ch6SandboxLedger();
+    L.apply(story::KuniDied {});
     L.moments.add(story::Moment::PINK_HAIR);
     co_await story::ch6Delta(L, story::edge::Route::NIKA);
 }
 
 KN_SANDBOX(ch6_delta_love) {   // he loves her: the hysteria in the IRL epilogue, not «опять линукс переустанавливать»
     auto L = story::ch6SandboxLedger();
+    L.apply(story::KuniDied {});
     L.bonds.papikBondToKuni = story::Thresholds::skullGriefKuni;
     co_await story::ch6Delta(L, story::edge::Route::NIKA);
 }

@@ -156,6 +156,12 @@ public:
     using UnlockedSource = std::function<bool(const AString&)>;
     void setUnlockedSource(UnlockedSource source) { mUnlockedSource = std::move(source); }
 
+    /// What a broken rule of the story (`kn::invariantBroken`) does. The game window logs it and goes on; the default
+    /// (tests, explore, `--dump`) throws, so the walk reports it with the choices that led there.
+    using InvariantSink = std::function<void(AString)>;
+    void setInvariantSink(InvariantSink sink) { mInvariantSink = std::move(sink); }
+    void invariantBroken(AString what);
+
     /// True if the last replay stopped early because the story changed since the save.
     [[nodiscard]] bool replayDiverged() const noexcept { return mReplayDiverged; }
 
@@ -271,6 +277,7 @@ private:
 
     DrawSource mDrawSource;
     UnlockedSource mUnlockedSource;
+    InvariantSink mInvariantSink;
     uint64_t mDraws = 0;      // draws so far in this run: the default source depends on it
     unsigned mMinigames = 0;  // minigames begun so far
     bool mMinigame = false;
@@ -289,6 +296,7 @@ private:
 
     /// The option the replay picks at this choice, none to stop and let the player choose.
     [[nodiscard]] AOptional<size_t> replayedChoice();
+    void skipDroppedUnlocks();   // replay: steps over the unlocked() answers no story asks for any more
     /// startAtChapter: the replay is on its card.
     [[nodiscard]] bool atReplayChapter() const;
 

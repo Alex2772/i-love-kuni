@@ -54,6 +54,7 @@ GameWindow::GameWindow(GameConfig config)
     mFont { res::url("fonts/" + mConfig.fontFile) } {
     mDirector.setDrawSource([this](uint32_t n) { return mDraws.next(n); });
     mDirector.setUnlockedSource([this](const AString& id) { return mPersist.unlocks.contains(id); });
+    mDirector.setInvariantSink([](AString what) { ALogger::warn(LOG_TAG) << "story invariant: " << what; });
     mAudio = _new<Audio>();
     if (!mConfig.audio) mAudio->disable();
     mGame = _new<GameView>(mConfig.fontFile, mConfig.shoutFontFile);
@@ -294,6 +295,7 @@ AOptional<Page> GameWindow::completePage() const {
     Director scratch;
     scratch.setDrawSource([this, k = size_t(0)](uint32_t n) mutable { return mDraws.ahead(k++, n); });
     scratch.setUnlockedSource([this](const AString& id) { return mPersist.unlocks.contains(id); });
+    scratch.setInvariantSink([](AString) {});   // the real run logs it
     auto position = mDirector.position();
     scratch.start(*fn, &position);
     Page last = scratch.page();

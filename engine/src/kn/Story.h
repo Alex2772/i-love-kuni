@@ -467,6 +467,17 @@ struct Achievement {
     AStringView hint;   // under «Скрытое достижение» until it is got: points the way, never tells the answer
 };
 
+/// What an ending card says (kn::ending below, «Endings»).
+enum class EndingKind { NORMAL, GOOD, BAD, TRUE_END };
+
+struct EndingArgs {
+    EndingKind kind = EndingKind::NORMAL;
+    AString title;
+    /// A pseudo-ending (🖼 «Камори», 🚫 «БАН»): the card is shown and unlocked, but the story is not over for the save —
+    /// «Продолжить» returns to the last choice before it instead of the autosave being cleared.
+    bool pseudo = false;
+};
+
 /// Achievements the engine itself gives for what the player does around the story rather than in it (the story names
 /// them in its catalogue, GameConfig::machine). Each one is optional.
 struct MachineAchievements {
@@ -480,6 +491,13 @@ struct MachineAchievements {
     AOptional<Achievement> otherLanguage;   // the language changed in the settings in the middle of a story
     AOptional<Achievement> night;           // a chapter card of Kuni's (Pov::KUNI) shown at 03:xx of this machine's clock
     AOptional<Achievement> leftHandOnly;    // a clicker's foe beaten with the left fist alone (left button / left half of a touchscreen)
+
+    /// `achievement` once every one of `endings` is opened on this machine (allEndings is the set of all the cards).
+    struct OpenedEndings {
+        Achievement achievement;
+        AVector<EndingArgs> endings;
+    };
+    AVector<OpenedEndings> opened;
 };
 
 /// Gestures the player makes right on the art of a panel (kn::interact). Zones are fractions of the image of the panel,
@@ -834,15 +852,7 @@ decltype(auto) match(V&& variant, Fs&&... fs) {
 // ---------------------------------------------------------------------------------------------------------------------
 // Endings
 
-enum class EndingKind { NORMAL, GOOD, BAD, TRUE_END };
-
-struct EndingArgs {
-    EndingKind kind = EndingKind::NORMAL;
-    AString title;
-    /// A pseudo-ending (🖼 «Камори», 🚫 «БАН»): the card is shown and unlocked, but the story is not over for the save —
-    /// «Продолжить» returns to the last choice before it instead of the autosave being cleared.
-    bool pseudo = false;
-};
+/// kn::ending's card: EndingKind and EndingArgs are above, by MachineAchievements that names endings too.
 
 /// Awaitable that never resumes: ending card, the ending is recorded as unlocked, back to menu.
 struct [[nodiscard]] Ending {
@@ -884,6 +894,13 @@ void unlock(AStringView id);
  * restores it, a new game forgets it.
  */
 void doom();
+
+/**
+ * @brief A rule of the story is broken on this path (events/KuniDies.cpp: she died, but the ending is a living one).
+ * @details Tests, explore and `--dump` stop the path with it as an error naming the choices that led there; the game only
+ * logs it and goes on: a reader never pays for the author's slip.
+ */
+void invariantBroken(AString what);
 
 /**
  * @brief Whether `unlock(id)` already happened on this machine (in any playthrough), e.g. not to announce the extra twice.

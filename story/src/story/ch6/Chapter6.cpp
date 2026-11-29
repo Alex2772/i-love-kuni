@@ -2,7 +2,6 @@
 // has two fears. Her choice decides: 💀 Инструмент (she made herself convenient), the canon (she turned to him) or 💀 DELta.
 // The scenes live next to this file, one .cpp each.
 #include "Scenes.h"
-#include "story/common/Deaths.h"
 
 using namespace kn;
 
@@ -35,13 +34,13 @@ Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5,
 
     r.choice = co_await ch6Choose(L);
     if (std::holds_alternative<ch6::ChoosePerfect>(r.choice)) {
-        died(Death::PERFECT);
+        L.apply(KuniDied {});
         r.outcome = ch6::Outcome::INSTRUMENT;
         co_await ch6Instrument(L);
         co_return r;
     }
     if (std::holds_alternative<ch6::ChooseForget>(r.choice)) {
-        died(Death::FORGET);
+        L.apply(KuniDied {});
         r.outcome = ch6::Outcome::DELTA;
         co_await ch6Delta(L, route);
         co_return r;

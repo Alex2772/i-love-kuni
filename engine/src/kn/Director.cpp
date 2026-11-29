@@ -109,7 +109,15 @@ AOptional<size_t> Director::replayedOption(const ChoiceRecord& rec) const {
     return std::nullopt;   // reworded: the player chooses again
 }
 
+void Director::skipDroppedUnlocks() {
+    // an `unlocked()` answer the story no longer asks for (story::died() asked a few, events/KuniDies.cpp asks none): no
+    // real option starts with 🔓, so one standing where a choice or the end of the log is expected is stale
+    const auto& log = mReplay->choices;
+    while (mReplayChoice < log.size() && log[mReplayChoice].text.startsWith("🔓")) ++mReplayChoice;
+}
+
 AOptional<size_t> Director::replayedChoice() {
+    skipDroppedUnlocks();
     const auto& log = mReplay->choices;
     if (mReplayChoice < log.size()) {
         if (auto option = replayedOption(log[mReplayChoice])) {
@@ -208,6 +216,7 @@ StepResult Director::run() {
     }
 
     if (mReplay) {
+        skipDroppedUnlocks();
         // Stopped before consuming the whole log: the story was edited since the save. Stay where we are.
         mReplayDiverged = mReplayChapter ? !atReplayChapter()
                                          : mReplayChoice < mReplay->choices.size() || (mWait == Wait::CLICK && mSteps < mReplay->steps);
@@ -504,6 +513,11 @@ void Director::setMinigame(bool on, AString title, MinigameBy by) {
         mMinigameBy = by;
     }
     mMinigame = on;   // the pages that begin from now on; the page being built keeps its own flag
+}
+
+void Director::invariantBroken(AString what) {
+    if (!mInvariantSink) throw std::logic_error("broken story invariant: " + what.toStdString());
+    mInvariantSink(std::move(what));
 }
 
 bool Director::unlocked(const AString& id) {

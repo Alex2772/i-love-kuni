@@ -36,7 +36,7 @@ Scene<> nameInHisNotes(Ledger& L) {
         if (L.name.count >= Thresholds::banNameCount) {
             L.name.count = Thresholds::banNameCount - 1;   // the counter drops back to 12 (docs/chapters/09-epilogues.md)
             achievement(achievements::THIRTEENTH_ITEM);
-            co_await pseudoBan();
+            co_await pseudoBan(L);
             co_return;
         }
         page();   // one beat per page: a long run of «хи. ещё?» must not pile boxes on a single panel

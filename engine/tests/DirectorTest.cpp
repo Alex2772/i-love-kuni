@@ -589,6 +589,29 @@ TEST(Director, UnlockedIsRecordedLikeADraw) {
 }
 
 namespace {
+Scene<> pickOnce() {
+    page();
+    co_await alice("до");
+    co_await choice<bool>({ { .text = "да", .pick = true }, { .text = "нет", .pick = false } });
+    co_await alice("после");
+    co_await toMenu();
+}
+}   // namespace
+
+/// An unlocked() answer the story no longer asks for (story::died() asked a few before events/KuniDies.cpp): a save that
+/// has one still loads to where it was made, in the middle of the log and at its end.
+TEST(Director, DroppedUnlockedAnswersAreSkipped) {
+    const Position saved {
+        .choices = { { .index = 0, .text = "🔓death_wrong" }, { .index = 1, .text = "нет" }, { .index = 1, .text = "🔓death_forget" } },
+        .steps = 2,
+    };
+    Director replay;
+    replay.start(pickOnce, &saved);
+    EXPECT_FALSE(replay.replayDiverged());
+    EXPECT_EQ(replay.page().panels.back().bubbles.back().text, "после");
+}
+
+namespace {
 
 Scene<> ticTacToeStory() {
     page();

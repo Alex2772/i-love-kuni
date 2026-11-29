@@ -256,4 +256,8 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
 
 }   // namespace story
 
-KN_SANDBOX(ep_skull) { co_await story::epilogueSkull(story::Ledger {}, story::SkullCause::INSTRUMENT); }
+KN_SANDBOX(ep_skull) {
+    story::Ledger L;
+    L.apply(story::KuniDied {});   // «идеальная» decided it in chapter 6
+    co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT);
+}

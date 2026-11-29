@@ -53,8 +53,8 @@ AVector<kn::CreditsLine> creditsRoll(AStringView md);
 AStringView creditsMd();
 
 // Pseudo-endings: the card, then back to the menu (the player loads a save). Never return.
-kn::Scene<> pseudoKamori(const Ledger& L, bool workshop = true);   // 🖼 «Камори», from chapter 7 (`workshop`: he met Yara in ch5)
-kn::Scene<> pseudoBan();      // 🚫 «БАН», from `nameInHisNotes` (common/Scenes.h) in the interludes
+kn::Scene<> pseudoKamori(const Ledger& L, bool workshop = true);   // 🖼 «Камори», from chapter 7 (`workshop`: he talked to Yara in ch5)
+kn::Scene<> pseudoBan(const Ledger& L);   // 🚫 «БАН», from `nameInHisNotes` (common/Scenes.h) in the interludes
 
 /// One of her files as `rm -v` names it, and the moment it kept, shown for a beat as a faded memory (Tone::MONO).
 struct Memory {

@@ -22,12 +22,15 @@
  * ```
  * Supported static members: `delta`, `moment`, `note`, `diary`, `flirt` (he played back: counts for the night), `nameStyle` (a reaction to ■■■■, counts one use),
  * `names` (she used ■■■■ that many times), `grey` (the Assistant's template answer), `breaks` (a Habit), `strength` (the
- * strength a won clicker gave, story::Strength).
+ * strength a won clicker gave, story::Strength), `dead` (Kuni died: events/KuniDies.cpp).
+ * After it is applied, every event is told to its listeners (`KN_ON`, events/On.h).
  * Thresholds that read the ledger live in one place: `events/Endings.h` (`Thresholds`).
  */
 
 #include <kn/Runaway.h>
 #include <kn/Story.h>
+
+#include "story/events/On.h"
 
 #include <algorithm>
 #include <bit>
@@ -333,6 +336,7 @@ struct Ledger {
     int flirts = 0;        // how many times he played back (jabbed, stayed, teased: `static constexpr bool flirt = true;` on the event); the night of chapter 9 needs Thresholds::nightFlirts
     int moves = 0;         // how many times he said «да» to Moscow (ch5, ch7: `static constexpr bool moves = true;` on the event)
     int strength = Strength::START;   // his click's base for the clickers, given by the fights he wins (`static constexpr int strength = +N;`)
+    bool kuniDead = false;   // her death is decided (story::KuniDied, `static constexpr bool dead = true;`); never undone. events/KuniDies.cpp
 
     void add(const Delta& d) noexcept {
         auto clamp = [](int& v, int dv, int lo, int hi) { v = std::clamp(v + dv, lo, hi); };
@@ -398,7 +402,7 @@ private:
     }
 
     template <typename T>
-    void applyOne(const T&) {
+    void applyOne(const T& event) {
         if constexpr (requires { T::delta; }) add(T::delta);
         if constexpr (requires { T::moment; }) moments.add(T::moment);
         if constexpr (requires { T::note; }) notes.add(T::note);
@@ -409,6 +413,8 @@ private:
         if constexpr (requires { T::moves; }) moves += T::moves ? 1 : 0;
         if constexpr (requires { T::flirt; }) flirts += T::flirt ? 1 : 0;
         if constexpr (requires { T::strength; }) strength += T::strength;
+        if constexpr (requires { T::dead; }) kuniDead = kuniDead || T::dead;
+        tell(*this, event);
     }
 };
 

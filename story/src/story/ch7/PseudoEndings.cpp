@@ -18,7 +18,7 @@ namespace story {
 // his flat, and the prologue's night again, frame for frame (prologue/Night.cpp, Loop.cpp): every picture is an edit of a
 // prologue frame with its camera, a brush and a canvas instead of the IDE; the captions quote the prologue. He thinks he
 // has changed («я теперь художник»), the pictures say he has not. The ending card returns to the save: «хм, ну ладно».
-Scene<> pseudoKamori(const Ledger&, bool workshop) {
+Scene<> pseudoKamori(const Ledger& L, bool workshop) {
     stopMusic();
     const Screen phone { .kind = ScreenKind::PHONE, .title = "03:12", .notifications = {   // newest on top, as in Loop
         { "Ника", "ты живой вообще? неделю молчишь" },
@@ -74,13 +74,14 @@ Scene<> pseudoKamori(const Ledger&, bool workshop) {
     // his «хм» answers the portrait right under it, then the prologue's line by the airbrush in his hand (w5 I1: a box stood between them)
     co_await narrate("А он: «хм, ну ладно».", Point { 0.8f, 0.72f }, 0.3f);
     co_await narrate("Аэрограф снова в руке. Начинать без сил он умеет. С «хватит» у него хуже.", Point { 0.425f, 0.675f }, 0.36f);
+    tell(L, EndingReached { EndingId::KAMORI });
     co_await ending(endingArgs(EndingId::KAMORI));
 }
 
 // Out of interlude III: she is invisible at his phone in his bedroom, he sleeps. The block is his rule, an auto-reply
 // he built in himself, not him awake (reader wave w6-C: «всё. бан.» in his voice while he slept, and on a dressed Kuni in
 // the library: who banned her and why was unclear; the black block also stuck out past the phone).
-Scene<> pseudoBan() {
+Scene<> pseudoBan(const Ledger& L) {
     stopMusic();
     page();
     // the blow: the whole page is the phone, close, with focus lines, and the «бзз» is on the phone (w8 leftovers: the
@@ -101,10 +102,11 @@ Scene<> pseudoBan() {
     // two joined clouds, not one of eight lines on the bottom frame (w17 c)
     co_await kuni(Say { .text = "он же сам так всё устроил:", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.71f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.72f } });   // invisible: the trail leaves the frame
     co_await kuni(Say { .text = "я его забанить не могу, а он меня — запросто. честно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.83f }, .join = true, .width = 0.34f, .noTail = true });
+    tell(L, EndingReached { EndingId::BAN });
     co_await ending(endingArgs(EndingId::BAN));
 }
 
 }   // namespace story
 
 KN_SANDBOX(ep_kamori) { co_await story::pseudoKamori(story::Ledger {}); }
-KN_SANDBOX(ep_ban) { co_await story::pseudoBan(); }
+KN_SANDBOX(ep_ban) { co_await story::pseudoBan(story::Ledger {}); }

@@ -41,6 +41,12 @@ inline kn::EndingArgs endingArgs(EndingId id) {
     return {};
 }
 
+/// The story reached ending `id`: told right before its card (story::theEnd, the pseudo-endings). events/KuniDies.cpp
+/// listens: she is dead exactly in the endings that kill her.
+struct EndingReached {
+    EndingId id;
+};
+
 /// Why the story ended in 💀 (no dream: IRL, docs/chapters/09-epilogues.md). DELta has its own ending.
 enum class SkullCause {
     INSTRUMENT,   // ch6: she made herself convenient (her own choice, or she read his notes and decided she was wrong)

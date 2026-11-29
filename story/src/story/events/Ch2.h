@@ -38,7 +38,7 @@ struct ListAdmitted {   // «да хуйня это всё. защита» → Y
 };
 struct ListSnap {   // «отдай телефон»
     static constexpr Delta delta { .papikBondToKuni = -1 };
-    static constexpr Moment moment = Moment::LIST_SNAP;
+    static constexpr Moment moment = Moment::PAPIK_SNAPPED_GIVE_ME_THE_PHONE;
 };
 struct ListScore9 {   // «а тебе всё сразу расскажи» — she scores herself 9 of 13
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -56,7 +56,7 @@ struct EarScratch {
     static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +1, .papikPerceivesKuniAsDaughter = +1 };
-    static constexpr Moment moment = Moment::EAR_SCRATCH;
+    static constexpr Moment moment = Moment::PAPIK_SCRATCHED_KUNIS_EAR;
 };
 using Ear = std::variant<EarScratch, EarTease, EarBack>;
 
@@ -65,7 +65,7 @@ struct DareKuni {   // a kiss on the top of her head
     static constexpr bool flirt = true;
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = +2, .papikPerceivesKuniAsDaughter = +1 };
-    static constexpr Moment moment = Moment::KISS_HEAD;
+    static constexpr Moment moment = Moment::PAPIK_KISSED_KUNIS_HEAD;
 };
 struct DareVarya {
     static constexpr Delta delta { .papikBondToKuni = -1, .papikOpenToWorld = +1 };
@@ -116,7 +116,7 @@ struct PeekAsk {
 struct PeekSpy {   // she sees him in the spoon: «интересно?»
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
-    static constexpr Moment moment = Moment::PEEK_SPOON;
+    static constexpr Moment moment = Moment::PAPIK_PEEKED_OVER_KUNIS_SHOULDER;
 };
 struct PeekLeave {
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -137,11 +137,11 @@ struct PubertSilent {};
 struct PubertExcused {   // «ну и правильно, чё ты»
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = -1 };
-    static constexpr Moment moment = Moment::PUBERT_EXCUSED;
+    static constexpr Moment moment = Moment::PAPIK_EXCUSED_THE_EAR_PHOTO;
 };
 using PubertScene = std::variant<PubertClean, PubertRoastLaugh, PubertScold, PubertSilent, PubertExcused>;
 
-// 3.3 «Что ей посоветовать». laughed_together (blunder) always happens: Moment::LAUGHED_TOGETHER.
+// 3.3 «Что ей посоветовать». laughed_together (blunder) always happens: Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER.
 struct AdviceFuckOff {   // «шли нахуй просто»
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };

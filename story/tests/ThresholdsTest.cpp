@@ -36,7 +36,7 @@ TEST(Thresholds, PawWithoutPerfectPlay) {
     L.apply(ch2::MasterStop {}, NamePlay {}, ch2::ListAdmitted {}, ch2::EarScratch {}, ch2::DareKuni {});
     L.apply(ch3::PeekAsk {}, ch3::PubertScold {}, ch3::AdviceOwn {}, NamePlay {});
     L.apply(ch4::OnlyDodge {}, ch4::LapStay {}, NamePlay {});
-    L.apply(ch5::ChokerByHim {}, ch5::DoorTold {}, ch5::FoodAskedIfAte {}, ch5::HairBrake {}, ch5::ParentsGirlfriend {},
+    L.apply(ch5::ChokerByHim {}, ch5::DoorTold {}, ch5::FoodAskedIfAte {}, ch5::HairBrake {}, ch5::ParentsKuni {},
             ch5::DaughterSorry {}, NamePlay {});
     L.apply(ch7::PartyWithKuni {}, ch7::MeiPlay {});
     // self is hers alone (docs/MECHANICS.md §3): it comes only from Kuni's picks in the interludes
@@ -70,6 +70,52 @@ TEST(Thresholds, MeiReachesInvest) {
     Ledger O;
     O.apply(ch3::MeiSilence {});
     EXPECT_EQ(O.bonds.papikBondToMei, 0);
+}
+
+/// ch5 «Родители», «а как зовут?»: each girl is on the road of the best choices (the thresholds are what the deltas give by
+/// then), and a careless playthrough does not reach them. Yara's second key (ch4.workshop()) is the scene's.
+TEST(Thresholds, ParentsNamesAreReachable) {
+    using T = Thresholds;
+    Ledger kuni;
+    kuni.apply(ch1::ApproachShirt {}, ch1::LapStay {}, ch1::NamePretty {});
+    EXPECT_GE(kuni.bonds.papikBondToKuni, T::parentsKuni);
+    EXPECT_LT(Ledger {}.bonds.papikBondToKuni, T::parentsKuni) << "not from the start: he says it only when it is true";
+
+    Ledger nika;
+    nika.apply(ch3::NikaStarted {}, ch4::NikaHeard {});
+    EXPECT_GE(nika.bonds.papikBondToNika, T::parentsNika);
+    Ledger barsuk;
+    barsuk.apply(ch4::BarsukForwards {}, ch4::NikaHeard {});
+    EXPECT_GE(barsuk.bonds.papikBondToNika, T::parentsNika) << "the Barsuk road reaches her too";
+    Ledger coldNika;
+    coldNika.apply(ch3::NikaStarted {}, ch4::NikaWhy {});
+    EXPECT_LT(coldNika.bonds.papikBondToNika, T::parentsNika);
+
+    Ledger yara;
+    yara.apply(ch4::YaraHelmet {});
+    EXPECT_GE(yara.bonds.papikBondToYara, T::parentsYara);
+    Ledger phone;
+    phone.apply(ch4::YaraPhone {});
+    EXPECT_LT(phone.bonds.papikBondToYara, T::parentsYara);
+
+    Ledger mei;
+    mei.apply(ch3::MeiAnswer {}, ch4::MeiVoice {});
+    EXPECT_GE(mei.bonds.papikBondToMei, T::parentsMei);
+    Ledger coldMei;
+    coldMei.apply(ch3::MeiAnswer {}, ch4::MeiLater {});
+    EXPECT_LT(coldMei.bonds.papikBondToMei, T::parentsMei);
+}
+
+/// His answer to mum changes the bonds only of the girl he named, and Kuni (in the room) hears every name but her own.
+TEST(Thresholds, ParentsNameMovesBonds) {
+    for (const auto& [name, kuniDelta] : { std::pair<ch5::ParentsName, int> { ch5::ParentsNika {}, -1 }, { ch5::ParentsYara {}, -1 },
+                                           { ch5::ParentsMei {}, -1 }, { ch5::ParentsNobody {}, -1 }, { ch5::ParentsKuni {}, +2 } }) {
+        Ledger L;
+        L.apply(name);
+        EXPECT_EQ(L.bonds.papikBondToKuni, 3 + kuniDelta);
+        EXPECT_EQ(L.moments.has(Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI), std::holds_alternative<ch5::ParentsKuni>(name))
+            << "mum's «Только имя у неё странное.» is the name «Куни»";
+    }
 }
 
 /// 🪂: Moscow or Yara's night with enough bonds; a clash of both routes leads to 🍼.

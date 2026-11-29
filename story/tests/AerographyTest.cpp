@@ -119,7 +119,7 @@ TEST(Aerography, FiveMinutesAreAReasonToQuit) {
     Ledger L;
     L.bonds.papikOpenToWorld = Thresholds::irinaQuitWorld;
     EXPECT_FALSE(irinaQuits(L));
-    for (auto m : { Moment::IRINA_FIVE, Moment::IRINA_ASKED, Moment::IRINA_TOO }) {
+    for (auto m : { Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA, Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF, Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER }) {
         auto M = L;
         M.moments.add(m);
         EXPECT_TRUE(irinaQuits(M));

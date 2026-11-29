@@ -13,7 +13,7 @@ namespace story {
 Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     // she wears nothing under the invisibility (nudity = openness); drawn in a bikini the author retouches, no blanket on her
     // (author 2026-11-14), the wide he_up camera: he sits on the edge of the double bed, she stands between his knees, her face
-    // in his chest; the hair ends follow the cabinet choice (Moment::PINK_HAIR)
+    // in his chest; the hair ends follow the cabinet choice (Moment::KUNI_KEPT_PINK_HAIR)
     const auto& hugArt = hair(L, img::ch6::hug_cry, img::ch6::hug_cry_pink);
     const auto& face = hair(L, img::ch6::cry_face, img::ch6::cry_face_pink);
     music("tender");

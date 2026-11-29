@@ -50,6 +50,12 @@ KN_IMAGE(ch5, laptop_night_shoulder);   // 5.6б: the feed over his shoulder, he
 KN_IMAGE(ch5, laptop_day);      // the same, in grey daylight (burnout is a day thing: the night is Kuni's)
 KN_IMAGE(ch5, overdo_study);    // day: Kuni at his shoulder teasing, he looks at the laptop
 KN_IMAGE(ch5, overdo_study_frozen);   // overdo_study, her smirk frozen, a sweat drop («это страшнее»)
+KN_IMAGE(ch5, dosto_papik_ask);   // close-up of him at the laptop, the idle question
+KN_IMAGE(ch5, dosto_kuni_smug);   // close-up of her, the smug answer
+KN_IMAGE(ch5, dosto_hih);   // she giggles into her hand over his shoulder (the manpu of «хих»)
+KN_IMAGE(ch5, dosto_papik_turn);   // close-up of him turning his head to her
+KN_IMAGE(ch5, dosto_blank);   // close-up of her, the smile gone, looking aside
+KN_IMAGE(ch5, dosto_shelf);   // wide: she at the bookshelf, her hand stopped, he small at the desk
 KN_IMAGE(ch5, plates);          // untouched plates by the laptop
 KN_IMAGE(ch5, tooth);           // he chews on one side, winces
 KN_IMAGE(ch5, wake_lap);        // morning: his head on her lap, she sleeps sitting
@@ -97,6 +103,7 @@ KN_IMAGE(ch5, paint_shop);      // Valera's shop, the «сдаётся бокс�
 KN_IMAGE(ch5, paint_shop_fingers);   // 5.5: «пальцы в графите», she looks at his hands
 KN_IMAGE(ch5, kamori_phone);    // his phone with a photo of the Kamori portrait, Yara points at the collar
 KN_IMAGE(ch5, tab_tear);        // Yara tears a tab off the ad for the box
+KN_IMAGE(ch5, sketch_doodle);   // 5.5: he doodles ears and a tail at the counter, the sketchbook's seed
 KN_IMAGE(ch5, sketch_kuni);     // his sketch of Kuni, Yara points at the tail
 KN_IMAGE(ch5, kuni_sniff);      // Kuni sniffs his sleeve at home
 // 5.8 daughter
@@ -107,6 +114,7 @@ KN_IMAGE(ch5, bedroom_door);    // she leaves, the door stays open
 KN_IMAGE(ch5, bedroom_door_bed);   // he asleep in the bed while she leaves (the author: the bed was empty)
 KN_IMAGE(ch5, door_light);      // she is gone, a strip of warm light from the door, he looks at it
 // 5.9 Nika
+KN_IMAGE(ch5, awake_night);       // he lies awake in the dark bed: «Не спится» shown, not told (5.9)
 KN_IMAGE(ch5, nika_call);       // video call on the laptop screen
 KN_IMAGE(ch5, nika_call_laugh);   // the same call, she laughs out loud
 KN_IMAGE(ch5, nika_call_soft);    // the same call, a quiet warm smile, a faint blush

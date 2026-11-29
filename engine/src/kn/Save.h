@@ -19,6 +19,7 @@ struct SaveSlot {
     Position position;
     int64_t time = 0;   // unix seconds
     AString label;      // "Глава 1 · стр. 4"
+    AString session;    // the playthrough of the save: session_id of the play statistics (docs/ANALYTICS.md)
     bool operator==(const SaveSlot&) const = default;
 };
 
@@ -33,6 +34,9 @@ struct Settings {
     bool censorProfanity = false;   // mat is starred out on screen (kn::censorProfanity)
     bool censorNudity = false;      // the `censor` boxes of the art (docs/art) are painted black
     AOptional<Lang> lang;           // the language of the text on screen; empty: the system's (kn::systemLang)
+    /// «Отправлять анонимную статистику»: every ending and every quit sends the session (docs/ANALYTICS.md). On by
+    /// default; off, an ending asks to send that one playthrough.
+    bool sendStats = true;
     bool operator==(const Settings&) const = default;
 };
 
@@ -58,6 +62,9 @@ struct Persist {
     /// The first launch is over: the content warning (GameConfig::contentWarning) and the settings were shown and the
     /// player left the settings. False on a fresh machine.
     bool welcomed = false;
+    /// A random UUID of this machine for the play statistics (docs/ANALYTICS.md `install_id`): made on the first launch,
+    /// kept by an import of saves. Empty in a save of an older version.
+    AString installId;
 
     /// The skip mode (as in Ren'Py) opens with the first ending reached, whichever it is.
     [[nodiscard]] bool skipUnlocked() const noexcept { return !endings.empty(); }
@@ -69,7 +76,8 @@ struct Persist {
     void store();
     /// store() without the join: the import replaces the saves on purpose.
     void storeReplacing() const;
-    /// The machine-wide sets of `other` added to these (the slots, the autosave and the settings stay).
+    /// The machine-wide sets of `other` added to these (the slots, the autosave and the settings stay); its install id
+    /// if this one has none.
     void join(const Persist& other);
 
     /// Screenshot of a slot (PNG), written next to the save file.
@@ -79,8 +87,8 @@ struct Persist {
     static Persist parse(const AString& text);
 
     /// The saves of `text` (an exported file or someone's save.txt) in place of these: the slots, the autosave, the
-    /// chapter saves, the endings, the extras opened and the clicks seen. The settings and the first-launch flag stay
-    /// this machine's. Throws if `text` is not a save.
+    /// chapter saves, the endings, the extras opened and the clicks seen. The settings, the first-launch flag and the
+    /// install id stay this machine's. Throws if `text` is not a save.
     [[nodiscard]] Persist imported(const AString& text) const;
 };
 

@@ -312,7 +312,7 @@ KN_SANDBOX(ch6_delta) {
 KN_SANDBOX(ch6_delta_pink) {   // the cabinet's pink ends kept: every picture of her goes through its _pink twin
     auto L = story::ch6SandboxLedger();
     L.apply(story::KuniDied {});
-    L.moments.add(story::Moment::PINK_HAIR);
+    L.moments.add(story::Moment::KUNI_KEPT_PINK_HAIR);
     co_await story::ch6Delta(L, story::edge::Route::NIKA);
 }
 

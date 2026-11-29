@@ -37,6 +37,7 @@ void GameWindow::openGameMenu() {
     if (mState == "minigame" && mRace) mRace->setPaused(true);
     if (mState == "minigame" && mClicker) mClicker->setPaused(true);
     captureShot();   // before the menu covers the page
+    mStats->log().setPaused(true, StatsClient::Clock::now());   // the time under the menu is not played
     if (mState == "minigame" && mRace) {
         mAudio->pause(PauseDuck {});   // the race goes on under the menu, only quieter
     } else {
@@ -119,6 +120,7 @@ void GameWindow::restartRace() {
     mFromGame = false;
     leavePause();
     const RaceArgs args = mRace->args();
+    ++mMinigameAttempts;   // the statistics: the same race again (noteChoiceShown set it to 1)
     showRace(args);   // a new race from the black, the old one goes with its view
 }
 
@@ -128,6 +130,7 @@ bool GameWindow::bloodyMenu() const {
 }
 
 void GameWindow::leavePause() {
+    mStats->log().setPaused(false, StatsClient::Clock::now());
     mAudio->resume();
     mPauseSky = nullptr;
 }

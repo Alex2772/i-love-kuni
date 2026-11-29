@@ -492,7 +492,7 @@ float GameView::interactFocus() const {
 AOptional<GameView::Rect> GameView::focusedPage(const Rect& page) const {
     const float f = interactFocus();
     if (f <= 0.001f || mFocus.panel >= mCurrent.page.panels.size() || mCurrent.page.isVn()) return std::nullopt;
-    const glm::vec2 view(viewWidth(), viewHeight());
+    const glm::vec2 view(float(getSize().x), viewHeight());
     const auto& panel = mCurrent.page.panels[mFocus.panel];
     auto r = panelRect(page, panel);
     // what to show: the gesture's zone with room round it (the hint stands beside it), never past the panel

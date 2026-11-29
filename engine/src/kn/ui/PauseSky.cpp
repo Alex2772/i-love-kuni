@@ -81,6 +81,13 @@ varying vec2 vUv;
 
 float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
 
+// Interleaved gradient noise, -1..1: static per screen pixel, so it does not shimmer. Added at ~1 level of 8 bits to break up
+// the visible bands of the smooth gradients.
+float dither() {
+    float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+    return n * 2.0 - 1.0;
+}
+
 // `c` (straight colour) over `dst` (premultiplied) with alpha `a`
 vec4 over(vec4 dst, vec3 c, float a) { return vec4(c * a + dst.rgb * (1.0 - a), a + dst.a * (1.0 - a)); }
 
@@ -128,7 +135,7 @@ void main() {
     vec2 q = vec2(vUv.x * aspect, vUv.y);   // square units, the height is 1
     float t = uTime;
     if (uMenu > 0.5) {
-        gl_FragColor = vec4(menuSky(q, aspect, t), 1.0);
+        gl_FragColor = vec4(clamp(menuSky(q, aspect, t) + dither() / 255.0, 0.0, 1.0), 1.0);
         return;
     }
 
@@ -170,6 +177,7 @@ void main() {
         light *= exp(-dist * 0.75) * smoothstep(0.0, 0.25, dist);
         col = over(col, uHaze.rgb, clamp(light * uHaze.a * uShafts, 0.0, 1.0));
     }
+    col.rgb = clamp(col.rgb + dither() * col.a / 255.0, 0.0, 1.0);   // premultiplied, so the noise scales with the alpha
     gl_FragColor = col;   // premultiplied
 }
 )";

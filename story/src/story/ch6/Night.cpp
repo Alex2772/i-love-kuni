@@ -11,7 +11,7 @@ using namespace kn;
 namespace story {
 
 Scene<> ch6Night(Ledger& L) {
-    L.moments.add(Moment::NIGHT_TOGETHER);
+    L.moments.add(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT);
     music("tender");
     page(Transition::FADE);   // a few days after the hug
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch6::night_door, .focus = { 0.5f, 0.5f } });

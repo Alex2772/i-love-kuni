@@ -15,7 +15,7 @@ namespace ch1 {
 // 1.2 «Как подойти»
 struct ApproachShirt {   // take off the shirt and put it on her, silently (canon)
     static constexpr Delta delta { .papikBondToKuni = +1 };
-    static constexpr Moment moment = Moment::SHIRT;
+    static constexpr Moment moment = Moment::PAPIK_GAVE_KUNI_HIS_SHIRT;
 };
 struct ApproachAsk {   // «ты кто?» — the shirt comes later
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -35,7 +35,7 @@ struct LapStay {   // the first purr
     static constexpr bool flirt = true;
     static constexpr Habit breaks = Habit::DENSE;
     static constexpr Delta delta { .papikBondToKuni = +1 };
-    static constexpr Moment moment = Moment::FIRST_PURR;
+    static constexpr Moment moment = Moment::KUNI_PURRED_ON_PAPIKS_LAP;
 };
 using Lap = std::variant<LapStay, LapTease, LapBack>;
 
@@ -57,7 +57,7 @@ struct MaidFree {   // «тебе не надо ничего отрабатыв�
 struct MaidOk {   // «ну давай» — she nods too fast, grey dress in the mirror
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
-    static constexpr Moment moment = Moment::MAID_GREY;
+    static constexpr Moment moment = Moment::KUNI_STAYED_THE_MAID;
 };
 struct MaidNot {   // «оставайся, но не горничной» — she insists
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = -1 };

@@ -69,7 +69,7 @@ KN_IMAGE(ch6, irina_pie);        // 6.2 (witnessWorld): Irina in the front doorw
 KN_IMAGE(ch6, mirror_leave);     // the Assistant walks into the hall mirror (the v3 file still shows two: regenerate)
 KN_IMAGE(ch6, stairs_diary);     // Kuni on a marble step with her diary
 KN_IMAGE(ch6, hug_cry);          // 6.5: she (bikini, retouched by the author) cries into his chest, he sits on the bed and holds her
-KN_IMAGE(ch6, hug_cry_pink);     // the same, pink hair ends (Moment::PINK_HAIR)
+KN_IMAGE(ch6, hug_cry_pink);     // the same, pink hair ends (Moment::KUNI_KEPT_PINK_HAIR)
 KN_IMAGE(ch6, cry_face);         // 6.5: her wet face looks up at him
 KN_IMAGE(ch6, cry_face_pink);    // the same, pink hair ends
 
@@ -89,41 +89,41 @@ KN_IMAGE(ch6, stairs_far);             // the long shot across the hall (w3 E #1
 KN_IMAGE(ch6, stairs_ears_up_close);   // «Уши встают», up close
 KN_IMAGE(ch6, stairs_ears_down_close); // «Уши опускаются», up close
 KN_IMAGE(ch6, delta_tears);            // DELta IRL: his face after photorec, not the rm -rf frame
-KN_IMAGE(ch6, stairs_diary_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_diary_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_diary_night);        // «🌙 ночь после ссоры»: the step at night (Choice.cpp)
-KN_IMAGE(ch6, stairs_diary_night_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_diary_night_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, code_sheet_evening);   // the sheet in the rainy evening study (Instrument «Вечером, в кабинете»)
-KN_IMAGE(ch6, stairs_ear_pink);   // PINK_HAIR twin
-KN_IMAGE(ch6, stairs_low_pink);   // PINK_HAIR twin
-KN_IMAGE(ch6, stairs_pages_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_ear_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, stairs_low_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, stairs_pages_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, kuni_tease);             // 6.2 «заведённая»: in the study doorway, teasing (w3 E #16)
 KN_IMAGE(ch6, kuni_tease_sulk);        // 6.2 «…ладно.»
 KN_IMAGE(ch6, kuni_tease_night);       // 6.2 «Вечер… Громче.»
-KN_IMAGE(ch6, kuni_tease_pink);   // PINK_HAIR twin
-KN_IMAGE(ch6, kuni_tease_sulk_pink);   // PINK_HAIR twin
-KN_IMAGE(ch6, kuni_tease_night_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, kuni_tease_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, kuni_tease_sulk_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, kuni_tease_night_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, kuni_pie_soft);          // 6.2 after Irina's «оба»: the joke gone, a faint blush
-KN_IMAGE(ch6, kuni_pie_soft_pink);     // PINK_HAIR twin
-KN_IMAGE(ch6, stairs_high_pink);   // PINK_HAIR twin
-KN_IMAGE(ch6, stairs_far_pink);   // PINK_HAIR twin
-KN_IMAGE(ch6, stairs_ears_up_close_pink);   // PINK_HAIR twin
-KN_IMAGE(ch6, stairs_ears_down_close_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, kuni_pie_soft_pink);     // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, stairs_high_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, stairs_far_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, stairs_ears_up_close_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, stairs_ears_down_close_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_frown);        // her frown over the empty page («странный был день»)
-KN_IMAGE(ch6, stairs_frown_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_frown_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_papik);        // 6.8: he stands at the foot of the stairs beside her (full-w5-E2)
-KN_IMAGE(ch6, stairs_papik_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_papik_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_beside);       // 6.8: the two of them, she looks up at him from the step
-KN_IMAGE(ch6, stairs_beside_pink);  // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_beside_pink);  // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_his_face);     // 6.8: his face, his memory (full-w6-E2)
 KN_IMAGE(ch6, stairs_sit);          // 6.8: he sits beside her on her step to confess the loop day
-KN_IMAGE(ch6, stairs_sit_pink);     // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_sit_pink);     // KUNI_KEPT_PINK_HAIR twin
 
 KN_IMAGE(ch6, stairs_blank);             // the yesterday page empty, her finger on it (full-w7-E2)
-KN_IMAGE(ch6, stairs_blank_pink);        // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_blank_pink);        // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_frown_book);        // the frown over the big diary, not a small notebook (full-w7-E2)
-KN_IMAGE(ch6, stairs_frown_book_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_frown_book_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_ears_down_gloom);   // «Уши опускаются», the gloom and the page corner (full-w7-E2)
-KN_IMAGE(ch6, stairs_ears_down_gloom_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, stairs_ears_down_gloom_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, work_gloom_lines);         // «почему так паршиво» with the gloom (full-w7-E2)
 KN_IMAGE(ch6, delta_shout_irl);          // DELta IRL: «твою мать, Куня!» on his face
 KN_IMAGE(ch6, delta_sigh_irl);           // DELta IRL: «опять линукс переустанавливать» on his face
@@ -135,26 +135,26 @@ KN_IMAGE(ch6, study_horror);             // 💀 «Инструмент»: «…
 KN_IMAGE(ch6, dining_love);              // 💀 «Инструмент»: her «я тебя люблю» on command, close, the green dining room
 
 KN_IMAGE(ch6, delta_diary);              // 💀 «Бунраку»: her diary over her shoulder, the pages blank: the entries are a NOTEBOOK screen
-KN_IMAGE(ch6, delta_diary_pink);         // PINK_HAIR twin
+KN_IMAGE(ch6, delta_diary_pink);         // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, delta_hair);               // 💀 «Бунраку»: «он меня может поменять в любой момент», the lock he recoloured in her fingers
-KN_IMAGE(ch6, delta_hair_pink);          // PINK_HAIR twin
+KN_IMAGE(ch6, delta_hair_pink);          // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, delta_dread);              // 💀 «Бунраку»: «как мне теперь жить…», her face, pupils shrunk, the gloom drawn in
-KN_IMAGE(ch6, delta_dread_pink);         // PINK_HAIR twin
+KN_IMAGE(ch6, delta_dread_pink);         // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, delta_strings);            // 💀 «Бунраку»: she as a marionette, the strings up out of the frame
-KN_IMAGE(ch6, delta_strings_pink);       // PINK_HAIR twin
+KN_IMAGE(ch6, delta_strings_pink);       // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, delta_look_laptop);        // 💀 «Бунраку»: «...я знаю, как решить эту задачу», from behind her, his laptop
-KN_IMAGE(ch6, delta_look_laptop_pink);   // PINK_HAIR twin
+KN_IMAGE(ch6, delta_look_laptop_pink);   // KUNI_KEPT_PINK_HAIR twin
 
 KN_IMAGE(ch6, delta_shake_irl);          // 💀 DELta IRL, love: «Куня, ответь!», he grips the dead monitor
 KN_IMAGE(ch6, delta_rage_irl);           // 💀 DELta IRL, love: «КУНЯ! ЭТО НЕ СМЕШНО!», fists on the desk
 KN_IMAGE(ch6, delta_sob_irl);            // 💀 DELta IRL, love: «…только волосы…», on the floor by the bed, sobbing
 
 KN_IMAGE(ch6, hug_sob_close);            // 6.5 «Объятие»: her face in his chest, sobbing
-KN_IMAGE(ch6, hug_sob_close_pink);       // PINK_HAIR twin
+KN_IMAGE(ch6, hug_sob_close_pink);       // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, hug_hand_back);            // 6.5 «Объятие»: his hand on her back
-KN_IMAGE(ch6, hug_hand_back_pink);       // PINK_HAIR twin
+KN_IMAGE(ch6, hug_hand_back_pink);       // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, hug_his_face);             // 6.5 «Объятие»: his face over her head, lost
-KN_IMAGE(ch6, hug_his_face_pink);        // PINK_HAIR twin
+KN_IMAGE(ch6, hug_his_face_pink);        // KUNI_KEPT_PINK_HAIR twin
 
 KN_IMAGE(ch6, delta_reflection_close1);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, delta_reflection_close1_pink);   // close-up (ArtDensityTest)
@@ -168,7 +168,7 @@ KN_IMAGE(ch6, kuni_tease_close_pink);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, stairs_diary_close1);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, stairs_diary_close2);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, stairs_diary_close2_pink);   // close-up (ArtDensityTest)
-// 6.6 the night she came herself (docs/art/ch6.md): pink ends always (the night needs Moment::PINK_HAIR)
+// 6.6 the night she came herself (docs/art/ch6.md): pink ends always (the night needs Moment::KUNI_KEPT_PINK_HAIR)
 KN_IMAGE(ch6, night_door);        // she in the doorway of his bedroom, a hand on the frame
 KN_IMAGE(ch6, night_hand);        // her hand flat on his black shirt
 KN_IMAGE(ch6, night_bell);        // she unclasps her own choker, the bell in her fingers

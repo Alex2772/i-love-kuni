@@ -76,7 +76,7 @@ std::vector<std::string> listed(const char* file) {
 /// What picking an event does to the ledger, as far as its declaration says.
 struct Effect {
     std::map<std::string, int> delta;   // field -> change
-    std::set<std::string> facts;        // "moment:SHIRT", "note:GPU", "diary:WARMTH", "breaks:DENSE", "names", "grey", …
+    std::set<std::string> facts;        // "moment:PAPIK_GAVE_KUNI_HIS_SHIRT", "note:GPU", "diary:WARMTH", "breaks:DENSE", "names", "grey", …
     bool remembers = false;             // rings «… это запомнит.»
 };
 
@@ -223,7 +223,7 @@ TEST(Choices, EventsAreParsed) {
     const auto* shirt = ev.find("ch5", "HairStay");
     ASSERT_NE(shirt, nullptr);
     EXPECT_EQ(shirt->effect.delta.at("papikBondToKuni"), 2);
-    EXPECT_TRUE(shirt->effect.facts.contains("Moment:HAIR_MIRROR"));
+    EXPECT_TRUE(shirt->effect.facts.contains("Moment:KUNI_DRIED_PAPIKS_HAIR"));
 }
 
 /// An option that gives strictly less than another of the same choice is not a choice: the reader picks the «good» one.

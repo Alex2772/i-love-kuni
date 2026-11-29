@@ -147,8 +147,8 @@ AString chatsFate(const Ch7Result& ch7, const WhatBecame& how) {
 /// 🌙 «честно» (ch5/Race.cpp): what her honest word about his race did to nitro_dev. A sentence of its own, not one more
 /// item of chatsFate: the list is translated whole (data/lang/en.txt), and every item doubles its variants.
 AOptional<AString> nitroFate(const Ledger& L) {
-    if (L.moments.has(Moment::NITRO_PRAISED)) return AString("nitro_dev допилил свою гоночку. Теперь он в топе сторов с мобильными дрочильнями.");
-    if (L.moments.has(Moment::NITRO_TRASHED)) return AString("nitro_dev забросил программирование: даже ИИшная тян захуесосила его игру.");
+    if (L.moments.has(Moment::KUNI_PRAISED_NITRO_RACE)) return AString("nitro_dev допилил свою гоночку. Теперь он в топе сторов с мобильными дрочильнями.");
+    if (L.moments.has(Moment::KUNI_TRASHED_NITRO_RACE)) return AString("nitro_dev забросил программирование: даже ИИшная тян захуесосила его игру.");
     return std::nullopt;
 }
 

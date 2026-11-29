@@ -56,7 +56,7 @@
 | 1 Мокрая киска | `chapter1(L)` (ch1) | — | `Ch1Result` | `Approach` Shirt/Ask · `Lap` Stay→FIRST_PURR · `Name` Pretty/Laugh/Other(kuni) · `Maid` Free/Ok(kuni)/Not |
 | 🌙 I sat | `interlude1(L, ch1)` (ch1) | ch1 | `Inv1Result` | `Entry` (дневник) · `Pubert` No/Roasted/GaveIn(kuni) |
 | 2 Тринадцать пунктов + 3 Правда или действие | `chapter2(L, ch1, inv1)` → `chapterTruthOrDare(L, ear)` (ch2) | ch1, inv1 | `Ch2Result` | `Master` Stop/Ok/Anything(kuni) · `NameReaction` · `List` Admitted/Snap/Score9 · `Ear` · `Dare` Kuni(kuni, KISS_HEAD)/Varya/Cat/Refuse · `NoteChoice` |
-| 4 Чужие чаты | `chapter3(L, inv1, ch2)` (ch2) | inv1, ch2 | `Ch3Result` | `Peek` Ask/Spy(kuni)/Leave · `PubertScene` …/Excused(kuni) · `Advice` Own(kuni)/FuckOff/Mine · `Nika` Started/None · ⭐`MeiHello` Answer/AskBarsuk/Silence (закрывает ветку) · `Flour` · LAUGHED_TOGETHER всегда |
+| 4 Чужие чаты | `chapter3(L, inv1, ch2)` (ch2) | inv1, ch2 | `Ch3Result` | `Peek` Ask/Spy(kuni)/Leave · `PubertScene` …/Excused(kuni) · `Advice` Own(kuni)/FuckOff/Mine · `Nika` Started/None · ⭐`MeiHello` Answer/AskBarsuk/Silence (закрывает ветку) · `Flour` · PAPIK_AND_KUNI_LAUGHED_TOGETHER всегда |
 | 🌙 II чем я могу вам помочь | `interlude2(L, ch3)` (ch2) | ch3 | `Inv2Result` | `Ege`, `Crush`, `Spy` (серые → `templateCount`; ≥2 → `assistantHeavy()`) · `Entry` |
 | 5 Мэй + 6 Мастерская | `chapter4(L, ch2, ch3, inv2)` (ch4) | ch2, ch3, inv2 | `Ch4Result` | ⭐`Mei` (созвон) Video/Voice/Later/NotOffered · `OnlyOption` …/Nika(kuni) · `NikaCall` …/Why(nika) · ⭐`Yara` Helmet/Phone/Watch · `Lap` · 🖼`Evening` Fireplace/Portrait · `NotReal` Noticed/List14 (kuni, NOT_REAL всегда) |
 | 🌙 III жаль / Невидимка | `interlude3(L, ch1, ch4)` (ch4) | ch1, ch4 | `Inv3Result` | `Phrase` Wrote/Erased · `NotesSeen` (считается из `L.notesAboutKuni()`) · `ReadNika` Read(nika) · `Freeze` Still/Blow/Touch(he, KUN_IN_DARK)/Serve (только self ≤ −3) |
@@ -116,7 +116,7 @@
   цепочкой Answer+Video или AskBarsuk+Video+Missed (`ThresholdsTest.MeiReachesInvest`). Старый `ch4::MeiMore` убран.
 - **Serve в инт. III.** В доке написано «скрыт»; прочитано как «показан только при self ≤ −3» (предвестие 💀).
 - **Чокер** — утро гл. 5 (`Ch5Result.choker`), не инт. III.
-- **Всегда происходят:** NOT_REAL (гл. 4), LAUGHED_TOGETHER (гл. 3), kss_ok, ритуал «мяу», «стань моей» — у них нет
+- **Всегда происходят:** NOT_REAL (гл. 4), PAPIK_AND_KUNI_LAUGHED_TOGETHER (гл. 3), kss_ok, ритуал «мяу», «стань моей» — у них нет
   своего выбора, они просто ставятся главой.
 
 ## Кто что пишет

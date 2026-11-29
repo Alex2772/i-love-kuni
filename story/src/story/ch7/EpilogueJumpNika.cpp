@@ -165,6 +165,6 @@ KN_SANDBOX(ep_jump_nika) { co_await story::epilogueJumpNika(story::Ledger {}, st
 
 KN_SANDBOX(ep_jump_nika_told_mum) {   // ch5 «у меня есть девушка… Куни»: mum adds «Только имя у неё странное.»
     story::Ledger L;
-    L.moments.add(story::Moment::TOLD_PARENTS);
+    L.moments.add(story::Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI);
     co_await story::epilogueJumpNika(L, story::Ch7Result {});
 }

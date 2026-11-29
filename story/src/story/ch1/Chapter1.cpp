@@ -7,8 +7,8 @@ using namespace kn;
 namespace story {
 
 Scene<Ch1Result> chapter1(Ledger& L) {
-    co_await chapter({ .title = "Глава 1. Мокрая киска", .subtitle = "конец XVIII века. или нет" });
     music("rain");   // the prologue ends in the rain: the fans already became it
+    co_await chapter({ .title = "Глава 1. Мокрая киска", .subtitle = "конец XVIII века. или нет" });
     co_await ch1Dining();
 
     Ch1Result r;

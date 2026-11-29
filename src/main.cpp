@@ -100,6 +100,7 @@ AUI_ENTRY {
         .menuTitle = "I ♥ KUNI",
         .menuSubtitle = "манга-новелла в пяти ночах",
         .menuVersion = "v{} · {}"_format(version::FULL, version::BUILD_TIME),
+        .build = AString(version::FULL),
         .entry = &story::start,
         // «Расклад от Куни»: opens after the first reading in the story (kn::unlock("tarot")), none on a fresh machine
         .menuExtras = { { .unlock = "tarot", .label = "Расклад от Куни", .entry = "tarot_menu" } },
@@ -111,7 +112,10 @@ AUI_ENTRY {
         .lang = langArg(args),
     });
 #if AUI_DEBUG
-    if (edit) window->setEditMode(true);
+    if (edit) {
+        window->setSize({ window->getWidth() * 3, window->getHeight() });   // room for the page, side panels and toolbar
+        window->setEditMode(true);
+    }
 #endif
     kn::startRemoteDebug(window);
     window->show();

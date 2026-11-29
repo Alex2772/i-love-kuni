@@ -2,6 +2,7 @@
 #include "kn/ui/Widgets.h"
 #include "kn/Lang.h"
 #include "kn/Resources.h"
+#include "kn/StatsNet.h"
 
 #include <AUI/Util/UIBuildingHelpers.h>
 #include <AUI/View/ALabel.h>
@@ -75,6 +76,14 @@ void GameWindow::showSettings() {
                                                     applySettings();
                                                 }) AUI_LET {
                                   if (!res::hasExtras()) it->setVisibility(Visibility::GONE);
+                              },
+                              // the play statistics (docs/ANALYTICS.md): only a build that has their server
+                              ui::mangaCheckBox(mFont, tr("Отправлять анонимную статистику"), mPersist.settings.sendStats,
+                                                [this](bool on) {
+                                                    mPersist.settings.sendStats = on;
+                                                    if (!on) mStats->dropOutbox();   // what waited to go stays here
+                                                }) AUI_LET {
+                                  if (!stats::available()) it->setVisibility(Visibility::GONE);
                               },
                               ui::langFlags(lang(),
                                             [this](Lang l) {

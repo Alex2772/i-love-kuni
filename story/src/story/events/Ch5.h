@@ -13,7 +13,7 @@ namespace ch5 {
 
 // 5.1 the choker left at the Oracle after «Невидимка» (docs/chapters/04n-invisible.md Б.7)
 struct ChokerByHim {   // his fingers at her neck, the bell rings (→ ch6: no bell on the Second, he knows the sound)
-    static constexpr Moment moment = Moment::CHOKER_BY_HIM;
+    static constexpr Moment moment = Moment::PAPIK_FASTENED_KUNIS_CHOKER;
 };
 struct ChokerToHer {   // «сама»
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = -1 };
@@ -27,7 +27,7 @@ struct DoorTold {   // open and tell (vera_told)
 struct DoorNotYours {   // «не твоё дело» — she sits at the door all night
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
-    static constexpr Moment moment = Moment::DOOR_NOT_YOURS;
+    static constexpr Moment moment = Moment::KUNI_SAT_AT_PAPIKS_DOOR;
 };
 struct DoorSilent {   // opens and steps away, tells through the door
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -56,7 +56,7 @@ struct FoodSnap {
 struct FoodAskedIfAte {   // «а сама-то ела?» — one bowl, two spoons
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = +2, .papikPerceivesKuniAsDaughter = -1, .papikSelfCare = +1 };
-    static constexpr Moment moment = Moment::ASKED_IF_ATE;
+    static constexpr Moment moment = Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE;
 };
 using Food = std::variant<FoodAte, FoodSnap, FoodAskedIfAte>;
 
@@ -69,7 +69,7 @@ struct DentistBooked {
 struct HairStay {   // she dries his hair: «не дёргайся» — «сам не дёргайся»
     static constexpr bool flirt = true;
     static constexpr Delta delta { .papikBondToKuni = +2 };
-    static constexpr Moment moment = Moment::HAIR_MIRROR;
+    static constexpr Moment moment = Moment::KUNI_DRIED_PAPIKS_HAIR;
 };
 struct HairTease {
     static constexpr bool flirt = true;
@@ -81,7 +81,7 @@ struct HairBack {
 struct HairBrake {   // «ты не устала? давай я сам» — «бля, ну ты и тормоз» (→ 🐾 flashback)
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
-    static constexpr Moment moment = Moment::BRAKE;
+    static constexpr Moment moment = Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB;
 };
 using Hair = std::variant<HairStay, HairTease, HairBack, HairBrake>;
 
@@ -89,15 +89,33 @@ using Hair = std::variant<HairStay, HairTease, HairBack, HairBrake>;
 struct ParentsJoke {   // canon: «мам, я занят, потом»
     static constexpr Delta delta { .papikBondToKuni = -1 };
 };
-struct ParentsGirlfriend {   // «у меня есть девушка» — «…Куни». Her ears go up.
-    static constexpr auto remembers = &kuni;
-    static constexpr Delta delta { .papikBondToKuni = +2, .papikPerceivesKuniAsDaughter = -2 };
-    static constexpr Moment moment = Moment::TOLD_PARENTS;
-};
+struct ParentsGirlfriend {};   // «у меня есть девушка»: «а как зовут?» is the next choice (ParentsName), if there is anyone to name
 struct ParentsDrop {
     static constexpr Delta delta { .papikOpenToWorld = -1 };
 };
-using Parents = std::variant<ParentsJoke, ParentsGirlfriend, ParentsDrop>;
+using ParentsAnswer = std::variant<ParentsJoke, ParentsGirlfriend, ParentsDrop>;
+
+// 5.6 «а как зовут?»: a girl is offered by her bond (Thresholds::parents*), Yara also only if he met her (ch4.workshop())
+struct ParentsKuni {   // «…Куни». Her ears go up.
+    static constexpr auto remembers = &kuni;
+    static constexpr Delta delta { .papikBondToKuni = +2, .papikPerceivesKuniAsDaughter = -2 };
+    static constexpr Moment moment = Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI;   // mum's «Только имя у неё странное.» in the epilogues is this name
+};
+struct ParentsNika {   // Kuni is in the room and hears another name (the frame shows it: no toast)
+    static constexpr Delta delta { .papikBondToKuni = -1, .papikBondToNika = +1 };
+};
+struct ParentsYara {
+    static constexpr Delta delta { .papikBondToKuni = -1, .papikBondToYara = +1 };
+};
+struct ParentsMei {
+    static constexpr Delta delta { .papikBondToKuni = -1, .papikBondToMei = +1 };
+};
+struct ParentsNobody {   // «…никого. Шучу.»: nobody passed by bond (then not asked at all), or he backs out himself
+    static constexpr Delta delta { .papikBondToKuni = -1 };
+};
+using ParentsName = std::variant<ParentsKuni, ParentsNika, ParentsYara, ParentsMei, ParentsNobody>;
+
+using Parents = std::variant<ParentsJoke, ParentsDrop, ParentsKuni, ParentsNika, ParentsYara, ParentsMei, ParentsNobody>;
 
 // 5.7 «Юрфак» (if he noted «синий металлик» in ch4 he guesses the colour: yara +1 by hand)
 struct YaraRight {   // «ты правильно сделала»
@@ -147,12 +165,12 @@ struct PaintDay {
 // What he does with her five minutes is one of the reasons she quits in ch7 (chapter7: irinaQuit).
 struct FiveSit {   // sits through them in silence: «спасибо, что не спросил»
     static constexpr auto remembers = &irina;
-    static constexpr Moment moment = Moment::IRINA_FIVE;
+    static constexpr Moment moment = Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA;
 };
 struct FiveAsk {   // «а себе ты это сказать можешь?» (about Yara's «бросила, что не её»)
     static constexpr auto remembers = &irina;
     static constexpr Delta delta { .papikOpenToWorld = +1 };
-    static constexpr Moment moment = Moment::IRINA_ASKED;
+    static constexpr Moment moment = Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF;
 };
 struct FiveGo {   // «поехали, поздно»: she turns the key, the minutes are over at the second one
     static constexpr Delta delta { .papikOpenToWorld = -1 };
@@ -163,7 +181,7 @@ using Five = std::variant<FiveSit, FiveAsk, FiveGo>;
 /// workshop in chapter 5 (Ch4Result.workshop): staying home cut the airbrush out of the story.
 struct Saturday {
     PaintDay paint;
-    Yara yara;
+    AOptional<Yara> yara;   // none if he never talked to her (no PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)
     Five five;
 };
 
@@ -282,10 +300,10 @@ struct Result {
 
     [[nodiscard]] bool chokerByHim() const { return std::holds_alternative<ChokerByHim>(choker); }
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
-    [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsGirlfriend>(parents); }
+    [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsKuni>(parents); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
     [[nodiscard]] bool workshop() const { return saturday.hasValue(); }   // Ch4Result.workshop: he went in ch5
-    [[nodiscard]] bool yaraRight() const { return saturday && std::holds_alternative<YaraRight>(saturday->yara); }
+    [[nodiscard]] bool yaraRight() const { return saturday && saturday->yara && std::holds_alternative<YaraRight>(*saturday->yara); }
 };
 
 }   // namespace ch5
@@ -313,16 +331,16 @@ struct CameFirst {   // and won against his bots
 
 // her feedback, sent to him
 struct Praised {   // «игра классная, но сыровата»
-    static constexpr Moment moment = Moment::NITRO_PRAISED;
+    static constexpr Moment moment = Moment::KUNI_PRAISED_NITRO_RACE;
 };
 struct Awesome {   // «игра заебись»: the same praise, said shorter
-    static constexpr Moment moment = Moment::NITRO_PRAISED;
+    static constexpr Moment moment = Moment::KUNI_PRAISED_NITRO_RACE;
 };
 struct Trashed {   // «игра говно»
-    static constexpr Moment moment = Moment::NITRO_TRASHED;
+    static constexpr Moment moment = Moment::KUNI_TRASHED_NITRO_RACE;
 };
 struct Laggy {   // «игра лагает» (only if it did: under kn::kart::LAGGY_FPS)
-    static constexpr Moment moment = Moment::NITRO_TRASHED;
+    static constexpr Moment moment = Moment::KUNI_TRASHED_NITRO_RACE;
 };
 using Feedback = std::variant<Praised, Awesome, Trashed, Laggy>;
 

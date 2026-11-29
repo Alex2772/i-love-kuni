@@ -27,7 +27,7 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     std::vector<AString> lines;
     if (about >= Thresholds::notesKind) {
         lines = { "не любит, когда её называют кисой (врёт)", "чай: две ложки, НЕ размешивать" };
-        if (L.moments.has(Moment::FIRST_PURR)) lines.push_back("мурчит, когда сушишь волосы");
+        if (L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP)) lines.push_back("мурчит, когда сушишь волосы");
         seen = inv3::NotesKind {};
     } else if (about == 1) {
         // the note of the day he stayed home has no car (ch4/Note.cpp)

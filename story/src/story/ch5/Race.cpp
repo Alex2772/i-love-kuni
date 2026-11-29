@@ -61,20 +61,20 @@ Scene<> joke(Ledger& L) {
                                     { .from = KID, .text = "ау", .time = "01:12" },
                                     { .from = KID, .text = "ауууу", .time = "01:12" },
                                     { .from = KID, .text = "чо не отвечаеш", .time = "01:21" },
-                                    { .from = KID, .text = "куни это типа пиздолиз))) ахахах", .time = "01:34" } }),
+                                    { .from = KID, .text = "создатель твой типа пиздолиз?))) ахахах", .time = "01:34" } }),
                 1.2f, { 0.6f, 0.4f });
     co_await kuni(Say { .text = "опять малолетки пишут", .kind = BubbleKind::WHISPER, .at = Point { 0.27f, 0.15f }, .width = 0.42f, .tailAt = Point { 0.55f, 0.4f } });
     const auto joke = co_await choose<invRace::Joke>(L, {
         { .text = "(рассказать шутку)", .pick = invRace::JokeTold {} },
         { .text = "«я тебе чё, цирк по вызову? загугли, хз)»", .pick = invRace::JokeRefused {} },
-        { .text = "«куни — от Kuni. а не от того, что ты нагуглил. делай уроки)»", .pick = invRace::JokeName {} },
+        { .text = "«Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)»", .pick = invRace::JokeName {} },
     });
     if (std::holds_alternative<invRace::JokeRefused>(joke) && !L.broken.has(Habit::FIRM)) achievement(achievements::REFUSED);
     const AString answer = match(
         joke,
         [](invRace::JokeTold) -> AString { return "У кошек есть два режима: «тыгыдык» в три часа ночи и «я мёртвый коврик» весь следующий день"; },
         [](invRace::JokeRefused) -> AString { return "я тебе чё, цирк по вызову? загугли, хз)"; },
-        [](invRace::JokeName) -> AString { return "куни — от Kuni. а не от того, что ты нагуглил. делай уроки)"; });
+        [](invRace::JokeName) -> AString { return "Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)"; });
     // the camera turns: from above, her answer on the phone in her hand (phone_bed_close is on the next two pages:
     // Story.NoFrameIsStuckForThreePages)
     const Rect r { 0, 0.55f, 1, 0.45f };
@@ -198,8 +198,8 @@ Scene<> morning(const kart::Result& r) {
 }   // namespace
 
 Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
-    co_await chapter({ .title = "🌙 честно", .pov = Pov::KUNI });
     music("night_kuni");
+    co_await chapter({ .title = "🌙 честно", .pov = Pov::KUNI });
     co_await awake(ch5);
     co_await joke(L);
     page();

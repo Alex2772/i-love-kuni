@@ -20,7 +20,7 @@ Scene<ch3::NoteChoice> ch3Note(Ledger& L, const ch3::Advice& advice, const ch3::
     const bool wrote = std::holds_alternative<ch3::NikaStarted>(nika);
 
     auto note = co_await pick<ch3::NoteChoice>(L, {
-        { .text = "Про Куню: «смеётся, когда я смеюсь»", .pick = ch3::NoteLaughs {}, .visible = L.moments.has(Moment::LAUGHED_TOGETHER) },
+        { .text = "Про Куню: «смеётся, когда я смеюсь»", .pick = ch3::NoteLaughs {}, .visible = L.moments.has(Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER) },
         { .text = "Про Куню: «на deleter\'а отвечает: жду, пока удалит»", .pick = ch3::NoteDeleter {} },
         { .text = "Про Нику: «аватарка у меня кот, она заметила первая»", .pick = ch3::NoteNika {}, .visible = wrote },
         { .text = "Про чаты: «gpu спрашивал про видюху. странно»", .pick = ch3::NoteGpu {} },
@@ -50,7 +50,7 @@ Scene<ch3::NoteChoice> ch3Note(Ledger& L, const ch3::Advice& advice, const ch3::
 
 KN_SANDBOX(ch3_note) {
     story::Ledger L;
-    L.moments.add(story::Moment::LAUGHED_TOGETHER);
+    L.moments.add(story::Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER);
     co_await story::ch3Note(L, story::ch3::AdviceOwn {}, story::ch3::NikaStarted {});
 }
 // Kuni was here 😸

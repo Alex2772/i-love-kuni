@@ -59,7 +59,7 @@ AString jab(edge::Route route) {
 
 Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     // her loud, teasing self on frames of her own (reader review w3 E #16: «заведённая» over her asleep on the floor of
-    // ch5/kuni_at_door); the hair ends follow the cabinet (Moment::PINK_HAIR)
+    // ch5/kuni_at_door); the hair ends follow the cabinet (Moment::KUNI_KEPT_PINK_HAIR)
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
     // the same man as in the cabinet a day before: crisis_day/night are redrawn from ch6/work (drawn from another frame

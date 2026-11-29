@@ -8,8 +8,8 @@ using namespace kn;
 namespace story {
 
 Scene<Inv1Result> interlude1(Ledger& L, const Ch1Result& ch1) {
-    co_await chapter({ .title = "🌙 I. sat", .subtitle = "пока он спит", .pov = Pov::KUNI });
     music("night_kuni");
+    co_await chapter({ .title = "🌙 I. sat", .subtitle = "пока он спит", .pov = Pov::KUNI });
     co_await inv1Walk();
     co_await inv1Oracle();
     Inv1Result r;

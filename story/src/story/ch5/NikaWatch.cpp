@@ -91,13 +91,13 @@ Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
     // the packet. «смотрим одно и то же», not «по очереди» (wave 3 D: below they press play at the same time)
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch5::nika_dorm, .focus = { 0.5f, 0.45f } });
     co_await narrate("Вторник, вечер. Ника пишет: «врубай ютуб».", Point { 0.86f, 0.3f }, 0.26f);
-    co_await nika(Say { .text = "правила. смотрим вместе. смеёмся вслух. комментировать можно.", .at = Point { 0.17f, 0.26f }, .tailAt = Point { 0.5703f, 0.25f } });
+    co_await nika(Say { .text = "правила. смотрим вместе. смеёмся вслух. комментировать можно.", .at = Point { 0.17f, 0.26f }, .tailAt = Point { 0.475f, 0.3125f } });
     co_await narrate("Ужин дипломника: сухая лапша прямо из пачки. Носки разные.", Point { 0.17f, 0.76f }, 0.3f);   // layout pass 1: at 0.86 it ran over the seam
     // over his shoulder, smiling: the side shot of him at the laptop closed both pages of the call before (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch5::laptop_night_shoulder, .focus = { 0.5f, 0.5f } });
     screen(feed({ "> +100400: ТОП ФЕЙЛОВ НЕДЕЛИ (мужик с ведром)", "> Ваня Бластер: ем еду из бункера",
                   "> лучшийфнафер31: проходим хоррор. не страшно (страшно)" }));
-    co_await papik(Say { .text = "Мы просто смотрим ролики. Вместе смеёмся. Как же хорошо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.2f }, .tailAt = Point { 0.16f, 0.32f } });   // over the shelves, the dots to his head
+    co_await papik(Say { .text = "Мы просто смотрим ролики. Вместе смеёмся. Как же хорошо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.2f }, .tailAt = Point { 0.2125f, 0.3125f } });   // over the shelves, the dots to his head
 
     auto watch = co_await choose<ch5::NikaWatch>(L, {
         { .text = "«+100400»", .pick = ch5::WatchHundred {} },

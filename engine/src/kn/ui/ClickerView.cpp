@@ -49,7 +49,6 @@ const AColor BACKDROP { 0.13f, 0.12f, 0.14f };     // no picture yet
 const AColor BAR_BACK { 0.08f, 0.07f, 0.08f, 0.85f };
 const AColor HP_RED { 0.86f, 0.16f, 0.14f };
 const AColor GHOST { 1.f, 0.86f, 0.55f };          // the part of the bar just taken: Clicker Heroes' light trail
-const AColor REGEN { 0.45f, 0.9f, 0.45f };
 const AColor CRIT_INK { 1.f, 0.62f, 0.1f };
 const AColor INTRO_INK { 0.86f, 0.06f, 0.06f };   // the red of the fight's title card
 const AColor CPS_INK { 1.f, 0.82f, 0.2f };
@@ -164,7 +163,7 @@ void ClickerView::setPaused(bool paused) {
         return;
     }
     if (!mPausedAt) return;
-    // every clock of the fight moves on by the time the menu was open: he did not heal under it
+    // every clock of the fight moves on by the time the menu was open: the clocks of the fight stand still under it
     const auto away = Clock::now() - *std::exchange(mPausedAt, {});
     mPhaseStart += away;
     mLastTick += away;
@@ -179,7 +178,7 @@ void ClickerView::setPaused(bool paused) {
 
 void ClickerView::strike(glm::vec2 at, Hand hand) {
     if (mPhase != Phase::FIGHT || mPausedAt) return;
-    tick();   // the healing up to this moment first, then the hit
+    tick();
     const auto hit = mFight.hit(dice(), dice());
     mLastHit = Clock::now();
     mLastHand = hand;
@@ -347,8 +346,7 @@ ClickerView::Hand ClickerView::handOf(const APointerPressedEvent& event) {
 
 void ClickerView::tick() {
     const auto now = Clock::now();
-    const float dt = std::min(0.25f, secs(now - std::exchange(mLastTick, now)));   // a long frame (a drag of the window) heals no more than that
-    if (mPhase == Phase::FIGHT && !mPausedAt) mFight.tick(dt);
+    const float dt = std::min(0.25f, secs(now - std::exchange(mLastTick, now)));   // a long frame (a drag of the window) moves the trail no more than that
     // the light trail runs after the bar a beat late, then catches up fast
     if (mFight.hp() > mGhost) mGhost = mFight.hp();
     else if (!mLastHit || since(*mLastHit) > 0.25f) mGhost += (mFight.hp() - mGhost) * std::min(1.f, dt * 6.f);
@@ -501,13 +499,9 @@ void ClickerView::drawBar(IRenderer& render, const Geometry& g) {
     const float size = inner.y * 0.78f;
     text(render, g.barPos + glm::vec2(inner.x * 0.5f, (inner.y - size) * 0.35f - inner.y * 0.08f),
          "{} / {}"_format(int(std::ceil(mFight.hp())), int(max)), size, AColor::WHITE, true, AColor(0, 0, 0, 0.8f));
-    // over it: who he is on the left, how fast he heals on the right
+    // over it: who he is
     const float label = inner.y * 1.05f;
     text(render, g.barPos + glm::vec2(0, -label * 1.45f), mArgs.name, label, AColor::WHITE, false, AColor(0, 0, 0, 0.85f));
-    const AString regen = "+" + AString::number(int(std::lround(mFight.regen()))) + " " + tr("хп/с");
-    mFont.size = unsigned(std::max(9.f, label * 0.75f));
-    text(render, g.barPos + glm::vec2(inner.x - draw::textWidth(mFont, regen), -label * 1.2f), regen, label * 0.75f, REGEN,
-         false, AColor(0, 0, 0, 0.85f));
 }
 
 void ClickerView::drawEffects(IRenderer& render) {

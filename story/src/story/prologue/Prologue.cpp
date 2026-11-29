@@ -7,8 +7,8 @@ using namespace kn;
 namespace story {
 
 Scene<> prologue() {
-    co_await chapter({ .title = "Пролог", .subtitle = "здесь и сейчас" });
     music("night_code");
+    co_await chapter({ .title = "Пролог", .subtitle = "здесь и сейчас" });
     co_await prNight();
     co_await prLoop();
     co_await prIter1();

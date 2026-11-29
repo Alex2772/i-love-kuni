@@ -9,6 +9,7 @@
 #include "kn/Lang.h"
 
 #include <AUI/Util/UIBuildingHelpers.h>
+#include <AUI/Thread/AThread.h>
 #include <AUI/View/ALabel.h>
 #include <AUI/View/AText.h>
 
@@ -71,6 +72,12 @@ void GameWindow::showMenu() {
     mFromGame = false;
     dropMinigame();   // «В главное меню» from a paused race: its engine stops with it, the menu has no way back into it
     leavePause();
+    // once per launch (the client remembers). Deferred: the constructor shows the menu before `--dump` and `--edit` are
+    // set, and they send nothing; a build without the server, sending off and a test run (no address) check in never
+    AThread::main()->enqueue([this] {
+        if (mState == "dump" || mEdit || !stats::available() || !mPersist.settings.sendStats) return;
+        mStats->checkin();
+    });
     mAudio->music("menu");
     _<AViewContainer> menu = Vertical {
         Label { mConfig.menuTitle } AUI_OVERRIDE_STYLE { mFont, FontSize { 40_pt }, TextColor { AColor::WHITE },
@@ -284,6 +291,9 @@ void GameWindow::showTicTacToe(const TicTacToeArgs& args) {
     shownArgs.player = shown(args.player);
     auto view = _new<ui::TicTacToeView>(std::move(shownArgs), mConfig.fontFile, [this](ttt::Outcome outcome) {
         mState = "choice";
+        recordMinigame("tictactoe", outcome == ttt::Outcome::KUNI_WON    ? "win"
+                                    : outcome == ttt::Outcome::KUNI_LOST ? "lose"
+                                                                         : "draw");
         chooseOption(size_t(outcome));   // the options of kn::ticTacToe are in the order of the enum
         if (mState != "game" || mOverlay->getViews().size() != 0) return;   // the story asked for something else at once
         // the manga comes back out of the black
@@ -302,6 +312,8 @@ void GameWindow::showRace(const RaceArgs& args) {
     mState = "minigame";   // no HUD: the race is the whole screen; Esc opens the game menu over it (paused)
     auto view = _new<ui::RaceView>(args, mConfig.fontFile, mAudio, mGame->lastTouch(), [this](kart::Result result) {
         mState = "choice";
+        const AOptional<unsigned> place = mRace ? AOptional<unsigned>(mRace->race().place(kart::Race::PLAYER)) : std::nullopt;
+        recordMinigame("race", result.first ? "win" : "lose", place);
         chooseOption(kart::encode(result));   // the index is the result (kn::race)
         if (mState != "game" || mOverlay->getViews().size() != 0) return;   // the story asked for something else at once
         setOverlay(ui::fadeFromBlack([this] {
@@ -341,6 +353,8 @@ void GameWindow::showClicker(const ClickerArgs& args) {
     auto view = _new<ui::ClickerView>(std::move(shownArgs), mConfig.fontFile, mAudio, [this](clicks::Outcome outcome) {
         mState = "choice";
         if (mClicker && mClicker->beatenLeftHanded()) award(mConfig.machine.leftHandOnly);
+        // a sequel's answer (fight on, back down) comes after the foe is down
+        recordMinigame("clicker", outcome == clicks::Outcome::GAVE_UP ? "lose" : "win");
         chooseOption(size_t(outcome));   // the options of kn::clicker are in the order of the enum
         if (mState != "game" || mOverlay->getViews().size() != 0) return;   // the story asked for something else at once
         setOverlay(ui::fadeFromBlack([this] {
@@ -404,19 +418,54 @@ void GameWindow::showEnding(const EndingArgs& ending) {
     }
     mPersist.store();
     updateSkipButton();
+    mEndingCard = EndingCardArgs { .ending = ending, .firstEnding = !skipWasOpen && mPersist.skipUnlocked() };
+
+    // the play statistics (docs/ANALYTICS.md): a real ending finishes the session; a pseudo one goes back to a choice
+    const bool counted = recording() && mStats->log().live() && !ending.pseudo && !ending.title.empty();
+    if (!counted) {
+        showEndingCard();
+        return;
+    }
+    record(stats::EndingEvent { .ending = endingKey(ending) });
+    mStats->log().finish();
+    const auto send = [this] {
+        mEndingCard->others = true;
+        mStats->send([this] {
+            if (mState == "others") showOthers();   // it was waiting for this answer
+        });
+        mStats->close();
+    };
+    if (mPersist.settings.sendStats) {
+        send();
+        showEndingCard();
+        return;
+    }
+    // the deal: this one playthrough for what the others chose
+    showStatsOffer([this, send](bool yes) {
+        if (yes) send();
+        else mStats->close();
+        showEndingCard();
+    });
+}
+
+void GameWindow::showEndingCard() {
+    if (!mEndingCard) return;
+    mState = "ending";
+    const auto& [ending, firstEnding, others] = *mEndingCard;
     // the title is AText: a long one wraps on a phone instead of running off the screen
-    setOverlay(Centered { Vertical {
+    _<AViewContainer> card = Vertical {
         Label { endingKindTitle(ending.kind) } AUI_OVERRIDE_STYLE {
             mFont, FontSize { 14_pt }, TextColor { ui::DIM_TEXT }, ATextAlign::CENTER, Expanding { 1, 0 } },
         AText::fromString(ending.title.empty() ? tr("Конец") : tr(ending.title)) AUI_OVERRIDE_STYLE {
             mFont, FontSize { 32_pt }, TextColor { AColor::WHITE }, ATextAlign::CENTER, Expanding { 1, 0 },
             Margin { 4_dp, 0, 24_dp, 0 } },
-        Centered { ui::mangaButton(mFont, tr("В меню"), [this, firstEnding = !skipWasOpen && mPersist.skipUnlocked()] {
-            if (firstEnding) showSkipUnlocked([this] { showMenu(); });
-            else showMenu();
-        }) },
-    } AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, Padding { 0, 24_dp } } } AUI_OVERRIDE_STYLE {
-        Expanding(), BackgroundSolid { AColor(0, 0, 0, 0.85f) } });
+    } AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, Padding { 0, 24_dp } };
+    if (others) card->addView(Centered { ui::mangaButton(mFont, tr("Что выбрали другие"), [this] { showOthers(); }) });
+    card->addView(Centered { ui::mangaButton(mFont, tr("В меню"), [this, firstEnding] {
+        if (firstEnding) showSkipUnlocked([this] { showMenu(); });
+        else showMenu();
+    }) });
+    setOverlay(Centered { card } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { AColor(0, 0, 0, 0.85f) } });
 }
 
 namespace {

@@ -68,8 +68,8 @@ inline AOptional<SkullCause> skullBefore8(const Ledger& L) {
 /// 7.4: Irina quits if he gave her a reason (ch4 «к тридцати…» answered honestly or written down; ch5 «Пять минут» sat
 /// through or «а себе ты это сказать можешь?») and he himself opened up to the world.
 inline bool irinaQuits(const Ledger& L) {
-    const bool reason = L.moments.has(Moment::IRINA_TOO) || L.moments.has(Moment::IRINA_LEAVE) || L.notes.has(Note::IRINA_30) ||
-                        L.moments.has(Moment::IRINA_FIVE) || L.moments.has(Moment::IRINA_ASKED);
+    const bool reason = L.moments.has(Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER) || L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT) || L.notes.has(Note::IRINA_30) ||
+                        L.moments.has(Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA) || L.moments.has(Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF);
     return reason && L.bonds.papikOpenToWorld >= Thresholds::irinaQuitWorld;
 }
 
@@ -113,11 +113,11 @@ using Hood = std::variant<HoodPaint, HoodMonth>;
 struct YaraNotOffered {};   // «Яра тихо перестала писать»
 struct YaraHome {           // «удачи» — «знаю. просто хотела, чтоб кто-то сказал» (she goes home)
     static constexpr Delta delta { .papikBondToKuni = +1, .papikBondToYara = +1 };
-    static constexpr Moment moment = Moment::CAT_STENCIL;
+    static constexpr Moment moment = Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST;
 };
 struct YaraStay {   // till the morning: sandpaper, primer, lacquer (yara_night → 🪂 Яра)
     static constexpr Delta delta { .papikBondToKuni = -2, .papikBondToYara = +3, .papikOpenToWorld = +2 };
-    static constexpr Moment moment = Moment::CAT_STENCIL;
+    static constexpr Moment moment = Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST;
 };
 struct YaraNeverMet {};     // he stayed home in ch5 (Ch4Result.workshop): Yara is not in his story at all, her ending locked
 using Yara = std::variant<YaraNotOffered, YaraHome, YaraStay, YaraNeverMet>;
@@ -165,7 +165,7 @@ struct MoscowLater {          // «посмотрим»
 struct MoscowBuy {   // the ticket; she packs his black shirt (→ 7.8 Moscow, 🪂 Ника)
     static constexpr Delta delta { .papikBondToKuni = -2, .papikBondToNika = +2, .papikOpenToWorld = +3 };
     static constexpr bool moves = true;   // the third «да» to the move
-    static constexpr Moment moment = Moment::MOSCOW;
+    static constexpr Moment moment = Moment::PAPIK_WENT_TO_MOSCOW;
 };
 struct MoscowInvite {   // «приезжай ты» — «в твой дворец? ты ебанутый?» (→ 🐾: Nika visits as a friend)
     static constexpr Delta delta { .papikBondToNika = +1, .papikOpenToWorld = +1 };
@@ -173,12 +173,12 @@ struct MoscowInvite {   // «приезжай ты» — «в твой двор�
 using Moscow = std::variant<MoscowNotOffered, MoscowLater, MoscowBuy, MoscowInvite>;
 // «(купить билет, прямо сейчас)» is not bought at once: the fear of the move stands in the way (a clicker, ch7/Nika.cpp).
 // Beaten, the ticket (MoscowBuy); lost or let win, it is «посмотрим» after all (MoscowLater). After the workshop (he went:
-// Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH) the one after it lands on the arena: «одиночество», a boss beaten only at ~50 clicks a second
+// Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) the one after it lands on the arena: «одиночество», a boss beaten only at ~50 clicks a second
 // with all his strength (story/tests/ClickerTest.cpp): the airbrush keeps him here (author 2026-11-25)
 struct MoscowTry {};
 using MoscowOffer = std::variant<MoscowTry, MoscowLater, MoscowInvite>;
-inline constexpr kn::clicks::Foe MOVE { .hp = 2700, .regen = 22 };      // one for both ways, made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
-inline constexpr kn::clicks::Foe ALONE { .hp = 4000, .regen = 792 };   // made for 15 strength (the least with the workshop): nobody without a program, ~50 clicks a second
+inline constexpr kn::clicks::Foe MOVE { .hp = 3900 };      // one for both ways, made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
+inline constexpr kn::clicks::Foe ALONE { .hp = 50'000 };   // made for 15 strength (the least with the workshop): nobody without a program, ~50 clicks a second
 struct MoveBeaten {   // «переезд» down: stronger for it, as after every win
     static constexpr int strength = Strength::MOSCOW;
 };

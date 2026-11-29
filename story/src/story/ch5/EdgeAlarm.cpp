@@ -38,12 +38,12 @@ std::vector<std::pair<AString, AString>> candidates(const Ledger& L, const Inv3R
     const auto add = [&](Moment m, AStringView button, AStringView line) {
         if (L.moments.has(m) && !L.kept(m)) r.emplace_back(AString(button), AString(line));
     };
-    add(Moment::SHIRT, "Он отдал мне рубашку под дождём", "он отдал мне рубашку под дождём");
-    add(Moment::FIRST_PURR, "Я мурчала у него на коленях", "я мурчала у него на коленях");
-    add(Moment::KISS_HEAD, "Он поцеловал меня в макушку", "он поцеловал меня в макушку");
-    add(Moment::ASKED_IF_ATE, "Он спросил, ела ли я", "он спросил, ела ли я");
-    add(Moment::TOLD_PARENTS, "Он сказал родителям: «у меня есть девушка»", "он сказал родителям: у меня есть девушка");
-    add(Moment::NOT_REAL, "Он сказал: «жаль не настоящая»", "он сказал: жаль не настоящая");
+    add(Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, "Он отдал мне рубашку под дождём", "он отдал мне рубашку под дождём");
+    add(Moment::KUNI_PURRED_ON_PAPIKS_LAP, "Я мурчала у него на коленях", "я мурчала у него на коленях");
+    add(Moment::PAPIK_KISSED_KUNIS_HEAD, "Он поцеловал меня в макушку", "он поцеловал меня в макушку");
+    add(Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, "Он спросил, ела ли я", "он спросил, ела ли я");
+    add(Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, "Он сказал родителям: «у меня есть девушка»", "он сказал родителям: у меня есть девушка");
+    add(Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, "Он сказал: «жаль не настоящая»", "он сказал: жаль не настоящая");
     if (inv3.touched()) r.emplace_back("Он сказал: «…кунь?»", "он сказал «кунь». не «киса»");
     if (ch5.chokerByHim()) r.emplace_back("Он сам застегнул мне чокер", "он сам застегнул мне чокер");
     if (r.size() > 4) r.resize(4);   // a menu, not a list of everything

@@ -14,10 +14,10 @@
 //    skip it silently: EveryUsedPictureSaysItsTimeOfDay, debt in story/tests/untimed_art_debt.txt.
 //  - `- world: house|irl`: Kuni's house or the real world; one page never mixes them (a mansion phone shot on a page of
 //    Barsuk's party = «где он вообще?»). A page break is the only way between the worlds.
-//  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::PINK_HAIR). Every picture of her in the chapters
+//  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::KUNI_KEPT_PINK_HAIR). Every picture of her in the chapters
 //    after the cabinet (docs/art/ch7.md) has the twin unless `- hair: hidden`, and the code shows either one only
 //    through story::hair(L, id, id_pink): «в зеркале розовые, через страницу опять голубые» can't come back.
-//  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::CONFIDENT_LOOK, only at high self). Every picture of her
+//  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::KUNI_SHOWED_HER_OWN_LOOK, only at high self). Every picture of her
 //    in the scenes after the reveal has the twin unless `- outfit: hidden`, and is shown only through
 //    story::look(L, id, id_pink, id_conf, id_conf_pink) (a missing pink twin passes the picture itself).
 //  - `- screen:` of a picture that `screen()` draws on is big enough to read the text (area >= 1.2% of the picture).

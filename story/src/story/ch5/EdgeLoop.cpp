@@ -310,7 +310,7 @@ Scene<> edgeLapN(const Inv3Result& inv3, const Ch5Result& ch5) {
     vn(nursery({ .bg = img::edge::nursery_sitting, .zoom = 1.15f, .spriteH = 0.55f, .spritePos = { 0.5f, 0.83f }, .focusY = 0.6f }));   // she and the sitters up above the text box: it hid her hands, a third of the frame was ceiling (w17 d)
     // the sitters look at you, and mid-line the game hangs: the picture smears, the music sticks on its last 50 ms
     // (as when the art decoding blocked the game), 3.5 s of it, then a distorted face for a blink (author, 2026-11-18)
-    lag({ .face = img::edge::kuni_twin_4 });
+    lag({});
     co_await narrate("Пустые уже сидят. Когда сели — она не заметила.");
     co_await chorus();
     vn(nursery({ .bg = img::edge::nursery_sitting, .zoom = 1.25f, .spriteH = 0.95f, .spritePos = { 0.5f, 0.95f } }));   // a step in on her; her clasped hands above the text box (w17 d)

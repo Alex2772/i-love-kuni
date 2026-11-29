@@ -95,6 +95,7 @@ struct ScreenExit {
 struct ScreenArgs {
     ScreenExit exit;
     bool fullscreen = false;   // the column takes the whole window instead of shrinking to its content (История)
+    bool transparent = false;  // no SHADE behind the column: the caller draws its own backdrop (ui::showOthers: the pause sky)
 };
 
 /// A full-window screen: title on top, `body` in the middle, "Назад" (`args.exit.label`) at the bottom.

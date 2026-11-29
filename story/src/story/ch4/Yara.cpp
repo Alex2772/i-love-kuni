@@ -75,8 +75,8 @@ Scene<ch4::Yara> talk(Ledger& L) {
     // back to the real workshop in colour: his calm face, the grown man's answer and the daydream said out loud
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::papik_hood, .focus = { 0.45f, 0.4f } });
-    co_await papik(Say { .text = "хотя нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.58f, 0.12f }, .width = 0.16f, .tailAt = Point { 0.46f, 0.24f } });
-    co_await papik(Say { .text = "я же взрослый человек и давно через это прошёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.48f }, .join = true, .width = 0.3f, .tailAt = Point { 0.58f, 0.12f } });
+    co_await papik(Say { .text = "хотя нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.675f, 0.175f }, .width = 0.16f, .tailAt = Point { 0.46f, 0.24f } });
+    co_await papik(Say { .text = "я же взрослый человек и давно через это прошёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.65f, 0.45f }, .join = true, .width = 0.3f, .noTail = true });
     // she paints on and has not noticed a thing
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::yara_helmet, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
 

@@ -26,8 +26,53 @@ Director& Director::current() {
 
 Director::~Director() { reset(); }
 
+uint64_t Director::pushEditorHint(EditorHint hint) {
+    mPage.hints.push_back(hint);
+    mEditorHints.emplace_back(++mEditorHintToken, std::move(hint));
+    return mEditorHintToken;
+}
+
+void Director::popEditorHint(uint64_t token) {
+    std::erase_if(mEditorHints, [&](const auto& h) { return h.first == token; });
+}
+
+void Director::setEditorToggles(const void* owner, EditorToggleSource source) {
+    mEditorTogglesOwner = owner;
+    mEditorToggles = std::move(source);
+    mPage.toggles = activeEditorToggles();
+}
+
+void Director::clearEditorToggles(const void* owner) {
+    if (mEditorTogglesOwner != owner) return;
+    mEditorTogglesOwner = nullptr;
+    mEditorToggles = {};
+}
+
+std::vector<EditorHint> Director::activeEditorHints() const {
+    std::vector<EditorHint> hints;
+    for (const auto& [token, hint] : mEditorHints) hints.push_back(hint);
+    return hints;
+}
+
+namespace detail {
+void setEditorToggles(const void* owner, EditorToggleSource source) {
+    if (gCurrent) gCurrent->setEditorToggles(owner, std::move(source));
+}
+void clearEditorToggles(const void* owner) {
+    if (gCurrent) gCurrent->clearEditorToggles(owner);
+}
+// a scope dies with its coroutine frame, maybe after the Director (or with none running): then there is nothing to take it off
+uint64_t pushEditorHint(EditorHint hint) { return gCurrent ? gCurrent->pushEditorHint(std::move(hint)) : 0; }
+void popEditorHint(uint64_t token) {
+    if (token && gCurrent) gCurrent->popEditorHint(token);
+}
+}   // namespace detail
+
 void Director::reset() {
     mRoot.reset();   // destroys the whole chain of suspended scenes
+    mEditorHints.clear();
+    mEditorToggles = {};
+    mEditorTogglesOwner = nullptr;
     mResume = {};
     mPage = {};
     mWait = Wait::NONE;
@@ -58,6 +103,7 @@ void Director::reset() {
     mReplayDiverged = false;
     mReplayChapter.reset();
     mReplayGuesses = 0;
+    mReplayedChoices.clear();
     mDraws = 0;
     mMinigames = 0;
     mMinigame = false;
@@ -142,6 +188,34 @@ bool Director::atReplayChapter() const {
     return mReplayChapter && mPage.chapterTitle && chapterName(*mPage.chapterTitle) == chapterName(*mReplayChapter);
 }
 
+namespace {
+/// The line the reader saw last on the page: what a choice without a prompt of its own answers (mirrors
+/// screens/Stats.cpp::lastLine, so a reconstructed choice gets the same prompt as a live one).
+AString lastLineOf(const Page& page) {
+    const Bubble* newest = nullptr;
+    for (const auto& panel : page.panels) {
+        for (const auto& b : panel.bubbles) {
+            if (!newest || b.seq >= newest->seq) newest = &b;
+        }
+    }
+    return newest ? newest->text : AString {};
+}
+}   // namespace
+
+void Director::noteReplayedChoice(size_t chosen) {
+    // the filter of GameWindow::noteChoiceShown: a minigame, a gesture on the panel and a one-option choice are not a
+    // VN choice the statistics count
+    if (mChoiceStyle.fullScreen()) return;
+    if (mChoiceStyle.interact && mOptions.size() == 1) return;
+    if (mOptions.size() < 2 || chosen >= mOptions.size()) return;
+    mReplayedChoices.push_back({
+        .chapter = mChapter,
+        .prompt = mChoiceStyle.prompt.empty() ? lastLineOf(mPage) : mChoiceStyle.prompt,
+        .option = mOptions[chosen],
+        .options = mOptions,
+    });
+}
+
 StepResult Director::advance() {
     if (mWait != Wait::CLICK) throw std::logic_error("Director::advance: the story does not wait for a click");
     ++mSteps;
@@ -207,7 +281,9 @@ StepResult Director::run() {
         }
         if (mWait == Wait::CHOICE) {
             if (const auto option = replayedChoice()) {
-                mChoices.push_back({ .index = uint32_t(*option), .text = mOptions[mChoiceStyle.indexIsValue() ? 0 : *option] });
+                const size_t chosen = mChoiceStyle.indexIsValue() ? 0 : *option;
+                mChoices.push_back({ .index = uint32_t(*option), .text = mOptions[chosen] });
+                noteReplayedChoice(chosen);
                 mChosen = *option;
                 continue;
             }
@@ -291,7 +367,7 @@ void Director::newPage() {
     if (!parkUnshownPage()) noteUnseen();
     mWholeArtPending = false;   // the parked page is shown once more for the click
     stopLoopSound();
-    mPage = { .pov = mPov, .minigame = mMinigame };
+    mPage = { .pov = mPov, .minigame = mMinigame, .toggles = activeEditorToggles(), .hints = activeEditorHints() };
     mPending.newPage = true;
     mPageRecorded = false;
     mClickedPanels = 0;
@@ -322,7 +398,7 @@ void Director::chapterCard(ChapterArgs args) {
     mPov = args.pov;
     mHorror = args.horror;
     mPending.chapter = true;
-    mPage = { .chapterTitle = std::move(args.title), .chapterSubtitle = std::move(args.subtitle), .pov = args.pov, .minigame = mMinigame };
+    mPage = { .chapterTitle = std::move(args.title), .chapterSubtitle = std::move(args.subtitle), .pov = args.pov, .minigame = mMinigame, .toggles = activeEditorToggles(), .hints = activeEditorHints() };
     mPending.newPage = true;
     mPageRecorded = false;
     mClickedPanels = 0;
@@ -436,6 +512,7 @@ void Director::suspendChoice(std::vector<AString> options, std::vector<AString> 
     mOptions = std::move(options);
     mCrossedOut = std::move(crossedOut);
     mChoiceStyle = std::move(style);
+    mPage.hints.insert(mPage.hints.end(), mChoiceStyle.editorHints.begin(), mChoiceStyle.editorHints.end());
     mRunaway = std::exchange(mRunawayNext, {});
     mResume = h;
     auto show = [this] {

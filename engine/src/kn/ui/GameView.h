@@ -1,5 +1,7 @@
 #pragma once
 
+#include <AUI/Common/AProperty.h>
+#include <AUI/Common/AVector.h>
 #include <AUI/View/AView.h>
 #include <AUI/Common/ATimer.h>
 #include <AUI/Font/AFontStyle.h>
@@ -19,6 +21,8 @@
 #include "kn/edit/SourceEdit.h"
 #include "kn/Page.h"
 #include "kn/Story.h"
+#include "kn/ui/EditRow.h"
+#include "kn/ui/EditTool.h"
 #include "kn/ui/render/Shape.h"
 
 namespace kn::layout { struct Fit; }
@@ -127,6 +131,10 @@ public:
     /// Total frames rendered; exposed via remote debug to prove the view idles.
     [[nodiscard]] size_t framesRendered() const noexcept { return mFrames; }
 
+    /// The last showPage() (or showStatic()) is on screen: its art is loaded and at least one frame of it was drawn (the skip mode waits
+    /// for that before the next step, or it outruns the art decoding and the screen freezes on an old page).
+    [[nodiscard]] bool pageDrawn() const noexcept { return mPageDrawn; }
+
     // ---- `--edit` (Debug builds, kn/ui/Editor.cpp): drag panels and text boxes, the page is written into the sources
     /// Panels and text boxes can be moved and resized with the pointer; clicks no longer turn the page.
     void setEditMode(bool on);
@@ -143,10 +151,18 @@ public:
         bool screen = false;   // the screen of the panel's art
     };
     [[nodiscard]] std::vector<EditItem> editItems() const;
-    /// The buttons of the selected text box (kind, tail target), in view coordinates.
-    [[nodiscard]] auto editToolbarButtons() const { return editToolbar(); }
-    /// The rows of the list at the right (view coordinates).
-    [[nodiscard]] auto editListRows() const { return editList(); }
+    /// The buttons of the selected text box (kind, tail target): the strip under the page (ui::EditToolbar shows them).
+    AProperty<AVector<kn::ui::EditToolRow>> editToolbarRows;
+    /// A click on a button of the strip.
+    void editToolPress(const kn::ui::EditTool& tool);
+    /// The line over the page: what is selected and what was written.
+    AProperty<AString> editStatusLine;
+    /// The rows of the side panel (ui::EditSidebar shows them): the text boxes and sounds of the page in story order.
+    AProperty<AVector<kn::ui::EditRow>> editRows;
+    /// The facts of the story as they stand on this page (the left panel, read-only).
+    AProperty<AVector<kn::ui::EditRow>> editToggleRows;
+    /// A click on a row of the side panel: selects its text box or sound.
+    void editPick(const kn::ui::EditRow& row);
     /// The handle of the selected text box's tail (view coordinates), if it has one.
     [[nodiscard]] auto editTailPoint() const { return editTailHandle(); }
 
@@ -177,6 +193,10 @@ signals:
 
     /// A gesture of kn::interact sounds as it is made (gesture::Stir::sound and alike): Audio::sound of this id.
     emits<AString> soundRequested;
+
+    /// The page turn (fade, slide) is over, or there was none: the page is on screen as it is. GameWindow plays the sounds
+    /// of a new page now, not at the start of the transition.
+    emits<> pageSettled;
 
     /// A gesture gave its achievement (gesture::Overdo, gesture::Find::firstTry): GameWindow stores it and shows the card.
     emits<kn::Achievement> achieved;
@@ -244,8 +264,6 @@ private:
         bool on = false;
         int panel = -1, bubble = -1;   // selected item; bubble -1 = the panel itself
         int cue = -1;                  // selected sound / music call of the page (instead of a panel and a bubble)
-        mutable float listScroll = 0;   // the list of text boxes and sounds at the right: how far it is scrolled, px
-        mutable std::array<int, 3> listSeen { -2, -2, -2 };   // the selection the list was last scrolled to
         glm::vec2 pointer {};
         std::vector<AString> deletions;   // origins removed since the last write, sent with the next one
         enum class Drag { NONE, MOVE, RESIZE, VERTEX, TAIL, PAN } drag = Drag::NONE;
@@ -267,31 +285,11 @@ private:
         glm::vec2 startBox {};         // bubble size at the press, view px
         std::vector<float> guideX, guideY;   // snap guides, view px
         AString status;
-        AString labelFor;
-        _<IRenderer::IPrerenderedString> labelText;
-        std::map<AString, _<IRenderer::IPrerenderedString>> labels;
     } mEdit;
-    struct ToolButton {
-        enum class Action { KIND, TARGET, NO_TAIL, JOIN };
-        glm::vec2 pos, size;
-        AString label;
-        bool active = false, enabled = true;
-        Action action = Action::KIND;
-        AString id;
-    };
-    [[nodiscard]] std::vector<ToolButton> editToolbar() const;
-    bool editToolbarPress(glm::vec2 pos);
-    /// A row of the list at the right: the text boxes and sounds of the page in the order they come in the story.
-    struct ListRow {
-        glm::vec2 pos, size;
-        AString label;
-        bool cue = false;
-        size_t panel = 0, index = 0;   // bubble: its panel and index in it; cue: `index` in Page::cues
-        bool selected = false;
-    };
-    [[nodiscard]] std::vector<ListRow> editList() const;
-    [[nodiscard]] float editListWidth() const;
-    bool editListPress(glm::vec2 pos);
+    [[nodiscard]] AVector<kn::ui::EditToolRow> editToolbar() const;
+    [[nodiscard]] AString editStatusText() const;
+    [[nodiscard]] AVector<kn::ui::EditRow> editList() const;
+    [[nodiscard]] AVector<kn::ui::EditRow> editToggleList() const;
     void editDelete();
     /// Where the tail of the selected text box ends, view px (the handle that is dragged); empty if it has no tail.
     [[nodiscard]] AOptional<glm::vec2> editTailHandle() const;
@@ -432,12 +430,12 @@ private:
     bool mInputLocked = false;
     int mBottomInset = 0;
     size_t mFrames = 0;
+    bool mPageDrawn = true;   // pageDrawn()
     _<ATimer> mWakeup;
 
     // geometry
     [[nodiscard]] bool landscape() const;
     [[nodiscard]] float viewHeight() const;
-    [[nodiscard]] float viewWidth() const;   // without the strip of the `--edit` list
     float viewMargin() const;
     /// Page width the layout is built for. Landscape: the view width, or less, so the newest panel fits in height.
     float layoutWidth(const PageState& state) const;

@@ -307,8 +307,8 @@ Scene<> askFirst() {
 }   // namespace
 
 Scene<inv5::Hair> interlude5Cabinet(Ledger& L, bool keepMusic) {
-    co_await chapter({ .title = "🌙 кабинет", .subtitle = "кабинет", .pov = Pov::KUNI });
     if (!keepMusic) music("night_kuni");
+    co_await chapter({ .title = "🌙 кабинет", .subtitle = "кабинет", .pov = Pov::KUNI });
     co_await opening(L);
     co_await code(L);
     co_await game(L);

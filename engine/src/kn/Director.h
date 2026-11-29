@@ -20,6 +20,17 @@ struct ChoiceRecord {
     bool operator==(const ChoiceRecord&) const = default;
 };
 
+/// A real VN choice the replay re-made when a save was loaded, with the context the play statistics need
+/// (docs/ANALYTICS.md). The Director records these so a playthrough continued from a save rebuilds the choice history
+/// it made in an earlier launch. Kept free of the stats types: GameWindow maps it to kn::stats::ChoiceEvent.
+struct ReplayedChoice {
+    AString chapter;
+    AString prompt;                 // the choice's own prompt, or the last line read before it
+    AString option;                 // the option the save picked
+    std::vector<AString> options;   // every option, as it was shown
+    bool operator==(const ReplayedChoice&) const = default;
+};
+
 /**
  * @brief Position in the story: everything needed to get back there by replaying.
  * @details
@@ -165,6 +176,11 @@ public:
     /// True if the last replay stopped early because the story changed since the save.
     [[nodiscard]] bool replayDiverged() const noexcept { return mReplayDiverged; }
 
+    /// The real VN choices the last start()/startAtChapter() replayed (a save was loaded), oldest first. A minigame, a
+    /// gesture (kn::interact with a single option) and a one-option choice are left out, as noteChoiceShown() leaves
+    /// them out of the live log. Empty on a fresh start. Cleared at the start of every start()/startAtChapter().
+    [[nodiscard]] const std::vector<ReplayedChoice>& replayedChoices() const noexcept { return mReplayedChoices; }
+
     // -----------------------------------------------------------------------------------------------------------------
     // Backend of the authoring API (Story.h). Valid only while the story runs.
     static Director& current();
@@ -182,6 +198,12 @@ public:
     void suspendChoice(std::vector<AString> options, std::vector<AString> crossedOut, ChoiceStyle style,
                        std::coroutine_handle<> h);
     size_t takeChoice();
+    /// A line for the side panel of `--edit` (EditorHintLineScope): the pages built from now on carry it, this one too.
+    /// Returns the token to take it off.
+    uint64_t pushEditorHint(EditorHint hint);
+    void setEditorToggles(const void* owner, EditorToggleSource source);
+    void clearEditorToggles(const void* owner);
+    void popEditorHint(uint64_t token);
     void setRunaway(Runaway button) { mRunawayNext.push_back(std::move(button)); }
     void suspendEnding(EndingArgs args, std::coroutine_handle<> h);
     void suspendMenu();
@@ -212,6 +234,12 @@ private:
     std::coroutine_handle<> mResume;
 
     Page mPage;
+    std::vector<std::pair<uint64_t, EditorHint>> mEditorHints;   // the live EditorHintLineScopes, oldest first
+    uint64_t mEditorHintToken = 0;
+    const void* mEditorTogglesOwner = nullptr;
+    EditorToggleSource mEditorToggles;
+    [[nodiscard]] std::vector<EditorToggle> activeEditorToggles() const { return mEditorToggles ? mEditorToggles() : std::vector<EditorToggle> {}; }
+    [[nodiscard]] std::vector<EditorHint> activeEditorHints() const;
     Wait mWait = Wait::NONE;
     StepResult mPending;
     EndingArgs mEnding;   // the card of Wait::ENDING (mPending gives it away to the UI)
@@ -294,9 +322,14 @@ private:
     unsigned mReplayGuesses = 0;         // startAtChapter: choices the save has no answer to
     static constexpr unsigned MAX_REPLAY_GUESSES = 64;   // a loop of new choices does not run forever
 
+    std::vector<ReplayedChoice> mReplayedChoices;
+    /// The choice the replay just re-made, into mReplayedChoices if it is a real VN choice (the filter of
+    /// noteChoiceShown, mirrored); `chosen` is the index among mOptions.
+    void noteReplayedChoice(size_t chosen);
+    void skipDroppedUnlocks();   // replay: steps over the unlocked() answers no story asks for any more
+
     /// The option the replay picks at this choice, none to stop and let the player choose.
     [[nodiscard]] AOptional<size_t> replayedChoice();
-    void skipDroppedUnlocks();   // replay: steps over the unlocked() answers no story asks for any more
     /// startAtChapter: the replay is on its card.
     [[nodiscard]] bool atReplayChapter() const;
 

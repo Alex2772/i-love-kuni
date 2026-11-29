@@ -18,9 +18,11 @@ namespace edge {
 /// strictly ahead of both: she is the trap, not the default.
 enum class Route { NIKA, YARA, MEI };
 
-[[nodiscard]] constexpr Route routeOf(const Bonds& b) noexcept {
+/// `talkedToYara`: Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA; without it her day is never his (a bond of 0
+/// beats Nika's -1, but he never spoke to her).
+[[nodiscard]] constexpr Route routeOf(const Bonds& b, bool talkedToYara = true) noexcept {
     if (b.papikBondToMei > b.papikBondToNika && b.papikBondToMei > b.papikBondToYara) return Route::MEI;
-    if (b.papikBondToYara > b.papikBondToNika) return Route::YARA;
+    if (talkedToYara && b.papikBondToYara > b.papikBondToNika) return Route::YARA;
     return Route::NIKA;
 }
 
@@ -29,7 +31,7 @@ enum class Route { NIKA, YARA, MEI };
 struct LoopHeld {
     static constexpr auto remembers = &he;
     static constexpr Delta delta { .papikBondToKuni = +1 };
-    static constexpr Moment moment = Moment::LOOP_HELD;
+    static constexpr Moment moment = Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG;
 };
 // E.10б: «опять тупорылая нейронка заглючила». Nobody but the player knows what happened. No toast.
 struct LoopIgnored {

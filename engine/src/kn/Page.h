@@ -2,6 +2,7 @@
 
 #include <AUI/Common/AOptional.h>
 #include <AUI/Common/AString.h>
+#include "kn/EditorHint.h"
 #include <cmath>
 #include <vector>
 
@@ -198,6 +199,8 @@ struct Page {
     bool blank = false;      // left empty on purpose (kn::blankPage): a pause the reader turns through
     bool minigame = false;   // a page of a minigame (kn::minigame): not in `--dump`; the history log folds its pages into one card
     std::vector<Cue> cues;   // sounds and music called while the page was built (only ones with a source position)
+    std::vector<EditorToggle> toggles;   // `--edit` only: the facts of the story as they stand on this page (kn/EditorHint.h)
+    std::vector<EditorHint> hints;   // `--edit` only: why the story is on this road (kn/EditorHint.h); the game never reads them
 
     /// The classic VN mode (docs/chapters/05n-edge.md): the page is one VN screen, not a manga page.
     [[nodiscard]] bool isVn() const noexcept {

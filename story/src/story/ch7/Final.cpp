@@ -78,7 +78,7 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
         co_await beat();   // a click on the hands themselves (Story.NoPanelIsPassedByTheCamera)
         panel({ .rect = { 0, 0.8f, 1, 0.2f }, .border = false });   // and below
         co_await papik(Say { .text = "правда", .at = Point { 0.78f, 0.2f }, .tailAt = Point { 0.68f, -0.3f } });   // up: level with «Она мурчит…» it read in either order (w17 e)
-        if (L.moments.has(Moment::FIRST_PURR)) {
+        if (L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP)) {
             soundLoop("kuni_nya", "kuni_purr_loop");
             co_await sfx("мрр…", Point { 0.489f, 0.325f });   // the purr heard, not only told (full-w7-G p33)
             co_await narrate("Она мурчит. Тихо, как в тот первый вечер.", Point { 0.12f, 0.64f }, 0.2f);   // a column bottom left: the strip (w16 e)   // left of «правда.»: read after it

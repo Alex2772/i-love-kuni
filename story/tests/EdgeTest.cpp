@@ -103,9 +103,9 @@ std::vector<std::string> gErrors;
 /// His moments are there, so the diary has something to offer; her choices in the loop then must change nothing.
 story::Ledger prepared() {
     story::Ledger L;
-    L.moments.add(story::Moment::SHIRT);
-    L.moments.add(story::Moment::FIRST_PURR);
-    L.moments.add(story::Moment::NOT_REAL);
+    L.moments.add(story::Moment::PAPIK_GAVE_KUNI_HIS_SHIRT);
+    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);
+    L.moments.add(story::Moment::PAPIK_SAID_KUNI_IS_NOT_REAL);
     L.diary.add(story::Diary::NAME);
     return L;
 }

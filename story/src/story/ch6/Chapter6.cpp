@@ -9,8 +9,8 @@ namespace story {
 
 Ledger ch6SandboxLedger() {
     Ledger L;
-    for (auto m : { Moment::SHIRT, Moment::FIRST_PURR, Moment::EAR_SCRATCH, Moment::KISS_HEAD, Moment::NOT_REAL,
-                    Moment::KUN_IN_DARK, Moment::CHOKER_BY_HIM, Moment::ASKED_IF_ATE, Moment::TOLD_PARENTS }) {
+    for (auto m : { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_PURRED_ON_PAPIKS_LAP, Moment::PAPIK_SCRATCHED_KUNIS_EAR, Moment::PAPIK_KISSED_KUNIS_HEAD, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL,
+                    Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK, Moment::PAPIK_FASTENED_KUNIS_CHOKER, Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI }) {
         L.moments.add(m);
     }
     L.notes.add(Note::KUNI_TEA);

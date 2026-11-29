@@ -81,10 +81,10 @@ struct ShyGo {};     // «всё-таки заговорить»: the clicker
 struct ShyBack {};   // «…не. в телефон к Нике»
 using Shy = std::variant<ShyGo, ShyBack>;
 /// Harder than «лень»: a calm hand loses to the clock, clicking hard wins (story/tests/ClickerTest.cpp).
-inline constexpr kn::clicks::Foe AWKWARDNESS { .hp = 3640, .regen = 50 };   // made for 14 strength (LAZINESS beaten): a calm hand loses, ~10 clicks a second win
+inline constexpr kn::clicks::Foe AWKWARDNESS { .hp = 5900 };   // made for 14 strength (LAZINESS beaten): a calm hand loses, ~10 clicks a second win
 struct AwkwardnessBeaten {   // he went over and talked to her: and is the stronger for it
     static constexpr int strength = Strength::AWKWARDNESS;
-    static constexpr Moment moment = Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA;
+    static constexpr Moment moment = Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA;
 };
 struct AwkwardnessWon {   // «…а, ну его» or the slap: he hides in the phone, worse than going there straight away
     static constexpr Delta delta { .papikOpenToWorld = -1 };
@@ -121,12 +121,12 @@ using Evening = std::variant<EveningFireplace, EveningPortrait>;
 struct NotRealNoticed {   // «кунь. я хуйню сказал» — «ты правду сказал»
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
-    static constexpr Moment moment = Moment::NOT_REAL;
+    static constexpr Moment moment = Moment::PAPIK_SAID_KUNI_IS_NOT_REAL;
 };
 struct NotRealList14 {   // writes «14. настоящая» into the list (she reads it in inv3)
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -2 };
-    static constexpr Moment moment = Moment::NOT_REAL;
+    static constexpr Moment moment = Moment::PAPIK_SAID_KUNI_IS_NOT_REAL;
 };
 using NotReal = std::variant<NotRealNoticed, NotRealList14>;
 
@@ -151,11 +151,11 @@ using NoteChoice = std::variant<NoteKuni, NoteNika, NoteYara, NoteIrina, NoteKun
 // 4.4 the answer to Irina's «к тридцати буду знать, чего хочу» (her back to him): it decides whether she jumps in ch7
 struct IrinaToo {     // «я тоже не знаю» — his first honest sentence to her
     static constexpr Delta delta { .papikOpenToWorld = +1 };
-    static constexpr Moment moment = Moment::IRINA_TOO;
+    static constexpr Moment moment = Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER;
 };
 struct IrinaLeave {   // «так уйди оттуда»
     static constexpr Delta delta { .papikOpenToWorld = +1 };
-    static constexpr Moment moment = Moment::IRINA_LEAVE;
+    static constexpr Moment moment = Moment::PAPIK_TOLD_IRINA_TO_QUIT;
 };
 struct IrinaFine {};  // «да нормально всё будет» → ch7 «ну в целом норм»
 using Irina30 = std::variant<IrinaToo, IrinaLeave, IrinaFine>;
@@ -183,10 +183,10 @@ struct DoubtStay {      // «всё-таки остаюсь дома»: Airbrush
 using Doubt = std::variant<DoubtGo, DoubtStay>;
 
 // 6.0б «Сборы»: «да, собираемся, выходим» said, and at the door «лень» stands in the way (a clicker, ch4/Morning.cpp)
-inline constexpr kn::clicks::Foe LAZINESS { .hp = 2500, .regen = 20 };   // story/tests/ClickerTest.cpp: a calm 5 clicks a second only just, ~51 s
+inline constexpr kn::clicks::Foe LAZINESS { .hp = 3500 };   // story/tests/ClickerTest.cpp: a calm 5 clicks a second only just, ~51 s
 struct LazinessBeaten {   // he is out of the door: and the stronger for it (Strength::LAZINESS)
     static constexpr int strength = Strength::LAZINESS;
-    static constexpr Moment moment = Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH;
+    static constexpr Moment moment = Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH;
 };
 struct LazinessWon {      // «…а, ну его»: AirbrushStay after all, and worse than saying so at breakfast (−1 in all with the +1)
     static constexpr Delta delta { .papikOpenToWorld = -2 };
@@ -258,7 +258,7 @@ struct FreezeBlow {      // blows into his ear — he blames the cat
 struct FreezeTouch {   // a finger on his knuckle: «…кунь?»
     static constexpr auto remembers = &he;
     static constexpr Delta delta { .kunisCharacterDevelopment = +1 };
-    static constexpr Moment moment = Moment::KUN_IN_DARK;
+    static constexpr Moment moment = Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK;
 };
 struct FreezeServe {   // «Чем я могу вам помочь?» — hands him the cable like a servant. Shown only at self ≤ −3.
     static constexpr Delta delta { .kunisCharacterDevelopment = -2 };

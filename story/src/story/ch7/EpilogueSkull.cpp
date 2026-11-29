@@ -24,14 +24,14 @@ constexpr size_t SHOWN = 3;
 std::vector<Memory> memories(const Ledger& L) {
     std::vector<Memory> r;
     auto add = [&](AOptional<Moment> m, Memory memory) { if (!m || L.moments.has(*m)) r.push_back(std::move(memory)); };
-    add(Moment::SHIRT, { .file = "shirt.md", .bg = montage(img::ch1::shirt_cover), .focus = { 0.25f, 0.6f }, .zoom = 1.6f });
-    add(Moment::FIRST_PURR, { .file = "purr.md", .bg = montage(img::ch1::purr), .focus = { 0.48f, 0.45f }, .zoom = 1.2f });
+    add(Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, { .file = "shirt.md", .bg = montage(img::ch1::shirt_cover), .focus = { 0.25f, 0.6f }, .zoom = 1.6f });
+    add(Moment::KUNI_PURRED_ON_PAPIKS_LAP, { .file = "purr.md", .bg = montage(img::ch1::purr), .focus = { 0.48f, 0.45f }, .zoom = 1.2f });
     add({}, { .file = "meow.md", .bg = montage(img::ch2::kitchen_jab_night), .focus = { 0.5f, 0.3f }, .zoom = 2.2f });
-    add(Moment::EAR_SCRATCH, { .file = "ear.md", .bg = montage(img::ch2::ear_scratch), .focus = { 0.55f, 0.45f }, .zoom = 1.6f });
-    add(Moment::LAUGHED_TOGETHER, { .file = "laugh.md", .bg = montage(img::ch3::laugh_together), .focus = { 0.55f, 0.35f }, .zoom = 1.5f });
+    add(Moment::PAPIK_SCRATCHED_KUNIS_EAR, { .file = "ear.md", .bg = montage(img::ch2::ear_scratch), .focus = { 0.55f, 0.45f }, .zoom = 1.6f });
+    add(Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER, { .file = "laugh.md", .bg = montage(img::ch3::laugh_together), .focus = { 0.55f, 0.35f }, .zoom = 1.5f });
     add({}, { .file = "not_real.md", .bg = montage(img::ch4::towel_freeze), .focus = { 0.55f, 0.45f }, .zoom = 1.3f });
-    add(Moment::KUN_IN_DARK, { .file = "kun.md", .bg = montage(img::inv3::two_hands), .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
-    add(Moment::CHOKER_BY_HIM, { .file = "choker.md", .bg = montage(img::ch5::choker_neck), .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    add(Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK, { .file = "kun.md", .bg = montage(img::inv3::two_hands), .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
+    add(Moment::PAPIK_FASTENED_KUNIS_CHOKER, { .file = "choker.md", .bg = montage(img::ch5::choker_neck), .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
     return r;
 }
 

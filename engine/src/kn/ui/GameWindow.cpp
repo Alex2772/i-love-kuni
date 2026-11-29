@@ -15,6 +15,7 @@
 #include "kn/Paths.h"
 #include "kn/Registry.h"
 #include "kn/Resources.h"
+#include "kn/StatsNet.h"
 #include "kn/ui/AchievementLayer.h"
 #include "kn/ui/RaceView.h"
 #include "kn/ui/ClickerView.h"
@@ -59,6 +60,16 @@ GameWindow::GameWindow(GameConfig config)
     if (!mConfig.audio) mAudio->disable();
     mGame = _new<GameView>(mConfig.fontFile, mConfig.shoutFontFile);
     mPersist = Persist::load();
+    if (mPersist.installId.empty()) {
+        mPersist.installId = stats::uuid4();
+        mPersist.store();
+    }
+    mStats = _new<StatsClient>(StatsClient::Config {
+        .dir = saveDir().file("stats"),
+        .installId = mPersist.installId,
+        .build = mConfig.build,
+        .url = stats::endpoint(),
+    });
     applySettings();
 
     connect(mGame->advanceRequested, [this] {
@@ -68,6 +79,7 @@ GameWindow::GameWindow(GameConfig config)
     connect(mGame->menuRequested, me::openGameMenu);
     connect(mGame->stutterChanged, [this](bool on) { mAudio->stutter(on); });
     connect(mGame->soundRequested, [this](const AString& id) { mAudio->sound(id); });
+    connect(mGame->pageSettled, me::playHeldSounds);
     connect(mGame->achieved, [this](const Achievement& a) { award(a); });
     connect(mGame->previousPageRequested, [this] {
         if (mEdit && mState == "game" && currentPage() > 0) jumpToPage(currentPage() - 1);
@@ -84,12 +96,14 @@ GameWindow::GameWindow(GameConfig config)
     // the mouse has Ctrl to hint on «Пропуск», a finger does not. `pressed` comes before the press goes down to the
     // views, and the strip is laid out at once: the press on the button itself finds the new one in place and clicks
     connect(pressed, [this](APointerIndex index) {
+        mStats->log().touch(StatsClient::Clock::now());
         const bool mouse = !index.isFinger();
         if (std::exchange(mMouse, mouse) == mouse) return;
         updateSkipButton();
         mHud->forceUpdateLayoutRecursively();
     });
     connect(keyDown, [this](AInput::Key key) {
+        mStats->log().touch(StatsClient::Clock::now());
         if (key == AInput::TAB) {
             if (mSkipToggled) stopSkip();
             else startSkip(true);
@@ -104,6 +118,7 @@ GameWindow::GameWindow(GameConfig config)
         else if (mState == "game" || mState == "choice" || mState == "minigame") openGameMenu();
         else if (mState == "game_menu") closeGameMenu();
         else if (mState == "confirm" && mConfirmNo) mConfirmNo();
+        else if (mState == "others") showEndingCard();
         else if (mState == "history" || mState == "save" || mState == "load" || mState == "settings" ||
                  mState == "endings") back();
     });
@@ -130,7 +145,9 @@ GameWindow::GameWindow(GameConfig config)
     updateHud();
 
     setContents(Stacked {
-        mGame AUI_OVERRIDE_STYLE { Expanding() },
+        mGameRow = Horizontal {   // `--edit` puts its panels beside the page and its status and toolbar over and under it
+            mGameColumn = Vertical { mGame AUI_OVERRIDE_STYLE { Expanding() } } AUI_OVERRIDE_STYLE { Expanding() },
+        } AUI_OVERRIDE_STYLE { Expanding() },
         mAside,
         mOverlay,
         mHud,
@@ -143,6 +160,17 @@ GameWindow::GameWindow(GameConfig config)
 
     if (mPersist.welcomed) showMenu();
     else showWelcome();
+
+    // after the constructor: `--dump` and `--edit` are set by then, and they send nothing. The window lives as long as
+    // the event loop (src/main.cpp), and weak_from_this() is still empty here
+    AThread::main()->enqueue([this] {
+        if (mState == "dump" || mEdit || !stats::available()) return;
+        if (mPersist.settings.sendStats) {
+            mStats->queueLeftover();   // a session a crash or a closed tab left unsent
+            mStats->flush();
+        }
+        mStats->prune(playthroughs());
+    });
 }
 
 void GameWindow::onFocusLost() {
@@ -245,6 +273,10 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
         ALogger::err(LOG_TAG) << "no such entry: \"" << slot.entry << "\"";
         return false;
     }
+    // a new game or another playthrough over the one being played: that one is left
+    if (mStats->log().live() && (slot.position == Position {} || mStats->sessionId().valueOr(AString {}) != slot.session)) {
+        quitSession();
+    }
     mEntry = slot.entry;
     mSafeSave = slot;
     mDraws.clear();
@@ -258,6 +290,13 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
     dropMinigame();   // a race paused under the game menu must not hide the chapter loaded over it
     setOverlay(nullptr);
     bool fresh = slot.position == Position {};
+    const auto now = StatsClient::Clock::now();
+    if (recording()) {
+        if (fresh) mStats->newSession(now);
+        else mStats->enter(slot.session, now);
+    }
+    mReplaying = !fresh;
+    AUI_DEFER { mReplaying = false; };
     guarded([&] {
         auto result = [&] {
             if (chapter && !fresh) {
@@ -273,11 +312,50 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
         }
         handle(std::move(result));
     });
+    mReplaying = false;
+    if (recording()) {
+        if (!fresh) {
+            // the replay re-made the earlier choices with mReplaying on, so none of them reached the session: put
+            // them back before the load event, so a loaded playthrough carries the whole choice history
+            reconstructChoices(now);
+            mStats->log().add(stats::LoadEvent { .chapter = statsChapter() }, now);
+        }
+        if (mDirector.wait() == Wait::CHOICE) noteChoiceShown();   // loaded at a choice: handle() recorded nothing
+        mStats->store();
+    }
     focusOnTop();
     return true;
 }
 
+/// `--edit` only (Debug): the panels around the page are never built for the game itself.
+void GameWindow::buildEditPanels() {
+    auto sidebar = _new<ui::EditSidebar>("Page Overview");
+    auto moments = _new<ui::EditSidebar>("Moments");
+    connect(mGame->editToggleRows.changed, moments, [moments](const AVector<ui::EditRow>& rows) { moments->rows = rows; });
+    connect(mGame->editRows.changed, sidebar, [sidebar](const AVector<ui::EditRow>& rows) { sidebar->rows = rows; });
+    connect(sidebar->picked, this, [this](const ui::EditRow& row) {
+        mGame->editPick(row);
+        mGame->focus();   // Del, arrows and the rest keep going to the page
+    });
+    auto toolbar = _new<ui::EditToolbar>();
+    connect(mGame->editToolbarRows.changed, toolbar, [toolbar](const AVector<ui::EditToolRow>& rows) { toolbar->rows = rows; });
+    connect(toolbar->picked, this, [this](const ui::EditTool& tool) {
+        mGame->editToolPress(tool);
+        mGame->focus();
+    });
+    auto status = Label { AUI_REACT(mGame->editStatusLine) } AUI_OVERRIDE_STYLE {
+        FontSize { 8_pt }, TextColor { AColor::WHITE }, Padding { 2_dp, 6_dp }, BackgroundSolid { AColor(0, 0, 0, 0.7f) },
+    };
+    // two rows of buttons are always there: the page does not jump when a text box is selected
+    toolbar AUI_OVERRIDE_STYLE { MinSize { {}, 80_dp } };
+    mGameRow->addView(0, moments);
+    mGameRow->addView(sidebar);
+    mGameColumn->addView(0, status);
+    mGameColumn->addView(toolbar);
+}
+
 void GameWindow::setEditMode(bool on) {
+    if (on && !mEdit) buildEditPanels();
     mEdit = on;
     mGame->setEditMode(on);
 }
@@ -354,6 +432,7 @@ void GameWindow::skipTick() {
         stopSkip();
         return;
     }
+    if (!mGame->pageDrawn()) return;   // every step is seen at least for a frame: the art loads, then the next one
     mSkipStep = true;
     advance();
     mSkipStep = false;
@@ -390,6 +469,7 @@ void GameWindow::chooseOption(size_t index) {
     // the minigame is a choice too: aui-remote (game.choose, game.replay) may decide it without playing
     if (mState != "choice" && mState != "minigame" && mState != "credits") return;
     if (!mDirector.choiceStyle().indexIsValue() && index >= mDirector.options().size()) return;
+    recordChoice(index);
     mState = "game";
     if (mConfig.machine.regenerate && !mDirector.choiceStyle().fullScreen() && !mDirector.choiceStyle().interact) {
         // the same choice point again: a load (a slot, the history, a pseudo-ending) took the player back to it
@@ -442,7 +522,8 @@ bool GameWindow::isExtra() const {
 
 void GameWindow::autosave() {
     // a reading from the menu is not the story: «Продолжить» must still lead to it; the clicks seen there are stored
-    if (!isExtra()) mPersist.autosave = SaveSlot { .entry = mEntry, .position = mDirector.position() };
+    if (!isExtra()) mPersist.autosave = SaveSlot { .entry = mEntry, .position = mDirector.position(), .session = playthrough() };
+    if (recording()) mStats->store();   // before the store: the web build writes the folder out after it
     mPersist.store();
 }
 
@@ -450,7 +531,7 @@ void GameWindow::autosave() {
 void GameWindow::saveChapterStart() {
     const auto& page = mDirector.page();
     if (!page.chapterTitle || mEntry != AString {}) return;   // sandboxes don't write real saves
-    std::pair<AString, SaveSlot> save { *page.chapterTitle, SaveSlot { .entry = mEntry, .position = mDirector.position() } };
+    std::pair<AString, SaveSlot> save { *page.chapterTitle, SaveSlot { .entry = mEntry, .position = mDirector.position(), .session = playthrough() } };
     // one save per chapter: a renumbered chapter takes its new title, the copies under its old ones go
     auto& saves = mPersist.chapterSaves;
     const auto same = [name = chapterName(save.first)](const auto& s) { return chapterName(s.first) == name; };
@@ -526,6 +607,7 @@ bool GameWindow::saveTo(unsigned slot) {
         .time = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
                     .count(),
         .label = std::move(label),
+        .session = playthrough(),
     };
     mPersist.store();
     auto thumb = Persist::thumbnail(slot);
@@ -571,19 +653,34 @@ AString GameWindow::shown(AStringView text) const {
     return mPersist.settings.censorProfanity ? censorProfanity(t) : t;
 }
 
+void GameWindow::playHeldSounds() {
+    for (const auto& s : std::exchange(mHeldSounds, {})) mAudio->sound(s);
+    if (const auto loop = std::exchange(mHeldLoop, {})) mAudio->soundLoop(loop->intro, loop->loop);
+}
+
 void GameWindow::handle(StepResult result) {
     syncHistory();
     if (result.chapter) mAudio->forgetParked();   // a track of an earlier chapter starts over, not from where it was
     if (result.music) mAudio->music(*result.music);
+    // the sounds of a new page wait until its transition (fade, slide) is over: GameView::pageSettled
+    const bool held = result.newPage && !mEdit;
+    if (!held) playHeldSounds();
     if (!skipping()) {
-        for (const auto& s : result.sounds) mAudio->sound(s);   // a skipped page would be a burst of every sound on it
+        for (const auto& s : result.sounds) {
+            if (held) mHeldSounds.push_back(s);
+            else mAudio->sound(s);   // a skipped page would be a burst of every sound on it
+        }
     }
-    if (result.loop) mAudio->soundLoop(result.loop->intro, result.loop->loop);
+    if (result.loop) {
+        if (held) mHeldLoop = result.loop;
+        else mAudio->soundLoop(result.loop->intro, result.loop->loop);
+    }
     if (!result.unlocks.empty()) {
         bool added = false;
         for (const auto& id : result.unlocks) added = mPersist.unlocks.insert(id).second || added;
         if (added) mPersist.store();
     }
+    if (result.chapter && mDirector.page().chapterTitle) record(stats::ChapterEvent { .chapter = *mDirector.page().chapterTitle });
     for (const auto& a : result.achievements) award(a);
     machineAchievements(result);
     if (mEdit && result.wait == Wait::CHOICE && isGestureOnly(mDirector)) {
@@ -597,6 +694,7 @@ void GameWindow::handle(StepResult result) {
     const bool keepPage = result.wait == Wait::CHOICE && mDirector.choiceStyle().fullScreen() && mDirector.page().panels.empty();
     if (keepPage) {
         // the minigame overlay covers it
+        playHeldSounds();
     } else if (mEdit && result.wait != Wait::ENDING && result.wait != Wait::MENU && result.wait != Wait::FINISHED &&
         result.wait != Wait::NONE) {
         // no page turn, no bubble pop: the arrow shows the whole page at once
@@ -624,6 +722,7 @@ void GameWindow::handle(StepResult result) {
             break;
         }
         case Wait::CHOICE:
+            noteChoiceShown();
             autosave();
             mSafeSave = mPersist.autosave;
             showChoices(result.options);
@@ -649,7 +748,15 @@ bool GameWindow::showAchievementCard(AStringView id) {
 }
 
 void GameWindow::award(const Achievement& a) {
-    // the first time on this machine only; `--dump` pages never show it
+    // into the statistics once a session, the card the first time on this machine only; `--dump` pages never show it
+    if (recording() && mStats->log().live()) {
+        const auto& events = mStats->log().session()->events;
+        const bool recorded = std::ranges::any_of(events, [&](const stats::Event& e) {
+            const auto* got = std::get_if<stats::AchievementEvent>(&e.data);
+            return got && got->id == AString(a.id);
+        });
+        if (!recorded) record(stats::AchievementEvent { .id = AString(a.id) });
+    }
     if (!mPersist.achievements.insert(AString(a.id)).second) return;
     mPersist.store();
     if (mState == "dump") return;

@@ -97,6 +97,11 @@ jobs:
           echo "CXX=clang++" >> $env:GITHUB_ENV
 
       - name: Configure CMake
+        # the server and the key of the play statistics (docs/ANALYTICS.md): secrets, never in the repository; a fork or
+        # a PR without them builds with the statistics off
+        env:
+          KN_STATS_URL: ${{ secrets.KN_STATS_URL }}
+          KN_STATS_KEY: ${{ secrets.KN_STATS_KEY }}
         run: cmake -G "Ninja" -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=RelWithDebInfo ${{ runner.os == 'Windows' && '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded' || '' }} -DAUI_INSTALL_RUNTIME_DEPENDENCIES=TRUE
 
       - name: Save AUI.BOOT deps
@@ -109,6 +114,9 @@ jobs:
           key: ${{ runner.os }}-aui-boot-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}
 
       - name: Build Project
+        env:   # a rerun of the configure during the build sees them too
+          KN_STATS_URL: ${{ secrets.KN_STATS_URL }}
+          KN_STATS_KEY: ${{ secrets.KN_STATS_KEY }}
         run: cmake --build ${{github.workspace}}/build --config RelWithDebInfo
 
       - name: Build Tests

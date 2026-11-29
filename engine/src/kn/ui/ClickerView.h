@@ -2,7 +2,7 @@
 
 /// The clicker minigame on screen (kn::clicker): a full-window overlay over the manga page, like kn::ui::TicTacToeView.
 /// The screen fades to black, the foe comes up over the background with his name written on him and his HP bar over the
-/// top, healing itself. Every click on the screen is a hit: the number it took flies up from the finger, an ink burst,
+/// top. Every click on the screen is a hit: the number it took flies up from the finger, an ink burst,
 /// a thwack, the foe flinches and goes red for a blink (Clicker Heroes), and the hero in front (ClickerArgs::hero, from
 /// behind) throws a punch at him: the left mouse button or a tap on the left half is his left fist, the right button or
 /// the right half his right one (a mouse player clicking only the left button is told to use the right one too); the witness (ClickerArgs::witness) watches from behind the foe. Down, he sinks and fades; the game's white button in the middle (setGiveUpButton)
@@ -60,7 +60,7 @@ public:
     void advance();
     /// The sequel's end: fight the one who came (FIGHT_ON, black at once) or let him be (BACK_DOWN, the fade out).
     void answer(bool fight);
-    /// The game menu (Esc) is over the fight: he does not heal and the animations wait.
+    /// The game menu (Esc) is over the fight: the animations wait.
     void setPaused(bool paused);
 
     [[nodiscard]] const clicks::Fight& fight() const noexcept { return mFight; }

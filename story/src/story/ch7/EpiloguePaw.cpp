@@ -33,7 +33,7 @@ std::vector<AString> diaryLines(const Ledger& L) {
     add(Diary::MYSELF, "я сама");
     add(Diary::NOT_HATE, "я её не ненавижу");
     add(Diary::CALLED, "он позвал");
-    if (L.moments.has(Moment::BRAKE)) r.push_back("он спросил, не устала ли я. в ванной. тормоз. но мой");
+    if (L.moments.has(Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB)) r.push_back("он спросил, не устала ли я. в ванной. тормоз. но мой");
     return r;
 }
 
@@ -108,7 +108,7 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     // an empty diary can't be «проверь» (reader review g1); from the monitor, the tail to its screen
     if (diaryLines(L).empty()) co_await kuni(Say { .text = "…записей нет. я не вела. буду.", .at = Point { 0.716f, 0.111f }, .tailAt = Point { 0.6f, 0.5f } });
     else co_await kuni(Say { .text = "а ты проверь. посмотри в записях.", .at = Point { 0.699f, 0.111f }, .tailAt = Point { 0.6f, 0.5f } });
-    if (L.moments.has(Moment::BRAKE)) {
+    if (L.moments.has(Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB)) {
         co_await narrate("Последняя запись: «он спросил, не устала ли я. в ванной. тормоз. но мой». Он краснеет перед монитором.");
     }
 

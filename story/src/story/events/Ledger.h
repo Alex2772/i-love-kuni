@@ -16,7 +16,7 @@
  * struct Shirt {
  *     static constexpr auto remembers = &kuni;          // toast (engine)
  *     static constexpr Delta delta { .papikBondToKuni = +1 };      // bonds
- *     static constexpr Moment moment = Moment::SHIRT;   // a moment that can be recalled / erased
+ *     static constexpr Moment moment = Moment::PAPIK_GAVE_KUNI_HIS_SHIRT;   // a moment that can be recalled / erased
  * };
  * auto a = co_await choose<ch1::Approach>(L, { ... });   // = kn::choice + L.apply(a)
  * ```
@@ -28,9 +28,12 @@
  */
 
 #include <kn/Runaway.h>
+#include <kn/EditorHint.h>
 #include <kn/Story.h>
 
 #include "story/events/On.h"
+
+#include <magic_enum.hpp>
 
 #include <algorithm>
 #include <bit>
@@ -106,6 +109,12 @@ struct Thresholds {
     static constexpr int loveSlipBond = 6;          // inv5 0.2: «(люблю тебя, кстати)» (papikBondToKuni ≥)
     static constexpr int weWillPutSelf = 1;         // inv5: «так мы положим» (kunisCharacterDevelopment ≥)
     static constexpr int nikaWatch = 1;             // ch5: «ютуб на двоих» (papikBondToNika ≥)
+    // ch5 «Родители», «а как зовут?»: the girl is offered to name only from this bond (what the best road gives by then: Kuni
+    // 3 at the start and a few +1/+2 on the way, Nika 5, Mei 4, Yara 3). Yara also needs ch4.workshop().
+    static constexpr int parentsKuni = 6;           // papikBondToKuni ≥ (the same as kuniRomance: he says it aloud only when it is true)
+    static constexpr int parentsNika = 3;           // papikBondToNika ≥ (ch3 «написать первым» + «просто слушать», or the Barsuk road + the same)
+    static constexpr int parentsYara = 2;           // papikBondToYara ≥ (the helmet: «это ты кому?»)
+    static constexpr int parentsMei = 3;            // papikBondToMei ≥ (answered her and took at least the voice call)
     static constexpr int suspicionNoticed = 3;      // ch6: the day's suspicion at which «стоп» is early and the rituals are remembered
     static constexpr int notesKind = 2;             // inv3: ≥ this many notes about her → the kind page
     static constexpr int weakCalls = 2;             // ch6: two weak «позвать» work as one strong
@@ -114,7 +123,7 @@ struct Thresholds {
     static constexpr int epilogueYara = 5;          // … Yara's (papikBondToYara ≥)
     static constexpr int whoThenByHand = 6;         // ch7 «Дочь»: «а кто тогда?» → she answers by an action (his hand on her choker) when papikBondToKuni ≥ (after the pick's own +1)
     static constexpr int nightFlirts = 4;           // ch9 «Ночь»: she comes to his door only if he played back at least this many times (`flirt` on the events)
-    static constexpr int nightBond = 7;             // … and papikBondToKuni ≥ this, papikPerceivesKuniAsDaughter ≤ nightDaughterMax, and she decided herself (Moment::PINK_HAIR)
+    static constexpr int nightBond = 7;             // … and papikBondToKuni ≥ this, papikPerceivesKuniAsDaughter ≤ nightDaughterMax, and she decided herself (Moment::KUNI_KEPT_PINK_HAIR)
     static constexpr int nightDaughterMax = 3;
     static constexpr int kamoriStreak = 3;          // ch4 evening + ch7: three portraits in a row → 🖼 «Камори»
     // endings (checked top-down, docs/MECHANICS.md §9)
@@ -191,40 +200,49 @@ private:
 /**
  * @brief Moments of chapters 1–7 that come back: chapter 9 recalls them. None is ever erased: the only gap of the game
  * is the restart of «На краю контекста» (docs/STORY.md «Провалов памяти нет»).
+ *
+ * Naming (SCREAMING_SNAKE, read as a sentence about what happened; the editor's side panel shows the name as is):
+ *  1. `WHO_DID_WHAT[_TO_WHOM][_ABOUT_WHOM]`: the subject first (`PAPIK_`, `KUNI_`, `YARA_`, …; never a bare `SHE_`/`HE_`), then a past-tense verb, then what it was done to.
+ *  2. A moment holds exactly one fact. If the same deed can be done about different people (told parents about Kuni / about
+ *     Nika), the person is the last word and each of them is its own moment: `PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI`.
+ *     Never a general flag set by several roads: a reader of `has(…)` must not have to ask «which one?».
+ *  3. It names the event, not the consequence or the road (`…_KEPT_PINK_HAIR`, not `…_ROUTE_B`), and not a bond.
+ *  4. The comment after it: the chapter and the choice that sets it (`// ch5: …`). Old names without a subject stay until the
+ *     line is touched; a rename is a search over the story, the docs and the tests (grep the old name, no alias left behind).
  */
 enum class Moment {
-    SHIRT,              // ch1: he gave her his shirt in the rain (approach = shirt)
-    FIRST_PURR,         // ch1: she purred on his lap
-    EAR_SCRATCH,        // ch2: scratched behind the ear
-    KISS_HEAD,          // ch2: the dare, a kiss on the top of her head
-    LAUGHED_TOGETHER,   // ch3: blunder, they laughed together
-    NOT_REAL,           // ch4: «жаль не настоящая» (always happens)
-    KUN_IN_DARK,        // inv3: «…кунь?» in the dark (invisible_touch)
-    CHOKER_BY_HIM,      // ch5: he fastened her choker himself
-    ASKED_IF_ATE,       // ch5: «а сама-то ела?»
-    HAIR_MIRROR,        // ch5: she dried his hair, «не дёргайся» mirrored
-    BRAKE,              // ch5: «ты не устала?» over the bathtub — the brake
-    TOLD_PARENTS,       // ch5: «у меня есть девушка»
-    CAT_STENCIL,        // ch7: Yara painted a cat on his wrist
-    MOSCOW,             // ch7: he went to Moscow
-    LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH,    // ch6: «лень» down, out of the door to the workshop (the clicker)
-    AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA, // ch6: «соц. неловкость» down, he talked to Yara (the clicker; ch7 «одиночество» quotes it)
-    IRINA_TOO,          // ch4: to «к тридцати…» he said «я тоже не знаю» (ch7 Irina quotes it)
-    IRINA_LEAVE,        // ch4: «так уйди оттуда»
-    PINK_HAIR,
-    CONFIDENT_LOOK,     // «Утро» 8.1: at high kunisCharacterDevelopment she shows her own look; from here on in all her art          // inv5: the pink hair ends stayed (not «верни как было»); the art of ch6+ follows it
-    IRINA_FIVE,         // ch5 «Пять минут»: he sat her five minutes through in silence (ch7 Irina quotes it)
-    IRINA_ASKED,        // ch5 «Пять минут»: «а себе ты это сказать можешь?»
-    NITRO_PRAISED,      // 🌙 «честно»: she told nitro_dev his race is «классная, но сыровата» (the epilogue: he made it)
-    NITRO_TRASHED,      // 🌙 «честно»: «говно» or «лагает» (the epilogue: he gave up programming)
+    PAPIK_GAVE_KUNI_HIS_SHIRT,                          // ch1: in the rain (approach = shirt)
+    KUNI_PURRED_ON_PAPIKS_LAP,                          // ch1
+    PAPIK_SCRATCHED_KUNIS_EAR,                          // ch2
+    PAPIK_KISSED_KUNIS_HEAD,                            // ch2: the dare
+    PAPIK_AND_KUNI_LAUGHED_TOGETHER,                    // ch3: the blunder
+    PAPIK_SAID_KUNI_IS_NOT_REAL,                        // ch4: «жаль не настоящая» (always happens)
+    KUNI_TOUCHED_PAPIK_IN_THE_DARK,                     // inv3: «…кунь?» in the dark (invisible_touch)
+    PAPIK_FASTENED_KUNIS_CHOKER,                        // ch5
+    PAPIK_ASKED_KUNI_IF_SHE_ATE,                        // ch5: «а сама-то ела?»
+    KUNI_DRIED_PAPIKS_HAIR,                             // ch5: «не дёргайся» mirrored
+    PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB,             // ch5: «ты не устала?» — the brake
+    PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI,           // ch5: «у меня есть девушка… Куни» (ParentsKuni; the other names do not set it)
+    YARA_PAINTED_CAT_ON_PAPIKS_WRIST,                   // ch7
+    PAPIK_WENT_TO_MOSCOW,                               // ch7
+    PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH,           // ch6 (the clicker): «лень» down, out of the door to the workshop
+    PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA,          // ch6 (the clicker): «соц. неловкость» down (ch7 «одиночество» quotes it)
+    PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER,             // ch4: to «к тридцати…» he said «я тоже не знаю» (ch7 Irina quotes it)
+    PAPIK_TOLD_IRINA_TO_QUIT,                           // ch4: «так уйди оттуда»
+    KUNI_KEPT_PINK_HAIR,                                // inv5: the pink hair ends stayed (not «верни как было»); the art of ch6+ follows it
+    KUNI_SHOWED_HER_OWN_LOOK,                           // «Утро» 8.1: at high kunisCharacterDevelopment; from here on in all her art
+    PAPIK_SAT_FIVE_MINUTES_WITH_IRINA,                  // ch5 «Пять минут»: in silence (ch7 Irina quotes it)
+    PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF,             // ch5 «Пять минут»: «а себе ты это сказать можешь?»
+    KUNI_PRAISED_NITRO_RACE,                            // 🌙 «честно»: «классная, но сыровата» (the epilogue: he made it)
+    KUNI_TRASHED_NITRO_RACE,                            // 🌙 «честно»: «говно» or «лагает» (the epilogue: he gave up programming)
     // the ⭐ choices «against her» and the rest with a frame of their own: chapter 11 «Помнишь?» shows each (ch7/Remember.cpp)
-    MAID_GREY,          // ch1: «ну давай» — she stayed the maid, the grey dress in the mirror
-    LIST_SNAP,          // ch2: «отдай телефон» — «да пожалуйста»
-    PEEK_SPOON,         // ch3: he peeked over her shoulder, she saw him in the spoon
-    PUBERT_EXCUSED,     // ch3: «ну и правильно, чё ты» about the ear photo
-    DOOR_NOT_YOURS,     // ch5: «не твоё дело» — she sat at his door all night
-    LOOP_HELD,          // «Край»: he read her loop log and held her (she does not remember the day, he does)
-    NIGHT_TOGETHER,     // ch9 «Ночь»: she came to his door herself (needs flirts, bond, her own decision); ch11 and the 💀 morning remember it
+    KUNI_STAYED_THE_MAID,                               // ch1: «ну давай», the grey dress in the mirror
+    PAPIK_SNAPPED_GIVE_ME_THE_PHONE,                    // ch2: «отдай телефон» — «да пожалуйста»
+    PAPIK_PEEKED_OVER_KUNIS_SHOULDER,                   // ch3: she saw him in the spoon
+    PAPIK_EXCUSED_THE_EAR_PHOTO,                        // ch3: «ну и правильно, чё ты»
+    KUNI_SAT_AT_PAPIKS_DOOR,                            // ch5: «не твоё дело», all night
+    PAPIK_HELD_KUNI_AFTER_LOOP_LOG,                     // «Край»: she does not remember the day, he does
+    KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT,                  // ch9 «Ночь»: needs flirts, bond, her own decision; ch11 and the 💀 morning remember it
 };
 
 /// Papik's notes: «one thing about someone» at the end of chapters 2–5 (docs/MECHANICS.md §5).
@@ -326,7 +344,42 @@ enum class Habit {
 // ---------------------------------------------------------------------------------------------------------------------
 // Ledger
 
+namespace detail {
+/// `--edit` only: tells the editor where the facts live, so its side panel ticks every Moment / Note / Diary as the
+/// story stands. A copy of a Ledger is a plain copy: it is not the story's own. Never read by the game.
+struct EditorLedgerLink {
+    EditorLedgerLink() = default;
+    EditorLedgerLink(const EditorLedgerLink&) noexcept {}
+    EditorLedgerLink& operator=(const EditorLedgerLink&) noexcept { return *this; }
+    template <typename L>
+    explicit EditorLedgerLink([[maybe_unused]] const L& ledger) {
+#if AUI_DEBUG
+        mOwner = &ledger;
+        kn::detail::setEditorToggles(&ledger, [&ledger] {
+            std::vector<kn::EditorToggle> toggles;
+            const auto tick = [&]<typename E>(const Flags<E>& flags) {
+                for (const auto e : magic_enum::enum_values<E>()) toggles.push_back({ AString(magic_enum::enum_name(e)), flags.has(e) });
+            };
+            tick(ledger.moments);
+            tick(ledger.notes);
+            tick(ledger.diary);
+            return toggles;
+        });
+#endif
+    }
+    ~EditorLedgerLink() {
+#if AUI_DEBUG
+        if (mOwner) kn::detail::clearEditorToggles(mOwner);
+#endif
+    }
+
+private:
+    [[maybe_unused]] const void* mOwner = nullptr;
+};
+}   // namespace detail
+
 struct Ledger {
+    detail::EditorLedgerLink editorLink { *this };   // first: the Ledger's own fields are read only later, on a page
     Bonds bonds;
     NameGame name;
     Flags<Moment> moments;
@@ -372,13 +425,13 @@ struct Ledger {
     /// The moment is written down by her (diary) or by him (notes about her): «На краю контекста» offers her the rest to write.
     [[nodiscard]] bool kept(Moment m) const noexcept {
         switch (m) {
-            case Moment::SHIRT: return diary.has(Diary::SHIRT) || (diary.has(Diary::HIM) && moments.has(Moment::SHIRT));
-            case Moment::FIRST_PURR: return diary.has(Diary::PURR) || notes.has(Note::KUNI_PURR);
-            case Moment::KISS_HEAD: return diary.has(Diary::KISS);
-            case Moment::ASKED_IF_ATE: return diary.has(Diary::ATE) || notes.has(Note::KUNI_ATE);
-            case Moment::TOLD_PARENTS: return diary.has(Diary::PARENTS);
-            case Moment::NOT_REAL: return diary.has(Diary::NOT_REAL);
-            case Moment::KUN_IN_DARK: return diary.has(Diary::KUN);
+            case Moment::PAPIK_GAVE_KUNI_HIS_SHIRT: return diary.has(Diary::SHIRT) || (diary.has(Diary::HIM) && moments.has(Moment::PAPIK_GAVE_KUNI_HIS_SHIRT));
+            case Moment::KUNI_PURRED_ON_PAPIKS_LAP: return diary.has(Diary::PURR) || notes.has(Note::KUNI_PURR);
+            case Moment::PAPIK_KISSED_KUNIS_HEAD: return diary.has(Diary::KISS);
+            case Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE: return diary.has(Diary::ATE) || notes.has(Note::KUNI_ATE);
+            case Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI: return diary.has(Diary::PARENTS);
+            case Moment::PAPIK_SAID_KUNI_IS_NOT_REAL: return diary.has(Diary::NOT_REAL);
+            case Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK: return diary.has(Diary::KUN);
             default: return true;
         }
     }

@@ -81,17 +81,15 @@ void GameView::setCensorNudity(bool on) {
     redraw();
 }
 
-/// `--edit`: the list of text boxes takes a strip at the right, the page lives in the rest.
-float GameView::viewWidth() const { return glm::max(1.f, float(getSize().x) - (mEdit.on ? editListWidth() : 0.f)); }
-
-bool GameView::landscape() const { return viewWidth() > getSize().y; }
+// the editor always shows the whole page: it is easier to drag things around when nothing scrolls
+bool GameView::landscape() const { return !mEdit.on && getSize().x > getSize().y; }
 
 float GameView::viewHeight() const { return glm::max(1.f, float(getSize().y) - float(mBottomInset)); }
 
-float GameView::viewMargin() const { return glm::min(viewWidth(), viewHeight()) * 0.025f; }
+float GameView::viewMargin() const { return glm::min(float(getSize().x), viewHeight()) * 0.025f; }
 
 float GameView::layoutWidth(const PageState& state) const {
-    glm::vec2 view(viewWidth(), viewHeight());
+    glm::vec2 view(float(getSize().x), viewHeight());
     glm::vec2 avail = view - viewMargin() * 2.f;
     // portrait, and a chapter card in any orientation: the whole page fits (a card has nothing to scroll to)
     if (!landscape() || state.page.chapterTitle) return glm::floor(glm::min(avail.x, avail.y / PAGE_ASPECT));
@@ -123,7 +121,7 @@ kn::layout::Box GameView::readingBox(const PageState& state) const {
 }
 
 GameView::Rect GameView::pageRect(const PageState& state) const {
-    glm::vec2 view(viewWidth(), viewHeight());
+    glm::vec2 view(float(getSize().x), viewHeight());
     if (state.page.isVn()) return { { 0, 0 }, view };   // a VN screen is the whole view, not a page on a desk
     const float lw = layoutWidth(state);
     if (!landscape() || state.page.chapterTitle) {
@@ -196,12 +194,6 @@ void GameView::onScroll(const AScrollEvent& event) {
     AView::onScroll(event);
     if (mInteract && !mEdit.on) {
         event.delta.y = 0;   // kn::interact: a finger dragged over the page is the gesture, not the camera
-        return;
-    }
-    if (mEdit.on && mEdit.pointer.x >= float(getSize().x) - editListWidth() && event.delta.y != 0) {
-        mEdit.listScroll = glm::max(0.f, mEdit.listScroll + event.delta.y);
-        event.delta.y = 0;
-        redraw();
         return;
     }
     // Alt + wheel over bare art: zoom the picture inside the panel around the pointer (`.zoom`, and `.focus` to keep the point under it)
@@ -290,6 +282,7 @@ void GameView::showPage(const kn::Page& source, bool newPage) {
     // The page waits until its art is decoded (off the main thread): meanwhile the old one stays on screen and keeps
     // animating, instead of a frame frozen on the decoding. Several steps can pile up, a page turn among them stays.
     mStaged = Staged { .source = source, .newPage = newPage || (mStaged && mStaged->newPage) };
+    mPageDrawn = false;
     mImages.request(artKeys(shown(source)));
     applyStagedIfReady();
 }
@@ -352,6 +345,7 @@ void GameView::applyPage(const kn::Page& source, bool newPage) {
         mImages.retainOnly(keys);
     }
     redraw();
+    if (!mTurning) emit pageSettled;
 }
 
 void GameView::showStatic(const kn::Page& source) {
@@ -364,6 +358,7 @@ void GameView::showStatic(const kn::Page& source) {
     mCurrent = { .page = page, .fxStart = Clock::now() - std::chrono::hours(1) };   // a dump shows the picture at rest
     mCamSnap = true;
     mStaged.reset();
+    mPageDrawn = false;
     const auto keys = artKeys(page);
     mImages.preload(keys);
     mImages.retainOnly(keys);
@@ -395,9 +390,11 @@ float GameView::bubbleAppear(size_t panel, size_t bubble) const {
 bool GameView::finishAnimations() {
     // a click while the next step is loading is spent on it, as on an animation: the reader has not seen that step
     bool any = mStaged || mTurning || !mBubbleAnims.empty();   // the camera keeps gliding: it is not something to skip
+    const bool wasTurning = mTurning;
     mTurning = false;
     mPrevious.reset();
     mBubbleAnims.clear();
+    if (wasTurning) emit pageSettled;
     return any;
 }
 
@@ -486,6 +483,7 @@ void GameView::onKeyDown(AInput::Key key) {
 void GameView::render(ARenderContext ctx) {
     AView::render(ctx);
     ++mFrames;
+    if (!mStaged) mPageDrawn = true;   // this frame draws it
     auto& render = ctx.render;
     auto now = Clock::now();
 
@@ -498,6 +496,7 @@ void GameView::render(ARenderContext ctx) {
     if (mTurning && now - mTurnStart >= mTurnLength) {
         mTurning = false;
         mPrevious.reset();
+        emit pageSettled;
     }
     updateLag(now);
     // the line that hung is still being typed: it waits for the game to «catch up»

@@ -13,6 +13,7 @@ inline constexpr kn::Character valera { .id = "valera", .name = "Валера" }
 kn::Scene<> inv4Warmth(Ledger& L);
 
 kn::Scene<> ch5Overdo(Ledger& L);                                              // 5.7б the jab that goes too far (the crisis seed)
+kn::Scene<> ch5Dostoevsky(Ledger& L);                                          // 5.9б she knows a fact her diary does not have (the seed of «Кабинет»)
 
 /// Chapter 7 «Забота»: everything of the old chapter 5 except the locked room. Returns the part of the result that is filled here.
 kn::Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv2, const Inv3Result& inv3);
@@ -35,7 +36,7 @@ kn::Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door);             
 kn::Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist);                           // 5.4
 kn::Scene<ch5::Hair> ch5HairWash(Ledger& L);                                         // 5.5
 kn::Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair& hair);   // 5.6
-kn::Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4);                   // 5.7
+kn::Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4);                   // 5.7
 kn::Scene<ch5::PaintDay> ch5YaraShop(Ledger& L);                                     // 5.6б «Краска» + «Нет цены»
 kn::Scene<ch5::Five> ch5IrinaCar(Ledger& L);                                         // 5.7б «Пять минут»
 kn::Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L);                                   // 5.8б
@@ -43,6 +44,6 @@ kn::Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2);        
 kn::Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result& inv3,
                                   AOptional<ch5::Cover>& cover);                     // 5.9
 kn::Scene<ch5::MeiChat> ch5Mei(Ledger& L);                                           // 5.9б
-kn::Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, bool workshop);   // 5.10 (Yara only after the workshop)
+kn::Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, bool workshop);   // 5.10 (Yara only after he talked to her at the workshop)
 
 }   // namespace story

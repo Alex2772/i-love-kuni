@@ -13,7 +13,7 @@ namespace story {
 
 namespace {
 
-/// Her on the step with the diary, after the cabinet: the hair ends as she left them there (Moment::PINK_HAIR).
+/// Her on the step with the diary, after the cabinet: the hair ends as she left them there (Moment::KUNI_KEPT_PINK_HAIR).
 const Image& diary(const Ledger& L) { return hair(L, img::ch6::stairs_diary, img::ch6::stairs_diary_pink); }
 
 /// One picture of the stairs at one crop, with the heads in it (panel fractions): the tails go there, by hand.

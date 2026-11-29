@@ -1,10 +1,8 @@
 #pragma once
 
-/// The rules of the clicker minigame (kn::clicker, docs/STORY_API.md «Миниигры»): a foe with an HP bar that heals itself,
-/// beaten down by clicks. No UI here: kn::ui::ClickerView draws it, engine/tests/ClickerTest.cpp checks the pace.
+/// The rules of the clicker minigame (kn::clicker, docs/STORY_API.md «Миниигры»): a foe with an HP bar, beaten down
+/// by clicks. No UI here: kn::ui::ClickerView draws it, engine/tests/ClickerTest.cpp checks the pace.
 /// Clicker Heroes is the reference: every click is a number off the bar, now and then a crit.
-
-#include <AUI/Common/AOptional.h>
 
 #include <algorithm>
 
@@ -29,16 +27,10 @@ inline constexpr float TIME_LIMIT = 60;
 /// What the foe is made of.
 struct Foe {
     float hp = 1000;
-    float regen = 15;   // hp a second, as long as it is not down
 };
 
-/// Seconds to beat `foe` clicking `cps` times a second with hits of base `damage`, on average; nothing if its healing
-/// outruns the clicks (then only the button under it ends the fight).
-[[nodiscard]] constexpr AOptional<float> timeToWin(Foe foe, float damage, float cps) {
-    const float net = cps * meanHit(damage) - foe.regen;
-    if (net <= 0) return std::nullopt;
-    return foe.hp / net;
-}
+/// Seconds to beat `foe` clicking `cps` times a second with hits of base `damage`, on average.
+[[nodiscard]] constexpr float timeToWin(Foe foe, float damage, float cps) { return foe.hp / (cps * meanHit(damage)); }
 
 /// One hit as it landed.
 struct Hit {
@@ -46,7 +38,7 @@ struct Hit {
     bool crit = false;
 };
 
-/// The fight as it goes: the bar, the clicks and the healing.
+/// The fight as it goes: the bar and the clicks.
 class Fight {
 public:
     constexpr Fight(Foe foe, float damage) : mFoe(foe), mDamage(damage), mHp(foe.hp) {}
@@ -61,19 +53,12 @@ public:
         return { .amount = amount, .crit = isCrit };
     }
 
-    /// `seconds` go by: the foe heals, never past its full bar, never once it is down.
-    constexpr void tick(float seconds) {
-        if (down()) return;
-        mHp = std::min(mFoe.hp, mHp + mFoe.regen * seconds);
-    }
-
     /// The bar empties at once (aui-remote: `game.clicker { finish }`).
     constexpr void knockOut() { mHp = 0; }
 
     [[nodiscard]] constexpr bool down() const noexcept { return mHp <= 0; }
     [[nodiscard]] constexpr float hp() const noexcept { return mHp; }
     [[nodiscard]] constexpr float maxHp() const noexcept { return mFoe.hp; }
-    [[nodiscard]] constexpr float regen() const noexcept { return mFoe.regen; }
     [[nodiscard]] constexpr unsigned hits() const noexcept { return mHits; }
 
 private:

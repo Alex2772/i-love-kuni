@@ -20,11 +20,11 @@ Scene<> right() {
     // «Впервые она смотрит на него, а не на шлем.» is the art itself (yara_eyes, after the frames at the helmet): cut, the
     // panel shrank to 0.56 under her «а я хочу своё» and held five clouds (CROWD, max 4)
     // not «ты первый, кто…» (wave 2 D: the same template as Nika's, «по учебнику»): she asks for it again, to keep it
-    co_await yara(Say { .text = "…повтори", .at = Point { 0.28f, 0.37f }, .tailAt = Point { 0.6004f, 0.42f } });
+    co_await yara(Say { .text = "…повтори", .at = Point { 0.28f, 0.37f }, .tailAt = Point { 0.5f, 0.425f } });
     // the second «Ты правильно…» and her answer apart (w25 c: they overlapped); the four a column stepping left, each
     // right edge inside the one above (w29 c p98: «…повтори» stuck out right of «Ты правильно сделала», passed zone)
     co_await papik(Say { .text = "Ты правильно сделала", .at = Point { 0.26f, 0.6f }, .tailAt = Point { 0.05f, 0.5f } });
-    co_await yara(Say { .text = "записала. включу маме.", .at = Point { 0.24f, 0.85f }, .tailAt = Point { 0.625f, 0.6625f } });
+    co_await yara(Say { .text = "записала. включу маме.", .at = Point { 0.24f, 0.85f }, .tailAt = Point { 0.55f, 0.6875f } });
 }
 
 Scene<> goBack() {
@@ -74,42 +74,60 @@ Scene<> parentsCall() {
 /// «я тоже человек, блядь», she does not cope once). He teases her with her own line; the silence after it is saved by
 /// Yara's cringe joke, on purpose: from here her jokes are her strength (Kuni's proposal, accepted by the author
 /// 2026-11-23). The callback is «белый всё прощает» from ch5/YaraShop.cpp. Then the car, «пять минут» (IrinaCar.cpp).
-Scene<> irinaBreaks() {
+/// atHerTable: he stands at Yara's table (workshop_yara); otherwise he never went to her and sits by Irina: Yara's joke
+/// flies in from off the frame onto his face (ch4 papik_hood), no frame has him leaning over her helmet.
+Scene<> irinaBreaks(bool atHerTable) {
     page();
     // her phone is in her pocket, not the one on the table (that was Yara's): the frame is on her back
     panel({ .rect = { 0, 0, 1, 0.32f }, .bg = img::ch4::irina_paint_back, .focus = { 0.7f, 0.45f }, .zoom = 1.2f });
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.5f, 0.8f });
+    co_await sfx("вжжж", Point { 0.825f, 0.65f });
     co_await narrate("Теперь звонит у Ирины. «Работа». В субботу.", Point { 0.2f, 0.3f }, 0.3f);
     panel({ .rect = { 0.5f, 0.32f, 0.5f, 0.36f }, .bg = img::ch4::papik_hood, .focus = { 0.3f, 0.35f }, .zoom = 1.5f });
     co_await papik(Say { .text = "Трубку возьми, а то я им отвечу.", .at = Point { 0.24f, 0.25f }, .width = 0.4f, .tailAt = Point { 0.58f, 0.42f } });
     panel({ .rect = { 0, 0.32f, 0.5f, 0.36f }, .bg = img::ch4::irina_paint_still, .focus = { 0.75f, 0.35f }, .zoom = 1.8f });
-    co_await irina(Say { .text = "отъебись.", .at = Point { 0.3f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.35f } });
+    co_await irina(Say { .text = "отъебись.", .at = Point { 0.8053f, 0.225f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.35f } });
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch5::irina_breaks, .focus = { 0.6f, 0.3f }, .zoom = 1.3f });
-    co_await irina(Say { .text = "я тоже человек, блядь.", .at = Point { 0.3f, 0.35f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await irina(Say { .text = "я тоже человек, блядь.", .at = Point { 0.275f, 0.575f }, .width = 0.3f, .tailAt = Point { 0.5125f, 0.425f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::ch5::irina_breaks, .focus = { 0.5f, 0.65f } });
-    co_await sfx("тух-тух", Point { 0.62f, 0.2f });
-    co_await narrate("Тишина. Только компрессор за стеной.", Point { 0.5f, 0.78f }, 0.3f);
-    panel({ .rect = { 0, 0.28f, 1, 0.36f }, .bg = img::ch4::yara_asks, .focus = { 0.55f, 0.4f } });
-    co_await yara(Say { .text = "так. по технике безопасности после мата положен анекдот.", .at = Point { 0.86f, 0.25f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.4f } });
-    co_await yara(Say { .text = "заходит грунт в бар. бармен: «вам какой?» — «белый. он всё прощает».", .at = Point { 0.16f, 0.55f }, .width = 0.28f, .tailAt = Point { 0.55f, 0.4f } });
+    co_await sfx("тух-тух", Point { 0.3865f, 0.275f });
+    // co_await narrate("Тишина. Только компрессор за стеной.", Point { 0.18f, 0.7452f }, 0.3f);
+    panel({ .rect = { 0, 0.275f, 1, 0.36f }, .bg = img::ch4::yara_asks, .focus = { 0.55f, 0.4f } });
+    co_await yara(Say { .text = "так. по технике безопасности после мата положен анекдот.", .at = Point { 0.86f, 0.25f }, .width = 0.26f, .tailAt = Point { 0.675f, 0.375f } });
+    co_await yara(Say { .text = "заходит грунт в бар. бармен: «вам какой?» — «белый. он всё прощает».", .at = Point { 0.16f, 0.55f }, .width = 0.28f, .tailAt = Point { 0.4375f, 0.4375f } });
     panel({ .rect = { 0.5f, 0.64f, 0.5f, 0.36f }, .bg = img::ch5::irina_snort, .focus = { 0.45f, 0.4f } });
-    co_await sfx("пфф", Point { 0.75f, 0.12f });
-    co_await irina(Say { .text = "…ужасно.", .at = Point { 0.2f, 0.32f }, .width = 0.36f, .tailAt = Point { 0.55f, 0.35f } });
-    panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch5::workshop_yara, .focus = { 0.66f, 0.4f }, .zoom = 1.6f });
-    co_await yara(Say { .text = "зато ты хмыкнула.", .at = Point { 0.82f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.42f } });   // top right, above her head: lower it stood under the thought and the eye read his thought first (w31c p. 106)
-    co_await papik(Say { .text = "Шутка тупая. Но сработала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.55f }, .width = 0.34f, .tailAt = Point { 0.42f, 0.36f } });   // left of his head, the dots short to it: from the bottom corner nobody knew whose it was (w34 c p107)
+    co_await sfx("пфф", Point { 0.7558f, 0.225f });
+    co_await irina(Say { .text = "…ужасно.", .at = Point { 0.225f, 0.8f }, .width = 0.325f, .tailAt = Point { 0.425f, 0.6f } });
+    if (atHerTable) {
+        panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch5::workshop_yara, .focus = { 0.6185f, 0.3996f }, .zoom = 1.6f });
+        co_await yara(Say { .text = "зато ты хмыкнула.", .at = Point { 0.82f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.8875f, 0.5125f } });   // top right, above her head: lower it stood under the thought and the eye read his thought first (w31c p. 106)
+        co_await papik(Say { .text = "Шутка тупая. Но сработала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1889f, 0.55f }, .width = 0.375f, .tailAt = Point { 0.42f, 0.36f } });   // left of his head, the dots short to it: from the bottom corner nobody knew whose it was (w34 c p107)
+    } else {
+        panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch4::papik_hood, .focus = { 0.4f, 0.3f }, .zoom = 1.4f });
+        co_await yara(Say { .text = "зато ты хмыкнула.", .at = Point { 0.82f, 0.2f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.35f } });   // from her corner, off the right border
+        co_await papik(Say { .text = "Шутка тупая. Но сработала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.55f }, .width = 0.375f, .tailAt = Point { 0.3f, 0.3f } });
+    }
 }
 
 }   // namespace
 
-Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
+Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     music("daily");
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::workshop_yara, .focus = { 0.5f, 0.45f } });
+    // without the talk he is not at her table: the wide frame has Yara alone in her corner and Irina near him (ch4 workshop),
+    // not workshop_yara with him leaning over her helmet
+    const bool talked = L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = talked ? img::ch5::workshop_yara : img::ch4::workshop, .focus = { 0.5f, 0.45f } });
     co_await narrate("Суббота. Кружок. Пахнет растворителем.", Point { 0.8308f, 0.175f }, 0.22f);   // a column in English too (w17 c)
+    // he never broke the ice with her (no PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA: the phone to Nika, or the
+    // clicker lost): no table, no law school, no parents' call, no choice; only Irina's break, Yara's joke from her corner
+    if (!talked) {
+        co_await narrate("Яра в углу, над шлемом. Он к ней не подходит. Сидит у Ирины, в телефоне.", Point { 0.6f, 0.7184f }, 0.3f);
+        co_await irinaBreaks(false);
+        co_return std::nullopt;
+    }
     co_await narrate(ch4.yaraHelmet() ? "Яра сама зовёт его к своему столу. Молча. Шлем уже ждёт."
                                       : "Яра в углу. Он подходит к её столу. Сам.", Point { 0.17f, 0.74f }, 0.3f);   // wider: ran over the seam (layout pass 1)
 
@@ -134,9 +152,9 @@ Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch4::yara_helmet, .focus = { 0.55f, 0.3f }, .zoom = 1.4f });
     // two clouds apart, a staircase right-high to left-low beside her face (wave 3 D: the joined pair touched and read
     // as one broken balloon)
-    co_await yara(Say { .text = "я юрфак бросила. на втором курсе.", .at = Point { 0.767f, 0.267f }, .tailAt = Point { 0.374f, 0.5f } });
+    co_await yara(Say { .text = "я юрфак бросила. на втором курсе.", .at = Point { 0.8f, 0.2635f }, .tailAt = Point { 0.6125f, 0.4125f } });
     co_await narrate("Глаз от шлема она не поднимает.", Point { 0.767f, 0.7f }, 0.26f);   // higher than her next line: level with it, the line read first (w16 c)
-    co_await yara(Say { .text = "юрфак — мамина мечта, не моя", .at = Point { 0.133f, 0.83f }, .tailAt = Point { 0.374f, 0.5f } });   // lower, under the caption's top (w16 c)
+    co_await yara(Say { .text = "юрфак — мамина мечта, не моя", .at = Point { 0.133f, 0.83f }, .tailAt = Point { 0.3625f, 0.5625f } });   // lower, under the caption's top (w16 c)
 
     page();
     // her alone at the helmet, his face out of the frame: on the two-shot «а я хочу своё» could only stand on his side and
@@ -170,7 +188,7 @@ Scene<ch5::Yara> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
                    [](ch5::YaraReturn) { return goBack(); },
                    [](ch5::YaraTopic) { return topic(); });
     co_await parentsCall();
-    co_await irinaBreaks();
+    co_await irinaBreaks(true);
     co_return yaraChoice;
 }
 

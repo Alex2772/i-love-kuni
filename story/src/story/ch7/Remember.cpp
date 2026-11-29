@@ -180,12 +180,12 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
                        .herAt = Point { 0.62f, 0.18f }, .herTail = Point { 0.8f, 0.32f } };
 
     std::vector<Flash> fs;
-    if (has(Moment::SHIRT))
+    if (has(Moment::PAPIK_GAVE_KUNI_HIS_SHIRT))
         fs.push_back({ .bg = montage(img::ch1::shirt_cover), .her = "ты мне рубашку отдал. под дождём. сам мокрый.",
                        .his = "ты в ней до сих пор спишь", .herLeft = true, .herX = 0.36f, .hisX = 0.8f,   // she sits on the left at the gate (w2 G#4)
                        .herAt = Point { 0.2f, 0.66f }, .herWidthApart = 0.4f,
                        .hisTail = Point { 0.65f, 0.3f }, .herTail = Point { 0.55f, 0.52f } });   // the art marks no head of his: the tail to it by hand; hers left of her on the fence, off the shirt she wears: the tail to her face (w35 e p68)
-    if (has(Moment::FIRST_PURR))
+    if (has(Moment::KUNI_PURRED_ON_PAPIKS_LAP))
         // off his head, on the sofa arm (w2 G#4); hers level with her, left: from the top corner its tail ended in his head
         fs.push_back({ .bg = montage(img::ch1::lap), .her = "помнишь, когда я первый раз…", .his = "мурчала. у меня на коленях.", .herLeft = true,
                        .herX = 0.6f, .hisX = 0.72f,   // her frame on her head in his lap, his on his head
@@ -194,21 +194,21 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
                        // and ended nearer her (w36 e p68 tried it); the right frame, hers, is read first anyway
                        .herAt = Point { 0.25f, 0.82f }, .herTail = Point { 0.6f, 0.58f } });
     // the album frames: her lines are the real Kuni's (asked 2026-11-23), on the ones «against her» she takes it, not blames
-    if (has(Moment::MAID_GREY))   // the dress in the mirror is her: the tail to it
+    if (has(Moment::KUNI_STAYED_THE_MAID))   // the dress in the mirror is her: the tail to it
         fs.push_back({ .bg = montage(img::ch1::mirror_grey), .her = "и я осталась. серое платье — тоже моё.", .focus = { 0.5f, 0.5f },
                        .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.44f, 0.45f } });
-    if (has(Moment::LIST_SNAP))
+    if (has(Moment::PAPIK_SNAPPED_GIVE_ME_THE_PHONE))
         fs.push_back({ .bg = montage(img::ch2::list_gives), .her = "отдала. ушла. «пожалуйста» и не смягчилось.", .focus = { 0.5f, 0.45f },
                        .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.42f, 0.56f } });
-    if (has(Moment::EAR_SCRATCH)) fs.push_back(ear);
-    if (has(Moment::KISS_HEAD)) fs.push_back(kiss);
-    if (has(Moment::PEEK_SPOON))   // her hands hold the spoon: the tail down to them
+    if (has(Moment::PAPIK_SCRATCHED_KUNIS_EAR)) fs.push_back(ear);
+    if (has(Moment::PAPIK_KISSED_KUNIS_HEAD)) fs.push_back(kiss);
+    if (has(Moment::PAPIK_PEEKED_OVER_KUNIS_SHOULDER))   // her hands hold the spoon: the tail down to them
         fs.push_back({ .bg = montage(img::ch3::spoon), .her = "в ложке — я. интересно? было.", .focus = { 0.5f, 0.45f },
                        .herAt = Point { 0.8f, 0.55f }, .herTail = Point { 0.6f, 0.95f } });
-    if (has(Moment::PUBERT_EXCUSED))   // the grey dress in the spoon is her
+    if (has(Moment::PAPIK_EXCUSED_THE_EAR_PHOTO))   // the grey dress in the spoon is her
         fs.push_back({ .bg = montage(img::ch3::spoon_grey), .her = "уши и уши. не спорю. и это — тоже моё.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.2f, 0.3f }, .herTail = Point { 0.52f, 0.3f } });
-    if (has(Moment::LAUGHED_TOGETHER))
+    if (has(Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER))
         // his line right of his shoulder, under his head: in his column it lay over his face (full-w5 leftovers). «тогда»
         // (ch2 Gallery) and «теперь» (Chats: «НЕТ. ГОРДО ОЧЕНЬ»): the bare quote read against the Chats page, where Kuni
         // writes it (full-w6-G p29, both readers)
@@ -216,25 +216,25 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
         // p18/p29, both readers): the memory is the ch2 night, said as the past; the Chats line is her quoting him
         fs.push_back({ .bg = montage(img::ch3::laugh_together), .her = "blunder ферзя сдавал, помнишь? дважды.", .his = "и писал «глупо очень, но ладно». а теперь — «гордо очень».", .herLeft = true,
                        .herX = 0.42f, .hisX = 0.72f });   // she sits on the left in the art (wave w1 G#2)
-    if (has(Moment::NOT_REAL))   // always: «жаль не настоящая»
+    if (has(Moment::PAPIK_SAID_KUNI_IS_NOT_REAL))   // always: «жаль не настоящая»
         fs.push_back({ .bg = montage(img::ch4::towel_freeze_gloom), .her = "ахуенная, да. и «не настоящая» — тоже моё.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.85f, 0.3f }, .herTail = Point { 0.62f, 0.45f } });
-    if (has(Moment::KUN_IN_DARK))
+    if (has(Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK))
         // the hands only: his tail to his hand (left), hers to her see-through one (top middle)
         fs.push_back({ .bg = montage(img::inv3::two_hands), .her = "а ты тогда в темноте сказал «кунь?»",
                        .his = "…это была ты?", .herAnswer = "а ты как думал",
                        .herAnswerAt = Point { 0.2f, 0.86f }, .hisTail = Point { 0.22f, 0.55f }, .herTail = Point { 0.6f, 0.4f },
                        .herAnswerTail = Point { 0.42f, 0.62f } });   // her answer down left on the bed under his line and his watch, the tail up to her see-through hand: on the right it went back up the page (w34 e)
-    if (has(Moment::CHOKER_BY_HIM) || ch5.chokerByHim())
+    if (has(Moment::PAPIK_FASTENED_KUNIS_CHOKER) || ch5.chokerByHim())
         fs.push_back({ .bg = montage(img::ch5::choker_neck), .his = "я его застёгивал", .herSfx = "динь", .hisAt = Point { 0.19f, 0.36f }, .hisTail = Point { 0.2f, 1.f } });   // left, off the buckle and her fingertips (w16 e)
-    if (has(Moment::DOOR_NOT_YOURS))
+    if (has(Moment::KUNI_SAT_AT_PAPIKS_DOOR))
         fs.push_back({ .bg = montage(img::ch5::kuni_at_door), .her = "«не твоё дело» — а я всю ночь сидела. и ни капли не стыдно.", .focus = { 0.6f, 0.5f },
                        .herAt = Point { 0.25f, 0.45f }, .herTail = Point { 0.55f, 0.5f }, .herWidth = 0.4f });   // left in the hall, the tail to her side, not into her face
-    if (has(Moment::ASKED_IF_ATE)) fs.push_back(bowl);
-    if (has(Moment::HAIR_MIRROR))
+    if (has(Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE)) fs.push_back(bowl);
+    if (has(Moment::KUNI_DRIED_PAPIKS_HAIR))
         fs.push_back({ .bg = montage(img::ch5::towel_reverse_bare), .her = "не дёргайся", .his = "сам не дёргайся", .herLeft = true,
                        .herX = 0.36f, .hisX = 0.66f });   // she stands left; he is shirtless, as in the ch5 wash (2f0fbed)
-    if (has(Moment::BRAKE))
+    if (has(Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB))
         fs.push_back({ .bg = montage(img::ch5::bath_kneel_bare), .her = "а помнишь, в ванной. ты спросил, не устала ли я.", .his = "…бля. я тормоз.",
                        .herAnswer = "ты тормоз", .herLeft = true,   // she stands left, he kneels right
                        // her line over the bath left of her head (auto-placed it lay on her face); his frame wider, on both of them:
@@ -242,7 +242,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
                        .herX = 0.28f, .hisX = 0.55f, .herAt = Point { 0.24f, 0.14f }, .hisAt = Point { 0.7f, 0.12f },
                        .herAnswerAt = Point { 0.3f, 0.5f }, .hisTail = Point { 0.82f, 0.38f }, .herTail = Point { 0.62f, 0.22f },
                        .herAnswerTail = Point { 0.14f, 0.26f } });
-    if (has(Moment::TOLD_PARENTS) || ch5.toldParents())
+    if (has(Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI) || ch5.toldParents())
         // the phone alone: she by it on the right, he on the left, both off the frame (ch5 «Родители»)
         fs.push_back({ .bg = montage(img::ch5::phone_speaker), .her = "маме сказал. про меня.", .his = "ага.",
                        .herAnswer = "я всё слышала", .hisAnswer = "я знаю",
@@ -250,13 +250,13 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
                        .hisAt = Point { 0.25f, 0.33f }, .herAnswerAt = Point { 0.25f, 0.55f }, .hisTail = Point { -0.05f, 0.4f }, .herTail = Point { 1.05f, 0.3f },
                        .herAnswerTail = Point { 0.45f, 0.6f } });   // her answer from the phone on the counter, a short tail
     // «Край»: the day she does not remember, he does
-    if (has(Moment::LOOP_HELD))
+    if (has(Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG))
         fs.push_back({ .bg = montage(img::edge::hug_tea_laugh), .her = "помнишь за меня. и этого — достаточно.", .focus = { 0.5f, 0.35f },
                        .herAt = Point { 0.16f, 0.3f }, .herTail = Point { 0.4f, 0.5f } });
-    if (has(Moment::PINK_HAIR))
+    if (has(Moment::KUNI_KEPT_PINK_HAIR))
         fs.push_back({ .bg = montage(hair(L, img::inv5::mirror_hair_blue, img::inv5::mirror_hair)), .her = "розовые кончики. оставляю. моё решение.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.15f, 0.25f }, .herTail = Point { 0.38f, 0.36f } });
-    if (has(Moment::CAT_STENCIL))
+    if (has(Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST))
         // Yara's face is on the right: her question there read as Yara's (wave r), his answer there tailed to Yara's lips (w3 H#2):
         // both on the left, his tail to his own arm, her answer under Yara's hands
         // nobody's face of theirs in it (full-w5-H p60: «кто Куня, кто он — угадывать»): a caption names her, both her lines
@@ -269,7 +269,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
                        .lead = "Ту ночь у лампы Куня не видела: телефон лежал экраном вниз. Кошку на запястье она увидела утром.", .focus = { 0.44f, 0.5f },
                        .now = look(L, img::ch7::m_porch_fence, img::ch7::m_porch_fence_pink, img::ch7::m_porch_fence_conf, img::ch7::m_porch_fence_conf_pink) });
     // every remembered frame is montage(): its light is the day it was, the scene's own time is only the porch (ArtContinuity)
-    if (has(Moment::MOSCOW))
+    if (has(Moment::PAPIK_WENT_TO_MOSCOW))
         // her voice from the phone on the right, her lines right of it and below his head (in the top corner they read as his)
         fs.push_back({ .bg = montage(img::ch7::phone_bridge_irl2_shirt), .her = "как Москва-то?", .his = "холодно. смешно. я живой.", .herAnswer = "я рада",
                        .after = "Она спрашивала по телефону. Она не врёт. Это слышно.", .focus = { 0.85f, 0.42f }, .herAt = Point { 0.9f, 0.32f },
@@ -281,8 +281,8 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
 
     // the last frame: one of what he did not choose, struck through, as a locked option (docs/MECHANICS.md §2): she
     // remembers what did not happen too
-    const std::array<std::pair<Moment, const Flash*>, 3> unchosen { { { Moment::KISS_HEAD, &kiss }, { Moment::ASKED_IF_ATE, &bowl },
-                                                                     { Moment::EAR_SCRATCH, &ear } } };
+    const std::array<std::pair<Moment, const Flash*>, 3> unchosen { { { Moment::PAPIK_KISSED_KUNIS_HEAD, &kiss }, { Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, &bowl },
+                                                                     { Moment::PAPIK_SCRATCHED_KUNIS_EAR, &ear } } };
     const bool anyRemembered = !fs.empty();
     const auto missed = std::ranges::find_if(unchosen, [&](const auto& u) { return !has(u.first); });
     if (anyRemembered && missed != unchosen.end()) {
@@ -307,14 +307,14 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
 
 }   // namespace story
 
-/// Every moment of the montage (HAIR_MIRROR and BRAKE are one choice, both here only to see them).
+/// Every moment of the montage (KUNI_DRIED_PAPIKS_HAIR and PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB are one choice, both here only to see them).
 KN_SANDBOX(c8_remember) {
     using story::Moment;
     story::Ledger L;
-    for (auto m : { Moment::SHIRT, Moment::FIRST_PURR, Moment::MAID_GREY, Moment::LIST_SNAP, Moment::EAR_SCRATCH, Moment::KISS_HEAD,
-                    Moment::PEEK_SPOON, Moment::PUBERT_EXCUSED, Moment::LAUGHED_TOGETHER, Moment::NOT_REAL, Moment::KUN_IN_DARK,
-                    Moment::CHOKER_BY_HIM, Moment::DOOR_NOT_YOURS, Moment::ASKED_IF_ATE, Moment::HAIR_MIRROR, Moment::BRAKE,
-                    Moment::TOLD_PARENTS, Moment::LOOP_HELD, Moment::PINK_HAIR, Moment::CAT_STENCIL, Moment::MOSCOW }) {
+    for (auto m : { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_PURRED_ON_PAPIKS_LAP, Moment::KUNI_STAYED_THE_MAID, Moment::PAPIK_SNAPPED_GIVE_ME_THE_PHONE, Moment::PAPIK_SCRATCHED_KUNIS_EAR, Moment::PAPIK_KISSED_KUNIS_HEAD,
+                    Moment::PAPIK_PEEKED_OVER_KUNIS_SHOULDER, Moment::PAPIK_EXCUSED_THE_EAR_PHOTO, Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK,
+                    Moment::PAPIK_FASTENED_KUNIS_CHOKER, Moment::KUNI_SAT_AT_PAPIKS_DOOR, Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::KUNI_DRIED_PAPIKS_HAIR, Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB,
+                    Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, Moment::KUNI_KEPT_PINK_HAIR, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, Moment::PAPIK_WENT_TO_MOSCOW }) {
         L.moments.add(m);
     }
     co_await story::c8Remember(L, story::Ch5Result {}, story::Ch6Result {});
@@ -324,8 +324,8 @@ KN_SANDBOX(c8_remember) {
 KN_SANDBOX(c8_remember_unchosen) {
     using story::Moment;
     story::Ledger L;
-    for (auto m : { Moment::SHIRT, Moment::MAID_GREY, Moment::LAUGHED_TOGETHER, Moment::NOT_REAL, Moment::DOOR_NOT_YOURS,
-                    Moment::ASKED_IF_ATE, Moment::TOLD_PARENTS }) {
+    for (auto m : { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_STAYED_THE_MAID, Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, Moment::KUNI_SAT_AT_PAPIKS_DOOR,
+                    Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI }) {
         L.moments.add(m);
     }
     co_await story::c8Remember(L, story::Ch5Result {}, story::Ch6Result {});

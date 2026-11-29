@@ -36,7 +36,7 @@ Scene<> tease() {
     co_await papik(Say { .text = "…ничего", .at = Point { 0.475f, 0.425f }, .tailAt = Point { 0.6625f, 0.4125f } });
     co_await sfx("хи", Point { 0.325f, 0.525f });
     towelFrame();
-    co_await kuni(Say { .text = "Специально", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.35f, 0.1875f } });
+    co_await kuni(Say { .text = "Специально.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.375f, 0.1875f } });
 }
 
 Scene<> stay() {

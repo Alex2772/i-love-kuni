@@ -84,12 +84,12 @@ namespace inv5 {
 // 0.4 ⭐ «Цвет»: he changed the hair colour in her code to prove that she is code he can open. Her pick, her own code.
 struct HairRevert {};   // «верни как было»: black screen again, she checks the mirror twice
 struct HairKeep {       // «оставь. мне нравится» — «теперь я сама так решила»
-    static constexpr Moment moment = Moment::PINK_HAIR;
+    static constexpr Moment moment = Moment::KUNI_KEPT_PINK_HAIR;
     static constexpr Delta delta { .kunisCharacterDevelopment = +1 };
 };
 struct HairAskFirst {   // «в следующий раз спроси меня» — her first condition about her own code (flag ask_first)
     static constexpr auto remembers = &he;
-    static constexpr Moment moment = Moment::PINK_HAIR;   // he keeps it and asks next time
+    static constexpr Moment moment = Moment::KUNI_KEPT_PINK_HAIR;   // he keeps it and asks next time
     static constexpr Delta delta { .kunisCharacterDevelopment = +2 };
 };
 using Hair = std::variant<HairRevert, HairKeep, HairAskFirst>;
@@ -108,12 +108,12 @@ using Inv5Result = inv5::Result;
 /**
  * Chapter 9 «Ночь» (ch6/Night.cpp, EDITS «Романтическая ветка», step 7): she comes to his door herself. Her «да» is worth
  * something only if she has a «нет», so every key is hers or his earned one: she decided herself in the study
- * (`Moment::PINK_HAIR`: she kept the hair, or asked him to ask first), he is close to her and does not see a daughter in her,
+ * (`Moment::KUNI_KEPT_PINK_HAIR`: she kept the hair, or asked him to ask first), he is close to her and does not see a daughter in her,
  * and he played back (jabbed, stayed, teased) at least `nightFlirts` times. Whoever never jabbed back does not get here.
  */
 [[nodiscard]] constexpr bool nightOpens(const Ledger& L) noexcept {
     using T = Thresholds;
-    return L.moments.has(Moment::PINK_HAIR) && L.bonds.papikBondToKuni >= T::nightBond &&
+    return L.moments.has(Moment::KUNI_KEPT_PINK_HAIR) && L.bonds.papikBondToKuni >= T::nightBond &&
            L.bonds.papikPerceivesKuniAsDaughter <= T::nightDaughterMax && L.flirts >= T::nightFlirts;
 }
 

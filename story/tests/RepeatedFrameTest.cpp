@@ -28,7 +28,7 @@ namespace fs = std::filesystem;
 constexpr size_t MAX_RUN = 2;
 
 /// One frame as the reader sees it: the picture and its crop. Another crop of the same picture (a face close-up out of
-/// the wide shot) is another frame, as in any manga; the `_pink` twin of a picture (Moment::PINK_HAIR) is the same one.
+/// the wide shot) is another frame, as in any manga; the `_pink` twin of a picture (Moment::KUNI_KEPT_PINK_HAIR) is the same one.
 struct Frame {
     AString art;
     kn::Point focus;

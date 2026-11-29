@@ -1,6 +1,6 @@
 // The romantic ladder (EDITS «Романтическая ветка между папиком и Куней»): every step is higher than the last one and is opened by
 // the player's own picks. Ledger arithmetic (no Director) and the sources read as text.
-//  - Romance.NightNeedsEveryKey: she comes to his door (ch6/Night.cpp) only if she decided herself (Moment::PINK_HAIR), he is
+//  - Romance.NightNeedsEveryKey: she comes to his door (ch6/Night.cpp) only if she decided herself (Moment::KUNI_KEPT_PINK_HAIR), he is
 //    close, no daughter in her, and he played back at least `nightFlirts` times; whoever never jabbed back does not get there;
 //  - Romance.WarmPlayReachesTheNight / Romance.JabbingBackIsNotTheOnlyFlirt: the night is reachable;
 //  - Romance.BanterAnswersAreDifferentRoads: the three answers to her jab are a jab (bond), a wave (nothing), a daughter;
@@ -45,7 +45,7 @@ Ledger warmFlirt() {
     L.apply(ch2::MasterStop {}, NamePlay {}, ch2::ListAdmitted {}, ch2::EarTease {}, BanterBack {}, ch2::DareKuni {});
     L.apply(ch3::PeekAsk {}, ch3::PubertClean {}, BanterBack {}, ch3::AdviceOwn {}, NamePlay {}, ch3::FlourTease {});
     L.apply(ch4::OnlyDodge {}, ch4::LapTease {}, NamePlay {});
-    L.apply(ch5::ChokerByHim {}, ch5::DaughterWhoThen {}, ch5::FoodAskedIfAte {}, ch5::HairTease {}, ch5::ParentsGirlfriend {}, NamePlay {});
+    L.apply(ch5::ChokerByHim {}, ch5::DaughterWhoThen {}, ch5::FoodAskedIfAte {}, ch5::HairTease {}, ch5::ParentsKuni {}, NamePlay {});
     L.apply(inv5::HairKeep {});
     return L;
 }
@@ -59,9 +59,9 @@ TEST(Romance, WarmPlayReachesTheNight) {
 }
 
 TEST(Romance, NightNeedsEveryKey) {
-    // she did not decide herself (the hair reverted: no Moment::PINK_HAIR)
+    // she did not decide herself (the hair reverted: no Moment::KUNI_KEPT_PINK_HAIR)
     Ledger revert = warmFlirt();
-    revert.moments.remove(Moment::PINK_HAIR);
+    revert.moments.remove(Moment::KUNI_KEPT_PINK_HAIR);
     EXPECT_FALSE(nightOpens(revert));
     // a daughter in her
     Ledger kid = warmFlirt();
@@ -119,5 +119,5 @@ TEST(Romance, EveryLadderStepIsInTheStory) {
     has("ch4/Workshop.cpp", "Она не горничная");      // he stands up for her before Irina
     has("ch5/Morning.cpp", "ChokerByHim");            // he fastens her choker himself
     has("ch6/Chapter6.cpp", "ch6Night");              // step 7: she comes to his door herself
-    has("ch7/Quiet.cpp", "NIGHT_TOGETHER");           // the morning after: the tea with two spoons
+    has("ch7/Quiet.cpp", "KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT");           // the morning after: the tea with two spoons
 }

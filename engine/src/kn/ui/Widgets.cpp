@@ -330,21 +330,25 @@ _<AView> centeredScroll(_<AView> content) {
 }
 
 _<AView> screen(const ass::Font& font, AString title, _<AView> body, std::function<void()> onBack, ScreenArgs args) {
+    // an empty title draws no header: the caller (ui::showOthers) puts its own title inside the scrolled body
     _<AViewContainer> result = Vertical {
-        AText::fromString(std::move(title)) AUI_OVERRIDE_STYLE {
-            font, FontSize { 26_pt }, TextColor { AColor::WHITE }, ATextAlign::CENTER, Margin { 16_dp, 0, 8_dp, 0 } },
         body AUI_OVERRIDE_STYLE { Expanding() },
         Centered { mangaButton(font, tr(args.exit.label), std::move(onBack)) } AUI_OVERRIDE_STYLE {
             Margin { 8_dp, 0, 12_dp, 0 } },
     };
+    if (!title.empty()) {
+        result->addView(0, AText::fromString(std::move(title)) AUI_OVERRIDE_STYLE {
+            font, FontSize { 26_pt }, TextColor { AColor::WHITE }, ATextAlign::CENTER, Margin { 16_dp, 0, 8_dp, 0 } });
+    }
     if (!args.exit.footnote.empty()) {
         result->addView(AText::fromString(std::move(args.exit.footnote)) AUI_OVERRIDE_STYLE {
             font, FontSize { 11_pt }, TextColor { DIM_TEXT }, ATextAlign::CENTER, Margin { 0, 0, 12_dp, 0 } });
     }
     // the column grows up to 800_dp wide, not further: a wide monitor does not stretch the lines across it
     const int grow = args.fullscreen ? 1 : 0;
-    return Centered { result AUI_OVERRIDE_STYLE { Padding { 0, 12_dp }, MaxSize { 800_dp, {} }, Expanding { grow, grow } } }
-           AUI_OVERRIDE_STYLE { BackgroundSolid { SHADE }, Expanding() };
+    auto centered = Centered { result AUI_OVERRIDE_STYLE { Padding { 0, 12_dp }, MaxSize { 800_dp, {} }, Expanding { grow, grow } } };
+    if (args.transparent) return centered AUI_OVERRIDE_STYLE { Expanding() };
+    return centered AUI_OVERRIDE_STYLE { BackgroundSolid { SHADE }, Expanding() };
 }
 
 }   // namespace kn::ui

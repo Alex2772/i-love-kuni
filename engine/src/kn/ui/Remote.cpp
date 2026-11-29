@@ -306,15 +306,14 @@ void startRemoteDebug(const _<GameWindow>& window) {
         });
     remote->registerFunction(
         "game.editToolbar",
-        "`--edit`: returns the buttons of the selected text box: [{ label, active, enabled, x, y, w, h }] in window coordinates",
+        "`--edit`: returns the buttons of the selected text box: [{ row, label, active, enabled }]",
         [weak](const AJson&) {
             auto w = weak.lock();
             AJson list = AJson::Array {};
-            if (w) {
-                for (const auto& b : w->gameView()->editToolbarButtons()) {
-                    const auto pos = glm::vec2(w->gameView()->getPositionInWindow()) + b.pos;
-                    list.push_back(AJson { { "label", AString(b.label) }, { "active", b.active }, { "enabled", b.enabled },
-                                           { "x", pos.x }, { "y", pos.y }, { "w", b.size.x }, { "h", b.size.y } });
+            if (!w) return AFuture<AJson>::fromValue(list);
+            for (const auto& row : w->gameView()->editToolbarRows.value()) {
+                for (const auto& b : row.tools) {
+                    list.push_back(AJson { { "row", AString(row.title) }, { "label", AString(b.label) }, { "active", b.active }, { "enabled", b.enabled } });
                 }
             }
             return AFuture<AJson>::fromValue(list);

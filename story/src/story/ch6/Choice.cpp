@@ -11,11 +11,11 @@ using namespace kn;
 namespace story {
 
 Scene<ch6::Choice> ch6Choose(Ledger& L) {
-    co_await chapter({ .title = "🌙 ночь после ссоры", .pov = Pov::KUNI });
     music("night_kuni");
+    co_await chapter({ .title = "🌙 ночь после ссоры", .pov = Pov::KUNI });
     page();
     // the ends as the cabinet left them: pink here and blue on every later page read as a glitch (k1, both readers)
-    const bool pink = L.moments.has(Moment::PINK_HAIR);
+    const bool pink = L.moments.has(Moment::KUNI_KEPT_PINK_HAIR);
     // her fear on her face in the cold night of the hall below: the Cabinet's smiling frame under this thought, in warm
     // candle light, read as another night (full-w8-E2, both readers); the box cut to two lines by the real Kuni (it
     // retold the Cabinet in nine). «их меняли» had no subject (full-w8-F, both readers): the hair named, her own line

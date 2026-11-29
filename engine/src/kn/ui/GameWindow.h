@@ -14,6 +14,9 @@
 #include "kn/Audio.h"
 #include "kn/Director.h"
 #include "kn/Save.h"
+#include "kn/StatsClient.h"
+#include "kn/ui/EditSidebar.h"
+#include "kn/ui/EditToolbar.h"
 #include "kn/ui/GameView.h"
 #include "kn/ui/PauseSky.h"
 #include "kn/ui/Veil.h"
@@ -42,6 +45,7 @@ struct GameConfig {
     AString menuTitle;
     AString menuSubtitle;
     AString menuVersion;                              // small print at the bottom of the main menu
+    AString build;                                    // `build` of the play statistics (docs/ANALYTICS.md): the version
     AString fontFile = layout::DEFAULT_BUBBLE_FONT;   // in data/fonts
     AString shoutFontFile = layout::SHOUT_BUBBLE_FONT;   // in data/fonts
     SceneFn entry = nullptr;                          // the story
@@ -91,6 +95,9 @@ public:
     /// The language for this run, over the one of the settings (not stored): `--lang`, aui-remote `game.lang`.
     void overrideLang(Lang lang);
     [[nodiscard]] bool editMode() const noexcept { return mEdit; }
+
+    /// The window is closed while a session is played: its «quit» goes into the statistics (docs/ANALYTICS.md).
+    void onCloseButtonClicked() override;
 
     /// The window went to the background (another window, a hidden tab, the phone's home screen): a race stops under the
     /// game menu, it does not drive on unseen.
@@ -158,6 +165,10 @@ public:
     [[nodiscard]] const AString& entry() const noexcept { return mEntry; }
     [[nodiscard]] const AString& lastError() const noexcept { return mLastError; }
     [[nodiscard]] const Persist& persist() const noexcept { return mPersist; }
+    /// The play statistics (docs/ANALYTICS.md): the session being played and the answers of the server.
+    [[nodiscard]] const _<StatsClient>& stats() const noexcept { return mStats; }
+    /// «Что выбрали другие»: the choices of the last session and how the other players chose there.
+    void showOthers();
     /// The running entry is a menu extra: it must not write the autosave.
     [[nodiscard]] bool isExtra() const;
 
@@ -194,6 +205,9 @@ private:
     Persist mPersist;
     AOptional<SaveSlot> mSafeSave;   // the last choice (or the loaded save): where a pseudo-ending returns to
     _<Audio> mAudio;
+    std::vector<AString> mHeldSounds;   // of a new page: played when its transition ends (playHeldSounds)
+    AOptional<kn::LoopSound> mHeldLoop;
+    void playHeldSounds();
     _<GameView> mGame;
     _<ui::TicTacToeView> mTicTacToe;   // the minigame being played (aui-remote `game.tictactoe`)
     _<ui::RaceView> mRace;             // the race being driven (aui-remote `game.race`)
@@ -201,6 +215,7 @@ private:
     _<ui::CreditsView> mCredits;       // the credits rolling (kn::credits)
     _<AViewContainer> mOverlay;   // menus / choices / ending card
     _<AView> mHud;                // quick menu strip
+    _<AViewContainer> mGameRow, mGameColumn;   // the page and, with `--edit`, what is built around it (buildEditPanels)
     _<ui::AchievementLayer> mAchievements;   // «получено достижение» cards at the bottom (kn::achievement)
     _<ui::PauseSky> mMenuSky;    // under every screen opened from the main menu (its own sky, ui::MENU_SKY); the screens only darken it
     _<ui::PauseSky> mPauseSky;   // under every screen of the game menu while its loop plays (Audio::pause)
@@ -229,6 +244,7 @@ private:
     void updateSkipButton();
     /// The buttons of the quick menu strip in the current language.
     void updateHud();
+    void buildEditPanels();
     /// The first ending opened the skip mode: the dialog that says so, then `next`.
     void showSkipUnlocked(std::function<void()> next);
     AString mState = "menu";
@@ -262,6 +278,50 @@ private:
     void restartRace();   // the game menu over a race: «Перезапустить заезд»
     void showTicTacToe(const TicTacToeArgs& args);   // kn::ticTacToe: the minigame over the whole window   // kn::ChoiceFrom::PLAYER: a Windows 95 dialog
     void showEnding(const EndingArgs& ending);
+    /// The ending card itself (showEnding stores the ending first): «Что выбрали другие» on it once the session went.
+    void showEndingCard();
+    struct EndingCardArgs {
+        EndingArgs ending;
+        bool firstEnding = false;   // it opened the skip mode: «В меню» says so first
+        bool others = false;        // the session went to the server: its stats screen can be opened
+    };
+    AOptional<EndingCardArgs> mEndingCard;
+    bool mOthersShowAll = false;   // «Что выбрали другие»: false = only the choices this playthrough met (default, no spoilers), true = the whole board
+    /// sendStats is off: the ending asks to send this one playthrough, `then` with the answer.
+    void showStatsOffer(std::function<void(bool)> then);
+
+    // the play statistics (docs/ANALYTICS.md)
+    _<StatsClient> mStats;
+    /// The session of this run is recorded: the story or a sandbox, not a menu extra, `--dump` or `--edit`.
+    [[nodiscard]] bool recording() const;
+    void record(stats::EventData data);
+    /// The chapter of the page on screen, in Russian.
+    [[nodiscard]] AString statsChapter() const;
+    /// A choice is on screen: when it came and what it asked, for its event when it is made.
+    struct ShownChoice {
+        double at = 0;   // PlayLog::unpausedSeconds
+        AString prompt;
+    };
+    AOptional<ShownChoice> mShownChoice;
+    /// A load plays the story up to the save: the playthrough is entered already (the chapter saves made on the way
+    /// carry its id), but nothing of that is recorded.
+    bool mReplaying = false;
+    void noteChoiceShown();
+    void recordChoice(size_t index);
+    /// After a load replayed the save: the choices the replay re-made (Director::replayedChoices), into the session, so
+    /// a playthrough continued from a save has the full choice history. Only when the session carries no choice event
+    /// yet — a save already played in a stats session keeps its own events — so nothing is ever double-counted.
+    void reconstructChoices(StatsClient::Clock::time_point now);
+    /// A minigame is decided: `game` "race" | "clicker" | "tictactoe", `result` "win" | "lose" | "draw".
+    void recordMinigame(AString game, AString result, AOptional<unsigned> place = std::nullopt);
+    double mMinigameAt = 0;        // when the minigame on screen began (PlayLog::unpausedSeconds)
+    unsigned mMinigameAttempts = 1;   // the race restarted from the game menu counts again
+    /// The playthrough is left unfinished (a new game over it, the window closed): its «quit», sent if allowed.
+    void quitSession();
+    /// The session id for a save made now (SaveSlot::session); empty without the statistics.
+    [[nodiscard]] AString playthrough() const;
+    /// The sessions the saves refer to: their logs are kept (StatsClient::prune).
+    [[nodiscard]] std::set<AString> playthroughs() const;
     void showConfirm(AString question, std::function<void()> onYes, std::function<void()> onNo);
     /// A message with one button «OK»; `onOk` also on Esc. `path` goes on its own line, broken at any letter: a path
     /// has no spaces to wrap at and stuck out of a phone.

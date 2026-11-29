@@ -142,8 +142,8 @@ TEST(Airbrush, ShopCallIsGuardedByTheMoment) {
     const auto call = text.find("co_await ch5YaraShop(L)");
     ASSERT_NE(call, std::string::npos);
     const auto line = text.rfind('\n', call);
-    EXPECT_NE(text.find("Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA", line), std::string::npos);
-    EXPECT_LT(text.find("Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA", line), call) << "ch5YaraShop must be guarded by AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA";
+    EXPECT_NE(text.find("Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA", line), std::string::npos);
+    EXPECT_LT(text.find("Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA", line), call) << "ch5YaraShop must be guarded by PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA";
 }
 
 /// No paint shop with Yara unless «соц. неловкость» was beaten.

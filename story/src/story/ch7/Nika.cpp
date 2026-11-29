@@ -48,7 +48,7 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
 /// workshop the one after him lands and talks (ClickerSequel), and only beating him too buys the ticket. Lost, let win or
 /// «ладно, ты прав»: «посмотрим» after all.
 Scene<ch7::Moscow> moveFight(Ledger& L) {
-    const bool workshop = L.moments.has(Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH);
+    const bool workshop = L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     AOptional<ClickerSequel> sequel;
     if (workshop) {
         // the talk on the arena: the lines are the author's (2026-11-25); the music grows with it, stem by stem
@@ -59,7 +59,7 @@ Scene<ch7::Moscow> moveFight(Ledger& L) {
             { .text = "...потерять?" },
             { .who = ClickerLine::Who::HERO, .text = "замолчи!", .layers = { { .stem = "theme", .level = 0.6f } } },
         };
-        if (L.moments.has(Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA)) {
+        if (L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {
             lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
         }
         lines << ClickerLine { .text = "Останься в своём городе.", .layers = { { .stem = "theme", .level = 1 } } };
@@ -251,8 +251,8 @@ KN_SANDBOX(c7_nika_buy) {
 KN_SANDBOX(c7_nika_buy_workshop) {
     story::Ledger L;
     L.bonds.papikBondToNika = 6;
-    L.moments.add(story::Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH);
-    L.moments.add(story::Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA);
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
     L.strength = story::Strength::START + story::Strength::LAZINESS + story::Strength::AWKWARDNESS;
     co_await story::c7Nika(L);
 }

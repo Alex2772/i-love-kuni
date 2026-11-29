@@ -138,20 +138,20 @@ KN_IMAGE(ch7, wb_varya);
 KN_IMAGE(ch7, wb_chats);
 KN_IMAGE(ch7, wb_cat);
 
-KN_IMAGE(ch7, phone_irl_kuni_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, phone_irl_kuni_sit_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, phone_irl_kuni_wave_pink);   // PINK_HAIR twin
+KN_IMAGE(ch7, phone_irl_kuni_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, phone_irl_kuni_sit_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, phone_irl_kuni_wave_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch7, phone_irl_kuni_hurt);   // 💀 IRL: Kuni on the screen cut off / silent, looking away, gloom (full-w8-I2 p5/p13)
-KN_IMAGE(ch7, phone_irl_kuni_hurt_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, phone_party_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, phone_balcony_wave_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, ticket_phone_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, bag_phone_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, kuni_door_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, easel_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, mei_shoulder_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, kuni_cold_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, kuni_chats_pink);   // PINK_HAIR twin
+KN_IMAGE(ch7, phone_irl_kuni_hurt_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, phone_party_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, phone_balcony_wave_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, ticket_phone_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, bag_phone_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, kuni_door_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, easel_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, mei_shoulder_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, kuni_cold_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, kuni_chats_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch7, kuni_chats_laugh);   // her face changes with the chat: not four identical grids (wave s)
 KN_IMAGE(ch7, kuni_chats_laugh_pink);
 KN_IMAGE(ch7, kuni_chats_proud);
@@ -160,12 +160,12 @@ KN_IMAGE(ch7, kuni_chats_soft);
 KN_IMAGE(ch7, kuni_chats_soft_pink);
 KN_IMAGE(ch7, kuni_chats_flat);
 KN_IMAGE(ch7, kuni_chats_flat_pink);
-KN_IMAGE(ch7, m_tea_two_spoons_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, m_porch_fence_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, m_serious_name_pink);   // PINK_HAIR twin
-KN_IMAGE(ch7, m_hand_pendulum_pink);   // PINK_HAIR twin
+KN_IMAGE(ch7, m_tea_two_spoons_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, m_porch_fence_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, m_serious_name_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch7, m_hand_pendulum_pink);   // KUNI_KEPT_PINK_HAIR twin
 
-KN_IMAGE(ch7, conf_kitchen);   // 8.1 the confident look revealed (Moment::CONFIDENT_LOOK)
+KN_IMAGE(ch7, conf_kitchen);   // 8.1 the confident look revealed (Moment::KUNI_SHOWED_HER_OWN_LOOK)
 
 KN_IMAGE(ch7, conf_kitchen_pink);
 KN_IMAGE(ch7, nika_holds_phone_pink);
@@ -252,19 +252,19 @@ KN_IMAGE(ch7, wb_mei);                // «что стало с ними»: Mei'
 // Kuni's sisters and ITD (docs/characters/yuki, docs/characters/itd-chan): 7.10 chats, «что стало с ними», the stinger
 KN_IMAGE(ch7, yuki_voice);              // 7.10 her phone close: Yuki's avatar, her voice message 0:07 (the formula: the engine)
 KN_IMAGE(ch7, kuni_yuki_frozen);        // 7.10 Kuni frozen over the phone, he leans in over her shoulder: «я этого не писал»
-KN_IMAGE(ch7, kuni_yuki_frozen_pink);   // PINK_HAIR twin
+KN_IMAGE(ch7, kuni_yuki_frozen_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch7, itd_unread);              // 7.10 the last chat: a red-fox avatar, one unread, left for later
 KN_IMAGE(ch7, wb_yuki);                 // «что стало с ними»: Yuki alone, recording her last voice message
 KN_IMAGE(ch7, credits_bell);            // the credits roll of every ending (Credits.cpp, kn::credits): a small golden bell in the dark, the whole window
 KN_IMAGE(ch7, itd_night);               // the stinger: the fox-girl at night types a message
 KN_IMAGE(ch7, stinger_blush);           // the stinger: Kuni on his phone, blushing, ears up, hiding her phone; the ИТД banner
-KN_IMAGE(ch7, stinger_blush_pink);      // PINK_HAIR twin
+KN_IMAGE(ch7, stinger_blush_pink);      // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch7, stinger_blush_conf);      // CONFIDENT_LOOK twin
 KN_IMAGE(ch7, stinger_blush_conf_pink);
 KN_IMAGE(ch7, phone_party_conf);        // CONFIDENT_LOOK twins of her on the phone at the party (full-w5-G p39–44)
 KN_IMAGE(ch7, phone_party_conf_pink);
 KN_IMAGE(ch7, phone_party_close);            // the party phone close: her face and crossed arms («Куня замирает»)
-KN_IMAGE(ch7, phone_party_close_pink);       // PINK_HAIR twin
+KN_IMAGE(ch7, phone_party_close_pink);       // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch7, phone_party_close_conf);       // CONFIDENT_LOOK twin
 KN_IMAGE(ch7, phone_party_close_conf_pink);
 KN_IMAGE(ch7, palm_glass_irl_conf);

@@ -59,7 +59,7 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
     music("car");
     page(Transition::FADE);   // time passes (w15: обратно, после кружка)
     // the rects are literals in each branch (no `purr ? a : b`): the editor hardcodes only literals
-    const bool purr = L.moments.has(Moment::FIRST_PURR);
+    const bool purr = L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP);
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch4::car_lap, .focus = { 0.5f, 0.5f } });
     // co_await narrate("Обратно. Ирина гонит по просёлку.", Point { 0.87f, 0.28f }, 0.22f);   // a column, not a strip (w20 c reader)
     // the pothole, then her soft landing on his lap: one hard «БАМ» for a head on knees read too rough (reader wave w8-C)
@@ -121,6 +121,6 @@ KN_SANDBOX(ch4_bumps_blocked) {
 
 KN_SANDBOX(ch4_bumps_purr) {   // she purred in chapter 1: the dialogue row, Irina's brow beside it, the purr strip below
     story::Ledger L;
-    L.moments.add(story::Moment::FIRST_PURR);
+    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);
     co_await story::ch4Bumps(L);
 }

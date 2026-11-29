@@ -19,13 +19,16 @@ Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall, bool wo
     co_await narrate("Ночью он открывает заметки. Одна строчка.");
 
     auto note = co_await pick<ch4::NoteChoice>(L, {
-        // no car and no workshop when he stayed home: her note is that day, Yara is a stranger, Irina said nothing
-        { .text = "Про Куню: «спит у меня на коленях в машине»", .pick = ch4::NoteKuni {}, .visible = workshop },
-        { .text = "Про Куню: «целый день дома, и ей не скучно»", .pick = ch4::NoteKuniHome {}, .visible = !workshop },
+        { .text = "Про Куню: «спит у меня на коленях в машине»", .pick = ch4::NoteKuni {}, .visible = workshop,
+          .editorHint = "он был в мастерской: поехали на машине" },
+        { .text = "Про Куню: «целый день дома, и ей не скучно»", .pick = ch4::NoteKuniHome {}, .visible = !workshop,
+          .editorHint = "он остался дома: машины не было, её заметка про этот день" },
         { .text = heard ? "Про Нику: «просто слушать, не советовать»" : "Про Нику: «научрук Савельев. ненавидит»",
           .pick = ch4::NoteNika {} },
-        { .text = "Про Яру: «шлем, синий металлик, уши на трафарете»", .pick = ch4::NoteYara {}, .visible = workshop },
-        { .text = "Про Ирину: «к 30 не знает, чего хочет»", .pick = ch4::NoteIrina {}, .visible = workshop },
+        { .text = "Про Яру: «шлем, синий металлик, уши на трафарете»", .pick = ch4::NoteYara {}, .visible = workshop,
+          .editorHint = "только в мастерской: дома Яра чужая" },
+        { .text = "Про Ирину: «к 30 не знает, чего хочет»", .pick = ch4::NoteIrina {}, .visible = workshop,
+          .editorHint = "только в мастерской: дома Ирина ничего не сказала" },
     });
     const AString line = match(
         note,

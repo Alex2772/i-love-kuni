@@ -55,8 +55,8 @@ namespace sc = story::screens::edge;
 namespace story {
 
 Scene<> inv4Warmth(Ledger& L) {
-    co_await chapter({ .title = "🌙 тепло", .pov = Pov::KUNI });
     music("night_kuni");
+    co_await chapter({ .title = "🌙 тепло", .pov = Pov::KUNI });
     page();
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::inv3::vial, .focus = { 0.4745f, 0.5884f }, .zoom = 1.2f });
     // смысл 1: her side of «не выбирали». The alarm with no chat open is a prompt: she did not decide to wake

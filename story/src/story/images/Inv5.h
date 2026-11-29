@@ -24,7 +24,7 @@ KN_IMAGE(inv5, morning_tilde);      // morning: Kuni leans over him, fang, «д�
 KN_IMAGE(inv5, mirror_face);        // his mirror: Kuni pulls a face behind his shoulder
 KN_IMAGE(inv5, mirror_grey);        // his mirror: a grey dress behind his shoulder for half a second
 
-KN_IMAGE(inv5, study_macbook_pink);   // PINK_HAIR twin
+KN_IMAGE(inv5, study_macbook_pink);   // KUNI_KEPT_PINK_HAIR twin
 
 KN_IMAGE(inv5, proxy_typing);   // Cabinet game(): she writes the game alone
 KN_IMAGE(inv5, proxy_turn);     // Cabinet game(): the demo turned to him

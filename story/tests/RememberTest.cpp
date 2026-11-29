@@ -132,12 +132,12 @@ TEST(Remember, EveryRememberedMomentHasItsOwnFrame) {
 /// The montage ends with one frame of what did not happen, struck through (docs/MECHANICS.md §2), and only that one is.
 TEST(Remember, OneUnchosenFrameIsStruckThrough) {
     using story::Moment;
-    const auto kissed = seen({ Moment::SHIRT, Moment::KISS_HEAD });
+    const auto kissed = seen({ Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::PAPIK_KISSED_KUNIS_HEAD });
     EXPECT_FALSE(kissed.frames.empty());
     EXPECT_EQ(kissed.crossed.size(), 1u) << "the bowl he did not share comes back struck through";
     for (const auto& f : kissed.crossed) EXPECT_FALSE(kissed.frames.contains(f)) << f << ": what happened is not struck through";
 
-    const auto notKissed = seen({ Moment::SHIRT });
+    const auto notKissed = seen({ Moment::PAPIK_GAVE_KUNI_HIS_SHIRT });
     EXPECT_EQ(notKissed.crossed.size(), 1u);
     EXPECT_TRUE(notKissed.crossed.contains("ch2/kiss_head")) << "the kiss he did not choose comes first";
 }

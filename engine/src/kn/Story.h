@@ -15,6 +15,7 @@
 #include "Page.h"
 #include "Scene.h"
 
+#include <algorithm>
 #include <chrono>
 #include <coroutine>
 #include <source_location>
@@ -615,6 +616,8 @@ struct ChoiceStyle {
 
     /// Option::hint of each shown option, in their order (kn::choice fills it).
     std::vector<AString> hints;
+    /// `--edit` only: the lines under the page about the options, the closed ones too (Option::editorHint; kn::choice fills it).
+    std::vector<EditorHint> editorHints;
 
     /// The tic-tac-toe, the race, the clicker or the credits: they cover the whole window, the manga page under them stays dark.
     [[nodiscard]] bool fullScreen() const noexcept { return ticTacToe || race || credits || clicker; }
@@ -631,6 +634,13 @@ struct IsVariant<std::variant<Ts...>> : std::true_type {};
 void suspendChoice(std::vector<AString> options, std::vector<AString> crossedOut, ChoiceStyle style,
                    std::coroutine_handle<> h);
 size_t takeChoice();
+/// The side-panel line of one option: ✓ green (shown, with the reason), • default (shown, no reason), ✗ red (hidden).
+inline EditorHint editorHintOf(const AString& text, const AString& reason, bool visible) {
+    const AString why = reason.empty() ? AString {} : AString(" — ") + reason;
+    if (!visible) return { AString("✗ ") + text + why, editor_hint::NO };
+    if (reason.empty()) return { AString("• ") + text, std::nullopt };
+    return { AString("✓ ") + text + why, editor_hint::YES };
+}
 /// The gesture on the current panel that picks shown option `option` (kn::interact, Option::gesture).
 Interaction interactionHere(Gesture gesture, size_t option);
 }   // namespace detail
@@ -640,6 +650,10 @@ struct Option {
     AString text;
     V pick;
     bool visible = true;   // hidden options are not shown at all
+    /// `--edit` only (the side panel): why the option is there (`visible`, green) or is not (`!visible`, red). A choice
+    /// where no option has one adds no lines at all; where some do, the others are plain lines (a hidden one: red, no
+    /// reason). The game never reads it.
+    AString editorHint;
     bool crossedOut = false;   // with visible = false: shown struck through and not pickable (the player sees the road he closed)
     /// Picked by this gesture on the art of the current panel, not by a button: the other options stay buttons under
     /// the page, ChoiceStyle::prompt over them (docs/STORY_API.md «Жесты на панели»). One such option per choice.
@@ -659,7 +673,9 @@ struct [[nodiscard]] ChoiceAwaiter {
     bool await_ready() const noexcept { return false; }
     void await_suspend(std::coroutine_handle<> h) {
         std::vector<AString> texts, crossed;
+        const bool explained = std::ranges::any_of(options, [](const auto& o) { return !o.editorHint.empty(); });
         for (size_t i = 0; i < options.size(); ++i) {
+            if (explained) style.editorHints.push_back(detail::editorHintOf(options[i].text, options[i].editorHint, options[i].visible));
             if (!options[i].visible) {
                 if (options[i].crossedOut) crossed.push_back(options[i].text);
                 continue;
@@ -714,7 +730,7 @@ ChoiceAwaiter<ttt::Outcome> ticTacToe(TicTacToeArgs args);
 
 /**
  * @brief The clicker minigame (docs/STORY_API.md «Миниигры»): the screen fades out, `args.foe` stands over
- * `args.background` with his name on him and an HP bar that heals itself, the player clicks him down (each click a
+ * `args.background` with his name on him and an HP bar, the player clicks him down (each click a
  * number off the bar, with a sound and a flinch) or presses `args.giveUp` under him, the screen fades back.
  * @details To the story it is one choice, one option per clicks::Outcome: the save, the replay and the walks of the tests
  * see only how it ended, `--dump` wins it without taking an index of its route. Call it on a page of its own inside

@@ -58,3 +58,5 @@ ch5::NikaCheck: CheckHonest < CheckExact
 ch5::NikaCheck: CheckBluff < CheckHonest
 ch5::NikaCheck: CheckBluff < CheckExact
 ch5::Cover: CoverNotMe < CoverHer
+ch5::ParentsAnswer: ParentsJoke < ParentsGirlfriend
+ch5::ParentsAnswer: ParentsDrop < ParentsGirlfriend

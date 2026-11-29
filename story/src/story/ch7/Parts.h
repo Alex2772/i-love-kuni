@@ -15,7 +15,7 @@ inline constexpr kn::Character katya { .id = "katya", .name = "Катя" };
 inline bool fading(const Ledger& L) { return L.bonds.kunisCharacterDevelopment <= Thresholds::serveMaxSelf; }
 
 /// In ch5 «Родители» he told mum «у меня есть девушка… Куни». His mum remembers it even when ch6 took the moment from Kuni.
-inline bool toldMumHerName(const Ledger& L) { return L.moments.has(Moment::TOLD_PARENTS) || L.diary.has(Diary::PARENTS); }
+inline bool toldMumHerName(const Ledger& L) { return L.moments.has(Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI) || L.diary.has(Diary::PARENTS); }
 
 // Chapter 10 «Прыгнуть ещё раз» (docs/chapters/07-jump.md)
 kn::Scene<> c7FourCouples(Ledger& L);                                           // 7.1 + the ■■■■ of the chapter

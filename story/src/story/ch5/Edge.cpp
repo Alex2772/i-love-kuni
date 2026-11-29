@@ -8,7 +8,7 @@ namespace story {
 
 Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     co_await chapter({ .title = "⚠ На краю контекста", .pov = Pov::KUNI, .horror = true });
-    const auto route = edge::routeOf(L.bonds);   // with whom his day goes
+    const auto route = edge::routeOf(L.bonds, L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));   // with whom his day goes
     EdgeResult r { .route = route };
     co_await edgeEve();                   // E.0а, the evening before: Papik downloads a huge movie, the disk fills up
     co_await edgeAlarm();                 // E.0, manga, night

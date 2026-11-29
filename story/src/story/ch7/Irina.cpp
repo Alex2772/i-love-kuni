@@ -41,10 +41,10 @@ Scene<> irinaDecides(Ledger& L) {
     page();
     // what he said to her: the reason of the branch, argued with, never agreed with at once
     const AString quote = [&]() -> AString {
-        if (L.moments.has(Moment::IRINA_ASKED)) return "«а себе ты это сказать можешь?» могу. вслух. кухне. я хочу красить. всю неделю, не по субботам.";
-        if (L.moments.has(Moment::IRINA_FIVE)) return "пять минут в машине. он просто сидел и молчал. и мне хватило, чтобы услышать, что я уже всё решила.";
-        if (L.moments.has(Moment::IRINA_LEAVE)) return "«так уйди оттуда». легко ему, он капот третий месяц докрасить не может. но, зараза, прав.";
-        if (L.moments.has(Moment::IRINA_TOO)) return "«я тоже не знаю». хоть один честный. значит, не знать — нормально. с этого и начну.";
+        if (L.moments.has(Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF)) return "«а себе ты это сказать можешь?» могу. вслух. кухне. я хочу красить. всю неделю, не по субботам.";
+        if (L.moments.has(Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA)) return "пять минут в машине. он просто сидел и молчал. и мне хватило, чтобы услышать, что я уже всё решила.";
+        if (L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT)) return "«так уйди оттуда». легко ему, он капот третий месяц докрасить не может. но, зараза, прав.";
+        if (L.moments.has(Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER)) return "«я тоже не знаю». хоть один честный. значит, не знать — нормально. с этого и начну.";
         return "к тридцати знать, чего хочу — не вышло. ладно. к тридцати двум хотя бы попробую.";
     }();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.58f, 0.3f }, .zoom = 1.6f });
@@ -88,10 +88,10 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         panel({ .rect = { 0.4f, topH, 0.6f, midH }, .bg = img::ch7::irina_call, .focus = { recall ? 0.6f : 0.5f, 0.4f } });   // the taller row of the split page crops narrower: right, to keep his window in it (w16 e)
         co_await irina(Say { .text = "я ушла с работы", .at = Point { 0.617f, 0.2f }, .tailAt = Point { 0.32f, 0.22f } });
         co_await papik(Say { .text = "…серьёзно?", .at = Point { 0.6f, 0.44f }, .tailAt = Point { 0.86f, 0.36f } });   // under her line and left of his window: right of it, it stood in the passed zone; higher and in: level with her answer it read after it, and ran off the page (layout pass 1)
-        if (L.moments.has(Moment::IRINA_ASKED)) co_await irina(Say { .text = "ты спросил, могу ли я это себе сказать. смогла. вслух.", .at = Point { 0.32f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
-        else if (L.moments.has(Moment::IRINA_FIVE)) co_await irina(Say { .text = "помнишь пять минут в машине? я их растянула.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
-        else if (L.moments.has(Moment::IRINA_LEAVE)) co_await irina(Say { .text = "ты сказал «уйди оттуда». ну вот. довольный?", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
-        else if (L.moments.has(Moment::IRINA_TOO)) co_await irina(Say { .text = "ты сказал «я тоже не знаю». и я перестала делать вид.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        if (L.moments.has(Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF)) co_await irina(Say { .text = "ты спросил, могу ли я это себе сказать. смогла. вслух.", .at = Point { 0.32f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        else if (L.moments.has(Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA)) co_await irina(Say { .text = "помнишь пять минут в машине? я их растянула.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        else if (L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT)) co_await irina(Say { .text = "ты сказал «уйди оттуда». ну вот. довольный?", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        else if (L.moments.has(Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER)) co_await irina(Say { .text = "ты сказал «я тоже не знаю». и я перестала делать вид.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
         else co_await irina(Say { .text = "ты в этот раз прыгнул. я тоже.", .at = Point { 0.32f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });   // on her side, off his window; wider, so it stays clearly under his «…серьёзно?» and in the frame (layout pass 1)
         panel({ .rect = { 0, topH, 0.4f, midH }, .bg = img::ch7::papik_face2, .focus = { 0.5f, 0.42f } });   // the thought under his chin: at 1.5 his face filled the frame (FaceZoneTest)
         co_await papik(Say { .text = "Я — пример. Для неё. Охуеть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.85f }, .width = 0.9f, .tailAt = Point { 0.55f, 0.6f } });

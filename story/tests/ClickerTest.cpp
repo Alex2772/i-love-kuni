@@ -26,7 +26,6 @@ AOptional<float> fight(clicks::Foe foe, float damage, float cps, float limit = c
     clicks::Fight f(foe, damage);
     const float step = 1.f / cps;
     for (float t = 0; t < limit; t += step) {
-        f.tick(step);
         f.hit(dice(rng), dice(rng));
         if (f.down()) return t + step;
     }
@@ -52,21 +51,20 @@ constexpr int AT_ALONE = AT_MOVE + Strength::MOSCOW;
 TEST(Clicker, LazinessIsOnlyJustBeatenByACalmHand) {
     const float damage = float(AT_LAZINESS);
     const auto mean = clicks::timeToWin(story::ch4::LAZINESS, damage, CALM);
-    ASSERT_TRUE(mean);
-    EXPECT_GE(*mean, clicks::TIME_LIMIT * 0.75f) << "a calm hand should only just make it";
-    EXPECT_LE(*mean, clicks::TIME_LIMIT * 0.95f) << "a calm hand should still make it";
+    EXPECT_GE(mean, clicks::TIME_LIMIT * 0.75f) << "a calm hand should only just make it";
+    EXPECT_LE(mean, clicks::TIME_LIMIT * 0.95f) << "a calm hand should still make it";
     const auto played = fight(story::ch4::LAZINESS, damage, CALM);   // the formula and the click-by-click fight agree
     ASSERT_TRUE(played) << CALM << " clicks a second should beat «лень» before the clock runs out";
-    EXPECT_NEAR(*played, *mean, 4.f);
+    EXPECT_NEAR(*played, mean, 4.f);
     EXPECT_FALSE(fight(story::ch4::LAZINESS, damage, CALM - 1)) << "slower than calm should lose to the clock";
     const auto thumbs = fight(story::ch4::LAZINESS, damage, TWO_FINGERS);
     ASSERT_TRUE(thumbs);
-    EXPECT_LE(*thumbs, clicks::TIME_LIMIT * 0.5f) << "two thumbs should beat him in half the time";
+    EXPECT_LE(*thumbs, clicks::TIME_LIMIT * 0.55f) << "two thumbs should beat him in about half the time";
 }
 
-/// Too slow a click does nothing against him: only the button or the clock ends the fight then.
-TEST(Clicker, ALazyClickLosesToHisHealing) {
-    EXPECT_FALSE(clicks::timeToWin(story::ch4::LAZINESS, float(AT_LAZINESS), 1));
+/// Too slow a click runs out the clock: only the button or the clock ends the fight then.
+TEST(Clicker, ALazyClickLosesToTheClock) {
+    EXPECT_GT(clicks::timeToWin(story::ch4::LAZINESS, float(AT_LAZINESS), 1), clicks::TIME_LIMIT);
     EXPECT_FALSE(fight(story::ch4::LAZINESS, float(AT_LAZINESS), 1));
 }
 
@@ -76,10 +74,10 @@ TEST(Clicker, WinsGiveStrength) {
     EXPECT_EQ(L.strength, Strength::START);
     L.apply(story::ch4::LazinessBeaten {});
     EXPECT_EQ(L.strength, AT_AWKWARDNESS);
-    EXPECT_TRUE(L.moments.has(story::Moment::LAZINESS_BEATEN_AND_STARTED_TO_VISIT_AIRBRUSH));
+    EXPECT_TRUE(L.moments.has(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH));
     L.apply(story::ch4::AwkwardnessBeaten {});
     EXPECT_EQ(L.strength, AT_MOVE);
-    EXPECT_TRUE(L.moments.has(story::Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA));
+    EXPECT_TRUE(L.moments.has(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));
     L.apply(story::ch7::MoveBeaten {});
     EXPECT_EQ(L.strength, AT_ALONE);
     for (int k : { Strength::LAZINESS, Strength::AWKWARDNESS, Strength::MOSCOW }) {

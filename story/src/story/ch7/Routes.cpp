@@ -16,7 +16,7 @@ Ledger warm() {
     L.bonds = { .papikBondToKuni = 8, .papikPerceivesKuniAsDaughter = 3, .kunisCharacterDevelopment = 5, .papikBondToNika = 2, .papikBondToYara = 2, .papikBondToMei = 0, .papikSelfCare = 5, .papikOpenToWorld = 4 };
     L.name.style = NameStyle::PLAY;
     L.name.count = 6;
-    L.moments = { Moment::SHIRT, Moment::FIRST_PURR, Moment::NOT_REAL, Moment::LAUGHED_TOGETHER };
+    L.moments = { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_PURRED_ON_PAPIKS_LAP, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER };
     L.notes = { Note::KUNI_TEA, Note::NIKA_SAVELIEV };
     L.diary = { Diary::NAME, Diary::NOT_REAL };
     return L;

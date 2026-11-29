@@ -58,10 +58,10 @@ struct NameWrite {   // «■■■■» into his notes
 struct NameLeave {};   // close the notes
 using NameHim = std::variant<NameWrite, NameLeave>;
 
-// Kuni's art from the inv5 cabinet on: the pink hair ends stay if she kept them (Moment::PINK_HAIR, docs QA.md #1 «А»).
+// Kuni's art from the inv5 cabinet on: the pink hair ends stay if she kept them (Moment::KUNI_KEPT_PINK_HAIR, docs QA.md #1 «А»).
 // Every image with a `<id>_pink` twin in docs/art is used only through here: ArtContinuity.PinkHairTwinsGoThroughHair.
 inline const kn::Image& hair(const Ledger& L, const kn::Image& base, const kn::Image& pink) {
-    return L.moments.has(Moment::PINK_HAIR) ? pink : base;
+    return L.moments.has(Moment::KUNI_KEPT_PINK_HAIR) ? pink : base;
 }
 
 // A frame out of the scene's time: a memory (the «Помнишь?» montage, a sepia flashback), a fate of the epilogue. Its light
@@ -77,17 +77,17 @@ constexpr const kn::Image& farSide(const kn::Image& frame) noexcept {
     return frame;
 }
 
-// Her art from «Утро» 8.1 on: her own look (Moment::CONFIDENT_LOOK, only at high self) × the cabinet hair. A picture
+// Her art from «Утро» 8.1 on: her own look (Moment::KUNI_SHOWED_HER_OWN_LOOK, only at high self) × the cabinet hair. A picture
 // without a pink twin passes itself for `pink` (and `conf` for `confPink`). ArtContinuity.ConfidentTwinsGoThroughLook.
 inline const kn::Image& look(const Ledger& L, const kn::Image& base, const kn::Image& pink, const kn::Image& conf,
                              const kn::Image& confPink) {
-    return L.moments.has(Moment::CONFIDENT_LOOK) ? hair(L, conf, confPink) : hair(L, base, pink);
+    return L.moments.has(Moment::KUNI_SHOWED_HER_OWN_LOOK) ? hair(L, conf, confPink) : hair(L, base, pink);
 }
 
-// The music of her own look: where she is self-confident (Moment::CONFIDENT_LOOK), «Утро» and the epilogue's
+// The music of her own look: where she is self-confident (Moment::KUNI_SHOWED_HER_OWN_LOOK), «Утро» and the epilogue's
 // «Выход в IRL» play her cheeky `swagger` (tools/music/aggro.py, on the author's hum) instead of the scene's own track.
 inline AStringView confidentMusic(const Ledger& L, AStringView usual) {
-    return L.moments.has(Moment::CONFIDENT_LOOK) ? AStringView("swagger") : usual;
+    return L.moments.has(Moment::KUNI_SHOWED_HER_OWN_LOOK) ? AStringView("swagger") : usual;
 }
 
 }   // namespace story

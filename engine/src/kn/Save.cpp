@@ -24,6 +24,7 @@ void writeSlot(AString& out, const AString& name, const SaveSlot& s) {
     out += "entry " + oneLine(s.entry) + "\n";
     if (s.time) out += "time " + AString::number(s.time) + "\n";
     if (!s.label.empty()) out += "label " + oneLine(s.label) + "\n";
+    if (!s.session.empty()) out += "session " + oneLine(s.session) + "\n";
     out += "steps " + AString::number(s.position.steps) + "\n";
     for (const auto& c : s.position.choices) {
         out += "choice " + AString::number(c.index) + " " + oneLine(c.text) + "\n";
@@ -76,7 +77,9 @@ AString Persist::serialize(const Persist& p) {
     if (p.settings.censorProfanity) out += "censor_profanity\n";
     if (p.settings.censorNudity) out += "censor_nudity\n";
     if (p.settings.lang) out += "lang " + AString(toString(*p.settings.lang)) + "\n";
+    if (!p.settings.sendStats) out += "send_stats 0\n";   // no line: on (the default, and every older save)
     if (p.welcomed) out += "welcomed\n";
+    if (!p.installId.empty()) out += "install_id " + oneLine(p.installId) + "\n";
     for (const auto& e : p.endings) out += "ending " + oneLine(e) + "\n";
     for (const auto& u : p.unlocks) out += "unlock " + oneLine(u) + "\n";
     for (const auto& a : p.achievements) out += "achievement " + oneLine(a) + "\n";
@@ -121,6 +124,8 @@ Persist Persist::parse(const AString& text) {
             current().time = value.toLongOrException();
         } else if (key == "label") {
             current().label = value;
+        } else if (key == "session") {
+            current().session = value;
         } else if (key == "steps") {
             current().position.steps = value.toULongOrException();
         } else if (key == "choice") {
@@ -151,6 +156,10 @@ Persist Persist::parse(const AString& text) {
             p.settings.lang = langFromString(value);
         } else if (key == "welcomed") {
             p.welcomed = true;
+        } else if (key == "send_stats") {
+            p.settings.sendStats = value != "0";
+        } else if (key == "install_id") {
+            p.installId = value;
         }
     }
     return p;
@@ -163,6 +172,7 @@ Persist Persist::imported(const AString& text) const {
     }
     p.settings = settings;
     p.welcomed = welcomed;
+    p.installId = installId;
     return p;
 }
 
@@ -183,6 +193,7 @@ void Persist::join(const Persist& other) {
     unlocks.insert(other.unlocks.begin(), other.unlocks.end());
     achievements.insert(other.achievements.begin(), other.achievements.end());
     seen.insert(other.seen.begin(), other.seen.end());
+    if (installId.empty()) installId = other.installId;
 }
 
 void Persist::store() {

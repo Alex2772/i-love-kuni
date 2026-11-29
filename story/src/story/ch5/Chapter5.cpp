@@ -21,7 +21,7 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
         ch5::Saturday saturday;
         // the paint shop with Yara is only for him who talked to her: «соц. неловкость» lost (or «…не. в телефон к Нике») = no
         // drive with her, no shop, no «последний штрих» (author 2026-11-26; story/tests/AirbrushTest.cpp)
-        if (L.moments.has(Moment::AWKWARDNESS_BEATEN_AND_STARTED_TO_TALK_TO_YARA)) saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
+        if (L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
         saturday.yara = co_await ch5Workshop(L, ch4);
         saturday.five = co_await ch5IrinaCar(L);    // after that circle: Irina's five minutes in the car
         r.saturday = std::move(saturday);
@@ -31,7 +31,8 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
     r.nikaCheck = co_await ch5Nika(L, ch4, inv3, r.cover);
     if (L.bonds.papikBondToNika >= Thresholds::nikaWatch) r.watch = co_await ch5NikaWatch(L);
     if (ch4.meiCalled()) r.mei = co_await ch5Mei(L);
-    r.note = co_await ch5Note(L, r.food, r.dentist, ch4.workshop());
+    co_await ch5Dostoevsky(L);   // right before the note and «Тепло» («не знаю, что это»)
+    r.note = co_await ch5Note(L, r.food, r.dentist, ch4.workshop() && L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));   // «бросила юрфак» he heard only at her table
     co_return r;
 }
 

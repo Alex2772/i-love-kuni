@@ -64,7 +64,7 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     // «знаю…» and her whisper get a frame of his own below either way: on the two-shot his reply on his side (the right)
     // was read before Barsuk's lines on the left
     const float phoneH = bold ? 0.3f : 0.4f, balconyH = bold ? 0.3f : 0.35f;
-    panel({ .rect = { 0, 0, 1, phoneH }, .bg = look(L, img::ch7::phone_balcony_wave, img::ch7::phone_balcony_wave_pink, img::ch7::phone_balcony_wave_conf, img::ch7::phone_balcony_wave_conf_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0, 1, phoneH }, .bg = img::ch7::phone_balcony_wave, .focus = { 0.51f, 0.45f }, .zoom = 1.2f });
     // her wave first, top right by her paw, then Barsuk not looking, lower left: the other way round the wave was read
     // after it (w16 e)
     co_await narrate("Она ему машет. Пальцами, как кошка лапой.", Point { 0.87f, 0.2f });   // (w16 e)

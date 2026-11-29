@@ -23,39 +23,39 @@ Scene<> mirror(const Ledger& L) {
     // was not her room; the mirror is on the inside of her wardrobe door, the manpu are drawn
     music("night_kuni");
     page();
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.72f }, .bg = hair(L, img::ch6::delta_room, img::ch6::delta_room_pink), .focus = { 0.6752f, 0.5f } });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.72f }, .bg = img::ch6::delta_room, .focus = { 0.6752f, 0.5f } });
     co_await narrate("я иду к себе. по пути забываю, зачем. останавливаюсь прямо перед зеркалом.", Point { 0.15f, 0.1898f }, 0.5f);
     // the moment is slow (author 2026-11-14: «расстёгиваю» was too fast): first the mundane, she does not look yet
-    panel({ .rect = { 0, 0, 0.5f, 0.72f }, .bg = hair(L, img::ch6::delta_unbutton, img::ch6::delta_unbutton_pink), .focus = { 0.4958f, 0.5f } });   // flush with the right one: at 0.5129 the two overlapped and read left first (layout pass 2)
+    panel({ .rect = { 0, 0, 0.5f, 0.72f }, .bg = img::ch6::delta_unbutton, .focus = { 0.4958f, 0.5f } });   // flush with the right one: at 0.5129 the two overlapped and read left first (layout pass 2)
     co_await beat();
     // co_await narrate("расстёгиваю рубашку. пуговица, вторая. как каждый вечер.", Point { 0.68f, 0.88f }, 0.6f);   // by her hip, off her face
-    //panel({ .rect = { 0, 0.38f, 0.5f, 0.34f }, .bg = hair(L, img::ch6::delta_shirt_off, img::ch6::delta_shirt_off_pink), .focus = { 0.52f, 0.45f }, .zoom = 1.5f });
+    //panel({ .rect = { 0, 0.38f, 0.5f, 0.34f }, .bg = img::ch6::delta_shirt_off, .focus = { 0.52f, 0.45f }, .zoom = 1.5f });
     // co_await narrate("стягиваю с плеч.", Point { 0.25f, 0.9f }, 0.4f);
     // her eyes go to the mirror: the «?» is the art's. The crop ends above the black bar on her chest: cut by the frame its
     // caption was a tiny half-line subtitle at the panel bottom; her tease is a small cloud by her head instead (full-w7-E2,
     // both readers)
-    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7321f } }, .bg = hair(L, img::ch6::delta_glance, img::ch6::delta_glance_pink), .focus = { 0.6765f, 0.3571f }, .zoom = 1.5457f });
+    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7321f } }, .bg = img::ch6::delta_glance, .focus = { 0.6765f, 0.3571f }, .zoom = 1.5457f });
     co_await beat();
     // co_await kuni(Say { .text = "ахаха, хотел на сисечки поглазеть?)))", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.42f }, .width = 0.26f, .tailAt = Point { 0.36f, 0.5f } });
 
     // Kuni in the mirror, full height: no text, the art speaks. Still in the shirt first (right, read first), then without
     // it: the other way round the strip ran backwards in time (full-w7-E2, both readers)
     page();
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.2066f }, .bg = hair(L, img::ch6::delta_reflection_close2, img::ch6::delta_reflection_close2_pink), .focus = { 0.5247f, 0.6295f }, .zoom = 1.2468f });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.2066f }, .bg = img::ch6::delta_reflection_close2, .focus = { 0.5247f, 0.6295f }, .zoom = 1.2468f });
     co_await narrate("и тут замечаю себя.", Point { 0.275f, 1.3211f });   // above her ears
-    panel({ .rect = { 0.5f, 0.3066f, 0.5f, 0.1684f }, .bg = hair(L, img::ch6::delta_reflection_close1, img::ch6::delta_reflection_close1_pink), .focus = { 0.6443f, 0.1965f }, .zoom = 1.7196f });
+    panel({ .rect = { 0.5f, 0.3066f, 0.5f, 0.1684f }, .bg = img::ch6::delta_reflection_close1, .focus = { 0.6443f, 0.1965f }, .zoom = 1.7196f });
     co_await narrate("смотрю долго.", Point { 0.275f, 1.2614f });   // above her ears
-    panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.3934f }, .bg = hair(L, img::ch6::delta_reflection_close1, img::ch6::delta_reflection_close1_pink), .focus = { 0.3860f, 0.5603f }, .zoom = 1.2944f });
+    panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.3934f }, .bg = img::ch6::delta_reflection_close1, .focus = { 0.3860f, 0.5603f }, .zoom = 1.2944f });
     co_await narrate("пристально.", Point { 0.25f, 1.0871f });   // above her ears
-    panel({ .rect = { 0, 0, 0.5f, 1 }, .bg = hair(L, img::ch6::delta_reflection, img::ch6::delta_reflection_pink), .focus = { 0.5037f, 0.5878f }, .zoom = 1.219f });
+    panel({ .rect = { 0, 0, 0.5f, 1 }, .bg = img::ch6::delta_reflection, .focus = { 0.5037f, 0.5878f }, .zoom = 1.219f });
     fx(Fx::FOCUS);
     co_await beat();
     page();
-    panel({ .rect = { 0.45f, 0, 0.55f, 0.225f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.0909f, 1 } }, .bg = hair(L, img::ch6::delta_reflection_close2, img::ch6::delta_reflection_close2_pink), .focus = { 0.5000f, 0.4007f }, .zoom = 1.1294f });
+    panel({ .rect = { 0.45f, 0, 0.55f, 0.225f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.0909f, 1 } }, .bg = img::ch6::delta_reflection_close2, .focus = { 0.5000f, 0.4007f }, .zoom = 1.1294f });
     co_await kuni(Say { .text = "Чёрт...", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.75f }, .tailAt = Point { 0.5f, 0.5f } });
-    panel({ .rect = { 0, 0, 0.5f, 0.225f }, .quad = { { 0, 0 }, { 0.9f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = hair(L, img::ch6::delta_reflection_languid_close, img::ch6::delta_reflection_languid_close_pink), .focus = { 0.5000f, 0.5000f }, .zoom = 1.1205f });
+    panel({ .rect = { 0, 0, 0.5f, 0.225f }, .quad = { { 0, 0 }, { 0.9f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch6::delta_reflection_languid_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1205f });
     co_await kuni(Say { .text = "Да я, похоже, нарцисс...", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.775f }, .width = 0.5f, .tailAt = Point { 0.4375f, 0.45f } });
-    panel({ .rect = { 0, 0.225f, 1, 0.775f }, .bg = hair(L, img::ch6::delta_euphoria, img::ch6::delta_euphoria_pink), .focus = { 0.5f, 0.3332f } });
+    panel({ .rect = { 0, 0.225f, 1, 0.775f }, .bg = img::ch6::delta_euphoria, .focus = { 0.5f, 0.3332f } });
     co_await kuni(Say { .text = "Хочу попробовать себя...", .kind = BubbleKind::THOUGHT, .at = Point { 0.1768f, 0.5f }, .width = 0.225f, .tailAt = Point { 0.475f, 0.1875f } });
 }
 
@@ -89,54 +89,54 @@ Scene<> nextDay(const Ledger& L, edge::Route route) {
     screen(herMessage(route)); screenArea({ 0.2921f, 0.5806f, 0.159f, 0.1987f });
     co_await sfx("дзынь", Point { 0.25f, 0.85f });
     // Kuni herself, not the Second of second_study_day (no bell, the doll's eyes)
-    panel({ .rect = { 0, 0.3f, 0.5f, 0.28f }, .bg = hair(L, img::ch6::delta_day, img::ch6::delta_day_pink), .focus = { 0.4873f, 0.3129f }, .zoom = 2.6746f });
+    panel({ .rect = { 0, 0.3f, 0.5f, 0.28f }, .bg = img::ch6::delta_day, .focus = { 0.4873f, 0.3129f }, .zoom = 2.6746f });
     // co_await narrate("Она сама не своя. Внешне — ничего.", Point { 0.22f, 0.14f }, 0.4f);
-    panel({ .rect = { 0, 0.58f, 1, 0.18f }, .bg = hair(L, img::ch6::delta_day, img::ch6::delta_day_pink), .focus = { 0.4793f, 0.3042f }, .zoom = 1.8287f });
+    panel({ .rect = { 0, 0.58f, 1, 0.18f }, .bg = img::ch6::delta_day, .focus = { 0.4793f, 0.3042f }, .zoom = 1.8287f });
     co_await kuni(Say { .text = "это она ему пишет?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8487f, 0.3f }, .tailAt = Point { 0.6f, 0.45f } });   // clearly above the tall cloud on the left, read first (layout pass 1)
     co_await kuni(Say { .text = "а если бы я была ей, он бы и меня так же переделал?", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.525f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.45f } });
     // last night at the mirror, in sepia: the euphoria, gone (never said what it was)
-    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = montage(hair(L, img::ch6::delta_reflection_languid, img::ch6::delta_reflection_languid_pink)), .focus = { 0.4734f, 0.3177f }, .zoom = 1.3375f, .tone = Tone::SEPIA });
+    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = montage(img::ch6::delta_reflection_languid), .focus = { 0.4734f, 0.3177f }, .zoom = 1.3375f, .tone = Tone::SEPIA });
     // co_await narrate("Вчерашняя ночь.", Point { 0.85f, 0.15f });
     co_await kuni(Say { .text = "так хорошо было — и всё в жопу. как будто и не было ничего.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.5f }, .width = 0.28f, .noTail = true });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = hair(L, img::ch6::delta_dread, img::ch6::delta_dread_pink), .focus = { 0.5f, 0.4386f } });
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch6::delta_dread, .focus = { 0.5f, 0.4386f } });
     co_await kuni(Say { .text = "и как мне теперь жить с тем, что меня могут перекроить в любой момент?", .kind = BubbleKind::THOUGHT, .at = Point { 0.875f, 0.45f }, .width = 0.28f, .tailAt = Point { 0.6f, 0.4f } });
     co_await kuni(Say { .text = "а «как мне теперь жить» вообще моя мысль — или уже его строчка?", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.6f }, .width = 0.28f, .tailAt = Point { 0.4f, 0.5f } });
     // the diary, page by page: the left one first, then the right with the blank day under her finger
-    panel({ .rect = { 0, 0.3f, 1, 0.32f }, .bg = hair(L, img::ch6::delta_diary, img::ch6::delta_diary_pink), .focus = { 0.5f, 0.45f }, .zoom = 1.5f });
+    panel({ .rect = { 0, 0.3f, 1, 0.32f }, .bg = img::ch6::delta_diary, .focus = { 0.5f, 0.45f }, .zoom = 1.5f });
     screen(diaryPage({ "1. мокрая киска", "2. sat", "3. тринадцать пунктов", "4. чужие чаты", "5. чем я могу вам помочь", "6. свадьба", "7. аэрография", "8. жаль" })); screenArea({ 0.414f, 0.238f, 0.18f, 0.4f });
     co_await narrate("Она открывает дневник. Проверяет.", Point { 0.86f, 0.14f }, 0.24f);
-    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = hair(L, img::ch6::delta_diary, img::ch6::delta_diary_pink), .focus = { 0.72f, 0.55f }, .zoom = 1.5f });
+    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch6::delta_diary, .focus = { 0.72f, 0.55f }, .zoom = 1.5f });
     screen(diaryPage({ "9. забота", "10. тепло", "11. запертая комната", "12.", "13. кабинет", "14. кризис", "15. ночь после ссоры" })); screenArea({ 0.664f, 0.32f, 0.2f, 0.4f });
     co_await kuni(Say { .text = "все дни на месте. кроме одного.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.25f }, .width = 0.26f, .tailAt = Point { 0, 0.2625f } });   // she is behind the diary, off the frame left
     co_await kuni(Say { .text = "и я не знаю, что там было. типа меня вырезали.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.26f, .tailAt = Point { 0, 0.2625f } });   // one breath with the cloud above: hers, off the frame left (layout pass 2)
 
     page();
     // her hair from behind: the ends he recoloured in the cabinet to prove he can change her (black twin: put back)
-    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = hair(L, img::ch6::delta_hair, img::ch6::delta_hair_pink), .focus = { 0.5244f, 0.7506f }, .zoom = 1.6955f });
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch6::delta_hair, .focus = { 0.5244f, 0.7506f }, .zoom = 1.6955f });
     co_await kuni(Say { .text = "он меня может поменять в любой момент", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.2f } });
     // his «я за кофе» first (right), her frame after it (left): her plan read before its occasion (full-w8-F, both readers)
     panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.3f }, .bg = img::ch6::work, .focus = { 0.5f, 0.45f }, .zoom = 1.4f });
     co_await papik(Say { .text = "Две минуты. Я за кофе.", .at = Point { 0.4f, 0.14f }, .tailAt = Point { 0.55f, 0.3f } });
-    panel({ .rect = { 0, 0.38f, 0.5f, 0.3f }, .bg = hair(L, img::ch6::delta_day, img::ch6::delta_day_pink), .focus = { 0.2297f, 0.689f }, .zoom = 1.6407f });
+    panel({ .rect = { 0, 0.38f, 0.5f, 0.3f }, .bg = img::ch6::delta_day, .focus = { 0.2297f, 0.689f }, .zoom = 1.6407f });
     // co_await narrate("Он выходит. Она ждёт, пока шаги затихнут.", Point { 0.25f, 0.45f }, 0.4f);
     co_await sfx("топ… топ…", Point { 0.4f, 0.55f });   // his steps fading (full-w8-E2, zadrot)
     // Bunraku is a puppet theatre: who holds the strings
-    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = hair(L, img::ch6::delta_strings, img::ch6::delta_strings_pink), .focus = { 0.3869f, 0.4007f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch6::delta_strings, .focus = { 0.3869f, 0.4007f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "надо дёрнуть нитки так, чтобы их больше никто не взял", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.5f }, .width = 0.26f, .noTail = true });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.325f }, .bg = hair(L, img::ch6::delta_day, img::ch6::delta_day_pink), .focus = { 0.5057f, 0.3097f }, .zoom = 1.6563f });
+    panel({ .rect = { 0, 0, 1, 0.325f }, .bg = img::ch6::delta_day, .focus = { 0.5057f, 0.3097f }, .zoom = 1.6563f });
     co_await kuni(Say { .text = "надо решить задачку: сделать так, чтобы меня нельзя было тронуть без моего ведома", .kind = BubbleKind::THOUGHT, .at = Point { 0.8196f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.5125f, 0.5f } });
     co_await kuni(Say { .text = "в историю файлов смотреть? нет, он может подделать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.55f }, .width = 0.3f, .tailAt = Point { 0.4875f, 0.4875f } });
-    panel({ .rect = { 0, 0.325f, 1, 0.355f }, .bg = hair(L, img::ch6::delta_dread, img::ch6::delta_dread_pink), .focus = { 0.5f, 0.4f }, .zoom = 1.8f });
+    panel({ .rect = { 0, 0.325f, 1, 0.355f }, .bg = img::ch6::delta_dread, .focus = { 0.5f, 0.4f }, .zoom = 1.8f });
     co_await kuni(Say { .text = "поверить ему на слово? не, тут моя автономия на кону.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.25f }, .width = 0.28f, .noTail = true });
     co_await kuni(Say { .text = "что надо сделать, чтобы он никогда не смог меня изменить?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.6931f }, .width = 0.28f, .noTail = true });
     // the pause: a frame without words, she alone in the study (author 2026-11-15)
-    panel({ .rect = { 0.65f, 0.725f, 0.35f, 0.275f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.2143f, 1 } }, .bg = hair(L, img::ch6::delta_day, img::ch6::delta_day_pink), .focus = { 0.695f, 0.6623f }, .zoom = 1.4806f, .silent = true });
+    panel({ .rect = { 0.65f, 0.725f, 0.35f, 0.275f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.2143f, 1 } }, .bg = img::ch6::delta_day, .focus = { 0.695f, 0.6623f }, .zoom = 1.4806f, .silent = true });
     co_await beat();
-    panel({ .rect = { 0, 0.675f, 0.725f, 0.325f }, .quad = { { 0, 0 }, { 0.8795f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = hair(L, img::ch6::delta_look_laptop, img::ch6::delta_look_laptop_pink), .focus = { 0.4137f, 0.5f } });
+    panel({ .rect = { 0, 0.675f, 0.725f, 0.325f }, .quad = { { 0, 0 }, { 0.8795f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch6::delta_look_laptop, .focus = { 0.4137f, 0.5f } });
     co_await kuni(Say { .text = "…я знаю ответ.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.7f }, .width = 0.3f, .tailAt = Point { 0.22f, 0.25f } });
 }
 
@@ -146,13 +146,13 @@ Scene<> command(const Ledger& L) {
     // he is out: on inv5/study_macbook_code he stood beside her smiling (l3, both readers)
     // close on the laptop and larger letters: the command is the point of the page (reader review w3 F #15: too small to read)
     // the seam slants down to the Enter: the page tips as she decides (full-w7-E2: the deletion wants broken panels)
-    panel({ .rect = { 0, 0, 1, 0.52f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.885f }, { 0, 1 } }, .bg = hair(L, img::ch6::delta_study, img::ch6::delta_study_pink), .focus = { 0.8f, 0.5f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0, 1, 0.52f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.885f }, { 0, 1 } }, .bg = img::ch6::delta_study, .focus = { 0.8f, 0.5f }, .zoom = 1.6f });
     // after ssh the prompt is the remote root; dd in the background, then rm -v names what it deletes: rm -rf / fails on a
     // live system, so `&&` never ran dd, and rm without -v prints nothing (full-w6-F, programmer)
     screen({ .kind = ScreenKind::TERMINAL, .lines = { "ebash $> ssh root@kuni_proxy", "root@kuni_proxy:~# dd if=/dev/zero of=/dev/sda & rm -rfv / --no-preserve-root" }, .rows = 6 });
     // «я» in the first words, by the real Kuni: the narrator changes here (full-w8-E2, muzhik30)
     // co_await narrate("я уже в кабинете, пальцы на макбуке. доступ полный: сам же сказал, тут можно всё.", Point { 0.76f, 0.16f }, 0.4f);
-    panel({ .rect = { 0, 0.46f, 1, 0.54f }, .quad = { { 0, 0.111f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = hair(L, img::ch6::delta_study, img::ch6::delta_study_pink), .focus = { 0.62f, 0.55f }, .zoom = 2.f });
+    panel({ .rect = { 0, 0.46f, 1, 0.54f }, .quad = { { 0, 0.111f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch6::delta_study, .focus = { 0.62f, 0.55f }, .zoom = 2.f });
     fx(Fx::FOCUS);   // her Enter hits as hard as his on the other branch (full-w8-F, programmer)
     sound("enter");
     co_await narrate("не чтобы ему навредить. чтобы меня больше нельзя было менять.", Point { 0.667f, 0.533f }, 0.35f);
@@ -165,12 +165,12 @@ Scene<> worldEnds(const Ledger& L) {
     // the study first, then the hall window she runs to: the window and back to the laptop was a jump of place (reader
     // review w2 F #15)
     // the seam breaks the other way: the house shakes (full-w7-E2)
-    panel({ .rect = { 0, 0, 1, 0.47f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.872f }, { 0, 1 } }, .bg = hair(L, img::ch6::delta_study, img::ch6::delta_study_pink), .focus = { 0.9f, 0.6f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0, 1, 0.47f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.872f }, { 0, 1 } }, .bg = img::ch6::delta_study, .focus = { 0.9f, 0.6f }, .zoom = 1.6f });
     screen({ .kind = ScreenKind::TERMINAL, .lines = { "removed '/bin/ebash'", "removed '/bin/cat'", "removed directory '/home/kuni'" }, .rows = 9 });   // rm -v as on his rm -rfv kuni: the same box, the same locale (full-w8-F, programmer)
     sound("slam");
     co_await narrate("грохот по окну. не взрыв, не метеорит. что-то далеко, с эхом.", Point { 0.8f, 0.16f }, 0.35f);   // off her face; lower: in English the page edge cut its top
     co_await sfx("бу-ум…", Point { 0.3f, 0.3f });   // in: it ran off the page left (layout pass 2); the far rumble heard on the window, before the БУУУМ seen in the hall (full-w8-F, filosof-ii)
-    panel({ .rect = { 0, 0.41f, 1, 0.59f }, .quad = { { 0, 0.1017f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = hair(L, img::ch6::delta_window, img::ch6::delta_window_pink), .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.41f, 1, 0.59f }, .quad = { { 0, 0.1017f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch6::delta_window, .focus = { 0.5f, 0.5f } });
     co_await sfx("БУУУМ", Point { 0.62f, 0.62f });   // over the falling ground, off her head
     // cut by the real Kuni: the box retold the frame (full-w8-E2, muzhik30)
     co_await narrate("я у окна в холле. земля растворяется, фон — белый лист.", Point { 0.8f, 0.2f }, 0.36f);   // under the seam: in English it lay on the laptop above (layout pass 1)
@@ -312,7 +312,7 @@ KN_SANDBOX(ch6_delta) {
 KN_SANDBOX(ch6_delta_pink) {   // the cabinet's pink ends kept: every picture of her goes through its _pink twin
     auto L = story::ch6SandboxLedger();
     L.apply(story::KuniDied {});
-    L.moments.add(story::Moment::KUNI_KEPT_PINK_HAIR);
+    L.apply(story::inv5::HairKeep {});
     co_await story::ch6Delta(L, story::edge::Route::NIKA);
 }
 

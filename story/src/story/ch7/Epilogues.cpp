@@ -11,7 +11,7 @@ namespace story {
 Scene<> epWake(const Ledger& L, AString name) {
     stopMusic();
     sound("rain_to_fans");
-    music(confidentMusic(L, "night_code"));
+    music("night_code");
     page();
     // the turn out of her world into his room, the big frame of the page (full-w7-H p40: three equal strips for it)
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5f, 0.45f } });

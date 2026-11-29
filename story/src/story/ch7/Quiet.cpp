@@ -10,10 +10,10 @@ namespace story {
 
 Scene<> c8Quiet(Ledger& L) {
     // her own look (QA.md #6): only at high self, the latest morning of her world, so that it costs the fewest pictures;
-    // it sets the chapter's music too (confidentMusic)
+    // it changes her pictures and the chapter's music from here on (events/KuniLook.cpp)
     const bool own = L.bonds.kunisCharacterDevelopment >= Thresholds::confidentLookSelf;
-    if (own) L.moments.add(Moment::KUNI_SHOWED_HER_OWN_LOOK);
-    music(confidentMusic(L, "morning"));
+    if (own) L.apply(ch8::OwnLook {});
+    music("morning");
     sound("rain_to_fans");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch7::m_dry_window, .focus = { 0.5f, 0.45f } });
@@ -21,7 +21,7 @@ Scene<> c8Quiet(Ledger& L) {
     co_await narrate("Дождя нет. Будто и не было никогда.", Point { 0.158f, 0.163f });   // not «мокрый»: a wet garden after «его нет» (wave w1 H#5)
     co_await papik(Say { .text = "Гул. Под полом. Как кулер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.33f, 0.68f } });   // the trail to the bed he wakes in: down it hung in the gutter (w20 e)   // he wakes in the bed, the camera
 
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = look(L, img::ch7::m_tea_two_spoons, img::ch7::m_tea_two_spoons_pink, img::ch7::m_tea_two_spoons_conf, img::ch7::m_tea_two_spoons_conf_pink), .focus = { 0.35f, 0.45f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch7::m_tea_two_spoons, .focus = { 0.35f, 0.45f } });
     const bool night = L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT);   // ch6 «Ночь»; the two unstirred spoons are hers since ch1 «Имя»
     co_await narrate(own ? "Не в форме. Чай на столе. Две ложки. Не размешано."
                          : night ? "Чай на столе. Две ложки. Не размешано. На второй подушке ещё тепло."
@@ -35,7 +35,7 @@ Scene<> c8Quiet(Ledger& L) {
 
     // «В одно из утр Куня демонстрирует новый образ папику, спрашивает как тебе, ему нравится (выбор не даётся).»
     page();
-    const auto& her = hair(L, img::ch7::conf_kitchen, img::ch7::conf_kitchen_pink);
+    const auto& her = img::ch7::conf_kitchen;
     panel({ .rect = { 0.35f, 0, 0.65f, 0.7f }, .bg = her, .focus = { 0.5f, 0.42f } });
     co_await narrate("Она оборачивается.", Point { 0.83f, 0.12f });   // up on the herbs: level with her face it touched her cheek (w34 e p64)
     co_await kuni(Say { .text = "ну? как тебе?", .at = Point { 0.17f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.443f, 0.22f } });   // in the empty kitchen left of her, off the outfit (w35 e p64); lower: in English it touched «She turns around.»
@@ -59,7 +59,7 @@ Scene<> c8Clock(const Ledger& L) {
     co_await papik(Say { .text = "они же всегда стоят", .at = Point { 0.22f, 0.65f }, .tailAt = Point { -0.05f, 0.75f } });   // the tail off his left edge, as «что решу?»: down it ran into her frame (w16 e)   // he looks up at the clock, the camera
     // her lines on her face: on the clock panel «они стоят, пока ты не решишь» had nobody to come from (h3). The
     // question in one panel, his look and the answer in a closer one: five clouds on one face were a pile (BubbleCrowdTest)
-    const auto& face = look(L, img::ch7::m_serious_hall, img::ch7::m_serious_hall_pink, img::ch7::m_serious_hall_conf, img::ch7::m_serious_hall_conf_pink);   // the hall behind her, not the porch gate (wave w1 G#3)
+    const auto& face = img::ch7::m_serious_hall;   // the hall behind her, not the porch gate (wave w1 G#3)
     panel({ .rect = { 0, 0.38f, 1, 0.3f }, .bg = face, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "они стоят, пока ты не решишь", .at = Point { 0.84f, 0.22f }, .width = 0.26f,   // lower: the English bubble stuck out over the panel top (layout pass 1)
                          .tailAt = Point { 0.5f, 0.5f } });

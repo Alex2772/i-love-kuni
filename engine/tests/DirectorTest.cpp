@@ -613,6 +613,52 @@ TEST(Director, DroppedUnlockedAnswersAreSkipped) {
 
 namespace {
 
+KN_IMAGE(wear, both);
+KN_IMAGE(wear, both_pink);
+KN_IMAGE(wear, both_conf);
+KN_IMAGE(wear, both_conf_pink);
+KN_IMAGE(wear, conf_only);
+KN_IMAGE(wear, conf_only_conf);
+KN_IMAGE(wear, pink_only);
+KN_IMAGE(wear, pink_only_pink);
+KN_IMAGE(wear, plain);
+
+bool gWardrobeDone = false;
+
+Scene<> wardrobeStory() {
+    const auto shows = [](const Image& image) {
+        page();
+        panel({ .bg = image });
+        return Director::current().page().panels.back().bg;
+    };
+    EXPECT_EQ(shows(both), "wear/both");   // nothing worn yet
+    wear("_pink");
+    EXPECT_EQ(shows(both), "wear/both_pink");
+    EXPECT_EQ(shows(plain), "wear/plain");   // no twin: the picture itself
+    wear("_conf");
+    EXPECT_EQ(shows(both), "wear/both_conf_pink");    // fullest first
+    EXPECT_EQ(shows(conf_only), "wear/conf_only_conf");
+    EXPECT_EQ(shows(pink_only), "wear/pink_only_pink");
+    EXPECT_EQ(shows(both_pink), "wear/both_pink");    // named on purpose: as named
+    retheme({ .from = "calm", .to = "cheeky" });
+    music("calm");
+    EXPECT_EQ(Director::current().music(), "cheeky");
+    gWardrobeDone = true;
+    co_await alice("конец");
+}
+
+}   // namespace
+
+/// kn::wear: every picture is shown as its fullest worn twin that exists; kn::retheme swaps a track; both start clean.
+TEST(Director, WornTwinsAndRethemedMusic) {
+    Director d;
+    d.start(wardrobeStory);
+    EXPECT_TRUE(gWardrobeDone);
+    EXPECT_FALSE(wearing("_pink"));   // outside a story: nothing worn, wear() does nothing
+}
+
+namespace {
+
 Scene<> ticTacToeStory() {
     page();
     panel({});

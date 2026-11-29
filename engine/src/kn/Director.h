@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <functional>
 #include <limits>
+#include <map>
 #include <AUI/Common/AOptional.h>
 #include <set>
 #include <AUI/Common/AString.h>
@@ -212,6 +213,16 @@ public:
     void achievement(const Achievement& a) { mPending.achievements.push_back(a); }
     /// `origin`: where the story called it; empty for the engine's own sounds (they are not listed by `--edit`).
     void setMusic(AString id, AString origin = {});
+    /// kn::wear / kn::retheme: the story's look from now on (both reset with the story).
+    void wear(AStringView suffix);
+    [[nodiscard]] bool wearing(AStringView suffix) const;
+    void retheme(AString from, AString to) { mThemes[std::move(from)] = std::move(to); }
+    /// The id a picture is shown as: its fullest worn twin that is declared (kn::wear).
+    [[nodiscard]] AString worn(AStringView id) const;
+    /// The track music(id) plays (kn::retheme).
+    [[nodiscard]] AString themed(AStringView id) const;
+    /// A story is running on this thread: the story API may be called (kn::wear does nothing otherwise).
+    [[nodiscard]] static bool running() noexcept;
     void playSound(AString id, AString origin = {});
     void setLoopSound(AString intro, AString loop, AString origin = {});
     void stopLoopSound();
@@ -251,6 +262,8 @@ private:
     std::vector<Runaway> mRunaway;       // of the current choice
     AOptional<size_t> mChosen;
     AString mMusic;
+    std::vector<AString> mWorn;                        // kn::wear: as they stand in a twin's name, the latest first
+    std::map<AString, AString, std::less<>> mThemes;   // kn::retheme
     bool mLooping = false;   // a looping sound is on; ends with the panel
 
     std::vector<ChoiceRecord> mChoices;

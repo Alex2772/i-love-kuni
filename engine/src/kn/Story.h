@@ -168,6 +168,24 @@ const Image& registerImage(AStringView id);
 /// `namespace story::img::prologue { KN_IMAGE(prologue, room); }` -> `img::prologue::room`, `data/img/prologue/room.webp`.
 #define KN_IMAGE(dir, name) inline const ::kn::Image name = ::kn::detail::registerImage(#dir "/" #name)
 
+/**
+ * @brief From now on every picture is shown as its `<id><suffix>` twin wherever one is declared (story/events/KuniLook.cpp:
+ * the cabinet's pink ends, her own look).
+ * @details Suffixes stack, the one worn last first in the name: wear("_pink") then wear("_conf") shows `<id>_conf_pink`,
+ * else `<id>_conf`, else `<id>_pink`, else `<id>`. A picture named with a worn suffix already (the cabinet's mirror before
+ * her answer) is shown as named. Panels, layers, flickers and gesture frames all go through it. It is part of the story's
+ * state: reset with it, rebuilt by the replay. Outside a running story (a unit test applying an event) it does nothing.
+ */
+void wear(AStringView suffix);
+[[nodiscard]] bool wearing(AStringView suffix);
+
+/// From now on `music(from)` plays `to` (her own look: «Утро» plays her `swagger`). Reset and replayed like wear().
+struct Retheme {
+    AStringView from;
+    AStringView to;
+};
+void retheme(Retheme r);
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Page layout
 

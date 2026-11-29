@@ -14,8 +14,8 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     // she wears nothing under the invisibility (nudity = openness); drawn in a bikini the author retouches, no blanket on her
     // (author 2026-11-14), the wide he_up camera: he sits on the edge of the double bed, she stands between his knees, her face
     // in his chest; the hair ends follow the cabinet choice (Moment::KUNI_KEPT_PINK_HAIR)
-    const auto& hugArt = hair(L, img::ch6::hug_cry, img::ch6::hug_cry_pink);
-    const auto& face = hair(L, img::ch6::cry_face, img::ch6::cry_face_pink);
+    const auto& hugArt = img::ch6::hug_cry;
+    const auto& face = img::ch6::cry_face;
     music("tender");
     co_await chapter({ .title = "Ночь", .subtitle = "то же самое" });
     page();
@@ -36,9 +36,9 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
 
     // the hug held long before a word (author 2026-11-15: «слишком быстро»): a silent page, his questions, a page of sobs,
     // and only then she speaks, line by line over two pages
-    const auto& sob = hair(L, img::ch6::hug_sob_close, img::ch6::hug_sob_close_pink);
-    const auto& back = hair(L, img::ch6::hug_hand_back, img::ch6::hug_hand_back_pink);
-    const auto& his = hair(L, img::ch6::hug_his_face, img::ch6::hug_his_face_pink);
+    const auto& sob = img::ch6::hug_sob_close;
+    const auto& back = img::ch6::hug_hand_back;
+    const auto& his = img::ch6::hug_his_face;
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = hugArt, .focus = { 0.5f, 0.5f } });
     sound("shimmer");

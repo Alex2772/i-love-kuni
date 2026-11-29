@@ -8,8 +8,8 @@ namespace story::img::inv5 {
 // part 0 «Кабинет» (no files yet: prompts in docs/art/inv5.md, run tools/art/generate.py)
 KN_IMAGE(inv5, study_macbook);      // the study: a macbook stands where the Oracle was, books, a globe, the screen shows the game main menu (fourth wall, no screen box)
 KN_IMAGE(inv5, study_macbook_code); // the same study, the screen is a dark empty editor (engine draws code on it: screen())
-KN_IMAGE(inv5, mirror_hair);
-KN_IMAGE(inv5, mirror_hair_blue);   // the same, after «верни как было»: her own blue ends again (reader review 2026-11-13)        // Kuni at the corridor mirror: the ends of her hair are another colour, the ear twitches
+KN_IMAGE(inv5, mirror_hair);        // Kuni at the corridor mirror holding a lock, her own blue ends (after «верни как было»)
+KN_IMAGE(inv5, mirror_hair_pink);   // the same with the pink ends: the cabinet names it before her answer, then kn::wear does
 KN_IMAGE(inv5, mirror_ask);         // «верни как было» / «спроси меня»: the pink ends still on, her face tense, before he reverts (full-w8-E2)
 KN_IMAGE(inv5, mirror_fear);        // 🌙 ночь после ссоры: the mirror in the cold night, her fear (full-w8-E2)
 KN_IMAGE(inv5, mirror_fear_pink);

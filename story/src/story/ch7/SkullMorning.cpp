@@ -43,7 +43,7 @@ Scene<> skullMorning(const Ledger& L, SkullCause cause) {
         // «угасание заявлено, но не показано»). Each moment in its own small frame, in the order they happened: the
         // boxes over three equal strips read as a retelling (full-w7-I2 p27, muzhik30: «маленькие кадры тех моментов»)
         // only what chapter 9 showed: the party is no longer in it (it is in the epilogues), the call with Irina is (wave r)
-        const auto& cold = hair(L, img::ch7::kuni_cold, img::ch7::kuni_cold_pink);
+        const auto& cold = img::ch7::kuni_cold;
         if (fading(L)) {
             // the frames of chapter 9 themselves: the cut-off «а можно я сама решу» (FourCouples.cpp) and the «господин»
             // (Chapter7.cpp selfWarning), side by side, right first
@@ -56,10 +56,10 @@ Scene<> skullMorning(const Ledger& L, SkullCause cause) {
         }
         // he heard it then, he did not see what it meant: not «заметил» and «не заметил» side by side (w1 I#3)
         co_await narrate("«Всё хорошо, господин». Он кивнул.", Point { 0.5f, 0.14f }, fading(L) ? 0.86f : 0.42f);   // over her head: her face sits low in the frame, under it the box lay on her chin
-        panel({ .rect = { 0, 0.32f, 1, 0.3f }, .bg = hair(L, img::ch7::phone_irl_kuni_hurt, img::ch7::phone_irl_kuni_hurt_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.3f, .tone = Tone::MONO });
+        panel({ .rect = { 0, 0.32f, 1, 0.3f }, .bg = img::ch7::phone_irl_kuni_hurt, .focus = { 0.51f, 0.45f }, .zoom = 1.3f, .tone = Tone::MONO });
         co_await narrate("Звонок Ирины. Ни слова.", Point { 0.8f, 0.5f }, 0.3f);   // the art has no Irina window (w1 I#4)
         // what this route showed, not the joy of the other one: on SELF_LOW the chats were a report (w2 I#1)
-        panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = fading(L) ? hair(L, img::ch7::kuni_chats_flat, img::ch7::kuni_chats_flat_pink) : hair(L, img::ch7::kuni_chats, img::ch7::kuni_chats_pink), .focus = { 0.5f, 0.62f }, .zoom = 1.6f, .tone = Tone::MONO });
+        panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = fading(L) ? img::ch7::kuni_chats_flat : img::ch7::kuni_chats, .focus = { 0.5f, 0.62f }, .zoom = 1.6f, .tone = Tone::MONO });
         co_await narrate(fading(L) ? "«да. сдала. на четыре.» Для себя — ничего."
                                    : "«Сама сдала!» За чужих. Для себя — ничего.", Point { 0.8f, 0.2f }, 0.32f);
         // his thought now, over the grey memory of her: the trail leaves the frame, it is not her cloud

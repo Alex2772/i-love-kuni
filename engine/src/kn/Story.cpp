@@ -26,7 +26,20 @@ AString originOf(const std::source_location& where) {
     }
     return AString(file) + ":" + AString::number(int(where.line()));
 }
+
+/// The id a picture is shown as (kn::wear); none: empty.
+AString shown(Ref<Image> image) { return image ? Director::current().worn(image->id) : AString {}; }
 }   // namespace
+
+void wear(AStringView suffix) {
+    if (Director::running()) Director::current().wear(suffix);
+}
+
+bool wearing(AStringView suffix) { return Director::running() && Director::current().wearing(suffix); }
+
+void retheme(Retheme r) {
+    if (Director::running()) Director::current().retheme(AString(r.from), AString(r.to));
+}
 
 Line Character::operator()(Say say, Where where) const {
     return { Bubble { .kind = say.kind, .speaker = AString(id), .text = std::move(say.text), .at = say.at,
@@ -71,7 +84,7 @@ void panel(PanelArgs a, std::source_location where) {
     Director::current().newPanel({
         .rect = a.rect,
         .quad = a.quad,
-        .bg = a.bg ? AString(a.bg->id) : AString {},
+        .bg = shown(a.bg),
         .tone = a.tone,
         .focus = a.focus,
         .zoom = a.zoom,
@@ -89,7 +102,7 @@ void vn(VnArgs a, std::source_location where) {
     d.setTransition(a.enter);
     d.newPanel({
         .rect = { 0, 0, 1, 1 },
-        .bg = a.bg ? AString(a.bg->id) : AString {},
+        .bg = shown(a.bg),
         .tone = a.tone,
         .focus = a.focus,
         .zoom = a.zoom,
@@ -99,7 +112,7 @@ void vn(VnArgs a, std::source_location where) {
         .origin = originOf(where),
     });
     for (const auto& f : a.flicker) {
-        if (f) Director::current().currentPanel().flicker.push_back(AString(f->id));
+        if (f) Director::current().currentPanel().flicker.push_back(shown(f));
     }
     if (a.sprite) {
         layer({ .image = a.sprite, .pos = a.spritePos, .h = a.spriteH, .as = a.as });
@@ -108,7 +121,7 @@ void vn(VnArgs a, std::source_location where) {
 
 void layer(LayerArgs a) {
     Director::current().currentPanel().layers.push_back({
-        .image = a.image ? AString(a.image->id) : AString {},
+        .image = shown(a.image),
         .pos = a.pos,
         .h = a.h,
         .flip = a.flip,
@@ -119,7 +132,7 @@ void layer(LayerArgs a) {
 
 void lag(LagArgs a) {
     auto& p = Director::current().currentPanel();
-    p.lag = Lag { .face = a.face ? AString(a.face->id) : AString {}, .facePos = a.facePos, .faceH = a.faceH };
+    p.lag = Lag { .face = shown(a.face), .facePos = a.facePos, .faceH = a.faceH };
 }
 
 void fx(Fx effect) { Director::current().currentPanel().fx.push_back(effect); }
@@ -145,7 +158,10 @@ void Chapter::await_suspend(std::coroutine_handle<> h) {
 
 void pov(Pov who) { Director::current().setPov(who); }
 
-void music(AStringView id, std::source_location where) { Director::current().setMusic(AString(id), originOf(where)); }
+void music(AStringView id, std::source_location where) {
+    auto& d = Director::current();
+    d.setMusic(d.themed(id), originOf(where));
+}
 
 void stopMusic(std::source_location where) { Director::current().setMusic({}, originOf(where)); }
 
@@ -234,7 +250,7 @@ InteractAwaiter interact(Gesture gesture, AStringView what, AString prompt) {
         [](const gesture::Stir& g) { return g.turns < 1.f ? &g.frames : nullptr; },   // a key: turned stays turned
         [](const auto&) -> const std::vector<Ref<Image>>* { return nullptr; });
     AOptional<AString> after;
-    if (frames && !frames->empty()) after = AString(frames->back()->id);
+    if (frames && !frames->empty()) after = shown(frames->back());
     std::vector<Option<Interacted>> done { { .text = "Жест: " + AString(what), .pick = Interacted {}, .gesture = std::move(gesture) } };
     return { .choice = choice(std::move(done), { .prompt = std::move(prompt) }), .after = std::move(after) };
 }

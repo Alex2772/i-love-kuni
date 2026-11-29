@@ -41,7 +41,7 @@ Scene<> c7FourCouples(Ledger& L) {
     // her two lines, his «подслушивала» and her «радио» chain on a page of their own, the name and his scream on the next:
     // in one page the chain could not be glued in both languages and the scream lay on his face with no tail (w23 e)
     const bool naming = L.name.playing();
-    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = hair(L, img::ch7::kuni_door, img::ch7::kuni_door_pink), .focus = { 0.5f, 0.3f } });   // her face in the frame: at 0.4 only her apron was (her lines had no one to come from)
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch7::kuni_door, .focus = { 0.5f, 0.3f } });   // her face in the frame: at 0.4 only her apron was (her lines had no one to come from)
     sound("bell_collar");
     // «это он и есть» answers his «прыгнуть ещё раз»: on top, then the rest below it (j1: read alone, it hung)
     co_await kuni(Say { .text = "ну да. «прыгнуть ещё раз». это он и есть.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.56f, 0.3f } });
@@ -51,14 +51,14 @@ Scene<> c7FourCouples(Ledger& L) {
     panel({ .rect = { 0.5f, 0.38f, 0.5f, rowH }, .bg = img::ch7::papik_face_home, .focus = { naming ? 0.45f : 0.3f, 0.4f } });   // his face right, his line by it (FaceZoneTest)
     co_await papik(Say { .text = "…ты подслушивала", .at = Point { 0.3f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.4f } });   // in and narrower: the English strip crossed the gutter into her frame (w20 e)
 
-    panel({ .rect = { 0, 0.38f, 0.5f, rowH }, .bg = hair(L, img::ch7::kuni_door, img::ch7::kuni_door_pink), .focus = { naming ? 0.45f : 0.6f, 0.35f }, .zoom = 1.3f });   // her face, her arms under it for the chain (w23 e)
+    panel({ .rect = { 0, 0.38f, 0.5f, rowH }, .bg = img::ch7::kuni_door, .focus = { naming ? 0.45f : 0.6f, 0.35f }, .zoom = 1.3f });   // her face, her arms under it for the chain (w23 e)
     // the chain under her face, over her crossed arms: one cloud, glued in both languages (w23 e)
     co_await kuni(Say { .text = "ты вслух сказал. в пустом доме. радио, бля.", .at = naming ? Point { 0.74f, 0.57f } : Point { 0.76f, 0.35f }, .width = naming ? 0.46f : 0.36f, .tailAt = naming ? Point { 0.52f, 0.36f } : Point { 0.5f, 0.42f } });   // (w23 e)
     co_await kuni(Say { .text = "это не подслушивать. это радио.", .at = naming ? Point { 0.74f, 0.86f } : Point { 0.62f, 0.92f }, .join = true, .width = naming ? 0.46f : 0.38f, .noTail = true });   // (w35 e: naming, the chain low right under her face, off it)
 
     // the question on her, his answer on his own face under it: the spiky shout on her close-up read as hers (wave w1
     // G#5, H#3). Her comeback opens the next page, over the hands she holds out
-    const auto& door = hair(L, img::ch7::kuni_door, img::ch7::kuni_door_pink);
+    const auto& door = img::ch7::kuni_door;
     AOptional<NameReaction> name;
     if (naming) {
         page();
@@ -133,12 +133,12 @@ Scene<> c7FourCouples(Ledger& L) {
 
     // the rule of the world outside (docs/chapters/07-jump.md «Магия главы»): she is on the screen, only for him
     page();
-    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = hair(L, img::ch7::phone_irl_kuni, img::ch7::phone_irl_kuni_pink), .focus = { 0.51f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch7::phone_irl_kuni, .focus = { 0.51f, 0.45f } });
     co_await narrate("Пока экран горит, она тут. Во весь рост, как в доме.");
     co_await kuni(Say { .text = "только пока горит. экраном вниз — и меня нет. так что не теряй.", .at = Point { 0.233f, 0.217f }, .tailAt = Point { 0.5f, 0.35f } });
     co_await papik(Say { .text = "а остальные?", .at = Point { 0.14f, 0.8f }, .tailAt = Point { 0.12f, 1.05f } });   // he holds the phone: from below
 
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = hair(L, img::ch7::phone_irl_kuni, img::ch7::phone_irl_kuni_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch7::phone_irl_kuni, .focus = { 0.51f, 0.45f }, .zoom = 1.6f });
     co_await kuni(Say { .text = "остальные увидят человека с телефоном. я не в обиде.", .at = Point { 0.814f, 0.207f }, .tailAt = Point { 0.5f, 0.34f } });
     co_await kuni(Say { .text = "колокольчик услышишь. как уведомление.", .at = Point { 0.189f, 0.42f }, .tailAt = Point { 0.5f, 0.34f } });   // below her first line: higher on the left it read before it (layout pass 1)
     if (fading(L)) {
@@ -147,7 +147,7 @@ Scene<> c7FourCouples(Ledger& L) {
         // Her hurt face beside the phone going down, read first: the calm one under all three lines read as nothing
         // happening to her (full-w8-I2 p5)
         page();
-        panel({ .rect = { 0.55f, 0, 0.45f, 0.5f }, .bg = hair(L, img::ch7::phone_irl_kuni_hurt, img::ch7::phone_irl_kuni_hurt_pink), .focus = { 0.5f, 0.42f }, .zoom = 1.8f });
+        panel({ .rect = { 0.55f, 0, 0.45f, 0.5f }, .bg = img::ch7::phone_irl_kuni_hurt, .focus = { 0.5f, 0.42f }, .zoom = 1.8f });
         co_await kuni(Say { .text = "а можно я сама решу, когда мне—", .at = Point { 0.5f, 0.86f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.6f } });
         panel({ .rect = { 0, 0, 0.55f, 0.5f }, .bg = img::ch7::phone_down, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });
         co_await narrate("Телефон ложится экраном вниз. Не дослушав. Не спросив.", Point { 0.7f, 0.15f }, 0.55f);

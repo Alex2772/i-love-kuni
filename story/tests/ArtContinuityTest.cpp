@@ -15,11 +15,11 @@
 //  - `- world: house|irl`: Kuni's house or the real world; one page never mixes them (a mansion phone shot on a page of
 //    Barsuk's party = «где он вообще?»). A page break is the only way between the worlds.
 //  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::KUNI_KEPT_PINK_HAIR). Every picture of her in the chapters
-//    after the cabinet (docs/art/ch7.md) has the twin unless `- hair: hidden`, and the code shows either one only
-//    through story::hair(L, id, id_pink): «в зеркале розовые, через страницу опять голубые» can't come back.
+//    after the cabinet (docs/art/ch7.md) has the twin unless `- hair: hidden`. The code names only the plain picture: the
+//    engine shows the twin from the cabinet's event on (story/events/KuniLook.cpp, kn::wear), so «в зеркале розовые, через
+//    страницу опять голубые» can't come back.
 //  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::KUNI_SHOWED_HER_OWN_LOOK, only at high self). Every picture of her
-//    in the scenes after the reveal has the twin unless `- outfit: hidden`, and is shown only through
-//    story::look(L, id, id_pink, id_conf, id_conf_pink) (a missing pink twin passes the picture itself).
+//    in the scenes after the reveal has the twin unless `- outfit: hidden`; shown the same way (`<id>_conf_pink` with both).
 //  - `- screen:` of a picture that `screen()` draws on is big enough to read the text (area >= 1.2% of the picture).
 //  - a caption that names a thing in the frame («кот на подоконнике», «с пледом», «полотенце на голове», «Куня стоит
 //    посреди») stands on a picture that has it (`- has:` or the `- kuni:` anchor): reader wave 1 D found five frames
@@ -639,38 +639,31 @@ TEST(ArtContinuity, PinkHairTwinsExistAfterTheCabinet) {
     }
 }
 
-TEST(ArtContinuity, PinkHairTwinsGoThroughHair) {
+/// The scenes name only the plain picture; the engine picks the twin (events/KuniLook.cpp). A twin named in a scene would
+/// show the pink ends or her own look on a road where she never chose them. The one place that names them: the cabinet,
+/// where the hair is dyed before her answer.
+TEST(ArtContinuity, ScenesNameNoTwin) {
     const auto root = repoRoot();
-    const auto art = readArt(root);
     for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src")) {
-        if (e.path().extension() != ".cpp") continue;
-        auto lines = linesOf(e.path());
+        if (e.path().extension() != ".cpp" || e.path().filename() == "Cabinet.cpp") continue;
+        const auto lines = linesOf(e.path());
         for (size_t i = 0; i < lines.size(); ++i) {
-            for (size_t at; (at = lines[i].find("story::img::")) != std::string::npos;) lines[i].erase(at, 7);
-            static const std::regex ref(R"(img::(\w+)::(\w+))");
-            for (std::sregex_iterator m(lines[i].begin(), lines[i].end(), ref), end; m != end; ++m) {
-                const std::string doc = (*m)[1], id = (*m)[2];
-                if (id.ends_with("_pink") || id.ends_with("_conf")) continue;
-                const std::string b = "img::" + doc + "::" + id;
-                // the reverse pair: `<id>` is pink (drawn in the cabinet), `<id>_blue` is after «верни как было». Outside
-                // the cabinet scene, where the choice is being made, it follows the choice (k1: pink in the mirror at
-                // «ночь после ссоры», blue on every later page)
-                if (art.contains(doc + "::" + id + "_blue") && e.path().filename() != "Cabinet.cpp") {
-                    const std::string wantBlue = "hair(L, " + b + "_blue, " + b + ")";
-                    if (lines[i].find(wantBlue) == std::string::npos)
-                        ADD_FAILURE() << e.path().string() << ":" << i + 1 << ": «" << doc << "::" << id
-                                      << "» is pink and has a «_blue» twin; use " << wantBlue;
-                    continue;
-                }
-                const bool pink = art.contains(doc + "::" + id + "_pink"), conf = art.contains(doc + "::" + id + "_conf");
-                if (!pink && !conf) continue;
-                const std::string want = conf ? "look(L, " + b + ", " + b + (pink ? "_pink" : "") + ", " + b + "_conf, " + b +
-                                                    (art.contains(doc + "::" + id + "_conf_pink") ? "_conf_pink" : "_conf") + ")"
-                                              : "hair(L, " + b + ", " + b + "_pink)";
-                if (lines[i].find(want) == std::string::npos)
-                    ADD_FAILURE() << e.path().string() << ":" << i + 1 << ": «" << doc << "::" << id
-                                  << "» has a hair/look twin; use " << want;
-            }
+            static const std::regex twin(R"(img::\w+::\w+_(pink|conf)\b)");
+            if (std::smatch m; std::regex_search(lines[i], m, twin))
+                ADD_FAILURE() << e.path().string() << ":" << i + 1 << ": «" << m.str() << "» is a twin: name the plain picture, "
+                              << "the engine shows the twin after its event (events/KuniLook.cpp)";
+        }
+    }
+}
+
+/// kn::wear looks the twin up next to its picture: a twin without the plain picture is never shown.
+TEST(ArtContinuity, EveryTwinHasItsPicture) {
+    const auto art = readArt(repoRoot());
+    for (const auto& [key, a] : art) {
+        for (std::string_view suffix : { "_pink", "_conf" }) {
+            if (!key.ends_with(suffix)) continue;
+            const auto base = key.substr(0, key.size() - suffix.size());
+            EXPECT_TRUE(art.contains(base)) << "«" << key << "» has no «" << base << "» to be the twin of";
         }
     }
 }

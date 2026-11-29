@@ -106,12 +106,12 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     panel({ .rect = { 0, 0.38f, 0.5f, 0.3f }, .bg = img::ch7::icebreaker_irl2, .focus = { 0.7f, 0.45f }, .zoom = 1.5f });
     co_await narrate("Сзади кто-то ойкает. Он бросает Барсука.");
 
-    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = look(L, img::ch7::phone_party, img::ch7::phone_party_pink, img::ch7::phone_party_conf, img::ch7::phone_party_conf_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch7::phone_party, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
     sound("bell_collar");
     co_await narrate("Достаёт телефон.");
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = look(L, img::ch7::phone_party, img::ch7::phone_party_pink, img::ch7::phone_party_conf, img::ch7::phone_party_conf_pink), .focus = { 0.51f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::phone_party, .focus = { 0.51f, 0.45f } });
     // a staircase her / him / her / him (reader review 2026-11-13: «не отпускал» on the left read before «отпустил»)
     co_await kuni(Say { .text = "ты меня отпустил", .kind = BubbleKind::WHISPER, .at = Point { 0.717f, 0.233f }, .tailAt = Point { 0.51f, 0.388f } });   // up, clearly over his answer (w16 e)
     // the phone is in his own hand, the camera: his tails go down out of the frame
@@ -123,10 +123,10 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     co_await sfx("пф-ф-ха-ха", Point { 0.5f, 0.1f });   // over the wall, not on the girl's face behind them (full-w5-G p40)
     co_await barsuk(Say { .text = "чё ржёте?", .at = Point { 0.7f, 0.8f }, .tailAt = Point { 0.715f, 0.518f } });   // under Barsuk on the right, not by him   // in: the page edge cut it (w16 e)
 
-    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = look(L, img::ch7::palm_glass_irl, img::ch7::palm_glass_irl_pink, img::ch7::palm_glass_irl_conf, img::ch7::palm_glass_irl_conf_pink), .focus = { 0.25f, 0.5f }, .zoom = 1.8f });
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::ch7::palm_glass_irl, .focus = { 0.25f, 0.5f }, .zoom = 1.8f });
     co_await narrate("На диване тесно. Рука с телефоном — на колене.", Point { 0.19f, 0.62f }, 0.36f);   // a column left of the phone: it covered the screen bottom (w13 e)   // low: level with the laughter at the top it was read before the right frame (full-w8-G p41); clear of the next frame's caption
 
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = look(L, img::ch7::palm_glass_irl, img::ch7::palm_glass_irl_pink, img::ch7::palm_glass_irl_conf, img::ch7::palm_glass_irl_conf_pink), .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch7::palm_glass_irl, .focus = { 0.5f, 0.5f } });
     // his finger at the glass, her palm up to it from the other side (w2 G#7: drawn now, palm_glass_irl)
     // «весь вечер», «к десяти»: he is home by 23:40 for his mum's call («всю ночь», «к одиннадцати» did not fit it,
     // full-w6-G p40/p47, both readers)
@@ -147,7 +147,7 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
 
     page();
     // her crossed arms close: the whole phone stood on the two pages before (Story.NoFrameIsStuckForThreePages)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = look(L, img::ch7::phone_party_close, img::ch7::phone_party_close_pink, img::ch7::phone_party_close_conf, img::ch7::phone_party_close_conf_pink), .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::phone_party_close, .focus = { 0.5f, 0.45f } });
     co_await narrate("Куня замирает. Руки скрещены — так она прячется.", Point { 0.86f, 0.2f }, 0.24f);   // the art has her arms crossed, no pinky (wave w1 G#6)   // right of her, on the dark (w23 e)
 
     struct Yes {};
@@ -158,7 +158,7 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     });
 
     // half the page: in a quarter his answer, the finger and Varya lay on each other
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = look(L, img::ch7::palm_glass_irl, img::ch7::palm_glass_irl_pink, img::ch7::palm_glass_irl_conf, img::ch7::palm_glass_irl_conf_pink), .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::palm_glass_irl, .focus = { 0.5f, 0.5f } });
     if (std::holds_alternative<Yes>(answer)) {
         co_await papik(Say { .text = "а. ну да.", .at = Point { 0.915f, 0.36f }, .width = 0.15f, .tailAt = Point { 0.8f, 0.24f } });   // a narrow column on his shoulder under the shelf, the tail up to his mouth: on the left it lay on his hair, beside the head on his face (w34 e p83)
         // the art keeps her palm open at his finger (w3 G#12: «сжимается» over an open palm)

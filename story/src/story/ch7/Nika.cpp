@@ -205,12 +205,12 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
         co_await sfx("дзынь", Point { 0.8f, 0.8f });   // paid; «динь» is Kuni's bell only
         // two rows, not four boxes in one: her question beside the caption, his answer and her «угу» under it
         // his head in the frame too (cut off above, his «один.» had nobody to come from)
-        panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = hair(L, img::ch7::ticket_phone, img::ch7::ticket_phone_pink), .focus = { 0.7f, 0.3f }, .zoom = 1.4f });
+        panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::ch7::ticket_phone, .focus = { 0.7f, 0.3f }, .zoom = 1.4f });
         co_await narrate("Билет — на том же экране, где она. Она видит.", Point { 0.4f, 0.1f }, 0.4f);
         co_await kuni(Say { .text = "…один?", .at = Point { 0.47f, 0.36f }, .tailAt = Point { 0.43f, 0.6f } });   // on the dark screen above her, under the caption (w14 debt)
         co_await papik(Say { .text = "один.", .at = Point { 0.54f, 0.56f }, .tailAt = Point { 0.75f, 0.35f } });   // under her question, not right of it: on the right it stood past «…один?» shown before it (w14 debt)
         co_await kuni(Say { .text = "угу.", .at = Point { 0.18f, 0.84f }, .tailAt = Point { 0.4f, 0.73f } });
-        panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = hair(L, img::ch7::bag_phone, img::ch7::bag_phone_pink), .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+        panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::ch7::bag_phone, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
         co_await narrate("Она не спорит. Из телефона на столе подсказывает, что собрать: носки, зарядку, свитер.", Point { 0.82f, 0.32f }, 0.32f);   // by hand, top right: placed by the engine it stuck out of the strip (layout pass 2)
         co_await kuni(Say { .text = "чёрную рубашку возьми, не в майке же ехать", .at = Point { 0.45f, 0.25f }, .width = 0.38f, .tailAt = Point { 0.224f, 0.396f } });   // wider, shorter: the English column ran under the next bubble (layout pass 1)
         co_await kuni(Say { .text = "чтоб было что надеть, когда живой", .at = Point { 0.415f, 0.76f }, .width = 0.38f, .tailAt = Point { 0.224f, 0.396f } });

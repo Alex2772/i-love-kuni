@@ -331,7 +331,7 @@ co_await kuni.think("…и только потом взгляд на телеф�
 
 ```cpp
 // воспоминание — монохромом
-panel({ .rect = { 0, 0.3f, 1, 0.28f }, .bg = hair(L, img::ch7::mei_shoulder, img::ch7::mei_shoulder_pink), .focus = { 0.3f, 0.45f }, .tone = Tone::MONO });
+panel({ .rect = { 0, 0.3f, 1, 0.28f }, .bg = img::ch7::mei_shoulder, .focus = { 0.3f, 0.45f }, .tone = Tone::MONO });
 
 // тёмная ночь пролога
 fx(Fx::DARK);

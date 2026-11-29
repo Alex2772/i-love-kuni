@@ -24,7 +24,7 @@ constexpr float MEI_CHAT_TALL_ZOOM = 2.0f;
 Scene<> platformDown(const Ledger& L) {
     stopMusic();
     music("bad_end");
-    panel({ .rect = { 0, 0.3f, 1, 0.28f }, .bg = hair(L, img::ch7::mei_shoulder, img::ch7::mei_shoulder_pink), .focus = { 0.3f, 0.45f }, .tone = Tone::MONO });
+    panel({ .rect = { 0, 0.3f, 1, 0.28f }, .bg = img::ch7::mei_shoulder, .focus = { 0.3f, 0.45f }, .tone = Tone::MONO });
     screen(screens7::chat({ "balance: $0.00", "", "ПЛАТФОРМА НЕДОСТУПНА", "", "повторите попытку позже" }, 6));
     // a column right of her, top down: in the lower strip the auto box lay on his arm (full-w8-I1 fix)
     // wider (it broke «плат-форма недос-тупна») and inside the frame: on the seam it touched the box above (layout pass 1);
@@ -53,7 +53,7 @@ Scene<> platformDown(const Ledger& L) {
     // the doorframe in the crop: zoomed onto her face the «в дверях» had no door, and the top panel has her at his shoulder (w2 I#8)
     // the top of the doorframe in the crop and «в дверях» for what is drawn (w3 I#9: the frame was a dark strip under «к дверям»)
     // gloom: she saw it all week and kept silent (full-w7-I1 p16)
-    panel({ .rect = { 0, 0.522f, 1, 0.478f }, .quad = { { 0, 0.121f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = hair(L, img::ch7::kuni_cold_gloom, img::ch7::kuni_cold_gloom_pink), .focus = { 0.5f, 0.2f } });
+    panel({ .rect = { 0, 0.522f, 1, 0.478f }, .quad = { { 0, 0.121f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch7::kuni_cold_gloom, .focus = { 0.5f, 0.2f } });
     co_await narrate("Куня стоит в дверях библиотеки. Не подходит.", Point { 0.85f, 0.2f });   // the art is her in the library, not a phone (wave w1 I#6)
     // not the gloat she sends three weeks later (it read as a duplicate, and cruel after her silence: full-w6-I1 p16/p20,
     // both readers): the tea she left unstirred, the real Kuni's own line, asked 2026-11-14 (her pick of three)
@@ -90,12 +90,12 @@ Scene<> meiItch(const Ledger& L, bool blocked) {
     screen(screens7::messenger(contact, { { "Мэй", "последний день по старому курсу)" }, { "Мэй", "завтра вход от 10 000$" } }, "перевести"));
     co_await papik(Say { .text = "Один раз. Сто тысяч. Просто проверить.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.75f } });
     // she in the doorway with the tea: she has seen it
-    panel({ .rect = { 0, 0.64f, 0.45f, 0.36f }, .bg = hair(L, img::ch7::kuni_cold, img::ch7::kuni_cold_pink), .focus = { 0.5f, 0.35f }, .zoom = 1.2f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.64f, 0.45f, 0.36f }, .bg = img::ch7::kuni_cold, .focus = { 0.5f, 0.35f }, .zoom = 1.2f, .ignoreValidationErrors = true });
 
     // her answer without words, the real Kuni's own pick (asked 2026-11-25, of three): the phone face down by the tea, her
     // head against him (she asked for his knee; the art has her kneeling at his arm, his hand on her head)
     page();
-    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = hair(L, img::ch7::mei_knee, img::ch7::mei_knee_pink), .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch7::mei_knee, .focus = { 0.5f, 0.5f } });
     sound("enter");
     co_await sfx("клац", Point { 0.14f, 0.42f });   // above the phone laid face down on the desk: on it, it hid the phone
 
@@ -114,7 +114,7 @@ Scene<> meiItch(const Ledger& L, bool blocked) {
 
     // her line, the real Kuni's own (asked 2026-11-25, her pick of three; one sentence and his «чё?» between them cut to fit
     // the row): the smile in the doorway by day
-    panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = hair(L, img::ch7::kuni_door, img::ch7::kuni_door_pink), .focus = { 0.62f, 0.3f } });
+    panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::ch7::kuni_door, .focus = { 0.62f, 0.3f } });
     co_await kuni(Say { .text = "красиво ты закрутил.", .at = Point { 0.84f, 0.13f }, .width = 0.24f, .tailAt = Point { 0.6f, 0.4f } });
     co_await kuni(Say { .text = "пальцем над кнопкой завис — а сам знал, что не нажмёшь.", .at = Point { 0.8f, 0.56f }, .join = true, .width = 0.28f, .tailAt = Point { 0.84f, 0.13f } });
     co_await kuni(Say { .text = "гордись.", .at = Point { 0.78f, 0.92f }, .join = true, .tailAt = Point { 0.8f, 0.56f } });
@@ -128,7 +128,7 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) 
     page(Transition::FADE);   // time passes (w15: поздно вечером, часы спустя)
     // the two of them at the laptop, then the chat itself close: on the wide shot the scam was a few pixels high, and it is
     // the key to it (full-w8-G p14, both readers)
-    const auto& shoulder = hair(L, img::ch7::mei_shoulder, img::ch7::mei_shoulder_pink);
+    const auto& shoulder = img::ch7::mei_shoulder;
     // Barsuk's warning, when there was one, is a third thought: three clouds beside his face under the three panels were
     // half the page wide and the Russian «заработать» ran under the second (f7m p1). Warned, the setup takes this page and
     // his face the next one; unwarned, his two thoughts fit in the room under the three panels
@@ -149,7 +149,7 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) 
     co_await beat();
     // her silence on her panel, his thoughts on his: readers took the thoughts on her close-up for hers (2026-11-13)
     // gloom on her: jealous and silent, and nothing on her said it (full-w7-H p14)
-    panel({ .rect = { 0, rows.caption + rows.chat, 1, rows.kuni }, .bg = hair(L, img::ch7::kuni_cold_gloom_close, img::ch7::kuni_cold_gloom_close_pink), .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
+    panel({ .rect = { 0, rows.caption + rows.chat, 1, rows.kuni }, .bg = img::ch7::kuni_cold_gloom_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
     co_await narrate("Куня читает через плечо. Не говорит ничего. Совсем.");   // no tail in the close-up: «хвост неподвижен» named what is not drawn (full-w5-G p14)
     // late evening by the fire: papik_face_home had sunny windows under the two night panels (full-w5-G p14)
     // his face to the left of the panel, his long thoughts beside it on the right: centred, the clouds lay on his eye and
@@ -211,7 +211,7 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) 
         co_await papik(Say { .text = "Работает. Ну вот. Работает же. Она не обманула. Она вложила со мной.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.68f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.5f } });   // wider and lower: the tall column covered the box above (layout pass 1)
         // the tea, then the crash on the same page: the next morning
         page(Transition::FADE);   // time passes (w15: неделя спустя, утро)
-        panel({ .rect = { 0.5f, 0, 0.5f, 0.3f }, .bg = hair(L, img::ch7::kuni_cold, img::ch7::kuni_cold_pink), .focus = { 0.5f, 0.3f }, .zoom = 1.7f });
+        panel({ .rect = { 0.5f, 0, 0.5f, 0.3f }, .bg = img::ch7::kuni_cold, .focus = { 0.5f, 0.3f }, .zoom = 1.7f });
         co_await narrate("Куня ставит чай рядом с ноутбуком.");
         panel({ .rect = { 0, 0, 0.5f, 0.3f }, .bg = img::ch7::tea_unstirred, .focus = { 0.5f, 0.5f } });   // the tea itself (wave o)
         co_await narrate("Две ложки. Не размешано. И уходит.");
@@ -224,15 +224,15 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) 
         // his own message on its own frame: in the chat it scrolled off and «Мэй путается» answered nothing we saw (wave w1 G#11)
         // the chat close, full width (full-w8-G p15, both readers: on the wide shots the scam was a few pixels high); his
         // message with the box beside it, then her answer with «дядя», then his gloom as it lands
-        panel({ .rect = { 0, 0, 1, 0.2f }, .bg = hair(L, img::ch7::mei_shoulder, img::ch7::mei_shoulder_pink), .focus = MEI_CHAT, .zoom = MEI_CHAT_STRIP_ZOOM });
+        panel({ .rect = { 0, 0, 1, 0.2f }, .bg = img::ch7::mei_shoulder, .focus = MEI_CHAT, .zoom = MEI_CHAT_STRIP_ZOOM });
         screen(screens7::messenger("Мэй", { mine("а как вывести? покажи сайт"), screens7::status("Мэй печатает…") }));
         co_await beat();   // his message is on the screen; a box repeating it word for word went (full-w8-H p15, both readers)
-        panel({ .rect = { 0.38f, 0.2f, 0.62f, 0.32f }, .bg = hair(L, img::ch7::mei_shoulder_gloom, img::ch7::mei_shoulder_gloom_pink), .focus = MEI_CHAT, .zoom = MEI_CHAT_ZOOM });
+        panel({ .rect = { 0.38f, 0.2f, 0.62f, 0.32f }, .bg = img::ch7::mei_shoulder_gloom, .focus = MEI_CHAT, .zoom = MEI_CHAT_ZOOM });
         screen(screens7::messenger("Мэй", { { "Мэй", "…" }, { "Мэй", "зачем тебе выводить? мы же вместе" },
                                             { "Мэй", "ты мне не доверяешь?" }, { "Мэй", "вывод только через 90 дней, дядя так сказал" } }));
         co_await beat();
         // gloom on him as «дядя» lands (full-w7-G p15, both readers: no feeling on his face when she gives herself away)
-        panel({ .rect = { 0, 0.2f, 0.38f, 0.32f }, .bg = hair(L, img::ch7::mei_shoulder_gloom, img::ch7::mei_shoulder_gloom_pink), .focus = { 0.5f, 0.48f }, .zoom = 2.2f });   // his gloomy face
+        panel({ .rect = { 0, 0.2f, 0.38f, 0.32f }, .bg = img::ch7::mei_shoulder_gloom, .focus = { 0.5f, 0.48f }, .zoom = 2.2f });   // his gloomy face
         // short, under his chin: the long box lay on his face and ran into the row below (FaceZone, BubbleCrowd OVERLAP
         // after full-w8-G); the screen beside it already shows the «дядя»
         co_await narrate("Мэй путается. Раньше у неё не было дяди.", Point { 0.5f, 0.8f }, 0.86f);   // up: the four English lines ran into the row below (layout pass 1)
@@ -241,21 +241,21 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) 
         co_await sfx("чик", Point { 0.8f, 0.86f });   // on the empty lower screen of the re-cropped phone (w17 e)   // the screenshot; short: the wide «щёлк» was cut by the box on its left or ran off the page (w12 e, both readers)
    //   // right of the box: under it only «ёлк» showed (reader review w10 e, both readers); layout pass 3: low and in, under the box: at 0.8 and then 0.7 it ran off the page right and over the gutters; right of the wide box: at 0.7 it lay on it (layout pass 2); the screenshot heard (full-w8-G p15); in from the page edge, it was cut (layout pass 1)
         co_await narrate("Скрин уходит Барсуку. Ответ: «я ж говорил».", Point { 0.3f, 0.5f }, 0.58f);   // wider, so shorter: it ran out of the low frame onto the SFX (w17 e)   // short words: «скриншотит» broke into syllables in the narrow box beside the SFX (w12 e)   // a message, not a voice in the room (h3); beside the phone, not on its message (w3 I#12); wide: narrow it broke «скрин-шотит» (full-w8-G p15)   // down and wider, off the phone with the reply, no lone «ж» (w16 e)
-        panel({ .rect = { 0, 0.52f, 0.5f, 0.18f }, .bg = hair(L, img::ch7::kuni_cold, img::ch7::kuni_cold_pink), .focus = { 0.3f, 0.3f }, .zoom = 1.5f });   // she on the right of the strip, the shelves left of her free for the box (w13 e)
+        panel({ .rect = { 0, 0.52f, 0.5f, 0.18f }, .bg = img::ch7::kuni_cold, .focus = { 0.3f, 0.3f }, .zoom = 1.5f });   // she on the right of the strip, the shelves left of her free for the box (w13 e)
         co_await narrate("Куня смотрит на него. Наконец выдыхает.", Point { 0.23f, 0.5f }, 0.4f);   // inside the strip on the shelves: on her hair and up over «Мэй путается» (w13 e)   // on the shelves left of her: auto-placed it lay on her face (FaceZoneTest)   // «а ты чё не вывел?» read as Barsuk's (6 readers); no tail in the frame (full-w5-G p15)
         // the row in two frames, his line on the right one (read first), her answer on the left one: in one frame he sits
         // left of her and her answer below his stood right of it, a staircase read backwards (w28 e p56, passed zone). Each
         // frame keeps both of them, cropped on who speaks (w2 G#3, H#5, I#5: the lines were swapped once)
-        const auto shoulder = hair(L, img::ch7::mei_shoulder, img::ch7::mei_shoulder_pink);
+        const auto shoulder = img::ch7::mei_shoulder;
         panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = shoulder, .focus = { 0.45f, 0.4f }, .zoom = 1.8f });   // taller: in 0.26 both clouds ran out of the row
         co_await papik(Say { .text = "я не вывожу. я смотрю, куда выведет.", .at = Point { 0.27f, 0.36f }, .width = 0.5f, .tailAt = Point { 0.6f, 0.55f } });   // on the shelves left of his head
         panel({ .rect = { 0, 0.7f, 0.5f, 0.3f }, .bg = shoulder, .focus = { 0.7f, 0.4f }, .zoom = 1.8f });
         co_await kuni(Say { .text = "это одно и то же. но звучит красивее. горжусь тобой.)", .at = Point { 0.75f, 0.5f }, .width = 0.5f, .tailAt = Point { 0.47f, 0.4f } });   // on the window right of her face
     } else {
-        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = hair(L, img::ch7::mei_shoulder_gloom, img::ch7::mei_shoulder_gloom_pink), .focus = { 0.3f, 0.45f } });
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::mei_shoulder_gloom, .focus = { 0.3f, 0.45f } });
         screen(screens7::messenger("Мэй", { { "Мэй", "давай вместе, а?" }, screens7::status("пользователь заблокирован") }));
         co_await narrate("Он блокирует. Без слов. Рука задерживается на экране на секунду дольше, чем нужно.", Point { 0.22f, 0.15f }, 0.36f);   // over the shelves above the chat: auto-placed on the right it covered Kuni (layout pass 1)
-        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = hair(L, img::ch7::kuni_cold, img::ch7::kuni_cold_pink), .focus = { 0.5f, 0.3f }, .zoom = 1.5f });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::kuni_cold, .focus = { 0.5f, 0.3f }, .zoom = 1.5f });
         co_await kuni(Say { .text = "а чё не поржал сначала?", .at = Point { 0.831f, 0.107f }, .tailAt = Point { 0.5f, 0.07f } });
         co_await papik(Say { .text = "не успел", .at = Point { 0.118f, 0.081f }, .tailAt = Point { 0.118f, -0.05f } });
         co_await kuni(Say { .text = "жаль. я бы поржала.)", .at = Point { 0.144f, 0.271f }, .tailAt = Point { 0.5f, 0.07f } });

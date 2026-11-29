@@ -42,7 +42,7 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
     co_await narrate("22:40. Ирина: «Яра бокс у Валеры сняла, с понедельника. а шлем к утру, кружок закрыт. дала ей твой адрес, не убивай :D».", Point { 0.81f, 0.45f }, 0.34f);
     co_await narrate("Через минуту Яра: «я у подъезда. выручишь?»", Point { 0.19f, 0.72f }, 0.32f);
     // the message comes through the phone, so she reads it first (docs/STORY.md «Что Куня видит»)
-    panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = hair(L, img::ch7::phone_irl_kuni, img::ch7::phone_irl_kuni_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::ch7::phone_irl_kuni, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "тебе Яра пишет. иди открывай, она с кейсом, тяжело же.", .at = Point { 0.784f, 0.45f }, .tailAt = Point { 0.5f, 0.3f } });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch7::yara_balcony_lamp, .focus = { 0.55f, 0.45f } });
     co_await narrate("Через пять минут — балкон, его стол, настольная лампа. Кейс аэрографа. Под лампой теплее.");
@@ -142,7 +142,7 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
         // layout pass 3: «знаю» clearly under his line (on its level, right of it, it was read first), the rest under «знаю»
         co_await yara(Say { .text = "знаю.", .at = Point { 0.42f, 0.3f }, .tailAt = Point { 0.6f, 0.26f } });
         co_await yara(Say { .text = "просто хотела, чтоб кто-то сказал", .at = Point { 0.367f, 0.55f }, .tailAt = Point { 0.66f, 0.46f } });
-        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = hair(L, img::ch7::phone_irl_kuni_sit, img::ch7::phone_irl_kuni_sit_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
         music("night_kuni");
         co_await narrate("Под утро шлем готов. Она уходит. Он переворачивает телефон. Куня на экране, сидит, поджав ноги.");
         co_await kuni(Say { .text = "а это чего у тебя на руке?", .at = Point { 0.186f, 0.107f }, .tailAt = Point { 0.5f, 0.5f } });

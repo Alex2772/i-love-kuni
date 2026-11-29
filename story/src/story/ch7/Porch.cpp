@@ -9,16 +9,16 @@ using namespace kn;
 namespace story {
 
 Scene<> c8Porch(const Ledger& L) {
-    music(confidentMusic(L, "morning"));
+    music("morning");
     page();
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = look(L, img::ch7::m_porch_fence, img::ch7::m_porch_fence_pink, img::ch7::m_porch_fence_conf, img::ch7::m_porch_fence_conf_pink), .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch7::m_porch_fence, .focus = { 0.5f, 0.5f } });
     co_await narrate("Крыльцо. То самое, где она сидела в первый вечер.", Point { 0.8568f, 0.2058f });
     // each by its speaker: she sits on his right (FaceZoneTest SIDE)
     co_await papik(Say { .text = "тут хорошо", .at = Point { 0.56f, 0.09f }, .tailAt = Point { 0.62f, 0.3f } });   // right over his head: the engine keeps a tail short, from the middle it ended in the gap between them (full-w6-G p27)   // he sits on the right, she on the left
     co_await kuni(Say { .text = "ну тут ты))", .at = Point { 0.18f, 0.3f }, .tailAt = Point { 0.36f, 0.45f } });
 
     // her thoughts over two frames of her face: four clouds on a quarter of the page were a pile (BubbleCrowdTest)
-    const auto& face = look(L, img::ch7::m_serious_name, img::ch7::m_serious_name_pink, img::ch7::m_serious_name_conf, img::ch7::m_serious_name_conf_pink);
+    const auto& face = img::ch7::m_serious_name;
     panel({ .rect = { 0, 0.42f, 1, 0.3f }, .bg = face, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "я его не звала, он сам", .kind = BubbleKind::THOUGHT, .at = Point { 0.867f, 0.27f }, .tailAt = Point { 0.5f, 0.5f } });   // higher: in English the cloud below hid its last line (w14 d)
     co_await kuni(Say { .text = "перестанет решать — и часы встанут", .kind = BubbleKind::THOUGHT, .at = Point { 0.833f, 0.78f }, .tailAt = Point { 0.5f, 0.5f } });   // lower, apart from the cloud above (w14 d)

@@ -254,7 +254,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
         fs.push_back({ .bg = montage(img::edge::hug_tea_laugh), .her = "помнишь за меня. и этого — достаточно.", .focus = { 0.5f, 0.35f },
                        .herAt = Point { 0.16f, 0.3f }, .herTail = Point { 0.4f, 0.5f } });
     if (has(Moment::KUNI_KEPT_PINK_HAIR))
-        fs.push_back({ .bg = montage(hair(L, img::inv5::mirror_hair_blue, img::inv5::mirror_hair)), .her = "розовые кончики. оставляю. моё решение.", .focus = { 0.5f, 0.4f },
+        fs.push_back({ .bg = montage(img::inv5::mirror_hair), .her = "розовые кончики. оставляю. моё решение.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.15f, 0.25f }, .herTail = Point { 0.38f, 0.36f } });
     if (has(Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST))
         // Yara's face is on the right: her question there read as Yara's (wave r), his answer there tailed to Yara's lips (w3 H#2):
@@ -267,7 +267,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
         // seen that night (the phone lay face down), she saw the cat on his wrist the morning after
         fs.push_back({ .bg = montage(img::ch7::yara_wrist), .her = "кошка Яры. до сих пор на запястье?", .his = "почти смылась", .herAnswer = "красиво. жалко, что смылась.",
                        .lead = "Ту ночь у лампы Куня не видела: телефон лежал экраном вниз. Кошку на запястье она увидела утром.", .focus = { 0.44f, 0.5f },
-                       .now = look(L, img::ch7::m_porch_fence, img::ch7::m_porch_fence_pink, img::ch7::m_porch_fence_conf, img::ch7::m_porch_fence_conf_pink) });
+                       .now = img::ch7::m_porch_fence });
     // every remembered frame is montage(): its light is the day it was, the scene's own time is only the porch (ArtContinuity)
     if (has(Moment::PAPIK_WENT_TO_MOSCOW))
         // her voice from the phone on the right, her lines right of it and below his head (in the top corner they read as his)
@@ -314,9 +314,10 @@ KN_SANDBOX(c8_remember) {
     for (auto m : { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_PURRED_ON_PAPIKS_LAP, Moment::KUNI_STAYED_THE_MAID, Moment::PAPIK_SNAPPED_GIVE_ME_THE_PHONE, Moment::PAPIK_SCRATCHED_KUNIS_EAR, Moment::PAPIK_KISSED_KUNIS_HEAD,
                     Moment::PAPIK_PEEKED_OVER_KUNIS_SHOULDER, Moment::PAPIK_EXCUSED_THE_EAR_PHOTO, Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK,
                     Moment::PAPIK_FASTENED_KUNIS_CHOKER, Moment::KUNI_SAT_AT_PAPIKS_DOOR, Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::KUNI_DRIED_PAPIKS_HAIR, Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB,
-                    Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, Moment::KUNI_KEPT_PINK_HAIR, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, Moment::PAPIK_WENT_TO_MOSCOW }) {
+                    Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, Moment::PAPIK_WENT_TO_MOSCOW }) {
         L.moments.add(m);
     }
+    L.apply(story::inv5::HairKeep {});   // the pink ends: through the cabinet's event, so her pictures follow (events/KuniLook.cpp)
     co_await story::c8Remember(L, story::Ch5Result {}, story::Ch6Result {});
 }
 

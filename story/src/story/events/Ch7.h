@@ -218,6 +218,12 @@ struct Result {
 
 namespace ch8 {
 
+// 8.1 «Утро»: her own look instead of the uniform, only at high self (Thresholds::confidentLookSelf); from here on in all
+// her art and her music (events/KuniLook.cpp)
+struct OwnLook {
+    static constexpr Moment moment = Moment::KUNI_SHOWED_HER_OWN_LOOK;
+};
+
 // 8.7 ⭐⭐ «Финальный выбор»
 struct FinalSee {};       // «я тебя вижу» → 🐾 if the thresholds hold, else 🍼 («ты меня видел. просто не так»)
 struct FinalWake {};      // «мне надо идти» (only after Moscow or the night with Yara): she stops the clock herself → 🪂 or 🍼

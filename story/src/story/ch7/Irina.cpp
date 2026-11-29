@@ -107,10 +107,10 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         co_await irina(Say { .text = "ну в целом норм", .at = recall ? Point { 0.27f, 0.9f } : Point { 0.3f, 0.9f }, .join = true, .width = 0.42f, .noTail = true });
     }
 
-    const auto& kuniPhone = hair(L, img::ch7::phone_irl_kuni, img::ch7::phone_irl_kuni_pink);
+    const auto& kuniPhone = img::ch7::phone_irl_kuni;
     if (fading(L)) {
         // her hurt face, not the calm arms-crossed one of the four couples (full-w8-I2 p13)
-        panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = hair(L, img::ch7::phone_irl_kuni_hurt, img::ch7::phone_irl_kuni_hurt_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.4f });
+        panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch7::phone_irl_kuni_hurt, .focus = { 0.51f, 0.45f }, .zoom = 1.4f });
         // 💀 SELF_LOW: she used to butt in on every call (wave w1 I#3)
         co_await narrate("Куня на телефоне. Весь звонок молчит. Раньше она бы уже влезла.");
     } else if (recall) {

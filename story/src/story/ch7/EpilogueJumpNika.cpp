@@ -117,7 +117,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, bool kuniGone) {
         co_await narrate("Она не говорит «всё будет хорошо». Она просто сидит рядом, пока он не начинает говорить.");
         co_await narrate("Это тоже было «нет» — «нет, я не уйду».");
     } else {
-        const auto holds = look(L, img::ch7::nika_holds_phone, img::ch7::nika_holds_phone_pink, img::ch7::nika_holds_phone_conf, img::ch7::nika_holds_phone_conf_pink);
+        const auto holds = img::ch7::nika_holds_phone;
         // the screen she looks at, a strip of its own with the caption: in the wide shot the caption stood left of her
         // line, and her line ran out right of it (passed zone)
         panel({ .rect = { 0, 0, 1, 0.22f }, .bg = holds, .focus = { 0.52f, 0.45f }, .zoom = 1.8f });

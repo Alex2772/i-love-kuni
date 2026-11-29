@@ -33,7 +33,7 @@ POV Куни, ночь после главы 6. Ванная из интерлю
 - kuni: 0.17 0.40
 - screen: 0.82 0.55 0.16 0.22
 
-### mirror_hair
+### mirror_hair_pink
 - gen: ref, 1216x832
 - refs: docs/characters/kuni/kuni-maid.png docs/locations/mansion/corridor.webp
 - prompt: New panel for the same anime manga. {STYLE} Exactly the corridor from the second image, a tall gilded mirror on the wall. {KUNI} (the girl from the first image) stands in front of the mirror seen from the side, holding one lock of her own hair in her fingers and looking at it in the mirror: the ENDS of her long navy-blue hair are now bright pink instead of sky-blue. One blue cat ear is flicked mid-twitch. Surprised, delighted, a little scared. {HANDS} {NOTEXT}
@@ -41,8 +41,8 @@ POV Куни, ночь после главы 6. Ванная из интерлю
 - kuni: 0.42 0.3
 - time: night
 
-### mirror_hair_blue
-- gen: edit mirror_hair
+### mirror_hair
+- gen: edit mirror_hair_pink
 - refs: docs/characters/kuni/kuni-face.png
 - prompt: Edit only her hair colour: the girl's hair must be exactly as in the second image, long navy-blue hair with sky-blue ends, nothing pink anywhere. She still holds the same lock and looks at it in the mirror, now calm and relieved, a small quiet smile; the ear is relaxed. Keep the corridor, the mirror, the pose, the maid dress with short puff sleeves, the framing and the light exactly the same. {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.45
@@ -50,8 +50,8 @@ POV Куни, ночь после главы 6. Ванная из интерлю
 - time: night
 
 ### mirror_ask
-«верни как было.» / «в следующий раз спроси меня.»: the pink ends still on and her face tense, before he reverts. mirror_hair_blue (blue ends, a smile) on «верни» showed the result before the ask (reader review full-w8-E2, both readers).
-- gen: edit mirror_hair
+«верни как было.» / «в следующий раз спроси меня.»: the pink ends still on and her face tense, before he reverts. mirror_hair (blue ends, a smile) on «верни» showed the result before the ask (reader review full-w8-E2, both readers).
+- gen: edit mirror_hair_pink
 - refs: docs/characters/kuni/kuni-face.png
 - world: house
 - time: night
@@ -61,8 +61,8 @@ POV Куни, ночь после главы 6. Ванная из интерлю
 - kuni: 0.42 0.3
 
 ### mirror_fear
-«🌙 ночь после ссоры»: «меня могут поменять в любой момент. и я не замечу.» over her at the mirror. mirror_hair_blue smiled under that thought and its warm candles jumped to the cold blue hall of stairs_diary_night below it (reader review full-w8-E2, both readers).
-- gen: edit mirror_hair_blue
+«🌙 ночь после ссоры»: «меня могут поменять в любой момент. и я не замечу.» over her at the mirror. mirror_hair smiled under that thought and its warm candles jumped to the cold blue hall of stairs_diary_night below it (reader review full-w8-E2, both readers).
+- gen: edit mirror_hair
 - refs: ch6/stairs_diary_night docs/characters/kuni/kuni-face.png
 - world: house
 - time: night
@@ -79,8 +79,8 @@ POV Куни, ночь после главы 6. Ванная из интерлю
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair, including the lock in her fingers: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat TAIL is not hair: it stays entirely blue to the very tip, nothing pink on it. Everything else stays exactly the same.
 
 ### mirror_hair_day
-A day mirror, now only the base of mirror_strand_day (art/base): the Cabinet is at night (author 2026-11-14) and uses mirror_hair / mirror_hair_blue.
-- gen: edit mirror_hair
+A day mirror, now only the base of mirror_strand_day (art/base): the Cabinet is at night (author 2026-11-14) and uses mirror_hair_pink / mirror_hair.
+- gen: edit mirror_hair_pink
 - prompt: {EDIT_STYLE} Change ONLY the time of day to a bright late morning: the window at the far end of the corridor now shows pale bright daylight sky, soft natural daylight falls along the corridor floor and walls, the wall sconces and candles are unlit, no warm candle glow. The girl, her pose, her pink hair ends, her face, the mirror, the corridor and the framing stay exactly the same. {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.45
 - kuni: 0.42 0.3
@@ -375,7 +375,7 @@ The girl in the mirror had all-navy hair while her ends were pink (reader review
 
 ### mirror_he_v1
 «он не знает, что ответить. я тоже.»: the same night corridor, he has come after her from the study and stands a few steps behind her, his hand at the back of his neck (reader review full-w5-E2: the panel jumped back to the study between two mirror frames).
-- gen: edit mirror_hair
+- gen: edit mirror_hair_pink
 - refs: docs/characters/owner/papik-dream-full.png
 - world: house
 - time: night
@@ -386,7 +386,7 @@ The girl in the mirror had all-navy hair while her ends were pink (reader review
 
 ### mirror_strand
 - gen: edit mirror_strand_day
-- refs: inv5/mirror_hair
+- refs: inv5/mirror_hair_pink
 - world: house
 - time: night
 - prompt: {EDIT_STYLE} Change ONLY the time of day to NIGHT, like the night corridor of the second image: the blurred corridor behind her is dark, lit by warm wall sconces with candles, deep warm shadows, no daylight. Her face, expression, hands, the strand with the pink tip, her clothes and hair stay exactly the same. {NOTEXT}

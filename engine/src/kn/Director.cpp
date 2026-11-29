@@ -1,4 +1,5 @@
 #include "Director.h"
+#include "Registry.h"
 
 #include <algorithm>
 #include <condition_variable>
@@ -18,6 +19,8 @@ struct CurrentGuard {
     ~CurrentGuard() { gCurrent = previous; }
 };
 }   // namespace
+
+bool Director::running() noexcept { return gCurrent != nullptr; }
 
 Director& Director::current() {
     if (!gCurrent) throw std::logic_error("kn story API is called outside of a running story");
@@ -71,6 +74,8 @@ void popEditorHint(uint64_t token) {
 void Director::reset() {
     mRoot.reset();   // destroys the whole chain of suspended scenes
     mEditorHints.clear();
+    mWorn.clear();
+    mThemes.clear();
     mEditorToggles = {};
     mEditorTogglesOwner = nullptr;
     mResume = {};
@@ -556,6 +561,36 @@ void Director::suspendMenu() {
 void Director::recordCue(Cue::Kind kind, AString id, AString origin) {
     if (origin.empty()) return;
     mPage.cues.push_back({ kind, std::move(id), bubblesOn(mPage), std::move(origin) });
+}
+
+void Director::wear(AStringView suffix) {
+    if (!wearing(suffix)) mWorn.insert(mWorn.begin(), AString(suffix));
+}
+
+bool Director::wearing(AStringView suffix) const {
+    return std::ranges::any_of(mWorn, [&](const AString& s) { return s == suffix; });
+}
+
+AString Director::worn(AStringView id) const {
+    if (std::ranges::any_of(mWorn, [&](const AString& s) { return id.endsWith(s); })) return AString(id);   // named on purpose
+    const auto n = mWorn.size();
+    // the subsets of the worn suffixes, fullest first; between two single ones the later worn (mWorn[0], the high bit) wins
+    for (unsigned mask = 1u << n; mask-- > 0;) {
+        const auto twin = [&] {
+            AString name(id);
+            for (size_t i = 0; i < n; ++i) {
+                if (mask & (1u << (n - 1 - i))) name += mWorn[i];
+            }
+            return name;
+        }();
+        if (images().contains(twin)) return twin;
+    }
+    return AString(id);
+}
+
+AString Director::themed(AStringView id) const {
+    if (auto it = mThemes.find(id); it != mThemes.end()) return it->second;
+    return AString(id);
 }
 
 void Director::setMusic(AString id, AString origin) {

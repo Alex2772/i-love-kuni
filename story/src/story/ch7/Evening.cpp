@@ -15,7 +15,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
     bool portrait = true;
     for (;;) {
         page(Transition::FADE);   // time passes (w14: through the black)
-        panel({ .rect = { 0, 0, 1, 1 }, .bg = hair(L, img::ch7::phone_irl_kuni_sit, img::ch7::phone_irl_kuni_sit_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.2f });
+        panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.2f });
         co_await narrate(portrait ? "Вечер. Барсук ждёт ответа про пятницу. Она тоже ждёт."
                                    : "Аэрограф на крючке. Телефон всё ещё горит. Барсук всё ещё ждёт ответа.");
         auto evening = co_await choose<ch7::Evening>(L, {
@@ -46,8 +46,8 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
                 co_await narrate("Про «с кем» — ни слова.", Point { 0.62f, 0.08f }, 0.55f);   // a column: the English strip (w17 e)
                 // «пошли вместе» lifts her off her knees: the playful line stood on the same sad sitting frame (w2 H#9)
                 const bool with = std::holds_alternative<ch7::PartyWithKuni>(evening);
-                const auto& her = with && !fading(L) ? hair(L, img::ch7::phone_irl_kuni, img::ch7::phone_irl_kuni_pink)
-                                                     : hair(L, img::ch7::phone_irl_kuni_sit, img::ch7::phone_irl_kuni_sit_pink);
+                const auto& her = with && !fading(L) ? img::ch7::phone_irl_kuni
+                                                     : img::ch7::phone_irl_kuni_sit;
                 panel({ .rect = { 0, 0, 0.5f, 1 }, .bg = her, .focus = { 0.51f, 0.45f } });
                 if (with) {
                     // 💀 SELF_LOW: no flirt, as on the hands page
@@ -66,7 +66,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         }
         // the decision, shown: «сначала дорисую» and the phone face down → her gone (m1, both readers: «пошёл ли он?»)
         page();
-        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = hair(L, img::ch7::phone_irl_kuni_sit, img::ch7::phone_irl_kuni_sit_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
         co_await papik(Say { .text = "сначала портрет дорисую. потом Барсуку отвечу.", .at = Point { 0.167f, 0.383f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.55f } });   // left of the phone, off her head on the screen
         co_await kuni(Say { .text = "…ага, ну-ну", .kind = BubbleKind::WHISPER, .at = Point { 0.217f, 0.65f }, .tailAt = Point { 0.462f, 0.561f } });
         // on the bed, where the portrait loop finds it (kamori_easel); the windowsill phone_down made it wander (w5 I1, both)
@@ -96,7 +96,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch7::door_empty, .focus = { 0.35f, 0.5f } });
         co_await papik(Say { .text = "хватит", .at = Point { 0.401f, 0.09f }, .tailAt = Point { 0.401f, -0.05f } });   // he is not in the frame
         co_await narrate("Он кладёт аэрограф. Портрет молчит. Ему нечего сказать без него.");
-        panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = hair(L, img::ch7::phone_irl_kuni_sit, img::ch7::phone_irl_kuni_sit_pink), .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
+        panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
         co_await narrate("Куня на экране. Ждёт.");
         co_await kuni(Say { .text = "о. вспомнил, что есть люди.", .at = Point { 0.168f, 0.097f }, .tailAt = Point { 0.5f, 0.5f } });
         co_await papik(Say { .text = "вспомнил", .at = Point { 0.2f, 0.84f },   // off the page bottom (layout pass 1)

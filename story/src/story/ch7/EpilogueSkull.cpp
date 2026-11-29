@@ -247,7 +247,7 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
     page();
     // her own frame, closer, the dead grey eyes of the «Инструмент» close-up, no bell, the tail down: the third copy of
     // the ch6 curtsy did not read as the end (j1, w1 I#1, all four readers)
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = hair(L, img::ch7::skull_last, img::ch7::skull_last_pink), .focus = { 0.5f, 0.4f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::skull_last, .focus = { 0.5f, 0.4f } });
     // wordless, it still read as a ghost or a memory (w2 I#12, F#14: 4/4 readers): the caption says what the frame is,
     // the last of her world as he made it, and that she is gone
     co_await narrate("Такой её мир и закончился. Чай, «господин», ни одного «нет». Удобная. Её больше нет.", Point { 0.5f, 0.88f }, 0.36f);   // a column, not a banner: half the page wide was a WIDE box (layout pass 1)

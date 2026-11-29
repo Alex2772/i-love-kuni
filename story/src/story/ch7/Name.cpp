@@ -11,10 +11,10 @@ namespace story {
 Scene<> c8Name(const Ledger& L, bool serious) {
     page();
     if (serious) {
-        music(confidentMusic(L, "morning"));
+        music("morning");
         // the main beat of the book: not three equal strips (full-w8-H p35, both readers). Her name for him the big frame
         // on top, then a row: his face tall on the right (read first), her answer close on the left
-        const auto& her = look(L, img::ch7::m_serious_name, img::ch7::m_serious_name_pink, img::ch7::m_serious_name_conf, img::ch7::m_serious_name_conf_pink);
+        const auto& her = img::ch7::m_serious_name;
         panel({ .rect = { 0, 0, 1, 0.52f }, .bg = her, .focus = { 0.5f, 0.4f } });
         co_await narrate("Тихо. Без подъёбки.", Point { 0.85f, 0.08f }, 0.26f);
         co_await kuni(Say { .text = "■■■■", .at = Point { 0.22f, 0.16f }, .tailAt = Point { 0.42f, 0.32f } });   // up-left, off its tail: the tail ended inside the balloon (TAILLESS, w20 e)
@@ -26,7 +26,7 @@ Scene<> c8Name(const Ledger& L, bool serious) {
         co_await kuni(Say { .text = "ничего. просто послушай, как это звучит, когда не шутка.", .at = Point { 0.5f, 0.87f }, .width = 0.86f, .tailAt = Point { 0.28f, 0.6f } });   // the tail up left of the collar: to the middle it ran into the bell (w33 e p71)
         co_return;
     }
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = look(L, img::ch7::m_serious_name, img::ch7::m_serious_name_pink, img::ch7::m_serious_name_conf, img::ch7::m_serious_name_conf_pink), .focus = { 0.5f, 0.4f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::m_serious_name, .focus = { 0.5f, 0.4f } });
     if (L.bonds.kunisCharacterDevelopment <= 0) {
         co_await kuni(Say { .text = "господин~", .at = Point { 0.78f, 0.12f }, .tailAt = Point { 0.6f, 0.3f } });
         co_await narrate("Слово лежит между ними, как лишняя ступенька.");
@@ -39,9 +39,9 @@ Scene<> c8Name(const Ledger& L, bool serious) {
 
 Scene<> c8WhoAmI(const Ledger& L, const Inv2Result& inv2) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = look(L, img::ch7::m_porch_fence, img::ch7::m_porch_fence_pink, img::ch7::m_porch_fence_conf, img::ch7::m_porch_fence_conf_pink), .focus = { 0.6f, 0.5f }, .zoom = 1.4f });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::m_porch_fence, .focus = { 0.6f, 0.5f }, .zoom = 1.4f });
     co_await kuni(Say { .text = "ты ж спрашивал, кто я тогда. если не дочь.", .at = Point { 0.2f, 0.62f }, .tailAt = Point { 0.2f, 0.36f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = look(L, img::ch7::m_serious_name, img::ch7::m_serious_name_pink, img::ch7::m_serious_name_conf, img::ch7::m_serious_name_conf_pink), .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::m_serious_name, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
     if (inv2.saidMine()) {
         co_await kuni(Say { .text = "я ответила crush'у раньше, чем тебе. «мой».", .at = Point { 0.857f, 0.16f }, .tailAt = Point { 0.5f, 0.48f } });
         co_await narrate("Пауза.");

@@ -16,7 +16,7 @@
 - define PAPIK_OUT: the young man from the reference (real-life version, going out; NO glasses): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie worn open over a white tank top, dark grey jeans, black sneakers, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
 - define PAPIK_IRL: the young man from the reference (real-life version): slim, dark chestnut-brown hair with an undercut (shaved left side) and a fringe swept to the right, brown eyes, dark circles under the eyes, white tank top, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
 - define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
-- define KCONF: (her own look from Глава 9 «Утро» on, only at high kunisCharacterDevelopment: Moment::CONFIDENT_LOOK) the petite catgirl from the reference (NOT a maid here): long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small GOLDEN bell, a long blue cat tail; her own home clothes: a loose cropped black t-shirt with short sleeves (no bra; small chest), bare slim belly with the navel showing, a short black pleated skirt, black over-the-knee socks; a cheeky, self-assured, teasing look
+- define KCONF: (her own look from Глава 9 «Утро» on, only at high kunisCharacterDevelopment: Moment::KUNI_SHOWED_HER_OWN_LOOK) the petite catgirl from the reference (NOT a maid here): long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small GOLDEN bell, a long blue cat tail; her own home clothes: a loose cropped black t-shirt with short sleeves (no bra; small chest), bare slim belly with the navel showing, a short black pleated skirt, black over-the-knee socks; a cheeky, self-assured, teasing look
 - define IRL7: New panel for the same anime manga, in the same cold digital anime style as the prologue reference images (clean line art, cool desaturated real-world palette, ordinary modern Russian flat, no candles, no mansion).
 - define HANDS: anatomically correct hands, exactly five fingers on each hand, no extra joints, slender smooth hands with no visible veins
 - define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
@@ -217,7 +217,7 @@ IRL, Balcony: «Она смотрит на него снизу вверх. Ма�
 - time: night
 
 ### phone_party_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit phone_party
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -226,7 +226,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: evening
 
 ### phone_balcony_wave_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit phone_balcony_wave
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -795,7 +795,7 @@ ch7 Party (w2 G#7): in pinky_glass_irl she stood with her hands down and his fin
 - time: evening
 
 ### palm_glass_irl_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins); the party is after it on every route.
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins); the party is after it on every route.
 - gen: edit palm_glass_irl
 - world: irl
 - prompt: {EDIT_STYLE} Change only the ENDS of the tiny girl's long navy-blue hair on the phone screen: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, ears, dress, her palm against the glass, the man's fingertip, the man, the phone, the party behind, the light. {IPHONE}
@@ -1059,7 +1059,7 @@ the made bed in shoes (reader review full-w5-F, p18, both readers): just up, bar
 
 
 ### conf_kitchen
-8.1, только при высоком self (Moment::CONFIDENT_LOOK): она впервые в своём образе, «ну? как тебе?». Эталон образа: остальные `_conf` правятся по нему.
+8.1, только при высоком self (Moment::KUNI_SHOWED_HER_OWN_LOOK): она впервые в своём образе, «ну? как тебе?». Эталон образа: остальные `_conf` правятся по нему.
 **Канон утверждён автором (2026-11-13), не перегенерировать:** копия лежит в `docs/characters/kuni/kuni-own-look.webp`. Кроп-футболка (не топик на бретельках), тело как на этом кадре.
 - gen: ref, 832x1216
 - frozen: approved by the author as the canon of her own look (docs/characters/kuni/kuni-own-look.webp)
@@ -1701,7 +1701,7 @@ The same Barsuk as on the balcony (w3 G#2): one grey streak in front, a dark bea
 - prompt: Replace the empty wall section with a plain white door with a small chalk sun drawn on it; no cat in the frame, nobody in the hall. Calm, uncanny.
 
 ### phone_irl_kuni_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit phone_irl_kuni
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -1710,7 +1710,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: night
 
 ### phone_irl_kuni_sit_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit phone_irl_kuni_sit
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -1719,7 +1719,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: night
 
 ### phone_irl_kuni_wave_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit phone_irl_kuni_wave
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -1728,7 +1728,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: night
 
 ### ticket_phone_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit ticket_phone
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -1737,7 +1737,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: night
 
 ### bag_phone_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit bag_phone
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -1745,7 +1745,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: night
 
 ### kuni_door_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit kuni_door
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: house
@@ -1754,7 +1754,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: none
 
 ### easel_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit easel
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - avoid: 0.55 0.25 0.35 0.50
@@ -1763,7 +1763,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: evening
 
 ### mei_shoulder_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit mei_shoulder
 - world: house
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
@@ -1774,7 +1774,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: night
 
 ### kuni_cold_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit kuni_cold
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - avoid: 0.30 0.05 0.40 0.30
@@ -1782,7 +1782,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: none
 
 ### kuni_chats_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit kuni_chats
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - avoid: 0.36 0.05 0.28 0.88
@@ -1852,7 +1852,7 @@ ch8 «Чаты» on 💀 SELF_LOW (w2 I#2): she reports the chats like a report,
 - time: evening
 
 ### m_tea_two_spoons_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit m_tea_two_spoons
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - avoid: 0.30 0.30 0.40 0.50; 0.47 0.33 0.07 0.10
@@ -1860,7 +1860,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: morning
 
 ### m_porch_fence_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit m_porch_fence
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background. Her TAIL and ears keep their blue colour; only the hair ends turn pink.
 - avoid: 0.30 0.30 0.40 0.50; 0.36 0.38 0.05 0.12; 0.62 0.30 0.07 0.13
@@ -1869,7 +1869,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: morning
 
 ### m_serious_name_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit m_serious_name
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - avoid: 0.30 0.10 0.40 0.60
@@ -1877,7 +1877,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: morning
 
 ### m_hand_pendulum_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit m_hand_pendulum
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - avoid: 0.30 0.20 0.40 0.50
@@ -1892,7 +1892,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: morning
 
 ### nika_holds_phone_pink
-After the cabinet: pink ends on the screen (Moment::PINK_HAIR).
+After the cabinet: pink ends on the screen (Moment::KUNI_KEPT_PINK_HAIR).
 - gen: edit nika_holds_phone
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
 - world: irl
@@ -1901,7 +1901,7 @@ After the cabinet: pink ends on the screen (Moment::PINK_HAIR).
 - nika: 0.78 0.15
 
 ### m_tea_two_spoons_conf
-Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (ch7/conf_kitchen is the reference).
 - gen: edit m_tea_two_spoons
 - refs: ch7/conf_kitchen
 - prompt: {EDIT_STYLE} Change ONLY the girl's clothes to her own look exactly as in the second image: a loose cropped black t-shirt with short sleeves (no bra), her bare slim belly, a short black pleated skirt, black over-the-knee socks. No maid dress, no apron, no white headband, no frills, no white cuffs. Keep the small golden bell on her black choker. Her face, expression, hair, ears, tail, pose and the whole background stay exactly the same: her hair stays LONG, straight, down to her waist, dark navy-blue with sky-blue ends, exactly as in the first image, NOT shorter; nothing is printed or drawn on the back of her t-shirt. On the wooden table in the middle stays the small white cup of tea on its saucer with the two spoons lying beside it, exactly as in the first image (w3 H#11: «Чай уже стоит. Две ложки» over an empty table). {HANDS}
@@ -1917,7 +1917,7 @@ Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitche
 - time: morning
 
 ### m_serious_name_conf
-Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (ch7/conf_kitchen is the reference).
 - gen: edit m_serious_name
 - refs: ch7/conf_kitchen
 - prompt: {EDIT_STYLE} Keep EXACTLY the same close-up framing as the first image: her face and shoulders fill the frame, the camera does not move or zoom out. Change ONLY what is visible of her clothes: instead of the white frilled headband, the maid collar, bow and puffed sleeves, she wears the loose black t-shirt from the second image (a plain round neckline, short sleeves at the edges of the frame); no headband. Keep the small golden bell on her black choker, her face, expression, hair and the background exactly the same.
@@ -1943,7 +1943,7 @@ Her serious face at the clock in the hall (8.2 c8Clock, 8.7 «ты моё чуд
 - time: none
 
 ### m_serious_hall_pink
-After the inv5 cabinet: pink ends (Moment::PINK_HAIR), the hall twin of m_serious_name_pink.
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR), the hall twin of m_serious_name_pink.
 - gen: edit m_serious_name_pink
 - world: house
 - refs: docs/locations/mansion/hall.webp ch7/m_clock_cat
@@ -1953,7 +1953,7 @@ After the inv5 cabinet: pink ends (Moment::PINK_HAIR), the hall twin of m_seriou
 - time: none
 
 ### m_serious_hall_conf
-High self (Moment::CONFIDENT_LOOK): the hall twin of m_serious_name_conf.
+High self (Moment::KUNI_SHOWED_HER_OWN_LOOK): the hall twin of m_serious_name_conf.
 - gen: edit m_serious_name_conf
 - world: house
 - refs: docs/locations/mansion/hall.webp ch7/m_clock_cat
@@ -1973,7 +1973,7 @@ High self + pink ends: the hall twin of m_serious_name_conf_pink.
 - time: none
 
 ### m_porch_fence_conf
-Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (ch7/conf_kitchen is the reference).
 - gen: edit m_porch_fence
 - refs: ch7/conf_kitchen
 - prompt: {EDIT_STYLE} Change ONLY the girl's clothes to her own look exactly as in the second image: a loose cropped black t-shirt with short sleeves (no bra), her bare slim belly, a short black pleated skirt, black over-the-knee socks. No maid dress, no apron, no white headband, no frills, no white cuffs. Keep the small golden bell on her black choker. Her face, expression, hair (colours and length), ears, tail, pose and the whole background stay exactly the same. {HANDS}
@@ -1991,7 +1991,7 @@ Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitche
 - time: morning
 
 ### m_hand_pendulum_conf
-Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (ch7/conf_kitchen is the reference).
 - gen: edit m_hand_pendulum
 - refs: ch7/conf_kitchen
 - prompt: {EDIT_STYLE} Change ONLY the girl's clothes to her own look exactly as in the second image: a loose cropped black t-shirt with short sleeves (no bra), her bare slim belly, a short black pleated skirt, black over-the-knee socks. No maid dress, no apron, no white headband, no frills, no white cuffs. Keep the small golden bell on her black choker. Her face, expression, hair (colours and length), ears, tail, pose and the whole background stay exactly the same. {HANDS}
@@ -2038,7 +2038,7 @@ The clock of the hall on ch9 pages 35–36 looked like another clock, dark and n
 - time: none
 
 ### m_palms_conf
-Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (ch7/conf_kitchen is the reference).
 - frozen: a copy of m_palms: only her bare forearms are in the frame, the same in either look (the edit showed her belly, and the full-page zoom put the hands at her crotch: reader review h3)
 - gen: edit m_palms
 - refs: ch7/conf_kitchen
@@ -2047,7 +2047,7 @@ Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitche
 - time: none
 
 ### nika_holds_phone_conf
-Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (ch7/conf_kitchen is the reference).
 - gen: edit nika_holds_phone
 - refs: ch7/conf_kitchen
 - prompt: {EDIT_STYLE} Change ONLY the small drawn girl on the phone screen: she now wears her own look exactly as in the second image: a loose cropped black t-shirt, bare belly, a short black pleated skirt, black over-the-knee socks, the golden bell on her choker, no maid dress and no headband. Everything outside the phone screen stays exactly the same. {HANDS} {IPHONE}
@@ -2089,7 +2089,7 @@ Nothing alive is left in the face: the mouth is a flat polite line, the grey eye
 - shows: dead grey eyes; the tray
 
 ### skull_last_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit skull_last
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Keep the pink muted by the same cold desaturated light as the rest of the picture. Everything else stays exactly the same: her dead grey eyes, face, ears, maid outfit, stockings, the tray, pose, the background.
 - world: house
@@ -2318,7 +2318,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 - time: night
 
 ### stinger_blush_conf
-Глава 9 и дальше, высокий self (Moment::CONFIDENT_LOOK): её собственный образ (эталон — ch7/conf_kitchen).
+Глава 9 и дальше, высокий self (Moment::KUNI_SHOWED_HER_OWN_LOOK): её собственный образ (эталон — ch7/conf_kitchen).
 - gen: edit stinger_blush
 - refs: ch7/conf_kitchen
 - world: irl
@@ -2336,7 +2336,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 - time: night
 
 ### phone_party_conf
-Глава 9 и дальше, высокий self (Moment::CONFIDENT_LOOK): её собственный образ на экране на вечеринке (full-w5-G p39–41: на экране снова форма горничной, хотя в гл. 10 она «выбрала сама» топ и юбку, оба читателя).
+Глава 9 и дальше, высокий self (Moment::KUNI_SHOWED_HER_OWN_LOOK): её собственный образ на экране на вечеринке (full-w5-G p39–41: на экране снова форма горничной, хотя в гл. 10 она «выбрала сама» топ и юбку, оба читателя).
 - gen: edit phone_party
 - refs: ch7/conf_kitchen
 - world: irl
@@ -2398,7 +2398,7 @@ Ep. party, «Куня замирает. Руки скрещены — так о�
 - prompt: the same as the first image.
 
 ### palm_glass_irl_conf
-Глава 9 и дальше, высокий self (Moment::CONFIDENT_LOOK): её образ на экране, ладонь к его пальцу (full-w5-G p40–41).
+Глава 9 и дальше, высокий self (Moment::KUNI_SHOWED_HER_OWN_LOOK): её образ на экране, ладонь к его пальцу (full-w5-G p40–41).
 - gen: edit palm_glass_irl
 - refs: ch7/conf_kitchen
 - world: irl
@@ -2414,7 +2414,7 @@ Ep. party, «Куня замирает. Руки скрещены — так о�
 - time: evening
 
 ### phone_balcony_wave_conf
-Глава 9 и дальше, высокий self (Moment::CONFIDENT_LOOK): её образ на экране на балконе Барсука (full-w5-G p44).
+Глава 9 и дальше, высокий self (Moment::KUNI_SHOWED_HER_OWN_LOOK): её образ на экране на балконе Барсука (full-w5-G p44).
 - gen: edit phone_balcony_wave
 - refs: ch7/conf_kitchen
 - world: irl
@@ -2640,7 +2640,7 @@ Mei's «дядя»: «значит, правда хочет вместе» a pag
 - time: night
 
 ### mei_shoulder_gloom_pink
-After the inv5 cabinet: pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit mei_shoulder_pink
 - world: house
 - prompt: {EDIT_STYLE} Add a manga gloom effect on the young man at the laptop ONLY: dense dark vertical hatching lines hanging down from above over his forehead and the upper half of his face, his eyes shadowed under them, the corners of his mouth slightly down, one small hand-inked sweat drop by his temple. Keep exactly as they are: his hair, clothes and pose, the catgirl maid standing behind him (her face, her dark navy hair with the PINK ends, ears, expression), the laptop, the study, the window, the night light, the composition. {HANDS} {NOTEXT}
@@ -2664,7 +2664,7 @@ After the inv5 cabinet: pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwin
 - time: night
 
 ### mei_knee_pink
-After the inv5 cabinet: pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit mei_knee
 - world: house
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the man, the phone and the teacup on the desk, the background. {NOTEXT}
@@ -2733,7 +2733,7 @@ Nika: «ладно, я поняла» — he types and erases; readers wanted th
 - time: none
 
 ### kuni_cold_gloom_pink
-After the inv5 cabinet: pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins). An edit of the blue gloom twin, hair only (the gloom edit of kuni_cold_pink hid her eyes).
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins). An edit of the blue gloom twin, hair only (the gloom edit of kuni_cold_pink hid her eyes).
 - gen: edit kuni_cold_gloom
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, her shadowed eyes and the gloom hatching, ears, clothes, pose, the background.
 - avoid: 0.30 0.05 0.40 0.30
@@ -2809,7 +2809,7 @@ rain became the fans (Epilogues.cpp): he stops them, the cat leaves the cooling 
 - time: night
 
 ### phone_irl_kuni_hurt_pink
-After the inv5 cabinet: pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins). An edit of the blue hurt twin, hair only.
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins). An edit of the blue hurt twin, hair only.
 - gen: edit phone_irl_kuni_hurt
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, her lowered eyes and the gloom hatching, ears, clothes, pose, the hand, the phone, the background. {IPHONE}
 - world: irl
@@ -3027,7 +3027,7 @@ Moscow 🪂: Kuni told him «возьми чёрную рубашку», so on t
 - prompt: {EDIT_STYLE} Change only the colour of the girl's hair: it must be exactly the deep dark navy-blue of the girl in the second image (almost black-blue, glossy, with dark blue highlights), not grey, not slate, not light blue, not teal. Everything else stays exactly the same: her face, her flat polite expression, eyes, cat ears, whiskers, the maid headband, the choker, the clothes, the framing, the living room, the light. {NOTEXT}
 
 ### kuni_chats_flat_close_pink
-`kuni_chats_flat_close` с розовыми концами (Moment::PINK_HAIR). В крупном плане концов почти не видно: розовеют только пряди у нижнего края; closeup `kuni_chats_flat_pink` дал серые глаза и другой кадр.
+`kuni_chats_flat_close` с розовыми концами (Moment::KUNI_KEPT_PINK_HAIR). В крупном плане концов почти не видно: розовеют только пряди у нижнего края; closeup `kuni_chats_flat_pink` дал серые глаза и другой кадр.
 - gen: edit kuni_chats_flat_close
 - time: evening
 - avoid: 0.150 0.000 0.700 1.000

@@ -361,6 +361,62 @@
 - papik: 0.36 0.42
 - kuni: 0.57 0.27
 
+### dosto_papik_ask
+5.9б «Раскольников»: он задаёт вопрос, не отрываясь от ноута. Крупно, правая панель первой страницы.
+- gen: edit overdo_study
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: it fixes the study (grey daylight, bookshelves, arched windows, the desk, the grey laptop), the man (short brown hair, brown eyes, black shirt) and the catgirl (long dark-blue hair, blue eyes, white maid headband, black-and-white maid dress, blue cat ears and tail; the girl of the second image). Redraw it as a NEW camera shot: Medium close-up of HIM only, in profile from the left, hunched at the laptop, a deadpan tired face, eyes on the screen, one eyebrow slightly raised as if he asks something idle. Of her only a blurred white apron edge and a hand on a hip at the far right edge of the frame. {HANDS} {NOTEXT}
+- time: day
+- avoid: 0.2 0.15 0.45 0.65
+- papik: 0.40 0.45
+
+### dosto_kuni_smug
+5.9б «Раскольников»: её ответ. Крупно, левая панель первой страницы.
+- gen: edit overdo_study
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: it fixes the study (grey daylight, bookshelves, arched windows, the desk, the grey laptop), the man (short brown hair, brown eyes, black shirt) and the catgirl (long dark-blue hair, blue eyes, white maid headband, black-and-white maid dress, blue cat ears and tail; the girl of the second image). Redraw it as a NEW camera shot: Close-up of HER only, from the chest up, leaning toward the viewer with a smug know-it-all grin and a small fang, one eyebrow up, eyes narrowed, tail curling in the corner. The man is only a blurred dark shoulder at the far left. Plenty of plain study wall and window to the right of her head. {HANDS} {NOTEXT}
+- time: day
+- avoid: 0.15 0.12 0.4 0.5
+- kuni: 0.35 0.35
+
+### dosto_hih
+5.9б «Раскольников»: «ХИХ». Она прыскает, прикрыв рот рукой, опираясь локтем на его плечо; он по-прежнему не отрывается от ноута.
+- gen: edit overdo_study
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: it fixes the study (grey daylight, bookshelves, arched windows, the desk, the grey laptop), the man (short brown hair, brown eyes, black shirt) and the catgirl (long dark-blue hair, blue eyes, white maid headband, black-and-white maid dress, blue cat ears and tail; the girl of the second image). Redraw it as a NEW camera shot: Waist-up two-shot, a bit lower angle: she bends over his shoulder giggling, one hand covering her mouth, eyes closed in a happy squint, ears perked, a tiny manga sparkle by her cheek and a few small laughing lines; he stays hunched at the laptop with a flat unamused face. Empty wall space upper right for a sound word. {HANDS} {NOTEXT}
+- time: day
+- avoid: 0.15 0.15 0.35 0.7; 0.50 0.15 0.30 0.35
+- papik: 0.30 0.55
+- kuni: 0.62 0.30
+
+### dosto_papik_turn
+5.9б «Раскольников»: он поворачивает к ней голову: «ты же не читала Достоевского». Крупно, правая панель второй страницы.
+- gen: edit overdo_study
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: it fixes the study (grey daylight, bookshelves, arched windows, the desk, the grey laptop), the man (short brown hair, brown eyes, black shirt) and the catgirl (long dark-blue hair, blue eyes, white maid headband, black-and-white maid dress, blue cat ears and tail; the girl of the second image). Redraw it as a NEW camera shot: Close-up of HIM only, head turned over his shoulder toward her, brows slightly knitted, a probing level look, no smile; her only a soft-focus white apron at the far right edge. Window light on his cheek. {HANDS} {NOTEXT}
+- time: day
+- avoid: 0.25 0.15 0.45 0.65
+- papik: 0.45 0.40
+
+### dosto_blank
+5.9б «Раскольников»: «в дневнике у меня нет записи». Крупно, левая панель второй страницы: улыбка ушла.
+- gen: edit overdo_study
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: it fixes the study (grey daylight, bookshelves, arched windows, the desk, the grey laptop), the man (short brown hair, brown eyes, black shirt) and the catgirl (long dark-blue hair, blue eyes, white maid headband, black-and-white maid dress, blue cat ears and tail; the girl of the second image). Redraw it as a NEW camera shot: Close-up of HER only, chest up, the smile is gone, lips slightly parted, blue eyes unfocused and looking down and aside, cat ears lowered, no sweat drop and no manpu; the man is only a dark blurred shoulder at the far left. Plain wall and window right of her head. {HANDS} {NOTEXT}
+- time: day
+- avoid: 0.10 0.12 0.40 0.55
+- kuni: 0.30 0.35
+
+### dosto_shelf
+5.9б «Раскольников»: «не знаю. просто… откуда-то знаю этот факт». Широко, низ второй страницы: она стоит у стеллажа, он далеко за столом.
+- gen: edit overdo_study
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: it fixes the study (grey daylight, bookshelves, arched windows, the desk, the grey laptop), the man (short brown hair, brown eyes, black shirt) and the catgirl (long dark-blue hair, blue eyes, white maid headband, black-and-white maid dress, blue cat ears and tail; the girl of the second image). Redraw it as a NEW camera shot: Wide shot: she stands in the foreground at the tall bookshelf, her back three-quarters to us, one hand lifted and stopped halfway toward the book spines (spines blank, no letters), her head tilted, ears low, looking at the books as if she half remembers them. He is small at the desk far in the background, hunched at the laptop. Calm grey daylight. {HANDS} {NOTEXT}
+- time: day
+- avoid: 0.15 0.10 0.40 0.60
+- papik: 0.78 0.55
+- kuni: 0.35 0.35
+
 ### overdo_study_frozen
 «Он не огрызается. Это страшнее.» (волна 8 D: оба лица спокойные, она улыбается дальше): её ухмылка застывает. Вариант `overdo_study`.
 - gen: edit overdo_study
@@ -720,6 +776,18 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - avoid: 0.20 0.10 0.45 0.70
 - yara: 0.90 0.30
 
+### sketch_doodle
+5.5, у кассы, пока дядя Валера ищет грунт: от скуки он водит карандашом в карманном скетчбуке из сумки. Посев блокнота
+перед «а ты чё рисуешь вообще?» (автор 2026-11-29: блокнот и набросок Куни появлялись из ниоткуда). На свежей странице
+только первые линии: уши и изгиб хвоста; готовый набросок (`sketch_kuni`) открывается лишь в ветке «Показать набросок».
+- gen: edit sketch_kuni
+- time: none
+- purpose: показать, что у него есть скетчбук и он рисует по привычке, не раскрыв рисунок
+- has: тот же прилавок и руки, что в `sketch_kuni`; сумка с краешком скетчбука была на `paint_shop`
+- prompt: {EDIT_STYLE} The same wooden shop counter and the same man's hands of the first image, the same shelves of spray cans blurred behind. Now the small sketchbook lies open flat on the counter on a FRESH, almost blank page; his left hand holds the page down, his right hand holds a short pencil mid-stroke. On the blank page only a few first loose pencil lines: two small triangular cat ears and one long curving S-stroke of a tail, nothing else, no face, no figure, no maid dress. Graphite smudges on his fingertips and the side of his palm. {HANDS} {NOTEXT}
+- avoid: 0.02 0.02 0.40 0.25
+- hair: hidden
+
 ### sketch_kuni
 - gen: ref, 1216x832
 - time: none
@@ -930,6 +998,15 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - papik: 0.22 0.60
 
 ## 5.9 Ника
+
+### awake_night
+5.9: «Не спится» без плашки (автор 2026-11-27: «нарратив на отъебись, покажи а не пиши»): он в кровати той же ночью, после «дочь», глаза открыты, потолок.
+- gen: edit bedroom_door_bed
+- prompt: {EDIT_STYLE} The first image is the base (the canon of his bed): keep the bedroom, the four-poster DOUBLE bed, the camera and the framing exactly as they are. Change only this: the white door at the left edge is now closed, no warm light wedge, the room is dark and lit only by the cold blue moonlight from the windows, the catgirl is gone. The man lies on his back in the bed with his eyes wide open, staring at the canopy above him, one hand under his head, the blanket pulled to his chest; a thin cold glow of a phone on the nightstand lights the side of his face. Small manga sweat-free tired look, no text. SCALE: the bed stays the wide DOUBLE bed of the first image, exactly its size and place; the man keeps exactly his size and place in it (he takes less than half of the bed's width, his head on the pillow at the headboard, his feet well before the foot posts). {NOTEXT}
+- shows: он лежит с открытыми глазами, дверь закрыта, ночь
+- time: night
+- avoid: 0.13 0.55 0.14 0.18
+- papik: 0.19 0.65
 
 ### nika_call
 - gen: ref, 1216x832

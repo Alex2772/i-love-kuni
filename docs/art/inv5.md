@@ -156,7 +156,7 @@ A day mirror, now only the base of mirror_strand_day (art/base): the Cabinet is 
 - papik: 0.40 0.35
 
 ### study_macbook_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::PINK_HAIR, ArtContinuity.PinkHairTwins).
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit study_macbook
 - time: night
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
@@ -197,7 +197,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::P
 - time: morning
 
 ### study_macbook_conf
-Glава 9 on, high self (Moment::CONFIDENT_LOOK): her own look (ch7/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (ch7/conf_kitchen is the reference).
 - gen: edit study_macbook
 - time: night
 - refs: ch7/conf_kitchen

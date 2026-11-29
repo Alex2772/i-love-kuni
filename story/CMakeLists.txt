@@ -3,6 +3,7 @@
 aui_module(kn_story WHOLEARCHIVE)
 
 aui_link(kn_story PUBLIC kn_engine)
+aui_link(kn_story PUBLIC magic_enum::magic_enum)
 
 # a `-> Scene<>` lambda whose only co_await was commented out (`--edit` Del) is no longer a coroutine: it falls off its
 # end, UB, a SIGILL at run time (ch4/Bumps.cpp brow). Make it a compile error instead.

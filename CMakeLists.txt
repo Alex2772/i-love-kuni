@@ -23,6 +23,8 @@ auib_import(aui https://github.com/aui-framework/aui
 # Dev builds read them straight from the source tree.
 set(KN_SOURCE_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")
 
+# vendor/ — third-party code kept in the repository (magic_enum, obfuscate)
+add_subdirectory(vendor)
 # engine/ — the visual novel engine (window, GameView, Director, saves) and its tests
 add_subdirectory(engine)
 # story/ — the game itself: scenes as C++20 coroutines, event types, images, sandboxes

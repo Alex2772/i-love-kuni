@@ -21,7 +21,7 @@ kn::Scene<ch1::Lap> ch1Fireplace(Ledger& L);               // 1.4 the towel, «�
 kn::Scene<ch1::Name> ch1Name(Ledger& L);                   // 1.5 tea, «Куни», ⭐ the name
 kn::Scene<> ch1Night(const ch1::Lap& lap);                 // 1.6 she sleeps in the armchair, he on the sofa
 kn::Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name);   // 1.7 the uniform, toast, ⭐ the maid
-kn::Scene<> ch1Clock(const ch1::Maid& maid);               // 1.8 03:47, the cat on the clock
+kn::Scene<> ch1Clock();                                    // 1.8 03:47, the cat on the clock
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Interlude I scenes.

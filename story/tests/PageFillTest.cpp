@@ -82,6 +82,8 @@ struct FillCheck {
     AString operator()(const kn::Director& d) const {
         const auto& page = d.page();
         if (page.isVn() || page.chapterTitle || page.panels.empty()) return {};
+        // a page of panels the author checked by eye (a whole-page picture: Panel::checkedByAuthor)
+        if (std::ranges::all_of(page.panels, &kn::Panel::checkedByAuthor)) return {};
         Seen s;
         if (bubbleCount(page) > 0 && !d.pages().empty() && !d.pages().back().lines.empty()) {
             s.firstLine = d.pages().back().lines.front().text;

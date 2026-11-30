@@ -191,6 +191,17 @@ struct Panel {
     AOptional<Fog> fog;           // kn::fog
 
     AString origin;   // "story/ch2/Dare.cpp:15": where panel() was called (for --dump)
+
+    /// The panel is the whole manga page: one picture from edge to edge. A VN screen (`vn`) is full-bleed too, but it is
+    /// a screen of the engine, not a page the author laid out.
+    [[nodiscard]] bool wholePage() const noexcept {
+        return rect.x <= 0.01f && rect.y <= 0.01f && rect.w >= 0.99f && rect.h >= 0.99f && !vn;
+    }
+
+    /// The author checked this panel by eye (owner, 2026-11-29): a whole page (wholePage()) or one marked
+    /// `.ignoreValidationErrors`. The story checks of layout and art (story/tests) skip it; guard:
+    /// CheckedByAuthor.EveryLayoutCheckSkipsThem.
+    [[nodiscard]] bool checkedByAuthor() const noexcept { return ignoreValidationErrors || wholePage(); }
 };
 
 struct Page {

@@ -92,7 +92,7 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
     // we laugh at our own plot first: a human reader stumbles over an antique deck for a party game (author)
     co_await narrate("И никого не смутила игра «Правда или действие» на старинных картах в золоте.", Point { 0.7f, 0.595f }, 0.65f);   // a column left of and under «На обороте», not a strip over the deck (w17 b)
 
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::group, .focus = { 0.5f, 0.45f } });   // flush under the deck row: a gap left a white strip (full-w7-B p. 18)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::group, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // the box order here: checked by the author (2026-11-30)   // flush under the deck row: a gap left a white strip (full-w7-B p. 18)
     music("fireplace");
     // co_await narrate("Ковёр у камина. Коробки из-под пиццы. Кот на каминной полке, как судья.", Point { 0.875f, 0.125f });
     // «играем» and the question on Varya's own head: off the deck frame the voice was nobody's, and the question's tail

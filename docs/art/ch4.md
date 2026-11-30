@@ -861,6 +861,64 @@ Base of `irina_who`: the frame with a black bow cuff on Kuni's wrist (canon: bar
 - papik: 0.35 0.27
 - kamori: 0.79 0.45
 
+### portrait_study_sketch
+Посев блокнота с наброском Куни (`ch5/sketch_kuni`) задолго до магазина красок (автор 2026-11-30: «рисунок пиздатый, показать пораньше, может, два раза»). Тот же кадр, что `portrait_study`, только на столике с красками у мольберта раскрыт его карманный скетчбук. Без подписи: его замечают и узнают в 5.5.
+- gen: edit portrait_study
+- refs: ch5/sketch_kuni
+- prompt: {EDIT_STYLE} The first image is the base: keep the study, the man, his pose and the airbrush in his hand, the easel with the unfinished portrait, the window with rain, the desk, the lamps, the light and the framing exactly as they are. Change only this: on the small side table with the paint bottles in front of the easel lies the small black pocket sketchbook of the second image, open flat, its pages facing the camera and tilted up a little toward us, a pencil across it. On its right page is exactly the loose pencil sketch of the second image: the catgirl maid drawn mid-turn, her long tail swinging in a strong S-curve with motion lines, graphite smudges around. It is a small object, but the drawn catgirl stays clearly recognisable. Exactly one sketchbook, no hands on it. {NOTEXT}
+- shows: раскрытый скетчбук с наброском кошкодевочки на столике у мольберта
+- time: evening
+- avoid: 0.68 0.25 0.24 0.42; 0.27 0.15 0.17 0.25
+- papik: 0.35 0.27
+- kamori: 0.79 0.45
+
+### study_sketchbook
+Крупно скетчбук с `portrait_study_sketch`: рядом с «ты опять не про меня» Камори читатель видит, кого он на самом деле рисует (автор 2026-11-30: показать набросок Куни пораньше). Тот же рисунок, что `ch5/sketch_kuni`, в 5.5 его узнают.
+- gen: edit ch5/sketch_kuni
+- refs: portrait_study_sketch
+- prompt: {EDIT_STYLE} The first image is the base: keep the small black pocket sketchbook, its open pages, the camera angle and the pencil sketch of the catgirl maid on the right page EXACTLY as they are (her pose mid-turn, the long tail in a strong S-curve with motion lines, the graphite smudges). Change only this: there are NO hands any more, the sketchbook lies open by itself on the small wooden side table of the second image, a short pencil across the left page; around it a few small airbrush paint bottles; the background is now the dark wood-panelled study of the second image at night (bookcases and a rainy arched window, blurred), lit warm by a green banker's lamp and a candle, the base of the wooden easel at the edge. No people. {NOTEXT}
+- shows: раскрытый скетчбук с наброском кошкодевочки на столике в кабинете, ночь
+- time: evening
+- hair: hidden
+- outfit: hidden
+
+### study_sketchbook_shut
+Он захлопывает скетчбук перед тем, как в дверях появится Куня: она набросок не видела, он его прячет (автор 2026-11-30: после крупного плана рисунка сразу шла Куня, и было непонятно, видела ли она).
+- gen: edit study_sketchbook
+- prompt: {EDIT_STYLE} The first image is the base: keep the small side table, the paint bottles, the pencil, the dark study at night, the lamp, the light and the camera exactly as they are. Change only this: the small black pocket sketchbook is now SHUT, its plain black cover up, and a man's right hand presses flat on the cover, fingers spread, as if he just slapped it closed; a few short thin black manga motion lines around the cover edges and a small puff of graphite dust. The drawing is not visible any more. {HANDS} {NOTEXT}
+- shows: его ладонь прижимает захлопнутый скетчбук
+- time: evening
+- hair: hidden
+- outfit: hidden
+
+### study_draw_kamori
+4.6б, страница «Дописывать портрет» с нуля (автор 2026-11-30): пока сохнет слой на холсте, он отложил аэрограф и карандашом в карманном скетчбуке рисует Куню, а за блокнотом нависает недописанная Камори. Один кадр говорит, «про кого» он на самом деле: её «ты опять не про меня» отвечает на то, что видит читатель. Здесь это ещё НАБРОСОК (автор 2026-11-30): в гл. 7 он его дорисовывает в кровати, в лавке Яры (`ch5/sketch_kuni`) рисунок готовый.
+- gen: edit ch5/sketch_kuni
+- refs: portrait_study_sketch
+- prompt: {EDIT_STYLE} The first image is the base: keep the man's two hands (the left one holds the book from behind, palm hidden behind the back cover, only the thumb over the page edge; nothing lies flat on the left page), the small black pocket sketchbook and its open pages where they are, the drawing stays large and fully visible on the right page. Change the drawing: it is now only an EARLY ROUGH DRAFT of the same catgirl maid in the same mid-turn pose: light loose graphite construction lines, an oval guide for the head with a cross for the face and no features yet, the two cat ears as quick triangles, a gesture line down the body, the skirt and the apron only as a few searching strokes, several overlapping attempts at the arms, the long tail one single loose S-curve stroke, light smudges of erased lines; no shading, no finished details. His right hand holds a short pencil in a normal writing grip, its tip on the page, drawing: the pencil pinched between the thumb and the index finger, resting on the middle finger, the ring and little fingers curled under; exactly FIVE fingers on that hand, ONE thumb. The shop counter, the shelves and the lamp are gone: the sketchbook is held over the small side table of the second image (a few airbrush paint bottles, the airbrush laid down on it), and right behind the sketchbook, large and a little out of focus, stands the easel with the unfinished airbrush portrait of the ash-white-haired woman of the second image, her painted amber eyes seeming to look down at the sketch. The dark wood-panelled study at night, warm light of the green banker's lamp. Exactly two hands, exactly one sketchbook. {HANDS} {NOTEXT}
+- shows: его глазами: карандашом начинает набросок Куни в скетчбуке, за ним холст с Камори
+- time: evening
+- hair: hidden
+- outfit: hidden
+
+### study_rest_glance
+4.6б: два часа аэрографа позади, он устал, аэрограф опущен, взгляд и рука тянутся к закрытому карманному скетчбуку на столике. Мостик от «рисует Камори» к «рисует Куню» (автор 2026-11-30): хочет открыть.
+- gen: edit study_startle
+- prompt: {EDIT_STYLE} The first image is the base: keep the dark study at night, the green banker's lamp, the small side table with the paint bottles and the airbrush compressor, the stool, the unfinished portrait of the ash-white-haired woman on the easel at the right, the camera and the framing exactly as they are. Change only the man: he is tired and calm now, no sweat drop, no shock lines; he sits back on the stool, shoulders loose, the airbrush lowered in his right hand resting on his knee, his left hand reaching toward the small closed black pocket sketchbook that lies on the side table, fingertips almost touching its cover. His eyes are on the sketchbook, a quiet, hesitant, a little guilty look, the hint of a small smile. Exactly two hands, exactly one sketchbook, closed. {HANDS} {NOTEXT}
+- shows: устал, аэрограф опущен, тянется к закрытому скетчбуку на столике
+- time: evening
+- papik: 0.45 0.32
+
+### study_startle
+4.6б: звон её колокольчика из коридора, он застигнут: голова к двери, глаза круглые, манпу пота. Раскрытый скетчбук в руках. Причина того, что он его захлопывает.
+- gen: ref, 1216x832
+- refs: portrait_study_sketch docs/characters/owner/papik-dream-face.png
+- prompt: New panel for the same anime manga. {STYLE} A close shot in exactly the dark study of the first image at night, warm light of the green banker's lamp: {PAPIK} sits on a stool by the small side table with the paint bottles, the unfinished portrait on the easel behind him at the right. He holds the small black pocket sketchbook open against his chest with both hands, its pages facing him (we see only its black back), a pencil in his fingers. Caught: his head has snapped to the LEFT toward the doorway off the frame, eyes wide and round, mouth a tight line, a big classic manga sweat drop on his temple and a few short black shock lines around his head. Comic panic, not horror. {HANDS} {NOTEXT}
+- shows: он вздрагивает и смотрит на дверь, капля пота, скетчбук прижат к груди
+- time: evening
+- avoid: 0.30 0.10 0.30 0.45
+- papik: 0.45 0.32
+
 ### kuni_wet_door
 - gen: ref, 832x1216
 - time: evening

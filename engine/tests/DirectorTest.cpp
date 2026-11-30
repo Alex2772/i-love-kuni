@@ -791,7 +791,7 @@ const Image earBliss { "test/ear_bliss" };
 
 Scene<> rubStory() {
     page();
-    panel({ .bg = earBase });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = earBase });   // a frame, not the whole page: on one its lines go up at once
     co_await alice("чешешь?");
     co_await interact(gesture::Rub { .zone = { 0.4f, 0.4f, 0.2f, 0.2f }, .frames = { earLean, earBliss } }, "почесать");
     co_await alice("мрр");
@@ -826,15 +826,15 @@ const Image stirFrame { "test/tea_n" };
 /// The lever pulled, then the key in the lock half turned, then the tea stirred.
 Scene<> dragAndKeyStory() {
     page();
-    panel({ .bg = lever });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = lever });
     co_await alice("тянем?");
     co_await interact(gesture::Drag { .zone = { 0.6f, 0.4f, 0.1f, 0.1f }, .along = { 0, 0.2f }, .frames = { leverDown } }, "потянуть");
     co_await alice("unsat");
-    panel({ .bg = lever });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = lever });
     co_await alice("ключ");
     co_await interact(gesture::Stir { .zone = { 0.4f, 0.4f, 0.2f, 0.2f }, .turns = 0.5f, .frames = { lockTurned } }, "провернуть");
     co_await alice("открыто");
-    panel({ .bg = lever });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = lever });
     co_await alice("чай");
     co_await interact(gesture::Stir { .zone = { 0.4f, 0.4f, 0.2f, 0.2f }, .frames = { stirFrame } }, "размешать");
     co_await alice("размешан");

@@ -1,6 +1,6 @@
 #pragma once
 
-/// Folder `ch7/` (one author): chapter 10 «Прыгнуть ещё раз», chapter 11 «Утро», all endings and epilogues
+/// Folder `ch7/` (one author): chapter 11 «Прыгнуть ещё раз», chapter 12 «Утро», all endings and epilogues
 /// (docs/chapters/09-epilogues.md). Ownership: docs/STORY_ARCH.md.
 #include "story/events/Ch7.h"
 

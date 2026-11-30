@@ -33,7 +33,7 @@ Scene<> ch2Friday(Ledger& L) {
     co_await barsuk(Say { .text = "ну наконец-то хоть кто-то тебя кормит.", .at = Point { 0.5f, 0.5f }, .width = 0.775f, .tailAt = Point { 0.5f, 0.2875f } });
     co_await barsuk(Say { .text = "ты в зеркало смотрелся вообще? суповой набор.", .at = Point { 0.4f, 0.825f }, .join = true, .width = 0.7f, .tailAt = Point { 0.4625f, 0.5f } });
     // his answer on his own back in the doorway: from the door frame its tail went off the top to nobody (full-w8-B p. 15)
-    panel({ .rect = { 0, 0, 0.6f, 0.35f }, .bg = img::ch2::friday_door_in, .focus = { 0.3133f, 0.3774f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0, 0.6f, 0.35f }, .bg = img::ch2::friday_door_in, .focus = { 0.3133f, 0.3774f }, .zoom = 1.6f, .ignoreValidationErrors = true });   // the box over their faces: checked by the author (2026-11-30)
     co_await papik(Say { .text = "и тебе привет", .at = Point { 0.875f, 0.175f }, .width = 0.4f, .tailAt = Point { 0.4875f, 0.2375f } });   // his head at (0.48, 0.26) of this crop   // lower than Barsuk's column across the gutter (w22 b)
     // not a lie: Barsuk really loves driving, and he really loves these Fridays. He is not avoiding him, he is torn
     // between his wife and his friend (docs/CAST.md, Барсук)

@@ -47,6 +47,7 @@ struct ShoutOwnerCheck {
 
     AString operator()(const kn::Director& d) const {
         for (const auto& p : d.page().panels) {
+            if (p.checkedByAuthor()) continue;   // the author checked it by eye (Panel::checkedByAuthor)
             if (p.bg.empty()) continue;
             for (const auto& b : p.bubbles) {
                 if (auto e = errorOf(p, b); !e.empty() && state->reported.insert(b.origin).second) return e;

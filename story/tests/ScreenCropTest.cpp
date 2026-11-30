@@ -45,6 +45,7 @@ struct ScreenCropCheck {
 
     AString operator()(const kn::Director& d) const {
         for (const auto& p : d.page().panels) {
+            if (p.checkedByAuthor()) continue;   // the author checked it by eye (Panel::checkedByAuthor)
             if (!p.screen || p.bg.empty()) continue;
             if (p.screen->kind != kn::ScreenKind::EDITOR && p.screen->kind != kn::ScreenKind::TERMINAL) continue;
             AString key = p.origin + "|" + p.bg;

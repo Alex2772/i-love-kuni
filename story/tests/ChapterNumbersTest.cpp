@@ -1,5 +1,5 @@
-// The chapter cards count without gaps on every path: «Глава 9. Кризис» is followed by «Глава 10», never by «Глава 11»
-// (wave w1 F#11: the 💀 «Инструмент» route skips chapter 10 «Прыгнуть ещё раз», and its morning was still «Глава 11»;
+// The chapter cards count without gaps on every path: «Глава 10. Кризис» is followed by «Глава 11», never by «Глава 12»
+// (wave w1 F#11: the 💀 «Инструмент» route skips chapter 11 «Прыгнуть ещё раз», and its morning was still «Глава 12»;
 // numbers after chapter 2 was split in two, 2026-11-23).
 // Interludes and epilogues have no number and do not count.
 #include <gtest/gtest.h>

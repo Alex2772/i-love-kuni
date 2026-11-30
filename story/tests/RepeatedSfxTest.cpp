@@ -30,6 +30,7 @@ struct Offenders {
     AString operator()(const kn::Director& d) const {
         std::map<std::string, std::string> first;   // sfx text -> origin of its first use on this page
         for (const auto& p : d.page().panels) {
+            if (p.checkedByAuthor()) continue;   // the author checked it by eye (Panel::checkedByAuthor)
             for (const auto& b : p.bubbles) {
                 if (b.kind != kn::BubbleKind::SFX) continue;
                 const auto origin = shortOrigin(b.origin);

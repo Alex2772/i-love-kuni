@@ -63,6 +63,7 @@ struct TaillessCheck {
 
     AString operator()(const kn::Director& d) const {
         for (const auto& p : d.page().panels) {
+            if (p.checkedByAuthor()) continue;   // the author checked it by eye (Panel::checkedByAuthor)
             if (p.vn || p.bg.empty()) continue;
             for (const auto& b : p.bubbles) {
                 if (b.kind != kn::BubbleKind::SPEECH && b.kind != kn::BubbleKind::WHISPER) continue;

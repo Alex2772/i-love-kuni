@@ -46,6 +46,8 @@ KN_IMAGE(ch5, mei_profile_night);   // ch4::mei_profile at night
 KN_IMAGE(ch5, hand_on_phone);   // her hand on his hand on the phone, screen down
 // 5.4 burnout
 KN_IMAGE(ch5, laptop_night);    // him at the laptop at night, the study
+KN_IMAGE(ch5, laptop_night_tee);   // laptop_night in the grey t-shirt he slept in: the night of Nika's call
+KN_IMAGE(ch5, laptop_night_tee_lean);   // the same night, a wide shot with a half-smile: «го видосы» — «Го. Какие?»
 KN_IMAGE(ch5, laptop_night_shoulder);   // 5.6б: the feed over his shoulder, he smiles (Nika: «смотрим вместе»)
 KN_IMAGE(ch5, laptop_feed);   // 5.6б: closer over his shoulder, the big screen with the three channels (ScreenKind::VIDEOS)
 KN_IMAGE(ch5, yt_fails);   // the thumbnails on laptop_feed (docs/characters/youtubers): «+100400», the bucket guy and the goose
@@ -73,6 +75,17 @@ KN_IMAGE(ch5, vid_bunker_cook);      // stew with onion sizzles, he breathes it 
 KN_IMAGE(ch5, vid_bunker_bite);      // he blows on the first spoon: the last frame before the page turns
 KN_IMAGE(ch5, vid_bunker_thumbsup);  // cheeks full, eyes closed in bliss, thumbs up: «хорошо»
 KN_IMAGE(ch5, vid_bunker_still);     // after the sign-off: his homemade still, the next episode
+KN_IMAGE(ch5, vid_horror_intro);     // «ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: the guard office, two doorways, his webcam bottom left, a cocky thumbs up
+KN_IMAGE(ch5, vid_horror_cam3);      // the tablet up, camera 3 on the whole frame: a big old suitcase on straps
+KN_IMAGE(ch5, vid_horror_donate);    // camera 3 while he reads the chat: one strap loose, nobody notices
+KN_IMAGE(ch5, vid_horror_calm);      // the calmest frame: the tablet down, he stretches and yawns
+KN_IMAGE(ch5, vid_horror_screamer);  // the owl lunges out of the left doorway mid-yawn: the jump scare, a whole page
+KN_IMAGE(ch5, vid_horror_laugh);     // his webcam after it: a shaky laugh, «не страшно»
+KN_IMAGE(ch5, nika_call_hood_on);    // «не страшно», and she pulls the hood up anyway
+KN_IMAGE(ch5, nika_call_hood_laugh); // laughing at the donations, the hood still up
+KN_IMAGE(ch5, nika_call_yawn);       // Nika yawns in the hood: nothing happens
+KN_IMAGE(ch5, nika_call_scream);     // Nika screams, the mug flies
+KN_IMAGE(ch5, laptop_night_flinch);  // he jerks back, the chair on two legs
 KN_IMAGE(ch5, laptop_night_laugh);   // laptop_night, he laughs out loud
 KN_IMAGE(ch5, laptop_day);      // the same, in grey daylight (burnout is a day thing: the night is Kuni's)
 KN_IMAGE(ch5, overdo_study);    // day: Kuni at his shoulder teasing, he looks at the laptop
@@ -109,6 +122,8 @@ KN_IMAGE(ch5, ears_up);         // Kuni: her ears go up
 KN_IMAGE(ch5, towel_alone);     // Kuni alone in the bathroom, the wet towel in her hands
 KN_IMAGE(ch5, towel_alone_hurt);   // towel_alone, no smile: empty eyes, ears flat, the towel limp
 // 5.7 the workshop
+KN_IMAGE(ch5, yara_phone);      // Yara answers her parents, the phone at her ear: «да, мам.»
+KN_IMAGE(ch5, yara_smile);      // Yara smiles to her helmet after the call
 KN_IMAGE(ch5, irina_breaks);    // Irina stops painting, «Работа» buzzing in her pocket: «я тоже человек, блядь»
 KN_IMAGE(ch5, irina_snort);     // Irina snorts at Yara's joke, eyes still red: «…ужасно.»
 KN_IMAGE(ch5, workshop_yara);   // Yara at her table with the helmet, him next to her
@@ -133,6 +148,7 @@ KN_IMAGE(ch5, tab_tear);        // Yara tears a tab off the ad for the box
 KN_IMAGE(ch5, sketch_doodle);   // 5.5: he doodles ears and a tail at the counter, the sketchbook's seed
 KN_IMAGE(ch5, sketch_kuni);     // his sketch of Kuni, Yara points at the tail
 KN_IMAGE(ch5, kuni_sniff);      // Kuni sniffs his sleeve at home
+KN_IMAGE(ch5, kuni_sniff_twitch);   // the same, her tail lashing with motion lines («суп остыл»)
 // 5.8 daughter
 KN_IMAGE(ch5, blanket);         // evening: she tucks him in
 KN_IMAGE(ch5, blanket_bed);   // he lies fully on the bed under the blanket (the author: on `blanket` he hung over its edge)
@@ -142,9 +158,15 @@ KN_IMAGE(ch5, bedroom_door_bed);   // he asleep in the bed while she leaves (the
 KN_IMAGE(ch5, door_light);      // she is gone, a strip of warm light from the door, he looks at it
 // 5.9 Nika
 KN_IMAGE(ch5, awake_night);       // he lies awake in the dark bed: «Не спится» shown, not told (5.9)
+KN_IMAGE(ch5, awake_sketch);      // awake_night up close: the open sketchbook with Kuni's sketch on his chest (the night before Yara's shop: he finishes the ch4 draft)
+KN_IMAGE(ch5, night_sketch_aside);   // he lays the shut sketchbook on the nightstand
+KN_IMAGE(ch5, night_eyes_closed);    // tries to sleep
+KN_IMAGE(ch5, night_toss);           // tosses on his side
+KN_IMAGE(ch5, night_eyes_open);      // gives up: eyes open, «не спится» shown
 KN_IMAGE(ch5, nika_call);       // video call on the laptop screen
 KN_IMAGE(ch5, nika_call_laugh);   // the same call, she laughs out loud
 KN_IMAGE(ch5, nika_call_soft);    // the same call, a quiet warm smile, a faint blush
+KN_IMAGE(ch5, nika_call_twirl);   // «да просто… не знаю»: she twirls a strand of her bob, eyes away (NikaWatch «пикми»)
 KN_IMAGE(ch5, nika_call_skeptic); // the same call, flat unimpressed look, chin on her fist
 KN_IMAGE(ch5, nika_dorm);       // the call from further back: all of her on the dorm bed, dry noodles
 KN_IMAGE(ch5, kuni_plaid_door); // night: Kuni frozen in the study door with a plaid
@@ -154,6 +176,8 @@ KN_IMAGE(ch5, blanket_bed_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, door_hall_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, floor_talk_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, kuni_plaid_door_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, kuni_plaid_look_down);   // «Это не я»: she lowers her eyes to the plaid
+KN_IMAGE(ch5, kuni_plaid_exhale);   // 5.9 «Уснул»: she exhales, two fingers hold the bell still
 KN_IMAGE(ch5, oka_behind_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, paint_shop_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, plates_close);   // close-up (ArtDensityTest)

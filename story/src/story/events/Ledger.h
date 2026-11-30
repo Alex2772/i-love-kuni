@@ -9,7 +9,7 @@
  *   events. A scene that depends on a choice takes the Result as an argument.
  * - **Ledger**: the few things that accumulate across the whole game and are checked by thresholds far away:
  *   hidden bonds (`papikBondToKuni`, `kunisCharacterDevelopment`, … from docs/MECHANICS.md §3), the forbidden-name game, Papik's notes, Kuni's diary
- *   and the moments that chapter 9 recalls (none is ever erased).
+ *   and the moments that chapter 10 recalls (none is ever erased).
  *
  * The ledger is changed declaratively: an event type says what it does, and `Ledger::apply` does it.
  * ```cpp
@@ -198,7 +198,7 @@ private:
 };
 
 /**
- * @brief Moments of chapters 1–7 that come back: chapter 9 recalls them. None is ever erased: the only gap of the game
+ * @brief Moments of chapters 1–7 that come back: chapter 10 recalls them. None is ever erased: the only gap of the game
  * is the restart of «На краю контекста» (docs/STORY.md «Провалов памяти нет»).
  *
  * Naming (SCREAMING_SNAKE, read as a sentence about what happened; the editor's side panel shows the name as is):
@@ -235,7 +235,7 @@ enum class Moment {
     PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF,             // ch5 «Пять минут»: «а себе ты это сказать можешь?»
     KUNI_PRAISED_NITRO_RACE,                            // 🌙 «честно»: «классная, но сыровата» (the epilogue: he made it)
     KUNI_TRASHED_NITRO_RACE,                            // 🌙 «честно»: «говно» or «лагает» (the epilogue: he gave up programming)
-    // the ⭐ choices «against her» and the rest with a frame of their own: chapter 11 «Помнишь?» shows each (ch7/Remember.cpp)
+    // the ⭐ choices «against her» and the rest with a frame of their own: chapter 12 «Помнишь?» shows each (ch7/Remember.cpp)
     KUNI_STAYED_THE_MAID,                               // ch1: «ну давай», the grey dress in the mirror
     PAPIK_SNAPPED_GIVE_ME_THE_PHONE,                    // ch2: «отдай телефон» — «да пожалуйста»
     PAPIK_PEEKED_OVER_KUNIS_SHOULDER,                   // ch3: she saw him in the spoon
@@ -386,7 +386,7 @@ struct Ledger {
     Flags<Note> notes;
     Flags<Diary> diary;
     Flags<Habit> broken;   // habits the player broke
-    int flirts = 0;        // how many times he played back (jabbed, stayed, teased: `static constexpr bool flirt = true;` on the event); the night of chapter 9 needs Thresholds::nightFlirts
+    int flirts = 0;        // how many times he played back (jabbed, stayed, teased: `static constexpr bool flirt = true;` on the event); the night of chapter 10 needs Thresholds::nightFlirts
     int moves = 0;         // how many times he said «да» to Moscow (ch5, ch7: `static constexpr bool moves = true;` on the event)
     int strength = Strength::START;   // his click's base for the clickers, given by the fights he wins (`static constexpr int strength = +N;`)
     bool kuniDead = false;   // her death is decided (story::KuniDied, `static constexpr bool dead = true;`); never undone. events/KuniDies.cpp

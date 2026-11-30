@@ -20,7 +20,7 @@ KN_SANDBOX(debug_gestures) {
     co_await story::ch2Jabs(L);
     co_await story::ch2Meow(L, story::Ch1Result {});
     co_await story::ch1Name(L);
-    co_await story::ch1Clock(story::ch1::MaidFree {});
+    co_await story::ch1Clock();
     co_await story::inv2Mirror(L, story::Ch3Result { .advice = story::ch3::AdviceOwn {} });
 }
 

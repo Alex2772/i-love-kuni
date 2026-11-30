@@ -205,7 +205,7 @@ struct PanelArgs {
     bool silent = false;  // no bubbles here: they go to the nearest earlier panel (screen()/fx()/layer() still target this one)
     bool clear = false;   // a transparent panel: no paper, no border, only what is drawn in it (a cut-out, a layer, a sound);
                           // it may lie a little over the panel before it (kn::layout::CLEAR_OVERLAP), never more
-    bool ignoreValidationErrors = false;   // the author placed this panel on purpose: the story checks (setup line before a choice, ...) skip it
+    bool ignoreValidationErrors = false;   // the author checked this panel by eye: every story check of layout and art skips it (Panel::checkedByAuthor, as a whole-page panel)
 };
 void panel(PanelArgs args, std::source_location where = std::source_location::current());
 

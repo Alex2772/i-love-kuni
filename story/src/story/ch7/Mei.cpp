@@ -122,7 +122,7 @@ Scene<> meiItch(const Ledger& L, bool blocked) {
 
 }   // namespace
 
-Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) {
+Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party, bool risky) {
     using T = Thresholds;
     music("daily");   // the same calm music as in the whole route: she never changes her tone
     page(Transition::FADE);   // time passes (w15: поздно вечером, часы спустя)
@@ -143,7 +143,9 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party) 
     co_await narrate("Поздно вечером пишет Мэй. Впервые просит. Легко, будто зовёт в кино.",
                      Point { 0.22f, 0.5f }, 0.38f);   // narrower, a column in the taller strip (w33 e p54)   // over the shelves left of him: not on her face (FaceZoneTest)
     panel({ .rect = { 0, rows.caption, 1, rows.chat }, .bg = shoulder, .focus = MEI_CHAT, .zoom = warned ? MEI_CHAT_TALL_ZOOM : MEI_CHAT_STRIP_ZOOM });
-    screen(screens7::messenger("Мэй", { { "Мэй", "ой, слушай! давай вместе вложим? я уже вложила, смотри скрин" },
+    // he told her he takes risks (chapter 8, «инвестируешь?»): she picks it up, the seed comes back as the hook
+    screen(screens7::messenger("Мэй", { { "Мэй", risky ? "ой, слушай! ты же у нас рисковый) давай вместе вложим? я уже вложила, смотри скрин"
+                                                       : "ой, слушай! давай вместе вложим? я уже вложила, смотри скрин" },
                                         { "Мэй", "там 1% в день, и вывод в любой момент" },
                                         { "Мэй", "давай вместе, а? будет наш общий)" } }));
     co_await beat();

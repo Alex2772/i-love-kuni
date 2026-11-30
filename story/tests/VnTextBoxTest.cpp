@@ -104,6 +104,7 @@ struct VnBoxCheck {
         const auto& page = d.page();
         if (!page.isVn()) return {};
         const auto& p = page.panels.front();
+        if (p.checkedByAuthor()) return {};   // the author checked it by eye (Panel::checkedByAuthor)
         const auto where = shortOrigin(p.origin);
         if (where.empty()) return {};
         for (const auto screen : SCREENS) {

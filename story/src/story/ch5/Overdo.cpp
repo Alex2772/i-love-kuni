@@ -14,11 +14,11 @@ Scene<> ch5Overdo(Ledger& L) {
     // all in the study by day, she at his shoulder (wave 1 D: the door and the floor of Vera's room, not open yet, and a
     // black-haired him); «с Никой» — the reader has four women by now and needs the name
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::overdo_study, .focus = { 0.5208f, 0.4032f }, .zoom = 1.1041f });
-    co_await narrate("Третий час подряд за ноутом.", Point { 0.83f, 0.1f }, 0.3f);   // «подряд»: «третий час» read as 3 a.m. by a light window; a column, not a strip (w20 c reader)
+    co_await narrate("Третий час подряд за ноутом.", Point { 0.85f, 0.1522f }, 0.3f);   // «подряд»: «третий час» read as 3 a.m. by a light window; a column, not a strip (w20 c reader)
     // her jab clearly under the box: at 0.325 its top stood above it and it was read first (layout pass 1)
     // layout pass 2: on her side, under the box: from the left its tail ended in his head
     // split in two (reader review w11 c, both: eight lines in one cloud by her cheek)
-    co_await kuni(Say { .text = "снова с Никой переписываешься?", .at = Point { 0.325f, 0.2f }, .width = 0.27f, .tailAt = Point { 0.6f, 0.3f } });   // off her cheek (w12 f)
+    co_await kuni(Say { .text = "снова с Никой переписываешься?", .at = Point { 0.325f, 0.2f }, .width = 0.27f, .tailAt = Point { 0.6375f, 0.3375f } });   // off her cheek (w12 f)
     co_await kuni(Say { .text = "сам придумал, сам представил, сам возбудился?", .at = Point { 0.1925f, 0.7f }, .join = true, .width = 0.325f, .tailAt = Point { 0.3125f, 0.225f } });   // wider, so short: at 0.28 the Russian column (a syllable a line) rose over the box and ran down over the seam (layout pass 3); a bit narrower, it read as a strip (w13 c); up into the first one, no tail of its own: in English they stood apart with two tails (w16 c); lower: its first Russian line sat on the joint (w17 c)
 
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::overdo_study, .focus = { 0.58f, 0.22f }, .zoom = 2.f });

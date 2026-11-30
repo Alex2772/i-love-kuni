@@ -5,5 +5,5 @@
 
 KN_SANDBOX(debug_achievements) {
     for (const auto& a : story::achievements::ALL) kn::achievement(a);
-    co_await story::ch1Clock(story::ch1::MaidFree {});
+    co_await story::ch1Clock();
 }

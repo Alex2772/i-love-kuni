@@ -1,4 +1,4 @@
-// Chapter 10 «Прыгнуть ещё раз» (docs/chapters/07-jump.md): the four couples and him, the party (or the portrait loop), Barsuk
+// Chapter 11 «Прыгнуть ещё раз» (docs/chapters/07-jump.md): the four couples and him, the party (or the portrait loop), Barsuk
 // on the balcony, Irina, Yara's night, Mei's 1%, Nika's «приезжай» and Moscow, the clash of both routes, Kuni's chats.
 // Every fork the endings depend on is here; the scenes are in the other files of the folder (Parts.h).
 #include "Parts.h"
@@ -130,7 +130,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
                           const Ch5Result& ch5, const Ch6Result& ch6, const Inv2Result& inv2,
                           const Inv5Result& inv5) {
     using T = Thresholds;
-    co_await chapter({ .title = "Глава 10. Прыгнуть ещё раз" });
+    co_await chapter({ .title = "Глава 11. Прыгнуть ещё раз" });
     Ch7Result r;
 
     // 7.1 four couples and him: the invitation for a Friday three weeks ahead (the party itself is in the epilogues, the
@@ -158,7 +158,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
 
     // 7.6 Mei (not if he never answered her in ch3); «вложиться» → 7.6б → 💸 in Start.cpp
     if (!ch3.meiBlocked()) {
-        r.mei = co_await c7Mei(L, ch3, r.party);
+        r.mei = co_await c7Mei(L, ch3, r.party, ch5.meiRisky());
         if (r.invested()) co_return r;
     }
 

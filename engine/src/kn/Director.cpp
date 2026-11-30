@@ -478,8 +478,7 @@ namespace {
 bool isWholeArtPage(const Page& page) {
     if (page.chapterTitle || page.isVn() || page.blank || page.panels.size() != 1) return false;
     const auto& p = page.panels.front();
-    return p.rect.x <= 0.01f && p.rect.y <= 0.01f && p.rect.w >= 0.99f && p.rect.h >= 0.99f && !p.bg.empty() &&
-           p.layers.empty() && !p.screen && !p.fog && !p.vn;
+    return p.wholePage() && !p.bg.empty() && p.layers.empty() && !p.screen && !p.fog;
 }
 }   // namespace
 

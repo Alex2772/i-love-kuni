@@ -348,7 +348,7 @@ Analysis analyze(kn::Lang lang) {
             std::vector<OnPage> boxes;
             for (size_t pi = 0; pi < page.panels.size(); ++pi) {
                 const auto& p = page.panels[pi];
-                if (p.vn || p.bubbles.empty()) continue;
+                if (p.vn || p.bubbles.empty() || p.checkedByAuthor()) continue;   // the author's (Panel::checkedByAuthor)
                 const auto layout = kn::layout::layoutPanel(p, measure, art);
                 const auto where = shortOrigin(p.origin);
                 const auto part = partOf(where);

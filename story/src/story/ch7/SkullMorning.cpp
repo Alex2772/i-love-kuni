@@ -14,9 +14,9 @@ using namespace kn;
 namespace story {
 
 Scene<> skullMorning(const Ledger& L, SkullCause cause) {
-    // 💀 «Инструмент» comes right after «Глава 9. Кризис» (chapter 10 never happens), SELF_LOW after «Глава 10» (w1 F#11)
+    // 💀 «Инструмент» comes right after «Глава 10. Кризис» (chapter 11 never happens), SELF_LOW after «Глава 11» (w1 F#11)
     music("bad_end");   // docs/AUDIO.md: the 💀 morning is perfect and empty, not the warm `morning`
-    co_await chapter({ .title = "Глава 11. Утро" });
+    co_await chapter({ .title = "Глава 12. Утро" });
     if (cause == SkullCause::SELF_LOW) {   // for «Инструмент» the perfect tea was already in chapter 6
         page();
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::m_dry_window, .focus = { 0.5f, 0.45f } });
@@ -42,10 +42,10 @@ Scene<> skullMorning(const Ledger& L, SkullCause cause) {
         // her fading shown, not named: the last weeks again, in grey, each time a little less of her (j1, both readers:
         // «угасание заявлено, но не показано»). Each moment in its own small frame, in the order they happened: the
         // boxes over three equal strips read as a retelling (full-w7-I2 p27, muzhik30: «маленькие кадры тех моментов»)
-        // only what chapter 9 showed: the party is no longer in it (it is in the epilogues), the call with Irina is (wave r)
+        // only what chapter 10 showed: the party is no longer in it (it is in the epilogues), the call with Irina is (wave r)
         const auto& cold = img::ch7::kuni_cold;
         if (fading(L)) {
-            // the frames of chapter 9 themselves: the cut-off «а можно я сама решу» (FourCouples.cpp) and the «господин»
+            // the frames of chapter 10 themselves: the cut-off «а можно я сама решу» (FourCouples.cpp) and the «господин»
             // (Chapter7.cpp selfWarning), side by side, right first
             panel({ .rect = { 0.5f, 0, 0.5f, 0.32f }, .bg = img::ch7::phone_down, .focus = { 0.5f, 0.45f }, .zoom = 1.3f, .tone = Tone::MONO });
             // quotes, not a retelling: the pages are twenty back and the boxes said them again (full-w8-I2 p27, both readers)

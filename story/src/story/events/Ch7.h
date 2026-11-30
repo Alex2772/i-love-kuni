@@ -2,7 +2,7 @@
 
 /**
  * @file
- * @brief Events of folder `ch7/`: chapter 10 «Прыгнуть ещё раз», chapter 11 «Утро», the endings and epilogues.
+ * @brief Events of folder `ch7/`: chapter 11 «Прыгнуть ещё раз», chapter 12 «Утро», the endings and epilogues.
  * @details Docs: docs/chapters/07-jump.md, 08-morning.md, 09-epilogues.md, docs/MECHANICS.md §9. The first
  * alternative is the canon one.
  */

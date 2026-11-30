@@ -53,7 +53,7 @@ struct VisibleCheck {
                 return where + ": screen() on art without a `- screen:` box in docs/art, the screen stays blank";
             }
             const auto& s = *p.screen;
-            if (s.kind == kn::ScreenKind::PHONE || s.kind == kn::ScreenKind::CHAT ? s.notifications.empty() && s.title.empty()
+            if (s.kind == kn::ScreenKind::PHONE || s.kind == kn::ScreenKind::CHAT || s.kind == kn::ScreenKind::VIDEOS ? s.notifications.empty() && s.title.empty()
                                                 : s.lines.empty() && !s.cursor) {
                 return where + ": screen() with nothing on it";
             }

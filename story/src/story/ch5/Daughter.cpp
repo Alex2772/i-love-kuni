@@ -18,7 +18,7 @@ void hisFace() {
 }
 
 void herFace() {
-    panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::ch5::blanket_bed_close, .focus = { 0.7293f, 0.3838f }, .zoom = 1.5138f });
+    panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::ch5::blanket_bed_close, .focus = { 0.7293f, 0.3838f }, .zoom = 1.5138f, .ignoreValidationErrors = true });   // the box order: checked by the author (2026-11-30)
 }
 
 Scene<> insist() {

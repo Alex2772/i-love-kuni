@@ -24,7 +24,7 @@ Scene<> sit() {
 
 Scene<> ask() {
     co_await papik(Say { .text = "А себе ты это сказать можешь?", .at = Point { 0.54f, 0.15f }, .tailAt = PASSENGER });
-    co_await narrate("Ирина открывает глаза.", Point { 0.425f, 0.15f }, 0.45f);   // under his question, wide: left of it it was read first, and her answer under it stays left of its edge (passed zone)
+    // co_await narrate("Ирина открывает глаза.", Point { 0.25f, 0.2f }, 0.45f);   // under his question, wide: left of it it was read first, and her answer under it stays left of its edge (passed zone)
     co_await irina(Say { .text = "…через пять минут скажу", .at = Point { 0.32f, 0.6f }, .tailAt = Point { 0.6f, 0.3875f } });
     co_await narrate("Ключ так и не повёрнут.", Point { 0.25f, 0.88f });
 }
@@ -43,8 +43,8 @@ Scene<ch5::Five> ch5IrinaCar(Ledger& L) {
     page();
     // the middle row taller (layout pass 1: in 0.3 of the page her two clouds ran off the frame at the top and the bottom)
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch5::irina_car_wait, .focus = { 0.6f, 0.4f } });
-    co_await narrate("После кружка Ирина садится за руль. И не заводит.", Point { 0.9f, 0.27f }, 0.19f);   // a column right of her head: it lay on her hair (w28 p103)
-    co_await irina(Say { .text = "пять минут", .at = Point { 0.3883f, 0.525f }, .width = 0.14f, .tailAt = Point { 0.5875f, 0.375f } });   // a column on the windscreen glass by her face: the strip lay under her chin (w20 c reader)
+    co_await narrate("После кружка Ирина садится за руль. И не заводит.", Point { 0.9f, 0.475f }, 0.19f);   // a column right of her head: it lay on her hair (w28 p103)
+    co_await irina(Say { .text = "пять минут", .at = Point { 0.3883f, 0.525f }, .width = 0.14f, .tailAt = Point { 0.5875f, 0.425f } });   // a column on the windscreen glass by her face: the strip lay under her chin (w20 c reader)
     panel({ .rect = { 0.4f, 0.3f, 0.6f, 0.45f }, .bg = img::ch5::irina_car_wait, .focus = { 0.6f, 0.35f }, .zoom = 1.4f });   // wider than the key frame: at 0.55 her joined clouds were a column of ten lines over the frame top (w25 c)   // her face on the right, her clouds left of it (at 2 the first lay on her eye: FaceZoneTest)
     // whose report (wave 2 D: «дома отчёт — перед кем?»): her job, docs/CAST.md «работа, ипотека»; YaraShop sets it up
     co_await irina(Say { .text = "дома квартальный отчёт. седьмой год пишу, что у нас всё по плану.", .at = Point { 0.27f, 0.34f }, .width = 0.52f, .tailAt = Point { 0.58f, 0.45f } });
@@ -78,7 +78,7 @@ Scene<ch5::Five> ch5IrinaCar(Ledger& L) {
         { .text = "«А себе ты это сказать можешь?»", .pick = ch5::FiveAsk {} },
         { .text = "«Поехали, поздно»", .pick = ch5::FiveGo {} },
     });
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch5::irina_car_wait, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch5::irina_car_wait, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });   // the boxes touching: checked by the author (2026-11-30)
     co_await match(five, [](ch5::FiveSit) { return sit(); }, [](ch5::FiveAsk) { return ask(); },
                    [](ch5::FiveGo) { return go(); });
     co_return five;

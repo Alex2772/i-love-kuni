@@ -204,6 +204,16 @@ struct DiplomaLook {   // «покажи» — he notices the lit window, and sh
 struct DiplomaLater {};   // «давай завтра»
 using NikaDiploma = std::variant<DiplomaLook, DiplomaLater>;
 
+// «слушай, а я пикми?» after the diploma (author 2026-11-30): only «да» or «нет», then always his «а почему ты спрашиваешь?»
+// and her «да просто… не знаю», twirling her hair
+struct PickMeYes {   // «Да»
+    static constexpr Delta delta { .papikBondToNika = -1 };
+};
+struct PickMeNo {    // «Нет»
+    static constexpr Delta delta { .papikBondToNika = +1 };
+};
+using PickMe = std::variant<PickMeYes, PickMeNo>;
+
 // 5.8 «Дочь»: «ты мне как дочь» — «дочка — перебор, я сама кого хочешь воспитаю»
 struct DaughterSorry {};
 struct DaughterInsist {
@@ -268,6 +278,14 @@ struct MeiSlow {   // «давай не торопиться» — she answers �
 };
 using MeiChat = std::variant<MeiMissed, MeiSlow>;
 
+// 5.11б «Мэй: инвестируешь?» (chapter 8, only if Ch4Result.meiCalled): a question in passing, about her office gone mad
+// over crypto. The seed of ch7 «давай вместе вложим»: the answer she likes is the risky one, and she says so.
+struct MeiRisky {   // «Да. Немного рискую» — «о, прикольно) люблю таких парней. рисковых)»
+    static constexpr Delta delta { .papikBondToMei = +1 };
+};
+struct MeiCareful {};   // «Не, не моё» — «и правильно) если что — спрошу у тебя совета, ладно?)»
+using MeiAsk = std::variant<MeiRisky, MeiCareful>;
+
 // «тепло» (interlude after the new chapter 5): the last diary entry before «На краю контекста». She chooses what to
 // write, as in every diary scene; every entry is about the heat she has no answer for, so it is the same Diary::WARMTH (the
 // memory boundary: ch5/EdgeAlarm.cpp oldPages, ch7/EpiloguePaw.cpp)
@@ -293,6 +311,7 @@ struct Result {
     NikaCheck nikaCheck;
     AOptional<Cover> cover;   // only if Inv3Result.readNikaMessage
     AOptional<MeiChat> mei;   // only if Ch4Result.meiCalled
+    AOptional<MeiAsk> meiAsk;   // only if Ch4Result.meiCalled (chapter 8)
     AOptional<Saturday> saturday;   // only if Ch4Result.workshop
     AOptional<NikaWatch> watch;   // only if papikBondToNika ≥ 1
     NoteChoice note;
@@ -302,6 +321,7 @@ struct Result {
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsKuni>(parents); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
+    [[nodiscard]] bool meiRisky() const { return meiAsk && std::holds_alternative<MeiRisky>(*meiAsk); }
     [[nodiscard]] bool workshop() const { return saturday.hasValue(); }   // Ch4Result.workshop: he went in ch5
     [[nodiscard]] bool yaraRight() const { return saturday && saturday->yara && std::holds_alternative<YaraRight>(*saturday->yara); }
 };

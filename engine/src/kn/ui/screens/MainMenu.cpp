@@ -210,6 +210,7 @@ void GameWindow::showChoices(const std::vector<AString>& options) {
         return;
     }
     _<AViewContainer> list = Vertical {};
+    _<AView> runawayArena;   // the runaway button lives over the whole overlay (ui::RunawayButton)
     const bool vn = mDirector.page().isVn();   // the VN mode of the interlude «На краю контекста»: another menu
     for (size_t i = 0; i < options.size(); ++i) {
         if (player) {
@@ -226,7 +227,9 @@ void GameWindow::showChoices(const std::vector<AString>& options) {
                             : mDirector.pages().empty() ? kn::Pov::PAPIK
                                                         : mDirector.pages().back().pov;
         if (const int dodges = mDirector.runawayDodges(i); dodges > 0) {
-            list->addView(ui::runawayButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov, hintOf(i), dodges));
+            auto runaway = ui::runawayButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov, hintOf(i), dodges);
+            list->addView(std::move(runaway.slot));
+            runawayArena = std::move(runaway.arena);
             continue;
         }
         list->addView(ui::mangaButton(mFont, shown(options[i]), [this, i] { chooseOption(i); }, pov, hintOf(i)));
@@ -245,7 +248,9 @@ void GameWindow::showChoices(const std::vector<AString>& options) {
             mFont, FontSize { 15_pt }, TextColor { ui::DIM_TEXT }, ATextAlign::CENTER, Expanding { 1, 0 },
             Margin { 8_dp, 0, 4_dp, 0 } });
     }
-    setOverlay(Stacked { ui::centeredScroll(list) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { AColor(0, 0, 0, vn ? 0.15f : 0.35f) } });
+    _<AViewContainer> overlay = Stacked { ui::centeredScroll(list) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { AColor(0, 0, 0, vn ? 0.15f : 0.35f) } };
+    if (runawayArena) overlay->addView(std::move(runawayArena));
+    setOverlay(std::move(overlay));
 }
 
 void GameWindow::showPlayerChoice(const std::vector<AString>& options) {

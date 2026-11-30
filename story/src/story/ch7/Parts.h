@@ -17,21 +17,21 @@ inline bool fading(const Ledger& L) { return L.bonds.kunisCharacterDevelopment <
 /// In ch5 «Родители» he told mum «у меня есть девушка… Куни». His mum remembers it even when ch6 took the moment from Kuni.
 inline bool toldMumHerName(const Ledger& L) { return L.moments.has(Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI) || L.diary.has(Diary::PARENTS); }
 
-// Chapter 10 «Прыгнуть ещё раз» (docs/chapters/07-jump.md)
+// Chapter 11 «Прыгнуть ещё раз» (docs/chapters/07-jump.md)
 kn::Scene<> c7FourCouples(Ledger& L);                                           // 7.1 + the ■■■■ of the chapter
 kn::Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4);               // 7.1 ⭐ party / 🖼 portrait loop
 kn::Scene<> c7Portrait(const Ledger& L, int streak);                                             // 🖼 he paints Kamori again
 kn::Scene<> c7Film();                                                          // 7.1 «не пойду»: the film at home tonight
 kn::Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit);          // 7.4 Irina's video call (she smokes on her balcony; she doesn't)
 kn::Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4);            // 7.5 ⭐⭐ the helmet on his balcony, at night
-kn::Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party);   // 7.6 ⭐ «1% в день» (+ 7.6б)
+kn::Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party, bool risky = false);   // risky: ch5 «инвестируешь?» — «да»   // 7.6 ⭐ «1% в день» (+ 7.6б)
 kn::Scene<ch7::Moscow> c7Nika(Ledger& L);                                       // 7.7 ⭐⭐ «приезжай»
 kn::Scene<ch7::Meow> c7Moscow(Ledger& L);                                       // 7.8 Moscow, ⭐ «кто это?»
 kn::Scene<> c7Clash(bool moscow);                                               // 7.9 (Irina's video call) «ты Яре то же самое говорил?»; Nika's story from the bridge only after Moscow
 kn::Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, const Ch6Result& ch6,
                     Flags<ch7::Chat> chats);                                    // 7.10 💬 how the chats ended
 
-// Chapter 11 «Утро» (docs/chapters/08-morning.md)
+// Chapter 12 «Утро» (docs/chapters/08-morning.md)
 kn::Scene<> c8Quiet(Ledger& L);                                                          // 8.1 the rain has stopped
 kn::Scene<> c8Clock(const Ledger& L);                                                          // 8.2 03:48, 03:49
 kn::Scene<> c8Porch(const Ledger& L);                                                          // 8.3 «тут хорошо» — «тут ты»

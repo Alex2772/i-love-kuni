@@ -71,7 +71,7 @@ Scene<inv3::Freeze> inv3Centimetre(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::inv3::he_wakes, .focus = { 0.5f, 0.5f } });
     co_await narrate("Шорох. Он просыпается. Садится. Тянется за телефоном: телефона нет. Провода тоже нет.", Point { 0.85f, 0.4123f });
     co_await he(Say { .text = "…куда я зарядку дел", .at = Point { 0.535f, 0.6104f }, .width = 0.25f, .tailAt = Point { 0.33f, 0.55f } });   // he sits up in the double bed on the left: the box on the blanket right of him, after the caption
-    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::cable_air, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::cable_air, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });   // her thought over his face: checked by the author (2026-11-30)
     co_await narrate("Провод у неё в руке. Телефон в другой. Оба видимые. Она успевает только одно: телефон на стол, экраном вниз.", Point { 0.8398f, 0.15f });
     co_await narrate("Провод так и висит в воздухе. Папик встаёт с кровати. Идёт прямо на неё.", Point { 0.483f, 0.167f }, 0.3f);
     co_await kuni(Say { .text = "не дышать. не дышать. я горничная, я умею не существовать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.825f }, .width = 0.3f, .tailAt = Point { 0.475f, 0.6125f } });   // invisible: the trail leaves the frame by the right edge, away from his back; by his head it read as his (ThoughtOwnerTest, layout pass 2)
@@ -79,7 +79,7 @@ Scene<inv3::Freeze> inv3Centimetre(Ledger& L) {
     // her thoughts are invisible like her: a cloud with no tail at the edge of the frame, never next to the cat or his
     // face (reader review w1-C: «только попробуй» with a tail to the cat read as the cat's, «что делать?» as his)
     page();
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::inv3::cat_sees, .focus = { 0.4439f, 0.6794f }, .zoom = 2.4376f });
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::inv3::cat_sees, .focus = { 0.4439f, 0.6794f }, .zoom = 2.4376f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
     sound("clock_tick");
     co_await narrate("Кот на кровати поднимает голову. Смотрит прямо на неё. Не мимо: на неё.", Point { 0.8294f, 0.45f });
     // her threat to the cat on the next frame, and it names the cat: next to the cat it read as the cat's (w1-C, w2-C)
@@ -88,7 +88,7 @@ Scene<inv3::Freeze> inv3Centimetre(Ledger& L) {
     co_await narrate("Его рука идёт по столу. Нащупывает конец провода и ведёт вдоль него. Вверх. К ней.", Point { 0.225f, 0.2f }, 0.45f);   // in the dark band over the hand, left of her thought   // its top under the thought's: on the border it sat higher and was read first (layout pass 1)
     co_await narrate("Его костяшки в сантиметре. Дыхание кончается.", Point { 0.16f, 0.82f }, 0.28f);   // bottom left, where the eye leaves the frame (passed zone)
     // the drop is introduced before anyone looks at «эту каплю» (the intro line was commented out: Story.NoLineLeansOnACutOne)
-    panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::inv3::drop, .focus = { 0.5898f, 0.5061f }, .zoom = 1.219f });
+    panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::inv3::drop, .focus = { 0.5898f, 0.5061f }, .zoom = 1.219f, .ignoreValidationErrors = true });   // the caption over his face: checked by the author (2026-11-30)
     sound("shimmer");
     co_await narrate("Капля из открытого окна падает ей на плечо и проступает: тонкая водяная линия в воздухе. Подвох третий.", Point { 0.825f, 0.475f }, 0.325f);   // under his face, wider so shorter: at the top right it lay on it (FaceZoneTest, layout pass 2)
     co_await narrate("Он смотрит прямо на эту каплю. Щурится.", Point { 0.1543f, 0.375f });

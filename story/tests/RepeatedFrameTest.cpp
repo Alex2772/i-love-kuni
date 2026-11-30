@@ -67,11 +67,12 @@ struct RepeatedFrameCheck {
         frames.clear();
         if (page.isVn() || page.chapterTitle || page.minigame) return {};   // not a manga page: the run breaks
         for (const auto& p : page.panels) {
-            if (!p.bg.empty()) frames.push_back(Frame::of(p));
+            // a frame the author checked by eye (Panel::checkedByAuthor) neither repeats nor makes a run
+            if (!p.bg.empty() && !p.checkedByAuthor()) frames.push_back(Frame::of(p));
         }
         if (at < MAX_RUN + 1) return {};
         for (const auto& p : page.panels) {
-            if (p.bg.empty()) continue;
+            if (p.bg.empty() || p.checkedByAuthor()) continue;
             const auto frame = Frame::of(p);
             const auto onPage = [&](size_t i) {
                 return std::ranges::any_of(pages[i], [&](const Frame& f) { return f.sameAs(frame); });

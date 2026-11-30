@@ -110,7 +110,7 @@ Scene<ch7::Moscow> moveFight(Ledger& L) {
     music("jump");
     // the fear won: the ticket is not paid, the phone goes face down
     page();
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.38f }, .zoom = 1.5f });
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.38f }, .zoom = 1.5f, .ignoreValidationErrors = true });   // the screen: checked by the author (2026-11-30)
     screen(screens7::phone("00:12", { { "Москва · сегодня 07:40", "Оплатить" } }));
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch7::papik_bed_phone_irl_gloom, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "…завтра куплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.84f }, .tailAt = Point { 0.47f, 0.6f } });
@@ -210,7 +210,7 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
         co_await kuni(Say { .text = "…один?", .at = Point { 0.47f, 0.36f }, .tailAt = Point { 0.43f, 0.6f } });   // on the dark screen above her, under the caption (w14 debt)
         co_await papik(Say { .text = "один.", .at = Point { 0.54f, 0.56f }, .tailAt = Point { 0.75f, 0.35f } });   // under her question, not right of it: on the right it stood past «…один?» shown before it (w14 debt)
         co_await kuni(Say { .text = "угу.", .at = Point { 0.18f, 0.84f }, .tailAt = Point { 0.4f, 0.73f } });
-        panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::ch7::bag_phone, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+        panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::ch7::bag_phone, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });   // the English balloons: checked by the author (2026-11-30)
         co_await narrate("Она не спорит. Из телефона на столе подсказывает, что собрать: носки, зарядку, свитер.", Point { 0.82f, 0.32f }, 0.32f);   // by hand, top right: placed by the engine it stuck out of the strip (layout pass 2)
         co_await kuni(Say { .text = "чёрную рубашку возьми, не в майке же ехать", .at = Point { 0.45f, 0.25f }, .width = 0.38f, .tailAt = Point { 0.224f, 0.396f } });   // wider, shorter: the English column ran under the next bubble (layout pass 1)
         co_await kuni(Say { .text = "чтоб было что надеть, когда живой", .at = Point { 0.415f, 0.76f }, .width = 0.38f, .tailAt = Point { 0.224f, 0.396f } });

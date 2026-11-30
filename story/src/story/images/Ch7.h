@@ -2,7 +2,7 @@
 
 #include <kn/Story.h>
 
-/// Chapter 10 «Прыгнуть ещё раз». Files: data/img/ch7/, prompts and layout hints: docs/art/ch7.md.
+/// Chapter 11 «Прыгнуть ещё раз». Files: data/img/ch7/, prompts and layout hints: docs/art/ch7.md.
 namespace story::img::ch7 {
 
 // 7.1 four couples and him, «подержи это», the phone rule (v4: she is seen only through the phone screen)
@@ -98,7 +98,7 @@ KN_IMAGE(ch7, phone_bridge);  // «мяу» on his phone (screen: the engine)
 // 7.10 Kuni's chats
 KN_IMAGE(ch7, kuni_chats);    // she shows him her phone (screen: the engine)
 
-// chapter 11 «Утро» (m_*)
+// chapter 12 «Утро» (m_*)
 KN_IMAGE(ch7, m_dry_window);
 KN_IMAGE(ch7, m_tea_two_spoons);
 KN_IMAGE(ch7, m_clock_cat);

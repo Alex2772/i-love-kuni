@@ -131,6 +131,7 @@ struct BubbleOrderCheck {
         for (size_t pi = 0; pi < panels.size(); ++pi) {
             const auto& p = panels[pi];
             if (p.bubbles.empty() && !p.screen) continue;
+            if (p.checkedByAuthor()) continue;   // the author checked it by eye (Panel::checkedByAuthor)
             auto key = keyOf(p);
             auto it = state->errors.find(key);
             if (it == state->errors.end()) {
@@ -142,10 +143,9 @@ struct BubbleOrderCheck {
                     state->art);
                 // a panel with a box the author placed by hand (`.at`, `--edit`) is the author's decision: the pace, the
                 // pauses and the power between the boxes are set by their places, the reading order and the overlaps
-                // are not the checks' to argue with (nor is a panel marked `.ignoreValidationErrors`). Panels placed
-                // by the engine keep both checks.
-                const bool placedByHand = !checkHandPlaced && (p.ignoreValidationErrors ||
-                    std::any_of(p.bubbles.begin(), p.bubbles.end(), [](const kn::Bubble& b) { return b.at.hasValue(); }));
+                // are not the checks' to argue with. Panels placed by the engine keep both checks.
+                const bool placedByHand = !checkHandPlaced &&
+                    std::any_of(p.bubbles.begin(), p.bubbles.end(), [](const kn::Bubble& b) { return b.at.hasValue(); });
                 AString error = offPageError(p, layout);
                 // the English reader gets the same boxes with longer words: a narrow box the Russian line fits grows
                 // taller than its panel in English (reader review full-w10 b EN p19 «Everyone cracks up…», p55 «After
@@ -180,11 +180,11 @@ struct BubbleOrderCheck {
                 }
                 if (error.empty() && !placedByHand) {
                     error = kn::layout::bubbleOrderError(p, layout);
-                    const bool hand = p.ignoreValidationErrors ||
+                    const bool hand =
                         std::any_of(p.bubbles.begin(), p.bubbles.end(), [](const kn::Bubble& b) { return b.at.hasValue(); });
                     if (error.empty() && !hand) error = kn::layout::bubbleOverlapError(p, layout);
                 }
-                if (error.empty() && !p.ignoreValidationErrors) error = kn::layout::sfxCoverError(p, layout, [](const kn::Bubble& b) {
+                if (error.empty()) error = kn::layout::sfxCoverError(p, layout, [](const kn::Bubble& b) {
                     return !GameView::onomatopoeiaKey(b);   // a picture of the lettering is not turned
                 });
                 // the same panel laid out again must give the same boxes (screenshot #5: the bubble stood under
@@ -513,8 +513,8 @@ struct PassedZoneCheck {
         for (const auto& p : d.page().panels) {
             if (p.bubbles.size() < 2 || p.vn || !state->seen.insert(keyOf(p)).second) continue;
             // a whole page drawn with its own frames in one picture (ch4/lazy_wakes): the zone of a box ends at a frame
-            // this check can't see, the author marks such a panel
-            if (p.ignoreValidationErrors) continue;
+            // this check can't see; the author checked it by eye (Panel::checkedByAuthor)
+            if (p.checkedByAuthor()) continue;
             auto layout = kn::layout::layoutPanel(
                 p,
                 [&](const kn::Bubble& b, float panelWidth, float pageWidth) {

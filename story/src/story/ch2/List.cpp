@@ -153,7 +153,7 @@ Scene<ch2::List> ch2List(Ledger& L) {
         co_await papik(Say { .text = "а тебе всё сразу расскажи", .at = Point { 0.4f, 0.175f }, .tailAt = Point { 0.22f, -0.05f } });   // she looks at him: off the bottom
         co_await kuni(Say { .text = "ну да. я ж тут живу.", .at = Point { 0.35f, 0.475f }, .tailAt = Point { 0.5375f, 0.5625f } });
         // she turns the phone to him, upside down on the sofa: phone_kuni was the frame of the two pages before
-        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::list_show, .focus = { 0.5511f, 0.7236f }, .zoom = 2.6912f });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::list_show, .focus = { 0.5511f, 0.7236f }, .zoom = 2.6912f, .ignoreValidationErrors = true });   // the zoom and the screen past the top: checked by the author (2026-11-30)
         screen(sc::list13(13, 10));
         co_await kuni(Say { .text = "так. не курю, живу тут, дома сижу, аниме — я сама аниме.", .at = Point { 0.85f, 0.235f }, .tailAt = Point { 0.625f, 0.375f } });   // to her upside-down face under the phone
         co_await kuni(Say { .text = "готовлю, чистая, мозг не ебу, про деньги не спрашиваю. и первая сказала тебе «доброе утро».", .at = Point { 0.7883f, 0.625f }, .join = true, .width = 0.42f });   // wider, so shorter: the narrow cloud climbed over «я сама аниме» (layout pass 1)

@@ -131,7 +131,7 @@ Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair&
 
     // co_await narrate("«Мама». Руки заняты. Громкую связь он жмёт локтем.", Point { 0.5f, 0.85f }, 0.92f);
 
-    panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::ch5::phone_speaker, .focus = { 0.5091f, 0.5711f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::ch5::phone_speaker, .focus = { 0.5091f, 0.5711f }, .zoom = 1.3f, .ignoreValidationErrors = true });   // the boxes touching: checked by the author (2026-11-30)
     music("tension");
     co_await mom(Say { .text = "ну как ты там? нашёл кого-нибудь?", .at = Point { 0.75f, 0.1979f }, .tailAt = Point { 0.7f, 0.6125f } });   // a bit lower, off the long caption of the towel frame above, now on the right (w16 c)
     co_await mom(Say { .text = "когда уже настоящую найдёшь?", .at = Point { 0.425f, 0.375f }, .join = true, .tailAt = Point { 0.7f, 0.225f } });   // joined to her first line: one voice, one tail (w13 c)
@@ -146,7 +146,7 @@ Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair&
                                   : "«Настоящую».", Point { 0.88f, 0.62f }, 0.22f);
 
     const auto answer = co_await choose<ch5::ParentsAnswer>(L, {
-        { .text = "Отшутиться и уйти к себе", .pick = ch5::ParentsJoke {} },
+        { .text = "Отмахнуться и уйти к себе", .pick = ch5::ParentsJoke {} },
         { .text = "«У меня есть девушка»", .pick = ch5::ParentsGirlfriend {} },
         { .text = "Сбросить", .pick = ch5::ParentsDrop {} },
     });

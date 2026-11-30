@@ -105,6 +105,12 @@ KN_IMAGE(ch4, cat_mantel);
 KN_IMAGE(ch4, door_knock);
 KN_IMAGE(ch4, door_knock_sweat);   // manpu: cold sweat at the door
 KN_IMAGE(ch4, portrait_study);   // EveningPortrait: Kamori on the easel
+KN_IMAGE(ch4, portrait_study_sketch);   // portrait_study with the open sketchbook of ch5/sketch_kuni on the side table (seed)
+KN_IMAGE(ch4, study_sketchbook);   // the sketchbook of portrait_study_sketch up close, by «ты опять не про меня»
+KN_IMAGE(ch4, study_sketchbook_shut);   // he slaps the sketchbook shut before Kuni shows up at the door
+KN_IMAGE(ch4, study_draw_kamori);   // he pencils Kuni in the sketchbook, Kamori's canvas looms behind
+KN_IMAGE(ch4, study_startle);   // her bell from the corridor: he snaps to the door, sweat drop
+KN_IMAGE(ch4, study_rest_glance);   // 4.6б: tired after the airbrush, reaching for the shut sketchbook
 KN_IMAGE(ch4, kuni_wet_door);
 KN_IMAGE(ch4, kuni_wet_room);   // NotReal: behind her closed door, in her own room
 

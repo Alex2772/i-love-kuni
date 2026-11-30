@@ -5,6 +5,7 @@
 
 #include <kn/Director.h>
 #include <kn/Registry.h>
+#include <kn/Story.h>
 #include <story/Entry.h>
 #include <story/ch7/Parts.h>
 
@@ -74,6 +75,10 @@ std::map<std::string, story::Moment> momentsByName() {
 
 kn::Scene<> runRemember(story::Ledger L) {   // by value: lives in the coroutine frame
     co_await story::c8Remember(L, story::Ch5Result {}, story::Ch6Result {});
+    // the story reads on after the montage: a last frame alone on its page (a whole-page picture, its lines all at
+    // once) is clicked through on the way, as in the game
+    kn::page();
+    co_await kn::narrate("…");
 }
 
 /// The art the montage shows (MONO frames only: the memories), and whether any of it is struck through.

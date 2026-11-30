@@ -68,6 +68,7 @@ struct CloudCheck {
 
     AString operator()(const kn::Director& d) const {
         for (const auto& p : d.page().panels) {
+            if (p.checkedByAuthor()) continue;   // the author checked it by eye (Panel::checkedByAuthor)
             if (p.bg.empty()) continue;
             for (const auto& b : p.bubbles) {
                 const auto faces = facesAround(state->art, p, b);

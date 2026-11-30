@@ -19,7 +19,7 @@ Scene<Ch1Result> chapter1(Ledger& L) {
     co_await ch1Night(r.lap);
     L.add({ .papikSelfCare = +1 });   // 1.6: he falls asleep on the sofa, not at the laptop
     r.maid = co_await ch1Morning(L, r.name);
-    co_await ch1Clock(r.maid);
+    co_await ch1Clock();
     co_return r;
 }
 

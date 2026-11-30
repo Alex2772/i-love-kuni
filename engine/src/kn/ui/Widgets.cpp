@@ -4,6 +4,7 @@
 #include <AUI/Layout/AStackedLayout.h>
 #include <array>
 #include <chrono>
+#include <random>
 #include <AUI/Platform/AWindow.h>
 #include <AUI/Render/IRenderer.h>
 #include <AUI/Util/UIBuildingHelpers.h>
@@ -18,6 +19,7 @@
 
 using namespace declarative;
 using namespace ass;
+using namespace std::chrono_literals;
 
 namespace kn::ui {
 
@@ -69,40 +71,100 @@ _<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> 
         };
 }
 
-_<AView> runawayButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov, AString hint, int dodges) {
+namespace {
+
+/// The place of a runaway button in the list of choices: as big as the button, empty. Tells the arena when it moves.
+class RunawaySlot : public AView {
+public:
+    explicit RunawaySlot(_<AView> button) : mButton(std::move(button)) {}
+
+    glm::ivec2 onIntrinsicMeasure(AConstraints constraints) override { return mButton->measure(constraints); }
+    AMinMaxAxis onComputeIntrinsicMinMaxAxis(int height) override { return mButton->computeMinMaxAxis(height); }
+    void onLayout(glm::ivec2 size) override {
+        AView::onLayout(size);
+        emit laidOut;
+    }
+
+    emits<> laidOut;
+
+private:
+    _<AView> mButton;
+};
+
+/// Transparent, as big as the overlay: the runaway button is placed here by hand, on its slot until the first jump, then
+/// wherever it ran. A container takes clicks only through its children, so everything around the button stays clickable.
+class RunawayArena : public AViewContainer {
+public:
+    RunawayArena(_<AView> button, _<RunawaySlot> slot) : mButton(std::move(button)), mSlot(std::move(slot)) {
+        addView(mButton);
+        AObject::connect(mSlot->laidOut, this, [this] {
+            // follow the slot until the first jump; only on a real move, or layouts would chase each other every frame
+            if (!mSpot && mButton->getPosition() != slotPosition()) requestLayout();
+        });
+    }
+
+    /// Out of the way, along both axes: the farthest of a few random spots from where it stands now (the pointer is on it).
+    void jump() {
+        const glm::vec2 room = glm::vec2(getSize() - mButton->getSize()) - 2.f * EDGE;
+        if (room.x <= 0 || room.y <= 0) return;
+        const glm::vec2 from = glm::vec2(mButton->getPosition());
+        std::uniform_real_distribution<float> unit(0.f, 1.f);
+        glm::vec2 best = from;
+        for (int i = 0; i < 12; ++i) {
+            const glm::vec2 spot = EDGE + glm::vec2 { unit(mRandom), unit(mRandom) } * room;
+            if (glm::distance(spot, from) > glm::distance(best, from)) best = spot;
+        }
+        mSpot = glm::ivec2(best);
+        requestLayout();
+    }
+
+    void onLayout(glm::ivec2 size) override {
+        AViewContainer::onLayout(size);
+        const glm::ivec2 buttonSize = mSlot->getSize();
+        // on its slot until it runs; afterwards kept inside when the window shrinks
+        const glm::ivec2 at = mSpot ? glm::clamp(*mSpot, glm::ivec2(0), glm::max(glm::ivec2(0), size - buttonSize))
+                                    : slotPosition();
+        mButton->layout(at, buttonSize);
+    }
+
+private:
+    static constexpr float EDGE = 16.f;   // px off the edges of the overlay
+    _<AView> mButton;
+    _<RunawaySlot> mSlot;
+    AOptional<glm::ivec2> mSpot;
+    std::minstd_rand mRandom { std::random_device {}() };
+
+    glm::ivec2 slotPosition() const { return mSlot->getPositionInWindow() - getPositionInWindow(); }
+};
+
+}   // namespace
+
+RunawayButton runawayButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov, AString hint, int dodges) {
     struct State {
         int left;
-        size_t jumps = 0;
         std::chrono::steady_clock::time_point lastJump {};   // a finger tap is «enter», «pressed» and «clicked» at once: one jump
         std::function<void()> onClick;
     };
     auto state = std::make_shared<State>(State { .left = dodges, .onClick = std::move(onClick) });
-    auto spacer = _new<AView>();
-    spacer->setFixedSize({ 0, 1 });
-    _<AViewContainer> row = Horizontal { spacer } AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, MinSize { 400_dp, {} } };   // room to run along
     // while it still runs a click only makes it jump
     auto button = mangaButton(font, std::move(text), [state] {
         if (state->left <= 0) state->onClick();
     }, pov, std::move(hint));
-    auto run = [state, spacer, button, rowPtr = row.get()] {
+    auto slot = _new<RunawaySlot>(button) AUI_OVERRIDE_STYLE { Margin { 4_dp } };   // the button's own margin
+    auto arena = _new<RunawayArena>(button, slot) AUI_OVERRIDE_STYLE { Expanding() };
+    auto run = [state, arenaPtr = arena.get()] {
         if (state->left <= 0) return;
         const auto now = std::chrono::steady_clock::now();
-        if (now - state->lastJump < std::chrono::milliseconds(250)) return;
+        if (now - state->lastJump < 250ms) return;
         state->lastJump = now;
-        constexpr std::array FRACTIONS = { 1.0f, 0.0f, 0.78f, 0.12f, 0.95f };   // far from where it was, never one place
-        const auto parent = rowPtr->getParent();
-        const int room = parent ? std::min(rowPtr->getWidth(), parent->getWidth()) : rowPtr->getWidth();
-        const float slack = float(std::max(0, room - button->getWidth() - 8));
-        spacer->setFixedSize({ int(slack * FRACTIONS[state->jumps++ % std::size(FRACTIONS)]), 1 });
         --state->left;
+        arenaPtr->jump();
     };
-    AObject::connect(button->mouseEnter, row, run);
-    AObject::connect(button->clicked, row, run);
-    AObject::connect(button->pressed, row, [run](APointerIndex index) {
-        if (index.isFinger()) run();   // the tap: out from under the finger before it lets go
-    });
-    row->addView(button);
-    return row;
+    // both, for sure: the hover on a PC, the press of a finger on a phone (and of a mouse that came without a hover)
+    AObject::connect(button->mouseEnter, arena, run);
+    AObject::connect(button->pressed, arena, [run](APointerIndex) { run(); });
+    AObject::connect(button->clicked, arena, run);
+    return { .slot = std::move(slot), .arena = std::move(arena) };
 }
 
 namespace {

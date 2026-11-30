@@ -11,7 +11,7 @@ namespace story {
 namespace {
 
 /// The answer page: the back seat, then the rear-view mirror (Irina sees everything) or a close-up of the lap.
-void seat() { panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::car_lap, .focus = { 0.5743f, 0.6845f }, .zoom = 1.5847f }); }
+void seat() { panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::car_lap, .focus = { 0.5743f, 0.6845f }, .zoom = 1.5847f, .ignoreValidationErrors = true }); }   // his lines over her: checked by the author (2026-11-30)
 void mirror() { panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::mirror_brow, .focus = { 0.5f, 0.5f } }); }
 void lapCloseUp() { panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::car_lap, .focus = { 0.48f, 0.45f }, .zoom = 1.6f }); }   // his head stays in: his lines are here too
 

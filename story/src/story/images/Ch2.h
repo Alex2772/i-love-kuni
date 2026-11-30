@@ -69,6 +69,7 @@ KN_IMAGE(ch2, card_his);    // his hand holds a card face down
 
 KN_IMAGE(ch2, cs_lime_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, ear_scratch_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch2, ear_bite_close);      // close-up: both faces and the finger in her teeth
 KN_IMAGE(ch2, group_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, list_upside_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, irina_photo);   // 2.3б: his photo of Irina at his hood in the workshop («у тебя есть сестра? покажи»)

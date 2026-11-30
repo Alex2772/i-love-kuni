@@ -44,10 +44,15 @@ inline ass::BackgroundImage kuniTexture(AStringView url) {
 _<AView> mangaButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov = kn::Pov::PAPIK,
                      AString hint = {});
 
-/// A mangaButton that runs away (kn::runaway): it is a row wider than the button, and the button jumps along it when the
-/// cursor comes, when it is clicked or when a finger taps it. `dodges` times; after that the button is a plain one and
-/// `onClick` fires. A touch tap is a «pseudo-click»: the button jumps out from under the finger, nothing is picked.
-_<AView> runawayButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov, AString hint, int dodges);
+/// A mangaButton that runs away (kn::runaway), Doki Doki style: it jumps anywhere over the choice overlay, along both
+/// axes, when the cursor comes (PC), when a finger presses it (phone) or when it is clicked. `dodges` times; after that
+/// it stays where it landed, a plain button, and `onClick` fires. A touch tap is a «pseudo-click»: the button jumps out
+/// from under the finger, nothing is picked.
+struct RunawayButton {
+    _<AView> slot;    // keeps the button's place in the list of choices
+    _<AView> arena;   // transparent, over the whole overlay: the button itself lives here; only the button takes clicks
+};
+RunawayButton runawayButton(const ass::Font& font, AString text, std::function<void()> onClick, kn::Pov pov, AString hint, int dodges);
 
 /// A line of the VN menu (kn::vn() screens): a dark translucent bar with a pale frame, like the VN text box.
 _<AView> vnButton(const ass::Font& font, AString text, std::function<void()> onClick);

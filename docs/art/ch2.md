@@ -719,6 +719,14 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 - papik: 0.62 0.50
 - prompt: the same as the first image.
 
+### ear_bite_close
+Крупный план `ear_bite` для ch2/Meow.cpp:58: на zoom общего плана было мыло, а его голова не влезала в кадр, и «ты меня укусила» висело на ней одной (автор, 2026-11-30: «перерисуй»). Оба лица и палец в зубах.
+- gen: closeup ear_bite 0.3600 0.0500 0.4800 0.5270
+- time: evening
+- refs: docs/characters/kuni/kuni-face.png
+- shows: палец в зубах
+- prompt: the same as the first image.
+
 ### group_close
 Крупный план `group` для ch2/Dare.cpp:64: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup group 0.7412 0.1933 0.1976 0.5133

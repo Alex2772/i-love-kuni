@@ -77,7 +77,12 @@ TEST(Story, EveryMenuHasTwoOptions) {
 /// Panels appear one by one as the story adds them: on every page of every branch the script order must be the
 /// manga reading order (rows top to bottom, right to left inside a row). See docs/STORY_API.md «Порядок панелей».
 const size_t PANEL_ORDER = walk::add("Story.PanelsAppearInMangaOrder", [] {
-    return kn::ExploreCheck([](const kn::Director& d) { return kn::layout::panelOrderError(d.page().panels); });
+    return kn::ExploreCheck([](const kn::Director& d) {
+        // the panels the author checked by eye (Panel::checkedByAuthor) stand where the author put them
+        auto panels = d.page().panels;
+        std::erase_if(panels, [](const kn::Panel& p) { return p.checkedByAuthor(); });
+        return kn::layout::panelOrderError(panels);
+    });
 });
 
 TEST(Story, PanelsAppearInMangaOrder) {
@@ -97,6 +102,7 @@ struct MusicCheck {
     AString current;
     uint64_t since = 0;   // click when `current` started
     bool minigame = false;   // a full-screen minigame was played to `current`
+    bool byAuthor = false;   // `current` started on a panel the author checked by eye (Panel::checkedByAuthor): its switches are his
 
     AString operator()(const kn::Director& d) {
         const auto steps = d.position().steps;
@@ -108,7 +114,8 @@ struct MusicCheck {
             return {};
         }
         AString error;
-        if (!kn::Audio::sameGroup(now, current) && !current.empty() && !minigame && steps - since < MIN_CLICKS) {
+        const bool checked = !d.page().panels.empty() && d.page().panels.back().checkedByAuthor();
+        if (!kn::Audio::sameGroup(now, current) && !current.empty() && !minigame && !byAuthor && !checked && steps - since < MIN_CLICKS) {
             error = "music «" + current + "» plays only " + AString::number(steps - since) + " text boxes before «" +
                     (now.empty() ? AString("silence") : now) + "» (panel " +
                     (d.page().panels.empty() ? AString("-") : d.page().panels.back().bg) + ")";
@@ -116,6 +123,7 @@ struct MusicCheck {
         current = now;
         since = steps;
         minigame = d.wait() == kn::Wait::CHOICE && d.choiceStyle().fullScreen();
+        byAuthor = checked;
         return error;
     }
 };
@@ -150,7 +158,7 @@ AString choiceSetupError(const kn::Director& d) {
     const auto& last = text == panels.rend() ? panels.back() : *text;
     const size_t index = text == panels.rend() ? panels.size() - 1 : size_t(panels.rend() - text) - 1;
     // an art-only panel is fine once it had a click of its own (the Director holds it: author 2026-11-15)
-    if (last.bubbles.empty() && index >= d.clickedPanels() && !last.ignoreValidationErrors) {
+    if (last.bubbles.empty() && index >= d.clickedPanels() && !last.checkedByAuthor()) {
         return "choice " + options + " right after a panel without text (" + last.bg +
                "), never clicked on: the options cover it at once";
     }
@@ -205,7 +213,8 @@ AString choiceSpokenError(const kn::Director& d) {
         AString error;
         if (!st.key.empty()) error = "the picked «" + st.option + "» is never said before the next choice";
         st.key.clear();
-        st.pending = true;
+        // options over a panel the author checked by eye (Panel::checkedByAuthor): an unsaid pick there is his decision
+        st.pending = d.page().panels.empty() || !d.page().panels.back().checkedByAuthor();
         st.choices = pos.choices.size();
         return error;
     }

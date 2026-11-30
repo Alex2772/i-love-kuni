@@ -14,7 +14,7 @@ namespace story {
 Scene<> ch6Instrument(Ledger& L) {
     (void)L;
     music("daily");
-    co_await chapter({ .title = "Глава 10. Ассистентка", .subtitle = "на следующий день" });   // not a second «Утро» before «Глава 11. Утро» (k1)
+    co_await chapter({ .title = "Глава 11. Ассистентка", .subtitle = "на следующий день" });   // not a second «Утро» before «Глава 12. Утро» (k1)
     page();
     // he is in the frame that says he wakes up: over the empty bed of perfect_room it was nobody's (full-w5-F, both)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch6::perfect_wake, .focus = { 0.5f, 0.45f } });

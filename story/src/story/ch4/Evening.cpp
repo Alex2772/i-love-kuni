@@ -15,7 +15,7 @@ Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop) {
                               : "Вечер. Дом тёплый. Весь день никуда не выходили. День удался.", Point { 0.75f, 0.3f }, 0.45f);   // which «кружок»: told only on p. 57 (reader review w10 c, both readers)
     // the easel the choice names, in its own frame, and who Kamori is: her name came out of nowhere over the living room
     // (reader wave w6-C, both readers); the «созвон» was yesterday
-    panel({ .rect = { 0, 0, 0.45f, 0.4f }, .bg = img::ch4::portrait_study, .focus = { 0.66f, 0.5f } });   // the canvas right, the window left for the caption (w13 c)
+    panel({ .rect = { 0, 0, 0.45f, 0.4f }, .bg = img::ch4::portrait_study_sketch, .focus = { 0.66f, 0.5f } });   // the canvas right, the window left for the caption (w13 c)
     co_await narrate("А в студии ждёт холст. Камори, его краш из шутера. Краска ещё не высохла.", Point { 0.28f, 0.28f }, 0.54f);   // a column top left, off the canvas, not a strip over it (w13 c)
 
     // the fireplace is a choice only after the workshop: a day at home ends at the easel either way (author 2026-11-24)
@@ -29,17 +29,29 @@ Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop) {
         L.apply(ch4::EveningPortrait {});
     }
     if (std::holds_alternative<ch4::EveningPortrait>(evening)) {
-        // the caption off both faces (his, and Kamori's on the canvas), read first; the canvas voice tails to the canvas
-        panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::ch4::portrait_study, .focus = { 0.55f, 0.4f } });
-        // two boxes: as one it grew taller than the strip onto the canvas face (2026-11-21)
-        co_await narrate("Он берёт кисть. Час, второй.", Point { 0.85f, 0.12f }, 0.28f);
-        // co_await narrate("Лицо на холсте не похоже ни на кого. Это и хорошо.", Point { 0.56f, 0.24f }, 0.24f);   // between the two faces
-        co_await kamori(Say { .text = "ты опять не про меня", .at = Point { 0.533f, 0.817f }, .tailAt = Point { 0.74f, 0.66f } });
-        co_await papik(Say { .text = "Молчи, дорисую", .at = Point { 0.2f, 0.86f }, .tailAt = Point { 0.33f, 0.5f } });
-        // two boxes off her face: as one it ran off the strip and the page
-        panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::ch4::kuni_wet_door_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
-        // co_await narrate("В дверях Куня. Волосы мокрые. На ней его чёрная рубашка.", Point { 0.84f, 0.5f }, 0.3f);
-        // co_await narrate("Кисть в банку, и оба идут к камину.", Point { 0.16f, 0.58f }, 0.3f);   // a bit lower than «В дверях Куня», read after it (layout pass 1)
+        // 4.6б rebuilt from scratch (author 2026-11-30: the canvas, a «кисть» for an airbrush, a pencil sketch and Kuni
+        // did not add up). One line of cause and effect over two pages: he airbrushes Kamori for two hours; tired, he
+        // reaches for the shut pocket sketchbook; at the page turn he roughs out Kuni in it (only a draft here: he
+        // finishes it in bed in ch7, it is done by Yara's shop) under Kamori's eyes, and her «ты опять не про меня»
+        // answers what the reader sees; her bell in the corridor, he is caught (sweat drop) clutching the book shut, and
+        // only then she is at the door: she has not seen it, «никому не показывал» in 5.5 holds. The slam panel is gone
+        // (author: it said nothing the startle frame does not)
+        panel({ .rect = { 0, 0.4f, 1, 0.26f }, .bg = img::ch4::portrait_study_sketch, .focus = { 0.5f, 0.45f } });
+        co_await narrate("Час. Второй.", Point { 0.88f, 0.12f }, 0.2f);
+        sound("airbrush");
+        co_await sfx("пшш", Point { 0.45f, 0.72f }, 0.14f);   // over the desk between him and the canvas, off both faces
+        panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::ch4::study_rest_glance, .focus = { 0.45f, 0.55f }, .ignoreValidationErrors = true });   // tired, his hand goes to the shut sketchbook: the page turn opens it
+        co_await beat();
+
+        page();
+        sound("pencil_strike");
+        panel({ .rect = { 0, 0, 1, 0.32f }, .bg = img::ch4::study_draw_kamori, .focus = { 0.5f, 0.4f } });
+        sound("bell_collar");
+        co_await sfx("тинь", Point { 0.175f, 1 });   // from the corridor off the left edge, where his head snaps
+        panel({ .rect = { 0, 0.32f, 1, 0.28f }, .bg = img::ch4::study_startle, .focus = { 0.5f, 0.35f } });
+        panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch4::kuni_wet_door, .focus = { 0.5f, 0.3f }, .ignoreValidationErrors = true });   // wet hair, his black shirt: the page's reveal
+        co_await kuni("на хуй ты сюда припёрся?", Point { 0.1636f, 0.225f });
+        co_await kuni(Say { .text = "пошли к камину, я замёрзла~", .at = Point { 0.15f, 0.8f }, .join = true, .tailAt = Point { 0.175f, 0.15f } });
     } else {
         music("tender_fire");
         // manga order: the right panel is read first. First he sits alone (the picture has no Kuni yet), then she walks in.

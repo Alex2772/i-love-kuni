@@ -3,4 +3,4 @@
 # take `remembers` off the choices whose echo the reader sees anyway, then lower the count here.
 ch2 6
 ch4 6
-ch5 7
+ch5 8

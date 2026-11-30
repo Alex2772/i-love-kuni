@@ -209,7 +209,7 @@ AOptional<AString> standsBy(const kn::Bubble& b, const Box& box, const kn::layou
     for (const auto& [first, variants] : collector().state->pages) {
         for (const auto& [key, page] : variants) {
             for (const auto& p : page.panels) {
-                if (p.vn || p.bubbles.empty()) continue;
+                if (p.vn || p.bubbles.empty() || p.checkedByAuthor()) continue;   // the author's (Panel::checkedByAuthor)
                 const auto where = shortOrigin(p.origin);
                 if (where.starts_with("debug") || where.starts_with("/")) continue;   // the bubble test bench
                 const auto layout = kn::layout::layoutPanel(p, measure, art);
@@ -309,7 +309,7 @@ std::vector<Issue> tailIssues() {
     for (const auto& [first, variants] : collector().state->pages) {
         for (const auto& [key, page] : variants) {
             for (const auto& p : page.panels) {
-                if (p.vn || p.bubbles.empty()) continue;
+                if (p.vn || p.bubbles.empty() || p.checkedByAuthor()) continue;   // the author's (Panel::checkedByAuthor)
                 const auto where = shortOrigin(p.origin);
                 if (where.starts_with("debug") || where.starts_with("/")) continue;   // the bubble test bench
                 const auto layout = kn::layout::layoutPanel(p, measure, art);

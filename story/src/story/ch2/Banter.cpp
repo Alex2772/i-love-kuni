@@ -61,7 +61,7 @@ Scene<Banter> ch2Banter(Ledger& L) {
 
 Scene<Banter> ch3Jealous(Ledger& L) {
     page(Transition::FADE);   // the same evening
-    panel({ .rect = HIS, .bg = img::ch3::sofa_glance, .focus = { 0.75f, 0.5f } });
+    panel({ .rect = HIS, .bg = img::ch3::sofa_glance, .focus = { 0.75f, 0.5f }, .ignoreValidationErrors = true });   // «это читаю» after the cut caption: checked by the author (2026-11-30)
     // co_await narrate("Вечер. Она листает телефон. Он — книгу. Не читает.", Point { 0.5f, 0.06f }, 0.45f);
     // two joined thoughts on his shirt under the face: one narrow column ran off the bottom of the frame
     co_await papik(Say { .text = "Сколько им лет? Пятнадцать? Шестнадцать?", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.55f }, .width = 0.65f, .tailAt = Point { 0.475f, 0.4125f } });

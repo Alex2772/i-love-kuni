@@ -101,7 +101,7 @@ Scene<> pseudoBan(const Ledger& L) {
     co_await kuni(Say { .text = "ой… меня забанил создатель.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.5f }, .width = 0.28f, .tailAt = Point { 1.05f, 0.56f } });   // invisible: the trail leaves the frame
     // two joined clouds, not one of eight lines on the bottom frame (w17 c)
     co_await kuni(Say { .text = "он же сам так всё устроил:", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.71f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.72f } });   // invisible: the trail leaves the frame
-    co_await kuni(Say { .text = "я его забанить не могу, а он меня — запросто. честно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.83f }, .join = true, .width = 0.34f, .noTail = true });
+    co_await kuni(Say { .text = "я его забанить не могу, а он меня — запросто. честно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.7911f, 0.85f }, .join = true, .width = 0.34f, .noTail = true });
     tell(L, EndingReached { EndingId::BAN });
     co_await ending(endingArgs(EndingId::BAN));
 }

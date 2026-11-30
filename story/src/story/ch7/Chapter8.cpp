@@ -1,4 +1,4 @@
-// Chapter 11 «Утро» (docs/chapters/08-morning.md): the rain has stopped, 03:48, the porch, «помнишь?», ■■■■ seriously,
+// Chapter 12 «Утро» (docs/chapters/08-morning.md): the rain has stopped, 03:48, the porch, «помнишь?», ■■■■ seriously,
 // «кто я» and the final choice. The ending is set by ch8::resolveEnding. (The fade to white at the page edges
 // from the doc isn't available: the engine has no such overlay.)
 #include "Parts.h"
@@ -10,7 +10,7 @@ namespace story {
 Scene<Ch8Result> chapter8(Ledger& L, const Ch5Result& ch5, const Inv2Result& inv2, const Ch6Result& ch6,
                           const Ch7Result& ch7, const Inv5Result& inv5) {
     using T = Thresholds;
-    co_await chapter({ .title = "Глава 11. Утро" });
+    co_await chapter({ .title = "Глава 12. Утро" });
     Ch8Result r;
     co_await c8Quiet(L);
     co_await c8Clock(L);

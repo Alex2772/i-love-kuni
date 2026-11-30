@@ -62,7 +62,7 @@ Scene<ch5::MeiChat> ch5Mei(Ledger& L) {
     panel({ .rect = { 0, 0, 0.45f, 0.25f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.33f }, .zoom = 2.2f });
     // her face high in a taller frame, his thought under her chin: on the close-up it lay on her mouth (w25 c)
     panel({ .rect = { 0, 0.25f, 0.45f, 0.35f }, .bg = img::ch5::mei_profile_night, .focus = { 0.53f, 0.49f }, .zoom = 1.4f });
-    co_await papik(Say { .text = "Спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.7f }, .width = 0.86f, .tailAt = Point { 1.05f, 0.7f } });   // from him: off the right, to his hand with the phone (w20 c: after her messages)
+    co_await papik(Say { .text = "В голосовом спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.7f }, .width = 0.86f, .tailAt = Point { 1.05f, 0.7f } });   // from him: off the right, to his hand with the phone (w20 c: after her messages)
     auto mei = co_await choose<ch5::MeiChat>(L, {
         { .text = "«И я скучаю»", .pick = ch5::MeiMissed {} },
         { .text = "«Давай не торопиться»", .pick = ch5::MeiSlow {} },

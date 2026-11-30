@@ -110,7 +110,7 @@ struct DensityCheck {
         const auto& page = d.page();
         if (page.panels.empty()) return {};
         const auto& p = page.panels.back();
-        if (p.bg.empty()) return {};
+        if (p.bg.empty() || p.checkedByAuthor()) return {};   // checked by the author's eye (Panel::checkedByAuthor)
         const auto where = shortOrigin(p.origin);
         if (where.empty()) return {};
         const auto size = kn::layout::imageFileSize(p.bg);

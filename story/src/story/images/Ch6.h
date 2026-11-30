@@ -2,7 +2,7 @@
 
 #include <kn/Story.h>
 
-/// Chapter 10 «Ассистент». Files: data/img/ch6/, prompts and layout hints: docs/art/ch6.md.
+/// Chapter 11 «Ассистент». Files: data/img/ch6/, prompts and layout hints: docs/art/ch6.md.
 /// v4: there is no Second. «The convenient Kuni» is Kuni herself after the restart: the same face, no bell, flat eyes
 /// (`curtsy`, `day_clean`, `second_study`, `dining_lunch`, `still_ear`, `fireplace_second` keep their v3 names); her head
 /// point is `kuni:` — the player is not told.

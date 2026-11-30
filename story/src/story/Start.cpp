@@ -32,11 +32,12 @@ Scene<> start() {
     debugLedger("ch4", L);
     const auto inv3 = co_await interlude3(L, ch1, ch4);
     debugLedger("inv3", L);
-    auto ch5 = co_await chapter5(L, ch4, inv2, inv3);   // 5 «Забота» (Papik)
+    auto ch5 = co_await chapter5(L, ch4, inv2, inv3);   // 7 «Забота» (Papik): the first week
+    co_await chapterSecondWeek(L, ch4, ch5);             // 8 «Новая глава» (Papik): the second week
     debugLedger("ch5", L);
     co_await inv4Warmth(L);                              // 🌙 «тепло»: her last diary entry (Kuni)
     debugLedger("warmth", L);
-    co_await chapterLockedRoom(L, ch5);                  // 6 «Запертая комната» (Papik): everything here she will forget
+    co_await chapterLockedRoom(L, ch5);                  // 9 «Запертая комната» (Papik): everything here she will forget
     debugLedger("locked", L);
     co_await inv4Race(L, ch5);                           // 🌙 «честно»: awake over Vera, nitro_dev's race, the morning (Kuni)
     debugLedger("race", L);

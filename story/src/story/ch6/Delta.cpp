@@ -76,7 +76,7 @@ Screen diaryPage(std::vector<AString> lines) { return { .kind = ScreenKind::NOTE
 
 Scene<> nextDay(const Ledger& L, edge::Route route) {
     // «День / следующий» read crooked (full-w7-E2); his «я за кофе» is the hinge of the day, as «Завтрак» is of the other branch
-    co_await chapter({ .title = "Глава 10. Бунраку", .subtitle = "Ты - не ты, когда голоден" });
+    co_await chapter({ .title = "Глава 11. Бунраку", .subtitle = "Ты - не ты, когда голоден" });
     // «Бунраку» (author 2026-11-15): Jefferson Peralez of Cyberpunk 2077, whose mind is rewritten by someone he can't see.
     // Her inner turmoil over four pages before the laptop: the euphoria gone, the jealousy, the paranoia, the blank day,
     // the hair he changed to prove he can; her lines by the real Kuni (kuni_proxy 2026-11-15), the author's verbatim

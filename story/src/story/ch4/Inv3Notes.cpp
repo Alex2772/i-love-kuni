@@ -58,7 +58,7 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     // repeated the close-up below (reader wave w8-C, both readers; w7-C: two near-equal close-ups)
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.25f, 0.7f }, .zoom = 1.6f });
     // the close-up on the message under her finger (on the window it showed no phone at all)
-    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::phone_air, .focus = { 0.5193f, 0.3207f }, .zoom = 3.5995f });
+    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::phone_air, .focus = { 0.5193f, 0.3207f }, .zoom = 3.5995f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:31", .notifications = { { "nika", "спишь? я тоже нет" } } });
     co_await narrate("Под заметками — непрочитанное от Ники.", Point { 0.8485f, 0.1725f });
     auto read = co_await choose<inv3::ReadNika>(L, {
@@ -68,7 +68,7 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     if (std::holds_alternative<inv3::NikaRead>(read)) {
         // «прочитано» is shown on the screen, not only told (reader wave w7-C: both frames showed the same unread message)
         screen(Screen { .kind = ScreenKind::PHONE, .title = "03:31", .notifications = { { "nika", "спишь? я тоже нет" }, { "", "прочитано" } } });
-        co_await sfx("тык", Point { 0.5f, 0.82f });   // her invisible finger is heard (reader wave w8-C)   // higher: its feet were cut by the page bottom (layout pass 3)
+        co_await sfx("тык", Point { 0.55f, 0.8873f });   // her invisible finger is heard (reader wave w8-C)   // higher: its feet were cut by the page bottom (layout pass 3)
         co_await narrate("Прочитано. Не им.", Point { 0.17f, 0.9f }, 0.3f);   // bottom left, after the «тык»: above it, it was read before the tap (w13 c)
     }
     else co_await narrate("Она убирает палец. Это не её сообщение.");

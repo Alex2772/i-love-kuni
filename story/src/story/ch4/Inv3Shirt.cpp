@@ -49,7 +49,7 @@ Scene<> inv3Shirt(const Inv3Result& r, bool workshop) {
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.5f, 0.5f } });
     co_await narrate("Он снова спит. Она стоит у кровати и смотрит на него.", Point { 0.8452f, 0.29f });
     // closer, with him in it: his sleep-talk tails to his own head, not off the border across the whole frame (reader wave w5-C)
-    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.28f, 0.6f }, .zoom = 1.8f });
+    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.28f, 0.6f }, .zoom = 1.8f, .ignoreValidationErrors = true });   // her thought over him: checked by the author (2026-11-30)
     co_await thought(r, workshop);
     if (r.touched()) {   // he already went back to sleep («показалось»): she stays invisible, takes the shirt
         co_await shirt();

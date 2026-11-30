@@ -331,6 +331,26 @@
 - avoid: 0.30 0.20 0.40 0.55; 0.56 0.37 0.09 0.12
 - papik: 0.60 0.43
 
+### laptop_night_tee
+5.9 «Не спится»: та же ночь, что в кровати (`night_eyes_open`): он встал к ноутбуку в той же серой футболке, а не переоделся в рубашку (автор 2026-11-30). Весь звонок Ники в `ch5/Nika.cpp`.
+- gen: edit laptop_night
+- refs: night_eyes_open
+- prompt: {EDIT_STYLE} The first image is the base: keep the dark study, the arched rainy windows, the bookcase, the armchair, the globe, the laptop with its blank glowing screen, the cup, the light, the camera, the framing, his pose, his hands on the laptop and the mouse, his face and hair exactly as they are. Change only his clothes: instead of the black shirt he wears the plain grey crew-neck t-shirt of the man in the second image, short sleeves, bare forearms, slightly rumpled as if he just got out of bed; dark sweatpants. {HANDS} {NOTEXT}
+- screen: 0.45 0.32 0.30 0.28
+- avoid: 0.30 0.20 0.40 0.55; 0.56 0.37 0.09 0.12
+- time: night
+- papik: 0.60 0.43
+
+### laptop_night_tee_lean
+5.9 «го видосы как-нибудь посмотрим» — «Го. Какие?»: тот же звонок Ники, другой ракурс (`laptop_night_tee` стоял на трёх
+страницах подряд, RepeatedFrameTest): общий план кабинета, он у ноутбука, лицом к экрану, чуть улыбается.
+- gen: edit laptop_night_tee
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The first image is the base: the same dark study at night, the arched rainy windows, the bookcase, the laptop with its blank glowing screen, the same grey t-shirt and sweatpants, the same light. Change only his pose and face: he leans back in the chair, relaxed, one arm hanging over the armrest, the other hand still on the desk by the laptop, his face turned to the screen with a small tired half-smile, as if someone on a video call has just suggested something nice. His face is the man of the second image. {HANDS} {NOTEXT}
+- avoid: 0.50 0.25 0.16 0.30
+- time: night
+- papik: 0.58 0.38
+
 ### laptop_night_shoulder
 5.6б «Ника: смотрим вместе»: лента роликов на его ноутбуке из-за его плеча. `laptop_night` сбоку стоял тут на третьей
 странице подряд (две страницы звонка Ники перед этим; story/tests/RepeatedFrameTest.cpp).
@@ -546,6 +566,140 @@
 - prompt: {EDIT_STYLE} The same bunker, the same man, now a waist-up shot facing the camera. Change only the moment: he sits at the table chewing happily with his cheeks full, eyes closed in bliss, a little blush, and holds up a firm THUMBS UP to the camera; the spoon in his other hand, the small frying pan with fried stew steaming in front of him on the tin-can stove. Small manga sparkles of satisfaction around him. {HANDS} {NOTEXT}
 - purpose: «хорошо»: вкусно, он доволен своим бункером
 - avoid: 0.40 0.05 0.55 0.90
+
+### vid_horror_intro
+5.8б «лучшийфнафер31» / Sparkiplier, «ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: летсплей хоррора (автор 2026-11-30: «чел сидит в будке, смотрит камеры, внизу слева вебка ютубера»; офис с двумя дверями по бокам, у каждой кнопки, камеры — планшет во весь экран с картой). Закон жанра — скример из спокойствия: никакого нагнетания, рутина и скука, посев только тихо в арте (ремень чемодана) — `screamer-from-calm`. Игра своя, не FNAF: сова-аниматроник из превью (`owl.png`), прячется в чемоданах камеры 3. Окна в офисе НЕТ (автор: окно на одном кадре и телевизор на другом в том же месте — не годится). Все кадры офиса — правки этого кадра, камеры — полноэкранный CCTV. Кадр видео: `time: none`. Вебка (картинка-в-картинке) всегда в левом нижнем углу.
+- gen: ref, 1216x832
+- time: none
+- refs: docs/characters/youtubers/letsplayer.png nika_call
+- prompt: New panel for the same anime manga. The anime manga art style of the second image (clean confident line art, soft painterly colouring, cinematic lighting), NOT the cartoon style of the first image. The whole frame is a frame of a horror game let's-play video, seen straight on as the video itself: the game picture fills the frame, a first-person view from the chair of a cramped night-guard office: straight ahead a cluttered metal desk with a small rattling desk fan, a chunky old CRT monitor turned off, paper cups and crumpled papers, faded children's drawings and a torn poster of a smiling cartoon owl mascot taped on the back wall (the poster has no text); on the LEFT edge and on the RIGHT edge of the frame two open doorways lead into pitch-black corridors, beside each doorway on the wall a small panel with two big round buttons, one red and one white; sickly green fluorescent light, a hanging cable, grime. There is NO window anywhere in the room. At the bottom of the game picture, above the webcam, a small HUD icon of a battery with four green bars (no letters, no numbers). In the BOTTOM LEFT corner, about a quarter of the frame wide, a rectangular webcam overlay with a thin border (picture-in-picture): the young streamer of the first image redrawn in anime style (spiky messy light-brown hair, big grey-white gaming headphones with teal glowing earcups, dark hoodie) grins cockily at the camera and gives a confident thumbs up, his room lit acid green. {HANDS} {NOTEXT}
+- purpose: летсплейщик обещает «не страшно»: офис охранника, две двери, его вебка
+- avoid: 0.00 0.62 0.30 0.38
+- fnafer: 0.13 0.75
+
+### vid_horror_cam3
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: он поднял планшет, камера 3 во весь экран — склад багажа, посреди пола большой старый чемодан на ремнях.
+- gen: edit vid_horror_intro
+- time: none
+- prompt: {EDIT_STYLE} Keep the art style and the webcam overlay in the bottom left corner with the same streamer exactly. The game screen now shows the security camera view filling the WHOLE frame edge to edge (the guard's tablet raised): a grainy greenish black-and-white night-vision CCTV image with scan lines, static noise and a slight fisheye; in the bottom right corner of the CCTV image a small simple floor-plan map made of white outlined rectangles with one highlighted square (no letters, no numbers); a small blinking red recording dot in the top left. Neither the office nor the desk is visible. The CCTV image shows a lost-luggage storage room: tall shelves of dusty old suitcases, and in the middle of the bare concrete floor one big battered vintage leather suitcase lying flat, closed with two leather straps and brass latches. In the webcam the streamer leans back relaxed, smirking, one hand behind his head. {HANDS} {NOTEXT}
+- purpose: камера 3: чемодан, просто чемодан
+- avoid: 0.00 0.62 0.30 0.38; 0.35 0.40 0.30 0.30
+- fnafer: 0.13 0.75
+
+### vid_horror_donate
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: та же камера 3, он отвлёкся читать донаты. Тихий посев: один ремень чемодана расстёгнут и свисает, крышка приподнята на волосок. Никто этого не замечает и не комментирует.
+- gen: edit vid_horror_cam3
+- time: none
+- prompt: {EDIT_STYLE} The same full-frame grainy green CCTV view of the same lost-luggage storage room from the same camera angle, the same little floor-plan map and red dot, the same webcam overlay in the bottom left corner. Change only two things. In the CCTV image: the same big vintage suitcase lies in the same place, but ONE of its leather straps is now unbuckled and lies loose on the floor, and the lid is lifted by barely a millimetre, a hairline of black under it; everything else in the room is exactly the same, calm and still, a subtle detail that is easy to miss. In the webcam: the streamer is not looking at the game at all, he looks off to the side at his second screen, reading his chat, grinning and relaxed, chin on his hand. {HANDS} {NOTEXT}
+- purpose: он читает донаты, игра стоит; ремень расстёгнут, но этого никто не видит
+- avoid: 0.00 0.62 0.30 0.38
+- fnafer: 0.13 0.75
+
+### vid_horror_calm
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: самый спокойный кадр перед переворотом страницы: планшет опущен, офис светлый, батарейка почти полная, двери открыты и пусты; он потягивается в вебке. Хики-гома: на нём ничего не предвещает.
+- gen: edit vid_horror_intro
+- time: none
+- prompt: {EDIT_STYLE} The same office, the same desk, fan, poster, the same two open doorways, the same green fluorescent light, the same camera and framing, the same webcam overlay in the bottom left corner. Everything in the office stays exactly as calm and ordinary as in the first image: both doorways empty and black, nothing in them, the HUD battery icon shows three green bars. Change only the streamer in the webcam: he leans back in his gaming chair, stretching with both arms up behind his head, a big lazy yawn turning into a smug grin, eyes half closed, totally relaxed and bored. {HANDS} {NOTEXT}
+- purpose: всё спокойно, он расслабился
+- avoid: 0.00 0.62 0.30 0.38
+- fnafer: 0.13 0.75
+
+### nika_call_hood_on
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: «он так в каждом выпуске говорит»: скептична, но натягивает капюшон обеими руками (автор 2026-11-30: «Ника надела капюшон, потому что страшно» — капюшон на стр. 1–3, слетает на скримере, на последней странице его нет).
+- gen: edit nika_call_skeptic
+- refs: docs/characters/nika/nika-face.png art/base/ch5/nika_call_tense.webp
+- prompt: {EDIT_STYLE} The first image is the base: the same video call window, the same cramped dorm room, the same lamp, the shelf, the same green hoodie and headphones round her neck, the same framing. Change only her pose: Nika (the woman of the second image) pulls the hood of her green hoodie up over her head with both hands, halfway on, exactly the hood of the third image; her face stays skeptical and unimpressed, one eyebrow raised, lips pressed, eyes sliding sideways at the screen. {HANDS} {NOTEXT}
+- time: night
+- purpose: «не страшно», а капюшон всё равно натягивает
+- avoid: 0.25 0.10 0.50 0.70; 0.38 0.18 0.24 0.44
+- nika: 0.50 0.45
+
+### nika_call_hood_laugh
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: смеётся над донатами, капюшон на голове.
+- gen: edit nika_call_laugh
+- refs: docs/characters/nika/nika-face.png art/base/ch5/nika_call_tense.webp
+- prompt: {EDIT_STYLE} The first image is the base: the same video call window, the same room, the same laugh, the same hand by her mouth, the same framing. Change only one thing: the hood of her green hoodie is now pulled up over her head, exactly as in the third image, her hair spilling out from under it. {HANDS} {NOTEXT}
+- time: night
+- purpose: ей смешно, капюшон не снимает
+- avoid: 0.25 0.10 0.50 0.70; 0.38 0.18 0.24 0.44
+- nika: 0.50 0.45
+
+### nika_call_yawn
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: Ника скучает: зевает в капюшоне, кружка в руке.
+- gen: edit nika_call_tense
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The first image is the base: the same video call window, the same cramped dorm room, the same lamp, the shelf, the same green hoodie with the hood up over her head, the same framing. Change only her face and pose: Nika (the woman of the second image) is bored: a big unguarded yawn, eyes squeezed shut, a tear of yawning at the corner of one eye, one hand half covering her mouth, the other hand loosely holding the mug low on the desk. The hood stays up. {HANDS} {NOTEXT}
+- time: night
+- purpose: ей скучно: ничего не происходит (капюшон всё ещё на голове)
+- avoid: 0.25 0.10 0.50 0.70; 0.38 0.18 0.24 0.44
+- nika: 0.50 0.45
+
+### vid_horror_facecam
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: его вебка на весь кадр, испуг — основа для `vid_horror_laugh`, в игре не стоит.
+- gen: edit vid_horror_intro
+- time: none
+- prompt: {EDIT_STYLE} The same streamer of the webcam overlay (spiky messy light-brown hair, big grey-white headphones with teal glowing earcups, dark hoodie, acid-green room light), but now his webcam image fills the whole frame, a close-up: he sits frozen, hunched toward the screen, pupils shrunk to tiny dots, several manga sweat drops on his forehead and temple, lips pressed tight, one hand hovering over his mouse; the green light of his monitor on his face, a dark gaming chair behind him. {HANDS} {NOTEXT}
+- purpose: он боится пошевелиться
+- avoid: 0.30 0.05 0.40 0.70
+- fnafer: 0.50 0.35
+
+### vid_horror_screamer
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: скример на всю страницу (автор: «панель со скримером, игра — хоррор»). Сова в том же светлом офисе бросается прямо в камеру из левого проёма, посреди его зевка, с шеи свисают ремни чемодана; внизу слева вебка, летсплейщик орёт.
+- gen: ref, 832x1216
+- time: none
+- refs: docs/characters/youtubers/owl.png vid_horror_calm docs/characters/youtubers/letsplayer.png
+- prompt: New panel for the same anime manga, a full-page horror jump-scare, in the anime manga art style of the second image (clean confident line art, painterly colouring), drawn in a frightening way. The whole frame is a frame of the same horror game let's-play video: inside the green-lit night-guard office of the second image (no window, the desk edge at the bottom, the fluorescent light flickering), the animatronic OWL of the first image (cracked white plastic mask face, two huge round camera-lens eyes glowing bright green, yellow beak wide open with gears and red wires inside, torn olive-green felt feathers, head twisted to the side) LUNGES straight at the camera from the dark, its face filling most of the frame, mechanical claws reaching toward the viewer, two snapped leather suitcase straps with brass buckles hanging from its neck, feathers flying. Thick black manga focus lines and impact lines radiate from its open beak to the edges, harsh green light, deep black shadows behind it, a slight motion blur. The monster is an ORIGINAL design: no bear, no rabbit, no fox, no chicken, no cat, no top hat, no bow tie, no microphone, not from Five Nights at Freddy's or any existing game. No glass, no window. In the BOTTOM LEFT corner, small, the same rectangular webcam overlay: the young streamer of the third image redrawn in anime style screams in terror, hair standing up, hands on his face, headphones knocked askew. {HANDS} {NOTEXT}
+- purpose: скример: сова из чемодана, ни с того ни с сего
+- avoid: 0.00 0.78 0.38 0.22; 0.20 0.15 0.65 0.45
+- fnafer: 0.18 0.88
+
+### vid_horror_laugh
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: после скримера его вебка на весь кадр: нервно ржёт, наушники набок, «не страшно».
+- gen: edit vid_horror_facecam
+- time: none
+- prompt: {EDIT_STYLE} The same streamer, the same webcam close-up, the same acid-green room light. Change only his pose and face: the jump scare is over, he slumps back in the gaming chair laughing shakily, hair standing on end, one headphone earcup knocked off his ear, a hand pressed to his chest over his pounding heart, the other hand giving a trembling thumbs up, tears of fright in the corners of his eyes, a crooked forced grin. {HANDS} {NOTEXT}
+- purpose: «не страшно», говорит он, держась за сердце
+- avoid: 0.30 0.05 0.40 0.70
+- fnafer: 0.50 0.35
+
+### nika_call_tense
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: Ника напряглась: капюшон, колени к груди, кружка в обеих руках.
+- gen: edit nika_call
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The first image is the base: the same video call window, the same cramped dorm room, the same lamp, the shelf, the hoodie and the headphones, the same framing. Change only her pose and face: Nika (the woman of the second image) has pulled the hood of her faded dark-green hoodie up over her head, knees drawn up to her chest, she clutches the mug with the chipped handle in both hands in front of her chin, eyes wide and fixed on her screen, not blinking, lips pressed together. {HANDS} {NOTEXT}
+- time: night
+- avoid: 0.25 0.10 0.50 0.70; 0.38 0.18 0.24 0.44
+- nika: 0.50 0.45
+
+### nika_call_scream
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: скример: Ника визжит в микрофон, кружка летит.
+- gen: edit nika_call_tense
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The first image is the base: the same video call window, the same cramped dorm room, the same lamp, the shelf, the same hood up, the same framing. Change only the moment: Nika (the woman of the second image) SCREAMS, jerking back from the screen, mouth wide open, eyes squeezed shut, both hands thrown up, the mug flying out of her hands and splashing tea in an arc; the hood half slipping off her head. Thin black manga shock lines around her, slight motion blur. {HANDS} {NOTEXT}
+- time: night
+- purpose: она визжит от скримера
+- avoid: 0.25 0.10 0.50 0.70; 0.38 0.18 0.24 0.44
+- nika: 0.50 0.45
+
+### laptop_night_tense
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: он наклонился к ноутбуку, лицо в его свете, не дышит.
+- gen: edit laptop_night
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the dark study at night, the arched rainy windows, the desk, the laptop with its blank glowing grey-blue screen, the cold cup, the light, the camera and the framing exactly as they are. Change only the man (the face and hair of the second image, black shirt with rolled sleeves): he has leaned in close to the laptop, elbows on the desk, chin on his knuckles, eyes narrowed and fixed on the screen, tense, his face lit cold by the screen; the tired dark circles under his eyes stay. {HANDS} {NOTEXT}
+- time: night
+- purpose: он тоже втянулся
+- avoid: 0.30 0.20 0.40 0.55; 0.56 0.37 0.09 0.12
+- papik: 0.58 0.42
+
+### laptop_night_flinch
+«ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: скример: он отшатнулся от ноутбука, стул назад, рука на груди.
+- gen: edit laptop_night_tense
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the dark study at night, the arched rainy windows, the desk, the laptop with its blank glowing grey-blue screen, the cold cup, the light, the camera and the framing exactly as they are. Change only the man (the face and hair of the second image, black shirt with rolled sleeves): he has jerked back from the laptop so hard that his chair tips back on two legs, one hand clutching his chest, the other gripping the edge of the desk, eyes wide, mouth open in a short yelp; the cold cup rocks and spills a little on the desk. Thin black manga shock lines around him. {HANDS} {NOTEXT}
+- time: night
+- purpose: он вздрогнул и вскрикнул
+- avoid: 0.30 0.20 0.40 0.55; 0.56 0.37 0.09 0.12
+- papik: 0.55 0.40
 
 ### vid_bunker_still
 5.8б «Ваня Бластер»: после «всем мира и добра» — тизер следующего выпуска: Ваня у самодельного самогонного аппарата («нас ещё самогонный аппарат ждёт»). Композиция по кадру из реального DIY-видео, который прислал автор (2026-11-30): самого человека с того кадра не рисуем и в refs не даём, в кадре только наш Ваня. Набивка колонны — мелко порубленные металлические мочалки, как на вырезке колонны из того кадра (`extras/refs/still-column.png`, без человека, в git не идёт); база композиции — первый вариант кадра (`extras/refs/still-base.webp`): в нём мочалки вышли тёмными комками, похожими на какашки, потом круглыми шарами (автор: «перерисуй»).
@@ -1002,12 +1156,23 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - avoid: 0.02 0.02 0.40 0.25
 - hair: hidden
 
-### sketch_kuni
+### sketch_kuni_pencil
+Исходный рисунок Куни в лавке (до 2026-11-30), который автор любит: база для `sketch_kuni`, где поправлен хват левой руки.
+- frozen: the drawing the author loves, kept as the base of the grip edit (author 2026-11-30)
 - gen: ref, 1216x832
 - time: none
 - refs: docs/characters/kuni/kuni-maid.png
 - prompt: New panel for the same anime manga. {STYLE} Close-up over a wooden shop counter: a man's two hands (and NO other hands) hold open a small sketchbook, thumbs on the page edges. On the page a loose quick pencil sketch of the catgirl maid of the first image, drawn mid-turn, the long tail swinging in a strong S-curve with motion lines; graphite smudges on the paper and on his fingertips. Shelves of spray cans blurred behind. {HANDS} {NOTEXT}
 - avoid: 0.02 0.02 0.40 0.25
+- hair: hidden
+- outfit: hidden
+
+### sketch_kuni
+Рисунок Куни в лавке, готовый. Хват (автор 2026-11-30): левая рука держит блокнот снизу, ладонь за задней обложкой, виден только большой палец вдоль переплёта; плашмя на левой странице так скетчбук не держат.
+- gen: edit sketch_kuni_pencil
+- prompt: {EDIT_STYLE} The first image is the base: keep the sketchbook, its open pages, the pencil drawing of the catgirl maid on the right page EXACTLY as it is (her pose, the grey pencil tail with its motion lines, the smudges; the drawing is not coloured), the man's right hand, the counter, the shelves and the light exactly as they are. Change only his LEFT hand: it no longer lies flat on the left page. It holds the sketchbook from BELOW: the palm and the four fingers are behind the back cover, out of sight; only the left THUMB shows, lying along the spine down the middle gutter, from the bottom edge up, pressing the pages open. The left page is now free, only its graphite smudges. Exactly two hands. {HANDS} {NOTEXT}
+- avoid: 0.02 0.02 0.40 0.25
+- time: none
 - hair: hidden
 - outfit: hidden
 
@@ -1021,6 +1186,39 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - kuni: 0.50 0.36
 - time: evening
 - papik: 0.93 0.06
+
+### kuni_sniff_twitch
+Тот же кадр, «суп остыл, между прочим»: она злится, хвост дёргается (линии движения вместо подписи).
+- gen: edit kuni_sniff
+- world: house
+- time: evening
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: Edit this anime manga panel. Keep EVERYTHING exactly as it is: the same framing, the same characters, poses, faces, hair colours, clothes, the hall, the light and the art style. Change only her long blue cat tail on the left: it is lashing angrily, the tip flicked sharply sideways with a fainter ghost afterimage of the tip where it was a moment ago, and thin black manga motion lines on top: two or three short curved arcs beside the tip tracing the whip of the swing and a few short twitch strokes around it, like an angry cat. The tail fur slightly bristled. {NOTEXT}
+- shows: хвост дёргается с линиями движения
+- avoid: 0.02 0.02 0.96 0.20; 0.40 0.30 0.20 0.17; 0.84 0.00 0.16 0.12
+- kuni: 0.50 0.36
+- papik: 0.93 0.06
+
+### yara_phone
+7, `parentsCall`: «да, мам.» / «нормально. нет. ем.» — Яра всё-таки взяла трубку и односложно отвечает маме (раньше стоял `ch4/yara_asks`, где она просит бокс у Ирины).
+- gen: edit ch4/yara_asks
+- phone: other
+- time: day
+- prompt: {EDIT_STYLE} Keep the workshop table, the lamp, the stencil board, the blue metallic helmet, the framing and the woman (her face, bun, coveralls, paint-stained hands) as they are. Change only her pose: she has put the airbrush down on the table and holds exactly ONE plain dark smartphone to her left ear with her left hand; her right hand lies empty and flat on the table next to the airbrush, nothing in it, nowhere near her face; only one phone in the whole picture; she looks down and to the side at the helmet, not at anyone, her face clearly visible, flat and tired, lips barely parted in a short reluctant answer, brows slightly drawn together, shoulders a little hunched, as if talking to her mother out of duty. {HANDS} {NOTEXT}
+- purpose: Яра отвечает родителям по телефону — впервые взяла трубку (толчок Ирины), односложно
+- shows: Яра у шлема с телефоном у уха, смотрит вниз
+- avoid: 0.46 0.10 0.22 0.36; 0.22 0.42 0.26 0.46
+- yara: 0.55 0.34
+
+### yara_smile
+7, `parentsCall`: после «ты же не обязана меня слушать» Яра улыбается шлему — без плашки, улыбка нарисована (была narrate «Яра улыбается. Шлему.» над `ch4/yara_helmet`).
+- gen: edit ch4/yara_helmet
+- time: day
+- prompt: {EDIT_STYLE} Keep the workshop table, the lamp, the stencil board, the blue metallic helmet, the framing and the woman (her face, bun, coveralls, paint-stained hands, the airbrush in her right hand, the blue smudge on her cheek) exactly as they are. Change only her expression: she is still bent over the helmet, eyes down on it, and a small quiet warm smile has appeared on her lips, her brows relaxed, a soft relieved look, as if smiling to the helmet rather than to anyone. Her face clearly visible in three-quarter view. {HANDS} {NOTEXT}
+- purpose: Яра улыбается — шлему, а не Ирине; облегчение после звонка родителям
+- shows: Яра над шлемом, тихая улыбка
+- avoid: 0.30 0.05 0.34 0.50; 0.50 0.22 0.12 0.21
+- yara: 0.55 0.35
 
 ### irina_breaks
 7, `irinaBreaks`: «Работа» звонит ей в субботу, «отъебись.» / «я тоже человек, блядь.» и «Тишина. Только компрессор за стеной.» (раньше стояли `ch4/irina_paint_still` / `irina_paint_back`, там она спокойна).
@@ -1216,11 +1414,55 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 ### awake_night
 5.9: «Не спится» без плашки (автор 2026-11-27: «нарратив на отъебись, покажи а не пиши»): он в кровати той же ночью, после «дочь», глаза открыты, потолок.
 - gen: edit bedroom_door_bed
-- prompt: {EDIT_STYLE} The first image is the base (the canon of his bed): keep the bedroom, the four-poster DOUBLE bed, the camera and the framing exactly as they are. Change only this: the white door at the left edge is now closed, no warm light wedge, the room is dark and lit only by the cold blue moonlight from the windows, the catgirl is gone. The man lies on his back in the bed with his eyes wide open, staring at the canopy above him, one hand under his head, the blanket pulled to his chest; a thin cold glow of a phone on the nightstand lights the side of his face. Small manga sweat-free tired look, no text. SCALE: the bed stays the wide DOUBLE bed of the first image, exactly its size and place; the man keeps exactly his size and place in it (he takes less than half of the bed's width, his head on the pillow at the headboard, his feet well before the foot posts). {NOTEXT}
-- shows: он лежит с открытыми глазами, дверь закрыта, ночь
+- refs: sketch_kuni
+- prompt: {EDIT_STYLE} The first image is the base (the canon of his bed): keep the bedroom, the four-poster DOUBLE bed, the camera and the framing exactly as they are. Change only this: the white door at the left edge is now closed, no warm light wedge, the room is dark and lit only by the cold blue moonlight from the windows, the catgirl is gone. The man lies on his back in the bed with his eyes wide open, staring at the canopy above him, one hand under his head, the blanket pulled to his chest; a thin cold glow of a phone on the nightstand lights the side of his face. Small manga sweat-free tired look, no text. SCALE: the bed stays the wide DOUBLE bed of the first image, exactly its size and place; the man keeps exactly his size and place in it (he takes less than half of the bed's width, his head on the pillow at the headboard, his feet well before the foot posts). On the blanket right by his hand on his chest lies the small black pocket sketchbook of the second image, open, its pages tilted up toward the camera, the same cold phone glow on them: on the right page exactly the loose pencil sketch of the catgirl maid from the second image (mid-turn, the long tail in a strong S-curve), clearly recognisable even this small. No hands on it, exactly one sketchbook. {NOTEXT} {IPHONE}
+- shows: он лежит с открытыми глазами, дверь закрыта, ночь; на одеяле у руки раскрытый скетчбук с наброском Куни (второй показ после ch4/study_sketchbook, автор 2026-11-30)
 - time: night
 - avoid: 0.13 0.55 0.14 0.18
 - papik: 0.19 0.65
+
+### awake_sketch
+Ночь перед кружком (`ch5/YaraShop.cpp` nightBefore): он дорисовывает Куню, рисунок НАПОЛОВИНУ готов, между наброском гл. 4 (`ch4/study_draw_kamori`) и готовым `sketch_kuni` в лавке (автор 2026-11-30). Его глазами, как `sketch_kuni` в магазине: он лежит в кровати и держит раскрытый скетчбук над лицом, в руке карандаш. На груди блокнот у моделей выходил ненатурально (плакат, висит в воздухе), а так рисунок смотрит прямо в камеру.
+- gen: edit sketch_kuni
+- refs: awake_night
+- prompt: {EDIT_STYLE} The first image is the base: keep the man's two hands (the left one holds the book from behind, palm hidden behind the back cover, only the thumb over the page edge; nothing lies flat on the left page), the small black pocket sketchbook, its open pages and the catgirl maid drawing on the right page where they are, the same pose mid-turn and the long tail in a strong S-curve; the drawing stays large and fully visible. Change the drawing: it is HALF-FINISHED, between a rough draft and the finished sketch: her face, eyes and hair outline already drawn in clean confident lines, the hair only half hatched, the apron and the skirt frill drawn on one side while the other side is still loose construction strokes, faint guide lines and an oval of the first draft still showing through around the body, the tail outlined but without its motion lines yet, shading only begun on one side. Change this too: the camera is now his eyes as he lies on his back in bed at night and holds the open sketchbook up above his face with both hands; his right hand also holds a short pencil between its fingers, its tip near the edge of the drawing. The shop counter, the shelves and the lamp are gone: behind the sketchbook is the dark wooden canopy of the four-poster bed of the second image seen from below, with its dark red drapes, and at the bottom edge the dark red blanket over his chest; the short grey t-shirt sleeves show at his wrists' end of the frame. Night: the only light is the cold bluish glow of a phone lying on the blanket off the bottom edge (not visible; {IPHONE}) and faint blue moonlight; the pages glow pale in it. Exactly two hands, exactly one sketchbook. {HANDS} {NOTEXT}
+- shows: его глазами: ночью в кровати держит над собой раскрытый скетчбук с наброском Куни, карандаш в руке
+- time: night
+- hair: hidden
+- outfit: hidden
+
+### night_eyes_closed
+5.9, страница «не спится» перед звонком Ники (автор 2026-11-30): после наброска он кладёт блокнот и пытается уснуть. База ночных кадров страницы: кровать, тумбочка, свет.
+- gen: ref, 1344x756
+- refs: awake_night docs/characters/owner/papik-dream-face.png sketch_kuni
+- prompt: New panel for the same anime manga. {STYLE} A wide horizontal close shot at night from the side of the bed, in exactly the dark bedroom of the first image (the dark red blanket, the white pillow, the dark wooden four-poster headboard, cold blue moonlight from the rainy window behind). The young man of the second image (dark chestnut-brown hair with an undercut, a plain grey t-shirt) lies on his back, his head on the pillow in the left half of the picture, eyes CLOSED, trying to sleep, the blanket pulled to his chest, both arms under the blanket. At the left edge a small dark wooden nightstand: on it lies the SHUT small black pocket sketchbook of the third image with a pencil on top, and next to it a phone lying face down ({IPHONE}). Quiet, dim, blue. {NOTEXT}
+- shows: он лежит с закрытыми глазами, скетчбук закрыт на тумбочке, ночь
+- time: night
+- papik: 0.32 0.42
+
+### night_sketch_aside
+5.9: он откладывает блокнот на тумбочку, прежде чем закрыть глаза.
+- gen: edit night_eyes_closed
+- prompt: {EDIT_STYLE} The first image is the base: keep the bedroom, the bed, the nightstand, the light, the camera and the framing exactly as they are. Change only this: his eyes are half-closed and tired, his right arm comes out from under the blanket and stretches to the nightstand at the left edge, his hand laying the shut small black sketchbook down on it, the pencil still on top; the phone lies face down next to it. {HANDS} {NOTEXT} {IPHONE}
+- shows: он кладёт закрытый скетчбук на тумбочку
+- time: night
+- papik: 0.32 0.42
+
+### night_toss
+5.9: вторая попытка уснуть: он ворочается.
+- gen: edit night_eyes_closed
+- prompt: {EDIT_STYLE} The first image is the base: keep the bedroom, the bed, the nightstand with the shut sketchbook and the phone, the light, the camera and the framing exactly as they are. Change only this: he has turned onto his side facing the camera, eyes squeezed shut, brows knitted in frustration, one arm hugging the pillow pulled half over his head, the blanket twisted and kicked half off; a few short thin black manga motion lines around him from the tossing and turning. {HANDS} {NOTEXT} {IPHONE}
+- shows: ворочается на боку, глаза зажмурены, одеяло скомкано
+- time: night
+- papik: 0.32 0.45
+
+### night_eyes_open
+5.9: сдался: снова на спине, глаза открыты, в потолок. «Не спится» показано, а не сказано.
+- gen: edit night_eyes_closed
+- prompt: {EDIT_STYLE} The first image is the base: keep the bedroom, the bed, the nightstand with the shut sketchbook and the phone, the light, the camera, the framing and the man's position on his back exactly as they are. Change only this: his eyes are now wide OPEN, staring up at the canopy, tired and resigned, faint dark circles under them, the blanket a little rumpled. {NOTEXT} {IPHONE}
+- shows: на спине, глаза открыты, смотрит в полог
+- time: night
+- papik: 0.32 0.42
 
 ### nika_call
 - gen: ref, 1216x832
@@ -1244,6 +1486,16 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - gen: edit nika_call
 - refs: docs/characters/nika/nika-face.png
 - prompt: {EDIT_STYLE} The first image is the base: the same video call window, the same cramped dorm room, the same lamp, the shelf, the hoodie and the headphones, the same framing. Change only her face: Nika (the woman of the second image) no longer smirks; she looks into the camera softly and a little shyly, eyebrows relaxed and slightly raised, a small quiet genuine smile, a faint blush, eyes warm and a bit surprised, as if someone has noticed something she did on purpose. {NOTEXT}
+- time: night
+- avoid: 0.25 0.10 0.50 0.70; 0.38 0.18 0.24 0.44
+- nika: 0.50 0.45
+
+### nika_call_twirl
+«слушай, а я пикми?» — «а почему ты спрашиваешь?» — «да просто… не знаю»: в конце «ютуба на двоих», после диплома,
+её неуверенность жестом, а не подписью (автор 2026-11-30: «*крутит волосы*»).
+- gen: edit nika_call
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The first image is the base: the same video call window, the same cramped dorm room, the same lamp, the shelf, the hoodie and the headphones, the same framing. Change only her pose and face: Nika (the woman of the second image) twirls a strand of her short bob around her index finger by her cheek, her eyes slide away from the camera down to the side, a shy uncertain half-smile, a faint blush, shoulders slightly raised, as if she has just asked something awkward and regrets it. Her hair stays the same short messy dark ash-brown bob with blunt bangs, the strand stays short. {HANDS} {NOTEXT}
 - time: night
 - avoid: 0.25 0.10 0.50 0.70; 0.38 0.18 0.24 0.44
 - nika: 0.50 0.45
@@ -1350,14 +1602,43 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - papik: 0.500 0.386
 - prompt: the same as the first image.
 
-### kuni_plaid_door_close
-Крупный план `kuni_plaid_door` для ch5/Nika.cpp:121: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+### kuni_plaid_door_close_raw
+Крупный план `kuni_plaid_door` (zoom общего плана был мозаикой, story/tests/ArtDensityTest.cpp); основа для `kuni_plaid_door_close`: тут платье без рукавов, не канон.
 - gen: closeup kuni_plaid_door 0.2554 0.1508 0.5090 0.4185
+- time: night
+- prompt: the same as the first image.
+
+### kuni_plaid_door_close
+ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Рукава по канону (автор 2026-11-30: «Куня не по канону»): `kuni_plaid_door_close_raw` в платье без рукавов.
+- gen: edit kuni_plaid_door_close_raw
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
 - time: night
 - has: plaid
 - avoid: 0.048 0.118 0.393 0.882
 - kuni: 0.225 0.428
-- prompt: the same as the first image.
+- prompt: {EDIT_STYLE} The first image is the base: keep the study at night, the bookshelves, the open door with the warm corridor light, the window, the framing, the catgirl's face, frozen wide-eyed expression, hair (dark navy-blue with lighter sky-blue ends, exactly this colour), ears, headband, choker with the bell, tail, the plaid blanket and her pose exactly as they are. Change ONLY her dress to match the maid uniform of the second image: short puffy BLACK sleeves reaching the middle of the upper arm, each with a white frill at the edge, the black dress bodice under the white frilled apron; her forearms, wrists and hands stay bare, no cuffs. {NOTEXT}
+- shows: Куня в дверях, замерла, плед в руках, короткие пышные рукава
+
+### kuni_plaid_look_down
+5.9, ветка «Это не я»: он соврал Нике, и Куня в дверях опускает глаза на плед. Плашку «Куня опускает глаза на плед.» заменяет картинка (автор 2026-11-30).
+- gen: edit kuni_plaid_door_close
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- time: night
+- has: plaid
+- prompt: {EDIT_STYLE} The first image is the base: keep the study at night, the bookshelves, the open door with the warm corridor light, the window, the framing, the catgirl's hair (dark navy-blue with lighter sky-blue ends, exactly this colour), ears, headband, maid dress with the short puffy black sleeves and white frills, choker with the bell, tail and the plaid blanket in her arms exactly as they are. Change only her head and face: she has lowered her head and her eyes look down at the plaid blanket in her arms, eyelids half lowered, her ears drooping slightly back, her mouth a small closed line, a quiet hurt look; her face still visible. {NOTEXT}
+- shows: Куня в дверях опустила глаза на плед, уши чуть прижаты
+- avoid: 0.30 0.20 0.36 0.80
+- kuni: 0.51 0.40
+
+### kuni_plaid_exhale
+5.9, ветка «Да, извини. Уснул»: он её прикрыл, она выдыхает. Плашку «Куня выдыхает. Беззвучно. Колокольчик — тоже.» заменяет картинка (автор 2026-11-30): плед в одной руке, двумя пальцами другой она держит колокольчик, чтобы не звякнул, глаза прикрыты, облачко выдоха.
+- gen: edit kuni_plaid_door_close
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the dark study doorway at night, the warm dim corridor light behind her, the camera, the framing, the catgirl's face, her dark navy-blue hair (not teal, not lighter), her ears and her maid uniform exactly as they are. Change only this: the folded soft beige plaid blanket is now held against her chest by ONE arm; with the thumb and index finger of her other hand she pinches the small golden bell on her black choker, holding it still so it does not ring. Her eyes are softly closed, her shoulders dropped, relief: a quiet silent exhale, a small white manga breath puff at her parted lips. Her uniform exactly as in the second image: short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs. Exactly two hands. {HANDS} {NOTEXT}
+- shows: выдыхает с облегчением, двумя пальцами держит колокольчик, плед в одной руке
+- has: plaid
+- time: night
+- kuni: 0.53 0.35
 
 ### oka_behind_close
 Крупный план `oka_behind` для ch5/YaraShop.cpp:187: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).

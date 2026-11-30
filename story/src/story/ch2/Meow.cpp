@@ -55,14 +55,12 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::ear_flick, .focus = { 0.55f, 0.43f }, .zoom = 1.8f });   // lower than ear_scratch: her open mouth in the frame
         co_await sfx("щёлк", Point { 0.5f, 0.3f });
         co_await kuni(Say { .text = "ай!", .at = Point { 0.15f, 0.875f }, .tailAt = Point { 0.35f, 0.8125f } });   // low by her, off his face
-        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::ear_bite, .focus = { 0.4583f, 0.5304f }, .zoom = 2.5996f });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::ear_bite_close, .focus = { 0.5f, 0.5f } });   // both faces and the finger in her teeth: on the zoomed ear_bite his head was off the frame (author, 2026-11-30)
         // co_await narrate("Она ловит его палец зубами. Не больно. Клык, след.", Point { 0.27f, 0.1f }, 0.48f);
-        // each line by its speaker on the redrawn ear_scratch: he sits up right, her cheek is on his knee low left
-        // his «укусила» first, from the top right by his face, her two answers down the left: her «квиты» before it on the
-        // left put his line right of an earlier box (Story.NoBoxRightOfOrAboveAnEarlierOne)
-        co_await papik(Say { .text = "ты меня укусила", .at = Point { 0.3f, 0.25f }, .width = 0.22f, .tailAt = Point { 0.5375f, 0.0125f } });
-        co_await kuni(Say { .text = "грызанула. теперь квиты~", .at = Point { 0.225f, 0.525f }, .width = 0.25f, .tailAt = Point { 0.475f, 0.525f } });
-        co_await kuni(Say { .text = "а ты щёлкнул. я в своём праве.", .at = Point { 0.15f, 0.8337f }, .join = true, .width = 0.275f, .tailAt = Point { 0.25f, 0.55f } });   // her first line lower: the English cloud covered the end of the caption above it (layout pass 1)
+        // the empty wall left of him holds all three: his line by his face, her two answers lower down to her head
+        co_await papik(Say { .text = "ты меня укусила", .at = Point { 0.5f, 0.13f }, .width = 0.24f, .tailAt = Point { 0.6f, 0.36f } });
+        co_await kuni(Say { .text = "грызанула. теперь квиты~", .at = Point { 0.25f, 0.33f }, .width = 0.25f, .tailAt = Point { 0.31f, 0.7f } });
+        co_await kuni(Say { .text = "а ты щёлкнул. я в своём праве.", .at = Point { 0.12f, 0.58f }, .join = true, .width = 0.22f, .tailAt = Point { 0.25f, 0.33f } });
     } else {
         panel({ .rect = { 0, 0, 1, 0.5f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.9295f } }, .bg = img::ch2::ear_scratch, .focus = { 0.55f, 0.35f }, .zoom = 1.8f });
         co_await narrate("Пальцы за ухом. Медленно.", Point { 0.2194f, 0.15f });

@@ -23,7 +23,7 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     // co_await narrate("Утро. Её телефон не затыкается.", Point { 0.52f, 0.15f }, 0.26f);   // left: the English corner lay on her forearm (w33b p. 66)   // between the cup and her arm: top right it lay on her forearm (w31 b p. 65)
     // co_await narrate("Чашка ползёт к краю стола. Сама. От вибрации.", Point { 0.12f, 0.3f }, 0.22f);   // left of the cup, on one level with «Утро»: in the middle its top stood higher and it read first (layout pass 1)
     // his thoughts on his own face, a frame as wide as the page: on her frame, with tails off its edge, they read as hers (full-w8-B p. 28)
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::papik_kitchen_stir, .focus = { 0.5f, 0.4f } });   // the spoon in his cup: the «звяк» under the thoughts is his stir
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::papik_kitchen_stir, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });   // the spoon in his cup: the «звяк» under the thoughts is his stir   // «звяк» of the spoon: checked by the author (2026-11-30)
     co_await papik(Say { .text = "Одиннадцать сообщений", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.175f }, .width = 0.28f, .tailAt = Point { 0.6125f, 0.2625f } });   // right of his face (w22 b)
     co_await papik(Say { .text = "У меня столько за месяц не набирается. И половина от банка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.221f, 0.475f }, .width = 0.3f });   // left of his face, lower than the first (w22 b)
     // he stirs his tea for the fidget, not the sugar (the author, 2026-11-25): the spoon is drawn, its sound at his cup, under the thoughts

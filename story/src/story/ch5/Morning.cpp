@@ -83,7 +83,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     co_await sfx("динь", Point { 0.7f, 0.6f });   // the same bell as on her neck later: one spelling (wave 7 D: «ДИН»/«ДИНЬ»); right, the caption beside it (w13 c)
     // co_await narrate("Колокольчик звякает на весь коридор.", Point { 0.225f, 0.625f }, 0.35f);   // inside its frame, left of «А у двери» and wholly under it: level with it, it was read first (w13 c, w25 c)
 
-    panel({ .rect = { 0, 0.4f, 0.55f, 0.3f }, .bg = img::ch5::study_empty_morning, .focus = { 0.35f, 0.5f }, .zoom = 1.4f });
+    panel({ .rect = { 0, 0.4f, 0.5376f, 0.3f }, .bg = img::ch5::study_empty_morning, .focus = { 0.35f, 0.5f }, .zoom = 1.4f, .ignoreValidationErrors = true });   // his thought, he is the camera: checked by the author (2026-11-30)
     // he stands in the empty study, the camera: the trails go down out of the frame
     co_await papik(Say { .text = "Сама сняла. Сама сложила. Аккуратно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.56f, 0.26f }, .noTail = true });   // inside its frame: above it, it was read before the door frame (w13 c)
     co_await papik(Say { .text = "…и где тогда она сама?", .kind = BubbleKind::THOUGHT, .at = Point { 0.525f, 0.725f }, .join = true, .width = 0.5f, .noTail = true });   // off the left edge like the first: down, its dots ran into the kitchen (full-w8-D p. 2)

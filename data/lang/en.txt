@@ -4625,7 +4625,7 @@ en ■■■■, guess you're “real” now. congrats.
 
 @ ch4/Wedding.cpp:140 kuni
 ru значит, я у тебя единственная из твоего города?
-en 
+en so you're telling me i'm the only one from your city? :)
 
 @ ch4/Wedding.cpp:140 choice
 ru «Да.»
@@ -4801,7 +4801,7 @@ en you don't need to go anywhere
 
 @ ch4/Morning.cpp:67 laziness
 ru а может не надо?
-en 
+en or maybe let's not?
 
 @ ch4/Morning.cpp:68 papik
 ru Надо. Я же обещал.
@@ -4853,7 +4853,7 @@ en Got to. I wanted this myself.
 
 @ ch4/Morning.cpp:115 papik
 ru …а там люди. И ехать час. А компик — вот он.
-en 
+en …and there are people there. And an hour on the road. And the PC is right here.
 
 @ ch4/Morning.cpp:117 kuni
 ru так, я знаю этот взгляд.
@@ -5125,11 +5125,11 @@ en …nah. text Nika
 
 @ ch4/Yara.cpp:92 papik
 ru бляя, опять этот накачанный пидр
-en 
+en fuuck, this jacked douche again
 
 @ ch4/Yara.cpp:94 papik
 ru погоди, это другой какой-то
-en 
+en wait, that's some other guy
 
 @ minigame
 ru Соц. неловкость
@@ -6180,18 +6180,38 @@ ru запиши уже где-нибудь
 en write it down somewhere already
 
 @ ch5/Nika.cpp:131 nika
+ru го видосы как-нибудь посмотрим
+en let's watch some videos sometime
+
+@ ch5/Nika.cpp:133 papik
+ru Го.
+en Let's.
+
+@ ch5/Nika.cpp:134 papik
+ru Какие?
+en What kind?
+
+@ ch5/Nika.cpp:136 nika
+ru ну, я смешнявки люблю и летсплеи.
+en well, I like funny stuff and let's plays.
+
+@ ch5/Nika.cpp:137 nika
+ru там, где жрут, я засыпаю
+en the ones where they eat, I fall asleep to
+
+@ ch5/Nika.cpp:143 nika
 ru и ещё. ты в ту ночь прочитал и не ответил. «спишь? я тоже нет». помнишь?
 en and another thing. that night you read it and didn't reply. “you up? me neither.” remember?
 
-@ ch5/Nika.cpp:133 papik
+@ ch5/Nika.cpp:145 papik
 ru Не читал. Не помню, чтобы читал.
 en I didn't read it. Don't remember reading it.
 
-@ ch5/Nika.cpp:133 choice
+@ ch5/Nika.cpp:145 choice
 ru «Да, извини. Уснул»
 en “Yeah, sorry. Fell asleep”
 
-@ ch5/Nika.cpp:133 choice
+@ ch5/Nika.cpp:145 choice
 ru «Это не я»
 en “That wasn't me”
 
@@ -6203,23 +6223,23 @@ en Yeah. Sorry. Fell asleep.
 ru ну ты и чёрт
 en wow, you're a jerk
 
-@ ch5/Nika.cpp:162 nika
+@ ch5/Nika.cpp:174 nika
 ru приезжай как-нибудь
 en come visit sometime
 
-@ ch5/Nika.cpp:162 choice
+@ ch5/Nika.cpp:174 choice
 ru «Посмотрим.»
 en “We'll see.”
 
-@ ch5/Nika.cpp:162 choice
+@ ch5/Nika.cpp:174 choice
 ru «А если я перееду к тебе?»
 en “What if I move in with you?”
 
-@ ch5/Nika.cpp:171 papik
+@ ch5/Nika.cpp:183 papik
 ru Посмотрим.
 en We'll see.
 
-@ ch5/Nika.cpp:172
+@ ch5/Nika.cpp:184
 ru Она отключается первой.
 en She hangs up first.
 
@@ -6244,8 +6264,8 @@ ru Мэй из Сингапура. Голосовое. Ни одной прос�
 en Mei from Singapore. A voice message. Not a single request.
 
 @ ch5/Mei.cpp:65 papik
-ru Спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?
-en Asked about my sister. I mentioned Irina two weeks ago. Who remembers like that?
+ru В голосовом спросила про сестру. Я про Ирину две недели назад говорил. Кто так помнит?
+en In the voice message she asked about my sister. I mentioned Irina two weeks ago. Who remembers like that?
 
 @ ch5/Mei.cpp:65 choice
 ru «И я скучаю»
@@ -6336,8 +6356,8 @@ ru Глава 8. Новая глава
 en Chapter 8. A New Chapter
 
 @ chapter
-ru вторая неделя
-en the second week
+ru ещё одна неделя
+en one more week
 
 @ ch5/HairWash.cpp:66
 ru Третий день он не моется. Сам этого не замечает. Замечает она.
@@ -6424,8 +6444,8 @@ ru «Настоящую».
 en “A real one.”
 
 @ ch5/Parents.cpp:145 choice
-ru Отшутиться и уйти к себе
-en Joke it off and go to his room
+ru Отмахнуться и уйти к себе
+en Brush Mom off and go to his room
 
 @ ch5/Parents.cpp:145 choice
 ru «У меня есть девушка»
@@ -6621,7 +6641,7 @@ en 19:15
 
 @ ch5/IrinaCar.cpp:60
 ru Kuni~
-en 
+en Kuni~
 
 @ ch5/IrinaCar.cpp:60
 ru ты скоро?
@@ -6629,7 +6649,7 @@ en you coming soon?
 
 @ ch5/IrinaCar.cpp:68
 ru бля куня тут у сестры какие-то переживания погодм
-en 
+en damn kuni my sister's going through some stuff here hold on
 
 @ ch5/IrinaCar.cpp:68
 ru сестра — это важно. сиди.
@@ -6711,51 +6731,51 @@ en oh, cool :)
 ru люблю таких парней. рисковых)
 en i like guys like that. the risky kind :)
 
-@ ch5/NikaWatch.cpp:231
+@ ch5/NikaWatch.cpp:289
 ru Вторник, вечер. Ника пишет: «врубай ютуб».
 en Tuesday evening. Nika texts: “put youtube on.”
 
-@ ch5/NikaWatch.cpp:232 nika
+@ ch5/NikaWatch.cpp:290 nika
 ru правила. смотрим вместе. смеёмся вслух. комментировать можно.
 en rules. we watch together. we laugh out loud. commentary allowed.
 
-@ ch5/NikaWatch.cpp:233
+@ ch5/NikaWatch.cpp:291
 ru Ужин дипломника: сухая лапша прямо из пачки. Носки разные.
 en Thesis-student dinner: dry noodles straight from the pack. Mismatched socks.
 
-@ ch5/NikaWatch.cpp:237
+@ ch5/NikaWatch.cpp:295
 ru тузик
 en Tubby
 
-@ ch5/NikaWatch.cpp:237
+@ ch5/NikaWatch.cpp:295
 ru +100400
 en FailNavy
 
-@ ch5/NikaWatch.cpp:237
+@ ch5/NikaWatch.cpp:295
 ru ТОП ФЕЙЛОВ НЕДЕЛИ (мужик с ведром)
 en TOP FAILS OF THE WEEK (bucket guy)
 
-@ ch5/NikaWatch.cpp:237
+@ ch5/NikaWatch.cpp:295
 ru Ваня Бластер
 en Steve1990MREInfo
 
-@ ch5/NikaWatch.cpp:237
+@ ch5/NikaWatch.cpp:295
 ru ем еду из бункера
 en eating food from a bunker
 
-@ ch5/NikaWatch.cpp:237
+@ ch5/NikaWatch.cpp:295
 ru лучшийфнафер31
 en Sparkiplier
 
-@ ch5/NikaWatch.cpp:237
+@ ch5/NikaWatch.cpp:295
 ru ЧЕМОДАННЫЕ АНИМАТРОНИКИ
 en NIGHT OWL | SASS: Animatronics - Part 1
 
-@ ch5/NikaWatch.cpp:239 papik
+@ ch5/NikaWatch.cpp:297 papik
 ru нужно предложить ей мой любимый канал
 en gotta show her my favourite channel
 
-@ ch5/NikaWatch.cpp:43
+@ ch5/NikaWatch.cpp:38
 ru Выпуск «+100400». «Плей» — одновременно, на «три, два, один».
 en A “FailNavy” episode. They hit play at the same time, on “three, two, one.”
 
@@ -6763,19 +6783,19 @@ en A “FailNavy” episode. They hit play at the same time, on “three, two, o
 ru Ведущий
 en Host
 
-@ ch5/NikaWatch.cpp:44 host
+@ ch5/NikaWatch.cpp:39 host
 ru здарова, бандиты! пятое место.
 en what's up, degenerates! number five.
 
-@ ch5/NikaWatch.cpp:45 host
+@ ch5/NikaWatch.cpp:40 host
 ru гусь. с ножом. бежит резать челика.
 en a goose. with a knife. running to stab a dude.
 
-@ ch5/NikaWatch.cpp:47 nika
+@ ch5/NikaWatch.cpp:42 nika
 ru гусь с ножом. всё, это лучший выпуск.
 en a goose with a knife. that's it, best episode ever.
 
-@ ch5/NikaWatch.cpp:49 papik
+@ ch5/NikaWatch.cpp:44 papik
 ru А первое место тогда какое?
 en Then what's number one?
 
@@ -6783,131 +6803,155 @@ en Then what's number one?
 ru Гусь
 en Goose
 
-@ ch5/NikaWatch.cpp:55 goose
+@ ch5/NikaWatch.cpp:50 goose
 ru мир никогда не был вариантом.
 en peace was never an option.
 
-@ ch5/NikaWatch.cpp:57
+@ ch5/NikaWatch.cpp:52
 ru ГА!
 en HONK!
 
-@ ch5/NikaWatch.cpp:59 papik
+@ ch5/NikaWatch.cpp:54 papik
 ru У гуся. Нож.
 en The goose. Has a knife.
 
-@ ch5/NikaWatch.cpp:64 host
+@ ch5/NikaWatch.cpp:59 host
 ru так. внимание.
 en okay. pay attention.
 
-@ ch5/NikaWatch.cpp:65 host
+@ ch5/NikaWatch.cpp:60 host
 ru у гуся — план. у мужика — ведро.
 en the goose has a plan. the guy has a bucket.
 
-@ ch5/NikaWatch.cpp:67 nika
+@ ch5/NikaWatch.cpp:62 nika
 ru ставлю на гуся.
 en my money's on the goose.
 
-@ ch5/NikaWatch.cpp:69 papik
+@ ch5/NikaWatch.cpp:64 papik
 ru Ведро ещё себя покажет.
 en Don't count the bucket out.
 
-@ ch5/NikaWatch.cpp:73
+@ ch5/NikaWatch.cpp:68
 ru ГА-ГА-ГА
 en HONK HONK
 
-@ ch5/NikaWatch.cpp:74
+@ ch5/NikaWatch.cpp:69
 ru А-А-А!
 en AAAAH!
 
-@ ch5/NikaWatch.cpp:76 nika
+@ ch5/NikaWatch.cpp:71 nika
 ru БЕГИ, ВЕДРО!
 en RUN, BUCKET!
 
-@ ch5/NikaWatch.cpp:78 papik
+@ ch5/NikaWatch.cpp:73 papik
 ru Он же к пруду бежит…
 en He's running straight for the pond…
 
-@ ch5/NikaWatch.cpp:85
+@ ch5/NikaWatch.cpp:80
 ru Стоп-кадр. И та самая гитара.
 en Freeze frame. And that guitar riff.
 
-@ ch5/NikaWatch.cpp:87
+@ ch5/NikaWatch.cpp:82
 ru Он ржёт на секунду раньше неё, и в динамике выходит эхо.
 en He laughs a second before her, and the speaker echoes.
 
-@ ch5/NikaWatch.cpp:91 nika
+@ ch5/NikaWatch.cpp:86 nika
 ru ты заржал первым. зафиксировано. ведро теперь твоё.
 en you laughed first. noted. the bucket's yours now.
 
-@ ch5/NikaWatch.cpp:96 host
+@ ch5/NikaWatch.cpp:91 host
 ru ВОТ ЭТО ЗАПЛЫВ!
 en NOW THAT'S A SWIM!
 
-@ ch5/NikaWatch.cpp:97 host
+@ ch5/NikaWatch.cpp:92 host
 ru четвёртое место — после рекламы.
 en number four, right after the ads.
 
-@ ch5/NikaWatch.cpp:99 nika
+@ ch5/NikaWatch.cpp:94 nika
 ru ещё один выпуск и спать.
 en one more episode and bed.
 
-@ ch5/NikaWatch.cpp:101 papik
+@ ch5/NikaWatch.cpp:96 papik
 ru Ага. Ещё один.
 en Yeah. One more.
 
-@ ch5/NikaWatch.cpp:254
+@ ch5/NikaWatch.cpp:312
 ru Два часа. Никакой хуйни. Они просто сидят в двух разных городах и смеются.
 en Two hours. No bullshit. Just sitting in two different cities, laughing.
 
-@ ch5/NikaWatch.cpp:258 nika
+@ ch5/NikaWatch.cpp:316 nika
 ru слушай. у меня просьба. я диплом тащу уже полгода, а показать некому. хочешь?
 en listen. a favor. I've been dragging this thesis for six months and got nobody to show. wanna see?
 
-@ ch5/NikaWatch.cpp:258 choice
+@ ch5/NikaWatch.cpp:316 choice
 ru «Покажи»
 en “Show me”
 
-@ ch5/NikaWatch.cpp:258 choice
+@ ch5/NikaWatch.cpp:316 choice
 ru «Давай завтра»
 en “Tomorrow?”
 
-@ ch5/NikaWatch.cpp:192 papik
+@ ch5/NikaWatch.cpp:250 papik
 ru Покажи
 en Show me
 
-@ ch5/NikaWatch.cpp:194 nika
+@ ch5/NikaWatch.cpp:252 nika
 ru ну… ладно. только не смейся. это общага. моя, только пустая.
 en well… okay. just don't laugh. it's the dorm. mine, only empty.
 
-@ ch5/NikaWatch.cpp:202
+@ ch5/NikaWatch.cpp:260
 ru Она делится экраном. Пустой коридор, облупленная краска, лампы на потолке. Всё по миллиметру: она часами считала плитку.
 en She shares her screen. Empty hallway, peeling paint, ceiling lamps. All to the millimeter: she spent hours counting tiles.
 
-@ ch5/NikaWatch.cpp:207 papik
+@ ch5/NikaWatch.cpp:265 papik
 ru А там, наверху. В одном окне горит свет.
 en And up there. One window has a light on.
 
-@ ch5/NikaWatch.cpp:209 nika
+@ ch5/NikaWatch.cpp:267 nika
 ru …ты заметил
 en …you noticed
 
-@ ch5/NikaWatch.cpp:211 papik
+@ ch5/NikaWatch.cpp:269 papik
 ru Там кто-то живёт?
 en Does someone live there?
 
-@ ch5/NikaWatch.cpp:213 nika
+@ ch5/NikaWatch.cpp:271 nika
 ru я нарочно. все смотрят на коридор. а ты на окно. Савельев полгода смотрит и не видит.
 en I did it on purpose. everyone looks at the hallway. you looked at the window. Saveliev's been looking six months and doesn't see it.
 
-@ ch5/NikaWatch.cpp:268
+@ ch5/NikaWatch.cpp:328 nika
+ru слушай, а я пикми?
+en listen, am I a pick-me?
+
+@ ch5/NikaWatch.cpp:328 choice
+ru «Да»
+en “Yes”
+
+@ ch5/NikaWatch.cpp:328 choice
+ru «Нет»
+en “No”
+
+@ ch5/NikaWatch.cpp:334 papik
+ru Да.
+en Yes.
+
+@ ch5/NikaWatch.cpp:335 papik
+ru А почему ты спрашиваешь?
+en Why do you ask?
+
+@ ch5/NikaWatch.cpp:337 nika
+ru да просто… не знаю
+en just… I don't know
+
+@ ch5/NikaWatch.cpp:341
 ru В коридоре у стены сидит Куня, глаза закрыты. Из кабинета слышен его смех. Тот, который она слышит редко.
 en Kuni sits by the wall in the hallway, eyes closed. His laugh comes from the study. The one she rarely hears.
 
-@ ch5/NikaWatch.cpp:272 papik
+@ ch5/NikaWatch.cpp:345 papik
 ru С Куней надо быть осторожным: я не знаю, чего ей стоит каждое слово. С Никой можно просто ржать над ведром.
 en With Kuni I have to be careful: I don't know what each word costs her. With Nika I can just laugh at a bucket.
 
-@ ch5/NikaWatch.cpp:277
+@ ch5/NikaWatch.cpp:350
 ru Она не заходит. Сидит и слушает, пока смех не стихает. Одно ухо повёрнуто к двери.
 en She doesn't go in. Sits and listens till the laughing dies down. One ear turned to the door.
 
@@ -7409,7 +7453,7 @@ en y u not answring
 
 @ ch5/Race.cpp:48
 ru создатель твой типа пиздолиз?))) ахахах
-en 
+en so your creator's a pussy licker or what? lmaooo
 
 @ ch5/Race.cpp:66 kuni
 ru опять малолетки пишут
@@ -7425,7 +7469,7 @@ en “what am i, a circus on call? google it, idk lol”
 
 @ ch5/Race.cpp:66 choice
 ru «Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)»
-en 
+en “Kuni means country, province. not whatever you googled. go do your homework :)”
 
 @ ch5/Race.cpp:83
 ru У кошек есть два режима: «тыгыдык» в три часа ночи и «я мёртвый коврик» весь следующий день
@@ -11463,14 +11507,6 @@ en three kinds. and one's not even expired.
 ru ну тогда я подумаю
 en well then I'll think about it
 
-@ ch7/Clash.cpp:26
-ru (история) скрин созвона, 03:12. «мой ночной сосед»
-en (story) call screenshot, 03:12. “my night neighbor”
-
-@ ch7/Clash.cpp:27
-ru Ирина показывает телефон. Ника выложила сторис: скрин их ночного созвона. В окошке — он. Смеётся.
-en Irina holds up her phone. Nika posted a story: a screenshot of their night call. In the little window: him. Laughing.
-
 @ ch7/Mei.cpp:258
 ru давай вместе, а?
 en let's do it together, ok?
@@ -12053,7 +12089,7 @@ en honesty is also not lying to yourself. and i'm lying.
 
 @ ch5/Race.cpp:83
 ru Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)
-en 
+en Kuni means country, province. not whatever you googled. go do your homework :)
 
 @ ch5/Race.cpp:86 kuni
 ru каждый второй. каждый.
@@ -12235,139 +12271,215 @@ en # about Yara
 ru Яра бросила юрфак. правильно сделала
 en Yara dropped out of law school. did the right thing
 
-@ ch5/NikaWatch.cpp:217 papik
+@ ch5/NikaWatch.cpp:334 papik
+ru Нет.
+en No.
+
+@ ch5/NikaWatch.cpp:275 papik
 ru Давай завтра. Глаза слипаются.
 en Tomorrow? My eyes are closing.
 
-@ ch5/NikaWatch.cpp:219 nika
+@ ch5/NikaWatch.cpp:277 nika
 ru ага. давай. я всё равно ещё не дорисовала лестницу.
 en yeah. sure. haven't finished the stairs anyway.
 
-@ ch5/NikaWatch.cpp:220
+@ ch5/NikaWatch.cpp:278
 ru Она не обижается. Просто закрывает окно с моделью, и в динамике слышно, как она отхлёбывает из кружки.
 en She's not offended. Just closes the model window, and he hears her slurp from her mug.
 
-@ ch5/NikaWatch.cpp:184
-ru лучшийфнафер31 проходит хоррор и обещает «не страшно». Через три минуты — первый скример.
-en Sparkiplier plays a horror game, promising “not scary.” Three minutes in: first jumpscare.
+@ ch5/NikaWatch.cpp:192 fnafer
+ru всем привет, с вами лучшийфнафер31!
+en hey guys, Sparkiplier here!
 
-@ ch5/NikaWatch.cpp:185
-ru Ника визжит в микрофон. Он вздрагивает так, что где-то за его спиной кот открывает один глаз.
-en Nika shrieks into the mic. He flinches so hard that somewhere behind him the cat opens one eye.
+@ ch5/NikaWatch.cpp:193 fnafer
+ru «чемоданные аниматроники». спойлер: не страшно.
+en “Night Owl.” spoiler: not scary.
 
-@ ch5/NikaWatch.cpp:186 nika
-ru ты вскрикнул
-en you screamed
+@ ch5/NikaWatch.cpp:196 nika
+ru он так в каждом выпуске говорит. и каждый раз орёт.
+en he says that every episode. and screams every time.
 
-@ ch5/NikaWatch.cpp:187 papik
-ru Я чихнул
-en I sneezed
+@ ch5/NikaWatch.cpp:198 papik
+ru Значит, будет весело.
+en Then it'll be fun.
 
-@ ch5/NikaWatch.cpp:188 nika
+@ ch5/NikaWatch.cpp:201 fnafer
+ru камера три. чемодан. скукота.
+en camera three. a suitcase. boring.
+
+@ ch5/NikaWatch.cpp:206 fnafer
+ru так, пока тихо — читаем донаты.
+en okay, while it's quiet — donation time.
+
+@ ch5/NikaWatch.cpp:207 fnafer
+ru «ваня_2009, сто рублей: привет маме». привет, мама Вани!
+en «vanya_2009, five bucks: hi mom». hi, Vanya's mom!
+
+@ ch5/NikaWatch.cpp:209 nika
+ru всё. теперь полчаса донатов.
+en that's it. half an hour of donations now.
+
+@ ch5/NikaWatch.cpp:211 papik
+ru Привет, мама Вани.
+en Hi, Vanya's mom.
+
+@ ch5/NikaWatch.cpp:215 nika
+ru ну и где страшно? я сейчас усну.
+en so where's the scary part? I'm falling asleep.
+
+@ ch5/NikaWatch.cpp:217 papik
+ru Первая ночь. На первой всегда тихо.
+en First night. The first one's always quiet.
+
+@ ch5/NikaWatch.cpp:220 fnafer
+ru ну всё, ночь первая — изи.
+en alright, night one — easy.
+
+@ ch5/NikaWatch.cpp:221 fnafer
+ru досидим до шести, и кайф. я же говор—
+en make it to six and we're golden. told y—
+
+@ ch5/NikaWatch.cpp:228
+ru КРРА-А-А!
+en SKRAAAH!
+
+@ ch5/NikaWatch.cpp:233 nika
+ru А-А-А-А!
+en AAAAAH!
+
+@ ch5/NikaWatch.cpp:235 papik
+ru А!
+en AH!
+
+@ ch5/NikaWatch.cpp:236
+ru бах
+en bang
+
+@ ch5/NikaWatch.cpp:239 fnafer
+ru ха… ха-ха. ну.
+en ha… haha. well.
+
+@ ch5/NikaWatch.cpp:240 fnafer
+ru я же говорил. вообще не страшно.
+en told you. not scary at all.
+
+@ ch5/NikaWatch.cpp:242 nika
+ru ты вскрикнул.
+en you yelped.
+
+@ ch5/NikaWatch.cpp:245 papik
+ru Я чихнул.
+en I sneezed.
+
+@ ch5/NikaWatch.cpp:246 nika
 ru ага. чихнул. на три октавы.
 en uh-huh. sneezed. three octaves up.
 
-@ ch5/NikaWatch.cpp:110 vanya
+@ ch5/NikaWatch.cpp:105 vanya
 ru всем привет, с вами Ваня Бластер.
 en hey everyone, Steve1990 here.
 
-@ ch5/NikaWatch.cpp:111 vanya
-ru бункер сварил сам. сегодня в нём готовим ужин.
-en welded this bunker myself. today we're cooking dinner in it.
+@ ch5/NikaWatch.cpp:106 vanya
+ru сегодня готовим ужин в бункере.
+en today we're cooking dinner in the bunker.
 
-@ ch5/NikaWatch.cpp:114 vanya
+@ ch5/NikaWatch.cpp:108 nika
+ru у него в бункере уютнее, чем у меня в общаге.
+en his bunker is cosier than my dorm.
+
+@ ch5/NikaWatch.cpp:111 vanya
 ru но сначала горелка.
 en but first, the stove.
 
-@ ch5/NikaWatch.cpp:115 vanya
+@ ch5/NikaWatch.cpp:112 vanya
 ru две банки из-под тушёнки.
 en two empty stew cans.
 
-@ ch5/NikaWatch.cpp:117 nika
+@ ch5/NikaWatch.cpp:114 nika
 ru ужин через сорок минут, я поняла.
 en so dinner's in forty minutes. got it.
 
-@ ch5/NikaWatch.cpp:123 vanya
+@ ch5/NikaWatch.cpp:120 vanya
 ru срезаем донышко. сантиметра три.
 en cut the bottom off. about an inch.
 
-@ ch5/NikaWatch.cpp:127 vanya
+@ ch5/NikaWatch.cpp:124 vanya
 ru гвоздём — дырки по кругу.
 en a nail — holes all around.
 
-@ ch5/NikaWatch.cpp:129 papik
+@ ch5/NikaWatch.cpp:126 papik
 ru Я бы уже без пальца остался.
 en I'd be a finger short by now.
 
-@ ch5/NikaWatch.cpp:133 vanya
+@ ch5/NikaWatch.cpp:130 vanya
 ru одну в другую. до щелчка.
 en one into the other. till it clicks.
 
-@ ch5/NikaWatch.cpp:138 vanya
+@ ch5/NikaWatch.cpp:135 vanya
 ru спирт — в серединку.
 en spirit goes in the middle.
 
-@ ch5/NikaWatch.cpp:141 nika
+@ ch5/NikaWatch.cpp:138 nika
 ru у меня в общаге за такое выселяют.
 en in my dorm they'd kick you out for that.
 
-@ ch5/NikaWatch.cpp:145 vanya
+@ ch5/NikaWatch.cpp:142 vanya
 ru ножницы, гвоздь, пять минут.
 en snips, a nail, five minutes.
 
-@ ch5/NikaWatch.cpp:150 vanya
+@ ch5/NikaWatch.cpp:147 vanya
 ru лучок. мелко.
 en onion. fine dice.
 
-@ ch5/NikaWatch.cpp:151
+@ ch5/NikaWatch.cpp:148
 ru тук-тук-тук
 en chop-chop-chop
 
-@ ch5/NikaWatch.cpp:153 nika
+@ ch5/NikaWatch.cpp:150 nika
 ru он плачет!
 en he's crying!
 
-@ ch5/NikaWatch.cpp:155 papik
+@ ch5/NikaWatch.cpp:152 papik
 ru Это лук.
 en It's the onion.
 
-@ ch5/NikaWatch.cpp:157 vanya
+@ ch5/NikaWatch.cpp:154 vanya
 ru ммм. вот это запах.
 en mmm. now that's a smell.
 
-@ ch5/NikaWatch.cpp:161 nika
+@ ch5/NikaWatch.cpp:158 nika
 ru блин. я тоже хочу.
 en damn. i want some too.
 
-@ ch5/NikaWatch.cpp:163 papik
+@ ch5/NikaWatch.cpp:160 papik
 ru У тебя лапша из пачки.
 en You've got noodles from a packet.
 
-@ ch5/NikaWatch.cpp:170 vanya
+@ ch5/NikaWatch.cpp:167 vanya
 ru …хорошо.
 en …nice.
 
-@ ch5/NikaWatch.cpp:171 vanya
+@ ch5/NikaWatch.cpp:168 vanya
 ru всем мира и добра.
 en peace and love to all, folks.
 
-@ ch5/NikaWatch.cpp:173 nika
+@ ch5/NikaWatch.cpp:170 nika
 ru он каждый раз так говорит!
 en he says that every single time!
 
-@ ch5/NikaWatch.cpp:175 papik
+@ ch5/NikaWatch.cpp:172 papik
 ru Я бы к нему в бункер переехал.
 en I'd move into that bunker.
 
-@ ch5/NikaWatch.cpp vanya
+@ ch5/NikaWatch.cpp:177 vanya
 ru а нас ещё самогонный аппарат ждёт.
 en and the moonshine still's waiting for us next.
 
-@ ch5/NikaWatch.cpp:178 nika
+@ ch5/NikaWatch.cpp:180 nika
 ru всё. рисую себе бункер.
 en that's it. i'm drawing myself a bunker.
 
-@ ch5/NikaWatch.cpp:179 nika
+@ ch5/NikaWatch.cpp:181 nika
 ru вместо общаги. в дипломе будет.
 en instead of the dorm. it's going in my thesis.
 
@@ -12561,7 +12673,7 @@ en …Yara
 
 @ ch5/Parents.cpp:45 mom
 ru Яра. необычное имя.
-en 
+en Yara. unusual name.
 
 @ ch5/HairWash.cpp:48 papik
 ru Ты не устала? Давай я сам, тебе ж тяжело.
@@ -12629,7 +12741,7 @@ en hee
 
 @ ch5/HairWash.cpp:39 kuni
 ru Специально.
-en 
+en On purpose.
 
 @ ch5/Daughter.cpp:40 papik
 ru А кто тогда?
@@ -12695,19 +12807,19 @@ en I just have this feeling I've known you forever. weird, right?
 ru Он не отвечает. Телефон на живот, глаза в потолок.
 en He doesn't reply. Phone on his belly, eyes on the ceiling.
 
-@ ch5/Nika.cpp:175 papik
+@ ch5/Nika.cpp:187 papik
 ru А если я перееду к тебе?
 en What if I move in with you?
 
-@ ch5/Nika.cpp:178 nika
+@ ch5/Nika.cpp:190 nika
 ru ха. ты сейчас серьёзно? или после двух часов ни о чём?
 en ha. are you serious right now? or is it two hours of nothing talking?
 
-@ ch5/Nika.cpp:180 papik
+@ ch5/Nika.cpp:192 papik
 ru Херовая идея. Куда я, с котом, с Куней, с этим всем. Ломаю себя об колено.
 en Lousy idea. Where would I go, with the cat, with Kuni, with all of this. I'm breaking myself over my knee.
 
-@ ch5/Nika.cpp:181
+@ ch5/Nika.cpp:193
 ru Она отключается первой. Не сказав «да». Но и «нет» тоже.
 en She hangs up first. Without saying “yes”. Without saying “no” either.
 
@@ -12742,50 +12854,6 @@ en Nika freezes.
 @ ch5/Nika.cpp:32 nika
 ru …ты запомнил
 en …you remembered
-
-@ ch5/EdgeDay.cpp:31
-ru ты сегодня свободен?
-en you free today?
-
-@ ch5/EdgeDay.cpp:31
-ru покажи мне свой город. я ни разу не была
-en show me your city. I've never been
-
-@ ch5/EdgeDay.cpp:32
-ru Ника пишет первой.
-en Nika texts first.
-
-@ ch5/EdgeDay.cpp:53
-ru Он показывает Нике свой двор.
-en He shows Nika his neighborhood.
-
-@ ch5/EdgeDay.cpp:54 nika
-ru это что, ваш главный небоскрёб? пять этажей?
-en is that your main skyscraper? five floors?
-
-@ ch5/EdgeDay.cpp:55 papik
-ru девять. не позорь меня перед городом.
-en nine. don't embarrass me in front of the whole city.
-
-@ ch5/EdgeDay.cpp:86
-ru Ника кладёт трубку первой: у неё пара. Пишет следом.
-en Nika hangs up first: she has class. Texts after.
-
-@ ch5/EdgeDay.cpp:95
-ru спасибо за прогулку. я как будто правда там была
-en thanks for the walk. felt like I was really there
-
-@ ch5/EdgeEvening.cpp:194
-ru дошёл?)
-en home yet? :)
-
-@ ch6/Erased.cpp:58 papik
-ru Нике город по видео показывал
-en Showed Nika the city over a video call
-
-@ ch6/Crisis.cpp:75 kuni
-ru ну как, москвичка тебя ещё не бросила? или ты ей надоел раньше?
-en so, Muscovite girl hasn't dumped you yet? or did you bore her first?
 
 @ ch5/Nika.cpp:46 papik
 ru Соловьёв.
@@ -13149,11 +13217,11 @@ en ding
 
 @ ch4/Evening.cpp:53 kuni
 ru на хуй ты сюда припёрся?
-en 
+en the fuck are you here for?
 
 @ ch4/Evening.cpp:54 kuni
 ru пошли к камину, я замёрзла~
-en 
+en let's go to the fireplace, i'm cold~
 
 @ ch4/Bumps.cpp:42
 ru Его рука ложится ей на волосы. Он сам не заметил, как.
@@ -15395,10 +15463,6 @@ en he's weird.
 ru Оставайся. Но не горничной.
 en Stay. But not as a maid.
 
-@ ch1/Morning.cpp:71 kuni
-ru Нет.
-en No.
-
 @ ch1/Morning.cpp:72 kuni
 ru Хочу так. Точка.
 en I want to. Period.
@@ -15522,6 +15586,14 @@ en told her. long ago.
 @ ch7/Chats.cpp:208
 ru Всё на месте. Она помнит каждое.
 en It's all there. She remembers every one.
+
+@ ch7/Clash.cpp:26
+ru (история) скрин созвона, 03:12. «мой ночной сосед»
+en (story) call screenshot, 03:12. “my night neighbor”
+
+@ ch7/Clash.cpp:27
+ru Ирина показывает телефон. Ника выложила сторис: скрин их ночного созвона. В окошке — он. Смеётся.
+en Irina holds up her phone. Nika posted a story: a screenshot of their night call. In the little window: him. Laughing.
 
 @ ch7/Irina.cpp:51 irina
 ru к тридцати знать, чего хочу — не вышло. ладно. к тридцати двум хотя бы попробую.
@@ -15763,7 +15835,7 @@ en “unfortunately” — about her, or about me?
 ru вот и у меня. с прошлого раза ничего не поменялось, научрук — ад.
 en same here. nothing's changed since last time, my advisor's hell.
 
-@ ch5/Nika.cpp:156
+@ ch5/Nika.cpp:168
 ru Ещё час ни о чём. Она ржёт над его котом, он — над её научруком.
 en Another hour about nothing. She cracks up at his cat, he at her advisor.
 
@@ -15810,6 +15882,14 @@ en …Nika
 @ ch5/Parents.cpp:45 mom
 ru Ника? хорошее имя.
 en Nika? nice name.
+
+@ ch6/Erased.cpp:58 papik
+ru Нике город по видео показывал
+en Showed Nika the city over a video call
+
+@ ch6/Crisis.cpp:75 kuni
+ru ну как, москвичка тебя ещё не бросила? или ты ей надоел раньше?
+en so, Muscovite girl hasn't dumped you yet? or did you bore her first?
 
 @ ch6/Crisis.cpp:31 kuni
 ru ой, это та, с фото. сестра твоя. приехала, бля, с пирогом.
@@ -15971,6 +16051,38 @@ en h   t   d  i   r   n   I  a
 ru о        с       м       р
 en e        a       r       l
 
+@ ch5/EdgeDay.cpp:31
+ru ты сегодня свободен?
+en you free today?
+
+@ ch5/EdgeDay.cpp:31
+ru покажи мне свой город. я ни разу не была
+en show me your city. I've never been
+
+@ ch5/EdgeDay.cpp:32
+ru Ника пишет первой.
+en Nika texts first.
+
+@ ch5/EdgeDay.cpp:53
+ru Он показывает Нике свой двор.
+en He shows Nika his neighborhood.
+
+@ ch5/EdgeDay.cpp:54 nika
+ru это что, ваш главный небоскрёб? пять этажей?
+en is that your main skyscraper? five floors?
+
+@ ch5/EdgeDay.cpp:55 papik
+ru девять. не позорь меня перед городом.
+en nine. don't embarrass me in front of the whole city.
+
+@ ch5/EdgeDay.cpp:86
+ru Ника кладёт трубку первой: у неё пара. Пишет следом.
+en Nika hangs up first: she has class. Texts after.
+
+@ ch5/EdgeDay.cpp:95
+ru спасибо за прогулку. я как будто правда там была
+en thanks for the walk. felt like I was really there
+
 @ ch5/EdgeEvening.cpp:161
 ru Её слова в логе он видит, но не читает.
 en He sees her words in the log but doesn't read them.
@@ -16014,6 +16126,10 @@ en …and I called her “dumbass.”
 @ ch5/EdgeEvening.cpp:283 papik
 ru ну, починил же.
 en well, I fixed it, didn't I.
+
+@ ch5/EdgeEvening.cpp:194
+ru дошёл?)
+en home yet? :)
 
 @ chapter
 ru Глава
@@ -18165,19 +18281,19 @@ en LAZINESS
 
 @ ch4/Note.cpp:23
 ru он был в мастерской: поехали на машине
-en 
+en he was at the workshop: they went by car
 
 @ ch4/Note.cpp:25
 ru он остался дома: машины не было, её заметка про этот день
-en 
+en he stayed home: there was no car, her note about that day
 
 @ ch4/Note.cpp:29
 ru только в мастерской: дома Яра чужая
-en 
+en only at the workshop: at home Yara is a stranger
 
 @ ch4/Note.cpp:31
 ru только в мастерской: дома Ирина ничего не сказала
-en 
+en only at the workshop: at home Irina said nothing
 
 @ ch4/Wedding.cpp:61
 ru «спокойной ночи)». со скобочкой.
@@ -18201,7 +18317,7 @@ en  uh-huh.
 
 @ ch4/Yara.cpp:104
 ru соц.неловкость
-en 
+en social awkwardness
 
 @ ch4/Yara.cpp:114
 ru соц. неловкость
@@ -24923,9 +25039,105 @@ en so
 ru  решаешь всё равно ты
 en you're still the one to decide
 
-@! ch5/NikaWatch.cpp:113 nika
-ru у него в бункере уютнее, чем у меня в общаге.
-en his bunker is cosier than my dorm.
+@! ch5/NikaWatch.cpp:206 fnafer
+ru …стоп. он же был закрыт?
+en …wait. wasn't it closed?
+
+@! ch5/NikaWatch.cpp:208 nika
+ru был.
+en it was.
+
+@! ch5/NikaWatch.cpp:210 papik
+ru Закрой дверь.
+en Close the door.
+
+@! ch5/NikaWatch.cpp:211 papik
+ru Просто закрой дверь.
+en Just close the door.
+
+@! ch5/NikaWatch.cpp:215 fnafer
+ru ТАК. ДВЕРЬ. ДВЕРЬ!
+en OKAY. DOOR. DOOR!
+
+@! ch5/NikaWatch.cpp:221
+ru бам
+en bam
+
+@! ch5/NikaWatch.cpp:222 fnafer
+ru закрыл.
+en closed.
+
+@! ch5/NikaWatch.cpp:227
+ru тук… тук
+en thump… thump
+
+@! ch5/NikaWatch.cpp:230 fnafer
+ru …чемодан пустой.
+en …the suitcase is empty.
+
+@! ch5/NikaWatch.cpp:234 nika
+ru батарейка. она же кончается.
+en the battery. it's running out.
+
+@! ch5/NikaWatch.cpp:236 papik
+ru Не дотянет.
+en He won't make it.
+
+@! ch5/NikaWatch.cpp:238 fnafer
+ru давай. давай. шесть утра, ну…
+en come on. come on. six a.m., come on…
+
+@! ch5/NikaWatch.cpp:233 nika
+ru не смотри в окно.
+en don't look at the window.
+
+@! ch5/NikaWatch.cpp:235 papik
+ru Он посмотрит.
+en He will.
+
+@! ch5/NikaWatch.cpp:237 fnafer
+ru ладно. окно. проверим окно.
+en okay. window. let's check the window.
+
+@! ch5/NikaWatch.cpp:194 nika
+ru он так в каждом выпуске говорит.
+en he says that every episode.
+
+@! ch5/NikaWatch.cpp:195 nika
+ru и каждый раз орёт.
+en and screams every time.
+
+@! ch5/NikaWatch.cpp:247
+ru А-А-А-А-А!
+en AAAAAAH!
+
+@! ch5/NikaWatch.cpp:204 papik
+ru Закрой дверь. Просто закрой дверь.
+en Close the door. Just close the door.
+
+@! ch5/NikaWatch.cpp:186
+ru лучшийфнафер31 проходит хоррор и обещает «не страшно». Через три минуты — первый скример.
+en Sparkiplier plays a horror game, promising “not scary.” Three minutes in: first jumpscare.
+
+@! ch5/NikaWatch.cpp:187
+ru Ника визжит в микрофон. Он вздрагивает так, что где-то за его спиной кот открывает один глаз.
+en Nika shrieks into the mic. He flinches so hard that somewhere behind him the cat opens one eye.
+
+@! ch5/NikaWatch.cpp:188 nika
+ru ты вскрикнул
+en you screamed
+
+@! ch5/NikaWatch.cpp:189 papik
+ru Я чихнул
+en I sneezed
+
+@! ch5/NikaWatch.cpp:173 vanya
+ru как сделать горелку — в следующем выпуске.
+en how to make the stove — next episode.
+
+@! ch5/NikaWatch.cpp:111 vanya
+ru бункер сварил сам. сегодня в нём готовим ужин.
+en welded this bunker myself. today we're cooking dinner in it.
 
 @! ch5/NikaWatch.cpp:115 papik
 ru У тебя хотя бы окно есть.

@@ -1,4 +1,4 @@
-// Chapter 9 «Кризис»: after the restart (the study, her diary checked on the step) she overdoes the jokes, he is tired, and she
+// Chapter 10 «Кризис»: after the restart (the study, her diary checked on the step) she overdoes the jokes, he is tired, and she
 // has two fears. Her choice decides: 💀 Инструмент (she made herself convenient), the canon (she turned to him) or 💀 DELta.
 // The scenes live next to this file, one .cpp each.
 #include "Scenes.h"
@@ -24,7 +24,7 @@ Ledger ch6SandboxLedger() {
 
 Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5, ch6::Loop loop, edge::Route route) {
     (void)ch2;
-    co_await chapter({ .title = "Глава 9. Кризис" });
+    co_await chapter({ .title = "Глава 10. Кризис" });
 
     Ch6Result r;
     r.loop = loop;

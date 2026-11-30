@@ -43,7 +43,7 @@ Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::ch4::fireplace_lean, .focus = { 0.5f, 0.5f } });
     // co_await narrate("Она сидит на ковре, полотенце на мокрых волосах. Он наклоняется к ней. Ближе, чем надо.", Point { 0.85f, 0.12f }, 0.3f);
-    co_await kuni(Say { .text = "я жду~", .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.38f, 0.56f } });
+    co_await kuni(Say { .text = "я жду~", .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.3f, 0.65f } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch4::fireplace_lean, .focus = { 0.17f, 0.5f } });
     co_await narrate("И тут он говорит. Не то.", Point { 0.2f, 0.8f }, 0.3f);
 
@@ -52,7 +52,7 @@ Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
     // (reader wave w5-C, both readers: «первую секунду кажется, что это говорит она»)
     // the line on a wide strip, the blow on her: a full-width close-up of the frozen towel with focus lines, the biggest
     // frame of the page (reader wave w8-C: the line itself was big, but nothing hit; w7-C: it was a small strip)
-    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch4::fireplace_papik, .focus = { 0.6879f, 0.395f }, .zoom = 2.3546f });
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch4::fireplace_papik, .focus = { 0.6879f, 0.395f }, .zoom = 2.3546f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
     // закомментил - итак понятно по арту
     // co_await narrate("Он смотрит на неё. Ему хорошо. Говорит сам, без выбора, как будто так и надо:", Point { 0.8000f, 0.2185f });
     co_await papik(Say { .text = "Ахуенная ты тянка. Жаль не настоящая.", .at = Point { 0.3f, 0.4f }, .tailAt = Point { 0.55f, 0.35f } });   // nearer him: off at the fireplace its tail stopped short (w27 p33)

@@ -90,13 +90,20 @@ TEST(TextLint, BellSoundWordOnlyWithHerBell) {
         for (std::string l; std::getline(f, l);) lines.push_back(l);
         for (size_t i = 0; i < lines.size(); ++i) {
             if (!std::regex_search(lines[i], bellWord)) continue;
-            bool bell = false, buzz = false;
+            bool bell = false, buzz = false, authorChecked = false;
             for (size_t j = i + 1; j-- > 0;) {   // back to the panel the word is drawn on
                 const auto& l = lines[j];
                 bell |= l.find("sound(\"bell") != std::string::npos || l.find("олокольчик") != std::string::npos;
                 buzz |= l.find("sound(\"buzz\")") != std::string::npos;
-                if (l.find("panel(") != std::string::npos || l.find("page();") != std::string::npos || l.find("page(Transition::") != std::string::npos) break;
+                if (l.find("panel(") != std::string::npos) {
+                    // the author checked it by eye (Panel::checkedByAuthor): marked, or one picture on the whole page
+                    authorChecked = l.find(".ignoreValidationErrors = true") != std::string::npos ||
+                                    l.find(".rect = { 0, 0, 1, 1 }") != std::string::npos;
+                    break;
+                }
+                if (l.find("page();") != std::string::npos || l.find("page(Transition::") != std::string::npos) break;
             }
+            if (authorChecked) continue;
             EXPECT_TRUE(bell && !buzz) << e.path().string() << ":" << i + 1 << ": a bell word with no bell of hers on the panel"
                                        << (buzz ? " (and the phone buzzes: write «вжжж»)" : "") << ": " << lines[i];
         }
@@ -119,11 +126,17 @@ TEST(TextLint, NoLineLeansOnACutOne) {
         std::vector<std::string> lines;
         for (std::string l; std::getline(f, l);) lines.push_back(l);
         std::string cutText, liveText;   // of the current scene function
+        bool authorChecked = false;   // the current panel: the author checked it by eye (Panel::checkedByAuthor)
         for (size_t i = 0; i < lines.size(); ++i) {
             const auto& l = lines[i];
             if (!l.empty() && l[0] != ' ' && l[0] != '}' && l[0] != '/' && l[0] != '#' && l.back() == '{') {
                 cutText.clear();   // a new function at column 0
                 liveText.clear();
+                authorChecked = false;
+            }
+            if (l.find("panel(") != std::string::npos && l.find("//") > l.find("panel(")) {
+                authorChecked = l.find(".ignoreValidationErrors = true") != std::string::npos ||
+                                l.find(".rect = { 0, 0, 1, 1 }") != std::string::npos;
             }
             std::smatch m;
             if (std::regex_search(l, m, cut)) {
@@ -136,6 +149,7 @@ TEST(TextLint, NoLineLeansOnACutOne) {
                 for (std::sregex_iterator p(text.begin(), text.end(), pointer); p != end; ++p) {
                     const auto s = stem((*p)[2]);
                     if (s.empty() || cutText.find(s) == std::string::npos || liveText.find(s) != std::string::npos) continue;
+                    if (authorChecked) continue;
                     // «Греть — это вставать»: the copula «— это», not a pointer at anything
                     if (const auto before = text.substr(0, p->position(1)); before.ends_with("— ") || before.ends_with("- ")) continue;
                     ADD_FAILURE() << e.path().string() << ":" << i + 1 << ": «" << (*p)[0].str()

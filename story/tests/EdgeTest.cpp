@@ -304,7 +304,7 @@ TEST(Edge, TheNurseryRoundFlickersHerTwinsAndForgetsHerName) {
     EXPECT_EQ(pages.back().panels.front().nameDecay, 3);
 }
 
-/// The game «hangs» once in the nursery (kn::lag()): over the sitters looking at her, with a twin's face to end it.
+/// The game «hangs» once in the nursery (kn::lag()): over the sitters looking at her. No face ends it (author, 2026-11-29).
 TEST(Edge, TheNurseryHangsOnceOverTheSitters) {
     size_t hangs = 0;
     for (const auto& page : vnPagesOf(&lapNOnly)) {
@@ -312,7 +312,6 @@ TEST(Edge, TheNurseryHangsOnceOverTheSitters) {
         if (!p.lag) continue;
         ++hangs;
         EXPECT_EQ(p.bg, "edge/nursery_sitting") << p.origin;
-        EXPECT_TRUE(p.lag->face.starts_with("edge/kuni_twin_")) << p.origin;
     }
     EXPECT_EQ(hangs, 1u);
 }

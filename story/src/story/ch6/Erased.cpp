@@ -100,7 +100,7 @@ Scene<> loopRow(Ledger& L, Ch6Result& r) {
     // her frown over the empty page: the diary close-up was the frame of the page before and of the page after
     // the big diary of every other frame, not a small notebook (full-w7-E2, both readers)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch6::stairs_frown_book, .focus = { 0.5f, 0.4f } });
-    co_await kuni(Say { .text = "…странный был день. как будто его не было.", .at = Point { 0.783f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.4f } });
+    co_await kuni(Say { .text = "…странный был день. как будто его не было.", .at = Point { 0.783f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.64f, 0.44f } });   // to her cheek from the right: at 0.42, 0.4 it ran into her eye (g6e p19, author 2026-11-30)
     if (r.loop != ch6::Loop::HELD) co_return;
     co_await narrate("Он помнит, как держал её на кухне. Как она сказала про рубашку.", Point { 0.80f, 0.64f }, 0.28f);   // higher: in English it ran off the page bottom (layout pass 1)   // right onto the wall, off the diary edge and her hand (w17 e)
     r.loopTold = co_await choose<ch6::LoopTold>(L, {

@@ -1073,12 +1073,12 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - gen: edit oka_inside
 - phone: other
 - refs: docs/characters/yara/yara-face.png docs/characters/owner/papik-dream-full.png
-- prompt: {EDIT_STYLE} The first image is the base: keep the cramped old car interior, the dashboard, the phone in its holder lighting up with an incoming call, the fish air-freshener on the mirror, the city traffic through the windscreen and the camera on the back seat exactly as they are. Change only the two people: both sit facing FORWARD in the direction of travel, seen from behind. Yara (second image: black hair in a messy bun, grey coveralls with paint stains) drives on the LEFT, we see the back of her head and her shoulder, her paint-stained hand on the wheel, her face only as a small sliver of profile. The man (third image: dark chestnut-brown undercut hair, black shirt) sits in the passenger seat on the RIGHT, squeezed in, knees up near the dashboard, facing the road; we see the back of his head and his shoulder, his face turned a little to the side in a three-quarter rear view so a bit of his cheek, nose and one eye show; his left hand holds the passenger door shut. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The first image is the base: keep the cramped old car interior, the dashboard, the phone in its holder lighting up with an incoming call, the fish air-freshener on the mirror, the city traffic through the windscreen and the camera on the back seat exactly as they are. Change only the two people: both sit facing FORWARD in the direction of travel, seen from behind. Yara (second image: black hair in a messy bun, grey coveralls with paint stains) drives on the LEFT, we see the back of her head and her shoulder, her paint-stained hand on the wheel, her face only as a small sliver of profile. The man (third image: dark chestnut-brown undercut hair, black shirt) sits in the passenger seat on the RIGHT, squeezed in, knees up near the dashboard, facing the road; we see the back of his head and his shoulder, his face turned a little to the side in a three-quarter rear view so a bit of his cheek, nose and one eye show; his left hand holds the passenger door shut, gripping the inner handle of the door on his own RIGHT side. Exactly four hands in the whole frame (her two, his two); nobody sits in the back seat, no hand comes in from the edge or from behind the seats. His face and cheek are clean: no bruises, scratches, cuts or red marks anywhere on his skin (reader g6c: a bruise on his cheek). {HANDS} {NOTEXT}
 - shows: оба лицом вперёд, со спины; она за рулём слева, он справа держит дверь; телефон на торпеде
 - time: day
 - avoid: 0.30 0.02 0.40 0.22
-- papik: 0.85 0.32
-- yara: 0.15 0.30
+- papik: 0.76 0.30
+- yara: 0.17 0.32
 
 ### oka_behind_map
 `oka_behind` до звонка: на телефоне в держателе карта, не входящий вызов (волна 7 D: экран вызова был раньше «вжжж»).
@@ -1088,8 +1088,8 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - shows: оба лицом вперёд, со спины; она за рулём слева, он справа держит дверь; телефон на торпеде
 - time: day
 - avoid: 0.30 0.02 0.40 0.22
-- papik: 0.85 0.32
-- yara: 0.15 0.30
+- papik: 0.76 0.30
+- yara: 0.17 0.32
 
 ### oka_aquarium
 «Ока» Яры, расписанная под аквариум (YaraShop.cpp): то, о чём раньше только говорил текст.

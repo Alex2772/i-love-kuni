@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <set>
@@ -8,6 +9,7 @@
 #include <kn/Registry.h>
 #include <kn/layout/PanelOrder.h>
 #include <story/Entry.h>
+#include <story/common/Oracle.h>
 
 #include "SharedWalk.h"
 
@@ -37,6 +39,11 @@ TEST(Story, AllSandboxesRun) {
     for (const auto& [entry, r] : walk::reports(ALL_SANDBOXES)) expectClean(r, walk::what(entry));
 }
 
+/// The option is one of the Oracle's registered questions (story::oracleQuestion), as a button shows it.
+static bool isOracleQuestion(const AString& option) {
+    return std::ranges::any_of(story::oracleQuestions(), [&](const AString& q) { return option == "«" + q + "»"; });
+}
+
 /// A menu where nothing can be chosen is no choice (the author, 2026-11-15: the final «…ты моё чудо» alone under a
 /// crossed-out «я тебя вижу»): every menu has at least two options the player can pick. One line left = he says it.
 const size_t TWO_OPTIONS = walk::add("Story.EveryMenuHasTwoOptions", [] {
@@ -45,6 +52,9 @@ const size_t TWO_OPTIONS = walk::add("Story.EveryMenuHasTwoOptions", [] {
         if (d.choiceStyle().interact) return {};   // kn::interact: a gesture on the panel is made, not picked
         if (d.choiceStyle().indexIsValue()) return {};   // kn::race: the one «option» is the race itself, played
         if (d.choiceStyle().credits) return {};          // kn::credits: the one «option» is the roll, watched or skipped
+        // the Oracle's slips (ch1/Oracle.cpp, inv. I): she asks all three in any order, so the last one left is the end of
+        // the round, not a choice
+        if (d.options().size() == 1 && d.crossedOutOptions().empty() && isOracleQuestion(d.options().front())) return {};
         AString texts;
         for (const auto& o : d.options()) texts += "«" + o + "» ";
         for (const auto& o : d.crossedOutOptions()) texts += "(crossed out «" + o + "») ";

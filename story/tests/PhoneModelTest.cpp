@@ -26,7 +26,7 @@ namespace {
 namespace fs = std::filesystem;
 
 /// The number of lines in phone_model_debt.txt: it only goes down.
-constexpr size_t kDebtCeiling = 119;
+constexpr size_t kDebtCeiling = 99;
 
 fs::path repoRoot() {
     for (fs::path p = fs::current_path();; p = p.parent_path()) {

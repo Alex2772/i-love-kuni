@@ -27,9 +27,16 @@ constexpr std::array STAMPS = {
     "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье", "Позже",
 };
 
+/// «Через минуту опять.», «Через пару секунд»: the same scene a moment later is a page turn, not a jump of hours or days.
+bool seconds(const std::string& t) {
+    const std::string stamp = t.substr(0, t.find_first_of(".,!?"));
+    return stamp.find("минут") != std::string::npos || stamp.find("секунд") != std::string::npos;
+}
+
 bool stamped(const AString& text) {
     const std::string t = text.toStdString();
-    return std::ranges::any_of(STAMPS, [&](const char* s) { return t.starts_with(s); });
+    if (!std::ranges::any_of(STAMPS, [&](const char* s) { return t.starts_with(s); })) return false;
+    return !seconds(t);
 }
 
 /// "…/story/src/story/ch2/Friday.cpp:14" -> "ch2/Friday.cpp:14"

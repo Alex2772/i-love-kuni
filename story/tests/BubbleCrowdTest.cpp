@@ -493,6 +493,7 @@ Analysis analyze(kn::Lang lang) {
 const size_t REPORT = walk::add("Story.BubbleReadabilityReport", [] { return kn::ExploreCheck(collector()); });
 const size_t ENFORCED = walk::add("Story.BubblesReadableOrListed", [] { return kn::ExploreCheck(collector()); });
 const size_t GLUED = walk::add("Story.OneSpeakersTouchingBalloonsJoined", [] { return kn::ExploreCheck(collector()); });
+const size_t OVERLAID = walk::add("Story.BalloonTextsDoNotOverlapInEitherLanguage", [] { return kn::ExploreCheck(collector()); });
 
 const Analysis& analysis(kn::Lang lang) {
     static std::map<kn::Lang, Analysis> cache;
@@ -619,5 +620,19 @@ TEST(Story, OneSpeakersTouchingBalloonsJoined) {
         d << "# One speaker's balloons that touch as two outlines (story/tests/BubbleCrowdTest.cpp,\n"
              "# Story.OneSpeakersTouchingBalloonsJoined, both languages). Fix the balloons, delete the line. Format: file:line.\n";
         for (const auto& [where, what] : now) d << where << "\n";
+    }
+}
+
+// ТЕКСТ НА ТЕКСТЕ в обоих языках (the author, 2026-11-30): English lines are longer, a box that fits in Russian grows
+// taller and its text lands on the next balloon of the same `.join` chain (ch4/Morning «Надо. Сам же хотел.» under
+// «…а там люди…»). The OVERLAP of the detector above, RU and EN at once, no debt list: fix the balloons.
+TEST(Story, BalloonTextsDoNotOverlapInEitherLanguage) {
+    walk::reports(OVERLAID);
+    for (const kn::Lang lang : { kn::Lang::RU, kn::Lang::EN }) {
+        for (const auto& i : analysis(lang).issues) {
+            if (i.kind != Kind::OVERLAP) continue;
+            ADD_FAILURE() << (lang == kn::Lang::RU ? "RU " : "EN ") << "OVERLAP " << i.where << ": " << i.what
+                          << " (move `.at` / narrow `.width` so the texts do not meet in either language)";
+        }
     }
 }

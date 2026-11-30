@@ -187,13 +187,13 @@ struct Saturday {
 
 // 5.8б «Ника: ютуб на двоих»: a screen-share evening, three videos with veiled Russian youtubers, no romance. Then she
 // shows him her diploma (a 3D model of an abandoned dorm) because there is nobody else to show it to.
-struct WatchHundred {   // «+100400»: the weekly top of fails
+// The two they laugh or scream at together bring them closer; the bunker she only sits through (the author, 2026-11-30).
+struct WatchHundred {   // «+100400» «ТОП ФЕЙЛОВ НЕДЕЛИ»: the weekly top of fails, they laugh in sync
     static constexpr Delta delta { .papikBondToNika = +1 };
 };
-struct WatchBlaster {   // «Ваня Бластер»: eats bunker rations with a sapper's face
-    static constexpr Delta delta { .papikBondToNika = +1 };
+struct WatchBlaster {   // «Ваня Бластер»: eats bunker rations with a sapper's face; she is unimpressed
 };
-struct WatchHorror {    // «лучшийфнафер31»: a horror playthrough, both flinch
+struct WatchHorror {    // «лучшийфнафер31» «ЧЕМОДАННЫЕ АНИМАТРОНИКИ»: a horror playthrough, both flinch
     static constexpr Delta delta { .papikBondToNika = +1 };
 };
 using NikaWatch = std::variant<WatchHundred, WatchBlaster, WatchHorror>;

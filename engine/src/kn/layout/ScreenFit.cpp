@@ -104,7 +104,58 @@ PhoneLayout layoutPhone(const Screen& s, glm::vec2 size, const _<AFont>& font) {
     return l;
 }
 
+namespace {
+VideosLayout layoutVideosAt(const Screen& s, glm::vec2 size, const _<AFont>& font, float k) {
+    VideosLayout l;
+    const float pad = size.y * 0.035f;
+    l.header = size.y * 0.11f;
+    l.site = sized(font, l.header * 0.5f);
+    l.site.bold = true;
+    const float logoH = l.header * 0.52f;
+    l.logo = { { pad, (l.header - logoH) * 0.5f }, { logoH * 1.1f, logoH } };
+    l.sitePos = { l.logo.pos.x + l.logo.size.x + pad * 0.5f, (l.header - float(l.site.size)) * 0.5f };
+    const size_t n = glm::max<size_t>(s.notifications.size(), 1);
+    const float rowH = l.rowH = (size.y - l.header - pad * float(n + 1)) / float(n);
+    l.title = sized(font, rowH * 0.2f * k);
+    l.title.bold = true;
+    l.channel = sized(font, rowH * 0.14f * k);
+    l.titleLineHeight = float(l.title.size) * 1.2f;
+    const float thumbW = glm::min(rowH * 16.f / 9.f, size.x * 0.46f);
+    const float textX = pad * 2.f + thumbW;
+    const float textW = l.textW = size.x - textX - pad;
+    float y = l.header + pad;
+    for (const auto& v : s.notifications) {
+        VideoRow r { .thumb = { { pad, y }, { thumbW, thumbW * 9.f / 16.f } }, .image = v.image, .channel = v.from };
+        r.title = v.text.empty() ? std::vector<AString> {} : draw::wrap(v.text, l.title, textW);
+        r.titlePos = { textX, y + rowH * 0.04f };
+        r.channelPos = { textX, r.titlePos.y + l.titleLineHeight * float(r.title.size()) + float(l.channel.size) * 0.4f };
+        l.rows.push_back(std::move(r));
+        y += rowH + pad;
+    }
+    return l;
+}
+
+/// The title and the channel of each row end inside the row, and no word of a title is cut.
+bool videosFit(const VideosLayout& l) {
+    return std::ranges::all_of(l.rows, [&](const VideoRow& r) {
+        return r.channelPos.y + float(l.channel.size) * 1.2f <= r.thumb.pos.y + l.rowH &&
+               std::ranges::all_of(r.title, [&](const AString& line) { return draw::textWidth(l.title, line) <= l.textW + 0.5f; });
+    });
+}
+}   // namespace
+
+VideosLayout layoutVideos(const Screen& s, glm::vec2 size, const _<AFont>& font) {
+    VideosLayout l = layoutVideosAt(s, size, font, 1.f);
+    for (float k = 0.95f; !videosFit(l) && k >= MIN_PHONE_SCALE - 0.001f; k -= 0.05f) l = layoutVideosAt(s, size, font, k);
+    return l;
+}
+
 AString screenOverflowError(const Screen& screen, glm::vec2 size, const _<AFont>& font) {
+    if (screen.kind == ScreenKind::VIDEOS) {
+        if (videosFit(layoutVideos(screen, size, font))) return {};
+        return "video screen: the titles do not fit their rows at " + AString::number(int(size.x)) + "x" + AString::number(int(size.y)) +
+               " px even at the smallest text: fewer videos, shorter titles or a bigger screen";
+    }
     if (!isCardScreen(screen.kind)) return {};
     auto l = layoutPhone(screen, size, font);
     for (size_t i = 0; i < l.cards.size(); ++i) {
@@ -165,7 +216,8 @@ TextScreenMetrics textScreenMetrics(const Screen& s, glm::vec2 size, const _<AFo
 }
 
 Box visibleTextScreen(const Screen& s, const Box& screen, glm::vec2 panelSize) {
-    if (!isTextScreen(s.kind) && s.kind != ScreenKind::CHAT) return screen;   // a chat window is cropped like a monitor
+    // a chat window and a video site are cropped like a monitor
+    if (!isTextScreen(s.kind) && s.kind != ScreenKind::CHAT && s.kind != ScreenKind::VIDEOS) return screen;
     const glm::vec2 lo = glm::max(screen.pos, glm::vec2(0));
     const glm::vec2 hi = glm::min(screen.pos + screen.size, panelSize);
     if (hi.x - lo.x < 8.f || hi.y - lo.y < 8.f) return screen;

@@ -113,7 +113,7 @@ PanelHints hintsOf(const Panel& p, glm::vec2 size, const ArtLookup& art) {
                 auto sc = p.screenArea ? glm::vec4(p.screenArea->x, p.screenArea->y, p.screenArea->w, p.screenArea->h) : *layout.screen;
                 glm::vec2 c = fit.map({ sc.x + sc.z * 0.5f, sc.y + sc.w * 0.5f });
                 glm::vec2 half = glm::vec2(sc.z, sc.w) * fit.size * 0.5f;
-                if (!isCardScreen(p.screen->kind) && layout.screenAngle == 0) {
+                if (!isCardScreen(p.screen->kind) && p.screen->kind != ScreenKind::VIDEOS && layout.screenAngle == 0) {
                     // only the rows with text (a bit more for wrapped lines), empty screen below is free
                     float used = (2.f + float(p.screen->lines.size()) * 1.15f) / float(glm::max(p.screen->rows, 3));
                     float h = half.y * 2.f * glm::min(1.f, used);

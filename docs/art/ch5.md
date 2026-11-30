@@ -343,6 +343,210 @@
 - screen: 0.561 0.531 0.293 0.261
 - avoid: 0.561 0.531 0.293 0.261; 0.10 0.15 0.22 0.40
 
+### laptop_feed
+5.6б «Ника: смотрим вместе»: тот же кадр из-за плеча, камера ближе, ноутбук на две трети кадра: на экране три превью
+каналов с названиями (`ScreenKind::VIDEOS`), их читают до выбора (автор: «чтобы это все видно было»).
+- gen: edit laptop_night_shoulder
+- refs: docs/characters/owner/papik-dream-full.png
+- frozen: выбран автором из 4 вариантов (2026-11-30)
+- prompt: {EDIT_STYLE} Change only the camera: it moves closer over his shoulder, so the laptop becomes much larger. In the left foreground, a little out of focus, his shoulder in the black shirt, the back of his head with the dark chestnut-brown hair (undercut on his left side) and the edge of his cheek with the corner of his mouth lifted in a small easy smile; he leans back, relaxed. The open laptop now fills most of the right two thirds of the frame, seen almost straight on, its screen a large completely blank, plain flat evenly lit grey-blue rectangle taking about half the width and more than half the height of the whole image, nothing on it, no interface. The edge of the paper coffee cup at the bottom right, a hint of the arched rainy window at the top. The cold glow of the screen is the only light. {NOTEXT}
+- time: night
+- purpose: он выбирает, что смотреть с Никой, и улыбается
+- papik: 0.20 0.45
+- screen: 0.341 0.148 0.613 0.723
+- avoid: 0.341 0.148 0.613 0.723; 0.10 0.25 0.22 0.45
+
+### yt_fails
+Превью «+100400» / FailNavy на экране `laptop_feed` (канон: `docs/characters/youtubers`). Не панель.
+- gen: text, 1376x768
+- frozen: выбрано автором из 3 вариантов (2026-11-30)
+- time: none
+- prompt: Anime style YouTube video thumbnail, 16:9, loud oversaturated clickbait look, thick outlines, bold colors. NO readable text, no letters, no logos, no channel names anywhere. Dumb meme compilation thumbnail: a confused anime guy with a bucket stuck on his head, arms flailing, a goose chasing him, glowing red outline around him, a red arrow, cartoon sweat drops and speed lines, garish pink and yellow gradient background.
+
+### yt_bunker
+Превью «Ваня Бластер» / Steve1990MREInfo (канон: `docs/characters/youtubers`). Не панель.
+- gen: text, 1376x768
+- frozen: выбрано автором из 3 вариантов, иероглифы с ящиков убраны правкой (2026-11-30)
+- time: none
+- prompt: Anime style YouTube video thumbnail, 16:9, loud oversaturated clickbait look, thick outlines, bold colors. NO readable text, no letters, no logos, no channel names anywhere. Bunker food review: split image, left side a heavy steel bunker hatch and stacks of old green ration crates, right side a man mid-bite with eyes bulging and cheeks puffed, tiny green stink lines rising from the open can, red arrow pointing at the can.
+
+### yt_horror
+Превью «лучшийфнафер31» / Sparkiplier: летсплейщик и сова-аниматроник (канон: `docs/characters/youtubers`). Не панель.
+- gen: text, 1376x768
+- frozen: выбрано автором из 6 вариантов, медведи отброшены как слишком похожие на FNAF (2026-11-30)
+- time: none
+- prompt: Anime style YouTube video thumbnail, 16:9, loud oversaturated clickbait look, thick outlines, bold colors. Absolutely NO text, no letters, no sound-effect words, no logos anywhere. The monster is an ORIGINAL design: no bear, no rabbit, no fox, no chicken, no cat, no top hat, no bow tie, no microphone, not from Five Nights at Freddy's or any existing game. Horror game let's-play: a young gamer with headphones screaming in terror, hair standing up, while behind his monitor a broken theme-park mascot animatronic OWL looms out of the dark: cracked white plastic face, huge round camera-lens eyes glowing green, head twisted 180 degrees, beak open showing gears, torn felt feathers. Both screaming. Green and black palette.
+
+### laptop_night_laugh
+5.8б «+100400»: он ржёт над гусём с ножом (автор: «вперемешку кадры из видоса и реакции Папика и Ники»).
+- gen: edit laptop_night
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the dark study at night, the arched rainy windows, the desk, the laptop with its blank glowing grey-blue screen, the cold cup, the light, the camera and the framing exactly as they are. Change only the man (the face and hair of the second image, black shirt with rolled sleeves): he laughs out loud at the screen, head tipped back, eyes squeezed shut, mouth wide open in a helpless honest laugh, one hand pressed to his forehead, shoulders shaking; the tired dark circles under his eyes stay. {HANDS} {NOTEXT}
+- time: night
+- purpose: он смеётся в голос
+- avoid: 0.36 0.18 0.30 0.62; 0.40 0.20 0.18 0.22
+- papik: 0.50 0.30
+
+### yt_host
+5.8б «+100400»: интро выпуска на весь экран созвона, ведущий на тигровом фоне (как у +100500, сам ведущий свой, не похож на реального). Канон канала: `docs/characters/youtubers`.
+- gen: ref, 1216x832
+- time: none
+- refs: docs/characters/youtubers/thumb-fails.png
+- prompt: New panel for the same anime manga. {STYLE} The whole frame is a frame of a comedy YouTube show intro, seen straight on as the video itself: an ORIGINAL anime host, a lanky man about thirty with a messy bleached-blond mullet, sunglasses pushed up on his head, a loud orange Hawaiian shirt open over a white tank top, stands in front of a backdrop wall hung with loud orange-and-black TIGER STRIPE fabric, flat bright studio light. He leans toward the camera with a wide showman grin, one hand pointing straight at the viewer, the other hand raised with one finger up as if announcing a number. Waist-up medium shot, he is on the right half of the frame, the left half is the empty tiger-stripe backdrop. The loud clickbait colours of the first image, but drawn as a manga panel. {HANDS} {NOTEXT}
+- purpose: ведущий объявляет пятое место: гусь с ножом
+- avoid: 0.46 0.02 0.54 0.98; 0.58 0.08 0.20 0.36
+- host: 0.68 0.28
+
+### yt_host_wince
+5.8б «+100400»: ведущий между кадрами видео комментирует гуся (автор: «комментарии от ведущего на тигровом фоне»). Он СЛЕВА: как у +100500, в каждой вставке ведущий стоит в кадре по-другому (автор 2026-11-30).
+- gen: edit yt_host
+- time: none
+- prompt: {EDIT_STYLE} The first image fixes the tiger-stripe backdrop, the flat studio light, the host (bleached-blond mullet, sunglasses pushed up on his head, the orange Hawaiian shirt with tigers over the white tank top) and the art style. New camera set-up: the host now stands in the LEFT half of the frame, his body turned slightly to the right, and the whole RIGHT half of the frame is the empty tiger-stripe backdrop. He grimaces in mock worry, eyebrows up, teeth clenched in a wide awkward grin, his RIGHT hand pressed flat to his cheek, his LEFT hand held up beside his shoulder with the palm out as if saying «wait, wait». He has exactly TWO arms and two hands, no third hand anywhere. Waist-up medium shot. {HANDS} {NOTEXT}
+- purpose: ведущий: у гуся план, у мужика ведро
+- avoid: 0.00 0.02 0.54 0.98; 0.20 0.08 0.22 0.36
+- host: 0.32 0.28
+
+### yt_host_laugh
+5.8б «+100400»: ведущий после стоп-кадра, ржёт и уводит в рекламу.
+- gen: edit yt_host
+- time: none
+- prompt: {EDIT_STYLE} The first image is the base: keep the tiger-stripe backdrop, the flat studio light, the same host (bleached-blond mullet, sunglasses pushed up on his head, the orange Hawaiian shirt with tigers over the white tank top), the camera and the framing exactly as they are. Change only his pose and face: he is doubled over with laughter, eyes squeezed shut, mouth wide open, tears of laughter at the corners of his eyes, one hand slapping his knee out of frame and the other wiping a tear. {HANDS} {NOTEXT}
+- purpose: ведущий ржёт над заплывом
+- avoid: 0.46 0.02 0.54 0.98; 0.58 0.10 0.22 0.38
+- host: 0.68 0.30
+
+### vid_bucket_walk
+5.8б «+100400», пятое место: мужик с ведром на голове идёт вслепую, сзади стоит гусь с ножом в клюве (канон: `docs/characters/youtubers`, мужик с ведром). Кадр видео на экране созвона: свет мира не меняет (`time: none`).
+- gen: ref, 1216x832
+- time: none
+- refs: docs/characters/youtubers/thumb-fails.png
+- prompt: New panel for the same anime manga. {STYLE} A frame of a funny viral video, drawn as a manga panel: a sunny city park lawn by a small pond. The thin young man of the reference image (black hair, blue hoodie, orange shorts) walks blind with a dented metal bucket stuck over his head down to his chin, both arms stretched forward, feeling his way, one sneaker lifted. Behind him on the grass, to the right, unnoticed, stands a big white domestic goose holding a large kitchen knife crosswise in its orange beak, staring at him calmly. Wide shot: the man left of centre, the goose small on the right, the pond with reeds in the back. {NOTEXT}
+- purpose: мужик с ведром не видит гуся с ножом
+- has: ведро на голове; гусь с ножом
+- avoid: 0.20 0.20 0.35 0.75; 0.68 0.45 0.20 0.40
+
+### vid_goose_knife
+5.8б «+100400»: гусь с ножом крупно.
+- gen: edit vid_bucket_walk
+- time: none
+- prompt: {EDIT_STYLE} New camera: a dramatic low-angle close-up of the same big white goose of the first image, alone in the frame: the large kitchen knife held crosswise in its orange beak glints, its eyes narrowed to menacing slits, wings half spread, neck stretched forward as it starts to charge. Thick black manga focus lines radiate from the goose to the edges of the frame; the sunny park and the pond far behind, out of focus. Comic menace. {NOTEXT}
+- purpose: у гуся нож, и он идёт резать
+- avoid: 0.25 0.15 0.55 0.75
+
+### vid_chase
+5.8б «+100400»: погоня, гусь с ножом гонит мужика с ведром к пруду.
+- gen: edit vid_bucket_walk
+- time: none
+- prompt: {EDIT_STYLE} The same park lawn, the same young man with the dented bucket over his head (black hair, blue hoodie, orange shorts) and the same big white goose with the large kitchen knife in its beak. Change only the action: the man runs blind in panic toward the pond on the left, arms flailing over his head, knees high; the goose chases right behind him, wings spread wide, neck stretched forward, knife in its beak. Thin black manga speed lines across the frame, puffs of dust and a few white feathers flying, the pond edge at the left of the frame. {NOTEXT}
+- purpose: гусь гонит его, он бежит к пруду
+- avoid: 0.15 0.15 0.70 0.75
+
+### vid_pond_jump
+5.8б «+100400»: прыжок в пруд, кадр перед стоп-кадром.
+- gen: edit vid_chase
+- time: none
+- prompt: {EDIT_STYLE} The same park, the same young man with the bucket over his head and the same goose with the knife. Change only the moment: the man has tripped on the pond edge and flies through the air over the water, horizontal, arms and legs spread like a starfish, the bucket still on his head; behind him on the bank the goose stops short with its wings raised and the knife in its beak. The water below him is still smooth, no splash yet. Short manga motion lines behind him. {NOTEXT}
+- purpose: он летит в пруд
+- avoid: 0.25 0.10 0.60 0.55
+
+### vid_tbc
+5.8б «+100400»: тот же кадр стоп-кадром, как в меме «To be continued» (JoJo): картинка желтеет, внизу слева стрелка с надписью. Надпись в арте нарочно: мем по-английски и в ru, и в en, не переводится; SFX движка не влезал в стрелку (рассыпался столбиком, 2026-11-30).
+- gen: edit vid_pond_jump
+- time: none
+- prompt: {EDIT_STYLE} Make this exact frame a freeze frame of the «To Be Continued» meme: keep everything exactly as it is (the man in mid-air over the pond with the bucket on his head, the goose on the bank, the framing), but tint the whole image a warm faded yellow-sepia, slightly desaturated, like a paused old video. In the bottom left corner add the meme arrow: one big flat arrow pointing LEFT, about half the width of the image, a thick dark outline and a plain light cream fill, and inside it, written along the arrow in bold dark-brown slanted italic capital letters, exactly the words "TO BE CONTINUED" and nothing else. No other text anywhere in the image.
+- purpose: стоп-кадр, стрелка «To be continued»
+- avoid: 0.25 0.10 0.60 0.55; 0.00 0.65 0.45 0.32
+
+### vid_bunker_intro
+5.8б «Ваня Бластер»: интро выпуска на весь экран созвона. Ваня — самоделкин, бункер он сварил сам: стоит у своего люка, гордый (канон: `docs/characters/youtubers`, `bunker-guy.png`). Прототип — реальный блогер, автор с ним знаком: Ваня мастер, а не жертва, ничего гадкого он не ест. Кадр видео: `time: none`.
+- gen: ref, 1216x832
+- time: none
+- refs: docs/characters/youtubers/bunker-guy.png docs/characters/youtubers/thumb-bunker.png
+- prompt: New panel for the same anime manga. {STYLE} A frame of a YouTube DIY video, seen straight on as the video itself, drawn as a manga panel: a cosy hand-built concrete bunker, a heavy steel hatch with a round wheel on the back wall with fresh visible weld seams, neat shelves of jars and tools, olive-green crates WITHOUT any markings, one warm caged work lamp. Exactly the man of the first image (about 35, messy chestnut hair to his ears, stubble and a short beard, an olive t-shirt with lime-green trim, wiry arms) stands next to the hatch, one hand proudly resting on its wheel, the other giving the camera a friendly wave, a broad proud grin. On a small folding table in front: a homemade camping stove made of two cut tin cans, a small frying pan, an onion and a cutting board with a knife. Waist-up medium shot, he is on the right half of the frame, the left third is the bunker wall. {HANDS} {NOTEXT}
+- purpose: Ваня показывает бункер, который сварил сам
+- avoid: 0.50 0.05 0.45 0.90
+- vanya: 0.68 0.30
+
+### vid_burner_cans
+5.8б «Ваня Бластер», горелка 1/5: две пустые чистые банки на доске, он снимает с них этикетки.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker, the same man, the same table. Change only the camera and the action: a close shot over the table: two empty clean silver tin cans stand on the cutting board, he peels the paper label off one of them with his thumb, a small pair of metal snips and a nail with a hammer lie ready beside them. His face is at the top of the frame, focused, a small confident smile. The frying pan and the onion wait at the side. {HANDS} {NOTEXT}
+- purpose: сначала горелка: две банки
+- avoid: 0.25 0.15 0.55 0.75
+
+### vid_burner_cut
+5.8б «Ваня Бластер», горелка 2/5: металлическими ножницами срезает донышко банки.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker light, the same man. Change only the camera and the action: a close-up of his hands: with small metal snips he cuts the bottom off one silver tin can, about three centimetres high, a thin curl of tin peels away along the cut; the other can stands next to it. Short manga motion lines along the snips. {HANDS} {NOTEXT}
+- purpose: срезает донышко
+- avoid: 0.25 0.15 0.55 0.75
+
+### vid_burner_holes
+5.8б «Ваня Бластер», горелка 3/5: гвоздём и молотком пробивает дырки по кругу у края.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker light, the same man. Change only the camera and the action: a close-up of his hands: he holds a nail against the rim of the cut-off silver tin bottom and taps it with a small hammer, a neat ring of small holes already punched around the top edge. A small manga impact burst at the nail head. {HANDS} {NOTEXT}
+- purpose: дырки по кругу
+- avoid: 0.25 0.15 0.55 0.75
+
+### vid_burner_assemble
+5.8б «Ваня Бластер», горелка 4/5: вдавливает одну половинку в другую.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker light, the same man. Change only the camera and the action: a close-up of his hands: he presses two cut-off silver tin can bottoms together, open sides facing, one sliding snugly into the other, so they make one short flat tin cylinder with a ring of small holes around its top edge. His thumbs press hard, a small manga burst where the halves meet. {HANDS} {NOTEXT}
+- purpose: собирает горелку
+- avoid: 0.25 0.15 0.55 0.75
+
+### vid_burner_fuel
+5.8б «Ваня Бластер», горелка 5/5: заливает спирт в центр горелки.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker light, the same man. Change only the camera and the action: a close-up of the table: the finished short tin-can burner with a ring of small holes around its top edge stands on the board, he carefully pours clear liquid fuel from a small plain unlabelled plastic bottle into a hole in the middle of its top; a box of matches ready beside it. {HANDS} {NOTEXT}
+- purpose: заливает спирт
+- avoid: 0.25 0.15 0.55 0.75
+
+### vid_bunker_onion
+5.8б «Ваня Бластер»: быстро шинкует лук, от лука слезятся глаза (это лук, а не горе).
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker, the same man at the table, a medium-close shot. Change only the action: he chops an onion very fast and finely on the cutting board with a kitchen knife, a little heap of diced onion grows, onion pieces fly; tears stream from both his eyes because of the onion while he grins stubbornly. Thin black manga speed lines around the knife. {HANDS} {NOTEXT}
+- purpose: лучок, мелко; слёзы от лука
+- avoid: 0.20 0.10 0.60 0.80
+
+### vid_bunker_stove
+5.8б «Ваня Бластер»: он зажигает свою горелку из двух банок, кольцо синего огня.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker, the same man, the same table. Change only the action and the camera: a close shot of the table and his hands: he lights the homemade tin-can camping stove with a match, and a neat ring of small blue flames bursts out of the holes around its rim with a puff; his face above is lit by it, focused and happy. The frying pan with chopped onion waits beside it. Thin black manga burst lines around the flame ring. {HANDS} {NOTEXT}
+- purpose: горелка-самоделка работает
+- avoid: 0.25 0.15 0.55 0.75
+
+### vid_bunker_cook
+5.8б «Ваня Бластер»: на сковородке шкварчит тушёнка с луком, он вдыхает запах с блаженным лицом.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker light, the same man. Change only the camera and the moment: a close-up of his face over the small frying pan on the tin-can stove: golden fried onion and stew meat sizzle in it, appetising, little oil splashes, warm curls of white steam rise into his face; he breathes it in with his eyes closed and a blissful smile, like a chef. Warm, cosy, mouth-watering. {NOTEXT}
+- purpose: пахнет вкусно
+- avoid: 0.20 0.10 0.60 0.80
+
+### vid_bunker_bite
+5.8б «Ваня Бластер»: первая ложка со сковородки. Кадр перед переворотом страницы.
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker, the same man at the table, a medium shot. Change only the action: he sits at the folding table and blows on a spoonful of hot fried stew with onion from the small frying pan, about to eat, eyes wide with anticipation; steam rises from the spoon and the pan on the tin-can stove. Nothing rotten, the food looks good. {HANDS} {NOTEXT}
+- purpose: сейчас попробует
+- avoid: 0.40 0.10 0.50 0.80
+
+### vid_bunker_thumbsup
+5.8б «Ваня Бластер»: жуёт с набитыми щеками, глаза закрыты от удовольствия, большой палец в камеру: «хорошо».
+- gen: edit vid_bunker_intro
+- time: none
+- prompt: {EDIT_STYLE} The same bunker, the same man, now a waist-up shot facing the camera. Change only the moment: he sits at the table chewing happily with his cheeks full, eyes closed in bliss, a little blush, and holds up a firm THUMBS UP to the camera; the spoon in his other hand, the small frying pan with fried stew steaming in front of him on the tin-can stove. Small manga sparkles of satisfaction around him. {HANDS} {NOTEXT}
+- purpose: «хорошо»: вкусно, он доволен своим бункером
+- avoid: 0.40 0.05 0.55 0.90
+
 ### laptop_day
 - gen: edit laptop_night
 - prompt: {EDIT_STYLE} The first image is the base: the same study, the same desk, laptop, cup, the man hunched at the laptop and the framing, exactly as they are. Change only the light: it is now an overcast grey DAY, soft flat daylight comes through the arched windows with rain streaks and lights the desk and the room; no night, no dark room, no cold glow only from the screen, the room is evenly lit. He still has dark circles under his eyes. The laptop screen stays completely blank, plain flat grey-blue. {NOTEXT}

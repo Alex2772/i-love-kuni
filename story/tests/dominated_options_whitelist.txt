@@ -60,3 +60,6 @@ ch5::NikaCheck: CheckBluff < CheckExact
 ch5::Cover: CoverNotMe < CoverHer
 ch5::ParentsAnswer: ParentsJoke < ParentsGirlfriend
 ch5::ParentsAnswer: ParentsDrop < ParentsGirlfriend
+# ch5 «ютуб на двоих»: the bunker is the miss, she sits through it unimpressed; the fails and the animatronics they share (the author, 2026-11-30)
+ch5::NikaWatch: WatchBlaster < WatchHundred
+ch5::NikaWatch: WatchBlaster < WatchHorror

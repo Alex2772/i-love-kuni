@@ -21,33 +21,171 @@ void herFrame(const Image& face) {
     panel({ .rect = { 0, 0.4f, 0.6f, 0.6f }, .bg = face, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
 }
 
-Screen feed(std::vector<AString> lines) {
-    return { .kind = ScreenKind::EDITOR, .title = "ютуб", .lines = std::move(lines), .rows = 9 };
+/// The three channels to choose from: a thumbnail, the video and the channel each, big enough to be read before the choice.
+Screen feed() {
+    // the site is a parody too, as «+100400»: «тузик», not «ютуб»
+    return { .kind = ScreenKind::VIDEOS, .title = "тузик",
+             .notifications = { { .from = "+100400", .text = "ТОП ФЕЙЛОВ НЕДЕЛИ (мужик с ведром)", .image = img::ch5::yt_fails.id },
+                                { .from = "Ваня Бластер", .text = "ем еду из бункера", .image = img::ch5::yt_bunker.id },
+                                { .from = "лучшийфнафер31", .text = "ЧЕМОДАННЫЕ АНИМАТРОНИКИ", .image = img::ch5::yt_horror.id } } };
 }
 
+/// The whole page or most of it is a call partner's face: the reaction of Nika to Vanya and to the owl.
+void faceFrame(const Image& face) {
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = face, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+}
+
+/// «+100400», the fifth place: the goose with a knife and the bucket guy, frames of the video between their faces, and
+/// the «To be continued» freeze frame (JoJo, Roundabout) on the turn of a page (the author 2026-11-30: six pages of it, the host between the frames).
 Scene<> hundred() {
-    // a staircase, right-high to left-low: «плей» is read before her «стой» (wave 2 D: her cloud stood higher than the box)
-    co_await narrate("Выпуск «+100400»: топ фейлов недели. Они жмут «плей» одновременно, считая вслух: «три, два, один».", Point { 0.833f, 0.15f });
-    co_await nika(Say { .text = "стой. на пятом. мужик с ведром. смотри на ведро.", .at = Point { 0.84f, 0.56f }, .width = 0.28f, .tailAt = Point { 0.76f, 0.66f } });   // on her ear: at 0.68 the cloud lay on her eye (w12, FaceZoneTest)
-    co_await narrate("Он смотрит на ведро. Смеётся на секунду раньше неё, и в динамике выходит эхо.", Point { 0.833f, 0.867f });
-    co_await sfx("ха-ха!", Point { 0.3f, 0.64f });   // over the box, not on it: there its letters lay on the echo line (sfxCoverError)   // the two laughs, under the box about the echo (wave 7 D)
-    co_await nika(Say { .text = "ты заржал первым. зафиксировано. ведро теперь твоё.", .at = Point { 0.17f, 0.86f }, .tailAt = Point { 0.36f, 0.62f } });
+    // the intro of the episode, the host on the tiger stripes (like +100500, the host is his own)
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch5::yt_host, .focus = { 0.5f, 0.5f } });
+    co_await narrate("Выпуск «+100400». «Плей» — одновременно, на «три, два, один».", Point { 0.22f, 0.1f }, 0.42f);
+    co_await host(Say { .text = "здарова, бандиты! пятое место.", .at = Point { 0.22f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.4f } });
+    co_await host(Say { .text = "гусь. с ножом. бежит резать челика.", .at = Point { 0.2f, 0.75f }, .join = true, .width = 0.3f, .tailAt = Point { 0.22f, 0.42f } });
+    panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch5::nika_call, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await nika(Say { .text = "гусь с ножом. всё, это лучший выпуск.", .at = Point { 0.7f, 0.15f }, .width = 0.55f, .tailAt = Point { 0.6f, 0.35f } });
+    panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::ch5::laptop_night, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "А первое место тогда какое?", .at = Point { 0.35f, 0.82f }, .width = 0.62f, .tailAt = Point { 0.45f, 0.55f } });
+
+    page();
+    // the video: he does not see the goose, she does
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch5::vid_bucket_walk, .focus = { 0.5f, 0.5f } });
+    // the goose's thought is the «peace was never an option» meme (the author 2026-11-30: instead of Nika's two bubbles)
+    co_await goose(Say { .text = "мир никогда не был вариантом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.16f }, .width = 0.3f, .tailAt = Point { 0.8f, 0.45f } });
+    panel({ .rect = { 0.4f, 0.42f, 0.6f, 0.58f }, .bg = img::ch5::vid_goose_knife, .focus = { 0.5f, 0.5f } });
+    co_await sfx("ГА!", Point { 0.8f, 0.85f });
+    panel({ .rect = { 0, 0.42f, 0.4f, 0.58f }, .bg = img::ch5::laptop_night, .focus = { 0.58f, 0.38f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "У гуся. Нож.", .at = Point { 0.3f, 0.8f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.55f } });
+
+    page();
+    // the host between the frames, on his tiger stripes (the author: «комментарии от ведущего»)
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch5::yt_host_wince, .focus = { 0.5f, 0.5f } });
+    co_await host(Say { .text = "так. внимание.", .at = Point { 0.75f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.36f } });   // he is on the left this time (the author: the host moves between the inserts)
+    co_await host(Say { .text = "у гуся — план. у мужика — ведро.", .at = Point { 0.72f, 0.6f }, .join = true, .width = 0.28f, .tailAt = Point { 0.75f, 0.14f } });
+    panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch5::nika_call, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    co_await nika(Say { .text = "ставлю на гуся.", .at = Point { 0.72f, 0.12f }, .width = 0.5f, .tailAt = Point { 0.56f, 0.36f } });
+    panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::ch5::laptop_night_shoulder, .focus = { 0.3f, 0.45f } });
+    co_await papik(Say { .text = "Ведро ещё себя покажет.", .at = Point { 0.5f, 0.85f }, .width = 0.55f, .tailAt = Point { 0.25f, 0.5f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::vid_chase, .focus = { 0.5f, 0.5f } });
+    co_await sfx("ГА-ГА-ГА", Point { 0.8f, 0.34f });   // at the goose
+    co_await sfx("А-А-А!", Point { 0.2f, 0.1f });   // at the bucket
+    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.36f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await nika(Say { .text = "БЕГИ, ВЕДРО!", .kind = BubbleKind::SHOUT, .at = Point { 0.75f, 0.15f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.35f } });
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.36f }, .bg = img::ch5::laptop_night_laugh, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
+    co_await papik(Say { .text = "Он же к пруду бежит…", .at = Point { 0.32f, 0.84f }, .width = 0.6f, .tailAt = Point { 0.4f, 0.45f } });
+    // the last moment before the freeze: the page turns on it
+    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = img::ch5::vid_pond_jump, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
+
+    page();
+    // the freeze frame on the turn of the page: yellowed, the arrow with «TO BE CONTINUED» in the art (English in both languages), the guitar
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::vid_tbc, .focus = { 0.5f, 0.5f } });
+    co_await narrate("Стоп-кадр. И та самая гитара.", Point { 0.84f, 0.1f }, 0.26f);
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::laptop_night_laugh, .focus = { 0.5f, 0.3f }, .zoom = 1.3f });
+    co_await narrate("Он ржёт на секунду раньше неё, и в динамике выходит эхо.", Point { 0.72f, 0.12f }, 0.5f);
+    co_await sfx("ха-ха!", Point { 0.3f, 0.75f });
+    // the echo answered: she is already back to her smirk
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::nika_call, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "ты заржал первым. зафиксировано. ведро теперь твоё.", .at = Point { 0.35f, 0.84f }, .width = 0.62f, .tailAt = Point { 0.5f, 0.62f } });
+
+    page();
+    // the host closes the fifth place, and it is «one more» till two at night
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::yt_host_laugh, .focus = { 0.5f, 0.5f } });
+    co_await host(Say { .text = "ВОТ ЭТО ЗАПЛЫВ!", .kind = BubbleKind::SHOUT, .at = Point { 0.32f, 0.2f }, .width = 0.34f, .tailAt = Point { 0.6f, 0.36f } });
+    co_await host(Say { .text = "четвёртое место — после рекламы.", .at = Point { 0.2f, 0.66f }, .join = true, .width = 0.3f, .tailAt = Point { 0.32f, 0.2f } });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    co_await nika(Say { .text = "ещё один выпуск и спать.", .at = Point { 0.7f, 0.12f }, .width = 0.55f, .tailAt = Point { 0.56f, 0.36f } });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::laptop_night_shoulder, .focus = { 0.3f, 0.45f } });   // not laptop_night: it closes the next two pages
+    co_await papik(Say { .text = "Ага. Ещё один.", .at = Point { 0.5f, 0.85f }, .width = 0.5f, .tailAt = Point { 0.25f, 0.5f } });
 }
 
+/// «Ваня Бластер»: a DIY guy cooks dinner in the bunker he welded himself, six pages of the video (he makes his stove of two cans, chops the onion) between their faces, as
+/// «+100400» (the author 2026-11-30). The prototype is a real DIY blogger the author knows: Vanya is the master here, never
+/// the butt of the joke, he eats nothing gross. The first spoon is the last frame before the page turns, his «хорошо» behind it.
 Scene<> blaster() {
-    co_await narrate("Ваня Бластер ест просроченную тушёнку из бункера. Лицо — как у сапёра на последнем проводе.", Point { 0.817f, 0.15f }, 0.32f);
-    co_await nika(Say { .text = "он каждый раз говорит «мы вернёмся к этому в следующем выпуске». никуда они не возвращаются.", .at = Point { 0.217f, 0.183f }, .tailAt = Point { 0.36f, 0.5f } });
-    // his voice from his side of the call, not on her face (OffFrameVoiceTest)
-    co_await papik(Say { .text = "Он жуёт так, будто подписывает капитуляцию", .at = Point { 0.18f, 0.68f }, .width = 0.32f, .tailAt = Point { -0.05f, 0.62f } });   // left of her chin: at 0.35 it lay on it
-    co_await nika(Say { .text = "всё. я это использую. «подписываю капитуляцию» — в дипломе будет.", .at = Point { 0.233f, 0.883f }, .tailAt = Point { 0.4f, 0.62f } });
+    // the intro: Vanya by his hatch on the right, the wall on the left is free for his voice
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch5::vid_bunker_intro, .focus = { 0.5f, 0.5f } });
+    co_await vanya(Say { .text = "всем привет, с вами Ваня Бластер.", .at = Point { 0.5f, 0.1f }, .width = 0.24f, .tailAt = Point { 0.66f, 0.2f } });
+    co_await vanya(Say { .text = "бункер сварил сам. сегодня в нём готовим ужин.", .at = Point { 0.12f, 0.45f }, .join = true, .width = 0.2f, .tailAt = Point { 0.5f, 0.1f } });
+    // the stove 1/5: two clean cans
+    panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::ch5::vid_burner_cans, .focus = { 0.5f, 0.5f } });
+    co_await vanya(Say { .text = "но сначала горелка.", .at = Point { 0.82f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.08f } });
+    co_await vanya(Say { .text = "две банки из-под тушёнки.", .at = Point { 0.16f, 0.3f }, .join = true, .width = 0.28f, .tailAt = Point { 0.82f, 0.14f } });
+    panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::ch5::nika_call_skeptic, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await nika(Say { .text = "ужин через сорок минут, я поняла.", .at = Point { 0.75f, 0.14f }, .width = 0.4f, .tailAt = Point { 0.6f, 0.35f } });
+
+    page();
+    // 2/5: the snips; his face is above the frame
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch5::vid_burner_cut, .focus = { 0.5f, 0.5f } });
+    co_await sfx("клац", Point { 0.6f, 0.3f });   // at the snips
+    co_await vanya(Say { .text = "срезаем донышко. сантиметра три.", .at = Point { 0.15f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.35f, -0.05f } });
+    // 3/5: a ring of holes
+    panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.36f }, .bg = img::ch5::vid_burner_holes, .focus = { 0.5f, 0.5f } });
+    co_await sfx("тык", Point { 0.75f, 0.15f });   // at the nail head
+    co_await vanya(Say { .text = "гвоздём — дырки по кругу.", .at = Point { 0.2f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.9f, 1.05f } });   // he is off the frame, bottom right
+    panel({ .rect = { 0, 0.38f, 0.5f, 0.36f }, .bg = img::ch5::laptop_night, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "Я бы уже без пальца остался.", .at = Point { 0.3f, 0.8f }, .width = 0.42f, .tailAt = Point { 0.5f, 0.5f } });
+    // 4/5: one half into the other
+    panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::ch5::vid_burner_assemble, .focus = { 0.5f, 0.5f } });
+    co_await sfx("щёлк", Point { 0.62f, 0.3f });   // where the halves meet
+    co_await vanya(Say { .text = "одну в другую. до щелчка.", .at = Point { 0.15f, 0.45f }, .width = 0.22f, .tailAt = Point { 0.3f, -0.05f } });
+
+    page();
+    // 5/5: the spirit
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch5::vid_burner_fuel, .focus = { 0.5f, 0.5f } });
+    co_await vanya(Say { .text = "спирт — в серединку.", .at = Point { 0.45f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.7f, -0.05f } });
+    // her face pushed right by the crop, her line on the room to the left of it
+    panel({ .rect = { 0, 0.38f, 1, 0.25f }, .bg = img::ch5::nika_call, .focus = { 0.25f, 0.4f } });
+    co_await nika(Say { .text = "у меня в общаге за такое выселяют.", .at = Point { 0.25f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.5f } });
+    // his stove of two cans lights up: the puff first, his recipe left of it
+    panel({ .rect = { 0, 0.63f, 1, 0.37f }, .bg = img::ch5::vid_bunker_stove, .focus = { 0.5f, 0.5f } });
+    co_await sfx("пшш", Point { 0.8f, 0.45f });   // at the ring of flame
+    co_await vanya(Say { .text = "ножницы, гвоздь, пять минут.", .at = Point { 0.15f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.15f } });
+
+    page();
+    // the onion: fast, fine, onion tears
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch5::vid_bunker_onion, .focus = { 0.5f, 0.5f } });
+    co_await vanya(Say { .text = "лучок. мелко.", .at = Point { 0.42f, 0.12f }, .width = 0.18f, .tailAt = Point { 0.66f, 0.22f } });
+    co_await sfx("тук-тук-тук", Point { 0.4f, 0.82f });   // the knife on the board
+    panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.3f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await nika(Say { .text = "он плачет!", .at = Point { 0.8f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.35f } });
+    panel({ .rect = { 0, 0.42f, 0.5f, 0.3f }, .bg = img::ch5::laptop_night, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "Это лук.", .at = Point { 0.3f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch5::vid_bunker_cook, .focus = { 0.5f, 0.4f } });
+    co_await vanya(Say { .text = "ммм. вот это запах.", .at = Point { 0.2f, 0.25f }, .width = 0.22f, .tailAt = Point { 0.48f, 0.3f } });
+
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.4f }, .bg = img::ch5::nika_call, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await nika(Say { .text = "блин. я тоже хочу.", .at = Point { 0.75f, 0.14f }, .width = 0.36f, .tailAt = Point { 0.6f, 0.35f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.4f }, .bg = img::ch5::laptop_night, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "У тебя лапша из пачки.", .at = Point { 0.3f, 0.8f }, .width = 0.42f, .tailAt = Point { 0.5f, 0.5f } });
+    // the first spoon: the last frame before the page turns, his face is behind it
+    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch5::vid_bunker_bite, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
+
+    page();
+    // the turn: cheeks full, eyes closed in bliss, thumbs up
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::vid_bunker_thumbsup, .focus = { 0.5f, 0.45f } });
+    co_await vanya(Say { .text = "…хорошо.", .kind = BubbleKind::WHISPER, .at = Point { 0.55f, 0.1f }, .width = 0.16f, .tailAt = Point { 0.68f, 0.22f } });
+    co_await vanya(Say { .text = "как сделать горелку — в следующем выпуске.", .at = Point { 0.13f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.55f, 0.1f } });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.27f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await nika(Say { .text = "он каждый раз так говорит!", .at = Point { 0.8f, 0.2f }, .width = 0.36f, .tailAt = Point { 0.62f, 0.35f } });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.27f }, .bg = img::ch5::laptop_night_laugh, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
+    co_await papik(Say { .text = "Я бы к нему в бункер переехал.", .at = Point { 0.25f, 0.55f }, .width = 0.45f, .tailAt = Point { 0.42f, 0.4f } });
+    // her face pushed right by the crop, her chain on the empty room to the left of it
+    panel({ .rect = { 0, 0.77f, 1, 0.23f }, .bg = img::ch5::nika_call, .focus = { 0.25f, 0.4f } });
+    co_await nika(Say { .text = "всё. рисую себе бункер.", .at = Point { 0.34f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.5f, 0.55f } });
+    co_await nika(Say { .text = "вместо общаги. в дипломе будет.", .at = Point { 0.14f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.34f, 0.3f } });
 }
 
 Scene<> horror() {
+    faceFrame(img::ch5::nika_call);
     co_await narrate("лучшийфнафер31 проходит хоррор и обещает «не страшно». Через три минуты — первый скример.", Point { 0.833f, 0.15f }, 0.28f);   // layout pass 1: at 0.2 wide it ran off the page top
     co_await narrate("Ника визжит в микрофон. Он вздрагивает так, что где-то за его спиной кот открывает один глаз.", Point { 0.2f, 0.117f }, 0.36f);
     co_await nika(Say { .text = "ты вскрикнул", .at = Point { 0.183f, 0.533f }, .width = 0.24f, .tailAt = Point { 0.44f, 0.57f } });
     co_await papik(Say { .text = "Я чихнул", .at = Point { 0.183f, 0.75f }, .tailAt = Point { 0, 0.65f } });
-    co_await nika(Say { .text = "ага. чихнул. на три октавы.", .at = Point { 0.217f, 0.933f }, .tailAt = Point { 0.475f, 0.6375f } });
+    co_await nika(Say { .text = "ага. чихнул. на три октавы.", .at = Point { 0.217f, 0.933f }, .tailAt = Point { 0.4375f, 0.7125f } });
 }
 
 Scene<> look() {
@@ -94,22 +232,20 @@ Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
     co_await nika(Say { .text = "правила. смотрим вместе. смеёмся вслух. комментировать можно.", .at = Point { 0.17f, 0.26f }, .tailAt = Point { 0.475f, 0.3125f } });
     co_await narrate("Ужин дипломника: сухая лапша прямо из пачки. Носки разные.", Point { 0.17f, 0.76f }, 0.3f);   // layout pass 1: at 0.86 it ran over the seam
     // over his shoulder, smiling: the side shot of him at the laptop closed both pages of the call before (Story.NoFrameIsStuckForThreePages)
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch5::laptop_night_shoulder, .focus = { 0.5f, 0.5f } });
-    screen(feed({ "> +100400: ТОП ФЕЙЛОВ НЕДЕЛИ (мужик с ведром)", "> Ваня Бластер: ем еду из бункера",
-                  "> лучшийфнафер31: проходим хоррор. не страшно (страшно)" }));
-    co_await papik(Say { .text = "Мы просто смотрим ролики. Вместе смеёмся. Как же хорошо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.2f }, .tailAt = Point { 0.2125f, 0.3125f } });   // over the shelves, the dots to his head
+    // closer over his shoulder: the screen takes most of the panel, the three thumbnails are read before the choice
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch5::laptop_feed, .focus = { 0.47f, 0.5f } });
+    screen(feed());
+    screenArea({ 0.341f, 0.148f, 0.452f, 0.723f });   // the part of the screen the panel shows: its right edge is cropped with the art
+    co_await papik(Say { .text = "нужно предложить ей мой любимый канал", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.17f }, .width = 0.26f, .tailAt = Point { 0.16f, 0.42f } });   // by his head, left of the screen, the dots to it
 
     auto watch = co_await choose<ch5::NikaWatch>(L, {
-        { .text = "«+100400»", .pick = ch5::WatchHundred {} },
-        { .text = "«Ваня Бластер»", .pick = ch5::WatchBlaster {} },
-        { .text = "«лучшийфнафер31»", .pick = ch5::WatchHorror {} },
+        // the videos, as written on the screen above, not the channels; no «»: he clicks, he does not say it
+        { .text = "ТОП ФЕЙЛОВ НЕДЕЛИ (мужик с ведром)", .pick = ch5::WatchHundred {} },
+        { .text = "ем еду из бункера", .pick = ch5::WatchBlaster {} },
+        { .text = "ЧЕМОДАННЫЕ АНИМАТРОНИКИ", .pick = ch5::WatchHorror {} },
     });
     page();
-    // her face follows the video: she laughs at the bucket, is unimpressed by Vanya, teases him over the scream
-    const Image& face = match(watch, [](ch5::WatchHundred) -> const Image& { return img::ch5::nika_call_laugh; },
-                              [](ch5::WatchBlaster) -> const Image& { return img::ch5::nika_call_skeptic; },
-                              [](ch5::WatchHorror) -> const Image& { return img::ch5::nika_call; });
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = face, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    // her face follows the video: unimpressed by Vanya, teasing him over the scream; «+100400» is four pages of its own
     co_await match(watch, [](ch5::WatchHundred) { return hundred(); }, [](ch5::WatchBlaster) { return blaster(); },
                    [](ch5::WatchHorror) { return horror(); });
 

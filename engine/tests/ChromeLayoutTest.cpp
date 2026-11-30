@@ -106,3 +106,28 @@ TEST(ChromeLayout, MessageCardHoldsItsNameLine) {
         }
     }
 }
+
+/// A video site (ch5 «ютуб на двоих»: the three channels to choose from): every thumbnail is 16:9 and inside the screen,
+/// the title and the channel lie right of it and end inside its row, the rows go down in order. The English titles are
+/// longer and must fit too.
+TEST(ChromeLayout, VideoRowsHoldThumbnailTitleAndChannel) {
+    const auto font = AFontManager::inst().getDefaultFont();
+    const glm::vec2 size { 420, 470 };
+    const Screen s { .kind = ScreenKind::VIDEOS, .title = "Tubby",
+                     .notifications = { { .from = "FailNavy", .text = "TOP FAILS OF THE WEEK (bucket guy)", .image = "ch5/yt_fails" },
+                                        { .from = "Steve1990MREInfo", .text = "eating food from a bunker", .image = "ch5/yt_bunker" },
+                                        { .from = "Sparkiplier", .text = "NIGHT OWL | SASS: Animatronics - Part 1", .image = "ch5/yt_horror" } } };
+    const auto l = layoutVideos(s, size, font);
+    ASSERT_EQ(l.rows.size(), 3u);
+    float previous = l.header;
+    for (const auto& r : l.rows) {
+        EXPECT_NEAR(r.thumb.size.x / r.thumb.size.y, 16.f / 9.f, 0.01f);
+        EXPECT_GE(r.thumb.pos.y, previous);
+        EXPECT_LE(r.thumb.pos.x + r.thumb.size.x, r.titlePos.x);
+        EXPECT_LE(r.thumb.pos.y + r.thumb.size.y, size.y);
+        EXPECT_LE(r.channelPos.y + float(l.channel.size), r.thumb.pos.y + l.rowH);
+        for (const auto& line : r.title) EXPECT_LE(r.titlePos.x + draw::textWidth(l.title, line), size.x + 0.5f) << line;
+        previous = r.thumb.pos.y + r.thumb.size.y;
+    }
+    EXPECT_EQ(screenOverflowError(s, size, font), "");
+}

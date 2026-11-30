@@ -110,7 +110,10 @@ struct Cue {
 /// CHAT is a messenger window on a phone or a laptop: `title` the contact in the header bar, `notifications` the
 /// messages (the contact's own name is not repeated over them); a message with no `from` that is not `mine` is a grey status line («печатает…», «заблокирован»). A
 /// person's chat drawn as a terminal read as a terminal (full-w9 programmer: Mei's chat in monospace with a cursor).
-enum class ScreenKind { EDITOR, TERMINAL, PHONE, CARD, NOTEBOOK, CHAT };
+/// VIDEOS is a video site on a laptop: `title` the site in the header bar, `notifications` the videos, one row each:
+/// `image` the thumbnail, `text` the title, `from` the channel (ch5 «ютуб на двоих»: the three channels to choose from
+/// were three lines of an editor).
+enum class ScreenKind { EDITOR, TERMINAL, PHONE, CARD, NOTEBOOK, CHAT, VIDEOS };
 
 /// A message on a PHONE or CHAT screen. `mine`: his own message, on the right, as in every messenger (full-w9
 /// programmer: his «приду» to Barsuk sat on the left like an incoming one). `from` is the name line over the text,
@@ -131,7 +134,7 @@ struct Screen {
     ScreenKind kind = ScreenKind::EDITOR;
     AString title;                            // EDITOR: tab name; PHONE: time on the lock screen; CHAT: the contact
     std::vector<AString> lines;               // EDITOR, TERMINAL, NOTEBOOK; "#" starts a heading in EDITOR
-    std::vector<Notification> notifications;  // PHONE, CHAT
+    std::vector<Notification> notifications;  // PHONE, CHAT; VIDEOS: the videos
     AString button;                           // PHONE: grey template-reply button at the bottom (empty = none)
     bool cursor = true;                       // text cursor
     int rows = 10;                            // text size: this many lines fill the screen

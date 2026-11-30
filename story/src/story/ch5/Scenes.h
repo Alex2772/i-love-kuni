@@ -7,6 +7,12 @@ namespace story {
 
 /// A one-scene character of this folder (docs/STORY_ARCH.md: Cast.h is frozen): the paint shop owner.
 inline constexpr kn::Character valera { .id = "valera", .name = "Валера" };
+/// The host of «+100400» (5.8б): a voice from the video on the call, a face only on the screen.
+inline constexpr kn::Character host { .id = "host", .name = "Ведущий" };
+/// The goose of the video (5.8б): one thought, the «peace was never an option» meme.
+inline constexpr kn::Character goose { .id = "goose", .name = "Гусь" };
+/// «Ваня Бластер» (5.8б): eats rations from a bunker on his channel, a voice from the video, a face only on the screen.
+inline constexpr kn::Character vanya { .id = "vanya", .name = "Ваня Бластер" };
 
 /// Chapter 5 (docs/chapters/05-locked-room.md). Opens with the morning after «Невидимка» (04n Б.7, the choker).
 /// 🌙 the second night visit: the warmth she cannot name (Kuni POV, after chapter 5, before «На краю контекста»).

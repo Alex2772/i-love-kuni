@@ -53,7 +53,32 @@ struct PhoneLayout {
 /// The cards of a PHONE or CHAT screen.
 [[nodiscard]] PhoneLayout layoutPhone(const Screen& screen, glm::vec2 size, const _<AFont>& font);
 
-/// Empty if all cards of a PHONE or CHAT screen `size` px big fit into it, otherwise what is wrong. Other screens are always fine.
+/// A video of a VIDEOS screen: the thumbnail on the left, the title (bold, up to a few lines) and the channel to its right.
+struct VideoRow {
+    Box thumb;   // screen px, origin at the screen's top-left corner
+    AString image;
+    std::vector<AString> title;
+    glm::vec2 titlePos {};
+    AString channel;
+    glm::vec2 channelPos {};
+};
+
+struct VideosLayout {
+    AFontStyle site, title, channel;
+    float header = 0;        // the height of the header bar
+    glm::vec2 sitePos {};    // the site's name, right of the logo
+    Box logo;                // the paw print
+    float titleLineHeight = 0;
+    float rowH = 0;          // each row, the gaps between them not counted
+    float textW = 0;         // px the title and the channel may take
+    std::vector<VideoRow> rows;
+};
+
+/// The rows of a VIDEOS screen: they share the height under the header; a title too long for its row shrinks the text.
+[[nodiscard]] VideosLayout layoutVideos(const Screen& screen, glm::vec2 size, const _<AFont>& font);
+
+/// Empty if all cards of a PHONE or CHAT screen `size` px big fit into it (and every title of a VIDEOS screen into its row),
+/// otherwise what is wrong. Other screens are always fine.
 [[nodiscard]] AString screenOverflowError(const Screen& screen, glm::vec2 size, const _<AFont>& font);
 
 /// Rows of an EDITOR or TERMINAL screen `size` px big (GameView::drawScreen draws with them, the check below measures

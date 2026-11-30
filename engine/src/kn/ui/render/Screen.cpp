@@ -27,6 +27,10 @@ const AColor MESSAGE_MINE { 0.20f, 0.47f, 0.86f, 0.95f };
 const AColor CHAT_BG { 0.13f, 0.16f, 0.21f };
 const AColor CHAT_BAR { 0.19f, 0.23f, 0.30f };
 const AColor CHAT_STATUS { 0.72f, 0.76f, 0.83f, 0.9f };
+// a video site in its dark theme
+const AColor VIDEOS_BG { 0.06f, 0.06f, 0.06f };
+const AColor VIDEOS_LOGO { 0.96f, 0.55f, 0.16f };   // a ginger dog's paw
+const AColor VIDEOS_CHANNEL { 0.67f, 0.67f, 0.67f };
 // handwriting: dark blue ink on the paper of the art, no plate under it (reader wave 3, full-w3-B #3)
 const AColor PAPER_INK { 0.10f, 0.12f, 0.30f, 0.92f };
 
@@ -125,6 +129,34 @@ void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& lay
                             glm::translate(glm::mat4(1.f), -half));
     }
     const glm::vec2 tl { 0, 0 };
+
+    if (s.kind == kn::ScreenKind::VIDEOS) {   // a video site at night: the dark theme, a paw print by its name (not
+        // the red play button of a real site: the site is a parody, «тузик»)
+        const auto l = kn::layout::layoutVideos(s, size, mToastFont.font);
+        render.rectangle(ASolidBrush { VIDEOS_BG }, tl, size);
+        {   // the paw: a wide pad under four round toes
+            const glm::vec2 o = l.logo.pos;
+            const float u = l.logo.size.y;
+            auto dot = [&](glm::vec2 c, glm::vec2 r) { render.roundedRectangle(ASolidBrush { VIDEOS_LOGO }, o + c - r, r * 2.f, glm::min(r.x, r.y)); };
+            const float cx = l.logo.size.x * 0.5f;
+            dot({ cx, u * 0.7f }, { u * 0.3f, u * 0.25f });
+            dot({ cx - u * 0.4f, u * 0.36f }, { u * 0.12f, u * 0.14f });
+            dot({ cx - u * 0.14f, u * 0.14f }, { u * 0.12f, u * 0.14f });
+            dot({ cx + u * 0.14f, u * 0.14f }, { u * 0.12f, u * 0.14f });
+            dot({ cx + u * 0.4f, u * 0.36f }, { u * 0.12f, u * 0.14f });
+        }
+        text(render, l.sitePos, s.title, l.site, AColor(1, 1, 1, 0.95f));
+        for (const auto& r : l.rows) {
+            drawPhoto(r.image, r.thumb, l.rowH * 0.05f, render);
+            float y = r.titlePos.y;
+            for (const auto& line : r.title) {
+                text(render, { r.titlePos.x, y }, line, l.title, AColor(0.95f, 0.95f, 0.95f));
+                y += l.titleLineHeight;
+            }
+            text(render, r.channelPos, r.channel, l.channel, VIDEOS_CHANNEL);
+        }
+        return;
+    }
 
     if (kn::layout::isCardScreen(s.kind)) {
         auto phone = kn::layout::layoutPhone(s, size, mToastFont.font);

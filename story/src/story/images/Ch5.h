@@ -47,6 +47,32 @@ KN_IMAGE(ch5, hand_on_phone);   // her hand on his hand on the phone, screen dow
 // 5.4 burnout
 KN_IMAGE(ch5, laptop_night);    // him at the laptop at night, the study
 KN_IMAGE(ch5, laptop_night_shoulder);   // 5.6б: the feed over his shoulder, he smiles (Nika: «смотрим вместе»)
+KN_IMAGE(ch5, laptop_feed);   // 5.6б: closer over his shoulder, the big screen with the three channels (ScreenKind::VIDEOS)
+KN_IMAGE(ch5, yt_fails);   // the thumbnails on laptop_feed (docs/characters/youtubers): «+100400», the bucket guy and the goose
+KN_IMAGE(ch5, yt_bunker);   // «Ваня Бластер» chewing in his bunker
+KN_IMAGE(ch5, yt_horror);   // «лучшийфнафер31» and the animatronic owl
+// 5.8б «+100400»: the fifth place of the episode, the goose with a knife (the «To be continued» meme)
+KN_IMAGE(ch5, yt_host);           // the host of «+100400» on his tiger-stripe backdrop
+KN_IMAGE(ch5, yt_host_wince);     // yt_host between the frames: mock worry, «у гуся — план»
+KN_IMAGE(ch5, yt_host_laugh);     // yt_host after the freeze frame, doubled over
+KN_IMAGE(ch5, vid_bucket_walk);   // the bucket guy walks blind, the goose with a knife behind him
+KN_IMAGE(ch5, vid_goose_knife);   // the goose close, the knife glints
+KN_IMAGE(ch5, vid_chase);         // the goose chases him to the pond
+KN_IMAGE(ch5, vid_pond_jump);     // he flies over the pond
+KN_IMAGE(ch5, vid_tbc);           // the same as a yellowed freeze frame, the arrow «TO BE CONTINUED» drawn in
+// 5.8б «Ваня Бластер»: a DIY guy cooks dinner in the bunker he welded himself, three pages of the video between their faces
+KN_IMAGE(ch5, vid_bunker_intro);     // Vanya at the hatch he welded, proud
+KN_IMAGE(ch5, vid_burner_cans);     // the stove 1/5: two clean cans, he peels a label
+KN_IMAGE(ch5, vid_burner_cut);      // 2/5: the snips cut the bottom off
+KN_IMAGE(ch5, vid_burner_holes);    // 3/5: a nail and a hammer, a ring of holes
+KN_IMAGE(ch5, vid_burner_assemble); // 4/5: one half pressed into the other
+KN_IMAGE(ch5, vid_burner_fuel);     // 5/5: spirit poured into the middle
+KN_IMAGE(ch5, vid_bunker_stove);     // his stove of two tin cans lights up
+KN_IMAGE(ch5, vid_bunker_onion);     // he chops the onion fast, onion tears
+KN_IMAGE(ch5, vid_bunker_cook);      // stew with onion sizzles, he breathes it in
+KN_IMAGE(ch5, vid_bunker_bite);      // he blows on the first spoon: the last frame before the page turns
+KN_IMAGE(ch5, vid_bunker_thumbsup);  // cheeks full, eyes closed in bliss, thumbs up: «хорошо»
+KN_IMAGE(ch5, laptop_night_laugh);   // laptop_night, he laughs out loud
 KN_IMAGE(ch5, laptop_day);      // the same, in grey daylight (burnout is a day thing: the night is Kuni's)
 KN_IMAGE(ch5, overdo_study);    // day: Kuni at his shoulder teasing, he looks at the laptop
 KN_IMAGE(ch5, overdo_study_frozen);   // overdo_study, her smirk frozen, a sweat drop («это страшнее»)

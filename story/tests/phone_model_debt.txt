@@ -2,20 +2,6 @@
 # canon docs/props/iphone/README.md). The author's decision of 2026-11-22: only the wrong bodies were redrawn, the
 # notch-instead-of-Dynamic-Island ones stay. Fix: `edit` the picture (see any `*_oldphone` pair in docs/art), delete
 # the line, lower kDebtCeiling in the test. Only shrinks.
-ch1/phone_zero  # notch, not redrawn: author 2026-11-22
-ch2/list_gives  # notch, not redrawn: author 2026-11-22
-ch2/list_his_phone  # notch, not redrawn: author 2026-11-22
-ch2/list_offer  # notch, not redrawn: author 2026-11-22
-ch2/list_show  # notch, not redrawn: author 2026-11-22
-ch2/list_toss  # notch, not redrawn: author 2026-11-22
-ch2/phone_his  # notch, not redrawn: author 2026-11-22
-ch3/breakfast_reverse  # notch, not redrawn: author 2026-11-22
-ch3/mei_profile_evening  # notch, not redrawn: author 2026-11-22
-ch3/phone_buzz  # notch, not redrawn: author 2026-11-22
-ch3/phone_buzz_grey  # notch, not redrawn: author 2026-11-22
-ch3/phone_evening  # notch, not redrawn: author 2026-11-22
-ch3/phone_push  # notch, not redrawn: author 2026-11-22
-ch3/phone_sofa_shoulder  # notch, not redrawn: author 2026-11-22
 ch4/mei_profile  # notch, not redrawn: author 2026-11-22
 ch4/phone  # notch, not redrawn: author 2026-11-22
 ch4/phone_night  # notch, not redrawn: author 2026-11-22
@@ -105,11 +91,6 @@ edge/phone_thumb  # notch, not redrawn: author 2026-11-22
 edge/remorse_floor_phone  # notch, not redrawn: author 2026-11-22
 edge/remorse_floor_phone_close  # notch, not redrawn: author 2026-11-22
 edge/walk_call_nika  # notch, not redrawn: author 2026-11-22
-inv1/phone_glow  # notch, not redrawn: author 2026-11-22
-inv1/phone_hold  # notch, not redrawn: author 2026-11-22
-inv2/grey_glove_bed  # notch, not redrawn: author 2026-11-22
-inv2/over_shoulder  # notch, not redrawn: author 2026-11-22
-inv2/ttt_table  # notch, not redrawn: author 2026-11-22
 inv3/kuni_phone  # notch, not redrawn: author 2026-11-22
 inv3/kuni_phone_glass  # notch, not redrawn: author 2026-11-22
 inv3/phone_air  # notch, not redrawn: author 2026-11-22
@@ -120,4 +101,3 @@ ch7/metro_before  # wrong body (одна камера (как metro_irl)), not u
 ch7/metro_irl  # wrong body (серебристый задник, одна камера (iPhone 7/8/SE)), not used by the story: not redrawn
 ch7/metro_irl_sweat  # wrong body (та же рука/телефон, что metro_irl: одна камера), not used by the story: not redrawn
 ch7/papik_bed_phone_irl  # wrong body (задник: ОДНА круглая камера в углу (iPhone 7/8/SE), без блока из трёх), not used by the story: not redrawn
-inv2/grey_glove  # wrong body (толстые рамки с прорезью динамика, коричнево-золотой корпус (старый iPhone 6–8 / дешёвый)), not used by the story: not redrawn

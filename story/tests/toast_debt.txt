@@ -1,6 +1,4 @@
 # Choices.FewRememberToastsPerChapter (ChoicesTest.cpp): chapters (events/ChN.h + story/src/story/chN) with more than 4
 # «… это запомнит» toasts, `chN count`. The toast loses its weight on every third choice (reports/choices_audit.md §5.7):
 # take `remembers` off the choices whose echo the reader sees anyway, then lower the count here.
-ch2 6
-ch4 6
 ch5 8

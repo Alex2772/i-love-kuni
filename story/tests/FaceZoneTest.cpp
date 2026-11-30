@@ -140,8 +140,8 @@ std::string quote(const AString& t) {
 
 /// The ends of what a balloon draws towards `tip` (ui/render/Bubbles.cpp bodyOf): the point of a speech or shout tail,
 /// the circles of a thought's trail.
-std::vector<glm::vec2> tailEnds(const Box& box, kn::BubbleKind kind, glm::vec2 tip, float fontSize) {
-    const auto shape = kn::layout::tailShape(kind, box.size * 0.5f, tip - box.center(), fontSize, false);
+std::vector<glm::vec2> tailEnds(const Box& box, kn::BubbleKind kind, glm::vec2 tip, float fontSize, bool byHand = false) {
+    const auto shape = kn::layout::tailShape(kind, box.size * 0.5f, tip - box.center(), fontSize, byHand);
     std::vector<glm::vec2> out;
     for (const auto& c : shape.trail) out.push_back(box.center() + shape.dir * c.at);
     if (shape.tip > 0) out.push_back(box.center() + shape.dir * shape.tip);
@@ -164,6 +164,9 @@ constexpr float TRAIL_SLACK = 1.f;
 /// The centre (share of the panel `size`, panel px) of a circle of the trail of `shape` (a thought from `box`) that
 /// reaches past the panel, if one does.
 AOptional<glm::vec2> trailLeavesPanel(const kn::layout::TailShape& shape, const Box& box, glm::vec2 size) {
+    // a balloon the author set past the panel border (its centre is out) trails back in across that border by design
+    const glm::vec2 centre = box.center();
+    if (glm::any(glm::lessThan(centre, glm::vec2(0.f))) || glm::any(glm::greaterThan(centre, size))) return std::nullopt;
     for (const auto& c : shape.trail) {
         const glm::vec2 at = box.center() + shape.dir * c.at;
         if (glm::any(glm::lessThan(at - c.radius, glm::vec2(-TRAIL_SLACK))) || glm::any(glm::greaterThan(at + c.radius, size + TRAIL_SLACK))) {
@@ -292,6 +295,7 @@ AOptional<AString> standsBy(const kn::Bubble& b, const Box& box, const kn::layou
 ///   SWALLOWED  its end lies inside another balloon of its join chain, drawn as one outline with it, and it is not
 ///              aimed into it: the engine moves such a tail to that balloon when it has none of its own (w17 a p52
 ///              «Я знаю / Хочу»), so this is a chain where no other balloon shows a tail of its own.
+///   TAIL_FACE_HAND  a tail placed by hand (`tailAt`) ends inside a face (as TAIL_FACE does for automatic ones);
 ///   TRAIL_OUT  a circle of a thought's trail lies past its panel border: it hangs in the page margin or the gutter and
 ///              leads nowhere (w21 d p29, p31, p33, p40, p48: an off-panel thinker's cloud by the frame edge, its last
 ///              circle cut by the page edge). Aim the trail inside the frame, at the thinker or what is hers.
@@ -320,6 +324,25 @@ std::vector<Issue> tailIssues() {
                     const float fontSize = float(fonts.of(b.kind).size);
                     const auto shape = kn::layout::tailShape(b.kind, box.size * 0.5f, *tail - box.center(), fontSize, kn::layout::tailByHand(b));
                     const auto what = quote(b.text) + " of " + b.speaker.toStdString() + " (" + p.bg.toStdString() + ")";
+                    // a tail the author placed ends where he put it: not in an eye (mangaka §3, the tail never lies on the face)
+                    if (kn::layout::tailByHand(b) && !kn::layout::tailsOffPanel(b)) {
+                        const auto ends = tailEnds(box, b.kind, *tail, fontSize, true);
+                        for (const auto& [who, face] : layout.faces) {
+                            const float in = glm::min(face.size.x, face.size.y) * TAIL_INSIDE;
+                            const Box core { face.pos + in, face.size - in * 2.f };
+                            const bool inside = std::ranges::any_of(ends, [&](glm::vec2 e) {
+                                return e.x >= core.pos.x && e.y >= core.pos.y && e.x <= core.pos.x + core.size.x && e.y <= core.pos.y + core.size.y;
+                            });
+                            if (!inside) continue;
+                            // a tail aimed at its own speaker ends at his mouth: that is where a tail belongs, as on any
+                            // page of the book; only a tail that lands on someone else's face misattributes the line
+                            if (who == b.speaker) continue;
+                            add({ .kind = "TAIL_FACE_HAND", .where = shortOrigin(b.origin),
+                                  .what = what + ": its hand-placed " + (b.kind == kn::BubbleKind::THOUGHT ? "trail" : "tail") +
+                                          " ends on the face of " + who.toStdString() });
+                            break;
+                        }
+                    }
                     if (const auto out = trailLeavesPanel(shape, box, layout.rect.size)) {
                         add({ .kind = "TRAIL_OUT", .where = shortOrigin(b.origin),
                               .what = what + ": a circle of its trail at " + "({:.2f}, {:.2f})"_format(out->x, out->y).toStdString() + " lies past the panel border" });

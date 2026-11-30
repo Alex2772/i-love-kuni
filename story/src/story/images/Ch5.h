@@ -72,6 +72,7 @@ KN_IMAGE(ch5, vid_bunker_onion);     // he chops the onion fast, onion tears
 KN_IMAGE(ch5, vid_bunker_cook);      // stew with onion sizzles, he breathes it in
 KN_IMAGE(ch5, vid_bunker_bite);      // he blows on the first spoon: the last frame before the page turns
 KN_IMAGE(ch5, vid_bunker_thumbsup);  // cheeks full, eyes closed in bliss, thumbs up: «хорошо»
+KN_IMAGE(ch5, vid_bunker_still);     // after the sign-off: his homemade still, the next episode
 KN_IMAGE(ch5, laptop_night_laugh);   // laptop_night, he laughs out loud
 KN_IMAGE(ch5, laptop_day);      // the same, in grey daylight (burnout is a day thing: the night is Kuni's)
 KN_IMAGE(ch5, overdo_study);    // day: Kuni at his shoulder teasing, he looks at the laptop

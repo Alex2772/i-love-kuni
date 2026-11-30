@@ -108,7 +108,9 @@ Scene<> blaster() {
     // the intro: Vanya by his hatch on the right, the wall on the left is free for his voice
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch5::vid_bunker_intro, .focus = { 0.5f, 0.5f } });
     co_await vanya(Say { .text = "всем привет, с вами Ваня Бластер.", .at = Point { 0.5f, 0.1f }, .width = 0.24f, .tailAt = Point { 0.66f, 0.2f } });
-    co_await vanya(Say { .text = "бункер сварил сам. сегодня в нём готовим ужин.", .at = Point { 0.12f, 0.45f }, .join = true, .width = 0.2f, .tailAt = Point { 0.5f, 0.1f } });
+    co_await vanya(Say { .text = "сегодня готовим ужин в бункере.", .at = Point { 0.14f, 0.35f }, .join = true, .width = 0.2f, .tailAt = Point { 0.5f, 0.1f } });
+    // her voice from the call over the video, the tail down to her panel below (as «стой. мужик с ведром» in «+100400»)
+    co_await nika(Say { .text = "у него в бункере уютнее, чем у меня в общаге.", .at = Point { 0.16f, 0.8f }, .width = 0.24f, .tailAt = Point { 0.2f, 1.05f } });
     // the stove 1/5: two clean cans
     panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::ch5::vid_burner_cans, .focus = { 0.5f, 0.5f } });
     co_await vanya(Say { .text = "но сначала горелка.", .at = Point { 0.82f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.08f } });
@@ -120,25 +122,25 @@ Scene<> blaster() {
     // 2/5: the snips; his face is above the frame
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch5::vid_burner_cut, .focus = { 0.5f, 0.5f } });
     co_await sfx("клац", Point { 0.6f, 0.3f });   // at the snips
-    co_await vanya(Say { .text = "срезаем донышко. сантиметра три.", .at = Point { 0.15f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.35f, -0.05f } });
+    co_await vanya(Say { .text = "срезаем донышко. сантиметра три.", .at = Point { 0.15f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.32f, 0.5f } });
     // 3/5: a ring of holes
     panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.36f }, .bg = img::ch5::vid_burner_holes, .focus = { 0.5f, 0.5f } });
     co_await sfx("тык", Point { 0.75f, 0.15f });   // at the nail head
-    co_await vanya(Say { .text = "гвоздём — дырки по кругу.", .at = Point { 0.2f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.9f, 1.05f } });   // he is off the frame, bottom right
+    co_await vanya(Say { .text = "гвоздём — дырки по кругу.", .at = Point { 0.2f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.5f } });   // at his hammer hand: he is off the frame
     panel({ .rect = { 0, 0.38f, 0.5f, 0.36f }, .bg = img::ch5::laptop_night, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
     co_await papik(Say { .text = "Я бы уже без пальца остался.", .at = Point { 0.3f, 0.8f }, .width = 0.42f, .tailAt = Point { 0.5f, 0.5f } });
     // 4/5: one half into the other
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::ch5::vid_burner_assemble, .focus = { 0.5f, 0.5f } });
-    co_await sfx("щёлк", Point { 0.62f, 0.3f });   // where the halves meet
-    co_await vanya(Say { .text = "одну в другую. до щелчка.", .at = Point { 0.15f, 0.45f }, .width = 0.22f, .tailAt = Point { 0.3f, -0.05f } });
+    co_await sfx("щёлк", Point { 0.85f, 0.3f });   // right of the halves, not over them
+    co_await vanya(Say { .text = "одну в другую. до щелчка.", .at = Point { 0.13f, 0.45f }, .width = 0.22f, .tailAt = Point { 0.3f, 0.6f } });
 
     page();
     // 5/5: the spirit
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch5::vid_burner_fuel, .focus = { 0.5f, 0.5f } });
-    co_await vanya(Say { .text = "спирт — в серединку.", .at = Point { 0.45f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.7f, -0.05f } });
+    co_await vanya(Say { .text = "спирт — в серединку.", .at = Point { 0.45f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.66f, 0.2f } });
     // her face pushed right by the crop, her line on the room to the left of it
     panel({ .rect = { 0, 0.38f, 1, 0.25f }, .bg = img::ch5::nika_call, .focus = { 0.25f, 0.4f } });
-    co_await nika(Say { .text = "у меня в общаге за такое выселяют.", .at = Point { 0.25f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.5f } });
+    co_await nika(Say { .text = "у меня в общаге за такое выселяют.", .at = Point { 0.13f, 0.5f }, .width = 0.24f, .tailAt = Point { 0.38f, 0.6f } });
     // his stove of two cans lights up: the puff first, his recipe left of it
     panel({ .rect = { 0, 0.63f, 1, 0.37f }, .bg = img::ch5::vid_bunker_stove, .focus = { 0.5f, 0.5f } });
     co_await sfx("пшш", Point { 0.8f, 0.45f });   // at the ring of flame
@@ -166,17 +168,22 @@ Scene<> blaster() {
 
     page();
     // the turn: cheeks full, eyes closed in bliss, thumbs up
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::vid_bunker_thumbsup, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch5::vid_bunker_thumbsup, .focus = { 0.5f, 0.45f } });
     co_await vanya(Say { .text = "…хорошо.", .kind = BubbleKind::WHISPER, .at = Point { 0.55f, 0.1f }, .width = 0.16f, .tailAt = Point { 0.68f, 0.22f } });
-    co_await vanya(Say { .text = "как сделать горелку — в следующем выпуске.", .at = Point { 0.13f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.55f, 0.1f } });
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.27f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await vanya(Say { .text = "всем мира и добра.", .at = Point { 0.13f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.55f, 0.1f } });
+    panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::ch5::nika_call_laugh, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     co_await nika(Say { .text = "он каждый раз так говорит!", .at = Point { 0.8f, 0.2f }, .width = 0.36f, .tailAt = Point { 0.62f, 0.35f } });
-    panel({ .rect = { 0, 0.5f, 0.5f, 0.27f }, .bg = img::ch5::laptop_night_laugh, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
+    panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::ch5::laptop_night_laugh, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
     co_await papik(Say { .text = "Я бы к нему в бункер переехал.", .at = Point { 0.25f, 0.55f }, .width = 0.45f, .tailAt = Point { 0.42f, 0.4f } });
-    // her face pushed right by the crop, her chain on the empty room to the left of it
-    panel({ .rect = { 0, 0.77f, 1, 0.23f }, .bg = img::ch5::nika_call, .focus = { 0.25f, 0.4f } });
-    co_await nika(Say { .text = "всё. рисую себе бункер.", .at = Point { 0.34f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.5f, 0.55f } });
-    co_await nika(Say { .text = "вместо общаги. в дипломе будет.", .at = Point { 0.14f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.34f, 0.3f } });
+
+    page();
+    // after the sign-off, the tease of the next episode: his homemade still (the author's frame of a DIY video, 2026-11-30)
+    panel({ .rect = { 0, 0, 1, 0.68f }, .bg = img::ch5::vid_bunker_still, .focus = { 0.5f, 0.5f } });
+    co_await vanya(Say { .text = "а нас ещё самогонный аппарат ждёт.", .at = Point { 0.42f, 0.09f }, .width = 0.3f, .tailAt = Point { 0.36f, 0.36f } });
+    // her chain on the curtain right of her face: at full width the crop does not move her
+    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch5::nika_call, .focus = { 0.5f, 0.4f } });
+    co_await nika(Say { .text = "всё. рисую себе бункер.", .at = Point { 0.86f, 0.22f }, .width = 0.2f, .tailAt = Point { 0.64f, 0.6f } });
+    co_await nika(Say { .text = "вместо общаги. в дипломе будет.", .at = Point { 0.83f, 0.72f }, .join = true, .width = 0.22f, .tailAt = Point { 0.86f, 0.22f } });
 }
 
 Scene<> horror() {

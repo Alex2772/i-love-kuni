@@ -12348,8 +12348,8 @@ ru …хорошо.
 en …nice.
 
 @ ch5/NikaWatch.cpp:171 vanya
-ru как сделать горелку — в следующем выпуске.
-en how to make the stove — next episode.
+ru всем мира и добра.
+en peace and love to all, folks.
 
 @ ch5/NikaWatch.cpp:173 nika
 ru он каждый раз так говорит!
@@ -12358,6 +12358,10 @@ en he says that every single time!
 @ ch5/NikaWatch.cpp:175 papik
 ru Я бы к нему в бункер переехал.
 en I'd move into that bunker.
+
+@ ch5/NikaWatch.cpp vanya
+ru а нас ещё самогонный аппарат ждёт.
+en and the moonshine still's waiting for us next.
 
 @ ch5/NikaWatch.cpp:178 nika
 ru всё. рисую себе бункер.

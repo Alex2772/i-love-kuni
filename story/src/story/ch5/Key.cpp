@@ -15,7 +15,7 @@ Scene<> notYourBusiness() {
     page();
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::ch5::door_hall, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "не твоё дело.", .at = Point { 0.83f, 0.15f }, .width = 0.26f, .tailAt = Point { 1.f, 0.15f } });   // to the frame edge, not the page margin (layout pass 3); layout pass 1: in English it ran off the page top   // he is the camera behind her: off the bottom
-    co_await kuni(Say { .text = "ок.", .at = Point { 0.6069f, 0.1157f }, .tailAt = Point { 0.64f, 0.4357f } });
+    co_await kuni(Say { .text = "ок.", .at = Point { 0.6069f, 0.1157f }, .tailAt = Point { 0.6528f, 0.2594f } });
     co_await narrate("Просто «ок». Она уходит на кухню. Он слышит, как она моет одну и ту же чашку очень долго.", Point { 0.3836f, 0.3237f });
 
     panel({ .rect = { 0, 0.35f, 1, 0.4f }, .bg = img::ch5::kuni_at_door, .focus = { 0.5f, 0.5f } });
@@ -47,7 +47,7 @@ Scene<> openAndStepAway() {
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch5::door_hall, .focus = { 0.45f, 0.5f }, .zoom = 1.3f });
     // layout pass 1: «а ты?» ran off the page edge and into his bubble; his tail goes down out of the frame, not across her
-    co_await kuni(Say { .text = "а ты?", .at = Point { 0.86f, 0.1f }, .tailAt = Point { 0.8041f, 0.435f } });
+    co_await kuni(Say { .text = "а ты?", .at = Point { 0.86f, 0.1f }, .tailAt = Point { 0.8326f, 0.264f } });
     // by the wall behind the camera; layout pass 2: at the bottom edge, so the tail out of the frame is short (from the top
     // it ran the whole frame)
     co_await papik(Say { .text = "Иди. Я тут постою.", .at = Point { 0.45f, 0.86f }, .tailAt = Point { 0.45f, 1.05f } });

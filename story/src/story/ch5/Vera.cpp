@@ -58,7 +58,7 @@ Scene<> storyThroughDoor() {
 Scene<> storyInTheRoom() {
     // two tall columns under the first frame, right to left: «Пять лет…», then «ебашил» and «Потом я понял»
     panel({ .rect = { 0.5f, 0.35f, 0.5f, 0.65f }, .quad = { { 0, 0 }, { 1, 0.0769f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch5::floor_talk, .focus = { 0.36f, 0.32f }, .zoom = 1.7f });
-    co_await papik(Say { .text = "Пять лет вместе. Она как бы… существовала.", .at = Point { 0.5f, 0.75f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.42f } });   // under his face, not on it
+    co_await papik(Say { .text = "Пять лет вместе. Она как бы… существовала.", .at = Point { 0.5f, 0.75f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.4646f } });   // under his face, not on it
 
     panel({ .rect = { 0, 0.4f, 0.5f, 0.6f }, .quad = { { 0, 0 }, { 1, 0.0667f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch5::floor_talk, .focus = { 0.3f, 0.3f }, .zoom = 1.4f });   // his whole face: at 0.25 / 1.9 the edge cut it in half
     co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.3f, 0.62f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.42f } });
@@ -88,7 +88,7 @@ Scene<> hisStory(bool throughDoor) {
         co_await papik(Say { .text = "Её зовут Вера.", .at = Point { 0.55f, 0.42f }, .tailAt = Point { 0.3875f, 0.3f } });
     }
     co_await papik(Say { .text = "Первая, кто согласилась", .at = throughDoor ? Point { 0.42f, 0.62f } : Point { 0.1574f, 0.47f }, .width = 0.22f,   // !throughDoor up: it lay on his hand with the phone glow (w20 d)
-                         .tailAt = throughDoor ? Point { 0.66f, 0.45f } : Point { 0.3625f, 0.3f } });   // a column: in English a one-line strip (w17 d)
+                         .tailAt = throughDoor ? Point { 0.66f, 0.45f } : Point { 0.3263f, 0.33f } });   // a column: in English a one-line strip (w17 d)
 
     if (throughDoor) {
         co_await storyThroughDoor();
@@ -180,7 +180,7 @@ Scene<> shown(float top, float h) {
     // he turns to her with the phone: his face on floor_talk closed the two pages before (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0.5f, top, 0.5f, first }, .bg = img::ch5::floor_talk_ask, .focus = { 0.36f, 0.2f }, .zoom = 1.8f });
     // layout pass 1: both lines wider and lower: in the short row «…ответь» ran off the page edge, «Чё отвечать?» over the seam
-    co_await papik(Say { .text = "Чё отвечать?", .at = Point { 0.82f, 0.66f }, .width = 0.36f, .tailAt = Point { 0.56f, 0.42f } });   // into the corner, off the right of his face, two lines, not a hyphenated column (w14 d)   // under his face on the right   // right of his head: at 0.745 the English cloud lay on his hair and eye   // off his face mark (layout pass 2)
+    co_await papik(Say { .text = "Чё отвечать?", .at = Point { 0.82f, 0.66f }, .width = 0.36f, .tailAt = Point { 0.5893f, 0.3265f } });   // into the corner, off the right of his face, two lines, not a hyphenated column (w14 d)   // under his face on the right   // right of his head: at 0.745 the English cloud lay on his hair and eye   // off his face mark (layout pass 2)
     panel({ .rect = { 0, top, 0.5f, first }, .bg = img::ch5::floor_talk, .focus = { 0.63f, 0.3f }, .zoom = 2.2f });
     co_await kuni(Say { .text = "…ответь, что ты не один", .at = Point { 0.28f, 0.66f }, .width = 0.48f, .tailAt = Point { 0.45f, 0.456f } });   // narrower: a flat strip (w22 d)   // off her face (layout pass 2); wider and lower, level with «Чё отвечать?»: it stood above it, into the frame above (w14 d)
     panel({ .rect = { 0.64f, top + first, 0.36f, second }, .bg = img::ch5::floor_talk_close, .focus = { 0.5f, 0.62f }, .zoom = 1.1207f });   // his face higher: the English «Is that true?» lay on his mouth (w14 d)
@@ -223,7 +223,7 @@ Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
         panel({ .rect = { 0, top, 0.45f, tall }, .bg = img::ch5::floor_talk_sweat, .focus = { 0.36f, 0.32f }, .zoom = 1.8115f });
     }
     co_await papik(Say { .text = "…ну охуеть теперь", .kind = BubbleKind::THOUGHT, .at = told ? Point { 0.16f, 0.5f } : Point { 0.5f, 0.9f },   // lower in the tall frame: its trail, visible now, ended on his chin (w17 a engine)
-                         .tailAt = told ? Point { 0.4f, 0.4f } : Point { 0.42f, 0.55f } });
+                         .tailAt = told ? Point { 0.4f, 0.4f } : Point { 0.192f, 0.8312f } });
 
     auto vera = co_await choose<ch5::Vera>(L, {
         { .text = "Показать Куне", .pick = ch5::VeraShown {} },

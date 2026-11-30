@@ -32,7 +32,7 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     co_await narrate("Он дёргается. Плач не заканчивается.", Point { 0.3097f, 0.8116f });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch6::he_up, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
     co_await narrate("Он встаёт. Подходит. Тихо:", Point { 0.87f, 0.3f }, 0.22f);   // right of him, so «Куня?» by his head reads after it
-    co_await papik(Say { .text = "Куня?", .kind = BubbleKind::WHISPER, .at = Point { 0.4876f, 0.225f }, .tailAt = Point { 0.6125f, 0.4875f } });   // to his head by the window
+    co_await papik(Say { .text = "Куня?", .kind = BubbleKind::WHISPER, .at = Point { 0.4876f, 0.225f }, .tailAt = Point { 0.5095f, 0.3895f } });   // to his head by the window
 
     // the hug held long before a word (author 2026-11-15: «слишком быстро»): a silent page, his questions, a page of sobs,
     // and only then she speaks, line by line over two pages
@@ -45,7 +45,7 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     co_await narrate("Невидимость спадает: она сама так решила. Под ней ничего нет. Мордочкой — ему в грудь.", Point { 0.825f, 0.16f }, 0.3f);
     co_await sfx("хлип…", Point { 0.3f, 0.36f });
     panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = his, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "...что? почему? откуда? что случилось?", .kind = BubbleKind::WHISPER, .at = Point { 0.65f, 0 }, .width = 0.475f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await papik(Say { .text = "...что? почему? откуда? что случилось?", .kind = BubbleKind::WHISPER, .at = Point { 0.65f, 0 }, .width = 0.475f, .tailAt = Point { 0.515f, 0.27f } });
     panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = sob, .focus = { 0.4552f, 0.4529f }, .zoom = 1.1041f });
     co_await sfx("хлип… хлип…", Point { 0.5f, 0.14f });   // up over her hair: at 0.22 the second line lay on her eyes (layout pass 3)
 
@@ -94,7 +94,7 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
         co_await narrate("Он не отвечает. Просто держит её, пока плач не стихнет. Она — ему в футболку:", Point { 0.17f, 0.3f }, 0.3f);
         co_await kuni(Say { .text = "…ты правда тут", .at = Point { 0.2f, 0.62f }, .tailAt = Point { 0.43f, 0.45f } });
     } else if (std::holds_alternative<ch6::HugLiked>(hug)) {
-        co_await papik(Say { .text = "Ты мне нравишься такой, какая есть. Даже когда подъёбываешь не вовремя.", .at = Point { 0.85f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.625f, 0.2875f } });   // his lines on his side (he stands right of her, author 2026-11-15), her answer on hers
+        co_await papik(Say { .text = "Ты мне нравишься такой, какая есть. Даже когда подъёбываешь не вовремя.", .at = Point { 0.85f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.6602f, 0.266f } });   // his lines on his side (he stands right of her, author 2026-11-15), her answer on hers
         // layout pass 2: on his side under his first line: from the left its tail ended at her head
         co_await papik(Say { .text = "Если что-то поменяю — скажу. А ты проверяй. Мы же договорились.", .at = Point { 0.85f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.3f } });
         co_await kuni(Say { .text = "…договорились", .at = Point { 0.25f, 0.7f }, .width = 0.26f, .tailAt = Point { 0.5375f, 0.4625f } });

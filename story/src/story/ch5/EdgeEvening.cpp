@@ -144,8 +144,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         screen(sc::terminal({ "$ history | grep kinchik", " 1873  torrent add kinchik.2160p.REMUX.mkv", " 1874  vlc kinchik.2160p.REMUX.mkv" }, 14));
         co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
         panel({ .rect = { 0, 0.8f, 1, 0.2f }, .bg = img::edge::remorse_face, .focus = { 0.55f, 0.45f }, .zoom = 1.6f });
-        co_await papik(Say { .text = "это я.", .at = Point { 0.85f, 0.3f }, .tailAt = Point { 0.5f, 0.3175f } });
-        co_await papik(Say { .text = "это я ей место забил. «влезет».", .at = Point { 0.2f, 0.7f }, .tailAt = Point { 0.5f, 0.3175f } });
+        co_await papik(Say { .text = "это я.", .at = Point { 0.85f, 0.3f }, .tailAt = Point { 0.524f, 0.3163f } });
+        co_await papik(Say { .text = "это я ей место забил. «влезет».", .at = Point { 0.2f, 0.7f }, .tailAt = Point { 0.476f, 0.3481f } });
     }
     page();
     panel({ .rect = { 0, 0, 1, held ? 0.27f : 0.42f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });   // !held taller: its three boxes ran down over the frame into the black one (w20 d)
@@ -258,7 +258,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     co_await narrate("Куня пьёт чай одна. Он не заходит: ужинает у компа.", Point { 0.8485f, 0.1725f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::edge::kitchen_door, .focus = { 0.55f, 0.35f }, .zoom = 1.5f });   // alone, at the door, no smile (reader review w1 F)
     co_await narrate("Она смотрит на дверь.", Point { 0.8645f, 0.0932f });
-    co_await kuni(Say { .text = "…странный день какой-то. как будто его не было.", .at = Point { 0.15f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.36f, 0.52f } });   // on the wall by her head, the tail down to her mouth: in the corner it ran level into the lamp and the lamp spoke (w34 d)
+    co_await kuni(Say { .text = "…странный день какой-то. как будто его не было.", .at = Point { 0.15f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.2051f, 0.6447f } });   // on the wall by her head, the tail down to her mouth: in the corner it ran level into the lamp and the lamp spoke (w34 d)
 
     // the turn of the cabinet morning, shown: he did not read her log in the evening, he reads it at night (reader
     // review 2026-11-13: from «тупорылая нейронка» to «не мог спать, дописал» with nothing between). He reads, he fixes,

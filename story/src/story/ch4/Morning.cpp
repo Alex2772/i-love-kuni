@@ -77,7 +77,7 @@ Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
     panel({ .rect = { 0, 0.678f, 1, 0.322f }, .bg = img::ch4::doubt_flat, .focus = { 0.5f, 0.5f } });
     // his «на пять» on the pillow by his head, the voice over his arm, his last doubt on the bedspread down left, its tail
     // under the voice towards his chest
-    co_await papik(Say { .text = "…на пять.", .kind = BubbleKind::WHISPER, .at = Point { 0.91f, 0.17f }, .width = 0.12f, .tailAt = Point { 0.8f, 0.22f } });
+    co_await papik(Say { .text = "…на пять.", .kind = BubbleKind::WHISPER, .at = Point { 0.91f, 0.17f }, .width = 0.12f, .tailAt = Point { 0.8066f, 0.1794f } });
     co_await laziness(Say { .text = "вот. умничка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.2f }, .width = 0.14f, .noTail = true });
     co_await papik(Say { .text = "Ира ж сожрёт. И Куня ржать будет.", .kind = BubbleKind::WHISPER, .at = Point { 0.175f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.3875f, 0.5625f } });
 
@@ -95,7 +95,7 @@ Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
         panel({ .rect = { 0, 0.3f, 1, 0.32f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
         co_await papik(Say { .text = "Кунь. Я не еду.", .at = Point { 0.33f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.2f, 0.33f } });
         panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch4::hall_door_kuni_stone, .focus = { 0.6f, 0.4f } });
-        co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.375f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.35f } });
+        co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.375f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.5174f, 0.3407f } });
     }
     co_return doubt;
 }
@@ -111,10 +111,10 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
     co_await narrate("Прихожая. Кроссовки уже на нём.", Point { 0.85f, 0.1292f }, 0.275f);
     // his thoughts in the empty middle of the hall, where «лень» will stand; each lower and left of the one before
-    co_await papik(Say { .text = "Надо. Сам же хотел.", .kind = BubbleKind::THOUGHT, .at = Point { 0.43f, 0.27f }, .width = 0.22f, .tailAt = Point { 0.22f, 0.4f } });
-    co_await papik(Say { .text = "…а там люди. И ехать час. А компик — вот он.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.55f }, .join = true, .width = 0.24f, .noTail = true });
+    co_await papik(Say { .text = "Надо. Сам же хотел.", .kind = BubbleKind::THOUGHT, .at = Point { 0.43f, 0.22f }, .width = 0.24f, .tailAt = Point { 0.22f, 0.4f } });
+    co_await papik(Say { .text = "…а там люди. И ехать час. А компик — вот он.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.62f }, .join = true, .width = 0.27f, .noTail = true });   // lower, wider: in English its text ran over «I wanted this myself» (author 2026-11-30)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni, .focus = { 0.6f, 0.4f } });
-    co_await kuni(Say { .text = "так, я знаю этот взгляд.", .at = Point { 0.25f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.55f, 0.35f } });
+    co_await kuni(Say { .text = "так, я знаю этот взгляд.", .at = Point { 0.25f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.4605f, 0.2993f } });
     co_await kuni(Say { .text = "сейчас ты скажешь «ну я подумал...» и пойдёшь раздеваться. я угадала?", .at = Point { 0.2106f, 0.575f }, .join = true, .width = 0.3f, .tailAt = Point { 0.275f, 0.175f } });
 
     minigame(true, "Лень", MinigameBy::PAPIK);
@@ -151,7 +151,7 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
         co_await narrate("Он идёт к двери. И открывает её.", Point { 0.8f, 0.175f }, 0.275f);
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni, .focus = { 0.6f, 0.4f } });
-        co_await kuni(Say { .text = "молодец. я в тебя верила.", .at = Point { 0.25f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.55f, 0.35f } });
+        co_await kuni(Say { .text = "молодец. я в тебя верила.", .at = Point { 0.25f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.4605f, 0.3052f } });
         co_await kuni(Say { .text = "не заставляй меня сомневаться в тебе.", .at = Point { 0.2f, 0.6f }, .join = true, .width = 0.26f, .tailAt = Point { 0.25f, 0.15f } });
         co_return ch4::AirbrushGo {};
     }
@@ -160,7 +160,7 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
     co_await papik(Say { .text = "Не. Не сегодня.", .at = Point { 0.4f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.25f, 0.375f } });
     co_await narrate("Он снимает кроссовки.", Point { 0.3f, 0.9f }, 0.28f);   // over his back, under his words
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni_stone, .focus = { 0.6f, 0.4f } });
-    co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.375f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.35f } });
+    co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.375f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.4469f, 0.4218f } });
     co_return ch4::AirbrushStay {};
 }
 
@@ -181,7 +181,7 @@ Scene<> ch4HomeDay() {
     co_await sfx("вжжж", Point { 0.5f, 0.93f });
     // Kuni reads it over his shoulder: the kitchen still, her lines on the window left of her
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch3::breakfast, .focus = { 0.5f, 0.4f } });
-    co_await kuni(Say { .text = "хахахахаха, а я чё говорила?", .at = Point { 0.35f, 0.12f }, .width = 0.6f, .tailAt = Point { 0.8f, 0.25f } });
+    co_await kuni(Say { .text = "хахахахаха, а я чё говорила?", .at = Point { 0.35f, 0.12f }, .width = 0.6f, .tailAt = Point { 0.7623f, 0.2391f } });
     co_await kuni(Say { .text = "давай, придумай что-нибудь получше, чем «заболел»", .at = Point { 0.32f, 0.39f }, .join = true, .width = 0.6f, .noTail = true });
 
     page();
@@ -194,7 +194,7 @@ Scene<> ch4HomeDay() {
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::ch3::sofa_quiet, .focus = { 0.7f, 0.35f }, .zoom = 1.2f });
     co_await narrate("Вечером он полчаса листает каналы.", Point { 0.5f, 0.07f }, 0.8f);   // under the curtain rail, over his head
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::sofa_quiet, .focus = { 0.45f, 0.45f } });
-    co_await kuni(Say { .text = "полчаса уже листаешь, ни хера не выбрал.", .at = Point { 0.3f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.56f, 0.3f } });
+    co_await kuni(Say { .text = "полчаса уже листаешь, ни хера не выбрал.", .at = Point { 0.3f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.5394f, 0.2881f } });
     co_await kuni(Say { .text = "давай сюда пульт, пока я не озверела", .at = Point { 0.28f, 0.36f }, .join = true, .width = 0.36f, .noTail = true });
 }
 

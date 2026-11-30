@@ -87,8 +87,8 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
         // her tail at her head low in the frame, not his (w2-C)
         // his line up by his head, hers down by her head on his lap (w3-C: at the top both her tails went to his head)
         co_await papik(Say { .text = "Ты не спишь", .at = Point { 0.683f, 0.067f }, .tailAt = Point { 0.44f, 0.22f } });
-        co_await kuni(Say { .text = "я сплю", .at = Point { 0.84f, 0.87f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.76f } });   // clearly higher and right: level with the whisper the order was a guess (w20 c, letterer and reader)
-        co_await kuni(Say { .text = "тсс. я сплю.", .kind = BubbleKind::WHISPER, .at = Point { 0.22f, 0.93f }, .width = 0.42f, .tailAt = Point { 0.58f, 0.78f } });   // a clear gap from «я сплю»: a hair apart they read as one broken balloon (w16 c)   // half a bubble lower than «я сплю» (w20 c)
+        co_await kuni(Say { .text = "я сплю", .at = Point { 0.84f, 0.87f }, .width = 0.3f, .tailAt = Point { 0.619f, 0.8144f } });   // clearly higher and right: level with the whisper the order was a guess (w20 c, letterer and reader)
+        co_await kuni(Say { .text = "тсс. я сплю.", .kind = BubbleKind::WHISPER, .at = Point { 0.22f, 0.93f }, .width = 0.42f, .tailAt = Point { 0.5169f, 0.8063f } });   // a clear gap from «я сплю»: a hair apart they read as one broken balloon (w16 c)   // half a bubble lower than «я сплю» (w20 c)
         panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::ch4::mirror_brow, .focus = { 0.5f, 0.5f } });
     }
 

@@ -98,7 +98,7 @@ Scene<> glance() {
     co_await narrate("На сером видно всё.", Point { 0.82f, 0.12f });
     panel({ .rect = { 0.45f, 0.62f, 0.55f, 0.38f }, .bg = img::ch5::workshop_yara, .focus = { 0.7f, 0.45f }, .zoom = 1.8f });
     // one breath, its tail on her (wave 2 D: two tailless clouds between the two heads)
-    co_await yara(Say { .text = "ну вот. теперь это навсегда.", .at = Point { 0.725f, 0.15f }, .width = 0.45f, .tailAt = Point { 0.725f, 0.4f } });   // the tail by her cheek, not on her bun (w17 c)
+    co_await yara(Say { .text = "ну вот. теперь это навсегда.", .at = Point { 0.725f, 0.15f }, .width = 0.45f, .tailAt = Point { 0.7744f, 0.4112f } });   // the tail by her cheek, not on her bun (w17 c)
     co_await yara(Say { .text = "перекрасить можно. сделать, чтобы не было, — нет.", .at = Point { 0.3f, 0.72f }, .width = 0.55f, .tailAt = Point { 0.675f, 0.675f } });
     panel({ .rect = { 0, 0.62f, 0.45f, 0.38f }, .bg = img::ch5::bench_line_wave, .focus = { 0.45f, 0.42f }, .zoom = 1.9f });   // the compressor wall over his knuckles in the frame: room for the thought (w26 p94)
     co_await papik(Say { .text = "У Куни я бы откатил. Ctrl+Z, и не было.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.12f }, .width = 0.8f, .tailAt = Point { 1.05f, 0.2f } });   // his arm comes in from the upper right; up on the wall, off the back of his hand (w26 p94)
@@ -114,7 +114,7 @@ Scene<> steady() {
     co_await narrate("Телефон жужжит. Он не смотрит. Ведёт до конца.", Point { 0.8612f, 0.1725f });
     co_await narrate("Линия выходит ровной.", Point { 0.16f, 0.82f });   // on the hood, under the buzz: it stood higher than the box it follows (layout pass 1)
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::ch5::workshop_yara, .focus = { 0.7f, 0.45f }, .zoom = 1.8f });
-    co_await yara(Say { .text = "вот. на сером и ровную видно.", .at = Point { 0.717f, 0.15f }, .tailAt = Point { 0.7235f, 0.446f } });
+    co_await yara(Say { .text = "вот. на сером и ровную видно.", .at = Point { 0.717f, 0.15f }, .tailAt = Point { 0.7217f, 0.366f } });
     co_await yara(Say { .text = "кто там?", .at = Point { 0.325f, 0.65f }, .join = true, .tailAt = Point { 0.7125f, 0.15f } });
     panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::ch5::workshop_yara, .focus = { 0.69f, 0.38f }, .zoom = 1.4f });   // «кот?» is hers: both in
     co_await papik(Say { .text = "…дома ждут", .at = Point { 0.825f, 0.175f }, .width = 0.475f, .tailAt = Point { 0.4875f, 0.4125f } });
@@ -188,7 +188,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     // co_await narrate("Её машина. Аквариум на колёсах.", Point { 0.3f, 0.15f }, 0.54f);
     co_await yara(Say { .text = "бабушкина. расписала, чтоб не угнали. сигналки нет.", .at = Point { 0.36f, 0.15f }, .width = 0.34f, .tailAt = Point { 0.62f, 0.27f } });   // on the garage wall (w16 c)
     panel({ .rect = { 0.45f, 0.56f, 0.55f, 0.44f }, .bg = img::ch5::oka_aquarium, .focus = { 0.81f, 0.3f }, .zoom = 1.8f });   // his face (w16 c)
-    co_await papik(Say { .text = "Она едет?", .at = Point { 0.22f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.425f, 0.2875f } });   // on the sky left of his face (w16 c)
+    co_await papik(Say { .text = "Она едет?", .at = Point { 0.22f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.4005f, 0.2699f } });   // on the sky left of his face (w16 c)
     panel({ .rect = { 0, 0.56f, 0.45f, 0.44f }, .bg = img::ch5::oka_aquarium, .focus = { 0.6f, 0.42f }, .zoom = 1.4f });   // her and the octopus (w16 c)
     co_await yara(Say { .text = "она плывёт", .at = Point { 0.24f, 0.16f }, .width = 0.44f, .tailAt = Point { 0.475f, 0.2875f } });   // the chain up by her face, the octopus free (w31 c p86)   // left of her face, lower than his question across the gutter (w16 c)
     // a pun on herself, the law school she dropped («плавать» on an exam): her jokes are a beat too much (the test reader)
@@ -198,7 +198,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     page();
     // the map on the phone: the call comes on the next frame, with its «вжжж» (wave 7 D: the call screen came first)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::oka_behind_map, .focus = { 0.5f, 0.5f } });
-    co_await yara(Say { .text = "пристегнись. ремень работает. дверь нет.", .at = Point { 0.525f, 0.1355f }, .width = 0.32f, .tailAt = Point { 0.17f, 0.27f } });   // top middle, by her: from the right corner her tail ran across the frame; a column, not a strip (w13 c)
+    co_await yara(Say { .text = "пристегнись. ремень работает. дверь нет.", .at = Point { 0.525f, 0.1355f }, .width = 0.32f, .tailAt = Point { 0.1923f, 0.2616f } });   // top middle, by her: from the right corner her tail ran across the frame; a column, not a strip (w13 c)
     co_await papik(Say { .text = "Дверь?", .at = Point { 0.5f, 0.37f }, .tailAt = Point { 0.7375f, 0.3875f } });   // under hers, its right edge not past her right edge (the passed zone, w28 p85)
     co_await yara(Say { .text = "держи рукой на поворотах. шучу. ну, почти.", .at = Point { 0.2f, 0.8f }, .tailAt = Point { 0.15f, 0.5f } });   // below «Дверь?»: level with it the answer was read before the question (full-w10 c, 2 readers)
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::oka_behind_close, .focus = { 0.4298f, 0.487f }, .zoom = 1.1206f, .ignoreValidationErrors = true });   // the box order: checked by the author (2026-11-30)
@@ -261,7 +261,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     // her hands with the tape come in from the upper right
     co_await yara(Say { .text = "скотч по краю. тяни и прижимай сразу. «потом поправлю» — потом не поправишь.", .at = Point { 0.76f, 0.76f }, .width = 0.4f, .tailAt = Point { 1.05f, 0.55f } });   // on the floor bottom right, off the tape strip (w28 p91)   // lower: at 0.57 it covered «серый.» of the box above (full-w10 c, 2 readers)   // left of the taller column above: in English they touched (w20 c)
     panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::ch5::workshop_yara, .focus = { 0.7f, 0.5f }, .zoom = 1.4f });
-    co_await papik(Say { .text = "Тут я ничей. Просто руки со скотчем.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.45f }, .width = 0.2f, .tailAt = Point { 0.468f, 0.0695f } });   // a column, not a strip (w20 c)
+    co_await papik(Say { .text = "Тут я ничей. Просто руки со скотчем.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.45f }, .width = 0.2f, .tailAt = Point { 0.4324f, 0.1201f } });   // a column, not a strip (w20 c)
     // the crop leaves room right of her face: the line stands by her and inside the page (it ran off the bottom)
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::workshop_yara, .focus = { 0.7f, 0.45f }, .zoom = 1.7f });
     co_await yara(Say { .text = "держи. последний штрих — твой. одна линия. не думай, просто веди.", .at = Point { 0.84f, 0.48f }, .width = 0.31f, .tailAt = Point { 0.6625f, 0.6625f } });

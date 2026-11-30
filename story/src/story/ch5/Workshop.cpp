@@ -83,11 +83,11 @@ Scene<> irinaBreaks(bool atHerTable) {
     co_await sfx("вжжж", Point { 0.825f, 0.65f });
     co_await narrate("Теперь звонит у Ирины. «Работа». В субботу.", Point { 0.2f, 0.3f }, 0.3f);
     panel({ .rect = { 0.5f, 0.32f, 0.5f, 0.36f }, .bg = img::ch4::papik_hood, .focus = { 0.3f, 0.35f }, .zoom = 1.5f });
-    co_await papik(Say { .text = "Трубку возьми, а то я им отвечу.", .at = Point { 0.24f, 0.25f }, .width = 0.4f, .tailAt = Point { 0.58f, 0.42f } });
+    co_await papik(Say { .text = "Трубку возьми, а то я им отвечу.", .at = Point { 0.24f, 0.25f }, .width = 0.4f, .tailAt = Point { 0.4598f, 0.4785f } });
     panel({ .rect = { 0, 0.32f, 0.5f, 0.36f }, .bg = img::ch4::irina_paint_still, .focus = { 0.75f, 0.35f }, .zoom = 1.8f });
-    co_await irina(Say { .text = "отъебись.", .at = Point { 0.8053f, 0.225f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.35f } });
+    co_await irina(Say { .text = "отъебись.", .at = Point { 0.8053f, 0.225f }, .width = 0.3f, .tailAt = Point { 0.5629f, 0.2978f } });
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch5::irina_breaks, .focus = { 0.6f, 0.3f }, .zoom = 1.3f });
-    co_await irina(Say { .text = "я тоже человек, блядь.", .at = Point { 0.275f, 0.575f }, .width = 0.3f, .tailAt = Point { 0.5125f, 0.425f } });
+    co_await irina(Say { .text = "я тоже человек, блядь.", .at = Point { 0.275f, 0.575f }, .width = 0.3f, .tailAt = Point { 0.4838f, 0.4432f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::ch5::irina_breaks, .focus = { 0.5f, 0.65f } });
@@ -101,7 +101,7 @@ Scene<> irinaBreaks(bool atHerTable) {
     co_await irina(Say { .text = "…ужасно.", .at = Point { 0.225f, 0.8f }, .width = 0.325f, .tailAt = Point { 0.425f, 0.6f } });
     if (atHerTable) {
         panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch5::workshop_yara, .focus = { 0.6185f, 0.3996f }, .zoom = 1.6f });
-        co_await yara(Say { .text = "зато ты хмыкнула.", .at = Point { 0.82f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.8875f, 0.5125f } });   // top right, above her head: lower it stood under the thought and the eye read his thought first (w31c p. 106)
+        co_await yara(Say { .text = "зато ты хмыкнула.", .at = Point { 0.82f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.771f, 0.4749f } });   // top right, above her head: lower it stood under the thought and the eye read his thought first (w31c p. 106)
         co_await papik(Say { .text = "Шутка тупая. Но сработала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1889f, 0.55f }, .width = 0.375f, .tailAt = Point { 0.42f, 0.36f } });   // left of his head, the dots short to it: from the bottom corner nobody knew whose it was (w34 c p107)
     } else {
         panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch4::papik_hood, .focus = { 0.4f, 0.3f }, .zoom = 1.4f });

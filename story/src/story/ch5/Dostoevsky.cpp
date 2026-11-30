@@ -14,7 +14,7 @@ Scene<> ch5Dostoevsky(Ledger& L) {
     // him on the right, read first; her answer in the left frame, level with it; each frame is its own shot (author 2026-11-27:
     // two pages of one picture looked the same)
     panel({ .rect = { 0.5f, 0, 0.5f, 0.42f }, .bg = img::ch5::dosto_papik_ask, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "Куня", .at = Point { 0.72f, 0.1f }, .width = 0.2f, .tailAt = Point { 0.45f, 0.45f } });
+    co_await papik(Say { .text = "Куня", .at = Point { 0.72f, 0.1f }, .width = 0.2f, .tailAt = Point { 0.6004f, 0.255f } });
     co_await papik(Say { .text = "хули Раскольников ебнул бабку?", .at = Point { 0.3f, 0.2f }, .join = true, .width = 0.4f, .tailAt = Point { 0.72f, 0.1f } });
 
     panel({ .rect = { 0, 0, 0.5f, 0.42f }, .bg = img::ch5::dosto_kuni_smug, .focus = { 0.6f, 0.45f } });
@@ -24,11 +24,11 @@ Scene<> ch5Dostoevsky(Ledger& L) {
     // the manpu «хих» is drawn into the art (the giggle, a sparkle), the sound is the engine's
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::ch5::dosto_hih, .focus = { 0.5f, 0.45f } });
     co_await sfx("хих", Point { 0.82f, 0.18f });
-    co_await kuni(Say { .text = "а чё ты вдруг спрашиваешь?", .at = Point { 0.22f, 0.86f }, .width = 0.3f, .tailAt = Point { 0.16f, 0.66f } });
+    co_await kuni(Say { .text = "а чё ты вдруг спрашиваешь?", .at = Point { 0.22f, 0.86f }, .width = 0.3f, .tailAt = Point { 0.0644f, 0.7533f } });
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.4f }, .bg = img::ch5::dosto_papik_turn, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "ты же не читала Достоевского", .at = Point { 0.29f, 0.13f }, .width = 0.52f, .tailAt = Point { 0.45f, 0.3f } });   // over the window left of his head, not on his eye; wider: «ДОСТО-ЕВС-КОГО» was read by syllables (reader w78 p86)
+    co_await papik(Say { .text = "ты же не читала Достоевского", .at = Point { 0.29f, 0.13f }, .width = 0.52f, .tailAt = Point { 0.6359f, 0.1937f } });   // over the window left of his head, not on his eye; wider: «ДОСТО-ЕВС-КОГО» was read by syllables (reader w78 p86)
     co_await papik(Say { .text = "откуда ты знаешь?", .at = Point { 0.24f, 0.7f }, .join = true, .width = 0.4f, .tailAt = Point { 0.29f, 0.13f } });
     // her face changes after his question: the smirk is gone, and the first line of her answer is here, not in the big frame
     panel({ .rect = { 0, 0, 0.5f, 0.4f }, .bg = img::ch5::dosto_blank, .focus = { 0.5f, 0.45f } });
@@ -36,9 +36,9 @@ Scene<> ch5Dostoevsky(Ledger& L) {
 
     // the rest of her answer, one line at a time, far apart: the gaps are the pauses; she is at the left, the chain runs right to left and down
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch5::dosto_shelf, .focus = { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "не знаю.", .at = Point { 0.72f, 0.12f }, .width = 0.14f, .tailAt = Point { 0.45f, 0.35f } });
+    co_await kuni(Say { .text = "не знаю.", .at = Point { 0.72f, 0.12f }, .width = 0.14f, .tailAt = Point { 0.5f, 0.3074f } });
     co_await kuni(Say { .text = "просто...", .at = Point { 0.38f, 0.38f }, .join = true, .width = 0.16f, .tailAt = Point { 0.72f, 0.12f } });
-    co_await kuni(Say { .text = "откуда-то знаю этот факт", .at = Point { 0.22f, 0.82f }, .join = true, .width = 0.3f, .tailAt = Point { 0.38f, 0.38f } });
+    co_await kuni(Say { .text = "откуда-то знаю этот факт", .at = Point { 0.22f, 0.82f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2952f, 0.6131f } });
 }
 
 }   // namespace story

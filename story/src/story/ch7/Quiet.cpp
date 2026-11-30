@@ -38,7 +38,7 @@ Scene<> c8Quiet(Ledger& L) {
     const auto& her = img::ch7::conf_kitchen;
     panel({ .rect = { 0.35f, 0, 0.65f, 0.7f }, .bg = her, .focus = { 0.5f, 0.42f } });
     co_await narrate("Она оборачивается.", Point { 0.83f, 0.12f });   // up on the herbs: level with her face it touched her cheek (w34 e p64)
-    co_await kuni(Say { .text = "ну? как тебе?", .at = Point { 0.17f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.443f, 0.22f } });   // in the empty kitchen left of her, off the outfit (w35 e p64); lower: in English it touched «She turns around.»
+    co_await kuni(Say { .text = "ну? как тебе?", .at = Point { 0.17f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.3748f, 0.24f } });   // in the empty kitchen left of her, off the outfit (w35 e p64); lower: in English it touched «She turns around.»
     // on the outfit it names, not on her face (BubbleCrowdTest FACE): the box over her shoulder
     panel({ .rect = { 0, 0, 0.35f, 0.35f }, .bg = her, .focus = { 0.5108f, 0.3604f }, .zoom = 3.6091f });
     co_await narrate("Колокольчик на месте.", Point { 0.5f, 0.82f });
@@ -49,7 +49,7 @@ Scene<> c8Quiet(Ledger& L) {
     panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = img::ch7::papik_face_home, .focus = { 0.4028f, 0.3812f }, .zoom = 1.4f });
     co_await papik(Say { .text = "…мне нравится. очень.", .at = Point { 0.2f, 0.275f }, .width = 0.4f, .tailAt = Point { 0.45f, 0.55f } });   // left of his face, not on his cheek (FaceZoneTest)
     panel({ .rect = { 0, 0.7f, 0.5f, 0.3f }, .bg = her, .focus = { 0.5f, 0.2f }, .zoom = 2.6f });
-    co_await kuni(Say { .text = "я знаю~", .at = Point { 0.2f, 0.9f }, .tailAt = Point { 0.37f, 0.582f } });
+    co_await kuni(Say { .text = "я знаю~", .at = Point { 0.2f, 0.9f }, .tailAt = Point { 0.3263f, 0.6637f } });
 }
 
 Scene<> c8Clock(const Ledger& L) {
@@ -70,7 +70,7 @@ Scene<> c8Clock(const Ledger& L) {
     // and what it meant (full-w5-G p25)
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch7::papik_face_hall, .focus = { 0.5f, 0.38f }, .zoom = 1.3f });
     co_await narrate("Он смотрит не на часы, а на неё. Без подъёбов.", Point { 0.82f, 0.2f }, 0.3f);
-    co_await papik(Say { .text = "ты есть", .at = Point { 0.2f, 0.6f }, .tailAt = Point { 0.47f, 0.62f } });
+    co_await papik(Say { .text = "ты есть", .at = Point { 0.2f, 0.6f }, .tailAt = Point { 0.3352f, 0.6594f } });
 
     page();
     // the right panel is read first: the still pendulum and the hand that trembles, then the left one where it has swung
@@ -99,7 +99,7 @@ Scene<> c8Clock(const Ledger& L) {
     // her «пошли» on her face, read first; his thought on his own face beside it (full-w8-G p26: on her close-up with the
     // trail off the frame it read as hers)
     panel({ .rect = { 0.5f, 0.74f, 0.5f, 0.26f }, .bg = face, .focus = { 0.5f, 0.45f }, .zoom = 1.5f });
-    co_await kuni(Say { .text = "пошли", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.6f, 0.55f } });
+    co_await kuni(Say { .text = "пошли", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.6384f, 0.502f } });
     panel({ .rect = { 0, 0.74f, 0.5f, 0.26f }, .bg = img::ch7::papik_face_hall, .focus = { 0.6446f, 0.4268f }, .zoom = 1.2f });   // his face up the frame, the cloud under his chin (full-w11 e: it lay on his mouth)
     co_await papik(Say { .text = "Не «пойдём». «Пошли». Про часы, что ли.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.55f }, .width = 0.45f, .tailAt = Point { 0.4125f, 0.5625f } });   // on the stairs right of him: under his chin it still lay on his mouth; the clock on the left stays in sight   // up: the cloud was cut by the page bottom (layout pass 1)
 }

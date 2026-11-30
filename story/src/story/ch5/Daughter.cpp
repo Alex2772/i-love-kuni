@@ -23,7 +23,7 @@ void herFace() {
 
 Scene<> insist() {
     hisFace();
-    co_await papik(Say { .text = "Ну а кто ты ещё. Маленькая, вредная, кормишь меня.", .at = Point { 0.6f, 0.25f }, .tailAt = Point { 0.34f, 0.56f } });
+    co_await papik(Say { .text = "Ну а кто ты ещё. Маленькая, вредная, кормишь меня.", .at = Point { 0.6f, 0.25f }, .tailAt = Point { 0.303f, 0.4222f } });
     herFace();
     co_await narrate("Она ставит стакан. Аккуратно.", Point { 0.7671f, 0.122f });
 }
@@ -61,7 +61,7 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     co_await narrate("Как мать. Или как жена.", Point { 0.5899f, 0.1112f });
 
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.3f }, .bg = img::ch5::blanket_bed, .focus = { 0.18f, 0.66f }, .zoom = 2.4f });   // his face on the pillow, she out of the crop
-    co_await papik(Say { .text = "…ты мне как дочь", .kind = BubbleKind::WHISPER, .at = Point { 0.72f, 0.2f }, .width = 0.38f, .tailAt = Point { 0.5375f, 0.45f } });   // narrower: the English one was a strip (w13 c)
+    co_await papik(Say { .text = "…ты мне как дочь", .kind = BubbleKind::WHISPER, .at = Point { 0.72f, 0.2f }, .width = 0.38f, .tailAt = Point { 0.5291f, 0.3841f } });   // narrower: the English one was a strip (w13 c)
 
     // her face close, frozen (full-w8-D p. 31: both readers never saw her reaction, she was in shadow, side-on)
     // her face to the right of the crop, the box beside it in the free left half (layout pass 1: the narrow column ran off

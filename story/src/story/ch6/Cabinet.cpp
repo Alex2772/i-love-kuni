@@ -140,7 +140,7 @@ Scene<> game(const Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv5::proxy_turn, .focus = { 0.5f, 0.45f } });
     co_await kuni(Say { .text = "та-дам. играбельный прототип.", .at = Point { 0.33f, 0.175f }, .tailAt = Point { 0.198f, 0.335f } });
-    co_await papik(Say { .text = "…это что, мы?", .at = Point { 0.375f, 0.45f }, .tailAt = Point { 0.568f, 0.268f } });
+    co_await papik(Say { .text = "…это что, мы?", .at = Point { 0.375f, 0.45f }, .tailAt = Point { 0.5482f, 0.2867f } });
     co_await narrate("игра про меня. моя.", Point { 0.2f, 0.825f });
     panel({ .rect = { 0.45f, 0.4f, 0.55f, 0.3f }, .bg = img::inv5::study_macbook_code, .focus = { 0.9f, 0.66f }, .zoom = 3.f });   // the screen fills the frame
     screen(editor("Cabinet.cpp", { "Scene<> game() {", "  papik(\"ну докажи.\");", "  kuni(\"засекай~\");", "}" }, 1));
@@ -167,7 +167,7 @@ Scene<> game(const Ledger& L) {
     // his face in the frame, on the right, the box beside it (cut at the chin, the line had no one to come from; on
     // proxy_turn the box over him hid his face): his smile at the laptop in the same study at night
     panel({ .rect = { 0, 0.5f, 0.5f, 0.33f }, .bg = img::inv5::work_night, .focus = { 0.5145f, 0.5299f }, .zoom = 1.3f });   // lower: her blush under it was a slit cut at the nose (w20 e)
-    co_await papik(Say { .text = "но прототип за десять минут — сильно. ты молодец, Куня.", .at = Point { 0.275f, 0.4f }, .width = 0.5f, .tailAt = Point { 0.7625f, 0.325f } });   // wide over his head: the half-width panel made a narrow broken cloud
+    co_await papik(Say { .text = "но прототип за десять минут — сильно. ты молодец, Куня.", .at = Point { 0.275f, 0.4f }, .width = 0.5f, .tailAt = Point { 0.5746f, 0.1601f } });   // wide over his head: the half-width panel made a narrow broken cloud
     panel({ .rect = { 0, 0.83f, 0.5f, 0.17f }, .bg = img::inv5::cabinet_praise_blush, .focus = { 0.5123f, 0.42f }, .zoom = 1.3f, .silent = true });   // taller, her whole blushing face: a slit cut at the nose (w20 e)
 
     co_await beat();
@@ -252,7 +252,7 @@ Scene<> proof(const Ledger& L) {
     sound("shimmer");
     co_await narrate("другие волосы.", Point { 0.73f, 0.12f }, 0.18f);   // on the hall between her head and the mirror: on the mirror top it lay on her reflection (w32 e p11)   // a narrow column: one line across read as a strip (w23 e)   // top right, over her reflection's ears: the later boxes stay left of and under it (w17 e)
     // «ухо дёргается вовремя» read as nothing (full-w5-E2): the ear is hers as before, the hair is not
-    co_await kuni(Say { .text = "…ахуеть", .at = Point { 0.62f, 0.64f }, .tailAt = Point { 0.5f, 0.36f } });   // apart from the box above (w17 e)   // down-left off her pink reflection in the mirror, the tail to her mouth (w20 e)
+    co_await kuni(Say { .text = "…ахуеть", .at = Point { 0.62f, 0.64f }, .tailAt = Point { 0.5355f, 0.4427f } });   // apart from the box above (w17 e)   // down-left off her pink reflection in the mirror, the tail to her mouth (w20 e)
     co_await narrate("ухо — моё. волосы — нет.", Point { 0.56f, 0.9f }, 0.24f);   // a narrow column left under «ахуеть»: the wide one was a strip (w23 e)   // with «ахуеть» left: not right of it (w20 e)
    // after «ахуеть», over the mirror   // a hair left: not past the first box's right edge (w17 e)
 }

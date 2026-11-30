@@ -20,7 +20,7 @@ Scene<> c7Portrait(const Ledger&, int streak) {
                                  : "Ещё слой Камори, его крашессы из шутера. Ещё полутон на скуле. За окном темнеет.",   // who she is here too (full-w8-I1 p28, both)
                      Point { 0.27f, 0.5f }, 0.5f);   // on the window, left of the canvas
     panel({ .rect = { 0, 0.17f, 1, 0.25f }, .bg = img::ch7::kamori_easel, .focus = { 0.75f, 0.3f }, .zoom = 1.4f });
-    co_await papik(Say { .text = "Тут проще. Она не опаздывает. Не устаёт. Не спрашивает, где я работаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.66f, 0.3f } });   // on the dark wall right of his head, off the canvas and his face
+    co_await papik(Say { .text = "Тут проще. Она не опаздывает. Не устаёт. Не спрашивает, где я работаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.6684f, 0.2059f } });   // on the dark wall right of his head, off the canvas and his face
 
     panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.33f }, .bg = img::ch7::portrait, .focus = { 0.5f, 0.38f } });
     co_await kamori(Say { .text = "ну ещё один слой", .at = Point { 0.766f, 0.152f }, .tailAt = Point { 0.5f, 0.291f } });

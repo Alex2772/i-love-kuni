@@ -68,7 +68,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         page();
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
         co_await papik(Say { .text = "сначала портрет дорисую. потом Барсуку отвечу.", .at = Point { 0.167f, 0.383f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.55f } });   // left of the phone, off her head on the screen
-        co_await kuni(Say { .text = "…ага, ну-ну", .kind = BubbleKind::WHISPER, .at = Point { 0.217f, 0.65f }, .tailAt = Point { 0.462f, 0.561f } });
+        co_await kuni(Say { .text = "…ага, ну-ну", .kind = BubbleKind::WHISPER, .at = Point { 0.217f, 0.65f }, .tailAt = Point { 0.3742f, 0.5929f } });
         // on the bed, where the portrait loop finds it (kamori_easel); the windowsill phone_down made it wander (w5 I1, both)
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::phone_down_bed, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });
         // «её больше нет» came a page before her «…ладно.» from this phone (full-w6-I1 p26→p27, both readers): only the edge
@@ -98,7 +98,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         co_await narrate("Он кладёт аэрограф. Портрет молчит. Ему нечего сказать без него.");
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
         co_await narrate("Куня на экране. Ждёт.");
-        co_await kuni(Say { .text = "о. вспомнил, что есть люди.", .at = Point { 0.168f, 0.097f }, .tailAt = Point { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = "о. вспомнил, что есть люди.", .at = Point { 0.168f, 0.097f }, .tailAt = Point { 0.3916f, 0.3685f } });
         co_await papik(Say { .text = "вспомнил", .at = Point { 0.2f, 0.84f },   // off the page bottom (layout pass 1)
                              .tailAt = Point { 0.2f, 1.05f } });   // from his hand with the phone, not hers
         portrait = false;

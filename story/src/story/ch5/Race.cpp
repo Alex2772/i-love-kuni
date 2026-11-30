@@ -189,7 +189,7 @@ Scene<> morning(const kart::Result& r) {
     }
 
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.3728f, 0.4718f }, .zoom = 1.5f });
-    co_await papik(Say { .text = "Каждый кадр — это картинка.", .at = Point { 0.3f, 0.26f }, .width = 0.5f, .tailAt = Point { 0.7125f, 0.225f } });
+    co_await papik(Say { .text = "Каждый кадр — это картинка.", .at = Point { 0.3f, 0.26f }, .width = 0.5f, .tailAt = Point { 0.5999f, 0.1598f } });
     co_await papik(Say { .text = "Инференс картинок — самое дорогое, что ты умеешь.", .at = Point { 0.3f, 0.62f }, .join = true, .width = 0.52f, .noTail = true });
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch1::kitchen_maid, .focus = { 0.4274f, 0.3479f }, .zoom = 1.5f });
     co_await kuni(Say { .text = "ну блин. я же не знала, что они там все настоящие.", .at = Point { 0.25f, 0.725f }, .width = 0.48f, .tailAt = Point { 0.6375f, 0.5375f } });

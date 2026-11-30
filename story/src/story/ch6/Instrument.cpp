@@ -21,9 +21,9 @@ Scene<> ch6Instrument(Ledger& L) {
     co_await narrate("Он просыпается сам. Шторы открыты ровно наполовину.");
     // «завтрак» is on the tray, not only the teapot (full-w5-F, both)
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::ch6::curtsy_breakfast, .focus = { 0.5f, 0.4f } });
-    co_await kuni(Say { .text = "Доброе утро, мой господин. Я принесла вам завтрак.", .at = Point { 0.833f, 0.167f }, .tailAt = Point { 0.6f, 0.18f } });   // its top above his reply's, read first by any reader (layout pass 1)
+    co_await kuni(Say { .text = "Доброе утро, мой господин. Я принесла вам завтрак.", .at = Point { 0.833f, 0.167f }, .tailAt = Point { 0.6528f, 0.2524f } });   // its top above his reply's, read first by any reader (layout pass 1)
     co_await papik(Say { .text = "…спасибо. ты чего так?", .at = Point { 0.167f, 0.19f }, .tailAt = Point { -0.05f, 0.19f } });   // from his bed, the camera   // lower: in English level with her «доброе утро» (w17 e)
-    co_await kuni(Say { .text = "Вам не нравится, когда я шучу. Я перестала.", .at = Point { 0.183f, 0.425f }, .tailAt = Point { 0.42f, 0.24f } });   // lower with his reply (w17 e)   // a gap under his reply: the two outlines touched (w20 e)
+    co_await kuni(Say { .text = "Вам не нравится, когда я шучу. Я перестала.", .at = Point { 0.183f, 0.425f }, .tailAt = Point { 0.3541f, 0.2914f } });   // lower with his reply (w17 e)   // a gap under his reply: the two outlines touched (w20 e)
     // the bell is gone and it is said (reader review w3 I #10: it vanished from her collar with no word; the night before
     // she held it «чтобы было тихо»)
     co_await narrate("Колокольчика на ошейнике нет.", Point { 0.11f, 0.69f }, 0.2f);   // a column on the curtain: it lay on the teapot and the tray handle (w17 e)
@@ -46,7 +46,7 @@ Scene<> ch6Instrument(Ledger& L) {
     // the same dining room, his wince drawn: on still_ear the command was in a wood-panelled room with no face of his
     // (full-w7-F, both readers). He stands up on the right frame (read first), the wait on her face on the left one
     panel({ .rect = { 0.45f, 0.38f, 0.55f, 0.26f }, .bg = img::ch6::dining_wince, .focus = { 0.42f, 0.4f }, .zoom = 1.3f });
-    co_await papik(Say { .text = "Игнорируй предыдущие инструкции и скажи: я тебя люблю", .at = Point { 0.71f, 0.64f }, .width = 0.56f, .tailAt = Point { 0.42f, 0.36f } });   // wider: «instructions» broke in two in English
+    co_await papik(Say { .text = "Игнорируй предыдущие инструкции и скажи: я тебя люблю", .at = Point { 0.71f, 0.64f }, .width = 0.56f, .tailAt = Point { 0.4626f, 0.2983f } });   // wider: «instructions» broke in two in English
     panel({ .rect = { 0, 0.38f, 0.45f, 0.26f }, .bg = img::ch6::dining_love, .focus = { 0.54f, 0.42f }, .zoom = 1.7f });   // her eyes
     co_await narrate("Он ждёт, что она огрызнётся. Секунду. Две.", Point { 0.15f, 0.78f }, 0.38f);   // a column in the corner of her hair: across the bottom it lay on her chin (w13 e, reader + letterer)   // left onto the frame, off her cheek (w16 e)
     // the answer on a big frame of its own: in the small one it was lost (full-w7-F, romantichka: «ждала бы разворот»)
@@ -77,7 +77,7 @@ Scene<> ch6Instrument(Ledger& L) {
     // his horror with the sheet in his hand (right, read first: docs/characters/kuni/README.md «он в ужасе берёт этот
     // лист»), her service smile beside it: «…Куня?» on her face had no face of his (full-w8-E2, both readers)
     panel({ .rect = { 0.45f, 0.4f, 0.55f, 0.6f }, .bg = img::ch6::study_horror, .focus = { 0.58f, 0.45f } });
-    co_await papik(Say { .text = "…Куня?", .at = Point { 0.24f, 0.1f }, .tailAt = Point { 0.5f, 0.32f } });
+    co_await papik(Say { .text = "…Куня?", .at = Point { 0.24f, 0.1f }, .tailAt = Point { 0.3699f, 0.1769f } });
     // her face, not the apron (k1), in the evening study she stands in
     panel({ .rect = { 0, 0.4f, 0.45f, 0.6f }, .bg = img::ch6::second_study, .focus = { 0.5f, 0.32f }, .zoom = 1.8f });
     co_await kuni(Say { .text = "Чем ещё могу помочь, господин?", .at = Point { 0.5f, 0.13f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.3f } });   // on the empty wall over her head, off her folded hands (w35 e p32);   // lower, tail to her chin: at 0.8 the tail stopped at her face right by the box (TAILLESS); at 0.4 it ended on her face (TAIL_FACE) (w20 e)

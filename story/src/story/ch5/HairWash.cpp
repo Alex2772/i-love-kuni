@@ -123,7 +123,7 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
         // each tail on its own speaker: she stands on the left, he sits under the towel in the middle (layout pass 1: the
         // two tails were crossed, hers on his head and his on her); hers over both heads, his under it on his chest: the
         // passed zone
-        co_await kuni(Say { .text = "не дёргайся", .at = Point { 0.5f, 0.1f }, .width = 0.225f, .tailAt = Point { 0.42f, 0.24f } });
+        co_await kuni(Say { .text = "не дёргайся", .at = Point { 0.5f, 0.1f }, .width = 0.225f, .tailAt = Point { 0.4392f, 0.2577f } });
         co_await papik(Say { .text = "Сам не дёргайся", .at = Point { 0.5f, 0.63f }, .tailAt = Point { 0.558f, 0.484f } });
     } else if (std::holds_alternative<ch5::HairTease>(hair)) {   // towelFrame(), the whole row: left of and under «Специально»
         co_await narrate("Полотенце на голове. Вода капает по голой спине.", Point { 0.3615f, 0.78f });

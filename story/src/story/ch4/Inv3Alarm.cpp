@@ -47,7 +47,7 @@ Scene<inv3::Phrase> inv3Alarm(Ledger& L) {
     // the study door she listens at: the uniform will lie here (Inv3Potion.cpp, floor_stack is this door)
     panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::inv3::study_door, .focus = { 0.4f, 0.45f } });   // the big frame: she listens
     co_await narrate("Кабинет заперт. Под дверью свет: он опять не выключил. Ни звука.", Point { 0.8441f, 0.2213f }, 0.3f);   // he sleeps in the bedroom since two: whose light it is, said (reader review w10 c, both readers)
-    co_await kuni(Say { .text = "писать некому.", .kind = BubbleKind::THOUGHT, .at = Point { 0.7601f, 0.475f }, .tailAt = Point { 0.5625f, 0.4375f } });   // a step under the box top: level with it, the order was unclear (w17 c)
+    co_await kuni(Say { .text = "писать некому.", .kind = BubbleKind::THOUGHT, .at = Point { 0.7601f, 0.475f }, .tailAt = Point { 0.6456f, 0.4003f } });   // a step under the box top: level with it, the order was unclear (w17 c)
 
     // the glass close, not the wide shot: that one is on the pages before and after (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::inv3::kuni_phone_glass, .focus = { 0.4888f, 0.3226f }, .zoom = 1.219f });

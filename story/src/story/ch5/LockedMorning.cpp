@@ -22,7 +22,7 @@ Scene<> ch5LockedMorning() {
     // his answers on his own face at the kitchen island (wave 2 D: «Какой?», «Гостевая» stood in frames of her alone);
     // the right panel is read first
     panel({ .rect = { 0.5f, 0.3f, 0.5f, 0.27f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.3f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "Какой?", .at = Point { 0.2f, 0.15f }, .tailAt = Point { 0.5f, 0.356f } });
+    co_await papik(Say { .text = "Какой?", .at = Point { 0.2f, 0.15f }, .tailAt = Point { 0.2967f, 0.3493f } });
     // her face at the kitchen table: in the corridor frame she read as standing upstairs mid-breakfast (wave 7 D)
     panel({ .rect = { 0, 0.3f, 0.5f, 0.27f }, .bg = img::ch1::kitchen_maid, .focus = { 0.36f, 0.3f }, .zoom = 1.7f });
     co_await kuni(Say { .text = "первая справа. заперта. а что за запертая комната на втором этаже?", .at = Point { 0.33f, 0.48f }, .width = 0.7f, .tailAt = Point { 0.6f, 0.4f } });   // wider and shorter: «гостей не было…» below hid its last line (w14 d)

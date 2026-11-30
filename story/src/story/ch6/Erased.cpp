@@ -30,7 +30,11 @@ Say his(const Framing& f, AString text, float y = 0.15f) {
     const auto him = *f.him;
     const float outer = him.x < f.head.x ? him.x - 0.27f : him.x + 0.27f;
     const float x = outer > 0.15f && outer < 0.85f ? outer : him.x + (f.head.x - him.x) * 0.45f;
-    return { .text = std::move(text), .at = Point { x, std::max(him.y - 0.06f, 0.12f) }, .tailAt = him };
+    const Point at { x, std::max(him.y - 0.06f, 0.12f) };
+    constexpr float FACE_EDGE = 0.09f;   // the tail stops short of his eyes: the head mark is the middle of the face
+    const float away = std::hypot(at.x - him.x, at.y - him.y);
+    const Point tip { him.x + (at.x - him.x) / away * FACE_EDGE, him.y + (at.y - him.y) / away * FACE_EDGE };
+    return { .text = std::move(text), .at = at, .tailAt = tip };
 }
 
 /// Her face up close from the side, as she looks up at him (he is off the frame on the left).
@@ -50,13 +54,13 @@ Scene<> confessed(const Ledger& L, edge::Route route) {
     // the confession, her question and the name in the wide shot (he sits by her on her step), her letting him off in the
     // close-up: five clouds in the close-up were a pile (BubbleCrowdTest)
     const auto w = answerFraming();
-    co_await papik(Say { .text = "вчера тебе было плохо. а я гулял.", .at = Point { 0.575f, 0.1f }, .tailAt = *w.him });
+    co_await papik(Say { .text = "вчера тебе было плохо. а я гулял.", .at = Point { 0.575f, 0.1f }, .tailAt = Point { 0.3328f, 0.1881f } });
     co_await kuni(Say { .text = "…с кем?", .at = Point { 0.5f, 0.3f }, .tailAt = w.head });   // moved by the author in --edit (2026-11-16)
     // the name in the wide shot, below her question, tail up to his mouth: on her side-face close-up he was cut out
-    const auto name = [&](AString text) { return Say { .text = std::move(text), .at = Point { 0.47f, 0.52f }, .width = 0.3f, .tailAt = *w.him }; };
+    const auto name = [&](AString text) { return Say { .text = std::move(text), .at = Point { 0.47f, 0.52f }, .width = 0.3f, .tailAt = Point { 0.3328f, 0.2617f } }; };
     switch (route) {
         case edge::Route::NIKA: co_await papik(name("Нике город по видео показывал")); break;   // by video, as in ch5 (they never meet before ch7); «С НИКОЙ» in caps read «ни с кой» (full-w7-E2), so no preposition first
-        case edge::Route::YARA: co_await papik(Say { .text = "с Ярой", .at = Point { 0.3f, 0.5f }, .width = 0.3f, .tailAt = *w.him }); break;   // nearer his mouth: the tail ran over his chest (layout pass 1)
+        case edge::Route::YARA: co_await papik(Say { .text = "с Ярой", .at = Point { 0.3f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.27f } }); break;   // nearer his mouth: the tail ran over his chest (layout pass 1)
         case edge::Route::MEI: co_await papik(name("с Мэй. по видео.")); break;
     }
     // her face from the side as she takes the name in: the diary close-up was the frame of the «ела?» page (full-w6-E2)
@@ -77,7 +81,7 @@ Scene<> toldBeside(const Ledger& L) {
     co_await papik(his(answerFraming(), "вчера тебе было плохо. я был рядом.", 0.14f));
     loopCloseUp();
     co_await narrate("Он рассказывает. Коротко, без подробностей. Она слушает, как слушают чужую историю про себя.", Point { 0.78f, 0.16f }, 0.36f);   // narrower, off her ear (layout pass 1)
-    co_await kuni(Say { .text = "…ладно. спасибо, что был.", .at = Point { 0.72f, 0.66f }, .tailAt = Point { 0.42f, 0.32f } });
+    co_await kuni(Say { .text = "…ладно. спасибо, что был.", .at = Point { 0.72f, 0.66f }, .tailAt = Point { 0.5648f, 0.4841f } });
 }
 
 Scene<> keptQuiet(const Ledger& L) {

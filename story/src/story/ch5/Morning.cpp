@@ -46,10 +46,9 @@ Scene<> nightTouch() {
     // her thoughts: Kuni's own lines (ask_plot_coauthor_kuni, 2026-11-22)
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch5::kitchen_shirt_sweat, .focus = { 0.42f, 0.45f }, .zoom = 1.6f });
-    constexpr Point HER_HEAD { 0.4f, 0.3f };
-    co_await kuni(Say { .text = "бля.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.12f }, .tailAt = HER_HEAD });
-    co_await kuni(Say { .text = "я ж специально для хвоста прорезь делаю…", .kind = BubbleKind::THOUGHT, .at = Point { 0.76f, 0.42f }, .width = 0.3f, .tailAt = HER_HEAD });
-    co_await kuni(Say { .text = "а в его рубашке — нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.75f }, .tailAt = HER_HEAD });
+    co_await kuni(Say { .text = "бля.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.12f }, .tailAt = Point { 0.697f, 0.1727f } });
+    co_await kuni(Say { .text = "я ж специально для хвоста прорезь делаю…", .kind = BubbleKind::THOUGHT, .at = Point { 0.76f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.717f, 0.2198f } });
+    co_await kuni(Say { .text = "а в его рубашке — нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.75f }, .tailAt = Point { 0.6991f, 0.6058f } });
 }
 
 Scene<> nightServe() {
@@ -166,7 +165,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     const bool shout = std::holds_alternative<NameExplode>(r);
     panel({ .rect = { 0, 0, 1, 0.52f }, .bg = shout ? img::ch3::papik_kitchen_shout : img::ch3::papik_kitchen, .focus = { 0.42f, 0.4f } });   // he right of the middle, the window on the left free for the shout
     co_await match(r,
-                   [](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.22f, 0.32f }, .width = 0.34f, .tailAt = Point { 0.55f, 0.34f } }); },
+                   [](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.22f, 0.32f }, .width = 0.34f, .tailAt = Point { 0.511f, 0.4028f } }); },
                    [](NamePlay) { return papik(Say { .text = "окей, кошатина. форму надень.", .at = Point { 0.2f, 0.25f }, .tailAt = Point { 0.47f, 0.3f } }); },
                    [](NameSilent) { return narrate("Он молчит.", Point { 0.84f, 0.12f }); });
     // her face big, her answer right beside it (wave 6 D: small Kuni far off, the tail into the room read

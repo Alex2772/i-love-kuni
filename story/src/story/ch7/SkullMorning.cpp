@@ -30,8 +30,8 @@ Scene<> skullMorning(const Ledger& L, SkullCause cause) {
         co_await narrate("Чай. Размешан. Ровно в той температуре, которую он любит.", Point { 0.74f, 0.13f }, 0.44f);
         sound("dishes");
         co_await sfx("цок", Point { 0.66f, 0.86f });   // the cup on the saucer (full-w8-I2 p26); not «звяк»: bell words are hers (TextLint)
-        co_await kuni(Say { .text = "Ваш чай, мой господин.", .at = Point { 0.78f, 0.42f }, .tailAt = Point { 0.6f, 0.5f } });
-        co_await papik(Say { .text = "…спасибо", .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.31f, 0.58f } });   // left of his head: on it the bubble hid him (w2 I#10)
+        co_await kuni(Say { .text = "Ваш чай, мой господин.", .at = Point { 0.78f, 0.42f }, .tailAt = Point { 0.6243f, 0.5518f } });
+        co_await papik(Say { .text = "…спасибо", .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.2838f, 0.6431f } });   // left of his head: on it the bubble hid him (w2 I#10)
         panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch7::m_skull_tea_canon, .focus = { 0.68f, 0.45f }, .zoom = 1.6f });   // on her: he is left of this crop
         co_await kuni(Say { .text = "Пожалуйста.", .at = Point { 0.62f, 0.18f }, .tailAt = Point { 0.42f, 0.35f } });
         co_await narrate("Нет колокольчика. Нет хвоста-вопроса. Нет ■■■■.", Point { 0.62f, 0.76f }, 0.34f);   // under her line, right of her, on the window

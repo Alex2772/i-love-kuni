@@ -68,7 +68,7 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
     // the box up in the corner, his «потом» clearly under its top, the punchline under that (layout pass 1: his line
     // stood higher than the box and was read first)
     co_await narrate("Зуб болит вторую неделю. Жуёт на одну сторону.", Point { 0.8584f, 0.32f });
-    co_await papik(Say { .text = "Потом схожу", .at = Point { 0.1762f, 0.425f }, .width = 0.2f, .tailAt = Point { 0.4125f, 0.575f } });
+    co_await papik(Say { .text = "Потом схожу", .at = Point { 0.1762f, 0.425f }, .width = 0.2f, .tailAt = Point { 0.3015f, 0.5715f } });
     co_await narrate("«Потом» не наступает.", Point { 0.1564f, 0.78f });
 
     page();

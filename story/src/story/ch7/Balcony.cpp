@@ -16,7 +16,7 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.45f } });
     co_await narrate("Барсук курит. Он просто стоит рядом.", Point { 0.85f, 0.467f });   // up, clearly over «Долгая пауза.» read after it (w16 e)
     co_await narrate("Долгая пауза.", Point { 0.15f, 0.38f }, 0.19f);   // up off Barsuk's tail, two lines in English too: one wide line lay on his beard (w34 e p85)   // down: level with «Барсук курит» it could be read first (w16 e)
-    co_await barsuk(Say { .text = "скучаю по пятницам. как раньше.", .at = Point { 0.15f, 0.717f }, .tailAt = Point { 0.309f, 0.37f } });
+    co_await barsuk(Say { .text = "скучаю по пятницам. как раньше.", .at = Point { 0.15f, 0.717f }, .tailAt = Point { 0.265f, 0.466f } });
 
     // the two close-ups one under the other, full width: side by side, the half-width frames had no room for Barsuk's line
     // and the caption beside his face (2026-11-21)
@@ -42,7 +42,7 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     // the imbalance of priorities, said out loud once: he would put Barsuk first even with a wife; Barsuk can't,
     // and he knows it. Not a fight: Barsuk is a hostage of the situation, not a bad friend.
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.4f }, .zoom = 1.f });
-    co_await papik(Say { .text = "я б тебя на сиськи не променял", .at = Point { 0.9f, 0.2f }, .tailAt = Point { 0.679f, 0.18f } });
+    co_await papik(Say { .text = "я б тебя на сиськи не променял", .at = Point { 0.9f, 0.2f }, .tailAt = Point { 0.7087f, 0.1827f } });
     co_await barsuk(Say { .text = "знаю.", .at = Point { 0.12f, 0.64f }, .tailAt = Point { 0.288f, 0.37f } });   // beside his face: the redrawn Barsuk stands further left (w3 G#2)
     // both heads in the strip (the redrawn balcony: his face is high); Barsuk's chain of three between the heads
     panel({ .rect = { 0, 0.3f, 1, 0.34f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.4f, 0.32f }, .zoom = 1.3f });
@@ -111,12 +111,12 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
         co_await barsuk(Say { .text = "она нормальная. в смысле, не «служанку завёл».", .at = Point { 0.22f, 0.4f }, .join = true, .width = 0.36f, .noTail = true });   // (w20 e)
 
         both();
-        co_await papik(Say { .text = "я знаю", .at = Point { 0.75f, split ? 0.1f : 0.5f }, .tailAt = Point { 0.741f, 0.243f } });
-        co_await barsuk(Say { .text = "я за тебя рад, отшельник. честно.", .at = Point { 0.22f, 0.86f }, .width = 0.32f, .tailAt = Point { 0.213f, 0.499f } });
+        co_await papik(Say { .text = "я знаю", .at = Point { 0.75f, split ? 0.1f : 0.5f }, .tailAt = Point { 0.6618f, 0.1816f } });
+        co_await barsuk(Say { .text = "я за тебя рад, отшельник. честно.", .at = Point { 0.22f, 0.86f }, .width = 0.32f, .tailAt = Point { 0.2151f, 0.606f } });
     } else {
         co_await barsuk(Say { .text = "ну. она тебя хотя бы кормит.", .at = Point { 0.18f, 0.2f }, .tailAt = Point { 0.5f, 0.55f } });
         both();
-        co_await papik(Say { .text = "Хотя бы", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.75f }, .tailAt = Point { 0.741f, 0.243f } });
+        co_await papik(Say { .text = "Хотя бы", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.75f }, .tailAt = Point { 0.743f, 0.3584f } });
     }
 }
 

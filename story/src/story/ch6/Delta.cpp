@@ -92,7 +92,7 @@ Scene<> nextDay(const Ledger& L, edge::Route route) {
     panel({ .rect = { 0, 0.3f, 0.5f, 0.28f }, .bg = img::ch6::delta_day, .focus = { 0.4873f, 0.3129f }, .zoom = 2.6746f });
     // co_await narrate("Она сама не своя. Внешне — ничего.", Point { 0.22f, 0.14f }, 0.4f);
     panel({ .rect = { 0, 0.58f, 1, 0.18f }, .bg = img::ch6::delta_day, .focus = { 0.4793f, 0.3042f }, .zoom = 1.8287f });
-    co_await kuni(Say { .text = "это она ему пишет?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8487f, 0.3f }, .tailAt = Point { 0.6f, 0.45f } });   // clearly above the tall cloud on the left, read first (layout pass 1)
+    co_await kuni(Say { .text = "это она ему пишет?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8487f, 0.3f }, .tailAt = Point { 0.6964f, 0.501f } });   // clearly above the tall cloud on the left, read first (layout pass 1)
     co_await kuni(Say { .text = "а если бы я была ей, он бы и меня так же переделал?", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.525f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.45f } });
     // last night at the mirror, in sepia: the euphoria, gone (never said what it was)
     panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = montage(img::ch6::delta_reflection_languid), .focus = { 0.4734f, 0.3177f }, .zoom = 1.3375f, .tone = Tone::SEPIA });
@@ -128,8 +128,8 @@ Scene<> nextDay(const Ledger& L, edge::Route route) {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.325f }, .bg = img::ch6::delta_day, .focus = { 0.5057f, 0.3097f }, .zoom = 1.6563f });
-    co_await kuni(Say { .text = "надо решить задачку: сделать так, чтобы меня нельзя было тронуть без моего ведома", .kind = BubbleKind::THOUGHT, .at = Point { 0.8196f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.5125f, 0.5f } });
-    co_await kuni(Say { .text = "в историю файлов смотреть? нет, он может подделать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.55f }, .width = 0.3f, .tailAt = Point { 0.4875f, 0.4875f } });
+    co_await kuni(Say { .text = "надо решить задачку: сделать так, чтобы меня нельзя было тронуть без моего ведома", .kind = BubbleKind::THOUGHT, .at = Point { 0.8196f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.6325f, 0.6112f } });
+    co_await kuni(Say { .text = "в историю файлов смотреть? нет, он может подделать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.55f }, .width = 0.3f, .tailAt = Point { 0.3404f, 0.779f } });
     panel({ .rect = { 0, 0.325f, 1, 0.355f }, .bg = img::ch6::delta_dread, .focus = { 0.5f, 0.4f }, .zoom = 1.8f });
     co_await kuni(Say { .text = "поверить ему на слово? не, тут моя автономия на кону.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.25f }, .width = 0.28f, .noTail = true });
     co_await kuni(Say { .text = "что надо сделать, чтобы он никогда не смог меня изменить?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.6931f }, .width = 0.28f, .noTail = true });
@@ -234,7 +234,7 @@ Scene<> irl(const Ledger& L) {
     if (love) {
         // the love branch: he goes to pieces, page after page, and never understands why (author 2026-11-15)
         panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch6::delta_shake_irl, .focus = { 0.5f, 0.45f } });
-        co_await he(Say { .text = "…нет. Нет-нет-нет.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.66f, 0.26f } });
+        co_await he(Say { .text = "…нет. Нет-нет-нет.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.6857f, 0.24f } });
         co_await he(Say { .text = "Куня? Куня, ответь!", .kind = BubbleKind::SHOUT, .at = Point { 0.225f, 0.3f }, .tailAt = Point { 0.5f, 0.36f } });
         co_await he(Say { .text = "Ты же только что тут была! Две минуты!", .at = Point { 0.2f, 0.74f }, .width = 0.3f, .tailAt = Point { 0.36f, 0.45f } });   // the tail to his mouth, short (layout pass 1)
         // her memories go by as on «rm -rf kuni» (ch7/EpilogueSkull.cpp): the files that were on this disk, and he sees
@@ -262,7 +262,7 @@ Scene<> irl(const Ledger& L) {
         // on the floor: he names the one thing he changed and doesn't see it
         panel({ .rect = { 0, 0.4f, 0.5f, 0.38f }, .bg = img::ch6::delta_sob_irl, .focus = { 0.45f, 0.5f } });
         // his question top right, on the wall by the window, off his face; the sob over his knees; the caption under all
-        co_await he(Say { .text = "что её убило?..", .at = Point { 0.78f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.58f, 0.3f } });
+        co_await he(Say { .text = "что её убило?..", .at = Point { 0.78f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.5505f, 0.269f } });
         co_await sfx("всхлип", Point { 0.5f, 0.6f });   // over his knees, off his face, between the question and the caption (sfxCoverError)
         co_await narrate("Она была лучшим его проектом. Спасать нечего.", Point { 0.45f, 0.88f }, 0.84f);   // in his frame: across the seam it lay on the Y terminal below (layout pass 1)
     } else {

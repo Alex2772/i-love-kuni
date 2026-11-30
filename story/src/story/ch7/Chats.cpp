@@ -154,18 +154,18 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
     co_await chatPanel(CLOSE, sirens, { "sirens", "", "sirens: всё тихо. скучно даже" }, chats.has(Chat::SIRENS), chats.has(Chat::SIRENS));
     if (chats.has(Chat::SIRENS)) {
         herFace(sirens, face(img::ch7::kuni_chats), 1.6f);   // not the 2.2 strips of the page before (Story.NoFrameIsStuckForThreePages)
-        co_await kuni(Say { .text = "«скучно даже». ну и слава богу.", .at = Point { 0.5f, 0.86f }, .width = 0.95f, .tailAt = Point { 0.5f, 0.55f } });   // wide and lower, off her chin (w16 e)
+        co_await kuni(Say { .text = "«скучно даже». ну и слава богу.", .at = Point { 0.5f, 0.86f }, .width = 0.95f, .tailAt = Point { 0.7891f, 0.6636f } });   // wide and lower, off her chin (w16 e); the tail stops under the chin (g6e: it ran up into her nose)
     }
     const Slot blunder { 0.38f, 0.62f, FaceAt::BELOW };
     co_await chatPanel(WITH_HIS_FACE, blunder, { "blunder", "", "blunder: выиграл партию!!! ферзя не сдал!!!", "я: «глупо очень, но ладно»?", "blunder: НЕТ. ГОРДО ОЧЕНЬ" }, chats.has(Chat::BLUNDER), chats.has(Chat::BLUNDER));
     if (chats.has(Chat::BLUNDER)) {
-        co_await papik(Say { .text = "«гордо очень»", .at = Point { 0.52f, 0.12f }, .tailAt = Point { 0.75f, 0.42f } });   // he reads it out: the tail to his mouth beside the phone
+        co_await papik(Say { .text = "«гордо очень»", .at = Point { 0.52f, 0.12f }, .tailAt = Point { 0.68f, 0.4f } });   // he reads it out: the tail stops in the air before his lips (g6e: it stabbed his nose)
         if (fades) {
             herFace(blunder, face(img::ch7::kuni_chats), 2.4f);
-            co_await kuni(Say { .text = "да", .at = Point { 0.824f, 0.216f }, .tailAt = Point { 0.5f, 0.5f } });
+            co_await kuni(Say { .text = "да", .at = Point { 0.824f, 0.216f }, .tailAt = Point { 0.5777f, 0.4319f } });
         } else {
             herFace(blunder, img::ch7::kuni_chats_laugh, 2.4f);
-            co_await kuni(Say { .text = "ну гордо. пусть.", .at = Point { 0.845f, 0.288f }, .tailAt = Point { 0.5f, 0.5f } });
+            co_await kuni(Say { .text = "ну гордо. пусть.", .at = Point { 0.845f, 0.288f }, .tailAt = Point { 0.72f, 0.5f } });   // to her cheek edge (g6e: the tail ran into her eye)
         }
     }
 
@@ -179,9 +179,9 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
     if (chats.has(Chat::EGE)) {
         // on SELF_LOW the flat face is on every page: here it is her eyes, close, not the same strip a third time
         herFace(ege, fades ? img::ch7::kuni_chats_flat_close : img::ch7::kuni_chats_proud, fades ? 1.6f : 1.9f);   // 💀: the eyes close-up of its own (ArtDensityTest), ×0.7 under the phone = zoom 1.12
-        co_await kuni(Say { .text = fades ? "да. сдала. на четыре." : "сама сдала. сама!", .at = Point { 0.82f, 0.25f }, .tailAt = Point { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = fades ? "да. сдала. на четыре." : "сама сдала. сама!", .at = Point { 0.82f, 0.25f }, .tailAt = Point { 0.6397f, 0.3909f } });
         co_await papik(Say { .text = "Кунь, а ты ей не говорила «ты не тупая»?", .at = Point { 0.167f, 0.43f }, .tailAt = Point { -0.05f, 0.3f } });   // he is off the strip, with the phone   // lower, clearly after the line on the right (w16 e)
-        co_await kuni(Say { .text = "говорила. давно.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.867f }, .tailAt = Point { 0.6f, 0.75f } });
+        co_await kuni(Say { .text = "говорила. давно.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.867f }, .tailAt = Point { 0.2583f, 0.611f } });
     }
 
     // the last page is not the grid of the second one again (full-w7-G pp18/20, both readers: the same phone by the fire
@@ -199,7 +199,7 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
         // about the line on the phone, beside it: on her face strip three boxes lay on top of each other
         co_await narrate("Одна строчка. Без подробностей. Куня долго на неё смотрит.", Point { 0.17f, 0.5f }, 0.3f);   // wider: «подробнос-тей» broke (layout pass 1)   // his hand holds it: «она» had nobody in the frame (full-w6-G p20)
         herFace({ 0.42f, 0.58f, FaceAt::BELOW }, face(img::ch7::kuni_chats_soft), 1.8f);
-        co_await kuni(Say { .text = "…не за что", .kind = BubbleKind::WHISPER, .at = Point { 0.78f, 0.25f }, .tailAt = Point { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = "…не за что", .kind = BubbleKind::WHISPER, .at = Point { 0.78f, 0.25f }, .tailAt = Point { 0.5744f, 0.4336f } });
     }
     // she forgets nothing (docs/STORY.md «Провалов памяти нет»): what she can't tell is what the Assistant answered for her
     // (inv2 «ЕГЭ», the grey template)

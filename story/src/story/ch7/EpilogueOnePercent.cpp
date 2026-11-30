@@ -27,7 +27,7 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
     // same day as that morning, and the three weeks said once: a second «три недели прошло» read as a second jump, and the
     // order of the morning and this night was lost (full-w8-I1 p19/p20, both readers; EpilogueWake.TheThreeWeeksAreSaidOnce)
     co_await narrate("Вечер того же дня, четверг. Крипто-кошелёк: всё так же $0. Деньги были настоящие. Их нет.", Point { 0.83f, 0.26f }, 0.3f);   // pinned right of his thought (layout pass 1)
-    co_await papik(Say { .text = "Какой же я еблан", .kind = BubbleKind::THOUGHT, .at = Point { 0.52f, 0.1f }, .width = 0.26f, .tailAt = Point { 0.5f, 0.332f } });   // left, of the box: the English cloud lay on it (layout pass 1)
+    co_await papik(Say { .text = "Какой же я еблан", .kind = BubbleKind::THOUGHT, .at = Point { 0.52f, 0.1f }, .width = 0.26f, .tailAt = Point { 0.4459f, 0.2552f } });   // left, of the box: the English cloud lay on it (layout pass 1)
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch7::e_empty_wallet, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     // Barsuk's reminder and his lie in one thread; the box doesn't retell the screen
     screen(screens7::phone("22:14", { { "Барсук", "пятница, в 8, без отмазок" }, mine("заболел"), { "Барсук", "ага" } }));

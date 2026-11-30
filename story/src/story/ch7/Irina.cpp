@@ -32,7 +32,7 @@ Scene<> irinaDecides(Ledger& L) {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.58f, 0.3f }, .zoom = 1.7f });   // her face, the lines left of it on the dark
-    co_await irina(Say { .text = "зарплата пятнадцатого, премия, отпуск. стабильность. а плачу за неё — всеми субботами.", .at = Point { 0.2f, 0.5f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.45f } });
+    co_await irina(Say { .text = "зарплата пятнадцатого, премия, отпуск. стабильность. а плачу за неё — всеми субботами.", .at = Point { 0.2f, 0.5f }, .width = 0.34f, .tailAt = Point { 0.4388f, 0.4602f } });
     // the doubts: she gives in, shuts the lid, opens it again (the break, not a decision made in one breath)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.5f, 0.5f } });
     co_await narrate("Она закрывает крышку. Открывает. Закрывает.", Point { 0.2f, 0.16f }, 0.34f);
@@ -48,7 +48,7 @@ Scene<> irinaDecides(Ledger& L) {
         return "к тридцати знать, чего хочу — не вышло. ладно. к тридцати двум хотя бы попробую.";
     }();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.58f, 0.3f }, .zoom = 1.6f });
-    co_await irina(Say { .text = quote, .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.45f } });
+    co_await irina(Say { .text = quote, .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.4138f, 0.3727f } });
     panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch7::irina_quit_keys, .focus = { 0.5f, 0.6f }, .zoom = 1.2f });   // right, read first
     co_await narrate("Палец над «Enter». Минута.", Point { 0.5f, 0.15f }, 0.8f);
     panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::ch7::irina_quit_keys, .focus = { 0.62f, 0.6f }, .zoom = 1.3f });
@@ -79,8 +79,8 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
     // «сестра» said here, in the scene every route shares: only the Yara epilogue named it, and the hood talk hung (full-w7-H
     // p10/p63, both readers: «я до стр. 63 не знал, что она его сестра»)
     co_await narrate(quit ? "Вечер. Ирина звонит по видео. Курит на балконе." : "Вечер. Ирина звонит по видео. В рабочем, курит на балконе.", Point { 0.6f, 0.12f }, 0.34f);   // between her head and his window, off both faces
-    co_await papik(Say { .text = "ты ж не куришь", .at = Point { 0.68f, 0.5f }, .tailAt = Point { 0.85f, 0.149f } });
-    co_await irina(Say { .text = "я и не курю. я стою с сигаретой. это разное.", .at = Point { 0.3f, quit && recall ? 0.62f : 0.8f }, .tailAt = Point { 0.32f, 0.235f } });   // the top row of the split quit page is taller: up, by her mouth (w16 e)
+    co_await papik(Say { .text = "ты ж не куришь", .at = Point { 0.68f, 0.5f }, .tailAt = Point { 0.815f, 0.2213f } });
+    co_await irina(Say { .text = "я и не курю. я стою с сигаретой. это разное.", .at = Point { 0.3f, quit && recall ? 0.62f : 0.8f }, .tailAt = Point { 0.3149f, 0.3787f } });   // the top row of the split quit page is taller: up, by her mouth (w16 e)
 
     // her lines on her face, his on his (reader review 2026-11-13: «я не ушла» on his close-up read as his)
     if (quit) {
@@ -103,7 +103,7 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         panel({ .rect = { 0, topH, 0.6f, midH }, .bg = img::ch7::irina_call, .focus = { 0.3f, 0.38f }, .zoom = 2.f });
         // one joined chain under her face, the tail on the first only, to her mouth: two balloons with two tails overlapped
         // on her respirator (w25 e); in the taller frame of the split page her mouth is lower (w16 e)
-        co_await irina(Say { .text = "я не ушла. отчёты по субботам.", .at = recall ? Point { 0.31f, 0.72f } : Point { 0.73f, 0.8f }, .width = 0.5f, .tailAt = recall ? Point { 0.62f, 0.5f } : Point { 0.6f, 0.25f } });
+        co_await irina(Say { .text = "я не ушла. отчёты по субботам.", .at = recall ? Point { 0.31f, 0.72f } : Point { 0.73f, 0.8f }, .width = 0.5f, .tailAt = recall ? Point { 0.62f, 0.5f } : Point { 0.6172f, 0.5054f } });
         co_await irina(Say { .text = "ну в целом норм", .at = recall ? Point { 0.27f, 0.9f } : Point { 0.3f, 0.9f }, .join = true, .width = 0.42f, .noTail = true });
     }
 
@@ -139,7 +139,7 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         // means on the left. Two whole thoughts side by side flipped between waves (full-w5-I2 p14, full-w6-G p11: both
         // readers took the right one, a conclusion, before the observation)
         co_await papik(Say { .text = "«Норм». Она так про всё говорит.", .kind = BubbleKind::THOUGHT, .at = Point { 0.865f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.72f, 0.3f } });   // up right on the dark, the dots to his head: its edge lay on his cheek (w34 e p48)
-        co_await papik(Say { .text = "Говорит «норм», когда не норм", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.5f }, .width = 0.28f, .tailAt = Point { 0.5f, 0.458f } });
+        co_await papik(Say { .text = "Говорит «норм», когда не норм", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.5f }, .width = 0.28f, .tailAt = Point { 0.3168f, 0.7052f } });
         panel({ .rect = { 0, 0.26f, 1, 0.38f }, .bg = img::ch7::irina_call, .focus = { 0.6f, 0.45f } });
         co_await narrate("Ирина ждёт. Сигарета в пальцах.", Point { 0.6f, 0.367f }, 0.26f);   // the setup of the choice on the call
         auto norm = co_await choose<ch7::IrinaNorm>(L, {
@@ -180,14 +180,14 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
     // the rows vary: a thin slit for the eyes, his fear the tallest frame of the page (full-w8-G p12, both readers: five
     // equal strips had no rhythm)
     panel({ .rect = { 0, 0.4f, 1, 0.14f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.7f }, { 0, 1 } }, .bg = img::ch7::papik_face2_flat_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });   // flat: caught (and not the third page of papik_face2, RepeatedFrameTest)
-    co_await papik(Say { .text = "…заметила", .at = Point { 0.12f, 0.5f }, .tailAt = Point { 0.3f, 0.75f } });   // on his temple, off the eye (author 2026-11-21)
+    co_await papik(Say { .text = "…заметила", .at = Point { 0.12f, 0.5f }, .tailAt = Point { 0.2375f, 0.7819f } });   // on his temple, off the eye (author 2026-11-21)
     panel({ .rect = { 0, 0.498f, 1, 0.502f }, .quad = { { 0, 0.084f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch7::irina_call_ask, .focus = { 0.56f, 0.3f }, .zoom = 1.3f });   // wider: in the taller frame the 1.5 crop cut her out (w17 e)   // her face on the left, her lines on the right; into the camera, the same call frame stood on the two pages before (Story.NoFrameIsStuckForThreePages)
-    co_await irina(Say { .text = "я тоже тяну. молча. мне эти субботы нужнее капота.", .at = Point { 0.5f, 0.24f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.4f } });   // a column in the bigger frame (w17 e)   // between her face and his inset: on the right it lay on his face
+    co_await irina(Say { .text = "я тоже тяну. молча. мне эти субботы нужнее капота.", .at = Point { 0.5f, 0.24f }, .width = 0.3f, .tailAt = Point { 0.3595f, 0.4022f } });   // a column in the bigger frame (w17 e)   // between her face and his inset: on the right it lay on his face
     co_await irina(Say { .text = "а эту свою… в телефоне… тоже не докрашиваешь?", .at = Point { 0.5f, 0.7f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.55f } });   // a column inside its frame: the strip spilled into the frame below (w17 e)   // off her chin (author 2026-11-21)   // narrower: the strip; no room for a column or a chain under the line above in this low frame (w16 e)
     // his thought and his line on his face, her answers back on hers (reader review 2026-11-13)
     page();   // his answer gets a page of its own, the frames bigger (w17 e)
     panel({ .rect = { 0, 0, 1, 0.58f }, .bg = img::ch7::papik_face2_flat, .focus = { 0.5f, 0.45f }, .zoom = 1.15f });
-    co_await papik(Say { .text = "persona.md. Сорок версий. Стираю и пишу заново.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.4f } });   // her question lands on the prologue; narrower: it ran off the page right (layout pass 2)
+    co_await papik(Say { .text = "persona.md. Сорок версий. Стираю и пишу заново.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.6264f, 0.224f } });   // her question lands on the prologue; narrower: it ran off the page right (layout pass 2)
     co_await papik(Say { .text = "Докрасим — и повода ходить не будет", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.28f }, .width = 0.28f, .tailAt = Point { 0.38f, 0.25f } });   // up left on the window: low right it lay on his fingers at the chin (w20 e)
    // (w17 e)   // (layout pass 3: lower, off the first cloud) whose fear (i1); in from the page edge (layout pass 2)
     auto hood = co_await choose<ch7::Hood>(L, {
@@ -196,12 +196,12 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
     });
     if (std::holds_alternative<ch7::HoodPaint>(hood)) {
         // clearly under his fear, said aloud after it (full-w5-I2 p15: level with the cloud, read in either order)
-        co_await papik(Say { .text = "давай докрасим. а по субботам — просто так.", .at = Point { 0.16f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.48f } });   // the tail up to his jaw over the knuckles: aimed right it pointed at the hand at his chin (w28 e p51)   // (w17 e)   // lower and wider: its top level with the cloud «Докрасим…» it answers, it read first (w16 e)
+        co_await papik(Say { .text = "давай докрасим. а по субботам — просто так.", .at = Point { 0.16f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.2759f, 0.6314f } });   // the tail up to his jaw over the knuckles: aimed right it pointed at the hand at his chin (w28 e p51)   // (w17 e)   // lower and wider: its top level with the cloud «Докрасим…» it answers, it read first (w16 e)
         panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch7::irina_call_smile, .focus = { 0.36f, 0.35f }, .zoom = 2.f });   // her first smile of the call, not the third page of its frame
         co_await irina(Say { .text = "просто так, значит. без капота.", .at = Point { 0.8492f, 0.225f }, .tailAt = Point { 0.54f, 0.109f } });
         co_await irina(Say { .text = "…ладно. в субботу последний слой.", .at = Point { 0.19f, 0.47f }, .width = 0.3f, .tailAt = Point { 0.54f, 0.109f } });   // wider and up, off the cigarette (w32 e p51)
     } else {
-        co_await papik(Say { .text = "ещё месяц", .at = Point { 0.24f, 0.8f }, .tailAt = Point { 0.5f, 0.55f } });
+        co_await papik(Say { .text = "ещё месяц", .at = Point { 0.24f, 0.8f }, .tailAt = Point { 0.3705f, 0.7451f } });
         panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch7::irina_call_smile, .focus = { 0.36f, 0.35f }, .zoom = 2.f });   // her first smile of the call, not the third page of its frame
         co_await irina(Say { .text = "ещё месяц", .at = Point { 0.8f, 0.22f }, .tailAt = Point { 0.54f, 0.109f } });   // right, off its tail: the tail ended inside the balloon (TAILLESS, w20 e)
         co_await narrate("Оба знают, что не месяц. Оба не против.", Point { 0.2f, 0.64f }, 0.36f);   // wider and up: in English it ran off the page bottom (layout pass 1)

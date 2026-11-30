@@ -43,7 +43,7 @@ Scene<ch7::Meow> c7Moscow(Ledger& L) {
     co_await narrate("Ветер. Её волосы — ему в лицо. Она не извиняется. Он не убирает.", Point { 0.683f, 0.133f }, 0.6f);
     co_await nika(Say { .text = "чё стоишь, глаза закрыл?", .at = Point { 0.767f, 0.867f }, .tailAt = Point { 0.91f, 0.45f } });
     panel({ .rect = { 0, 0.4f, 0.4f, 0.6f }, .bg = img::ch7::wind_hair_irl_shirt, .focus = { 0.27f, 0.5f } });   // his whole face: room for his thought under the chin
-    co_await papik(Say { .text = "ничего.", .at = Point { 0.583f, 0.117f }, .tailAt = Point { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "ничего.", .at = Point { 0.583f, 0.117f }, .tailAt = Point { 0.5431f, 0.3009f } });
     // after «ничего.», on his own frame: on the bridge strip it had no room under the caption and her line and lay on
     // her face (2026-11-21)
     co_await papik(Say { .text = "Мне холодно. Я голоден. Я смеюсь. Я… живой, что ли?", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.833f }, .width = 0.85f, .tailAt = Point { 0.5f, 0.765f } });

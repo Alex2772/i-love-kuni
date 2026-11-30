@@ -43,7 +43,7 @@ Scene<> ch4Workshop(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch4::workshop, .focus = { 0.35f, 0.5f } });
     co_await narrate("Ирине тридцать один.", Point { 0.85f, 0.175f }, 0.26f);
-    co_await irina(Say { .text = "ну чё, живой? похудел, по роже видно", .at = Point { 0.55f, 0.533f }, .tailAt = Point { 0.35f, 0.4125f } });
+    co_await irina(Say { .text = "ну чё, живой? похудел, по роже видно", .at = Point { 0.55f, 0.533f }, .tailAt = Point { 0.4082f, 0.4016f } });
     // his answer on his own face (the tall right column, read first), her answer on her close-up above, his thought on
     // him and the hood below it: from her frame his tail ran across the gutter into his (w20 c, both readers and the
     // letterer); next to her face the thought read as hers, on the hood alone too (reader waves w1-C, w2-C, w3-C;
@@ -51,7 +51,7 @@ Scene<> ch4Workshop(Ledger& L) {
     panel({ .rect = { 0.64f, 0.45f, 0.36f, 0.55f }, .bg = img::ch4::papik_hood, .focus = { 0.36f, 0.3f }, .zoom = 1.6f });
     co_await papik(Say { .text = "Я жру как обычно", .at = Point { 0.62f, 0.1f }, .width = 0.62f, .tailAt = Point { 0.5f, 0.24f } });   // on the wall over his shoulder, the tail to his mouth on his own frame (w20 c)
     panel({ .rect = { 0, 0.45f, 0.64f, 0.27f }, .bg = img::ch4::workshop, .focus = { 0.25f, 0.3f }, .zoom = 1.6f });   // a wide frame: her face no longer fills it (w20 c)
-    co_await irina(Say { .text = "вот именно", .at = Point { 0.76f, 0.3f }, .width = 0.32f, .tailAt = Point { 0.56f, 0.45f } });   // right of her face, a step under his line across the gutter (w20 c)
+    co_await irina(Say { .text = "вот именно", .at = Point { 0.76f, 0.3f }, .width = 0.32f, .tailAt = Point { 0.6245f, 0.5171f } });   // right of her face, a step under his line across the gutter (w20 c)
     panel({ .rect = { 0, 0.72f, 0.64f, 0.28f }, .bg = img::ch4::papik_hood, .focus = { 0.45f, 0.4f } });
     // right of his face, over the hood
     co_await papik(Say { .text = "Третий месяц крашу. Можно за неделю. Но тогда суббот не будет.", .kind = BubbleKind::THOUGHT,
@@ -60,9 +60,9 @@ Scene<> ch4Workshop(Ledger& L) {
     page();
     panel({ .rect = { 0.35f, 0, 0.65f, 0.55f }, .bg = img::ch4::irina_who, .focus = { 0.5f, 0.4f } });
     // co_await narrate("Ирина оглядывает её с головы до ушей.", Point { 0.78f, 0.11f });
-    co_await irina(Say { .text = "ты кто вообще такая?", .at = Point { 0.47f, 0.32f }, .tailAt = Point { 0.3f, 0.25f } });   // up between the two heads, the tail to her mouth: it lay on her crossed arms (w17 c)
+    co_await irina(Say { .text = "ты кто вообще такая?", .at = Point { 0.47f, 0.32f }, .tailAt = Point { 0.3601f, 0.184f } });   // up between the two heads, the tail to her mouth: it lay on her crossed arms (w17 c)
     panel({ .rect = { 0, 0, 0.35f, 0.55f }, .bg = img::ch4::irina_who, .focus = { 0.6749f, 0.3575f } });   // her answer on her own close-up
-    co_await kuni(Say { .text = "горничная. проверяю, что «сестра» — это сестра. а то мало ли.", .at = Point { 0.55f, 0.76f }, .width = 0.9f, .tailAt = Point { 0.6f, 0.45f } });   // under her chin: on the close-up it lay on her face (FaceZoneTest)
+    co_await kuni(Say { .text = "горничная. проверяю, что «сестра» — это сестра. а то мало ли.", .at = Point { 0.55f, 0.76f }, .width = 0.9f, .tailAt = Point { 0.5918f, 0.501f } });   // under her chin: on the close-up it lay on her face (FaceZoneTest)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch4::workshop_kuni, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });   // «Куня и Ирина смотрят друг на друга»: both in the frame
     co_await irina(Say { .text = "у моего брата?", .at = Point { 0.65f, 0.233f }, .tailAt = Point { 0.4625f, 0.2875f } });   // by her face, under the «тух-тух» (w27 p19: up on the right its tail never reached her)   // right on the ceiling, the «тух-тух» left of it over her head (w25 c)
     // co_await narrate("Обе молчат. Только компрессор за стеной.", Point { 0.6f, 0.52f }, 0.32f);   // the sound is named: the compressor is off the frame (reader review w10 c: «тук-тук-тук» without a source)

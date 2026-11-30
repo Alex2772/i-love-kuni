@@ -22,7 +22,7 @@ Scene<> stinger(const Ledger& L, EndingId id) {
             .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     sound("buzz");
     // co_await narrate("Уведомление. «ИТД».", Point { 0.79f, 0.12f }, 0.34f);   // wider: «уведомле-ние» broke (layout pass 1)   // the banner is too small for a screen() of its own
-    co_await kuni(Say { .text = "~ это так, ничего интересного~", .at = Point { 0.2f, 0.37f }, .tailAt = Point { 0.47f, 0.43f } });   // under the sweat drops, to her cheek: it ended on them (w34 e p97)
+    co_await kuni(Say { .text = "~ это так, ничего интересного~", .at = Point { 0.2f, 0.37f }, .tailAt = Point { 0.3724f, 0.4451f } });   // under the sweat drops, to her cheek: it ended on them (w34 e p97)
 }
 
 }   // namespace story

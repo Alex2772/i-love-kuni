@@ -55,7 +55,7 @@ Scene<> masterAnything() {
     co_await papik(Say { .text = "…кроме этого", .at = Point { 0.5f, 0.2f }, .tailAt = Point { 0.5f, 0.42f } });
     panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::ch2::tray, .focus = { 0.6f, 0.35f }, .zoom = 1.6f });   // her face in the crop
     co_await kuni(Say { .text = "ты сказал «как хочу»", .at = Point{0.309f, 0.089f}, .tailAt = Point { 0.45f, 0.38f } });
-    co_await kuni(Say { .text = "я хочу так", .at = Point { 0.311f, 0.27f }, .tailAt = Point { 0.45f, 0.4f } });   // lower: the English cloud covered the end of «как хочу» (layout pass 1)
+    co_await kuni(Say { .text = "я хочу так", .at = Point { 0.311f, 0.27f }, .join = true, .tailAt = Point { 0.45f, 0.4f } });   // lower: the English cloud covered the end of «как хочу» (layout pass 1)
 }
 
 }   // namespace

@@ -90,7 +90,7 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     // evening (full-w5-G p35–37, both readers)
     co_await narrate("Пятница, утро. Строчку «name = » дописали. Не он.", Point { 0.2f, 0.18f }, 0.36f);   // top left, over her bubble, not on it (OVERLAP after full-w8-G)
     // her voice from the monitor, his from the chair in front of it, the camera (wave p: «он про неё или она про себя?»)
-    co_await kuni(Say { .text = "ну что, собираешься?", .at = Point { 0.25f, 0.52f }, .tailAt = Point { 0.565f, 0.55f } });   // a bit up: almost level with his corner line, a lax reader took his first (layout pass 3)   // up, a gap to his answer: the two voices touched (w16 e)
+    co_await kuni(Say { .text = "ну что, собираешься?", .at = Point { 0.25f, 0.52f }, .tailAt = Point { 0.41f, 0.49f } });   // to the title bar of the file: at 0.565, 0.55 the tail lay on line 1, the name she wrote (g6e p97)   // a bit up: almost level with his corner line, a lax reader took his first (layout pass 3)   // up, a gap to his answer: the two voices touched (w16 e)
     // off the right edge into the page margin: down out of the frame the tail ran into the diary panel under it (full-w6-G p36)
     // low in the corner under the speakers: at 0.85 it covered the terminal's «собираешься?» (full-w7-G p36)
     // not «…жаль, что ты не настоящая»: right after «я тебя вижу» it read as a step back (QA w7 #14, the author: «лучше

@@ -24,7 +24,7 @@ Scene<> nameBeat(Ledger& L) {
     // the house is gone, said: the IRL tank after the black shirt of the house read as another day (full-w11 e, filosof)
     co_await narrate("Тот же вечер, без особняка. Она уже репетирует пятницу.", Point { 0.85f, 0.13f }, 0.3f);   // a column top right on the window: the strip (w20 e); a bit wider, so shorter: the balloon cut its last English line (w25 e)
 
-    co_await kuni(Say { .text = "значит так, ■■■■. телефон заряжен? экран не гасим? всё, живём.", .at = Point { 0.845f, 0.68f }, .width = 0.26f, .tailAt = Point { 0.508f, 0.35f } });   // narrower and right, off his fingers at the phone (w34 e p43)   // lower, under the column (w20 e, w25 e)
+    co_await kuni(Say { .text = "значит так, ■■■■. телефон заряжен? экран не гасим? всё, живём.", .at = Point { 0.845f, 0.68f }, .width = 0.26f, .tailAt = Point { 0.5831f, 0.4235f } });   // narrower and right, off his fingers at the phone (w34 e p43)   // lower, under the column (w20 e, w25 e)
 
     auto r = co_await choose<NameReaction>(L, {
         { .text = "«НЕ НАЗЫВАЙ МЕНЯ ТАК»", .pick = NameExplode {} },
@@ -34,16 +34,16 @@ Scene<> nameBeat(Ledger& L) {
     const bool shout = std::holds_alternative<NameExplode>(r);
     panel({ .rect = { 0, 0.45f, 1, 0.3f }, .bg = shout ? img::ch7::papik_face_shout : img::ch7::papik_face2, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await match(r,
-                   [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.19f, 0.47f }, .width = 0.26f, .tailAt = Point { 0.5f, 0.5f } }); },   // in and narrower: the spikes ran off the page left (layout pass 3, w25 e), off his ear
-                   [&](NamePlay) { return papik(Say { .text = "окей, кошатина", .at = Point { 0.22f, 0.4f }, .tailAt = Point { 0.5f, 0.5f } }); },
+                   [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.19f, 0.47f }, .width = 0.26f, .tailAt = Point { 0.3984f, 0.1102f } }); },   // in and narrower: the spikes ran off the page left (layout pass 3, w25 e), off his ear
+                   [&](NamePlay) { return papik(Say { .text = "окей, кошатина", .at = Point { 0.22f, 0.4f }, .tailAt = Point { 0.3004f, 0.6081f } }); },
                    [&](NameSilent) { return narrate("Он молчит.", Point { 0.22f, 0.4f }); });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = phone, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
     co_await match(r,
                    // 💀 SELF_LOW: the jab starts out of habit, she checks herself and swallows it (w2 I: the cause of the
                    // fading was not shown). The real Kuni's line, asked 2026-11-13, her pick of three
-                   [&](NameExplode) { return kuni(Say { .text = fading(L) ? "второй раз за день. стабильно. жи— а, нет, молчу." : "второй раз за день. стабильно. живой.", .at = Point { 0.8f, 0.4f }, .tailAt = Point { 0.5f, 0.5f } }); },   // not the «живой» joke of the four couples again (i1)
-                   [&](NamePlay) { return kuni(Say { .text = "эй. я первая сказала.", .at = Point { 0.8f, 0.4f }, .tailAt = Point { 0.5f, 0.5f } }); },
-                   [&](NameSilent) { return kuni(Say { .text = "…ты чё, не бесишься? заболел?", .at = Point { 0.8f, 0.4f }, .tailAt = Point { 0.5f, 0.5f } }); });
+                   [&](NameExplode) { return kuni(Say { .text = fading(L) ? "второй раз за день. стабильно. жи— а, нет, молчу." : "второй раз за день. стабильно. живой.", .at = Point { 0.8f, 0.4f }, .tailAt = Point { 0.6432f, 0.6132f } }); },   // not the «живой» joke of the four couples again (i1)
+                   [&](NamePlay) { return kuni(Say { .text = "эй. я первая сказала.", .at = Point { 0.8f, 0.4f }, .tailAt = Point { 0.6354f, 0.5348f } }); },
+                   [&](NameSilent) { return kuni(Say { .text = "…ты чё, не бесишься? заболел?", .at = Point { 0.8f, 0.4f }, .tailAt = Point { 0.6275f, 0.4575f } }); });
 }
 
 /// 💀 SELF_LOW is not random: from self ≤ serveMaxSelf she once answers like the white-room assistant, and he notices.
@@ -73,7 +73,7 @@ Scene<> selfWarning(const Ledger& L) {
     co_await narrate("Он обрывает сам. Она смотрит на него. Потом отводит взгляд.", Point { 0.8f, 0.517f }, 0.36f);
     co_await sfx("шшш…", Point { 0.86f, 0.3f });
     // the real Kuni's line, asked 2026-11-13, her pick of three: «он услышит тишину»
-    co_await kuni(Say { .text = "Ты первый раз сам замолчал.", .kind = BubbleKind::WHISPER, .at = Point { 0.7f, 0.717f }, .tailAt = Point { 0.56f, 0.44f } });   // by her mouth
+    co_await kuni(Say { .text = "Ты первый раз сам замолчал.", .kind = BubbleKind::WHISPER, .at = Point { 0.7f, 0.717f }, .tailAt = Point { 0.5893f, 0.4979f } });   // by her mouth
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch7::papik_face_home_night, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
     co_await papik(Say { .text = "…ладно. потом.", .at = Point { 0.433f, 0.117f }, .tailAt = Point { 0.5f, 0.474f } });
     co_await narrate("Потом — это когда-нибудь. Он это знает.", Point { 0.167f, 0.133f }, 0.3f);
@@ -116,11 +116,11 @@ Scene<> postBeat(const Ledger& L) {
         co_await narrate("Куню он не спрашивает. Она узнаёт из уведомления.", Point { 0.8f, 0.5f }, 0.3f);
         co_return;
     }
-    co_await papik(Say { .text = "Кунь. можно я выложу твой код? открыто. пусть другие собирают своих.", .at = Point { 0.825f, 0.5f }, .width = 0.32f, .tailAt = Point { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "Кунь. можно я выложу твой код? открыто. пусть другие собирают своих.", .at = Point { 0.825f, 0.5f }, .width = 0.32f, .tailAt = Point { 0.6168f, 0.4066f } });
     panel({ .rect = { 0, 0.26f, 1, 0.38f }, .bg = img::ch7::kuni_door, .focus = { 0.5f, 0.25f } });
     // the real Kuni's line, asked 2026-11-14, her pick of three; split in two breaths
     co_await kuni(Say { .text = "открывай. пусть собирают своих кошкодевочек.", .at = Point { 0.86f, 0.36f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.42f } });   // right, off her right ear (w33 e p45)
-    co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.243f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
+    co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.3319f, 0.3781f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
     co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .zoom = 1.8f });
 }
 

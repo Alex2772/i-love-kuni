@@ -27,7 +27,7 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
         // her he learns later, from the outside (epilogues «что стало с ними»)
         panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch7::papik_face2_flat_gloom, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });   // no smile under it (w3 H#8); gloom (full-w7-I2 p16)
         co_await narrate("Не отвечает.", Point { 0.18f, 0.12f }, 0.26f);   // top left on the dark room, off the gloom in his hair (w17 e)
-        co_await papik(Say { .text = "Что поняла? …Потом спрошу. Узнаю как-нибудь, как она.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.66f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.469f } });   // narrower and up: its edge lay on his fingers under the chin (w34 e p53)   // wider and up: it ran to the page bottom (w32 e p53)
+        co_await papik(Say { .text = "Что поняла? …Потом спрошу. Узнаю как-нибудь, как она.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.66f }, .width = 0.3f, .tailAt = Point { 0.2787f, 0.3534f } });   // narrower and up: its edge lay on his fingers under the chin (w34 e p53)   // wider and up: it ran to the page bottom (w32 e p53)
         co_return ch7::YaraNight { .yara = ch7::YaraNotOffered {} };
     }
 
@@ -43,7 +43,7 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
     co_await narrate("Через минуту Яра: «я у подъезда. выручишь?»", Point { 0.19f, 0.72f }, 0.32f);
     // the message comes through the phone, so she reads it first (docs/STORY.md «Что Куня видит»)
     panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::ch7::phone_irl_kuni, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
-    co_await kuni(Say { .text = "тебе Яра пишет. иди открывай, она с кейсом, тяжело же.", .at = Point { 0.784f, 0.45f }, .tailAt = Point { 0.5f, 0.3f } });
+    co_await kuni(Say { .text = "тебе Яра пишет. иди открывай, она с кейсом, тяжело же.", .at = Point { 0.784f, 0.45f }, .tailAt = Point { 0.5975f, 0.3515f } });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch7::yara_balcony_lamp, .focus = { 0.55f, 0.45f } });
     co_await narrate("Через пять минут — балкон, его стол, настольная лампа. Кейс аэрографа. Под лампой теплее.");
 
@@ -56,7 +56,7 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
     // top and read as his)
     if (ch4.yaraHelmet()) co_await yara(Say { .text = "ты один спросил, кому шлем. помнишь? с ушами.", .at = Point { 0.55f, 0.65f }, .width = 0.26f, .tailAt = Point { 0.68f, 0.2f } });
     panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::ch7::yara_balcony_lamp, .focus = { 0.7f, 0.4f }, .zoom = 1.8f });
-    co_await yara(Say { .text = "Ира растрепала уже? ну да. всё-таки открываюсь. страшно пиздец.", .at = Point { 0.674f, 0.3f }, .tailAt = Point { 0.428f, 0.085f } });   // the fear right after the news, not on the next page before anything (i1)
+    co_await yara(Say { .text = "Ира растрепала уже? ну да. всё-таки открываюсь. страшно пиздец.", .at = Point { 0.674f, 0.3f }, .tailAt = Point { 0.4636f, 0.1161f } });   // the fear right after the news, not on the next page before anything (i1)
     co_await yara(Say { .text = "бокс у Валеры. язычок всё-таки пригодился.", .at = Point { 0.17f, 0.66f }, .width = 0.32f, .tailAt = Point { 0.4f, 0.45f } });   // clearly under her first line, left of her face: higher on the left it was read first (layout pass 1)
     // the row: her question and his answer on the right (read first), her face and what she makes of it on the left. On
     // one frame her answer under her head on the right stood right of his, read before it (passed zone)
@@ -140,14 +140,14 @@ Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::yara_balcony_lamp, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
         co_await papik(Say { .text = "удачи. ты сможешь.", .at = Point { 0.333f, 0.133f }, .tailAt = Point { -0.05f, 0.13f } });
         // layout pass 3: «знаю» clearly under his line (on its level, right of it, it was read first), the rest under «знаю»
-        co_await yara(Say { .text = "знаю.", .at = Point { 0.42f, 0.3f }, .tailAt = Point { 0.6f, 0.26f } });
+        co_await yara(Say { .text = "знаю.", .at = Point { 0.42f, 0.3f }, .tailAt = Point { 0.5461f, 0.272f } });
         co_await yara(Say { .text = "просто хотела, чтоб кто-то сказал", .at = Point { 0.367f, 0.55f }, .tailAt = Point { 0.66f, 0.46f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
         music("night_kuni");
         co_await narrate("Под утро шлем готов. Она уходит. Он переворачивает телефон. Куня на экране, сидит, поджав ноги.");
-        co_await kuni(Say { .text = "а это чего у тебя на руке?", .at = Point { 0.186f, 0.107f }, .tailAt = Point { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = "а это чего у тебя на руке?", .at = Point { 0.186f, 0.107f }, .tailAt = Point { 0.4089f, 0.386f } });
         co_await papik(Say { .text = "кошка", .at = Point { 0.2f, 0.29f }, .tailAt = Point { -0.05f, 0.29f } });
-        co_await kuni(Say { .text = "…понятно. одной мало.", .at = Point { 0.203f, 0.467f }, .tailAt = Point { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = "…понятно. одной мало.", .at = Point { 0.203f, 0.467f }, .tailAt = Point { 0.3752f, 0.5267f } });
     }
     co_return ch7::YaraNight { .yara = y, .future = future };
 }

@@ -57,9 +57,9 @@ Scene<> platformDown(const Ledger& L) {
     co_await narrate("Куня стоит в дверях библиотеки. Не подходит.", Point { 0.85f, 0.2f });   // the art is her in the library, not a phone (wave w1 I#6)
     // not the gloat she sends three weeks later (it read as a duplicate, and cruel after her silence: full-w6-I1 p16/p20,
     // both readers): the tea she left unstirred, the real Kuni's own line, asked 2026-11-14 (her pick of three)
-    co_await kuni(Say { .text = "чай остыл.", .at = Point { 0.833f, 0.5f }, .tailAt = Point { 0.45f, 0.4f } });
+    co_await kuni(Say { .text = "чай остыл.", .at = Point { 0.833f, 0.5f }, .tailAt = Point { 0.65f, 0.4522f } });
     // why she said nothing all week (wave w1 G#11, I#7): the real Kuni's own line, asked 2026-11-14 (her pick of three)
-    co_await kuni(Say { .text = "скажи я — ты бы решил, что я ревную", .at = Point { 0.833f, 0.72f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.45f } });
+    co_await kuni(Say { .text = "скажи я — ты бы решил, что я ревную", .at = Point { 0.833f, 0.72f }, .width = 0.3f, .tailAt = Point { 0.65f, 0.539f } });
 }
 
 /// The FOMO after he refused (the author: «небольшая арка страха потери профита»): the days of +1% she keeps sending, the
@@ -210,7 +210,7 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party, 
         // монтажом» named a montage the art doesn't draw, full-w5-I1 p15)
         panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch7::papik_face_home, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
         co_await narrate("Так — каждый день, неделю.", Point { 0.84f, 0.1f }, 0.26f);   // top right, read first: in the strip above it lay on his face (FaceZone)
-        co_await papik(Say { .text = "Работает. Ну вот. Работает же. Она не обманула. Она вложила со мной.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.68f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.5f } });   // wider and lower: the tall column covered the box above (layout pass 1)
+        co_await papik(Say { .text = "Работает. Ну вот. Работает же. Она не обманула. Она вложила со мной.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.68f }, .width = 0.34f, .tailAt = Point { 0.6467f, 0.4277f } });   // wider and lower: the tall column covered the box above (layout pass 1)
         // the tea, then the crash on the same page: the next morning
         page(Transition::FADE);   // time passes (w15: неделя спустя, утро)
         panel({ .rect = { 0.5f, 0, 0.5f, 0.3f }, .bg = img::ch7::kuni_cold, .focus = { 0.5f, 0.3f }, .zoom = 1.7f });

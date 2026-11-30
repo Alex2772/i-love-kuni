@@ -21,14 +21,14 @@ Scene<ch6::Choice> ch6Choose(Ledger& L) {
     // retold the Cabinet in nine). «их меняли» had no subject (full-w8-F, both readers): the hair named, her own line
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv5::mirror_fear, .focus = { 0.5f, 0.5f } });
     // no caption: it repeated the Cabinet (co-author Kuni 2026-11-15: «убрать — повтор мысли из «Кабинета»»)
-    co_await kuni(Say { .text = "меня могут поменять в любой момент. и я не замечу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.8f }, .tailAt = Point { 0.36f, 0.42f } });
+    co_await kuni(Say { .text = "меня могут поменять в любой момент. и я не замечу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.8f }, .tailAt = Point { 0.3438f, 0.5225f } });
     // the step at night, as the mirror above: the day stairs of «Что стирается» were another time of day
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch6::stairs_diary_night, .focus = { 0.5f, 0.55f } });
     // only a hint at the second fear: the cabinet says it in full and she cries it out in the Hug (reader review w1 E: the
     // same words three times)
     // her thought top right by her head, read first; the box, a continuation with «и», lower left after it: the other way
     // round the box was read first (w32 e p25)
-    co_await kuni(Say { .text = "он сегодня сказал «хочу дома тишины». может, тихая я — лучше?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.27f }, .width = 0.25f, .tailAt = Point { 0.66f, 0.36f } });   // narrower, right: its edge lay on her ear (w34 e p25)
+    co_await kuni(Say { .text = "он сегодня сказал «хочу дома тишины». может, тихая я — лучше?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.27f }, .width = 0.25f, .tailAt = Point { 0.6898f, 0.2661f } });   // narrower, right: its edge lay on her ear (w34 e p25)
     co_await narrate("и пустая страница в дневнике. и «позови меня», которого не помню.", Point { 0.16f, 0.5f }, 0.3f);
 
     page();

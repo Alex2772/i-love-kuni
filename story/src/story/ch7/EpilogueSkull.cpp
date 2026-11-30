@@ -217,7 +217,7 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
     co_await narrate("Он жмёт кнопку на системнике. Вентиляторы стихают. Монитор гаснет.", Point { 0.86f, 0.26f }, 0.26f);   // top right, over the wall: the placer put the English box over the cat and the tower he switches off (layout pass 1)
     // after the slam, not before it (w3 I#13): bottom right, read after «хлоп» and the box
     // dry, it is relief; after the sobbing «хотя бы тихо» did not fit (full-w5-I2 p46, both readers): the quiet is hers
-    co_await papik(Say { .text = cold ? "Тишина. Хотя бы тихо." : "Тихо. Как ей было все эти три недели.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.84f }, .tailAt = Point { 0.3f, 0.4f } });   // under him, the circles to his head (they ran off the bottom while he sat in the frame)
+    co_await papik(Say { .text = cold ? "Тишина. Хотя бы тихо." : "Тихо. Как ей было все эти три недели.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.84f }, .tailAt = Point { 0.2806f, 0.4658f } });   // under him, the circles to his head (they ran off the bottom while he sat in the frame)
     if (cold) page();
     // no frame line: the emptied room runs off the paper (full-w7-F: two-tier pages in a row)
     panel({ .rect = { 0, cold ? 0.f : 0.5f, 1, cold ? 1.f : 0.5f }, .bg = img::ch7::e_cat_leaves_off, .focus = { 0.5f, 0.5f }, .border = cold });

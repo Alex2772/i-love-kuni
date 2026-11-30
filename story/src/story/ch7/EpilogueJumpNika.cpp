@@ -99,7 +99,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, bool kuniGone) {
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::nika_kitchen_moscow, .focus = { 0.5f, 0.5f } });
     co_await narrate("Ночь, её кухня. Чайник уже остыл.", Point { 0.82f, 0.1f });
-    co_await papik(Say { .text = "Ника. Мне надо тебе кое-что рассказать.", .at = Point { 0.5f, 0.88f }, .tailAt = Point { 0.66f, 0.332f } });
+    co_await papik(Say { .text = "Ника. Мне надо тебе кое-что рассказать.", .at = Point { 0.5f, 0.88f }, .tailAt = Point { 0.6367f, 0.4117f } });
     // the confession is shown, not one caption (w1 H R2): his phone slides across her table, she listens
     panel({ .rect = { 0.45f, 0.4f, 0.55f, 0.3f }, .bg = img::ch7::e_tell_phone, .focus = { 0.6f, 0.6f }, .zoom = 1.2f });
     co_await narrate("Он рассказывает всё. Что Куня — ИИ. Что он её написал.", Point { 0.75f, 0.12f });
@@ -129,7 +129,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, bool kuniGone) {
         // not too smooth: a pause and her blush before she takes it (full-w8-H p44, both readers)
         panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch7::e_tell_nika_blush, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
         co_await narrate("Она молчит. Дольше, чем надо.", Point { 0.84f, 0.1f }, 0.26f);
-        co_await nika(Say { .text = "…ладно. вы мне нравитесь.", .at = Point { 0.8f, 0.36f }, .tailAt = Point { 0.56f, 0.42f } });
+        co_await nika(Say { .text = "…ладно. вы мне нравитесь.", .at = Point { 0.8f, 0.36f }, .tailAt = Point { 0.6869f, 0.2072f } });
     }
 
     co_await selfieForMum(L);

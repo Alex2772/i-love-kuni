@@ -23,7 +23,7 @@ Scene<> noticed() {
     // the art has her at the open door: «из комнаты» read as through a closed one (reader wave w5-C, both readers)
     // co_await narrate("Тишина. Потом дверь приоткрывается. Тихо:", Point { 0.1897f, 1.3487f }, 0.225f);
     panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::ch4::kuni_wet_room, .focus = { 0.5f, 0.45f } });
-    co_await kuni(Say { .text = "ты правду сказал.", .at = Point { 0.17f, 0.2f }, .tailAt = Point { 0.42f, 0.2f } });   // up to her mouth, on the window: at her chest it was far from her (w17 c)   // by her face on the window: from the bottom corner the tail ran across the frame (layout pass 2)
+    co_await kuni(Say { .text = "ты правду сказал.", .at = Point { 0.17f, 0.2f }, .tailAt = Point { 0.3338f, 0.229f } });   // up to her mouth, on the window: at her chest it was far from her (w17 c)   // by her face on the window: from the bottom corner the tail ran across the frame (layout pass 2)
 }
 
 Scene<> notNoticed() {

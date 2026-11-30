@@ -173,9 +173,9 @@ Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2) {
     panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::ch4::workshop, .focus = { 0.2f, 0.4f }, .zoom = 1.3f });
     // his voice off the right border, hers by her face: no tail across the frame
     co_await papik(Say { .text = "…кто это?", .at = Point { 0.84f, 0.13f }, .tailAt = Point { 1.04f, 0.13f } });
-    co_await irina(Say { .text = "Яра. руки лучше моих, и это бесит. ручаюсь.", .at = Point { 0.67f, 0.42f }, .width = 0.34f, .tailAt = Point { 0.45f, 0.4375f } });
+    co_await irina(Say { .text = "Яра. руки лучше моих, и это бесит. ручаюсь.", .at = Point { 0.67f, 0.42f }, .width = 0.34f, .tailAt = Point { 0.4952f, 0.2368f } });
     co_await papik(Say { .text = "Я просто спросил", .at = Point { 0.6f, 0.8f }, .width = 0.17f, .tailAt = Point { 0.9f, 0.825f } });   // a column, not a strip (w20 c, two readers)
-    co_await irina(Say { .text = "а я просто ответила", .at = Point { 0.14f, 0.82f }, .width = 0.17f, .tailAt = Point { 0.275f, 0.5625f } });   // a column, not a strip (w20 c, two readers)
+    co_await irina(Say { .text = "а я просто ответила", .at = Point { 0.14f, 0.82f }, .width = 0.17f, .tailAt = Point { 0.2796f, 0.752f } });   // a column, not a strip (w20 c, two readers)
 
     // Yara wants something for herself (w3-C, priority 2: «пока только руки и шлем»): at work she paints other people's
     // orders, here on weekends her own. The seed of the «Сдаётся бокс» stub in ch5 and of her fork in ch7.
@@ -200,6 +200,8 @@ Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2) {
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch4::yara_helmet, .focus = { 0.5f, 0.5f } });
     co_await narrate("Она работает. Он не знает, куда себя деть.", Point { 0.8579f, 0.1919f });   // a box, not his cloud on her face (w2-C)
+    // him idle at his hood below, wordless: the bottom half of the page was empty before the choice (g6c p39)
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch4::papik_hood, .focus = { 0.4f, 0.5f }, .zoom = 1.1f, .ignoreValidationErrors = true });   // hands in pockets at his hood: «не знает, куда себя деть»
     const auto open = co_await pick<ch4::YaraOpen>(L, {
         { .text = "Заговорить с ней", .pick = ch4::YaraTalk {} },
         { .text = "Кивнуть и в телефон к Нике", .pick = ch4::YaraPhone {} },

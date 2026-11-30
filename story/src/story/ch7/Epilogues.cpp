@@ -91,13 +91,13 @@ YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) 
 /// the last balloon of her chain, not a balloon of its own with a tail to the airbrush (w32 e p91).
 Scene<> irinaTellsYara(const YaraFate& yara, AString verdict) {
     if (yara.irinaTells.empty()) {
-        co_await irina(Say { .text = std::move(verdict), .at = Point { 0.35f, 0.833f }, .tailAt = Point { 0.66f, 0.267f } });
+        co_await irina(Say { .text = std::move(verdict), .at = Point { 0.35f, 0.833f }, .tailAt = Point { 0.6061f, 0.3655f } });
         co_return;
     }
     // a chain of two balloons down the left edge under her caption, the tail on the first (w16 e); the two variants split
 // into a longer first and a shorter second, so the chain fits between the caption and «норм» either way
     // up beside her face, the caption top right: low on the left the tail stopped in the air half the frame from her (w27 e p90)
-    co_await irina(Say { .text = yara.irinaTells, .at = Point { 0.28f, 0.24f }, .width = 0.38f, .tailAt = Point { 0.62f, 0.26f } });   // lower and wider: the long «юрфак» balloon rose over Irina's box above it (layout pass 3)
+    co_await irina(Say { .text = yara.irinaTells, .at = Point { 0.28f, 0.24f }, .width = 0.38f, .tailAt = Point { 0.5887f, 0.2582f } });   // lower and wider: the long «юрфак» balloon rose over Irina's box above it (layout pass 3)
     co_await irina(Say { .text = yara.irinaMore, .at = Point { 0.25f, yara.moreAt }, .join = true, .width = 0.32f, .noTail = true });   // left of the airbrush nozzle
     co_await irina(Say { .text = std::move(verdict), .at = Point { 0.28f, yara.verdictAt + 0.03f }, .join = true, .width = 0.26f, .noTail = true });
 
@@ -111,7 +111,7 @@ Scene<> varyaFate(const WhatBecame& how) {
         // 🍼: he went to «четыре пары» alone, so she met him there; not the 🐾 beat of her asking a newcomer's name again
         // (full-w5-G p67)
         co_await narrate("В следующую пятницу Варя машет ему с порога первой.", Point { 0.32f, 0.12f }, 0.56f);
-        co_await varya(Say { .text = "о, пятый лишний! заходи.", .at = Point { 0.28f, 0.62f }, .tailAt = Point { 0.693f, 0.27f } });
+        co_await varya(Say { .text = "о, пятый лишний! заходи.", .at = Point { 0.28f, 0.62f }, .tailAt = Point { 0.6203f, 0.3316f } });
         co_return;
     }
     if (how.kuniCame) {
@@ -123,7 +123,7 @@ Scene<> varyaFate(const WhatBecame& how) {
         co_return;
     }
     co_await narrate("Варя первой подходит к новеньким — к Яре.", Point { 0.32f, 0.12f }, 0.56f);   // whom she asks: Yara is not in the frame (full-w7-H p66)
-    co_await varya(Say { .text = "а тебя как зовут?", .at = Point { 0.28f, 0.62f }, .tailAt = Point { 0.693f, 0.27f } });
+    co_await varya(Say { .text = "а тебя как зовут?", .at = Point { 0.28f, 0.62f }, .tailAt = Point { 0.6203f, 0.3316f } });
 }
 
 /// Kuni's chats: on 🍼 he relaunched her with the name, so the line says she kept them (w3 G#9: the same line as 🐾, both

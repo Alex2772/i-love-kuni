@@ -100,7 +100,7 @@ Scene<> inv4Warmth(Ledger& L) {
     co_await kuni(Say { .text = "стыдно. меня даже не видно, а стыдно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.775f }, .width = 0.22f, .tailAt = Point { 0.43f, 0.5f } });   // to her blush in the empty air; a column left of the steam (her body): in English it was wider and stood on it (w17 d)
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv3::cat_sees_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1196f });
-    co_await cat(Say { .text = "мяу", .at = Point { 0.45f, 0.13f }, .tailAt = Point { 0.535f, 0.37f } });   // left of his head over the window, the tail to it: on the bedpost the tail ended on the post (w20 d)
+    co_await cat(Say { .text = "мяу", .at = Point { 0.45f, 0.13f }, .tailAt = Point { 0.4573f, 0.2427f } });   // left of his head over the window, the tail to it: on the bedpost the tail ended on the post (w20 d)
     // the cat looks at her, the camera: the trail goes down out of the frame, not to the cat (layout pass 2)
     co_await kuni(Say { .text = "кот единственный, кто меня видит. он не выдаёт.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.f, 0.45f } });   // up on the armchair, the trail to the left edge: she is off the frame (the engine keeps the trail inside it); on the cat with its trail down it read as the cat's thought (w20 d)
     // the blanket rising in her unseen hands, his face left out: her cloud stood alone with it and read as his

@@ -120,7 +120,7 @@ E.3, 11:20: его большой палец на «прочитано 08:40» �
 - gen: ref, 1216x832
 - world: irl
 - refs: docs/characters/owner/papik-irl-out.png docs/characters/nika/nika-face.png prologue/city
-- prompt: {IRL} Bright autumn day. {PIRL} walks along an ordinary street of grey panel apartment blocks with yellow birch trees, white earbuds in his ears, holding his phone up at arm's length in front of him with the camera turned to the street so the girl on the call can see his city, and he is laughing, relaxed, alive. On the phone screen (visible at an angle) is a small video-call image of the girl from the second image (messy ash-brown bob with blunt bangs, green hoodie) laughing in her dorm room. {HANDS} {IPHONE}
+- prompt: {IRL} Bright autumn day, an ordinary street of grey panel apartment blocks with yellow birch trees. FRONT view: {PIRL} walks towards the viewer, white earbuds in his ears, laughing, relaxed, alive, holding ONE phone up in one hand at chest height with its screen turned towards the viewer, as if showing the screen to us. The phone screen shows a video call: the girl from the second image ({NIKA_DAY}, wearing {NIKA_HOODIE}) laughing in her dorm room. There is exactly ONE phone and exactly TWO hands in the whole picture, both his; nothing in the foreground, no hands of the viewer. {HANDS} {IPHONE}
 - purpose: лучший день с Никой без встречи: он показывает ей свой город, она «как будто правда там была»
 - shows: он на улице IRL; телефон с Никой на экране; наушники
 - avoid: 0.05 0.05 0.30 0.30
@@ -144,8 +144,8 @@ E.3, 11:20: его большой палец на «прочитано 08:40» �
 Мэй: видеозвонок, он у себя в однушке (E.3).
 - gen: ref, 1216x832
 - world: irl
-- refs: ch4/mei_call docs/characters/owner/papik-irl-full.png prologue/room
-- prompt: {IRL} Daytime in the same small flat as in the third image, grey daylight. Third-person view from across the room. Only ONE person in the picture and only TWO hands, both his: no hands, arms or second phone in the foreground. {PIRL} without the hoodie (white tank top) sits on the edge of his unmade bed holding ONE phone in landscape in both hands, its screen turned slightly towards the viewer; the screen shows the warm video-call image of the woman from the first image holding up a finished cream jacket on a hanger. He smiles shyly. {HANDS} {IPHONE}
+- refs: ch4/mei_call docs/characters/owner/papik-irl-full.png prologue/room docs/characters/mei/mei-face.png
+- prompt: {IRL} Daytime in the same small flat as in the third image, grey daylight. Third-person view from across the room, nothing in the foreground: no hands, no arms, no phone near the viewer. {PIRL} WITHOUT the hoodie, in a white tank top only, bare arms, sits on the edge of his unmade bed holding ONE phone in landscape in both hands at chest height with its screen turned towards the viewer; that screen shows the warm video-call image of {MEI_DAY} holding up {MEI_JACKET} on a hanger. He smiles shyly. Exactly ONE phone and exactly TWO hands in the whole picture, both his. {HANDS} {IPHONE}
 - purpose: лучший день с Мэй: она показывает, чем живёт; ничего не просит
 - shows: он на кровати; телефон с Мэй и жакетом
 - avoid: 0.02 0.02 0.30 0.25
@@ -174,6 +174,676 @@ E.3, 11:20: его большой палец на «прочитано 08:40» �
 - refs: docs/characters/owner/papik-irl-out.png prologue/city
 - prompt: {IRL} Late afternoon. {PIRL} walks down an ordinary street of panel blocks, smiling to himself, looking down at the ONE phone in his hand. Only ONE person in the picture and only his two hands: no hands, arms or second phone in the foreground. A plane crosses the pale sky high above the blocks, leaving a white trail. Light, cheerful. {HANDS} {IPHONE}
 - he: 0.45 0.30
+- time: day
+
+## Яра: день на барахолке (автор 2026-12-01)
+
+Маршрут YARA, её «физическая» ветка: она касается его, она спортивная (пресс, топ), у них общее — рисование.
+Наряд на эту главу свой, личный (автор): чёрный спортивный топ, широкие чёрные карго, светло-серое худи на молнии.
+До `yara_unzip` худи застёгнуто, после — завязано рукавами на поясе. Комбинезона в этой главе нет.
+Страницы: барахолка и жара → раскрытие, его «…пресс.», коробки падают → звонок Ирины, «спорим, смущу?» → стон в
+камеру, его ладонь на её животе → шаурмичная: рисуют друг друга на салфетках → гараж: «твоя полоска.» → домой.
+
+- define YARA_DAY: the girl from the Yara references, looking exactly like the girl in docs/characters/yara/yara-edge.png (her face, body and outfit; the same flat matte cel shading): 21, black hair in a messy high bun with loose strands, dark brown calm eyes, faint freckles, no makeup, a small smudge of blue paint on her cheek, fingers stained with blue paint; a plain black sports crop top with thick straps, the light grey zip hoodie tied around her waist by its sleeves, high-waisted loose black cargo trousers, white sneakers, thin silver chain, small silver hoop earrings. She is slim and ordinary, NOT muscular: a soft flat belly with at most a faint hint of muscle, no six-pack, no defined abs; matte skin, no shine, no oil, no glossy highlights, no sweat sheen on her body
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+
+### yara_flea
+E.3, первый кадр: барахолка, ряды шлемов и мотозапчастей. Яра ставит ему на стопку ещё одну коробку. Худи застёгнуто.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/yara/yara-face.png docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-out.png docs/characters/yara/yara-edge.png
+- prompt: {IRL} Bright warm autumn day, sunny. An open-air flea market: rows of folding tables with old motorcycle helmets, helmet boxes, spare parts, a crowd in the background. the girl from the Yara references (21, black hair in a messy high bun with loose strands, faint freckles, a smudge of blue paint on her cheek, paint-stained fingers, small silver hoop earrings) in a light grey zip hoodie that is FULLY ZIPPED UP to her chin, so nothing under it is visible (no top, no skin of the belly), sleeves pushed up, high-waisted loose black cargo trousers, white sneakers; she puts one more helmet box on top of a tall stack of boxes that {PIRL} carries in both arms; she is suppressing a short laugh, he pretends it is not heavy, the stack hides his chest. {HANDS}
+- purpose: начало дня с Ярой: рядом, руками, жарко; худи ещё застёгнуто
+- shows: барахолка шлемов; стопка коробок у него; худи застёгнуто
+- yara: 0.35 0.25
+- papik: 0.62 0.22
+- time: day
+
+### yara_hot
+Жара: она оттягивает ворот застёгнутого худи и щурится на солнце, на виске пот.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/yara_flea docs/characters/yara/yara-face.png docs/characters/yara/yara-edge.png
+- prompt: {IRL} Medium close-up of the girl from the first image in the same zipped-up light grey hoodie: she pulls the collar away from her neck with two paint-stained fingers and squints up at the bright sun, the small smudge of blue paint on her cheek (two short blue strokes, exactly as on the girl's cheek in the reference images), sweat on her temple and neck, a hot shimmering sunny day, the blurred flea market behind. Heat lines in the air. Only her. {HANDS}
+- purpose: причина «всё, мне жарко» видна до реплики
+- shows: она тянет ворот худи; солнце; пот
+- yara: 0.50 0.35
+- time: day
+
+### yara_unzip
+Крупно: её рука тянет молнию худи вниз, под ним чёрный топ. Жарко.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/yara_flea docs/characters/yara/yara-face.png docs/characters/yara/yara-edge.png
+- prompt: {IRL} Close-up, the same girl and the same light grey zip hoodie as in the first image: from her chin to her waist. Her paint-stained hand pulls the zipper down in one move, the hoodie falls open and shows the fitted black sports crop top under it. A drop of sweat on her neck, sunlight, blurred flea market behind. Thin black manga motion lines along the zipper. Only her, nobody else. {HANDS}
+- purpose: «всё, мне жарко» — движение молнии, раскрытие наряда
+- shows: молния вниз; под худи чёрный топ
+- time: day
+
+### yara_reveal
+Раскрытие после переворота страницы: она завязывает худи рукавами на поясе, топ, пресс, солнце. Снизу, с его роста.
+- gen: ref, 832x1216
+- world: irl
+- refs: edge/yara_flea docs/characters/yara/yara-face.png docs/characters/yara/yara-full.png docs/characters/yara/yara-edge.png
+- prompt: {IRL} A tall vertical frame, slightly low camera angle. {YARA_DAY}. She stands in the sunny flea market alley and pulls the knot of the hoodie sleeves tight around her waist with both hands, head tilted, relaxed and confident, not posing for anyone; bright sunlight on her bare shoulders and her bare slim midriff, matte skin. Blurred stalls with helmets behind. Only her. {HANDS}
+- purpose: раскрытие наряда: спортивная, пресс; читатель видит то же, что он
+- shows: топ; пресс; худи на поясе
+- yara: 0.50 0.20
+- time: day
+
+### papik_red
+Крупно его лицо: красный, взгляд вниз (на её живот), стопка коробок у подбородка.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png edge/yara_flea
+- prompt: {IRL} Close-up of the young man from the first image behind the tall stack of helmet boxes he carries (the box edge under his chin), his face bright red, eyes wide and staring DOWN at something in front of him at waist height, mouth slightly open, a bead of sweat; sunny flea market blurred behind. {HANDS}
+- purpose: «…пресс.» — его триггер
+- shows: красное лицо; взгляд вниз; коробки у подбородка
+- papik: 0.50 0.40
+- time: day
+
+### boxes_slip
+Крупно: его пальцы разжимаются, верхние коробки съезжают со стопки.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/yara_flea docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Close-up of the young man's hands (silver watch on the LEFT wrist, black hoodie sleeves) holding the bottom of the tall stack of helmet boxes from the first image; his fingers have gone slack, the stack leans and the top two boxes slide off sideways into the air. Thin black manga motion lines along the falling boxes. Sunny flea market blurred. {HANDS}
+- purpose: коробки падают из-за того, что он завис
+- shows: пальцы разжались; верхние коробки съезжают
+- time: day
+
+### boxes_fallen
+Коробки лежат у его ног, шлем выкатился; она оглядывается через плечо с ухмылкой.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/yara/yara-edge.png edge/yara_flea docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The sunny flea market alley. {PIRL} stands frozen, red-faced, with empty hands raised awkwardly, the helmet boxes scattered on the ground around his feet, one helmet rolling out of a box, a small dust puff. In the foreground the girl from the first image ({YARA_DAY}) looks back at him over her bare shoulder with a sly smirk, one eyebrow up. {HANDS}
+- purpose: «бам» читается: коробки на земле у его ног; «чё завис?»
+- shows: коробки у его ног; шлем выкатился; она оглянулась
+- yara: 0.25 0.20
+- papik: 0.60 0.12
+- time: day
+
+### yara_snatch
+Ему звонит Ирина (видеозвонок), Яра выхватывает телефон с хитрой ухмылкой.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The same flea market and the same two people (the girl in the black sports top with the grey hoodie tied at her waist). She snatches the ringing phone out of his hand with a sly grin, holding it up away from him; he reaches after it, surprised. The phone screen faces away from the viewer. {HANDS} {IPHONE}
+- purpose: «дай. спорим, смущу?»
+- shows: она выхватывает его телефон
+- yara: 0.30 0.25
+- papik: 0.75 0.20
+- time: day
+
+### yara_wink
+Она держит его телефон как для селфи, на экране Ирина; через плечо подмигивает ему и прижимает палец к губам.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/yara/yara-edge.png docs/characters/irina/irina-face.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The sunny flea market. The girl from the first image ({YARA_DAY}) holds a phone at arm's length like for a selfie, the screen turned towards the viewer at an angle: a video call with the woman from the second image ({IRINA}, in burnt-orange work coveralls) who looks puzzled. The girl glances sideways at {PIRL} standing next to her, winks at him and presses a paint-stained finger to her lips, «shh», mischievous. He looks worried. {HANDS} {IPHONE}
+- purpose: «спорим, смущу?» — читатель знает, что дальше розыгрыш
+- shows: Ирина на экране; она подмигивает ему, палец у губ
+- yara: 0.45 0.20
+- papik: 0.75 0.18
+- time: day
+
+### yara_moan2
+Он сзади тянется к телефону, его ладонь легла ей на голый живот; она в камеру делает театрально блаженное лицо.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/yara_wink docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The same sunny flea market, the same two people. She holds the phone high up at arm's length, its camera on her face. He stands right behind her, reaching over her shoulder with one arm for the phone; his other hand has landed flat on her bare slim belly. She does NOT struggle and is NOT in pain: she looks into the phone camera with a theatrical blissful face — half-closed eyes, raised eyebrows, lips parted in a long exaggerated sigh, cheeks pink, clearly acting for the camera. His face is shocked and red. Two old men at a stall stare. {HANDS} {IPHONE}
+- purpose: стон в трубку — розыгрыш, а не борьба; его ладонь на её животе
+- shows: его ладонь на её животе; телефон высоко; её «блаженное» лицо в камеру
+- yara: 0.50 0.28
+- papik: 0.62 0.18
+- time: day
+
+### palm_belly
+Крупно: его ладонь на её голом животе, пальцы растопырены.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/yara_moan2 docs/characters/yara/yara-edge.png
+- prompt: {IRL} Extreme close-up from the first image: a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve) lying flat on a girl's bare slim soft belly (no abs, matte skin) just above the waistband of black cargo trousers and the knot of a light grey hoodie tied at her waist; the edge of a black sports crop top at the top of the frame. Warm sunlight. Nothing else. {HANDS}
+- purpose: «тёплая.» — он осознаёт, куда легла рука
+- shows: его ладонь на её животе
+- time: day
+
+### irina_shock
+Экран телефона: Ирина застыла с открытым ртом.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/irina/irina-face.png edge/yara_wink
+- prompt: {IRL} Close-up of a phone held up in a girl's paint-stained hand, the screen facing the viewer straight-on: a video call with the woman from the first image ({IRINA}, in burnt-orange work coveralls) frozen in shock, mouth wide open, a bite of sandwich halfway to her mouth. Sunny sky behind the phone. {HANDS} {IPHONE}
+- purpose: розыгрыш сработал: Ирина в шоке
+- shows: Ирина на экране, рот открыт
+- time: day
+
+### yara_far
+Он отскочил на два метра, руки вверх, красный; она сгибается от смеха с телефоном в руке.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/yara_moan2 docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The same flea market, the same two people. He has jumped two metres away from her, hands raised as if surrendering, bright red face; she is bent over laughing hard, holding the phone, its screen dark. She wears exactly the same clothes as in the first image: the black sports crop top, the light grey hoodie tied around her waist by its sleeves, loose black cargo trousers, white sneakers. {HANDS} {IPHONE}
+- purpose: «теперь она думает, что ты молодец»
+- shows: он отскочил; она смеётся
+- yara: 0.25 0.30
+- papik: 0.60 0.15
+- time: day
+
+### shawarma_napkins
+Шаурмичная: она двигает ему салфетку и маркер, сама уже держит свой.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Afternoon. A cheap shawarma kiosk by the market (its sign board is plain and blank, NO letters or words anywhere), a tiny plastic table outside with two shawarmas in paper. The girl ({YARA_DAY}; she wears ONLY the black sports crop top on top: bare shoulders, bare arms, bare midriff; the grey hoodie is NOT on her shoulders, it is knotted around her waist by its sleeves) and {PIRL} sit across the table from each other; she slides a paper napkin and a black marker across the table to him with one hand, holding her own marker and napkin in the other, a challenging grin; he looks at the marker, intrigued. {HANDS}
+- purpose: «рисуешь меня. я — тебя.» — общее у них: рисование
+- shows: салфетки и маркеры; она двигает ему
+- yara: 0.40 0.30
+- papik: 0.70 0.28
+- time: day
+
+### yara_draws
+Она рисует его: сосредоточенная, маркер над салфеткой, взгляд на него поверх руки.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/shawarma_napkins docs/characters/yara/yara-face.png
+- prompt: {IRL} Medium close-up of the girl from the first image at the shawarma table: she draws on a paper napkin with a black marker, fast confident strokes, her eyes up on the viewer (on him), focused, the tip of her tongue at the corner of her mouth, a loose strand over her face. Her bare shoulders, the black sports top. {HANDS}
+- purpose: она — художница в деле
+- shows: она рисует; смотрит на него
+- yara: 0.50 0.30
+- time: day
+
+### papik_draws
+Он рисует её: взгляд съехал вниз (на её живот), он старательно выводит линию.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/shawarma_napkins docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Medium close-up of the young man from the first image at the shawarma table drawing on a paper napkin with a black marker, very careful slow strokes; his eyes glance up from the napkin and DOWN, towards the waist of the girl opposite him (out of frame), cheeks pink, utterly concentrated. {HANDS}
+- purpose: он рисует её живот старательнее всего
+- shows: он рисует; взгляд на её талию
+- papik: 0.50 0.30
+- time: day
+
+### napkins_close
+Крупно две салфетки рядом на столе: её быстрый шарж (он с башней коробок), его тщательный набросок её, где пресс прорисован подробнее всего.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/shawarma_napkins docs/characters/yara/yara-edge.png
+- prompt: {IRL} Top-down close-up of the plastic table: two paper napkins side by side, each with a black marker drawing. LEFT napkin: a fast, loose, funny caricature of a skinny young guy with long bangs staggering under a huge tower of boxes, sweat drops. RIGHT napkin: a careful sketch of a girl with a messy bun in a sports crop top, her face only roughly outlined, but her belly drawn with much more care than the rest (a neat navel, careful soft shading), no abs. Two black markers, a shawarma wrapper. No letters, no signatures. {HANDS}
+- purpose: «пузо-то чё так старательно?» — видно, что он рисовал старательнее всего
+- shows: две салфетки; её шарж с коробками; его набросок с прорисованным прессом
+- time: day
+
+### napkin_pocket
+Она смеётся и прячет его салфетку в карман карго.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/shawarma_napkins docs/characters/yara/yara-edge.png
+- prompt: {IRL} The same shawarma table, the same two people. She wears ONLY the black sports crop top on top (bare shoulders, bare arms, bare midriff; the grey hoodie is knotted around her waist, NOT worn). She laughs, folding his napkin drawing and tucking it into the side pocket of her black cargo trousers; he, red-faced, holds her napkin (the caricature) and smiles at it. {HANDS}
+- purpose: она оставляет его рисунок себе
+- shows: она прячет салфетку в карман; он держит её шарж
+- yara: 0.25 0.30
+- papik: 0.65 0.28
+- time: day
+
+### garage_wide
+Ряд гаражей; её дверь вся в пробах аэрографа. Она ведёт его к двери.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/garage_mark docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Afternoon, bright autumn sun. A long row of old metal garages; one garage door is covered with colourful airbrush test strokes and drips (the door from the first image). The girl ({YARA_DAY}) walks towards it pulling {PIRL} by his hoodie sleeve; he carries two helmet boxes. Seen from a distance, both small in the frame. {HANDS}
+- purpose: новое место: её гараж
+- shows: ряд гаражей; дверь в краске; она тянет его за рукав
+- yara: 0.48 0.48
+- papik: 0.58 0.42
+- time: day
+
+### garage_push
+Она ладонью прижимает его спиной к двери гаража.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/garage_mark docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Medium shot at the paint-covered garage door from the first image. The girl ({YARA_DAY}) presses her open paint-stained palm flat on the young man's chest and pushes him back against the door, firm, serious, a thick white paint marker in her other hand; {PIRL} is pressed against the door, startled, arms down. {HANDS}
+- purpose: «стой ровно.» — она снова касается его
+- shows: её ладонь на его груди; он у двери
+- yara: 0.42 0.25
+- papik: 0.63 0.15
+- time: day
+
+### garage_mark
+Дверь её гаража (крашеный металл в разводах краски). Он стоит спиной к двери, она вплотную на носочках ведёт маркером черту над его головой.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Afternoon, bright autumn sun, a row of old garages; the garage door is painted metal covered with colourful airbrush test strokes and drips. SIDE VIEW, both in profile. {PIRL} stands with his back flat against the door, stiff, arms down, hands EMPTY, holding his breath, red-faced. The girl ({YARA_DAY}) stands pressed flat against him, front to front: her whole torso, her belly and her hips touch his body, like a tight hug without the arms, their faces a few centimetres apart, NO gap and NO daylight between their bodies anywhere. She is much shorter, so she rises high on her TIPTOES (heels lifted off the ground, clearly visible), her free hand braced on his shoulder for balance; her other paint-stained hand stretches up over his head and draws a short horizontal white line on the door with a thick white paint marker right above the top of his head. She looks up at the line, focused. Only she holds the marker. Helmet boxes on the ground nearby. {HANDS}
+- purpose: «маркер по металлу. не сотрёшь.» — без Ctrl+Z, телом
+- shows: гаражная дверь в краске; она на носочках вплотную; маркер над его головой
+- yara: 0.52 0.20
+- papik: 0.64 0.14
+- time: day
+
+### garage_stripe
+Он отошёл от двери; на двери белая полоска на высоте его макушки. Она закрывает маркер колпачком и улыбается.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/garage_mark docs/characters/yara/yara-edge.png
+- prompt: {IRL} The same paint-covered garage door. On the door, among the colourful strokes, ONE short horizontal white marker line at the height of a man's head stands out. The young man ({PIRL}) has stepped away from the door and looks back at the white line, surprised, touched; the girl ({YARA_DAY}) caps the white marker with a soft, warm, rare smile, looking at him, not at the line. {HANDS}
+- purpose: «твоя полоска.» — без Ctrl+Z
+- shows: белая полоска на двери; она закрывает маркер
+- yara: 0.60 0.25
+- papik: 0.38 0.15
+- time: day
+
+### walk_home_yara
+Он идёт домой один, коробка со шлемом под мышкой, белая краска на пальцах, улыбается.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png prologue/city
+- prompt: {IRL} Afternoon. {PIRL} walks alone down an ordinary street of panel blocks with yellow birches, a helmet box under one arm, white marker paint on his fingers, smiling to himself and looking at the ONE phone in his other hand. Only ONE person in the picture. Light, warm. {HANDS} {IPHONE}
+- purpose: самый счастливый кадр дня; дальше её сообщение
+- shows: он один; коробка со шлемом; краска на пальцах; телефон
+- papik: 0.45 0.30
+- time: day
+
+## Ника: прогулка по видеосвязи (автор 2026-12-01)
+
+Маршрут NIKA. Она дома в общаге в Москве, он гуляет по своему городу с телефоном. Наряд на эту главу свой:
+до «мне жарко» — чёрное худи оверсайз с выцветшим котом, после — огромная старая белая футболка, сползающая с плеча.
+Страницы: двор → «мне жарко», камера в потолок, он отворачивается → (переворот) худи с лифчиком на лампе, она
+вернулась, он врезается в столб → витрина с бельём, «зайдём?» → она тянется к камере, кадр зависает.
+
+- define NIKA_DAY: the girl from the Nika reference: 22, messy shoulder-length dark ash-brown choppy bob with blunt bangs, now pinned up at the back with a claw clip, loose strands falling; grey-green eyes, sharp straight eyebrows, slight shadows under the eyes, small silver ring in one ear; black over-ear headphones around her neck; in her small Moscow dorm room (a cluttered shelf with books and a mug with a chipped handle, warm string lights, a desk lamp)
+- define NIKA_HOODIE: a black oversized hoodie with a small faded cat print on the chest
+- define NIKA_TEE: a huge old plain white t-shirt, the wide collar slipping off one bare shoulder, no bra strap visible, her hair still pinned up and a little dishevelled
+
+### nika_hot_screen
+Его телефон: Ника в чёрном худи красная, обмахивается ладонью.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/nika/nika-face.png edge/walk_call_nika
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, wearing {NIKA_HOODIE}; her face flushed and sweaty, she fans herself with one hand, squinting, annoyed by the heat. No interface text. {HANDS} {IPHONE}
+- purpose: «всё, мне жарко.» — причина видна
+- shows: Ника на экране, красная, обмахивается
+- time: day
+
+### nika_ceiling
+Его телефон: на экране потолок её комнаты с подвесной лампой (конус на проводе), по краю кадра смазанный рукав худи.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_hot_screen
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: the phone on her side was put down face up: the screen shows only a plain white dorm room ceiling with a cheap pendant lamp hanging from it on a cord: a bare-bulb lamp under a wide cone-shaped metal shade, the shade hanging free a little below the ceiling, and at the very edge of the screen a motion-blurred black sleeve flying past. Thin black manga motion lines on the screen. We see only the SCREEN side of his phone: no camera lenses, no camera bump anywhere in the picture. No interface text. {HANDS} {IPHONE}
+- purpose: она положила телефон, камера смотрит в потолок
+- shows: потолок на экране; смазанный рукав
+- time: day
+
+### papik_look_away
+Улица: он держит телефон на вытянутой руке вбок и отвернулся, зажмурился, красный; бабушка на лавке смотрит.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png prologue/city
+- prompt: {IRL} An ordinary autumn courtyard of grey panel blocks with yellow birches. {PIRL} stands holding his phone at arm's length off to the side, its screen turned away from him, while he has turned his head the other way with his eyes squeezed shut, bright red, stiff like a soldier. On a bench nearby an old woman in a headscarf stares at him suspiciously. Only these two people. {HANDS} {IPHONE}
+- purpose: «я и не смотрю!» — смешно: на экране всё равно потолок
+- shows: он отвернулся, зажмурился; бабушка смотрит
+- papik: 0.45 0.25
+- time: day
+
+### nika_lamp
+Его телефон: на экране подвесная лампа на проводе, на её абажуре-конусе висит чёрное худи с котом, из рукава свисает лямка лифчика.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_hot_screen edge/nika_ceiling
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: the same white dorm room ceiling and the same pendant lamp on its cord with the same cone-shaped shade as on the second image, but now the black oversized hoodie with the faded cat print was thrown up and hangs caught over the cone shade, draped down on both sides of it, the lamp swinging on its cord, and a thin white bra strap dangles out of one hoodie sleeve. Small swing motion lines. Funny, not explicit. No interface text. {HANDS} {IPHONE}
+- purpose: переворот страницы: худи сняла вместе с лифчиком, это видно по лямке; ничего голого
+- shows: худи на лампе; лямка лифчика
+- time: day
+
+### nika_back
+Его телефон: Ника вернулась в кадр в огромной белой футболке, сползшей с плеча, довольная.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_hot_screen docs/characters/nika/nika-face.png
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, now wearing {NIKA_TEE}; she is back in the frame, cooled down, relaxed and pleased with herself, a lazy sardonic half-smile, the frame cut at her collarbones. No interface text. {HANDS} {IPHONE}
+- purpose: «вот. лучше.» — тепло, по-домашнему
+- shows: она в белой футболке, плечо открыто
+- time: day
+
+### pole_bonk
+Улица: он идёт, уставившись в телефон, и врезается лбом в фонарный столб.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png prologue/city
+- prompt: {IRL} An ordinary autumn street of grey panel blocks with yellow birches. {PIRL} walks staring down into the phone in his hand with a dreamy red face and walks forehead-first into a metal lamp post: a small white impact burst at his forehead, his head snapping back, the phone still in his hand. Thin black manga motion lines. Only him. {HANDS} {IPHONE}
+- purpose: он засмотрелся — бум
+- shows: лоб в столб; вспышка удара
+- papik: 0.45 0.30
+- time: day
+
+### pole_after
+После столба: он держится за лоб, телефон у груди; из телефона смеётся Ника («смотри под ноги, гид»).
+- gen: ref, 832x1216
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png edge/pole_bonk
+- prompt: {IRL} The same street and the same metal lamp post as in the second image, a moment after the bump. {PIRL} stands next to the lamp post holding his red forehead with one hand, wincing, embarrassed, a big sweat drop; his other hand holds ONE phone at chest height. Phone in his hand: the screen is turned TOWARDS HIM, we see only the back of the phone with its camera bump. Nobody else, no screen visible. {HANDS} {IPHONE}
+- purpose: смех Ники звучит из телефона, ему стыдно
+- shows: он держится за лоб, телефон спиной к нам
+- papik: 0.45 0.25
+- time: day
+
+### vitrina_walk
+Он идёт по улице и болтает с Никой по фронталке; витрина с бельём у него за спиной, он её не видит.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png prologue/city
+- prompt: {IRL} A street of a small Russian town in autumn, a row of shop windows on the ground floor of a panel block. Front three-quarter view: {PIRL} walks towards the viewer along the pavement, relaxed, smiling, talking into his phone held up in one hand at face height in front of him (a video call on the front camera, the screen turned towards his face, we see the back of the phone). Right BEHIND HIM, over his shoulder, a lingerie shop window: three headless white mannequins in lacy lingerie sets (black, red, white), no signs, no letters. He has his back to the window and does not see it at all. Only him. {HANDS} {IPHONE}
+- purpose: витрина попала в кадр фронталки у него за спиной; он не при чём
+- shows: он идёт и болтает, витрина за спиной
+- papik: 0.55 0.30
+- time: day
+
+### vitrina_screen
+Его телефон: большая Ника хитро придвинулась к экрану; в маленьком окошке его камеры — манекены в белье.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_hot_screen edge/nika_back edge/vitrina_walk
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, wearing {NIKA_TEE}, leans close to her camera with a sly, delighted grin, one eyebrow up; in the small picture-in-picture window in the corner of the screen (his own camera view) the lingerie shop window with the mannequins from the third image is visible. No interface text. {HANDS} {IPHONE}
+- purpose: «о. зайдём?» — она видит, куда он навёл камеру
+- shows: Ника хитро; в окошке витрина
+- time: day
+
+### papik_swing
+Он резко отдёргивает телефон от витрины, красный.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png edge/vitrina_walk
+- prompt: {IRL} The same street and lingerie shop window as in the second image. {PIRL} jerks the phone away from the window towards the sky in panic, bright red, sweat drops, his other hand raised as if to say no. Thick black manga motion lines along the swinging phone. Only him. {HANDS} {IPHONE}
+- purpose: «это не я выбирал!»
+- shows: он отдёргивает телефон
+- papik: 0.50 0.25
+- time: day
+
+### nika_chin
+Его телефон: Ника подпёрла щёку рукой, мечтательно-нагло улыбается.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_hot_screen edge/nika_back
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, wearing {NIKA_TEE}, rests her cheek on her hand with a dreamy, cheeky half-smile, looking slightly aside as if imagining something. No interface text. {HANDS} {IPHONE}
+- purpose: «чёрное мне бы пошло.» — на грани
+- shows: Ника подпёрла щёку
+- time: day
+
+### papik_walk_off
+Он быстро уходит от витрины, красный, телефон в руке; витрина остаётся позади.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png edge/vitrina_walk
+- prompt: {IRL} The same street and the same lingerie shop window as in the second image, now small in the background behind him. {PIRL} strides away from it fast towards the viewer, stiff, bright red, eyes fixed ahead, holding the phone up in front of his face (the screen turned to him, we see the back of the phone). Thin black manga speed lines behind him. Only him. {HANDS} {IPHONE}
+- purpose: «никуда мы не заходим»: он уводит её от витрины
+- shows: он уходит от витрины
+- papik: 0.50 0.25
+- time: day
+
+### nika_tease
+Его телефон: Ника хитро щурится, палец у подбородка, дразнит.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_chin docs/characters/nika/nika-face.png
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, wearing {NIKA_TEE}, narrows her eyes with a sly, teasing grin, one finger tapping her chin, head tilted, enjoying his panic. No interface text. {HANDS} {IPHONE}
+- purpose: «боишься, размер спросят?»
+- shows: Ника дразнит
+- time: day
+
+### papik_size
+Он на ходу, красный, потный, выпаливает лишнее.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/papik_walk_off docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Medium close-up of the same man on the same street as in the first image: he has stopped, bright red, a big manga sweat drop, eyes wide, mouth open mid-word as if he just blurted out something stupid, the phone in his hand in front of him (the screen turned to him, we see the back of the phone). {HANDS} {IPHONE}
+- purpose: «я и размера-то не знаю»
+- shows: он ляпнул
+- papik: 0.50 0.30
+- time: day
+
+### nika_secret
+Его телефон: Ника прикрыла рот ладонью, как для секрета, и манит пальцем.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_chin docs/characters/nika/nika-face.png
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, wearing {NIKA_TEE}, leans a little towards her camera, cups one hand beside her mouth as if about to tell a secret, and beckons with a finger of the other hand, eyes glinting, a soft playful smile. No interface text. {HANDS} {IPHONE}
+- purpose: «могу сказать. на ушко.» — мост к «ну-ка ближе»
+- shows: Ника манит секретом
+- time: day
+
+### nika_lean
+Его телефон: Ника тянется губами к камере, глаза закрыты.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_hot_screen edge/nika_back
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, wearing {NIKA_TEE}, leans right up to her camera with her eyes closed and her lips pursed as if for a kiss, her face filling the screen, teasing. No interface text. {HANDS} {IPHONE}
+- purpose: она дразнится, тянется к камере
+- shows: Ника тянется губами
+- time: day
+
+### nika_frozen
+Его телефон: тот же кадр завис, лицо в квадратиках пикселей, крутится кружок загрузки.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_lean
+- prompt: {IRL} The same close-up of the phone in his hand as in the first image, the same girl with pursed lips and closed eyes on the screen, but the video call has visibly FROZEN and broken: the picture on the screen is torn into big blocky square pixels of compression glitch (large mosaic blocks across her face), colour smears and a horizontal tear line, and a big white circular loading spinner (a ring of dots) sits in the centre of the screen over her face. No interface text, no letters. {HANDS} {IPHONE}
+- purpose: связь зависла на поцелуе
+- shows: застывший кадр; пиксели; кружок загрузки
+- time: day
+
+### papik_kiss
+Пока кадр завис, он зажмурился и тянет губы к экрану; прохожая с коляской остолбенела.
+- gen: ref, 832x1216
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png edge/papik_frozen
+- prompt: {IRL} The same street and the same woman with a pram as in the second image. SIDE VIEW, in profile: {PIRL} stands in the middle of the pavement, eyes squeezed shut, bright red, lips puckered in a clear kiss, pressing his lips to the glass screen of the phone he holds in both hands at face height (the screen turned to his face). A few metres behind him the woman with the pram has stopped dead and stares at him, horrified. Small manga sweat drops and a tiny pink heart near his lips. {HANDS} {IPHONE}
+- purpose: он поверил, что она тянется поцеловать, и тянется в ответ
+- shows: он целует телефон, прохожая в шоке
+- papik: 0.50 0.25
+- time: day
+
+### papik_frozen
+Он застыл посреди тротуара, уставившись в телефон; прохожие обходят его и косятся.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png prologue/city
+- prompt: {IRL} An ordinary autumn street of grey panel blocks. {PIRL} stands frozen in the middle of the pavement holding the phone close to his face with both hands, staring at the screen, bright red, mouth slightly open; passers-by walk around him and glance at him strangely, one woman with a pram, one man with a dog. {HANDS} {IPHONE}
+- purpose: он завис вместе с кадром
+- shows: он застыл; прохожие косятся
+- papik: 0.50 0.25
+- time: day
+
+### nika_normal
+Его телефон: связь вернулась, Ника обычная, недоумевает.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/nika_hot_screen edge/nika_back
+- prompt: {IRL} Close-up of ONE phone held upright in a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve), the screen facing the viewer straight-on and filling most of the frame; behind it a blurred autumn street of grey panel blocks with yellow birches. The screen shows a full-screen video call: {NIKA_DAY}, wearing {NIKA_TEE}, sits back from her camera, normal again, sharp and clear, one eyebrow raised in confusion, a mug with a chipped handle in her hand. No interface text. {HANDS} {IPHONE}
+- purpose: «что я пропустила?»
+- shows: Ника обычная, с кружкой
+- time: day
+
+## Мэй: видеозвонок, подарок (автор 2026-12-01)
+
+Маршрут MEI. Он дома, она в своём ателье в Сингапуре. Наряд на эту главу свой: мужская белая льняная рубашка
+оверсайз как рабочая, рукава закатаны, жёлтый сантиметр на шее, пучок, заколотый карандашом. Жакет, который она
+дошила, — ему (подарок первой, `mei-rework-direction`): тёмно-серый мужской бомбер. Страницы: «это тебе» → она
+примеряет его сама, «пока пахнет мной» → гляделки «кто моргнёт — пишет первым», шёпот «ты красивый», «моргнул!».
+
+- define MEI_DAY: the woman from the Mei reference: 25, sleek straight black hair twisted up into a messy bun held with a pencil, a few strands loose, almond dark eyes, light natural makeup, a real warm slightly tired smile, thin gold necklace; an oversized white men's linen shirt with the sleeves rolled up, a yellow tailor's measuring tape around her neck; in her small bright atelier (a dress form, rolls of fabric, a sewing machine, a lamp, a window with the evening lights of Singapore)
+- define MEI_JACKET: a dark charcoal-grey men's bomber jacket she sewed herself, too big for her
+
+### papik_bed_call
+Звонок Мэй: он сидит на кровати с телефоном и ждёт сюрприз.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-full.png edge/papik_pillow
+- prompt: {IRL} Daytime in the same small grey flat with the same unmade bed as in the second image. {PIRL} WITHOUT the hoodie, in a white tank top, sits cross-legged on the bed holding ONE phone in landscape in both hands, looking at it with a curious, expectant smile. Phone in his hand: the screen is turned TOWARDS HIM, we see only the back of the phone with its camera bump. Only ONE person. {HANDS} {IPHONE}
+- purpose: где мы и с кем: он ждёт сюрприз Мэй
+- shows: он на кровати с телефоном
+- papik: 0.50 0.28
+- time: day
+
+### mei_jacket_show
+Мэй во весь кадр у себя в ателье показывает бомбер, который сшила ему.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/mei/mei-face.png edge/mei_rules
+- prompt: {IRL} Full frame, no phone, no screen frame, no hands of the viewer: {MEI_DAY}, the same woman with the same messy bun with a pencil and the same atelier with the dress form, warm desk lamp and evening window as in the second image. She stands, seen down to her knees, holding up {MEI_JACKET} on a wooden hanger in front of her with both hands towards the viewer, proud and a little shy, a warm smile. Only ONE person.
+- purpose: подарок: куртка видна целиком
+- shows: Мэй с курткой на вешалке
+- mei: 0.55 0.22
+- phone: none
+- time: day
+
+### papik_me
+Он тычет себе в грудь: «мне?..»
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/papik_bed_call docs/characters/owner/papik-irl-full.png
+- prompt: {IRL} Medium close-up of the same man in the same white tank top in the same flat as in the first image: he points at his own chest with one finger, eyebrows raised, surprised and touched, a faint blush; the phone in his other hand. Phone in his hand: the screen is turned TOWARDS HIM, we see only the back of the phone with its camera bump. Only ONE person. {HANDS} {IPHONE}
+- purpose: подарок ему, он не верит
+- shows: он показывает на себя
+- papik: 0.50 0.30
+- time: day
+
+### mei_tryon
+Его телефон: Мэй надевает бомбер на себя, он ей велик, рукава закрывают ладони.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_rules docs/characters/mei/mei-face.png
+- prompt: {IRL} Close-up of ONE phone held in landscape in a young man's two hands (silver watch on the LEFT wrist, bare forearms), the screen facing the viewer straight-on and filling most of the frame; behind it his small grey flat, blurred. The screen shows a full-screen warm video call: the same woman in the same atelier as in the first image puts {MEI_JACKET} on over her white shirt: it is far too big for her, the sleeves hide her hands completely, she holds the sleeve ends up and laughs at the camera. Her hair stays twisted up in the messy bun held with a pencil, exactly as in the first image, NOT loose. No interface text. {HANDS} {IPHONE}
+- purpose: «примерю.» — она примеряет его вещь на себя
+- shows: бомбер велик; рукава до пальцев
+- time: day
+
+### mei_shoulder
+Его телефон: ворот бомбера сполз с её плеча, она уткнулась носом в воротник и смотрит в камеру из-под ресниц.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_tryon docs/characters/mei/mei-face.png
+- prompt: {IRL} Close-up of ONE phone held in landscape in a young man's two hands (silver watch on the LEFT wrist, bare forearms), the screen facing the viewer straight-on and filling most of the frame; behind it his small grey flat, blurred. The screen shows a full-screen warm video call: the same woman in the same too-big charcoal bomber jacket: the jacket and the wide white shirt collar have slid off one bare shoulder; she presses her nose into the jacket collar, breathing it in, and looks at the camera from under her lashes, a soft teasing smile. Warm, close, not explicit. We see only the SCREEN side of the phone: no camera lenses, no camera bump anywhere in the picture. Her hair stays twisted up in the messy bun held with a pencil, exactly as in the first image, NOT loose. No interface text. {HANDS} {IPHONE}
+- purpose: «пока пахнет мной.» — на грани, на расстоянии
+- shows: плечо открыто; нос в воротнике
+- time: day
+
+### mei_tease
+На экране Мэй в его куртке: воротник до носа, смеётся глазами, тычет в него пальцем.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_shoulder docs/characters/mei/mei-face.png
+- prompt: {IRL} The same close-up of the same phone in the same two hands as in the first image. On the screen the same woman in the same too-big charcoal bomber jacket and the same atelier: she pulls the jacket collar up to her nose and peeks over it with laughing, teasing eyes, pointing one finger at the viewer. Her hair stays in the same messy bun with a pencil. We see only the SCREEN side of the phone. {HANDS} {IPHONE}
+- purpose: она видит, что он покраснел
+- shows: Мэй в куртке дразнится
+- time: day
+
+### papik_pillow
+Он на кровати, красный, обнимает подушку, телефон перед собой.
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/owner/papik-irl-full.png prologue/room edge/mei_call_irl
+- prompt: {IRL} Daytime in the same small grey flat as in the second image. {PIRL} without the hoodie (white tank top) sits on his unmade bed hugging a pillow to his chest with one arm, the ONE phone in his other hand in front of him, his face bright red, steam puffs from his ears (manga style), speechless. Only ONE person. {HANDS} {IPHONE}
+- purpose: он не справился
+- shows: он с подушкой, красный
+- papik: 0.45 0.30
+- time: day
+
+### mei_rules
+Его телефон: Мэй, сняв бомбер, подпёрла подбородок кулаками и смотрит в камеру с вызовом.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_tryon docs/characters/mei/mei-face.png
+- prompt: {IRL} Close-up of ONE phone held in landscape in a young man's two hands (silver watch on the LEFT wrist, bare forearms), the screen facing the viewer straight-on and filling most of the frame; behind it his small grey flat, blurred. The screen shows a full-screen warm video call: {MEI_DAY}, the bomber jacket now hanging on the dress form behind her; she rests her chin on both fists close to the camera and stares straight into it with a playful challenge, eyebrows slightly raised. No interface text. {HANDS} {IPHONE}
+- purpose: «гляделки. кто моргнёт — пишет первым.»
+- shows: Мэй вызывающе смотрит в камеру
+- time: day
+
+### papik_stare
+Гляделки: он не моргает, глаза слезятся. Крупно; полоса с глазом — его кроп.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/papik_bed_call docs/characters/owner/papik-irl-full.png
+- prompt: {IRL} Close-up of the same man in the same white tank top in the same small grey flat as in the first image, face and shoulders: he stares straight at the phone he holds in both hands low in front of his chest, his BROWN eyes WIDE open, straining not to blink, watering, a bead of sweat on his temple, jaw tense. The same dark brown hair with long bangs. Phone in his hand: the screen is turned TOWARDS HIM, we see only the back of the phone with its camera bump. Only ONE person. {HANDS} {IPHONE}
+- purpose: гляделки: он держится
+- shows: он смотрит не моргая
+- papik: 0.50 0.35
+- time: day
+
+### mei_close
+Мэй придвинулась к камере: лицо во весь экран. Полоса с глазом — её кроп.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_rules docs/characters/mei/mei-face.png
+- prompt: {IRL} The same close-up of the same phone in the same two hands, the same blurred flat behind, as in the first image. On the screen the same woman with the same messy bun with a pencil, in the same warm lamp light with the same atelier blurred behind her, leans in very close to her camera: her face fills the screen from forehead to chin, eyes half-lidded, a soft knowing smile, lips slightly parted. We see only the SCREEN side of the phone. {HANDS} {IPHONE}
+- purpose: шёпот «ты красивый»
+- shows: её лицо во весь экран
+- time: day
+
+### papik_blink
+Он моргнул: зажмурился, вспыхнул.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/papik_stare
+- prompt: {IRL} Exactly the same framing, the same man, the same room and the same phone as in the first image, but now he blinks hard: eyes squeezed shut, face flushing bright red, a manga impact burst of lines around his head. {HANDS} {IPHONE}
+- purpose: он проиграл
+- shows: он зажмурился
+- papik: 0.50 0.35
+- time: day
+
+### mei_win
+Его телефон: Мэй откинулась назад и смеётся, торжествует, показывает на камеру.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_rules docs/characters/mei/mei-face.png
+- prompt: {IRL} Close-up of ONE phone held in landscape in a young man's two hands (silver watch on the LEFT wrist, bare forearms), the screen facing the viewer straight-on and filling most of the frame; behind it his small grey flat, blurred. The screen shows a full-screen warm video call: {MEI_DAY} leans back from the camera laughing in triumph, pointing at the camera with one finger, the bomber jacket on the dress form behind her. No interface text. {HANDS} {IPHONE}
+- purpose: «моргнул!» — значит, первым пишет он
+- shows: Мэй смеётся, показывает пальцем
+- time: day
+
+### mei_wish
+Желание: Мэй натягивает портновский сантиметр между руками.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_rules docs/characters/mei/mei-face.png
+- prompt: {IRL} The same close-up of the same phone in the same two hands as in the first image, and behind the phone the same blurred small grey flat as in the first image (indoors, NOT a street). On the screen the same woman in the same white shirt and the same atelier, the jacket on the dress form behind her: she leans back with a sly smile and holds her yellow tailor's measuring tape stretched tight between her two hands towards the camera. Same messy bun with a pencil. We see only the SCREEN side of the phone. {HANDS} {IPHONE}
+- purpose: желание: «сниму с тебя мерки»
+- shows: Мэй с сантиметром
+- time: day
+
+### papik_gulp
+Он сглатывает: «к-какие мерки?»
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/papik_stare
+- prompt: {IRL} Exactly the same framing, the same man, the same room and the same phone as in the first image, but now he gulps nervously, bright red, eyes darting sideways, a big manga sweat drop on his temple. {HANDS} {IPHONE}
+- purpose: он понял, о чём она
+- shows: он красный, сглатывает
+- papik: 0.50 0.35
+- time: day
+
+### mei_wink
+Мэй подмигивает, сантиметр у губ: «все.»
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/mei_wish docs/characters/mei/mei-face.png
+- prompt: {IRL} The same close-up of the same phone in the same two hands as in the first image, and behind the phone the same blurred small grey flat as in the first image (indoors, NOT a street). On the screen the same woman, closer to her camera: she winks, holding the end of the yellow measuring tape to her smiling lips like a finger saying "shh". Same messy bun with a pencil. We see only the SCREEN side of the phone. {HANDS} {IPHONE}
+- purpose: шёпот «все.»
+- shows: Мэй подмигивает с сантиметром
+- time: day
+
+### papik_fall
+Он падает спиной на кровать, телефон на груди, красный, счастливо смотрит в потолок.
+- gen: ref, 1216x832
+- world: irl
+- refs: edge/papik_bed_call docs/characters/owner/papik-irl-full.png
+- prompt: {IRL} The same small grey flat and the same unmade bed as in the first image, seen from above: {PIRL} WITHOUT the hoodie, in the white tank top, lies flat on his back on the bed, arms spread, the ONE phone face down on his chest, his face bright red, a dazed happy smile, staring at the ceiling, small manga steam puffs. Only ONE person. {HANDS} {IPHONE}
+- purpose: он не справился, но счастлив
+- shows: он лежит на кровати
+- papik: 0.50 0.40
 - time: day
 
 ## Манга: вечер и диспетчер задач
@@ -371,7 +1041,6 @@ E.7 «позови меня позови меня позови»: её лицо 
 `corridor_extra_door` и `hall_clock_*` в `EdgeLoop.cpp`, `date_*` и `phone_thumb` в `EdgeDay.cpp`, `pc_hot`, `hug_tea`,
 `remorse_floor_phone`, `remorse_floor_laptop`, `pc_cat_back` в `EdgeEvening.cpp`.
 
-
 ## Изуродованные двойники (`kuni_twin_1..8`, рука, без `###`)
 
 Не в `generate.py`: делаются `python3 -I tools/art/twin.py` (локальный SDXL **img2img без ресайза** из `kuni_sprite_empty`,
@@ -541,7 +1210,6 @@ E.10б «ну, починил же.» (reader review: мысль висела н
 - refs: docs/characters/kuni/kuni-maid.png
 - prompt: {EDIT_STYLE} Change only her tail. Her tail comes out from under the back of her skirt at her right hip and curves up close beside her body, its tip at the height of her elbow, never further from her side than her elbow; the whole tail stays inside the image, nothing touches the edges. It is a soft furry cat tail of exactly the same dark navy-blue as her hair, gradually turning the same muted sky-blue as the ends of her hair only at the very tip; matte, painted like her hair, not glowing, not neon, not cyan, never grey, never white. Exactly one tail, attached to her body. Her face, hair, ears, pose, folded hands, the golden bell on the choker and the dress stay exactly the same. The hair edges are clean dark navy, no white rim light and no white outline around her. Plain flat pure white background.
 - kuni: 0.50 0.15
-
 
 ## Волна w8 E (reader review full-w8-E, 2026-11-15)
 

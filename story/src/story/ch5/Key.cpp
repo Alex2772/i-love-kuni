@@ -71,7 +71,7 @@ Scene<> openFromThreshold(bool told) {
     co_await sfx("скр-р-р", Point { 0.6f, 0.85f });
     // he stays on the corridor side of the threshold: the room is hers today
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch5::papik_threshold, .focus = { 0.5f, 0.45f } });
-    if (told) co_await papik(Say { .text = "Заходи. Только ничего не трогай. Пока.", .at = Point { 0.55f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.72f, 0.24f } });   // on the white door, beside his head
+    if (told) co_await papik(Say { .text = "Заходи. Только ничего не трогай. Пока.", .at = Point { 0.55f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.275f } });   // on the white door, beside his head
     else co_await beat();
 }
 

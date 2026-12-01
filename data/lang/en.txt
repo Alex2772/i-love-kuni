@@ -7315,7 +7315,11 @@ en Then I figured relationships are a waste of time
 ru …ну, я так решил
 en …well, that's what I decided
 
-@ ch5/Vera.cpp:74 papik
+@ ch5/Vera.cpp:80 papik
+ru Она нормальная. Не думай. Просто мы не подошли друг другу.
+en She's fine. Don't think otherwise. We just weren't right for each other.
+
+@! ch5/Vera.cpp:74 papik
 ru Она нормальная. Не думай. Просто я был не тут.
 en She's fine. Don't think otherwise. I just wasn't here.
 
@@ -7347,7 +7351,15 @@ en Put it away, and it's over. I'm not ready.
 ru и не только про чашки, да?
 en and it's not just the cups, is it.
 
-@ ch5/Vera.cpp:141 papik
+@ ch5/Vera.cpp:136 papik
+ru «Не подошли» — это я красиво сказал.
+en “Weren't right for each other” is just the pretty version.
+
+@ ch5/Vera.cpp:137 papik
+ru Я был не тут. За стенкой, с работой.
+en I wasn't here. Walled off, with work.
+
+@! ch5/Vera.cpp:141 papik
 ru «Не тут» — это я за стенкой. С работой.
 en “Wasn't here” means walled off. With work.
 

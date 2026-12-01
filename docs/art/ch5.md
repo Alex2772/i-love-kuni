@@ -527,7 +527,7 @@
 - gen: edit floor_talk_day
 - refs: docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png
 - time: day
-- prompt: {EDIT_STYLE} The first image is the base: the same guest room in the same soft daylight, the same man and the same catgirl sitting side by side on the floor against the bed. Change the shot into a closer shot of the catgirl: her head and shoulders take the right two thirds of the frame. She is NOT alone (author 2026-12-01: he vanished from the close-ups): the man sits right next to her on the left, his shoulder, upper arm and the side of his black shirt fill the LEFT edge of the frame, cut by the frame edge, his face out of the frame. she has turned her face to him and looks him straight in the eye, chin slightly up, a small fang showing in a barely-there challenging half-smile, ears up, a faint blush. Her face exactly as in the second image, dark navy-blue hair with sky-blue ends, blue eyes, black choker with the small golden bell. Her uniform exactly as in the third image: short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs. {NOTEXT}
+- prompt: {EDIT_STYLE} The first image is the base: the same guest room in the same soft daylight, the same man and the same catgirl sitting side by side on the floor against the bed. Change the shot into a closer shot of the catgirl: her head and shoulders take the right two thirds of the frame. She is NOT alone (author 2026-12-01: he vanished from the close-ups): the man sits right next to her on the left, his shoulder, upper arm and the side of his black shirt fill the LEFT edge of the frame, cut by the frame edge, his face out of the frame. she sits UPRIGHT and straight, kneeling on the floor in seiza, her back straight against the bed, shoulders level and square to the camera, her body and head NOT tilted or leaning (author 2026-12-01: she sat crooked); only her head is turned a little to the left towards him, and she looks him straight in the eye, chin slightly up, a small fang showing in a barely-there challenging half-smile, ears up, a faint blush. Her face exactly as in the second image, dark navy-blue hair with sky-blue ends, blue eyes, black choker with the small golden bell. Her uniform exactly as in the third image: short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs. {NOTEXT}
 - avoid: 0.40 0.10 0.45 0.70
 - kuni: 0.62 0.40
 
@@ -546,6 +546,13 @@
 - time: day
 - prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
 - avoid: 0.20 0.15 0.60 0.45
+
+### two_cups_low_empty
+`two_cups_low_day` без людей по краям: «Открыть молча», он ещё в коридоре, она одна в комнате (автор 2026-12-01: «откуда колено? папика ещё нет в комнате»).
+- purpose: чашки, пока он рассказывает из-за двери; в комнате никого рядом с тумбочкой
+- gen: edit two_cups_low_day
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep the low camera, the nightstand, the two cups (one with lipstick), the curtains, the light and the framing exactly as they are. Change only this: remove the dark shapes at the left and right edges of the frame (a person's knee and shoulder): there is NOBODY next to the nightstand, only the empty room continues there — the wall wainscoting on the left behind the curtain, the carved bed foot on the right. {NOTEXT}
 
 ### two_cups_taken_day
 Дневной `two_cups_taken`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Её руки забирают чашки.

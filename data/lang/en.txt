@@ -7239,6 +7239,10 @@ en He keeps the key apart from the others.
 ru Носит. Но ни разу им не открыл.
 en Keeps it. But has never once used it.
 
+@ ch5/Key.cpp:89
+ru топ-топ
+en stomp-stomp
+
 @ ch5/Key.cpp:66
 ru Куня уже ждёт.
 en Kuni's already waiting.
@@ -12123,6 +12127,14 @@ en he didn't let go of the phone. i didn't pull my hand away. maybe that's enoug
 ru норм. ты?
 en fine. you?
 
+@ ch5/Vera.cpp:157
+ru Отправил.
+en Sent.
+
+@ ch5/Vera.cpp:159
+ru 14:14
+en 14:14
+
 @ ch5/Vera.cpp:161
 ru Отправил. Ответ приходит почти сразу.
 en Sent. The reply comes almost at once.
@@ -12163,6 +12175,14 @@ en He opens the door and steps back to the wall. Doesn't look inside.
 ru Иди. Я тут постою.
 en Go on. I'll wait here.
 
+@ ch5/Vera.cpp:41
+ru Она так и сидит там, внутри.
+en She is still sitting in there.
+
+@ ch5/Vera.cpp:59
+ru скри-ип
+en creeak
+
 @ ch5/Vera.cpp:83
 ru Ночь. Она так и сидит там, внутри. Он — в коридоре, спиной к косяку.
 en Night. She's still sitting in there. He's in the hall, back against the doorframe.
@@ -12178,6 +12198,14 @@ en none of your business.
 @ ch5/Key.cpp:18 kuni
 ru ок.
 en ok.
+
+@ ch5/Key.cpp:27
+ru Одну и ту же чашку. Очень долго.
+en The same cup. For a very long time.
+
+@ ch5/Key.cpp:32
+ru Утром она сидит у той двери. Спит.
+en In the morning she's sitting by that door. Asleep.
 
 @ ch5/Key.cpp:19
 ru Просто «ок». Она уходит на кухню. Он слышит, как она моет одну и ту же чашку очень долго.
@@ -12198,6 +12226,18 @@ en He silently brings a plaid. The one from the handle. Covers her shoulders. Sh
 @ ch5/Key.cpp:30 papik
 ru Всю ночь, что ли
 en All night, huh
+
+@ ch5/Key.cpp:37
+ru Тот самый плед, с ручки.
+en The same plaid, from the door handle.
+
+@ ch5/Vera.cpp:145
+ru Он ничего не рассказывает.
+en He tells her nothing.
+
+@ ch5/Vera.cpp:151
+ru Так они и сидят. Долго.
+en So they just sit there. For a long time.
 
 @ ch5/Key.cpp:34
 ru Он ничего не говорит. Достаёт ключ.

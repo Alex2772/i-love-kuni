@@ -122,6 +122,14 @@
 - avoid: 0.55 0.30 0.30 0.55
 - kuni: 0.64 0.45
 
+### door_hall_day
+`door_hall` при дневном свете: вся «Запертая комната» идёт днём (автор 2026-12-01: «004 должен быть день»).
+- gen: edit door_hall
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep the corridor, the doors, the paintings, the carpet, the catgirl, her pose, her hand on the door and the framing exactly as they are. Change only the light: bright midday daylight floods in from the window at the far end of the corridor and lights the walls and the carpet, the wall sconces are switched off, no dusk, no orange evening tint, no gloom. Her hair stays dark navy-blue with sky-blue ends. {NOTEXT}
+- avoid: 0.55 0.30 0.30 0.55
+- kuni: 0.64 0.45
+
 ### door_hall_night
 5.4 «Вера» сквозь дверь: «Ночь. Она так и сидит там, внутри. Он — в коридоре, спиной к косяку». Ночной коридор `door_hall`, но у двери не она (она в комнате), а он: сидит на полу спиной к косяку (ArtContinuity: время суток; на `door_hall` у двери стояла она).
 - gen: edit door_hall
@@ -319,6 +327,269 @@
 - refs: docs/characters/kuni/kuni-maid.png
 - prompt: {EDIT_STYLE} The first image is the base: keep his LEFT hand with the silver steel wristwatch and his black sleeve, the phone, the room and the framing exactly as they are. Change only this: the smartphone is now lying screen down on his open palm, and the small right hand of the catgirl from the second image lies gently over his hand and the phone, covering it. Her hand and her whole arm coming in from the lower right edge are completely bare skin from the fingertips through the wrist and forearm up to the shoulder: no sleeve, no cuff, no frill, no fabric of any kind on her arm. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.25 0.25 0.50 0.50
+
+## 5.2–5.3 Ключ и комната, раскадровка шире (автор 2026-12-01: события не влезали в страницы)
+
+- define KUNI_PUFF: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with SHORT PUFF SLEEVES ending in a white frill (bare forearms, no cuffs) and a black bow, white frilled apron, white frilled headband, black stockings
+
+### toast_slow
+Хики-гома страницы завтрака: он доедает тост долго, глаза в тарелку, на неё не смотрит (было плашкой «Он доедает тост. Долго.»).
+- purpose: он тянет время, не отвечает
+- gen: edit ch3/papik_kitchen
+- time: morning
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the man, his face, hair, black shirt, gold chain, the kitchen behind him, the morning light and the framing. Change only this: he holds a half-eaten slice of toast near his mouth in his right hand and slowly chews, his eyes cast down and to the side at the table, avoiding the eyes of someone in front of him; a heavy, closed, evasive face. A few crumbs on his fingers. {HANDS} {NOTEXT}
+- shows: тост у рта; взгляд вниз
+- avoid: 0.35 0.03 0.30 0.50
+- papik: 0.50 0.22
+
+### kuni_watch_wait
+Она ждёт ответа: подбородок на кулаках, смотрит на него (пауза вместо «Долго.»).
+- purpose: она ждёт, пока он жуёт
+- gen: edit ch1/kitchen_maid
+- time: morning
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the kitchen, the island, the grey rainy morning light, the catgirl's face, hair, ears, maid dress and the framing. Change only her pose: she now leans forward over the oak island on her elbows, her chin propped on both small fists, and stares patiently and pointedly to the right of the picture (at someone sitting there), ears pricked forward, tail raised behind her with its tip curled, lips pressed in a small knowing line. {HANDS} {NOTEXT}
+- avoid: 0.38 0.12 0.26 0.45
+- kuni: 0.50 0.40
+
+### key_table
+Мэкури-гома: он кладёт ключ на стол рядом с тарелкой, «бряк» (было «Потом достаёт из кармана ключ»).
+- purpose: ответ без слов: ключ на столе
+- gen: ref, 1216x832
+- time: morning
+- refs: ch5/key docs/locations/mansion/kitchen.webp docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up at table height on the long scrubbed oak kitchen island of the second image in grey rainy morning light: a white plate with toast crumbs and a cup of tea stand on the wood, and a man's LEFT hand (the silver steel wristwatch on this left wrist, the rolled black shirt sleeve) has just put down the old metal key ring with the one old copper key from the first image (worn oval head, small plain leather tag with no writing) beside the plate, his fingers still touching the ring. Thin black manga motion lines: a small impact burst where the key hits the wood. The kitchen behind out of focus. {HANDS} {NOTEXT}
+- shows: ключ на столе; тарелка с крошками
+- avoid: 0.30 0.35 0.40 0.40
+
+### stairs_up
+Дорога от кухни к двери (межпанелье: был скачок «завтрак → она уже у двери»). Они ПОДНИМАЮТСЯ: она взбегает вперёд, он идёт медленно, ключ в руке (автор 2026-12-01: на первой версии они спускались).
+- purpose: они поднимаются: она торопится, он тянет
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/mansion/hall.webp docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png ch5/key
+- prompt: New panel for the same anime manga. {STYLE} The white marble staircase of the entrance hall of the first image that curves up along the right wall, seen from the BOTTOM of the stairs looking UP the flight, bright daylight from the hall windows. Both people are going UP the stairs, away from the camera. {KUNI_PUFF} (the girl of the second image) is high up near the top landing, running upwards two steps at a time, her back to us, glancing back down over her shoulder with an impatient bright look, tail swinging. In the near foreground, on the lowest steps, {PAPIK} (the man of the third image) is seen from behind and a little from the side, climbing up slowly, one hand on the banister, shoulders down, head lowered, the old key ring from the fourth image hanging from his LEFT hand. Clearly upward movement: the steps rise away from the viewer. {HANDS} {NOTEXT}
+- avoid: 0.45 0.05 0.35 0.45; 0.10 0.40 0.40 0.60
+- kuni: 0.65 0.20
+- papik: 0.30 0.50
+
+### kuni_hand_hover
+«Только ничего не трогай»: её рука тянется к чашке со следом помады и замирает в сантиметре.
+- purpose: она хочет тронуть и не трогает
+- gen: edit two_cups
+- time: day
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the nightstand, the two dusty white cups on saucers, the faint lipstick mark, the shaft of window light and the framing. Change only this: a small slender girl's right hand comes in from the right edge of the frame (the black puff sleeve with its white frill just visible at the very edge, bare forearm) and reaches towards the cup with the lipstick mark, stopped a finger's width above its rim, the fingers slightly curled back, not touching. {HANDS} {NOTEXT}
+- shows: рука над чашкой не касается
+- avoid: 0.25 0.25 0.55 0.50
+
+### papik_threshold
+Он не входит: из комнаты на дверной проём, он на пороге, рука на косяке.
+- purpose: он стоит на пороге и не заходит
+- gen: edit papik_step_in
+- prompt: {EDIT_STYLE} The first image is the base: keep the room, the door wall, the open door, the corridor behind it, the daylight patches, the bed, the cups, the camera and the man's face, hair and clothes exactly as they are; no window appears in the frame. Change only his pose: he stands in the doorway on the CORRIDOR side of the threshold, not stepping in, one hand on the door frame, eyes on the floor of the room, jaw tight. {HANDS} {NOTEXT}
+- time: day
+- avoid: 0.38 0.10 0.25 0.80
+- papik: 0.50 0.30
+
+### candle_doorway
+Ночь, тот же проём: он сам принёс свечу (было плашкой «Свечу он принёс сам»).
+- purpose: ночью он приходит со свечой
+- gen: edit papik_threshold
+- time: night
+- prompt: {EDIT_STYLE} The first image is the base: keep the room, the door, the camera and the man exactly as they are. Change two things. 1) It is late night: no daylight, the window is dark, the room is almost black, the corridor behind him dim with one far sconce. 2) He now holds a single lit white candle in a small brass holder in his right hand at chest height, its warm orange glow lighting his face from below; his eyes look into the room at someone sitting on the floor, and he is stepping over the threshold now. {HANDS} {NOTEXT}
+- avoid: 0.38 0.10 0.25 0.80
+- papik: 0.50 0.30
+
+### floor_kuni_listen
+Она слушает его рассказ: крупно, уши опущены, взгляд в пол (реакция между репликами про Веру).
+- purpose: её реакция на рассказ
+- gen: edit floor_kuni_check
+- time: night
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the catgirl, her face, hair, ears, choker with the bell, the candlelit room and the framing. Change only her expression and gaze: she is quietly listening now, looking down and to the left at the floor, not at the viewer; her cat ears lowered sideways, her eyes soft and sad, her lips closed, no fang, no smile. {NOTEXT}
+- avoid: 0.25 0.10 0.50 0.70
+- kuni: 0.50 0.42
+
+### kuni_walks_away
+«Не твоё дело» — «ок.»: она уходит по коридору, спиной, хвост опущен.
+- purpose: она уходит, обиделась
+- gen: edit door_hall
+- time: day
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the corridor, the shut door, the light and the framing. Change only the catgirl: she has turned away from the door and walks away down the corridor towards its far end and the stairs, her back to the camera, smaller in the frame now, about a third of the way down the runner; her tail hangs low, her ears are flat back, her hands fisted at her sides. Nobody at the door. {NOTEXT}
+- avoid: 0.40 0.30 0.20 0.45
+- kuni: 0.50 0.45
+
+### kuni_wash_cup
+«Он слышит, как она моет одну и ту же чашку очень долго»: она у мойки, одна чашка под краном.
+- purpose: она моет одну чашку, долго
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/mansion/kitchen.webp docs/characters/kuni/kuni-maid.png
+- prompt: New panel for the same anime manga. {STYLE} The kitchen of the first image, the north side: the wide white ceramic sink with the brass tap under the window, grey daylight. {KUNI_PUFF} (the girl of the second image) stands at the sink, seen from behind and a little from the side, washing one single white cup under the thin running stream of the tap, slowly, both hands around it, her face in profile with an unfocused, hurt stare at nothing; ears down, tail hanging still. The rest of the dishes stand washed and dry in the rack beside her. {HANDS} {NOTEXT}
+- avoid: 0.40 0.15 0.30 0.70
+- kuni: 0.55 0.30
+
+### plaid_cover
+Утро: он укрывает её пледом (было плашкой). Плед тот же, бежевый, с ручки двери (ch5 kuni_plaid_door).
+- purpose: он укрывает её пледом
+- gen: edit kuni_at_door
+- time: morning
+- refs: docs/characters/owner/papik-dream-full.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the corridor, the door, the soft grey morning light, the sleeping catgirl, her pose, her closed eyes and the framing. Change only this: a man's two hands (the black shirt sleeves rolled to the elbows, the silver steel wristwatch on his LEFT wrist, as on the man of the second image) come in from the top left and gently lay a soft folded beige plaid blanket over her shoulders, tucking it around her. She keeps sleeping. {HANDS} {NOTEXT}
+- has: plaid
+- avoid: 0.55 0.35 0.30 0.45
+- kuni: 0.64 0.55
+
+### kuni_at_door_wake
+Бряк ключей будит её: глаза приоткрыты, смотрит на него снизу, плед на плечах.
+- purpose: она просыпается от звона ключей
+- gen: edit plaid_cover
+- time: morning
+- prompt: {EDIT_STYLE} The first image is the base: keep the corridor, the door, the light, the plaid over her shoulders and the framing. Change only this: the man's hands are gone from the frame; the catgirl has just woken, her eyes half-open and blinking, looking up and to the left at someone standing over her (off frame), one ear twitching up, her head lifted from her shoulder. {NOTEXT}
+- has: plaid
+- avoid: 0.55 0.35 0.30 0.45
+- kuni: 0.64 0.55
+
+### floor_talk_day
+«Не твоё дело»: днём они сидят на полу у кровати, не касаясь, телефона нет (floor_talk — ночь, свеча).
+- purpose: они сидят рядом весь день
+- gen: edit floor_talk
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep the guest room, the bed, both people, their poses, faces and clothes and the framing. Change two things. 1) It is daytime: soft neutral warm daylight from the curtained window fills the room, a shaft of light with floating dust, no candle anywhere, no phone glow; the colours of both people stay exactly as in the first image: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. 2) The man holds nothing: his phone is gone, his hands rest empty on his knees. {HANDS} {NOTEXT}
+- avoid: 0.30 0.10 0.45 0.85
+- papik: 0.36 0.24
+- kuni: 0.72 0.33
+
+### papik_wall
+«Открыть молча»: дверь открыта, он отошёл и стоит спиной к стене коридора, отвернувшись; она в проёме (было плашкой).
+- purpose: он открыл и отошёл к стене, внутрь не смотрит
+- gen: edit door_hall
+- time: day
+- refs: docs/characters/owner/papik-dream-full.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the corridor, the carpet, the walls, the light and the camera. Change this: the door of the guest room on the right now stands open inwards, warm dusty-pink light with floating dust spills from the room onto the runner; the catgirl stands in the open doorway, half turned back towards the corridor. {PAPIK} (the man of the second image) stands a step away from the door with his back pressed flat against the corridor wall, arms crossed, his head turned away from the open door towards the camera side, eyes down. {HANDS} {NOTEXT}
+- avoid: 0.55 0.30 0.30 0.55
+- kuni: 0.64 0.45
+
+### sleeve_tug
+«Открыть молча», ночь: дверь скрипит, её рука из проёма тянет его за рукав (было плашкой «Куня молча тянет его за рукав»).
+- purpose: она зовёт его внутрь без слов
+- gen: edit door_hall_night
+- time: night
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the night corridor, the sconces, the man sitting on the floor with his back to the door frame and the framing. Change only this: the door beside him has opened a little inwards, warm candle light spills out of the gap onto the carpet, and a small slender girl's hand (black puff sleeve with a white frill, bare forearm) reaches out of the gap and holds the rolled black sleeve of his shirt at the elbow, tugging it; he turns his head up towards the gap, surprised. {HANDS} {NOTEXT}
+- avoid: 0.55 0.30 0.30 0.55
+- papik: 0.79 0.57
+
+
+
+## 5.3 Вера днём (автор 2026-12-01)
+
+### floor_talk_sweat_day
+Дневной `floor_talk_sweat`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Его шок от сообщения.
+- gen: edit floor_talk_sweat
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
+- avoid: 0.30 0.10 0.45 0.85
+- papik: 0.36 0.20
+- kuni: 0.63 0.28
+
+### floor_talk_ask_day
+Дневной `floor_talk_ask`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). «Чё отвечать?»
+- gen: edit floor_talk_ask
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
+- has: bell
+- avoid: 0.30 0.10 0.45 0.85; 0.32 0.07 0.10 0.18; 0.66 0.17 0.08 0.15
+- papik: 0.37 0.16
+- kuni: 0.69 0.25
+
+### floor_talk_close_day
+Дневной `floor_talk_close`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Его лицо крупно.
+- gen: edit floor_talk_close
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
+- avoid: 0.166 0.100 0.834 0.900
+- papik: 0.500 0.386
+
+### floor_talk_down_day
+Дневной `floor_talk_down`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). «…ну, я так решил».
+- gen: edit floor_talk_down
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
+- avoid: 0.55 0.10 0.40 0.80
+- papik: 0.70 0.40
+
+### floor_kuni_check_day
+Дневной `floor_kuni_check`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Её лицо крупно, взгляд на него.
+- gen: edit floor_talk_day
+- refs: docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: the same guest room in the same soft daylight, the same man and the same catgirl sitting side by side on the floor against the bed. Change the shot into a closer shot of the catgirl: her head and shoulders take the right two thirds of the frame. She is NOT alone (author 2026-12-01: he vanished from the close-ups): the man sits right next to her on the left, his shoulder, upper arm and the side of his black shirt fill the LEFT edge of the frame, cut by the frame edge, his face out of the frame. she has turned her face to him and looks him straight in the eye, chin slightly up, a small fang showing in a barely-there challenging half-smile, ears up, a faint blush. Her face exactly as in the second image, dark navy-blue hair with sky-blue ends, blue eyes, black choker with the small golden bell. Her uniform exactly as in the third image: short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs. {NOTEXT}
+- avoid: 0.40 0.10 0.45 0.70
+- kuni: 0.62 0.40
+
+### floor_kuni_listen_day
+Дневной `floor_kuni_listen`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Она слушает.
+- gen: edit floor_talk_day
+- refs: docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: the same guest room in the same soft daylight, the same man and the same catgirl sitting side by side on the floor against the bed. Change the shot into a closer shot of the catgirl: her head and shoulders take the right two thirds of the frame. She is NOT alone (author 2026-12-01: he vanished from the close-ups): the man sits right next to her on the left, his shoulder, upper arm and the side of his black shirt fill the LEFT edge of the frame, cut by the frame edge, his face out of the frame. she listens to him with a quiet sad face, eyes lowered a little, ears slightly down. Her face exactly as in the second image, dark navy-blue hair with sky-blue ends, blue eyes, black choker with the small golden bell. Her uniform exactly as in the third image: short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs. {NOTEXT}
+- avoid: 0.40 0.10 0.45 0.70
+- kuni: 0.62 0.40
+
+### two_cups_low_day
+Дневной `two_cups_low`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Чашки с пола.
+- gen: edit two_cups_low
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
+- avoid: 0.20 0.15 0.60 0.45
+
+### two_cups_taken_day
+Дневной `two_cups_taken`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Её руки забирают чашки.
+- gen: edit two_cups_taken
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
+- avoid: 0.10 0.20 0.55 0.55
+
+### phone_close_day
+Дневной `phone_close`: вся «Запертая комната» идёт днём (автор 2026-12-01: «был день, а стал внезапно ночь»). Телефон крупно.
+- gen: edit phone_close
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep everything exactly as it is — the room, the people, their faces, poses, clothes, the objects, the camera and the framing. Change only the light: it is a bright overcast afternoon now, soft neutral daylight from the curtained windows fills the room, the candle is gone together with its warm glow, no night darkness and no blue night tint anywhere. The colours of the people stay exactly the same: her hair dark navy-blue with sky-blue ends, his hair dark chestnut-brown. {NOTEXT}
+- avoid: 0.300 0.000 0.475 1.000
+- screen: 0.3267 -0.2651 0.4092 1.5607
+
+### sleeve_tug_day
+Она затаскивает его в комнату («скри-ип», «Открыть молча» днём). Автор 2026-12-01: первая версия — маленькая фигурка за дверью, не видно, что она тянет; нужен средний план, где тянет явно.
+- purpose: она сама зовёт его внутрь: тянет за рукав из открытой двери
+- gen: ref, 1216x832
+- time: day
+- refs: data/img/ch5/papik_threshold.webp docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} The camera is INSIDE the dusty-rose guest room of the first image, low, a few steps from the door, looking out through the open doorway into the corridor (olive damask wall across the corridor, burgundy runner, daylight; sconces off). The white paneled door has swung INTO the room and stands open against the room's wall at the left edge of the frame. In the doorway, on the room side of the threshold, {KUNI_PUFF} (the girl of the second image) stands with her back half to us, leaning back with her whole weight, heels braced on the parquet, both small hands gripping the rolled black sleeve of the man's shirt at the forearm and pulling him INTO the room, tail up, a determined pouting profile. {PAPIK} (the man of the third image) was sitting on the corridor floor against the wall right outside the door: he is being dragged over the threshold by his arm, half off the floor, one hand on the corridor floor, surprised wide eyes looking up at her. Thin black manga motion lines along the pull, from the corridor into the room. {HANDS} {NOTEXT}
+- avoid: 0.20 0.25 0.70 0.55
+- kuni: 0.58 0.30
+- papik: 0.40 0.50
+
+### door_hall_sit
+«Открыть молча», днём: он сидит на полу в коридоре спиной к косяку закрытой двери, она внутри (дневной `door_hall_night`).
+- gen: edit door_hall_night
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base: keep the corridor, the doors, the carpet, the man sitting on the floor with his back against the door frame, his pose and the framing exactly as they are. Change only the light: it is daytime, bright soft daylight from the window at the end of the corridor, the sconces unlit, no night darkness, no line of light under the door. His hair stays dark chestnut-brown. {NOTEXT}
+- avoid: 0.55 0.30 0.30 0.55; 0.74 0.50 0.06 0.12
+- papik: 0.79 0.57
+
+### papik_step_in
+Днём он всё-таки заходит: переступает порог, смотрит на неё на полу (вместо ночного `candle_doorway`).
+- purpose: он входит в комнату
+- gen: ref, 1216x832
+- refs: docs/locations/mansion/guest_vera.webp docs/locations/mansion/corridor.webp docs/characters/owner/papik-dream-full.png
+- time: day
+- prompt: New panel for the same anime manga. {STYLE} The dusty-rose guest room of the first image, seen from the window wall: the windows are behind the camera, no window in the frame. Keep the room, the door wall, the open door, the corridor behind it, the daylight from behind the camera, the camera and the man's face, hair and clothes exactly as they are; no window appears in the frame. Change only his pose: he has stepped over the threshold into the room now, one foot on the parquet inside, his hand letting go of the door frame, his eyes lowered to someone sitting on the floor by the bed (off frame, lower left), a tired resigned face. {HANDS} {NOTEXT}
+- avoid: 0.38 0.10 0.25 0.80
+- papik: 0.50 0.30
 
 ## 5.4 Выгорание
 

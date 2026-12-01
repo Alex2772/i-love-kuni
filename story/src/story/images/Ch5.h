@@ -20,6 +20,7 @@ KN_IMAGE(ch5, choker_self);   // 5.1 «Отдать в руки»: she fastens i
 KN_IMAGE(ch5, key);             // his key ring, one old copper key
 KN_IMAGE(ch5, key_pocket);   // 5.2 «не твоё дело»: the ring with the key just out of his pocket
 KN_IMAGE(ch5, door_hall);       // the corridor, Kuni in front of the locked door
+KN_IMAGE(ch5, door_hall_day);   // door_hall by day («Запертая комната» is all day)
 KN_IMAGE(ch5, door_hall_night);   // door_hall at night (5.4 Вера through the door)
 KN_IMAGE(ch5, kuni_at_door);    // morning: she fell asleep on the floor against the door
 KN_IMAGE(ch5, kuni_at_door_ear);   // the same, one ear turned to the door: she listens to his laugh
@@ -31,6 +32,35 @@ KN_IMAGE(ch5, key_lock_turned);   // … turned
 KN_IMAGE(ch5, key_lock_dark);          // key_lock with his black sleeve: the white cuff was not his shirt (w24 d)
 KN_IMAGE(ch5, key_lock_turned_dark);   // … turned
 KN_IMAGE(ch5, vera_room_kuni);  // the open room in the morning light, Kuni in the middle of it, touching nothing
+// 5.2–5.3 the key and the room, wider (author 2026-12-01)
+KN_IMAGE(ch5, toast_slow);         // he chews the toast, eyes down, avoiding her
+KN_IMAGE(ch5, kuni_watch_wait);    // she leans on the island, chin on fists, waiting for his answer
+KN_IMAGE(ch5, key_table);          // his hand puts the key ring down by the plate: «бряк»
+KN_IMAGE(ch5, stairs_up);          // up the hall stairs: she runs ahead, he climbs slowly with the key
+KN_IMAGE(ch5, kuni_hand_hover);    // her hand stops above the lipstick cup, not touching
+KN_IMAGE(ch5, papik_threshold);    // he stands in the doorway of the room and does not come in
+KN_IMAGE(ch5, candle_doorway);     // night: he steps in with a candle
+KN_IMAGE(ch5, floor_kuni_listen);  // her face while he tells about Vera, ears down
+KN_IMAGE(ch5, kuni_walks_away);    // «ок.»: she walks off down the corridor
+KN_IMAGE(ch5, kuni_wash_cup);      // she washes one cup at the sink for a long time
+KN_IMAGE(ch5, plaid_cover);        // morning: his hands lay the plaid over her shoulders
+KN_IMAGE(ch5, kuni_at_door_wake);  // the keys wake her, the plaid on her shoulders
+KN_IMAGE(ch5, floor_talk_day);     // «не твоё дело»: on the floor by the bed in daylight, no phone
+KN_IMAGE(ch5, papik_wall);         // «открыть молча»: the door open, he with his back to the wall, she in the doorway
+KN_IMAGE(ch5, sleeve_tug);         // night: her hand out of the door tugs his sleeve
+// «Запертая комната» by day (author 2026-12-01)
+KN_IMAGE(ch5, floor_talk_sweat_day);
+KN_IMAGE(ch5, floor_talk_ask_day);
+KN_IMAGE(ch5, floor_talk_close_day);
+KN_IMAGE(ch5, floor_talk_down_day);
+KN_IMAGE(ch5, floor_kuni_check_day);
+KN_IMAGE(ch5, floor_kuni_listen_day);
+KN_IMAGE(ch5, two_cups_low_day);
+KN_IMAGE(ch5, two_cups_taken_day);
+KN_IMAGE(ch5, phone_close_day);
+KN_IMAGE(ch5, sleeve_tug_day);
+KN_IMAGE(ch5, door_hall_sit);
+KN_IMAGE(ch5, papik_step_in);
 // 5.3 Vera
 KN_IMAGE(ch5, two_cups);        // two cups on the nightstand, one with lipstick
 KN_IMAGE(ch5, two_cups_night);  // the same cups at deep night, one candle, no daylight

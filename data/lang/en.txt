@@ -7835,6 +7835,10 @@ en Oh, she read it. She'll answer any sec.
 ru 08:52
 en 08:52
 
+@ ch5/EdgeDay.cpp:237
+ru поехали на барахолку за шлемами. донесёшь
+en flea market, helmets. you're carrying
+
 @ ch5/EdgeDay.cpp:35
 ru мне на строительный за краской. поехали, донесёшь
 en gotta hit the hardware store for paint. come, you can carry it
@@ -7878,6 +7882,18 @@ en hold this. you're a coder, your hands are just for looks.
 @ ch5/EdgeDay.cpp:61 papik
 ru …не тяжело
 en …not heavy
+
+@ ch5/EdgeDay.cpp:27 yara
+ru всё, мне жарко.
+en okay, i'm hot.
+
+@ ch5/EdgeDay.cpp:29
+ru вжж
+en zzzip
+
+@ ch5/EdgeDay.cpp:37 papik
+ru …пресс.
+en …abs.
 
 @ ch5/EdgeDay.cpp:71
 ru 11:20
@@ -7963,6 +7979,26 @@ en try agian
 ru unsat
 en unsat
 
+@ ch5/EdgeDay.cpp:75 yara
+ru рисуешь меня. я — тебя.
+en you draw me. i draw you.
+
+@ ch5/EdgeDay.cpp:79 yara
+ru пузо-то чё так старательно?
+en why so much effort on the belly?
+
+@ ch5/EdgeDay.cpp:80 papik
+ru …анатомия.
+en …anatomy.
+
+@ ch5/EdgeDay.cpp:89 yara
+ru стой ровно.
+en stand still.
+
+@ ch5/EdgeDay.cpp:92 yara
+ru твоя полоска.
+en your stripe.
+
 @ ch5/EdgeDay.cpp:89
 ru Яра зовёт поесть. Сама. Не в его доставку, а в шаурмичную у рынка.
 en Yara asks him to eat. Herself. Not his delivery: the shawarma place by the market.
@@ -7970,6 +8006,10 @@ en Yara asks him to eat. Herself. Not his delivery: the shawarma place by the ma
 @ ch5/EdgeDay.cpp:96
 ru 15:05
 en 15:05
+
+@ ch5/EdgeDay.cpp:321
+ru руки у тебя не для красоты
+en those hands aren't just for show
 
 @ ch5/EdgeDay.cpp:96
 ru ну ты донёс. с меня шаурма
@@ -12579,6 +12619,70 @@ en voice message · 0:07
 ru Мэй присылает голосовое. По-русски, с её мягким «р»: «у меня для тебя сюрприз)».
 en Mei sends a voice message. In Russian, with her soft “r”: “I have a surprise for you :)”
 
+@ ch5/EdgeDay.cpp:168 papik
+ru ну, показывай.
+en okay, show me.
+
+@ ch5/EdgeDay.cpp:170 mei
+ru это тебе.
+en it's for you.
+
+@ ch5/EdgeDay.cpp:171 mei
+ru сама сшила.
+en made it myself.
+
+@ ch5/EdgeDay.cpp:173 papik
+ru мне?..
+en for me?..
+
+@ ch5/EdgeDay.cpp:175 mei
+ru примерю.
+en let me try it on.
+
+@ ch5/EdgeDay.cpp:182 mei
+ru пока пахнет мной.
+en while it still smells of me.
+
+@ ch5/EdgeDay.cpp:185 mei
+ru ты покраснел.
+en you're blushing.
+
+@ ch5/EdgeDay.cpp:192 mei
+ru гляделки.
+en staring contest.
+
+@ ch5/EdgeDay.cpp:193 mei
+ru проиграешь — желание.
+en lose and you owe me a wish.
+
+@ ch5/EdgeDay.cpp:197 mei
+ru ты красивый.
+en you're handsome.
+
+@ ch5/EdgeDay.cpp:200 mei
+ru моргнул!
+en you blinked!
+
+@ ch5/EdgeDay.cpp:201 mei
+ru с тебя желание.
+en you owe me a wish.
+
+@ ch5/EdgeDay.cpp:208 mei
+ru желание:
+en my wish:
+
+@ ch5/EdgeDay.cpp:209 mei
+ru когда прилечу — сниму с тебя мерки.
+en when i fly over, i'm taking your measurements.
+
+@ ch5/EdgeDay.cpp:211 papik
+ru к-какие мерки?
+en w-which measurements?
+
+@ ch5/EdgeDay.cpp:213 mei
+ru все.
+en all of them.
+
 @ ch5/EdgeDay.cpp:65
 ru Созвон с Мэй. Она показывает жакет, который дошила.
 en Call with Mei. She shows him a jacket she just finished sewing.
@@ -16115,6 +16219,82 @@ en is that your main skyscraper? five floors?
 ru девять. не позорь меня перед городом.
 en nine. don't embarrass me in front of the whole city.
 
+@ ch5/EdgeDay.cpp:104 nika
+ru не смотри.
+en don't look.
+
+@ ch5/EdgeDay.cpp:106 papik
+ru я и не смотрю!
+en i'm not looking!
+
+@ ch5/EdgeDay.cpp:114 papik
+ru …лампа одета.
+en …the lamp is dressed.
+
+@ ch5/EdgeDay.cpp:116 nika
+ru вот. лучше.
+en there. better.
+
+@ ch5/EdgeDay.cpp:119
+ru бум
+en bonk
+
+@ ch5/EdgeDay.cpp:121 nika
+ru смотри под ноги, гид.
+en watch your step, tour guide.
+
+@ ch5/EdgeDay.cpp:129 nika
+ru о. зайдём?
+en oh. shall we go in?
+
+@ ch5/EdgeDay.cpp:131 papik
+ru это не я выбирал!
+en i didn't pick this!
+
+@ ch5/EdgeDay.cpp:133 nika
+ru чёрное мне бы пошло.
+en black would suit me.
+
+@ ch5/EdgeDay.cpp:140 papik
+ru никуда мы не заходим.
+en we're not going in anywhere.
+
+@ ch5/EdgeDay.cpp:142 nika
+ru а чего так?
+en how come?
+
+@ ch5/EdgeDay.cpp:143 nika
+ru боишься, размер спросят?
+en scared they'll ask the size?
+
+@ ch5/EdgeDay.cpp:145 papik
+ru я и размера-то не знаю!
+en i don't even know the size!
+
+@ ch5/EdgeDay.cpp:147 nika
+ru могу сказать.
+en i could tell you.
+
+@ ch5/EdgeDay.cpp:148 nika
+ru на ушко.
+en in your ear.
+
+@ ch5/EdgeDay.cpp:156 nika
+ru ну-ка ближе.
+en come closer.
+
+@ ch5/EdgeDay.cpp:158 papik
+ru …зависла?
+en …she froze?
+
+@ ch5/EdgeDay.cpp:161 nika
+ru я вообще-то пошутила.
+en i was joking, you know.
+
+@ ch5/EdgeDay.cpp:162 papik
+ru я вообще-то тоже.
+en so was i, actually.
+
 @ ch5/EdgeDay.cpp:86
 ru Ника кладёт трубку первой: у неё пара. Пишет следом.
 en Nika hangs up first: she has class. Texts after.
@@ -18926,6 +19106,26 @@ en A clear panel with a sound below
 @ debug/Bubbles.cpp:26
 ru бжжж
 en bzzz
+
+@ ch5/EdgeDay.cpp:53 yara
+ru дай.
+en gimme.
+
+@ ch5/EdgeDay.cpp:55 yara
+ru спорим, смущу?
+en bet i can make you blush?
+
+@ ch5/EdgeDay.cpp:63 yara
+ru а-а-ах ♥
+en a-a-ah ♥
+
+@ ch5/EdgeDay.cpp:65 papik
+ru тёплая.
+en warm.
+
+@ ch5/EdgeDay.cpp:68 yara
+ru теперь она думает, что ты молодец.
+en now she thinks you're a good boy.
 
 @ debug/Bubbles.cpp:28
 ru …и только потом взгляд на телефон
@@ -25102,6 +25302,18 @@ en OKAY. DOOR. DOOR!
 @! ch5/NikaWatch.cpp:221
 ru бам
 en bam
+
+@ ch5/EdgeDay.cpp:42 yara
+ru чё завис? это топ, а не стриптиз.
+en why'd you freeze? it's a top, not a strip show.
+
+@ ch5/EdgeDay.cpp:49
+ru 11:12
+en 11:12
+
+@ ch5/EdgeDay.cpp:49
+ru видеозвонок
+en video call
 
 @! ch5/NikaWatch.cpp:222 fnafer
 ru закрыл.

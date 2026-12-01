@@ -1,6 +1,8 @@
 // E.1 «Хорошее утро», E.3 «Свидание, часть 1», E.6 «Свидание, часть 2» (docs/art/edge.md): Papik's good day,
 // manga, IRL ONLY (author's rule: Kuni is in the loop and does not see him, so no mansion and no workshop here). Nika
-// lives in Moscow: her best day is a walk through his city on a video call, they do not meet. Mei promises to fly in
+// lives in Moscow: her best day is a walk through his city on a video call, they do not meet. Yara's day is the longest,
+// in person, in her own outfit for the chapter (the black sports top, author 2026-12-01): the helmet flea market, «мне
+// жарко», the moan into Irina's call, the staring contest, his height on her garage door. Mei promises to fly in
 // «next month» (the hook for her project in chapter 8). The girl of his route (Nika / Yara / Mei) writes first. He looks into the chat with Kuni:
 // «прочитано 08:40» (she read it at once: her log in E.9 says so), silence, and he decides «занята, наверное». His side is
 // cut between her loops: the player sees both, the characters only their own (15:09: his erased draft beside her log).
@@ -13,6 +15,206 @@ using namespace kn;
 namespace sc = story::screens::edge;
 
 namespace story {
+
+namespace {
+
+/// E.3 Yara, page 1: the flea market, the heat, the zipper. The reveal waits for the page turn.
+Scene<> yaraFlea() {
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::edge::yara_flea, .focus = { 0.5f, 0.4f } });
+    co_await yara(Say { .text = "держи. ты ж кодер, у тебя руки для красоты.", .at = Point { 0.2f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.44f, 0.24f } });
+    co_await papik(Say { .text = "…не тяжело", .at = Point { 0.2f, 0.55f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.32f } });
+    panel({ .rect = { 0, 0.4f, 1, 0.28f }, .bg = img::edge::yara_hot, .focus = { 0.5f, 0.4f } });
+    co_await yara(Say { .text = "всё, мне жарко.", .at = Point { 0.18f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.35f } });
+    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::edge::yara_unzip, .focus = { 0.5f, 0.5f } });
+    co_await sfx("вжж", Point { 0.78f, 0.5f });
+}
+
+/// E.3 Yara, page 2: the reveal on the turn, his «…пресс.», the boxes slide off and land.
+Scene<> yaraReveal() {
+    page();
+    panel({ .rect = { 0.45f, 0, 0.55f, 0.65f }, .bg = img::edge::yara_reveal, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // what he sees: no words
+    panel({ .rect = { 0, 0, 0.45f, 0.325f }, .bg = img::edge::papik_red, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "…пресс.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.15f }, .tailAt = Point { 0.4f, 0.32f } });
+    panel({ .rect = { 0, 0.325f, 0.45f, 0.325f }, .bg = img::edge::boxes_slip, .focus = { 0.5f, 0.45f } });   // his fingers go slack: the boxes land with the sound
+    sound("clicker_down");
+    co_await sfx("бам", Point { 0.42f, 0.72f });
+    panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::edge::boxes_fallen, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "чё завис? это топ, а не стриптиз.", .at = Point { 0.44f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.3f, 0.26f } });
+}
+
+/// E.3 Yara, page 3: Irina calls, Yara takes the phone, the wink: the prank is announced to him and to the reader.
+Scene<> yaraCall() {
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.35f }, .bg = img::edge::phone_street, .focus = { 0.47f, 0.42f }, .zoom = 1.9f });
+    screen(sc::phone("11:12", { { "Ирина", "видеозвонок" } }));
+    sound("buzz");
+    co_await sfx("бжжж", Point { 0.8f, 0.86f });
+    panel({ .rect = { 0, 0, 0.5f, 0.35f }, .bg = img::edge::yara_snatch, .focus = { 0.4f, 0.4f }, .zoom = 1.3f });
+    co_await yara(Say { .text = "дай.", .at = Point { 0.42f, 0.1f }, .tailAt = Point { 0.28f, 0.2f } });
+    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::edge::yara_wink, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "спорим, смущу?", .kind = BubbleKind::WHISPER, .at = Point { 0.15f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.33f, 0.25f } });
+}
+
+/// E.3 Yara, page 4: the moan on the turn, his palm on her belly, Irina's face, his jump. The chat with Kuni is the
+/// caller's panel, bottom left.
+Scene<> yaraMoan() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::edge::yara_moan2, .focus = { 0.5f, 0.4f } });
+    co_await yara(Say { .text = "а-а-ах ♥", .at = Point { 0.15f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.38f, 0.25f } });
+    panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.25f }, .bg = img::edge::palm_belly, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "тёплая.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.2f }, .tailAt = Point { 0.6f, 0.4f } });
+    panel({ .rect = { 0, 0.45f, 0.5f, 0.25f }, .bg = img::edge::irina_shock, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // her face says it
+    panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = img::edge::yara_far, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "теперь она думает, что ты молодец.", .at = Point { 0.45f, 0.14f }, .width = 0.4f, .tailAt = Point { 0.36f, 0.36f } });
+}
+
+/// E.6 Yara, page 5: they draw each other on napkins (what they have in common).
+Scene<> yaraNapkins() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::edge::shawarma_napkins, .focus = { 0.5f, 0.5f } });
+    co_await yara(Say { .text = "рисуешь меня. я — тебя.", .at = Point { 0.15f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.3f, 0.3f } });
+    panel({ .rect = { 0.5f, 0.36f, 0.5f, 0.26f }, .bg = img::edge::yara_draws, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.36f, 0.5f, 0.26f }, .bg = img::edge::papik_draws, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0.4f, 0.62f, 0.6f, 0.38f }, .bg = img::edge::napkins_close, .focus = { 0.5f, 0.5f } });
+    co_await yara(Say { .text = "пузо-то чё так старательно?", .at = Point { 0.82f, 0.12f }, .width = 0.25f, .tailAt = Point { 0.95f, -0.05f } });
+    co_await papik(Say { .text = "…анатомия.", .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.05f, 1.05f } });
+    panel({ .rect = { 0, 0.62f, 0.4f, 0.38f }, .bg = img::edge::napkin_pocket, .focus = { 0.35f, 0.45f }, .ignoreValidationErrors = true });   // she keeps his
+}
+
+/// E.6 Yara, page 6: her garage, «стой ровно», the marker over his head, «твоя полоска.»
+Scene<> yaraGarage() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::edge::garage_wide, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });   // a new place: seen whole
+    panel({ .rect = { 0.45f, 0.34f, 0.55f, 0.36f }, .bg = img::edge::garage_push, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "стой ровно.", .at = Point { 0.17f, 0.1f }, .width = 0.3f, .tailAt = Point { 0.33f, 0.22f } });
+    panel({ .rect = { 0, 0.34f, 0.45f, 0.36f }, .bg = img::edge::garage_mark, .focus = { 0.58f, 0.42f }, .zoom = 1.3f, .ignoreValidationErrors = true });   // close: no words
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::edge::garage_stripe, .focus = { 0.48f, 0.3f }, .zoom = 1.2f });   // the stripe over his head in the frame
+    co_await yara(Say { .text = "твоя полоска.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.62f, 0.4f } });
+}
+
+/// E.3 Nika, page 1: the yard, «мне жарко», the camera on the ceiling, he looks away anyway.
+Scene<> nikaHot() {
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::edge::walk_call_nika, .focus = { 0.5f, 0.4f } });
+    co_await narrate("Он показывает Нике свой двор.", Point { 0.85f, 0.12f });
+    co_await nika(Say { .text = "это что, ваш главный небоскрёб? пять этажей?", .at = Point { 0.14f, 0.15f }, .width = 0.24f, .tailAt = Point { 0.3f, 0.3f } });   // left of his face, from the phone
+    co_await papik(Say { .text = "девять. не позорь меня перед городом.", .at = Point { 0.15f, 0.72f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.55f } });
+    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::edge::nika_hot_screen, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "всё, мне жарко.", .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::edge::nika_ceiling, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "не смотри.", .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::edge::papik_look_away, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "я и не смотрю!", .kind = BubbleKind::SHOUT, .at = Point { 0.75f, 0.2f }, .tailAt = Point { 0.55f, 0.25f } });
+}
+
+/// E.3 Nika, page 2: on the turn the hoodie hangs on the lamp (the bra strap says the rest), she is back, he walks into
+/// a pole. The chat with Kuni is the caller's panel, bottom left.
+Scene<> nikaLamp() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::edge::nika_lamp, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "…лампа одета.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.8f }, .tailAt = Point { 0.1f, 1.05f } });
+    panel({ .rect = { 0.5f, 0.38f, 0.5f, 0.3f }, .bg = img::edge::nika_back, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "вот. лучше.", .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.38f, 0.5f, 0.3f }, .bg = img::edge::pole_bonk, .focus = { 0.5f, 0.4f } });
+    sound("clicker_down");
+    co_await sfx("бум", Point { 0.75f, 0.25f });
+    panel({ .rect = { 0.45f, 0.68f, 0.55f, 0.32f }, .bg = img::edge::pole_after, .focus = { 0.5f, 0.4f } });   // the phone's back to us: her laugh comes out of it
+    co_await nika(Say { .text = "смотри под ноги, гид.", .at = Point { 0.8f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.62f } });
+}
+
+/// E.6 Nika, page 3: the camera passes a lingerie window.
+Scene<> nikaWindow() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::edge::vitrina_walk, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // what her camera sees
+    panel({ .rect = { 0.5f, 0.36f, 0.5f, 0.32f }, .bg = img::edge::vitrina_screen, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "о. зайдём?", .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.36f, 0.5f, 0.32f }, .bg = img::edge::papik_swing, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "это не я выбирал!", .kind = BubbleKind::SHOUT, .at = Point { 0.3f, 0.16f }, .width = 0.56f, .tailAt = Point { 0.6f, 0.3f } });
+    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::edge::nika_chin, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "чёрное мне бы пошло.", .at = Point { 0.15f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.33f, 0.35f } });
+}
+
+/// E.6 Nika, page 4: he leads her away from the window; she teases him about sizes and offers to whisper it.
+Scene<> nikaSize() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::edge::papik_walk_off, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "никуда мы не заходим.", .at = Point { 0.82f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.62f, 0.28f } });
+    panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.33f }, .bg = img::edge::nika_tease, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "а чего так?", .at = Point { 0.22f, 0.08f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.25f } });
+    co_await nika(Say { .text = "боишься, размер спросят?", .at = Point { 0.2f, 0.78f }, .join = true, .width = 0.34f, .tailAt = Point { 0.22f, 0.08f } });
+    panel({ .rect = { 0, 0.34f, 0.5f, 0.33f }, .bg = img::edge::papik_size, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "я и размера-то не знаю!", .kind = BubbleKind::SHOUT, .at = Point { 0.28f, 0.84f }, .width = 0.62f, .tailAt = Point { 0.45f, 0.5f } });
+    panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::edge::nika_secret, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "могу сказать.", .at = Point { 0.84f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.66f, 0.3f } });
+    co_await nika(Say { .text = "на ушко.", .kind = BubbleKind::WHISPER, .at = Point { 0.17f, 0.35f }, .join = true, .tailAt = Point { 0.84f, 0.15f } });
+}
+
+/// E.6 Nika, page 5: she leans to the camera with her lips pursed, the call freezes on it; he believes it and kisses the
+/// phone in the middle of the street; the call comes back.
+Scene<> nikaFrozen() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::edge::nika_lean, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "ну-ка ближе.", .kind = BubbleKind::WHISPER, .at = Point { 0.15f, 0.2f }, .tailAt = Point { 0.33f, 0.35f } });
+    panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.3f }, .bg = img::edge::nika_frozen, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "…зависла?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.85f }, .tailAt = Point { 0.1f, 1.05f } });
+    panel({ .rect = { 0, 0.34f, 0.5f, 0.3f }, .bg = img::edge::papik_kiss, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });   // he leans in anyway
+    panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::edge::nika_normal, .focus = { 0.5f, 0.45f } });
+    co_await nika(Say { .text = "я вообще-то пошутила.", .at = Point { 0.84f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.68f, 0.3f } });
+    co_await papik(Say { .text = "я вообще-то тоже.", .at = Point { 0.15f, 0.8f }, .width = 0.26f, .tailAt = Point { 0.1f, 1.05f } });
+}
+
+/// E.3 Mei, page 1: the call; she shows him the jacket she sewed for him and tries it on herself.
+Scene<> meiGift() {
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::edge::papik_bed_call, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "ну, показывай.", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.3f, 1, 0.42f }, .bg = img::edge::mei_jacket_show, .focus = { 0.5f, 0.45f } });   // her whole, as he sees her
+    co_await mei(Say { .text = "это тебе.", .at = Point { 0.85f, 0.15f }, .tailAt = Point { 0.65f, 0.25f } });
+    co_await mei(Say { .text = "сама сшила.", .at = Point { 0.85f, 0.4f }, .join = true, .tailAt = Point { 0.85f, 0.15f } });
+    panel({ .rect = { 0.5f, 0.72f, 0.5f, 0.28f }, .bg = img::edge::papik_me, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "мне?..", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.72f, 0.5f, 0.28f }, .bg = img::edge::mei_tryon, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "примерю.", .at = Point { 0.82f, 0.1f }, .tailAt = Point { 0.6f, 0.25f } });
+}
+
+/// E.3 Mei, page 2: «пока пахнет мной», he does not cope, she sees it. The chat with Kuni is the caller's bottom row.
+Scene<> meiSmell() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::edge::mei_shoulder, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "пока пахнет мной.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.12f }, .width = 0.3f, .tailAt = Point { 0.35f, 0.3f } });
+    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::edge::papik_pillow, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });   // he did not cope
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::edge::mei_tease, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "ты покраснел.", .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
+}
+
+/// E.6 Mei, page 3: the staring contest; she wins with a whisper. The eye strips are crops of the close-ups below them.
+Scene<> meiStare() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.32f }, .bg = img::edge::mei_rules, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "гляделки.", .at = Point { 0.85f, 0.12f }, .tailAt = Point { 0.65f, 0.3f } });
+    co_await mei(Say { .text = "проиграешь — желание.", .at = Point { 0.15f, 0.25f }, .join = true, .width = 0.26f, .tailAt = Point { 0.85f, 0.12f } });
+    panel({ .rect = { 0.5f, 0.32f, 0.5f, 0.14f }, .bg = img::edge::mei_close, .focus = { 0.5f, 0.4f }, .zoom = 2.2f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.32f, 0.5f, 0.14f }, .bg = img::edge::papik_stare, .focus = { 0.5f, 0.3f }, .zoom = 2.2f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0.5f, 0.46f, 0.5f, 0.27f }, .bg = img::edge::mei_close, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "ты красивый.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.46f, 0.5f, 0.27f }, .bg = img::edge::papik_blink, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });   // he blinked
+    panel({ .rect = { 0, 0.73f, 1, 0.27f }, .bg = img::edge::mei_win, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "моргнул!", .at = Point { 0.15f, 0.2f }, .tailAt = Point { 0.33f, 0.35f } });
+    co_await mei(Say { .text = "с тебя желание.", .at = Point { 0.14f, 0.7f }, .join = true, .tailAt = Point { 0.15f, 0.2f } });
+}
+
+/// E.6 Mei, page 4: the wish: when she flies over, she takes his measurements. All of them.
+Scene<> meiWish() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::edge::mei_wish, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "желание:", .at = Point { 0.85f, 0.12f }, .tailAt = Point { 0.65f, 0.3f } });
+    co_await mei(Say { .text = "когда прилечу — сниму с тебя мерки.", .at = Point { 0.17f, 0.3f }, .join = true, .width = 0.32f, .tailAt = Point { 0.85f, 0.12f } });
+    panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.33f }, .bg = img::edge::papik_gulp, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "к-какие мерки?", .at = Point { 0.2f, 0.15f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.34f, 0.5f, 0.33f }, .bg = img::edge::mei_wink, .focus = { 0.5f, 0.45f } });
+    co_await mei(Say { .text = "все.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
+    panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::edge::papik_fall, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // he did not cope again, happily
+}
+
+}   // namespace
 
 Scene<> edgeMorning(edge::Route route) {
     pov(Pov::PAPIK);
@@ -32,7 +234,7 @@ Scene<> edgeMorning(edge::Route route) {
             co_await narrate("Ника пишет первой.", Point { 0.8782f, 0.0932f });
             break;
         case edge::Route::YARA:
-            screen(sc::phone("08:52", { { "Яра", "мне на строительный за краской. поехали, донесёшь" } }));
+            screen(sc::phone("08:52", { { "Яра", "поехали на барахолку за шлемами. донесёшь" } }));
             co_await narrate("Яра пишет первой. Она никогда никого не зовёт.", Point { 0.8699f, 0.1725f });
             break;
         case edge::Route::MEI:
@@ -47,66 +249,89 @@ Scene<> edgeDate1(edge::Route route) {
     pov(Pov::PAPIK);
     music("daily");
     page();
+    Rect phone { 0, 0.55f, 1, 0.45f };   // the chat with Kuni at 11:20
+    auto phoneArt = img::edge::phone_thumb;   // out in the street
     switch (route) {
         case edge::Route::NIKA:
-            panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::edge::walk_call_nika, .focus = { 0.5f, 0.4f } });
-            co_await narrate("Он показывает Нике свой двор.", Point { 0.85f, 0.1866f });
-            co_await nika(Say { .text = "это что, ваш главный небоскрёб? пять этажей?", .at = Point { 0.3f, 0.13f }, .width = 0.24f, .tailAt = Point { 0.18f, 0.2f } });   // between the phone and his face, not on it (reader review w10 d, both readers)
-            co_await papik(Say { .text = "девять. не позорь меня перед городом.", .at = Point { 0.29f, 0.47f }, .width = 0.28f, .tailAt = Point { 0.49f, 0.3f } });
+            co_await nikaHot();
+            co_await nikaLamp();
+            phone = { 0, 0.68f, 0.45f, 0.32f };   // under the pole: he checks Kuni's chat
             break;
         case edge::Route::YARA:
-            panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::edge::market_yara, .focus = { 0.5f, 0.4f } });
-            co_await narrate("Строительный рынок. Яра ставит ему на руки банку за банкой и молча ждёт, когда он скажет «тяжело».", Point { 0.833f, 0.6f }, 0.3f);   // on the shelves right of his head
-            co_await yara(Say { .text = "держи. ты ж кодер, у тебя руки для красоты.", .at = Point { 0.283f, 0.417f }, .width = 0.42f, .tailAt = Point { 0.3f, 0.25f } });
-            co_await papik(Say { .text = "…не тяжело", .at = Point { 0.433f, 0.617f }, .width = 0.24f, .tailAt = Point { 0.62f, 0.42f } });   // under hers: from the right it stood right of it (Story.NoBoxRightOfOrAboveAnEarlierOne)   // below her taller EN bubble, read after it (layout pass 3)
+            co_await yaraFlea();
+            co_await yaraReveal();
+            co_await yaraCall();
+            co_await yaraMoan();
+            phone = { 0, 0.65f, 0.5f, 0.35f };   // under her laugh: he looks at the phone after the call
             break;
         case edge::Route::MEI:
-            panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::edge::mei_call_irl, .focus = { 0.5f, 0.4f } });
-            co_await narrate("Созвон с Мэй. Она показывает жакет, который дошила.", Point { 0.8732f, 0.1806f });
-            co_await mei(Say { .text = "это для тебя. чтобы ты видел, чем я занимаюсь.", .at = Point { 0.17f, 0.72f }, .tailAt = Point { 0.15f, 0.4f } });
+            co_await meiGift();
+            co_await meiSmell();
+            phone = { 0, 0.7f, 1, 0.3f };   // under her «ты покраснел»: he checks Kuni's chat
+            phoneArt = img::edge::phone_bed;   // he is at home on his bed
             break;
     }
-    // his thumb on «прочитано 08:40»: he saw that she read it, and decided for her
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::edge::phone_thumb, .focus = { 0.5f, 0.46f }, .zoom = 1.5f });
+    // «прочитано 08:40» under his thumb (at home: the phone in his hand on the bed): he saw that she read it, and decided for her
+    panel({ .rect = phone, .bg = phoneArt, .focus = { 0.5f, 0.46f }, .zoom = 1.5f });
     screen(sc::phone("11:20", { { .from = "→ кунь", .text = "доброе", .mine = true }, { "", edge::READ_AT_0840 } }));
-    co_await narrate("Чат с Куней. Прочитано с утра. И ничего.", Point { 0.85f, 0.15f });
+    // the screen says «→ кунь доброе · прочитано 08:40»: the caption «Чат с Куней…» only repeated it
     co_await papik(Say { .text = "занята, наверное", .kind = BubbleKind::THOUGHT, .at = Point { 0.125f, 0.775f }, .tailAt = Point { 0.33f, 0.86f } });   // the trail to his hand: at the frame edge its dot hung in the page margin (w20 d)   // to the frame edge: at 1.05 the dots hung under the page (layout pass 3)
 }
 
 Scene<> edgeDate2(edge::Route route) {
     pov(Pov::PAPIK);
     music("daily");
+    switch (route) {
+        case edge::Route::NIKA:
+            co_await nikaWindow();
+            co_await nikaSize();
+            co_await nikaFrozen();
+            break;
+        case edge::Route::YARA:
+            co_await yaraNapkins();
+            co_await yaraGarage();
+            break;
+        case edge::Route::MEI:
+            co_await meiStare();
+            co_await meiWish();
+            break;
+    }
     page();
     const auto street = route == edge::Route::NIKA   ? img::edge::date_nika_street
-                        : route == edge::Route::YARA ? img::edge::date_yara_cafe
+                        : route == edge::Route::YARA ? img::edge::walk_home_yara
                                                      : img::edge::date_mei_arrivals;
     // the happiest frame of his story, then the message, then Kuni's chat: typed, erased
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = street, .focus = { 0.5f, 0.4f } });
+    // Mei's and Yara's days have no caption over the street: the message on the next panel says it, so the frame is
+    // lower (author 2026-12-01)
+    const bool captioned = route == edge::Route::NIKA;
+    const float top = captioned ? 0.4f : 0.3f;
+    const float row = (1 - top) / 2;
+    panel({ .rect = { 0, 0, 1, top }, .bg = street, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = !captioned });
     switch (route) {
         case edge::Route::NIKA: co_await narrate("Ника кладёт трубку первой: у неё пара. Пишет следом.", Point { 0.85f, 0.3f }); break;
         // between the two of them, off his face: in the corner it covered it (layout pass 1)
         // layout pass 2: top left over the blocks, above her waving hand: in the middle it sat on the art's face mark
-        case edge::Route::YARA: co_await narrate("Яра зовёт поесть. Сама. Не в его доставку, а в шаурмичную у рынка.", Point { 0.17f, 0.21f }, 0.34f); break;   // wider: at 0.28 the English column stood above the page top (layout pass 3)
-        case edge::Route::MEI: co_await narrate("Мэй пишет, что прилетит. В следующем месяце. Если «с одной штукой» всё получится.", Point { 0.85f, 0.3f }); break;
+        case edge::Route::YARA: break;   // the garage page said it all: the street alone
+        case edge::Route::MEI: break;   // «Мэй пишет, что прилетит…» repeated her message below (author 2026-12-01)
     }
     // closer, on the top of the screen where her message is: at 1.8 it was too small to read (reader review full-w5-E)
-    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::edge::phone_street, .focus = { 0.49f, 0.33f }, .zoom = 3.4f });   // 3.4: at 2.5 still too small (w24 d)
+    panel({ .rect = { 0.5f, top, 0.5f, row }, .bg = img::edge::phone_street, .focus = { 0.49f, 0.33f }, .zoom = 3.4f });   // 3.4: at 2.5 still too small (w24 d)
     switch (route) {
         case edge::Route::NIKA: screen(sc::phone("15:05", { { "nika", "спасибо за прогулку. я как будто правда там была" } })); break;
-        case edge::Route::YARA: screen(sc::phone("15:05", { { "Яра", "ну ты донёс. с меня шаурма" } })); break;
+        case edge::Route::YARA: screen(sc::phone("15:05", { { "Яра", "руки у тебя не для красоты" } })); break;
         case edge::Route::MEI: screen(sc::phone("15:05", { { "Мэй", "в следующем месяце прилечу к тебе. если с одной штукой всё получится)" } })); break;
     }
     // the draft is in the input line at the bottom of the screen: the close-up is on it
-    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::edge::phone_street, .focus = { 0.4744f, 0.6554f }, .zoom = 3.2689f });
+    panel({ .rect = { 0, top, 0.5f, row }, .bg = img::edge::phone_street, .focus = { 0.4744f, 0.6554f }, .zoom = 3.2689f * 0.3f / row });
     screen(sc::draft("15:09", "кунь, прикинь"));
     // the time said: the close-up crops the clock, and «В ту же минуту» below was measured against Mei's 15:05 (full-w7-E)
     // 15:09 split in two: he erases the draft (right, read first), and at that minute her log says it at home (left).
     // The monitor on the right was read before the erase (reader review w1 F), so the gesture fell apart
-    panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = img::edge::phone_street, .focus = { 0.5964f, 0.4973f }, .zoom = 1.9926f });   // the phone further left: the clouds on the right hid «→ кунь доброе» and «прочитано 08:40» (w34 d)
+    panel({ .rect = { 0.5f, top + row, 0.5f, row }, .bg = img::edge::phone_street, .focus = { captioned ? 0.5964f : 0.57f, 0.4973f }, .zoom = 1.9926f });   // the phone further left: the clouds on the right hid «→ кунь доброе» and «прочитано 08:40» (w34 d)
     screen(sc::draft("15:09", "⌫")); screenArea({ 0.4138f, 0.2177f, 0.151f, 0.485f });
     co_await papik(Say { .text = "неудобно как-то. про другую.", .kind = BubbleKind::THOUGHT, .at = Point { 0.77f, 0.28f }, .width = 0.42f, .tailAt = Point { 0.9f, 0.55f } });   // layout pass 1: at 0.15 it ran over the seam; the trail down to his fingers on the right, inside the frame: on its edge the dot hung in the page margin (w20 d)
     co_await papik(Say { .text = "вечером расскажу", .kind = BubbleKind::THOUGHT, .at = Point { 0.77f, 0.8f }, .join = true, .width = 0.42f, .noTail = true });   // one chain with the cloud above, one trail: in English the two touched like a misjoin (w17 d)
-    panel({ .rect = { 0, 0.7f, 0.5f, 0.3f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
+    panel({ .rect = { 0, top + row, 0.5f, row }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
     screen(sc::terminal({ "15:09  позови меня" }, 6)); screenArea({ 0.2f, 0.134f, 0.6f, 0.569f });
     screenArea({ 0.2f, 0.134f, 0.6f, 0.569f });   // the monitor is wider than the half panel: the line stays in the visible part
     co_await narrate("Тем временем дома.", Point { 0.32f, 0.84f }, 0.56f);   // layout pass 1: it ran out of the page bottom

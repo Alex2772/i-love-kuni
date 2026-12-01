@@ -21,13 +21,71 @@ KN_IMAGE(edge, hall_clock_0314);      // «Часы в холле: 03:14»
 KN_IMAGE(edge, hall_clock_0341);
 KN_IMAGE(edge, paper_real);           // E.5: inv1/paper with «я настоящая» already written on the slip
 KN_IMAGE(edge, date_nika_street);     // E.6 per route
-KN_IMAGE(edge, date_yara_cafe);
 KN_IMAGE(edge, date_mei_arrivals);
 KN_IMAGE(edge, phone_bed);            // E.1 IRL: his hand with the phone, morning, his bed
 KN_IMAGE(edge, phone_street);         // E.3/E.6 IRL: the same phone outside
 KN_IMAGE(edge, walk_call_nika);       // E.3 Nika: a walk through his city on a video call
-KN_IMAGE(edge, market_yara);          // E.3 Yara: the building market, he carries her paint
-KN_IMAGE(edge, mei_call_irl);         // E.3 Mei: the video call from his flat
+// Yara's day (docs/art/edge.md «Яра: день на барахолке»): her own outfit for the chapter, the black sports top
+KN_IMAGE(edge, yara_flea);            // the helmet flea market, the hoodie zipped up, one more box on his stack
+KN_IMAGE(edge, yara_hot);             // the heat: she pulls her collar, squints at the sun
+KN_IMAGE(edge, yara_unzip);           // her hand pulls the zipper down
+KN_IMAGE(edge, yara_reveal);          // after the page turn: the top, the abs, the hoodie knotted at her waist
+KN_IMAGE(edge, papik_red);            // his red face, the eyes down
+KN_IMAGE(edge, boxes_slip);           // his fingers go slack, the boxes slide
+KN_IMAGE(edge, boxes_fallen);         // the boxes at his feet, she looks back
+KN_IMAGE(edge, yara_snatch);          // she snatches his ringing phone
+KN_IMAGE(edge, yara_wink);            // Irina on the screen, the wink and «shh» to him
+KN_IMAGE(edge, yara_moan2);           // the moan into the camera, his palm on her belly
+KN_IMAGE(edge, palm_belly);           // close: his palm on her belly
+KN_IMAGE(edge, irina_shock);          // Irina on the screen, mouth open
+KN_IMAGE(edge, yara_far);             // he jumped away, she laughs
+KN_IMAGE(edge, shawarma_napkins);     // she slides him a napkin and a marker
+KN_IMAGE(edge, yara_draws);           // she draws him
+KN_IMAGE(edge, papik_draws);          // he draws her, the eyes on her waist
+KN_IMAGE(edge, napkins_close);        // the two drawings side by side
+KN_IMAGE(edge, napkin_pocket);        // she keeps his napkin
+KN_IMAGE(edge, garage_wide);          // the garage row, her painted door
+KN_IMAGE(edge, garage_push);          // her palm on his chest, his back to the door
+KN_IMAGE(edge, garage_mark);          // she on tiptoes, the marker over his head
+KN_IMAGE(edge, garage_stripe);        // the white stripe, she caps the marker
+KN_IMAGE(edge, walk_home_yara);       // he walks home alone, smiling
+// Nika's call walk (docs/art/edge.md «Ника: прогулка по видеосвязи»): her own outfit for the chapter
+KN_IMAGE(edge, nika_hot_screen);
+KN_IMAGE(edge, nika_ceiling);
+KN_IMAGE(edge, papik_look_away);
+KN_IMAGE(edge, nika_lamp);
+KN_IMAGE(edge, nika_back);
+KN_IMAGE(edge, pole_bonk);
+KN_IMAGE(edge, pole_after);
+KN_IMAGE(edge, vitrina_walk);
+KN_IMAGE(edge, vitrina_screen);
+KN_IMAGE(edge, papik_swing);
+KN_IMAGE(edge, nika_chin);
+KN_IMAGE(edge, papik_walk_off);
+KN_IMAGE(edge, nika_tease);
+KN_IMAGE(edge, papik_size);
+KN_IMAGE(edge, nika_secret);
+KN_IMAGE(edge, nika_lean);
+KN_IMAGE(edge, nika_frozen);
+KN_IMAGE(edge, papik_kiss);
+KN_IMAGE(edge, nika_normal);
+// Mei's call, the gift (docs/art/edge.md «Мэй: видеозвонок, подарок»)
+KN_IMAGE(edge, papik_bed_call);
+KN_IMAGE(edge, mei_jacket_show);
+KN_IMAGE(edge, papik_me);
+KN_IMAGE(edge, mei_tryon);
+KN_IMAGE(edge, mei_shoulder);
+KN_IMAGE(edge, papik_pillow);
+KN_IMAGE(edge, mei_tease);
+KN_IMAGE(edge, mei_rules);
+KN_IMAGE(edge, papik_stare);   // its eye crop is the staring strip
+KN_IMAGE(edge, mei_close);     // its eye crop is the staring strip
+KN_IMAGE(edge, papik_blink);
+KN_IMAGE(edge, mei_win);
+KN_IMAGE(edge, mei_wish);
+KN_IMAGE(edge, papik_gulp);
+KN_IMAGE(edge, mei_wink);
+KN_IMAGE(edge, papik_fall);
 KN_IMAGE(edge, home_door);            // E.8: he comes home, the PC roars, the cat on the floor
 KN_IMAGE(edge, remorse_face);         // E.9: he reads her log against his day
 KN_IMAGE(edge, remorse_floor);        // E.10a: on the floor by the PC, waiting for her to load

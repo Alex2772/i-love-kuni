@@ -49,10 +49,10 @@ Scene<> storyThroughDoor() {
     co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.5f, 0.2f }, .width = 0.6f, .tailAt = Point { 1.05f, 0.25f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::ch5::two_cups_low_day, .focus = { 0.5f, 0.35f } });
+    panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::ch5::two_cups_low_empty, .focus = { 0.5f, 0.35f } });   // nobody by the cups: he is in the corridor
     co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.82f, 0.25f }, .width = 0.25f, .tailAt = Point { 1.05f, 0.4f } });
     panel({ .rect = { 0, 0.28f, 1, 0.3f }, .bg = img::ch5::door_hall_sit, .focus = { 0.8f, 0.6f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "Она нормальная. Не думай. Просто я был не тут.", .at = Point { 0.3f, 0.35f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.5f } });
+    co_await papik(Say { .text = "Она нормальная. Не думай. Просто мы не подошли друг другу.", .at = Point { 0.3f, 0.35f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.5f } });
     // the door opens on its own frame: her hand pulls him in (author 2026-12-01: it was a caption)
     panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch5::sleeve_tug_day, .focus = { 0.5f, 0.45f } });
     sound("door");
@@ -77,7 +77,7 @@ Scene<> storyInTheRoom() {
     co_await beat();   // a click on the cups alone (Story.NoPanelIsPassedByTheCamera)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::floor_talk_down_day, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.22f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.52f, 0.55f } });
-    co_await papik(Say { .text = "Она нормальная. Не думай. Просто я был не тут.", .at = Point { 0.22f, 0.44f }, .join = true, .width = 0.34f, .tailAt = Point { 0.22f, 0.2f } });
+    co_await papik(Say { .text = "Она нормальная. Не думай. Просто мы не подошли друг другу.", .at = Point { 0.22f, 0.44f }, .join = true, .width = 0.34f, .tailAt = Point { 0.22f, 0.2f } });
 }
 
 /// «а чашки-то зачем оставил, а?» — «…не знаю» — «знаешь.»: each line on its speaker's own frame. `pause`: her long
@@ -118,7 +118,7 @@ Scene<> hisStory(bool throughDoor) {
     co_await askCups(true);
 }
 
-/// «Я был не тут» and the cups, said out loud: the answer to her «знаешь.» (wave 1 D). One chain per frame (author
+/// «Не подошли» taken back as «я был не тут», and the cups, said out loud: the answer to her «знаешь.» (wave 1 D). One chain per frame (author
 /// 2026-12-01).
 Scene<> whyCups() {
     page();
@@ -132,8 +132,10 @@ Scene<> whyCups() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch5::floor_talk_down_day, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "«Не тут» — это я за стенкой. С работой.", .at = Point { 0.22f, 0.18f }, .width = 0.32f, .tailAt = Point { 0.5f, 0.4f } });
-    co_await papik(Say { .text = "Она говорит, я киваю. Не слышу.", .at = Point { 0.2f, 0.55f }, .join = true, .width = 0.3f, .tailAt = Point { 0.22f, 0.18f } });
+    // after «знаешь.» the cliché gives way: «не подошли» was a nice word for «я был не тут» (the motif of Race, EpilogueJumpYara)
+    co_await papik(Say { .text = "«Не подошли» — это я красиво сказал.", .at = Point { 0.22f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "Я был не тут. За стенкой, с работой.", .at = Point { 0.2f, 0.45f }, .join = true, .width = 0.3f, .tailAt = Point { 0.22f, 0.13f } });
+    co_await papik(Say { .text = "Она говорит, я киваю. Не слышу.", .at = Point { 0.2f, 0.77f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.45f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch5::two_cups_low_day, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();
 }
@@ -157,8 +159,7 @@ Scene<> replied() {
     co_await narrate("Отправил.", Point { 0.14f, 0.8f }, 0.2f);
     panel({ .rect = { 0, 0.36f, 1, 0.36f }, .bg = img::ch5::phone_close_day, .focus = { 0.5267f, 0.5218f }, .zoom = 1.1256f });
     screen({ .kind = ScreenKind::PHONE, .title = "14:14", .notifications = {
-        { "Вера", "тоже. просто вспомнила. рада, что ты норм" },
-        { "Вера", "привет, как ты?" },
+        { "Вера", "тоже. просто вспомнила. рада, что ты норм" },   // her answer alone: above it the old message read as sent later (author 2026-12-01)
     } });
     screenArea(Rect { 0.329f, -0.1314f, 0.3994f, 1.306f });
     sound("buzz");

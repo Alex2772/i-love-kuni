@@ -56,6 +56,7 @@ KN_IMAGE(ch5, floor_talk_down_day);
 KN_IMAGE(ch5, floor_kuni_check_day);
 KN_IMAGE(ch5, floor_kuni_listen_day);
 KN_IMAGE(ch5, two_cups_low_day);
+KN_IMAGE(ch5, two_cups_low_empty);   // two_cups_low_day with nobody at the edges: he is still in the corridor
 KN_IMAGE(ch5, two_cups_taken_day);
 KN_IMAGE(ch5, phone_close_day);
 KN_IMAGE(ch5, sleeve_tug_day);

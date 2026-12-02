@@ -139,29 +139,6 @@ constexpr std::array TRIES {
 
 }   // namespace
 
-Scene<> edgeEve() {
-    // The cause of the loop, planted the evening before: the disk. Papik's POV; the alarm below is already hers.
-    pov(Pov::PAPIK);
-    page();
-    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::prologue::room, .focus = { 0.5f, 0.5f } });
-    // no memory of a film on the laptop: the frame is him alone at the desktop with the cat (reader review full-w5-E)
-    co_await narrate("Два дня назад. Вечер, когда она записала «тепло».", Point { 0.13f, 0.3f }, 0.22f);   // above his head, not on it; a column on the chair at the left, not a strip (w14 d)
-    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.5f } });
-    screen(sc::terminal({ "$ torrent add " + AString(edge::disk::FILE), edge::disk::MOVIE, "[##########--------]  54%", edge::disk::FREE_AT_HALF }, 10));
-    screenArea({ 0.2f, 0.134f, 0.639f, 0.569f });   // the monitor is wider than the panel: the text stays in the visible part
-    co_await narrate("Кинчик в 4K. Восемьдесят шесть гигов. Докачать осталось ровно столько, сколько свободно.", Point { 0.8529f, 0.7866f });
-    // co_await papik.think("Куне зайдёт. Как тогда.", Point { 0.5595f, 0.7786f });
-    co_await papik(Say { .text = "Влезет.", .at = Point { 0.302f, 0.7556f }, .tailAt = Point { 0.275f, 0.925f } });
-    page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::prologue::monitor });
-    screen(sc::terminal({ edge::disk::MOVIE, "[####################] 100%", edge::disk::FREE_AT_END }, 16));   // the name whole, not under the box
-    screenArea({ 0.2926f, 0.134f, 0.4061f, 0.569f });
-    co_await narrate("Влезло. Под ноль. Он засыпает под фильм.", Point { 0.8568f, 0.1373f });
-    // «ни Вера» in the all-caps font read as the word «вера» (reader review full-w6-E, both readers): the name is said whole
-    co_await narrate("Пока этого не знает никто.", Point { 0.15f, 0.8f });   // bottom left, where the eye leaves the page: bottom right it was not the last box read (w17 d)
-    pov(Pov::KUNI);
-}
-
 Scene<> edgeAlarm() {
     music("night_kuni");   // the last tender thing in the chapter: it breaks off when the diary stops taking entries
     page(Transition::FADE);   // time passes (w15: два дня спустя, ночь)
@@ -170,8 +147,8 @@ Scene<> edgeAlarm() {
     panel({ .rect = { 0.4f, 0, 0.6f, 0.5f }, .bg = img::inv3::kuni_phone, .focus = { 0.4f, 0.47f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.45f, 0.7f });   // the alarm is heard, not only said (reader review full-w7-E)
-    // two days on: «Ночь» right under «засыпает на середине» read as the movie night (reader review full-w8-E, both readers)
-    co_await narrate("Два дня спустя. Ночь. Он спит. Она нет. Будильник, как всегда.", Point { 0.78f, 0.15f }, 0.4f);
+    // no «два дня спустя»: the evening it counted from is gone, the disk is seeded in «Перегиб» (author 2026-12-02)
+    co_await narrate("Ночь. Он спит. Она нет. Будильник, как всегда.", Point { 0.78f, 0.15f }, 0.4f);
     panel({ .rect = { 0, 0, 0.4f, 0.5f }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f } });   // not silent: its box is on its own empty glass
     screen(sc::phone("03:14", { { "будильник", "проснись. подумай. напиши кому-нибудь." } }));
     // «карточка» was a word nobody had met yet (reader review full-w5-E, both readers): the alarm, as on the screen; the

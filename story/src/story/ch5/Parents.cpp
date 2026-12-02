@@ -121,7 +121,9 @@ Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair&
     if (std::holds_alternative<ch5::HairBrake>(hair)) {
         co_await narrate("Куня возвращается — забрать полотенце. Молча берёт и сушит ему голову. Злобно.", Point { 0.5f, 0.85f }, 0.92f);   // 0.85: at 0.8 its top lay on his chin (layout pass 3)   // low: at the top the four lines ran off the page and over her face (layout pass 1; pass 3: the head marks of towel_reverse_bare moved onto the faces)   // low: at the top the four lines ran off the page and over her face (layout pass 1)
     } else if (!std::holds_alternative<ch5::HairStay>(hair)) {
-        co_await narrate("Полотенце Куня всё-таки отбирает. Сушит сама.", Point { 0.3f, 0.8f }, 0.58f);   // low: their faces are at the top (layout pass 3); a column on her apron, not a strip (w13 c)
+        // she dries him herself after his «дальше я сам»: the frame shows it, a caption here was read before the call next to it
+        // (w1c, both readers)
+        co_await beat();
     }
 
     panel({ .rect = { 0, 0, 0.55f, 0.36f }, .bg = img::ch5::phone_speaker, .focus = { 0.5f, 0.5f } });   // left now, read second (w16 c)

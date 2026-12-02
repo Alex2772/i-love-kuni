@@ -37,18 +37,17 @@ Scene<> sorry() {
 
 Scene<> whoThen(bool byHand) {
     hisFace();
-    co_await papik(Say { .text = "А кто тогда?", .at = Point { 0.675f, 0.275f }, .width = 0.475f, .tailAt = Point { 0.45f, 0.4875f } });
-    herFace();
-    co_await narrate("Она открывает рот.", Point { 0.2659f, 0.85f });
-    if (!byHand) {
-        co_await narrate("Закрывает.", Point { 0.25f, 0.217f });   // clear below «открывает рот», no overlap (layout pass 2)
-        co_return;
-    }
+    co_await papik(Say { .text = "А кто тогда?", .at = Point { 0.675f, 0.275f }, .width = 0.475f, .tailAt = Point { 0.575f, 0.4625f } });
+    // her answer is two silent narrow frames, moment to moment: the lips part, then press shut (author 2026-12-01: show,
+    // not «Она открывает рот. Закрывает.»)
+    panel({ .rect = { 0.25f, 0, 0.25f, 0.45f }, .bg = img::ch5::kuni_answer_open, .focus = { 0.66f, 0.36f }, .zoom = 1.3f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0, 0.25f, 0.45f }, .bg = img::ch5::kuni_answer_shut, .focus = { 0.66f, 0.36f }, .zoom = 1.3f, .ignoreValidationErrors = true });
+    if (!byHand) co_return;
     // close to her already (Thresholds::whoThenByHand): she answers with an action, not a word (EDITS «Романтическая ветка», step 5)
     panel({ .rect = { 0, 0.45f, 1, 0.27f }, .bg = img::ch5::choker_hand, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Закрывает.", Point { 0.88f, 0.12f });
+    // co_await narrate("Закрывает.", Point { 0.88f, 0.12f });
     // co_await narrate("Закрывает. Молча берёт его руку и кладёт себе на шею. На чокер, под самый колокольчик.", Point { 0.82f, 0.2f }, 0.34f);   // the art shows it
-    co_await kuni(Say { .text = "вот кто.", .at = Point { 0.2f, 0.7f }, .tailAt = Point { 0.5f, 0.55f } });
+    co_await kuni(Say { .text = "вот кто.", .at = Point { 0.2f, 0.65f }, .width = 0.175f, .tailAt = Point { 0.4625f, 0.5125f } });
 }
 
 }   // namespace
@@ -75,7 +74,6 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
 
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch5::blanket_bed, .focus = { 0.5f, 0.42f }, .zoom = 1.4f });
     fx(Fx::VIGNETTE);
-    co_await narrate("Пауза.", Point { 0.9205f, 0.1204f });
     co_await kuni(Say { .text = "дочка — перебор", .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.525f, 0.6f } });
     co_await kuni(Say { .text = "я сама кого хочешь воспитаю~", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.27f, .tailAt = Point { 0.575f, 0.15f } });   // narrower: the English one was a strip (w20 c)
 

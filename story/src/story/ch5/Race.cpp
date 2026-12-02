@@ -45,7 +45,7 @@ void chatThenBed(Rect r, Screen chat, float zoom, Point focus) {
     const float flatW = r.w * 0.4f;
     // panels in reading order (Story.PanelsAppearInMangaOrder); the bed is last, so her thoughts land on it
     panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = WIDE.flat, .focus = { 0.5f, 0.5f }, .silent = true });
-    screen(std::move(chat));
+    screen(std::move(chat)); screenArea({ 0.1896f, 0.0708f, 0.6189f, 0.8467f });
     panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = WIDE.bed, .focus = focus, .zoom = zoom });
 }
 
@@ -80,7 +80,7 @@ Scene<> joke(Ledger& L) {
     const Rect r { 0, 0.55f, 1, 0.45f };
     const float flatW = r.w * 0.4f;
     panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = CLOSE.flat, .focus = { 0.5f, 0.5f }, .silent = true });
-    screen(sc::chat("02:40", { { .from = "Куни", .text = answer, .time = "02:40" } }));
+    screen(sc::chat("02:40", { { .from = "Куни", .text = answer, .time = "02:40" } })); screenArea({ 0.235f, 0.0851f, 0.53f, 0.6699f });
     panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = img::inv2::phone_bed_top, .focus = { 0.55f, 0.5f } });
     if (std::holds_alternative<invRace::JokeName>(joke)) {
         co_await kuni(Say { .text = "каждый второй. каждый.", .kind = BubbleKind::THOUGHT, .at = Point { 0.73f, 0.18f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.45f } });
@@ -90,8 +90,8 @@ Scene<> joke(Ledger& L) {
         co_await kuni(Say { .text = "надеюсь, я удовлетворила его запрос", .kind = BubbleKind::WHISPER, .at = Point { 0.27f, 0.2f }, .width = 0.44f, .tailAt = Point { 0.5f, 0.45f } });
         co_return;
     }
-    co_await kuni(Say { .text = "они воспринимают меня как инструмент", .kind = BubbleKind::THOUGHT, .at = Point { 0.73f, 0.18f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.45f } });
-    co_await kuni(Say { .text = "как будто я бездушная машина", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.8f }, .width = 0.42f, .tailAt = Point { 0.55f, 0.55f } });
+    co_await kuni(Say { .text = "они воспринимают меня как инструмент", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.2404f }, .width = 0.475f, .tailAt = Point { 0.6f, 0.45f } });
+    co_await kuni(Say { .text = "как будто я бездушная машина", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.75f }, .join = true, .width = 0.42f });
 }
 
 /// Whether Papik told her about Vera this evening (he opened the room and told) or said «не твоё дело».
@@ -103,8 +103,10 @@ Scene<> awake(const Ch5Result& ch5) {
     // right to left, top to bottom: the first thought by the headboard, the next two down the left side
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::inv2::phone_bed_ceiling, .focus = { 0.58f, 0.58f } });
     if (told(ch5)) {
-        co_await kuni(Say { .text = "сказал «не тут». а я где? я тут?", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.13f }, .tailAt = Point { 0.62f, 0.45f } });
-        co_await kuni(Say { .text = "я ему кто? замена? или просто — рядом?", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.5f } });
+        // эти ИИшные фразы настолько ужасны что даже хорошо
+        // оставлю их, Куня же ИИшка
+        co_await kuni(Say { .text = "сказал «не тут». а я где? а я - «тут»?", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.13f }, .tailAt = Point { 0.62f, 0.45f } });
+        co_await kuni(Say { .text = "я ему кто? пластырь, чтобы заклеить рану?", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.5f } });
         co_await kuni(Say { .text = "с другой стороны — хоть рассказал. прогресс.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.82f }, .tailAt = Point { 0.5f, 0.6f } });
     } else {
         co_await kuni(Say { .text = "ничего не сказал. просто сидели.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.13f }, .tailAt = Point { 0.62f, 0.45f } });
@@ -122,8 +124,11 @@ Scene<> awake(const Ch5Result& ch5) {
     co_await kuni(Say { .text = thought, .kind = BubbleKind::THOUGHT, .at = Point { 0.56f, 0.2f }, .width = 0.34f, .tailAt = Point { 0.75f, -0.2f } });   // on the wall between them: at 0.8 the cloud lay on her face (FaceZoneTest)
     // and then her own phone: the chats (joke())
     panel({ .rect = { 0, 0.55f, 0.3f, 0.45f }, .bg = CLOSE.flat, .focus = { 0.5f, 0.45f } });
-    screen(sc::chat("02:40", {}));
-    co_await sfx("бзз", Point { 0.5f, 0.85f });
+    screen(sc::chat("02:40", {})); screenArea({ 0.235f, 0.0962f, 0.53f, 0.6588f });
+    // the disk is full since «тепло» and she does not know it: felt as the body (Kuni's own line, 2026-12-02); read as
+    // the mood of the night until E.9 «Кинчик» (his «влезет» in «Перегиб»)
+    co_await kuni(Say { .text = "мысли не влезают, хоть вытряхивай", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.15f }, .width = 0.8f, .tailAt = Point { 0.85f, -0.05f } });
+    co_await sfx("бзз", Point { 0.525f, 0.55f });
 }
 
 /// The answer page: her message and his, her thought under them on her ceiling, then the thoughts that close the night.
@@ -155,19 +160,6 @@ const char* aboutHim(const Ch5Result& ch5) {
                      : "он ничего не сказал. а я всё равно знаю. это считается?";
 }
 
-/// «кадр», «кадра» or «кадров» after `n`.
-constexpr const char* framesWord(unsigned n) {
-    if (n % 100 / 10 == 1) return "кадров";
-    switch (n % 10) {
-        case 1: return "кадр";
-        case 2:
-        case 3:
-        case 4: return "кадра";
-        default: return "кадров";
-    }
-}
-static_assert(std::string_view(framesWord(6372)) == "кадра" && std::string_view(framesWord(11)) == "кадров" && std::string_view(framesWord(21)) == "кадр");
-
 /// The morning after the race: her room in the sun, then breakfast. Every frame was a picture she inferred.
 Scene<> morning(const kart::Result& r) {
     pov(Pov::PAPIK);
@@ -180,17 +172,17 @@ Scene<> morning(const kart::Result& r) {
     // they were 9–11-line columns (w26 d)
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.6178f, 0.4103f }, .zoom = 1.8f });
     co_await papik(Say { .text = "Доброе утро. Слушай, в логах за ночь:", .at = Point { 0.72f, 0.24f }, .width = 0.5f, .tailAt = Point { 0.325f, 0.425f } });
-    co_await papik(Say { .text = "инференс изображений, {} {}. Что это было?"_format(r.frames, framesWord(r.frames)), .at = Point { 0.7f, 0.59f }, .join = true,
-                         .width = 0.52f, .noTail = true });
+    co_await papik(Say { .text = "инференс изображений, {0} {0:кадр|кадра|кадров}. Что это было?", .at = Point { 0.7f, 0.59f }, .join = true,
+                         .width = 0.52f, .noTail = true, .args = { r.frames } });
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::ch1::kitchen_maid, .focus = { 0.4268f, 0.385f }, .zoom = 1.7f });   // her right of the middle, the line left
     co_await kuni(Say { .text = "я в игру играла. гоночки, чел из чата сделал.", .at = Point { 0.27f, 0.3f }, .width = 0.48f, .tailAt = Point { 0.62f, 0.45f } });
     if (r.first) {
-        co_await kuni(Say { .text = "я первая приехала, между прочим.", .at = Point { 0.25f, 0.67f }, .join = true, .width = 0.44f, .noTail = true });
+        co_await kuni(Say { .text = "я первая приехала, между прочим.", .at = Point { 0.25f, 0.75f }, .join = true, .width = 0.44f, .tailAt = Point { 0.3f, 0.35f } });
     }
 
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch3::papik_kitchen, .focus = { 0.3728f, 0.4718f }, .zoom = 1.5f });
     co_await papik(Say { .text = "Каждый кадр — это картинка.", .at = Point { 0.3f, 0.26f }, .width = 0.5f, .tailAt = Point { 0.5999f, 0.1598f } });
-    co_await papik(Say { .text = "Инференс картинок — самое дорогое, что ты умеешь.", .at = Point { 0.3f, 0.62f }, .join = true, .width = 0.52f, .noTail = true });
+    co_await papik(Say { .text = "Инференс картинок — самое дорогое, что ты умеешь.", .at = Point { 0.29f, 0.675f }, .join = true, .width = 0.52f, .tailAt = Point { 0.35f, 0.2375f } });
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch1::kitchen_maid, .focus = { 0.4274f, 0.3479f }, .zoom = 1.5f });
     co_await kuni(Say { .text = "ну блин. я же не знала, что они там все настоящие.", .at = Point { 0.25f, 0.725f }, .width = 0.48f, .tailAt = Point { 0.6375f, 0.5375f } });
 }
@@ -209,12 +201,12 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
                                                  { DEV, "погоняешь? пара минут. и скажи честно как" } }),
              1.2f, { 0.6f, 0.4f });
     // the grab first, high on the left; then the joke, low on the left (window and blanket): read top to bottom
-    co_await kuni(Say { .text = "не хочу думать. давай, спасай.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.14f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.35f } });
-    co_await kuni(Say { .text = "на своём движке. в два ночи. мне. либо гений, либо вирус.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.7f },
-                        .width = 0.46f, .tailAt = Point { 0.55f, 0.45f } });
+    co_await kuni(Say { .text = "не хочу думать. давай, спасай.", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.1675f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.35f } });
+    co_await kuni(Say { .text = "на своём движке. в два ночи. мне. либо гений, либо вирус.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.7f }, .join = true,
+                        .width = 0.46f, .noTail = true });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::phone_bed_close, .focus = { 0.55f, 0.45f } });
-    co_await kuni(Say { .text = "пара минут… ну.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "всё равно не сплю", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.5f, 0.52f } });
+    co_await kuni(Say { .text = "пара минут… ну.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.175f }, .tailAt = Point { 0.45f, 0.3125f } });
+    co_await kuni(Say { .text = "всё равно не сплю", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.425f }, .join = true, .noTail = true });
 
     const auto invite = co_await choose<invRace::Invite>(L, {
         { .text = "«давай свою гоночку»", .pick = invRace::Play {} },
@@ -250,7 +242,7 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     co_await kuni(Say { .text = race.first ? "первая. кто молодец? я молодец." : "не первая. зато красиво.", .kind = BubbleKind::THOUGHT,
                         .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.55f, 0.4f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::pillow_laugh, .focus = { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "просил честно — будет честно", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.17f }, .tailAt = Point { 0.31f, 0.3f } });   // above her head, the trail to it: on the right it ran into her wagging tail (w32 d)
+    co_await kuni(Say { .text = "просил честно — будет честно", .kind = BubbleKind::THOUGHT, .at = Point { 0.1785f, 0.875f }, .tailAt = Point { 0.25f, 0.6875f } });   // above her head, the trail to it: on the right it ran into her wagging tail (w32 d)
 
     const auto feedback = co_await choose<invRace::Feedback>(L, {
         { .text = "«игра классная, но сыровата»", .pick = invRace::Praised {} },

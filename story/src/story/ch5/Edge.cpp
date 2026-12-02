@@ -10,7 +10,6 @@ Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Resu
     co_await chapter({ .title = "⚠ На краю контекста", .pov = Pov::KUNI, .horror = true });
     const auto route = edge::routeOf(L.bonds, L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));   // with whom his day goes
     EdgeResult r { .route = route };
-    co_await edgeEve();                   // E.0а, the evening before: Papik downloads a huge movie, the disk fills up
     co_await edgeAlarm();                 // E.0, manga, night
     co_await edgeDiary(L, inv3, ch5);     // E.0б, the diary stops taking entries → the page slides down into the VN
     co_await edgeMorning(route);          // E.1, his good morning

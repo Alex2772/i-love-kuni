@@ -17,7 +17,7 @@ Scene<> notYourBusiness() {
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch5::door_hall_day, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "не твоё дело.", .at = Point { 0.83f, 0.15f }, .width = 0.26f, .tailAt = Point { 1, 0.15f } });   // he is the camera behind her: to the frame edge
-    co_await kuni(Say { .text = "ок.", .at = Point { 0.6069f, 0.1157f }, .tailAt = Point { 0.6528f, 0.2594f } });
+    co_await kuni(Say { .text = "ок.", .at = Point { 0.45f, 0.675f }, .tailAt = Point { 0.625f, 0.4625f } });
     // she walks off: a click on her back, the sink is the next frame
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.6f }, .bg = img::ch5::kuni_walks_away, .focus = { 0.5f, 0.45f }, .zoom = 1.4f, .ignoreValidationErrors = true });
     co_await beat();
@@ -58,7 +58,7 @@ Scene<> openAndStepAway() {
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch5::papik_wall, .focus = { 0.8f, 0.5f }, .zoom = 1.8f });
     co_await kuni(Say { .text = "а ты?", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.5f, 0.3f } });
     panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::ch5::papik_wall, .focus = { 0.17f, 0.5f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "Иди. Я тут постою.", .at = Point { 0.7f, 0.2f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await papik(Say { .text = "Иди. Я тут постою.", .at = Point { 0.45f, 0.6f }, .width = 0.6f, .tailAt = Point { 0.525f, 0.325f } });
 }
 
 /// «Открыть и рассказать» / «Не твоё дело»: the key turned by the player, the door, him on the threshold.
@@ -71,7 +71,7 @@ Scene<> openFromThreshold(bool told) {
     co_await sfx("скр-р-р", Point { 0.6f, 0.85f });
     // he stays on the corridor side of the threshold: the room is hers today
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch5::papik_threshold, .focus = { 0.5f, 0.45f } });
-    if (told) co_await papik(Say { .text = "Заходи. Только ничего не трогай. Пока.", .at = Point { 0.55f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.275f } });   // on the white door, beside his head
+    if (told) co_await papik(Say { .text = "Заходи. Только ничего не трогай. Пока.", .at = Point { 0.55f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.2875f } });   // on the white door, beside his head
     else co_await beat();
 }
 

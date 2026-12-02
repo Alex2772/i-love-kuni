@@ -121,6 +121,7 @@ KN_IMAGE(ch5, laptop_night_laugh);   // laptop_night, he laughs out loud
 KN_IMAGE(ch5, laptop_day);      // the same, in grey daylight (burnout is a day thing: the night is Kuni's)
 KN_IMAGE(ch5, overdo_study);    // day: Kuni at his shoulder teasing, he looks at the laptop
 KN_IMAGE(ch5, overdo_study_frozen);   // overdo_study, her smirk frozen, a sweat drop («это страшнее»)
+KN_IMAGE(ch5, overdo_laptop);   // over his shoulder by day: the Nika chat, then the torrent (seed of the full disk)
 KN_IMAGE(ch5, dosto_papik_ask);   // close-up of him at the laptop, the idle question
 KN_IMAGE(ch5, dosto_kuni_smug);   // close-up of her, the smug answer
 KN_IMAGE(ch5, dosto_hih);   // she giggles into her hand over his shoulder (the manpu of «хих»)
@@ -139,6 +140,8 @@ KN_IMAGE(ch5, fingers_hair);    // close-up: her fingers in his wet hair
 KN_IMAGE(ch5, bath_wash);       // she right behind him, her hands in the foam of his hair
 KN_IMAGE(ch5, bath_kneel_bare);   // bath_kneel with him shirtless (the author: hair is not washed in a shirt)
 KN_IMAGE(ch5, towel_head_bare);   // towel_head with him shirtless (the author: hair is not washed in a shirt)
+KN_IMAGE(ch5, jug_handoff_bare);   // «тормоз»: she pushes the jug into his hands and walks out (was a caption, full-w1)
+KN_IMAGE(ch5, bath_wash_long);   // «Остаться»: much later, the candle burnt down (was «Она моет дольше, чем нужно», full-w1)
 KN_IMAGE(ch5, towel_throw_bare);   // towel_throw with him shirtless (the author: hair is not washed in a shirt)
 KN_IMAGE(ch5, towel_reverse_bare);   // towel_reverse with him shirtless (the author: hair is not washed in a shirt)
 KN_IMAGE(ch5, towel_reverse_bare_gloom);   // towel_reverse_bare, gloom over her at «настоящую»
@@ -184,6 +187,8 @@ KN_IMAGE(ch5, kuni_sniff_twitch);   // the same, her tail lashing with motion li
 KN_IMAGE(ch5, blanket);         // evening: she tucks him in
 KN_IMAGE(ch5, blanket_bed);   // he lies fully on the bed under the blanket (the author: on `blanket` he hung over its edge)
 KN_IMAGE(ch5, blanket_kuni_face);   // her face over the bed, close, frozen at «ты мне как дочь»
+KN_IMAGE(ch5, kuni_answer_open);   // blanket_kuni_face, «а кто тогда?»: her lips part to answer
+KN_IMAGE(ch5, kuni_answer_shut);   // blanket_kuni_face, the next moment: lips pressed shut, eyes aside
 KN_IMAGE(ch5, bedroom_door);    // she leaves, the door stays open
 KN_IMAGE(ch5, bedroom_door_bed);   // he asleep in the bed while she leaves (the author: the bed was empty)
 KN_IMAGE(ch5, door_light);      // she is gone, a strip of warm light from the door, he looks at it
@@ -215,5 +220,9 @@ KN_IMAGE(ch5, plates_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, phone_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, hand_on_phone_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch5, bath_wash_lean_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch5, gift_parcel);   // 8.1б: the parcel «от Мэй», the perfume in a black box
+KN_IMAGE(ch5, gift_tag);   // 8.1б: the tag «от Мэй» close, on the box
+KN_IMAGE(ch5, gift_spray);   // 8.1б: he sprays it on his wrist
+KN_IMAGE(ch5, kuni_sniff_perfume);   // 8.1б: Kuni in the doorway smells someone else's perfume
 
 }   // namespace story::img::ch5

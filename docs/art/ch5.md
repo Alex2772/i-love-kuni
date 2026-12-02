@@ -201,7 +201,7 @@
 5.3: «Пыль висит в луче из окна. Куня стоит посреди комнаты и не трогает ничего.» Утро, в которое открыли дверь.
 - gen: edit door_open
 - refs: docs/characters/kuni/kuni-maid.png
-- prompt: {EDIT_STYLE} The first image is the base: keep the guest room, the open door with the brass lock and key in the foreground, the bed, the chair with the linen, the curtains, the shaft of morning light with floating dust and the framing exactly as they are. Change only this: {KUNI} (the girl from the second image) now stands in the middle of the room on the parquet, small in the frame, right inside the shaft of light with the dust floating around her, seen from behind three-quarters, her arms held close to her body, hands not touching anything, ears a little lowered, tail still. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The first image is the base: keep the guest room, the open door with the brass lock and key in the foreground, the bed, the chair with the linen, the curtains, the shaft of morning light with floating dust and the framing exactly as they are. Change only this: {KUNI_PUFF} (the girl from the second image, her uniform exactly as on it: short puffed black sleeves with a white frill at the shoulder, white collar with the black bow) now stands in the middle of the room on the parquet, small in the frame, right inside the shaft of light with the dust floating around her, seen from behind three-quarters, her arms held close to her body, hands not touching anything, ears a little lowered, tail still. {HANDS} {NOTEXT}
 - time: morning
 - avoid: 0.50 0.15 0.20 0.75
 - kuni: 0.58 0.22
@@ -570,15 +570,15 @@
 - screen: 0.3267 -0.2651 0.4092 1.5607
 
 ### sleeve_tug_day
-Она затаскивает его в комнату («скри-ип», «Открыть молча» днём). Автор 2026-12-01: первая версия — маленькая фигурка за дверью, не видно, что она тянет; нужен средний план, где тянет явно.
+Она затаскивает его в комнату («скри-ип», «Открыть молча» днём). Автор 2026-12-01: первая версия — маленькая фигурка за дверью, не видно, что она тянет; нужен средний план, где тянет явно. Автор 2026-12-02: дверь Веры тёмно-коричневая, как в door_hall_sit, не белая; в проёме — стена коридора напротив, не глубина коридора; Папик сидит в самом проёме, не в комнате.
 - purpose: она сама зовёт его внутрь: тянет за рукав из открытой двери
 - gen: ref, 1216x832
 - time: day
-- refs: data/img/ch5/papik_threshold.webp docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} The camera is INSIDE the dusty-rose guest room of the first image, low, a few steps from the door, looking out through the open doorway into the corridor (olive damask wall across the corridor, burgundy runner, daylight; sconces off). The white paneled door has swung INTO the room and stands open against the room's wall at the left edge of the frame. In the doorway, on the room side of the threshold, {KUNI_PUFF} (the girl of the second image) stands with her back half to us, leaning back with her whole weight, heels braced on the parquet, both small hands gripping the rolled black sleeve of the man's shirt at the forearm and pulling him INTO the room, tail up, a determined pouting profile. {PAPIK} (the man of the third image) was sitting on the corridor floor against the wall right outside the door: he is being dragged over the threshold by his arm, half off the floor, one hand on the corridor floor, surprised wide eyes looking up at her. Thin black manga motion lines along the pull, from the corridor into the room. {HANDS} {NOTEXT}
-- avoid: 0.20 0.25 0.70 0.55
-- kuni: 0.58 0.30
-- papik: 0.40 0.50
+- refs: data/img/ch5/papik_threshold.webp docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png data/img/ch5/door_hall_sit.webp
+- prompt: New panel for the same anime manga. {STYLE} The camera is INSIDE the dusty-rose guest room of the first image (its pink walls, white wainscot, parquet; take only the room from it, NOT its view through the door), low, a few steps from the door, facing the doorway STRAIGHT ON. SPATIAL LAYOUT, important: the door is in the side wall of a narrow corridor, so through the open doorway we see only the OPPOSITE WALL of the corridor, about two metres away, flat and parallel to the picture plane, filling the whole doorway: olive-green damask wallpaper above a white wainscot, one unlit brass sconce on it, a strip of the burgundy runner on the corridor floor at the bottom of the doorway. NO depth through the doorway: no long corridor running away, no vanishing point, no far window, no other doors. The door is the DARK BROWN varnished wooden paneled door of the fourth image, dark brown wood on both faces, NOT white; it has swung INTO the room and stands open against the pink wall at the left of the doorway. {PAPIK} (the man of the third image) sits ON THE THRESHOLD, IN the doorway itself, framed by the door frame: he was sitting there on the floor against the jamb, knees up; now he is being pulled, his body twisting towards the room, one hand on the floor of the threshold, his other arm stretched out towards her, surprised wide eyes looking up at her. Inside the room, a step from the doorway, {KUNI_PUFF} (the girl of the second image), in profile, leans back with her whole weight, heels braced on the parquet, both small hands gripping the rolled black sleeve of his shirt at the forearm, pulling him in; tail up, a determined pouting profile. Thin black manga motion lines along the pull, from the doorway into the room. {HANDS} {NOTEXT}
+- avoid: 0.36 0.38 0.56 0.52
+- kuni: 0.77 0.43
+- papik: 0.46 0.52
 
 ### door_hall_sit
 «Открыть молча», днём: он сидит на полу в коридоре спиной к косяку закрытой двери, она внутри (дневной `door_hall_night`).
@@ -739,13 +739,21 @@
 - purpose: гусь гонит его, он бежит к пруду
 - avoid: 0.15 0.15 0.70 0.75
 
-### vid_pond_jump
-5.8б «+100400»: прыжок в пруд, кадр перед стоп-кадром.
-- gen: edit vid_chase
+### vid_pond_jump_raw
+Основа `vid_pond_jump` (тут ведро съехало на лоб, лицо открыто, нож как палка). Другой ракурс (автор 2026-12-01: с прежнего кадра было непонятно, что он бежит к пруду, пруд лежал позади него): камера у самой воды, он летит с берега прямо в пруд, на нас.
+- gen: ref, 1216x832
 - time: none
-- prompt: {EDIT_STYLE} The same park, the same young man with the bucket over his head and the same goose with the knife. Change only the moment: the man has tripped on the pond edge and flies through the air over the water, horizontal, arms and legs spread like a starfish, the bucket still on his head; behind him on the bank the goose stops short with its wings raised and the knife in its beak. The water below him is still smooth, no splash yet. Short manga motion lines behind him. {NOTEXT}
-- purpose: он летит в пруд
-- avoid: 0.25 0.10 0.60 0.55
+- refs: vid_chase docs/characters/youtubers/thumb-fails.png
+- prompt: New panel for the same anime manga. Keep exactly the bright cartoon art style, line work and sunny colours of the first image: the same park, the same young man (black hair, blue hoodie, orange shorts, black sneakers) with the same dented metal bucket stuck over his head down to his chin, the same big white goose with the large kitchen knife crosswise in its orange beak. A NEW CAMERA ANGLE: the camera is low, just above the surface of the pond, looking from the water back at the grassy bank. The calm blue water with lily pads and reeds fills the whole lower third of the frame, close to us. The man has just leapt off the edge of the bank and flies through the air straight TOWARD the camera and down into the water, body stretched forward, arms flung out in front of him, legs trailing behind, mouth open in a scream under the bucket rim; his shadow already falls on the water right under him. Behind him on the bank, smaller, the goose has stopped at the very edge with its wings raised and the knife in its beak, watching. Trees and the sunny park behind. The water is still smooth, no splash yet. Short manga motion lines behind him toward the bank. {NOTEXT}
+
+### vid_pond_jump
+5.8б «+100400»: прыжок в пруд, кадр перед стоп-кадром: `vid_pond_jump_raw` с ведром до подбородка (он слепой, канон `vid_bucket_walk`) и ножом в клюве.
+- gen: edit vid_pond_jump_raw
+- time: none
+- refs: vid_chase
+- prompt: {EDIT_STYLE} The first image is the base: keep the low camera above the pond, the water, the lily pads, the reeds, his shadow on the water, the man flying over the water toward us, his pose, hoodie, shorts and sneakers, the goose on the bank, the park and the framing exactly as they are. Change only two things, to match the second image: the dented metal bucket is pushed down over his head ALL the way to his chin, covering his eyes, nose and hair completely, only his open screaming mouth and chin show under the bucket rim, so he flies blind; and the goose holds a large shiny steel KITCHEN KNIFE with a black handle crosswise in its orange beak, the blade clearly visible. {NOTEXT}
+- purpose: он летит с берега прямо в пруд
+- avoid: 0.20 0.05 0.60 0.60
 
 ### vid_tbc
 5.8б «+100400»: тот же кадр стоп-кадром, как в меме «To be continued» (JoJo): картинка желтеет, внизу слева стрелка с надписью. Надпись в арте нарочно: мем по-английски и в ru, и в en, не переводится; SFX движка не влезал в стрелку (рассыпался столбиком, 2026-11-30).
@@ -1032,8 +1040,8 @@
 - prompt: {EDIT_STYLE} The first image is the base: it fixes the study (grey daylight, bookshelves, arched windows, the desk, the grey laptop), the man (short brown hair, brown eyes, black shirt) and the catgirl (long dark-blue hair, blue eyes, white maid headband, black-and-white maid dress, blue cat ears and tail; the girl of the second image). Redraw it as a NEW camera shot: Waist-up two-shot, a bit lower angle: she bends over his shoulder giggling, one hand covering her mouth, eyes closed in a happy squint, ears perked, a tiny manga sparkle by her cheek and a few small laughing lines; he stays hunched at the laptop with a flat unamused face. Empty wall space upper right for a sound word. {HANDS} {NOTEXT}
 - time: day
 - avoid: 0.15 0.15 0.35 0.7; 0.50 0.15 0.30 0.35
-- papik: 0.30 0.55
-- kuni: 0.62 0.30
+- papik: 0.57 0.32
+- kuni: 0.34 0.36
 
 ### dosto_papik_turn
 5.9б «Раскольников»: он поворачивает к ней голову: «ты же не читала Достоевского». Крупно, правая панель второй страницы.
@@ -1072,6 +1080,19 @@
 - papik: 0.57 0.35
 - kuni: 0.66 0.24
 
+
+### overdo_laptop
+5.7б «Перегиб»: его ноутбук из-за плеча днём, экран читается. Две вырезки одного кадра: чат с Никой («86 гигов» — «влезет»),
+потом он переключается на торрент (`kinchik… 17%`). Немой посев «На краю контекста»: читатель видит «он не смотрит на
+неё», а про диск поймёт только у `history | grep kinchik` (автор 2026-12-02).
+- gen: edit laptop_feed
+- refs: docs/characters/owner/papik-dream-full.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the over-the-shoulder camera, the laptop seen almost straight on filling the right two thirds, the desk, the paper coffee cup and the framing exactly as they are. Change only this: it is now an overcast grey DAY, soft flat daylight from the arched rainy window lights the desk and the room evenly; no night, no cold glow only from the screen. In the left foreground, a little out of focus, his shoulder in the black shirt and the back of his head with the dark chestnut-brown hair (undercut on his left side): he sits hunched forward, tired, the edge of his cheek shows NO smile, his mouth a flat tired line. The laptop screen stays a large completely blank, plain flat evenly lit grey-blue rectangle, nothing on it, no interface. {NOTEXT}
+- time: day
+- purpose: он переписывается с Никой и качает кинчик, пока Куня шутит; посев полного диска
+- papik: 0.20 0.45
+- screen: 0.341 0.148 0.613 0.723
+- avoid: 0.341 0.148 0.613 0.723; 0.10 0.25 0.22 0.45
 ### plates
 - gen: ref, 1216x832
 - refs: laptop_day docs/locations/mansion/kitchen.webp
@@ -1254,6 +1275,17 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - kuni: 0.56 0.27
 - papik: 0.72 0.37
 
+### bath_wash_long
+`bath_wash_lean` много позже: «она моет дольше, чем нужно» без подписи (ветка «Остаться», full-w1). Свеча на подоконнике догорела до огарка.
+- gen: edit bath_wash_lean
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the bathroom, both people, their clothes, their poses, the foam and the framing exactly as they are, it is the same moment much later. Change only these things: the tall candle on the windowsill has burnt down to a short stub with a thick puddle of melted wax and long wax drips down the candlestick; the steam over the bathtub is thicker; the man's face is fully relaxed and blissful, eyes peacefully closed, his shoulders sunk; the maid's eyes are half-closed and soft, a faint warm blush on her cheeks, her fingers still deep in his foamy hair, slow. Her hair stays exactly the same dark navy blue with the light blue tips as in the base. {HANDS} {NOTEXT}
+- shows: свеча догорела до огарка, пар гуще; он расслаблен, глаза закрыты; она с полуприкрытыми глазами, пальцы у него в волосах
+- time: night
+- avoid: 0.30 0.08 0.48 0.55
+- kuni: 0.53 0.17
+- papik: 0.73 0.41
+
 ### towel_head_bare
 `towel_head` без рубашки (полотенце на голове, голые плечи).
 - gen: edit towel_head
@@ -1277,6 +1309,18 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - avoid: 0.20 0.05 0.55 0.70
 - kuni: 0.37 0.12
 - papik: 0.72 0.33
+
+### jug_handoff_bare
+«Тормоз» (brake): она молча суёт ему кувшин и уходит. Было плашкой «Она молча отдаёт ему кувшин. Выходит.» (reader-review full-w1, mangaka §1).
+- purpose: она обиделась на «давай я сам» и уходит, не сказав ни слова; кувшин теперь у него
+- gen: edit bath_kneel_bare
+- refs: docs/characters/kuni/kuni-maid.png
+- prompt: {EDIT_STYLE} The first image is the base: keep the bathroom, the bathtub on lion's feet, the window with the candle, the washbasin, the sconces, the camera and the framing exactly as they are, and the man's bare torso, black trousers, wristwatch and thin gold chain. Change only this. The young man still kneels at the tub, his wet chestnut-brown hair full of white soap foam, foam dripping on his bare shoulders; he holds the small white jug awkwardly in both hands against his chest, as if it was just pushed into them, and looks after her over his shoulder, lost, mouth slightly open. The catgirl maid (her uniform exactly as in the second image: short puffed black sleeves with a small white frill, bare forearms, no cuffs; long dark-blue hair with lighter blue ends) has turned her back on him and walks briskly out of the frame on the LEFT, past the washbasin, already half cut by the left edge: chin up, eyes closed, a sulky offended pout in profile, her tail stiff and straight down behind her, her empty hands balled into small fists at her sides. Thin black manga motion lines behind her stride, from him to the left edge. {HANDS} {NOTEXT}
+- shows: он на коленях с кувшином в руках и пеной в волосах смотрит ей вслед; она обиженно уходит влево за край кадра
+- time: night
+- avoid: 0.10 0.05 0.22 0.30; 0.55 0.20 0.22 0.42
+- papik: 0.68 0.33
+- kuni: 0.21 0.15
 
 ### towel_reverse_bare
 `towel_reverse` без рубашки: она сушит ему голову, он сидит на бортике голый по пояс.
@@ -1655,6 +1699,24 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - papik: 0.12 0.86
 - kuni: 0.68 0.32
 
+### kuni_answer_open
+«А кто тогда?» (ch5/Daughter.cpp whoThen): она открывает рот, чтобы ответить. Вместо плашки «Она открывает рот.» (автор 2026-12-01: показывай, а не narrate). Немая узкая панель.
+- gen: edit blanket_kuni_face
+- refs: docs/characters/kuni/kuni-face.png
+- time: evening
+- prompt: {EDIT_STYLE} The first image is the base: keep the evening bedroom, the candle, the curtains, the rainy window, the sleeping man at the lower left, the framing, the catgirl's hair (dark navy-blue with lighter sky-blue ends, exactly this colour), ears, headband, choker with the bell, maid dress, hands on the blanket and her pose exactly as they are. Change ONLY her face: she has just been asked a question and is about to answer. Her lips are parted a little more, as if drawing a short breath to say one word, the first sound almost there. Her eyes, still wet with drying tears on the lashes, are wide and looking down at him, hopeful and scared at once; her cat ears turn forward, listening. No sweat drop. {NOTEXT}
+- shows: она приоткрыла рот, чтобы ответить
+- kuni: 0.68 0.32
+
+### kuni_answer_shut
+Следующий миг после `kuni_answer_open`: передумала, рот закрыт. Вместо плашки «Закрывает.». Немая узкая панель.
+- gen: edit blanket_kuni_face
+- refs: docs/characters/kuni/kuni-face.png
+- time: evening
+- prompt: {EDIT_STYLE} The first image is the base: keep the evening bedroom, the candle, the curtains, the rainy window, the sleeping man at the lower left, the framing, the catgirl's hair (dark navy-blue with lighter sky-blue ends, exactly this colour), ears, headband, choker with the bell, maid dress, hands on the blanket and her pose exactly as they are. Change ONLY her face: she has decided not to say it. Her lips are pressed firmly shut in a small straight line, the corners slightly down; her eyes, drying tears on the lashes, are lowered and looking a little aside, away from him; her cat ears fold back and down; a faint blush. Holding the word back. No sweat drop. {NOTEXT}
+- shows: она закрыла рот, не ответила
+- kuni: 0.68 0.32
+
 ### choker_hand
 «А кто тогда?» при близости (ch5/Daughter.cpp whoThen): она молча берёт его руку и кладёт себе на шею, на чокер, под колокольчик. Вместо `choker_neck` (утренняя кухня, застёгивает со спины — не тот кадр). Выбран автором из трёх вариантов.
 - gen: ref, 1216x832
@@ -1981,3 +2043,52 @@ ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Ру�
 - kuni: 0.534 0.327
 - papik: 0.889 0.519
 - prompt: {EDIT_STYLE} Change only two small details on the catgirl maid: on the front of her black choker hangs a small round golden bell, and thin cat whiskers are drawn on her cheeks, exactly as on the girl in the second image. Everything else stays exactly the same: her face, expression, hair colour and length, the dress, the apron, the man, the foam, the pose, the framing, the candlelight. {NOTEXT}
+
+## 8.1б Посылка от Мэй (2026-12-01: она вкладывается первой)
+
+Флакон один и тот же во всех кадрах и в гл. 9 на полке: a squat square perfume bottle of smoky dark-amber glass with a heavy matte black cap, no label, nothing written on it.
+
+### gift_parcel
+День, гостиная особняка. Курьерская обёртка порвана, внутри чёрная коробка, на ней пустая бирка (надпись «от Мэй» рисует движок).
+- purpose: подарок от Мэй: вещь в доме, а не уведомление
+- gen: ref, 1216x832
+- time: day
+- refs: docs/locations/mansion/living.webp docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} Grey rainy daylight in the living room of the first image. Close-up at chest height: the man ({PAPIK}, second image) sits on the old-gold sofa holding an opened small matte black gift box in both hands on his knees. Torn brown courier wrapping paper on the sofa beside him. On the box's open lid lies a small blank cream paper tag tied with thin twine (plain, nothing written on it). Inside the box, on black satin, a squat square perfume bottle of smoky dark-amber glass with a heavy matte black cap, no label, nothing written on it. His face at the top of the frame, puzzled and secretly pleased, a slight disbelieving smile. {HANDS} {NOTEXT}
+- shows: коробка; флакон; бирка
+- avoid: 0.38 0.02 0.24 0.30; 0.46 0.58 0.14 0.26
+- papik: 0.52 0.22
+
+### gift_tag
+Крупно: открытая коробка у него на коленях, бирка на крышке, флакон внутри. На бирке движок пишет «от Мэй»: на общем плане `gift_parcel` она в несколько пикселей.
+- purpose: прочитать, от кого посылка
+- gen: edit gift_parcel
+- time: day
+- prompt: {EDIT_STYLE} The first image is the base. Make a close-up of the gift box only: the camera moves down and in to the box in his hands, so the open matte black box fills most of the frame; his hands hold it at the sides, his face and the sofa are out of the frame at the top. On the open lid lies the same small cream paper tag tied with thin twine, big, flat and facing the camera, its blank surface large and clearly visible (nothing written on it). Inside the box, on black satin, the same squat square perfume bottle of smoky dark-amber glass with a heavy matte black cap, no label. Same grey rainy daylight. {HANDS} {NOTEXT}
+- shows: бирка; флакон
+- screen: 0.49 0.16 0.22 0.16 8
+- avoid: 0.40 0.40 0.30 0.50
+
+### gift_spray
+Он пшикает на запястье. Звук рисует движок (sfx «пшш»).
+- purpose: он примеряет её запах
+- gen: ref, 1216x832
+- time: day
+- needs: gift_parcel
+- refs: gift_parcel docs/characters/owner/papik-dream-face.png
+- prompt: New panel for the same anime manga. {STYLE} The same living room, the same grey rainy daylight and the same man on the old-gold sofa as in the first image. Medium close-up: he holds the same smoky dark-amber square perfume bottle with the heavy black cap in his LEFT hand (the silver wristwatch on that wrist) and sprays it onto the inside of his RIGHT wrist (the thin gold chain bracelet on that wrist); a small soft cloud of mist between the bottle and the wrist, thin black manga motion lines around the spray. His face is in the frame above his hands, eyes half closed, a small surprised smile. The opened black box on his knees. ONE single picture of one moment: not two panels, not a split image, no diptych. {HANDS} {NOTEXT}
+- shows: флакон; брызги
+- needs: gift_parcel
+- avoid: 0.40 0.05 0.30 0.40
+- papik: 0.55 0.25
+
+### kuni_sniff_perfume
+Куня в дверях гостиной: чужой запах. Уши назад, нос морщится, хвост распушён. Ревность без слов (её реплика — от настоящей Куни).
+- purpose: она чует чужой запах в доме
+- gen: ref, 832x1216
+- time: day
+- refs: docs/locations/mansion/living.webp docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} Grey rainy daylight. The tall doorway of the living room of the first image. In it stands the petite catgirl maid from the second and third images: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with SHORT PUFF SLEEVES ending in a white frill (bare forearms, no cuffs) and a black bow, white frilled apron, white frilled headband, black stockings. She has stopped mid-step with one hand on the door frame, sniffing the air: her nose wrinkled, her eyes narrowed and sideways, her cat ears flattened back, her tail puffed up big behind her. A few short wavy manga scent lines drift in the air in front of her nose. Small dark gloom lines over her head. Her face clearly visible, her hair exactly the colours of the reference. {HANDS} {NOTEXT}
+- shows: она нюхает
+- avoid: 0.25 0.10 0.50 0.35
+- kuni: 0.50 0.25

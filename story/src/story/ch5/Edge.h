@@ -48,15 +48,16 @@ namespace story::edge {
 /// His «доброе» at 08:40 was read at once (her log in E.9: «08:40 поставлю чай и сразу отвечу»); he sees it all day.
 inline constexpr const char* READ_AT_0840 = "прочитано 08:40";
 
-/// The disk, one source for every screen that shows it (E.0а, E.9): 466G, the movie takes exactly what was free, the
+/// The disk, one source for every screen that shows it («Перегиб», E.9): 466G, the movie takes exactly what was free, the
 /// diary gets 0 Б; `rm` gives the 86G back. The numbers have to add up (reader review: «11.2 ГБ свободно… Влезло»).
 namespace disk {
 /// The file name is the same, in Latin, on every screen: `torrent add`, the progress, `du`, `history`, `rm` (reader review
 /// full-w5-E: «kinchik» in one command and «кинчик» in the next)
 inline constexpr const char* FILE = "kinchik.2160p.REMUX.mkv";
 inline constexpr const char* MOVIE = "kinchik.2160p.REMUX.mkv  86.4 ГБ";
-inline constexpr const char* FREE_AT_HALF = "свободно на диске: 39.7 ГБ";   // 54% of 86.4 is in, the other 39.7 to go
-inline constexpr const char* FREE_AT_END = "свободно на диске: 0 Б";
+/// The seed in «Перегиб» (ch5/Overdo.cpp): 17% of 86.4 is in, the other 71.7 to go, exactly what is free
+inline constexpr const char* PROGRESS_AT_SEED = "[###---------------]  17%";
+inline constexpr const char* FREE_AT_SEED = "свободно на диске: 71.7 ГБ";
 inline constexpr const char* DF_FULL = "/dev/nvme0n1p2  466G  466G  0  100%";
 inline constexpr const char* DF_AFTER_RM = "/dev/nvme0n1p2  466G  380G  86G  82%";
 /// `du -h` of the movie: the same 86.4 ГБ, in du's units (`ls -S` printed no size, reader review w2 E)
@@ -71,7 +72,6 @@ namespace story {
 kn::Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5);
 
 // Scenes in the order of the chapter (docs/chapters/05n-edge.md)
-kn::Scene<> edgeEve();                                                           // E.0а «Накануне»: кинчик забивает диск (manga, Papik)
 kn::Scene<> edgeAlarm();                                                         // E.0 «03:14» (manga → …)
 kn::Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5);  // E.0б «Дневник не пишет» (… → VN)
 kn::Scene<> edgeMorning(edge::Route route);                                      // E.1 «Хорошее утро» (manga, Papik)

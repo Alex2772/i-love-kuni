@@ -43,7 +43,7 @@ Scene<> storyThroughDoor() {
     co_await papik(Say { .text = "Первая, кто согласилась", .at = Point { 0.3f, 0.7f }, .join = true, .width = 0.32f, .tailAt = Point { 0.4f, 0.3f } });
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch5::door_hall_sit, .focus = { 0.78f, 0.55f }, .zoom = 1.5f });
     co_await papik(Say { .text = "Пять лет вместе. Она как бы… существовала.", .at = Point { 0.5f, 0.15f }, .width = 0.8f, .tailAt = Point { 0.55f, 0.42f } });
-    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.38f, 0.72f }, .join = true, .width = 0.62f, .tailAt = Point { 0.5f, 0.15f } });
+    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.05f, 0.825f }, .join = true, .width = 0.4f, .tailAt = Point { 0.5375f, 0.1f } });
     // the cups alone: his voice from the corridor, off the right of the frame
     panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::ch5::two_cups, .focus = { 0.35f, 0.5f } });
     co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.5f, 0.2f }, .width = 0.6f, .tailAt = Point { 1.05f, 0.25f } });
@@ -56,7 +56,7 @@ Scene<> storyThroughDoor() {
     // the door opens on its own frame: her hand pulls him in (author 2026-12-01: it was a caption)
     panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::ch5::sleeve_tug_day, .focus = { 0.5f, 0.45f } });
     sound("door");
-    co_await sfx("скри-ип", Point { 0.16f, 0.22f });   // at the door swung into the room
+    co_await sfx("скри-ип", Point { 0.5f, 0.1f });   // over the top of the brown door swung into the room, above both heads
 }
 
 /// The rest of his story on the floor by her bed: his lines on his face, her face listening under them; the cups and
@@ -64,9 +64,9 @@ Scene<> storyThroughDoor() {
 Scene<> storyInTheRoom() {
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::ch5::floor_talk_close_day, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "Пять лет вместе. Она как бы… существовала.", .at = Point { 0.5f, 0.82f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.62f } });   // under his face, not on it
+    co_await papik(Say { .text = "Пять лет вместе. Она как бы… существовала.", .at = Point { 0.5f, 0.9f }, .width = 0.6f, .tailAt = Point { 0.4875f, 0.7f } });   // under his face, not on it
     panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::ch5::floor_talk_day, .focus = HIM, .zoom = 1.4f });
-    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.3f, 0.62f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.42f } });
+    co_await papik(Say { .text = "А я ебашил как лошадь", .at = Point { 0.3f, 0.62f }, .width = 0.5f, .tailAt = Point { 0.5375f, 0.4375f } });
     co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.45f, 0.84f }, .join = true, .width = 0.8f, .tailAt = Point { 0.3f, 0.62f } });
     // her face while he talks: the breath before the cups
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch5::floor_kuni_listen_day, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
@@ -76,8 +76,8 @@ Scene<> storyInTheRoom() {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::two_cups, .focus = { 0.4f, 0.5f } });
     co_await beat();   // a click on the cups alone (Story.NoPanelIsPassedByTheCamera)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::floor_talk_down_day, .focus = { 0.5f, 0.5f } });
-    co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.22f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.52f, 0.55f } });
-    co_await papik(Say { .text = "Она нормальная. Не думай. Просто мы не подошли друг другу.", .at = Point { 0.22f, 0.44f }, .join = true, .width = 0.34f, .tailAt = Point { 0.22f, 0.2f } });
+    co_await papik(Say { .text = "…ну, я так решил", .at = Point { 0.325f, 0.2869f }, .width = 0.3f, .tailAt = Point { 0.5375f, 0.4625f } });
+    co_await papik(Say { .text = "Она нормальная. Не думай. Просто мы не подошли друг другу.", .at = Point { 0.2f, 0.675f }, .join = true, .width = 0.34f, .tailAt = Point { 0.325f, 0.2625f } });
 }
 
 /// «а чашки-то зачем оставил, а?» — «…не знаю» — «знаешь.»: each line on its speaker's own frame. `pause`: her long
@@ -87,17 +87,17 @@ Scene<> askCups(bool pause) {
     float top = 0;
     if (pause) {
         panel({ .rect = { 0, 0, 1, 0.25f }, .bg = img::ch5::floor_talk_day, .focus = { 0.5f, 0.45f } });
-        co_await narrate("Куня молчит долго. Для неё — очень долго.", Point { 0.5f, 0.1f }, 0.4f);
+        co_await narrate("Куня молчит долго. Для неё — очень долго.", Point { 0.23f, 0.75f }, 0.4f);
         top = 0.25f;
     }
     const float row = (1 - top) / 3;
     // full-width strips, one speaker each: a half-width frame squeezed her line into a column of syllables
     panel({ .rect = { 0, top, 1, row }, .bg = img::ch5::floor_kuni_listen_day, .focus = { 0.5f, 0.38f } });
-    co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.8f, 0.35f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.45f } });
+    co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.175f, 0.475f }, .width = 0.26f, .tailAt = Point { 0.4125f, 0.4125f } });
     panel({ .rect = { 0, top + row, 1, row }, .bg = img::ch5::floor_talk_close_day, .focus = { 0.5f, 0.42f } });
-    co_await papik(Say { .text = "…не знаю", .at = Point { 0.15f, 0.6f }, .width = 0.2f, .tailAt = Point { 0.32f, 0.6f } });
+    co_await papik(Say { .text = "…не знаю", .at = Point { 0.125f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.825f } });
     panel({ .rect = { 0, top + 2 * row, 1, row }, .bg = img::ch5::floor_kuni_check_day, .focus = { 0.5f, 0.38f } });
-    co_await kuni(Say { .text = "знаешь.", .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.38f, 0.5f } });
+    co_await kuni(Say { .text = "знаешь.", .at = Point { 0.2f, 0.5f }, .width = 0.2f, .tailAt = Point { 0.38f, 0.5f } });
 }
 
 /// His story, the canon lines, told right away by day. `throughDoor`: he says it from the corridor, she is inside.
@@ -123,8 +123,9 @@ Scene<> hisStory(bool throughDoor) {
 Scene<> whyCups() {
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch5::floor_talk_day, .focus = HIM, .zoom = 1.3f });
-    co_await papik(Say { .text = "А чашки…", .at = Point { 0.82f, 0.15f }, .tailAt = Point { 0.62f, 0.3f } });
-    co_await papik(Say { .text = "Пока вторая стоит, как будто она вышла и вернётся.", .at = Point { 0.78f, 0.6f }, .join = true, .width = 0.3f, .tailAt = Point { 0.82f, 0.15f } });
+    co_await papik(Say { .text = "А чашки…", .at = Point { 0.7638f, 0.175f }, .tailAt = Point { 0.5625f, 0.3f } });
+    co_await papik(Say { .text = "Пока вторая стоит, мне кажется, как будто она вышла...", .at = Point { 0.6855f, 0.675f }, .join = true, .width = 0.3f, .tailAt = Point { 0.7625f, 0.175f } });
+    co_await papik(Say { .text = "...и скоро вернётся.", .at = Point { 0.225f, 0.85f }, .join = true, .width = 0.3f, .tailAt = Point { 0.6855f, 0.675f } });   // close under the 2nd: a tail across the frame read as one to his mouth (w2d, both readers)
     panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::ch5::two_cups, .focus = { 0.4f, 0.5f } });
     co_await papik(Say { .text = "Уберу — значит, всё. А я не готов.", .at = Point { 0.8f, 0.3f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.5f } });
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::ch5::floor_kuni_check_day, .focus = { 0.5f, 0.38f } });
@@ -133,7 +134,7 @@ Scene<> whyCups() {
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch5::floor_talk_down_day, .focus = { 0.5f, 0.45f } });
     // after «знаешь.» the cliché gives way: «не подошли» was a nice word for «я был не тут» (the motif of Race, EpilogueJumpYara)
-    co_await papik(Say { .text = "«Не подошли» — это я красиво сказал.", .at = Point { 0.22f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "«Не подошли» — это я красиво сказал.", .at = Point { 0.225f, 0.175f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.4f } });
     co_await papik(Say { .text = "Я был не тут. За стенкой, с работой.", .at = Point { 0.2f, 0.45f }, .join = true, .width = 0.3f, .tailAt = Point { 0.22f, 0.13f } });
     co_await papik(Say { .text = "Она говорит, я киваю. Не слышу.", .at = Point { 0.2f, 0.77f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.45f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch5::two_cups_low_day, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
@@ -160,7 +161,7 @@ Scene<> replied() {
     panel({ .rect = { 0, 0.36f, 1, 0.36f }, .bg = img::ch5::phone_close_day, .focus = { 0.5267f, 0.5218f }, .zoom = 1.1256f });
     screen({ .kind = ScreenKind::PHONE, .title = "14:14", .notifications = {
         { "Вера", "тоже. просто вспомнила. рада, что ты норм" },   // her answer alone: above it the old message read as sent later (author 2026-12-01)
-    } });
+    } }); screenArea({ 0.329f, -0.1314f, 0.3994f, 1.306f });
     screenArea(Rect { 0.329f, -0.1314f, 0.3994f, 1.306f });
     sound("buzz");
     co_await narrate("Всё. Больше ничего. Он выдыхает так, будто держал этот воздух полтора года.", Point { 0.15f, 0.5f }, 0.27f);
@@ -180,13 +181,13 @@ Scene<> shown(float top, float h) {
     // he turns to her with the phone: his face on floor_talk closed the two pages before (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0.5f, top, 0.5f, first }, .bg = img::ch5::floor_talk_ask_day, .focus = { 0.36f, 0.2f }, .zoom = 1.8f });
     // layout pass 1: both lines wider and lower: in the short row «…ответь» ran off the page edge, «Чё отвечать?» over the seam
-    co_await papik(Say { .text = "Чё отвечать?", .at = Point { 0.82f, 0.66f }, .width = 0.36f, .tailAt = Point { 0.5893f, 0.3265f } });   // into the corner, off the right of his face, two lines, not a hyphenated column (w14 d)   // under his face on the right   // right of his head: at 0.745 the English cloud lay on his hair and eye   // off his face mark (layout pass 2)
+    co_await papik(Say { .text = "Чё отвечать?", .at = Point { 0.82f, 0.66f }, .width = 0.36f, .tailAt = Point { 0.6125f, 0.5375f } });   // into the corner, off the right of his face, two lines, not a hyphenated column (w14 d)   // under his face on the right   // right of his head: at 0.745 the English cloud lay on his hair and eye   // off his face mark (layout pass 2)
     panel({ .rect = { 0, top, 0.5f, first }, .bg = img::ch5::floor_talk_day, .focus = { 0.63f, 0.3f }, .zoom = 2.2f });
-    co_await kuni(Say { .text = "…ответь, что ты не один", .at = Point { 0.28f, 0.66f }, .width = 0.48f, .tailAt = Point { 0.45f, 0.456f } });   // narrower: a flat strip (w22 d)   // off her face (layout pass 2); wider and lower, level with «Чё отвечать?»: it stood above it, into the frame above (w14 d)
+    co_await kuni(Say { .text = "…ответь, что ты не один", .at = Point { 0.28f, 0.66f }, .width = 0.48f, .tailAt = Point { 0.625f, 0.625f } });   // narrower: a flat strip (w22 d)   // off her face (layout pass 2); wider and lower, level with «Чё отвечать?»: it stood above it, into the frame above (w14 d)
     panel({ .rect = { 0.64f, top + first, 0.36f, second }, .bg = img::ch5::floor_talk_close_day, .focus = { 0.5f, 0.62f }, .zoom = 1.1207f });   // his face higher: the English «Is that true?» lay on his mouth (w14 d)
     co_await papik(Say { .text = "Это правда?", .at = Point { 0.5f, 0.86f }, .width = 0.56f, .tailAt = Point { 0.5f, 0.66f } });   // two lines, not a flat strip (w22 d)
     panel({ .rect = { 0, top + first, 0.64f, second }, .bg = img::ch5::floor_kuni_check_day, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
-    co_await kuni(Say { .text = "а ты проверь", .at = Point { 0.18f, 0.78f }, .width = 0.4f, .tailAt = Point { 0.4f, 0.5f } });   // two lines, not a flat strip (w22 d)
+    co_await kuni(Say { .text = "а ты проверь", .at = Point { 0.225f, 0.575f }, .width = 0.35f, .tailAt = Point { 0.525f, 0.5f } });   // two lines, not a flat strip (w22 d)
 }
 
 }   // namespace
@@ -223,7 +224,7 @@ Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
         co_await shown(0, 0.62f);   // their faces, the phone is in the frame above
     } else if (std::holds_alternative<ch5::VeraReplied>(vera)) {
         panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch5::phone_close_day, .focus = { 0.5267f, 0.5218f }, .zoom = 1.1256f });
-        screen(VERA_MSG); screenArea(Rect { 0.329f, -0.1314f, 0.3994f, 1.306f });
+        screen(VERA_MSG); screenArea({ 0.329f, -0.1314f, 0.3994f, 1.306f });
         co_await replied();
         cupsTop = 0.72f;
     } else {
@@ -236,7 +237,7 @@ Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
     panel({ .rect = { 0, cupsTop, 1, 1 - cupsTop }, .bg = cupsTaken ? img::ch5::two_cups_taken_day : img::ch5::two_cups_low_day, .focus = { 0.5f, 0.4f } });
     if (cupsTaken) {
         sound("dishes");
-        co_await narrate("Куня молча забирает обе чашки и уносит мыть. Он не останавливает.", Point { 0.28f, 0.5f }, 0.44f);
+        co_await narrate("Куня молча забирает обе чашки и уносит мыть. Он не останавливает.", Point { 0.15f, 0.45f }, 0.275f);
     } else {
         co_await narrate("Чашки остаются на тумбочке. Пока.", Point { 0.14f, 0.5f }, 0.26f);
     }

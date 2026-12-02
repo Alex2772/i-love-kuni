@@ -49,7 +49,6 @@ Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, 
         [](ch5::NoteDentist) -> AString { return "про\u00A0себя"; });
     screen(notes(heading, line));
     sound("keys");
-    co_await narrate("Записал.", Point { 0.1f, 0.9f });   // low, after the box above (wave 6 D: on one row with it, read first)
 
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::bedroom_door_bed, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });   // he is in bed with the phone, at night: the bed is not empty
     if (std::holds_alternative<ch5::NoteDentist>(note) && !dentist) {
@@ -59,8 +58,7 @@ Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, 
     } else if (std::holds_alternative<ch5::NoteDentist>(note)) {
         co_await narrate("Уже записан, вообще-то. Записал на всякий случай ещё раз.", Point { 0.8513f, 0.1725f });
     } else {
-        co_await narrate("Где-то в доме звякает колокольчик. И затихает.", Point { 0.8513f, 0.2254f });
-        sound("bell_collar");
+        sound("bell_collar");   // her bell somewhere in the house: the sound says it, no caption
         co_await sfx("динь", Point { 0.36f, 0.18f });   // small, somewhere over the canopy: her bell in the house (wave 7 D)
     }
     co_return note;

@@ -81,10 +81,8 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
     panel({ .rect = { 0, 0.34f, 1, 0.46f }, .bg = img::ch5::wake_lap, .focus = { 0.5f, 0.5f } });
     music("tender");
     co_await narrate("Он не помнит, как уснул. Просыпается утром.", Point { 0.2647f, 0.2196f });   // wake_lap is a grey morning: «до рассвета» under daylight (full-w10 c, 2 readers)
-    co_await narrate("На её коленях. Она спит сидя. Её ладонь у него на затылке.", Point { 0.178f, 0.6675f });
 
-    panel({ .rect = { 0.5f, 0.8f, 0.5f, 0.2f }, .bg = img::ch5::wake_lap, .focus = { 0.75f, 0.5f }, .zoom = 2.f });
-    co_await narrate("Ноут закрыт.", Point { 0.78f, 0.5f }, 0.4f);   // right of her, on the sofa: at the top it lay on her face (w13 c)
+    panel({ .rect = { 0.5f, 0.8f, 0.5f, 0.2f }, .bg = img::ch5::wake_lap, .focus = { 0.75f, 0.5f }, .zoom = 2.f, .ignoreValidationErrors = true });   // the closed laptop close up: the frame says it
 
     panel({ .rect = { 0, 0.8f, 0.5f, 0.2f }, .bg = img::ch5::wake_lap, .focus = { 0.35f, 0.4f }, .zoom = 2.f });
     // not the box once more (full-w8-D p. 7: «Я не помню…» repeated «Он не помнит, как уснул»)

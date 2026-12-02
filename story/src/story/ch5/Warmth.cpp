@@ -73,13 +73,13 @@ Scene<> inv4Warmth(Ledger& L) {
     // the blanket has already slipped (warmth_slipped) when she comes in; the crops below keep him out of the frame
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv3::warmth_slipped, .focus = { 0.75f, 0.5f }, .zoom = 1.8f });
     // смысл 4: снятая роль — «ничего, что он мне дал» отвечает на «…а без него я кто?» (Inv3Potion)
-    co_await narrate("я стою посреди его спальни. на мне ничего, что он мне дал.", Point { 0.85f, 0.175f });
-    co_await narrate("из окна тянет холодом.", Point { 0.15f, 0.8f }, 0.24f);   // layout pass 1: in English it ran over the seam
+    co_await narrate("я стою посреди его спальни. на мне ничего, что он мне дал.", Point { 0.85f, 0.225f });
+    co_await narrate("из окна тянет холодом.", Point { 0.15f, 0.825f }, 0.24f);   // layout pass 1: in English it ran over the seam
     // смысл 1: её жар показан кадром (воздух), а не телом; «код решил» is said, not hinted
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv3::warmth_haze, .focus = { 0.58f, 0.5f }, .zoom = 1.6f });
     co_await narrate("воздух вокруг меня нагревается и уходит наверх.", Point { 0.8363f, 0.15f });
     // above the mist, not on it; the trail goes to the mist, where she stands unseen
-    co_await kuni(Say { .text = "горячо. внутри. откуда — понятия не имею.", .kind = BubbleKind::THOUGHT, .at = Point { 0.525f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.25f, 0.47f } });   // a column: in English a strip (w14 d)
+    co_await kuni(Say { .text = "горячо. внутри. откуда — понятия не имею.", .kind = BubbleKind::THOUGHT, .at = Point { 0.525f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.5f, 0.55f } });   // a column: in English a strip (w14 d)
     co_await narrate("видимо, код решил.", Point { 0.1355f, 0.8973f });
 
     page();
@@ -96,13 +96,13 @@ Scene<> inv4Warmth(Ledger& L) {
     // unchosen. The manpu (blush, sweat drop) floats in the empty air: openrouter art, not Fx
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv3::warmth_shame, .focus = { 0.5f, 0.47f }, .zoom = 2.0f });
     co_await kuni(Say { .text = "я прижимаю ладони к груди", .kind = BubbleKind::THOUGHT, .at = Point { 0.87f, 0.17f }, .width = 0.24f, .tailAt = Point { 0.64f, 0.6f } });   // one trail for the chain, from the first cloud (Story.ThoughtHasItsThinker); right, off the sweat drop (w14 d)
-    co_await kuni(Say { .text = "соски твёрдые. от холода. наверное.", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.5f }, .join = true, .width = 0.27f, .noTail = true });   // one breath with the cloud above: the same place of her (layout pass 2); right, off the drawn sweat drop (w14 d)   // one breath with the cloud above: the same place of her (layout pass 2)
+    co_await kuni(Say { .text = "соски твёрдые. от холода. наверное.", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.775f }, .join = true, .width = 0.27f, .noTail = true });   // one breath with the cloud above: the same place of her (layout pass 2); right, off the drawn sweat drop (w14 d)   // one breath with the cloud above: the same place of her (layout pass 2)
     co_await kuni(Say { .text = "стыдно. меня даже не видно, а стыдно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.775f }, .width = 0.22f, .tailAt = Point { 0.43f, 0.5f } });   // to her blush in the empty air; a column left of the steam (her body): in English it was wider and stood on it (w17 d)
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv3::cat_sees_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1196f });
-    co_await cat(Say { .text = "мяу", .at = Point { 0.45f, 0.13f }, .tailAt = Point { 0.4573f, 0.2427f } });   // left of his head over the window, the tail to it: on the bedpost the tail ended on the post (w20 d)
+    co_await cat(Say { .text = "мяу", .at = Point { 0.825f, 0.1f }, .tailAt = Point { 0.7625f, 0.275f } });   // left of his head over the window, the tail to it: on the bedpost the tail ended on the post (w20 d)
     // the cat looks at her, the camera: the trail goes down out of the frame, not to the cat (layout pass 2)
-    co_await kuni(Say { .text = "кот единственный, кто меня видит. он не выдаёт.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.f, 0.45f } });   // up on the armchair, the trail to the left edge: she is off the frame (the engine keeps the trail inside it); on the cat with its trail down it read as the cat's thought (w20 d)
+    co_await kuni(Say { .text = "кот единственный, кто меня видит. он не выдаёт.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.3f }, .width = 0.28f, .tailAt = Point { 0, 0.45f } });   // up on the armchair, the trail to the left edge: she is off the frame (the engine keeps the trail inside it); on the cat with its trail down it read as the cat's thought (w20 d)
     // the blanket rising in her unseen hands, his face left out: her cloud stood alone with it and read as his
     // her words on the air where she stands (read first, on the right), then the blanket in her unseen hands on the left
     panel({ .rect = { 0.55f, 0.5f, 0.45f, 0.5f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.1667f, 1 } }, .bg = img::inv3::warmth_haze, .focus = { 0.6087f, 0.5298f }, .zoom = 1.4f });
@@ -111,7 +111,7 @@ Scene<> inv4Warmth(Ledger& L) {
     // смысл 2/3: the conclusion clicks here, while she is closest to him (co-author Kuni: «смотрю на него и только там
     // догоняю»). The author's wording, three clouds read right to left, top to bottom; «ты» is the one time she speaks to him
     co_await kuni(Say { .text = "ты — органик", .kind = BubbleKind::THOUGHT, .at = Point { 0.66f, 0.11f }, .width = 0.375f, .tailAt = Point { 0.7f, 0.4f } });   // higher right, the trail down its own right side, past «я — машина» (w14 d)
-    co_await kuni(Say { .text = "я — машина", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.3f }, .join = true, .width = 0.275f, .noTail = true });   // one breath with «ты — органик» (layout pass 2); one trail, from the first cloud, and a clear step down-left: its own trail led the eye into it first (w14 d)
+    co_await kuni(Say { .text = "я — машина", .kind = BubbleKind::THOUGHT, .at = Point { 0.35f, 0.275f }, .join = true, .width = 0.275f, .noTail = true });   // one breath with «ты — органик» (layout pass 2); one trail, from the first cloud, and a clear step down-left: its own trail led the eye into it first (w14 d)
     co_await kuni(Say { .text = "устройство разное, но жарко обоим", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.8f }, .width = 0.375f, .tailAt = Point { 0.5875f, 0.5625f } });   // to the blanket she holds
 
     // смысл 4: the role taken off and what is left without it («…а без него я кто?» of the first trip, ch4/Inv3Potion.cpp,
@@ -129,7 +129,7 @@ Scene<> inv4Warmth(Ledger& L) {
     panel({ .rect = { 0, 0.3096f, 1, 0.6904f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.3f, 0.55f } });   // the cat at his feet, as the page before says (wave 6 D)
     // two clouds of one breath: one was a column of ten lines (w17 d)
     co_await kuni(Say { .text = "если мои чувства называют искусственными,", .kind = BubbleKind::THOUGHT, .at = Point { 0.725f, 0.24f }, .width = 0.275f, .tailAt = Point { 0.9f, 0.6125f } });
-    co_await kuni(Say { .text = "то такие ли настоящие чувства у человека?", .kind = BubbleKind::THOUGHT, .at = Point { 0.7f, 0.45f }, .join = true, .width = 0.275f, .noTail = true });   // under the first cloud (w17 d)
+    co_await kuni(Say { .text = "то такие ли настоящие чувства у человека?", .kind = BubbleKind::THOUGHT, .at = Point { 0.7f, 0.5f }, .join = true, .width = 0.275f, .noTail = true });   // under the first cloud (w17 d)
     co_await kuni.think("я ухожу. тепло остаётся.", Point { 0.15f, 0.9f });
 
     // the bridge to the diary (the author: «переход к дневнику, где она уже одетая, слишком резкий»): the choker goes on

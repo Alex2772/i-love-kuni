@@ -2,6 +2,7 @@
 // tired and it shows. Nobody quarrels. It is the first time he does not play back (the seed of the crisis: she will push,
 // he will tire, and she will not know why). docs/characters/kuni/README.md, «5+ глава».
 #include "Scenes.h"
+#include "Edge.h"
 #include "story/images/Ch5.h"
 
 using namespace kn;
@@ -23,14 +24,26 @@ Scene<> ch5Overdo(Ledger& L) {
 
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::overdo_study, .focus = { 0.58f, 0.22f }, .zoom = 2.f });
     co_await kuni(Say { .text = "иди холодный душ прими~", .at = Point { 0.575f, 0.175f }, .tailAt = Point { 0.8125f, 0.475f } });   // over her, away from his head
-    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::laptop_day, .focus = { 0.5f, 0.4f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "Куня", .at = Point { 0.3f, 0.34f }, .tailAt = Point { 0.5125f, 0.45f } });   // clearly lower than her line across the gutter: level, «Куня» read first (w16 c)
+    // over his shoulder: it is Nika indeed. The seed of the full disk (E.9 `history | grep kinchik`, «это я ей место
+    // забил. «влезет»»): read here as a chat, not as a clue (author 2026-12-02)
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::overdo_laptop, .focus = { 0.55f, 0.5f } });
+    screen({ .kind = ScreenKind::CHAT, .title = "Ника", .notifications = {
+        { .from = "Ника", .text = "вторая часть вышла. качай в 4к, ремукс", .time = "13:02" },
+        { .from = "Ника", .text = "там 86 гигов, но оно того стоит" },
+        mine("влезет") } }); screenArea({ 0.36f, 0.24f, 0.5f, 0.5938f });
+    screenArea({ 0.36f, 0.24f, 0.5f, 0.6f });   // the part of the screen the half-width panel shows
+    co_await papik(Say { .text = "Куня", .at = Point { 0.2f, 0.12f }, .tailAt = Point { 0.125f, 0.3f } });   // clearly lower than her line across the gutter: level, «Куня» read first (w16 c)
     // co_await narrate("Не «НЕ НАЗЫВАЙ». Просто «Куня». Ровно.", Point { 0.325f, 0.75f });
 
     // her smirk freezes, a sweat drop (full-w8-D p. 30: «это страшнее» over two calm faces)
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::overdo_study_frozen, .focus = { 0.6287f, 0.3357f }, .zoom = 1.4628f });
-    co_await kuni(Say { .text = "что? я же шучу.", .at = Point { 0.8387f, 0.15f }, .tailAt = Point { 0.7125f, 0.375f } });
-    co_await papik(Say { .text = "Я знаю. Просто я устал.", .at = Point { 0.15f, 0.525f }, .tailAt = Point { 0.3f, 0.6125f } });   // to his own head, not across to her
+    panel({ .rect = { 0.4f, 0.7f, 0.6f, 0.3f }, .bg = img::ch5::overdo_study_frozen, .focus = { 0.66f, 0.35f }, .zoom = 1.8f });
+    co_await kuni(Say { .text = "что? я же шучу.", .at = Point { 0.86f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.33f } });
+    // he has switched the chat away: the torrent under it, silent (the seed of the full disk; its numbers add up with
+    // E.9 in edge::disk, EdgeTest.TheDiskNumbersAddUp)
+    panel({ .rect = { 0, 0.7f, 0.4f, 0.3f }, .bg = img::ch5::overdo_laptop, .focus = { 0.4774f, 0.4694f }, .zoom = 1.1041f });
+    screen(screens::edge::terminal({ "$ torrent add " + AString(edge::disk::FILE), edge::disk::MOVIE, edge::disk::PROGRESS_AT_SEED, edge::disk::FREE_AT_SEED }, 13)); screenArea({ 0.36f, 0.24f, 0.36f, 0.6f });   // the rows on top, his line under them on the black
+    screenArea({ 0.36f, 0.24f, 0.36f, 0.6f });
+    co_await papik(Say { .text = "Я знаю. Просто я устал.", .at = Point { 0.375f, 0.8f }, .width = 0.6f, .tailAt = Point { 0.12f, 0.6f } });   // to his own head, not across to her
     // co_await narrate("Она ждёт, что он огрызнётся. Он не огрызается. Это страшнее.", Point { 0.475f, 0.75f }, 0.5f);
 }
 

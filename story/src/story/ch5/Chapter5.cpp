@@ -31,7 +31,7 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
 }
 
 Scene<> chapterSecondWeek(Ledger& L, const Ch4Result& ch4, Ch5Result& r) {
-    co_await chapter({ .title = "Глава 8. Новая глава", .subtitle = "ещё одна неделя" });
+    co_await chapter({ .title = "Глава 8. Новая глава", .subtitle = "и без интерлюдий?" });
     r.hair = co_await ch5HairWash(L);
     // Mom asks about a girl after the first week with them: the girls she may be offered are the ones he spent it with
     r.parents = co_await ch5Parents(L, ch4, r.hair);
@@ -40,7 +40,10 @@ Scene<> chapterSecondWeek(Ledger& L, const Ch4Result& ch4, Ch5Result& r) {
         r.saturday->yara = co_await ch5Workshop(L, ch4);
         r.saturday->five = co_await ch5IrinaCar(L);
     }
-    if (ch4.meiCalled()) r.meiAsk = co_await ch5MeiAsk(L);
+    if (ch4.meiCalled()) {
+        co_await ch5MeiGift();   // she gives before she asks (author 2026-12-01)
+        r.meiAsk = co_await ch5MeiAsk(L);
+    }
     // the check of chapter 7 opens the evening (papikBondToNika); its close is Kuni listening at the door at night
     if (L.bonds.papikBondToNika >= Thresholds::nikaWatch) r.watch = co_await ch5NikaWatch(L);
     co_await ch5Overdo(L);       // «снова с Никой переписываешься?»: after the laugh she heard through the door

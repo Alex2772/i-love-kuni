@@ -359,7 +359,7 @@ Scene<> edgeLapN(const Inv3Result& inv3, const Ch5Result& ch5) {
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::edge::nursery_face_scared, .focus = { 0.5f, 0.5f }, .border = false });
     fx(Fx::VIGNETTE);
-    co_await kuni(Say { .text = "позови меня позови меня позови", .at = Point { 0.15f, 0.89f }, .width = 0.26f, .tailAt = Point { 0.42f, 0.8f } });   // wider: at 0.2 «позови» did not fit and the text shrank (w22 d)   // a column low left by the collar, the tail to her mouth: it lay on her chin and tear (w14 d)
+    co_await kuni(Say { .text = "позови меня позови меня позови", .at = Point { 0.12f, 0.93f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.85f } });   // lower into the corner, off her cheek (w2d, both readers)   // wider: at 0.2 «позови» did not fit and the text shrank (w22 d)   // a column low left by the collar, the tail to her mouth: it lay on her chin and tear (w14 d)
 }
 
 }   // namespace story

@@ -278,13 +278,14 @@ struct MeiSlow {   // «давай не торопиться» — she answers �
 };
 using MeiChat = std::variant<MeiMissed, MeiSlow>;
 
-// 5.11б «Мэй: инвестируешь?» (chapter 8, only if Ch4Result.meiCalled): a question in passing, about her office gone mad
-// over crypto. The seed of ch7 «давай вместе вложим»: the answer she likes is the risky one, and she says so.
-struct MeiRisky {   // «Да. Немного рискую» — «о, прикольно) люблю таких парней. рисковых)»
+// 5.11б «Мэй: ты же трейдер» (chapter 8, only if Ch4Result.meiCalled): her office has gone mad over crypto, and she asks
+// him, who trades shitcoins (ch2/ch3 seeds, the ch4 call), for advice. The seed of ch7 «давай вместе вложим»: the answer
+// she likes is the expert's one, and she flatters it (author 2026-12-01: «лесть его компетентности»).
+struct MeiTips {   // his trader's advice («ставь шорт сейчас…») — «ты лучший) я бы без тебя потерялась»
     static constexpr Delta delta { .papikBondToMei = +1 };
 };
-struct MeiCareful {};   // «Не, не моё» — «и правильно) если что — спрошу у тебя совета, ладно?)»
-using MeiAsk = std::variant<MeiRisky, MeiCareful>;
+struct MeiCasino {};   // «Не лезь. Это казино» — «ой, какой серьёзный) ладно, не полезу. без тебя точно нет»
+using MeiAsk = std::variant<MeiTips, MeiCasino>;
 
 // «тепло» (interlude after the new chapter 5): the last diary entry before «На краю контекста». She chooses what to
 // write, as in every diary scene; every entry is about the heat she has no answer for, so it is the same Diary::WARMTH (the
@@ -321,7 +322,8 @@ struct Result {
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsKuni>(parents); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
-    [[nodiscard]] bool meiRisky() const { return meiAsk && std::holds_alternative<MeiRisky>(*meiAsk); }
+    [[nodiscard]] bool meiTips() const { return meiAsk && std::holds_alternative<MeiTips>(*meiAsk); }
+    [[nodiscard]] bool meiGift() const { return meiAsk.hasValue(); }   // the parcel came right before her question (ch5/MeiGift.cpp)
     [[nodiscard]] bool workshop() const { return saturday.hasValue(); }   // Ch4Result.workshop: he went in ch5
     [[nodiscard]] bool yaraRight() const { return saturday && saturday->yara && std::holds_alternative<YaraRight>(*saturday->yara); }
 };

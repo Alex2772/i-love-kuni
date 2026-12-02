@@ -179,7 +179,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     panel({ .rect = { 0, 0.38f, 0.425f, 0.62f }, .bg = img::ch5::irina_look, .focus = { 0.62f, 0.5f } });   // the redrawn art has her at 0.7: the old crop showed the hood, her tails ended on it (w34 c p86)   // the row takes the rest of the page (w16 c)
     co_await irina(Say { .text = "через час. и это…", .at = Point { 0.275f, 0.15f }, .width = 0.42f, .tailAt = Point { 0.5625f, 0.275f } });   // a column in the corner over her shoulder, off her eye (w26 p83)
     // docs/CAST.md «Конфликт с Ириной»: her friend, and she is the one who will breathe paint with her afterwards
-    co_await irina(Say { .text = "не обидь её. мне с ней потом краской дышать.", .at = Point { 0.225f, 0.7f }, .join = true, .width = 0.5f, .tailAt = Point { 0.225f, 0.125f } });   // higher, off her crossed arms (w28 p83)
+    co_await irina(Say { .text = "не обидь её. мне с ней потом краской дышать.", .at = Point { 0.225f, 0.7f }, .join = true, .width = 0.5f, .tailAt = Point { 0.275f, 0.125f } });   // higher, off her crossed arms (w28 p83)
     // co_await narrate("Ирина, его сестра.", Point { 0.2f, 0.725f }, 0.36f);
     // the car on a big frame of its own, its lines on the garage wall; his question on his face, her answer by her and the
     // octopus (w16 c: on the bottom strip «бабушкина…» lay on him, «она плывёт» on the fish of the hood)
@@ -210,7 +210,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch5::oka_behind, .focus = { 0.72f, 0.3f }, .zoom = 1.8f });
     // the radio first, a wide strip at the top (fitted, it ran off the page; his face is at the bottom), his thought under it
     // co_await narrate("По радио девяностые. На светофоре они подпевают. Оба мимо нот.", Point { 0.5f, 0.15f }, 0.9f);
-    co_await papik(Say { .text = "Мои тоже звонят. Про «девушку».", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.7f }, .tailAt = Point { 0.66f, 0.66f } });   // the dots stop before his profile, not on his nose (w12 f)
+    co_await papik(Say { .text = "Мои тоже звонят. Про «девушку».", .kind = BubbleKind::THOUGHT, .at = Point { 0.3062f, 0.875f }, .tailAt = Point { 0.5125f, 0.6f } });   // the dots stop before his profile, not on his nose (w12 f)
 
     page();
     // a taller first frame (layout pass 1: in 0.275 of the page the three boxes lay on each other and off the page in

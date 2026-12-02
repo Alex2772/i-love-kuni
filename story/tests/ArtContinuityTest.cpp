@@ -337,6 +337,11 @@ TEST(ArtContinuity, LightChangesOnlyAfterTextThatSaysSo) {
         size_t prevLine = 0;
         for (size_t i = 0; i < lines.size(); ++i) {
             if (opensDefinition(lines[i])) prevTime.clear();
+            // a branch that ends in co_return is not read before the code under it (held hug_tea_laugh → !held kitchen_door)
+            if (lines[i].substr(0, lines[i].find("//")).find("co_return") != std::string::npos) {
+                prevTime.clear();
+                continue;
+            }
             const auto uses = presentUses(lines[i]);
             if (uses.empty()) continue;
             const auto& m = uses.front();

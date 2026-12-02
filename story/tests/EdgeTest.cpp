@@ -16,6 +16,7 @@
 #include <kn/Director.h>
 #include <kn/Registry.h>
 #include <story/ch5/Edge.h>
+#include <story/ch5/Scenes.h>
 #include <story/ch6/Scenes.h>
 #include <story/Entry.h>
 
@@ -478,9 +479,8 @@ TEST(Edge, TheHighBranchTurnsHisDayFaceDownAndTheLowOneOnlyFixes) {
 TEST(Edge, TheDiskNumbersAddUp) {
     namespace disk = story::edge::disk;
     const double movie = numberAfter(disk::MOVIE, "REMUX.mkv");
-    const double freeAtHalf = numberAfter(disk::FREE_AT_HALF, "диске:");
-    EXPECT_NEAR(movie * (1 - 0.54), freeAtHalf, 0.1) << "at 54% the rest of the movie is exactly what is free";
-    EXPECT_EQ(numberAfter(disk::FREE_AT_END, "диске:"), 0);
+    const double freeAtSeed = numberAfter(disk::FREE_AT_SEED, "диске:");
+    EXPECT_NEAR(movie * (1 - numberAfter(disk::PROGRESS_AT_SEED, "]") / 100), freeAtSeed, 0.1) << "the rest of the movie is exactly what is free";
     EXPECT_NEAR(numberAfter(disk::DF_AFTER_RM, "380G"), movie, 0.5) << "rm gives back the movie";
     for (const auto& e : fs::directory_iterator(repoRoot() / "story/src/story/ch5")) {
         if (e.path().filename().string().rfind("Edge", 0) != 0 || e.path().extension() != ".cpp") continue;
@@ -493,7 +493,10 @@ TEST(Edge, TheDiskNumbersAddUp) {
 
 namespace {
 
-kn::Scene<> theEve() { co_await story::edgeEve(); }
+kn::Scene<> theEve() {
+    story::Ledger L;
+    co_await story::ch5Overdo(L);   // the seed: torrent add and the progress
+}
 
 }   // namespace
 

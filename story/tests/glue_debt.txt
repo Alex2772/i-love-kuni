@@ -1,6 +1,6 @@
 # One speaker's balloons that touch as two outlines (story/tests/BubbleCrowdTest.cpp,
 # Story.OneSpeakersTouchingBalloonsJoined, both languages). Fix the balloons, delete the line. Format: file:line.
 ch5/EdgeEvening.cpp:175
-ch7/Mei.cpp:62
+ch7/Mei.cpp:67
 ch7/Porch.cpp:24
 ch7/Workshop.cpp:57

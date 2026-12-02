@@ -417,3 +417,32 @@ TEST(Lang, SourceLiteralsAreReadAsTheCompilerReadsThem) {
     EXPECT_EQ(found[1].text, "три \"в кавычках\"");
     EXPECT_EQ(found[2].text, "\"");
 }
+
+/**
+ * A number counted at run time must never reach the table formatted: the key is the template (`Say::args`,
+ * kn::formatText), else every number is a new entry and the English version misses the ones nobody walked
+ * («инференс изображений, 6372 кадра» next to «…, 1 кадр» and «…, 0 кадров»). So no line of the story that says a text
+ * is built with a format call, and no key carries an unformatted "{}".
+ */
+TEST(Lang, RunTimeValuesDoNotLeakIntoKeys) {
+    const auto root = repoRoot();
+    for (const auto& file : fs::recursive_directory_iterator(root / "story" / "src")) {
+        if (!file.is_regular_file() || (file.path().extension() != ".cpp" && file.path().extension() != ".h")) continue;
+        std::ifstream in(file.path());
+        size_t n = 0;
+        for (std::string line; std::getline(in, line);) {
+            ++n;
+            const bool says = line.find("Say {") != std::string::npos || line.find("narrate(") != std::string::npos ||
+                              line.find("kuni(") != std::string::npos || line.find("papik(") != std::string::npos;
+            const bool formats = line.find("_format(") != std::string::npos || line.find("fmt::format(") != std::string::npos ||
+                                 line.find("std::format(") != std::string::npos;
+            EXPECT_FALSE(says && formats) << file.path().string() << ":" << n << ": a text formatted at run time is a new key per value: "
+                                          << "write the template and pass the numbers in Say::args («{0} {0:кадр|кадра|кадров}»)";
+        }
+    }
+    std::ifstream in(root / "data" / "lang" / "en.txt");
+    const std::string text { std::istreambuf_iterator<char>(in), {} };
+    for (const auto& e : kn::parseLangTable(AString(text))) {
+        EXPECT_EQ(e.ru.toStdString().find("{}"), std::string::npos) << "«" << e.ru << "»: an unformatted {} in a key";
+    }
+}

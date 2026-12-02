@@ -62,7 +62,7 @@ TEST(Thresholds, MeiReachesInvest) {
     L.apply(ch3::MeiAnswer {}, ch4::MeiVideo {});
     EXPECT_GE(L.bonds.papikBondToMei, Thresholds::meiInvest);
     Ledger M;
-    M.apply(ch3::MeiAskBarsuk {}, ch4::MeiVideo {}, ch5::MeiMissed {});
+    M.apply(ch3::MeiAnswer {}, ch4::MeiVoice {}, ch5::MeiMissed {});
     EXPECT_GE(M.bonds.papikBondToMei, Thresholds::meiInvest);
     Ledger N;
     N.apply(ch3::MeiAnswer {}, ch4::MeiLater {}, ch5::MeiSlow {});

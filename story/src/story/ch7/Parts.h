@@ -24,7 +24,7 @@ kn::Scene<> c7Portrait(const Ledger& L, int streak);                            
 kn::Scene<> c7Film();                                                          // 7.1 «не пойду»: the film at home tonight
 kn::Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit);          // 7.4 Irina's video call (she smokes on her balcony; she doesn't)
 kn::Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4);            // 7.5 ⭐⭐ the helmet on his balcony, at night
-kn::Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party, bool risky = false);   // risky: ch5 «инвестируешь?» — «да»   // 7.6 ⭐ «1% в день» (+ 7.6б)
+kn::Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party, bool tips = false, bool gift = false);   // tips: ch5 «ты же трейдер» — тикеры; gift: her perfume came in ch5   // 7.6 ⭐ «1% в день» (+ 7.6б)
 kn::Scene<ch7::Moscow> c7Nika(Ledger& L);                                       // 7.7 ⭐⭐ «приезжай»
 kn::Scene<ch7::Meow> c7Moscow(Ledger& L);                                       // 7.8 Moscow, ⭐ «кто это?»
 kn::Scene<> c7Clash(bool moscow);                                               // 7.9 (Irina's video call) «ты Яре то же самое говорил?»; Nika's story from the bridge only after Moscow

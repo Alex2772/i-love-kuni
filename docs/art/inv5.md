@@ -286,6 +286,50 @@ Papik as on his canon sheet (reader review full-w6-E2, both readers: black slick
 - avoid: 0.02 0.02 0.40 0.30
 - kuni: 0.55 0.45
 
+### house_drift
+Пока он в туалете, она пишет игру «про этот дом» и вспоминает: в доме смещаются предметы, пропадают и появляются двери.
+Арт нейросетки как фишка мира (автор 2026-12-02): двери «плывут», как в нейровидео. В сцене — монохромом (воспоминание).
+- gen: ref, 832x1216
+- world: house
+- refs: docs/locations/mansion/corridor.webp docs/characters/kuni/kuni-maid.png
+- purpose: её мир «нарисован дешёвой ИИшкой»: двери пропадают и появляются
+- shows: коридор; дверь, тающая в стену; новая дверь, проступающая рядом; Куня со спины
+- prompt: New panel for the same anime manga. {STYLE} The long second-floor corridor of the mansion from the first image at night, warm candle sconces, the herringbone parquet and the long burgundy runner, seen down its length. On the left wall one dark wooden door is half dissolved: its lower half and frame melt and smear sideways into the wallpaper like wet paint, the panels blur and stretch, as in a glitchy AI-generated video frame. A little further on, on a blank stretch of the same wall, a second door is only faintly emerging out of the wallpaper, its outline soft and translucent, half there. A framed painting between them is doubled: a faint ghost copy of it hangs slightly lower and to the side. {KUNI} (second image, exactly ONE girl, her hair dark navy-blue with sky-blue ends) stands small in the middle of the runner, seen from behind, ears up, tail still, looking at the melting door. Everything else in the corridor is crisp and normal. {NOTEXT}
+- avoid: 0.30 0.55 0.40 0.35
+- time: night
+
+### house_morph
+Предмет плавно перетекает в визуально похожий другой. Крупно, без людей.
+- gen: ref, 1216x832
+- world: house
+- refs: docs/locations/mansion/hall.webp
+- purpose: предмет перетекает в похожий другой, как в нейровидео
+- shows: ваза на консоли, наполовину ставшая настольной лампой
+- prompt: New panel for the same anime manga. {STYLE} A close-up of a small marble-topped console table against the panelled wall of the mansion hall from the first image, at night, warm candlelight. On the table stands ONE object caught in the middle of turning into another: its left half is a tall white porcelain vase with blue painted flowers, its right half is a brass table lamp with a pleated cream shade, the two shapes have the same silhouette and blend smoothly into each other along a soft seam, the painted flowers stretching into the folds of the shade, like a single frame of an AI-generated video morph. Its shadow on the wall is still the shadow of a vase. Nobody in the frame. {NOTEXT}
+- avoid: 0.02 0.02 0.30 0.30
+- time: night
+
+### proxy_smirk
+Она откидывается от макбука и смотрит на дверь, за которой он: «а он там ещё в туалете», «папик по речи — двадцатилетка».
+- gen: edit proxy_typing
+- world: house
+- time: night
+- shows: она откинулась от ноутбука, ухмылка, взгляд на дверь
+- prompt: {EDIT_STYLE} The girl has stopped typing: she leans back on the chair, one elbow on the table and her chin on that hand, the other hand still on the laptop, her head turned towards the study door on the left edge of the picture, a sly knowing smirk with her small fang, half-lidded eyes, one ear tilted. Same girl, same clothes, same hair colours, same room and night light. {HANDS} {NOTEXT}
+- avoid: 0.02 0.02 0.40 0.30
+- kuni: 0.55 0.4
+
+### papik_avatar
+«значит, я вижу не его, а аватарку»: он, каким она его видит, — плоская круглая аватарка. Широкая: круг в центре, белые поля по бокам под её реплику.
+- gen: ref, 1216x832
+- refs: docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png
+- purpose: взрослый мужик, которого она видит, — аватарка
+- shows: он по плечи в круглой рамке профиля на белом
+- prompt: New panel for the same anime manga. {STYLE} {PAPIK} (first and second images), shown from the shoulders up, calm slight smile, facing the viewer, inside a perfect CIRCLE in the CENTRE of the wide picture, the circle about two thirds of the picture height, like a social-network profile picture: a flat round avatar with a thin clean outline and a soft drop shadow, the background inside the circle a flat soft blue gradient. Outside the circle the whole picture is plain white paper, empty, with wide empty white margins left and right of the circle. The circle edge crops his shoulders cleanly. {NOTEXT}
+- avoid: 0.33 0.12 0.34 0.76
+- papik: 0.5 0.35
+- time: none
+
 ### proxy_turn
 The laptop screen redrawn from the real main menu (author 2026-11-17: the screen read «I ♥ RUNE» and was a smudge). Edit of `proxy_turn_v2` (art/base).
 - gen: edit proxy_turn_v2

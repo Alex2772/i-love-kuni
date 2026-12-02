@@ -2539,11 +2539,11 @@ Kuni reads over his shoulder (7.6 Мэй). No brass Oracle: a stack of books on 
 - time: night
 
 ### tea_unstirred
-💸 1%: the tea she puts by the laptop: two spoons, not stirred (wave o: both readers, the tea was only in the caption). No brass Oracle behind the cup (full-w6-I1 p15).
+💸 1%: the tea she puts by the laptop: two spoonfuls of sugar, one spoon, not stirred (wave o: both readers, the tea was only in the caption). No brass Oracle behind the cup (full-w6-I1 p15).
 - gen: edit tea_unstirred_oracle
 - world: house
 - time: night
-- prompt: {EDIT_STYLE} Remove the brass clockwork machine with gears, two glass bulbs and a lever in the background behind the teacup: it must be gone completely. In its place the dark background is now a dim, softly out-of-focus wooden bookshelf with old books and the dark wall of the study. Everything else stays exactly the same: the girl's bare hand and forearm withdrawing from the cup, the white porcelain teacup with two teaspoons standing in it and undissolved sugar at the bottom, the saucer, the dark wooden desk, the glowing laptop at the right edge, the candle at the left, the rainy night window. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} Remove the brass clockwork machine with gears, two glass bulbs and a lever in the background behind the teacup: it must be gone completely. In its place the dark background is now a dim, softly out-of-focus wooden bookshelf with old books and the dark wall of the study. Also only ONE teaspoon stands in the cup: remove the second spoon completely (author 2026-12-01: «две ложки» are two spoonfuls of sugar, not two spoons in the cup). Everything else stays exactly the same: the girl's bare hand and forearm withdrawing from the cup, the white porcelain teacup with the one teaspoon standing in it and undissolved sugar at the bottom, the saucer, the dark wooden desk, the glowing laptop at the right edge, the candle at the left, the rainy night window. {HANDS} {NOTEXT}
 
 ## full-w6-I2
 
@@ -2657,7 +2657,7 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 - gen: ref, 1216x832
 - world: house
 - refs: ch7/mei_shoulder docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream.png
-- prompt: New panel for the same anime manga. {STYLE} The same mansion library at night as the first image: the bookshelves, the globe, the leather armchair, the arched windows with rain on the dark glass, warm candle light. The young man of the first image ({PAPIK}) sits in the same wooden desk chair, turned a little away from the desk towards the viewer, leaning back, his shoulders loose, his face tired and quiet, eyes lowered to the girl; his left hand rests on the armrest, his right hand rests lightly on top of her head between her cat ears. The laptop on the desk is closed. On the desk beside it: his smartphone lying FACE DOWN (only its back with the triple camera bump visible) and a white teacup on a saucer with a thin wisp of steam. {KUNI} (second image) sits on the wooden floor beside his chair, her legs folded to one side, her tail curled around her on the floor, her cheek and head resting on his knee, her eyes closed, a calm soft face, a tiny content smile, no blush. Medium shot, both fully in the frame, empty dark bookshelves above them. {IPHONE} {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} The same mansion library at night as the first image: the bookshelves, the globe, the leather armchair, the arched windows with rain on the dark glass, warm candle light. The young man of the first image ({PAPIK}) sits in the same wooden desk chair, turned a little away from the desk towards the viewer, leaning back, his shoulders loose, his face tired and quiet, eyes lowered to the girl; his left hand rests on the armrest, his right hand rests lightly on top of her head between her cat ears. He has exactly two arms and two hands, both shown as said; no third hand anywhere, no hand near the laptop or on the desk (author 2026-12-01: a third hand reached to the laptop). The laptop on the desk is closed. On the desk beside it: his smartphone lying FACE DOWN (only its plain back with the triple camera bump visible, no logo on it) and a white teacup on a saucer with a thin wisp of steam. {KUNI} (second image) sits on the wooden floor beside his chair, her legs folded to one side, her tail curled around her on the floor, her cheek and head resting on his knee, her eyes closed, a calm soft face, a tiny content smile, no blush. Medium shot, both fully in the frame, the dark bookshelves full of old books behind them. {IPHONE} {HANDS} {NOTEXT}
 - avoid: 0.46 0.25 0.12 0.21; 0.60 0.44 0.14 0.19
 - kuni: 0.67 0.53
 - papik: 0.52 0.34
@@ -3141,3 +3141,16 @@ Moscow 🪂: Kuni told him «возьми чёрную рубашку», so on t
 - time: none
 - refs: art/base/ch4/clicker_papik_punch_left_green.webp art/base/ch7/clicker_papik_irl_green.webp
 - prompt: Redraw the FIRST image exactly: identical pose (same twisted torso, arm and fist positions, head angle), framing, scale, style, flat pure green #00FF00 background, same cut at the bottom, two arms. Change ONLY the clothes: black shirt becomes a plain white sleeveless tank top with thin gold chain at the neck, black trousers become loose light grey sweatpants (second image: same man in this outfit). Keep the silver watch on his left wrist and the thin gold bracelet on his right wrist. No text.
+
+## 7.6в Флакон на полке (2026-12-01)
+
+### perfume_shelf
+Финал ветки Мэй: её нет нигде, а флакон стоит. Тот же, что в `ch5/gift_parcel`.
+- purpose: от Мэй осталась только вещь
+- gen: ref, 1216x832
+- world: house
+- time: morning
+- refs: ch5/gift_parcel docs/locations/mansion/study.webp
+- prompt: New panel for the same anime manga. {STYLE} Grey early-morning light and rain on the tall arched window of the dark wood mansion library of the second image. Close-up at eye level on the edge of one bookshelf: between old leather-bound books stands alone the same smoky dark-amber square perfume bottle with the heavy matte black cap as in the first image, the cold window light glowing through the amber glass and throwing a small warm amber reflection on the wood. Nobody in the frame. Quiet, empty. {NOTEXT}
+- shows: флакон
+- avoid: 0.00 0.00 0.30 0.30

@@ -329,5 +329,6 @@ KN_IMAGE(ch7, clicker_irl_room_empty);   // clicker background: his empty IRL ro
 KN_IMAGE(ch7, clicker_papik_irl);   // the hero from behind, IRL look
 KN_IMAGE(ch7, clicker_papik_irl_punch_right);   // clicker papik irl punch right
 KN_IMAGE(ch7, clicker_papik_irl_punch_left);   // clicker papik irl punch left
+KN_IMAGE(ch7, perfume_shelf);   // 7.6: Mei's perfume left on the library shelf
 
 }   // namespace story::img::ch7

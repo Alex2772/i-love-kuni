@@ -72,10 +72,11 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     co_await papik(Say { .text = "с Куней", .at = Point { 0.56f, 0.6f }, .tailAt = Point { 0.75f, 0.224f } });   // under Olya's line, above the phone, not right of it (w28 e p78)   // up to him, still under Olya's question: at 0.8 its tail ran the frame's height to his mouth (w27 e p78)
     // what the others see, after his answer, under it: between her question and his answer it was read
     // before «с Куней» (w16 e); off his face (w3 G#1: over half of it his hair read as glasses)
-    co_await narrate("Остальные видят человека со светящимся экраном.", Point { 0.54f, 0.88f }, 0.32f);   // a column on the floor right of the guests' knees: on the left it lay on the guests it talks about (w28 e p78)   // (w16 e); narrower, the pizza and legs read (w26 e)
+    // «что видят остальные» moved onto the frame of the others looking at him: on the sofa frame it lay on the guests (full-w3 p104)
 
     panel({ .rect = { 0.5f, 0.42f + strip, 0.5f, 0.58f - strip }, .bg = img::ch7::party_enter_irl, .focus = { 0.4f, 0.4f }, .zoom = 1.8f });   // full height: the bottom right was empty
-    co_await narrate("Оля сдерживает смех. Варя не смеётся. Улыбается.", Point { 0.72f, 0.12f }, 0.5f);   // «Варя — нет» read as «Варя смеётся» (n_*, two readers)
+    co_await narrate("Остальные видят человека со светящимся экраном.", Point { 0.5f, 0.11f }, 0.86f);   // wide over the window, the second box under it
+    co_await narrate("Оля сдерживает смех. Варя не смеётся. Улыбается.", Point { 0.5f, 0.36f }, 0.86f);   // «Варя — нет» read as «Варя смеётся» (n_*, two readers)
     // her word as her own line, on her: in the box nobody heard her say it, and then «первая говорит с ней» (full-w6-G p38)
     co_await varya(Say { .text = "красиво", .at = Point { 0.62f, 0.6f }, .tailAt = Point { 0.8f, 0.76f } });
 

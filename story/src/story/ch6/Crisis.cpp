@@ -66,14 +66,14 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     // they read as another man, reader review w1 E and w2 E #17)
     // the strip below taller: her jab and his thought ran up out of it over this frame (layout pass 1)
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch6::crisis_day, .focus = { 0.55f, 0.45f } });
-    co_await narrate("Утро следующего дня. Она заведённая: подъёбывает на каждом шагу.", Point { 0.2f, 0.2f });
+    // co_await narrate("Утро следующего дня. Она заведённая: подъёбывает на каждом шагу.", Point { 0.225f, 0.325f });
     // her jab on her own panel: beside him alone it read as his line (l1, both readers)
     // up close on her in the doorway, the jab beside her face, not over it
     // the rest of the page is hers: on a half-width frame the jab grew taller than the frame and lay on her face (the
     // page was four frames of text; split 2026-11-21)
     panel({ .rect = { 0, 0.36f, 1, 0.64f }, .bg = img::ch6::kuni_tease, .focus = { 0.6f, 0.45f }, .zoom = 1.3f });
     co_await kuni(Say { .text = jab(route), .at = Point { 0.5f, 0.27f }, .width = 0.3f, .tailAt = Point { 0.74f, 0.4f } });   // nearer her face: at 0.3 the chain hung far off her in the empty corridor (w28 e p20)   // a step right: the joke under it may stand nearer her (w13 e)   // the chain's one tail to her mouth: it ended in the empty wall (w16 e)
-    co_await kuni(Say { .text = "я ж просто шучу~", .at = Point { 0.41f, 0.5f }, .join = true, .width = 0.22f, .noTail = true });   // down-left, off the line of her pointing finger: the finger at its edge read as a second tail (w33 e p20)   // left of her pointing hand (w28 e p20)   // one chain with the jab, one tail (w16 e)   // on the wall by her face, a short tail: low left it ran across half the frame (w13 e)   // right under her: from the corner its tail ran across the frame
+    co_await kuni(Say { .text = "я ж просто шучу~", .at = Point { 0.4f, 0.625f }, .join = true, .width = 0.22f, .tailAt = Point { 0.525f, 0.25f } });   // down-left, off the line of her pointing finger: the finger at its edge read as a second tail (w33 e p20)   // left of her pointing hand (w28 e p20)   // one chain with the jab, one tail (w16 e)   // on the wall by her face, a short tail: low left it ran across half the frame (w13 e)   // right under her: from the corner its tail ran across the frame
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch6::crisis_day, .focus = { 0.6f, 0.4f }, .zoom = 1.3f });
     // the night of the loop, two days back: he sat up till morning over her code, waiting for her to talk (ch5/EdgeEvening.cpp)
@@ -82,7 +82,7 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     co_await papik(Say { .text = "Не смешно.", .at = Point { 0.3f, 0.8f }, .tailAt = Point { 0.47f, 0.66f } });   // short, under his chin: to 0.55, 0.5 it ran across his hand up to the nose (g6e p24)
     // her «…ладно.» on her own face, not on his close-up (reader review w2 F #10)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch6::kuni_tease_sulk, .focus = { 0.7f, 0.4f }, .zoom = 1.4f });
-    co_await kuni(Say { .text = "…ладно. тишина так тишина.", .at = Point { 0.4f, 0.2f }, .tailAt = Point { 0.57f, 0.26f } });   // the tail to her head (w3 F #9: it pointed away)
+    co_await kuni(Say { .text = "…ладно. тишина так тишина.", .at = Point { 0.4f, 0.2f }, .tailAt = Point { 0.5375f, 0.3125f } });   // the tail to her head (w3 F #9: it pointed away)
     co_await narrate("Следующую шутку она готовит заранее. Это слышно по паузе.", Point { 0.25f, 0.75f });
 
     if (L.bonds.papikOpenToWorld >= Thresholds::witnessWorld) co_await irinaPie(L, metIrina);

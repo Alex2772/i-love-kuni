@@ -48,13 +48,13 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     panel({ .rect = { 0, 0.3f, 1, 0.34f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.4f, 0.32f }, .zoom = 1.3f });
     // the chain narrower, up out of the frame top: 0.36 wide it lay on Barsuk's brow and, in English, Papik's cheek (w27 e p85)
     co_await barsuk(Say { .text = "а я так не могу. у меня жена. Варя.", .at = Point { 0.61f, 0.12f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.45f } });   // first of the chain now, between the heads (w23 e)
-    co_await barsuk(Say { .text = "жена — это не значит, что ты всё.", .at = Point { 0.61f, 0.47f }, .join = true, .width = 0.3f, .noTail = true });   // after «у меня жена» (w23 e)
-    co_await barsuk(Say { .text = "ну ты понял.", .at = Point { 0.61f, 0.74f }, .join = true, .width = 0.3f, .noTail = true });   // (w23 e)
+    co_await barsuk(Say { .text = "жена — это не значит, что ты всё.", .at = Point { 0.61f, 0.47f }, .join = true, .width = 0.3f, .tailAt = Point { 0.61f, 0.12f } });   // after «у меня жена» (w23 e)
+    co_await barsuk(Say { .text = "ну ты понял.", .at = Point { 0.61f, 0.74f }, .join = true, .width = 0.3f, .tailAt = Point { 0.61f, 0.47f } });   // (w23 e)
     co_await papik(Say { .text = "понял.", .at = Point { 0.72f, 0.96f }, .tailAt = Point { 0.82f, 0.62f } });   // under the chain, not right of its end (manga order) (w23 e)
     // his answer on his face, then Barsuk's silence on his: each frame its own face (j1: with him cut off from a shared
     // frame «лучшим другом» read as Barsuk's)
     panel({ .rect = { 0.5f, 0.64f, 0.5f, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.66f, 0.32f }, .zoom = 1.7f });
-    co_await papik(Say { .text = "ты всё равно остаёшься моим лучшим другом", .at = Point { 0.32f, 0.73f }, .width = 0.55f, .tailAt = Point { 0.45f, 0.47f } });   // a column bottom left: the strip (w13 e)   // under his chin: from the bottom the tail ran half the frame (TAIL)
+    co_await papik(Say { .text = "ты всё равно остаёшься моим лучшим другом", .at = Point { 0.3f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.52f, 0.4f } });   // lower, the tail out of the cloud up to him: at 0.73 it hid under the cloud and the line read as nobody's (w3e p111)   // a column bottom left: the strip (w13 e)   // under his chin: from the bottom the tail ran half the frame (TAIL)
     panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f, .silent = true });   // Barsuk takes it in silence (w23 e)
 
     page();

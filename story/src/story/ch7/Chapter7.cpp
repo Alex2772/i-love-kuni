@@ -158,7 +158,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
 
     // 7.6 Mei (not if he never answered her in ch3); «вложиться» → 7.6б → 💸 in Start.cpp
     if (!ch3.meiBlocked()) {
-        r.mei = co_await c7Mei(L, ch3, r.party, ch5.meiRisky());
+        r.mei = co_await c7Mei(L, ch3, r.party, ch5.meiTips(), ch5.meiGift());
         if (r.invested()) co_return r;
     }
 

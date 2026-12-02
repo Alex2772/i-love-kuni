@@ -130,11 +130,11 @@ Scene<> ch6Erased(Ledger& L, Ch6Result& r) {
     // the time is said: the cabinet was the night before (🌙, author 2026-11-14), the day after this one is «Утро
     // следующего дня» in Crisis (reader review w1 E: the stairs and the morning after read in either order; full-w5-E2:
     // «тот же день, после кабинета» over the day hall after the night study)
-    co_await narrate("Утро после кабинета. Куня листает дневник.", Point { 0.875f, 0.15f }, 0.22f);   // a narrow column in the corner: wider, the English lay on her ear (w34 e p15)
+    co_await narrate("Утро после кабинета. Куня листает дневник.", Point { 0.875f, 0.2f }, 0.22f);   // a narrow column in the corner: wider, the English lay on her ear (w34 e p15)
     // he is there, by her step (full-w5-E2: «он стоит рядом» and never drawn in his own chapter)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch6::stairs_papik, .focus = { 0.72f, 0.4f }, .zoom = 1.6f });
     // top right, read first
-    co_await narrate("Дольше, чем нужно. Иногда возвращается на страницу назад.", Point { 0.8f, 0.14f }, 0.3f);
+    co_await narrate("Дольше, чем нужно. Иногда возвращается на страницу назад.", Point { 0.8f, 0.275f }, 0.3f);
 
     // her boast on her face: on the close-up of her knees the tails ran up out of the frame to nobody
     page();
@@ -142,7 +142,7 @@ Scene<> ch6Erased(Ledger& L, Ch6Result& r) {
     co_await kuni(Say { .text = "я ничего не забыла. ха.", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.45f, 0.42f } });
     // co_await kuni(Say { .text = "сосите~", .at = Point { 0.2f, 0.62f }, .tailAt = Point { 0.45f, 0.5f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch6::stairs_diary_close1,   /* her knees and the diary: no hair in it */ .focus = { 0.5f, 0.5f }, .zoom = 1.1198f });
-    co_await narrate("Всё на месте. Всё записано. Всё её.", Point { 0.174f, 0.1196f });   // no «хохочет, лбом в колени»: the frame shows her calm over the open diary
+    co_await narrate("Всё на месте. Всё записано. Всё её.", Point { 0.15f, 0.15f });   // no «хохочет, лбом в колени»: the frame shows her calm over the open diary
     co_await loopRow(L, r);
 }
 

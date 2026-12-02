@@ -27,6 +27,10 @@ KN_IMAGE(inv5, mirror_grey);        // his mirror: a grey dress behind his shoul
 KN_IMAGE(inv5, study_macbook_pink);   // KUNI_KEPT_PINK_HAIR twin
 
 KN_IMAGE(inv5, proxy_typing);   // Cabinet game(): she writes the game alone
+KN_IMAGE(inv5, house_drift);    // Cabinet game(): her memory of the house, a door melts into the wall, another emerges (AI-art drift as a feature)
+KN_IMAGE(inv5, house_morph);    // Cabinet game(): a vase halfway turned into a lamp
+KN_IMAGE(inv5, proxy_smirk);    // Cabinet game(): she leans back from the macbook, smirking at the door
+KN_IMAGE(inv5, papik_avatar);   // Cabinet game(): him as she sees him, a round profile avatar
 KN_IMAGE(inv5, proxy_turn);     // Cabinet game(): the demo turned to him
 KN_IMAGE(inv5, old_ending);     // Cabinet game(): the screenshot of the old «Не один» ending
 

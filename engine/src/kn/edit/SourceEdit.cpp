@@ -103,8 +103,14 @@ std::vector<Span> splitArgs(const std::string& s, Span range) {
     return parts;
 }
 
+/// Without the spaces around and the comments before: a field after `,   // why` on the next line is still found by its
+/// name (Cabinet.cpp: a `.tailAt` under a comment line was not seen, the editor added a second one, the build broke).
 Span trimmed(const std::string& s, Span r) {
-    while (r.begin < r.end && std::isspace(static_cast<unsigned char>(s[r.begin]))) ++r.begin;
+    for (;;) {
+        while (r.begin < r.end && std::isspace(static_cast<unsigned char>(s[r.begin]))) ++r.begin;
+        if (r.begin + 1 >= r.end || s[r.begin] != '/' || s[r.begin + 1] != '/') break;
+        r.begin = std::min(lineEnd(s, r.begin), r.end);
+    }
     while (r.end > r.begin && std::isspace(static_cast<unsigned char>(s[r.end - 1]))) --r.end;
     return r;
 }
@@ -695,7 +701,16 @@ PageEdit pageEditOf(const Page& page, const Touched& touched) {
     return edit;
 }
 
-ApplyReport apply(const APath& root, const PageEdit& edit) {
+AOptional<AString> SourceGuard::refusal(const APath& path, const AString& text) const {
+    if (auto it = mWritten.find(path); it != mWritten.end()) {
+        if (it->second == text) return std::nullopt;
+        return AString("changed since --edit wrote it (another session or the IDE): rebuild and reopen, the lines moved");
+    }
+    if (path.fileModifyTime() > mBuiltAt) return AString("changed after the build: rebuild and reopen, the lines moved");
+    return std::nullopt;
+}
+
+ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard) {
     ApplyReport report;
     struct Job {
         int line;
@@ -748,6 +763,10 @@ ApplyReport apply(const APath& root, const PageEdit& edit) {
             report.warnings.push_back("can't read " + file);
             continue;
         }
+        if (auto why = guard.refusal(path, *text)) {
+            report.warnings.push_back(file + ": not written, " + *why);
+            continue;
+        }
         AString current = *text;
         bool dirty = false;
         for (const auto& job : jobs) {
@@ -766,6 +785,7 @@ ApplyReport apply(const APath& root, const PageEdit& edit) {
         if (dirty) {
             try {
                 AFileOutputStream(path) << current;
+                guard.wrote(path, std::move(current));
             } catch (const AException& e) {
                 report.warnings.push_back("can't write " + file + ": " + e.getMessage());
             }

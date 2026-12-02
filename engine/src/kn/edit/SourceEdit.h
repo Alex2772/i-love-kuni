@@ -11,6 +11,8 @@
 #include <AUI/Common/AString.h>
 #include <AUI/IO/APath.h>
 
+#include <ctime>
+#include <map>
 #include <set>
 #include <vector>
 
@@ -92,8 +94,27 @@ struct ApplyReport {
     std::vector<AString> warnings;     // what could not be written
 };
 
-/// Applies the edit to the files under `root` (the repository). Origins are paths relative to it.
-ApplyReport apply(const APath& root, const PageEdit& edit);
+/// The lines `--edit` writes to are the ones the running build recorded (std::source_location): a source changed after the
+/// build (another session, the IDE) has its calls on other lines, and a write lands on the neighbours (2026-12-01: an
+/// agent added a line to ch5/NikaWatch.cpp under a running editor, and five calls below it got the values of the next
+/// call). A file is written only while it is as the build saw it, or as this editor last wrote it.
+class SourceGuard {
+public:
+    /// `builtAt`: when the running binary was linked; a file modified later is newer than its line numbers.
+    explicit SourceGuard(time_t builtAt) : mBuiltAt(builtAt) {}
+
+    /// Why `path` with its current `text` must not be written now; empty if it may.
+    [[nodiscard]] AOptional<AString> refusal(const APath& path, const AString& text) const;
+    void wrote(const APath& path, AString text) { mWritten[path] = std::move(text); }
+
+private:
+    time_t mBuiltAt;
+    std::map<APath, AString> mWritten;   // what this editor last wrote, by file
+};
+
+/// Applies the edit to the files under `root` (the repository). Origins are paths relative to it. A file the guard
+/// refuses is left as it is, with a warning.
+ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard);
 
 /// The repository root of this build: derived from the path of this file (Debug builds only).
 [[nodiscard]] APath repositoryRoot();

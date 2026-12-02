@@ -1,5 +1,6 @@
 #pragma once
 
+#include <AUI/Platform/AProcess.h>
 #include <AUI/Platform/AWindow.h>
 #include <AUI/ASS/ASS.h>
 #include <AUI/Image/AImage.h>
@@ -13,6 +14,7 @@
 
 #include "kn/Audio.h"
 #include "kn/Director.h"
+#include "kn/edit/SourceEdit.h"
 #include "kn/Save.h"
 #include "kn/StatsClient.h"
 #include "kn/ui/EditSidebar.h"
@@ -251,6 +253,8 @@ private:
     AString mLastError;
 
     bool mEdit = false;
+    /// `--edit` writes only sources whose lines are still the ones of this binary
+    edit::SourceGuard mSourceGuard { AProcess::self()->getPathToExecutable().fileModifyTime() };
     /// The page the reader is on as it is when read to the end (a scratch replay): what `--edit` shows.
     [[nodiscard]] AOptional<Page> completePage() const;
 

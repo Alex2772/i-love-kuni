@@ -1,5 +1,8 @@
 // `--edit` writes positions back into the story sources: the rewrite touches only the literal and keeps the lines.
 #include <gtest/gtest.h>
+#include <AUI/Common/AByteBuffer.h>
+#include <AUI/IO/AFileInputStream.h>
+#include <AUI/IO/AFileOutputStream.h>
 
 #include "kn/edit/SourceEdit.h"
 
@@ -198,6 +201,20 @@ TEST(SourceEdit, BubbleTailPoint) {
     EXPECT_EQ(c->find("tailAt"), std::string::npos);
 }
 
+TEST(SourceEdit, BubbleFieldUnderACommentLine) {
+    // Cabinet.cpp: `.tailAt` on the next line after `,   // why` was not found, a second `.tailAt` was added (no build)
+    const AString src = "co_await papik(Say { .text = \"x\", .at = Point { 0.3f, 0.4f },   // why, and more\n"
+                        "    // older why\n"
+                        "    .tailAt = Point { 0.7f, 0.58f } });   // trailing\n";
+    auto out = rewriteBubble(src, 1, BubbleEdit { .at = { 0.5f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.6f, 0.3f } });
+    ASSERT_TRUE(out);
+    EXPECT_EQ(lines(*out), lines(src));
+    const std::string& o = *out;
+    EXPECT_EQ(std::count_if(o.begin(), o.end(), [i = 0u, &o](char) mutable { return o.compare(i++, 7, ".tailAt") == 0; }), 1) << o;
+    EXPECT_NE(o.find(".tailAt = Point { 0.6f, 0.3f }"), std::string::npos) << o;
+    EXPECT_NE(o.find("// older why"), std::string::npos) << o;
+}
+
 TEST(SourceEdit, BubbleJoin) {
     // a plain call turns into the Say form: `.join` has no argument of its own; the field order of Say is kept
     BubbleEdit e { .at = { 0.5f, 0.4f }, .width = 0.3f, .join = true };
@@ -329,4 +346,38 @@ TEST(SourceEdit, BoxesOnlyInTheirOwnCalls) {
     EXPECT_NE(arm->find(".at = Point { 0.3f, 0.6f }"), std::string::npos);
     // a text that is an expression is still the text
     EXPECT_TRUE(rewriteBubble("co_await kuni(noMei ? \"a\" : \"b\", Point { 0.1f, 0.2f });\n", 1, e));
+}
+
+/// A source changed under a running `--edit` (another session, the IDE) has its calls on other lines than the build
+/// recorded: it is not written, or the values land on the neighbouring calls (2026-12-01, ch5/NikaWatch.cpp).
+TEST(SourceEdit, StaleSourceIsNotWritten) {
+    const APath root = APath::getDefaultPath(APath::TEMP).file("kn-source-guard-test");
+    root.makeDirs();
+    const APath file = root.file("Scene.cpp");
+    const AString original = "co_await narrate(\"a\", Point { 0.1f, 0.1f });\nco_await narrate(\"b\", Point { 0.2f, 0.2f });\n";
+    AFileOutputStream(file) << original;
+    const PageEdit edit { .bubbles = { { .origin = "Scene.cpp:1", .at = { 0.5f, 0.5f } } } };
+    const auto read = [&] { return AString::fromUtf8(AByteBuffer::fromStream(AFileInputStream(file))); };
+
+    // the file is newer than the binary: its lines may have moved
+    SourceGuard old { file.fileModifyTime() - 10 };
+    auto report = apply(root, edit, old);
+    EXPECT_EQ(report.changed, 0u);
+    ASSERT_EQ(report.warnings.size(), 1u);
+    EXPECT_EQ(read(), original);
+
+    // built after the file: written; then the file is changed by someone else, the next write is refused
+    SourceGuard fresh { file.fileModifyTime() + 10 };
+    EXPECT_EQ(apply(root, edit, fresh).changed, 1u);
+    EXPECT_EQ(read(), "co_await narrate(\"a\", Point { 0.5f, 0.5f });\nco_await narrate(\"b\", Point { 0.2f, 0.2f });\n");
+    const AString shifted = "// a new line\n" + read();
+    AFileOutputStream(file) << shifted;
+    report = apply(root, PageEdit { .bubbles = { { .origin = "Scene.cpp:1", .at = { 0.7f, 0.7f } } } }, fresh);
+    EXPECT_EQ(report.changed, 0u);
+    EXPECT_EQ(read(), shifted);
+    // its own write is no reason to refuse the next one
+    AFileOutputStream(file) << original;
+    SourceGuard again { file.fileModifyTime() + 10 };
+    EXPECT_EQ(apply(root, edit, again).changed, 1u);
+    EXPECT_EQ(apply(root, PageEdit { .bubbles = { { .origin = "Scene.cpp:2", .at = { 0.6f, 0.6f } } } }, again).changed, 1u);
 }

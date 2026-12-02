@@ -85,7 +85,7 @@ GameWindow::GameWindow(GameConfig config)
         if (mEdit && mState == "game" && currentPage() > 0) jumpToPage(currentPage() - 1);
     });
     connect(mGame->pageEdited, [this](const edit::PageEdit& e) {
-        auto report = edit::apply(edit::repositoryRoot(), e);
+        auto report = edit::apply(edit::repositoryRoot(), e, mSourceGuard);
         for (const auto& warning : report.warnings) ALogger::warn(LOG_TAG) << "edit: " << warning;
         AString status = "written: " + AString::number(int(report.changed)) + " calls";
         if (report.changed == 0 && report.warnings.empty()) status = "up to date";

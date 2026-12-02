@@ -1,4 +1,5 @@
 #include "Story.h"
+#include "Lang.h"
 #include "Director.h"
 #include <AUI/Logging/ALogger.h>
 
@@ -42,9 +43,15 @@ void retheme(Retheme r) {
 }
 
 Line Character::operator()(Say say, Where where) const {
+    AString key;
+    if (!say.args.empty()) {
+        key = say.text;
+        say.text = formatText(key, say.args);
+    }
     return { Bubble { .kind = say.kind, .speaker = AString(id), .text = std::move(say.text), .at = say.at,
                       .spot = say.spot, .speakerName = AString(name), .join = say.join, .width = say.width,
-                      .target = std::move(say.target), .noTail = say.noTail, .tailAt = say.tailAt, .origin = originOf(where) } };
+                      .target = std::move(say.target), .noTail = say.noTail, .tailAt = say.tailAt, .origin = originOf(where),
+                      .key = std::move(key), .args = std::move(say.args) } };
 }
 
 Line narrate(AString text, Spot spot, Where where) {

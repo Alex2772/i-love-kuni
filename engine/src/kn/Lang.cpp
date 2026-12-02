@@ -205,6 +205,51 @@ AString writeLangTable(std::span<const LangEntry> entries) {
     return out;
 }
 
+AString formatText(AStringView tmpl, std::span<const long long> args) {
+    const std::string_view in = tmpl.bytes();
+    std::string out;
+    for (size_t i = 0; i < in.size(); ++i) {
+        const auto close = in[i] == '{' ? in.find('}', i) : std::string_view::npos;
+        if (close == std::string_view::npos) {
+            out += in[i];
+            continue;
+        }
+        std::string_view body = in.substr(i + 1, close - i - 1);
+        const auto colon = body.find(':');
+        const auto index = body.substr(0, colon);
+        const bool isIndex = !index.empty() && index.find_first_not_of("0123456789") == std::string_view::npos;
+        if (!isIndex || std::stoul(std::string(index)) >= args.size()) {
+            out += in[i];   // not a placeholder
+            continue;
+        }
+        const long long n = args[std::stoul(std::string(index))];
+        if (colon == std::string_view::npos) {
+            out += std::to_string(n);
+        } else {
+            std::vector<std::string_view> forms;
+            for (std::string_view rest = body.substr(colon + 1);;) {
+                const auto bar = rest.find('|');
+                forms.push_back(rest.substr(0, bar));
+                if (bar == std::string_view::npos) break;
+                rest.remove_prefix(bar + 1);
+            }
+            const auto m = static_cast<unsigned long long>(n < 0 ? -n : n);
+            size_t form = 0;
+            if (forms.size() >= 3) {
+                if (m % 100 / 10 == 1) form = 2;
+                else if (m % 10 == 1) form = 0;
+                else if (m % 10 >= 2 && m % 10 <= 4) form = 1;
+                else form = 2;
+            } else if (forms.size() == 2) {
+                form = m == 1 ? 0 : 1;
+            }
+            out += forms[form];
+        }
+        i = close;
+    }
+    return AString(std::move(out));
+}
+
 AString tr(AStringView ru) {
     const auto& s = state();
     if (s.lang == Lang::RU || ru.empty()) return AString(ru);
@@ -221,7 +266,8 @@ Page tr(Page page) {
     t(page.chapterSubtitle);
     for (auto& panel : page.panels) {
         for (auto& b : panel.bubbles) {
-            t(b.text);
+            if (!b.key.empty()) b.text = formatText(tr(b.key), b.args);   // translated as the template, then the numbers
+            else t(b.text);
             t(b.speakerName);
         }
         if (!panel.screen) continue;
@@ -257,7 +303,7 @@ std::vector<PageText> textsOf(const Page& page) {
         }
         for (const auto& b : panel.bubbles) {
             add(b.speakerName, "name", b.speaker);
-            add(b.text, b.origin, b.speaker);
+            add(b.key.empty() ? b.text : b.key, b.origin, b.speaker);
         }
     }
     return out;

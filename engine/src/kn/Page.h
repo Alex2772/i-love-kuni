@@ -88,6 +88,8 @@ struct Bubble {
     AOptional<Point> tailAt;   // the tail points at this place of the panel (panel fractions) instead of a head
     AString origin;        // "story/src/story/ch2/Dare.cpp:15": where the line was written (for `--edit`)
     size_t seq = 0;        // reading order on the page (across panels): how many text boxes the page had before this one
+    AString key;           // a text with numbers counted at run time: the Russian template ("{0} {0:кадр|кадра|кадров}"); `text` is it formatted
+    std::vector<long long> args;   // the numbers of `key` (kn::formatText)
 };
 
 /// A sound or music call of the story on the page, in the order of the text boxes (`--edit` lists and deletes them).

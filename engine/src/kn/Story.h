@@ -78,6 +78,9 @@ struct Say {
     AString target;           // cast id the tail points to (set by `--edit`); empty = the speaker
     bool noTail = false;      // no tail
     AOptional<Point> tailAt;  // the tail points at this place of the panel (panel fractions; set by `--edit`)
+    /// The numbers counted at run time: `text` is then a template of kn::formatText («{0} {0:кадр|кадра|кадров}»), it is
+    /// the key of the English table, so one translation serves every number («{0} {0:frame|frames}»).
+    std::vector<long long> args;
 };
 
 using Where = std::source_location;   // the call site: `--edit` writes the position back there
@@ -255,7 +258,8 @@ struct LagArgs {
 /// The VN screen of the last vn() hangs, as if the game lagged: a moment into the typing of its first line the picture
 /// freezes, strips of it slide to the right frame after frame, and the sound sticks on its last few milliseconds
 /// (Audio::stutter); after VN_LAG_HOLD `face` flashes for VN_LAG_FACE and the line goes on typing. Clicks wait. Not on
-/// skip, not in `--dump`: it lives in the GameView only.
+/// skip, not in `--dump`: it lives in the GameView only. On a manga page it hangs the whole page as the first box of
+/// the current panel pops in; `face` is not drawn there (the frozen page stays up for VN_LAG_FACE too).
 void lag(LagArgs args);
 
 void fx(Fx effect);

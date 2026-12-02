@@ -62,6 +62,14 @@ struct LangEntry {
 /// The table in use (tests put their own one here; setLang(EN) reads the file only while none is set).
 void setLangTable(std::span<const LangEntry> entries);
 
+/**
+ * @brief A text with numbers counted at run time: `{N}` is the N-th number, `{N:one|few|many}` the word that goes with it.
+ * @details The template, not the formatted text, is what the story writes and the table translates, so one entry serves
+ * every number («{0} {0:кадр|кадра|кадров}» / «{0} {0:frame|frames}»). Three forms follow the Russian rule (1, 21 «кадр»;
+ * 2–4 «кадра»; 0, 5–20 «кадров»), two forms the English one (1 is the first, any other number the second), one is as is.
+ */
+[[nodiscard]] AString formatText(AStringView tmpl, std::span<const long long> args);
+
 /// The text in the current language: the Russian text itself in RU or while it has no translation.
 [[nodiscard]] AString tr(AStringView ru);
 

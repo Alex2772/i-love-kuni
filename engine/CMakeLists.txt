@@ -2,6 +2,10 @@
 aui_module(kn_engine)
 
 aui_link(kn_engine PUBLIC aui::core aui::views aui::json aui::image aui::audio)
+# AUI_REACT and AUI_DECLARATIVE_FOR are lambdas with a forced `[=]` by design (APropertyPrecomputed.h): inside a member
+# they capture `this` implicitly, which C++20 deprecates. The macros can't say `[=, this]` (they work outside members
+# too), so the warning is off here; clang-tidy (Code Quality) counts it as clang-diagnostic-deprecated-this-capture.
+target_compile_options(kn_engine PRIVATE $<$<CXX_COMPILER_ID:Clang,AppleClang>:-Wno-deprecated-this-capture>)
 # kn/Resources.cpp inflates the entries of the packs (AUI imports zlib-ng, its compat API)
 aui_link(kn_engine PRIVATE ZLIB::ZLIB)
 

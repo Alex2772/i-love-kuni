@@ -152,7 +152,7 @@ void GameView::drawVn(PageState& state, IRenderer& render, const Rect& r) {
         return;
     }
     if (now < *state.lagStart + VN_LAG_HOLD) {
-        drawLagStrips(state, render, r);
+        drawLagStrips(state, render, r, [&] { drawVnFrame(state, render, r, *state.lagStart, false); });
         return;
     }
     // the hang ends with her distorted face over the whole screen, for a blink
@@ -164,7 +164,7 @@ void GameView::drawVn(PageState& state, IRenderer& render, const Rect& r) {
     drawPanelArt(face, render, r, 0);
 }
 
-void GameView::drawLagStrips(PageState& state, IRenderer& render, const Rect& r) {
+void GameView::drawLagStrips(PageState& state, IRenderer& render, const Rect& r, const std::function<void()>& frozen) {
     // every frame (of VN_LAG_FPS: the game runs without vsync) a few runs of strips slide one step more. A frame that
     // never got drawn over: what slid away on the left shows the step before, so a strip far gone is its own left edge
     auto& shifts = state.lagShifts;
@@ -180,7 +180,7 @@ void GameView::drawLagStrips(PageState& state, IRenderer& render, const Rect& r)
         }
     }
     const float stripH = r.size.y / float(shifts.size());
-    drawVnFrame(state, render, r, *state.lagStart, false);
+    frozen();
     for (size_t step = 1; step <= maxShift; ++step) {
         if (std::none_of(shifts.begin(), shifts.end(), [&](uint8_t s) { return s >= step; })) break;
         RenderHints::PushMask mask(render, [&] {
@@ -190,7 +190,7 @@ void GameView::drawLagStrips(PageState& state, IRenderer& render, const Rect& r)
         });
         RenderHints::PushState s(render);
         render.translate({ r.size.x * VN_LAG_SHIFT * float(step), 0 });
-        drawVnFrame(state, render, r, *state.lagStart, false);
+        frozen();
     }
 }
 

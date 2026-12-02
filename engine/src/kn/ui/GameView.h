@@ -1,6 +1,7 @@
 #pragma once
 
 #include <AUI/Common/AProperty.h>
+#include <functional>
 #include <AUI/Common/AVector.h>
 #include <AUI/View/AView.h>
 #include <AUI/Common/ATimer.h>
@@ -242,7 +243,7 @@ private:
         std::vector<uint8_t> lagShifts;          // each strip of the hung frame: how many times it slid right
         size_t lagFrame = 0;                     // steps of the slide done so far (VN_LAG_FPS)
     };
-    /// The VN screen hangs (kn::lag()): from its freeze to the end of the face.
+    /// The VN screen or the manga page hangs (kn::lag()): from its freeze to the end of the face.
     [[nodiscard]] static bool lagging(const PageState& s) noexcept { return s.lagStart && !s.lagOver; }
     /// Starts the hang when the first line has been typed long enough, ends it after VN_LAG_HOLD + VN_LAG_FACE.
     void updateLag(Clock::time_point now);
@@ -476,8 +477,8 @@ private:
     void drawVn(PageState& state, IRenderer& render, const Rect& r);
     /// The VN screen as it is at `now` (a hung screen: at the moment it hung). `live`: the twins may flash.
     void drawVnFrame(PageState& state, IRenderer& render, const Rect& r, Clock::time_point now, bool live);
-    /// The hung screen: the frozen frame, strips of it slid right a step more every frame (a stale framebuffer).
-    void drawLagStrips(PageState& state, IRenderer& render, const Rect& r);
+    /// The hung screen: the `frozen` frame, strips of it slid right a step more every frame (a stale framebuffer).
+    void drawLagStrips(PageState& state, IRenderer& render, const Rect& r, const std::function<void()>& frozen);
     [[nodiscard]] bool vnFxMoving(const PageState& state) const;
     void drawChapter(const kn::Page& page, IRenderer& render, const Rect& r);
     void drawToasts(IRenderer& render);

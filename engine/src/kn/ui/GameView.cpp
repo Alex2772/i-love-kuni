@@ -381,7 +381,9 @@ bool GameView::isAnimating() const {
 float GameView::bubbleAppear(size_t panel, size_t bubble) const {
     for (const auto& a : mBubbleAnims) {
         if (a.panel == panel && a.bubble == bubble) {
-            return glm::clamp(secs(Clock::now() - a.start) / secs(a.duration), 0.f, 1.f);
+            // a hung page stays as it was the moment it hung (kn::lag())
+            const auto now = lagging(mCurrent) ? *mCurrent.lagStart : Clock::now();
+            return glm::clamp(secs(now - a.start) / secs(a.duration), 0.f, 1.f);
         }
     }
     return 1.f;
@@ -572,10 +574,14 @@ void GameView::render(ARenderContext ctx) {
 
 void GameView::updateLag(Clock::time_point now) {
     auto& s = mCurrent;
-    if (!s.page.isVn() || !s.page.panels.front().lag) return;
+    const auto& panels = s.page.panels;
+    const auto hung = std::find_if(panels.begin(), panels.end(), [](const kn::Panel& p) { return bool(p.lag); });
+    if (hung == panels.end()) return;
     if (!s.lagStart) {
-        // the first line of the screen, while it is typed (a skipped or finished line never hangs: no `--dump`, no skip)
-        auto a = std::find_if(mBubbleAnims.begin(), mBubbleAnims.end(), [](const BubbleAnim& a) { return a.panel == 0 && a.bubble == 0; });
+        // the first line of the screen (of the panel, on a manga page) while it is typed or pops in (a skipped or
+        // finished line never hangs: no `--dump`, no skip)
+        const size_t panel = size_t(hung - panels.begin());
+        auto a = std::find_if(mBubbleAnims.begin(), mBubbleAnims.end(), [&](const BubbleAnim& a) { return a.panel == panel && a.bubble == 0; });
         if (a == mBubbleAnims.end()) return;
         const auto after = std::min(Clock::duration(VN_LAG_AFTER),
                                     std::chrono::duration_cast<Clock::duration>(a->duration * VN_LAG_AFTER_MAX));
@@ -603,7 +609,14 @@ void GameView::drawPageOnScreen(PageState& state, IRenderer& render, const Rect&
         // zoom in flight: scale the layout instead of rebuilding bubbles every frame
         render.setTransform(glm::scale(glm::mat4(1.f), glm::vec3(k, k, 1.f)));
     }
-    drawPage(state, render, { { 0, 0 }, layout }, animateBubbles);
+    const Rect r { { 0, 0 }, layout };
+    if (!lagging(state)) {
+        drawPage(state, render, r, animateBubbles);
+        return;
+    }
+    // a manga page hangs as a VN screen does, without a face: the frozen page itself stays up until it goes on
+    if (Clock::now() < *state.lagStart + VN_LAG_HOLD) drawLagStrips(state, render, r, [&] { drawPage(state, render, r, animateBubbles); });
+    else drawPage(state, render, r, animateBubbles);
 }
 
 void GameView::drawPage(PageState& state, IRenderer& render, const Rect& page, bool animateBubbles) {

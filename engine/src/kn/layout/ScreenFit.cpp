@@ -183,7 +183,7 @@ TextScreenMetrics textScreenMetrics(const Screen& s, glm::vec2 size, const _<AFo
     for (const auto& line : s.lines) {
         for (const auto& word : line.split(' ')) widest = glm::max(widest, draw::textWidth(probe, word) / 100.f);
     }
-    const float byRows = size.y / float(glm::max(s.rows, 3)) * 0.62f;
+    const float byRows = size.y / float(glm::max(s.rows, 1)) * 0.62f;   // one row: a word that fills a tag («от Мэй»)
     const float bar = editor ? byRows / 0.62f * 1.1f : 0.f;
     // a narrow screen: each word on its own row scrolls the heading away («5» of «# гл. 5»); down to 60% of the size the
     // rows give, the text also shrinks until all its wrapped rows fit

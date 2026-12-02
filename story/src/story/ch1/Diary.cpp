@@ -18,7 +18,7 @@ Screen entry(std::vector<AString> lines) {
 }
 
 /// the other hand's line on the first page: written by the engine on the blank page of the art, so it is translated
-Screen handLine(std::vector<AString> lines) { return { .kind = ScreenKind::NOTEBOOK, .lines = std::move(lines), .rows = 2 }; }
+Screen handLine(std::vector<AString> lines) { return { .kind = ScreenKind::NOTEBOOK, .lines = std::move(lines), .rows = 3 }; }
 
 /// Where «хозяину» is written on diary_written_close (image fractions): the stroke starts on its first letter.
 constexpr Rect HOZYAINU { 0.475f, 0.528f, 0.04f, 0.05f };   // (the English «the owner» ends the line too)

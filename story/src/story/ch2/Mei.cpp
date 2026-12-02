@@ -30,15 +30,6 @@ Scene<> answered() {
     co_await papik(Say { .text = "с каких пор тянки первыми пишут?", .at = Point { 0.4f, 0.85f }, .width = 0.45f, .tailAt = Point { 0.525f, 0.5375f } });
 }
 
-Scene<> askedBarsuk() {
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::phone_evening, .focus = { 0.5142f, 0.4843f }, .zoom = 1.2f });
-    screen(sc::chat("19:16", { { "Барсук", "ну норм. русский знает, про кота спросила, не про кошелёк" } }));
-    sound("buzz");
-    co_await barsuk(Say { .text = "пиши. только денег не давай, ладно?", .at = Point { 0.8472f, 0.1334f }, .tailAt = Point { 0.6f, 0.3f } });   // his voice is the phone
-    co_await papik(Say { .text = "Да кому я их дам", .at = Point { 0.84f, 0.48f }, .tailAt = Point { 1.05f, 0.55f } });   // his own look, off the near edge; above the caption, so it reads before «Через минуту»
-    co_await narrate("Через минуту он отвечает Мэй: извиняться не за что. Она сразу спрашивает, как зовут кота.", Point { 0.16f, 0.72f }, 0.3f);   // wider: the English column ran off the frame bottom (layout pass 1)
-}
-
 Scene<> silence() {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::phone_evening, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
     screen(sc::chat("19:22", { { "Мэй", "если не хочешь — ничего страшного 🌸" }, { "Мэй", "хорошего вечера, и коту тоже" } }));
@@ -85,12 +76,10 @@ Scene<ch3::MeiHello> ch3Mei(Ledger& L, const ch3::Nika& nika) {
 
     auto hello = co_await pick<ch3::MeiHello>(L, {
         { .text = "«Привет) не за что извиняться»", .pick = ch3::MeiAnswer {} },
-        { .text = "Скинуть Барсуку", .pick = ch3::MeiAskBarsuk {} },
         { .text = "(не отвечать)", .pick = ch3::MeiSilence {} },
     });
     co_await match(hello,
                    [](ch3::MeiAnswer) { return answered(); },
-                   [](ch3::MeiAskBarsuk) { return askedBarsuk(); },
                    [](ch3::MeiSilence) { return silence(); });
     if (!std::holds_alternative<ch3::MeiSilence>(hello)) co_await counting(nika);
     co_return hello;

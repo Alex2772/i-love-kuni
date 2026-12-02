@@ -30,7 +30,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     // the whole height of the art: at zoom 1.9 her face filled the panel and no spot by it was free (w27b p. 91); here the
     // ceiling over them takes his line, her shoulder under her face takes hers, left of the first one's right edge
     panel({ .rect = { 0, 0.59f, 0.45f, 0.41f }, .bg = img::ch3::flour_hug, .focus = { 0.62f, 0.5f } });
-    co_await papik(Say { .text = "…воды хотел", .at = Point { 0.725f, 0.1f }, .width = 0.44f, .tailAt = Point { 0.24f, 0.2f } });   // under the beams, right of his head
+    co_await papik(Say { .text = "…воды хотел", .at = Point { 0.725f, 0.1f }, .width = 0.44f, .tailAt = Point { 0.3125f, 0.2125f } });   // under the beams, right of his head
     co_await kuni(Say { .text = "стакан там", .at = Point { 0.7175f, 0.65f }, .width = 0.425f, .tailAt = Point { 0.64f, 0.45f } });   // under her chin, left of the right edge of his line: on her shoulder at 0.78 it stuck out past it (passed zone, w28b2 p. 92)
     co_await narrate("Она не замечает. Он тоже.", Point { 0.225f, 0.875f }, 0.44f);   // on his chest, the last box: the eye leaves at the bottom left
 

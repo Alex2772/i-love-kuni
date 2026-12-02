@@ -1104,3 +1104,15 @@ Base of `irina_paint_back`: the old frame with a gravity spray gun in her hand, 
 - screen: 0.2714 -0.4678 0.5674 1.5663
 - prompt: the same as the first image.
 
+
+## 4.1б Мэй первой кладёт трубку (2026-12-01: «ей ничего не нужно» показано, а не сказано)
+
+### mei_call_busy
+Конец созвона: в ателье пришла клиентка на примерку, она извиняется и уходит первой. У неё своя жизнь.
+- purpose: она первой кладёт трубку: занята, ей от него ничего не нужно
+- gen: edit mei_call
+- time: evening
+- prompt: {EDIT_STYLE} The same woman in the same atelier and the same webcam framing, but now she is half rising from her seat and turning her head to her left (to the right of the image), toward someone at the atelier door just out of frame: an apologetic laughing smile, eyebrows up, one hand raised toward the camera with the index finger up in a «one minute» gesture. Her ponytail swings with the turn; thin black manga motion lines along the turn of her head and shoulders. The dress form, fabrics, sewing machine, lamp and the dusk window behind her stay the same. {NOTEXT}
+- shows: она отворачивается
+- avoid: 0.30 0.05 0.40 0.60
+- mei: 0.55 0.30

@@ -117,5 +117,6 @@ KN_IMAGE(ch4, kuni_wet_room);   // NotReal: behind her closed door, in her own r
 KN_IMAGE(ch4, kuni_wet_door_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch4, phone_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch4, phone_night_close);   // close-up (ArtDensityTest)
+KN_IMAGE(ch4, mei_call_busy);   // 4.1: a client comes in, she hangs up first
 
 }   // namespace story::img::ch4

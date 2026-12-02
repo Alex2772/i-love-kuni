@@ -37,7 +37,7 @@ Scene<inv3::Phrase> inv3Alarm(Ledger& L) {
     screen(alarm());
     sound("buzz");
     // the armchair is his, in his bedroom, where Inv3Shirt.cpp finds the shirt (reader wave w5-C: «у себя» vs «в его спальне»)
-    co_await narrate("Ночь. Она снова в форме. Рубашку вернула. Будильник.", Point { 0.855f, 0.3f }, 0.26f);   // a column right of the phone: the strip ate its edge (w13 c)
+    co_await narrate("Рубашку вернула.", Point { 0.855f, 0.3f }, 0.26f);   // night, the uniform and the alarm are on the frame and the screen (full-w1)   // a column right of the phone: the strip ate its edge (w13 c)
     // the diary page on its own frame, under the card (it used to replace the card on the top frame)
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::inv3::kuni_phone, .focus = { 0.43f, 0.41f }, .zoom = 1.8f });   // the tab «дневник» whole (it read «евник»)
     screen(diary({ PHRASE }, true));
@@ -55,9 +55,8 @@ Scene<inv3::Phrase> inv3Alarm(Ledger& L) {
     co_await narrate("Из чатов отвечает только nowarm. Как будто это она сама себе пишет.", Point { 0.855f, 0.22f }, 0.27f);   // a column on the dark wall top right, above her right hand: low left it covered the hand holding the phone (w16 c)
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv3::kuni_phone, .focus = { 0.5f, 0.4f } });   // the tab «дневник · черновик» inside the low strip
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv3::kuni_phone, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });   // the tab «дневник · черновик» inside the low strip: the draft on the screen asks the choice
     screen(diary({ PHRASE }, true));
-    co_await narrate("Черновик ждёт. Одна фраза за вечер. Его.", Point { 0.8551f, 0.1625f });
 
     auto phrase = co_await choose<inv3::Phrase>(L, {
         { .text = "Записать: «жаль не настоящая»", .pick = inv3::PhraseWrote {} },

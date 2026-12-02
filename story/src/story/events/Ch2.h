@@ -168,13 +168,10 @@ using Nika = std::variant<NikaStarted, NikaNone>;
 struct MeiAnswer {   // «Привет) не за что извиняться»
     static constexpr Delta delta { .papikBondToMei = +2, .papikOpenToWorld = +1 };
 };
-struct MeiAskBarsuk {   // «ну норм. только денег не давай» (→ he remembers it in ch7)
-    static constexpr Delta delta { .papikBondToMei = +1, .papikOpenToWorld = +1 };
-};
 struct MeiSilence {   // doesn't answer: the Mei route is closed (no call in ch4, no 💸)
     static constexpr Delta delta { .papikBondToMei = -10 };
 };
-using MeiHello = std::variant<MeiAnswer, MeiAskBarsuk, MeiSilence>;
+using MeiHello = std::variant<MeiAnswer, MeiSilence>;   // no «Скинуть Барсуку»: his «только денег не давай» comes in ch7, too late (author 2026-12-01)
 
 // 3.5 «Пятерня» — отступить / подразнить / остаться (stay is blocked at daughter ≥ 6)
 struct FlourBack {
@@ -218,7 +215,6 @@ struct Result {
 
     [[nodiscard]] bool noNika() const { return std::holds_alternative<NikaNone>(nika); }
     [[nodiscard]] bool meiBlocked() const { return std::holds_alternative<MeiSilence>(mei); }
-    [[nodiscard]] bool meiWarnedByBarsuk() const { return std::holds_alternative<MeiAskBarsuk>(mei); }
     [[nodiscard]] bool scolded() const { return std::holds_alternative<PubertScold>(pubert); }
     [[nodiscard]] bool excused() const { return std::holds_alternative<PubertExcused>(pubert); }
 };

@@ -29,15 +29,17 @@ Scene<> inv3Potion() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::inv3::empty_uniform_tremble, .focus = { 0.5f, 0.42f } });   // it trembles: her shock without a face (w8 leftovers)
-    co_await narrate("Рук нет. Колокольчик качается сам.", Point { 0.8436f, 0.2f });
+    // no hands, the bell swings by itself: drawn and heard (was «Рук нет. Колокольчик качается сам.», full-w1)
+    sound("bell_collar");
+    co_await sfx("тинь", Point { 0.84f, 0.2f });
     co_await kuni(Say { .text = "бля", .kind = BubbleKind::THOUGHT, .at = Point { 0.133f, 0.2f }, .tailAt = Point { 0.3375f, 0.1625f } });   // inside the height of «Рук нет…», not level with its top: any reader takes the right box first (UNSURE, layout pass 2)
     co_await narrate("Подвох первый: одежда не исчезает.", Point { 0.133f, 0.45f });
 
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::inv3::floor_stack, .focus = { 0.4f, 0.75f } });
-    co_await narrate("Она раздевается. Складывает всё ровно. Горничная даже сейчас.", Point { 0.7f, 0.2142f });
+    co_await narrate("Горничная даже сейчас.", Point { 0.7f, 0.2142f });   // the folding is drawn; the irony stays (full-w1)
     panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::inv3::choker_air, .focus = { 0.5f, 0.5f } });
     sound("bell_collar");
-    co_await narrate("Последним — чокер.", Point { 0.75f, 0.0965f });
+    // the choker in the air is the frame (was «Последним — чокер.», full-w1)
     co_await sfx("динь", Point { 0.75f, 0.3f });   // right of her whisper: its «д» was under it (sfxCoverError)   // her bell heard, not only told (reader wave w7-C), under the bell   // further left: its end crossed the gutter into the next frame (layout pass 3)
     co_await kuni(Say { .text = "колокольчик меня спалит. чё уж, снимаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.36f, 0.545f }, .tailAt = Point { 0.725f, 0.4f } });   // higher, apart from the whisper: a hair apart they read as one broken cloud (w33 c p45)   // further in: the cloud was cut by the page's left edge (layout pass 1)
     co_await kuni(Say { .text = "…а без него я кто?", .kind = BubbleKind::WHISPER, .at = Point { 0.3f, 0.8915f }, .tailAt = Point { 0.575f, 0.7625f } });

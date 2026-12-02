@@ -224,6 +224,28 @@
 - avoid: 0.25 0.10 0.50 0.70; 0.47 0.25 0.22 0.32
 - kuni: 0.58 0.42
 
+### palm_screen
+Куня смотрит на экран ноута Барсука, где кошкодевочка с шестью пальцами: вместо «Куня смотрит на экран.» (автор 2026-12-02).
+- purpose: она видит картинку и пугается за себя: сейчас будет считать пальцы
+- gen: edit friday_laptop
+- time: evening
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change the camera only: a close-up of the catgirl's face (exactly as in the second and third images) leaning in toward the laptop screen, which is out of the frame at the bottom right, the cool pale screen glow on her face from below. Her hair stays very dark navy blue, almost black, with lighter sky-blue ends, exactly as in the third image, not lighter and not teal. Her blue eyes wide and fixed on the screen, pupils small, a tiny worried frown, a single small sweat drop at her temple, both blue cat ears pointing sharply forward, her lips slightly parted. The warm fireplace glow behind her, blurred, the bearded man only as a blurred red plaid shoulder at the right edge. {HANDS}
+- shows: она смотрит на экран
+- avoid: 0.30 0.10 0.45 0.75
+- kuni: 0.50 0.40
+
+### palm_exhale
+Куня выдыхает: пальцев пять. Вместо подписи «Выдыхает.» (автор 2026-12-02).
+- purpose: облегчение после счёта, видно без подписи
+- gen: edit palm
+- time: evening
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change the pose and the face only: the catgirl has finished counting and exhales with relief: her eyes closed in a happy relieved curve, shoulders dropped, her open left hand (exactly five fingers) now pressed flat to her chest over the bow, the other hand lowered. A small white manga sigh puff of breath drifts out of her slightly open mouth, with two tiny curved relief lines beside her head; her cat ears relaxed and tilted a little to the sides. Keep exactly as they are: her face, hair, maid outfit, choker with the golden bell, the room, the fireplace, the laptop edge on the left, the light, the camera and the framing. {HANDS}
+- shows: выдох облегчения
+- avoid: 0.40 0.10 0.35 0.55
+- kuni: 0.55 0.40
+
 ### friday_laptop
 Пятница, ДО игры в карты: колоды ещё нет (её находят в 2.6), поэтому никаких карт в кадре. Барсук вбивает запрос в ноут.
 - gen: ref, 1216x832
@@ -235,6 +257,19 @@
 - barsuk: 0.60 0.35
 - kuni: 0.44 0.42
 - varya: 0.77 0.38
+
+### six_fingers
+Картинка, которую Барсук генерит на ноуте («кошкодевочка горничная»): типичная нейронка, похожа на Куню, и на поднятой
+левой ладони шесть пальцев (большой, четыре и лишний под мизинцем). Показана сама, во весь кадр и крупно ладонью: подпись
+«Шесть пальцев.» стояла без картинки (автор 2026-12-02).
+- gen: sdxl, 832x1216, seed 2973701638
+- frozen: шестой палец дорисован инпейнтом SDXL (img2img, маска эллипсом 0,625–125,705 px под мизинцем, seed 904, denoise 0.95, latent noise; вариант B выбран автором 2026-12-02): txt2img шести пальцев не даёт, перегенерация вернёт пять
+- time: none
+- purpose: читатель сам видит шесть пальцев на картинке Барсука, а потом Куня считает свои
+- shows: шесть пальцев на поднятой левой ладони
+- prompt: 1girl solo anime catgirl maid, (cat ears), (shoulder-length dark_blue hair), (blue eyes), (maid outfit, white apron, maid headband), (age 25), (waving at viewer, open palm raised toward viewer:1.3), (six fingers on hand:1.6), (extra finger:1.5), (polydactyly:1.4), (bad hands:1.3), cute smile, simple pastel background, upper body
+- negative: (five fingers:1.4), nsfw
+- avoid: 0.34 0.14 0.32 0.26; 0.00 0.42 0.38 0.27
 
 ## 2.6 Правда или действие
 
@@ -760,3 +795,54 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 - phone: none
 - avoid: 0.52 0.12 0.24 0.32; 0.82 0.44 0.17 0.2
 - irina: 0.63 0.33
+
+## Посев: он сидит на бирже (Мэй, 2026-12-01)
+
+Папик правда гоняет щиткоины: без этого «давай вместе вложим» в гл. 9 оторвано от него. Графики рисует арт: только свечи и линии, ни цифр, ни букв (текст на экранах рисует движок, но графиков движок не умеет).
+
+### bed_chart
+Первое утро (2.1), первая полоса страницы: его глазами из постели, до того как Куня откроет дверь. Телефон экраном к нам: читатель видит то, что видит он (автор 2026-12-01: тыльную сторону и экран одним кадром не показать, нужен POV).
+- purpose: посев: у него есть щиткоины, и утро начинается с графика
+- gen: ref, 1216x832
+- time: morning
+- refs: blanket
+- prompt: {STYLE} First-person point of view of a man lying in bed in the same bedroom as in the image, the dark red blanket and the white pillow at the bottom edge of the frame, soft grey morning daylight. His own LEFT hand (a silver wristwatch on that wrist) comes in from the bottom of the frame and holds a phone ({IPHONE}) upright in front of us, its screen facing us, big and sharp in the middle of the frame: a dark trading app with a simple candlestick chart, a row of thin RED candles going steadily down from left to right, a thin red line under them, plain dark background, only shapes: no digits, no letters, no logos. Behind the phone, out of focus, the dark red canopy of the four-poster bed and the pale window light. We see only his hand and wrist, no face, no other person. Pale morning light, no candlelight. {HANDS} No text, no letters, no numbers anywhere, no speech bubbles, no watermark, no panel borders.
+- shows: телефон; график
+### friday_chart
+Пятница (2.5), после «Папик в углу»: крупно его ноут в кресле у камина. Не CS, а биржа: красные свечи. Отсюда подкол Барсука через комнату. Одна рука в кадре, правая с браслетом; стакан на подлокотнике: две правые руки (автор 2026-12-02).
+- purpose: посев: Барсук знает про его щиткоины и подкалывает
+- gen: edit cs_corner
+- time: evening
+- prompt: Change the camera only: a close-up of the silver laptop on the man's knees from over his right shoulder, the laptop screen turned toward us and filling most of the frame: a dark trading app with a simple candlestick chart, mostly thin RED candles going down with two small green ones, a thin line under them, only shapes on a dark background: no digits, no letters, no logos. Only ONE of his hands is in the frame: his RIGHT hand with the thin bracelet on the wrist (no watch on this hand) and the index finger on the touchpad. His left hand is out of the frame. The short glass of clear drink with the lime wedge stands by itself on the wide leather armrest at the right edge of the frame, nobody holds it. Warm orange fireplace glow on his black shirt sleeve, the cold blue light of the screen. Keep the same man, clothes, glass and style. {HANDS} No text, no letters, no numbers anywhere, no speech bubbles, no watermark, no panel borders.
+- shows: ноутбук; график; стакан
+
+### phone_snatch
+Первое утро (2.1, «не называй меня господином» → «а как?»): он лежит и держит телефон над лицом, её рука выхватывает его из пальцев (автор 2026-12-01: вместо плашки «берёт с тумбочки его телефон»).
+- purpose: действие вместо плашки: она забирает телефон у него из рук
+- gen: ref, 1216x832
+- time: morning
+- refs: blanket docs/characters/kuni/kuni-maid.png
+- prompt: {STYLE} The same bedroom, the same double bed, the same dark red blanket and white pillows and the same man as in the first image ({HIM}), soft grey morning daylight. Close-up at the height of the pillows: he lies on his back under the dark red blanket pulled up to his chest, his LEFT arm (the silver wristwatch) raised, his fingers just losing the phone ({IPHONE}). A slim girl's hand and bare forearm come in fast from the top right corner of the frame (a short puffed black maid sleeve with a small white frill at the upper arm at the very frame edge, bare forearm, no cuff, as in the second image) and snatch the phone out of his fingers. Thin black manga motion lines along the path of her hand and the phone, a small burst where she grabs it. His face: brown eyes wide open, startled, mouth slightly open. Only her hand and forearm are in the frame, not her face. Pale morning light, no candlelight. {HANDS} No text, no letters, no numbers anywhere, no speech bubbles, no watermark, no panel borders.
+- shows: телефон; её рука
+- avoid: 0.25 0.30 0.35 0.45
+- papik: 0.40 0.50
+
+### barsuk_jab
+Пятница (2.5), после ноута с котировками: Барсук на диване с Варей через комнату, видит его экран и подкалывает (автор 2026-12-01: было непонятно, кто говорит).
+- purpose: кто говорит «опять свои щиткоины гоняешь?»
+- gen: ref, 1216x832
+- time: evening
+- refs: friday_laptop docs/characters/barsuk/barsuk-full.png docs/characters/varya/varya-full.png
+- prompt: {STYLE} The same living room and the same old-gold sofa as in the first image, evening fireplace glow, pizza boxes on the coffee table. The big bearded man ({BARSUK}, second image) sits on the sofa with his arm around the woman with glasses ({VARYA}, third image) who leans on his shoulder with a slice of pizza in her hand. He has turned his head toward the right edge of the frame, toward someone across the room, and calls over with a wide mocking grin, eyebrows raised, one hand raised pointing lazily toward the right edge. Medium shot, both on the left half of the frame, the room and the fireplace on the right. Nobody else in the frame, no catgirl. {HANDS} No text, no letters, no numbers anywhere, no speech bubbles, no watermark, no panel borders.
+- avoid: 0.10 0.15 0.45 0.70
+- barsuk: 0.35 0.35
+
+### cs_deadpan
+Пятница (2.5): его ответ Барсуку, не отрываясь от графика.
+- purpose: «не гоняю. держу.» на его лице
+- gen: edit cs_corner
+- time: night
+- prompt: {EDIT_STYLE} Change the camera only: a close-up of the same man's face and shoulders in the same armchair, from the front a little from the left, his face in the left half of the frame: half-lidded deadpan eyes still on the laptop screen below the frame, the cold blue light of the screen on his face from below, one eyebrow slightly raised, a tiny unimpressed smirk. The warm fireplace glow behind him on the right, the dark curtains. Keep the same man ({HIM}, {SHIRT}), the same style. {HANDS} No text, no letters, no speech bubbles.
+- avoid: 0.15 0.15 0.40 0.60
+- papik: 0.33 0.35
+

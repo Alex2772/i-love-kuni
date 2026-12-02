@@ -42,6 +42,8 @@ KN_IMAGE(ch2, cs_corner);     // he in the armchair in the corner with the lapto
 KN_IMAGE(ch2, friday_door);   // Barsuk and Varya at the door with pizza boxes
 KN_IMAGE(ch2, varya_asks);    // Varya asks Kuni her name, ears forward
 KN_IMAGE(ch2, palm);          // her palm: she counts her fingers
+KN_IMAGE(ch2, palm_screen);   // she stares at the six-finger picture on Barsuk's laptop
+KN_IMAGE(ch2, palm_exhale);   // five: she exhales, hand on her chest, a sigh puff
 KN_IMAGE(ch2, group);         // the four of them on the rug at the fireplace, pizza, cards
 KN_IMAGE(ch2, group_quiet);   // the same, Kuni has gone quiet over her cards (ch2/Dare, DareVarya)
 KN_IMAGE(ch2, group_grenade);  // the same, Barsuk eyes the card in his hand like a grenade (ch2/Dare, truth round)
@@ -53,6 +55,7 @@ KN_IMAGE(ch2, ear_turned);    // his hand on the armrest, her ear turned to it (
 KN_IMAGE(ch2, cs_lime);       // the corner armchair: a saucer with lime wedges beside the glass (ch2/Friday)
 KN_IMAGE(ch2, group_nocat);   // the same, but the cat has left the mantelpiece (ch2/Dare, «Кот уходит»)
 KN_IMAGE(ch2, friday_laptop); // Barsuk types a prompt into a laptop, Kuni and Varya watch; no cards yet
+KN_IMAGE(ch2, six_fingers);   // Barsuk's SDXL catgirl maid on the laptop: six fingers on her raised left hand
 KN_IMAGE(ch2, deck);          // the truth-or-dare deck, gilt edges, in the open drawer
 KN_IMAGE(ch2, kiss_head);     // a kiss on the top of her head between the ears
 KN_IMAGE(ch2, kneel_ring);    // she kneels in front of him with Varya's ring
@@ -73,5 +76,10 @@ KN_IMAGE(ch2, ear_bite_close);      // close-up: both faces and the finger in he
 KN_IMAGE(ch2, group_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, list_upside_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch2, irina_photo);   // 2.3б: his photo of Irina at his hood in the workshop («у тебя есть сестра? покажи»)
+KN_IMAGE(ch2, bed_chart);   // 2.1: the first morning in his eyes, his trading app in bed, red (seed of Mei's platform)
+KN_IMAGE(ch2, friday_chart);   // 2.5: his laptop in the corner on the exchange, not CS («опять свои щиткоины гоняешь?»)
+KN_IMAGE(ch2, phone_snatch);   // 2.1: her hand snatches his phone from his fingers in bed («а как?» → «так. паспорт…»)
+KN_IMAGE(ch2, barsuk_jab);   // 2.5: Barsuk on the sofa with Varya calls across the room «опять свои щиткоины гоняешь?»
+KN_IMAGE(ch2, cs_deadpan);   // 2.5: his deadpan «не гоняю. держу.» over the laptop
 
 }   // namespace story::img::ch2

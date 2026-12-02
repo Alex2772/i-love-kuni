@@ -14,14 +14,14 @@ namespace {
 
 Scene<> forwards(Ledger& L) {
     page(Transition::FADE);   // time passes (w15: 19:02, вечер после дня с Мэй)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::phone_night, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.8f }, .bg = img::ch4::phone_night, .focus = { 0.533f, 0.398f }, .zoom = 1.4859f });
     screen(sc::chat("19:02", { { "Барсук", "ты Нике не писал? она спрашивала, куда ты делся" } }));
     sound("buzz");
-    co_await narrate("Он ей больше не писал. Не со зла. Просто не знал, как второй раз.", Point { 0.85f, 0.2f });
+    co_await narrate("Он ей больше не писал. Не со зла. Просто не знал, как второй раз.", Point { 0.2f, 0.825f });
     L.apply(ch4::BarsukForwards {});
     screen(sc::chat("19:20", { { "nika", "эй. ты пропал. живой?" }, { "nika", "созвонимся? мне надо выговориться" } }));
     sound("buzz");
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::phone_night_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1198f });   // close-up: the page was short
+    panel({ .rect = { 0, 0.8f, 1, 0.2f }, .bg = img::ch4::phone_night_close, .focus = { 0.4905f, 0.5f } });   // close-up: the page was short
     co_await narrate("Через двадцать минут она пишет сама.", Point { 0.8579f, 0.146f });
 }
 

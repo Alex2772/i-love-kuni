@@ -60,7 +60,6 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     // the close-up on the message under her finger (on the window it showed no phone at all)
     panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::phone_air, .focus = { 0.5193f, 0.3207f }, .zoom = 3.5995f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:31", .notifications = { { "nika", "спишь? я тоже нет" } } });
-    co_await narrate("Под заметками — непрочитанное от Ники.", Point { 0.8485f, 0.1725f });
     auto read = co_await choose<inv3::ReadNika>(L, {
         { .text = "Прочитать", .pick = inv3::NikaRead {} },
         { .text = "Не трогать", .pick = inv3::NikaLeave {} },

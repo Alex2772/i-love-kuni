@@ -60,7 +60,7 @@ Scene<> ch4Workshop(Ledger& L) {
     page();
     panel({ .rect = { 0.35f, 0, 0.65f, 0.55f }, .bg = img::ch4::irina_who, .focus = { 0.5f, 0.4f } });
     // co_await narrate("Ирина оглядывает её с головы до ушей.", Point { 0.78f, 0.11f });
-    co_await irina(Say { .text = "ты кто вообще такая?", .at = Point { 0.47f, 0.32f }, .tailAt = Point { 0.3601f, 0.184f } });   // up between the two heads, the tail to her mouth: it lay on her crossed arms (w17 c)
+    co_await irina(Say { .text = "ты кто вообще такая?", .at = Point { 0.47f, 0.32f }, .tailAt = Point { 0.275f, 0.275f } });   // up between the two heads, the tail to her mouth: it lay on her crossed arms (w17 c)
     panel({ .rect = { 0, 0, 0.35f, 0.55f }, .bg = img::ch4::irina_who, .focus = { 0.6749f, 0.3575f } });   // her answer on her own close-up
     co_await kuni(Say { .text = "горничная. проверяю, что «сестра» — это сестра. а то мало ли.", .at = Point { 0.55f, 0.76f }, .width = 0.9f, .tailAt = Point { 0.5918f, 0.501f } });   // under her chin: on the close-up it lay on her face (FaceZoneTest)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch4::workshop_kuni, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });   // «Куня и Ирина смотрят друг на друга»: both in the frame
@@ -69,17 +69,18 @@ Scene<> ch4Workshop(Ledger& L) {
     co_await sfx("тух-тух", Point { 0.725f, 0.6f });   // the compressor heard, not only told (w7-C); two beats of a motor on the ceiling over her head, from behind the wall: on her respirator it read as a knock (w20 c); her line moved right, the English «CHUG-CHUG» ran over it (w25 c)
     // the suspicion is drawn on the frame above; here Irina already softens to the reader (w8-C: «с подозрением» under her smile)
     // co_await narrate("Потом обе смотрят на него.", Point { 0.594f, 0.8f });
-    co_await irina(Say { .text = "…ну наконец-то хоть кто-то его кормит", .at = Point { 0.1596f, 0.87f }, .tailAt = Point { 0.275f, 0.4875f } });   // clearly lower than «Потом обе…»: its top stood higher, it was read first (layout pass 1)
+    co_await irina(Say { .text = "…ну наконец-то хоть кто-то его кормит", .at = Point { 0.1702f, 0.8163f }, .tailAt = Point { 0.275f, 0.4875f } });   // clearly lower than «Потом обе…»: its top stood higher, it was read first (layout pass 1)
 
     // he stands up for her (EDITS «Романтическая ветка»: «она не горничная» — «а кто?» — тишина)
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::ch4::irina_who, .focus = { 0.27f, 0.4f } });
     co_await papik(Say { .text = "Она не горничная.", .at = Point { 0.325f, 0.125f }, .width = 0.45f, .tailAt = Point { -0.05f, 0.65f } });   // he is off the frame, left
     co_await irina(Say { .text = "а кто?", .at = Point { 0.255f, 0.45f }, .width = 0.325f, .tailAt = Point { 0.4625f, 0.325f } });
-    panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::ch4::workshop_kuni, .focus = { 0.581f, 0.5161f }, .zoom = 1.219f });
-    co_await narrate("Он открывает рот. Закрывает. Ответа нет ни у кого из троих.", Point { 0.255f, 0.25f }, 0.5f);
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch4::workshop, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Тишина.", Point { 0.85f, 0.125f }, 0.25f);
+    // nobody answers: her frame and the wide shot stay silent, the empty space is the pause (mangaka §4, no «Тишина.»)
+    panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::ch4::workshop_kuni, .focus = { 0.581f, 0.5161f }, .zoom = 1.219f, .ignoreValidationErrors = true });
+    co_await beat();
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch4::workshop, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch4::irina_paint_back, .focus = { 0.5f, 0.5f } });

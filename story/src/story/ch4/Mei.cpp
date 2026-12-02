@@ -13,6 +13,45 @@ namespace story {
 
 namespace {
 
+/// What he does besides the cat: the exchange she will ask him about in chapter 8 (the seed of «давай вместе вложим»,
+/// author 2026-12-01: he really trades shitcoins, the platform must hit his hobby, not the void). `top`: the y of the
+/// row on the page, `h`: the height of its two rows (the voice call has the page to itself).
+Scene<> trader(bool video, float top, float h = 0.66f) {
+    const float row1 = h * 0.545f, row2 = h - row1;
+    // her question on her frame (right, read first), his answer on his (left)
+    panel({ .rect = { 0.5f, top, 0.5f, row1 }, .bg = video ? farSide(img::ch4::mei_call_shy) : img::ch4::phone_close, .focus = video ? Point { 0.45f, 0.4f } : Point { 0.5f, 0.5f }, .zoom = video ? 1.2f : 1.1198f });
+    co_await mei(Say { .text = "а ты чем живёшь? кроме кота)", .at = Point { 0.22f, 0.2f }, .width = 0.36f, .tailAt = video ? Point { 0.42f, 0.36f } : Point { 0.5f, -0.05f } });
+    panel({ .rect = { 0, top, 0.5f, row1 }, .bg = img::ch4::face_flattered, .focus = { 0.42f, 0.42f }, .zoom = 1.3f });
+    co_await papik(Say { .text = "код пишу. и щиткоины гоняю", .at = Point { 0.2f, 0.75f }, .width = 0.4f, .tailAt = Point { 0.4375f, 0.55f } });
+    // her laugh, the whole width: she knows nothing about it, and he is the one who knows
+    // the voice call: he laughs with the phone at his ear in the armchair, her voice from it
+    panel({ .rect = { 0, top + row1, 1, row2 }, .bg = video ? farSide(img::ch4::mei_call_laugh) : img::ch4::smile_phone, .focus = video ? Point { 0.5f, 0.4f } : Point { 0.35f, 0.4f }, .zoom = 1.3f });
+    if (video) {
+        co_await mei(Say { .text = "щит… что? ахах", .at = Point { 0.82f, 0.25f }, .width = 0.24f, .tailAt = Point { 0.62f, 0.4f } });
+        co_await mei(Say { .text = "научишь когда-нибудь?)", .at = Point { 0.8f, 0.72f }, .join = true, .width = 0.26f, .tailAt = Point { 0.82f, 0.25f } });
+    } else {
+        // her voice from the phone in his hand, on the wall by the fireplace: right of it was his cheek
+        co_await mei(Say { .text = "щит… что? ахах", .at = Point { 0.2f, 0.22f }, .width = 0.24f, .tailAt = Point { 0.43f, 0.45f } });
+        co_await mei(Say { .text = "научишь когда-нибудь?)", .at = Point { 0.18f, 0.7f }, .join = true, .width = 0.26f, .tailAt = Point { 0.2f, 0.22f } });
+    }
+}
+
+/// The end of the call: a client comes in for a fitting and she hangs up first: she has her own life. No thought over it
+/// (author 2026-12-01: «первая положила трубку» / «ей правда ничего не надо» tied to nothing around them).
+/// `top`: where it starts on the page; 0 opens a page of its own.
+Scene<> hangsUpFirst(bool video, float top = 0) {
+    if (top == 0) page();
+    const float row = (1 - top) / 2;
+    panel({ .rect = { 0, top, 1, row }, .bg = video ? farSide(img::ch4::mei_call_busy) : img::ch4::mei_writes_first_gold, .focus = { 0.5f, 0.42f } });
+    co_await mei(Say { .text = "ой. клиентка на примерку пришла", .at = Point { 0.15f, 0.2f }, .width = 0.26f, .tailAt = video ? Point { 0.4f, 0.32f } : Point { 0.49f, 0.5f } });   // into the phone in his hand
+    co_await mei(Say { .text = "всё, бегу) не скучай", .at = Point { 0.14f, 0.775f }, .join = true, .width = 0.22f, .tailAt = Point { 0.15f, 0.2f } });
+    // the call screen, then his face: the smile stays after the screen goes dark
+    panel({ .rect = { 0.5f, top + row, 0.5f, row }, .bg = img::ch4::phone, .focus = { 0.53f, 0.44f }, .zoom = 1.6f });   // phone_close crops its screen off the frame
+    screen(sc::chat("14:17", { { "Мэй", video ? "видеозвонок завершён · 47 мин" : "звонок завершён · 47 мин" } }));
+    co_await beat();
+    panel({ .rect = { 0, top + row, 0.5f, row }, .bg = img::ch4::face_flattered_peek, .focus = { 0.62f, 0.42f }, .ignoreValidationErrors = true });   // Kuni at the door again: she was at the call (p1); his smile, wordless
+}
+
 Scene<> later() {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::phone, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
@@ -35,6 +74,9 @@ Scene<> voiceOnly() {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::phone_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1198f });   // close-up: the page was short
     co_await mei(Say { .text = "ой. ты смеёшься как человек, который давно не смеялся.", .at = Point { 0.68f, 0.22f }, .width = 0.36f, .tailAt = Point { 0.62f, -0.04f } });
     co_await narrate("Он действительно давно не смеялся над чем-то, что сказали ему, а не показали.", Point { 0.36f, 0.72f }, 0.4f);
+    page();
+    co_await trader(false, 0, 1);
+    co_await hangsUpFirst(false);
 }
 
 Scene<> video() {
@@ -58,22 +100,27 @@ Scene<> video() {
     co_await narrate("Он разворачивает камеру. Кот открывает глаз. Оценивает. Закрывает.", Point { 0.4f, 0.18f }, 0.75f);   // wider, so shorter: its bottom lay on the cat (w31 c p3)   // a column on the dark window, off the cat's head it is about (w27 p3)   // narrower: at 0.9 of the half-row it was ~45% of the page (layout pass 1)   // up on the dark window, shorter: it covered half the cat (w20 c)
 
     page();
-    // her laugh and her shy «глупость» drawn as such: three frames of one pose with the hand at her cheek (p3–4) read as a
+    // her laugh at the cat, then what he does: three frames of one pose with the hand at her cheek (p3–4) read as a
     // still picture (reader wave w8-C, both readers)
-    panel({ .rect = { 0, 0, 1, 0.22f }, .bg = farSide(img::ch4::mei_call_laugh), .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = farSide(img::ch4::mei_call_laugh), .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await mei(Say { .text = "ахаха! он тоже уставший. вы с ним похожи.", .at = Point { 0.83f, 0.31f }, .tailAt = Point { 0.6625f, 0.4f } });
-    panel({ .rect = { 0, 0.22f, 1, 0.28f }, .bg = farSide(img::ch4::mei_call_shy), .focus = { 0.5f, 0.45f } });
+    co_await trader(true, 0.34f);
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = farSide(img::ch4::mei_call_shy), .focus = { 0.5f, 0.45f } });
     co_await mei(Say { .text = "можно глупость?", .at = Point { 0.82f, 0.24f }, .width = 0.26f, .tailAt = Point { 0.58f, 0.32f } });   // two joined bubbles: the English column was 9 lines (w13 c)
     co_await mei(Say { .text = "я давно ни с кем так не болтала. просто так.", .at = Point { 0.8f, 0.775f }, .join = true, .width = 0.34f, .tailAt = Point { 0.85f, 0.15f } });   // the second half of the split line, joined under «можно глупость?» (w13 c)
     // his answer on his own face, hers on hers: his tail out of the laptop down to the next frame passed by her
     // «тогда звони мне…» and gave it to him (reader wave w3-C, п. 5)
-    panel({ .rect = { 0.58f, 0.5f, 0.42f, 0.22f }, .bg = img::ch4::face_flattered, .focus = { 0.38f, 0.4f } });
-    co_await papik(Say { .text = "Это не глупость", .at = Point { 0.2f, 0.22f }, .width = 0.4f, .tailAt = Point { 0.45f, 0.6f } });   // on the mirror left of his face, high: the right panel is read first, low it came after her «тогда звони» (w16 c)   // «ГЛУПОС-ТЬ» was the engine: no vowelless part of a word now (Wrap.NoVowellessPartsNorClusterBreaks); wider it lay on his face (w20 c, all three)
-    panel({ .rect = { 0.1f, 0.5f, 0.48f, 0.22f }, .bg = farSide(img::ch4::mei_call), .focus = { 0.3846f, 0.3955f }, .zoom = 1.3f });
-    co_await mei(Say { .text = "тогда звони. когда захочется, а не когда надо. ладно?", .at = Point { 0.05f, 0.475f }, .width = 0.675f, .tailAt = Point { 0.56f, 0.42f } });   // left of her hand at the chin: the English column lay on it (w27 p4)
-    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch4::face_flattered, .focus = { 0.5f, 0.4f } });
+    panel({ .rect = { 0.58f, 0.45f, 0.42f, 0.55f }, .bg = img::ch4::face_flattered, .focus = { 0.38f, 0.4f } });
+    co_await papik(Say { .text = "Это не глупость", .at = Point { 0.2f, 0.22f }, .width = 0.4f, .tailAt = Point { 0.425f, 0.4375f } });   // on the mirror left of his face, high: the right panel is read first, low it came after her «тогда звони» (w16 c)   // «ГЛУПОС-ТЬ» was the engine: no vowelless part of a word now (Wrap.NoVowellessPartsNorClusterBreaks); wider it lay on his face (w20 c, all three)
+    panel({ .rect = { 0, 0.45f, 0.58f, 0.55f }, .bg = farSide(img::ch4::mei_call), .focus = { 0.4054f, 0.3968f }, .zoom = 1.3f });
+    co_await mei(Say { .text = "тогда звони. когда захочется, а не когда надо. ладно?", .at = Point { 0.325f, 0.775f }, .width = 0.675f, .tailAt = Point { 0.6375f, 0.6375f } });   // left of her hand at the chin: the English column lay on it (w27 p4)
+    // «Ладно» and the end of the call on the next page (author 2026-12-01: the page was crammed)
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch4::face_flattered, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "Ладно", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.6625f, 0.275f } });
-    co_await narrate("Экран погас. А он всё улыбается.", Point { 0.1487f, 0.2158f });
+    co_await hangsUpFirst(true, 0.34f);
 }
 
 }   // namespace
@@ -113,8 +160,4 @@ KN_SANDBOX(ch4_mei) {
     co_await story::ch4Mei(L, story::Ch3Result {});
 }
 
-KN_SANDBOX(ch4_mei_barsuk) {
-    story::Ledger L;
-    co_await story::ch4Mei(L, story::Ch3Result { .mei = story::ch3::MeiAskBarsuk {} });
-}
 // Kuni was here 😸

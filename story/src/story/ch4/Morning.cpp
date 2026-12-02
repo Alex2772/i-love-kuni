@@ -22,7 +22,7 @@ Scene<ch4::Airbrush> ch4Morning(Ledger& L) {
     // co_await narrate("Суббота. Утро как утро: тосты, чай.", Point { 0.35f, 0.2f }, 0.28f);   // on the window left of her
     co_await kuni(Say { .text = "ну чё, идёшь на аэрографию? тебе собираться пора", .at = Point { 0.275f, 0.65f }, .width = 0.28f, .tailAt = Point { 0.55f, 0.35f } });   // under the caption, not right of it
     panel({ .rect = { 0, 0.38f, 1, 0.3f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.35f } });
-    co_await narrate("Он смотрит в чай. Вчера он сам сказал «завтра».", Point { 0.83f, 0.3f }, 0.28f);
+    co_await narrate("Вчера он сам сказал «завтра».", Point { 0.83f, 0.3f }, 0.28f);
 
     auto airbrush = co_await pick<ch4::Airbrush>(L, {
         // the biggest fork of the game, said on the buttons: home cuts the workshop, Yara and her ending out (reports/choices_audit.md #27)
@@ -148,8 +148,7 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
     if (fight == clicks::Outcome::WON) {
         L.apply(ch4::LazinessBeaten {});
         // the hall again, as before the fight: the middle of it is empty now, and he goes to the door
-        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f } });
-        co_await narrate("Он идёт к двери. И открывает её.", Point { 0.8f, 0.175f }, 0.275f);
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::clicker_hall, .focus = { 0.4f, 0.5f }, .ignoreValidationErrors = true });   // he walks to the door: the art shows it
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::hall_door_kuni, .focus = { 0.6f, 0.4f } });
         co_await kuni(Say { .text = "молодец. я в тебя верила.", .at = Point { 0.25f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.4605f, 0.3052f } });
         co_await kuni(Say { .text = "не заставляй меня сомневаться в тебе.", .at = Point { 0.2f, 0.6f }, .join = true, .width = 0.26f, .tailAt = Point { 0.25f, 0.15f } });

@@ -28,7 +28,7 @@ inline void phoneBedChatFirst(kn::Rect r, kn::Screen chat, float zoom = 1.f, kn:
     const float flatW = r.w * 0.4f;
     // manga order: the phone (right) first, then Kuni, so the bubbles that follow land on her
     kn::panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = shot.flat, .focus = { 0.5f, 0.5f }, .silent = true });
-    kn::screen(std::move(chat));
+    kn::screen(std::move(chat)); kn::screenArea({ 0.235f, 0.0925f, 0.53f, 0.6625f });
     kn::panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = shot.bed, .focus = focus, .zoom = zoom });
 }
 

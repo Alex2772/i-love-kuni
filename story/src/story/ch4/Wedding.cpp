@@ -72,7 +72,7 @@ Scene<> jab() {
     page();   // the turn reveals her: the last frame before it was him with the phone
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch4::kuni_jab_lean, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "почему если ты сидишь за компом, ты выглядишь как качок?", .at = Point { 0.8657f, 0.55f }, .width = 0.25f, .tailAt = Point { 0.7125f, 0.375f } });   // on the curtain right of her face
-    co_await papik(Say { .text = "у меня дома качалка.", .at = Point { 0.16f, 0.36f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.34f } });   // on the wall over the fireplace, lower and left of her question
+    co_await papik(Say { .text = "у меня дома качалка.", .at = Point { 0.16f, 0.36f }, .width = 0.2f, .tailAt = Point { 0.35f, 0.4f } });   // on the wall over the fireplace, lower and left of her question
     // the pause is a frame: she looks for the gym, he waits
     panel({ .rect = { 0, 0.38f, 1, 0.17f }, .bg = img::ch4::kuni_looks_around, .focus = { 0.6f, 0.28f }, .zoom = 1.5f, .ignoreValidationErrors = true });
     // her smug face (right, read first), then the rest of the jab lands on his face as it darkens: the last frame

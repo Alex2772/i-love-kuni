@@ -9,23 +9,25 @@ namespace story {
 namespace {
 
 Scene<> masterStop() {
-    co_await papik(Say { .text = "не называй меня господином", .at = Point { 0.2f, 0.89f }, .tailAt = Point { 0.4125f, 0.6875f } });   // under his thought, left: right of it, it was read in a staircase (passed zone); at 0.3 its right edge still stood past the thought's (w31 b p. 1)
+    co_await papik(Say { .text = "не называй меня господином", .at = Point { 0.22f, 0.86f }, .width = 0.42f, .tailAt = Point { 0.4125f, 0.6875f } });   // under his thought, left: right of it, it was read in a staircase (passed zone); at 0.3 its right edge still stood past the thought's (w31 b p. 1)
     // her answer is on her own face, not a tail into the corner of his frame (reader review full-w1-B)
     page();
-    panel({ .rect = { 0, 0, 1, 0.25f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.3f }, .zoom = 2.0f });
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.3f }, .zoom = 2.0f });
     co_await kuni(Say { .text = "а как?", .at = Point { 0.883f, 0.3f }, .tailAt = Point { 0.75f, 0.65f } });
     co_await narrate("Он не отвечает. Зря.", Point { 0.883f, 0.75f });
+    // she snatches the phone out of his fingers: the action drawn, not a box (author 2026-12-01)
+    panel({ .rect = { 0, 0.3f, 1, 0.34f }, .bg = img::ch2::phone_snatch, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
     // the phone in her hand, the tray on the other arm (reader review full-w3-B #11)
-    panel({ .rect = { 0, 0.25f, 1, 0.35f }, .bg = img::ch2::tray_phone, .focus = { 0.45f, 0.4f }, .zoom = 1.5f });
-    co_await narrate("Берёт с тумбочки его телефон. Как свой.", Point { 0.19f, 0.2f }, 0.34f);   // a column top-left, not a strip (w17 b)
-    co_await kuni(Say { .text = "так. паспорт… нету. «мама»…", .at = Point { 0.2641f, 0.525f }, .tailAt = Point { 0.6125f, 0.45f } });   // a bit higher: the English pair ran out of the panel bottom (layout pass 1)
-    co_await kuni(Say { .text = "о. мама тебя знаешь как зовёт?", .at = Point { 0.2357f, 0.8f }, .join = true, .noTail = true });   // the pair under the caption column, off her face (w17 b); one breath, one tail (w29 b p. 3)
-    // his «не смей» first (right), then the forbidden name (left): author 2026-11-23, the w22 b swap reverted
-    panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "не смей", .at = Point { 0.6f, 0.15f }, .tailAt = Point { 0.5f, 0.42f } });
-    panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.3f }, .zoom = 2.2f });
+    panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::ch2::tray_phone, .focus = { 0.45f, 0.4f }, .zoom = 1.5f });
+    co_await kuni(Say { .text = "так. паспорт… нету. «мама»…", .at = Point { 0.2641f, 0.3f }, .tailAt = Point { 0.6125f, 0.45f } });
+    co_await kuni(Say { .text = "о. мама тебя знаешь как зовёт?", .at = Point { 0.2357f, 0.72f }, .join = true, .tailAt = Point { 0.2641f, 0.3f } });
+    // his «не смей» first, then the forbidden name: author 2026-11-23, the w22 b swap reverted. A page of its own, two rows
+    page();
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    co_await papik(Say { .text = "не смей", .at = Point { 0.75f, 0.2f }, .tailAt = Point { 0.55f, 0.42f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch2::tray_phone, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });   // she reads the name off his phone
     fx(Fx::SPARKLE);
-    co_await kuni(Say { .text = "■■■■~", .at = Point { 0.45f, 0.2f }, .tailAt = Point { 0.72f, 0.38f } });
+    co_await kuni(Say { .text = "■■■■~", .at = Point { 0.22f, 0.2f }, .tailAt = Point { 0.42f, 0.35f } });
 }
 
 Scene<> masterOk() {
@@ -63,16 +65,22 @@ Scene<> masterAnything() {
 Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result& inv1) {
     music("daily");
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.45f } });
+    // his eyes first: he starts the morning as every morning, on his exchange, red (the seed of Mei's platform, author
+    // 2026-12-01: he really trades shitcoins). A silent strip in his POV, the screen toward us; then the bell at the door
+    panel({ .rect = { 0, 0, 1, 0.24f }, .bg = img::ch2::bed_chart, .focus = { 0.45f, 0.42f } });
+    // his voice from behind the phone: he is the camera, the tails go off the bottom
+    co_await papik(Say { .text = "бля", .at = Point { 0.9f, 0.25f }, .tailAt = Point { 0.75f, 1.05f } });
+    co_await papik(Say { .text = "лонги все прогорели", .at = Point { 0.77f, 0.62f }, .join = true, .width = 0.3f, .tailAt = Point { 0.9f, 0.25f } });
+    panel({ .rect = { 0, 0.24f, 1, 0.36f }, .bg = img::ch2::tray, .focus = { 0.5f, 0.45f } });
     sound("bell_collar");
-    co_await narrate("Утро. Первое утро, когда в доме кто-то есть.", Point { 0.85f, 0.133f });
-    co_await kuni(Say { .text = "доброе утро, мой господин~", .at = Point { 0.867f, 0.417f }, .width = 0.225f, .tailAt = Point { 0.6f, 0.3375f } });
-    if (inv1.gaveIn()) co_await narrate("На подносе, рядом с чашкой, её телефон. Экраном вниз.", Point { 0.85f, 0.833f });   // bottom right, under her line in both languages (layout pass 1)
+    co_await narrate("Утро. Первое утро, когда в доме кто-то есть.", Point { 0.86f, 0.2f }, 0.26f);   // the panel is lower now, under the strip of his phone
+    co_await kuni(Say { .text = "доброе утро, мой господин~", .at = Point { 0.8f, 0.7f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.42f } });
+    if (inv1.gaveIn()) co_await narrate("На подносе, рядом с чашкой, её телефон. Экраном вниз.", Point { 0.2f, 0.86f }, 0.34f);   // bottom left on the bed edge: under her line it met it in the lower panel
 
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch2::blanket, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "…чё", .at = Point { 0.7824f, 0.101f }, .tailAt = Point { 0.5f, 0.3878f } });
-    co_await papik(Say { .text = "Горничная. В дверях. С подносом. Книксен.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.35f }, .tailAt = Point { 0.5f, 0.3878f } });
-    co_await papik(Say { .text = "Я правда вчера это разрешил", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.645f }, .join = true, .width = 0.32f, .noTail = true });   // wider and shorter: tall, it reached down beside his answer and that came first (layout pass 2)
+    co_await papik(Say { .text = "Горничная. В дверях. С подносом. Книксен.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.22f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.3878f } });
+    co_await papik(Say { .text = "Я правда вчера это разрешил", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.54f }, .join = true, .width = 0.4f, .noTail = true });   // wider and shorter: tall, it reached down beside his answer and that came first (layout pass 2)
 
     auto master = co_await pick<ch2::Master>(L, {
         { .text = "«не называй меня господином»", .pick = ch2::MasterStop {} },

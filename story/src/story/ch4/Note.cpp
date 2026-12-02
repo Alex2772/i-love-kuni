@@ -43,7 +43,7 @@ Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall, bool wo
         [](ch4::NoteIrina) -> AString { return "Ирина: к 30 не знает, чего хочет"; });
     sound("keys");
     screen(sc::note("про Куню · 4", { line }));
-    co_await narrate("Записал.", Point { 0.8f, 0.88f });   // under the written note, after it: auto-placed beside the first box it was read before the note (layout pass 1)
+    co_await beat();   // a click on the written line: the screen says «записал»
     co_return note;
 }
 

@@ -56,17 +56,38 @@ Scene<> ch2Friday(Ledger& L) {
     co_await narrate("Первый человек, кроме него, кто с ней заговорил.", Point { 0.15f, 0.725f });
     // co_await narrate("Уши вперёд. Оба.", Point { 0.1951f, 0.75f });
 
-    panel({ .rect = { 0.525f, 0.2889f, 0.475f, 0.4011f }, .quad = { { 0, 0.109f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch2::friday_laptop, .focus = { 0.5f, 0.3f }, .zoom = 1.3f });   // the crop up to the top: the heads lower, room for the caption over them (layout pass 2)
-    co_await narrate("Потом Барсук генерит картинку: «кошкодевочка горничная».", Point { 0.6f, 0.15f }, 0.75f);   // wider so shorter: the tall column lay on his face (FaceZoneTest, layout pass 2)   // in its own frame: across the gutter it was read before «Уши вперёд» (ch2_bubbles p. 16)
-    co_await barsuk(Say { .text = "смотри, смотри. похожа!", .at = Point { 0.75f, 0.84f }, .width = 0.46f, .tailAt = Point { 0.7f, 0.6f } });   // under him on the right, read before «Шесть пальцев»: from the left the tail ran past Kuni
-    co_await narrate("Шесть пальцев.", Point { 0.23f, 0.875f }, 0.4f);   // narrower: «смотри, смотри» moved left off the page edge (w17 b)
-    panel({ .rect = { 0, 0.3326f, 0.525f, 0.3574f }, .quad = { { 0, 0.111f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch2::palm, .focus = { 0.3916f, 0.5f } });   // from the page edge: a white strip stood left of it (w18 b)
-    co_await narrate("Куня смотрит на экран. На свои руки. Считает. Пять.", Point { 0.3f, 0.275f }, 0.575f);   // the same place on the page in the wider frame (w18 b)
-    co_await narrate("Выдыхает.", Point { 0.205f, 0.875f }, 0.35f);   // inside its frame under her fingers: on the border it floated between the frames (w18 b, reader)
+    // the laptop a row of its own under the hall, the picture he makes shown, not told (author 2026-12-02: «шесть пальцев» was
+    // a caption with nothing to see); the six fingers end the page, she counts hers after the turn
+    panel({ .rect = { 0, 0.2889f, 1, 0.33f }, .quad = { { 0, 0.2442f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch2::friday_laptop, .focus = { 0.5f, 0.35f } });
+    co_await narrate("Потом Барсук генерит картинку: «кошкодевочка горничная».", Point { 0.82f, 0.2f }, 0.3f);
+    // his picture whole on the right, then its hand up close on the left: the eye goes from the girl to the fingers
+    panel({ .rect = { 0.5f, 0.6189f, 0.5f, 0.3811f }, .bg = img::ch2::six_fingers, .focus = { 0.5f, 0.42f } });
+    co_await barsuk(Say { .text = "смотри, смотри. похожа!", .at = Point { 0.15f, -0.1015f }, .width = 0.325f, .tailAt = Point { 0.2375f, 0.025f } });   // on the pink wall over her hand, a short tail up to him in the row above
+    panel({ .rect = { 0, 0.6189f, 0.5f, 0.3811f }, .bg = img::ch2::six_fingers, .focus = { 0.17f, 0.52f }, .zoom = 2.7f, .ignoreValidationErrors = true });
+    fx(Fx::FOCUS);
+    // co_await narrate("Шесть пальцев.", Point { 0.23f, 0.875f }, 0.4f);   // the close-up counts them
 
-    panel({ .rect = { 0, 0.69f, 1, 0.31f }, .bg = img::ch2::cs_corner, .focus = { 0.5f, 0.45f } });   // right under «Выдыхает.»: at 0.75 an empty band split the page (full-w6-B p. 16)
+    page();
+    // shown, not told (author 2026-12-02): her eyes on the screen, her fingers counted, the sigh; the three captions are gone
+    panel({ .rect = { 0, 0, 1, 0.22f }, .bg = img::ch2::palm_screen, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
+    // co_await narrate("Куня смотрит на экран. На свои руки. Считает. Пять.", Point { 0.85f, 0.12f }, 0.26f);
+    panel({ .rect = { 0.4f, 0.22f, 0.6f, 0.3f }, .bg = img::ch2::palm, .focus = { 0.4f, 0.5f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.22f, 0.4f, 0.3f }, .bg = img::ch2::palm_exhale, .focus = { 0.55f, 0.45f }, .ignoreValidationErrors = true });
+    // co_await narrate("Выдыхает.", Point { 0.15f, 0.88f }, 0.2f);
+
+    panel({ .rect = { 0, 0.52f, 1, 0.48f }, .bg = img::ch2::cs_corner, .focus = { 0.5f, 0.45f } });
     co_await narrate("Дальше Барсук весь вечер с Варей. Шепчутся, кормят друг друга корочками.", Point { 0.87f, 0.52f }, 0.25f);   // a narrow column at the right edge off his arm (w17 b)   // lower: with the panel at 0.69 it climbed onto «Шесть пальцев»; wider and lower again: the eight English lines climbed onto «смотри, смотри» (layout pass 1)
-    co_await narrate("Папик в углу. CS, текила. Рядом вторая гарнитура. Барсука. Пылится.", Point { 0.165f, 0.58f }, 0.3f);   // narrower and up: its right edge lay on the laptop (w33b p. 32)   // lower than «Дальше Барсук»: level, it read first (w17 b)   // shorter: the page was a wall of boxes (full-w5-B p. 16, both readers)
+    co_await narrate("Папик в углу. Рядом вторая гарнитура. Барсука. Пылится.", Point { 0.165f, 0.58f }, 0.3f);   // narrower and up: its right edge lay on the laptop (w33b p. 32)   // lower than «Дальше Барсук»: level, it read first (w17 b)   // shorter: the page was a wall of boxes (full-w5-B p. 16, both readers)
+
+    page();
+    // not CS on his laptop: the exchange, red (author 2026-12-01: the seed of Mei's platform, he really trades shitcoins and
+    // his friend knows it). The screen, then Barsuk across the room who sees it, then his answer on his own face: a page of
+    // its own (the author: on one page with the thoughts the jab had no speaker)
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch2::friday_chart, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::ch2::barsuk_jab, .focus = { 0.5f, 0.38f } });
+    co_await barsuk(Say { .text = "опять свои щиткоины гоняешь?", .at = Point { 0.575f, 0.025f }, .width = 0.22f, .tailAt = Point { 0.45f, 0.4875f } });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch2::cs_deadpan, .focus = { 0.5f, 0.4f } });
+    co_await papik(Say { .text = "не гоняю. держу.", .at = Point { 0.72f, 0.4f }, .width = 0.2f, .tailAt = Point { 0.5875f, 0.5375f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::cs_corner, .focus = { 0.5f, 0.4f }, .zoom = 1.5f });

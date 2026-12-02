@@ -148,7 +148,10 @@ Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2) {
     // the lesson is Yara's from its first frame: she walks over from her table and her hand lands on his (reader wave
     // w3-C, п. 1: the hands alone next to Irina's frame read as Irina's until the next page)
     panel({ .rect = { 0.5f, 0.36f, 0.5f, 0.3f }, .bg = img::ch4::papik_paints, .focus = { 0.4809f, 0.5183f }, .zoom = 2.2078f });
-    co_await narrate("Он красит. Плохо: облако мимо.", Point { 0.275f, 0.75f });
+    // the spray is heard, the miss is his own (was «Он красит. Плохо: облако мимо.», full-w1)
+    sound("airbrush");
+    co_await sfx("пшш", Point { 0.8f, 0.15f });
+    co_await papik(Say { .text = "бля. мимо.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.8f }, .width = 0.42f, .tailAt = Point { 0.42f, 0.6f } });
     panel({ .rect = { 0, 0.36f, 0.5f, 0.3f }, .bg = img::ch4::yara_steps_in, .focus = { 0.4805f, 0.4047f }, .zoom = 1.9997f });
     // co_await narrate("Девушка подходит. Молча.", Point { 0.235f, 0.76f }, 0.46f);   // under the faces, inside its strip; lower, on his black shirt, off her painted hand (w13 c)
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::ch4::hand_over_hand, .focus = { 0.5898f, 0.4176f }, .zoom = 1.219f });

@@ -11,7 +11,7 @@ namespace story {
 Scene<> c8Quiet(Ledger& L) {
     // her own look (QA.md #6): only at high self, the latest morning of her world, so that it costs the fewest pictures;
     // it changes her pictures and the chapter's music from here on (events/KuniLook.cpp)
-    const bool own = L.bonds.kunisCharacterDevelopment >= Thresholds::confidentLookSelf;
+    const auto own = KN_WHY(L.bonds.kunisCharacterDevelopment >= Thresholds::confidentLookSelf);
     if (own) L.apply(ch8::OwnLook {});
     music("morning");
     sound("rain_to_fans");
@@ -22,7 +22,7 @@ Scene<> c8Quiet(Ledger& L) {
     co_await papik(Say { .text = "Гул. Под полом. Как кулер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.33f, 0.68f } });   // the trail to the bed he wakes in: down it hung in the gutter (w20 e)   // he wakes in the bed, the camera
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch7::m_tea_two_spoons, .focus = { 0.35f, 0.45f } });
-    const bool night = L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT);   // ch6 «Ночь»; the two unstirred spoons are hers since ch1 «Имя»
+    const auto night = KN_WHY(L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT));   // ch6 «Ночь»; the two unstirred spoons are hers since ch1 «Имя»
     co_await narrate(own ? "Не в форме. Чай на столе. Две ложки. Не размешано."
                          : night ? "Чай на столе. Две ложки. Не размешано. На второй подушке ещё тепло."
                                  : "Чай на столе. Две ложки. Не размешано.", Point { 0.825f, 0.05f }, 0.325f);

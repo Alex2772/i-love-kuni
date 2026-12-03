@@ -68,10 +68,10 @@ Scene<> skullMorning(const Ledger& L, SkullCause cause) {
         // not the chapter-6 curtsy again (k1: «экономия»): the tea she pours now. The whole room, so his thought is by his
         // head: on the full-page crop of her alone it floated at her legs and read as hers (w1 F#14)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::m_skull_tea_canon, .focus = { 0.5f, 0.45f } });
-        co_await narrate("Неделя. Каждое утро одинаковое.", Point { 0.75f, 0.08f }, 0.36f);
+        co_await narrate("Неделя. Каждое утро одинаковое.", Point { 0.775f, 0.15f }, 0.36f);
         co_await papik(Say { .text = "Она делает всё, как я хочу. Именно так, как я хочу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.2f }, .tailAt = Point { 0.31f, 0.44f } });   // m_skull_tea from the double-bed canon: he sits barefoot by the bed (full-w5-F)
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch6::spoon_stir, .focus = { 0.4f, 0.5f } });
-        co_await narrate("Чай размешан. Каждый раз.");
+        co_await narrate("Чай размешан. Каждый раз.", Point { 0.8557f, 0.1196f });
     }
 
     page();
@@ -80,12 +80,12 @@ Scene<> skullMorning(const Ledger& L, SkullCause cause) {
     co_await narrate("Кот на часах смотрит вниз.", Point { 0.78f, 0.17f }, 0.42f);   // she is not in this frame: «на неё» hung (full-w6-F); lower: the 4-line English box stuck out above the page (layout pass 1)
     co_await narrate("В холле часы стоят. 03:47. Маятник не качается. Папик так и не решил, есть ли Куня.", Point { 0.5f, 0.8f }, 0.76f);   // names, not «он… она» (w3 F#11); «есть ли», not «что Куня есть» (full-w7-F: read twice); wide, off the frame below
     panel({ .rect = { 0, 0, 0.5f, 0.54f }, .bg = img::ch7::m_cat_leaves, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Кот спрыгивает с часов. Идёт по коридору. Выходит через дверь, которой нет.");
+    co_await narrate("Кот спрыгивает с часов. Идёт по коридору. Выходит через дверь, которой нет.", Point { 0.6998f, 0.1992f });
     // her whole head, ears and headband in the frame: the crop at her chin cut them off and she read as earless
     // (full-w6-I2 p28)
     // the cold beat of the chapter gets the bigger frame: her empty smile, his «нет» (full-w7-I2 p26–28, both readers)
     panel({ .rect = { 0, 0.54f, 1, 0.46f }, .bg = img::ch6::curtsy, .focus = { 0.5f, 0.2f } });
-    co_await kuni(Say { .text = "Что-нибудь ещё, мой господин?", .at = Point { 0.84f, 0.45f }, .tailAt = Point { 0.6f, 0.68f } });   // beside her face, the tail to her mouth
+    co_await kuni(Say { .text = "Что-нибудь ещё, мой господин?", .at = Point { 0.84f, 0.45f }, .tailAt = Point { 0.6f, 0.4875f } });   // beside her face, the tail to her mouth
     co_await papik(Say { .text = "…нет.", .at = Point { 0.1f, 0.8f }, .tailAt = Point { -0.05f, 0.8f } });   // he looks at her from the table, the camera; low left, read after her question
 }
 

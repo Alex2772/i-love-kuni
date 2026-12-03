@@ -11,12 +11,10 @@ ch5/kamori_phone  # notch, not redrawn: author 2026-11-22
 ch5/mei_profile_night  # notch, not redrawn: author 2026-11-22
 ch5/phone  # notch, not redrawn: author 2026-11-22
 ch5/phone_speaker  # notch, not redrawn: author 2026-11-22
-ch6/irina_pie  # notch, not redrawn: author 2026-11-22
 ch7/bag_phone  # notch, not redrawn: author 2026-11-22
 ch7/bag_phone_pink  # notch, not redrawn: author 2026-11-22
 ch7/e_empty_wallet  # notch, not redrawn: author 2026-11-22
 ch7/e_empty_wallet_gloom  # notch, not redrawn: author 2026-11-22
-ch7/e_phone_bed_sun  # notch, not redrawn: author 2026-11-22
 ch7/e_phone_mom_moscow  # notch, not redrawn: author 2026-11-22
 ch7/e_tell_phone  # notch, not redrawn: author 2026-11-22
 ch7/itd_unread  # notch, not redrawn: author 2026-11-22
@@ -85,7 +83,6 @@ ch7/wb_chats  # notch, not redrawn: author 2026-11-22
 ch7/wb_nika_story  # notch, not redrawn: author 2026-11-22
 ch7/yuki_voice  # notch, not redrawn: author 2026-11-22
 edge/mei_call_irl  # notch, not redrawn: author 2026-11-22
-edge/phone_bed  # notch, not redrawn: author 2026-11-22
 edge/phone_street  # notch, not redrawn: author 2026-11-22
 edge/phone_thumb  # notch, not redrawn: author 2026-11-22
 edge/remorse_floor_phone  # notch, not redrawn: author 2026-11-22

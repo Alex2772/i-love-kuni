@@ -14,7 +14,7 @@ using namespace kn;
 namespace story {
 
 Scene<ch7::YaraNight> c7Workshop(Ledger& L, const Ch4Result& ch4) {
-    if (L.bonds.papikBondToYara < Thresholds::yaraScene) {
+    KN_IF(L.bonds.papikBondToYara < Thresholds::yaraScene) {
         page();
         panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.45f } });
         screen(screens7::phone("21:05", { { "Яра", "ок, поняла" } }));

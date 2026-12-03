@@ -13,39 +13,19 @@ namespace story {
 namespace {
 
 /// The night before the call, shown (the test reader, 2026-11-23: «хочет творить, но мешает страх потерять стабильность» —
-/// on her branch a scene of the turning point, with doubts and a break, not «я ушла» after the fact). She is alone in her
-/// kitchen; what he once said to her (the reason of the branch) is what she argues with. A big sister: she spars with the
+/// on her branch a scene of the turning point, with doubts and a break, not «я ушла» after the fact). Her third night over
+/// the resignation: the first two (the draft erased, «после премии») are in chapters 8 and 10 (common/IrinaNights.cpp).
+/// What he once said to her (the reason of the branch) is what she argues with. A big sister: she spars with the
 /// brother who is not there, she kicks herself.
 Scene<> irinaDecides(Ledger& L) {
     page(Transition::FADE);
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Ночь накануне. Кухня, ноутбук, остывший кофе. Заявление она пишет в третий раз.", Point { 0.86f, 0.12f }, 0.24f);
-    co_await irina(Say { .text = "«Прошу уволить по собственному желанию». ну да. желания у меня, конечно, вагон.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .width = 0.32f, .tailAt = Point { 0.55f, 0.38f } });
-    // her hand over the keys (right, read first), then the phone beside it (left)
-    panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::ch7::irina_quit_keys, .focus = { 0.5f, 0.55f } });
-    co_await sfx("тык-тык", Point { 0.3f, 0.12f });
-    co_await narrate("Набирает. Стирает всё. Набирает снова.", Point { 0.5f, 0.88f }, 0.8f);
-    panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::ch7::irina_quit_keys, .focus = { 0.88f, 0.7f }, .zoom = 2.f });
-    sound("buzz");
-    co_await sfx("вжжж", Point { 0.5f, 0.1f });
-    co_await irina(Say { .text = "отчёт до утра. в два ночи. ага. щас всё брошу.", .at = Point { 0.5f, 0.88f }, .width = 0.9f, .tailAt = Point { 0.25f, 0.55f } });
-
-    page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.58f, 0.3f }, .zoom = 1.7f });   // her face, the lines left of it on the dark
-    co_await irina(Say { .text = "зарплата пятнадцатого, премия, отпуск. стабильность. а плачу за неё — всеми субботами.", .at = Point { 0.2f, 0.5f }, .width = 0.34f, .tailAt = Point { 0.4388f, 0.4602f } });
-    // the doubts: she gives in, shuts the lid, opens it again (the break, not a decision made in one breath)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Она закрывает крышку. Открывает. Закрывает.", Point { 0.2f, 0.16f }, 0.34f);
-    co_await irina(Say { .text = "…ладно. отчёт доделаю, а заявление — после отпуска. или после премии.", .at = Point { 0.2f, 0.62f }, .width = 0.36f, .tailAt = Point { 0.6f, 0.42f } });
-
-    page();
     // what he said to her: the reason of the branch, argued with, never agreed with at once
     const AString quote = [&]() -> AString {
         if (L.moments.has(Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF)) return "«а себе ты это сказать можешь?» могу. вслух. кухне. я хочу красить. всю неделю, не по субботам.";
-        if (L.moments.has(Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA)) return "пять минут в машине. он просто сидел и молчал. и мне хватило, чтобы услышать, что я уже всё решила.";
-        if (L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT)) return "«так уйди оттуда». легко ему, он капот третий месяц докрасить не может. но, зараза, прав.";
+        if (L.moments.has(Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA)) return "пять минут в машине. он просто сидел и молчал. и только тогда я наконец услышала себя.";
+        if (L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT)) return "«так уйди оттуда». легко ему, он капот третий месяц докрасить не может. но, сука, прав.";
         if (L.moments.has(Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER)) return "«я тоже не знаю». хоть один честный. значит, не знать — нормально. с этого и начну.";
-        return "к тридцати знать, чего хочу — не вышло. ладно. к тридцати двум хотя бы попробую.";
+        return "к тридцати знать, чего хочу — не вышло. ладно. к тридцати двум хотя-бы попробую.";
     }();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch7::irina_quit_kitchen, .focus = { 0.58f, 0.3f }, .zoom = 1.6f });
     co_await irina(Say { .text = quote, .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.4138f, 0.3727f } });
@@ -88,13 +68,13 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         panel({ .rect = { 0.4f, topH, 0.6f, midH }, .bg = img::ch7::irina_call, .focus = { recall ? 0.6f : 0.5f, 0.4f } });   // the taller row of the split page crops narrower: right, to keep his window in it (w16 e)
         co_await irina(Say { .text = "я ушла с работы", .at = Point { 0.617f, 0.2f }, .tailAt = Point { 0.32f, 0.22f } });
         co_await papik(Say { .text = "…серьёзно?", .at = Point { 0.6f, 0.44f }, .tailAt = Point { 0.86f, 0.36f } });   // under her line and left of his window: right of it, it stood in the passed zone; higher and in: level with her answer it read after it, and ran off the page (layout pass 1)
-        if (L.moments.has(Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF)) co_await irina(Say { .text = "ты спросил, могу ли я это себе сказать. смогла. вслух.", .at = Point { 0.32f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
-        else if (L.moments.has(Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA)) co_await irina(Say { .text = "помнишь пять минут в машине? я их растянула.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
-        else if (L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT)) co_await irina(Say { .text = "ты сказал «уйди оттуда». ну вот. довольный?", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
-        else if (L.moments.has(Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER)) co_await irina(Say { .text = "ты сказал «я тоже не знаю». и я перестала делать вид.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        KN_IF(L.moments.has(Moment::PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF)) co_await irina(Say { .text = "ты спросил, могу ли я это себе сказать. смогла. вслух.", .at = Point { 0.32f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        else KN_IF(L.moments.has(Moment::PAPIK_SAT_FIVE_MINUTES_WITH_IRINA)) co_await irina(Say { .text = "помнишь пять минут в машине? я их растянула.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        else KN_IF(L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT)) co_await irina(Say { .text = "ты сказал «уйди оттуда». ну вот. довольный?", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
+        else KN_IF(L.moments.has(Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER)) co_await irina(Say { .text = "ты сказал «я тоже не знаю». и я перестала делать вид.", .at = Point { 0.32f, 0.83f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });
         else co_await irina(Say { .text = "ты в этот раз прыгнул. я тоже.", .at = Point { 0.32f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.32f, 0.5f } });   // on her side, off his window; wider, so it stays clearly under his «…серьёзно?» and in the frame (layout pass 1)
         panel({ .rect = { 0, topH, 0.4f, midH }, .bg = img::ch7::papik_face2, .focus = { 0.5f, 0.42f } });   // the thought under his chin: at 1.5 his face filled the frame (FaceZoneTest)
-        co_await papik(Say { .text = "Я — пример. Для неё. Охуеть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.85f }, .width = 0.9f, .tailAt = Point { 0.55f, 0.6f } });
+        co_await papik(Say { .text = "Я — пример. Для старшей. Охуеть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.85f }, .width = 0.9f, .tailAt = Point { 0.55f, 0.6f } });
     } else {
         // his question on his own face, read first on the right; her answer on hers (w3 I#5: over her head the tail of
         // «ну что, ушла?» pointed at Irina)

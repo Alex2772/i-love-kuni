@@ -67,8 +67,8 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         // the decision, shown: «сначала дорисую» and the phone face down → her gone (m1, both readers: «пошёл ли он?»)
         page();
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.5f });
-        co_await papik(Say { .text = "сначала портрет дорисую. потом Барсуку отвечу.", .at = Point { 0.167f, 0.383f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.55f } });   // left of the phone, off her head on the screen
-        co_await kuni(Say { .text = "…ага, ну-ну", .kind = BubbleKind::WHISPER, .at = Point { 0.217f, 0.65f }, .tailAt = Point { 0.3742f, 0.5929f } });
+        co_await papik(Say { .text = "сначала портрет дорисую. потом Барсуку отвечу.", .at = Point { 0.18f, 0.275f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.55f } });   // left of the phone, off her head on the screen
+        co_await kuni(Say { .text = "…ага, ну-ну", .kind = BubbleKind::WHISPER, .at = Point { 0.15f, 0.8f }, .tailAt = Point { 0.2875f, 0.6375f } });
         // on the bed, where the portrait loop finds it (kamori_easel); the windowsill phone_down made it wander (w5 I1, both)
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::phone_down_bed, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });
         // «её больше нет» came a page before her «…ладно.» from this phone (full-w6-I1 p26→p27, both readers): only the edge
@@ -80,7 +80,7 @@ Scene<ch7::Party> c7Evening(Ledger& L, const Ch4Result& ch4) {
         ++streak;
         for (;;) {
             co_await c7Portrait(L, streak);
-            if (streak >= T::kamoriStreak) {
+            KN_IF(streak >= T::kamoriStreak) {
                 co_await pseudoKamori(L, ch4.workshop() && L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));
                 co_return ch7::Party {};
             }

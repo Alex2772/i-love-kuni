@@ -12,7 +12,7 @@ namespace story {
 
 Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
     using T = Thresholds;
-    const bool hug = L.bonds.papikBondToKuni >= T::onePercentHugKuni;   // otherwise «её нет» (docs/CHAPTERS.md, 💸)
+    const auto hug = KN_WHY(L.bonds.papikBondToKuni >= T::onePercentHugKuni);   // otherwise «её нет» (docs/CHAPTERS.md, 💸)
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
     // her name stays on the monitor when she writes to him that night: an empty «name = » cursor read as «её стёрли», and
     // then she wrote (full-w7-I1 p18/p20, both readers)

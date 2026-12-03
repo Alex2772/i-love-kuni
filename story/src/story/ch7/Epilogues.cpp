@@ -29,7 +29,7 @@ Scene<> epWake(const Ledger& L, AString name) {
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch7::wb_cat, .focus = { 0.5f, 0.5f } });
     // one time of day per page: Barsuk's Thursday 22:10 reminder under this morning read as time jumping (full-w7-I1 p18,
     // full-w7-F): each epilogue says the evening on its own night page (Epilogues.MorningAndEveningAreNotOnOnePage)
-    co_await narrate("Вместо дождя — кулеры. Кот на системнике.", Point { 0.17f, 0.2f }, 0.28f);   // top left over the window: auto-placed it lay on the hand petting the cat (w16 e)   // the tower he sleeps on is the fans
+    co_await narrate("Вместо дождя — кулеры. Кот на системнике.", Point { 0.17f, 0.2297f }, 0.28f);   // top left over the window: auto-placed it lay on the hand petting the cat (w16 e)   // the tower he sleeps on is the fans
 }
 
 namespace {
@@ -37,7 +37,7 @@ namespace {
 /// Nika's fate as he knows it: beside him in Moscow; gone quiet after «ладно, я поняла» (Nika.cpp, 7.7 never offered),
 /// so only her stories; or her monthly message.
 AString nikaFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
-    const bool studio = L.bonds.papikBondToNika >= Thresholds::epilogueNika;
+    const auto studio = KN_WHY(L.bonds.papikBondToNika >= Thresholds::epilogueNika);
     if (std::holds_alternative<ep::WithNika>(how.beside)) {
         // «рядом» with whom: she is alone at her laptop in the frame (full-w8-H p45)
         return studio ? "Ника рядом с ним. Ушла в студию. Маме сказала, что это «нормальная работа». Мама поверила."

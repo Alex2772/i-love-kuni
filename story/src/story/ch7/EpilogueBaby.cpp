@@ -12,7 +12,7 @@ namespace story {
 
 Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& ch7, const Inv5Result& inv5) {
     using T = Thresholds;
-    const bool cared = L.bonds.papikSelfCare >= T::babyCare;
+    const auto cared = KN_WHY(L.bonds.papikSelfCare >= T::babyCare);
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
     co_await epWake(L, "");   // he writes the name below, not before
 
@@ -25,7 +25,7 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
     co_await narrate(cared ? "Нормальное утро. Он выспался. Потом завтрак. Зуб он наконец вылечил."
                            : "Утро в кровати, не за столом. Потом кофе и бутерброд. Уже что-то.");
     // Barsuk's reminder answered (wave s, both 👶 readers: «пошёл ли он на "четыре пары"?»): the one party, alone, told
-    co_await narrate("В пятницу он сходил на «четыре пары». Один, телефон в кармане. Пятый лишний — и ничего, живой.", Point { 0.72f, 0.8f }, 0.44f);   // up: the Russian box was cut by the page bottom (layout pass 1)
+    co_await narrate("В пятницу он сходил на тусич. Один, телефон в кармане. Там четыре пары, он пятый — и ничего, живой.", Point { 0.72f, 0.8f }, 0.44f);   // up: the Russian box was cut by the page bottom (layout pass 1)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::e_phone_bed_sun, .focus = { 0.5f, 0.45f } });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)

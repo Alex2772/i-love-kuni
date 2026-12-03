@@ -35,7 +35,7 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
     co_await narrate("Часы идут. Остановить — одно движение. Она ждёт.", Point { 0.833f, 0.75f }, 0.3f);
     // no «Она чего-то не помнит о нём»: she forgets nothing (docs/STORY.md «Провалов памяти нет»)
 
-    const bool daughter = L.bonds.papikPerceivesKuniAsDaughter >= T::seeBlockedDaughter;
+    const auto daughter = KN_WHY(L.bonds.papikPerceivesKuniAsDaughter >= T::seeBlockedDaughter);
     if (daughter) {
         // the last time in the game; he watches her from the hall, the camera: the trail goes down out of the frame
         // the thought, then the line said aloud: one thought balloon read as if she heard «я вижу ребёнка», and her calm
@@ -78,7 +78,7 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
         co_await beat();   // a click on the hands themselves (Story.NoPanelIsPassedByTheCamera)
         panel({ .rect = { 0, 0.8f, 1, 0.2f }, .border = false });   // and below
         co_await papik(Say { .text = "правда", .at = Point { 0.78f, 0.2f }, .tailAt = Point { 0.68f, -0.3f } });   // up: level with «Она мурчит…» it read in either order (w17 e)
-        if (L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP)) {
+        KN_IF(L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP)) {
             soundLoop("kuni_nya", "kuni_purr_loop");
             co_await sfx("мрр…", Point { 0.489f, 0.325f });   // the purr heard, not only told (full-w7-G p33)
             co_await narrate("Она мурчит. Тихо, как в тот первый вечер.", Point { 0.12f, 0.64f }, 0.2f);   // a column bottom left: the strip (w16 e)   // left of «правда.»: read after it

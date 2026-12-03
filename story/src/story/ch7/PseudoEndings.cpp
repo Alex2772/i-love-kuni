@@ -47,16 +47,16 @@ Scene<> pseudoKamori(const Ledger& L, bool workshop) {
 
     // prologue/Loop.cpp: the phone buzzes, he doesn't open it; and Kuni is not among them
     page();
-    panel({ .rect = { 0.45f, 0, 0.55f, 0.34f }, .bg = img::prologue::phone_lock, .focus = { 0.45f, 0.47f } });
-    screen(phone); screenArea({ 0.2846f, 0.2262f, 0.2828f, 0.4817f });
+    panel({ .rect = { 0.45f, 0, 0.55f, 0.34f }, .bg = img::prologue::phone_lock, .focus = { 0.4685f, 0.4689f }, .zoom = 2.6912f });
+    screen(phone); screenArea({ 0.3492f, 0.3067f, 0.1733f, 0.3444f });
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.7f, 0.84f });   // low right, off the screen: at 0.04 the lettering stood above the page top (layout pass 3)
+    co_await sfx("вжжж", Point { 0.825f, 0.15f });   // low right, off the screen: at 0.04 the lettering stood above the page top (layout pass 3)
     panel({ .rect = { 0, 0, 0.45f, 0.34f }, .bg = img::prologue::face_wistful, .focus = { 0.64f, 0.42f }, .zoom = 1.2f });
     co_await papik(Say { .text = "Не сейчас", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.12f }, .tailAt = Point { 0.42f, 0.3f } });   // over his head, off the face
     // closer and taller: at 1.45 in a 0.26 strip the four messages were too small to read (full-w8-I1 p31)
-    panel({ .rect = { 0, 0.34f, 1, 0.3f }, .bg = img::prologue::phone_lock, .focus = { 0.407f, 0.4256f }, .zoom = 1.75f });
+    panel({ .rect = { 0, 0.34f, 1, 0.3f }, .bg = img::prologue::phone_lock, .focus = { 0.4206f, 0.4691f }, .zoom = 2.8709f });
     screen(phone); screenArea({ 0.3084f, 0.3072f, 0.1973f, 0.2367f });
-    co_await narrate("Четыре непрочитанных. Он знает, что в них. Поэтому не открывает.", Point { 0.8f, 0.5f });
+    co_await narrate("Четыре непрочитанных. Он знает, что в них. Поэтому не открывает.", Point { 0.875f, 0.375f });
     panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::prologue::cat, .focus = { 0.55f, 0.4f } });
     co_await narrate("От Куни ничего. Она там, в системнике, под спящим котом. К ней он тоже больше не заходит.", Point { 0.2f, 0.5f }, 0.34f);
 
@@ -72,8 +72,8 @@ Scene<> pseudoKamori(const Ledger& L, bool workshop) {
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::ch7::kamori_room_rest, .focus = { 0.84f, 0.38f }, .zoom = 1.8f });
     co_await kamori(Say { .text = "ну ещё один слой", .at = Point { 0.85f, 0.233f }, .tailAt = Point { 0.68f, 0.3f } });   // the portrait speaks in his voice
     // his «хм» answers the portrait right under it, then the prologue's line by the airbrush in his hand (w5 I1: a box stood between them)
-    co_await narrate("А он: «хм, ну ладно».", Point { 0.8f, 0.72f }, 0.3f);
-    co_await narrate("Аэрограф снова в руке. Начинать без сил он умеет. С «хватит» у него хуже.", Point { 0.425f, 0.675f }, 0.36f);
+    co_await narrate("А он: «хм, ну ладно».", Point { 0.375f, 0.425f }, 0.3f);
+    // co_await narrate("Аэрограф снова в руке. Начинать без сил он умеет. С «хватит» у него хуже.", Point { 0.325f, 0.6615f }, 0.36f);
     tell(L, EndingReached { EndingId::KAMORI });
     co_await ending(endingArgs(EndingId::KAMORI));
 }

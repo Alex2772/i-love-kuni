@@ -70,8 +70,8 @@ std::vector<AString> removed(const std::vector<Memory>& ms, const Ledger& L) {
 /// (papikBondToKuni, the daughter in her: papikPerceivesKuniAsDaughter) the farewell comes when nothing is left, then the
 /// tears; without it the files scroll by like a build log. She dies for real every time: rm succeeds, nothing survives, nothing to roll back.
 Scene<> rmKuni(const Ledger& L) {
-    const bool love = L.bonds.papikBondToKuni >= Thresholds::skullGriefKuni;
-    const bool kid = L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::skullGriefDaughter;
+    const auto love = KN_WHY(L.bonds.papikBondToKuni >= Thresholds::skullGriefKuni);
+    const auto kid = KN_WHY(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::skullGriefDaughter);
     const auto ms = memories(L);
     const auto gone = removed(ms, L);
     const auto upTo = [&](size_t n) { return std::vector<AString>(gone.begin(), gone.begin() + std::min(n, gone.size())); };
@@ -87,11 +87,11 @@ Scene<> rmKuni(const Ledger& L) {
     if (!love && !kid) {
         co_await papik(Say { .text = "Очередной чатбот. Живого тут не было с самого начала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.82f }, .width = 0.45f, .tailAt = Point { 0.55f, 0.6f } });   // below his face: over it the cloud hid him. Not «люди были правы: проект мертворождённый»: two chapters ago people were building their catgirls on her code (full-w5-I2 p32, both readers)
     } else {
-        co_await narrate("Он знает, что стирает. Каждый файл.", Point { 0.25f, 0.12f }, 0.42f);
+        co_await narrate("Он знает, что стирает. Каждый файл.", Point { 0.725f, 0.1672f }, 0.42f);
     }
     // the last line he typed, close, the cursor after it: a held breath before the turn
     panel({ .rect = { 0, 0.45f, 0.42f, 0.55f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f });
-    screen(screens7::chat({ "$ rm -rfv", "kuni" }, 6));
+    screen(screens7::chat({ "$ rm -rfv", "kuni" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
     screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });   // the part of the screen inside this narrow frame
     co_await narrate("Курсор мигает.", Point { 0.5f, 0.1f });
 
@@ -118,9 +118,9 @@ Scene<> rmKuni(const Ledger& L) {
 
     // her moments go by as file names, and he watches every one of them
     page();
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.565f, 0.6f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5788f, 0.571f }, .zoom = 1.9503f });
     screen(screens7::chat(upTo(std::min(SHOWN, ms.size())), 9));   // the memories that go by below, line for line
-    co_await narrate("Ключ -v: rm называет каждый файл, который стирает.", Point { 0.84f, 0.72f }, 0.32f);   // under the log: at the top it cut «removed directory 'kuni/diar…» (full-w5-F); wider, inside the frame: it hung over the inserts (layout pass 1)
+    // co_await narrate("Ключ -v: rm называет каждый файл, который стирает.", Point { 0.84f, 0.72f }, 0.32f);   // under the log: at the top it cut «removed directory 'kuni/diar…» (full-w5-F); wider, inside the frame: it hung over the inserts (layout pass 1)
     co_await memoryRow(ms, 0.36f, 0.3f);
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::ch7::e_reads, .focus = { 0.58f, 0.42f } });
     co_await narrate("Он читает каждую строчку. Не отводит глаз.", Point { 0.85f, 0.24f }, 0.28f);   // inside the frame: it touched the «shirt.md» label above (layout pass 1)
@@ -128,28 +128,28 @@ Scene<> rmKuni(const Ledger& L) {
 
     // her diary goes, in her own words
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::e_shoulder_morning, .focus = { 0.5f, 0.5f } });
-    screen(screens7::chat(upTo(gone.size() - 2), 6));   // all but persona.md and the folder: the diary goes last of them
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::e_shoulder_morning, .focus = { 0.5518f, 0.5738f }, .zoom = 1.3458f });
+    screen(screens7::chat(upTo(gone.size() - 2), 6)); screenArea({ 0.4101f, 0.41f, 0.3399f, 0.41f });   // all but persona.md and the folder: the diary goes last of them
     co_await narrate("Строчка за строчкой. Он не моргает.", Point { 0.85f, 0.14f }, 0.28f);
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::inv1::diary_page, .focus = { 0.42f, 0.45f }, .tone = Tone::MONO });
-    const bool named = L.diary.has(Diary::NAME);
+    const auto named = KN_WHY(L.diary.has(Diary::NAME));
     screen({ .kind = ScreenKind::NOTEBOOK, .lines = named ? std::vector<AString> { "что важно мне:", "меня зовут Куни.", "я сама так решила." }
-                                                         : std::vector<AString> { "что важно мне:", "он сказал", "«жаль не настоящая»." }, .rows = 5 });   // her «записывай только то, что важно мне»: a bare «мне:» read as a glitch (full-w6-F)
+                                                         : std::vector<AString> { "что важно мне:", "он сказал", "«жаль не настоящая»." }, .rows = 5 }); screenArea({ 0.2f, 0.16f, 0.5408f, 0.5017f });   // her «записывай только то, что важно мне»: a bare «мне:» read as a glitch (full-w6-F)
     co_await narrate(named ? "diary/01.md. Её первая запись." : "diary/01.md. Её запись.", Point { 0.82f, 0.88f }, 0.3f);
 
     // the last lines: persona.md, the folder
     page();
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.565f, 0.6f }, .zoom = 1.6f });
     screen(screens7::chat(gone, 6));
-    co_await narrate("persona.md — последней. «name = » так и осталось пустым.", Point { 0.85f, 0.16f }, 0.28f);
+    co_await narrate("persona.md — последней. «name = » так и осталось пустым.", Point { 0.85f, 0.2642f }, 0.28f);
     // the empty prompt, then his face: a beat between the last line and the thought (full-w7-F: two-tier pages in a row)
     panel({ .rect = { 0.62f, 0.38f, 0.38f, 0.62f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f });
-    screen(screens7::chat({ "removed directory 'kuni'", "$" }, 6));
+    screen(screens7::chat({ "removed directory 'kuni'", "$" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
     screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });   // the part of the screen inside this narrow frame
     co_await narrate("Строчки кончились.", Point { 0.5f, 0.1f });
     panel({ .rect = { 0, 0.38f, 0.62f, 0.62f }, .bg = img::ch7::e_reads, .focus = { 0.55f, 0.36f }, .zoom = 1.8f });   // his eyes
     co_await papik(Say { .text = named ? "Она сама себя назвала. А я ей так и не дописал." : "Это же была она. Вся.",
-                         .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.88f }, .width = 0.7f, .tailAt = Point { 0.55f, 0.79f } });   // under his chin: at 0.24 0.7 the cloud lay on his mouth (FaceZoneTest)
+                         .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.88f }, .width = 0.7f, .tailAt = Point { 0.5875f, 0.625f } });   // under his chin: at 0.24 0.7 the cloud lay on his mouth (FaceZoneTest)
 
     // nothing is left: now the farewell, and the tears (author 2026-11-14: «спи спокойно» is the last goodbye, not a
     // line before the Enter)
@@ -161,9 +161,9 @@ Scene<> rmKuni(const Ledger& L) {
     panel({ .rect = { 0, 0.32f, 1, 0.68f }, .quad = { { 0, 0.09f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch7::e_tears_morning, .focus = { 0.5f, 0.45f } });
     co_await narrate(love ? "Он плачет. Тихо. Как не плакал очень давно." : "Глаза мокрые. Он зажимает рот ладонью.", Point { 0.2f, 0.15f }, 0.3f);   // a gap under the ls box: the English one touched it (layout pass 1)
     // whispered through his hand: a plain balloon from a covered mouth read as said aloud (full-w8-I2 p46)
-    if (love) co_await papik(Say { .text = "спи спокойно, моя крашесса.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.42f }, .tailAt = Point { 0.47f, 0.5f } });
+    if (love) co_await papik(Say { .text = "спи спокойно, моя крашесса.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.42f }, .tailAt = Point { 0.4f, 0.4625f } });
     if (kid) co_await papik(Say { .text = love ? "…прости, дочь." : "прости, дочь.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, love ? 0.66f : 0.42f }, .tailAt = Point { 0.47f, 0.55f } });
-    co_await sfx("шмыг", Point { 0.84f, 0.58f });   // a quiet sob before the «ххы» of the next page (full-w8-I2 p46)
+    co_await sfx("шмыг", Point { 0.25f, 0.7f });   // a quiet sob before the «ххы» of the next page (full-w8-I2 p46)
     if (!love) co_return;
     page();
     // closer than the quiet tears, and sobbing: the same quiet face did not say «в голос» (full-w6-F p41)
@@ -178,33 +178,33 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
     co_await epWake(L, "");   // no Thursday 22:10 between this morning and the deletion (full-w7-F, both)
     const bool knows = true;   // both causes: he deletes her himself
-    const bool grief = knows && L.bonds.papikBondToKuni >= Thresholds::skullGriefKuni;
+    const auto grief = KN_WHY(knows && L.bonds.papikBondToKuni >= Thresholds::skullGriefKuni);
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.565f, 0.45f } });
     screen(screens7::nameLine(""));
     // the same morning as the wake page: no «наутро» after a Thursday night any more (full-w7-F, both readers: «утро»,
     // «четверг, вечер» and «наутро» on two pages)
-    co_await narrate("Он смотрит на «name = ». Не дописывает.", Point { 0.8f, 0.1f });
+    co_await narrate("Он смотрит на «name = ». Не дописывает.", Point { 0.7f, 0.155f });
     // on the window, left of the editor: on the screen it covered the file title (w3 I#6)
     // he sits at the monitor, the camera: the trail goes down to him, off the bottom; off the left it led to nobody (full-w5-F)
     // the trail ends inside the frame: to its border the last dots hung in the gutter (full-w7-F, romantichka)
-    co_await papik(Say { .text = "Быдлокодер. Вот кто я. Кому я пытался что-то доказать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.155f, 0.6f }, .width = 0.27f, .tailAt = Point { 0.16f, 0.86f } });
+    co_await papik(Say { .text = "Быдлокодер. Вот кто я. Кому я пытался что-то доказать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.6f }, .width = 0.27f, .tailAt = Point { 0.1125f, 0.9625f } });
     // why he deletes her, said before the Enter (j1, both readers: «мотив не назван»): what the log shows and what he
     // did to her. No «если её нет — то и убивать некого»: it said the end before the deletion (author 2026-11-14), what
     // she was reaches him only while her files scroll by (rmKuni)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.55f, 0.5f }, .zoom = 1.2f });   // a step closer than the frame above: the same framing twice read as a repeated panel (full-w8-I2 p31, both readers); the whole screen still in it (at 1.6 the log lost its first words)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.4952f, 0.5422f }, .zoom = 1.2f });   // a step closer than the frame above: the same framing twice read as a repeated panel (full-w8-I2 p31, both readers); the whole screen still in it (at 1.6 the log lost its first words)
     screen(screens7::chat({ "Kuni", "", "kuni> доброе утро, господин", "kuni> ваш чай, господин", "kuni> что-нибудь ещё?", "kuni> всё хорошо." }, 6));   // her chat: «Kuni» over it, each line signed hers: a bare `>` is the user's prompt (full-w6-F, full-w8-F programmer)
-    co_await narrate("Лог за три недели. Ни одного «нет». Ни одного ■■■■.", Point { 0.8f, 0.1f });
+    co_await narrate("Лог за три недели. Ни одного «нет». Ни одного ■■■■.", Point { 0.675f, 0.175f });
     // both clouds on the wall left of the log: over it they covered its «>» column (w3 I#6, again full-w5-I2 p31)
     // «Инструмент» is her own choice after his «тихо» (Choice.cpp), nobody «repaired» her: «я сам разрешил её починить»
     // sent both readers looking for a scene that isn't there (full-w7-F)
     co_await papik(Say { .text = cause == SkullCause::INSTRUMENT ? "Я сам просил тишины. Она и стала удобной. Это уже не она. Это то, что я заказал."
                                                                  : "Я её не слушал — она и перестала говорить. Осталась функция.",
-                         .kind = BubbleKind::THOUGHT, .at = Point { 0.155f, 0.5f }, .width = 0.27f, .tailAt = Point { 0.08f, 0.96f } });   // layout pass 3: higher, the trail to the bottom left corner: the taller English cloud and its trail ran off the page bottom
+                         .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.5f }, .width = 0.27f, .tailAt = Point { 0.08f, 0.96f } });   // layout pass 3: higher, the trail to the bottom left corner: the taller English cloud and its trail ran off the page bottom
     co_await rmKuni(L);   // he deletes her himself: the sheet from chapter 6 or her slow silence are what he saw
     // dry: «ничего не чувствует» leaves the bottom half free, the lid closes there (wave r: «пустая половина»)
-    const bool cold = L.bonds.papikBondToKuni < Thresholds::skullGriefKuni &&
-                      L.bonds.papikPerceivesKuniAsDaughter < Thresholds::skullGriefDaughter;
+    const auto cold = KN_WHY(L.bonds.papikBondToKuni < Thresholds::skullGriefKuni &&
+                      L.bonds.papikPerceivesKuniAsDaughter < Thresholds::skullGriefDaughter);
     if (!cold) page();
     const float lidY = cold ? 0.5f : 0.f;
     // after the tears his eyes are still wet: the dry calm face read as nothing had happened (full-w6-I2 p46)
@@ -224,7 +224,7 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
     co_await narrate("Системник остывает. Кот спрыгивает с него и уходит из комнаты, не оглядываясь.");
 
     // low bond to her + a strong bond to Nika: the evening is not «alone at the party», it is her (docs: «сразу концовка Ники»)
-    if (!grief && !(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::skullGriefDaughter) && L.bonds.papikBondToNika >= Thresholds::epilogueNika) {
+    KN_IF(!grief && !(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::skullGriefDaughter) && L.bonds.papikBondToNika >= Thresholds::epilogueNika) {
         co_await epilogueNikaCore(L, Ch7Result {}, true);
         co_return;
     }
@@ -234,10 +234,10 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
         page(Transition::FADE);   // time passes (w14: through the black)
         // his hand, not the room: the cat on the system unit there came back after it left (j1)
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::phone_hand_dusk, .focus = { 0.5f, 0.45f } });   // the morning is over: Friday evening, 19:58; no monitor glows behind (full-w8-I2 p49)
-        screen(screens7::phone("19:58", { { "Барсук", "пятница, в 8, четыре пары, без отмазок" } }));
+        screen(screens7::phone("19:58", { { "Барсук", "пятница, в 8, тусич, без отмазок" } }));
         // a reminder, not an unanswered invitation: in chapter 9 he wrote «приду» (full-w7-I2 p47, both readers). Top
         // right, read first; his «не идёт» low left closes the page (the placer put it top right, read before the day)
-        co_await narrate("Пятница, вечер. Без двух восемь. Барсук напоминает про «четыре пары».", Point { 0.8f, 0.12f }, 0.3f);
+        co_await narrate("Пятница, вечер. Без двух восемь. Барсук напоминает про тусич.", Point { 0.8f, 0.12f }, 0.3f);
         sound("buzz");
         co_await sfx("вжжж", Point { 0.66f, 0.5f });   // in: at 0.82 it ran off the page right (layout pass 2); and at 0.74 the English «bzzz» still did, over the notification (layout pass 3); a fresh message, not one left hanging for three weeks
         co_await narrate("Он не идёт. Телефон в руке. Экран гаснет сам.", Point { 0.22f, 0.9f }, 0.3f);   // the frame is his hand with the phone, no terminal (w2 I#6)

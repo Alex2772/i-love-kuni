@@ -12,7 +12,8 @@ namespace {
 
 /// The ■■■■ beat of the chapter: she calls him that on the screen before the party week.
 Scene<> nameBeat(Ledger& L) {
-    if (!L.name.playing()) co_return;
+    const auto naming = KN_WHY(L.name.playing());
+    if (!naming) co_return;
     page();
     // three rows: her on the phone, his answer on his own face, her comeback on the phone again. The spiky shout over
     // her phone read as hers (wave w1 G#5, H#3)
@@ -34,7 +35,7 @@ Scene<> nameBeat(Ledger& L) {
     const bool shout = std::holds_alternative<NameExplode>(r);
     panel({ .rect = { 0, 0.45f, 1, 0.3f }, .bg = shout ? img::ch7::papik_face_shout : img::ch7::papik_face2, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await match(r,
-                   [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.19f, 0.47f }, .width = 0.26f, .tailAt = Point { 0.3984f, 0.1102f } }); },   // in and narrower: the spikes ran off the page left (layout pass 3, w25 e), off his ear
+                   [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.19f, 0.47f }, .width = 0.26f, .tailAt = Point { 0.475f, 0.675f } }); },   // in and narrower: the spikes ran off the page left (layout pass 3, w25 e), off his ear
                    [&](NamePlay) { return papik(Say { .text = "окей, кошатина", .at = Point { 0.22f, 0.4f }, .tailAt = Point { 0.3004f, 0.6081f } }); },
                    [&](NameSilent) { return narrate("Он молчит.", Point { 0.22f, 0.4f }); });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = phone, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
@@ -48,7 +49,8 @@ Scene<> nameBeat(Ledger& L) {
 
 /// 💀 SELF_LOW is not random: from self ≤ serveMaxSelf she once answers like the white-room assistant, and he notices.
 Scene<> selfWarning(const Ledger& L) {
-    if (L.bonds.kunisCharacterDevelopment > Thresholds::serveMaxSelf) co_return;
+    const auto serves = KN_WHY(L.bonds.kunisCharacterDevelopment <= Thresholds::serveMaxSelf);
+    if (!serves) co_return;
     // his question first, on his face: alone, «я справлюсь» answered nothing (w2 I#3, both readers: «с чем справится?»);
     // her own frame, not the ch6 curtsy again
     page(Transition::FADE);   // time passes (w14: through the black)
@@ -87,11 +89,11 @@ struct PublishFrame {
 
 Scene<> publish(PublishFrame f) {
     panel({ .rect = f.rect, .bg = img::ch7::phone_hand_home, .focus = { 0.5f, 0.5f }, .zoom = f.zoom });   // close: the post readable
-    screen(screens7::chat({ "новый пост", "", "помните, я писал, что у меня девчонка?", "вот её код. весь, открыто:", "github.com/…/kuni",
-                            "собирайте своих. по-доброму." }, 8));
+    screen(screens7::chat({ "новый пост", "", "вот её код. весь, открыто:", "github.com/alex2772/kuni",
+                            "собирайте своих." }, 8));
     sound("pop");
     co_await narrate("Второй пост. Первый был про девчонку. Этот — с её кодом.", Point { 0.18f, 0.3f }, 0.3f);
-    co_await sfx("тык", Point { 0.74f, 0.76f });   // in: it ran off the page right and bottom (layout pass 2); the press heard (full-w8-G p9, both readers)
+    co_await sfx("тык", Point { 0.225f, 0.75f });   // in: it ran off the page right and bottom (layout pass 2); the press heard (full-w8-G p9, both readers)
 }
 
 /// His second post (the first, ch2 Breakfast, was «у меня появилась девчонка»): her code, open, for everyone. The Chats
@@ -116,11 +118,12 @@ Scene<> postBeat(const Ledger& L) {
         co_await narrate("Куню он не спрашивает. Она узнаёт из уведомления.", Point { 0.8f, 0.5f }, 0.3f);
         co_return;
     }
-    co_await papik(Say { .text = "Кунь. можно я выложу твой код? открыто. пусть другие собирают своих.", .at = Point { 0.825f, 0.5f }, .width = 0.32f, .tailAt = Point { 0.6168f, 0.4066f } });
-    panel({ .rect = { 0, 0.26f, 1, 0.38f }, .bg = img::ch7::kuni_door, .focus = { 0.5f, 0.25f } });
+    co_await papik(Say { .text = "Кунь. можно я выложу твой код?", .at = Point { 0.825f, 0.35f }, .width = 0.32f, .tailAt = Point { 0.6875f, 0.65f } });
+    co_await papik(Say { .text = "пусть другие собирают себе тянок.", .at = Point { 0.19f, 0.75f }, .width = 0.32f, .tailAt = Point { 0.4f, 0.775f } });
+    panel({ .rect = { 0, 0.26f, 1, 0.38f }, .bg = img::ch7::kuni_door, .focus = { 0.5f, 0.2527f } });
     // the real Kuni's line, asked 2026-11-14, her pick of three; split in two breaths
     co_await kuni(Say { .text = "открывай. пусть собирают своих кошкодевочек.", .at = Point { 0.86f, 0.36f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.42f } });   // right, off her right ear (w33 e p45)
-    co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.3319f, 0.3781f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
+    co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.4125f, 0.525f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
     co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .zoom = 1.8f });
 }
 
@@ -167,7 +170,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
     if (r.wentToMoscow()) r.meow = co_await c7Moscow(L);
 
     // 7.9 both routes held to the end: Irina catches him on a video call, both break
-    if (L.bonds.papikBondToNika >= T::routesClash && L.bonds.papikBondToYara >= T::routesClash) {
+    KN_IF(L.bonds.papikBondToNika >= T::routesClash && L.bonds.papikBondToYara >= T::routesClash) {
         r.routesClashed = true;
         co_await c7Clash(r.wentToMoscow());
         L.bonds.papikBondToNika = std::min(L.bonds.papikBondToNika, T::routesClash - 1);

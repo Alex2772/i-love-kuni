@@ -29,7 +29,7 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     // the cigarette the box talks about)
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.35f, 0.6f }, .zoom = 1.2f });   // Barsuk down to the cigarette; the strip with both of them went to the next page
     co_await barsuk(Say { .text = L.notes.has(Note::BARSUK_FRIDAYS) ? "ты это запомнил?! ебать." : "мне норм. и скучаю. одно другому не мешает.", .at = Point { 0.61f, 0.28f }, .width = 0.3f, .tailAt = Point { 0.44f, 0.25f } });   // right of his face   // wider: in English the narrow column ran up into the frame above, over «like before» (reader review w10 e); off his face, over the window (FaceZoneTest after full-w8-G)
-    if (L.notes.has(Note::BARSUK_FRIDAYS)) {
+    KN_IF(L.notes.has(Note::BARSUK_FRIDAYS)) {
         co_await narrate("Барсук обнимает его. Одной рукой, с сигаретой на отлёте. Неловко. Крепко.", Point { 0.217f, 0.733f }, 0.4f);   // right of the cigarette   // right of the cigarette, not on it (full-w8-G p43)   // the note about Barsuk's Fridays pays off
     } else {
         co_await narrate("Барсук стряхивает пепел. Долго, тщательно, как будто это важно.", Point { 0.14f, 0.55f }, 0.24f);   // a column on the city left of the smoke: the wide box right of the cigarette was a strip over his arm and the rail (w28 e p84)   // right of the cigarette   // right of the cigarette, not on it (full-w8-G p43); a bit lower, off his taller English line (layout pass 3)
@@ -59,7 +59,7 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
 
     page();
     // with his turn (wave w1 G#10) his thought and answer get a row of his own face: five clouds crowded the balcony
-    const bool bold = L.bonds.papikBondToKuni >= Thresholds::pawBoldKuni;
+    const auto bold = KN_WHY(L.bonds.papikBondToKuni >= Thresholds::pawBoldKuni);
     // the confession is the biggest frame of the page (full-w8-G p45: it was squeezed under the phone and the balcony)
     // «знаю…» and her whisper get a frame of his own below either way: on the two-shot his reply on his side (the right)
     // was read before Barsuk's lines on the left

@@ -17,14 +17,14 @@ Scene<> c7Portrait(const Ledger&, int streak) {
     panel({ .rect = { 0, 0, 1, 0.17f }, .bg = img::ch7::kamori_easel, .focus = { 0.3f, 0.25f }, .zoom = 1.6f });
     // who she is, every time: readers entering here asked «кто эта седая с гарнитурой?» (m1, both)
     co_await narrate(streak <= 1 ? "Однушка. Мольберт у окна. Камори — из шутера, его крашесса. Холст, который он не показывает никому."
-                                 : "Ещё слой Камори, его крашессы из шутера. Ещё полутон на скуле. За окном темнеет.",   // who she is here too (full-w8-I1 p28, both)
-                     Point { 0.27f, 0.5f }, 0.5f);   // on the window, left of the canvas
+                                 : "Ещё слой Камори, его крашессы из шутера. Ещё полутон на скуле. За окном темнеет.", Point { 0.27f, 0.5f }, 0.5f
+);   // on the window, left of the canvas
     panel({ .rect = { 0, 0.17f, 1, 0.25f }, .bg = img::ch7::kamori_easel, .focus = { 0.75f, 0.3f }, .zoom = 1.4f });
-    co_await papik(Say { .text = "Тут проще. Она не опаздывает. Не устаёт. Не спрашивает, где я работаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.6684f, 0.2059f } });   // on the dark wall right of his head, off the canvas and his face
+    co_await papik(Say { .text = "Тут проще. Она не опаздывает. Не устаёт. Не спрашивает, где я работаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.6625f, 0.4375f } });   // on the dark wall right of his head, off the canvas and his face
 
     panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.33f }, .bg = img::ch7::portrait, .focus = { 0.5f, 0.38f } });
     co_await kamori(Say { .text = "ну ещё один слой", .at = Point { 0.766f, 0.152f }, .tailAt = Point { 0.5f, 0.291f } });
-    co_await narrate("Портрет говорит его голосом. Конечно, его. Чьим ещё.");
+    co_await narrate("Портрет говорит его голосом. Конечно, его. Чьим ещё.", Point { 0.125f, 0.7331f });
 
     // her voice from the phone face down on the bed: in IRL she is only the phone (docs/STORY.md «В IRL Куню никто не видит»)
     panel({ .rect = { 0, 0.42f, 0.45f, 0.33f }, .bg = img::ch7::kamori_easel, .focus = { 0.9f, 0.84f }, .zoom = 2.4f });
@@ -32,7 +32,7 @@ Scene<> c7Portrait(const Ledger&, int streak) {
         co_await kuni(Say { .text = "суббота же. барсук ждёт.", .at = Point { 0.35f, 0.15f }, .tailAt = Point { 0.5f, 0.45f } });
         co_await kuni(Say { .text = "…ну рисуй. я подожду.", .at = Point { 0.35f, 0.82f }, .tailAt = Point { 0.5f, 0.6f } });
     } else {
-        co_await kuni(Say { .text = "…ладно.", .kind = BubbleKind::WHISPER, .at = Point { 0.62f, 0.3f }, .tailAt = Point { 0.64f, 0.7f } });   // right over the phone, the tail into it (w5 I1: «он или она?»)
+        co_await kuni(Say { .text = "…ладно.", .kind = BubbleKind::WHISPER, .at = Point { 0.62f, 0.3f }, .tailAt = Point { 0.65f, 0.5125f } });   // right over the phone, the tail into it (w5 I1: «он или она?»)
     }
 
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = streak <= 1 ? img::ch7::kamori_easel : img::ch7::kamori_easel_dark, .focus = { 0.6f, 0.55f } });

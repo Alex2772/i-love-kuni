@@ -167,7 +167,7 @@ Scene<> play(const Flash& f, Slot s, bool first, const AString& intro) {
 
 }   // namespace
 
-Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
+Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) {
     music("tender");
     auto has = [&](Moment m) { return L.moments.has(m); };
 
@@ -256,6 +256,30 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result&) {
     if (has(Moment::KUNI_KEPT_PINK_HAIR))
         fs.push_back({ .bg = montage(img::inv5::mirror_hair), .her = "розовые кончики. оставляю. моё решение.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.15f, 0.25f }, .herTail = Point { 0.38f, 0.36f } });
+    // the night of the hug (6.5): every road to the porch went through it; his answer comes back as it was (author
+    // 2026-12-03), the real Kuni's lines (asked 2026-12-03)
+    if (ch6.hug) std::visit(kn::Overloaded {
+                   [&](ch6::HugHold) {   // his hand on her back: he said nothing
+                       fs.push_back({ .bg = montage(img::ch6::hug_hand_back), .her = "ты просто стоял и держал. ни слова. а это было громче любых обещаний.",
+                                      .his = "я и сейчас тут.",
+                                      // her back to us: her tail to her head; his face is out of the frame: his tail to his hand on her back
+                                      .herAt = Point { 0.82f, 0.32f }, .hisAt = Point { 0.17f, 0.45f }, .hisTail = Point { 0.38f, 0.66f }, .herTail = Point { 0.55f, 0.22f } });
+                   },
+                   [&](ch6::HugLiked) {   // her face up to him: «а если соврёшь?»
+                       fs.push_back({ .bg = montage(img::ch6::cry_face), .her = "ты сказал «спроси» — и я поверила.", .his = "не совру. проверяй.",
+                                      .herAnswer = "хотя до сих пор не верю, что ты не соврёшь.",
+                                      // he is the camera: his line left, the tail off the left edge (off the bottom it hid under her answer), not into her face
+                                      .hisAt = Point { 0.19f, 0.42f }, .herAnswerAt = Point { 0.17f, 0.82f }, .hisTail = Point { -0.05f, 0.5f },
+                                      .herAnswerTail = Point { 0.42f, 0.66f } });
+                   },
+                   [&](ch6::HugJoke) {   // his face: «останешься собой»
+                       fs.push_back({ .bg = montage(img::ch6::hug_his_face), .her = "я заставила тебя сказать это. «останешься собой». детский сад, но без этого я бы не уснула.",
+                                      .his = "иногда детский сад — это и есть взрослость.",
+                                      // his face fills the middle: his line low left by his mouth, hers right, the tail down to her head at the bottom
+                                      .herAt = Point { 0.85f, 0.42f }, .hisAt = Point { 0.14f, 0.68f }, .hisTail = Point { 0.4f, 0.6f }, .herTail = Point { 0.62f, 0.85f } });
+                   },
+               },
+               *ch6.hug);
     if (has(Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST))
         // Yara's face is on the right: her question there read as Yara's (wave r), his answer there tailed to Yara's lips (w3 H#2):
         // both on the left, his tail to his own arm, her answer under Yara's hands
@@ -318,7 +342,9 @@ KN_SANDBOX(c8_remember) {
         L.moments.add(m);
     }
     L.apply(story::inv5::HairKeep {});   // the pink ends: through the cabinet's event, so her pictures follow (events/KuniLook.cpp)
-    co_await story::c8Remember(L, story::Ch5Result {}, story::Ch6Result {});
+    story::Ch6Result ch6;
+    ch6.hug = story::ch6::HugLiked {};   // each hug answer has its own frame: the joke in c8_remember_unchosen
+    co_await story::c8Remember(L, story::Ch5Result {}, ch6);
 }
 
 /// A shorter playthrough: the album frames among the talked ones and the kiss he did not choose, struck through.
@@ -329,5 +355,7 @@ KN_SANDBOX(c8_remember_unchosen) {
                     Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI }) {
         L.moments.add(m);
     }
-    co_await story::c8Remember(L, story::Ch5Result {}, story::Ch6Result {});
+    story::Ch6Result ch6;
+    ch6.hug = story::ch6::HugJoke {};   // the joke's frame here, «нравишься» in c8_remember, the main story holds her
+    co_await story::c8Remember(L, story::Ch5Result {}, ch6);
 }

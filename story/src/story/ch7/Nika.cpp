@@ -48,7 +48,7 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
 /// workshop the one after him lands and talks (ClickerSequel), and only beating him too buys the ticket. Lost, let win or
 /// «ладно, ты прав»: «посмотрим» after all.
 Scene<ch7::Moscow> moveFight(Ledger& L) {
-    const bool workshop = L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    const auto workshop = KN_WHY(L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH));
     AOptional<ClickerSequel> sequel;
     if (workshop) {
         // the talk on the arena: the lines are the author's (2026-11-25); the music grows with it, stem by stem
@@ -122,7 +122,7 @@ Scene<ch7::Moscow> moveFight(Ledger& L) {
 
 Scene<ch7::Moscow> c7Nika(Ledger& L) {
     using T = Thresholds;
-    if (L.bonds.papikBondToNika < T::nikaScene) {
+    KN_IF(L.bonds.papikBondToNika < T::nikaScene) {
         page();
         // not the Yara page again (full-w5-G p13/p16, both readers: the same two frames): the phone close, then him in bed.
         // After midnight: Mei's «я ж говорил» came at 23:40, 22:15 here ran the clock backwards
@@ -161,7 +161,7 @@ Scene<ch7::Moscow> c7Nika(Ledger& L) {
     page();
     // one face per line (author 2026-11-14: one expression for the whole call): glad or flat about the defence, flat about her
     // mother, serious when she asks, sad on the last «просто приезжай»
-    const bool passed = L.bonds.papikBondToNika >= Thresholds::epilogueNika;
+    const auto passed = KN_WHY(L.bonds.papikBondToNika >= Thresholds::epilogueNika);
     panel({ .rect = { 0.4f, 0, 0.6f, 0.5f }, .bg = passed ? img::ch7::nika_call_flat_smile : img::ch7::nika_call_flat, .focus = { 0.5f, 0.45f } });
     sound("buzz");
     co_await narrate("Видеозвонок. Ника усталая, за спиной чужая кухня.", Point { 0.6f, 0.167f }, 0.5f);

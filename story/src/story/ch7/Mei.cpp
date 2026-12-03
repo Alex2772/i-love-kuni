@@ -292,7 +292,7 @@ Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, const ch7::Party& party, 
     music("daily");   // the same calm music as in the whole route: she never changes her tone
     page(Transition::FADE);   // time passes (w15: поздно вечером, часы спустя)
 
-    if (L.bonds.papikBondToMei >= T::meiInvest) {
+    KN_IF(L.bonds.papikBondToMei >= T::meiInvest) {
         auto mei = co_await hooked(L, party, tips);
         if (std::holds_alternative<ch7::MeiInvest>(mei)) {
             achievement(achievements::HODL);

@@ -27,7 +27,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
         co_await narrate("Барсуку он тогда ответил «не смогу». Яра: «а я хочу посмотреть на твоих».", Point { 0.86f, 0.45f }, 0.24f);
         co_await narrate("Он пишет: «передумал. нас двое». Монитор горит: «иди. я напишу».", Point { 0.14f, 0.55f }, 0.24f);
     } else {
-        co_await narrate("Утром монитор горит. На нём её «иди. я напишу». Вечером он едет на «четыре пары» не один.");   // the morning monitor: «вечером» stood over sunlight
+        co_await narrate("Утром монитор горит. На нём её «иди. я напишу». Вечером он едет на тусич не один.");   // the morning monitor: «вечером» stood over sunlight
     }   // the art is the desktop, on (wave o)
     music("jump");
     panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::ch7::ep_party_yara_out, .focus = { 0.2f, 0.55f }, .zoom = 1.5f });

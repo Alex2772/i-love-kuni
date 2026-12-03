@@ -27,7 +27,7 @@ Scene<> c8Name(const Ledger& L, bool serious) {
         co_return;
     }
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::m_serious_name, .focus = { 0.5f, 0.4f } });
-    if (L.bonds.kunisCharacterDevelopment <= 0) {
+    KN_IF(L.bonds.kunisCharacterDevelopment <= 0) {
         co_await kuni(Say { .text = "господин~", .at = Point { 0.78f, 0.12f }, .tailAt = Point { 0.6f, 0.3f } });
         co_await narrate("Слово лежит между ними, как лишняя ступенька.");
     } else {

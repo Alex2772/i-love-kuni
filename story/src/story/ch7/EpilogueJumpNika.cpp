@@ -53,7 +53,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, bool kuniGone) {
     co_await sfx("тык", Point { 0.66f, 0.9f });
     // Barsuk's «уже в эту пятницу» (epWake) answered (wave s, both 🪂 Nika readers: «а вечеринка?»): he doesn't go, he leaves
     // «ну наконец-то» alone was not read as «finally you move» (full-w6-H p41)
-    co_await narrate("Барсуку: «на «четыре пары» не приду. уезжаю». Ответ: «ну наконец-то зашевелился».", Point { 0.27f, 0.76f }, 0.42f);
+    co_await narrate("Барсуку: «на тусич не приду. уезжаю». Ответ: «ну наконец-то зашевелился».", Point { 0.27f, 0.76f }, 0.42f);
     if (kuniGone) {
         panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5f, 0.45f } });
         screen(screens7::chat({ "persona.md", "", "name = " }, 4));

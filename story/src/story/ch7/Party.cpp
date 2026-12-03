@@ -81,7 +81,7 @@ Scene<> epPartyWithKuni(const Ledger& L, const Ch7Result& ch7, bool diary) {
     co_await varya(Say { .text = "красиво", .at = Point { 0.62f, 0.6f }, .tailAt = Point { 0.8f, 0.76f } });
 
     panel({ .rect = { 0, 0.42f + strip, 0.5f, 0.58f - strip }, .bg = img::ch7::party_enter_irl, .focus = { 0.75f, 0.4f }, .zoom = 1.8f });
-    if (L.notes.has(Note::VARYA_NAME)) {
+    KN_IF(L.notes.has(Note::VARYA_NAME)) {
         co_await narrate("Он кивает Варе. Варя понимает: она первая спросила её имя, он записал.");   // the note «Варя спросила её имя первой» pays off
     } else {
         co_await papik(Say { .text = "Варя. Опять она первая говорит с ней как с человеком.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.68f }, .tailAt = Point { 0.45f, 0.42f } });   // under his face   // first in what (wave o, all four)
@@ -201,8 +201,8 @@ Scene<> epPartyAlone(const Ledger& L, const Ch7Result& ch7) {
     // his undercut, as on the balcony a page later: on alone_drink_irl2 he had another face and hair (full-w6-I2 p35)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::alone_drink_irl3, .focus = { 0.5f, 0.45f } });
     const AString then = answerThen(ch7, false);
-    co_await narrate("Пятница. Вечером он едет на «четыре пары». Один." + (then.empty() ? AString() : " " + then), Point { 0.817f, 0.433f }, 0.32f);
-    // he counts them, in his head, as he did in chapter 9 («Четыре пары. И я.»): a 10-line box told it (full-w8-I2 p36,
+    co_await narrate("Пятница. Вечером он едет на тусич. Один." + (then.empty() ? AString() : " " + then), Point { 0.817f, 0.433f }, 0.32f);
+    // he counts them, in his head, the first time: the invitation only said «тусич»: a 10-line box told it (full-w8-I2 p36,
     // both readers). The art: mid-sofa, no fridge (wave w1 I#11); nobody beside him (full-w6-I2 p35)
     sound("dishes");
     co_await sfx("бу-бу-бу", Point { 0.44f, 0.08f });   // the party talking around him (full-w8-I2 p36)
@@ -241,23 +241,23 @@ Scene<> epPartyAlone(const Ledger& L, const Ch7Result& ch7) {
 Scene<> c7Film() {
     music("tender_fire");
     page();
-    panel({ .rect = { 0, 0, 1, 0.2f }, .bg = img::ch7::phone_hand_day, .focus = { 0.5f, 0.45f } });   // 17:40: still light (PhoneClockTest)
+    panel({ .rect = { 0.525f, 0, 0.475f, 0.44f }, .bg = img::ch7::phone_hand_day, .focus = { 0.5216f, 0.4634f }, .zoom = 1.6405f });   // 17:40: still light (PhoneClockTest)
     screen(screens7::phone("17:40", { mine("не смогу, сорян"), { "Барсук", "ну ок" } }));
-    co_await narrate("«ну ок». Две буквы и две буквы.");
+    // co_await narrate("«ну ок». Две буквы и две буквы.", Point { 0.425f, 0.8566f });
 
     // one exchange a strip, each right to left: his line by his head (right) first, her answer from the phone (left)
     // under it. Her question and his answer on one frame, then the next pair, stood right of what was read before them
     // (passed zone); seven clouds on one picture were a pile (BubbleCrowdTest)
-    panel({ .rect = { 0, 0.2f, 1, 0.24f }, .bg = img::ch7::movie_flat, .focus = { 0.5f, 0.4f } });
-    co_await narrate("Вечер дома. Фильм на ноутбуке, телефон рядом. Куня на экране.", Point { 0.2f, 0.22f }, 0.34f);
-    co_await kuni(Say { .text = "что смотрим?", .at = Point { 0.18f, 0.74f }, .width = 0.26f, .tailAt = Point { 0.31f, 0.85f } });   // from the phone by the laptop
+    panel({ .rect = { 0, 0, 0.525f, 0.44f }, .bg = img::ch7::movie_flat, .focus = { 0.7378f, 0.5f } });
+    co_await narrate("Вечер дома. Фильм на ноутбуке, телефон рядом. Куня на экране.", Point { 0.925f, 0.4131f }, 0.425f);
+    co_await kuni(Say { .text = "что смотрим?", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.0625f, 0.425f } });   // from the phone by the laptop
     panel({ .rect = { 0, 0.44f, 1, 0.26f }, .bg = img::ch7::movie_flat, .focus = { 0.55f, 0.38f }, .zoom = 1.2f });
-    co_await papik(Say { .text = "что хочешь", .at = Point { 0.52f, 0.2f }, .tailAt = Point { 0.68f, 0.25f } });
-    co_await kuni(Say { .text = "я хочу, чтобы ты выбрал. а то опять я удобная.", .at = Point { 0.24f, 0.62f }, .width = 0.34f, .tailAt = Point { 0.21f, 0.98f } });
+    co_await papik(Say { .text = "что хочешь", .at = Point { 0.52f, 0.2f }, .width = 0.225f, .tailAt = Point { 0.65f, 0.3875f } });
+    co_await kuni(Say { .text = "я хочу, чтобы ты выбрал. а то опять я удобная.", .at = Point { 0.25f, 0.525f }, .width = 0.34f, .tailAt = Point { 0.15f, 0.925f } });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch7::movie_flat, .focus = { 0.45f, 0.42f }, .zoom = 1.1f });
-    co_await papik(Say { .text = "…ладно. про космос.", .at = Point { 0.62f, 0.15f }, .tailAt = Point { 0.7817f, 0.26f } });
-    co_await kuni(Say { .text = "опять космос. ладно. мне нравится, как ты на него смотришь.", .at = Point { 0.22f, 0.36f }, .width = 0.36f, .tailAt = Point { 0.3f, 0.85f } });   // narrower: at 0.5 of the strip it was a horizontal bar over half the page (w31 e2d p. 64)
-    co_await narrate("Хорошо. Тихо. Как будто никуда и не надо было.", Point { 0.24f, 0.84f }, 0.38f);   // on the desk between the laptop and his hand
+    co_await papik(Say { .text = "…ладно. про космос.", .at = Point { 0.675f, 0.05f }, .tailAt = Point { 0.7625f, 0.3125f } });
+    co_await kuni(Say { .text = "опять космос. ладно. мне нравится, как ты на него смотришь.", .at = Point { 0.325f, 0.375f }, .width = 0.36f, .tailAt = Point { 0.3f, 0.85f } });   // narrower: at 0.5 of the strip it was a horizontal bar over half the page (w31 e2d p. 64)
+    // co_await narrate("Хорошо. Тихо. Как будто никуда и не надо было.", Point { 0.15f, 0.8f }, 0.38f);   // on the desk between the laptop and his hand
 }
 
 }   // namespace story

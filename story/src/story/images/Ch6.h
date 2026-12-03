@@ -65,7 +65,17 @@ KN_IMAGE(ch6, door_inward);      // the door opens inward, towards him, white li
 KN_IMAGE(ch6, fence_repeat);     // Kuni sits by the door hugging her knees (the pose of ch1), his hand reaches in
 // 6.7–6.8 the hall
 KN_IMAGE(ch6, hall_standoff);    // the Assistant vs him, Kuni behind his back (the v3 file still shows the Second: regenerate)
-KN_IMAGE(ch6, irina_pie);        // 6.2 (witnessWorld): Irina in the front doorway with a pie
+KN_IMAGE(ch6, irina_pie);        // 6.2 (witnessWorld): Kuni opens the front door, Irina on the threshold with a pie
+KN_IMAGE(ch6, irina_pie_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, irina_pie_close1);        // her hand on the handle as the bell rings
+KN_IMAGE(ch6, irina_pie_close1_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, irina_hall);       // Irina in the hall, Kuni with the pie, him tired on the stairs
+KN_IMAGE(ch6, irina_hall_pink);  // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, irina_hall_close1);   // Irina up close
+KN_IMAGE(ch6, irina_hall_close2);   // him on the stairs up close
+KN_IMAGE(ch6, irina_hall_phone);    // 6.2: her phone buzzes, the job on a Saturday (seeds her quit in ch11)
+KN_IMAGE(ch6, irina_hall_close3);        // Kuni with the pie up close, her jab at him
+KN_IMAGE(ch6, irina_hall_close3_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, mirror_leave);     // the Assistant walks into the hall mirror (the v3 file still shows two: regenerate)
 KN_IMAGE(ch6, stairs_diary);     // Kuni on a marble step with her diary
 KN_IMAGE(ch6, hug_cry);          // 6.5: she (bikini, retouched by the author) cries into his chest, he sits on the bed and holds her
@@ -102,8 +112,10 @@ KN_IMAGE(ch6, kuni_tease_night);       // 6.2 «Вечер… Громче.»
 KN_IMAGE(ch6, kuni_tease_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, kuni_tease_sulk_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, kuni_tease_night_pink);   // KUNI_KEPT_PINK_HAIR twin
-KN_IMAGE(ch6, kuni_pie_soft);          // 6.2 after Irina's «оба»: the joke gone, a faint blush
+KN_IMAGE(ch6, kuni_pie_soft);          // 6.2 after Irina's «оба»: the door shut, Kuni with the pie, a faint blush
 KN_IMAGE(ch6, kuni_pie_soft_pink);     // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, kuni_pie_soft_close1);        // Kuni with the pie up close
+KN_IMAGE(ch6, kuni_pie_soft_close1_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_high_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_far_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, stairs_ears_up_close_pink);   // KUNI_KEPT_PINK_HAIR twin
@@ -155,13 +167,9 @@ KN_IMAGE(ch6, hug_hand_back);            // 6.5 «Объятие»: his hand on 
 KN_IMAGE(ch6, hug_hand_back_pink);       // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch6, hug_his_face);             // 6.5 «Объятие»: his face over her head, lost
 KN_IMAGE(ch6, hug_his_face_pink);        // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(ch6, hug_calm);                 // 6.5 «Объятие»: the crying is over, relief (the shared end)
+KN_IMAGE(ch6, hug_calm_pink);            // KUNI_KEPT_PINK_HAIR twin
 
-KN_IMAGE(ch6, delta_reflection_close1);   // close-up (ArtDensityTest)
-KN_IMAGE(ch6, delta_reflection_close1_pink);   // close-up (ArtDensityTest)
-KN_IMAGE(ch6, delta_reflection_close2);   // close-up (ArtDensityTest)
-KN_IMAGE(ch6, delta_reflection_close2_pink);   // close-up (ArtDensityTest)
-KN_IMAGE(ch6, delta_reflection_languid_close);   // close-up (ArtDensityTest)
-KN_IMAGE(ch6, delta_reflection_languid_close_pink);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, delta_void_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, kuni_tease_close);   // close-up (ArtDensityTest)
 KN_IMAGE(ch6, kuni_tease_close_pink);   // close-up (ArtDensityTest)
@@ -173,5 +181,6 @@ KN_IMAGE(ch6, night_door);        // she in the doorway of his bedroom, a hand o
 KN_IMAGE(ch6, night_hand);        // her hand flat on his black shirt
 KN_IMAGE(ch6, night_bell);        // she unclasps her own choker, the bell in her fingers
 KN_IMAGE(ch6, night_door_shut);   // the closed door, a line of light, the cat with its back to us
+KN_IMAGE(ch6, night_door_shut_dark);   // the same corridor, the light under his door gone
 
 }   // namespace story::img::ch6

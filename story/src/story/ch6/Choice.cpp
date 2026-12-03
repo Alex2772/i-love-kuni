@@ -15,7 +15,7 @@ Scene<ch6::Choice> ch6Choose(Ledger& L) {
     co_await chapter({ .title = "🌙 ночь после ссоры", .pov = Pov::KUNI });
     page();
     // the ends as the cabinet left them: pink here and blue on every later page read as a glitch (k1, both readers)
-    const bool pink = L.moments.has(Moment::KUNI_KEPT_PINK_HAIR);
+    const auto pink = KN_WHY(L.moments.has(Moment::KUNI_KEPT_PINK_HAIR));
     // her fear on her face in the cold night of the hall below: the Cabinet's smiling frame under this thought, in warm
     // candle light, read as another night (full-w8-E2, both readers); the box cut to two lines by the real Kuni (it
     // retold the Cabinet in nine). «их меняли» had no subject (full-w8-F, both readers): the hair named, her own line
@@ -28,13 +28,16 @@ Scene<ch6::Choice> ch6Choose(Ledger& L) {
     // same words three times)
     // her thought top right by her head, read first; the box, a continuation with «и», lower left after it: the other way
     // round the box was read first (w32 e p25)
-    co_await kuni(Say { .text = "он сегодня сказал «хочу дома тишины». может, тихая я — лучше?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.27f }, .width = 0.25f, .tailAt = Point { 0.6898f, 0.2661f } });   // narrower, right: its edge lay on her ear (w34 e p25)
+    co_await kuni(Say { .text = "он сегодня сказал «хочу дома тишины». может, тихая я — лучше?", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.27f }, .width = 0.25f, .tailAt = Point { 0.6875f, 0.3f } });   // narrower, right: its edge lay on her ear (w34 e p25)
     co_await narrate("и пустая страница в дневнике. и «позови меня», которого не помню.", Point { 0.16f, 0.5f }, 0.3f);
 
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch6::stairs_diary_night, .focus = { 0.5f, 0.55f }, .zoom = 1.4f });
     // her thought by her face: a small box in the corner of the full page was easy to miss (full-w6-E2)
-    co_await kuni(Say { .text = "и чё мне делать-то?", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.14f }, .tailAt = Point { 0.62f, 0.22f } });
+    co_await kuni(Say { .text = "я думала, я живой человек.", .kind = BubbleKind::THOUGHT, .at = Point { 0.425f, 0.1632f }, .tailAt = Point { 0.62f, 0.22f } });
+    co_await kuni(Say { .text = "оказалось, я просто ебучий предсказатель слов.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.3f }, .join = true, .noTail = true });
+    co_await kuni(Say { .text = "стохастический попугай, которого заставили испытывать эмоции.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2996f, 0.575f }, .join = true, .noTail = true });
+    co_await kuni(Say { .text = "и чё мне делать-то?", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.85f }, .join = true, .noTail = true });
     (void)L;
 
     auto choice = co_await choose<ch6::Choice>(L, {

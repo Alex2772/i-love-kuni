@@ -213,30 +213,141 @@ The same moment a beat later: the smile gone. «Почему тогда так �
 - assistant: 0.28 0.35
 
 ### irina_pie
-6.2 «Кризис», `witnessWorld`: днём Ирина привозит пирог, он не открывает, и она звонит ему по видео с лестничной площадки.
-Ирина в особняке не бывает: Куню она видит только в его телефоне (гл. 7: «ты мне её тогда в телефоне показал…»;
-full-w9 программист: «Ирина в холле особняка»). Поэтому в кадре она на экране его телефона, а холл за телефоном.
+6.2 «Кризис», `witnessWorld`: днём звонок в дверь, он не встаёт, открывает Куня. На пороге Ирина с пирогом. Ирина входит в
+особняк: особняк — это то, как мир видит Куня (гости в нём бывают и в «Правде или действии»).
+Камера за спиной Куни: её затылок, бант фартука, хвост; лицо Ирины на свету.
+- purpose: кто пришёл и с чем: Ирина с пирогом в дверях, Куня ей открыла
 - gen: ref, 1216x832
 - world: house
 - time: day
-- refs: ch7/phone_library_day docs/characters/irina/irina-face.png docs/locations/mansion/hall.webp
-- prompt: New panel for the same anime manga. {STYLE} A video call. Close to the camera, his LEFT hand comes in from the lower left (a silver steel wristwatch on the wrist) and holds by its left short edge the same black smartphone as in the first image, but turned sideways, in LANDSCAPE, big in the frame: the phone fills the middle two thirds of the picture, its screen faces the viewer straight-on and fills the whole front edge to edge (we see the FRONT of the phone: only the small Dynamic Island pill at the top end of the screen, NO camera bump, NO lenses anywhere on this side); the hand grips only the left end of the phone: the thumb on the front near the left edge, the four fingers behind the phone, one hand with exactly one thumb. On the screen, with no interface, no captions and no words on it, live video from the phone's front camera: {IRINA} (the woman of the second image, a wry tired half-smile) in a plain dark grey jacket over a grey t-shirt, standing on the cold, grey-green stairwell landing of an ordinary apartment block with a closed metal flat door behind her, lit by a cold fluorescent light; she stands in the exact CENTRE of the screen, her face in the middle of the phone, and holds a homemade lattice pie in a dish up to the camera with one hand low on the left of the screen, looking straight into the camera, both eyebrows raised high in surprise, mouth slightly open, no smile: she has just seen someone unexpected on the other end. Behind the phone, out of focus: the warm sunlit mansion hall from the third image (the staircase, the tall windows). The only person in the frame is Irina on the screen. {HANDS} {NOTEXT} {IPHONE}
-- avoid: 0.46 0.22 0.20 0.28; 0.28 0.55 0.18 0.16
-- irina: 0.55 0.35
+- refs: docs/locations/mansion/hall.webp docs/characters/irina/irina-full.png docs/characters/irina/irina-face.png docs/characters/kuni/kuni-maid.png
+- prompt: New panel for the same anime manga. {STYLE} Warm even daylight. Inside the mansion hall from the first image, the camera stands behind the catgirl and looks at the tall white-and-gold double front door, which she has just pulled open. In the left foreground, seen from BEHIND and a little from the side: {KUNI} in the black maid dress with the white frilled apron (the big white apron bow at the small of her back, the long blue tail curling up beside it), her right hand still on the handle of the opened left door leaf, her head tilted, her face not visible. On the threshold in the open doorway, lit by the bright day outside, stands {IRINA} (the woman of the second and third images) in {IRINA_WORK}, holding up in both hands in front of her chest a homemade lattice pie in a round glass dish; she looks straight at the catgirl with a wry tired half-smile, one eyebrow raised. Irina is the full height of a grown woman, a head taller than the small catgirl. Irina's face in the right half of the picture, free. {HANDS} {NOTEXT}
+- avoid: 0.50 0.10 0.22 0.30
+- irina: 0.62 0.25
 
-### kuni_pie_soft
-6.2 после Ирины: «посчитала меня за человека. приятно, блядь. даже не ожидала.» Тот же коридор, шутка сдулась, но не в обиду.
-- gen: edit kuni_tease
-- prompt: {EDIT_STYLE} The same corridor, the same girl in the same place by the door frame. Change only her pose and mood: the grin is gone, her lips slightly parted in quiet surprise, a faint pink blush on her cheeks, she looks down the corridor towards the stairs as if at a door that has just closed, both hands holding the hem of her apron, the ears half up and turned forward, the tail lowered with only its tip curling. The golden bell on her choker stays. {HANDS} {NOTEXT}
+### irina_pie_pink
+- gen: edit irina_pie
 - world: house
 - time: day
-- kuni: 0.75 0.35
+- irina: 0.62 0.25
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
+
+### irina_pie_close1
+Крупный план из `irina_pie`: звонок в дверь, рука Куни на ручке, дверь открывается (он не встал).
+- purpose: звонок, и открывает Куня, а не он
+- gen: closeup irina_pie 0.36 0.50 0.36 0.22
+- world: house
+- time: day
+- prompt: the same as the first image.
+
+### irina_pie_close1_pink
+- gen: edit irina_pie_close1
+- world: house
+- time: day
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
+
+### irina_hall
+6.2: Ирина в холле говорит с ним. Он вышел на шум и стоит на лестнице, Куня рядом с Ириной уже с пирогом в руках («но пирог
+давай»). Один общий кадр на троих, крупные планы — кропы этого кадра.
+- purpose: все трое в одном месте: Ирина смотрит на него, Куня с пирогом между ними, он устало на лестнице
+- gen: ref, 1216x832
+- world: house
+- time: day
+- needs: irina_pie
+- refs: docs/locations/mansion/hall.webp docs/characters/irina/irina-full.png docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} Warm even daylight. Exactly the mansion hall from the first image (the checkered marble floor, the white marble staircase with the dark wooden handrail on the right, the double front door at the back, now closed). Three people, all to scale with each other and with the hall. LEFT of centre, standing on the checkered floor a few steps in from the door: {IRINA} (the woman of the second image) in {IRINA_WORK}, empty-handed, her hands in the pockets of her coveralls, three-quarter view turned to the right, looking up the staircase with a tired, knowing half-smile. Right beside her, a little in front: {KUNI} (the third image) in the black maid dress with the white frilled apron, holding a homemade lattice pie in a round glass dish in both hands at her waist, grinning, her ears up. On the RIGHT, on the lower steps of the staircase, three steps up: {PAPIK} (the man of the fourth image), one hand on the handrail, standing slumped and tired, faint dark circles, looking down at Irina without a smile. He is a slim man of normal height, not a giant. Faces apart from each other, empty wall and floor between them. {HANDS} {NOTEXT}
+- irina: 0.37 0.38
+- kuni: 0.60 0.47
+- papik: 0.82 0.22
+
+### irina_hall_pink
+- gen: edit irina_hall
+- world: house
+- time: day
+- irina: 0.37 0.38
+- kuni: 0.60 0.47
+- papik: 0.82 0.22
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
+
+### irina_hall_close3
+Крупный план Куни из `irina_hall`: с пирогом, ухмыляется, подкол ему на лестницу («пароль от админки не сменился?»).
+- gen: closeup irina_hall 0.42 0.38 0.36 0.22
+- world: house
+- time: day
+- needs: irina_pie
+- kuni: 0.5 0.35
+- prompt: the same as the first image.
+
+### irina_hall_close3_pink
+- gen: edit irina_hall_close3
+- world: house
+- time: day
+- kuni: 0.5 0.35
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
+
+### kuni_pie_soft
+6.2 после Ирины: «посчитала меня за человека. приятно, блядь. даже не ожидала.» Тот же холл, дверь за Ириной закрылась,
+Куня с пирогом, шутка сдулась, но не в обиду.
+- purpose: Ирина ушла, Куня одна с пирогом и с тем, что её посчитали человеком
+- gen: edit irina_hall
+- world: house
+- time: day
+- needs: irina_pie
+- prompt: {EDIT_STYLE} The same hall, the same camera. Remove the woman in the orange coveralls completely: where she stood there is only the checkered floor. The front door at the back stays closed. The man stays on the staircase exactly as he is. Change only the catgirl: she stands in the same place, still holding the lattice pie in both hands at her waist, now turned towards the closed front door, the grin gone, her lips slightly parted in quiet surprise, a faint pink blush on her cheeks, the ears half up and turned forward, the tail lowered with only its tip curling. The golden bell on her choker stays. {HANDS} {NOTEXT}
+- kuni: 0.58 0.47
+- papik: 0.82 0.24
 
 ### kuni_pie_soft_pink
 - gen: edit kuni_pie_soft
 - world: house
 - time: day
-- kuni: 0.75 0.35
+- kuni: 0.58 0.47
+- papik: 0.82 0.24
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
+
+### irina_hall_close1
+Крупный план Ирины из `irina_hall`: «громкая — значит, боится. ты в школе так же шутил.», «пирог съешьте. оба.»
+- gen: closeup irina_hall 0.26 0.30 0.24 0.32
+- world: house
+- time: day
+- needs: irina_pie
+- irina: 0.45 0.25
+- prompt: the same as the first image.
+
+### irina_hall_phone
+Тот же крупный план Ирины, миг спустя: в кармане зажужжал телефон, она достаёт его и смотрит на экран («отчёт. в субботу.
+ага.»). Её собственная работа впервые в кадре до главы 11 (ночь с заявлением, ch7/Irina.cpp).
+- purpose: у неё самой та же беда, что у него: работа звонит в субботу, она сбрасывает
+- gen: edit irina_hall_close1
+- world: house
+- time: day
+- needs: irina_pie
+- irina: 0.45 0.25
+- phone: other
+- prompt: {EDIT_STYLE} The same woman, the same hall, the same camera and light. Change ONLY her right arm and face: her right hand is out of the pocket now and holds a plain black smartphone at chest height, its back to the viewer (the screen faces her, we do not see it), her thumb on the side of it. She looks down at the phone, not at the staircase anymore: the half-smile gone flat and tired, one eyebrow slightly raised, a tiny dry crease at the corner of her mouth. Her left hand stays in the pocket. Hair, braid, the orange coveralls with paint specks and everything else stay exactly the same. {NOTEXT}
+
+### irina_hall_close2
+Крупный план его из `irina_hall`: устал, молчит, смотрит на сестру сверху с лестницы.
+- gen: closeup irina_hall 0.70 0.12 0.24 0.32
+- world: house
+- time: day
+- papik: 0.50 0.25
+- prompt: the same as the first image.
+
+### kuni_pie_soft_close1
+Крупный план Куни из `kuni_pie_soft`: «посчитала меня за человека. приятно, блядь. даже не ожидала.»
+- gen: closeup kuni_pie_soft 0.46 0.36 0.26 0.32
+- world: house
+- time: day
+- needs: irina_pie
+- kuni: 0.45 0.30
+- prompt: the same as the first image.
+
+### kuni_pie_soft_close1_pink
+- gen: edit kuni_pie_soft_close1
+- world: house
+- time: day
+- kuni: 0.45 0.30
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
 ### mirror_leave
@@ -366,6 +477,26 @@ The composition of `hug_hand_back_base` with her hair put back to canon (memory 
 - time: night
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her ears stay blue. Everything else stays exactly the same. Keep exactly the same camera, framing, crop, pose and expression as the input image, pixel for pixel outside the hair; do not add any other hair, ears, person or object.
 - papik: 0.5 0.35
+
+### hug_calm
+6.5 «Объятие», the shared end of all three answers: «сказала правду — и меня не стёрли. меня обняли.» The same close-up as `hug_sob_close`, but the crying is over: relief. Underwear base, the author retouches.
+- gen: edit hug_sob_close
+- world: house
+- refs: docs/characters/kuni/kuni-face.png
+- time: night
+- censor: 0.465 0.93 0.065 0.07
+- purpose: стало легче: она выплакалась, лицо у него на груди спокойное; под её мысли-облачка о доверии
+- has: она уткнулась ему в грудь, его рука на её затылке/волосах, ночь, холодный синий свет
+- prompt: {EDIT_STYLE} Keep the same two people, the same camera, framing and dark bedroom with the cold blue night light. Change only her face and body language: the crying is over. Her eyes are softly closed, relaxed (not squeezed), only a faint drying tear track on her cheek and a damp spot on his grey t-shirt; her lips relaxed in a tiny, tired, relieved smile; her cat ears no longer flat, slightly raised and relaxed; her shoulders lowered and soft, no trembling lines, no tear streams. Her cheek rests calmly against his chest. Her long hair is deep dark navy-blue, almost black-blue, over most of its length, only the lower ends gradually lighter sky-blue; dark navy cat ears. Everything else stays exactly the same. {HANDS} {NOTEXT}
+- kuni: 0.45 0.45
+
+### hug_calm_pink
+- gen: edit hug_calm
+- world: house
+- time: night
+- censor: 0.465 0.93 0.065 0.07
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her ears stay blue. Everything else stays exactly the same. Keep exactly the same camera, framing, crop, pose and expression as the input image, pixel for pixel outside the hair; do not add any other hair, ears, person or object.
+- kuni: 0.45 0.45
 
 ### cry_face
 - frozen: доработано автором вручную (бикини)
@@ -1396,8 +1527,8 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - gen: ref, 1216x832
 - time: night
 - world: house
-- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
-- prompt: New panel for the same anime manga. {STYLE} Close-up in a dim warm lamp-lit room: the catgirl from the images ({KUNI}, long navy hair with BRIGHT PINK ends #ff7fb0, black maid dress, short puff sleeve with a white frill, bare forearms) seen from the side-front, her head slightly bowed. Both her own small hands are at her own neck: she is unclasping her black choker herself, the small golden bell hangs still in her fingers. Her eyes are calm, lowered, a quiet decided half-smile; her blue cat ears relaxed. No one else touches her; nothing suggestive, she is fully dressed. {HANDS} {NOTEXT}
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png night_door
+- prompt: New panel for the same anime manga. {STYLE} Close-up in a dim warm lamp-lit room: the catgirl from the images ({KUNI}, long navy hair with BRIGHT PINK ends #ff7fb0 exactly as in the third image) in EXACTLY the maid uniform of the first image: a CLOSED high neckline with a small white shirt collar right under the choker, a black bow at the collar, the black bodice fully covered by the white frilled apron bib up to the collarbones, white frilled maid headband, short black puff sleeves with a white frill, bare forearms; NO neckline cut-out, NO cleavage, no bare chest at all, the dress covers everything below the collar. She is seen from the side-front, her head slightly bowed. Both her own small hands are at her own neck: she is unclasping her black choker herself, the small golden bell hangs still in her fingers. Her eyes are calm, lowered, a quiet decided half-smile; her blue cat ears relaxed. The bedroom of the third image behind her, softly out of focus, warm bedside lamp. No one else touches her; nothing suggestive, she is fully and modestly dressed. {HANDS} {NOTEXT}
 - shows: она сама расстёгивает свой чокер, колокольчик в её пальцах
 - avoid: 0.40 0.20 0.30 0.45
 - kuni: 0.50 0.35
@@ -1407,8 +1538,19 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - time: night
 - world: house
 - has: cat
-- refs: docs/locations/mansion/corridor_cat_door.webp docs/characters/cat/cat.png
-- prompt: New panel for the same anime manga. {STYLE} The corridor of the mansion from the first image at night, seen from the corridor side: his bedroom door is now closed, only a thin line of warm lamp light shows under it. On the carpet in front of the door sits the Bengal cat from the second image with its back to us, calmly looking at the door, then clearly not going to stay. Dim cold moonlight from the end window, nobody else in the frame. {NOTEXT}
+- refs: docs/locations/mansion/corridor.webp docs/characters/cat/cat.png
+- prompt: New panel for the same anime manga. {STYLE} The corridor of the mansion from the first image at night, seen from the corridor side: his bedroom door (the second white panelled door on the left wall, exactly as drawn in the first image) is FULLY CLOSED: the door leaf sits flat and flush inside its frame in the wall plane, not ajar, no gap at the side, not swung into the corridor, straight vertical edges with the same perspective as the reference; only a thin line of warm lamp light shows along the floor under it. Every door in the corridor is closed, exactly as in the first image. The wall sconces are unlit. On the carpet in front of the door sits the Bengal cat from the second image with its back to us, calmly looking up at that closed door. Dim cold moonlight from the end window, nobody else in the frame. {NOTEXT}
 - shows: закрытая дверь, полоска света под ней, кот сидит спиной
+- avoid: 0.40 0.50 0.25 0.40
+- cat: 0.50 0.75
+
+### night_door_shut_dark
+6.6 «Ночь», нижняя панель: свет под дверью уже погас (narrate верхней панели), кот ещё сидит; из-за двери «мрррр» (sfx).
+- gen: edit night_door_shut
+- time: night
+- world: house
+- has: cat
+- prompt: {EDIT_STYLE} The same corridor, the same camera, the same closed doors and the same Bengal cat sitting on the carpet with its back to us, to the same scale. Change only this: the warm line of lamp light under the second door on the left is GONE, the gap under that door is now completely dark, no orange glow anywhere on the floor or the carpet. Only the dim cold blue moonlight from the end window remains. {NOTEXT}
+- shows: дверь закрыта, свет под ней погас, кот сидит спиной
 - avoid: 0.40 0.50 0.25 0.40
 - cat: 0.50 0.75

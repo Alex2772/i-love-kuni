@@ -15,4 +15,10 @@ namespace story {
  */
 kn::Scene<> nameInHisNotes(Ledger& L);
 
+/// Irina's kitchen at night, the resignation she does not send (common/IrinaNights.cpp): chapter 8 after «Пять минут»
+/// (types, erases, the report wins) and chapter 10 after the pie (stability against Saturdays). The night she sends it
+/// is chapter 11 (ch7/Irina.cpp). Workshop route only: elsewhere her job and her dream are never set up.
+kn::Scene<> irinaNightDraft();
+kn::Scene<> irinaNightStability();
+
 }   // namespace story

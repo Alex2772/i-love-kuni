@@ -90,7 +90,7 @@ Scene<> code(const Ledger& L) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv5::study_macbook_code, .focus = { 0.3909f, 0.4202f }, .zoom = 1.7665f });
     co_await kuni(Say { .text = "…так это ты меня по ночам будишь?", .at = Point { 0.285f, 0.05f }, .width = 0.26f, .tailAt = Point { 0.14f, 0.28f } });   // a column by her head, apart from the box under it (w20 e)
     // co_await narrate("я давно спрашивала в темноте: кто меня будит? вот кто.", Point { 0.34f, 0.44f }, 0.26f);   // down, off her taller question (w20 e)   // a narrow column: the wide box read as a strip (w13 e)   // the column of the page goes down the middle: his «люблю» under it, not right of it (passed zone)
-    if (L.bonds.papikBondToKuni >= Thresholds::loveSlipBond) {
+    KN_IF(L.bonds.papikBondToKuni >= Thresholds::loveSlipBond) {
         // said, not an aside: in brackets it read as whispered or thought, and she answers it (full-w7-E2, both readers)
         co_await papik(Say { .text = "…люблю тебя, кстати", .at = Point { 0.3f, 0.4f }, .width = 0.275f, .tailAt = Point { 0.625f, 0.3125f },   // under the column (on his chest it stood right of her question: manga order); the tail now ends on his body, not in the air by the collar (w23 e)
    // lower, under the taller column (w13 e)   // left under the column, not a stair right of it (w17 e)   // nearer him, still under the column (w20 e)

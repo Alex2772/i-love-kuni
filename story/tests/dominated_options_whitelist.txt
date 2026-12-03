@@ -43,6 +43,7 @@ ch3::PubertScene: PubertScold < PubertSilent
 inv2::Spy: SpySaw < SpyTea
 ch6::Hug: HugJoke < HugHold   # debt (audit)
 ch6::Hug: HugJoke < HugLiked   # debt (audit)
+ch6::Hug: HugHold < HugLiked   # the author 2026-12-03: holding her +1, his words +2; the three are told apart in 8.4 «Помнишь?»
 inv5::Hair: HairKeep < HairAskFirst
 ch5::Vera: VeraIgnored < VeraShown   # debt (audit)
 ch5::Food: FoodSnap < FoodAte   # debt (audit)

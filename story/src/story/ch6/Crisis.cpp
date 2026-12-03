@@ -1,6 +1,7 @@
 // 6.2 «Перегиб»: Papik's POV. After the study she overdoes the jokes (the fear of being changed makes her loud), he is tired
 // and for the first time does not play back. Nobody is guilty. docs/characters/kuni/README.md, «5+ глава».
 #include "Scenes.h"
+#include "story/common/Scenes.h"
 #include "story/images/Ch6.h"
 
 using namespace kn;
@@ -10,37 +11,59 @@ namespace story {
 namespace {
 
 /// `witnessWorld`: he let people in (papikOpenToWorld), so his sister comes with a pie and sees what he is too tired to.
-/// Irina is never in the mansion: she rings at his real door, he doesn't open, she calls him by video from the landing,
-/// and sees Kuni only in his phone (ch7 Irina.cpp: «ты мне её тогда в телефоне показал…»; full-w9 programmer: «Ирина
-/// в холле особняка»). Kuni's lines are the real Kuni's (ask_plot_coauthor_kuni, 2026-11-14).
+/// He doesn't get up for the bell, Kuni opens. Irina walks into the mansion: the mansion is how Kuni sees the world, guests
+/// come into it (Barsuk and Varya in «Правда или действие»), the author 2026-12-02. Before that the visit was a video call
+/// from the landing told in one box, and nobody saw how Kuni got into the call. Kuni's lines are the real Kuni's
+/// (ask_plot_coauthor_kuni, 2026-11-14 and 2026-11-23).
 Scene<> irinaPie(const Ledger& L, bool metIrina) {
     page(Transition::FADE);   // time passes (w14: through the black)
-    // one wide strip each: in the narrow columns her boxes grew tall and covered her face
-    panel({ .rect = { 0, 0, 1, 0.33f }, .bg = img::ch6::irina_pie, .focus = { 0.5f, 0.4f } });
+    // the bell rings and it is her hand on the handle, not his: the doorbell heard, not told; «динь» is her bell only.
+    // (crisis_day here was the third page in a row of the same frame)
+    panel({ .rect = { 0, 0, 1, 0.32f }, .bg = img::ch6::irina_pie_close1, .focus = { 0.5f, 0.5f } });
     sound("doorbell");
-    co_await narrate("Днём звонок в дверь. Он не открывает. Ирина звонит по видео — с пирогом.", Point { 0.83f, 0.3f }, 0.32f);   // on the hall right of the phone, off her face
-    // the doorbell heard, not only told (full-w7-E2); «динь» is her bell only. Its two notes on both sides of Irina: in one
-    // word it lay across her chest and ran off the page (full-w7-F)
-    co_await sfx("дзынь-", Point { 0.46f, 0.1f });   // left: at 0.5 its tail lay under the box «Днём звонок» (w20 e)   // right of «дон!», read first right to left: left of it the bell rang backwards (w20 e)   // inside the page: at 0.14 it ran off the left edge (layout pass 2)
-    co_await sfx("дон!", Point { 0.09f, 0.13f });   // top left, after «дзынь-» (w20 e)   // in: at 0.88 it ran off the page right (layout pass 2)
-    co_await irina(Say { .text = "ты на сообщения не отвечаешь. решила, что ты тут сдох. пирог под дверью. ешь.", .at = Point { 0.16f, 0.66f }, .width = 0.3f, .tailAt = Point { 0.4782f, 0.5103f } });   // narrower and left: in English its edge lay on the pie (w34 e p22)   // from her face on the screen; wider and lower: the balloon grown to hold its lines reached «дзынь-» (rr4)
-    // Kuni meets her with the joke she had ready
-    panel({ .rect = { 0, 0.33f, 1, 0.22f }, .bg = img::ch6::kuni_tease_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });
+    co_await sfx("дзынь-", Point { 0.84f, 0.16f });   // over the threshold, read first
+    co_await sfx("дон!", Point { 0.3f, 0.2f });   // left, over the wall: next to «дзынь-» the two words lay on each other
+    // Kuni opens: from behind her, Irina on the threshold with the pie. Kuni meets her with the joke she had ready
+    panel({ .rect = { 0, 0.32f, 1, 0.68f }, .bg = img::ch6::irina_pie, .focus = { 0.5f, 0.5f } });
     // never met her when he stayed home in chapter 5 (ch4/Morning.cpp): only her photo in ch2/Sister.cpp
-    // (the real Kuni's lines for that road, 2026-11-23)
-    co_await kuni(Say { .text = metIrina ? "ирина! я тебя помню. ты тогда спросила, кто я такая." : "ой, это та, с фото. сестра твоя. приехала, бля, с пирогом.", .at = Point { 0.44f, 0.27f }, .width = 0.38f, .tailAt = Point { 0.68f, 0.42f } });   // wider: in English the join ran over its text (layout pass 1)
-    // one outline with her first line: apart under it, it read as Irina's answer (full-w5-F p6, two readers)
-    co_await kuni(Say { .text = metIrina ? "до сих пор не знаю. но пирог давай." : "а ты сидишь как сыч и даже не открываешь.", .at = Point { 0.2f, 0.74f }, .join = true, .width = 0.32f, .tailAt = Point { 0.67f, 0.5f } });   // down-left of the first: over it, its outline cut the last line «бля, с пирогом» (w34 e p22)   // by her, not across the corridor
-    // her answer to him, on her face: she names what the loud jokes are (docs/characters/irina/README.md «Кризис»)
-    panel({ .rect = { 0, 0.55f, 1, 0.22f }, .bg = img::ch6::irina_pie, .focus = { 0.53f, 0.42f }, .zoom = 1.4f });   // her face on the call
-    co_await irina(Say { .text = "громкая — значит, боится. ты в школе так же шутил.", .at = Point { 0.8f, 0.425f }, .width = 0.34f, .tailAt = Point { 0.6371f, 0.741f } });
-    co_await irina(Say { .text = "пирог съешьте. оба.", .at = Point { 0.2f, 0.72f }, .tailAt = Point { 0.45f, 0.62f } });
+    co_await kuni(Say { .text = metIrina ? "ирина! я тебя помню. ты тогда спросила, кто я такая." : "сестра твоя. приехала, бля, с пирогом.", .at = Point { 0.14f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.3125f, 0.35f } });
+    co_await kuni(Say { .text = metIrina ? "до сих пор не знаю. но пирог давай." : "а ты сидишь как сыч и даже не открываешь.", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.14f, 0.3f } });
 
-    // the door shuts (the sound), her line on her own face
-    panel({ .rect = { 0.45f, 0.77f, 0.55f, 0.23f }, .bg = img::ch6::kuni_pie_soft, .focus = { 0.6631f, 0.39f }, .zoom = 3.4126f });
+    // the pie is in Kuni's hands now; he came out on the stairs. All three in one frame, then up close
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch6::irina_hall, .focus = { 0.5f, 0.5f } });
+    co_await irina(Say { .text = "ты на сообщения не отвечаешь. решила, что ты тут сдох.", .at = Point { 0.13f, 0.3f }, .width = 0.22f, .tailAt = Point { 0.33f, 0.38f } });   // on the wall by the mirror, left of her
+    // and Kuni needles him in front of her, loud, as all day: Irina sees the jokes, then names them (the real Kuni's
+    // lines, 2026-12-02; «ой, ирина, прости, я сейчас.» cut). The gap between the two is her «…ну, типа»
+    panel({ .rect = { 0, 0.34f, 1, 0.28f }, .bg = img::ch6::irina_hall_close3, .focus = { 0.5f, 0.4906f } });
+    co_await kuni(Say { .text = "у тебя там пароль от админки не сменился?", .at = Point { 0.83f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.3375f } });
+    co_await kuni(Say { .text = "я свой старый ввожу, а он не подходит... ну, типа как обычно", .at = Point { 0.18f, 0.55f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.4f } });
+    // him first (the right column), silent: he is too tired to answer either of them
+    panel({ .rect = { 0.55f, 0.62f, 0.45f, 0.38f }, .bg = img::ch6::irina_hall_close2, .focus = { 0.47f, 0.45f }, .ignoreValidationErrors = true });
+    // her answer to him, on her face: she names what the jokes are (docs/characters/irina/README.md «Кризис»)
+    panel({ .rect = { 0, 0.62f, 0.55f, 0.38f }, .bg = img::ch6::irina_hall_close1, .focus = { 0.53f, 0.45f } });   // her face left, the wall right for her lines
+    co_await irina(Say { .text = "подъёбывает — значит, боится.", .at = Point { 0.825f, 0.225f }, .width = 0.36f, .tailAt = Point { 0.5625f, 0.25f } });
+    co_await irina(Say { .text = "ты в школе так же шутил.", .at = Point { 0.775f, 0.75f }, .join = true, .width = 0.36f, .tailAt = Point { 0.8f, 0.13f } });
+
+    // her own trouble before chapter 11: between the car (ch8) and the night she quits (ch7/Irina.cpp) she only brought a
+    // pie, and the quit came out of nowhere (the author, 2026-12-03). The job calls on a Saturday; she names her own fear
+    page();
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch6::irina_hall_phone, .focus = { 0.55f, 0.4f } });
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.86f, 0.3f });   // at the phone in her hand
+    co_await irina(Say { .text = "отчёт. в субботу. ага.", .at = Point { 0.17f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.32f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch6::irina_hall_phone, .focus = { 0.56f, 0.3f }, .zoom = 1.7f });   // closer: her face over the phone, the fear said to the screen, not to him
+    co_await irina(Say { .text = "я, если что, тоже боюсь.", .at = Point { 0.82f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.3f } });
+    co_await irina(Say { .text = "просто не шучу.", .at = Point { 0.8f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.82f, 0.2f } });
+    co_await irina(Say { .text = "пирог съешьте. оба.", .at = Point { 0.18f, 0.8f }, .width = 0.26f, .tailAt = Point { 0.36f, 0.6f } });   // at the door, after a gap
+
+    // the door shuts behind her: the hall without her, then Kuni with the pie up close
+    page();
+    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::ch6::kuni_pie_soft, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     sound("door_close");
-    co_await kuni(Say { .text = "посчитала меня за человека. приятно, блядь. даже не ожидала.", .at = Point { 0.3f, 0.5f }, .width = 0.5f, .tailAt = Point { 0.68f, 0.45f } });
-    panel({ .rect = { 0, 0.77f, 0.45f, 0.23f }, .bg = img::ch6::crisis_day, .focus = { 0.65f, 0.4f }, .zoom = 1.6f });
+    co_await sfx("хлоп", Point { 0.3f, 0.45f });   // left of the front door: on it the word lay on Kuni
+    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::ch6::kuni_pie_soft_close1, .focus = { 0.5f, 0.5f } });
+    co_await kuni(Say { .text = "посчитала меня за человека. приятно, блядь. даже не ожидала.", .at = Point { 0.18f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.4f, 0.32f } });   // on the door left of her face
     // co_await papik(Say { .text = "Боится. Я слышу. И всё равно устал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.75f }, .tailAt = Point { 0.47f, 0.36f } });
 }
 
@@ -85,7 +108,8 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     co_await kuni(Say { .text = "…ладно. тишина так тишина.", .at = Point { 0.4f, 0.2f }, .tailAt = Point { 0.5375f, 0.3125f } });   // the tail to her head (w3 F #9: it pointed away)
     co_await narrate("Следующую шутку она готовит заранее. Это слышно по паузе.", Point { 0.25f, 0.75f });
 
-    if (L.bonds.papikOpenToWorld >= Thresholds::witnessWorld) co_await irinaPie(L, metIrina);
+    const auto pie = KN_WHY(L.bonds.papikOpenToWorld >= Thresholds::witnessWorld);
+    if (pie) co_await irinaPie(L, metIrina);
 
     page(Transition::FADE);   // time passes (w14: through the black)
     // the light changes with the text of this panel: «Вечер.»
@@ -94,13 +118,13 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     // her line on her panel, his answer on his (reader review w2 E #16: her bubble pointed at his chin)
     panel({ .rect = { 0, 0.15f, 1, 0.47f }, .bg = img::ch6::kuni_tease_night, .focus = { 0.6138f, 0.4564f }, .zoom = 1.4f });
     // two bursts inside her panel, the spike on the first only (joined, the spikes left a dirty seam): one tall burst ran over all three panels and its spike covered «раз.» (w25 e)
-    co_await kuni(Say { .text = "создатель, а ты вообще замечаешь, что я тут?", .kind = BubbleKind::SHOUT, .at = Point { 0.3f, 0.3f }, .width = 0.36f, .tailAt = Point { 0.6125f, 0.3375f } });
-    co_await kuni(Say { .text = "или я у тебя как плагин?", .kind = BubbleKind::SHOUT, .at = Point { 0.3f, 0.93f }, .width = 0.3f, .noTail = true });   // both a step down: its top spike lay on «раз.» of the box (w32 e p23)   // both narrower in a taller frame: with the spikes the first burst was over half the page wide (w28 e p23, wide-bubbles)
+    co_await kuni(Say { .text = "создатель, а ты вообще замечаешь, что я тут?", .kind = BubbleKind::SHOUT, .at = Point { 0.275f, 0.275f }, .width = 0.36f, .tailAt = Point { 0.6375f, 0.375f } });
+    co_await kuni(Say { .text = "или я у тебя как плагин?", .kind = BubbleKind::SHOUT, .at = Point { 0.2143f, 0.775f }, .join = true, .width = 0.3f, .noTail = true });   // both a step down: its top spike lay on «раз.» of the box (w32 e p23)   // both narrower in a taller frame: with the spikes the first burst was over half the page wide (w28 e p23, wide-bubbles)
    // the tail to her own head, not to the anchor across the frame; in and a bit narrower: at 0.27 the spikes ran past the page left (layout pass 3)
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch6::crisis_night, .focus = { 0.6f, 0.4f }, .zoom = 1.3f });
     // two breaths, not one tall balloon (k1, l1: four readers); the second narrower than half the page (full-w7-F: WIDE)
-    co_await papik(Say { .text = "Замечаю. Я устал, Куня.", .at = Point { 0.86f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.7f, 0.25f } });
-    co_await papik(Say { .text = "Я хочу дома тишины. А не подъёбок каждые две минуты.", .at = Point { 0.25f, 0.5f }, .width = 0.34f, .tailAt = Point { 0.52f, 0.36f } });
+    co_await papik(Say { .text = "Замечаю. Я устал, Куня.", .at = Point { 0.86f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.7f, 0.325f } });
+    co_await papik(Say { .text = "Я хочу дома тишины. А не подъёбок каждые две минуты.", .at = Point { 0.225f, 0.575f }, .width = 0.34f, .tailAt = Point { 0.4625f, 0.5125f } });
 
     // her answer and his thought on a page of their own: in a 0.23 row under the fight the narration ran off the page
     // bottom and his cloud broke into a letter per line (2026-11-21, the author: «боишься разносить перегруженные страницы»)
@@ -114,10 +138,13 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     // lower and wider: tall, it straddled the seam above «понятно.» and was read first (layout pass 1)
     // layout pass 2: a narrower column at the left edge, under her face: 0.46 wide it covered half of it
     co_await narrate("Колокольчик не звенит: она придерживает его пальцем. Чтобы было тихо.", Point { 0.16f, 0.72f }, 0.28f);   // on her skirt, left of the hands it talks about
-    co_await sfx("…", Point { 0.62f, 0.47f });   // the sound it doesn't make, right by the bell (at 0.8 it hung on her sleeve like a stray thought tail: w13 e EN) (full-w7-E2, kinomanka)
+    co_await sfx("…", Point { 0.8f, 0.3f });   // the sound it doesn't make, right by the bell (at 0.8 it hung on her sleeve like a stray thought tail: w13 e EN) (full-w7-E2, kinomanka)
     // his face lit by the laptop, not his crown in the dark (full-w6-E2: «почти чёрная панель»)
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::ch6::crisis_night, .focus = { 0.55f, 0.4f } });
-    co_await papik(Say { .text = "Я не то хотел сказать", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.3f } });   // on the dark shelves left of him
+    co_await papik(Say { .text = "Я не то хотел сказать", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.35f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.35f } });   // on the dark shelves left of him
+
+    // the same night at her kitchen: «я тоже боюсь» said at his door, now to herself (common/IrinaNights.cpp)
+    if (pie && metIrina) co_await irinaNightStability();
 }
 
 }   // namespace story

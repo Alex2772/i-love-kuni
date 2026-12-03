@@ -32,13 +32,14 @@ using Choice = std::variant<ChoosePerfect, ChoosePeek, ChooseForget>;
 enum class PeekVerdict { WRONG, TALK };
 
 // 6.5 the hug, his answer (the canon). Only his answer moves the bond: PovTest.
+// Author 2026-12-03: the joke 0, holding her +1, his words +2 (he says it and lets her check). Recalled in 8.4 «Помнишь?».
 struct HugHold {   // holds her, says nothing
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+struct HugLiked {   // «ты мне нравишься такой, какая есть»: if he changes anything he tells her, and she asks
     static constexpr Delta delta { .papikBondToKuni = +2 };
 };
-struct HugLiked {   // «ты мне нравишься такой, какая есть. и страшно мне тоже»
-    static constexpr Delta delta { .papikBondToKuni = +2 };
-};
-struct HugJoke {   // «кошатина ты моя» — a joke where a hug was needed
+struct HugJoke {   // «кошатина ты моя» — a joke where a hug was needed; the promise comes only after her «пожалуйста»
 };
 using Hug = std::variant<HugHold, HugLiked, HugJoke>;
 

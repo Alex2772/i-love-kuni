@@ -59,7 +59,7 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
     music("car");
     page(Transition::FADE);   // time passes (w15: обратно, после кружка)
     // the rects are literals in each branch (no `purr ? a : b`): the editor hardcodes only literals
-    const bool purr = L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP);
+    const auto purr = KN_WHY(L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP));
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch4::car_lap, .focus = { 0.5f, 0.5f } });
     // co_await narrate("Обратно. Ирина гонит по просёлку.", Point { 0.87f, 0.28f }, 0.22f);   // a column, not a strip (w20 c reader)
     // the pothole, then her soft landing on his lap: one hard «БАМ» for a head on knees read too rough (reader wave w8-C)
@@ -92,7 +92,7 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
         panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::ch4::mirror_brow, .focus = { 0.5f, 0.5f } });
     }
 
-    const bool blocked = L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::stayBlockedDaughter;
+    const auto blocked = KN_WHY(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::stayBlockedDaughter);
     auto lap = co_await pick<ch4::Lap>(L, {
         { .text = "Отступить", .pick = ch4::LapBack {} },
         { .text = "Подразнить", .pick = ch4::LapTease {} },

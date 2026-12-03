@@ -36,7 +36,7 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     // the art says it itself: her phone in one hand, his toast in the other (author 2026-11-24)
     // co_await narrate("Одной рукой печатает. Другой мажет ему тост.", Point { 0.17f, 0.62f }, 0.28f);
 
-    if (L.name.playing()) {
+    KN_IF(L.name.playing()) {
         // his reaction on his own face: on her frame «НЕ НАЗЫВАЙ МЕНЯ ТАК» read as hers (Story.ShoutStandsOnItsSpeaker)
         panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch3::breakfast, .focus = { 0.5718f, 0.3973f }, .zoom = 1.3f });
         // his shout runs over her line and the gutter on purpose: he all but cuts Kuni off (author 2026-11-24)

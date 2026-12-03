@@ -81,7 +81,7 @@ struct [[nodiscard]] EditorWhy {
     bool value;
     EditorHintLineScope hint;
 
-    explicit operator bool() const noexcept { return value; }
+    operator bool() const noexcept { return value; }   // implicit: KN_WHY reads as the bool it is in a release build
 };
 
 inline EditorWhy editorWhy(AStringView expression, bool value) {
@@ -98,4 +98,12 @@ inline EditorWhy editorWhy(AStringView expression, bool value) {
 #define KN_IF(...) if (const auto AUI_PP_CAT(kn_editor_why_, __LINE__) = ::kn::editorWhy(#__VA_ARGS__, bool(__VA_ARGS__)))
 #else
 #define KN_IF(...) if (bool(__VA_ARGS__))
+#endif
+
+/// The value of a condition that several `if`s of one scene read: `const auto held = KN_WHY(bond >= Thresholds::x);`. Every
+/// page built while the variable lives carries `cond = true` or `cond = false`, as with KN_IF. A plain bool in a release build.
+#if AUI_DEBUG
+#define KN_WHY(...) ::kn::editorWhy(#__VA_ARGS__, bool(__VA_ARGS__))
+#else
+#define KN_WHY(...) bool(__VA_ARGS__)
 #endif

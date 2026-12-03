@@ -60,7 +60,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     // her answer to his jealousy of the chats (ch3Jealous): the palm was a mark (the ladder, step 3: «метка»); cut to fit the narrow strip, «чисто территориальное» stays in her diary
     co_await kuni(Say { .text = "чтобы курьеры не пялились. я тебя пометила~", .at = Point { 0.225f, 0.7139f }, .width = 0.5f, .tailAt = Point { 0.4375f, 0.4625f } });
 
-    const bool blocked = L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::stayBlockedDaughter;
+    const auto blocked = KN_WHY(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::stayBlockedDaughter);
     if (blocked) {
         co_await papik.think("Спросить про вторую руку? Да ну. Я до сих пор вижу в ней ребёнка. …иди спать, киса.");
     }

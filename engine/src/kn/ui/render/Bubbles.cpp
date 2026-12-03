@@ -242,10 +242,12 @@ AOptional<AString> GameView::onomatopoeiaKey(const kn::Bubble& b) {
         { "шшшшш", SHSHSH },      { "шшшшшш", SHSHSH },       { "бззз", { "bzzz" } },  { "бзз", { "bzzz" } },
         { "тинь", { "tin" } },    { "вжжж", { "vzhzh" } },    { "вжж", { "vzhzh" } },
         { "динь", { "din" } },    { "клац", { "klats" } },    { "пшш", { "pshsh", { 1 } } },   // w24 d: the bell, the lever, the hot case
+        { "мрррр", { "mrrrr" } },   // her purr (ch2 Meow, ch6 Night behind his door)
         // English (kn::tr has run by now): the same lettering drawn in Latin letters, `en_` files
         { "bam", { "en_bam" } },  { "bzzz", { "en_bzzz" } },  { "click", { "en_click" } }, { "rrrrt", { "en_rrrrt" } },
         { "tap", { "en_tap" } },  { "slam", { "en_slam" } },  { "smack", { "en_smack" } }, { "shhhhhh", { "en_shhhhhh" } },
         { "ding", { "en_ding" } }, { "clack", { "en_clack" } }, { "tsss", { "en_tsss" } },
+        { "mrrrrr", { "en_mrrrrr" } },
     };
     std::string word;
     for (char32_t c : b.text.toUtf32()) {   // code points: AString walks UTF-8 bytes, so no Cyrillic word ever matched

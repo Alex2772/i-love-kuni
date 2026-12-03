@@ -43,6 +43,17 @@ Scene<> why(bool flag) {
     co_await alice("дальше");
 }
 
+Scene<> whyKept(bool flag) {
+    const auto kept = KN_WHY(flag);
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f } });
+    co_await alice(kept ? "да" : "нет");
+    page();   // the value is read again further down: the line stays while the variable lives
+    panel({ .rect = { 0, 0, 1, 0.5f } });
+    if (!kept) co_await alice("всё ещё нет");
+    else co_await alice("всё ещё да");
+}
+
 Scene<> choosing() {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f } });
@@ -90,6 +101,17 @@ TEST(EditorHint, IfKeepsTheAnswerOverBothBranches) {
         EXPECT_EQ(d.page().hints[0].color, flag ? editor_hint::YES : editor_hint::NO);
         d.advance();
         EXPECT_TRUE(d.page().hints.empty()) << "the next page is out of the if";
+    }
+}
+
+TEST(EditorHint, WhyLivesWithItsVariable) {
+    for (bool flag : { true, false }) {
+        Director d;
+        d.start([flag] { return whyKept(flag); });
+        ASSERT_EQ(d.page().hints.size(), 1u);
+        EXPECT_EQ(d.page().hints[0], (EditorHint { flag ? "flag = true" : "flag = false", flag ? editor_hint::YES : editor_hint::NO }));
+        d.advance();
+        EXPECT_EQ(d.page().hints.size(), 1u) << "the variable still lives on the next page";
     }
 }
 

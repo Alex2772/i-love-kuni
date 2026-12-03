@@ -119,7 +119,7 @@ enum class ScreenKind { EDITOR, TERMINAL, PHONE, CARD, NOTEBOOK, CHAT, VIDEOS };
 
 /// A message on a PHONE or CHAT screen. `mine`: his own message, on the right, as in every messenger (full-w9
 /// programmer: his «приду» to Barsuk sat on the left like an incoming one). `from` is the name line over the text,
-/// drawn when not empty («→ кунь»: to whom he wrote).
+/// drawn when not empty («Kuni~»: to whom he wrote).
 struct Notification {
     AString from;
     AString text;

@@ -108,7 +108,7 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
                    [](ch5::FoodSnap) { return snapped(); },
                    [](ch5::FoodAskedIfAte) { return askedIfAte(); });
 
-    if (L.bonds.papikSelfCare >= Thresholds::dentistCare) {
+    KN_IF(L.bonds.papikSelfCare >= Thresholds::dentistCare) {
         page();
         panel({ .rect = { 0.4f, 0, 0.6f, 0.3f }, .bg = img::ch4::phone, .focus = { 0.53f, 0.36f }, .zoom = 1.9f });   // day: the 11:02 phone in daylight (ch5::phone is the candlelit guest room)
         screen({ .kind = ScreenKind::PHONE, .title = "11:02", .notifications = {

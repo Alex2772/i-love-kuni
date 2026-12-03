@@ -120,7 +120,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     page(Transition::FADE);   // time passes (w14: through the black)
     // without the talk he is not at her table: the wide frame has Yara alone in her corner and Irina near him (ch4 workshop),
     // not workshop_yara with him leaning over her helmet
-    const bool talked = L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    const auto talked = KN_WHY(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = talked ? img::ch5::workshop_yara : img::ch4::workshop, .focus = { 0.5f, 0.45f } });
     co_await narrate("Суббота. Кружок. Пахнет растворителем.", Point { 0.8308f, 0.175f }, 0.22f);   // a column in English too (w17 c)
     // he never broke the ice with her (no PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA: the phone to Nika, or the
@@ -136,7 +136,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     // the table in close-ups, not the same wide frame three times (wave 2 D: «три одинаковых кадра у стола»): his line on
     // his face, her laugh over her hands at the helmet (no laughing face is drawn: the hands stop, the face is out of the
     // crop), and the law school told to the helmet, eyes down (ch4 yara_helmet: her table, close)
-    if (L.notes.has(Note::YARA_HELMET)) {
+    KN_IF(L.notes.has(Note::YARA_HELMET)) {
         panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::ch5::workshop_yara, .focus = { 0.62f, 0.32f }, .zoom = 2.2f });
         co_await papik(Say { .text = "Синий металлик, да? Под трафарет с кошачьими ушами.", .at = Point { 0.2f, 0.2f }, .width = 0.34f, .tailAt = Point { 0.41f, 0.45f } });   // left of his face, not on it (layout pass 2)
         panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::ch4::yara_helmet, .focus = { 0.38f, 0.62f }, .zoom = 2.f });

@@ -83,17 +83,36 @@ E.5 «Она пишет бумажку: «я настоящая». Кладёт 
 Мэй не прилетает: она обещает «в следующем месяце» (крючок к её проекту в гл. 8).
 
 - define IRL: New panel for the same anime manga, in the same cold digital anime style as the prologue reference images (clean line art, cool desaturated real-world palette, ordinary modern Russian city, no candles, no mansion). No text, no letters, no interface anywhere.
-- define PIRL: the same young man as in the reference sheet: 24, too thin, dark brown hair with an undercut and long bangs swept over his right side of the forehead, BROWN eyes, dark circles under the eyes, an open black zip hoodie over a white fitted tank top, dark grey jeans, thin gold chain, silver wristwatch on his LEFT wrist, thin gold bracelet on his RIGHT wrist
+- define PIRL: the same young man as in the reference sheet: 24, too thin, dark brown hair with an undercut and long bangs swept over his right side of the forehead, BROWN eyes, only faint light shadows under the eyes (a little tired, healthy: NO dark circles, NO heavy eye bags), an open black zip hoodie over a white fitted tank top, dark grey jeans, thin gold chain, silver wristwatch on his LEFT wrist, thin gold bracelet on his RIGHT wrist
 
-### phone_bed
-Утро, его кровать, телефон в руке (E.1). Экран пустой: текст рисует движок.
+### phone_bed_oldphone
+Прежняя `phone_bed` (файл в `art/base/edge/`): чёлка вместо Dynamic Island; база правки телефона (автор, 2026-12-03: рядом с `phone_bed_swipe` бросалось в глаза).
 - gen: ref, 1216x832
 - world: irl
 - refs: docs/locations/apartment/apartment_morning.webp docs/characters/owner/papik-irl-full.png prologue/ceiling
 - prompt: {IRL} Morning, soft grey daylight from the window on the left. First-person view from the bed in the small flat of the first image: his own LEFT hand (silver wristwatch on the wrist) holds a black smartphone upright in the centre of the frame, screen facing the viewer, straight-on, the screen is completely blank, evenly lit plain light grey, nothing on it. Behind the phone, out of focus: the rumpled dark blanket, the desk with two monitors and the PC tower across the room. {HANDS} {IPHONE}
+- time: morning
+- frozen: the old picture with the notch, kept as the base of the phone edit (author 2026-12-03)
+
+### phone_bed
+Утро, его кровать, телефон в руке (E.1). Экран пустой: текст рисует движок.
+- gen: edit phone_bed_oldphone
+- world: irl
+- prompt: {EDIT_STYLE} Change ONLY the top of the phone screen: remove the notch (the black cut-out bar at the top edge) and draw instead a small black Dynamic Island pill a little below the top edge, centred, with thin even bezels all around like an iPhone 15 Pro ({IPHONE}). The screen stays completely blank, evenly lit plain light grey, nothing on it. The same phone size, place and angle, the same hand, watch, bed, desk, monitors, light and framing, everything else exactly as it is. {NOTEXT}
 - screen: 0.315 0.215 0.157 0.49
 - avoid: 0.30 0.18 0.19 0.56
 - time: morning
+
+### phone_bed_swipe
+E.1, утро: он смахивает ночные сообщения Ирины вверх, не открывая (в «Кризисе»: «ты на сообщения не отвечаешь»). Экран
+пустой, текст рисует движок; палец и линии движения внизу экрана, `screen` — верх, над пальцем.
+- purpose: он видел сообщения сестры и смахнул их, не ответив
+- gen: edit phone_bed
+- world: irl
+- time: morning
+- prompt: {EDIT_STYLE} The same hand, the same phone, the same bed and room, the same framing and light. Change only the thumb: the thumb of the hand holding the phone now flicks upward across the lower third of the blank screen, mid-swipe. Thin black manga motion lines on top: three or four short upward strokes along the thumb's path and a small curved arc at its tip. The upper two thirds of the screen stay completely blank, evenly lit plain light grey, nothing on it. {HANDS} {NOTEXT} {IPHONE}
+- screen: 0.312 0.215 0.163 0.27
+- avoid: 0.30 0.17 0.42 0.75
 
 ### phone_street
 День, улица, телефон в руке (E.3, E.6). Экран пустой.
@@ -181,8 +200,10 @@ E.3, 11:20: его большой палец на «прочитано 08:40» �
 Маршрут YARA, её «физическая» ветка: она касается его, она спортивная (пресс, топ), у них общее — рисование.
 Наряд на эту главу свой, личный (автор): чёрный спортивный топ, широкие чёрные карго, светло-серое худи на молнии.
 До `yara_unzip` худи застёгнуто, после — завязано рукавами на поясе. Комбинезона в этой главе нет.
-Страницы: барахолка и жара → раскрытие, его «…пресс.», коробки падают → звонок Ирины, «спорим, смущу?» → стон в
-камеру, его ладонь на её животе → шаурмичная: рисуют друг друга на салфетках → гараж: «твоя полоска.» → домой.
+Страницы: барахолка и жара → раскрытие, его «…пресс.», коробки падают → Ирина: «ты не знаешь, где Яра?», видеозвонок, «щас
+отмажу.» → селфи с ним в кадре: «привет, ир. брат занят.» (отмазывает его перед сестрой; «мной» и «квиты» сняты, автор 2026-12-02) → шаурмичная: рисуют друг друга на салфетках → бокс Валеры, который она ещё не сняла (язычок от объявления у
+неё в кармане, `ch5/Workshop.cpp`; снимет в `ch7/Workshop.cpp`): «твоя полоска. / маркер по металлу. не сотрёшь.» → домой.
+Стон и ладонь на животе убраны (автор 2026-12-02): из тела остаётся одно «пресс», день — про «без Ctrl+Z».
 
 - define YARA_DAY: the girl from the Yara references, looking exactly like the girl in docs/characters/yara/yara-edge.png (her face, body and outfit; the same flat matte cel shading): 21, black hair in a messy high bun with loose strands, dark brown calm eyes, faint freckles, no makeup, a small smudge of blue paint on her cheek, fingers stained with blue paint; a plain black sports crop top with thick straps, the light grey zip hoodie tied around her waist by its sleeves, high-waisted loose black cargo trousers, white sneakers, thin silver chain, small silver hoop earrings. She is slim and ordinary, NOT muscular: a soft flat belly with at most a faint hint of muscle, no six-pack, no defined abs; matte skin, no shine, no oil, no glossy highlights, no sweat sheen on her body
 - define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
@@ -270,7 +291,7 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - world: irl
 - refs: docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
 - prompt: {IRL} The same flea market and the same two people (the girl in the black sports top with the grey hoodie tied at her waist). She snatches the ringing phone out of his hand with a sly grin, holding it up away from him; he reaches after it, surprised. The phone screen faces away from the viewer. {HANDS} {IPHONE}
-- purpose: «дай. спорим, смущу?»
+- purpose: «дай. щас отмажу.»
 - shows: она выхватывает его телефон
 - yara: 0.30 0.25
 - papik: 0.75 0.20
@@ -281,33 +302,24 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - gen: ref, 1216x832
 - world: irl
 - refs: docs/characters/yara/yara-edge.png docs/characters/irina/irina-face.png docs/characters/owner/papik-irl-out.png
-- prompt: {IRL} The sunny flea market. The girl from the first image ({YARA_DAY}) holds a phone at arm's length like for a selfie, the screen turned towards the viewer at an angle: a video call with the woman from the second image ({IRINA}, in burnt-orange work coveralls) who looks puzzled. The girl glances sideways at {PIRL} standing next to her, winks at him and presses a paint-stained finger to her lips, «shh», mischievous. He looks worried. {HANDS} {IPHONE}
-- purpose: «спорим, смущу?» — читатель знает, что дальше розыгрыш
+- prompt: {IRL} The sunny flea market. The girl from the first image ({YARA_DAY}) holds a phone at arm's length like for a selfie, the screen turned towards the viewer at an angle: a video call with the woman from the second image ({IRINA}, in burnt-orange work coveralls) who looks puzzled. The girl glances sideways at {PIRL} standing next to her, winks at him and presses a paint-stained finger to her lips, «shh», mischievous; the phone is held only by her own outstretched hand (no third hand, no foreground hand). He has an amused, embarrassed half-smile, one eyebrow raised, like «what are you up to?». {HANDS} {IPHONE}
+- purpose: «щас отмажу.» — читатель знает, что дальше розыгрыш
 - shows: Ирина на экране; она подмигивает ему, палец у губ
 - yara: 0.45 0.20
 - papik: 0.75 0.18
 - time: day
 
-### yara_moan2
-Он сзади тянется к телефону, его ладонь легла ей на голый живот; она в камеру делает театрально блаженное лицо.
+### yara_cheek
+Она за воротник притягивает его в кадр щека к щеке и с ухмылкой говорит в камеру Ирине (вместо стона, автор
+2026-12-02: «стон убери»). Касание одно — щека; он красный и окаменел.
 - gen: ref, 1216x832
 - world: irl
-- refs: edge/yara_wink docs/characters/owner/papik-irl-out.png
-- prompt: {IRL} The same sunny flea market, the same two people. She holds the phone high up at arm's length, its camera on her face. He stands right behind her, reaching over her shoulder with one arm for the phone; his other hand has landed flat on her bare slim belly. She does NOT struggle and is NOT in pain: she looks into the phone camera with a theatrical blissful face — half-closed eyes, raised eyebrows, lips parted in a long exaggerated sigh, cheeks pink, clearly acting for the camera. His face is shocked and red. Two old men at a stall stare. {HANDS} {IPHONE}
-- purpose: стон в трубку — розыгрыш, а не борьба; его ладонь на её животе
-- shows: его ладонь на её животе; телефон высоко; её «блаженное» лицо в камеру
-- yara: 0.50 0.28
-- papik: 0.62 0.18
-- time: day
-
-### palm_belly
-Крупно: его ладонь на её голом животе, пальцы растопырены.
-- gen: ref, 1216x832
-- world: irl
-- refs: edge/yara_moan2 docs/characters/yara/yara-edge.png
-- prompt: {IRL} Extreme close-up from the first image: a young man's hand (silver watch on the LEFT wrist, black hoodie sleeve) lying flat on a girl's bare slim soft belly (no abs, matte skin) just above the waistband of black cargo trousers and the knot of a light grey hoodie tied at her waist; the edge of a black sports crop top at the top of the frame. Warm sunlight. Nothing else. {HANDS}
-- purpose: «тёплая.» — он осознаёт, куда легла рука
-- shows: его ладонь на её животе
+- refs: edge/yara_wink docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The same sunny flea market, the same two people as in the first image. She holds the phone up at arm's length like for a selfie, its camera on both of them; with her other paint-stained hand she has pulled {PIRL} down into the frame by the collar of his hoodie, so their cheeks touch. She grins straight into the phone camera, smug, one eyebrow up, a cheeky big-sister-friend grin, like announcing news. He is NOT blushing: he plays along, makes «bunny ears» (a V sign, his own plain nails) behind her head and sticks his tongue out at the camera (author 2026-12-02). The phone screen faces away from the viewer. The girl: {YARA_DAY}. Two old men at a helmet stall stare at them. {HANDS} {IPHONE}
+- purpose: «привет, ир. брат занят.» — отмазка, кадр договаривает
+- shows: щека к щеке; она в камеру; он красный
+- yara: 0.59 0.30
+- papik: 0.76 0.22
 - time: day
 
 ### irina_shock
@@ -321,15 +333,15 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - time: day
 
 ### yara_far
-Он отскочил на два метра, руки вверх, красный; она сгибается от смеха с телефоном в руке.
+Они смеются вместе, как друзья: по-доброму, без смущения (автор 2026-12-02).
 - gen: ref, 1216x832
 - world: irl
-- refs: edge/yara_moan2 docs/characters/owner/papik-irl-out.png
-- prompt: {IRL} The same flea market, the same two people. He has jumped two metres away from her, hands raised as if surrendering, bright red face; she is bent over laughing hard, holding the phone, its screen dark. She wears exactly the same clothes as in the first image: the black sports crop top, the light grey hoodie tied around her waist by its sleeves, loose black cargo trousers, white sneakers. {HANDS} {IPHONE}
-- purpose: «теперь она думает, что ты молодец»
-- shows: он отскочил; она смеётся
-- yara: 0.25 0.30
-- papik: 0.60 0.15
+- refs: edge/yara_cheek docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The same flea market, the same two people. He stands close beside her and laughs together with her like a good old friend, a warm open kind laugh, one hand on his stomach, NOT blushing; she is bent over laughing hard, holding the phone, its screen dark. Two friends simply enjoying the day, no romance, no tension (author 2026-12-02). She wears exactly the same clothes as in the first image: the black sports crop top, the light grey hoodie tied around her waist by its sleeves, loose black cargo trousers, white sneakers. {HANDS} {IPHONE}
+- purpose: «теперь она думает, что мы встречаемся.»
+- shows: оба смеются рядом
+- yara: 0.40 0.22
+- papik: 0.68 0.20
 - time: day
 
 ### shawarma_napkins
@@ -389,13 +401,13 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - time: day
 
 ### garage_wide
-Ряд гаражей; её дверь вся в пробах аэрографа. Она ведёт его к двери.
+Ряд гаражей; бокс Валеры: старая облезлая дверь, объявление «сдаётся» с язычками, одного нет. Она ведёт его к двери.
 - gen: ref, 1216x832
 - world: irl
 - refs: edge/garage_mark docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
-- prompt: {IRL} Afternoon, bright autumn sun. A long row of old metal garages; one garage door is covered with colourful airbrush test strokes and drips (the door from the first image). The girl ({YARA_DAY}) walks towards it pulling {PIRL} by his hoodie sleeve; he carries two helmet boxes. Seen from a distance, both small in the frame. {HANDS}
-- purpose: новое место: её гараж
-- shows: ряд гаражей; дверь в краске; она тянет его за рукав
+- prompt: {IRL} Afternoon, bright autumn sun. A long row of old metal garages; one of them is the door from the first image: an old weathered grey-green metal garage door with flaking paint and rust streaks, plain, with NO paint strokes, NO graffiti and NO drawings on it; a small white paper notice with a fringe of tear-off phone-number tabs is taped to it at eye level, one tab torn off, the notice is only grey scribbles, nothing readable. The girl ({YARA_DAY}) walks towards it pulling {PIRL} by his hoodie sleeve; he carries two helmet boxes. Seen from a distance, both small in the frame. {HANDS}
+- purpose: новое место: бокс Валеры, ещё не её; объявление говорит само (автор: бабл не нужен)
+- shows: ряд гаражей; облезлая дверь с объявлением; она тянет его за рукав
 - yara: 0.48 0.48
 - papik: 0.58 0.42
 - time: day
@@ -405,7 +417,7 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - gen: ref, 1216x832
 - world: irl
 - refs: edge/garage_mark docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
-- prompt: {IRL} Medium shot at the paint-covered garage door from the first image. The girl ({YARA_DAY}) presses her open paint-stained palm flat on the young man's chest and pushes him back against the door, firm, serious, a thick white paint marker in her other hand; {PIRL} is pressed against the door, startled, arms down. {HANDS}
+- prompt: {IRL} Medium shot at the garage door from the first image (an old weathered grey-green metal garage door with flaking paint and rust streaks, plain, with NO paint strokes, NO graffiti and NO drawings on it; a small white paper notice with a fringe of tear-off phone-number tabs is taped to it at eye level, one tab torn off, the notice is only grey scribbles, nothing readable). The girl ({YARA_DAY}) presses her open paint-stained palm flat on the young man's chest and pushes him back against the door, firm, serious, a thick white paint marker in her other hand; {PIRL} is pressed against the door, plainly surprised, eyebrows up, NOT blushing. {HANDS}
 - purpose: «стой ровно.» — она снова касается его
 - shows: её ладонь на его груди; он у двери
 - yara: 0.42 0.25
@@ -413,13 +425,13 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - time: day
 
 ### garage_mark
-Дверь её гаража (крашеный металл в разводах краски). Он стоит спиной к двери, она вплотную на носочках ведёт маркером черту над его головой.
+Дверь бокса Валеры (старый облезлый металл, объявление с язычками). Он стоит спиной к двери, они обнимаются, она на носочках ведёт маркером черту роста над его головой (автор 2026-12-02: «она стоит слишком далеко»; «обнимаются», а не «вплотную телом» — так gemini рисует).
 - gen: ref, 1216x832
 - world: irl
-- refs: docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
-- prompt: {IRL} Afternoon, bright autumn sun, a row of old garages; the garage door is painted metal covered with colourful airbrush test strokes and drips. SIDE VIEW, both in profile. {PIRL} stands with his back flat against the door, stiff, arms down, hands EMPTY, holding his breath, red-faced. The girl ({YARA_DAY}) stands pressed flat against him, front to front: her whole torso, her belly and her hips touch his body, like a tight hug without the arms, their faces a few centimetres apart, NO gap and NO daylight between their bodies anywhere. She is much shorter, so she rises high on her TIPTOES (heels lifted off the ground, clearly visible), her free hand braced on his shoulder for balance; her other paint-stained hand stretches up over his head and draws a short horizontal white line on the door with a thick white paint marker right above the top of his head. She looks up at the line, focused. Only she holds the marker. Helmet boxes on the ground nearby. {HANDS}
+- refs: edge/garage_mark docs/characters/yara/yara-edge.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Afternoon, bright autumn sun, a row of old garages; the garage door is an old weathered grey-green metal garage door with flaking paint and rust streaks, plain, with NO paint strokes, NO graffiti and NO drawings on it; a small white paper notice with a fringe of tear-off phone-number tabs is taped to it at eye level, one tab torn off, the notice is only grey scribbles, nothing readable. SIDE VIEW, both in profile. {PIRL} stands with his back against the door, arms down, hands EMPTY, standing at attention like a soldier, chin up, a calm confident gaze straight ahead into the distance, no smile, NOT blushing. The girl ({YARA_DAY}) and he are hugging: she stands close in front of him, one arm around his back, her cheek almost at his chest, a warm friendly hug; she is much shorter and stands on her tiptoes, and with her other paint-stained hand, stretched up over his head, she draws a short horizontal white height line on the door with a thick white paint marker right above the top of his head, like marking a child's height. She looks up at the line, focused. Only she holds the marker. Helmet boxes on the ground nearby. {HANDS}
 - purpose: «маркер по металлу. не сотрёшь.» — без Ctrl+Z, телом
-- shows: гаражная дверь в краске; она на носочках вплотную; маркер над его головой
+- shows: облезлая дверь с объявлением; они обнимаются, она на носочках; маркер над его головой
 - yara: 0.52 0.20
 - papik: 0.64 0.14
 - time: day
@@ -429,8 +441,8 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - gen: ref, 1216x832
 - world: irl
 - refs: edge/garage_mark docs/characters/yara/yara-edge.png
-- prompt: {IRL} The same paint-covered garage door. On the door, among the colourful strokes, ONE short horizontal white marker line at the height of a man's head stands out. The young man ({PIRL}) has stepped away from the door and looks back at the white line, surprised, touched; the girl ({YARA_DAY}) caps the white marker with a soft, warm, rare smile, looking at him, not at the line. {HANDS}
-- purpose: «твоя полоска.» — без Ctrl+Z
+- prompt: {IRL} The same garage door (an old weathered grey-green metal garage door with flaking paint and rust streaks, plain, with NO paint strokes, NO graffiti and NO drawings on it; a small white paper notice with a fringe of tear-off phone-number tabs is taped to it at eye level, one tab torn off, the notice is only grey scribbles, nothing readable). On the bare old metal ONE short horizontal white marker line, the only fresh thing on the door, at the height of a man's head stands out. The young man ({PIRL}) has stepped away from the door and looks at the white line with a warm, touched smile; the girl ({YARA_DAY}) caps the white marker with a soft, warm, rare smile, looking at him, not at the line. {HANDS}
+- purpose: «твоя полоска. / маркер по металлу. не сотрёшь.» — без Ctrl+Z, первое её на этой двери
 - shows: белая полоска на двери; она закрывает маркер
 - yara: 0.60 0.25
 - papik: 0.38 0.15

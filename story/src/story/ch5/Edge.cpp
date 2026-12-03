@@ -12,7 +12,7 @@ Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Resu
     EdgeResult r { .route = route };
     co_await edgeAlarm();                 // E.0, manga, night
     co_await edgeDiary(L, inv3, ch5);     // E.0б, the diary stops taking entries → the page slides down into the VN
-    co_await edgeMorning(route);          // E.1, his good morning
+    co_await edgeMorning(route, ch5.workshop());        // E.1, his good morning
     co_await edgeLap1();                  // E.2
     co_await edgeDate1(route);            // E.3
     co_await edgeLap2();                  // E.4
@@ -35,6 +35,23 @@ KN_SANDBOX(edge_mei_romance) {
     story::Ledger L;
     L.bonds.papikBondToMei = 4;
     L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
+    co_await story::edgeOfContext(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
+                                  story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
+}
+
+KN_SANDBOX(edge_nika_romance) {
+    story::Ledger L;
+    L.bonds.papikBondToNika = 4;
+    L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
+    co_await story::edgeOfContext(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
+                                  story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
+}
+
+KN_SANDBOX(edge_yara_romance) {
+    story::Ledger L;
+    L.bonds.papikBondToYara = 4;
+    L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // without it routeOf falls back to Nika
     co_await story::edgeOfContext(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
                                   story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
 }

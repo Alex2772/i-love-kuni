@@ -66,7 +66,7 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     // her face to the right of the crop, the box beside it in the free left half (layout pass 1: the narrow column ran off
     // the frame top in English)
     panel({ .rect = { 0, 0.42f, 0.5f, 0.3f }, .bg = img::ch5::blanket_kuni_face, .focus = { 0.5943f, 0.46f }, .zoom = 1.0869f });
-    if (L.bonds.papikBondToKuni >= Thresholds::loveSlipBond && L.bonds.papikPerceivesKuniAsDaughter <= 1) {
+    KN_IF(L.bonds.papikBondToKuni >= Thresholds::loveSlipBond && L.bonds.papikPerceivesKuniAsDaughter <= 1) {
         // co_await narrate("Это не про дочь. Он испугался того, что почти сказал, и схватил самое безопасное слово.", Point { 0.25f, 0.375f }, 0.44f);
     } else {
         co_await narrate("Вырвалось. Он сам не понял, что сказал.", Point { 0.25f, 0.36f }, 0.48f);
@@ -91,7 +91,7 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
 
     // «Извиниться»: she is gone, the strip of light from the door and him in bed looking at it; otherwise she is at the door
     const bool sorry = std::holds_alternative<ch5::DaughterSorry>(daughter);
-    const bool byHand = std::holds_alternative<ch5::DaughterWhoThen>(daughter) && L.bonds.papikBondToKuni >= Thresholds::whoThenByHand;   // her hand on the choker took the strip above (whoThen)
+    const auto byHand = KN_WHY(std::holds_alternative<ch5::DaughterWhoThen>(daughter) && L.bonds.papikBondToKuni >= Thresholds::whoThenByHand);   // her hand on the choker took the strip above (whoThen)
     const float top = byHand ? 0.72f : 0.45f;
     // door_light: the open door is at the left edge, the crop keeps it in (wave 2 D: «дверь открытой» without a door)
     panel({ .rect = { 0, top, 1, 1 - top }, .bg = sorry ? img::ch5::door_light : img::ch5::bedroom_door_bed, .focus = { sorry ? 0.42f : 0.5f, 0.55f } });

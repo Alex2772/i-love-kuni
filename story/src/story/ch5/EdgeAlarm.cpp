@@ -97,7 +97,7 @@ constexpr DiaryFrame stripFrame(Rect rect) { return { .rect = rect, .zoom = 1.3f
 void diaryFrame(DiaryFrame f, std::vector<AString> lines) {
     panel({ .rect = f.rect, .bg = f.art == DiaryArt::PEN ? img::inv4::diary_night_pen : img::inv4::diary_night, .focus = f.focus, .zoom = f.zoom });
     screenArea(f.page);   // «перо царапает»: the pen stays in sight right of the editor
-    screen(sc::diary(std::move(lines)));
+    screen(sc::diary(std::move(lines))); screenArea({ 0.2978f, 0.25f, 0.3692f, 0.55f });
 }
 
 /// A narration box a third of the page wide, whatever the frame.

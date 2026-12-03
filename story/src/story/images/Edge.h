@@ -23,6 +23,7 @@ KN_IMAGE(edge, paper_real);           // E.5: inv1/paper with «я настоя�
 KN_IMAGE(edge, date_nika_street);     // E.6 per route
 KN_IMAGE(edge, date_mei_arrivals);
 KN_IMAGE(edge, phone_bed);            // E.1 IRL: his hand with the phone, morning, his bed
+KN_IMAGE(edge, phone_bed_swipe);   // E.1: he flicks Irina's night messages away unread
 KN_IMAGE(edge, phone_street);         // E.3/E.6 IRL: the same phone outside
 KN_IMAGE(edge, walk_call_nika);       // E.3 Nika: a walk through his city on a video call
 // Yara's day (docs/art/edge.md «Яра: день на барахолке»): her own outfit for the chapter, the black sports top
@@ -35,8 +36,7 @@ KN_IMAGE(edge, boxes_slip);           // his fingers go slack, the boxes slide
 KN_IMAGE(edge, boxes_fallen);         // the boxes at his feet, she looks back
 KN_IMAGE(edge, yara_snatch);          // she snatches his ringing phone
 KN_IMAGE(edge, yara_wink);            // Irina on the screen, the wink and «shh» to him
-KN_IMAGE(edge, yara_moan2);           // the moan into the camera, his palm on her belly
-KN_IMAGE(edge, palm_belly);           // close: his palm on her belly
+KN_IMAGE(edge, yara_cheek);           // cheek to cheek into Irina's call: «брат занят. мной.»
 KN_IMAGE(edge, irina_shock);          // Irina on the screen, mouth open
 KN_IMAGE(edge, yara_far);             // he jumped away, she laughs
 KN_IMAGE(edge, shawarma_napkins);     // she slides him a napkin and a marker
@@ -44,7 +44,7 @@ KN_IMAGE(edge, yara_draws);           // she draws him
 KN_IMAGE(edge, papik_draws);          // he draws her, the eyes on her waist
 KN_IMAGE(edge, napkins_close);        // the two drawings side by side
 KN_IMAGE(edge, napkin_pocket);        // she keeps his napkin
-KN_IMAGE(edge, garage_wide);          // the garage row, her painted door
+KN_IMAGE(edge, garage_wide);          // the garage row, Valera's box for rent
 KN_IMAGE(edge, garage_push);          // her palm on his chest, his back to the door
 KN_IMAGE(edge, garage_mark);          // she on tiptoes, the marker over his head
 KN_IMAGE(edge, garage_stripe);        // the white stripe, she caps the marker

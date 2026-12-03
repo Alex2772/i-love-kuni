@@ -1,1 +1,1 @@
-{"avoid": [], "anchors": {"yara": [0.25, 0.3], "papik": [0.6, 0.15]}}
+{"avoid": [], "anchors": {"yara": [0.4, 0.22], "papik": [0.68, 0.2]}}

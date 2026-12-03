@@ -2,6 +2,7 @@
 // with one page of Kuni's VN between. The fork by `papikBondToKuni` is not a choice: the «restart» button the player would
 // press at once, so Papik presses it himself. E.11 «Стикер» is cut (STORY.md «Открытые вопросы» 3): nothing survives.
 #include "Edge.h"
+#include <kn/EditorHint.h>
 #include "story/images/Edge.h"
 #include "story/images/Prologue.h"
 
@@ -118,8 +119,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     screen(sc::terminal({ "$ df -h /", edge::disk::DF_FULL, "$ du -h ~/Videos/* | sort -rh | head -1", edge::disk::DU_MOVIE }, 10));
     co_await narrate("И диск забит под ноль. Дневник писать некуда. Кинчик.", Point { 0.8f, 0.76f }, 0.36f);   // right of the du line, not on it (reader review w10 d, both readers); at 0.82 it ran off the page bottom
 
-    auto loop = edge::loopOf(L.bonds);
-    const bool held = std::holds_alternative<edge::LoopHeld>(loop);
+    // E.10а / E.10б: no choice, his bond decides (the restart is done by Papik himself, E.9)
+    const auto held = KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniRomance);
     if (held) {
         // remorse, shown and not told: he lays her log over his own good day, line by line
         page();
@@ -250,12 +251,12 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::edge::hug_tea, .focus = { 0.5f, 0.35f } });
         co_await narrate("Ни ночи, ни Веры. Он держит её и молчит: про свой хороший день ему сейчас не рассказать.", Point { 0.8f, 0.3f }, 0.32f);
         panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::edge::hug_tea, .focus = { 0.47f, 0.4f }, .zoom = 2.f });
-        co_await kuni(Say { .text = "эй. ты мне рубашку намочил.", .at = Point { 0.2f, 0.5f }, .width = 0.25f, .tailAt = Point { 0.4f, 0.6f } });
+        co_await kuni(Say { .text = "эй. ты мне рубашку намочил.", .at = Point { 0.2152f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.425f, 0.5f } });
         panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::edge::hug_tea_laugh, .focus = { 0.52f, 0.3f }, .zoom = 1.3f });   // «смеётся сквозь слёзы» on his face
         co_await narrate("Он смеётся сквозь слёзы.", Point { 0.17f, 0.88f }, 0.28f);
         L.apply(edge::LoopHeld {}, Point { 0.8f, 0.92f });
         rememberEvent<edge::LoopHeld>();   // «Он это запомнит.»
-        co_return loop;
+        co_return edge::LoopHeld {};
     }
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::edge::kitchen_door, .focus = { 0.5f, 0.35f } });
     co_await narrate("Куня пьёт чай одна. Он не заходит: ужинает у компа.", Point { 0.8485f, 0.1725f });
@@ -285,7 +286,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::edge::pc_cat_back_he, .focus = { 0.78f, 0.3f }, .zoom = 1.3f });
     co_await papik(Say { .text = "ну, починил же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.33f }, .tailAt = Point { 0.765f, 0.47f } });   // the trail stops before his chin: its circles on his eye read as glasses (reader review w10 d)
     L.apply(edge::LoopIgnored {});   // no toast: the player is the only one who knows what happened
-    co_return loop;
+    co_return edge::LoopIgnored {};
 }
 
 }   // namespace story

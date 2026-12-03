@@ -5,7 +5,18 @@
 /// Replaces interlude IV «Вторая» (ch5/CatDoor, Assistant, Second, WhiteDoor, Diary: the archive 05n-second.md).
 #include "story/events/Edge.h"
 
+namespace story::edge {
+/// His «доброе» at 08:40 was read at once (her log in E.9: «08:40 поставлю чай и сразу отвечу»); he sees it all day.
+inline constexpr const char* READ_AT_0840 = "прочитано 08:40";
+}
+
 namespace story::screens::edge {
+
+/// The chat with Kuni as he sees it all day: her last message of the night, his «доброе» under it, read at once (her log
+/// in E.9: «08:40 поставлю чай и сразу отвечу»). Built like every other chat: her name line, then his «вы».
+inline std::vector<kn::Notification> kuniChat() {
+    return { { .from = "Kuni~", .text = "доброй ночи ❤", .time = "02:12" }, { .from = "вы", .text = "доброе", .mine = true }, { "", story::edge::READ_AT_0840 } };
+}
 
 /// A phone: lock-screen time and messages (the art has an empty screen, the engine draws this on it).
 inline kn::Screen phone(AString time, std::vector<kn::Notification> messages) {
@@ -14,7 +25,7 @@ inline kn::Screen phone(AString time, std::vector<kn::Notification> messages) {
 
 /// A phone with a draft in the input line (the grey bottom bar): typed, not sent. `"⌫"` is the draft being erased.
 inline kn::Screen draft(AString time, AString text) {
-    return { .kind = kn::ScreenKind::PHONE, .title = std::move(time), .notifications = { { .from = "→ кунь", .text = "доброе", .mine = true }, { "", "прочитано 08:40" } },
+    return { .kind = kn::ScreenKind::PHONE, .title = std::move(time), .notifications = kuniChat(),
              .button = std::move(text) };
 }
 
@@ -45,8 +56,6 @@ inline kn::Screen terminal(std::vector<AString> lines, int rows = 10) {
 
 namespace story::edge {
 
-/// His «доброе» at 08:40 was read at once (her log in E.9: «08:40 поставлю чай и сразу отвечу»); he sees it all day.
-inline constexpr const char* READ_AT_0840 = "прочитано 08:40";
 
 /// The disk, one source for every screen that shows it («Перегиб», E.9): 466G, the movie takes exactly what was free, the
 /// diary gets 0 Б; `rm` gives the 86G back. The numbers have to add up (reader review: «11.2 ГБ свободно… Влезло»).
@@ -74,7 +83,7 @@ kn::Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5
 // Scenes in the order of the chapter (docs/chapters/05n-edge.md)
 kn::Scene<> edgeAlarm();                                                         // E.0 «03:14» (manga → …)
 kn::Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5);  // E.0б «Дневник не пишет» (… → VN)
-kn::Scene<> edgeMorning(edge::Route route);                                      // E.1 «Хорошее утро» (manga, Papik)
+kn::Scene<> edgeMorning(edge::Route route, bool sister);                                   // E.1 «Хорошее утро» (manga, Papik)
 kn::Scene<> edgeLap1();                                                          // E.2 round 1 (VN)
 kn::Scene<> edgeDate1(edge::Route route);                                        // E.3 «Свидание, часть 1» (manga)
 kn::Scene<> edgeLap2();                                                          // E.4 round 2 (VN)

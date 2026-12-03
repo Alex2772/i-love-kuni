@@ -107,7 +107,7 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
 
     // without the note the right name hides among look-alikes, all said «уверенно» (players: «невозможно выбрать
     // правильный вариант» when only «Сергеев» was offered); with the note it stands bare, written down
-    const bool noted = L.notes.has(Note::NIKA_SAVELIEV);
+    const auto noted = KN_WHY(L.notes.has(Note::NIKA_SAVELIEV));
     auto check = co_await choose<ch5::NikaCheck>(L, {
         { .text = "«Савельев»", .pick = ch5::CheckExact {}, .visible = noted },
         { .text = "«Не помню, прости»", .pick = ch5::CheckHonest {} },

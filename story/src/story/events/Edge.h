@@ -37,12 +37,8 @@ struct LoopHeld {
 struct LoopIgnored {
     static constexpr Delta delta { .papikBondToKuni = -1 };
 };
-using Loop = std::variant<LoopHeld, LoopIgnored>;   // no choice: the restart is done by Papik himself (E.9)
-
-[[nodiscard]] inline Loop loopOf(const Bonds& b) {
-    if (b.papikBondToKuni >= Thresholds::kuniRomance) return LoopHeld {};
-    return LoopIgnored {};
-}
+// no choice: the restart is done by Papik himself (E.9); papikBondToKuni ≥ Thresholds::kuniRomance holds her (edgeTaskManager)
+using Loop = std::variant<LoopHeld, LoopIgnored>;
 
 struct Result {
     Route route = Route::NIKA;

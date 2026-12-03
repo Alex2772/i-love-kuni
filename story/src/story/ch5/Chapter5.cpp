@@ -4,6 +4,7 @@
 // turn: Nika first in 7, Mei first in 8), Kuni again; the girls are not blocks of their own (author 2026-11-30).
 // The order of the phases: Papik (7, 8) | Kuni («тепло», her last diary entry) | Papik (9) | Kuni («На краю контекста»).
 #include "Scenes.h"
+#include "story/common/Scenes.h"
 
 using namespace kn;
 
@@ -19,7 +20,7 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
         ch5::Saturday saturday;
         // the paint shop with Yara is only for him who talked to her: «соц. неловкость» lost (or «…не. в телефон к Нике») = no
         // drive with her, no shop, no «последний штрих» (author 2026-11-26; story/tests/AirbrushTest.cpp)
-        if (L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
+        KN_IF(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
         r.saturday = std::move(saturday);
     }
     r.nikaCheck = co_await ch5Nika(L, ch4, inv3, r.cover);
@@ -39,13 +40,14 @@ Scene<> chapterSecondWeek(Ledger& L, const Ch4Result& ch4, Ch5Result& r) {
     if (r.saturday) {
         r.saturday->yara = co_await ch5Workshop(L, ch4);
         r.saturday->five = co_await ch5IrinaCar(L);
+        co_await irinaNightDraft();   // that night at her kitchen: the first resignation, erased (common/IrinaNights.cpp)
     }
     if (ch4.meiCalled()) {
         co_await ch5MeiGift();   // she gives before she asks (author 2026-12-01)
         r.meiAsk = co_await ch5MeiAsk(L);
     }
     // the check of chapter 7 opens the evening (papikBondToNika); its close is Kuni listening at the door at night
-    if (L.bonds.papikBondToNika >= Thresholds::nikaWatch) r.watch = co_await ch5NikaWatch(L);
+    KN_IF(L.bonds.papikBondToNika >= Thresholds::nikaWatch) r.watch = co_await ch5NikaWatch(L);
     co_await ch5Overdo(L);       // «снова с Никой переписываешься?»: after the laugh she heard through the door
     co_await ch5Dostoevsky(L);   // right before the note and «Тепло» («не знаю, что это»)
     r.note = co_await ch5Note(L, r.food, r.dentist, ch4.workshop() && L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));   // «бросила юрфак» he heard only at her table

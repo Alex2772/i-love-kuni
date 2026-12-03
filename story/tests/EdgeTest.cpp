@@ -209,11 +209,6 @@ TEST(Edge, TheForkIsByTheBondAndEachBranchHasItsOwnToast) {
         EXPECT_TRUE(w.toasts.empty()) << "nobody but the player knows what happened";
     }
     for (const auto& e : gErrors) ADD_FAILURE() << e;
-    for (int b = 0; b <= 10; ++b) {
-        story::Bonds bonds;
-        bonds.papikBondToKuni = b;
-        EXPECT_EQ(std::holds_alternative<story::edge::LoopHeld>(story::edge::loopOf(bonds)), b >= story::Thresholds::kuniRomance) << b;
-    }
 }
 
 /// With whom his day goes: the strongest bond, a tie goes to Nika then Yara, Mei only by being strictly ahead.

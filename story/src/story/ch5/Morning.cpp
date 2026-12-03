@@ -148,7 +148,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     // her thanks wide under the choker: his reaction got a page of its own (w29 c p69: in the small frame beside hers the
     // shout lay on his chin and his whole figure, three shifts inside it did not help)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::kitchen_shirt_bell, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
-    if (!L.name.playing()) {
+    KN_IF(!L.name.playing()) {
         co_await kuni(Say { .text = "спасибо.", .at = Point { 0.58f, 0.3f }, .tailAt = Point { 0.4f, 0.42f } });
         co_await narrate("Просто «спасибо». Без его имени. Ни правильного, ни запретного.", Point { 0.8f, 0.85f });
         co_return choker;

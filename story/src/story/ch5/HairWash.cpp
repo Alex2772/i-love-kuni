@@ -105,7 +105,7 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch5::bath_wash_lean, .focus = { 0.62f, 0.28f }, .zoom = 1.7f });   // her sly smile over his foam
     co_await kuni(Say { .text = "чё напрягся-то?", .at = Point { 0.775f, 0.1741f }, .tailAt = Point { 0.4875f, 0.35f } });   // left of her face, away from his
 
-    const bool stayAllowed = L.bonds.papikPerceivesKuniAsDaughter < Thresholds::stayBlockedDaughter;
+    const auto stayAllowed = KN_WHY(L.bonds.papikPerceivesKuniAsDaughter < Thresholds::stayBlockedDaughter);
     // by his foamy head, lower than her question: read after it
     if (!stayAllowed) co_await papik(Say { .text = "…иди спать, киса. Это ж ребёнок. Почти.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.6f }, .width = 0.28f, .tailAt = Point { 0.76f, 0.7f } });
 

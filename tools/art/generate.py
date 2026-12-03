@@ -328,7 +328,8 @@ def image_size(path):
 
 
 def aspect_for(w, h):
-    ratios = {"1:1": 1, "3:2": 1.5, "2:3": 2 / 3, "16:9": 16 / 9, "9:16": 9 / 16, "4:3": 4 / 3, "3:4": 0.75, "4:5": 0.8, "5:4": 1.25}
+    # 21:9 and 4:1 too: a 2.4:1 close-up asked as 16:9 came back redrawn in the wrong proportions (ch6/irina_hall_close3)
+    ratios = {"21:9": 21 / 9, "4:1": 4, "1:4": 0.25, "1:1": 1, "3:2": 1.5, "2:3": 2 / 3, "16:9": 16 / 9, "9:16": 9 / 16, "4:3": 4 / 3, "3:4": 0.75, "4:5": 0.8, "5:4": 1.25}
     return min(ratios, key=lambda k: abs(ratios[k] - w / h))
 
 

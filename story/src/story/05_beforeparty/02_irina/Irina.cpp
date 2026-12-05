@@ -46,7 +46,7 @@ Scene<> irinaDecides(Ledger& L) {
 
 }   // namespace
 
-Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
+Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
     music("daily");
     if (quit) co_await irinaDecides(L);   // the night before, shown; then the call, the next evening
     page(Transition::FADE);   // time passes (w14: through the black)
@@ -192,6 +192,7 @@ Scene<> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         co_await irina(Say { .text = "ещё месяц", .at = Point { 0.8f, 0.22f }, .tailAt = Point { 0.6125f, 0.4625f } });   // right, off its tail: the tail ended inside the balloon (TAILLESS, w20 e)
         co_await narrate("Оба знают, что не месяц. Оба не против.", Point { 0.2f, 0.64f }, 0.36f);   // wider and up: in English it ran off the page bottom (layout pass 1)
     }
+    co_return hood;
 }
 
 }   // namespace story

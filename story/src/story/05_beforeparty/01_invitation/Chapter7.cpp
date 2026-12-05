@@ -149,7 +149,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4,
     if (ch4.workshop()) {
         // 7.4 Irina: she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and opened up himself
         r.irinaQuit = irinaQuits(L);
-        co_await c7Irina(L, ch4, r.irinaQuit);
+        r.hood = co_await c7Irina(L, ch4, r.irinaQuit);
     }
     // 7.5 Yara calls about Valera's garage only if he went to the workshop and talked to her there (story/tests/AirbrushTest.cpp)
     KN_IF(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {

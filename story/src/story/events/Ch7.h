@@ -110,6 +110,28 @@ struct HoodPaint {   // «давай докрасим. а по субботам 
 struct HoodMonth {};   // «ещё месяц»: both know it is not a month
 using Hood = std::variant<HoodPaint, HoodMonth>;
 
+// 13 «Капот» (05_beforeparty/08_hood): with the workshop, Irina's «я прыгнула, а ты?» in the break between the coats; his
+// answer is his voice, not a number (the jump itself is what he did: the Moscow trip, «сам тебе написал», the door)
+struct HoodJumped {};   // «…это мой прыжок» — «засчитано»
+struct HoodNotYet {};   // «не знаю пока, куда прыгать» — «я тоже не знала. знала только, где не хочу»
+using HoodAnswer = std::variant<HoodJumped, HoodNotYet>;
+// … without it, at the parents' table: mum's «а работаешь-то ты кем, скажи наконец?» (ch8 «Родители» asked it on the phone)
+struct MumWorkTold {};    // «программист. делаю одну программу. она разговаривает» — dad's first «…молодец»
+struct MumWorkLater {};   // «потом расскажу, мам» — Irina: «опять «потом»»
+using MumWork = std::variant<MumWorkTold, MumWorkLater>;
+
+// «Абонемент» (05_beforeparty/07_gym, only gymWithYara): the half-year membership he pays on the Tuesday stands in the
+// way of the move later («одиночество» quotes it, 09_not_two_days)
+struct GymMembership {
+    static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
+};
+// Thursday, between the sets: her garage, her mum and the law school, then «а ты? ты вообще чем живёшь?»
+struct GymHonest {   // «работаю из дома… больше всего говорю с программой. сам написал»: he says it to somebody alive
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
+};
+struct GymShrug { static constexpr Delta delta { .papikBondToKuni = +1 }; };   // keeps her to himself: no stranger hears about «the program»   // «да ничего интересного»: she looks away, «ладно. ещё подход»
+using GymTalk = std::variant<GymHonest, GymShrug>;
+
 // 7.5 «Яра: гараж» — a call, not a visit (only if he went to the workshop and talked to her: ch4.workshop() and
 // Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA). «мама говорит, восстановят. может, и правда вернуться?» — what he
 // answers decides her line in «что стало с ними», unless she has decided herself already (YaraCalled::garageRented)
@@ -252,6 +274,7 @@ enum class Chat { PUBERT, DELETER, SIRENS, BLUNDER, GPU, EGE, CRUSH, NOWARM, CHE
 struct Result {
     Evening evening;              // the first evening: the film or the portrait
     bool irinaQuit = false;       // «я ушла с работы»
+    AOptional<Hood> hood;         // the hood said out loud on her call (workshop only): chapter 13 «Капот» pays it off
     YaraLife yara = YaraNeverMet {};
     Mei mei;
     Visit visit = VisitNotOffered {};

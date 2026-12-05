@@ -27,8 +27,8 @@ kn::Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7);
 kn::Scene<> chapterGym(Ledger& L, const Ch7Result& ch7);
 
 /// «Глава 13. Капот» (05_beforeparty/08_hood), every route: week 2 Wednesday. Irina and the hood if he went to the
-/// workshop (`ch4.workshop()`), lunch at his parents' without it.
-kn::Scene<> chapterHood(Ledger& L, const Ch4Result& ch4, const Ch7Result& ch7);
+/// workshop (`ch4.workshop()`), dinner at his parents' without it (mum remembers what he told her in ch5 «Родители»).
+kn::Scene<> chapterHood(Ledger& L, const Ch4Result& ch4, const Ch5Result& ch5, const Ch7Result& ch7);
 
 /// «Не на два дня» (05_beforeparty/09_not_two_days), no number: back from Moscow and nika ≥ Thresholds::nikaMoveTalk. Week 2
 /// Thursday evening: Nika's «приезжай ещё. только не на два дня», both bosses, the ticket for Saturday, he tells Kuni.

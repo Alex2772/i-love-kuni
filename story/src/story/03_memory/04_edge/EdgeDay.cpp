@@ -241,7 +241,7 @@ Scene<> edgeMorning(edge::Route route, bool sister) {
                                                     { .from = "Ирина", .text = "ладно, забей", .time = "02:20" } };
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::edge::phone_bed, .focus = { 0.46f, 0.42f }, .zoom = 1.9f });
         screen(sc::phone("08:41", night));
-        co_await papik(Say { .text = "Ир, потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.81f, 0.62f }, .width = 0.3f, .tailAt = Point { 0.66f, 0.84f } });
+        co_await papik(Say { .text = "кажется, старшую нужно поддержать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.81f, 0.62f }, .width = 0.3f, .tailAt = Point { 0.66f, 0.84f } });
         page();
         // the flick up, the motion lines say it; the girl's message comes in under it
         panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::edge::phone_bed_swipe, .focus = { 0.42f, 0.45f }, .zoom = 1.3f, .ignoreValidationErrors = true });

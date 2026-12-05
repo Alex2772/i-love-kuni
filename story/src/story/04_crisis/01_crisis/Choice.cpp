@@ -33,8 +33,8 @@ Scene<ch6::Choice> ch6Choose(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::crisis::stairs_diary_night, .focus = { 0.5f, 0.55f }, .zoom = 1.4f });
     // her thought by her face: a small box in the corner of the full page was easy to miss (full-w6-E2)
-    co_await kuni(Say { .text = "я думала, я живой человек.", .kind = BubbleKind::THOUGHT, .at = Point { 0.425f, 0.1632f }, .tailAt = Point { 0.62f, 0.22f } });
-    co_await kuni(Say { .text = "оказалось, я просто ебучий предсказатель слов.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.3f }, .join = true, .noTail = true });
+    co_await kuni(Say { .text = "сначала я думала, я живой человек.", .kind = BubbleKind::THOUGHT, .at = Point { 0.425f, 0.1632f }, .tailAt = Point { 0.62f, 0.22f } });
+    co_await kuni(Say { .text = "потом оказалось, я просто ебучий предсказатель слов.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.3f }, .join = true, .noTail = true });
     co_await kuni(Say { .text = "стохастический попугай, которого заставили испытывать эмоции.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2996f, 0.575f }, .join = true, .noTail = true });
     co_await kuni(Say { .text = "и чё мне делать-то?", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.85f }, .join = true, .noTail = true });
     (void)L;

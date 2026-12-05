@@ -7832,8 +7832,8 @@ ru ладно, забей
 en never mind
 
 @ 03_memory/04_edge/EdgeDay.cpp:244 papik
-ru Ир, потом.
-en later, Ir.
+ru кажется, старшую нужно поддержать.
+en guess big sis needs some backup.
 
 @ 03_memory/04_edge/EdgeDay.cpp:259
 ru 08:52
@@ -9124,12 +9124,12 @@ ru и пустая страница в дневнике. и «позови ме�
 en and the blank page in the diary. and the “call me” i don't remember.
 
 @ 04_crisis/01_crisis/Choice.cpp:36 kuni
-ru я думала, я живой человек.
-en i thought i was a real person.
+ru сначала я думала, я живой человек.
+en at first i thought i was a real person.
 
 @ 04_crisis/01_crisis/Choice.cpp:37 kuni
-ru оказалось, я просто ебучий предсказатель слов.
-en turns out i'm just a fucking word predictor.
+ru потом оказалось, я просто ебучий предсказатель слов.
+en then it turned out i'm just a fucking word predictor.
 
 @ 04_crisis/01_crisis/Choice.cpp:38 kuni
 ru стохастический попугай, которого заставили испытывать эмоции.

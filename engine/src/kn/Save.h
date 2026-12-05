@@ -23,6 +23,18 @@ struct SaveSlot {
     bool operator==(const SaveSlot&) const = default;
 };
 
+/// `a` and `b` lie on one path through the story: the choices of one start the choices of the other. A save of
+/// another playthrough (the player went back and chose otherwise) is not on the path of this one.
+[[nodiscard]] bool onOnePath(const Position& a, const Position& b);
+
+/// The chapter saves (Persist::chapterSaves) of the playthrough at `here`, in the order the story reaches them: the
+/// ones behind it and the ones ahead of it after a jump back. Another playthrough's chapters are not among them.
+[[nodiscard]] std::vector<std::pair<AString, SaveSlot>> chaptersOnPath(const std::vector<std::pair<AString, SaveSlot>>& saves,
+                                                                       const Position& here);
+
+/// A manual slot keeps `here` or a later point of the same path: going back from `here` loses nothing.
+[[nodiscard]] bool savedAtOrBeyond(const std::map<unsigned, SaveSlot>& slots, AStringView entry, const Position& here);
+
 /// What a click shows, as a number that survives a rebuild and a story edit elsewhere: the newest text box (its source
 /// file, speaker and text) and the panels of the page (an art-only click has no text box of its own). A chapter card is
 /// its title. The key of Persist::seen.
@@ -44,9 +56,12 @@ struct Settings {
 struct Persist {
     static constexpr unsigned SLOTS_PER_PAGE = 6;
     static constexpr unsigned SLOT_PAGES = 5;
+    static constexpr unsigned SLOTS = SLOTS_PER_PAGE * SLOT_PAGES;
 
     AOptional<SaveSlot> autosave;
     std::map<unsigned, SaveSlot> slots;   // 1-based slot number
+    /// The first empty slot; none when all the SLOTS are taken.
+    [[nodiscard]] AOptional<unsigned> freeSlot() const;
     /// A save at the start of every chapter, made by the game itself, in its own list (never in the manual slots).
     /// Key: the chapter card title; the value is rewritten every time that chapter starts.
     std::vector<std::pair<AString, SaveSlot>> chapterSaves;

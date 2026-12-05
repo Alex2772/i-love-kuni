@@ -95,12 +95,17 @@ void GameWindow::showMenu() {
     }
     menu->addView(ui::mangaButton(mFont, tr("Новая игра"), [this] { throughBlack([this] { newGame(); }); }));
     if (!mPersist.slots.empty()) menu->addView(ui::mangaButton(mFont, tr("Загрузить"), [this] { showSaveLoad(false); }));
-    if (!mPersist.chapterSaves.empty()) menu->addView(ui::mangaButton(mFont, tr("Главы"), [this] { showChapters(); }));
+    if (!chaptersOnPath(mPersist.chapterSaves, pathHere()).empty()) menu->addView(ui::mangaButton(mFont, tr("Главы"), [this] { showChapters(); }));
     for (const auto& x : mConfig.menuExtras) {
         if (!mPersist.unlocks.contains(x.unlock)) continue;   // a fresh machine sees none of them
         menu->addView(ui::mangaButton(mFont, tr(x.label), [this, entry = x.entry] { throughBlack([this, entry] { newGame(entry); }); }));
     }
     menu->addView(ui::mangaButton(mFont, tr("Концовки и достижения"), [this] { showEndings(); }));
+    // the board the server gave last (others.json): only a player who has sent a playthrough or checked in has one (the
+    // deal of docs/ANALYTICS.md)
+    if (stats::available() && mStats && mStats->response()) {
+        menu->addView(ui::mangaButton(mFont, tr("Глобальная статистика"), [this] { showOthers([this] { showMenu(); }); }));
+    }
     menu->addView(ui::mangaButton(mFont, tr("Настройки"), [this] { showSettings(); }));
     if (!mLastError.empty()) {
         menu->addView(AText::fromString(tr("Ошибка в сюжете:") + " " + AString(mLastError)) AUI_OVERRIDE_STYLE {
@@ -143,20 +148,27 @@ void GameWindow::showWelcome() {
 void GameWindow::showChapters() {
     mState = "chapters";
     _<AViewContainer> list = Vertical {};
-    const auto& saves = mPersist.chapterSaves;
-    for (auto it = saves.begin(); it != saves.end(); ++it) {
-        const auto& [title, slot] = *it;
-        // a chapter renumbered since: the save written later stands for it (the next pass through the card leaves one)
-        const auto same = [name = chapterName(title)](const auto& s) { return chapterName(s.first) == name; };
-        if (std::any_of(std::next(it), saves.end(), same)) continue;
-        list->addView(ui::mangaButton(mFont, tr(title), [this, slot = slot, title = title] {
-            throughBlack([this, slot, title] {
-                if (!load(slot, title)) showMenu();
-            });
+    const auto here = pathHere();
+    for (const auto& [title, slot] : chaptersOnPath(mPersist.chapterSaves, here)) {
+        // the chapters past the current point after a jump back, as the history marks its pages
+        const bool ahead = slot.position.steps > here.steps;
+        list->addView(ui::mangaButton(mFont, ahead ? tr(title) + " — " + tr("впереди") : tr(title), [this, slot = slot, title = title] {
+            confirmRollback(slot.position,
+                            [this, slot, title] {
+                                throughBlack([this, slot, title] {
+                                    if (!load(slot, title)) showMenu();
+                                });
+                            },
+                            [this] { showChapters(); });
         }));
     }
     list->addView(ui::mangaButton(mFont, tr("Назад"), [this] { mFromGame ? showGameMenu() : showMenu(); }));
     setOverlay(Stacked { ui::centeredScroll(list) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { ui::SHADE } });
+}
+
+Position GameWindow::pathHere() const {
+    if (mFromGame && inGame()) return pathEnd().position;
+    return mPersist.autosave ? mPersist.autosave->position : Position {};
 }
 
 void GameWindow::showEndings() {
@@ -403,6 +415,7 @@ void GameWindow::showCredits(const CreditsArgs& args) {
 }
 
 void GameWindow::showEnding(const EndingArgs& ending) {
+    const bool dump = mState == "dump";
     mState = "ending";
     stopSkip();
     const bool skipWasOpen = mPersist.skipUnlocked();
@@ -428,6 +441,10 @@ void GameWindow::showEnding(const EndingArgs& ending) {
     // the play statistics (docs/ANALYTICS.md): a real ending finishes the session; a pseudo one goes back to a choice
     const bool counted = recording() && mStats->log().live() && !ending.pseudo && !ending.title.empty();
     if (!counted) {
+        // `--edit`, a sandbox, the extras: nothing is sent, but the board the server gave last (others.json) is still
+        // there to look at — the whole of it, there is no session of this playthrough to filter by
+        mEndingCard->others = !dump && !ending.pseudo && !ending.title.empty() && stats::available() && mStats &&
+                              mStats->response().hasValue();
         showEndingCard();
         return;
     }
@@ -465,7 +482,9 @@ void GameWindow::showEndingCard() {
             mFont, FontSize { 32_pt }, TextColor { AColor::WHITE }, ATextAlign::CENTER, Expanding { 1, 0 },
             Margin { 4_dp, 0, 24_dp, 0 } },
     } AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, Padding { 0, 24_dp } };
-    if (others) card->addView(Centered { ui::mangaButton(mFont, tr("Что выбрали другие"), [this] { showOthers(); }) });
+    if (others) card->addView(Centered { ui::mangaButton(mFont, tr("Глобальная статистика"), [this] {
+        showOthers([this] { showEndingCard(); });
+    }) });
     card->addView(Centered { ui::mangaButton(mFont, tr("В меню"), [this, firstEnding] {
         if (firstEnding) showSkipUnlocked([this] { showMenu(); });
         else showMenu();
@@ -492,6 +511,39 @@ void GameWindow::showConfirm(AString question, std::function<void()> onYes, std:
         Centered { ui::mangaButton(mFont, tr("Нет"), std::move(onNo)) },
     } AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, Padding { 0, 24_dp } } } AUI_OVERRIDE_STYLE {
         Expanding(), BackgroundSolid { ui::SHADE } });
+}
+
+void GameWindow::confirmRollback(const Position& to, std::function<void()> go, std::function<void()> stay) {
+    if (!inGame()) {
+        go();
+        return;
+    }
+    const auto end = pathEnd();
+    // forward along the path, or back past no choice: the same pages come again, nothing to lose
+    const bool back = to.steps < mDirector.position().steps && to.choices.size() < end.position.choices.size();
+    if (!back || savedAtOrBeyond(mPersist.slots, mEntry, end.position)) {
+        go();
+        return;
+    }
+    mState = "confirm";
+    mConfirmNo = stay;
+    _<AViewContainer> body = Vertical {
+        dialogText(mFont, tr("Это прохождение не сохранено. Если изменить выборы, его главы пропадут из «Глав» и "
+                             "истории. Сохранить его?")),
+    } AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, Padding { 0, 24_dp } };
+    if (const auto slot = mPersist.freeSlot()) {
+        // the far end of the path, not the page the menu is open on: a jump back before this one left pages ahead
+        const auto shot = mFuture.empty() ? mShot : nullptr;
+        body->addView(Centered { ui::mangaButton(mFont, tr("Сохранить в слот") + " " + AString::number(*slot), [this, slot = *slot, end, shot, go] {
+            writeSlot(slot, end, shot);
+            go();
+        }) });
+    } else {
+        body->addView(Centered { ui::mangaButton(mFont, tr("Сохранить…"), [this] { showSaveLoad(true); }) });
+    }
+    body->addView(Centered { ui::mangaButton(mFont, tr("Вернуться без сохранения"), std::move(go)) });
+    body->addView(Centered { ui::mangaButton(mFont, tr("Отмена"), std::move(stay)) });
+    setOverlay(Centered { body } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { ui::SHADE } });
 }
 
 void GameWindow::showNotice(AString text, std::function<void()> onOk, AString path) {

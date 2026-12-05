@@ -23,6 +23,10 @@ AString lineText(const Bubble& b) {
 }
 }   // namespace
 
+void GameWindow::rollbackToPage(size_t index, const Position& at) {
+    confirmRollback(at, [this, index] { throughBlack([this, index] { jumpToPage(index); }); }, [this] { showHistory(); });
+}
+
 void GameWindow::showHistory() {
     mState = "history";
     const auto pages = history();
@@ -74,7 +78,7 @@ void GameWindow::showHistory() {
             if (pages[lo].minigameBy == kn::MinigameBy::KUNI) {
                 // the player plays for her (the tic-tac-toe): one card of her interludes, signed with her name
                 auto card = kuniCard(head, { name + " (" + tr("Куни") + ")" });
-                connect(card->clicked, this, [this, lo] { throughBlack([this, lo] { jumpToPage(lo); }); });
+                connect(card->clicked, this, [this, lo, at = pages[lo].start] { rollbackToPage(lo, at); });
                 if (here) currentCard = card;
                 list->addView(card);
                 continue;
@@ -95,13 +99,13 @@ void GameWindow::showHistory() {
                     on_state::Hovered { BackgroundSolid { ahead ? AColor(0.7f, 0.7f, 0.71f) : ui::PAPER_HOVER } },
                     on_state::Activated { BackgroundSolid { ahead ? AColor(0.6f, 0.6f, 0.62f) : ui::PAPER_PRESSED } },
                 };
-                connect(card->clicked, this, [this, lo] { throughBlack([this, lo] { jumpToPage(lo); }); });
+                connect(card->clicked, this, [this, lo, at = pages[lo].start] { rollbackToPage(lo, at); });
                 if (here) currentCard = card;
                 list->addView(card);
                 continue;
             }
             auto card = ui::win95Card(head, name + " (" + tr("Игрок") + ")", here);
-            connect(card->clicked, this, [this, lo] { throughBlack([this, lo] { jumpToPage(lo); }); });
+            connect(card->clicked, this, [this, lo, at = pages[lo].start] { rollbackToPage(lo, at); });
             if (here) currentCard = card;
             list->addView(card AUI_OVERRIDE_STYLE { Padding { 8_dp, 12_dp }, Margin { 4_dp, 0 }, Expanding { 1, 0 } });
             continue;
@@ -118,7 +122,7 @@ void GameWindow::showHistory() {
             std::vector<AString> lines;
             for (const auto& line : page.lines) lines.push_back(shown(lineText(line)));
             auto card = kuniCard(head, lines);
-            connect(card->clicked, this, [this, i] { throughBlack([this, i] { jumpToPage(i); }); });
+            connect(card->clicked, this, [this, i, at = pages[i].start] { rollbackToPage(i, at); });
             if (i == current) currentCard = card;
             list->addView(card);
             continue;
@@ -143,7 +147,7 @@ void GameWindow::showHistory() {
             on_state::Hovered { BackgroundSolid { future ? AColor(0.7f, 0.7f, 0.71f) : ui::PAPER_HOVER } },
             on_state::Activated { BackgroundSolid { future ? AColor(0.6f, 0.6f, 0.62f) : ui::PAPER_PRESSED } },
         };
-        connect(card->clicked, this, [this, i] { throughBlack([this, i] { jumpToPage(i); }); });
+        connect(card->clicked, this, [this, i, at = pages[i].start] { rollbackToPage(i, at); });
         if (i == current) currentCard = card;
         list->addView(card);
     }

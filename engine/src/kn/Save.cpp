@@ -3,6 +3,7 @@
 
 #include <AUI/Logging/ALogger.h>
 
+#include <algorithm>
 #include <array>
 #include <charconv>
 #include <string_view>
@@ -57,6 +58,38 @@ const Bubble* newestBubble(const Page& page) {
 AString number(float v) { return AString::number(int(v * 1000.f + 0.5f)); }   // permille, no locale issues
 float fromNumber(AStringView v) { return float(v.toIntOrException()) / 1000.f; }
 }   // namespace
+
+bool onOnePath(const Position& a, const Position& b) {
+    const auto& [shorter, longer] = std::minmax(a.choices, b.choices, [](const auto& x, const auto& y) { return x.size() < y.size(); });
+    return std::equal(shorter.begin(), shorter.end(), longer.begin());
+}
+
+std::vector<std::pair<AString, SaveSlot>> chaptersOnPath(const std::vector<std::pair<AString, SaveSlot>>& saves,
+                                                         const Position& here) {
+    std::vector<std::pair<AString, SaveSlot>> path;
+    for (auto it = saves.begin(); it != saves.end(); ++it) {
+        // a chapter renumbered since: the save written later stands for it (the next pass through the card leaves one)
+        const auto same = [name = chapterName(it->first)](const auto& s) { return chapterName(s.first) == name; };
+        if (std::any_of(std::next(it), saves.end(), same)) continue;
+        if (onOnePath(it->second.position, here)) path.push_back(*it);
+    }
+    std::ranges::stable_sort(path, {}, [](const auto& s) { return s.second.position.steps; });
+    return path;
+}
+
+bool savedAtOrBeyond(const std::map<unsigned, SaveSlot>& slots, AStringView entry, const Position& here) {
+    return std::ranges::any_of(slots, [&](const auto& s) {
+        const auto& slot = s.second;
+        return slot.entry == entry && slot.position.steps >= here.steps && onOnePath(slot.position, here);
+    });
+}
+
+AOptional<unsigned> Persist::freeSlot() const {
+    for (unsigned n = 1; n <= SLOTS; ++n) {
+        if (!slots.contains(n)) return n;
+    }
+    return std::nullopt;
+}
 
 uint64_t seenKey(const Page& page) {
     if (page.chapterTitle) return fnv(fnv(FNV_BASIS, "card"), page.chapterTitle->toStdString());

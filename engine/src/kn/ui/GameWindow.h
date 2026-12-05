@@ -140,8 +140,12 @@ public:
     /// The minigame waiting under the game menu (a fight, the table), shown under its sky; the race has no sky.
     [[nodiscard]] _<AView> pausedMinigame() const;
     void showHistory();
+    /// A page of the history clicked: back to it (confirmRollback first).
+    void rollbackToPage(size_t index, const Position& at);
     void showSaveLoad(bool save);
-    void showChapters();   // the saves the game makes itself at the start of every chapter
+    void showChapters();   // the saves the game makes itself at the start of every chapter, of this playthrough
+    /// The point of the playthrough «Главы» are of: the far end of the one played, or the autosave from the main menu.
+    [[nodiscard]] Position pathHere() const;
     /// The endings and achievements of GameConfig: the opened ones by name, the rest «?».
     void showEndings();
     void saveChapterStart();
@@ -156,6 +160,9 @@ public:
     /// Index of the current page in history().
     [[nodiscard]] size_t currentPage() const;
     bool jumpToPage(size_t index);
+    /// Back to `to` by `go`: when that passes a choice and the playthrough is in no manual slot, asks first whether to
+    /// save it (another choice there would leave it nowhere); `stay` is the «Отмена».
+    void confirmRollback(const Position& to, std::function<void()> go, std::function<void()> stay);
 
     bool saveTo(unsigned slot);
     bool loadFrom(unsigned slot);
@@ -169,8 +176,14 @@ public:
     [[nodiscard]] const Persist& persist() const noexcept { return mPersist; }
     /// The play statistics (docs/ANALYTICS.md): the session being played and the answers of the server.
     [[nodiscard]] const _<StatsClient>& stats() const noexcept { return mStats; }
-    /// «Что выбрали другие»: the choices of the last session and how the other players chose there.
-    void showOthers();
+    /// «Глобальная статистика»: the choices of the last session and how the other players chose there.
+    /// `back`: where «Назад» and Esc go (the ending card, the main menu); kept for the re-entries of the screen.
+    void showOthers(std::function<void()> back);
+    void showOthers() { showOthers(mOthersBack); }
+    /// «Назад» of the screen (and Esc): the sound and the sky back as they were, then where it was opened from.
+    void leaveOthers();
+    /// data/stats/catalog.json: the choices the board may show, read once.
+    [[nodiscard]] const stats::Catalog& choiceCatalog();
     /// The running entry is a menu extra: it must not write the autosave.
     [[nodiscard]] bool isExtra() const;
 
@@ -243,6 +256,9 @@ private:
     bool mClickSeen = false;      // the click on screen had been shown before it came now
     bool mMouse = false;          // the last press was a mouse click, not a tap: «Пропуск (ctrl)»
     void skipTick();
+    /// Ctrl and Tab skip only when they are not someone else's: no overlay over the page (the redraw window, a menu)
+    /// and no text box with the caret, where Ctrl moves by words and Tab is typed.
+    [[nodiscard]] bool skipKeysFree() const;
     void updateSkipButton();
     /// The buttons of the quick menu strip in the current language.
     void updateHud();
@@ -261,6 +277,14 @@ private:
     bool mFromGame = false;        // the current screen was opened from the game menu
     std::deque<PageRecord> mFuture;   // pages after the current one, kept after jumping back in history
     size_t mSeenPages = 0;
+    /// The furthest point of the playthrough: the current one, or the last page ahead after a jump back.
+    struct PathEnd {
+        Position position;
+        std::vector<PageRecord> pages;   // the history up to it
+    };
+    [[nodiscard]] PathEnd pathEnd() const;
+    /// A manual save of `at` into `slot`, with `shot` (may be null) as its thumbnail.
+    void writeSlot(unsigned slot, const PathEnd& at, const _<AImage>& shot);
     _<AImage> mShot;               // the page as it was when the game menu opened; becomes a save thumbnail
     unsigned mSlotPage = 0;        // page of the save/load grid
     std::function<void()> mConfirmNo;   // Esc on a confirmation
@@ -282,7 +306,7 @@ private:
     void restartRace();   // the game menu over a race: «Перезапустить заезд»
     void showTicTacToe(const TicTacToeArgs& args);   // kn::ticTacToe: the minigame over the whole window   // kn::ChoiceFrom::PLAYER: a Windows 95 dialog
     void showEnding(const EndingArgs& ending);
-    /// The ending card itself (showEnding stores the ending first): «Что выбрали другие» on it once the session went.
+    /// The ending card itself (showEnding stores the ending first): «Глобальная статистика» on it once the session went.
     void showEndingCard();
     struct EndingCardArgs {
         EndingArgs ending;
@@ -290,7 +314,9 @@ private:
         bool others = false;        // the session went to the server: its stats screen can be opened
     };
     AOptional<EndingCardArgs> mEndingCard;
-    bool mOthersShowAll = false;   // «Что выбрали другие»: false = only the choices this playthrough met (default, no spoilers), true = the whole board
+    std::function<void()> mOthersBack;
+    AOptional<stats::Catalog> mCatalog;   // «Глобальная статистика»: where it goes back to
+    bool mOthersShowAll = false;   // «Глобальная статистика»: false = only the choices this playthrough met (default, no spoilers), true = the whole board
     /// sendStats is off: the ending asks to send this one playthrough, `then` with the answer.
     void showStatsOffer(std::function<void(bool)> then);
 

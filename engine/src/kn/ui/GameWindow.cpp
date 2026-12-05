@@ -1,10 +1,12 @@
 #include "GameWindow.h"
 
+#include <AUI/View/AAbstractTypeable.h>
 #include <AUI/Util/UIBuildingHelpers.h>
 #include <AUI/View/ASpacerExpanding.h>
 #include <AUI/Logging/ALogger.h>
 #include <AUI/Image/png/PngImageLoader.h>
 #include <AUI/IO/AFileOutputStream.h>
+#include <AUI/Platform/AProcess.h>
 
 #include <chrono>
 #include <ctime>
@@ -20,6 +22,7 @@
 #include "kn/ui/RaceView.h"
 #include "kn/ui/ClickerView.h"
 #include "kn/ui/CreditsView.h"
+#include "kn/ui/RedrawDialog.h"
 #include "kn/ui/TicTacToeView.h"
 #include "kn/ui/Widgets.h"
 
@@ -90,6 +93,7 @@ GameWindow::GameWindow(GameConfig config)
         AString status = "written: " + AString::number(int(report.changed)) + " calls";
         if (report.changed == 0 && report.warnings.empty()) status = "up to date";
         if (!report.warnings.empty()) status += ", " + AString::number(int(report.warnings.size())) + " warnings (see log)";
+        if (!report.pending.empty()) status += ", " + AString::number(int(report.pending.size())) + " NOT written: out/edit_pending.txt";
         ALogger::info(LOG_TAG) << "edit: " << status;
         mGame->setEditStatus(status);
     });
@@ -104,6 +108,7 @@ GameWindow::GameWindow(GameConfig config)
     });
     connect(keyDown, [this](AInput::Key key) {
         mStats->log().touch(StatsClient::Clock::now());
+        if ((key == AInput::TAB || key == AInput::LCONTROL || key == AInput::RCONTROL) && !skipKeysFree()) return;
         if (key == AInput::TAB) {
             if (mSkipToggled) stopSkip();
             else startSkip(true);
@@ -118,7 +123,7 @@ GameWindow::GameWindow(GameConfig config)
         else if (mState == "game" || mState == "choice" || mState == "minigame") openGameMenu();
         else if (mState == "game_menu") closeGameMenu();
         else if (mState == "confirm" && mConfirmNo) mConfirmNo();
-        else if (mState == "others") showEndingCard();
+        else if (mState == "others") leaveOthers();
         else if (mState == "history" || mState == "save" || mState == "load" || mState == "settings" ||
                  mState == "endings") back();
     });
@@ -327,6 +332,40 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
     return true;
 }
 
+namespace {
+/// The editor: $KN_IDE, else the first VS Code of $PATH. Called as `<ide> --reuse-window --goto <file>:<line>`: the file
+/// opens as a tab of the window already there, not in a new one.
+AOptional<APath> ideLauncher() {
+    if (auto env = std::getenv("KN_IDE"); env && *env) return APath(env);
+    auto path = std::getenv("PATH");
+    if (!path) return std::nullopt;
+    for (AStringView name : { "code", "code-insiders", "codium" }) {
+        for (const auto& dir : AString(path).split(':')) {
+            if (auto exe = APath(dir) / AString(name); exe.isRegularFileExists()) return exe;
+        }
+    }
+    return std::nullopt;
+}
+
+/// `origin` = `story/src/ch7/Bridge.cpp:42` (Panel::origin, Bubble::origin): the IDE opens the file on that line.
+void openInIde(AStringView origin) {
+#ifndef __EMSCRIPTEN__   // no `--edit` in the browser
+    const auto colon = origin.rfind(':');
+    if (colon == AStringView::NPOS) return;
+    auto ide = ideLauncher();
+    if (!ide) {
+        ALogger::warn(LOG_TAG) << "edit: no IDE to open " << origin << ": install VS Code or set KN_IDE";
+        return;
+    }
+    auto file = edit::repositoryRoot() / AString(origin.substr(0, colon));
+    AProcess::create({ .executable = *ide,
+                       .args = AProcess::ArgStringList { { "--reuse-window", "--goto",
+                                                           file + ":" + AString(origin.substr(colon + 1)) } } })
+        ->run(ASubProcessExecutionFlags::DETACHED);
+#endif
+}
+}   // namespace
+
 /// `--edit` only (Debug): the panels around the page are never built for the game itself.
 void GameWindow::buildEditPanels() {
     auto sidebar = _new<ui::EditSidebar>("Page Overview");
@@ -350,6 +389,19 @@ void GameWindow::buildEditPanels() {
     toolbar AUI_OVERRIDE_STYLE { MinSize { {}, 80_dp } };
     mGameRow->addView(0, moments);
     mGameRow->addView(sidebar);
+    connect(mGame->sourceRequested, this, [](const AString& origin) { openInIde(origin); });
+    connect(mGame->redrawRequested, this, [this](const GameView::RedrawRequest& r) {
+        setOverlay(_new<ui::RedrawDialog>(ui::RedrawDialog::Args {
+            .id = r.id,
+            .previous = r.previous,
+            .aspect = r.aspect,
+            .onClose = [this] {
+                setOverlay(nullptr);
+                mGame->focus();
+            },
+            .onReplaced = [this](const AString& id) { mGame->reloadImage(id); },
+        }));
+    });
     mGameColumn->addView(0, status);
     mGameColumn->addView(toolbar);
 }
@@ -357,6 +409,7 @@ void GameWindow::buildEditPanels() {
 void GameWindow::setEditMode(bool on) {
     if (on && !mEdit) buildEditPanels();
     mEdit = on;
+    edit::recordCallers(on);   // the panels built from now on know who called their helper (kn/edit/Callers.h)
     mGame->setEditMode(on);
 }
 
@@ -422,8 +475,13 @@ void GameWindow::stopSkip() {
     updateSkipButton();
 }
 
+bool GameWindow::skipKeysFree() const {
+    if (mOverlay->getVisibility() == Visibility::VISIBLE) return false;
+    return !_cast<AAbstractTypeable>(getFocusedView());
+}
+
 void GameWindow::skipTick() {
-    const bool held = AInput::isKeyDown(AInput::LCONTROL) || AInput::isKeyDown(AInput::RCONTROL);
+    const bool held = skipKeysFree() && (AInput::isKeyDown(AInput::LCONTROL) || AInput::isKeyDown(AInput::RCONTROL));
     if (!mSkipToggled && !held) {
         stopSkip();
         return;
@@ -598,12 +656,16 @@ void GameWindow::captureShot() {
 
 bool GameWindow::saveTo(unsigned slot) {
     if (!inGame()) return false;
-    const auto& pages = mDirector.pages();
-    AString label = tr("стр.") + " " + AString::number(pages.size());
-    if (!pages.back().chapter.empty()) label = tr(pages.back().chapter) + " · " + label;
+    writeSlot(slot, { .position = mDirector.position(), .pages = mDirector.pages() }, mShot);
+    return true;
+}
+
+void GameWindow::writeSlot(unsigned slot, const PathEnd& at, const _<AImage>& shot) {
+    AString label = tr("стр.") + " " + AString::number(at.pages.size());
+    if (!at.pages.empty() && !at.pages.back().chapter.empty()) label = tr(at.pages.back().chapter) + " · " + label;
     mPersist.slots[slot] = SaveSlot {
         .entry = mEntry,
-        .position = mDirector.position(),
+        .position = at.position,
         .time = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
                     .count(),
         .label = std::move(label),
@@ -612,13 +674,18 @@ bool GameWindow::saveTo(unsigned slot) {
     mPersist.store();
     auto thumb = Persist::thumbnail(slot);
     try {
-        if (mShot) PngImageLoader::save(AFileOutputStream(thumb), *mShot);
+        if (shot) PngImageLoader::save(AFileOutputStream(thumb), *shot);
         else if (thumb.isRegularFileExists()) thumb.removeFile();
         persistSaves();
     } catch (const AException& e) {
         ALogger::warn(LOG_TAG) << "can't write " << thumb << ": " << e;
     }
-    return true;
+}
+
+GameWindow::PathEnd GameWindow::pathEnd() const {
+    // after a jump back the playthrough goes on past the current page: its far end is the start of its last page
+    if (mFuture.empty()) return { .position = mDirector.position(), .pages = mDirector.pages() };
+    return { .position = mFuture.back().start, .pages = history() };
 }
 
 bool GameWindow::loadFrom(unsigned slot) {

@@ -60,6 +60,9 @@ public:
 
     /// Drops everything not in `keep`, loads in flight included.
     void retainOnly(const std::set<AString>& keep);
+    /// Drops image `id` in every tone (a load in flight included): the next `get` reads the file again. `--edit` after
+    /// the art of a panel was redrawn (ui::RedrawDialog).
+    void forget(const AString& id);
 
     /// Decoded entry without touching the GPU (size and layout are known after preload), nullptr if not loaded.
     [[nodiscard]] const Entry* peek(const AString& key) const;

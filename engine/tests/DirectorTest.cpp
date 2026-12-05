@@ -5,6 +5,8 @@
 #include "kn/Director.h"
 #include "kn/Registry.h"
 #include "kn/Save.h"
+#include "kn/edit/Callers.h"
+#include "kn/edit/SourceEdit.h"
 
 using namespace kn;
 
@@ -1109,4 +1111,71 @@ TEST(Director, PauseThemeMusicIsThere) {
     for (const AString id : { AString(ui::CALM_PAUSE.music), AString(ui::BLOODY_PAUSE.music) }) {
         EXPECT_TRUE(musicLength(id)) << id;
     }
+}
+
+// `--edit` writes a drag of a panel made by a helper at the helper's call: a Retouch there reframes the panel of that
+// call (kn/edit/SourceEdit.h), and the panel knows the chain of calls that made it (kn/edit/Callers.h).
+namespace {
+int gAwaitLine = 0;
+int gPlainLine = 0;
+
+Scene<> twoPanels() {
+    panel({ .rect = { 0, 0, 1, 0.5f }, .zoom = 1.5f });
+    co_await narrate("a");
+    panel({ .rect = { 0, 0.5f, 1, 0.5f } });
+    co_await narrate("x");
+}
+
+void plainPanel(float y) { panel({ .rect = { 0, y, 1, 0.5f } }); }
+
+Scene<> retouchedStory() {
+    page();
+    gAwaitLine = __LINE__; co_await twoPanels().retouch({ .panel = 1, .focus = Point { 0.2f, 0.3f }, .zoom = 2.f });
+    page();
+    gPlainLine = __LINE__; plainPanel(0.5f); retouch({ .zoom = 3.f });
+    co_await narrate("y");
+}
+}   // namespace
+
+TEST(Director, RetouchReframesThePanelOfItsCall) {
+    Director d;
+    d.start(retouchedStory);
+    d.advance();
+    ASSERT_EQ(d.page().panels.size(), 2u);
+    const auto& untouched = d.page().panels[0];
+    EXPECT_FLOAT_EQ(untouched.zoom, 1.5f);
+    EXPECT_TRUE(untouched.retouchOrigin.empty());
+    const auto& framed = d.page().panels[1];
+    EXPECT_EQ(framed.sceneOrdinal, 1);
+    EXPECT_FLOAT_EQ(framed.zoom, 2.f);
+    EXPECT_FLOAT_EQ(framed.focus.x, 0.2f);
+    EXPECT_FLOAT_EQ(framed.story.zoom, 1.f) << "the story value stays what the panel() line gave";
+    EXPECT_TRUE(framed.retouchOrigin.contains("DirectorTest.cpp:")) << framed.retouchOrigin;
+
+    d.advance();
+    ASSERT_EQ(d.page().panels.size(), 1u);
+    EXPECT_FLOAT_EQ(d.page().panels[0].zoom, 3.f);
+    EXPECT_FLOAT_EQ(d.page().panels[0].story.zoom, 1.f);
+}
+
+TEST(Director, PanelKnowsTheCallsThatMadeIt) {
+    kn::edit::recordCallers(true);
+    AUI_DEFER { kn::edit::recordCallers(false); };
+    Director d;
+    d.start(retouchedStory);
+    d.advance();
+    const auto awaited = kn::edit::callersOf(d.page().panels[1].callers, kn::edit::repositoryRoot());
+    ASSERT_FALSE(awaited.empty());
+    EXPECT_TRUE(awaited.front().awaited);
+    EXPECT_EQ(awaited.front().file, "engine/tests/DirectorTest.cpp");
+    EXPECT_EQ(awaited.front().line, gAwaitLine);
+
+    d.advance();
+    const auto plain = kn::edit::callersOf(d.page().panels[0].callers, kn::edit::repositoryRoot());
+    ASSERT_FALSE(plain.empty());
+    EXPECT_FALSE(plain.front().awaited);
+    EXPECT_EQ(plain.front().callee, "plainPanel");
+    EXPECT_EQ(plain.front().file, "engine/tests/DirectorTest.cpp");
+    EXPECT_EQ(plain.front().line, gPlainLine);
+    ASSERT_EQ(plain.size(), 1u) << "the root scene was awaited by nobody: " << plain.back().where() << " " << plain.back().callee;
 }

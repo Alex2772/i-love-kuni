@@ -2,6 +2,7 @@
 #include "kn/ui/GameView.h"
 #include "Draw.h"
 #include "kn/layout/ScreenFit.h"
+#include "kn/layout/ScreenQuad.h"
 
 #include <AUI/Render/RenderHints.h>
 
@@ -100,8 +101,9 @@ void GameView::drawPhoto(const AString& image, const kn::layout::Box& box, float
 }
 
 void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& layout, const Fit& fit,
-                          const Rect& panel, IRenderer& render, AOptional<kn::Rect> area) {
-    if (!layout.screen && !area) return;
+                          const Rect& panel, IRenderer& render, AOptional<kn::Rect> area, AOptional<kn::Quad> corners) {
+    if (!layout.screen && !area && !corners) return;
+    if (!layout.screen && !area) area = kn::Rect {};   // only the corners: the rectangle is not used
     glm::vec4 sc = area ? glm::vec4(area->x, area->y, area->w, area->h) : *layout.screen;
     if (s.kind == kn::ScreenKind::CARD && s.reversed) {
         // the face art is drawn upside down (drawPanelArt): its writing area is turned around the centre with it
@@ -109,7 +111,23 @@ void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& lay
         sc.y = 1.f - sc.y - sc.w;
     }
     const float angle = layout.screenAngle + (s.kind == kn::ScreenKind::CARD && s.reversed ? 180.f : 0.f);
+    // set by its corners (kn::screenCorners): laid out in a plain rectangle, drawn onto the corners in perspective
+    const auto quad = [&]() -> AOptional<kn::layout::Corners> {
+        if (!corners) return std::nullopt;
+        kn::layout::Corners q;
+        // a reversed card is turned upside down: its top-left is the bottom-right of the art
+        const size_t shift = s.kind == kn::ScreenKind::CARD && s.reversed ? 2 : 0;
+        for (size_t i = 0; i < q.size(); ++i) {
+            const auto c = (*corners)[(i + shift) % 4];
+            q[i] = fit.map({ c.x, c.y });
+        }
+        return q;
+    }();
     const auto [size, center] = [&] {
+        if (quad) {
+            const auto full = kn::layout::contentSize(*quad);
+            return std::pair { full, kn::layout::centerOf(*quad) };
+        }
         const glm::vec2 full = glm::vec2(sc.z, sc.w) * fit.size;
         const glm::vec2 mid = fit.map({ sc.x + sc.z * 0.5f, sc.y + sc.w * 0.5f });
         if (angle != 0) return std::pair { full, mid };
@@ -121,8 +139,12 @@ void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& lay
 
     // local coordinates start at the screen's top-left corner: AUI drops glyphs at negative x
     RenderHints::PushState state(render);
-    render.translate(glm::floor(center - size * 0.5f));
-    if (angle != 0) {
+    if (quad) {
+        render.setTransform(kn::layout::rectToQuad(size, *quad));
+    } else {
+        render.translate(glm::floor(center - size * 0.5f));
+    }
+    if (!quad && angle != 0) {
         glm::vec3 half(size * 0.5f, 0);
         render.setTransform(glm::translate(glm::mat4(1.f), half) *
                             glm::rotate(glm::mat4(1.f), glm::radians(angle), glm::vec3(0, 0, 1)) *

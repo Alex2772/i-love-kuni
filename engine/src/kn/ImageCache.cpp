@@ -341,6 +341,12 @@ void ImageCache::retainOnly(const std::set<AString>& keep) {
     std::erase_if(mLoading, [&](const auto& kv) { return !keep.contains(kv.first); });
 }
 
+void ImageCache::forget(const AString& id) {
+    auto isOf = [&](const auto& kv) { return idOf(kv.first) == id; };
+    std::erase_if(mEntries, isOf);
+    std::erase_if(mLoading, isOf);
+}
+
 const ImageCache::Entry* ImageCache::peek(const AString& key) const {
     auto it = mEntries.find(key);
     return it == mEntries.end() || it->second.missing ? nullptr : &it->second;

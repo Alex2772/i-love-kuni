@@ -212,6 +212,11 @@ struct PanelArgs {
 };
 void panel(PanelArgs args, std::source_location where = std::source_location::current());
 
+/// Reframes the last panel with what the author set by hand in `--edit`, where the panel comes from a plain helper that
+/// computes it (`meiChat(0.22f, 0.34f, chat); retouch({ .focus = Point { 0.27f, 0.46f }, .zoom = 2.69f });`). `--edit`
+/// writes it right after the call; a scene helper takes Scene::retouch instead. `Retouch::panel` is ignored here.
+void retouch(Retouch r, std::source_location where = std::source_location::current());
+
 /**
  * @brief The classic visual-novel mode: the only place where the manga breaks (docs/chapters/05n-edge.md).
  * @details
@@ -273,6 +278,11 @@ void screen(Screen s, Where where = Where::current());
 /// Moves the screen of the current panel: `x, y, w, h` in fractions of the image, instead of the rectangle the art
 /// declares (`- screen:` in docs/art); the art's angle stays. Written by `--edit` after the first screen() of the panel.
 void screenArea(Rect area);
+
+/// Sets the screen of the current panel by its four corners (top-left, top-right, bottom-right, bottom-left), in
+/// fractions of the image: a screen the art draws in perspective or turned. Wins over screenArea() and the art's angle.
+/// Written by `--edit` (dragging a corner or the round handle that turns it) after the first screen() of the panel.
+void screenCorners(Quad corners);
 
 
 struct ChapterArgs {

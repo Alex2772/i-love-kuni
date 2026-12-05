@@ -242,6 +242,7 @@ private:
 
     Entry mEntry;
     AOptional<Scene<>> mRoot;
+    detail::PromiseBase* mRunning = nullptr;   // the innermost scene where the story stopped (detail::gRunning)
     std::coroutine_handle<> mResume;
 
     Page mPage;

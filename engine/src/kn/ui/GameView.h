@@ -152,6 +152,8 @@ public:
         bool screen = false;   // the screen of the panel's art
     };
     [[nodiscard]] std::vector<EditItem> editItems() const;
+    /// `--edit`: the call that made what is under the pointer (`file:line`): a text box over its panel's screen over the panel.
+    [[nodiscard]] AOptional<AString> editOriginAt(glm::vec2 pos) const;
     /// The buttons of the selected text box (kind, tail target): the strip under the page (ui::EditToolbar shows them).
     AProperty<AVector<kn::ui::EditToolRow>> editToolbarRows;
     /// A click on a button of the strip.
@@ -166,6 +168,15 @@ public:
     void editPick(const kn::ui::EditRow& row);
     /// The handle of the selected text box's tail (view coordinates), if it has one.
     [[nodiscard]] auto editTailPoint() const { return editTailHandle(); }
+
+    /// `--edit`: Shift+click on a panel asks to redraw its art (ui::RedrawDialog).
+    struct RedrawRequest {
+        AString id;         // the panel's art: "ch7/guest_shirt_him"
+        AString previous;   // the art of the panel before it on the page (the first reference), empty if none
+        float aspect = 1.f; // the panel's w / h on the page: the frame of a close-up keeps it
+    };
+    /// Drops the art `id` from the cache and draws the page again: its file was replaced.
+    void reloadImage(const AString& id);
 
     void render(ARenderContext ctx) override;
     void onPointerPressed(const APointerPressedEvent& event) override;
@@ -188,6 +199,12 @@ signals:
 
     /// `--edit`: Left arrow.
     emits<> previousPageRequested;
+
+    /// `--edit`: Shift+click on a panel.
+    emits<RedrawRequest> redrawRequested;
+
+    /// `--edit`: middle click on a panel or a text box: the IDE should open its call (`file:line`, repo-relative).
+    emits<AString> sourceRequested;
 
     /// A VN screen with kn::lag() hangs (true) and comes back (false): the sound sticks meanwhile (Audio::stutter).
     emits<bool> stutterChanged;
@@ -267,7 +284,8 @@ private:
         int cue = -1;                  // selected sound / music call of the page (instead of a panel and a bubble)
         glm::vec2 pointer {};
         std::vector<AString> deletions;   // origins removed since the last write, sent with the next one
-        enum class Drag { NONE, MOVE, RESIZE, VERTEX, TAIL, PAN } drag = Drag::NONE;
+        // CORNER and TURN: the screen by its corners (sCorners at the press)
+        enum class Drag { NONE, MOVE, RESIZE, VERTEX, TAIL, PAN, CORNER, TURN } drag = Drag::NONE;
         int edges = 0;                 // RESIZE: 1 left, 2 right, 4 top, 8 bottom
         glm::vec2 press {};
         bool moved = false;
@@ -282,6 +300,9 @@ private:
         bool screen = false;           // the screen on the art of the selected panel is the selected item
         glm::vec2 sCenter {}, sSize {};   // the screen at the press, view px
         float sAngle = 0;              // degrees, clockwise
+        std::array<glm::vec2, 4> sCorners {};   // the screen's corners at the press, view px
+        bool sByCorners = false;       // it was set by its corners at the press
+        int sCorner = 0;               // CORNER: 0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left
         AOptional<float> startWidth;
         glm::vec2 startBox {};         // bubble size at the press, view px
         std::vector<float> guideX, guideY;   // snap guides, view px
@@ -299,6 +320,10 @@ private:
         glm::vec2 center, size;
         float angle = 0;
         kn::layout::Fit fit;
+        std::array<glm::vec2, 4> corners;   // view px, top-left clockwise: of the rectangle, or the hand-set ones
+        bool byCorners = false;              // set by its corners (Panel::screenCorners): no edges to resize
+        /// The round handle that turns the screen: over the middle of its top edge, outwards.
+        [[nodiscard]] glm::vec2 turnHandle() const;
     };
     [[nodiscard]] AOptional<ScreenGeom> editScreenGeom(size_t panel) const;
     [[nodiscard]] bool editable() const;
@@ -307,6 +332,10 @@ private:
     void editFreeze();
     /// The panel whose picture Alt + drag / Alt + wheel moves at `pos` (view px): the bare art, not a text box or the screen on it. -1: none.
     [[nodiscard]] int editPanTarget(glm::vec2 pos) const;
+    /// The topmost panel under `pos` (view coordinates).
+    [[nodiscard]] AOptional<size_t> panelUnder(glm::vec2 pos) const;
+    /// What a Shift+click at `pos` asks to redraw.
+    [[nodiscard]] AOptional<RedrawRequest> redrawAt(glm::vec2 pos) const;
     /// Sets `.focus` / `.zoom` of the panel: the picture moves, the panel stays. The art is kept covering the panel.
     void editSetFrame(size_t panel, kn::Point focus, float zoom);
     /// The cursor of the view: MOVE while Alt is down over art that can be moved.
@@ -468,7 +497,8 @@ private:
     /// A photo message of a chat screen: `image` cover-fitted into `box` (screen-local px), rounded corners.
     void drawPhoto(const AString& image, const kn::layout::Box& box, float corner, IRenderer& render);
     void drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& layout, const kn::layout::Fit& fit,
-                    const Rect& panel, IRenderer& render, AOptional<kn::Rect> area = std::nullopt);
+                    const Rect& panel, IRenderer& render, AOptional<kn::Rect> area = std::nullopt,
+                    AOptional<kn::Quad> corners = std::nullopt);
     /// SFX as a hand-lettered picture (data/img/onomatopoeia/<word>_<n>) drawn with MULTIPLY. False: no picture for it.
     bool drawOnomatopoeia(const kn::Bubble& b, const BubbleLayout& l, IRenderer& render, glm::vec2 panelSize);
     void drawBubble(const kn::Panel& p, const kn::Bubble& b, BubbleLayout& l, IRenderer& render, const Rect& r,

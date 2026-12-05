@@ -160,6 +160,21 @@ TEST(SourceEdit, ScreenArea) {
     EXPECT_FALSE(rewriteScreenArea("foo();\n", 1, {}));
 }
 
+TEST(SourceEdit, ScreenCornersReplaceTheArea) {
+    // a dragged corner turns the rectangle into four corners: screenArea() gives way to screenCorners()
+    const AString src = "    screen(sc::chat({})); screenArea({ 0.1f, 0.2f, 0.3f, 0.4f });   // note\nnext;\n";
+    const Quad q { { 0.1f, 0.2f }, { 0.4f, 0.25f }, { 0.4f, 0.6f }, { 0.1f, 0.6f } };
+    auto a = rewriteScreenCorners(src, 1, q);
+    ASSERT_TRUE(a);
+    EXPECT_EQ(*a, "    screen(sc::chat({})); screenCorners(Quad { { 0.1f, 0.2f }, { 0.4f, 0.25f }, { 0.4f, 0.6f }, { 0.1f, 0.6f } });   // note\nnext;\n");
+    // the next drag rewrites the corners in place
+    auto b = rewriteScreenCorners(*a, 1, Quad { { 0.2f, 0.2f }, { 0.4f, 0.25f }, { 0.4f, 0.6f }, { 0.1f, 0.6f } });
+    ASSERT_TRUE(b);
+    EXPECT_EQ(*b, "    screen(sc::chat({})); screenCorners(Quad { { 0.2f, 0.2f }, { 0.4f, 0.25f }, { 0.4f, 0.6f }, { 0.1f, 0.6f } });   // note\nnext;\n");
+    // no screen() there: nothing
+    EXPECT_FALSE(rewriteScreenCorners("foo();\n", 1, q));
+}
+
 TEST(SourceEdit, DeleteCommentsOut) {
     auto a = rewriteDelete("a;\n    co_await kuni(\"x, (y)\");   // c\nb;\n", 2);
     ASSERT_TRUE(a);
@@ -380,4 +395,207 @@ TEST(SourceEdit, StaleSourceIsNotWritten) {
     SourceGuard again { file.fileModifyTime() + 10 };
     EXPECT_EQ(apply(root, edit, again).changed, 1u);
     EXPECT_EQ(apply(root, PageEdit { .bubbles = { { .origin = "Scene.cpp:2", .at = { 0.6f, 0.6f } } } }, again).changed, 1u);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// A drag of a panel whose panel() line has no literal (2026-12-03: «can't hardcode it here» on ch7/Mei.cpp:78, «written:
+// 0 calls»): the drag goes where the values come from, or to a retouch at the helper's call, or to out/edit_pending.txt.
+
+namespace {
+
+/// A temporary repository with one story file.
+struct Repo {
+    APath root;
+    APath file;
+    explicit Repo(const char* name, const AString& text)
+        : root(APath::getDefaultPath(APath::TEMP).file(name)), file(root.file("Scene.cpp")) {
+        root.makeDirs();
+        if (root.file("out").file("edit_pending.txt").isRegularFileExists()) root.file("out").file("edit_pending.txt").removeFile();
+        AFileOutputStream(file) << text;
+    }
+    [[nodiscard]] AString read() const { return AString::fromUtf8(AByteBuffer::fromStream(AFileInputStream(file))); }
+    [[nodiscard]] AString pending() const {
+        const auto p = root.file("out").file("edit_pending.txt");
+        return p.isRegularFileExists() ? AString::fromUtf8(AByteBuffer::fromStream(AFileInputStream(p))) : AString {};
+    }
+    [[nodiscard]] SourceGuard guard() const { return SourceGuard { file.fileModifyTime() + 10 }; }
+};
+
+int lineOfText(const AString& text, const char* needle) {
+    const auto at = text.find(needle);
+    return at == std::string::npos ? 0 : int(std::count(text.begin(), text.begin() + std::ptrdiff_t(at), '\n')) + 1;
+}
+
+const AString MEI = "constexpr Point MEI_CHAT { 0.275f, 0.45f };\n"
+                    "constexpr float TALL = 2.0f;\n"
+                    "constexpr float STRIP = 1.45f;\n"
+                    "struct ChatFrame {\n"
+                    "    Point focus;\n"
+                    "    float zoom;\n"
+                    "};\n"
+                    "void meiChat(float y, float h, kn::Screen screen, AOptional<ChatFrame> frame = {}) {\n"
+                    "    panel({ .rect = { 0, y, 1, h }, .bg = img::x, .focus = frame ? frame->focus : MEI_CHAT, .zoom = frame ? frame->zoom : h > 0.3f ? TALL : STRIP });\n"
+                    "    ::kn::screen(std::move(screen));\n"
+                    "}\n"
+                    "Scene<> mirror() {\n"
+                    "    meiChat(0, 0.3f, chat(\"a\"), ChatFrame { .focus = { 0.2321f, 0.4467f }, .zoom = 2.1545f });\n"
+                    "    co_await beat();\n"
+                    "    meiChat(0.3f, 0.36f, chat(\"b\",\n"
+                    "                              \"c\"));\n"
+                    "    co_await beat();\n"
+                    "}\n";
+
+PanelEdit meiChatEdit(const AString& text, const char* call, Framing story) {
+    return PanelEdit { .origin = "Scene.cpp:" + AString::number(lineOfText(text, "panel(")),
+                       .rect = story.rect,
+                       .reshaped = false,
+                       .story = story,
+                       .callers = { { .file = "Scene.cpp", .line = lineOfText(text, call), .callee = "meiChat" } } };
+}
+
+}   // namespace
+
+/// A helper takes the frame as a parameter and is called from several places: the drag lands at the call the author
+/// looked at — in its `ChatFrame` argument if it has one, else in a retouch right after it. The helper stays as it is.
+TEST(SourceEdit, HelperParameterIsWrittenAtItsCall) {
+    Repo repo("kn-edit-helper-test", MEI);
+    auto guard = repo.guard();
+
+    // the call with a ChatFrame: the drag goes into it
+    auto first = meiChatEdit(MEI, "meiChat(0, 0.3f", { .rect = { 0, 0, 1, 0.3f }, .focus = { 0.2321f, 0.4467f }, .zoom = 2.1545f });
+    first.focus = Point { 0.25f, 0.46f };
+    first.zoom = 2.3f;
+    auto report = apply(repo.root, { .panels = { first } }, guard);
+    EXPECT_EQ(report.changed, 1u) << (report.warnings.empty() ? "" : report.warnings.front());
+    EXPECT_TRUE(report.pending.empty());
+    auto text = repo.read();
+    EXPECT_NE(text.find("meiChat(0, 0.3f, chat(\"a\"), ChatFrame { .focus = { 0.25f, 0.46f }, .zoom = 2.3f });"), std::string::npos) << text;
+    EXPECT_NE(text.find(".focus = frame ? frame->focus : MEI_CHAT, .zoom = frame ? frame->zoom : h > 0.3f ? TALL : STRIP"), std::string::npos)
+        << "the helper is every call's: it must not change";
+    EXPECT_EQ(lines(text), lines(MEI));
+
+    // the call without one (its default crop, a ternary of constants on its height): a retouch after it
+    auto second = meiChatEdit(text, "meiChat(0.3f", { .rect = { 0, 0.3f, 1, 0.36f }, .focus = { 0.275f, 0.45f }, .zoom = 2.0f });
+    second.focus = Point { 0.2698f, 0.4622f };
+    second.zoom = 2.6916f;
+    report = apply(repo.root, { .panels = { second } }, guard);
+    EXPECT_EQ(report.changed, 1u) << (report.warnings.empty() ? "" : report.warnings.front());
+    text = repo.read();
+    EXPECT_NE(text.find("                              \"c\")); retouch({ .focus = Point { 0.2698f, 0.4622f }, .zoom = 2.6916f });"), std::string::npos) << text;
+    EXPECT_EQ(lines(text), lines(MEI));
+
+    // the next drag of it rewrites that retouch, never a second one
+    second.zoom = 2.5f;
+    report = apply(repo.root, { .panels = { second } }, guard);
+    EXPECT_EQ(report.changed, 1u);
+    text = repo.read();
+    EXPECT_NE(text.find("retouch({ .focus = Point { 0.2698f, 0.4622f }, .zoom = 2.5f });"), std::string::npos) << text;
+    EXPECT_EQ(text.find("retouch(", text.find("retouch(") + 1), std::string::npos);
+
+    // the rect: the parameters `y` and `h` are literals at the call
+    auto moved = meiChatEdit(text, "meiChat(0.3f", { .rect = { 0, 0.3f, 1, 0.36f }, .focus = { 0.275f, 0.45f }, .zoom = 2.0f });
+    moved.reshaped = true;
+    moved.rect = { 0, 0.32f, 1, 0.34f };
+    report = apply(repo.root, { .panels = { moved } }, guard);
+    EXPECT_EQ(report.changed, 1u) << (report.warnings.empty() ? "" : report.warnings.front());
+    text = repo.read();
+    EXPECT_NE(text.find("meiChat(0.32f, 0.34f, chat(\"b\","), std::string::npos) << text;
+    EXPECT_NE(text.find(".rect = { 0, y, 1, h }"), std::string::npos);
+    EXPECT_TRUE(repo.pending().empty());
+}
+
+/// A scene helper with a frame struct (`publish(PublishFrame f)`, ch7/Chapter7.cpp) called by two co_awaits: a field
+/// given at the call is written there; one left to its default goes into `.retouch({ ... })` on that co_await.
+TEST(SourceEdit, SceneHelperIsWrittenAtItsAwait) {
+    const AString src = "struct PublishFrame {\n"
+                        "    kn::Rect rect;\n"
+                        "    Point focus = { 0.5f, 0.5f };\n"
+                        "    float zoom = 1.8f;\n"
+                        "};\n"
+                        "Scene<> publish(PublishFrame f) {\n"
+                        "    panel({ .rect = f.rect, .bg = img::x, .focus = f.focus, .zoom = f.zoom });\n"
+                        "    co_await narrate(\"x\");\n"
+                        "}\n"
+                        "Scene<> post(bool fades) {\n"
+                        "    if (fades) {\n"
+                        "        co_await publish({ .rect = { 0, 0.26f, 1, 0.44f }, .zoom = 1.6f });\n"
+                        "        co_return;\n"
+                        "    }\n"
+                        "    co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .focus = { 0.4542f, 0.3311f }, .zoom = 4.8442f });\n"
+                        "}\n";
+    Repo repo("kn-edit-scene-test", src);
+    auto guard = repo.guard();
+    const auto panelLine = "Scene.cpp:" + AString::number(lineOfText(src, "panel("));
+    auto awaitAt = [&](const char* needle) { return CallSite { .file = "Scene.cpp", .line = lineOfText(src, needle), .awaited = true }; };
+
+    PanelEdit last { .origin = panelLine, .rect = { 0, 0.64f, 1, 0.36f }, .focus = Point { 0.46f, 0.34f }, .zoom = 5.f, .reshaped = false,
+                     .story = Framing { .rect = { 0, 0.64f, 1, 0.36f }, .focus = { 0.4542f, 0.3311f }, .zoom = 4.8442f },
+                     .callers = { awaitAt("0.64f") } };
+    auto report = apply(repo.root, { .panels = { last } }, guard);
+    EXPECT_EQ(report.changed, 1u) << (report.warnings.empty() ? "" : report.warnings.front());
+    auto text = repo.read();
+    EXPECT_NE(text.find("co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .focus = { 0.46f, 0.34f }, .zoom = 5 });"), std::string::npos) << text;
+
+    PanelEdit first { .origin = panelLine, .rect = { 0, 0.26f, 1, 0.44f }, .focus = Point { 0.4f, 0.3f }, .zoom = 1.7f, .reshaped = false,
+                      .story = Framing { .rect = { 0, 0.26f, 1, 0.44f }, .focus = { 0.5f, 0.5f }, .zoom = 1.6f },
+                      .callers = { awaitAt("0.26f") } };
+    report = apply(repo.root, { .panels = { first } }, guard);
+    EXPECT_EQ(report.changed, 1u) << (report.warnings.empty() ? "" : report.warnings.front());
+    text = repo.read();
+    EXPECT_NE(text.find("co_await publish({ .rect = { 0, 0.26f, 1, 0.44f }, .zoom = 1.7f }).retouch({ .focus = Point { 0.4f, 0.3f } });"), std::string::npos) << text;
+    EXPECT_NE(text.find("panel({ .rect = f.rect, .bg = img::x, .focus = f.focus, .zoom = f.zoom });"), std::string::npos);
+    EXPECT_EQ(lines(text), lines(src));
+}
+
+/// A ternary on the panel() line or in a box's `.at` (ch7/Irina.cpp): the branch the game took is written, the other
+/// stays — told by the value the game had.
+TEST(SourceEdit, TernaryBranchOfTheGame) {
+    const AString src = "Scene<> call(bool recall, bool quit) {\n"
+                        "    panel({ .rect = { 0.4f, 0.42f, 0.6f, 0.38f }, .bg = img::x, .focus = { recall ? 0.6f : 0.5f, 0.4f } });\n"
+                        "    co_await irina(Say { .text = \"x\", .at = Point { 0.3f, quit && recall ? 0.62f : 0.8f }, .tailAt = Point { 0.3f, 0.4f } });\n"
+                        "}\n";
+    Repo repo("kn-edit-ternary-test", src);
+    auto guard = repo.guard();
+    PanelEdit panel { .origin = "Scene.cpp:2", .rect = { 0.4f, 0.42f, 0.6f, 0.38f }, .focus = Point { 0.55f, 0.45f }, .zoom = 1.f, .reshaped = false,
+                      .story = Framing { .rect = { 0.4f, 0.42f, 0.6f, 0.38f }, .focus = { 0.5f, 0.4f } } };
+    BubbleEdit box { .origin = "Scene.cpp:3", .at = { 0.3f, 0.75f }, .tailAt = Point { 0.3f, 0.4f }, .storyAt = Point { 0.3f, 0.8f } };
+    auto report = apply(repo.root, { .panels = { panel }, .bubbles = { box } }, guard);
+    EXPECT_EQ(report.changed, 2u) << (report.warnings.empty() ? "" : report.warnings.front());
+    auto text = repo.read();
+    EXPECT_NE(text.find(".focus = { recall ? 0.6f : 0.55f, 0.45f }"), std::string::npos) << text;
+    EXPECT_NE(text.find(".at = Point { 0.3f, quit && recall ? 0.62f : 0.75f }"), std::string::npos) << text;
+
+    // the next drag: the source has the new branch now, not what the build computed
+    panel.focus = Point { 0.52f, 0.45f };
+    report = apply(repo.root, { .panels = { panel } }, guard);
+    EXPECT_EQ(report.changed, 1u) << (report.warnings.empty() ? "" : report.warnings.front());
+    EXPECT_NE(repo.read().find(".focus = { recall ? 0.6f : 0.52f, 0.45f }"), std::string::npos) << repo.read();
+}
+
+/// What can't be written anywhere (a local computed in the scene, no helper call to put a retouch at) is not dropped: the
+/// warning names the line and what to do, and the values go to out/edit_pending.txt. A line that no longer has the
+/// game's value (the file changed after the build) is refused the same way.
+TEST(SourceEdit, UnwritableDragGoesToPending) {
+    const AString src = "Scene<> call(bool recall) {\n"
+                        "    const float topH = recall ? 0.62f : 0.42f;\n"
+                        "    panel({ .rect = { 0, topH, 0.4f, 0.38f }, .bg = img::x, .focus = { recall ? 0.6f : 0.5f, 0.4f } });\n"
+                        "}\n";
+    Repo repo("kn-edit-pending-test", src);
+    auto guard = repo.guard();
+    PanelEdit moved { .origin = "Scene.cpp:3", .rect = { 0, 0.5f, 0.4f, 0.38f },
+                      .story = Framing { .rect = { 0, 0.42f, 0.4f, 0.38f }, .focus = { 0.5f, 0.4f } } };
+    auto report = apply(repo.root, { .panels = { moved } }, guard);
+    EXPECT_EQ(report.changed, 0u);
+    ASSERT_EQ(report.pending.size(), 1u);
+    EXPECT_NE(report.warnings.front().find("topH"), std::string::npos) << report.warnings.front();
+    EXPECT_EQ(repo.read(), src);
+    EXPECT_NE(repo.pending().find("Scene.cpp:3 panel rect Rect { 0, 0.5f, 0.4f, 0.38f }"), std::string::npos) << repo.pending();
+
+    // stale: the game had 0.7 where the source has neither branch
+    PanelEdit stale { .origin = "Scene.cpp:3", .rect = {}, .focus = Point { 0.75f, 0.4f }, .zoom = 1.f, .reshaped = false,
+                      .story = Framing { .focus = { 0.7f, 0.4f } } };
+    report = apply(repo.root, { .panels = { stale } }, guard);
+    ASSERT_EQ(report.pending.size(), 1u);
+    EXPECT_NE(report.warnings.front().find("changed after the build"), std::string::npos) << report.warnings.front();
+    EXPECT_EQ(repo.read(), src);
 }

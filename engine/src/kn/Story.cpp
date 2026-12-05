@@ -1,6 +1,7 @@
 #include "Story.h"
 #include "Lang.h"
 #include "Director.h"
+#include "edit/Callers.h"
 #include <AUI/Logging/ALogger.h>
 
 namespace kn {
@@ -15,19 +16,9 @@ void BlankPage::await_suspend(std::coroutine_handle<> h) {
     d.suspendClick(h, std::nullopt);
 }
 
-namespace {
-/// "/home/me/i-love-kuni/story/src/story/ch2/Dare.cpp" -> "story/src/story/ch2/Dare.cpp:15": the path in the repo.
-AString originOf(const std::source_location& where) {
-    std::string file = where.file_name();
-    for (const char* root : { "/story/src/", "/engine/src/", "/src/" }) {
-        if (auto cut = file.find(root); cut != std::string::npos) {
-            file = file.substr(cut + 1);
-            break;
-        }
-    }
-    return AString(file) + ":" + AString::number(int(where.line()));
-}
+using edit::originOf;
 
+namespace {
 /// The id a picture is shown as (kn::wear); none: empty.
 AString shown(Ref<Image> image) { return image ? Director::current().worn(image->id) : AString {}; }
 }   // namespace
@@ -87,8 +78,20 @@ void page(Transition enter) {
     d.setTransition(enter);
 }
 
+namespace {
+void applyRetouch(Panel& p, const Retouch& r, const std::source_location& where) {
+    if (r.rect) p.rect = *r.rect;
+    if (r.quad) p.quad = *r.quad;
+    if (r.focus) p.focus = *r.focus;
+    if (r.zoom) p.zoom = *r.zoom;
+    p.retouchOrigin = originOf(where);
+}
+}   // namespace
+
 void panel(PanelArgs a, std::source_location where) {
-    Director::current().newPanel({
+    auto* scene = detail::gRunning;
+    const int ordinal = scene ? scene->panels++ : 0;
+    auto& p = Director::current().newPanel({
         .rect = a.rect,
         .quad = a.quad,
         .bg = shown(a.bg),
@@ -100,8 +103,18 @@ void panel(PanelArgs a, std::source_location where) {
         .clear = a.clear,
         .ignoreValidationErrors = a.ignoreValidationErrors,
         .origin = originOf(where),
+        .story = { .rect = a.rect, .quad = a.quad, .focus = a.focus, .zoom = a.zoom },
+        .sceneOrdinal = ordinal,
     });
+    if (scene) {
+        for (const auto& [r, at] : scene->retouches) {
+            if (r.panel == ordinal) applyRetouch(p, r, at);
+        }
+    }
+    if (edit::recordingCallers()) p.callers = edit::captureCallers();
 }
+
+void retouch(Retouch r, std::source_location where) { applyRetouch(Director::current().currentPanel(), r, where); }
 
 void vn(VnArgs a, std::source_location where) {
     auto& d = Director::current();
@@ -156,6 +169,8 @@ void screen(Screen s, Where where) {
 }
 
 void screenArea(Rect area) { Director::current().currentPanel().screenArea = area; }
+
+void screenCorners(Quad corners) { Director::current().currentPanel().screenCorners = corners; }
 
 void Chapter::await_suspend(std::coroutine_handle<> h) {
     auto& d = Director::current();

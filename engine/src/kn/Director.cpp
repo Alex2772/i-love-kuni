@@ -18,6 +18,15 @@ struct CurrentGuard {
     explicit CurrentGuard(Director* d) : previous(std::exchange(gCurrent, d)) {}
     ~CurrentGuard() { gCurrent = previous; }
 };
+
+/// The innermost scene of this Director's story is the running one while it is resumed (detail::gRunning), and is kept
+/// where the story stopped, for the next resume.
+struct RunningSceneGuard {
+    detail::PromiseBase*& mine;
+    detail::PromiseBase* previous;
+    explicit RunningSceneGuard(detail::PromiseBase*& running) : mine(running), previous(std::exchange(detail::gRunning, running)) {}
+    ~RunningSceneGuard() { mine = std::exchange(detail::gRunning, previous); }
+};
 }   // namespace
 
 bool Director::running() noexcept { return gCurrent != nullptr; }
@@ -73,6 +82,7 @@ void popEditorHint(uint64_t token) {
 
 void Director::reset() {
     mRoot.reset();   // destroys the whole chain of suspended scenes
+    mRunning = nullptr;
     mEditorHints.clear();
     mWorn.clear();
     mThemes.clear();
@@ -129,6 +139,7 @@ StepResult Director::start(Entry entry, const Position* resume) {
         mRoot.emplace(mEntry());   // lazy: the body runs on the first resume
     }
     mResume = mRoot->handle();
+    mRunning = &mRoot->handle().promise();
     if (resume) mReplay = *resume;
     mPending.newPage = true;
     return run();
@@ -143,6 +154,7 @@ StepResult Director::startAtChapter(Entry entry, const Position& choices, AStrin
         mRoot.emplace(mEntry());
     }
     mResume = mRoot->handle();
+    mRunning = &mRoot->handle().promise();
     mReplay = std::move(replay);
     mReplayChapter = std::move(chapter);
     mPending.newPage = true;
@@ -257,6 +269,7 @@ StepResult Director::run() {
             for (auto& p : held.panels) mPage.panels.push_back(std::move(p));
             wait(std::move(held.finish));
         } else {
+            RunningSceneGuard running(mRunning);
             std::exchange(mResume, {}).resume();
         }
 
@@ -484,6 +497,7 @@ bool isWholeArtPage(const Page& page) {
 
 void Director::suspendClick(std::coroutine_handle<> h, AOptional<Bubble> bubble) {
     mResume = h;
+    if (bubble) bubble->storyAt = bubble->at;   // before any drag: `--edit` tells the branches of a ternary by it
     if (bubble && !mParked && !mHeld && isWholeArtPage(mPage)) {
         // all the text boxes of this picture at once: put it on the page and read on, the click comes later
         bubble->seq = bubblesOn(mPage);

@@ -1,4 +1,5 @@
 #include "SourceEdit.h"
+#include "SourceText.h"
 
 #include <AUI/IO/AFileInputStream.h>
 #include <AUI/IO/AFileOutputStream.h>
@@ -11,6 +12,11 @@
 #include <cmath>
 #include <functional>
 #include <map>
+#include <ranges>
+#include <set>
+#include <tuple>
+#include <cstdlib>
+#include <ctime>
 
 namespace kn::edit {
 
@@ -273,43 +279,74 @@ AOptional<AString> rewritePanel(const AString& source, int line, const Rect& rec
 
 namespace {
 
-/// Sets the field `.name` of the designated initializer `{ ... }` of the `panel(` call at `line` to `literal`; an absent field is
-/// inserted after the last of `after` (the fields that come before it in PanelArgs), a field with `remove` is taken out.
-/// The number of lines never changes. False if the call isn't there or the old value is computed.
-bool setPanelField(std::string& s, int line, const std::string& name, const std::string& literal, bool remove,
-                   const std::vector<std::string>& after) {
+/// Offset of the `{` of the designated initializer of the `panel({ ... })` call at 1-based `line`, or npos.
+size_t panelArgsOpen(const std::string& s, int line) {
     const auto start = lineStart(s, line);
-    if (start == std::string::npos) return false;
+    if (start == std::string::npos) return std::string::npos;
     const auto paren = callParen(s, start, "panel(");
-    if (paren == std::string::npos) return false;
+    if (paren == std::string::npos) return std::string::npos;
     const auto close = matching(s, paren);
-    if (close == std::string::npos) return false;
+    if (close == std::string::npos) return std::string::npos;
     const auto open = s.find('{', paren);
-    if (open == std::string::npos || open > close) return false;
-    for (size_t i = paren + 1; i < open; ++i) if (!std::isspace(static_cast<unsigned char>(s[i]))) return false;
+    if (open == std::string::npos || open > close) return std::string::npos;
+    for (size_t i = paren + 1; i < open; ++i) if (!std::isspace(static_cast<unsigned char>(s[i]))) return std::string::npos;
     const auto end = matching(s, open);
-    if (end == std::string::npos || end > close) return false;
-    const auto fields = splitArgs(s, { open + 1, end });
-    auto indexOf = [&](const std::string& n) -> int {
-        for (size_t i = 0; i < fields.size(); ++i) {
-            const auto t = trimmed(s, fields[i]);
-            const std::string key = "." + n;
+    if (end == std::string::npos || end > close) return std::string::npos;
+    return open;
+}
+
+/// The fields `.name = value` of the designated initializer `{ ... }` at `open`, with the index of `.name`.
+struct Fields {
+    std::vector<Span> spans;
+    int indexOf(const std::string& s, std::string_view name) const {
+        for (size_t i = 0; i < spans.size(); ++i) {
+            const auto t = trimmed(s, spans[i]);
+            const std::string key = "." + std::string(name);
             if (t.end - t.begin > key.size() && s.compare(t.begin, key.size(), key) == 0 &&
                 (s[t.begin + key.size()] == ' ' || s[t.begin + key.size()] == '=')) return int(i);
         }
         return -1;
-    };
-    if (const int i = indexOf(name); i >= 0) {
-        const auto t = trimmed(s, fields[size_t(i)]);
+    }
+};
+
+AOptional<Fields> fieldsAt(const std::string& s, size_t open) {
+    if (open >= s.size() || s[open] != '{') return std::nullopt;
+    const auto end = matching(s, open);
+    if (end == std::string::npos) return std::nullopt;
+    if (trimmed(s, { open + 1, end }).empty()) return Fields {};
+    return Fields { splitArgs(s, { open + 1, end }) };
+}
+
+/// The value of `.name = value` in the designated initializer at `open`.
+AOptional<Span> fieldValue(const std::string& s, size_t open, std::string_view name) {
+    const auto fields = fieldsAt(s, open);
+    if (!fields) return std::nullopt;
+    const int i = fields->indexOf(s, name);
+    if (i < 0) return std::nullopt;
+    const auto t = trimmed(s, fields->spans[size_t(i)]);
+    const auto eq = s.find('=', t.begin);
+    if (eq == std::string::npos || eq >= t.end) return std::nullopt;
+    return trimmed(s, { eq + 1, t.end });
+}
+
+/// Sets the field `.name` of the designated initializer `{ ... }` at `open` to `literal`; an absent field is inserted
+/// after the last of `after` (the fields that come before it in the struct), a field with `remove` is taken out. The
+/// number of lines never changes. False if the old value is computed and `computedToo` is off.
+bool setField(std::string& s, size_t open, const std::string& name, const std::string& literal, bool remove,
+              const std::vector<std::string>& after, bool computedToo = false) {
+    const auto fields = fieldsAt(s, open);
+    if (!fields) return false;
+    if (const int i = fields->indexOf(s, name); i >= 0) {
+        const auto t = trimmed(s, fields->spans[size_t(i)]);
         const auto eq = s.find('=', t.begin);
         if (eq == std::string::npos || eq >= t.end) return false;
         const Span value = trimmed(s, { eq + 1, t.end });
-        if (!isLiteralValue(s, value)) return false;   // computed: not ours to hardcode
+        if (!computedToo && !isLiteralValue(s, value)) return false;   // computed: not ours to hardcode
         if (!remove) {
             replaceKeepingLines(s, value, literal);
         } else if (i > 0) {
             // the field with the comma before it
-            const auto prev = trimmed(s, fields[size_t(i) - 1]);
+            const auto prev = trimmed(s, fields->spans[size_t(i) - 1]);
             replaceKeepingLines(s, { prev.end, t.end }, "");
         } else {
             replaceKeepingLines(s, value, literal);   // the first field: keep it written, with the default value
@@ -318,13 +355,23 @@ bool setPanelField(std::string& s, int line, const std::string& name, const std:
     }
     if (remove) return true;   // nothing there, nothing to say
     int where = -1;
-    for (const auto& n : after) if (const int i = indexOf(n); i > where) where = i;
+    for (const auto& n : after) if (const int i = fields->indexOf(s, n); i > where) where = i;
     if (where >= 0) {
-        s.insert(trimmed(s, fields[size_t(where)]).end, ", ." + name + " = " + literal);
+        s.insert(trimmed(s, fields->spans[size_t(where)]).end, ", ." + name + " = " + literal);
+    } else if (fields->spans.empty()) {
+        s.insert(open + 1, " ." + name + " = " + literal + " ");
     } else {
         s.insert(open + 1, " ." + name + " = " + literal + ",");
     }
     return true;
+}
+
+/// Sets the field `.name` of the `panel({ ... })` call at `line` (see setField). False if the call isn't there or the old
+/// value is computed.
+bool setPanelField(std::string& s, int line, const std::string& name, const std::string& literal, bool remove,
+                   const std::vector<std::string>& after) {
+    const auto open = panelArgsOpen(s, line);
+    return open != std::string::npos && setField(s, open, name, literal, remove, after);
 }
 
 }   // namespace
@@ -373,6 +420,506 @@ bool endsWith(const std::string& s, const std::string& end) {
 
 }   // namespace
 
+// ---------------------------------------------------------------------------------------------------------------------
+// A computed value: where a drag goes when the panel() line has no literal for it. The value is read as an expression of
+// floats (a number, `{ a, b }`, `Point { a, b }`, `c ? a : b`, a parameter `y` / `f.rect` / `frame->focus`, a constant
+// `MEI_CHAT`); the game's value (Panel::story) tells which branch of a ternary is on and that the line is not stale.
+
+namespace {
+
+using Values = std::vector<float>;
+
+bool same(float a, float b) { return std::abs(a - b) < 2e-3f; }
+bool same(const Values& a, const Values& b) {
+    return a.size() == b.size() && std::ranges::all_of(std::views::iota(size_t(0), a.size()), [&](size_t i) { return same(a[i], b[i]); });
+}
+
+Values valuesOf(Rect r) { return { r.x, r.y, r.w, r.h }; }
+Values valuesOf(Point p) { return { p.x, p.y }; }
+Values valuesOf(float v) { return { v }; }
+
+std::string textOf(const std::string& s, Span r) { return s.substr(r.begin, r.end - r.begin); }
+
+bool isIdentChar(char c) { return std::isalnum(static_cast<unsigned char>(c)) || c == '_'; }
+
+/// `( ... )` around the whole span: its inside.
+Span unparenthesized(const std::string& s, Span r) {
+    r = trimmed(s, r);
+    while (r.end > r.begin + 1 && s[r.begin] == '(' && matching(s, r.begin) == r.end - 1) r = trimmed(s, { r.begin + 1, r.end - 1 });
+    return r;
+}
+
+AOptional<float> numberOf(const std::string& s, Span r) {
+    r = trimmed(s, r);
+    std::string v = textOf(s, r);
+    if (!v.empty() && (v.back() == 'f' || v.back() == 'F')) v.pop_back();
+    if (v.empty() || !std::ranges::all_of(v, [](char c) { return std::isdigit(static_cast<unsigned char>(c)) || c == '.' || c == '-' || c == '+' || c == 'e'; })) return std::nullopt;
+    if (!std::ranges::any_of(v, [](char c) { return std::isdigit(static_cast<unsigned char>(c)); })) return std::nullopt;
+    char* end = nullptr;
+    const float f = std::strtof(v.c_str(), &end);
+    if (end != v.c_str() + v.size()) return std::nullopt;
+    return f;
+}
+
+/// The inside of `{ ... }` / `Point { ... }` / `kn::Rect { ... }` that is the whole span.
+AOptional<Span> bracedInner(const std::string& s, Span r) {
+    r = trimmed(s, r);
+    size_t i = r.begin;
+    while (i < r.end && (isIdentChar(s[i]) || s[i] == ':')) ++i;
+    while (i < r.end && std::isspace(static_cast<unsigned char>(s[i]))) ++i;
+    if (i >= r.end || s[i] != '{' || matching(s, i) != r.end - 1) return std::nullopt;
+    return Span { i + 1, r.end - 1 };
+}
+
+struct Ternary {
+    Span cond, yes, no;
+};
+
+/// `cond ? yes : no` at the top level of the span (a nested one stays in `no`: `a ? x : b ? y : z`).
+AOptional<Ternary> ternaryOf(const std::string& s, Span r) {
+    r = unparenthesized(s, r);
+    size_t question = std::string::npos;
+    int depth = 0, nested = 0;
+    for (size_t i = r.begin; i < r.end; ++i) {
+        const char c = s[i];
+        if (c == '"' || c == '\'') {
+            i = skipLiteral(s, i) - 1;
+        } else if (c == '(' || c == '{' || c == '[') {
+            ++depth;
+        } else if (c == ')' || c == '}' || c == ']') {
+            --depth;
+        } else if (depth == 0 && c == '?') {
+            if (question == std::string::npos) question = i;
+            else ++nested;
+        } else if (depth == 0 && c == ':' && question != std::string::npos) {
+            if ((i + 1 < r.end && s[i + 1] == ':') || (i > r.begin && s[i - 1] == ':')) continue;   // `::`
+            if (nested-- > 0) continue;
+            return Ternary { { r.begin, question }, { question + 1, i }, { i + 1, r.end } };
+        }
+    }
+    return std::nullopt;
+}
+
+/// The value if the expression is literal through and through (numbers in braces); a ternary is not.
+AOptional<Values> literalOf(const std::string& s, Span r) {
+    r = unparenthesized(s, r);
+    if (auto v = numberOf(s, r)) return Values { *v };
+    auto inner = bracedInner(s, r);
+    if (!inner) return std::nullopt;
+    Values all;
+    for (const auto& part : splitArgs(s, *inner)) {
+        if (trimmed(s, part).empty()) continue;
+        auto v = literalOf(s, part);
+        if (!v) return std::nullopt;
+        all.insert(all.end(), v->begin(), v->end());
+    }
+    return all;
+}
+
+/// `y`, `f.rect`, `frame->focus`, `MEI_CHAT`, `kn::X`: a name and the field taken of it.
+struct Path {
+    std::string name;
+    std::string field;
+};
+
+AOptional<Path> pathOf(const std::string& s, Span r) {
+    r = unparenthesized(s, r);
+    const std::string v = textOf(s, r);
+    size_t i = 0;
+    while (i < v.size() && (isIdentChar(v[i]) || v[i] == ':')) ++i;
+    if (i == 0 || std::isdigit(static_cast<unsigned char>(v[0]))) return std::nullopt;
+    Path p { v.substr(0, i), {} };
+    if (i == v.size()) return p;
+    size_t f = i;
+    if (v.compare(i, 1, ".") == 0) f = i + 1;
+    else if (v.compare(i, 2, "->") == 0) f = i + 2;
+    else return std::nullopt;
+    if (f >= v.size() || !std::ranges::all_of(v.substr(f), isIdentChar)) return std::nullopt;
+    p.field = v.substr(f);
+    return p;
+}
+
+/// `MEI_CHAT_ZOOM`, `kn::layout::GUTTER`: a constant by this project's naming.
+bool isConstantName(std::string_view name) {
+    if (auto colons = name.rfind("::"); colons != std::string_view::npos) name.remove_prefix(colons + 2);
+    return !name.empty() && std::isupper(static_cast<unsigned char>(name[0])) &&
+           std::ranges::all_of(name, [](char c) { return std::isupper(static_cast<unsigned char>(c)) || std::isdigit(static_cast<unsigned char>(c)) || c == '_'; });
+}
+
+/// `constexpr float NAME = 2.2f;`, `constexpr Point NAME { 0.2f, 0.4f };` of this file: its value.
+AOptional<Values> constantValue(const std::string& s, std::string_view qualified) {
+    std::string name(qualified);
+    if (auto colons = name.rfind("::"); colons != std::string::npos) name.erase(0, colons + 2);
+    for (size_t at = s.find(name); at != std::string::npos; at = s.find(name, at + 1)) {
+        if ((at > 0 && isIdentChar(s[at - 1])) || (at + name.size() < s.size() && isIdentChar(s[at + name.size()]))) continue;
+        const auto declStart = s.rfind('\n', at);
+        const auto line = s.substr(declStart == std::string::npos ? 0 : declStart + 1, at - (declStart == std::string::npos ? 0 : declStart + 1));
+        if (line.find("constexpr") == std::string::npos && line.find("const ") == std::string::npos) continue;
+        size_t v = at + name.size();
+        while (v < s.size() && s[v] == ' ') ++v;
+        if (v < s.size() && s[v] == '=') ++v;
+        const auto semi = s.find(';', v);
+        if (semi == std::string::npos) return std::nullopt;
+        return literalOf(s, { v, semi });
+    }
+    return std::nullopt;
+}
+
+AString literalFor(const Values& v) {
+    if (v.size() == 1) return formatCoordinate(v[0]);
+    if (v.size() == 2) return "Point { " + formatCoordinate(v[0]) + ", " + formatCoordinate(v[1]) + " }";
+    if (v.size() == 4) return "Rect { " + formatCoordinate(v[0]) + ", " + formatCoordinate(v[1]) + ", " + formatCoordinate(v[2]) + ", " + formatCoordinate(v[3]) + " }";
+    return {};
+}
+
+/// The function whose body holds `pos`: its name and the names of its parameters. A lambda has no name.
+struct Function {
+    std::string name;
+    std::vector<std::string> params;
+    bool lambda = false;
+};
+
+AOptional<Function> functionOf(const std::string& s, size_t brace) {
+    // back from `{` over `const`, `noexcept`, `-> Scene<ch7::Mei>` to the `)` of the parameters
+    size_t i = brace;
+    while (i > 0) {
+        const char c = s[i - 1];
+        if (c == ')') break;
+        if (!(isIdentChar(c) || std::isspace(static_cast<unsigned char>(c)) || c == ':' || c == '<' || c == '>' || c == '-' || c == ',' || c == '&' || c == '*')) return std::nullopt;
+        if (brace - i > 160) return std::nullopt;
+        --i;
+    }
+    if (i == 0) return std::nullopt;
+    const size_t close = i - 1;
+    int depth = 0;
+    size_t open = std::string::npos;
+    for (size_t k = close + 1; k-- > 0;) {
+        if (s[k] == ')') ++depth;
+        else if (s[k] == '(' && --depth == 0) {
+            open = k;
+            break;
+        }
+    }
+    if (open == std::string::npos || open == 0) return std::nullopt;
+    size_t nameEnd = open;
+    while (nameEnd > 0 && std::isspace(static_cast<unsigned char>(s[nameEnd - 1]))) --nameEnd;
+    size_t nameBegin = nameEnd;
+    while (nameBegin > 0 && isIdentChar(s[nameBegin - 1])) --nameBegin;
+    Function f;
+    if (nameBegin == nameEnd) {
+        if (nameEnd == 0 || s[nameEnd - 1] != ']') return std::nullopt;
+        f.lambda = true;
+    } else {
+        f.name = s.substr(nameBegin, nameEnd - nameBegin);
+        for (const std::string_view keyword : { "if", "for", "while", "switch", "catch", "return", "sizeof", "decltype" }) {
+            if (f.name == keyword) return std::nullopt;
+        }
+        if (isConstantName(f.name)) return std::nullopt;   // KN_IF(...) {
+    }
+    if (!trimmed(s, { open + 1, close }).empty()) {
+        for (const auto& part : splitArgs(s, { open + 1, close })) {
+            Span p = trimmed(s, part);
+            int d = 0;
+            for (size_t k = p.begin; k < p.end; ++k) {
+                if (s[k] == '(' || s[k] == '{' || s[k] == '<') ++d;
+                else if (s[k] == ')' || s[k] == '}' || s[k] == '>') --d;
+                else if (s[k] == '=' && d == 0) {
+                    p = trimmed(s, { p.begin, k });
+                    break;
+                }
+            }
+            size_t b = p.end;
+            while (b > p.begin && isIdentChar(s[b - 1])) --b;
+            f.params.push_back(s.substr(b, p.end - b));
+        }
+    }
+    return f;
+}
+
+AOptional<Function> enclosingFunction(const std::string& s, size_t pos) {
+    std::vector<size_t> braces;
+    for (size_t i = 0; i < pos && i < s.size(); ++i) {
+        const char c = s[i];
+        if (c == '"' || c == '\'') {
+            i = skipLiteral(s, i) - 1;
+        } else if (c == '/' && i + 1 < s.size() && s[i + 1] == '/') {
+            i = lineEnd(s, i);
+        } else if (c == '/' && i + 1 < s.size() && s[i + 1] == '*') {
+            const auto e = s.find("*/", i + 2);
+            i = e == std::string::npos ? s.size() : e + 1;
+        } else if (c == '{') {
+            braces.push_back(i);
+        } else if (c == '}' && !braces.empty()) {
+            braces.pop_back();
+        }
+    }
+    for (auto it = braces.rbegin(); it != braces.rend(); ++it) {
+        if (auto f = functionOf(s, *it)) return f;
+    }
+    return std::nullopt;
+}
+
+/// How many calls of `name` the file has (its definition and declarations aside).
+size_t callsOf(const std::string& s, const std::string& name) {
+    size_t count = 0;
+    for (size_t at = s.find(name); at != std::string::npos; at = s.find(name, at + 1)) {
+        if (at > 0 && (isIdentChar(s[at - 1]) || s[at - 1] == '.')) continue;
+        size_t paren = at + name.size();
+        while (paren < s.size() && s[paren] == ' ') ++paren;
+        if (paren >= s.size() || s[paren] != '(') continue;
+        // the word before: a type (a declaration) or `co_await` / `return` / punctuation (a call)
+        size_t b = at;
+        while (b > 0 && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;
+        if (b > 0 && (s[b - 1] == '>' || s[b - 1] == '&' || s[b - 1] == '*')) continue;
+        if (b > 0 && isIdentChar(s[b - 1])) {
+            size_t w = b;
+            while (w > 0 && isIdentChar(s[w - 1])) --w;
+            const auto word = s.substr(w, b - w);
+            if (word != "co_await" && word != "return" && word != "else" && word != "case" && word != "do") continue;
+        }
+        ++count;
+    }
+    return count;
+}
+
+bool mentions(const std::string& s, Span r, const std::vector<std::string>& names) {
+    for (size_t i = r.begin; i < r.end;) {
+        if (!isIdentChar(s[i]) || (i > r.begin && (isIdentChar(s[i - 1]) || s[i - 1] == '.' || s[i - 1] == '>'))) {
+            ++i;
+            continue;
+        }
+        size_t e = i;
+        while (e < r.end && isIdentChar(s[e])) ++e;
+        if (std::ranges::find(names, s.substr(i, e - i)) != names.end()) return true;
+        i = e;
+    }
+    return false;
+}
+
+/// A call in the text: `name(args)` and the `.retouch(...)` calls chained on it.
+struct Call {
+    size_t name = 0;          // where the callee begins
+    std::string callee;       // `publish`, `ch7::foo`, `choose<X>` without the template arguments
+    size_t open = 0, close = 0;
+    std::vector<Span> args;
+    std::vector<size_t> retouches;   // the `{` of each `.retouch({ ... })` chained on it
+    size_t end = 0;           // after the last `)` of the chain
+};
+
+AOptional<Call> callAt(const std::string& s, size_t at) {
+    Call c { .name = at };
+    size_t i = at;
+    while (i < s.size() && (isIdentChar(s[i]) || s[i] == ':')) ++i;
+    c.callee = s.substr(at, i - at);
+    if (c.callee.empty()) return std::nullopt;
+    if (i < s.size() && s[i] == '<') {   // template arguments
+        int depth = 0;
+        for (; i < s.size(); ++i) {
+            if (s[i] == '<') ++depth;
+            else if (s[i] == '>' && --depth == 0) {
+                ++i;
+                break;
+            } else if (s[i] == ';' || s[i] == '{') return std::nullopt;
+        }
+    }
+    while (i < s.size() && s[i] == ' ') ++i;
+    if (i >= s.size() || s[i] != '(') return std::nullopt;
+    c.open = i;
+    c.close = matching(s, i);
+    if (c.close == std::string::npos) return std::nullopt;
+    if (!trimmed(s, { c.open + 1, c.close }).empty()) c.args = splitArgs(s, { c.open + 1, c.close });
+    c.end = c.close + 1;
+    for (;;) {
+        size_t k = c.end;
+        while (k < s.size() && std::isspace(static_cast<unsigned char>(s[k]))) ++k;
+        if (s.compare(k, 9, ".retouch(") != 0) break;
+        const auto paren = k + 8;
+        const auto close = matching(s, paren);
+        if (close == std::string::npos) return std::nullopt;
+        const auto brace = s.find('{', paren);
+        if (brace != std::string::npos && brace < close) c.retouches.push_back(brace);
+        c.end = close + 1;
+    }
+    return c;
+}
+
+size_t lineNumberAt(const std::string& s, size_t offset) { return size_t(std::count(s.begin(), s.begin() + std::ptrdiff_t(std::min(offset, s.size())), '\n')) + 1; }
+
+/// The plain call of `callee` that the stack frame names (its line is one of the lines of the call).
+AOptional<Call> plainCallAt(const std::string& s, int line, const std::string& callee) {
+    const auto from = lineStart(s, std::max(1, line - 12));
+    const auto to = lineStart(s, line + 1);
+    if (from == std::string::npos) return std::nullopt;
+    AOptional<Call> found;
+    for (size_t at = s.find(callee, from); at != std::string::npos && at < (to == std::string::npos ? s.size() : to); at = s.find(callee, at + 1)) {
+        if (at > 0 && (isIdentChar(s[at - 1]) || s[at - 1] == '.')) continue;
+        auto c = callAt(s, at);
+        if (!c || c->callee != callee || isDeclaration(s, c->close)) continue;
+        if (int(lineNumberAt(s, c->name)) <= line && int(lineNumberAt(s, c->close)) >= line) found = std::move(c);
+    }
+    return found;
+}
+
+/// The `co_await call(...)` at `line:column` (the column is anywhere in it: gcc gives its end, clang its start).
+AOptional<Call> awaitedCallAt(const std::string& s, int line, int column) {
+    const auto start = lineStart(s, line);
+    if (start == std::string::npos) return std::nullopt;
+    const size_t offset = column > 0 ? std::min(start + size_t(column - 1), lineEnd(s, start)) : lineEnd(s, start);
+    const auto earliest = lineStart(s, std::max(1, line - 20));
+    for (size_t at = s.rfind("co_await", offset); at != std::string::npos && at >= earliest; at = at == 0 ? std::string::npos : s.rfind("co_await", at - 1)) {
+        size_t i = at + 8;
+        while (i < s.size() && std::isspace(static_cast<unsigned char>(s[i]))) ++i;
+        auto c = callAt(s, i);
+        if (!c) continue;
+        if (column > 0 ? at <= offset && offset <= c->end : int(lineNumberAt(s, at)) <= line && int(lineNumberAt(s, c->end)) >= line) return c;
+    }
+    return std::nullopt;
+}
+
+/// A text change of the resolver, applied when the whole drag resolved.
+struct Patch {
+    AString file;
+    Span span;
+    std::string text;
+};
+
+/// Reads the sources the resolver goes to (the calls of a helper may be in another file).
+using TextSource = std::function<AOptional<std::string>(const AString& file)>;
+
+class Resolver {
+public:
+    Resolver(TextSource texts, const std::vector<CallSite>& callers) : mTexts(std::move(texts)), mCallers(callers) {}
+
+    std::vector<Patch> patches;
+
+    /// Writes `now` into the value `r` of `file` (whose text is `s`) where the game had `old`. `level`: which of the
+    /// callers called the function holding `r`. `inPlace`: a literal here may change (false: the function is a helper
+    /// called from several places and the value depends on its parameters). An error says what stopped it.
+    AOptional<AString> resolve(const AString& file, const std::string& s, Span r, size_t level, const Values& old, const Values& now, bool inPlace) {
+        r = unparenthesized(s, r);
+        if (same(old, now)) return std::nullopt;
+        const auto expr = AString(textOf(s, r));
+        if (auto t = ternaryOf(s, r)) return branch(file, s, *t, level, old, now, inPlace);
+        if (auto inner = bracedInner(s, r)) {
+            const auto parts = splitArgs(s, *inner);
+            if (parts.size() != old.size()) return "`" + expr + "` has " + AString::number(int(parts.size())) + " values, the field " + AString::number(int(old.size()));
+            for (size_t i = 0; i < parts.size(); ++i) {
+                if (auto e = resolve(file, s, parts[i], level, { old[i] }, { now[i] }, inPlace)) return e;
+            }
+            return std::nullopt;
+        }
+        if (auto v = numberOf(s, r)) {
+            if (old.size() != 1) return "`" + expr + "` is one number, the field has " + AString::number(int(old.size()));
+            if (!same(*v, old[0])) return stale(file, s, r, old);
+            if (!inPlace) return calledFromSeveralPlaces(file, s, r);
+            patches.push_back({ file, r, std::string(formatCoordinate(now[0])) });
+            return std::nullopt;
+        }
+        if (auto p = pathOf(s, r)) return named(file, s, r, *p, level, old, now, inPlace);
+        return "`" + expr + "` (" + file + ":" + AString::number(int(lineNumberAt(s, r.begin))) + ") is computed: make it a literal (an if/else per branch)";
+    }
+
+private:
+    TextSource mTexts;
+    const std::vector<CallSite>& mCallers;
+
+    static AString stale(const AString& file, const std::string& s, Span r, const Values& old) {
+        AString game;
+        for (float v : old) game += (game.empty() ? "" : ", ") + formatCoordinate(v);
+        return file + ":" + AString::number(int(lineNumberAt(s, r.begin))) + " has `" + AString(textOf(s, r)) + "` where the game has " + game +
+               ": the file changed after the build (rebuild and reopen --edit)";
+    }
+
+    static AString calledFromSeveralPlaces(const AString& file, const std::string& s, Span r) {
+        return "`" + AString(textOf(s, r)) + "` (" + file + ":" + AString::number(int(lineNumberAt(s, r.begin))) +
+               ") is in a helper called from several places: it would move them all";
+    }
+
+    AOptional<AString> branch(const AString& file, const std::string& s, const Ternary& t, size_t level, const Values& old, const Values& now, bool inPlace) {
+        const auto yes = literalOf(s, t.yes), no = literalOf(s, t.no);
+        const bool yesOn = yes && same(*yes, old), noOn = no && same(*no, old);
+        if (yesOn != noOn) return resolve(file, s, yesOn ? t.yes : t.no, level, old, now, inPlace);
+        const auto expr = "`" + AString(textOf(s, { t.cond.begin, t.no.end })) + "` (" + file + ":" + AString::number(int(lineNumberAt(s, t.cond.begin))) + ")";
+        if (yesOn) return expr + ": both branches are the game's value, can't tell which one is on: make it an if/else";
+        if (yes && no) return stale(file, s, { t.cond.begin, t.no.end }, old);
+        // a computed branch: the one that resolves to the game's value
+        AOptional<std::vector<Patch>> taken;
+        int ways = 0;
+        for (const Span b : { t.yes, t.no }) {
+            if (literalOf(s, b)) continue;
+            Resolver dry(mTexts, mCallers);
+            if (!dry.resolve(file, s, b, level, old, now, inPlace)) {
+                ++ways;
+                taken = std::move(dry.patches);
+            }
+        }
+        if (ways != 1) return expr + ": can't tell which branch is on";
+        patches.insert(patches.end(), taken->begin(), taken->end());
+        return std::nullopt;
+    }
+
+    AOptional<AString> named(const AString& file, const std::string& s, Span r, const Path& p, size_t level, const Values& old, const Values& now, bool inPlace) {
+        const auto where = file + ":" + AString::number(int(lineNumberAt(s, r.begin)));
+        const auto fn = enclosingFunction(s, r.begin);
+        const auto param = fn ? std::ranges::find(fn->params, p.name) : std::vector<std::string>::const_iterator {};
+        if (!fn || param == fn->params.end()) {
+            if (!isConstantName(p.name) || !p.field.empty()) {
+                return "`" + AString(textOf(s, r)) + "` (" + where + ") is computed in the code: make it a literal (an if/else per branch)";
+            }
+            if (!inPlace) return calledFromSeveralPlaces(file, s, r);
+            const auto value = constantValue(s, p.name);
+            if (!value) return "`" + AString(p.name) + "` (" + where + ") is defined in another file: write a literal there";
+            if (!same(*value, old)) return stale(file, s, r, old);
+            const auto literal = literalFor(now);
+            if (literal.empty()) return "`" + AString(p.name) + "` (" + where + "): no literal for " + AString::number(int(now.size())) + " values";
+            patches.push_back({ file, r, std::string(literal) });
+            return std::nullopt;
+        }
+        // a parameter: its argument at the call
+        const auto fnName = fn->lambda ? std::string("a lambda") : "`" + fn->name + "`";
+        if (fn->lambda || level >= mCallers.size()) return "`" + AString(p.name) + "` (" + where + ") is a parameter of " + AString(fnName) + ", its call is not known";
+        const auto& site = mCallers[level];
+        const auto text = mTexts(site.file);
+        if (!text) return "can't read " + site.file;
+        const auto call = site.awaited ? awaitedCallAt(*text, site.line, site.column) : plainCallAt(*text, site.line, std::string(site.callee));
+        if (!call) return "can't find the call of " + AString(fnName) + " at " + site.where();
+        if (call->callee != fn->name && !call->callee.ends_with("::" + fn->name)) return site.where() + " calls `" + AString(call->callee) + "`, not " + AString(fnName);
+        const auto index = size_t(param - fn->params.begin());
+        if (index >= call->args.size()) return site.where() + ": " + AString(fnName) + " is called without `" + AString(p.name) + "` (its default)";
+        Span arg = call->args[index];
+        if (!p.field.empty()) {
+            const auto inner = bracedInner(*text, arg);
+            const auto value = inner ? fieldValue(*text, inner->begin - 1, p.field) : std::nullopt;
+            if (!value) return site.where() + ": `." + AString(p.field) + "` of `" + AString(p.name) + "` is not given there";
+            arg = *value;
+        }
+        // there it may be a literal: in place, unless that function is a helper of several calls too
+        const auto outer = enclosingFunction(*text, arg.begin);
+        const bool outerInPlace = !outer || outer->lambda || callsOf(*text, outer->name) <= 1 || !mentions(*text, arg, outer->params);
+        return resolve(site.file, *text, arg, level + 1, old, now, outerInPlace);
+    }
+};
+
+/// Applies the patches to the texts (by file, from the end, so the offsets hold). False if two overlap.
+bool applyPatches(std::map<AString, std::string>& texts, std::vector<Patch> patches) {
+    std::ranges::sort(patches, [](const Patch& a, const Patch& b) { return a.file != b.file ? a.file < b.file : a.span.begin > b.span.begin; });
+    for (size_t i = 0; i + 1 < patches.size(); ++i) {
+        if (patches[i].file == patches[i + 1].file && patches[i + 1].span.end > patches[i].span.begin) return false;
+    }
+    for (const auto& p : patches) replaceKeepingLines(texts.at(p.file), p.span, p.text);
+    return true;
+}
+
+/// The resolver on one text, no calls known (a text box: its `.at` is a ternary of its scene).
+AOptional<std::vector<Patch>> resolveHere(const std::string& s, Span r, const Values& old, const Values& now) {
+    const std::vector<CallSite> none;
+    Resolver resolver([](const AString&) -> AOptional<std::string> { return std::nullopt; }, none);
+    if (resolver.resolve({}, s, r, 0, old, now, true)) return std::nullopt;
+    return std::move(resolver.patches);
+}
+
+}   // namespace
+
 AOptional<AString> rewriteBubble(const AString& source, int line, const BubbleEdit& e) {
     const std::string& s = source;
     const auto start = lineStart(s, line);
@@ -416,8 +963,17 @@ AOptional<AString> rewriteBubble(const AString& source, int line, const BubbleEd
             auto eq = s.find('=', f.begin);
             return trimmed(s, { eq + 1, f.end });
         };
-        // a computed position (`.at = at.a`, a ternary) is the story's: refuse instead of hardcoding it
-        for (const char* name : { ".at", ".width", ".tailAt" }) {
+        // a computed position (`.at = at.a`) is the story's: refuse instead of hardcoding it. A ternary
+        // (`Point { 0.3f, quit && recall ? 0.62f : 0.8f }`) is written in the branch the game took (by the value it had)
+        bool atWritten = false;
+        if (const int i = find(".at"); i >= 0 && !isLiteralValue(s, valueSpan(i))) {
+            if (!e.storyAt) return std::nullopt;
+            auto patches = resolveHere(s, valueSpan(i), valuesOf(*e.storyAt), valuesOf(e.at));
+            if (!patches) return std::nullopt;
+            for (auto& p : *patches) edits.push_back({ p.span, std::move(p.text) });
+            atWritten = true;
+        }
+        for (const char* name : { ".width", ".tailAt" }) {
             if (const int i = find(name); i >= 0 && !isLiteralValue(s, valueSpan(i))) return std::nullopt;
         }
         auto remove = [&](int i) {
@@ -438,7 +994,7 @@ AOptional<AString> rewriteBubble(const AString& source, int line, const BubbleEd
                 pending[name] = *value;
             }
         };
-        set("at", std::string(pointLiteral(e.at)));
+        if (!atWritten) set("at", std::string(pointLiteral(e.at)));
         if (e.width) set("width", std::string(formatCoordinate(*e.width)));
         set("spot", std::nullopt);
         if (e.kind) {
@@ -616,7 +1172,13 @@ AOptional<AString> rewriteDelete(const AString& source, int line) {
     return AString(out);
 }
 
-AOptional<AString> rewriteScreenArea(const AString& source, int line, const Rect& area) {
+namespace {
+
+AString quadLiteral(const Quad& q);   // below, with the panel literals
+
+/// `call` (`screenArea({ ... })`) right after the `screen(...);` statement at `line`, in place of a screenArea() or
+/// screenCorners() that is there.
+AOptional<AString> rewriteScreenPlacement(const AString& source, int line, const std::string& call) {
     const std::string& s = source;
     const auto start = lineStart(s, line);
     if (start == std::string::npos) return std::nullopt;
@@ -627,21 +1189,31 @@ AOptional<AString> rewriteScreenArea(const AString& source, int line, const Rect
     const auto semi = s.find(';', close);
     if (semi == std::string::npos) return std::nullopt;
     for (size_t i = close + 1; i < semi; ++i) if (!std::isspace(static_cast<unsigned char>(s[i]))) return std::nullopt;
-    const std::string literal = "{ " + std::string(formatCoordinate(area.x)) + ", " + std::string(formatCoordinate(area.y)) + ", " +
-                                std::string(formatCoordinate(area.w)) + ", " + std::string(formatCoordinate(area.h)) + " }";
     std::string out = s;
-    // an earlier `screenArea(...)` on the same line right after the statement
+    // an earlier placement on the same line right after the statement
     size_t next = semi + 1;
     while (next < s.size() && (s[next] == ' ' || s[next] == '\t')) ++next;
-    if (s.compare(next, 11, "screenArea(") == 0) {
-        const auto p2 = next + 10;
-        const auto c2 = matching(s, p2);
+    for (std::string_view name : { std::string_view("screenArea("), std::string_view("screenCorners(") }) {
+        if (s.compare(next, name.size(), name) != 0) continue;
+        const auto c2 = matching(s, next + name.size() - 1);
         if (c2 == std::string::npos) return std::nullopt;
-        replaceKeepingLines(out, { p2 + 1, c2 }, literal);
-    } else {
-        out.insert(semi + 1, " screenArea(" + literal + ");");
+        replaceKeepingLines(out, { next, c2 + 1 }, call);
+        return AString(out);
     }
+    out.insert(semi + 1, " " + call + ";");
     return AString(out);
+}
+
+}   // namespace
+
+AOptional<AString> rewriteScreenArea(const AString& source, int line, const Rect& area) {
+    const std::string literal = "{ " + std::string(formatCoordinate(area.x)) + ", " + std::string(formatCoordinate(area.y)) + ", " +
+                                std::string(formatCoordinate(area.w)) + ", " + std::string(formatCoordinate(area.h)) + " }";
+    return rewriteScreenPlacement(source, line, "screenArea(" + literal + ")");
+}
+
+AOptional<AString> rewriteScreenCorners(const AString& source, int line, const Quad& corners) {
+    return rewriteScreenPlacement(source, line, "screenCorners(" + std::string(quadLiteral(corners)) + ")");
 }
 
 APath repositoryRoot() {
@@ -649,8 +1221,6 @@ APath repositoryRoot() {
     if (auto cut = file.find("/engine/src/"); cut != std::string::npos) return APath(file.substr(0, cut));
     return APath(".");
 }
-
-namespace {
 
 AOptional<AString> readText(const APath& path) {
     try {
@@ -662,6 +1232,15 @@ AOptional<AString> readText(const APath& path) {
         return std::nullopt;
     }
 }
+
+AString lineOf(const AString& text, int line) {
+    const std::string& s = text;
+    const auto start = lineStart(s, line);
+    if (start == std::string::npos) return {};
+    return AString(s.substr(start, lineEnd(s, start) - start));
+}
+
+namespace {
 
 struct Origin {
     AString file;
@@ -678,24 +1257,43 @@ AOptional<Origin> parseOrigin(const AString& origin) {
 
 }   // namespace
 
-PageEdit pageEditOf(const Page& page, const Touched& touched) {
+PageEdit pageEditOf(const Page& page, const Touched& touched, const APath& root) {
     PageEdit edit;
     for (size_t pi = 0; pi < page.panels.size(); ++pi) {
         const auto& p = page.panels[pi];
         if (p.vn) continue;
         const bool framed = touched.framed.contains(pi);
-        if (!p.origin.empty() && (framed || touched.reshaped.contains(pi))) {
-            PanelEdit pe { p.origin, p.rect, p.quad };
+        const bool reshaped = touched.reshaped.contains(pi);
+        if (!p.origin.empty() && (framed || reshaped)) {
+            PanelEdit pe {
+                .origin = p.origin,
+                .rect = p.rect,
+                .quad = p.quad,
+                .reshaped = reshaped,
+                .story = p.story,
+                .retouchOrigin = p.retouchOrigin,
+                .sceneOrdinal = p.sceneOrdinal,
+                .callers = callersOf(p.callers, root),
+            };
             if (framed) {
                 pe.focus = p.focus;
                 pe.zoom = p.zoom;
             }
+            // kn::retouch reframes the last panel of its call: a later panel of the same call takes it
+            if (!pe.callers.empty() && !pe.callers.front().awaited) {
+                for (size_t later = pi + 1; later < page.panels.size(); ++later) {
+                    const auto next = callersOf(page.panels[later].callers, root);
+                    if (!next.empty() && next.front() == pe.callers.front()) pe.lastOfCall = false;
+                }
+            }
             edit.panels.push_back(std::move(pe));
         }
-        if (p.screenArea && !p.screenOrigin.empty()) edit.screens.push_back({ p.screenOrigin, *p.screenArea });
+        if ((p.screenArea || p.screenCorners) && !p.screenOrigin.empty()) {
+            edit.screens.push_back({ p.screenOrigin, p.screenArea.valueOr(Rect {}), p.screenCorners });
+        }
         for (const auto& b : p.bubbles) {
             if (b.origin.empty() || !b.at) continue;
-            edit.bubbles.push_back({ b.origin, *b.at, b.width, b.kind, b.target, b.noTail, b.tailAt, b.join });
+            edit.bubbles.push_back({ b.origin, *b.at, b.width, b.kind, b.target, b.noTail, b.tailAt, b.join, b.storyAt });
         }
     }
     return edit;
@@ -710,87 +1308,395 @@ AOptional<AString> SourceGuard::refusal(const APath& path, const AString& text) 
     return std::nullopt;
 }
 
+AOptional<Framing> SourceGuard::framed(const AString& key) const {
+    if (auto it = mFramed.find(key); it != mFramed.end()) return it->second;
+    return std::nullopt;
+}
+
+namespace {
+
+/// The sources one apply() reads and changes: loaded once, checked by the guard, written at the end.
+class Workspace {
+public:
+    Workspace(const APath& root, SourceGuard& guard) : mRoot(root), mGuard(guard) {}
+
+    std::map<AString, std::string> texts;   // file -> its text as changed so far
+
+    /// Loads `file`; why it can't be changed if it can't.
+    AOptional<AString> load(const AString& file) {
+        if (texts.contains(file)) return std::nullopt;
+        if (auto it = mRefused.find(file); it != mRefused.end()) return it->second;
+        const auto path = mRoot / file;
+        auto text = readText(path);
+        if (!text) return mRefused[file] = "can't read " + file;
+        if (auto why = mGuard.refusal(path, *text)) return mRefused[file] = file + ": not written, " + *why;
+        mOriginal[file] = *text;
+        texts[file] = std::move(*text);
+        return std::nullopt;
+    }
+
+    /// A reader for the Resolver: the current text, or nothing if the file can't be changed.
+    TextSource source() {
+        return [this](const AString& file) -> AOptional<std::string> {
+            if (load(file)) return std::nullopt;
+            return texts.at(file);
+        };
+    }
+
+    /// Writes the changed files; the warnings of the writes that failed.
+    /// The text of `file` differs from what was read.
+    [[nodiscard]] bool changed(const AString& file) const { return texts.at(file) != mOriginal.at(file); }
+
+    std::vector<AString> commit() {
+        std::vector<AString> warnings;
+        for (auto& [file, text] : texts) {
+            if (text == mOriginal.at(file)) continue;
+            const auto path = mRoot / file;
+            try {
+                AFileOutputStream(path) << AString(text);
+                mGuard.wrote(path, AString(text));
+            } catch (const AException& e) {
+                warnings.push_back("can't write " + file + ": " + e.getMessage());
+            }
+        }
+        return warnings;
+    }
+
+private:
+    APath mRoot;
+    SourceGuard& mGuard;
+    std::map<AString, std::string> mOriginal;
+    std::map<AString, AString> mRefused;
+};
+
+/// The fields of a panel the author changed.
+enum class Field { SHAPE, FOCUS, ZOOM };
+
+AString rectLiteral(Rect r) { return literalFor(valuesOf(r)); }
+AString quadLiteral(const Quad& q) {
+    AString s = "Quad { ";
+    for (size_t i = 0; i < 4; ++i) s += "{ " + formatCoordinate(q[i].x) + ", " + formatCoordinate(q[i].y) + " }" + (i < 3 ? ", " : " ");
+    return s + "}";
+}
+
+/// The `.retouch({ ... })` / `retouch({ ... })` fields for `fields` of the panel.
+const std::vector<std::string> RETOUCH_ORDER = { "panel", "rect", "quad", "focus", "zoom" };
+
+bool setRetouchFields(std::string& s, size_t open, const PanelEdit& p, const std::set<Field>& fields) {
+    auto after = [](std::string_view name) {
+        std::vector<std::string> before;
+        for (const auto& n : RETOUCH_ORDER) {
+            if (n == name) break;
+            before.push_back(n);
+        }
+        return before;
+    };
+    auto set = [&](const std::string& name, const AString& literal, bool remove = false) {
+        return setField(s, open, name, std::string(literal), remove, after(name), true);
+    };
+    if (fields.contains(Field::SHAPE)) {
+        if (!set("rect", rectLiteral(p.rect))) return false;
+        if (!set("quad", quadLiteral(p.quad), p.quad.isRect())) return false;
+    }
+    if (fields.contains(Field::FOCUS) && p.focus && !set("focus", literalFor(valuesOf(*p.focus)))) return false;
+    if (fields.contains(Field::ZOOM) && p.zoom && !set("zoom", formatCoordinate(*p.zoom))) return false;
+    return true;
+}
+
+std::string retouchLiteral(const PanelEdit& p, const std::set<Field>& fields, bool withPanel) {
+    std::string s = "{}";
+    if (withPanel && p.sceneOrdinal != 0) setField(s, 0, "panel", std::to_string(p.sceneOrdinal), false, {});
+    setRetouchFields(s, 0, p, fields);
+    return s;
+}
+
+/// `.panel = k` of the retouch at `open` (absent: 0).
+int retouchPanel(const std::string& s, size_t open) {
+    const auto v = fieldValue(s, open, "panel");
+    if (!v) return 0;
+    return int(numberOf(s, *v).valueOr(-1));
+}
+
+/// Rewrites the retouch that already frames the panel (Panel::retouchOrigin).
+AOptional<AString> rewriteRetouch(Workspace& ws, const PanelEdit& p, const std::set<Field>& fields) {
+    const auto o = parseOrigin(p.retouchOrigin);
+    if (!o) return "no source position of its retouch";
+    if (auto e = ws.load(o->file)) return e;
+    auto& s = ws.texts.at(o->file);
+    const auto start = lineStart(s, o->line);
+    if (start == std::string::npos) return p.retouchOrigin + ": no such line";
+    // gcc puts the line of a call at its end: the retouch may begin a few lines above
+    const auto from = lineStart(s, std::max(1, o->line - 6));
+    const auto to = lineEnd(s, start);
+    size_t chosen = std::string::npos;
+    for (size_t at = s.find("retouch(", from); at != std::string::npos && at < to; at = s.find("retouch(", at + 1)) {
+        const auto close = matching(s, at + 7);
+        if (close == std::string::npos || close < start) continue;
+        const auto open = s.find('{', at);
+        if (open == std::string::npos || open > close) continue;
+        const bool chained = at > 0 && s[at - 1] == '.';   // Scene::retouch: by its `.panel`; kn::retouch: the last panel
+        if (!chained || retouchPanel(s, open) == p.sceneOrdinal) chosen = open;
+    }
+    if (chosen == std::string::npos) return p.retouchOrigin + ": its retouch({ ... }) is not there";
+    if (!setRetouchFields(s, chosen, p, fields)) return p.retouchOrigin + ": can't write into its retouch";
+    return std::nullopt;
+}
+
+/// Adds (or rewrites) the retouch at the innermost call of the helper that made the panel.
+AOptional<AString> writeRetouch(Workspace& ws, const PanelEdit& p, const std::set<Field>& fields) {
+    if (p.callers.empty()) return "nobody called it with the values: there is no place for a retouch";
+    const auto& site = p.callers.front();
+    if (auto e = ws.load(site.file)) return e;
+    auto& s = ws.texts.at(site.file);
+    if (site.awaited) {
+        const auto call = awaitedCallAt(s, site.line, site.column);
+        if (!call) return site.where() + ": the co_await of the scene is not a call (`co_await scene(...)`): add `.retouch({ ... })` to it by hand";
+        for (const auto open : call->retouches) {
+            if (retouchPanel(s, open) != p.sceneOrdinal) continue;
+            if (!setRetouchFields(s, open, p, fields)) return site.where() + ": can't write into its .retouch";
+            return std::nullopt;
+        }
+        s.insert(call->end, ".retouch(" + retouchLiteral(p, fields, true) + ")");
+        return std::nullopt;
+    }
+    const auto call = plainCallAt(s, site.line, std::string(site.callee));
+    if (!call) return site.where() + ": the call of `" + site.callee + "` is not found there";
+    if (!p.lastOfCall) return site.where() + ": `" + site.callee + "` makes more panels after this one: kn::retouch() frames only the last; make the helper take this one's frame";
+    // `meiChat(...);` as a statement of its own: `retouch(...)` right after it is the same road
+    size_t semi = call->close + 1;
+    while (semi < s.size() && std::isspace(static_cast<unsigned char>(s[semi]))) ++semi;
+    size_t before = call->name;
+    while (before > 0 && std::isspace(static_cast<unsigned char>(s[before - 1]))) --before;
+    const bool statement = semi < s.size() && s[semi] == ';' && (before == 0 || s[before - 1] == ';' || s[before - 1] == '{' || s[before - 1] == '}');
+    if (!statement) return site.where() + ": `" + site.callee + "(...)` is not a statement of its own (an if without braces?): put it in `{ }`";
+    size_t next = semi + 1;
+    while (next < s.size() && (s[next] == ' ' || s[next] == '\t')) ++next;
+    if (s.compare(next, 8, "retouch(") == 0) {
+        const auto open = s.find('{', next);
+        if (open == std::string::npos || !setRetouchFields(s, open, p, fields)) return site.where() + ": can't write into its retouch";
+        return std::nullopt;
+    }
+    s.insert(semi + 1, " retouch(" + retouchLiteral(p, fields, false) + ");");
+    return std::nullopt;
+}
+
+/// The value span of `.name` of the panel() call at `line`.
+AOptional<Span> panelFieldValue(const std::string& s, int line, std::string_view name) {
+    const auto open = panelArgsOpen(s, line);
+    if (open == std::string::npos) return std::nullopt;
+    return fieldValue(s, open, name);
+}
+
+/// The identity of a panel for SourceGuard::framed.
+AString panelKey(const PanelEdit& p) {
+    return p.origin + "|" + (p.callers.empty() ? AString {} : p.callers.front().where()) + "|" + AString::number(p.sceneOrdinal);
+}
+
+/// Writes one dragged panel: the literals of its panel() line, the branch of a ternary, the argument of the helper's
+/// call, or a retouch at that call. The error says what is left and what to do.
+AOptional<AString> writePanel(Workspace& ws, const PanelEdit& p, SourceGuard& guard) {
+    std::set<Field> fields;
+    if (p.reshaped) fields.insert(Field::SHAPE);
+    if (p.focus) fields.insert(Field::FOCUS);
+    if (p.zoom) fields.insert(Field::ZOOM);
+    if (!p.retouchOrigin.empty()) return rewriteRetouch(ws, p, fields);
+
+    const auto o = parseOrigin(p.origin);
+    if (!o) return "no source position";
+    if (auto e = ws.load(o->file)) return e;
+    const auto old = p.story ? AOptional<Framing>(guard.framed(panelKey(p)).valueOr(*p.story)) : std::nullopt;
+
+    // 1. the literals of the panel() line, as they always were
+    std::set<Field> computed;
+    {
+        auto& s = ws.texts.at(o->file);
+        if (fields.contains(Field::SHAPE)) {
+            if (auto out = rewritePanel(AString(s), o->line, p.rect, p.quad)) s = std::move(*out);
+            else computed.insert(Field::SHAPE);
+        }
+        if (fields.contains(Field::FOCUS)) {
+            const bool plain = std::abs(p.focus->x - 0.5f) < 1e-4f && std::abs(p.focus->y - 0.5f) < 1e-4f;
+            if (!setPanelField(s, o->line, "focus", "{ " + std::string(formatCoordinate(p.focus->x)) + ", " + std::string(formatCoordinate(p.focus->y)) + " }",
+                               plain, { "rect", "quad", "bg" })) computed.insert(Field::FOCUS);
+        }
+        if (fields.contains(Field::ZOOM)) {
+            if (!setPanelField(s, o->line, "zoom", std::string(formatCoordinate(*p.zoom)), std::abs(*p.zoom - 1.f) < 1e-4f,
+                               { "rect", "quad", "bg", "focus" })) computed.insert(Field::ZOOM);
+        }
+    }
+    if (computed.empty()) return std::nullopt;
+    if (panelArgsOpen(ws.texts.at(o->file), o->line) == std::string::npos) {
+        return p.origin + ": no `panel({ ... })` call on this line (the file changed after the build?)";
+    }
+
+    // 2. computed: the branch of a ternary, the argument of the helper's call
+    std::vector<AString> why;
+    std::set<Field> retouched;
+    if (old) {
+        for (const auto field : computed) {
+            const auto& s = ws.texts.at(o->file);
+            const auto [name, before, now] = [&]() -> std::tuple<std::string_view, Values, Values> {
+                switch (field) {
+                    case Field::SHAPE: return { "rect", valuesOf(old->rect), valuesOf(p.rect) };
+                    case Field::FOCUS: return { "focus", valuesOf(old->focus), valuesOf(*p.focus) };
+                    case Field::ZOOM: return { "zoom", valuesOf(old->zoom), valuesOf(*p.zoom) };
+                }
+                return {};
+            }();
+            if (field == Field::SHAPE && !(p.quad.isRect() && old->quad.isRect())) {
+                why.push_back("the panel is bent (`.quad`)");
+                retouched.insert(field);
+                continue;
+            }
+            const auto value = panelFieldValue(s, o->line, name);
+            if (!value) {
+                why.push_back(p.origin + ": no `." + AString(name) + "` to write");
+                retouched.insert(field);
+                continue;
+            }
+            const auto fn = enclosingFunction(s, value->begin);
+            const bool inPlace = !fn || fn->lambda || callsOf(s, fn->name) <= 1 || !mentions(s, *value, fn->params);
+            Resolver resolver(ws.source(), p.callers);
+            if (auto e = resolver.resolve(o->file, s, *value, 0, before, now, inPlace)) {
+                why.push_back(*e);
+                retouched.insert(field);
+                continue;
+            }
+            if (!applyPatches(ws.texts, std::move(resolver.patches))) {
+                why.push_back(p.origin + ": two writes of `." + AString(name) + "` overlap");
+                retouched.insert(field);
+            }
+        }
+    } else {
+        why.push_back("the running build has no story values of the panel (an old binary): rebuild");
+        retouched = computed;
+    }
+    if (retouched.empty()) return std::nullopt;
+
+    // 3. a retouch at the call of the helper
+    if (old) {
+        if (auto e = writeRetouch(ws, p, retouched)) why.push_back(*e);
+        else return std::nullopt;
+    }
+    AString message;
+    for (const auto& w : why) message += (message.empty() ? "" : "; ") + w;
+    return message;
+}
+
+AString describe(const PanelEdit& p) {
+    AString s = "panel";
+    if (p.reshaped) s += " rect " + rectLiteral(p.rect) + (p.quad.isRect() ? AString {} : " quad " + quadLiteral(p.quad));
+    if (p.focus) s += " focus " + pointLiteral(*p.focus);
+    if (p.zoom) s += " zoom " + formatCoordinate(*p.zoom);
+    if (!p.callers.empty()) s += " (called at " + p.callers.front().where() + ")";
+    return s;
+}
+
+/// Appends what could not be written to `root`/out/edit_pending.txt: the author's drags are never lost.
+void savePending(const APath& root, const std::vector<AString>& lines) {
+    if (lines.empty()) return;
+    try {
+        const auto dir = root / "out";
+        dir.makeDirs();
+        const auto file = dir / "edit_pending.txt";
+        AString text = readText(file).valueOr("");
+        const auto now = std::time(nullptr);
+        std::array<char, 32> stamp {};
+        std::strftime(stamp.data(), stamp.size(), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
+        text += "# " + AString(stamp.data()) + "\n";
+        for (const auto& l : lines) text += l + "\n";
+        AFileOutputStream(file) << text;
+    } catch (const AException& e) {
+        ALogger::warn(LOG_TAG) << "can't save out/edit_pending.txt: " << e;
+    }
+}
+
+}   // namespace
+
 ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard) {
     ApplyReport report;
+    Workspace ws(root, guard);
+    auto fail = [&](const AString& where, const AString& what, const AString& why) {
+        report.warnings.push_back(where + ": " + why + " — " + what);
+        report.pending.push_back(where + " " + what + "  # " + why);
+    };
+
+    for (const auto& p : edit.panels) {
+        const auto before = ws.texts;
+        if (auto e = writePanel(ws, p, guard)) {
+            ws.texts = before;   // nothing half-written
+            fail(p.origin, describe(p), *e);
+            continue;
+        }
+        const bool changed = std::ranges::any_of(ws.texts, [&](const auto& entry) {
+            const auto it = before.find(entry.first);
+            return it == before.end() ? ws.changed(entry.first) : it->second != entry.second;
+        });
+        if (changed) {
+            ++report.changed;
+            if (p.story) {
+                const auto old = guard.framed(panelKey(p)).valueOr(*p.story);
+                guard.framed(panelKey(p), Framing { .rect = p.reshaped ? p.rect : old.rect, .quad = p.reshaped ? p.quad : old.quad,
+                                                    .focus = p.focus.valueOr(old.focus), .zoom = p.zoom.valueOr(old.zoom) });
+            }
+        }
+    }
+
+    // text boxes, screens, deletions: a rewrite of the call on their line
     struct Job {
-        int line;
-        std::function<AOptional<AString>(const AString&)> rewrite;
+        AString origin;
+        std::function<AOptional<AString>(const AString&, int)> rewrite;
         AString what;
     };
-    std::map<AString, std::vector<Job>> byFile;
-    std::map<AString, AString> seen;   // origin -> what was written, to catch two items sharing a source line
-    auto addJob = [&](const AString& origin, const AString& what, auto&& make) {
-        auto o = parseOrigin(origin);
-        if (!o) {
-            report.warnings.push_back("no source position for " + what);
-            return;
-        }
-        if (auto it = seen.find(origin); it != seen.end() && it->second != what) {
-            report.warnings.push_back(origin + ": drawn by one line of code several times (a loop or a helper), the "
-                                               "last position wins");
-        }
-        seen[origin] = what;
-        const int line = o->line;
-        byFile[o->file].push_back({ line, [make, line](const AString& s) { return make(s, line); }, origin + " " + what });
-    };
-    for (const auto& p : edit.panels) {
-        // one job per call: the rect and the frame of the picture are the same `panel(...)`
-        addJob(p.origin, "panel " + formatCoordinate(p.rect.x) + formatCoordinate(p.rect.y) + formatCoordinate(p.rect.w) + formatCoordinate(p.rect.h) +
-                             (p.focus ? " focus " + pointLiteral(*p.focus) : AString {}) + (p.zoom ? " zoom " + formatCoordinate(*p.zoom) : AString {}),
-               [p](const AString& s, int line) -> AOptional<AString> {
-                   auto out = rewritePanel(s, line, p.rect, p.quad);
-                   if (out && (p.focus || p.zoom)) out = rewritePanelFrame(*out, line, p.focus, p.zoom);
-                   return out;
-               });
-    }
+    std::vector<Job> jobs;
     for (const auto& sc : edit.screens) {
-        addJob(sc.origin, "screen " + formatCoordinate(sc.area.x) + formatCoordinate(sc.area.y) + formatCoordinate(sc.area.w) + formatCoordinate(sc.area.h),
-               [a = sc.area](const AString& s, int line) { return rewriteScreenArea(s, line, a); });
+        if (sc.corners) {
+            jobs.push_back({ sc.origin, [q = *sc.corners](const AString& s, int line) { return rewriteScreenCorners(s, line, q); },
+                             "screenCorners(" + quadLiteral(*sc.corners) + ")" });
+            continue;
+        }
+        jobs.push_back({ sc.origin, [a = sc.area](const AString& s, int line) { return rewriteScreenArea(s, line, a); },
+                         "screenArea(" + rectLiteral(sc.area) + ")" });
     }
     for (const auto& b : edit.bubbles) {
-        addJob(b.origin, "bubble " + pointLiteral(b.at) + (b.width ? formatCoordinate(*b.width) : AString {}) + AString::number(b.kind ? int(*b.kind) : -1) + b.target + (b.noTail ? "!" : "") + (b.tailAt ? pointLiteral(*b.tailAt) : AString {}) + (b.join ? (*b.join ? "J" : "j") : ""),
-               [b](const AString& s, int line) { return rewriteBubble(s, line, b); });
+        jobs.push_back({ b.origin, [b](const AString& s, int line) { return rewriteBubble(s, line, b); },
+                         "bubble at " + pointLiteral(b.at) + (b.width ? " width " + formatCoordinate(*b.width) : AString {}) +
+                             (b.tailAt ? " tailAt " + pointLiteral(*b.tailAt) : AString {}) + (b.target.empty() ? AString {} : " target " + b.target) +
+                             (b.noTail ? " noTail" : "") + (b.join && *b.join ? " join" : "") });
     }
     // the last: the lines stay in place, but a call that was moved and removed is not worth two rewrites
     for (const auto& origin : edit.deletions) {
-        addJob(origin, "delete", [](const AString& s, int line) { return rewriteDelete(s, line); });
+        jobs.push_back({ origin, [](const AString& s, int line) { return rewriteDelete(s, line); }, "delete" });
+    }
+    std::map<AString, AString> seen;   // origin -> what was written, to catch two items sharing a source line
+    for (const auto& job : jobs) {
+        const auto o = parseOrigin(job.origin);
+        if (!o) {
+            report.warnings.push_back("no source position for " + job.what);
+            continue;
+        }
+        if (auto it = seen.find(job.origin); it != seen.end() && it->second != job.what) {
+            report.warnings.push_back(job.origin + ": drawn by one line of code several times (a loop or a helper), the last position wins");
+        }
+        seen[job.origin] = job.what;
+        if (auto e = ws.load(o->file)) {
+            fail(job.origin, job.what, *e);
+            continue;
+        }
+        auto& text = ws.texts.at(o->file);
+        auto next = job.rewrite(AString(text), o->line);
+        if (!next) {
+            fail(job.origin, job.what, "can't hardcode it here (the value is computed, or the line is not that call): write it by hand");
+            continue;
+        }
+        if (std::string(*next) != text) {
+            text = std::move(*next);
+            ++report.changed;
+        }
     }
 
-    for (auto& [file, jobs] : byFile) {
-        const auto path = root / file;
-        auto text = readText(path);
-        if (!text) {
-            report.warnings.push_back("can't read " + file);
-            continue;
-        }
-        if (auto why = guard.refusal(path, *text)) {
-            report.warnings.push_back(file + ": not written, " + *why);
-            continue;
-        }
-        AString current = *text;
-        bool dirty = false;
-        for (const auto& job : jobs) {
-            auto next = job.rewrite(current);
-            if (!next) {
-                report.warnings.push_back(file + ":" + AString::number(job.line) +
-                                          ": can't hardcode it here (the value is not a literal): " + job.what);
-                continue;
-            }
-            if (*next != current) {
-                current = std::move(*next);
-                dirty = true;
-                ++report.changed;
-            }
-        }
-        if (dirty) {
-            try {
-                AFileOutputStream(path) << current;
-                guard.wrote(path, std::move(current));
-            } catch (const AException& e) {
-                report.warnings.push_back("can't write " + file + ": " + e.getMessage());
-            }
-        }
-    }
+    for (auto& w : ws.commit()) report.warnings.push_back(std::move(w));
+    savePending(root, report.pending);
     return report;
 }
 

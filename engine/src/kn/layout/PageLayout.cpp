@@ -1,11 +1,13 @@
 #include "PageLayout.h"
 #include "BubbleText.h"
 #include "ScreenFit.h"
+#include "ScreenQuad.h"
 
 #include <algorithm>
 #include <array>
 
 #include <cmath>
+#include <limits>
 #include <numbers>
 #include <cstdlib>
 #include <iostream>
@@ -108,7 +110,16 @@ PanelHints hintsOf(const Panel& p, glm::vec2 size, const ArtLookup& art) {
                 artRects.push_back({ p0, p1 - p0 });
                 clipToPanel({ p0, p1 - p0 });
             }
-            if (p.screen && (layout.screen || p.screenArea)) {
+            if (p.screen && p.screenCorners) {
+                // set by its corners: the box around them
+                glm::vec2 lo(std::numeric_limits<float>::max()), hi(std::numeric_limits<float>::lowest());
+                for (size_t i = 0; i < 4; ++i) {
+                    const auto c = fit.map({ (*p.screenCorners)[i].x, (*p.screenCorners)[i].y });
+                    lo = glm::min(lo, c);
+                    hi = glm::max(hi, c);
+                }
+                clipToPanel({ lo, hi - lo });
+            } else if (p.screen && (layout.screen || p.screenArea)) {
                 // text on a screen is read like a bubble: keep it visible (bounding box of the rotated screen)
                 auto sc = p.screenArea ? glm::vec4(p.screenArea->x, p.screenArea->y, p.screenArea->w, p.screenArea->h) : *layout.screen;
                 glm::vec2 c = fit.map({ sc.x + sc.z * 0.5f, sc.y + sc.w * 0.5f });

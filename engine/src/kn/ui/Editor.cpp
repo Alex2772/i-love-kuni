@@ -4,6 +4,7 @@
 // (a drag or the wheel with Alt over bare art moves the picture inside the panel instead: `.focus` / `.zoom`).
 
 #include "GameView.h"
+#include "kn/layout/ScreenQuad.h"
 
 #include <AUI/Logging/ALogger.h>
 #include <AUI/Render/RenderHints.h>
@@ -19,6 +20,7 @@ using namespace kn::draw;
 namespace {
 
 constexpr float HANDLE = 9.f;        // px: how close to an edge a press grabs it
+constexpr float TURN_HANDLE_OFFSET = 26.f;   // px: the round handle that turns a screen, out of its top edge
 constexpr float PANEL_GRID = 0.025f; // page fractions
 constexpr float BUBBLE_GRID = 0.025f;   // panel fractions
 constexpr float SNAP_PX = 8.f;
@@ -96,8 +98,10 @@ std::vector<GameView::EditItem> GameView::editItems() const {
         items.push_back({ .panel = pi, .origin = p.origin, .text = p.bg, .pos = r.pos, .size = r.size,
                           .selected = mEdit.panel == int(pi) && mEdit.bubble < 0 && !mEdit.screen });
         if (auto g = editScreenGeom(pi)) {
-            items.push_back({ .panel = pi, .origin = p.screenOrigin, .text = "screen", .pos = g->center - g->size * 0.5f,
-                              .size = g->size, .selected = mEdit.panel == int(pi) && mEdit.bubble < 0 && mEdit.screen,
+            glm::vec2 lo = g->corners[0], hi = g->corners[0];
+            for (auto c : g->corners) { lo = glm::min(lo, c); hi = glm::max(hi, c); }
+            items.push_back({ .panel = pi, .origin = p.screenOrigin, .text = "screen", .pos = lo, .size = hi - lo,
+                              .selected = mEdit.panel == int(pi) && mEdit.bubble < 0 && mEdit.screen,
                               .screen = true });
         }
         for (size_t bi = 0; bi < p.bubbles.size(); ++bi) {
@@ -109,6 +113,22 @@ std::vector<GameView::EditItem> GameView::editItems() const {
         }
     }
     return items;
+}
+
+AOptional<AString> GameView::editOriginAt(glm::vec2 pos) const {
+    const auto items = editItems();
+    auto under = [&](const EditItem& it) {
+        return !it.origin.empty() && pos.x >= it.pos.x && pos.x <= it.pos.x + it.size.x && pos.y >= it.pos.y &&
+               pos.y <= it.pos.y + it.size.y;
+    };
+    // the later item is drawn on top; a text box wins over a screen, a screen over a panel
+    for (auto pick : { +[](const EditItem& it) { return it.bubble; }, +[](const EditItem& it) { return it.screen; },
+                       +[](const EditItem& it) { return !it.bubble && !it.screen; } }) {
+        for (auto it = items.rbegin(); it != items.rend(); ++it) {
+            if (pick(*it) && under(*it)) return it->origin;
+        }
+    }
+    return std::nullopt;
 }
 
 /// Only the panel that changed is laid out again, and only its text boxes lose their prerendered lines: a drag
@@ -126,17 +146,35 @@ AOptional<GameView::ScreenGeom> GameView::editScreenGeom(size_t pi) const {
     if (!p.screen || p.bg.empty()) return std::nullopt;
     auto art = artLookup()(kn::ImageCache::key(p.bg, p.tone));
     if (!art) return std::nullopt;
+    auto r = panelRect(pageRect(), p);
+    ScreenGeom g;
+    g.fit = kn::layout::coverFit(r.pos, r.size, art->size, p.focus, p.zoom);
+    if (p.screenCorners) {
+        for (size_t i = 0; i < 4; ++i) g.corners[i] = g.fit.map({ (*p.screenCorners)[i].x, (*p.screenCorners)[i].y });
+        g.byCorners = true;
+        g.center = kn::layout::centerOf(g.corners);
+        g.size = kn::layout::contentSize(g.corners);
+        const glm::vec2 top = g.corners[1] - g.corners[0];
+        g.angle = glm::degrees(std::atan2(top.y, top.x));
+        return g;
+    }
     glm::vec4 sc;
     if (p.screenArea) sc = { p.screenArea->x, p.screenArea->y, p.screenArea->w, p.screenArea->h };
     else if (art->layout && art->layout->screen) sc = *art->layout->screen;
     else return std::nullopt;
-    auto r = panelRect(pageRect(), p);
-    ScreenGeom g;
-    g.fit = kn::layout::coverFit(r.pos, r.size, art->size, p.focus, p.zoom);
     g.size = glm::vec2(sc.z, sc.w) * g.fit.size;
     g.center = g.fit.map({ sc.x + sc.z * 0.5f, sc.y + sc.w * 0.5f });
     g.angle = art->layout ? art->layout->screenAngle : 0.f;
+    g.corners = kn::layout::turnedRect(g.center, g.size, g.angle);
     return g;
+}
+
+glm::vec2 GameView::ScreenGeom::turnHandle() const {
+    const glm::vec2 mid = (corners[0] + corners[1]) * 0.5f, side = corners[1] - corners[0];
+    glm::vec2 out(side.y, -side.x);   // the normal of the top edge, away from the screen
+    if (glm::dot(out, mid - kn::layout::centerOf(corners)) < 0) out = -out;
+    const float len = glm::length(out);
+    return len > 0 ? mid + out / len * TURN_HANDLE_OFFSET : mid;
 }
 
 void GameView::editInvalidate(size_t pi, int onlyBubble) {
@@ -177,11 +215,12 @@ void GameView::editFreeze() {
 
 namespace {
 bool altDown() { return AInput::isKeyDown(AInput::LALT) || AInput::isKeyDown(AInput::RALT); }
+/// Not Ctrl: held, it is the skip of the game (GameWindow::skipTick) and turns the pages.
+bool shiftDown() { return AInput::isKeyDown(AInput::LSHIFT) || AInput::isKeyDown(AInput::RSHIFT); }
 }   // namespace
 
 int GameView::editPanTarget(glm::vec2 pos) const {
     const auto& panels = mCurrent.page.panels;
-    const auto page = pageRect();
     for (size_t pi = panels.size(); pi-- > 0;) {
         for (size_t bi = panels[pi].bubbles.size(); bi-- > 0;) {
             auto r = editBubbleRect(pi, bi);
@@ -192,9 +231,18 @@ int GameView::editPanTarget(glm::vec2 pos) const {
     for (size_t pi = panels.size(); pi-- > 0;) {
         auto g = editScreenGeom(pi);
         if (!g) continue;
-        const glm::vec2 local = rotated(pos - g->center, -g->angle), half = g->size * 0.5f;
-        if (std::abs(local.x) <= half.x + HANDLE * 0.5f && std::abs(local.y) <= half.y + HANDLE * 0.5f) return -1;
+        if (kn::layout::insideQuad(g->corners, pos)) return -1;
     }
+    // the topmost panel under the pointer decides; the ones with nothing to move (VN, white, no `panel(` call) say no
+    const auto pi = panelUnder(pos);
+    if (!pi) return -1;
+    const auto& p = panels[*pi];
+    return !p.vn && !p.bg.empty() && !p.origin.empty() ? int(*pi) : -1;
+}
+
+AOptional<size_t> GameView::panelUnder(glm::vec2 pos) const {
+    const auto& panels = mCurrent.page.panels;
+    const auto page = pageRect();
     for (size_t pi = panels.size(); pi-- > 0;) {
         const auto& p = panels[pi];
         const auto r = panelRect(page, p);
@@ -204,11 +252,30 @@ int GameView::editPanTarget(glm::vec2 pos) const {
             if ((q[i].y > pos.y) != (q[j].y > pos.y) &&
                 pos.x < (q[j].x - q[i].x) * (pos.y - q[i].y) / (q[j].y - q[i].y) + q[i].x) in = !in;
         }
-        if (!in) continue;
-        // the topmost panel under the pointer decides; the ones with nothing to move (VN, white, no `panel(` call) say no
-        return !p.vn && !p.bg.empty() && !p.origin.empty() ? int(pi) : -1;
+        if (in) return pi;
     }
-    return -1;
+    return std::nullopt;
+}
+
+AOptional<GameView::RedrawRequest> GameView::redrawAt(glm::vec2 pos) const {
+    const auto pi = panelUnder(pos);
+    if (!pi) return std::nullopt;
+    const auto& panels = mCurrent.page.panels;
+    if (panels[*pi].bg.empty()) return std::nullopt;
+    // the panel declared before it: the previous step of the scene, the first reference (/mangaka §10)
+    const auto previous = std::find_if(std::make_reverse_iterator(panels.begin() + *pi), panels.rend(),
+                                       [&](const kn::Panel& p) { return !p.bg.empty() && p.bg != panels[*pi].bg; });
+    const auto r = panelRect(pageRect(), panels[*pi]);
+    return RedrawRequest {
+        .id = panels[*pi].bg,
+        .previous = previous == panels.rend() ? AString {} : previous->bg,
+        .aspect = r.size.x / r.size.y,
+    };
+}
+
+void GameView::reloadImage(const AString& id) {
+    mImages.forget(id);
+    redraw();
 }
 
 void GameView::editSetFrame(size_t pi, kn::Point focus, float zoom) {
@@ -445,12 +512,22 @@ void GameView::onPointerPressed(const APointerPressedEvent& event) {
         interactPress(event.position);
         return;
     }
+    if (mEdit.on && event.asButton == AInput::CBUTTON && editable()) {
+        if (auto origin = editOriginAt(event.position)) emit sourceRequested(std::move(*origin));
+        return;
+    }
     if (!mEdit.on || mInputLocked || event.asButton != AInput::LBUTTON || !editable()) return;
     const glm::vec2 pos = event.position;
+    if (shiftDown()) {
+        if (auto request = redrawAt(pos)) emit redrawRequested(std::move(*request));
+        return;
+    }
     mEdit.cue = -1;
     const auto page = pageRect();
     mEdit.moved = false;
     mEdit.press = pos;
+    // the screen selected before this press: its corners and the turn handle grab first
+    const int screenPanel = mEdit.screen && mEdit.bubble < 0 ? mEdit.panel : -1;
     mEdit.screen = false;
     mEdit.drag = EditState::Drag::NONE;
 
@@ -574,14 +651,33 @@ void GameView::onPointerPressed(const APointerPressedEvent& event) {
     for (size_t pi = mCurrent.page.panels.size(); pi-- > 0;) {
         auto g = editScreenGeom(pi);
         if (!g) continue;
+        const bool selected = screenPanel == int(pi);
+        // the selected screen: its corners go into perspective one by one, the round handle turns it
+        const int corner = [&] {
+            if (!selected) return -1;
+            for (int i = 0; i < 4; ++i) if (glm::distance(pos, g->corners[size_t(i)]) <= HANDLE) return i;
+            return -1;
+        }();
+        const bool turn = selected && glm::distance(pos, g->turnHandle()) <= HANDLE;
         const glm::vec2 local = rotated(pos - g->center, -g->angle), half = g->size * 0.5f;
-        if (std::abs(local.x) > half.x + HANDLE * 0.5f || std::abs(local.y) > half.y + HANDLE * 0.5f) continue;
+        const bool in = g->byCorners ? kn::layout::insideQuad(g->corners, pos)
+                                     : std::abs(local.x) <= half.x + HANDLE * 0.5f && std::abs(local.y) <= half.y + HANDLE * 0.5f;
+        if (corner < 0 && !turn && !in) continue;
         mEdit.panel = int(pi);
         mEdit.bubble = -1;
         mEdit.screen = true;
         mEdit.sCenter = g->center;
         mEdit.sSize = g->size;
         mEdit.sAngle = g->angle;
+        mEdit.sCorners = g->corners;
+        mEdit.sByCorners = g->byCorners;
+        if (corner >= 0 || turn || g->byCorners) {
+            mEdit.sCorner = glm::max(corner, 0);
+            mEdit.edges = 0;
+            mEdit.drag = corner >= 0 ? EditState::Drag::CORNER : turn ? EditState::Drag::TURN : EditState::Drag::MOVE;
+            redraw();
+            return;
+        }
         int e = 0;
         if (std::abs(local.x + half.x) <= HANDLE) e |= L;
         if (std::abs(local.x - half.x) <= HANDLE) e |= R;
@@ -661,6 +757,33 @@ void GameView::editDrag(glm::vec2 pos, bool snap) {
         const glm::vec2 f = (r.pos + r.size * 0.5f - from.pos) / from.size;   // where the center really is (coverFit clamps)
         const glm::vec2 now = f - delta / from.size;
         editSetFrame(pi, { now.x, now.y }, mEdit.startZoom);
+        return;
+    }
+
+    if (mEdit.bubble < 0 && mEdit.screen &&
+        (mEdit.drag == EditState::Drag::CORNER || mEdit.drag == EditState::Drag::TURN ||
+         (mEdit.drag == EditState::Drag::MOVE && mEdit.sByCorners))) {
+        // ---- the screen by its corners: one corner, all of them turned around the middle, or all moved
+        auto g = editScreenGeom(pi);
+        if (!g) return;
+        auto corners = mEdit.sCorners;
+        if (mEdit.drag == EditState::Drag::CORNER) {
+            corners[size_t(mEdit.sCorner)] += delta;
+        } else if (mEdit.drag == EditState::Drag::TURN) {
+            const glm::vec2 c = kn::layout::centerOf(mEdit.sCorners), from = mEdit.press - c, to = pos - c;
+            float degrees = glm::degrees(std::atan2(to.y, to.x) - std::atan2(from.y, from.x));
+            if (snap) degrees = std::round(degrees * 2.f) / 2.f;   // half-degree steps; Alt turns freely
+            for (auto& v : corners) v = c + rotated(v - c, degrees);
+        } else {
+            for (auto& v : corners) v += delta;
+        }
+        kn::Quad q;
+        for (size_t i = 0; i < 4; ++i) {
+            const glm::vec2 f = (corners[i] - g->fit.pos) / g->fit.size;
+            q.at(i) = kn::Point { f.x, f.y };
+        }
+        page.panels[pi].screenCorners = q;
+        editInvalidate(pi, -1);
         return;
     }
 
@@ -925,17 +1048,25 @@ void GameView::drawEditOverlay(IRenderer& render) {
         }
         if (auto g = editScreenGeom(pi)) {
             const bool ssel = mEdit.panel == int(pi) && mEdit.bubble < 0 && mEdit.screen;
-            const glm::vec2 h = g->size * 0.5f;
-            std::array<glm::vec2, 4> corners;
-            for (size_t i = 0; i < 4; ++i) {
-                const glm::vec2 c((i == 0 || i == 3) ? -h.x : h.x, i < 2 ? -h.y : h.y);
-                corners[i] = g->center + rotated(c, g->angle);
-            }
+            const auto& corners = g->corners;
             const AColor screenColor(0.2f, 1.f, 0.7f, 0.95f);
             strokeQuad(render, ASolidBrush { ssel ? selColor : screenColor }, corners, ssel ? 3.f : 1.f);
             if (ssel) {
-                for (const auto& v : corners) handle(v, selColor);
-                for (size_t i = 0; i < 4; ++i) handle((corners[i] + corners[(i + 1) % 4]) * 0.5f, selColor, HANDLE * 0.7f);
+                // the corners go into perspective; the sides resize a screen that is still a rectangle
+                for (const auto& v : corners) handle(v, selColor, HANDLE + 3.f);
+                if (!g->byCorners) {
+                    for (size_t i = 0; i < 4; ++i) handle((corners[i] + corners[(i + 1) % 4]) * 0.5f, selColor, HANDLE * 0.7f);
+                }
+                // the round handle on a stem out of the top edge turns it
+                const glm::vec2 top = (corners[0] + corners[1]) * 0.5f, knob = g->turnHandle();
+                const glm::vec2 dir = knob - top;
+                const float len = glm::length(dir);
+                if (len > 0) {
+                    const glm::vec2 n = glm::vec2(-dir.y, dir.x) / len;
+                    strokeQuad(render, ASolidBrush { selColor }, { top - n, knob - n, knob + n, top + n }, 1.f);
+                }
+                render.roundedRectangle(ASolidBrush { AColor::WHITE }, knob - glm::vec2(HANDLE * 0.5f + 1.5f), glm::vec2(HANDLE + 3.f), HANDLE * 0.5f + 1.5f);
+                render.roundedRectangle(ASolidBrush { selColor }, knob - glm::vec2(HANDLE * 0.5f), glm::vec2(HANDLE), HANDLE * 0.5f);
             }
         }
         for (size_t bi = 0; bi < p.bubbles.size(); ++bi) {

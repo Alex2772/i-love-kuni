@@ -71,6 +71,36 @@ struct Quad {
     Point& at(size_t i) noexcept { return i == 0 ? tl : i == 1 ? tr : i == 2 ? br : bl; }
 };
 
+/**
+ * The frame the author set by hand in `--edit` where the story computes it (a helper that takes the rect as a parameter,
+ * a constant shared by many pages): only the given fields replace what the code gave. `--edit` writes it itself:
+ * `meiChat(0.22f, 0.34f, chat); retouch({ .focus = Point { 0.27f, 0.46f }, .zoom = 2.69f });` after a plain call, or
+ * `co_await publish(...).retouch({ ... })` on a scene (Scene::retouch). See docs/STORY_API.md «--edit».
+ */
+struct Retouch {
+    int panel = 0;   // Scene::retouch: which panel of the scene, 0 = its first; kn::retouch: always the last panel
+    AOptional<Rect> rect;
+    AOptional<Quad> quad;
+    AOptional<Point> focus;
+    AOptional<float> zoom;
+};
+
+/// How a panel is framed: what `--edit` writes back.
+struct Framing {
+    Rect rect;
+    Quad quad;
+    Point focus;
+    float zoom = 1.f;
+};
+
+/// `--edit` only: who called the code that made a panel, to write a drag back where the values come from (the call of a
+/// helper that takes them as parameters). `frames`: the raw stack of panel() (resolved by kn::edit::callersOf only when
+/// a write needs it); `awaits`: where each scene of the running chain was co_awaited, innermost first ("file:line:col").
+struct CallStack {
+    std::vector<void*> frames;
+    std::vector<AString> awaits;
+};
+
 // ---------------------------------------------------------------------------------------------------------------------
 // What the GameView renders. Built by the Director while the story coroutine runs; UI-agnostic.
 
@@ -87,6 +117,7 @@ struct Bubble {
     bool noTail = false;   // no tail at all (a balloon that belongs to nobody in the picture)
     AOptional<Point> tailAt;   // the tail points at this place of the panel (panel fractions) instead of a head
     AString origin;        // "story/src/story/ch2/Dare.cpp:15": where the line was written (for `--edit`)
+    AOptional<Point> storyAt;   // `at` as the story code gave it, before a drag: `--edit` finds the branch of a ternary by it
     size_t seq = 0;        // reading order on the page (across panels): how many text boxes the page had before this one
     AString key;           // a text with numbers counted at run time: the Russian template ("{0} {0:кадр|кадра|кадров}"); `text` is it formatted
     std::vector<long long> args;   // the numbers of `key` (kn::formatText)
@@ -189,10 +220,15 @@ struct Panel {
     std::vector<Bubble> bubbles;
     AOptional<Screen> screen;
     AOptional<Rect> screenArea;   // where the screen is in the art (fractions of the image), instead of the art's `- screen:`
+    AOptional<Quad> screenCorners;   // its four corners (fractions of the image), in perspective: wins over screenArea
     AString screenOrigin;         // where the first screen() of the panel was called (for `--edit`)
     AOptional<Fog> fog;           // kn::fog
 
     AString origin;   // "story/ch2/Dare.cpp:15": where panel() was called (for --dump)
+    Framing story;    // the frame as the code of the panel() line gave it, before a retouch and a drag (`--edit`)
+    AString retouchOrigin;   // where a kn::retouch / Scene::retouch reframed it (`--edit` writes the next drag there)
+    int sceneOrdinal = 0;    // how many panels the running scene made before this one (Retouch::panel)
+    CallStack callers;       // `--edit` only
 
     /// The panel is the whole manga page: one picture from edge to edge. A VN screen (`vn`) is full-bleed too, but it is
     /// a screen of the engine, not a page the author laid out.

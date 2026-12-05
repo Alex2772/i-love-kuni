@@ -15,7 +15,7 @@
 //  - `- world: house|irl`: Kuni's house or the real world; one page never mixes them (a mansion phone shot on a page of
 //    Barsuk's party = «где он вообще?»). A page break is the only way between the worlds.
 //  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::KUNI_KEPT_PINK_HAIR). Every picture of her in the chapters
-//    after the cabinet (docs/art/05_finale/05_moscow_visit.md) has the twin unless `- hair: hidden`. The code names only the plain picture: the
+//    after the cabinet (docs/art/05_beforeparty/05_one_shirt.md) has the twin unless `- hair: hidden`. The code names only the plain picture: the
 //    engine shows the twin from the cabinet's event on (story/events/KuniLook.cpp, kn::wear), so «в зеркале розовые, через
 //    страницу опять голубые» can't come back.
 //  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::KUNI_SHOWED_HER_OWN_LOOK, only at high self). Every picture of her
@@ -54,9 +54,9 @@ fs::path repoRoot() {
     return {};
 }
 
-/// A scene file of the finale or the endings by its name (05_finale/06_friday/Party.cpp); empty if none.
+/// A scene file of the finale or the endings by its name (06_finale/01_friday/Party.cpp); empty if none.
 fs::path sceneFile(const fs::path& root, const std::string& name) {
-    for (const char* act : { "05_finale", "99_endings" }) {
+    for (const char* act : { "05_beforeparty", "06_finale", "99_endings" }) {
         for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story" / act)) {
             if (e.path().filename() == name) return e.path();
         }
@@ -207,11 +207,11 @@ std::map<std::string, std::string> helperTexts(const std::vector<std::string>& l
     return r;
 }
 
-/// "moscow_visit::x": a picture of the finale or an ending, i.e. after the cabinet (the old ch7 doc).
+/// "one_shirt::x": a picture of the finale or an ending, i.e. after the cabinet (the old ch7 doc).
 bool afterCabinet(const fs::path& root, const std::string& codeName) {
     const auto& f = artdocs::folders(root);
     const auto it = f.find(codeName.substr(0, codeName.find("::")));
-    return it != f.end() && (it->second.starts_with("05_finale") || it->second.starts_with("99_endings"));
+    return it != f.end() && (it->second.starts_with("05_beforeparty") || it->second.starts_with("06_finale") || it->second.starts_with("99_endings"));
 }
 
 std::vector<std::smatch> presentUses(const std::string& line) {
@@ -722,7 +722,7 @@ TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
                 if (a == art.end() || !a->second.kuni || a->second.outfitHidden) continue;
                 EXPECT_TRUE(art.contains(key + "_conf"))
                     << path.string() << ":" << i + 1 << ": «" << key << "» shows Kuni after the reveal of her own look (8.1) but has no «"
-                    << key << "_conf» twin; add it (gen: edit, refs: 05_finale/08_morning/conf_kitchen) or mark `- outfit: hidden`";
+                    << key << "_conf» twin; add it (gen: edit, refs: 06_finale/03_morning/conf_kitchen) or mark `- outfit: hidden`";
             }
         }
     }
@@ -781,7 +781,7 @@ TEST(ArtContinuity, EpiloguesDrawNewFrames) {
     std::map<std::string, std::string> chapter;   // frame -> a chapter file that shows it
     // the old ch7: the finale and the endings
     std::vector<fs::path> files;
-    for (const char* act : { "05_finale", "99_endings" }) {
+    for (const char* act : { "05_beforeparty", "06_finale", "99_endings" }) {
         for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story" / act)) {
             if (e.path().extension() == ".cpp") files.push_back(e.path());
         }
@@ -848,7 +848,7 @@ TEST(ArtContinuity, CaptionNamesWhatThePictureShows) {
 
 
 // The brass Oracle is his computer as seen from the house; in the Cabinet it turns out to be a macbook, and it is not
-// drawn again after that (docs/STORY.md «Оракул = его компьютер»). Chapter 9 (docs/art/05_finale/05_moscow_visit.md) is always after the
+// drawn again after that (docs/STORY.md «Оракул = его компьютер»). Chapter 9 (docs/art/05_beforeparty/05_one_shirt.md) is always after the
 // Cabinet, yet the study ref kept bringing it back: under a glass dome behind Mei's dashboard and behind the tea
 // (full-w6-I1 p15–16, both readers: «латунный прибор ничем не объяснён»). A picture that draws it says `- has: oracle`
 // and is only a base for an edit that removes it.

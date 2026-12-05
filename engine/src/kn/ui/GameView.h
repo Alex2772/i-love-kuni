@@ -171,7 +171,7 @@ public:
 
     /// `--edit`: Shift+click on a panel asks to redraw its art (ui::RedrawDialog).
     struct RedrawRequest {
-        AString id;         // the panel's art: "05_finale/05_moscow_visit/guest_shirt_him"
+        AString id;         // the panel's art: "05_beforeparty/05_one_shirt/guest_shirt_him"
         AString previous;   // the art of the panel before it on the page (the first reference), empty if none
         float aspect = 1.f; // the panel's w / h on the page: the frame of a close-up keeps it
     };

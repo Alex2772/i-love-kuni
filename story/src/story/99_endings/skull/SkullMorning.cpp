@@ -1,11 +1,11 @@
 // Chapter 8, variant 8.💀 «Ваш чай, мой господин» (docs/chapters/08-morning.md): everything is perfect. The tea is stirred,
 // no bell, no tail-question, no ■■■■. The clock stands at 03:47: he never decided. The cat leaves through a door that
 // isn't there.
-#include "story/05_finale/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/04_crisis/02_assistant/Images.h"
-#include "story/05_finale/07_her_chats/Images.h"
-#include "story/05_finale/01_invitation/Images.h"
-#include "story/05_finale/08_morning/Images.h"
+#include "story/06_finale/02_her_chats/Images.h"
+#include "story/05_beforeparty/01_invitation/Images.h"
+#include "story/06_finale/03_morning/Images.h"
 #include "story/99_endings/skull/Images.h"
 
 using namespace kn;
@@ -13,9 +13,10 @@ using namespace kn;
 namespace story {
 
 Scene<> skullMorning(const Ledger& L, SkullCause cause) {
-    // 💀 «Инструмент» comes right after «Глава 10. Кризис» (chapter 11 never happens), SELF_LOW after «Глава 11» (w1 F#11)
+    // 💀 «Инструмент» comes right after «Глава 11. Ассистентка» (chapters 11–14 of the finale never happen), SELF_LOW after
+    // «Глава 14. Пятница» (w1 F#11; story/tests/ChapterNumbersTest.cpp)
     music("bad_end");   // docs/AUDIO.md: the 💀 morning is perfect and empty, not the warm `morning`
-    co_await chapter({ .title = "Глава 12. Утро" });
+    co_await chapter({ .title = cause == SkullCause::INSTRUMENT ? "Глава 12. Утро" : "Глава 15. Утро" });
     if (cause == SkullCause::SELF_LOW) {   // for «Инструмент» the perfect tea was already in chapter 6
         page();
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::morning::m_dry_window, .focus = { 0.5f, 0.45f } });

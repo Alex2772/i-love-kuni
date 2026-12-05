@@ -137,7 +137,7 @@ place of her profile photo with nobody in it.
 Исходник `wb_yuki` (art/base): Юки записывает голосовое, улыбается. Над текстом про брошенный проект читалась счастливой.
 - gen: ref, 1216x832
 - phone: other
-- refs: docs/characters/yuki/yuki.jpg docs/characters/kuni/kuni-maid.png 05_finale/07_her_chats/yuki_avatar
+- refs: docs/characters/yuki/yuki.jpg docs/characters/kuni/kuni-maid.png 06_finale/02_her_chats/yuki_avatar
 - prompt: New panel for the same anime manga. {STYLE} {YUKI} (her face, hair and eyes from the first and third images, the outfit and the body from the second image) sits alone on the floor by a tall bright window in an empty, almost white room, knees drawn up, holding a smartphone to her lips and recording a voice message, eyes half-closed, a small sad smile. Soft pale evening light from the window, long shadows, the room fades into white toward the edges. {HANDS} {NOTEXT}
 - avoid: 0.40 0.10 0.30 0.70
 - purpose: Юки — та самая сестра; её последнее голосовое
@@ -156,7 +156,7 @@ place of her profile photo with nobody in it.
 
 ### wb_nika_story
 «Что стало с ними», Nika gone quiet (7.7 never offered): «Ника больше не пишет. В сторис — диплом и чужая кухня» stood on the happy Nika-beside-him frame (full-w5-H p65). His hand, his phone, her story on it.
-- gen: edit 05_finale/01_invitation/phone_irl_kuni
+- gen: edit 05_beforeparty/01_invitation/phone_irl_kuni
 - world: irl
 - refs: docs/characters/nika/nika-full.png docs/characters/nika/nika-face.png
 - prompt: {EDIT_STYLE} Exactly the same hand, smartphone, framing and blurred background as in the first image. Change ONLY what is on the phone screen: the small drawn catgirl is gone; the screen now shows a vertical social-media story photo: the young woman of the second and third images (same face, brown hair, green hoodie) standing in a bright unfamiliar kitchen (white tiles, a window with a plant, someone else's flat), smiling a little, holding up an open dark-blue diploma booklet next to her face. A thin row of short white progress bars along the very top edge of the screen, like a story. Everything outside the phone screen stays exactly the same. {HANDS} {NOTEXT} {IPHONE}

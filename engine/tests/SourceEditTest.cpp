@@ -398,7 +398,7 @@ TEST(SourceEdit, StaleSourceIsNotWritten) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// A drag of a panel whose panel() line has no literal (2026-12-03: «can't hardcode it here» on 05_finale/04_mei/Mei.cpp:79, «written:
+// A drag of a panel whose panel() line has no literal (2026-12-03: «can't hardcode it here» on 05_beforeparty/04_mei/Mei.cpp:79, «written:
 // 0 calls»): the drag goes where the values come from, or to a retouch at the helper's call, or to out/edit_pending.txt.
 
 namespace {
@@ -504,7 +504,7 @@ TEST(SourceEdit, HelperParameterIsWrittenAtItsCall) {
     EXPECT_TRUE(repo.pending().empty());
 }
 
-/// A scene helper with a frame struct (`publish(PublishFrame f)`, 05_finale/01_invitation/Chapter7.cpp) called by two co_awaits: a field
+/// A scene helper with a frame struct (`publish(PublishFrame f)`, 05_beforeparty/01_invitation/Chapter7.cpp) called by two co_awaits: a field
 /// given at the call is written there; one left to its default goes into `.retouch({ ... })` on that co_await.
 TEST(SourceEdit, SceneHelperIsWrittenAtItsAwait) {
     const AString src = "struct PublishFrame {\n"
@@ -547,7 +547,7 @@ TEST(SourceEdit, SceneHelperIsWrittenAtItsAwait) {
     EXPECT_EQ(lines(text), lines(src));
 }
 
-/// A ternary on the panel() line or in a box's `.at` (05_finale/02_irina/Irina.cpp): the branch the game took is written, the other
+/// A ternary on the panel() line or in a box's `.at` (05_beforeparty/02_irina/Irina.cpp): the branch the game took is written, the other
 /// stays — told by the value the game had.
 TEST(SourceEdit, TernaryBranchOfTheGame) {
     const AString src = "Scene<> call(bool recall, bool quit) {\n"

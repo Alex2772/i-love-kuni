@@ -1,4 +1,4 @@
-// 🚫 «БАН» (common/NameHim.cpp, 05_finale/01_invitation/PseudoEndings.cpp pseudoBan): she writes ■■■■ into his notes at night, invisible.
+// 🚫 «БАН» (common/NameHim.cpp, 05_beforeparty/01_invitation/PseudoEndings.cpp pseudoBan): she writes ■■■■ into his notes at night, invisible.
 // Reader wave w6-C (both readers): the run of «хи. ещё?» was a dressed Kuni in a bright daytime corridor and a blank phone,
 // the same frame twice, nobody saw what she wrote, and the ban page showed her dressed in the library with «всё. бан.» in
 // his voice while he slept.

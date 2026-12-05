@@ -69,7 +69,7 @@ edit-вариант кадра пролога с той же камерой, т�
 
 ### e_stencil_fade
 - gen: ref, 1216x832
-- refs: 05_finale/06_friday/py_wrist docs/characters/owner/papik-irl-full.png
+- refs: 06_finale/01_friday/py_wrist docs/characters/owner/papik-irl-full.png
 - world: irl
 - purpose: 🪂 Яра, месяц спустя, другая пятница у Барсука: кошка маркером с её тусича (py_wrist) почти смылась — «перерисую в субботу»
 - prompt: New panel for the same anime manga, the same art style as the first image. {STYLE} Close-up at a friends' apartment party in the evening: a man's RIGHT wrist coming out of the cuff of an open BLACK hoodie sleeve (the real-life man of the second image), a thin gold bracelet on it, held out palm up in a woman's paint-stained hand; on the inside of the wrist the same small black marker line drawing of a sitting cat as in the first image, but a month old: faded to pale grey, broken lines, half washed away, barely there. Behind them, out of focus: a warm indoor living room at night, string lights (fairy lights) bokeh. Warm indoor lamp light, evening, NOT daylight, NOT outdoors, no ground or sand. Exactly five fingers on each hand. {HANDS} {NOTEXT}
@@ -88,20 +88,20 @@ edit-вариант кадра пролога с той же камерой, т�
 
 ## 7.11 Пятница с Ярой: тусич, балкон, кошка на запястье, ночь (WP3, 2026-12-03)
 
-Одна вечеринка за прохождение (`05_finale/06_friday/PartyYara.cpp`, `05_finale/06_friday/YaraNight.cpp`): они приходят вместе, Варя и Барсук их шипперят,
+Одна вечеринка за прохождение (`06_finale/01_friday/PartyYara.cpp`, `06_finale/01_friday/YaraNight.cpp`): они приходят вместе, Варя и Барсук их шипперят,
 свой момент на балконе по её инициативе, кошка маркером на запястье (жест `gesture::Hold`), выход с «спроси хотя бы»,
 и, если оба сказали «да», ночь у него. Яра — канон `docs/characters/yara` (не `yara-edge.png`: это только день края).
 Его кровать — двуспальная (`e_bed_morning_double`).
 
 ### e_yara_part
-🪂 Яра, через год: спокойно расходятся у её бокса. День, дверь бокса открыта, обнимаются коротко, без слёз.
+🪂 Яра, через год: спокойно расходятся у её гаража (мастерская аэрографии). День, дверь гаража открыта, обнимаются коротко, без слёз.
 - purpose: тихий конец: никто не виноват
 - gen: ref, 1216x832
 - world: irl
 - time: day
 - refs: 03_memory/04_edge/garage_wide docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-out.png
 - prompt: {IRL7} The same row of garage boxes as in the first image on a calm grey autumn day, one box door rolled open showing a small paint workshop inside (a spray booth curtain, shelves of paint cans, a blue motorcycle helmet with cat ears on a stand). In front of it Yara, the girl of the second image (black hair in a messy high bun, freckles, paint-stained charcoal-grey work coveralls with the sleeves tied around her waist over a black t-shirt), and the real-life young man of the third image ({PAPIK_OUT}, a backpack on one shoulder) hug briefly, a loose friendly hug, her cheek on his shoulder, both with calm sad small smiles, eyes closed. A few yellow leaves on the asphalt. Exactly two people, each with two hands. {HANDS} {NOTEXT}
-- shows: у её бокса днём, коротко обнимаются, спокойно
+- shows: у её гаража днём, коротко обнимаются, спокойно
 - avoid: 0.32 0.23 0.12 0.17; 0.37 0.13 0.12 0.17
 - yara: 0.38 0.32
 - papik: 0.43 0.22

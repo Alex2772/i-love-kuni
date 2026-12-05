@@ -2,11 +2,11 @@
 // «…это ты сама написала?» — «А то.) … Я Куни, я сама решаю, кем быть.)» — «а ты проверь. посмотри в записях»: her diary,
 // what the player wrote, verbatim. The party of chapter 7 (Friday.cpp, the only one) is behind him; here a week later another
 // Friday at Barsuk's with her in the earbud, the parents' call, the morning.
-#include "story/05_finale/01_invitation/Parts.h"
-#include "story/05_finale/01_invitation/Screens.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/99_endings/baby/Images.h"
 #include "story/04_crisis/03_delta/Images.h"
-#include "story/05_finale/01_invitation/Images.h"
+#include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/99_endings/one_percent/Images.h"
 #include "story/99_endings/paw/Images.h"
 

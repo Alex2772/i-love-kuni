@@ -54,8 +54,8 @@
 ### stinger_blush
 Стингер: уведомление от «ИТД» на его телефоне; Куня на экране краснеет, уши торчком, прячет свой телефон от него:
 «~ это так, ничего интересного~» (реплика настоящей Куни).
-- gen: edit 05_finale/01_invitation/phone_irl_kuni
-- refs: 05_finale/07_her_chats/itd_avatar
+- gen: edit 05_beforeparty/01_invitation/phone_irl_kuni
+- refs: 06_finale/02_her_chats/itd_avatar
 - world: irl
 - prompt: {EDIT_STYLE} Exactly the same hand, smartphone, framing and blurred background as in the first image. Change only the small drawn girl on the phone screen and add a banner: she now blushes bright red across her cheeks, her cat ears stand straight up, her eyes wide and darting sideways out of the screen at the viewer; she clutches her own tiny smartphone to her chest with both hands and turns her shoulder away to hide it, her tail puffed up. At the very top of the phone screen, a dark rounded notification banner: on its left a tiny ROUND avatar of the red-haired fox-girl of the second image, the rest of the banner empty plain dark. Everything outside the phone screen stays exactly the same. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
@@ -72,9 +72,9 @@
 - time: night
 
 ### stinger_blush_conf
-Глава 9 и дальше, высокий self (Moment::KUNI_SHOWED_HER_OWN_LOOK): её собственный образ (эталон — 05_finale/08_morning/conf_kitchen).
+Глава 9 и дальше, высокий self (Moment::KUNI_SHOWED_HER_OWN_LOOK): её собственный образ (эталон — 06_finale/03_morning/conf_kitchen).
 - gen: edit stinger_blush
-- refs: 05_finale/08_morning/conf_kitchen
+- refs: 06_finale/03_morning/conf_kitchen
 - world: irl
 - prompt: {EDIT_STYLE} Change ONLY the clothes of the small drawn girl on the phone screen: she now wears her own look exactly as in the second image: a loose cropped black t-shirt, bare belly, a short black pleated skirt, black over-the-knee socks, the golden bell on her choker, no maid dress and no headband. Her pose stays EXACTLY the same: both hands clutch her own tiny smartphone tight to her chest, her shoulder turned away to hide it (NOT a hand on the hip, NOT a hand at the choker); her bright red blush, the raised ears and the banner stay exactly the same. Everything outside the phone screen stays exactly the same. {HANDS} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62

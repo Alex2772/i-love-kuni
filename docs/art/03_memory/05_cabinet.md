@@ -186,10 +186,10 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::K
 - time: morning
 
 ### study_macbook_conf
-Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (05_finale/08_morning/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (06_finale/03_morning/conf_kitchen is the reference).
 - gen: edit study_macbook
 - time: night
-- refs: 05_finale/08_morning/conf_kitchen
+- refs: 06_finale/03_morning/conf_kitchen
 - prompt: {EDIT_STYLE} Change ONLY the girl's clothes to her own look exactly as in the second image: a loose cropped black t-shirt with short sleeves (no bra), her bare slim belly, a short black pleated skirt, black over-the-knee socks. No maid dress, no apron, no white headband, no frills, no white cuffs. Keep the small golden bell on her black choker. Her face, expression, hair (colours and length), ears, tail, pose and the whole background stay exactly the same. {HANDS}
 - avoid: 0.30 0.30 0.35 0.40
 - papik: 0.63 0.17

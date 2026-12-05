@@ -241,8 +241,8 @@ TEST(Thresholds, NewGatesAreReachable) {
     static_assert(T::nikaVisit < T::nikaMoveTalk && T::yaraCall < T::yaraInvite && T::yaraInvite < T::yaraGoesHome);
 }
 
-/// One party per playthrough: PartyAttended counts it, the second one, one after the ticket or after «не приду» breaks
-/// the invariant (events/OneParty.cpp; with no sink set kn::invariantBroken throws).
+/// One party per playthrough: PartyAttended counts it, the second one or one after «не приду» breaks the invariant
+/// (events/OneParty.cpp; with no sink set kn::invariantBroken throws). After the one-way ticket the party is his farewell.
 TEST(Thresholds, OnePartyPerPlaythrough) {
     Ledger L;
     L.apply(ch7::PartyAttended {});
@@ -250,19 +250,23 @@ TEST(Thresholds, OnePartyPerPlaythrough) {
     EXPECT_ANY_THROW(L.apply(ch7::PartyAttended {}));
     Ledger moved;
     moved.apply(ch7::OneWayTicket {});
-    EXPECT_ANY_THROW(moved.apply(ch7::PartyAttended {}));
+    EXPECT_NO_THROW(moved.apply(ch7::PartyAttended {}));
+    EXPECT_EQ(moved.parties, 1);
     Ledger skipped;
     skipped.apply(ch7::FridaySkip {});
     EXPECT_ANY_THROW(skipped.apply(ch7::PartyAttended {}));
 }
 
-/// The 🪂 endings need their deeds at the end (events/OneParty.cpp, EndingReached): the ticket and no party for Nika, the
-/// night and its one party for Yara.
+/// The 🪂 endings need their deeds at the end (events/OneParty.cpp, EndingReached): the ticket and the farewell party for
+/// Nika, the night and its one party for Yara.
 TEST(Thresholds, JumpEndingsCheckTheirDeeds) {
     EXPECT_ANY_THROW(Ledger {}.apply(EndingReached { .id = EndingId::JUMP_NIKA }));
     EXPECT_ANY_THROW(Ledger {}.apply(EndingReached { .id = EndingId::JUMP_YARA }));
+    Ledger nikaNoFarewell;
+    nikaNoFarewell.apply(ch7::OneWayTicket {});
+    EXPECT_ANY_THROW(nikaNoFarewell.apply(EndingReached { .id = EndingId::JUMP_NIKA }));
     Ledger nika;
-    nika.apply(ch7::OneWayTicket {});
+    nika.apply(ch7::OneWayTicket {}, ch7::PartyAttended {});
     EXPECT_NO_THROW(nika.apply(EndingReached { .id = EndingId::JUMP_NIKA }));
     Ledger yara;
     yara.apply(ch7::PartyAttended {}, ch7::YaraHome {});

@@ -2,11 +2,11 @@
 // and the night after it are in chapter 7 (PartyYara.cpp, YaraNight.cpp); here the drift, step by step: a later Friday at
 // Barsuk's, a month on, where the cat on his wrist has washed off («перерисую в субботу. приходи.»), the Saturday he does
 // not come because he codes her workshop site three nights in a row, «ебашит как лошадь», «опять не тут» (03_memory/02_locked/Vera.cpp),
-// an evening of two cold mugs and «мяу» unanswered, and a year on a calm parting at her box: two good people, nobody to
+// an evening of two cold mugs and «мяу» unanswered, and a year on a calm parting at her garage: two good people, nobody to
 // blame.
-#include "story/05_finale/01_invitation/Parts.h"
-#include "story/05_finale/01_invitation/Screens.h"
-#include "story/05_finale/01_invitation/Images.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
+#include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/99_endings/jump_yara/Images.h"
 
 using namespace kn;
@@ -58,10 +58,10 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
     // layout pass 3: by hand, off his face on the right and off the screen: the auto box sat on his face
     co_await narrate("На мониторе «мяу». Он не отвечает. Не видит.", Point { 0.62f, 0.16f }, 0.36f);   // over the screen, under the seam
 
-    // a year on: the calm parting at her box, her words, a joke a beat too long (docs/characters/yara)
+    // a year on: the calm parting at her garage, her words, a joke a beat too long (docs/characters/yara)
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::jump_yara::e_yara_part, .focus = { 0.45f, 0.45f } });
-    co_await narrate("Через год. Днём, у её бокса.", Point { 0.83f, 0.08f }, 0.26f);
+    co_await narrate("Через год. Днём, у её гаража.", Point { 0.83f, 0.08f }, 0.26f);
     // her face on the left of the hug: her line beside it, his answer and her joke on the close-up under it
     co_await yara(Say { .text = "ты хороший. просто тебя всё время нет. даже когда ты тут.", .at = Point { 0.15f, 0.36f }, .width = 0.25f, .tailAt = Point { 0.36f, 0.26f } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::jump_yara::e_yara_part, .focus = { 0.42f, 0.3f }, .zoom = 2.f });

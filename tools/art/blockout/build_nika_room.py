@@ -3,7 +3,7 @@ and cameras in Blender by hand and save; this script would overwrite that.
 
     flatpak run --filesystem=$PWD org.blender.Blender -b --python $PWD/tools/art/blockout/build_nika_room.py
 
-The layout is the author's (his boxes of 2026-12-05) over the room's panels (data/img/05_finale/05_moscow_visit/nika_room_enter, _chair,
+The layout is the author's (his boxes of 2026-12-05) over the room's panels (data/img/05_beforeparty/05_one_shirt/nika_room_enter, _chair,
 _flop, _guest_night, _guest_morning, e_nika_room_pull): the window in a white frame with a sill and a radiator under it
 on the back wall, the light desk with the black arched lamp left of it, the chair with the green hoodie at the desk, a
 grey curtain; the bed on a dark wooden frame along the right wall, headboard to the window wall, a picture over it; the
@@ -294,7 +294,7 @@ box("picture_frame", (WIDTH - 0.03, 2.3, 1.35), (WIDTH, 2.9, 1.85), METAL_BLACK,
 box("picture", (WIDTH - 0.035, 2.34, 1.39), (WIDTH - 0.03, 2.86, 1.81), CURTAIN, "a framed picture on the wall")
 
 # ---- the rest of the flat: the hall behind her door, the kitchen off the hall ----------------------------------------
-# data/img/05_finale/05_moscow_visit/nika_hall_shoes: from the front door end the narrow hall runs to her room's door straight ahead (a small
+# data/img/05_beforeparty/05_one_shirt/nika_hall_shoes: from the front door end the narrow hall runs to her room's door straight ahead (a small
 # mirror left of it); the metal front door and the coat hooks on the left wall, a wooden door near the end of the right
 # wall (the kitchen) and the shoe shelf on the right at the front door; worn linoleum, one bare bulb.
 # data/img/99_endings/jump_nika/nika_kitchen_moscow: from its door the kitchen window straight ahead over a small table with a radiator

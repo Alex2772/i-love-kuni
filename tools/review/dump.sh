@@ -48,7 +48,7 @@ route = json.load(open(f"{raw}/route.json"))
 def content(png):
     d = json.load(open(png[:-4] + ".json")); d.pop("file", None); d.pop("choices", None)
     return json.dumps(d, ensure_ascii=False, sort_keys=True)
-scene = lambda p: os.path.basename(p)[:-4].split("_", 1)[1].rsplit("_", 1)[0].rsplit("-", 1)[-1]   # 0002_05_finale-01_invitation-FourCouples_730ef1.png -> FourCouples
+scene = lambda p: os.path.basename(p)[:-4].split("_", 1)[1].rsplit("_", 1)[0].rsplit("-", 1)[-1]   # 0002_05_beforeparty-01_invitation-FourCouples_730ef1.png -> FourCouples
 def first_line(png):
     texts = [b["text"] for b in json.load(open(png[:-4] + ".json"))["bubbles"] if b["text"].strip()]
     return texts[0] if texts else ""

@@ -119,5 +119,5 @@ TEST(Romance, EveryLadderStepIsInTheStory) {
     has("02_world/02_workshop/Workshop.cpp", "Она не горничная");      // he stands up for her before Irina
     has("02_world/04_care/Morning.cpp", "ChokerByHim");            // he fastens her choker himself
     has("04_crisis/01_crisis/Chapter6.cpp", "ch6Night");              // step 7: she comes to his door herself
-    has("05_finale/08_morning/Quiet.cpp", "KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT");           // the morning after: the tea with two spoons
+    has("06_finale/03_morning/Quiet.cpp", "KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT");           // the morning after: the tea with two spoons
 }

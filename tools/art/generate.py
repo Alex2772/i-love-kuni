@@ -17,6 +17,7 @@ regenerating anything.
     python3 -I tools/art/generate.py --review 01_meeting/01_rain/sofa_sleep  # self-review sheet: the lines over the image + checklist
     # `- frozen: <why>` in a spec: a hand-made file, never regenerated (batch run skips it, by id refuses); `--adopt` it after a hand edit
     python3 -I tools/art/generate.py --lint           # text vs `- shows:` and banned prompt phrases (README `- ban:`)
+    # IRL pictures (`- world: irl`) are drawn with {KAWAII7} appended when their prompt lacks it (prompt_to_send; README)
 """
 import argparse
 import datetime
@@ -108,6 +109,12 @@ def parse_docs(overrides=None):
                 if val not in ("house", "irl"):
                     sys.exit(f"{where}: world is house|irl")
                 cur["world"] = val
+            elif key == "style":
+                # `style: own` = an IRL picture in a style of its own (a 3D render, a photo on a screen): no {KAWAII7}
+                # appended (kawaii_style); not in spec
+                if val != "own":
+                    sys.exit(f"{where}: style is own")
+                cur["style"] = val
             elif key == "outfit":
                 # `outfit: hidden` = Kuni's clothes are not in the picture: no `_conf` twin (her own look) needed
                 if val != "hidden":
@@ -178,6 +185,7 @@ def parse_docs(overrides=None):
         if "gen" not in img or "prompt" not in img:
             sys.exit(f"{img['doc']}: {img['id']} needs `gen` and `prompt`")
         defs = img.pop("defines")
+        img["kawaii"] = f"{{{KAWAII}}}" in img["prompt"]   # spelled in the entry (or its define is): no second copy
         img["prompt"] = re.sub(r"\{(\w+)\}", lambda m: defs.get(m.group(1), m.group(0)), img["prompt"])
         if re.search(r"\{\w+\}", img["prompt"]):
             sys.exit(f"{img['doc']}: undefined placeholder in prompt of {img['id']}")
@@ -212,11 +220,40 @@ def shared_defines():
     return defines
 
 
+KAWAII = "KAWAII7"   # the style every IRL picture is drawn in (README «Макросы для всех доков»)
+
+
+def world_of(img, images):
+    """`world:` of the entry; an `edit`/`closeup` without one is of the world of its source."""
+    while not img.get("world") and img["gen"] in ("edit", "closeup") and img["source"] in images:
+        img = images[img["source"]]
+    return img.get("world")
+
+
+def needs_kawaii(img, images):
+    """An IRL picture that is drawn with KAWAII appended: not a texture (`gen: text`), not `style: own`, not a quick
+    edit (keeps everything as it is), and only when the prompt has no KAWAII yet."""
+    if world_of(img, images) != "irl" or img["gen"] in ("text", "sdxl") or img.get("style") or img.get("kawaii"):
+        return False
+    shared = shared_defines()
+    # "NOT a western comic": a style line of its own, written out in the prompt (an older copy of KAWAII)
+    return not any(s in img["prompt"] for s in (shared[KAWAII], shared["QUICK_EDIT"], "NOT a western comic"))
+
+
+def prompt_to_send(img, images):
+    """The prompt as it goes to the model: the doc's, with KAWAII appended to an IRL picture that lacks it. Only here,
+    at drawing time: the spec (spec_of) keeps the doc's prompt, so pictures drawn before this rule do not go stale."""
+    prompt = img["prompt"]
+    if needs_kawaii(img, images):
+        prompt = f"{prompt.rstrip()} {shared_defines()[KAWAII]}"
+    return prompt
+
+
 def inherit_twin_layout(images):
     """A `_pink` twin (pink hair ends after the cabinet) is an edit of its source with the same geometry: the screen,
     the zones to keep free, the head anchors and the censor boxes of the source hold for it. A field the twin's entry
     does not set is taken from the source, so a twin written without `- screen:` still gets its screen
-    (05_finale/05_moscow_visit/k_alone_send_pink lost the phone screen that way, author 2026-12-04)."""
+    (05_beforeparty/05_one_shirt/k_alone_send_pink lost the phone screen that way, author 2026-12-04)."""
     for img in images.values():
         base = images.get(img["id"][:-len("_pink")]) if img["id"].endswith("_pink") else None
         if not base or img.get("gen") != "edit" or img.get("source") != base["id"]:
@@ -451,7 +488,7 @@ def generate(img, images, used, dst=None):
                 pngs.append(png)
             w, h = image_size(pngs[0]) if img["gen"] in ("edit", "closeup") else (img["width"], img["height"])
             out = Path(tmp) / "out.png"
-            prompt = img["prompt"]
+            prompt = prompt_to_send(img, images)
             if img["gen"] == "closeup":
                 prompt = CLOSEUP + (CLOSEUP_REFS if img["refs"] else "") + " In this piece: " + prompt
             cmd = [sys.executable, "-I", str(OPENROUTER), prompt, "--aspect", aspect_for(w, h), "--size", "1K",
@@ -548,6 +585,11 @@ def bans():
             re.finditer(r"^- ban: (.+?)\s+→\s+(.+)$", README.read_text(), re.M)]
 
 
+def drawn(img_id):
+    """A file of the picture exists (game, base or the extras/ original); no binary needed to tell game from base."""
+    return any((d / f"{img_id}.webp").exists() for d in (GAME_DIR, BASE_DIR, EXTRAS_DIR))
+
+
 def claims_of(text):
     return [label for label, rx in CLAIMS.items() if re.search(rx, text.lower())]
 
@@ -575,6 +617,17 @@ def lint(images, only=()):
         if pick(img["id"]) and file.exists() and read_json(file) != layout_of(img):
             print(f"layout {img['id']}: {file.relative_to(ROOT)} differs from {img['doc']} — the next run overwrites it, "
                   f"move the change into the docs")
+            problems += 1
+    for img in images.values():
+        # new art only (no file yet): what is drawn already was approved as it is and keeps its spec
+        if not pick(img["id"]) or drawn(img["id"]) or img.get("frozen") or img["gen"] in ("text", "sdxl"):
+            continue
+        if not world_of(img, images):
+            print(f"world {img['id']} ({img['doc']}): a new picture needs `- world: house|irl`")
+            problems += 1
+        elif needs_kawaii(img, images):
+            print(f"kawaii {img['id']} ({img['doc']}): IRL prompt without {{{KAWAII}}} — it is appended when drawn; "
+                  f"write it into the prompt (or `- style: own` for a picture in a style of its own)")
             problems += 1
     lines = story_lines()
     for img_id in sorted(lines):
@@ -637,7 +690,7 @@ def entry_json(img, images, used):
         "gen": raw.get("gen", ""),
         "prompt": raw.get("prompt", ""),
         "refs": raw.get("refs", ""),
-        "expanded": img["prompt"],
+        "expanded": prompt_to_send(img, images),
         "frozen": img.get("frozen", ""),
         "path": str(path_of(img["id"], used)),
         "inputs": [{"name": r, "path": str(original_of(r, used))} for r in refs],

@@ -5,6 +5,9 @@ aui_module(kn_story WHOLEARCHIVE)
 aui_link(kn_story PUBLIC kn_engine)
 aui_link(kn_story PUBLIC magic_enum::magic_enum)
 
+# the old include paths of 04_crisis/03_delta/Delta.cpp (hands off, story/src/story/README.md): forwarding headers only
+target_include_directories(kn_story PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/delta_shims)
+
 # a `-> Scene<>` lambda whose only co_await was commented out (`--edit` Del) is no longer a coroutine: it falls off its
 # end, UB, a SIGILL at run time (02_world/02_workshop/Bumps.cpp brow). Make it a compile error instead.
 target_compile_options(kn_story PRIVATE $<$<CXX_COMPILER_ID:GNU,Clang>:-Werror=return-type>)

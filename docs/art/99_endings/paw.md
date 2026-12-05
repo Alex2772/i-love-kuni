@@ -26,7 +26,7 @@
 
 ### phone_hand_day
 The same hand and phone by day (PhoneClockTest: 14:02, 14:10, 17:40, 07:12 on the night frame).
-- gen: edit 05_finale/01_invitation/phone_hand
+- gen: edit 05_beforeparty/01_invitation/phone_hand
 - world: irl
 - prompt: {EDIT_STYLE} Change only the light: it is now daytime. Behind the phone the same small flat is lit by soft grey daylight from the window, the sky outside the window is pale and cloudy, no city lights, no night, the lamp is off, the monitor is dim. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, the same out-of-focus room and composition. {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
@@ -43,7 +43,7 @@ edit-вариант кадра пролога с той же камерой, т�
 ### balcony_earbud_irl
 🐾 «Снова пятница у Барсука», after «что стало с ними» (w2 G#11: her line in his earpiece floated over Barsuk, and there was no
 earbud on him). The same balcony, a white earbud in his ear: her whisper's tail goes to it.
-- gen: edit 05_finale/06_friday/balcony_barsuk_irl
+- gen: edit 06_finale/01_friday/balcony_barsuk_irl
 - world: irl
 - time: night
 - prompt: {EDIT_STYLE} Change only one thing: the slim young man in the black hoodie on the right now has a small white wireless earbud in his visible ear, clearly visible against his dark hair, and his head is tilted a little toward it, listening, the corner of his mouth slightly up. Everything else stays exactly the same: Barsuk, the cigarette, the clothes, the poses, the balcony, the city, the light. {NOTEXT}

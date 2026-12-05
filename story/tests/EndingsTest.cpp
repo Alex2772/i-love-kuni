@@ -176,7 +176,7 @@ TEST(Endings, EveryEndingHasACard) {
 }
 
 /// The v4 frame of docs/STORY.md: nobody sleeps or wakes up, the black umbrella is gone (in IRL only he sees her, through the
-/// phone). Chapters 11–12 and the epilogues (story/src/story/05_finale, 99_endings) must not say otherwise in any string, nor draw the stale
+/// phone). Chapters 11–12 and the epilogues (story/src/story/05_beforeparty, 06_finale, 99_endings) must not say otherwise in any string, nor draw the stale
 /// pictures that are about the dream (`e_kkkk`: asleep on the keyboard) or the umbrella (`umbrella`). «без зонта» stays: it is
 /// her diary about the first rain.
 TEST(Endings, NoDreamAndNoUmbrellaInChaptersSevenToNine) {
@@ -188,7 +188,7 @@ TEST(Endings, NoDreamAndNoUmbrellaInChaptersSevenToNine) {
     const std::regex stale(R"re(img::\w+::(e_kkkk|umbrella)\b)re");
     int files = 0;
     std::vector<fs::path> sources;
-    for (const char* act : { "05_finale", "99_endings" }) {
+    for (const char* act : { "05_beforeparty", "06_finale", "99_endings" }) {
         for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story" / act)) {
             if (e.path().extension() == ".cpp") sources.push_back(e.path());
         }

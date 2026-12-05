@@ -1,14 +1,14 @@
 // Epilogue 💀 «Доброе утро, мой господин» (docs/chapters/09-epilogues.md): IRL, the assistant answers like a service. No
 // «what became of them»; the last frame is the maid with the tray. Ends with the ending card.
-#include "story/05_finale/01_invitation/Parts.h"
-#include "story/05_finale/01_invitation/Screens.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/02_world/04_care/Images.h"
 #include "story/04_crisis/03_delta/Images.h"
 #include "story/01_meeting/02_interlude1/Images.h"
 #include "story/02_world/03_interlude3/Images.h"
 #include "story/99_endings/jump_nika/Images.h"
 #include "story/01_meeting/03_list/Images.h"
-#include "story/05_finale/08_morning/Images.h"
+#include "story/06_finale/03_morning/Images.h"
 #include "story/99_endings/paw/Images.h"
 #include "story/01_meeting/01_rain/Images.h"
 #include "story/99_endings/skull/Images.h"

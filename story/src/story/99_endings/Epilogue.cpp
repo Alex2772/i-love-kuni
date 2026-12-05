@@ -1,5 +1,5 @@
 // The epilogue after chapter 8: exhaustive dispatch on the resolved ending (a new ending = a compile error here).
-#include "story/05_finale/01_invitation/Scenes.h"
+#include "story/05_beforeparty/01_invitation/Scenes.h"
 
 using namespace kn;
 

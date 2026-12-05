@@ -8,7 +8,7 @@
 #include "story/03_memory/04_edge/Edge.h"
 #include "story/02_world/04_care/Scenes.h"
 #include "story/04_crisis/01_crisis/Scenes.h"
-#include "story/05_finale/01_invitation/Scenes.h"
+#include "story/05_beforeparty/01_invitation/Scenes.h"
 #include "story/00_prologue/Scenes.h"
 
 using namespace kn;
@@ -61,26 +61,40 @@ Scene<> start() {
 
 Scene<> finale(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Ch4Result& ch4, const Ch5Result& ch5,
                const Ch6Result& ch6, const Inv2Result& inv2, const Inv5Result& inv5) {
-    const auto ch7 = co_await chapter7(L, ch2, ch3, ch4, ch5, ch6, inv2, inv5);
-
+    using T = Thresholds;
+    // after the last ■■■■ reactions of the route (chapter 11 on 💸, the Friday on the rest)
+    const auto koshatina = [&] {
+        if (L.name.onlyPlayed && L.name.played >= 3) achievement(achievements::KOSHATINA);
+    };
+    // two weeks from Barsuk's invitation to his Friday (TASK_side_cast_expansion.md «Календарь»); a chapter only some
+    // routes see has a title card without a number, so the numbers of one playthrough always go in a row
+    auto ch7 = co_await chapter7(L, ch3, ch4, ch5);      // 11 «Прыгнуть ещё раз»: week 1, Monday to Thursday
     debugLedger("ch7", L);
-    // the last ■■■■ reactions are in chapter 7
-    if (L.name.onlyPlayed && L.name.played >= 3) achievement(achievements::KOSHATINA);
-    // 💸 the dream breaks right after chapter 7
+    // 💸 the dream breaks right after Mei
     if (ch7.invested()) {
+        koshatina();
         co_await epilogueOnePercent(L, ch7);
         co_return;
     }
+    if (ch7.visitedNika()) ch7.meow = co_await chapterOneShirt(L);   // «Одна рубашка»: the weekend in Moscow
+    co_await chapterHomebody(L, ch7);                                 // 12 «Домосед»: week 2, Monday to Thursday evenings
+    KN_IF(gymWithYara(L)) co_await chapterGym(L, ch7);               // «Абонемент»: Tuesday or Thursday morning with Yara
+    co_await chapterHood(L, ch4, ch7);                               // 13 «Капот»: Wednesday, Irina or the parents
+    // «Не на два дня»: Thursday evening, only back from Moscow: «переезд» and «одиночество», the ticket for Saturday
+    KN_IF(ch7.visitedNika() && L.bonds.papikBondToNika >= T::nikaMoveTalk) ch7.move = co_await chapterNotTwoDays(L);
+    co_await chapterFriday(L, ch7, ch3, inv2, ch6);                  // 14 «Пятница»: the one party (the farewell after the ticket), her chats
+    debugLedger("friday", L);
+    koshatina();
 
     // 💀 without the Assistant: he made her convenient himself
     if (auto cause = skullBefore8(L)) {
         L.apply(KuniDied {});
-        co_await skullMorning(L, *cause);
+        co_await skullMorning(L, *cause);                            // «Глава 15. Утро», the 💀 one
         co_await epilogueSkull(L, *cause, ch7);
         co_return;
     }
 
-    const auto ch8 = co_await chapter8(L, ch5, inv2, ch6, ch7, inv5);
+    const auto ch8 = co_await chapter8(L, ch5, inv2, ch6, ch7, inv5);   // 15 «Утро»
     debugLedger("ch8", L);
     co_await epilogue(L, ch7, ch8, inv5);   // 🐾 / 🍼 / 🪂 Ника / 🪂 Яра
 }

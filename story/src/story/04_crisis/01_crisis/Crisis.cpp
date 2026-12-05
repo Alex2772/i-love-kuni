@@ -45,7 +45,7 @@ Scene<> irinaPie(const Ledger& L, bool metIrina) {
     co_await irina(Say { .text = "подъёбывает — значит, боится.", .at = Point { 0.825f, 0.225f }, .width = 0.36f, .tailAt = Point { 0.5625f, 0.25f } });
     co_await irina(Say { .text = "ты в школе так же шутил.", .at = Point { 0.775f, 0.75f }, .join = true, .width = 0.36f, .tailAt = Point { 0.8f, 0.13f } });
 
-    // her own trouble before chapter 11: between the car (ch8) and the night she quits (05_finale/02_irina/Irina.cpp) she only brought a
+    // her own trouble before chapter 11: between the car (ch8) and the night she quits (05_beforeparty/02_irina/Irina.cpp) she only brought a
     // pie, and the quit came out of nowhere (the author, 2026-12-03). The job calls on a Saturday; she names her own fear
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::crisis::irina_hall_phone, .focus = { 0.55f, 0.4f } });

@@ -3,7 +3,7 @@
 
 #include <kn/Director.h>
 #include <story/Entry.h>
-#include <story/05_finale/01_invitation/Scenes.h>
+#include <story/05_beforeparty/01_invitation/Scenes.h>
 
 #include <functional>
 #include <set>
@@ -34,12 +34,13 @@ std::vector<Case> cases() {
     using T = story::Thresholds;
     static const story::Ch7Result ch7 {};
     auto onePercent = [](const story::Ledger& L) { return story::epilogueOnePercent(L, ch7); };
-    // the deeds of the 🪂 endings are on the ledger (events/OneParty.cpp): the ticket, the party with Yara and the night
-    static const story::Ch7Result moved { .move = story::ch7::Move::TICKET };
+    // the deeds of the 🪂 endings are on the ledger (events/OneParty.cpp): the ticket and the farewell party, the party with
+    // Yara and the night
+    static const story::Ch7Result moved { .move = story::ch7::Move::TICKET, .friday = story::ch7::FridayAlone {}, .barsuk = story::ch7::Barsuk::FAREWELL };
     static const story::Ch7Result home { .friday = story::ch7::FridayYara {}, .yaraCame = true, .yaraHome = true };
     // coroutines themselves: the ledger copy lives in their frame
     auto nika = [](story::Ledger L) -> kn::Scene<> {
-        L.apply(story::ch7::OneWayTicket {});
+        L.apply(story::ch7::OneWayTicket {}, story::ch7::PartyAttended {});
         co_await story::epilogueJumpNika(L, moved, {});
     };
     auto yara = [](story::Ledger L) -> kn::Scene<> {

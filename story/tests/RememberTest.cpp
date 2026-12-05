@@ -1,4 +1,4 @@
-// 8.4 «Помнишь?» (05_finale/08_morning/Remember.cpp, EDITS.md «в 8й главе показываются кадры…»): every moment the two of them remember
+// 8.4 «Помнишь?» (06_finale/03_morning/Remember.cpp, EDITS.md «в 8й главе показываются кадры…»): every moment the two of them remember
 // comes back in the montage with a frame of its own. The list of moments is read from the event headers, so a new ⭐
 // choice with a moment and no frame in the montage fails here.
 #include <gtest/gtest.h>
@@ -7,7 +7,7 @@
 #include <kn/Registry.h>
 #include <kn/Story.h>
 #include <story/Entry.h>
-#include <story/05_finale/01_invitation/Parts.h>
+#include <story/05_beforeparty/01_invitation/Parts.h>
 
 #include <filesystem>
 #include <fstream>
@@ -124,7 +124,7 @@ TEST(Remember, EveryRememberedMomentHasItsOwnFrame) {
         ASSERT_TRUE(names.contains(name)) << name;
         const auto& own = framesOf[name];
         EXPECT_FALSE(own.empty()) << "Moment::" << name << " is remembered (`remembers` on its event) but «Помнишь?» "
-                                  << "(05_finale/08_morning/Remember.cpp) shows no frame of it";
+                                  << "(06_finale/03_morning/Remember.cpp) shows no frame of it";
         for (const auto& frame : own) {
             for (const auto& [other, frames] : framesOf) {
                 if (other == name) continue;

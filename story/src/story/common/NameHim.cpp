@@ -2,7 +2,7 @@
 // Closes the «БАН» hole of docs/chapters/README.md (docs/STORY_ARCH.md, «Дыры»).
 #include "Scenes.h"
 #include "story/Achievements.h"
-#include "story/05_finale/01_invitation/Scenes.h"
+#include "story/05_beforeparty/01_invitation/Scenes.h"
 #include "story/02_world/03_interlude3/Images.h"
 
 using namespace kn;

@@ -5,7 +5,7 @@
 #include <kn/Director.h>
 #include <story/Entry.h>
 #include <story/02_world/01_wedding/Scenes.h>
-#include <story/05_finale/01_invitation/Parts.h>
+#include <story/05_beforeparty/01_invitation/Parts.h>
 
 #include <filesystem>
 #include <fstream>

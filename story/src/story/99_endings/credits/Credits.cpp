@@ -1,7 +1,7 @@
 // The end of every real ending: the credits roll (kn::credits), one for all of them, its text is CREDITS.md at the repo
 // root (embedded by story/CMakeLists.txt, never copied here); then the stinger if Kuni lives (Stinger.cpp), then the
 // ending card.
-#include "story/05_finale/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/99_endings/credits/Images.h"
 
 #include <AUI/Common/AStringVector.h>

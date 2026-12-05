@@ -17,7 +17,7 @@ kn::Scene<> nameInHisNotes(Ledger& L);
 
 /// Irina's kitchen at night, the resignation she does not send (common/IrinaNights.cpp): chapter 8 after «Пять минут»
 /// (types, erases, the report wins) and chapter 10 after the pie (stability against Saturdays). The night she sends it
-/// is chapter 11 (05_finale/02_irina/Irina.cpp). Workshop route only: elsewhere her job and her dream are never set up.
+/// is chapter 11 (05_beforeparty/02_irina/Irina.cpp). Workshop route only: elsewhere her job and her dream are never set up.
 kn::Scene<> irinaNightDraft();
 kn::Scene<> irinaNightStability();
 

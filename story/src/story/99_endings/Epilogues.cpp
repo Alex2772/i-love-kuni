@@ -1,7 +1,7 @@
 // Common epilogue parts (docs/chapters/09-epilogues.md): the «Выход в IRL» (nobody wakes up: the rain turns into the fans,
 // the apartment of the prologue, morning) and «что стало с ними».
-#include "story/05_finale/01_invitation/Parts.h"
-#include "story/05_finale/01_invitation/Screens.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/04_crisis/03_delta/Images.h"
 #include "story/99_endings/Images.h"
 
@@ -201,10 +201,11 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
             co_await narrate("Пятницы вернулись. Вторая гарнитура снова в деле.", Point { 0.86f, 0.3f }, 0.26f);
             co_await barsuk(Say { .text = "ну, во что рубимся?", .at = Point { 0.12f, 0.2f }, .tailAt = Point { 0.3f, 0.17f } });
             break;
-        case ch7::Barsuk::HEARD_HER:
-            // the move: the fear of losing his own (the ALONE boss) did not come true; Kuni's line on the speaker paid off
+        case ch7::Barsuk::FAREWELL:
+            // the move: the fear of losing his own (the ALONE boss) did not come true; the farewell at the Friday paid off
+            // TODO(content): «она ж просила» came back if Kuni asks him about the charger at the farewell (Farewell.cpp)
             co_await narrate("Барсук звонит по пятницам, по видео. На майские они с Ириной приехали в Москву.", Point { 0.86f, 0.3f }, 0.26f);
-            co_await barsuk(Say { .text = "зарядку взял? она ж просила.", .at = Point { 0.12f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.17f } });
+            co_await barsuk(Say { .text = "зарядку взял?", .at = Point { 0.12f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.17f } });
             break;
         case ch7::Barsuk::WORRIED:
         case ch7::Barsuk::NOT_THERE:

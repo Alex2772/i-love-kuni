@@ -51,7 +51,7 @@ Scene<ch5::Five> ch5IrinaCar(Ledger& L) {
     // layout pass 2: the first cloud wider (in English the two texts touched)
     co_await irina(Say { .text = "эти пять минут — мои", .at = Point { 0.225f, 0.85f }, .join = true, .width = 0.44f, .tailAt = Point { 0.2625f, 0.4625f } });   // the tail on the first cloud only (w25 c)
     // something of her own besides the report (wave 3 D: «о ней самой кроме отчёта ничего»): the key ring. Her first
-    // airbrush job, crooked and never redone, like the cars she does not finish (05_finale/02_irina/Irina.cpp)
+    // airbrush job, crooked and never redone, like the cars she does not finish (05_beforeparty/02_irina/Irina.cpp)
     panel({ .rect = { 0, 0.3f, 0.4f, 0.45f }, .bg = img::second_week::irina_keys_star, .focus = { 0.6377f, 0.5f } });
     // both boxes inside the frame (wave 5 D: the narrow second box ran out of the frame under the «вжжж»)
     co_await narrate("На брелоке кривая звезда. Её первая работа.", Point { 0.675f, 0.225f }, 0.575f);   // a column top left, off the key, not a strip (w13 c)

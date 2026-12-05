@@ -15,15 +15,19 @@
 
 ```
 пролог (IRL) → 1 → 🌙I → 2 → 3 → 🌙II → 4 → 🌙III → 5 → ⚠Край контекста (бывш. 🌙IV) → 6 ─┬─ 💀 (Ассистент: «починить» / «Кого — её?» / не дозвался)
-                                                                   └→ 🌙V → 7 ─┬─ 💸 (вложился у Мэй, 7.6б)
-                                                                               ├─ 🖼 (3 портрета Камори подряд, псевдо)
-                                                                               ├─ 💀 (self ≤ −5 перед 8)
-                                                                               └→ 8 → 🐾 / 🍼 / 🪂 Ника / 🪂 Яра
+                                                                   └→ 🌙V → 11 ─┬─ 💸 (вложился у Мэй, 7.6б)
+                                                                                ├─ 🖼 (3 портрета Камори подряд, псевдо)
+                                                                                └→ [«Одна рубашка»] → 12 → [«Абонемент»] → 13 → [«Не на два дня»] → 14 ─┬─ 💀 (self ≤ −5)
+                                                                                                                                                        └→ 15 → 🐾 / 🍼 / 🪂 Ника / 🪂 Яра
+[…] — глава без номера, только на своём маршруте: «Одна рубашка» — после «приеду»; «Абонемент» — `gymWithYara(L)`;
+«Не на два дня» — после поездки и nika ≥ `nikaMoveTalk`. Номера глав одного прохождения идут подряд
+(`ChapterNumbersTest`): 11–15 на маршруте прыжка, 10 → 11 «Ассистентка» → 12 «Утро» у 💀 «Инструмента».
 🚫 БАН — псевдоконцовка из любой интерлюдии (`nameInHisNotes`).
 ```
 
-Весь граф в одном файле: `story/src/story/Start.cpp`. В нём `start()` (пролог → гл. 6 → развилка 💀 → инт. V) и
-`finale()` (гл. 7 → 💸 / 💀 → гл. 8 → эпилог). `finale` объявлен в `story/Entry.h`, его зовут route-песочницы.
+Весь граф в одном файле: `story/src/story/Start.cpp`. В нём `start()` (пролог → гл. 10 → развилка 💀 → «Кабинет») и
+`finale()` (гл. 11 → 💸 → две недели до пятницы, главы 12–14 → 💀 / гл. 15 → эпилог; календарь —
+`TASK_side_cast_expansion.md` «Календарь»). `finale` объявлен в `story/Entry.h`, его зовут route-песочницы.
 
 ## Состояние: `Ledger` + `ChNResult`
 
@@ -71,9 +75,15 @@
 | ~~🌙 IV Вторая~~ (v4: заменена «На краю контекста», `05n-edge.md`; код удалён) | `interlude4(L, inv2, inv3, ch5)` (ch5) | inv2, inv3, ch5 | `Inv4Result` | `Answer` Fence/WeWillPut/Grey · `Bell` Kept/Thrown/Fingers · `Entry` (что записать до стирания → `L.kept()`) |
 | 9 Кризис | `chapter6(L, ch2, ch5, inv4)` (ch6) | ch2, ch5, inv4 | `Ch6Result` | ⭐⭐`Fix` Refuse/Agree/Whom · `Why` · позвать: `calledBy` (Flags<Call>), `couldNotCall` · ~~`lost = L.unwritten()` · `NotRealTold`~~ (убраны 2026-11-15: провалов нет) · `witness` |
 | 🌙 V спасибо, дальше я сама | `interlude5(L, inv2, inv3, inv4, ch6)` (ch6) | inv2…inv4, ch6 | `Inv5Result` | `Line1..4` · `Thanks` Gone/Leave/Stay(grey) (Gone требует self ≥ `thanksSelf`, −1 если `Diary::GOVERNESS`) · V.4 `L.said()` |
-| 10 Прыгнуть ещё раз | `chapter7(L, ch2, ch3, ch4, ch5, ch6, inv2, inv5)` (ch7) | много | `Ch7Result` | приглашение на пятницу через неделю (`FourCouples`) · 🖼`Evening` Film/Portrait → `Kamori` · `irinaQuit` · `Yara` (мастерская + yara ≥ 3) Called{boxRented, `Future` Open/…} · ⭐`Mei` Play/Invest(mei ≥ 4)/Block · ⭐⭐`Visit` (nika ≥ 3) Go/Later/Invite → `Meow` Kuni/Nobody · `Move` (после поездки, nika ≥ 5) TICKET/FEAR_WON/… → `barsuk = HEARD_HER` при TICKET · ⭐⭐`Friday` (не после TICKET) WithKuni/WithYara/Alone/Skip → один тусич (`events/OneParty.cpp`): `Balcony`, `MoscowAsked` Honest/LikesHer, `YaraHome` · `chats` |
-| 11 Утро | `chapter8(L, ch5, inv2, ch6, ch7, inv5)` (ch7) | много | `Ch8Result` | ⭐⭐`Final` See (daughter < 7)/Wake (только после билета в один конец или ночи с Ярой — тогда единственная реплика)/Miracle → `ending = ch8::resolveEnding(L, ch7, final)`; на Никином маршруте `ch8::kuniAfterMove` ALONG/SILENT · `seriousName` |
-| 8.💀 | `skullMorning(L, cause)` (ch7) | `SkullCause` | — | без выборов |
+| 11 Прыгнуть ещё раз | `chapter7(L, ch3, ch4, ch5)` (05_beforeparty/01_invitation … 04_mei, звонок Ники 05_one_shirt/Nika.cpp) | ch3, ch4, ch5 | `Ch7Result` | приглашение на пятницу через две недели (`FourCouples`) · 🖼`Evening` Film/Portrait → `Kamori` · `irinaQuit` · `Yara` (мастерская + yara ≥ 3) Called{garageRented, `Future` Open/…} · ⭐`Mei` Play/Invest(mei ≥ 4)/Block · ⭐⭐`Visit` (nika ≥ 3) Go/Later/Invite |
+| «Одна рубашка» | `chapterOneShirt(L)` (05_beforeparty/05_one_shirt) | — | `ch7.meow` | только после `VisitGo`: поезд, Москва, `Meow` Kuni/Nobody, «иди в душ» |
+| 12 Домосед | `chapterHomebody(L, ch7)` (05_beforeparty/06_homebody) | ch7 | — | заглушка: Барсук, работа, видеосвязь с Никой |
+| «Абонемент» | `chapterGym(L, ch7)` (05_beforeparty/07_gym) | ch7 | — | заглушка; только `gymWithYara(L)` |
+| 13 Капот | `chapterHood(L, ch4, ch7)` (05_beforeparty/08_hood) | ch4, ch7 | — | заглушка: Ирина и капот (`ch4.workshop()`) или обед у родителей |
+| «Не на два дня» | `chapterNotTwoDays(L)` (05_beforeparty/09_not_two_days) | — | `ch7.move` | после поездки, nika ≥ 5: `Move` TICKET/FEAR_WON/NOT_NOW, билет на субботу, он говорит Куне |
+| 14 Пятница | `chapterFriday(L, ch7, ch3, inv2, ch6)` (06_finale/01_friday, 02_her_chats) | ch7, ch3, inv2, ch6 | `ch7.friday/barsuk/yara*/chats` | ⭐⭐`Friday` WithKuni/WithYara/Alone/Skip → один тусич (`events/OneParty.cpp`): `Balcony`, `MoscowAsked` Honest/LikesHer, `YaraHome`; после TICKET — проводы (без Яры и «не приду», `c7Farewell`, `barsuk = FAREWELL`) · `chats` |
+| 15 Утро | `chapter8(L, ch5, inv2, ch6, ch7, inv5)` (06_finale/03_morning) | много | `Ch8Result` | ⭐⭐`Final` See (daughter < 7)/Wake (только после билета в один конец или ночи с Ярой — тогда единственная реплика)/Miracle → `ending = ch8::resolveEnding(L, ch7, final)`; на Никином маршруте `ch8::kuniAfterMove` ALONG/SILENT · `seriousName` |
+| 💀 Утро | `skullMorning(L, cause)` (99_endings/skull) | `SkullCause` | — | без выборов; «Глава 12. Утро» после «Ассистентки», «Глава 15. Утро» после пятницы |
 | Эпилоги | `epilogue(L, ch7, ch8, inv5)` → `epiloguePaw/Baby/JumpNika/JumpYara`; `epilogueSkull(L, cause)`, `epilogueOnePercent(L, ch7)` (ch7) | | никогда не возвращаются | `ending(endingArgs(EndingId::…))` |
 | 🖼 / 🚫 | `pseudoKamori()`, `pseudoBan()` (ch7) | | никогда не возвращаются | карточка → меню, игрок грузит сейв |
 
@@ -86,13 +96,13 @@
 | | Заголовок (kind) | Откуда | Условие |
 |---|---|---|---|
 | 💀 | «Доброе утро, мой господин» (BAD) | после гл. 6 | `skullAfter6(ch6)`: `FixAgree` → FIXED, `FixWhom` → NEVER_NOTICED, `couldNotCall` → COULD_NOT_CALL |
-| 💀 | то же | после гл. 7 | `skullBefore8(L)`: `self ≤ skullSelf (−5)` → SELF_LOW |
-| 💸 | «1% в день» (BAD) | гл. 7, 7.6 | `MeiInvest` (виден при mei ≥ 4; mei доходит до 4 только через `MeiPlay`+`MeiSincere` в гл. 4) → `ch7.invested()` → эпилог сразу, гл. 8 нет |
-| 🍼 | «Дочка — перебор» (NORMAL) | гл. 8 | `FinalMiracle`; `FinalSee` без порогов 🐾 (`EndBaby{sawHer=true}`); `FinalSee` при поступке 🪂 не отменяет его |
-| 🪂 | «Прыгай. Ника» (GOOD) | гл. 8 | `FinalWake` + `ch7.movedToNika()` (поездка в гости → «Переехать» → оба босса → билет в один конец); Куня `ALONG`/`SILENT` по `kuniAfterMove` |
-| 🪂 | «Прыгай. Яра» (GOOD) | гл. 8 | `FinalWake` + `ch7.yaraHome` (пятница с Ярой, «…поедешь ко мне?» — «поеду» при yara ≥ `yaraGoesHome`) |
-| 🐾 | «Не один» (TRUE) | гл. 8 | `FinalSee` + kuni ≥ 7 + daughter ≤ 4 + self ≥ 3 |
-| 🖼 | «Камори» (NORMAL, псевдо) | гл. 7 | 3 портрета подряд (`kamoriStreak`), считая вечер гл. 4 |
+| 💀 | то же | после гл. 14 «Пятница» | `skullBefore8(L)`: `self ≤ skullSelf (−5)` → SELF_LOW |
+| 💸 | «1% в день» (BAD) | гл. 11, 7.6 | `MeiInvest` (виден при mei ≥ 4; mei доходит до 4 только через `MeiPlay`+`MeiSincere` в гл. 4) → `ch7.invested()` → эпилог сразу, глав 12–15 нет |
+| 🍼 | «Дочка — перебор» (NORMAL) | гл. 15 | `FinalMiracle`; `FinalSee` без порогов 🐾 (`EndBaby{sawHer=true}`); `FinalSee` при поступке 🪂 не отменяет его |
+| 🪂 | «Прыгай. Ника» (GOOD) | гл. 15 | `FinalWake` + `ch7.movedToNika()` (поездка в гости → «Не на два дня»: «Переехать» → оба босса → билет в один конец на субботу → проводы в пятницу); Куня `ALONG`/`SILENT` по `kuniAfterMove` |
+| 🪂 | «Прыгай. Яра» (GOOD) | гл. 15 | `FinalWake` + `ch7.yaraHome` (пятница с Ярой, «…поедешь ко мне?» — «поеду» при yara ≥ `yaraGoesHome`) |
+| 🐾 | «Не один» (TRUE) | гл. 15 | `FinalSee` + kuni ≥ 7 + daughter ≤ 4 + self ≥ 3 |
+| 🖼 | «Камори» (NORMAL, псевдо) | гл. 11 | 3 портрета подряд (`kamoriStreak`), считая вечер гл. 4 |
 | 🚫 | «БАН» (NORMAL, псевдо) | интерлюдии | `L.name.count ≥ 13` при записи в его заметки (`nameInHisNotes`) |
 
 Новая концовка добавляется в три места: альтернатива `ch8::Ending` (или своя развилка в Start.cpp), `EndingId` +
@@ -141,7 +151,7 @@
   переименовывать и не удалять. Добавлять свои внутренние события, поля и хелперы в свой `events/ChN.h` можно.
   Порядок альтернатив не менять: первая — канон, на ней стоит дефолтный Result.
 - Эффекты — через `delta`/`moment`/… в типе события, а не через `L.bonds.x += …` по коду. Исключение — локальные
-  расчёты с явной причиной (пример — `ch7.barsuk = HEARD_HER` после билета, `Chapter7.cpp`).
+  расчёты с явной причиной (пример — `r.barsuk = FAREWELL` после проводов, `06_finale/01_friday/Friday.cpp`).
 - Числа порогов — только из `Thresholds`. Новый порог добавлять туда же.
 - `Cast.h` заморожен. Второстепенный персонаж, нужный одной папке, объявляется в её `Scenes.h` (или .cpp) как
   `inline constexpr kn::Character …`.

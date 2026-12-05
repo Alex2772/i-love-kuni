@@ -1,11 +1,11 @@
 // «Что стало с ними» (99_endings/Epilogues.cpp epWhatBecame) agrees with the ending it closes: whoever is beside him is not news
-// from someone else, and Nika who stopped writing in 7.7 (05_finale/05_moscow_visit/Nika.cpp) does not write once a month (w2 H#1–3: «Ника пишет раз
+// from someone else, and Nika who stopped writing in 7.7 (05_beforeparty/05_one_shirt/Nika.cpp) does not write once a month (w2 H#1–3: «Ника пишет раз
 // в месяц» while he lives with her, Yara's fate «от Ирины» while she is on his sofa, Nika writing after «больше не пишет»).
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 #include <story/Entry.h>
-#include <story/05_finale/01_invitation/Scenes.h>
+#include <story/05_beforeparty/01_invitation/Scenes.h>
 
 #include <functional>
 #include <set>
@@ -50,10 +50,13 @@ bool has(const std::set<AString>& s, const char* needle) {
 }
 
 // by value: the arguments live in the coroutine frames
-// 🪂 Ника: the one-way ticket is behind him (chapter 7); 🪂 Яра: the party with her and the night (events/OneParty.cpp)
+// 🪂 Ника: the one-way ticket and the farewell Friday are behind him («Не на два дня», «Пятница»); 🪂 Яра: the party with
+// her and the night (events/OneParty.cpp)
 kn::Scene<> nikaEnding(Ledger L, Ch7Result ch7) {
-    L.apply(story::ch7::OneWayTicket {});
+    L.apply(story::ch7::OneWayTicket {}, story::ch7::PartyAttended {});
     ch7.move = story::ch7::Move::TICKET;
+    ch7.friday = story::ch7::FridayAlone {};
+    ch7.barsuk = story::ch7::Barsuk::FAREWELL;
     co_await story::epilogueJumpNika(L, ch7, {});
 }
 kn::Scene<> yaraEnding(Ledger L, Ch7Result ch7) {
@@ -134,10 +137,10 @@ TEST(WhatBecame, PawAndBabyTellBothFromAfar) {
     }
 }
 
-// w3 H#6: on 🪂 Ника he leaves instead of going to «четыре пары», so Varya never came up to him as to a newcomer
+// w3 H#6: on 🪂 Ника the Friday is his farewell, so Varya never comes up to him as to a newcomer afterwards
 TEST(WhatBecame, VaryaMeetsHimOnlyWhereHeWent) {
     const auto s = seen([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::ch7::VisitGo {})); });
-    EXPECT_FALSE(has(s, "подходит к новеньким")) << "he never went to the party";
+    EXPECT_FALSE(has(s, "подходит к новеньким")) << "she said goodbye to him at the farewell";
     EXPECT_TRUE(has(s, "привезёт Нику")) << "she knows him: she asks after Nika, not his name";
     const auto yara = seen([=] { return yaraEnding(Ledger {}, route(story::ch7::VisitNotOffered {}, story::ch7::YaraCalled {})); });
     EXPECT_TRUE(has(yara, "обнимает Яру")) << "he came with Yara: she is no newcomer, she was at the party in chapter 7";

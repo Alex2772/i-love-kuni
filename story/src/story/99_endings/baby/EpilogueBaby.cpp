@@ -1,8 +1,8 @@
 // Epilogue 🍼 «Дочка — перебор» (docs/chapters/09-epilogues.md): IRL. He closes the laptop and for the first time goes to bed, not
 // to the desk; writes to Irina («ты живой??»); finishes `name = "Kuni"`. She says «доброе утро, создатель», he — «моё чудо»,
 // she — «ну хоть не "дочка"»; over the empty desk her last line «…а я — впервые просто я.» Ends with the ending card.
-#include "story/05_finale/01_invitation/Parts.h"
-#include "story/05_finale/01_invitation/Screens.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/99_endings/baby/Images.h"
 #include "story/04_crisis/03_delta/Images.h"
 

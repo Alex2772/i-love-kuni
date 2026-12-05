@@ -93,7 +93,7 @@ struct Thresholds {
     static constexpr int serveMaxSelf = -3;         // inv3: «Чем я могу вам помочь?» shown at self ≤ this
     static constexpr int dentistCare = 4;           // ch5: after the soup he books the dentist himself (care ≥)
     static constexpr int thanksSelf = 3;            // inv5: «спасибо, дальше я сама» (one less with Diary::ASSISTANT)
-    static constexpr int yaraCall = 3;              // ch7: Yara calls about Valera's box (papikBondToYara ≥; and he went to the workshop and talked to her)
+    static constexpr int yaraCall = 3;              // ch7: Yara calls about Valera's garage (papikBondToYara ≥; and he went to the workshop and talked to her)
     static constexpr int yaraInvite = 4;            // ch7 Friday: «позвать Яру» — she says yes (papikBondToYara ≥)
     static constexpr int yaraGoesHome = 6;          // ch7 Friday: «…поедешь ко мне?» — «поеду» (papikBondToYara ≥, after her yes's +1: one more than yaraInvite + 1, so «давай» alone is friends)
     static constexpr int nikaVisit = 3;             // ch7: «приезжай» — the guest trip is offered (papikBondToNika ≥)
@@ -234,7 +234,7 @@ enum class Moment {
     PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF,             // ch5 «Пять минут»: «а себе ты это сказать можешь?»
     KUNI_PRAISED_NITRO_RACE,                            // 🌙 «честно»: «классная, но сыровата» (the epilogue: he made it)
     KUNI_TRASHED_NITRO_RACE,                            // 🌙 «честно»: «говно» or «лагает» (the epilogue: he gave up programming)
-    // the ⭐ choices «against her» and the rest with a frame of their own: chapter 12 «Помнишь?» shows each (05_finale/08_morning/Remember.cpp)
+    // the ⭐ choices «against her» and the rest with a frame of their own: chapter 12 «Помнишь?» shows each (06_finale/03_morning/Remember.cpp)
     KUNI_STAYED_THE_MAID,                               // ch1: «ну давай», the grey dress in the mirror
     PAPIK_SNAPPED_GIVE_ME_THE_PHONE,                    // ch2: «отдай телефон» — «да пожалуйста»
     PAPIK_PEEKED_OVER_KUNIS_SHOULDER,                   // ch3: she saw him in the spoon
@@ -243,7 +243,7 @@ enum class Moment {
     PAPIK_HELD_KUNI_AFTER_LOOP_LOG,                     // «Край»: she does not remember the day, he does
     KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT,                  // ch9 «Ночь»: needs flirts, bond, her own decision; ch11 and the 💀 morning remember it
     // ch11: the one Friday and the move (events/OneParty.cpp checks them against the endings)
-    PAPIK_BOUGHT_ONE_WAY_TICKET,                        // ch7: both bosses beaten, the ticket to Nika «в один конец» (→ 🪂 Ника, no party after it)
+    PAPIK_BOUGHT_ONE_WAY_TICKET,                        // ch7: both bosses beaten, the ticket to Nika «в один конец» (→ 🪂 Ника; the Friday after it is his farewell)
     PAPIK_SKIPPED_BARSUKS_PARTY,                        // ch7 Friday: «не приду» — no party in this playthrough at all
     PAPIK_AND_YARA_WENT_HOME,                           // ch7 Friday: «…поедешь ко мне?» — «поеду» (→ 🪂 Яра)
 };

@@ -1,6 +1,6 @@
 // A `_pink` twin (Moment::KUNI_KEPT_PINK_HAIR) is the same picture with pink hair ends, shown instead of its source
 // after the cabinet. Its layout is its own data/img/<id>_pink.json: when its entry in docs/art missed the source's
-// `- screen:`, the phone of the pink route showed no screen at all (05_finale/05_moscow_visit/k_alone_send_pink, author 2026-12-04: «на этой
+// `- screen:`, the phone of the pink route showed no screen at all (05_beforeparty/05_one_shirt/k_alone_send_pink, author 2026-12-04: «на этой
 // панели куда-то уехал экран»), and six twins lost the source's `- avoid:` (bubbles free to land on faces). Since then
 // tools/art/generate.py (inherit_twin_layout) gives a twin every layout field its entry does not set; this test holds
 // the json files to it.

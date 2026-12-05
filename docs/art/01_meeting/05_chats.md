@@ -127,7 +127,7 @@ His nervous stir under «Одиннадцать сообщений» at breakfas
 
 ### laugh_together_night
 «Он ржёт… Они смеются на одной ноте» в 19:31 (`ch2/Gallery`) и «Договор» вечером (`ch2/Records`). За окнами был день (reader review full-w5-B: «19:31, а за окнами светло»).
-- gen: edit 05_finale/08_morning/laugh_together
+- gen: edit 06_finale/03_morning/laugh_together
 - time: evening
 - prompt: {EDIT_STYLE} Change only the time of day: it is late evening, after dark. Every window behind the sofa shows a dark blue night sky, no daylight, no sunlight, no bright white glass. The room is lit only by the fireplace and the candles, warm orange light on their faces, deep warm shadows. Keep exactly the same: both people, their faces, expressions and poses, her tail around his arm, the clothes and hair (her maid dress has short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs), the sofa, the fireplace, the camera and composition. {HANDS} No text, no letters, no speech bubbles.
 - avoid: 0.20 0.15 0.60 0.60
@@ -432,7 +432,7 @@ Her request comes in the evening (`ch3/Mei`): 02_world/05_second_week/mei_profil
 
 ### sofa_exam
 «чё? ебанулся там совсем со своими кодами?» — «Да нет. Просто.» Он смеётся, глядя в никуда (`ch2/Ignore`). Правка `laugh_together`.
-- gen: edit 05_finale/08_morning/laugh_together
+- gen: edit 06_finale/03_morning/laugh_together
 - time: evening
 - refs: docs/characters/owner/papik-dream-face.png docs/characters/kuni/kuni-face.png
 - prompt: {EDIT_STYLE} Change only their faces: the girl turns to him with an incredulous, half-annoyed scowl, one eyebrow raised, mouth open mid-word, her ears tilted sideways; the man does NOT look at her: he gazes away into the distance at nothing, smiling softly and kindly to himself, a quiet warm laugh with closed lips and slightly narrowed eyes, the way you smile at someone who has passed an exam. Keep exactly as they are: their poses on the sofa, her tail around his arm, the clothes and hair (her maid dress has short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs), the room, the light and the camera. {HANDS}

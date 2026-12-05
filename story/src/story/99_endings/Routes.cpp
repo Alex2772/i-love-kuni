@@ -1,7 +1,7 @@
-// Route sandboxes: preset ledgers that must reach a given ending through the real code of chapters 6–8.
+// Route sandboxes: preset ledgers that must reach a given ending through the real code of chapters 10–15.
 // story/tests/EndingsTest.cpp explores each one and checks its ending (docs/STORY_ARCH.md, «Тесты»).
 // When the presets stop reaching their ending, fix the chapter or the preset, not the test.
-#include "story/05_finale/01_invitation/Scenes.h"
+#include "story/05_beforeparty/01_invitation/Scenes.h"
 #include "story/Entry.h"
 #include "story/04_crisis/01_crisis/Scenes.h"
 
@@ -52,7 +52,7 @@ KN_SANDBOX(route_baby) {
 }
 
 /// 🪂 Ника, Kuni goes along in the phone (warm: close, a self of her own): nika 4 opens her «приезжай» (Thresholds::nikaVisit), «приеду» lifts it to the move talk (nikaMoveTalk), and both
-/// bosses fall: the one-way ticket, no Friday. The home route: «одиночество» is ALONE_HOME.
+/// bosses fall: the one-way ticket for Saturday, the Friday before it his farewell. The home route: «одиночество» is ALONE_HOME.
 KN_SANDBOX(route_jump_nika) {
     auto L = warm();
     L.bonds.papikBondToNika = Thresholds::nikaMoveTalk - 1;

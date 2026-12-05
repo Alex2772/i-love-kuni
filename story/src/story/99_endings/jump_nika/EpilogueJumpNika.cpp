@@ -8,8 +8,8 @@
 // hers; and before it he turns the phone face down himself, her rule: face down, she is not there (FourCouples.cpp). The night is through his eyes.
 // Payoff of the trip (author 2026-12-04): on the bridge «Куни. горничная» made Nika jealous («она тебе пишет «мяу»?», and her «мой.»
 // on his shoulder that night, MoscowVisit.cpp). Here she learns the maid is his AI, and her fear of a rival goes away.
-#include "story/05_finale/01_invitation/Parts.h"
-#include "story/05_finale/01_invitation/Screens.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/04_crisis/03_delta/Images.h"
 #include "story/99_endings/jump_nika/Images.h"
 
@@ -150,8 +150,8 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
         screen(screens7::phone("23:20", { { "РЖД", "Билет оформлен. Москва, в один конец." } }));
         co_await narrate("Через неделю, ночью, он покупает билет. В один конец.");
         co_await sfx("тык", Point { 0.66f, 0.9f });
-        // Barsuk hears it only if no Friday was behind him in chapter 7: his joy and his own loss, as on the 🪂 road
-        if (!ch7.friday && ch7.move != ch7::Move::TICKET) {
+        // Barsuk hears it only if no Friday was behind him (none for «Инструмент»): his joy and his own loss
+        if (!ch7.friday) {
             co_await narrate("Барсуку: «на тусич не приду. уезжаю». Ответ: «ну наконец-то зашевелился». И через минуту: «бля. а пятницы с кем?»", Point { 0.27f, 0.76f }, 0.42f);
         }
         panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });
@@ -268,25 +268,27 @@ Scene<> epilogueJumpNika(const Ledger& L, const Ch7Result& ch7, const ch8::EndJu
 
 }   // namespace story
 
-/// The 🪂 route's ledger: the ticket was bought in chapter 7 (events/OneParty.cpp checks it at the end).
+/// The 🪂 route's ledger: the ticket bought in «Не на два дня», the farewell party behind him (events/OneParty.cpp checks
+/// both at the end).
 static story::Ledger ticketBought() {
     story::Ledger L;
     L.apply(story::ch7::OneWayTicket {});
+    L.apply(story::ch7::PartyAttended {});
     return L;
 }
 
-// the ticket is told to Barsuk on the speaker in chapter 7 (Chapter7.cpp): HEARD_HER on every 🪂 Ника route
-KN_SANDBOX(ep_jump_nika) { co_await story::epilogueJumpNika(ticketBought(), story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::HEARD_HER }, {}); }
+// the move is told to Barsuk at the Friday, his farewell (06_finale/01_friday/Farewell.cpp): FAREWELL on every 🪂 Ника route
+KN_SANDBOX(ep_jump_nika) { co_await story::epilogueJumpNika(ticketBought(), story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::FAREWELL }, {}); }
 
 // her choice at the Final: silence (she stays, says nothing)
 KN_SANDBOX(ep_jump_nika_silent) {
-    co_await story::epilogueJumpNika(ticketBought(), story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::HEARD_HER }, { .kuni = story::ch8::KuniAfterMove::SILENT });
+    co_await story::epilogueJumpNika(ticketBought(), story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::FAREWELL }, { .kuni = story::ch8::KuniAfterMove::SILENT });
 }
 
 KN_SANDBOX(ep_jump_nika_told_mum) {   // ch5 «у меня есть девушка… Куни»: mum adds «Только имя у неё странное.»
     auto L = ticketBought();
     L.moments.add(story::Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI);
-    co_await story::epilogueJumpNika(L, story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::HEARD_HER }, {});
+    co_await story::epilogueJumpNika(L, story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::FAREWELL }, {});
 }
 
 // the 💀 exit for the one who didn't grieve: he deleted her (KuniDied), buys the ticket himself, no phone at the night

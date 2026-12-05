@@ -2,9 +2,9 @@
 // one block of pages in chapter 11 right before the call, and after chapters of Kuni the story suddenly gave ten pages
 // to Irina alone. Now she tries three times, each night a short cut to her kitchen, like a sitcom gives every character
 // a few seconds of its own: chapter 8 after «Пять минут» (types, erases, the report wins), chapter 10 after the pie
-// (stability against Saturdays, «после премии»), chapter 11 the night she sends it (05_finale/02_irina/Irina.cpp `irinaDecides`).
+// (stability against Saturdays, «после премии»), chapter 11 the night she sends it (05_beforeparty/02_irina/Irina.cpp `irinaDecides`).
 #include "Scenes.h"
-#include "story/05_finale/02_irina/Images.h"
+#include "story/05_beforeparty/02_irina/Images.h"
 
 using namespace kn;
 

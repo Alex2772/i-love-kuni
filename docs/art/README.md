@@ -59,6 +59,14 @@
 
 - define QUICK_EDIT: A small correction of a finished picture, the first image. Keep EVERYTHING in it exactly as it is: the same people, faces, eyes, hair, poses, hands, fingers, clothes, objects, background, light, colours, line art and art style, the same camera, framing and size; do not redraw, restyle, re-crop, clean up or improve anything. No text, no letters. Change ONLY this, and nothing else:
 
+- define KAWAII7: STYLE: a cute Japanese TV anime / romcom manga frame (kawaii anime girls: big expressive eyes, small noses, soft blush; clean thin line art, soft cel shading; a luminous painted anime background with soft fluffy clouds), NOT a western comic, NOT semi-realistic, NOT flat vector, NOT a photo.
+
+Стиль IRL обязателен: каждой новой или перерисованной картинке с `- world: irl` (и `edit`/`closeup` без `world`, чей
+источник IRL) `generate.py` дописывает `{KAWAII7}` в конец промпта, если его там нет (`gen: text`, быстрая правка и
+`- style: own` — картинка в чужом стиле, рендер или фото на экране — без него). Дописка идёт только в запрос, не в спеку:
+готовые картинки от неё не устаревают, и правка текста `KAWAII7` их тоже не трогает. `--lint` пишет `kawaii` про ещё
+не нарисованные IRL-картинки без стиля в промпте и `world` про новые без `- world:`.
+
 «Быстрая правка» окна перерисовки (`--edit`, Shift+клик по панели) пишет картинку как `gen: edit <id>_eN` с промптом
 `{QUICK_EDIT} <что поменять>`: прежняя картинка становится основой `<id>_eN` в `art/base/`.
 
@@ -137,7 +145,7 @@ Gemini не двигает камеру: на «тот же кадр, но с к
 
 - `.blend` — правда о комнате: вещи, дверь (`door_hinge`, поворот по Z), камеры двигают руками в Blender и
   сохраняют. `tools/art/blockout/build_nika_room.py` собрал квартиру Ники один раз: комнату по раскладке автора,
-  прихожую по `05_finale/05_moscow_visit/nika_hall_shoes`, кухню по `99_endings/jump_nika/nika_kitchen_moscow` (камеры `cam_hall_shoes`, `cam_kitchen`
+  прихожую по `05_beforeparty/05_one_shirt/nika_hall_shoes`, кухню по `99_endings/jump_nika/nika_kitchen_moscow` (камеры `cam_hall_shoes`, `cam_kitchen`
   повторяют эти кадры). Повторный запуск затрёт ручные правки.
 - Рендер с камеры (`-` — активная) и легенда «слева/посередине/справа: что это» из свойства `what` объектов:
   ```

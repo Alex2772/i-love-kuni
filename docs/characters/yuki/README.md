@@ -18,5 +18,5 @@
 
 - `yuki.jpg` — лицо, цвет волос и глаз (канон автора). В игре она в форме Куни (горничная, рукава-фонарики, голые
   предплечья), волосы длинные белые, **без усов** и **без колокольчика** (колокольчик только у Куни).
-- `art/base/05_finale/07_her_chats/yuki_avatar.webp` — её аватарка в чате (идёт в `refs` экранов, `docs/art/05_finale/05_moscow_visit.md`, define `YUKI`).
-- В игре: `05_finale/07_her_chats/yuki_voice` (её голосовое в «Чатах Куни»), `99_endings/wb_yuki` («что стало с ними»).
+- `art/base/06_finale/02_her_chats/yuki_avatar.webp` — её аватарка в чате (идёт в `refs` экранов, `docs/art/05_beforeparty/05_one_shirt.md`, define `YUKI`).
+- В игре: `06_finale/02_her_chats/yuki_voice` (её голосовое в «Чатах Куни»), `99_endings/wb_yuki` («что стало с ними»).

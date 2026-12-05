@@ -195,7 +195,7 @@ nobody's face in the frame (full-w8-H p54, romantichka: «ждала его кр
 - gen: ref, 1216x832
 - world: irl
 - time: night
-- refs: nika_kitchen_moscow 05_finale/01_invitation/phone_hand
+- refs: nika_kitchen_moscow 05_beforeparty/01_invitation/phone_hand
 - prompt: {IRL7} Close-up of the small table of the Moscow kitchen at night from the first image (the same two mugs, the kettle, the cold city lights in the window blurred behind). A man's hand with a silver wristwatch on the wrist (only the hand and forearm, the sleeve of a black zip hoodie) slowly slides the black smartphone from the second image across the table towards the other side, screen up and dark. On the far side of the table, at the edge of the frame, a young woman's hands in the sleeves of a faded dark-green hoodie rest around a mug. No faces. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.40 0.55 0.30 0.30
 
@@ -233,7 +233,7 @@ nobody's face in the frame (full-w8-H p54, romantichka: «ждала его кр
 
 ### e_phone_mom_moscow
 Эпилог 🪂 Ника: он отправляет селфи маме, «Мы рады за тебя.» Его рука с телефоном — уже на её московской кухне.
-- gen: edit 05_finale/01_invitation/phone_hand
+- gen: edit 05_beforeparty/01_invitation/phone_hand
 - world: irl
 - prompt: {EDIT_STYLE} Change only the out-of-focus background behind the hand and the phone: now it is a small rented Moscow kitchen at night, blurred, a window with cold city lights, a warm ceiling lamp, a kettle and two mugs on a small table. Keep exactly as they are: the black smartphone, its blank dark screen, its place and size, the hand holding it, the wristwatch, the light on the hand, the composition. {NOTEXT} {IPHONE}
 - avoid: 0.40 0.15 0.21 0.60
@@ -244,7 +244,7 @@ nobody's face in the frame (full-w8-H p54, romantichka: «ждала его кр
 Эпилог 🪂 Ника: «Она берёт телефон. Долго смотрит на экран» — Куня на экране смотрит на Нику.
 - gen: ref, 1216x832
 - world: irl
-- refs: nika_kitchen_moscow 05_finale/01_invitation/phone_irl_kuni docs/characters/nika/nika-face.png
+- refs: nika_kitchen_moscow 05_beforeparty/01_invitation/phone_irl_kuni docs/characters/nika/nika-face.png
 - prompt: {IRL7} The same Moscow kitchen at night as in the first image. Over-the-shoulder shot from behind Nika (third image: messy dark hair, faded dark-green hoodie, headphones around her neck): we see the side of her face and her two hands holding a black smartphone upright, its screen facing US, the viewer. On the flat glowing screen, drawn INSIDE the screen glass like a video and nowhere outside it, the small catgirl maid from the second image raises one hand in a shy hello. Nothing floats above the phone, no hologram. Only Nika in the frame, exactly two hands. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.02 0.02 0.40 0.30
 - time: night
@@ -270,9 +270,9 @@ After the cabinet: pink ends on the screen (Moment::KUNI_KEPT_PINK_HAIR).
 - nika: 0.78 0.15
 
 ### nika_holds_phone_conf
-Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (05_finale/08_morning/conf_kitchen is the reference).
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (06_finale/03_morning/conf_kitchen is the reference).
 - gen: edit nika_holds_phone
-- refs: 05_finale/08_morning/conf_kitchen
+- refs: 06_finale/03_morning/conf_kitchen
 - prompt: {EDIT_STYLE} Change ONLY the small drawn girl on the phone screen: she now wears her own look exactly as in the second image: a loose cropped black t-shirt, bare belly, a short black pleated skirt, black over-the-knee socks, the golden bell on her choker, no maid dress and no headband. Everything outside the phone screen stays exactly the same. {HANDS} {IPHONE}
 - world: irl
 - avoid: 0.02 0.02 0.40 0.30
@@ -301,7 +301,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 
 ### phone_hand_dusk
 💀 Friday 19:58 after the deletion: on phone_hand a monitor glowed blue in the room behind the phone, right after «монитор гаснет» (full-w8-I2 p49).
-- gen: edit 05_finale/01_invitation/phone_hand
+- gen: edit 05_beforeparty/01_invitation/phone_hand
 - world: irl
 - prompt: {EDIT_STYLE} Change only the out-of-focus room behind the phone: there is NO glowing monitor and NO bluish screen light anywhere in it; the flat is dim in the early evening, lit only by a warm lamp and the grey-blue dusk from the window. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, {BLANKSCREEN}. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
@@ -330,7 +330,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 ### e_nika_phone_down
 Эпилог 🪂 Ника: он сам кладёт телефон экраном вниз (её правило: экраном вниз — её нет).
 - purpose: Куня в курсе, он выключает её сам
-- gen: edit 05_finale/01_invitation/phone_down_bed
+- gen: edit 05_beforeparty/01_invitation/phone_down_bed
 - world: irl
 - time: night
 - refs: e_nika_room_pull
@@ -478,7 +478,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 - gen: ref, 1216x832
 - world: irl
 - time: morning
-- refs: 05_finale/05_moscow_visit/train_back_night docs/characters/owner/papik-irl-out.png
+- refs: 05_beforeparty/05_one_shirt/train_back_night docs/characters/owner/papik-irl-out.png
 - prompt: {IRL7} Inside a Russian long-distance train carriage in the bright morning: sunlit fields and birch trees blur past the window. The young man from the first image (dark chestnut-brown undercut hair, brown eyes, a black jacket open over a white tank top) sits by the window, seen in profile from the side, a single white wireless earbud in his ear (only one), smiling a little as if listening to someone; a small sports bag on the seat beside him, the black smartphone peeking out of his jacket pocket ({IPHONE}). Only him in the foreground. {HANDS} {NOTEXT}
 - shows: поезд утром; он у окна с одним наушником
 - avoid: 0.02 0.02 0.40 0.30

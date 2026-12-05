@@ -5,7 +5,7 @@
 #include <kn/Director.h>
 #include <kn/Registry.h>
 #include <story/Entry.h>
-#include <story/05_finale/01_invitation/Scenes.h>
+#include <story/05_beforeparty/01_invitation/Scenes.h>
 
 #include <algorithm>
 #include <set>

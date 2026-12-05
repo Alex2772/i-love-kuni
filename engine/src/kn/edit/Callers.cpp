@@ -66,7 +66,7 @@ AOptional<AString> fileOf(const APath& root, AStringView basename, int line, ASt
     return std::nullopt;
 }
 
-/// "story/src/story/05_finale/04_mei/Mei.cpp:122:7"
+/// "story/src/story/05_beforeparty/04_mei/Mei.cpp:122:7"
 AOptional<CallSite> parseAwait(const AString& text) {
     const std::string& s = text;
     const auto c2 = s.rfind(':');

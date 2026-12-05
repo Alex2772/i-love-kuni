@@ -3,7 +3,7 @@
 // her phone from him and says one line with «~» (the real Kuni's). Nothing is explained: a cliffhanger, nothing explicit.
 // On the canonical 🐾 the stinger opens with a black title card «Через месяц...» (author 2026-11-14: the ИТД frame needed
 // «через месяц после действий игры» before it; then: no art, no panels, just the black page with the caption).
-#include "story/05_finale/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/99_endings/credits/Images.h"
 
 using namespace kn;

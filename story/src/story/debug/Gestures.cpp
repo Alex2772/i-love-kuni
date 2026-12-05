@@ -7,7 +7,7 @@
 #include "story/01_meeting/01_rain/Scenes.h"
 #include "story/01_meeting/03_list/Scenes.h"
 #include "story/02_world/04_care/Scenes.h"
-#include "story/05_finale/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
 
 KN_SANDBOX(debug_gestures) {
     story::Ledger L;

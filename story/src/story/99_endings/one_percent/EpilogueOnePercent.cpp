@@ -2,8 +2,8 @@
 // я еблан». He tells Barsuk «заболел» and doesn't go. With kuni ≥ onePercentHugKuni her alarm (`actProactively`) wakes the
 // laptop: «ты не спишь.», «…иди сюда, дебил», a hug; he laughs and it hurts. Otherwise an empty screen
 // `name = `, the cat asleep. «Что стало с ними»: only Barsuk and Irina.
-#include "story/05_finale/01_invitation/Parts.h"
-#include "story/05_finale/01_invitation/Screens.h"
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/99_endings/Images.h"
 #include "story/99_endings/jump_nika/Images.h"
 #include "story/99_endings/one_percent/Images.h"

@@ -9,10 +9,10 @@
 #include "story/01_meeting/02_interlude1/Images.h"
 #include "story/01_meeting/06_interlude2/Images.h"
 #include "story/02_world/03_interlude3/Images.h"
-#include "story/05_finale/01_invitation/Images.h"
+#include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/01_meeting/03_list/Images.h"
-#include "story/05_finale/04_mei/Images.h"
-#include "story/99_endings/moscow_move/Images.h"
+#include "story/05_beforeparty/04_mei/Images.h"
+#include "story/05_beforeparty/09_not_two_days/Images.h"
 #include "story/03_memory/03_race/Images.h"
 #include "story/01_meeting/01_rain/Images.h"
 #include "story/02_world/05_second_week/Images.h"
@@ -211,7 +211,7 @@ inline const kn::Achievement CONFIDENT {
     .hint = "Не помнишь — говори уверенно.",
 };
 
-/// Ch. 7: «давай. вместе» — he puts his money into Mei's «shares» (05_finale/04_mei/Mei.cpp, → 💸).
+/// Ch. 7: «давай. вместе» — he puts his money into Mei's «shares» (05_beforeparty/04_mei/Mei.cpp, → 💸).
 inline const kn::Achievement HODL {
     .id = "hodl",
     .title = "HODL",
@@ -288,12 +288,12 @@ inline const kn::Achievement BILINGUAL {
     .hint = "Куни говорит не только по-русски.",
 };
 
-/// ch7 «приезжай»: «одиночество», the boss after «переезд», beaten: it takes ~50 clicks a second (05_finale/05_moscow_visit/Nika.cpp).
+/// ch7 «приезжай»: «одиночество», the boss after «переезд», beaten: it takes ~50 clicks a second (05_beforeparty/05_one_shirt/Nika.cpp).
 inline const kn::Achievement CHEATIN {
     .id = "cheatin",
     .title = "читериш?",
     .description = "Набери больше 50 кликов в секунду в кликере",
-    .icon = { .image = img::moscow_move::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "CPS: 50",
 };
 
@@ -303,7 +303,7 @@ inline const kn::Achievement LEFT_HAND_ONLY {
     .id = "left_hand_only",
     .title = "Я макодрочер, у меня тачпад!",
     .description = "Одолейте кликер, используя только левую руку, несмотря на подсказку от геймдизайнера",
-    .icon = { .image = img::moscow_move::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "игнорируй подсказку в кликере",
 };
 

@@ -35,7 +35,7 @@ V («Кабинет» + зеркало) → 7 → 8 → эпилог. Закон
 ### Известные дыры (todo)
 
 - ~~🖼 «Камори»~~ — **закрыто:** гл. 4 (`02_world/02_workshop/Evening.cpp`: «Дописывать портрет» вместо камина, `ch4::EveningPortrait`, −1 `papikOpenToWorld`)
-  даёт серии стартовую единицу, гл. 7 (`05_finale/01_invitation/Evening.cpp`) добирает: три портрета подряд (`Thresholds::kamoriStreak`) →
+  даёт серии стартовую единицу, гл. 7 (`05_beforeparty/01_invitation/Evening.cpp`) добирает: три портрета подряд (`Thresholds::kamoriStreak`) →
   `pseudoKamori()`. Псевдоконцовка не стирает автосейв: «Продолжить» ведёт к последнему выбору перед ней
   (`EndingArgs::pseudo`). Тесты: `ClosedHolesTest` (`KamoriNeedsThreePortraitsInARow`, `KamoriReturnsToTheSave`), `EndingsTest` (`route_kamori`).
 - ~~Счётчик `name_count`~~ — **закрыто:** по одному `nameBeat`/`NameReaction` в гл. 2, 3 (`01_meeting/05_chats/Breakfast.cpp`), 4 (`02_world/01_wedding/Wedding.cpp`),

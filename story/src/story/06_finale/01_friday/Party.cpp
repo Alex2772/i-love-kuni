@@ -23,7 +23,7 @@ Scene<> barsukMeetsHer(float hello, float bottom) {
     constexpr float BARSUK = 0.2f, PHONE = 0.72f;   // the crops, art x: Barsuk with Varya; the phone in his hand with him
     panel({ .rect = { 0.5f, 0, 0.5f, hello }, .bg = img::friday::ep_party_phone_irl, .focus = { BARSUK, 0.45f } });
     co_await barsuk(Say { .text = "Куни, привет.", .at = Point { 0.3f, 0.1f }, .width = 0.3f, .tailAt = Point { 0.32f, 0.42f } });   // over Barsuk, not Varya
-    co_await barsuk(Say { .text = "Я, походу, весь вечер с телефоном разговаривать стеснялся.", .at = Point { 0.3f, 0.82f }, .join = true, .width = 0.62f, .tailAt = Point { 0.3f, 0.1f } });   // wide, under his face: the 0.4 column stood on him (w15 B p113)
+    co_await barsuk(Say { .text = "Я, походу, весь вечер с телефоном разговаривать стеснялся.", .at = Point { 0.34f, 0.8f }, .join = true, .width = 0.62f, .tailAt = Point { 0.22f, 0.62f } });   // wide, under his face: the 0.4 column stood on him (w15 B p113)
     // her answer from the phone in his hand (the real Kuni's lines, kuni_lines B2)
     panel({ .rect = { 0, 0, 0.5f, hello }, .bg = img::friday::ep_party_phone_irl, .focus = { PHONE, 0.45f } });
     co_await kuni(Say { .text = "Ну привет.)", .at = Point { 0.3f, 0.12f }, .tailAt = Point { 0.24f, 0.58f } });

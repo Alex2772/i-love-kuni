@@ -106,8 +106,8 @@ Scene<> playNow(const Flash& f, float y, float h, bool first, const AString& int
     panel({ .rect = { 0, y + split, 1, h - split }, .bg = *f.now, .focus = { 0.5f, 0.45f } });
     // her head at about (0.33, 0.48) of the frame, his at (0.66, 0.36): her lines left, his right
     co_await kuni(Say { .text = f.her, .at = Point { 0.47f, 0.1f }, .tailAt = Point { 0.33f, 0.44f } });
-    co_await papik(Say { .text = f.his, .at = Point { 0.56f, 0.76f }, .tailAt = Point { 0.7f, 0.42f } });   // by his shoulder, under her first line: read after it
-    if (!f.herAnswer.empty()) co_await kuni(Say { .text = f.herAnswer, .at = Point { 0.18f, 0.78f }, .tailAt = Point { 0.34f, 0.52f } });
+    co_await papik(Say { .text = f.his, .at = Point { 0.55f, 0.62f }, .tailAt = Point { 0.7f, 0.42f } });   // by his shoulder, under her first line and clearly above her answer (w15)
+    if (!f.herAnswer.empty()) co_await kuni(Say { .text = f.herAnswer, .at = Point { 0.18f, 0.88f }, .tailAt = Point { 0.34f, 0.52f } });
 }
 
 /// She sits left of him in the art and speaks first: in one frame his answer stood right of her line, a staircase read
@@ -188,8 +188,8 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
     if (has(Moment::PAPIK_GAVE_KUNI_HIS_SHIRT))
         fs.push_back({ .bg = montage(img::rain::shirt_cover), .her = "ты мне рубашку отдал. под дождём. сам мокрый.",
                        .his = "ты в ней до сих пор спишь", .herLeft = true, .herX = 0.36f, .hisX = 0.8f,   // she sits on the left at the gate (w2 G#4)
-                       .herAt = Point { 0.2f, 0.66f }, .herWidthApart = 0.4f,
-                       .hisTail = Point { 0.65f, 0.3f }, .herTail = Point { 0.5f, 0.64f } });   // g6e: at 0.55, 0.52 the tip lay in her eye; now on her knees   // the art marks no head of his: the tail to it by hand; hers left of her on the fence, off the shirt she wears: the tail to her face (w35 e p68)
+                       .herAt = Point { 0.2f, 0.58f }, .hisAt = Point { 0.3f, 0.82f }, .herWidthApart = 0.3f,   // her question top right, his answer clearly lower left (reader review w15: the answer read before the question)
+                       .hisTail = Point { 0.6f, 0.6f }, .herTail = Point { 0.42f, 0.56f } });   // g6e: at 0.55, 0.52 the tip lay in her eye; now on her knees   // the art marks no head of his: the tail to it by hand; hers left of her on the fence, off the shirt she wears: the tail to her face (w35 e p68)
     if (has(Moment::KUNI_PURRED_ON_PAPIKS_LAP))
         // off his head, on the sofa arm (w2 G#4); hers level with her, left: from the top corner its tail ended in his head
         fs.push_back({ .bg = montage(img::rain::lap), .her = "помнишь, когда я первый раз…", .his = "мурчала. у меня на коленях.", .herLeft = true,
@@ -197,7 +197,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
                        // her head is right under his: her line low left on the sofa, the tail up to her, not into his face
                        // his answer stays at the top of his frame, by his head: low by hers its tail ran 40% of the frame
                        // and ended nearer her (w36 e p68 tried it); the right frame, hers, is read first anyway
-                       .herAt = Point { 0.25f, 0.82f }, .herTail = Point { 0.48f, 0.68f } });   // the tip under her head, on her shoulder (g6e: at 0.6, 0.58 it lay on her face)
+                       .herAt = Point { 0.3f, 0.12f }, .hisAt = Point { 0.7f, 0.82f }, .hisTail = Point { 0.5f, 0.5f }, .herTail = Point { 0.48f, 0.68f } });   // w15: her question top, his answer low left, both readers read his first when it stood at the top   // the tip under her head, on her shoulder (g6e: at 0.6, 0.58 it lay on her face)
     // the album frames: her lines are the real Kuni's (asked 2026-11-23), on the ones «against her» she takes it, not blames
     if (has(Moment::KUNI_STAYED_THE_MAID))   // the dress in the mirror is her: the tail to it
         fs.push_back({ .bg = montage(img::rain::mirror_grey), .her = "и я осталась. серое платье — тоже моё.", .focus = { 0.5f, 0.5f },
@@ -220,7 +220,8 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
         // «опять сдал» against the Chats page «ферзя не сдал!!!», and «он тогда» against «я: глупо очень…» there (full-w7-G
         // p18/p29, both readers): the memory is the ch2 night, said as the past; the Chats line is her quoting him
         fs.push_back({ .bg = montage(img::morning::laugh_together), .her = "blunder ферзя сдавал, помнишь? дважды.", .his = "и писал «глупо очень, но ладно». а теперь — «гордо очень».", .herLeft = true,
-                       .herX = 0.42f, .hisX = 0.72f });   // she sits on the left in the art (wave w1 G#2)
+                       .herX = 0.42f, .hisX = 0.72f,   // she sits on the left in the art (wave w1 G#2)
+                       .herAt = Point { 0.4f, 0.15f }, .hisAt = Point { 0.55f, 0.8f }, .hisTail = Point { 0.62f, 0.55f }, .herTail = Point { 0.62f, 0.38f } });   // w15: her question top, his answer low
     if (has(Moment::PAPIK_SAID_KUNI_IS_NOT_REAL))   // always: «жаль не настоящая»
         fs.push_back({ .bg = montage(img::workshop::towel_freeze_gloom), .her = "ахуенная, да. и «не настоящая» — тоже моё.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.85f, 0.3f }, .herTail = Point { 0.6563f, 0.4264f } });
@@ -238,15 +239,16 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
     if (has(Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE)) fs.push_back(bowl);
     if (has(Moment::KUNI_DRIED_PAPIKS_HAIR))
         fs.push_back({ .bg = montage(img::second_week::towel_reverse_bare), .her = "не дёргайся", .his = "сам не дёргайся", .herLeft = true,
-                       .herX = 0.36f, .hisX = 0.66f });   // she stands left; he is shirtless, as in the ch5 wash (2f0fbed)
+                       .herX = 0.36f, .hisX = 0.66f,   // she stands left; he is shirtless, as in the ch5 wash (2f0fbed)
+                       .herAt = Point { 0.7f, 0.1f }, .hisAt = Point { 0.5f, 0.78f }, .hisTail = Point { 0.55f, 0.45f }, .herTail = Point { 0.55f, 0.3f } });   // w15: his answer clearly under her order
     if (has(Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB))
         fs.push_back({ .bg = montage(img::second_week::bath_kneel_bare), .her = "а помнишь, в ванной. ты спросил, не устала ли я.", .his = "…бля. я тормоз.",
                        .herAnswer = "ты тормоз", .herLeft = true,   // she stands left, he kneels right
                        // her line over the bath left of her head (auto-placed it lay on her face); his frame wider, on both of them:
                        // her answer comes from her, not from off a frame that cut her out
-                       .herX = 0.28f, .hisX = 0.55f, .herAt = Point { 0.24f, 0.14f }, .hisAt = Point { 0.7f, 0.12f },
-                       .herAnswerAt = Point { 0.3f, 0.5f }, .hisTail = Point { 0.82f, 0.38f }, .herTail = Point { 0.62f, 0.22f },
-                       .herAnswerTail = Point { 0.14f, 0.26f } });
+                       .herX = 0.28f, .hisX = 0.55f, .herAt = Point { 0.3f, 0.08f }, .hisAt = Point { 0.55f, 0.58f },   // w15: his answer below her question, her «ты тормоз» below his
+                       .herAnswerAt = Point { 0.25f, 0.9f }, .hisTail = Point { 0.82f, 0.45f }, .herTail = Point { 0.62f, 0.22f },
+                       .herAnswerTail = Point { 0.1f, 0.45f } });
     if (has(Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI) || ch5.toldParents())
         // the phone alone: she by it on the right, he on the left, both off the frame (ch5 «Родители»)
         fs.push_back({ .bg = montage(img::second_week::phone_speaker), .her = "маме сказал. про меня.", .his = "ага.",
@@ -320,6 +322,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
         f.her = "не случилось. но всё равно могло бы быть моим.";
         f.lead = "Этого не было.";
         f.crossed = true;
+        if (f.herAt) f.herAt = Point { f.herAt->x, f.herAt->y + 0.22f };   // well below «Этого не было.»: her line is the answer to it (w15)
         fs.push_back(std::move(f));
     }
 

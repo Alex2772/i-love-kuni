@@ -169,8 +169,10 @@ Scene<ch7::Mei> hooked(Ledger& L, bool tips) {
     sound("buzz");
     co_await sfx("вжжж", Point { 0.86f, 0.12f });
     // the fear of missing the profit: her +34%, his arithmetic, the old rate ending tomorrow
-    meiChat(0.45f, 0.55f, screens7::messenger("Мэй", { { "Мэй", "у меня уже +34%)" }, { "Мэй", "завтра вход уже от 5000$. старым курсом — только до утра" },
-                                                   { "Мэй", "я закинула. давай вместе? будет наш общий)" } }), ChatFrame { .focus = MEI_CHAT, .zoom = 1.6f });   // wider than the two author-framed chats before it: not one frame for three pages
+    // the original wide frame, not mei_shoulder_close: the close-up was already on the two pages before (NoFrameIsStuckForThreePages)
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::mei::mei_shoulder, .focus = MEI_CHAT, .zoom = 1.6f });
+    ::kn::screen(screens7::messenger("Мэй", { { "Мэй", "у меня уже +34%)" }, { "Мэй", "завтра вход уже от 5000$. старым курсом — только до утра" },
+                                            { "Мэй", "я закинула. давай вместе? будет наш общий)" } }));
     co_await beat();
 
     page(Transition::FADE);   // that night: the old rate ends in the morning

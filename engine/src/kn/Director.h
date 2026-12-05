@@ -32,6 +32,26 @@ struct ReplayedChoice {
     bool operator==(const ReplayedChoice&) const = default;
 };
 
+/// The panel a choice is made on, for the background of its plate on «Глобальная статистика»: its image id (Panel::bg,
+/// a path under data/img without the extension) and the crop the panel shows of it.
+struct ChoiceArt {
+    AString image;
+    Point focus;
+    float zoom = 1.f;
+    bool operator==(const ChoiceArt& o) const {
+        return image == o.image && focus.x == o.focus.x && focus.y == o.focus.y && zoom == o.zoom;
+    }
+};
+
+/// A choice the play statistics count (docs/ANALYTICS.md), as the player sees it now: a VN choice of two options or
+/// more (not a minigame, not a gesture on the panel). One source for the live log, the replay and the choice catalog.
+struct StatsChoice {
+    AString chapter;
+    AString prompt;                 // the choice's own prompt, or the last line read before it
+    std::vector<AString> options;   // as they are shown
+    AOptional<ChoiceArt> art;       // none: the page has no picture
+};
+
 /**
  * @brief Position in the story: everything needed to get back there by replaying.
  * @details
@@ -181,6 +201,8 @@ public:
     /// gesture (kn::interact with a single option) and a one-option choice are left out, as noteChoiceShown() leaves
     /// them out of the live log. Empty on a fresh start. Cleared at the start of every start()/startAtChapter().
     [[nodiscard]] const std::vector<ReplayedChoice>& replayedChoices() const noexcept { return mReplayedChoices; }
+    /// The choice on screen, if the statistics count it; none when the story waits for anything else.
+    [[nodiscard]] AOptional<StatsChoice> statsChoice() const;
 
     // -----------------------------------------------------------------------------------------------------------------
     // Backend of the authoring API (Story.h). Valid only while the story runs.

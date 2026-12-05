@@ -16,7 +16,7 @@
 namespace kn::stats {
 
 /// The build has the server and the key (`KN_STATS_URL`, `KN_STATS_KEY` in the environment of its configure). False:
-/// no statistics at all, no check box, no offer at an ending, no «Что выбрали другие».
+/// no statistics at all, no check box, no offer at an ending, no «Глобальная статистика».
 [[nodiscard]] bool available() noexcept;
 
 /// The signature of a request body: hex HMAC-SHA256 under `key` (the build's one, shared with the server: the

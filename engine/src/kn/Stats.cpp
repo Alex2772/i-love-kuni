@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <map>
 #include <random>
 
 namespace kn::stats {
@@ -224,25 +225,95 @@ AString checkinBody(const AString& installId, int64_t sentAt) {
     return AJson::toString(AJson::Object { { "install_id", installId }, { "sent_at", sentAt } });
 }
 
-AVector<SeenChoice> seenChoices(const Session& session, const Response& response) {
+namespace {
+/// The numbers of the server for a choice, by the texts as they were sent (cut).
+const ChoiceStats* statsOf(const Response& response, const AString& chapter, const AString& prompt) {
+    const auto found = std::ranges::find_if(response.choices, [&, c = cut(chapter), p = cut(prompt)](const ChoiceStats& s) {
+        return s.chapter == c && s.prompt == p;
+    });
+    return found == response.choices.end() || found->total <= 0 ? nullptr : &*found;
+}
+
+const CatalogChoice* catalogOf(const Catalog& catalog, const AString& chapter, const AString& prompt) {
+    const auto found = std::ranges::find_if(catalog, [&](const CatalogChoice& c) { return c.chapter == chapter && c.prompt == prompt; });
+    return found == catalog.end() ? nullptr : &*found;
+}
+
+/// The votes of `option`, never below zero whatever the answer says.
+int64_t countOf(const ChoiceStats& stats, const AString& option) {
+    const auto counted = std::ranges::find(stats.options, cut(option), &OptionCount::option);
+    return counted == stats.options.end() ? 0 : std::max<int64_t>(counted->count, 0);
+}
+
+/// The shares of `options` among the votes for them only: votes for texts the game does not have (an old cached board,
+/// a server that does not filter) neither show nor shrink the real ones. Empty when nobody voted for any of them.
+AVector<unsigned> percentsOf(const ChoiceStats& stats, const AVector<AString>& options, int64_t& total) {
+    total = 0;
+    for (const auto& o : options) total += countOf(stats, o);
+    AVector<unsigned> out;
+    if (total <= 0) return out;
+    for (const auto& o : options) out.push_back(unsigned(std::llround(100.0 * double(countOf(stats, o)) / double(total))));
+    return out;
+}
+
+AJson artJson(const Art& art) {
+    return AJson::Object { { "image", art.image }, { "focus", AJson::Array { AJson(double(art.x)), AJson(double(art.y)) } },
+                           { "zoom", AJson(double(art.zoom)) } };
+}
+}   // namespace
+
+AString catalogJson(const Catalog& catalog) {
+    AJson::Array choices;
+    for (const auto& c : catalog) {
+        AJson::Array options;
+        for (const auto& o : c.options) options.push_back(o);
+        AJson::Object o { { "chapter", c.chapter }, { "prompt", c.prompt }, { "options", std::move(options) } };
+        if (c.art) o.push_back({ "art", artJson(*c.art) });
+        choices.push_back(std::move(o));
+    }
+    return AJson::toString(AJson::Object { { "v", 1 }, { "choices", std::move(choices) } });
+}
+
+Catalog parseCatalog(const AString& json) {
+    Catalog out;
+    try {
+        const AJson root = AJson::fromString(json);
+        const auto choices = root.isObject() ? root.containsOpt("choices") : std::nullopt;
+        if (!choices || !choices->isArray()) return {};
+        for (const auto& c : choices->asArray()) {
+            CatalogChoice choice { .chapter = str(c, "chapter"), .prompt = str(c, "prompt") };
+            if (auto options = c.containsOpt("options"); options && options->isArray()) {
+                for (const auto& o : options->asArray()) choice.options.push_back(o.asStringOpt().valueOr(AString {}));
+            }
+            if (auto art = c.containsOpt("art"); art && art->isObject()) {
+                Art a { .image = str(*art, "image"), .zoom = float(number(*art, "zoom").valueOr(1)) };
+                if (auto focus = art->containsOpt("focus"); focus && focus->isArray() && focus->asArray().size() == 2) {
+                    a.x = float(focus->asArray()[0].asNumber());
+                    a.y = float(focus->asArray()[1].asNumber());
+                }
+                if (!a.image.empty()) choice.art = std::move(a);
+            }
+            out.push_back(std::move(choice));
+        }
+    } catch (const AException& e) {
+        ALogger::warn(LOG_TAG) << "not a choice catalog: " << e.getMessage();
+        return {};
+    }
+    return out;
+}
+
+AVector<SeenChoice> seenChoices(const Session& session, const Response& response, const Catalog& catalog) {
     AVector<SeenChoice> out;
     for (const auto& e : session.events) {
         const auto* choice = std::get_if<ChoiceEvent>(&e.data);
         if (!choice) continue;
-        // the server knows the texts as they were sent: cut
-        const AString chapter = cut(choice->chapter);
-        const AString prompt = cut(choice->prompt);
-        const auto stats = std::ranges::find_if(response.choices, [&](const ChoiceStats& c) {
-            return c.chapter == chapter && c.prompt == prompt;
-        });
-        if (stats == response.choices.end() || stats->total <= 0) continue;
+        const auto* stats = statsOf(response, choice->chapter, choice->prompt);
+        if (!stats) continue;
+        const auto* known = catalogOf(catalog, choice->chapter, choice->prompt);
         SeenChoice seen { .chapter = choice->chapter, .prompt = choice->prompt, .picked = choice->option,
-                          .options = choice->options, .total = stats->total };
-        for (const auto& option : choice->options) {
-            const auto counted = std::ranges::find(stats->options, cut(option), &OptionCount::option);
-            const int64_t count = counted == stats->options.end() ? 0 : counted->count;
-            seen.percent.push_back(unsigned(std::llround(100.0 * double(count) / double(stats->total))));
-        }
+                          .options = choice->options, .art = known ? known->art : std::nullopt };
+        seen.percent = percentsOf(*stats, seen.options, seen.total);
+        if (seen.percent.empty()) continue;
         // a choice met again (a load, a loop): its last pick, at the place it was first met
         const auto same = std::ranges::find_if(out, [&](const SeenChoice& s) { return s.chapter == seen.chapter && s.prompt == seen.prompt; });
         if (same != out.end()) *same = std::move(seen);
@@ -251,24 +322,20 @@ AVector<SeenChoice> seenChoices(const Session& session, const Response& response
     return out;
 }
 
-AVector<SeenChoice> allChoices(const Response& response, const Session& session) {
-    // the player's own pick per (chapter, prompt), in the server's cut texts, to mark it white on the board
+AVector<SeenChoice> allChoices(const Response& response, const Session& session, const Catalog& catalog) {
+    // the player's own pick per (chapter, prompt), to mark it on the board
     std::map<std::pair<AString, AString>, AString> mine;
     for (const auto& e : session.events) {
-        if (const auto* choice = std::get_if<ChoiceEvent>(&e.data)) {
-            mine[{ cut(choice->chapter), cut(choice->prompt) }] = cut(choice->option);
-        }
+        if (const auto* choice = std::get_if<ChoiceEvent>(&e.data)) mine[{ choice->chapter, choice->prompt }] = choice->option;
     }
     AVector<SeenChoice> out;
-    for (const auto& c : response.choices) {
-        if (c.total <= 0 || c.options.empty()) continue;   // nothing to draw for a prompt with no counted options
-        SeenChoice board { .chapter = c.chapter, .prompt = c.prompt, .total = c.total };
-        const auto picked = mine.find({ c.chapter, c.prompt });
-        for (const auto& option : c.options) {
-            board.options.push_back(option.option);
-            board.percent.push_back(unsigned(std::llround(100.0 * double(option.count) / double(c.total))));
-            if (picked != mine.end() && picked->second == option.option) board.picked = option.option;
-        }
+    for (const auto& c : catalog) {
+        const auto* stats = statsOf(response, c.chapter, c.prompt);
+        if (!stats) continue;
+        SeenChoice board { .chapter = c.chapter, .prompt = c.prompt, .options = c.options, .art = c.art };
+        board.percent = percentsOf(*stats, board.options, board.total);
+        if (board.percent.empty()) continue;
+        if (const auto picked = mine.find({ c.chapter, c.prompt }); picked != mine.end()) board.picked = picked->second;
         out.push_back(std::move(board));
     }
     return out;

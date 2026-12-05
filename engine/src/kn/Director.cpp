@@ -206,8 +206,7 @@ bool Director::atReplayChapter() const {
 }
 
 namespace {
-/// The line the reader saw last on the page: what a choice without a prompt of its own answers (mirrors
-/// screens/Stats.cpp::lastLine, so a reconstructed choice gets the same prompt as a live one).
+/// The line the reader saw last on the page: what a choice without a prompt of its own answers.
 AString lastLineOf(const Page& page) {
     const Bubble* newest = nullptr;
     for (const auto& panel : page.panels) {
@@ -217,19 +216,49 @@ AString lastLineOf(const Page& page) {
     }
     return newest ? newest->text : AString {};
 }
+
+/// The art of the panel the choice answers: the one with the newest text box, else the last one with a picture.
+AOptional<ChoiceArt> choiceArtOf(const Page& page) {
+    const Panel* spoken = nullptr;
+    size_t newest = 0;
+    for (const auto& panel : page.panels) {
+        for (const auto& b : panel.bubbles) {
+            if (!panel.bg.empty() && (!spoken || b.seq >= newest)) {
+                spoken = &panel;
+                newest = b.seq;
+            }
+        }
+    }
+    if (!spoken) {
+        const auto drawn = std::ranges::find_if(page.panels.rbegin(), page.panels.rend(), [](const Panel& p) { return !p.bg.empty(); });
+        if (drawn == page.panels.rend()) return std::nullopt;
+        spoken = &*drawn;
+    }
+    return ChoiceArt { .image = spoken->bg, .focus = spoken->focus, .zoom = spoken->zoom };
+}
 }   // namespace
 
-void Director::noteReplayedChoice(size_t chosen) {
-    // the filter of GameWindow::noteChoiceShown: a minigame, a gesture on the panel and a one-option choice are not a
-    // VN choice the statistics count
-    if (mChoiceStyle.fullScreen()) return;
-    if (mChoiceStyle.interact && mOptions.size() == 1) return;
-    if (mOptions.size() < 2 || chosen >= mOptions.size()) return;
-    mReplayedChoices.push_back({
-        .chapter = mChapter,
+AOptional<StatsChoice> Director::statsChoice() const {
+    if (mWait != Wait::CHOICE) return std::nullopt;
+    // a minigame, a gesture on the panel and a one-option choice are not a VN choice the statistics count
+    if (mChoiceStyle.fullScreen()) return std::nullopt;
+    if (mOptions.size() < 2) return std::nullopt;
+    return StatsChoice {
+        .chapter = mPages.empty() ? mChapter : mPages.back().chapter,
         .prompt = mChoiceStyle.prompt.empty() ? lastLineOf(mPage) : mChoiceStyle.prompt,
-        .option = mOptions[chosen],
         .options = mOptions,
+        .art = choiceArtOf(mPage),
+    };
+}
+
+void Director::noteReplayedChoice(size_t chosen) {
+    const auto choice = statsChoice();
+    if (!choice || chosen >= mOptions.size()) return;
+    mReplayedChoices.push_back({
+        .chapter = choice->chapter,
+        .prompt = choice->prompt,
+        .option = mOptions[chosen],
+        .options = choice->options,
     });
 }
 

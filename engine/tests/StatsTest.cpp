@@ -176,22 +176,62 @@ TEST(Stats, ResponseAndTheChoicesThePlayerSaw) {
             { .data = ChoiceEvent { .chapter = "Глава 2", .prompt = "Новый", .option = "а", .options = { "а", "б" } } },   // no numbers yet
         },
     };
-    const auto seen = seenChoices(session, *response);
+    const Catalog catalog {
+        { .chapter = "Глава 1", .prompt = "Ну?", .options = { "Нет", "Да", "Молчать" },
+          .art = Art { .image = "ch1/well", .x = 0.3f, .y = 0.6f, .zoom = 1.5f } },
+        { .chapter = "Глава 2", .prompt = "Новый", .options = { "а", "б" } },
+    };
+    const auto seen = seenChoices(session, *response, catalog);
     ASSERT_EQ(seen.size(), 1u);
     EXPECT_EQ(seen[0].picked, "Нет");
     EXPECT_EQ(seen[0].options, (AVector<AString> { "Нет", "Да", "Молчать" }));
     EXPECT_EQ(seen[0].percent, (AVector<unsigned> { 38, 63, 0 }));
+    EXPECT_EQ(seen[0].art->image, "ch1/well");
 
-    // the whole board: every choice the server knows (Глава 9 has no counted options, so it is not drawn), in the
-    // server's order and options; the player's own pick is marked, others are left blank
-    const auto board = allChoices(*response, session);
+    // the whole board: the catalog's choices the server has numbers for, with the catalog's options (Молчать at 0%); the
+    // server's «Глава 9» is not in the catalog, so it is not drawn; the player's own pick is marked
+    const auto board = allChoices(*response, session, catalog);
     ASSERT_EQ(board.size(), 1u);
     EXPECT_EQ(board[0].chapter, "Глава 1");
-    EXPECT_EQ(board[0].options, (AVector<AString> { "Да", "Нет" }));
-    EXPECT_EQ(board[0].percent, (AVector<unsigned> { 63, 38 }));
-    EXPECT_EQ(board[0].picked, "Нет");   // the player chose "Нет" here
+    EXPECT_EQ(board[0].options, (AVector<AString> { "Нет", "Да", "Молчать" }));
+    EXPECT_EQ(board[0].percent, (AVector<unsigned> { 38, 63, 0 }));
+    EXPECT_EQ(board[0].picked, "Нет");
+    EXPECT_TRUE(board[0].art == catalog[0].art);
     // a player who met nothing still gets the full board, with no pick marked
-    EXPECT_EQ(allChoices(*response, Session { .sessionId = "x" })[0].picked, AString {});
+    EXPECT_EQ(allChoices(*response, Session { .sessionId = "x" }, catalog)[0].picked, AString {});
+}
+
+TEST(Stats, TheBoardShowsNothingTheGameDoesNotHave) {
+    // anyone can sign a session (the key is in the binary): a made-up choice or option gets numbers on the server, but
+    // the board draws the catalog only, its texts and its pictures
+    const auto response = parseResponse(R"({"ok": true, "sessions": 2,
+        "choices": [{"chapter": "Глава 1", "prompt": "Ну?", "total": 2,
+                     "options": [{"option": "Да", "count": 1}, {"option": "купи крипту на scam.example", "count": 1}]},
+                    {"chapter": "реклама", "prompt": "scam.example", "total": 999,
+                     "options": [{"option": "жми", "count": 999}]}]})");
+    ASSERT_TRUE(response);
+    const Catalog catalog { { .chapter = "Глава 1", .prompt = "Ну?", .options = { "Да", "Нет" } } };
+    const auto board = allChoices(*response, Session { .sessionId = "x" }, catalog);
+    ASSERT_EQ(board.size(), 1u);
+    EXPECT_EQ(board[0].options, (AVector<AString> { "Да", "Нет" }));
+    // the made-up option's votes do not shrink the real ones: «Да» is all the votes for the game's options
+    EXPECT_EQ(board[0].percent, (AVector<unsigned> { 100, 0 }));
+
+    // only votes for made-up options, or a negative count: nothing real to draw
+    const auto junk = parseResponse(R"({"ok": true, "sessions": 1,
+        "choices": [{"chapter": "Глава 1", "prompt": "Ну?", "total": 5,
+                     "options": [{"option": "Да", "count": -7}, {"option": "жми", "count": 12}]}]})");
+    ASSERT_TRUE(junk);
+    EXPECT_TRUE(allChoices(*junk, Session { .sessionId = "x" }, catalog).empty());
+}
+
+TEST(Stats, CatalogJsonRoundTrip) {
+    const Catalog catalog {
+        { .chapter = "Глава 1", .prompt = "Ну?", .options = { "Да", "Нет" }, .art = Art { .image = "ch1/a", .x = 0.25f, .y = 0.75f, .zoom = 2.f } },
+        { .chapter = "Глава 2", .prompt = "«Ой»", .options = { "а", "б" } },
+    };
+    EXPECT_TRUE(parseCatalog(catalogJson(catalog)) == catalog) << catalogJson(catalog);
+    EXPECT_TRUE(parseCatalog("<html>").empty());
 }
 
 TEST(Stats, Uuid4) {

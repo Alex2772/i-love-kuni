@@ -133,7 +133,32 @@ struct Response {
 /// The body of the install check-in: `{"install_id":..,"sent_at":..}`, no other keys.
 [[nodiscard]] AString checkinBody(const AString& installId, int64_t sentAt);
 
-/// A line of the «Что выбрали другие» screen: a choice the player met in this session and how everyone chose there.
+/// The picture of a choice's plate: the image id of its panel (Panel::bg) and the crop the panel shows (Cover).
+struct Art {
+    AString image;
+    float x = 0.5f, y = 0.5f;   // the focus, image fractions
+    float zoom = 1.f;
+    bool operator==(const Art&) const = default;
+};
+
+/**
+ * @brief A choice of the game as the game itself has it: data/stats/catalog.json, made by a walk of every branch
+ * (story/tests/ChoiceCatalogTest.cpp). The board shows only these, with these texts and pictures: the server gives numbers
+ * and nothing else (anyone can sign a session with any text in it, the key is in the binary).
+ */
+struct CatalogChoice {
+    AString chapter;
+    AString prompt;
+    AVector<AString> options;
+    AOptional<Art> art;
+    bool operator==(const CatalogChoice&) const = default;
+};
+using Catalog = AVector<CatalogChoice>;
+[[nodiscard]] AString catalogJson(const Catalog& catalog);
+/// Empty if it is not one.
+[[nodiscard]] Catalog parseCatalog(const AString& json);
+
+/// A line of the «Глобальная статистика» screen: a choice the player met in this session and how everyone chose there.
 struct SeenChoice {
     AString chapter;
     AString prompt;
@@ -141,13 +166,16 @@ struct SeenChoice {
     AVector<AString> options;   // as the player saw them
     AVector<unsigned> percent;  // of each option, in the order of `options`
     int64_t total = 0;
+    AOptional<Art> art;         // from the catalog
 };
 /// The choices of `session` the server has numbers for, in the order the player met them (each one once, the last pick).
-[[nodiscard]] AVector<SeenChoice> seenChoices(const Session& session, const Response& response);
+/// The texts are the session's own (it never left this machine), the numbers the server's, the picture the catalog's.
+[[nodiscard]] AVector<SeenChoice> seenChoices(const Session& session, const Response& response, const Catalog& catalog);
 
-/// Every choice the server knows (the whole board), in the server's order; `picked` is the player's own option where
-/// `session` has one, empty otherwise. For the «Что выбрали другие» screen that shows all of it, not only what was met.
-[[nodiscard]] AVector<SeenChoice> allChoices(const Response& response, const Session& session);
+/// The whole board: every choice of the catalog the server has numbers for, in the catalog's order, with the catalog's
+/// texts (options nobody took at 0%). What the server knows and the catalog does not is not shown. `picked` is the
+/// player's own option where `session` has one, empty otherwise.
+[[nodiscard]] AVector<SeenChoice> allChoices(const Response& response, const Session& session, const Catalog& catalog);
 
 /// A new random UUID (version 4): a session id, the install id.
 [[nodiscard]] AString uuid4();

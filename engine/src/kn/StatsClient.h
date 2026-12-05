@@ -13,7 +13,7 @@
  * - `outbox/<session_id>.json`: request bodies that may go and have not gone yet; a newer body of a session replaces
  *   its older one (the server replaces it too). Sent at the next launch, dropped when the player turns sending off;
  * - `others.json`: the last answer of the server (a /session or a /checkin board) with
- *   its `received_at` (unix seconds), for «Что выбрали другие» when the network is down.
+ *   its `received_at` (unix seconds), for «Глобальная статистика» when the network is down.
  */
 
 #include "Stats.h"

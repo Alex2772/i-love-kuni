@@ -369,3 +369,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::K
 - prompt: New panel for the same anime manga. The street of the first image (old five-storey brick blocks, shop fronts with blank signs, trees with the last yellow leaves, parked cars) but in the clear cold MORNING: low bright sun, long shadows, pale blue sky. {PAPIK_GYM} (third image) with a black zip hoodie thrown on over the tank top (second image) walks along the pavement towards the viewer, stiff-legged, a towel sticking out of his hoodie pocket, the water bottle in his hand, a small involuntary smile, squinting at the sun. {HANDS} {NOTEXT}
 - purpose: «всё болит. …нормально.» — конец главы
 - time: morning
+
+## Долг по арту (reader pass «Абонемент»)
+- `stretch`: синяя краска на её щеке только на этом кадре (на остальных страницах щёки чистые). Сейчас кадр обрезан ниже лица (`.focus`/`.zoom` в Gym.cpp, lastSet); перерисовать edit-вариантом без краски на щеке и вернуть полный кадр.
+- `shoes`, `door_turn`: на крючке тёмная куртка, а он уходит в майке (обрезано кропом, куртка остаётся за кадром); на последней странице (`street_out`) он в чёрной толстовке. Если нужен показ «надел куртку у выхода» — отдельный кадр.

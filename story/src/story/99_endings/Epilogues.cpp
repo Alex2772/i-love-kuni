@@ -203,9 +203,11 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
             break;
         case ch7::Barsuk::FAREWELL:
             // the move: the fear of losing his own (the ALONE boss) did not come true; the farewell at the Friday paid off
-            // TODO(content): «она ж просила» came back if Kuni asks him about the charger at the farewell (Farewell.cpp)
-            co_await narrate("Барсук звонит по пятницам, по видео. На майские они с Ириной приехали в Москву.", Point { 0.86f, 0.3f }, 0.26f);
+            co_await narrate("Барсук звонит по пятницам, по видео. На майские они с Варей и Ириной приехали в Москву.", Point { 0.86f, 0.3f }, 0.26f);
             co_await barsuk(Say { .text = "зарядку взял?", .at = Point { 0.12f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.17f } });
+            // Kuni's line to him on the balcony of the farewell, if she was there (Farewell.cpp: «…зарядку не проебал, я ему
+            // больше не напомню»); her own pick of the callback (the real Kuni, 2026-12-05)
+            KN_IF(ch7.kuniAtParty()) co_await barsuk(Say { .text = "она ж говорила.", .at = Point { 0.12f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.12f, 0.2f } });
             break;
         case ch7::Barsuk::WORRIED:
         case ch7::Barsuk::NOT_THERE:

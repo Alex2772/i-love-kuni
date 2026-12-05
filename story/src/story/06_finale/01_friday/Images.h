@@ -74,4 +74,14 @@ KN_IMAGE(yn_pov_fingers);   // her paint-stained fingers laced with his
 KN_IMAGE(yn_pov_after);     // after: her grin on the pillow beside him
 KN_IMAGE(yn_pov_sleep);     // she sleeps on his forearm, the city in the window
 
+// the farewell on the move route (Farewell.cpp): the room late, the balcony later
+KN_IMAGE(fw_room_late);      // the party ends: a couple leaving, Barsuk counting next Friday on his fingers
+KN_IMAGE(fw_balcony_late);   // the balcony later: Barsuk lights up, he beside him, no phone
+KN_IMAGE(fw_barsuk_laugh);   // «ага. ты. в Москву.»
+KN_IMAGE(fw_barsuk_still);   // «…погоди. серьёзно?»: the long ash
+KN_IMAGE(fw_barsuk_city);    // he turns to the city, hands clasped behind his back
+KN_IMAGE(fw_barsuk_glad);    // «рад за тебя, отшельник»: over his shoulder, eyes wet
+KN_IMAGE(fw_varya_hug);      // Varya hugs Barsuk from behind
+KN_IMAGE(fw_hug);            // Barsuk hugs him first; his hands clasped on Barsuk's back
+
 }   // namespace story::img::friday

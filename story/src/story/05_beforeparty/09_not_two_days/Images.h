@@ -25,4 +25,15 @@ KN_IMAGE(clicker_papik_irl);   // the hero from behind, IRL look
 KN_IMAGE(clicker_papik_irl_punch_right);   // clicker papik irl punch right
 KN_IMAGE(clicker_papik_irl_punch_left);   // clicker papik irl punch left
 
+// «Не на два дня»: his evening, her kitchen in Moscow, after the ticket
+KN_IMAGE(desk_evening);         // his desk after work, the washed shirt from Moscow on the window handle
+KN_IMAGE(shirt_hold);           // he holds the shirt from Moscow on its hanger
+KN_IMAGE(nika_kitchen_mum);     // Nika alone in her kitchen, mum on the phone, two mugs
+KN_IMAGE(nika_mugs);            // the two mugs, close
+KN_IMAGE(nika_kitchen_laptop);  // she opens the laptop to call him
+KN_IMAGE(nika_kitchen_said);    // she hears what she has said
+KN_IMAGE(nika_kitchen_reply);   // she reads his «взял»
+KN_IMAGE(bed_sit_cat);          // after the ticket: he sits up in the dark, the cat beside him
+KN_IMAGE(cat_look);             // the cat looks up at him
+
 }   // namespace story::img::not_two_days

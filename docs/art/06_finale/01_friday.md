@@ -777,3 +777,125 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - shows: спит у него на предплечье; город в окне
 - avoid: 0.36 0.28 0.28 0.38
 - yara: 0.50 0.45
+
+## Проводы (маршрут переезда, `Farewell.cpp`)
+
+Поздний вечер той же пятницы, после тусича: гости расходятся, Барсук считает, кто придёт в следующую пятницу. Он
+выходит курить, Папик за ним и на балконе говорит, что завтра уезжает в Москву насовсем. Балкон — тот же, что
+`balcony_barsuk_irl_onecig` (первый референс каждой картинки цепочки — предыдущий кадр балкона), только позже: в городе
+горит меньше окон. Телефона у Папика в руках нет (на маршруте «один» он дома; с Куней — в кармане, её кадр —
+`phone_balcony_wave`).
+
+- define BARSUK: Barsuk, exactly the big bearded man of the Barsuk reference images: a big broad slightly chubby kind man of about 25, short dark hair with a single grey-white streak at the front like a badger, short full dark beard; red and black flannel shirt open over a dark t-shirt, dark jeans, a plain gold wedding ring on his right ring finger
+- define VARYA: Varya, exactly the woman of the Varya reference image: long wavy honey-blonde hair worn loose, round thin gold-rimmed glasses, warm hazel eyes, freckles, a cream knitted cardigan over a dusty-pink top, a long soft brown skirt, a plain gold wedding ring on her right ring finger
+
+### fw_room_late
+Конец тусича: та же комната, что на входе (`party_enter_irl`), только поздно: коробки пиццы пустые, одна пара
+надевает куртки, Барсук посреди комнаты машет им — «в следующую пятницу все» (нарисовался взмах, а не счёт на пальцах). Папик справа, руки
+в карманах худи, без телефона.
+- purpose: страх Барсука (пятницы кончатся) в его счёте; Папик знает, что его в следующую пятницу не будет
+- gen: edit party_enter_irl
+- world: irl
+- refs: docs/characters/barsuk/barsuk-full.png docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} The same living room with the fairy lights, the sofa, the window with the night city and the young man in the black hoodie standing on the right, the same camera. It is late now: the pizza boxes are empty and open, empty glasses and bottles on the table, fewer people. The young man has NO phone: both his hands are in the pockets of his hoodie, he looks across the room at the big bearded man. {BARSUK} (second and third images) stands in the middle of the room by the table, facing the sofa, counting on the fingers of one raised hand, a cheerful bossy grin. On the left one couple has stood up from the sofa and puts on their jackets to leave, laughing; the others are gone, the sofa half empty. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.62 0.05 0.25 0.45
+- phone: none
+- barsuk: 0.50 0.33
+- papik: 0.78 0.25
+- time: night
+
+### fw_balcony_late
+Тот же балкон позже: Барсук прикуривает новую сигарету, ладони домиком у зажигалки, огонёк; Папик рядом у перил,
+руки на перилах, без телефона.
+- purpose: «пошли покурим» — «ты ж не куришь» — «постою»: они одни
+- gen: edit balcony_barsuk_irl_onecig
+- world: irl
+- prompt: {EDIT_STYLE} The same balcony, the same two men in the same clothes and places, the same camera. It is later at night: fewer windows lit in the city, the sky darker. The big bearded man on the left now lights a NEW cigarette in his mouth: both his hands are cupped around a small lighter flame at his lips, the warm flame lighting his beard from below; no other cigarette. The slim young man in the black hoodie on the right rests both hands on the railing, looking down at the city, quiet; no phone anywhere. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.30 0.30 0.40 0.50; 0.22 0.24 0.15 0.26; 0.58 0.08 0.15 0.27
+- phone: none
+- barsuk: 0.30 0.40
+- papik: 0.66 0.20
+- time: night
+
+### fw_barsuk_laugh
+«ага. ты. в Москву.»: Барсук ржёт, запрокинув голову, тычет сигаретой в его сторону. Папик серьёзен.
+- purpose: сначала шутка
+- gen: edit fw_balcony_late
+- world: irl
+- prompt: {EDIT_STYLE} The same balcony, the same two men, the same camera and light. Change: the big bearded man on the left laughs loudly with his head thrown back, eyes squeezed shut, mouth open, holding the lit cigarette between two fingers and pointing it at the young man; no lighter now. The slim young man in the black hoodie on the right has turned to him and looks at him seriously, not laughing, his hands on the railing. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.30 0.30 0.40 0.50; 0.22 0.20 0.15 0.26; 0.58 0.08 0.15 0.27
+- phone: none
+- barsuk: 0.27 0.36
+- papik: 0.66 0.20
+- time: night
+
+### fw_barsuk_still
+«…погоди. серьёзно?»: смех кончился. Барсук смотрит на него, рот приоткрыт, сигарета забыта в пальцах, длинный
+столбик пепла.
+- purpose: до него дошло
+- gen: edit fw_barsuk_laugh
+- world: irl
+- prompt: {EDIT_STYLE} The same balcony, the same two men, the same camera and light. Change only the big bearded man on the left: he has stopped laughing, he stares at the young man, his mouth a little open, eyebrows up, stunned; the forgotten cigarette hangs low in his fingers by the railing with a long curved column of grey ash on its tip. The young man stays as he is. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.30 0.30 0.40 0.50; 0.22 0.22 0.15 0.26; 0.58 0.08 0.15 0.27
+- phone: none
+- barsuk: 0.27 0.37
+- papik: 0.66 0.20
+- time: night
+
+### fw_barsuk_city
+Он отвернулся к городу: выпрямился, грудь вперёд, руки сцеплены сзади на пояснице (его поза на ходу), сигарета в
+сцепленных пальцах дымит. Молчит.
+- purpose: тишина; страх, который он не скажет вслух
+- gen: edit fw_barsuk_still
+- world: irl
+- refs: docs/characters/barsuk/barsuk-walk.png docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} The same balcony, the same two men, the same camera and light. Change only the big bearded man on the left: he has straightened up from the railing and turned away towards the night city on the left, standing upright with his chest pushed out and shoulders back, chin slightly up, BOTH hands clasped behind his back at the small of his back exactly like in the second image; the lit cigarette is held in his clasped fingers behind his back, a thin curl of smoke rising from it. We see him in three-quarter view from behind, his face in profile looking at the city, his jaw set. The young man on the right stays as he is, looking at him. His hair is exactly as on the Barsuk reference: short DARK, almost black hair with ONE single grey-white streak only at the front of his fringe; the rest of his hair, the sides and the back are dark, NOT grey. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.22 0.22 0.15 0.26; 0.58 0.08 0.15 0.27
+- phone: none
+- barsuk: 0.28 0.25
+- papik: 0.66 0.18
+- time: night
+
+### fw_barsuk_glad
+«рад за тебя, отшельник. честно.»: он обернулся через плечо, кривая широкая ухмылка, глаза блестят. Руки так и
+сцеплены сзади.
+- purpose: его радость и его потеря в одном лице
+- gen: edit fw_barsuk_city
+- world: irl
+- refs: docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} The same balcony, the same two men, the same camera and light. Change only the big bearded man on the left: he has turned his head back over his shoulder to the young man, with a wide crooked grin, his eyes wet and shining with held-back tears, crinkled; his hands still clasped behind his back with the cigarette. His hair is exactly as on the Barsuk reference: short DARK, almost black hair with ONE single grey-white streak only at the front of his fringe; the rest of his hair, the sides and the back are dark, NOT grey. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.22 0.22 0.15 0.26; 0.58 0.08 0.15 0.27
+- phone: none
+- barsuk: 0.28 0.27
+- papik: 0.66 0.18
+- time: night
+
+### fw_varya_hug
+Варя вышла на балкон и обняла Барсука сбоку, прижалась к нему; его рука на её спине. Смотрит на
+Папика грустно и тепло.
+- purpose: Варя слышала; «мы на майские приедем»
+- gen: edit fw_barsuk_glad
+- world: irl
+- refs: docs/characters/varya/varya-face.png docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} The same balcony, the same two men, the same camera and light. Add {VARYA} (second image): she has come out onto the balcony and hugs the big bearded man from behind, her arms around his belly, her chin on his shoulder, looking at the young man with a warm, sad little smile behind her round glasses. The bearded man faces the young man now, his big hand resting over her clasped hands on his belly, the cigarette gone. The young man stays as he is. Exactly three people, each with two hands. His hair is exactly as on the Barsuk reference: short DARK, almost black hair with ONE single grey-white streak only at the front of his fringe; the rest of his hair, the sides and the back are dark, NOT grey. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.20 0.12 0.30 0.30; 0.56 0.08 0.17 0.27
+- phone: none
+- barsuk: 0.31 0.30
+- varya: 0.40 0.34
+- papik: 0.62 0.20
+- time: night
+
+### fw_hug
+Барсук обнимает его первым и долго, медвежьи, глаза закрыты, ладони у Папика на спине. Варя в дверях балкона, рука у
+груди.
+- purpose: проводы: Барсук обнимает первым и долго
+- gen: edit fw_varya_hug
+- world: irl
+- refs: docs/characters/barsuk/barsuk-face.png docs/characters/varya/varya-face.png
+- prompt: {EDIT_STYLE} The same balcony at night, the same camera and light, the city on the left. Change the poses: the big bearded man and the slim young man in the black hoodie now hug each other tightly in the middle of the balcony, a big bear hug started by the bearded man: his arms wrapped around the young man's shoulders, his eyes shut, his chin on the young man's shoulder. The young man's face is turned towards us over the bearded man's shoulder, eyes half-closed; his two arms go around the bearded man's back and his two hands are clasped together on the bearded man's back at the small of his back, clearly visible. The blonde woman in round glasses stands back in the open glass balcony door on the right, smiling, one hand pressed to her chest. Exactly three people, each with two hands. His hair is exactly as on the Barsuk reference: short DARK, almost black hair with ONE single grey-white streak only at the front of his fringe; the rest of his hair, the sides and the back are dark, NOT grey. {HANDS} {NOTEXT} {KAWAII7}
+- avoid: 0.22 0.12 0.32 0.35; 0.80 0.20 0.16 0.25
+- phone: none
+- barsuk: 0.30 0.27
+- papik: 0.38 0.33
+- varya: 0.80 0.37
+- time: night

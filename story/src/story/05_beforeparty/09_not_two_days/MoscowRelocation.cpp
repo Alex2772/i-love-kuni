@@ -1,6 +1,6 @@
 // 7.9 «Не на два дня» ⭐⭐ (only back from Moscow, nika ≥ Thresholds::nikaMoveTalk; Thursday of week 2): «приезжай ещё.
 // только не на два дня» — «Переехать» runs away from the cursor, then «переезд» and «одиночество» on the arena of his room,
-// on both routes. Both beaten: the ticket «в один конец» for Saturday, he tells Kuni («а чё это вдруг Ника?») and packs.
+// on both routes. Both beaten: the ticket «в один конец» for Saturday, he sits up with the cat, Nika answers «приезжай.», then he tells Kuni («а чё это вдруг Ника?») and packs.
 // The Friday in between is his farewell: Barsuk learns it there, live (06_finale/01_friday/Farewell.cpp).
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
@@ -65,6 +65,8 @@ AVector<ClickerLine> aloneTalk(const Ledger& L, bool workshop) {
         if (L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {
             lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
         }
+        // «Абонемент» (05_beforeparty/07_gym): six months paid ahead at her gym
+        if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) lines << ClickerLine { .text = "абонемент в зал. на полгода вперёд. сам купил." };
     } else {
         // the home route has no workshop to quote: what he has just won back without it (Barsuk, mum, the door)
         lines << ClickerLine { .text = "ты же только начал выходить из дома." };
@@ -128,8 +130,9 @@ Scene<ch7::Move> moveFight(Ledger& L) {
         L.apply(ch7::OneWayTicket {});
         // the ticket itself on the screen
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.38f }, .zoom = 1.5f, .ignoreValidationErrors = true });   // the screen: checked by the author (2026-11-30)
-        // a Saturday: after the Friday, his farewell (Barsuk learns it there)
-        screen(screens7::phone("00:12", { { "Билет оплачен", "Москва · суббота · в один конец · 1 пассажир" } }));
+        // a Saturday: after the Friday, his farewell (Barsuk learns it there). Thursday evening still: Barsuk's «завтра в
+        // восемь» at 20:40 comes after it (06_finale/01_friday/Friday.cpp)
+        screen(screens7::phone("20:31", { { "Билет оплачен", "Москва · суббота · в один конец · 1 пассажир" } }));
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::not_two_days::papik_bed_phone_irl, .focus = { 0.5f, 0.45f } });
         // the summing-up of the fear boss (author 2026-12-03): overpowered on purpose, and still only a fear
         co_await narrate("Страх потерять своих — настоящий. Только после переезда он проходит быстро: свои остаются на связи.", Point { 0.8f, 0.12f }, 0.36f);
@@ -138,10 +141,31 @@ Scene<ch7::Move> moveFight(Ledger& L) {
     }
     // the fear won: the ticket is not paid, the phone goes face down
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.38f }, .zoom = 1.5f, .ignoreValidationErrors = true });   // the screen: checked by the author (2026-11-30)
-    screen(screens7::phone("00:12", { { "Москва · в один конец", "Оплатить" } }));
+    screen(screens7::phone("20:31", { { "Москва · в один конец", "Оплатить" } }));
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::one_shirt::papik_bed_phone_irl_gloom, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "…завтра куплю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.84f }, .tailAt = Point { 0.4363f, 0.63f } });
     co_return ch7::Move::FEAR_WON;
+}
+
+/// The reaction after the bosses (mangaka §7, sequel): he sits up in the dark, the cat; his «взял» to Nika and her joy he
+/// does not see; then the hard part, Kuni.
+Scene<> afterTicket() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::not_two_days::bed_sit_cat, .focus = { 0.5f, 0.45f } });
+    co_await sfx("мрр", Point { 0.8f, 0.55f });   // the cat beside him
+    panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::not_two_days::cat_look, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "кота — с собой.", .kind = BubbleKind::THOUGHT, .at = Point { 0.7f, 0.14f }, .width = 0.4f, .tailAt = Point { 0.95f, -0.05f } });
+    panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    screen(screens7::messenger("Ника", { mine("взял. на субботу. в один конец."), { "Ника", "ты дурак?" }, { "Ника", "…" }, { "Ника", "приезжай." } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.85f, 0.1f });
+
+    page();
+    // her side: the joy he does not see, alone in the kitchen
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::not_two_days::nika_kitchen_reply, .focus = { 0.4f, 0.45f }, .zoom = 1.2f });
+    co_await nika(Say { .text = "…дурак.", .kind = BubbleKind::WHISPER, .at = Point { 0.7f, 0.2f }, .width = 0.16f, .tailAt = Point { 0.42f, 0.35f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::not_two_days::bed_sit_cat, .focus = { 0.48f, 0.35f }, .zoom = 1.7f });
+    co_await papik(Say { .text = "Теперь — самое трудное.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.25f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.35f } });
 }
 
 /// After the ticket he tells Kuni: «а чё это вдруг Ника?» — his «там я… дышу», her doubt (her own lines, X3), then her
@@ -184,30 +208,35 @@ Scene<> tellKuniMove(const Ledger& L) {
 
 Scene<ch7::Move> c7MoscowRelocation(Ledger& L) {
     music("jump");
-    page(Transition::FADE);   // Thursday, three days after the trip
-    // the spec's talk on a call: she asks first, he says the word
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::one_shirt::nika_call_flat_smile_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });
-    sound("buzz");
+    // the call right after her «тык» (NotTwoDays.cpp): she asks first, then hears what she has asked
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::nika_call_flat_smile_close, .focus = { 0.5f, 0.3f }, .zoom = 1.f });
     co_await nika(Say { .text = "приезжай ещё.", .at = Point { 0.8f, 0.2f }, .tailAt = Point { 0.6f, 0.35f } });
     co_await nika(Say { .text = "только не на два дня.", .at = Point { 0.78f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8f, 0.2f } });
-    panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::irina::papik_face2_flat, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
-    co_await papik(Say { .text = "ты сейчас про переезд?", .at = Point { 0.2f, 0.25f }, .width = 0.26f, .tailAt = Point { 0.42f, 0.42f } });
-    panel({ .rect = { 0.45f, 0.66f, 0.55f, 0.34f }, .bg = img::one_shirt::nika_call_flat_serious_close, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
+    // her side: she did not know she wanted it until she said it (docs/characters/nika «две чашки»)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::not_two_days::nika_kitchen_said, .focus = { 0.4f, 0.45f }, .zoom = 1.3f });
+    co_await nika(Say { .text = "…я это вслух сказала?", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.45f, 0.35f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::irina::papik_face2_flat, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
+    co_await papik(Say { .text = "ты сейчас про переезд?", .at = Point { 0.17f, 0.55f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.75f } });
+    panel({ .rect = { 0.45f, 0.36f, 0.55f, 0.64f }, .bg = img::one_shirt::nika_call_flat_serious_close, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
     co_await nika(Say { .text = "ага. страшно?", .at = Point { 0.78f, 0.2f }, .tailAt = Point { 0.55f, 0.35f } });
-    panel({ .rect = { 0, 0.66f, 0.45f, 0.34f }, .bg = img::yara_garage::papik_face2_flat_gloom, .focus = { 0.6f, 0.4f }, .zoom = 1.5f });
-    co_await papik(Say { .text = "пиздец.", .at = Point { 0.25f, 0.2f }, .tailAt = Point { 0.45f, 0.4f } });
+    panel({ .rect = { 0, 0.36f, 0.45f, 0.64f }, .bg = img::yara_garage::papik_face2_flat_gloom, .focus = { 0.6f, 0.4f }, .zoom = 1.5f });
+    co_await papik(Say { .text = "пиздец.", .at = Point { 0.28f, 0.1f }, .tailAt = Point { 0.38f, 0.25f } });
     // «Переехать» runs away from the cursor three times: he breaks himself
     const auto talk = co_await chooseRunaway<ch7::MoveTalk>(L, {
         { .text = "«Переехать»", .pick = ch7::MoveStep {} },
         { .text = "«не сейчас»", .pick = ch7::MoveNotNow {} },
     }, { .text = "«Переехать»", .dodges = 3 });
     if (std::holds_alternative<ch7::MoveNotNow>(talk)) {
-        co_await papik(Say { .text = "не сейчас", .at = Point { 0.25f, 0.8f }, .tailAt = Point { 0.45f, 0.5f } });
+        co_await papik(Say { .text = "не сейчас", .at = Point { 0.28f, 0.92f }, .tailAt = Point { 0.45f, 0.8f } });
         co_return ch7::Move::NOT_NOW;
     }
-    co_await papik(Say { .text = "Переехать.", .at = Point { 0.25f, 0.8f }, .tailAt = Point { 0.45f, 0.5f } });
+    co_await papik(Say { .text = "Переехать.", .at = Point { 0.28f, 0.92f }, .tailAt = Point { 0.45f, 0.8f } });
     const auto move = co_await moveFight(L);
     if (move != ch7::Move::TICKET) co_return move;
+    co_await afterTicket();
     co_await tellKuniMove(L);
     co_return move;
 }

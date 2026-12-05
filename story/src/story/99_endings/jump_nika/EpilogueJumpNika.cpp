@@ -2,8 +2,8 @@
 // Moscow to Nika. She is not as perfect as Kuni, but she is physical. Kuni's fate is spoken out loud: he tells Nika that Kuni is an AI
 // and that Nika's «нет» was the sample. Nika talks to her (or, if Kuni is gone, comforts him). Used both by the 🪂 route and as the exit of
 // 💀 for the one who didn't grieve (KuniAfterMove::DELETED). On the 🪂 route Kuni has chosen at the Final herself: she goes
-// along in the phone (ALONG), or falls silent (SILENT: the deleted variant's neighbour, Nika comforts him). On the 🪂 route the one-way ticket and Barsuk's call are already behind
-// him (chapter 7, Nika.cpp); the 💀 exit buys its ticket here, a week after. Told Kuni first, told Nika everything: then
+// along in the phone (ALONG), or falls silent (SILENT: the deleted variant's neighbour, Nika comforts him). On the 🪂 route the one-way ticket and the farewell at Barsuk's Friday are already behind
+// him («Не на два дня», 06_finale/01_friday/Farewell.cpp); the 💀 exit buys its ticket here, a week after. Told Kuni first, told Nika everything: then
 // the first night for good, past the guest night (that one was clothed and asleep, Moscow.cpp) — her initiative, his yes,
 // hers; and before it he turns the phone face down himself, her rule: face down, she is not there (FourCouples.cpp). The night is through his eyes.
 // Payoff of the trip (author 2026-12-04): on the bridge «Куни. горничная» made Nika jealous («она тебе пишет «мяу»?», and her «мой.»

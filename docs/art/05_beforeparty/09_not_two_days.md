@@ -192,3 +192,114 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - time: none
 - refs: art/base/02_world/02_workshop/clicker_papik_punch_left_green.webp art/base/05_beforeparty/09_not_two_days/clicker_papik_irl_green.webp
 - prompt: Redraw the FIRST image exactly: identical pose (same twisted torso, arm and fist positions, head angle), framing, scale, style, flat pure green #00FF00 background, same cut at the bottom, two arms. Change ONLY the clothes: black shirt becomes a plain white sleeveless tank top with thin gold chain at the neck, black trousers become loose light grey sweatpants (second image: same man in this outfit). Keep the silver watch on his left wrist and the thin gold bracelet on his right wrist. No text.
+
+## «Не на два дня» (нед. 2, чт вечер): его вечер, её кухня, после билета
+
+Четверг, три дня после Москвы, вечер (в конце осени уже темно в семь). Сначала он: работа кончилась, рубашка из
+поездки висит выстиранная. Потом она в Москве: мама на телефоне, на столе две кружки (её с отбитой ручкой и его
+синяя, из которой он пил у неё), она решает позвонить. Про кружки — ни слова, только кадр. После боссов — реакция:
+он садится на кровати, кот, Ника отвечает на «взял».
+
+- define NIKA7: Nika, exactly the young woman of the Nika reference images: a messy shoulder-length dark ash-BROWN choppy bob with blunt ragged bangs (NOT green, NOT teal), grey-green eyes, sharp straight eyebrows, slight shadows under the eyes, a small silver ring in one ear, an oversized faded dark-green hoodie, black over-ear headphones around her neck, baggy grey jeans
+
+### desk_evening
+Его сторона перед звонком: рабочий день кончился, он откидывается в кресле, на мониторе — код (текст рисует движок).
+На ручке окна на плечиках висит чёрная рубашка из поездки, выстиранная. Тот же стол, что на созвонах с Никой.
+- purpose: он работает, а не бездельничает; Москва висит на окне рубашкой
+- gen: edit 05_beforeparty/05_one_shirt/nika_call_flat
+- world: irl
+- refs: docs/characters/owner/papik-irl-full.png docs/characters/cat/cat.png
+- prompt: {EDIT_STYLE} The same room, desk, monitors, PC tower with the sleeping cat and the young man seen from behind, the same camera. Change: the laptop is now CLOSED (its lid shut, no call, no woman anywhere); the big monitor behind it shows a dark code editor, its screen otherwise a plain flat dark grey-blue, no text, no letters. The young man leans back in his chair stretching, both hands clasped behind his head, elbows out, a tired end-of-the-workday stretch. In the window on the left: a dark late-autumn evening with city lights, NO rain; on the window handle hangs a black button-up shirt on a plastic hanger, freshly washed. {HANDS} {NOTEXT} {KAWAII7}
+- screen: 0.51 0.36 0.24 0.12
+- has: cat
+- papik: 0.52 0.55
+- time: night
+
+### shirt_hold
+Он встал из-за стола и снял рубашку с ручки окна: держит её на плечиках перед собой, смотрит. Не нюхает, просто держит.
+- purpose: скучает по Москве, без слов
+- gen: edit desk_evening
+- world: irl
+- refs: docs/characters/owner/papik-irl-full.png
+- prompt: {EDIT_STYLE} The same room, desk, closed laptop, monitors, PC tower with the sleeping cat, the same dark evening window, the same camera. Change: the chair is empty and turned a little; the young man of the second image (white tank top, gold chain, silver wristwatch on his LEFT wrist, thin gold bracelet on his RIGHT wrist) now stands by the window on the left in three-quarter view, holding the black button-up shirt on its plastic hanger up in front of him with one hand, the other hand smoothing its sleeve; he looks at the shirt with a quiet, lost little smile. Exactly one person, two hands. {HANDS} {NOTEXT} {KAWAII7}
+- has: cat
+- papik: 0.20 0.30
+- time: night
+
+### nika_kitchen_mum
+Её сторона: та же кухня, что в эпилоге (`99_endings/jump_nika/nika_kitchen_moscow`), его нет. Она одна, телефон
+зажат плечом у уха (мама), закатывает глаза; чайник; на столе две кружки: её зелёная с отбитой ручкой перед ней и его
+синяя напротив, на его месте. Ноутбук закрыт.
+- purpose: её вечер; мама на телефоне; вторая кружка на его месте, никто про неё не говорит
+- gen: edit 99_endings/jump_nika/nika_kitchen_moscow
+- world: irl
+- refs: docs/characters/nika/nika-face.png docs/characters/nika/nika-full.png
+- prompt: {EDIT_STYLE} The same small Moscow kitchen at night, the same window with the city lights, the same lamp, kettle, table, the same two mugs on the table in the same places. REMOVE the young man completely: his stool on the right is empty, nobody else in the kitchen. {NIKA7} (second and third images) sits alone at the table on the left as before, but now she holds a smartphone pressed to her ear with her raised shoulder and her hand, talking to her mum: she rolls her eyes up at the ceiling, a crooked tired half-smile, her other hand plays with the chipped handle of the green mug in front of her. The blue mug stands across the table on the empty side, by the empty stool. A closed laptop lies on the table by her elbow. Exactly one person, two hands. {HANDS} {NOTEXT} {KAWAII7}
+- phone: other
+- nika: 0.29 0.42
+- time: night
+
+### nika_mugs
+Крупнее: она с телефоном у уха и две кружки на столе, её в руке и его напротив. Про кружки ни слова — кадр наводит, читатель понимает сам.
+- purpose: вторая кружка; конец разговора с мамой
+- phone: other
+- gen: closeup nika_kitchen_mum 0.22 0.42 0.48 0.30
+- world: irl
+- prompt: only what is in the first image, nothing new: two mugs on a small kitchen table, the green mug with a chipped handle and the blue mug, the kettle behind, night window light.
+- time: night
+
+### nika_kitchen_laptop
+Она договорила с мамой: телефон экраном вниз на столе, ноутбук открыт, она смотрит в него, подперев щёку, чуть
+улыбается и косится в сторону (на синюю кружку). Решает позвонить.
+- purpose: решает позвонить, «просто как каждый вечер»
+- gen: edit nika_kitchen_mum
+- world: irl
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The same kitchen, the same girl on the same stool, the same mugs, kettle, window and light. Change: her phone now lies face down on the table; the laptop in front of her is OPEN, its screen facing her (we see the back of the lid and the soft glow on her face). She rests her cheek on one fist and looks sideways across the table at the blue mug, a small unguarded smile she does not notice herself, her other hand on the laptop touchpad. Exactly one person, two hands. {HANDS} {NOTEXT} {KAWAII7}
+- phone: other
+- nika: 0.27 0.38
+- time: night
+
+### nika_kitchen_said
+«только не на два дня» — и она слышит, что сказала: крупно, глаза распахнуты, рукав худи у рта, румянец.
+- purpose: она сама не знала, что хочет этого, пока не сказала
+- phone: other
+- gen: edit nika_kitchen_laptop
+- world: irl
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The same kitchen and the same girl at the open laptop. Change only her: she has just heard herself say something she did not plan to: her eyes are wide open, surprised at herself, her hand in the long hoodie sleeve pressed over her mouth, a strong pink blush across her cheeks and ears, she sits up straight, still looking at the laptop screen. Same hair, hoodie, headphones. {HANDS} {NOTEXT} {KAWAII7}
+- nika: 0.27 0.36
+- time: night
+
+### nika_kitchen_reply
+Её сторона после его «взял»: она в той же кухне читает сообщение, телефон в обеих руках у лица, улыбается во весь рот,
+глаза блестят, колени подтянуты на табуретку.
+- purpose: её радость, которую он не видит
+- gen: edit nika_kitchen_laptop
+- world: irl
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} The same kitchen, the same girl, the same mugs, kettle, open laptop, window and light. Change only her pose and face: she has pulled her knees up onto the stool and holds her phone in both hands close to her face, reading a message on it; a huge helpless grin, eyes shining with happy tears, a pink blush; the phone's back faces us. Exactly one person, two hands. {HANDS} {NOTEXT} {KAWAII7}
+- phone: other
+- nika: 0.27 0.38
+- time: night
+
+### bed_sit_cat
+После билета (реакция): он сел на край кровати в тёмной комнате, телефон светится в руках на коленях, кот запрыгнул
+рядом и смотрит на него. Та же кровать и окно, что на `papik_bed_phone_irl`.
+- purpose: билет куплен; осознаёт; кот — что он оставляет и что заберёт
+- gen: ref, 1216x832
+- world: irl
+- refs: papik_bed_phone_irl docs/characters/owner/papik-irl-full.png docs/characters/cat/cat.png docs/locations/apartment/apartment.webp
+- prompt: {IRL7} The same dark bedroom corner as in the first image (the same grey bed linen and pillow, the same night window with city lights behind the bed), now seen from a little further away. The young man of the second image (white tank top, gold chain, silver wristwatch on his LEFT wrist, thin gold bracelet on his RIGHT wrist) sits on the edge of the bed, feet on the floor, elbows on his knees, holding the lit smartphone in both hands low between his knees, its screen facing him; the cold glow lights his face from below; he does not look at the phone but straight ahead into the dark room, stunned, quiet. The golden bengal cat of the third image has jumped onto the bed beside him and sits looking up at his face. Exactly one person with two hands, one cat. {HANDS} {NOTEXT} {IPHONE} {KAWAII7}
+- has: cat
+- papik: 0.48 0.30
+- time: night
+
+### cat_look
+Кот смотрит на него снизу: «кота — с собой».
+- purpose: кот едет с ним (эпилог 🪂 Ника), его первая мысль после билета
+- gen: closeup bed_sit_cat 0.55 0.35 0.35 0.45
+- world: irl
+- prompt: only what is in the first image, nothing new: the golden bengal cat sitting on the bed in the dark, looking up, the man's knee and hand with the glowing phone at the edge.
+- has: cat
+- time: night

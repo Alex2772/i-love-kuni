@@ -22,7 +22,7 @@ Scene<> hisEvening() {
     page(Transition::FADE);   // three days after the trip
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::not_two_days::desk_evening, .focus = { 0.5f, 0.45f } });
     screen({ .kind = ScreenKind::EDITOR, .title = "retry.cpp", .lines = { "if (attempt < 3) {", "    co_await sleep(backoff);", "}" }, .rows = 3 });
-    co_await sfx("хрусь", Point { 0.8f, 0.5f });   // the stretch, by his elbow
+    co_await sfx("хрусь", Point { 0.16f, 0.85f });   // the stretch: on the empty desk edge, not on the monitor with the code (reader r1)
     // the shirt on the window handle, then he holds it
     panel({ .rect = { 0.45f, 0.55f, 0.55f, 0.45f }, .bg = img::not_two_days::desk_evening, .focus = { 0.15f, 0.45f }, .zoom = 2.f, .silent = true });
     panel({ .rect = { 0, 0.55f, 0.45f, 0.45f }, .bg = img::not_two_days::shirt_hold, .focus = { 0.26f, 0.35f }, .zoom = 1.3f });
@@ -47,7 +47,7 @@ Scene<> herKitchen() {
     co_await nika(Say { .text = "какой ещё «твой».", .at = Point { 0.17f, 0.86f }, .width = 0.22f, .tailAt = Point { 0.27f, 0.6f } });
     // closer: her face and the two mugs, hers in her hand and his across the table; no word about them (TASK «Ника в неделю
     // после поездки»)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::not_two_days::nika_mugs, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::not_two_days::nika_mugs, .focus = { 0.6f, 0.5f } });
     co_await nika(Say { .text = "…нормальный у меня голос.", .at = Point { 0.55f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.2f } });
     co_await nika(Say { .text = "всё, мам. у меня диплом. целую.", .at = Point { 0.14f, 0.82f }, .width = 0.24f, .tailAt = Point { 0.2f, 0.45f } });
 

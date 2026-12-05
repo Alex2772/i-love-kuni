@@ -32,7 +32,7 @@ Scene<> partyEnds() {
 Scene<> heTellsHim() {
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::friday::fw_balcony_late, .focus = { 0.5f, 0.45f } });
-    co_await sfx("чирк", Point { 0.14f, 0.56f });   // the lighter at his mouth
+    co_await sfx("чирк", Point { 0.2f, 0.3f });   // the lighter at his mouth: in the sky beside it, not on the face
     co_await papik(Say { .text = "постою.", .at = Point { 0.86f, 0.1f }, .tailAt = Point { 0.75f, 0.15f } });   // he stands by, as he said
     panel({ .rect = { 0, 0.42f, 1, 0.29f }, .bg = img::friday::fw_balcony_late, .focus = { 0.48f, 0.3f }, .zoom = 1.6f });   // both of them
     co_await papik(Say { .text = "я завтра уезжаю.", .at = Point { 0.56f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.2f } });
@@ -139,7 +139,7 @@ Scene<> theHug() {
     page();
     panel({ .rect = { 0, 0, 1, 0.68f }, .bg = img::friday::fw_hug, .focus = { 0.5f, 0.4f } });
     co_await barsuk(Say { .text = "пиши, отшельник.", .kind = BubbleKind::WHISPER, .at = Point { 0.1f, 0.08f }, .width = 0.18f, .tailAt = Point { 0.16f, 0.17f } });
-    co_await sfx("хлоп", Point { 0.55f, 0.66f });   // his palm on the back
+    co_await sfx("хлоп", Point { 0.8f, 0.8f });   // his palm on the back: beside the hug, not on it
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::friday::fw_hug, .focus = { 0.36f, 0.32f }, .zoom = 1.6f });
     co_await barsuk(Say { .text = "и в пятницу. в восемь. по видео.", .at = Point { 0.82f, 0.18f }, .width = 0.26f, .tailAt = Point { 0.5f, 0.28f } });
     co_await papik(Say { .text = "в восемь.", .at = Point { 0.2f, 0.85f }, .tailAt = Point { 0.5f, 0.86f } });

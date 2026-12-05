@@ -7,4 +7,49 @@ namespace story::img::homebody {
 
 KN_IMAGE_DIR("05_beforeparty/06_homebody");
 
+// his work, the days
+KN_IMAGE(desk_day);
+KN_IMAGE(desk_day_talk);
+KN_IMAGE(desk_bug);
+KN_IMAGE(desk_night);
+KN_IMAGE(desk_release);
+KN_IMAGE(desk_noodles);
+KN_IMAGE(desk_doorbell);
+KN_IMAGE(window_street);
+// Barsuk at the door, Tuesday evening
+KN_IMAGE(door_barsuk);
+KN_IMAGE(door_papik);
+KN_IMAGE(door_phone);
+// the walk, each panel drawn from the one before it (docs/locations/city/street.webp first)
+KN_IMAGE(walk_01);
+KN_IMAGE(walk_02);
+KN_IMAGE(walk_badge);
+KN_IMAGE(walk_cafe);
+KN_IMAGE(walk_count);
+KN_IMAGE(yard_swings);
+KN_IMAGE(yard_photo);
+KN_IMAGE(yard_ask);
+KN_IMAGE(yard_answer);
+KN_IMAGE(walk_stop);
+KN_IMAGE(walk_home);
+KN_IMAGE(entrance_bye);
+// after the walk
+KN_IMAGE(home_phone_on);
+// Nika on video, the Moscow route (her kitchen: 09_not_two_days/nika_kitchen_mum)
+KN_IMAGE(him_call_mon);
+KN_IMAGE(nika_cam_mon);
+KN_IMAGE(nika_cam_wed);
+KN_IMAGE(nika_cam_mugs);
+KN_IMAGE(him_call_wed);
+// her world while he is out
+KN_IMAGE(k_hall_stairs);
+KN_IMAGE(k_hall_phone);
+KN_IMAGE(k_hall_door);
+
+KN_IMAGE(bed_morning);     // Tuesday morning: asleep, the phone on the floor
+KN_IMAGE(door_courier);    // Monday evening (no Moscow): the courier, the only person of the day
+KN_IMAGE(walk_kiosk);      // the kiosk: seeds, «Варя дома не даёт»
+KN_IMAGE(yard_back);       // the swings from behind
+KN_IMAGE(yard_alone);      // Thursday sunset: alone on the swings
+
 }   // namespace story::img::homebody

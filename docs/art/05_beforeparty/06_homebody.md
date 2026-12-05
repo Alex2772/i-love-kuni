@@ -3,5 +3,532 @@
 Картинки: `data/img/05_beforeparty/06_homebody/`, сцены: `story/src/story/05_beforeparty/06_homebody/`, список id: `story/src/story/05_beforeparty/06_homebody/Images.h`.
 Формат — `docs/art/README.md`. Глава «Глава 12. Домосед», что в ней: комментарий в начале её `.cpp` и `TASK_side_cast_expansion.md` «Календарь».
 
-Картинок пока нет: заглушка главы стоит на кадре другой папки. Новые кадры описываются здесь (`purpose`, `has`,
-`time`, `refs` от предыдущей панели, мангака §10), стиль IRL — `{KAWAII7}`.
+Неделя 2, пн–чт. IRL: его однушка (`docs/locations/apartment`), безымянный город (`docs/locations/city`, цепочка от
+`street.webp`), вебкамера Ники (её комната из «Одной рубашки»). Её мир: холл особняка (`docs/locations/mansion/hall.webp`).
+Каждая следующая панель места рисуется от предыдущей (мангака §10).
+
+## Общее
+
+- define STYLE: The same anime manga art style as the reference images: clean confident line art, soft painterly colouring, detailed background, cinematic lighting.
+- define PAPIK_IRL: the young man from the reference (real-life version): slim, dark chestnut-brown hair with an undercut (shaved left side) and a fringe swept to the right, brown eyes, dark circles under the eyes, white tank top, grey home sweatpants, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define PAPIK_OUT: the young man from the reference (real-life version, going out; NO glasses): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie worn open over a white tank top, dark grey jeans, black sneakers, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define BARSUK: Barsuk, exactly the man of the Barsuk reference images: a big broad slightly chubby kind man of about 25, short dark hair with a single grey-white streak at the front like a badger, short full dark beard, cheerful teasing grin with eyes crinkled from laughing; red and black flannel shirt open over a dark t-shirt, dark jeans, brown boots, plain gold wedding ring on his right ring finger
+- define BARSUK_WALK: walking with his chest pushed out and shoulders back, both hands clasped behind his back at the small of his back, chin slightly up, like the master of the street
+- define NIKA7: Nika, exactly the young woman of the Nika reference images: a messy shoulder-length dark ash-brown choppy bob with blunt ragged bangs, grey-green eyes, sharp straight eyebrows, slight shadows under the eyes, a small silver ring in one ear, an oversized faded dark-green hoodie, black over-ear headphones around her neck
+- define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
+- define IRL7: New panel for the same anime manga, in the same cold digital anime style as the prologue reference images (clean line art, cool desaturated real-world palette, ordinary modern Russian flat, no candles, no mansion).
+- define STREET: the same street as in the first image: the old brick five-storey buildings with the shops on the ground floor on the left (a grocery, a pharmacy with a green cross, a cafe with a red awning; every sign blank), the cracked asphalt road with parked old cars, the lamp posts and the trees with the last yellow leaves on the right, the tall grey panel block at the far end
+- define HANDS: anatomically correct hands, exactly five fingers on each hand, no extra joints, slender smooth hands with no visible veins
+- define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
+- define BLANKSCREEN: the screen is completely blank, plain flat dark grey-blue, with no text, no icons and no reflections of text
+- define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
+- define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+
+## Работа (дни)
+
+### desk_day
+Он работает из дома: днём за столом, гарнитура, код на мониторе (опорный кадр его дня).
+- purpose: он работает, а не бездельничает
+- gen: ref, 1216x832
+- world: irl
+- time: day
+- refs: docs/locations/apartment/apartment_morning.webp 00_prologue/room docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} The small flat of the first image in the DAYTIME: grey daylight from the window on the left wall, the room tidier than at night. {PAPIK_IRL} (third image, fourth for the face) sits in the blue gaming chair at the dark desk, seen from the side and a little behind on the left, a black headset with a microphone on his head, his hands on the black keyboard, focused, alive, a mug of coffee by the keyboard. On the big monitor in front of him: {BLANKSCREEN}. The second monitor and the black PC tower with blue fans stand as in the second image. No cat, no animals. {HANDS} {NOTEXT}
+- shows: он за столом днём, гарнитура, кофе
+- screen: 0.49 0.41 0.12 0.12
+- avoid: 0.48 0.27 0.33 0.33
+- papik: 0.38 0.40
+
+### desk_day_talk
+Созвон: он отвечает в микрофон гарнитуры, рука показывает на экран.
+- purpose: стендап, он говорит по делу
+- gen: edit desk_day
+- world: irl
+- time: day
+- prompt: {EDIT_STYLE} {KAWAII7} The same moment a few seconds later: he has turned his head a little towards the viewer and is speaking into the headset microphone, explaining something calmly, his right hand off the mouse pointing two fingers at the monitor. {HANDS} {NOTEXT}
+- shows: он говорит в гарнитуру, показывает на экран
+- avoid: 0.33 0.33 0.09 0.13; 0.48 0.40 0.13 0.14
+- papik: 0.37 0.38
+- screen: 0.48 0.41 0.12 0.12
+
+### desk_bug
+Баг: он навис над монитором, кулак у рта.
+- purpose: дедлайн, что-то сломалось
+- gen: edit desk_day
+- world: irl
+- time: day
+- prompt: {EDIT_STYLE} {KAWAII7} The same room and daylight. He leans in close to the big monitor with his elbows on the desk, his fist pressed to his mouth, eyes narrowed and fixed on the screen, a frown: something is broken. The headset is pushed down around his neck. {HANDS} {NOTEXT}
+- shows: он навис над монитором, хмурится
+- avoid: 0.40 0.30 0.09 0.13; 0.53 0.40 0.08 0.14
+- papik: 0.44 0.36
+- screen: 0.53 0.40 0.08 0.14
+
+### desk_night
+Ночь после прогулки: он догоняет работу, свет только от мониторов.
+- purpose: он доделывает то, что бросил ради Барсука
+- gen: edit desk_day
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} {KAWAII7} The same room and camera, but late at night now: the window on the left is dark, the only light is the cold blue glow of the monitors on his face and the blue fans of the PC tower. He sits as before at the keyboard, typing fast, tired but steady, the black zip hoodie still on over the tank top, the headset around his neck. {HANDS} {NOTEXT}
+- shows: ночь, он в худи печатает
+- avoid: 0.33 0.34 0.09 0.13; 0.49 0.41 0.13 0.14
+- papik: 0.37 0.40
+- screen: 0.49 0.41 0.13 0.14
+
+### desk_release
+Четверг, релиз ушёл: он откинулся в кресле, руки за головой.
+- purpose: сделал; тишина после
+- gen: edit desk_day
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same room in the warm late-afternoon light now: low golden sun from the window on the left lies across the desk. He has leaned far back in the chair with both hands behind his head, the headset pushed down around his neck, eyes half closed, a small tired satisfied smile. {HANDS} {NOTEXT}
+- shows: он откинулся, руки за головой, золотой свет
+- avoid: 0.24 0.36 0.10 0.14
+- papik: 0.29 0.44
+
+### desk_noodles
+Понедельник вечером (кто не ездил в Москву): лапша из стаканчика за столом, мониторы, за окном темно.
+- purpose: домосед: весь мир — этот стол
+- gen: edit desk_day
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same room and camera, but in the evening now: the window on the left is dark blue with a few lit windows of the buildings across, the desk lit by the cold glow of the monitors. He sits as before in the chair, but leaning back, eating instant noodles from a paper cup with a fork, staring at the monitor, the headset around his neck. Nobody else, no cat. {HANDS} {NOTEXT}
+- shows: вечер, он ест лапшу за столом
+- avoid: 0.28 0.31 0.10 0.14; 0.44 0.38 0.14 0.15
+- papik: 0.33 0.38
+
+### desk_doorbell
+Вторник, вечер: он за столом, повернул голову к двери на звонок.
+- purpose: звонок в дверь; он никого не ждёт
+- gen: edit desk_day
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same room and camera, but in the evening now: the window on the left is dark blue with a few lit windows across, the room lit by the monitors and one desk lamp. He has stopped typing, his hands still on the keyboard, and turned his head over his shoulder towards the room door behind him (towards the viewer), surprised, the headset still on. Nobody else, no cat. {HANDS} {NOTEXT}
+- shows: вечер, он оборачивается на звонок
+- avoid: 0.31 0.33 0.10 0.14
+- papik: 0.36 0.40
+
+### window_street
+Четверг, конец дня: вид из его окна сверху на ту самую улицу прогулки, золотой свет.
+- purpose: тишина после релиза; улица, по которой его водили
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: docs/locations/city/street.webp desk_release
+- prompt: {IRL7} {KAWAII7} The view down from a high window of a panel block onto exactly the street of the first image, seen from above and far: the row of old brick five-storey buildings with the shops, the courtyard with the little playground and its swings, the road with the parked cars, the lamp posts and the yellow trees, in the low golden light of the late afternoon sun; in the foreground the white plastic window frame and the window sill with a mug on it. Nobody on the street. Every shop sign is a plain blank colour panel with NO letters at all. {NOTEXT}
+- shows: улица сверху, качели во дворе, кружка на подоконнике
+- avoid: 0.0 0.0 1.0 0.25
+
+## Барсук в дверях (вт вечер)
+
+### door_barsuk
+Звонок в дверь: Барсук на площадке, руки за спиной, бейдж на шнурке, сумка с ноутбуком (с работы — сразу сюда).
+- purpose: Барсук пришёл сам, без предупреждения
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: 05_beforeparty/05_one_shirt/home_door_irl docs/characters/barsuk/barsuk-walk.png docs/characters/barsuk/barsuk-face.png docs/characters/owner/papik-irl-full.png
+- prompt: {IRL7} {KAWAII7} The small hallway of the flat of the first image in the evening, the ceiling light on. The front door is wide open; on the dim stairwell landing outside stands {BARSUK} (second and third images), his chest pushed out, both hands clasped behind his back, a white office ID badge on a blue lanyard around his neck, a laptop bag on a strap over his shoulder, grinning wide. In the foreground on the left, seen from behind and cut by the frame, {PAPIK_IRL} (fourth image) holds the door handle, barefoot. Exactly two people. No cat. {HANDS} {NOTEXT}
+- shows: Барсук в дверях, руки за спиной, бейдж; Папик со спины
+- avoid: 0.58 0.18 0.14 0.18; 0.18 0.05 0.20 0.25
+- barsuk: 0.64 0.26
+- papik: 0.27 0.15
+
+### door_papik
+Папик в дверях: в майке, растерянный, рука ещё на ручке.
+- purpose: «я работаю»
+- gen: ref, 1024x920
+- world: irl
+- time: evening
+- refs: door_barsuk docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} The reverse angle of the first image: seen from the stairwell landing, looking into the small lit hallway of the flat. {PAPIK_IRL} (second image, third for the face) stands in the open doorway, barefoot, one hand still on the door handle, the other scratching the back of his head, a tired, caught-off-guard face, squinting at the visitor. Behind him the hallway and the door to the room, the blue glow of monitors through it. Only him in the frame. {HANDS} {NOTEXT}
+- shows: он в дверях в майке, растерян
+- avoid: 0.45 0.08 0.16 0.20
+- papik: 0.53 0.17
+
+### door_phone
+Крупно: его рука с телефоном, уже в худи, большой палец на экране (авиарежим).
+- purpose: «телефон оставь» → авиарежим
+- gen: ref, 1024x920
+- world: irl
+- time: evening
+- refs: door_barsuk docs/props/iphone/iphone-back.webp docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} A close-up in the same lit hallway as the first image: his hand holds his phone ({IPHONE}) in front of his chest, the screen towards the viewer, his thumb on the screen; the sleeve of the black zip hoodie he has just pulled on is at his wrist, the silver wristwatch on his LEFT wrist. On the phone: {BLANKSCREEN}. Behind, out of focus, the lit hallway wallpaper and the open front door onto the dim stairwell landing (indoors: no sky, no clouds, no outdoors). {HANDS} {NOTEXT}
+- shows: его рука с телефоном, рукав худи
+- phone: other
+- screen: 0.386 0.207 0.23 0.54
+
+## Прогулка (вт вечер, цепочка от street.webp)
+
+### walk_01
+Первая панель улицы: они вышли, идут вдоль пятиэтажек вглубь улицы. Опорный кадр прогулки.
+- purpose: общий план: где мы, вечер, двое
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: docs/locations/city/street.webp docs/characters/barsuk/barsuk-walk.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} Exactly the street of the first image, the same camera, the same buildings, shops, cars, lamps and trees, the same evening light: dark blue sky with the last pink-orange band at the horizon, the street lamps just lit, warm windows. Two small figures now walk away from us along the left pavement past the shops, seen from behind, small in the frame: {BARSUK} (second image) on the left, big and broad, {BARSUK_WALK}; {PAPIK_OUT} (third image) beside him on the right, slimmer, hands in the pockets of his hoodie, shoulders hunched. Exactly two people. {NOTEXT}
+- shows: улица, двое идут со спины
+- avoid: 0.0 0.0 1.0 0.20
+
+### walk_02
+Они идут на нас: Барсук грудью вперёд, руки за спиной, Папик руки в карманах.
+- purpose: кто с кем: хозяин улицы и домосед
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: walk_01 docs/characters/barsuk/barsuk-walk.png docs/characters/barsuk/barsuk-face.png docs/characters/owner/papik-irl-out.png docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} {STREET}; the same evening light. The camera has turned round on the pavement: the two men now walk TOWARDS us, seen from the front, from the knees up, the shop windows glowing behind them on the right of the frame. {BARSUK} (second image, third for the face) on the left of the frame, {BARSUK_WALK}, talking with a grin. {PAPIK_OUT} (fourth image, fifth for the face) on the right, hands deep in the hoodie pockets, listening, a little hunched against the cold. Exactly two people. {HANDS} {NOTEXT}
+- shows: оба идут на нас, Барсук руки за спиной
+- avoid: 0.36 0.18 0.12 0.18; 0.55 0.24 0.10 0.16
+- barsuk: 0.42 0.26
+- papik: 0.60 0.32
+
+### walk_badge
+Барсук снимает бейдж через голову и суёт в карман фланелевой рубашки.
+- purpose: «с работы — сразу к тебе»: у него своя жизнь
+- gen: edit walk_02
+- world: irl
+- time: evening
+- refs: docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same street and the same moment a few steps later: the big bearded man on the left has unclasped his hands and is pulling the office ID badge on its blue lanyard off over his head with one hand, about to stuff it into the breast pocket of his flannel shirt, rolling his eyes with a crooked grin. The young man on the right walks on beside him, hands in pockets, glancing at him. {HANDS} {NOTEXT}
+- shows: Барсук снимает бейдж
+- avoid: 0.32 0.22 0.13 0.18; 0.57 0.28 0.11 0.18
+- barsuk: 0.38 0.30
+- papik: 0.63 0.38
+
+### walk_cafe
+У кафе с красным козырьком: оба с бумажными стаканами чая, Барсук греет руки о стакан.
+- purpose: Варина кривая кружка: его любовь показана вещью
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: walk_02 docs/characters/barsuk/barsuk-face.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} {STREET}; the same evening light. The two men from the first image have stopped by the small cafe with the red awning on the ground floor (its window glowing warm, the sign blank): {BARSUK} (second image) holds a paper cup of hot tea in both big hands near his chest, steam rising, talking with a soft, slightly embarrassed smile, looking down at the cup; {PAPIK_OUT} (third image) stands beside him with his own paper cup, listening. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- shows: оба с бумажными стаканами у кафе
+- avoid: 0.54 0.23 0.13 0.20; 0.81 0.31 0.12 0.18; 0.58 0.58 0.10 0.12
+- barsuk: 0.60 0.33
+- papik: 0.87 0.38
+
+### walk_count
+Барсук загибает пальцы: кто придёт в пятницу (одна рука вперёд, другая так и за спиной).
+- purpose: его страх виден, не сказан: он считает, кто ещё останется
+- gen: edit walk_02
+- world: irl
+- time: evening
+- refs: docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same street, a little further along: the big bearded man on the left walks with one hand still behind his back and the other held up in front of his chest, counting on his fingers (three fingers bent, his thumb and index finger still up), looking up at the sky as he counts, his grin gone a little thoughtful. The young man on the right walks beside him, hands in pockets, looking at the counting hand. {HANDS} {NOTEXT}
+- shows: Барсук считает на пальцах
+- avoid: 0.36 0.17 0.12 0.18; 0.54 0.20 0.10 0.16; 0.44 0.35 0.08 0.12
+- barsuk: 0.41 0.24
+- papik: 0.59 0.28
+
+### yard_swings
+Проход во двор (детская площадка слева на street.webp): двое взрослых на детских качелях под фонарём.
+- purpose: место для разговора; смешно и тепло
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: walk_02 docs/locations/city/street.webp docs/characters/barsuk/barsuk-face.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} The small courtyard playground between the brick five-storey buildings of the first two images (the passage from the street, the same buildings with warm windows around it), now after dusk, one lamp post above the playground. The same two men as in the first image sit side by side on a children's swing set, far too big for it: {BARSUK} on the left swing, legs stretched out, boots in the sand, hands on the chains; {PAPIK_OUT} on the right swing, hunched, elbows on his knees. Fallen yellow leaves, a little slide and a sandbox. Exactly two people. {HANDS} {NOTEXT}
+- shows: двое на детских качелях под фонарём
+- avoid: 0.0 0.0 1.0 0.15; 0.32 0.26 0.11 0.16; 0.64 0.37 0.10 0.15
+- barsuk: 0.37 0.32
+- papik: 0.69 0.43
+
+### yard_photo
+Экран его телефона на качелях: фото Ники у «Рабочего и колхозницы» — тот самый кадр из поездки (мангака §10: фото на экране рисуется от кадра, где его снимали).
+- purpose: «ну чё, как Ника?» — он показывает
+- gen: ref, 1024x920
+- world: irl
+- time: night
+- refs: 05_beforeparty/05_one_shirt/phone_bad_photo yard_swings docs/props/iphone/iphone-back.webp
+- prompt: {IRL7} {KAWAII7} The same phone in the same hand as in the first image, held out the same way, and on its screen EXACTLY the same photo as in the first image (the girl in the green hoodie raising her fist in front of the tall monument, the same framing, the same daylight inside the photo): copy the screen content unchanged. But around the phone it is now NIGHT in the courtyard of the second image: dark, the lamp light from above, the dark sleeve of a black hoodie at his wrist, the silver wristwatch on his LEFT wrist; the screen glows in the dark. A big bearded face of the friend leans in from the top left corner, out of focus, looking at the screen. {IPHONE} {HANDS} {NOTEXT}
+- shows: фото Ники на экране его телефона ночью
+- avoid: 0.05 0.0 0.30 0.30; 0.34 0.12 0.30 0.70
+- barsuk: 0.19 0.13
+
+### yard_ask_v0
+Первый вариант: смотрел влево, мимо друга (друг справа на `yard_swings`).
+Барсук на качелях повернулся к нему: «вы поебались?» Без ухмылки: спрашивает «живой?».
+- purpose: «вы поебались?» — его способ спросить, как он
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: yard_swings docs/characters/barsuk/barsuk-face.png
+- prompt: {IRL7} {KAWAII7} A closer shot in the same night playground as the first image: {BARSUK} (second image for the face) sits on the swing, his hands on the chains, turned towards the viewer's right where his friend sits off the frame, his eyebrows raised, a plain curious face, NOT grinning, honestly asking. The lamp light from above, the swing chains, the dark brick building with warm windows behind him. Only him in the frame. {HANDS} {NOTEXT}
+- shows: Барсук спрашивает, без ухмылки
+- avoid: 0.30 0.15 0.35 0.45
+- barsuk: 0.45 0.32
+
+### yard_ask
+Барсук на качелях повернулся к нему: «вы поебались?» Без ухмылки: спрашивает «живой?». Друг справа (как на `yard_swings`), туда и смотрит.
+- purpose: «вы поебались?» — его способ спросить, как он
+- gen: edit yard_ask_v0
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} {KAWAII7} Change only his head and eyes: he turns his face to the RIGHT side of the picture and looks to the right, past the frame edge, where his friend sits on the next swing; the same plain curious face with raised eyebrows, not grinning. Everything else stays the same: his hair with the grey streak, beard, flannel shirt, hands on the chains, the playground, the light. {NOTEXT}
+- shows: Барсук спрашивает, смотрит вправо на друга
+- avoid: 0.30 0.10 0.30 0.35
+- barsuk: 0.50 0.27
+
+### yard_answer
+Папик смотрит в песок, маленькая честная улыбка.
+- purpose: честный ответ: спали рядом, в одежде
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: yard_swings docs/characters/owner/papik-irl-out.png docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} A closer shot in the same night playground as the first image: {PAPIK_OUT} (second image, third for the face) sits hunched on the swing, elbows on his knees, his fingers loosely laced, looking down at the sand between his sneakers, a small embarrassed honest smile, a faint blush. Lamp light from above, the swing chain beside him, fallen leaves on the sand. Only him in the frame. {HANDS} {NOTEXT}
+- shows: он смотрит в песок, улыбается
+- avoid: 0.44 0.14 0.18 0.24
+- papik: 0.53 0.25
+
+### walk_stop
+Снова улица: Барсук впереди останавливается под фонарём и оборачивается, руки так и сцеплены сзади. Серьёзный.
+- purpose: «ты ж не свалишь туда, а?» — страх проговаривается
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: walk_02 docs/characters/barsuk/barsuk-walk.png docs/characters/barsuk/barsuk-back.png docs/characters/barsuk/barsuk-face.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} {STREET}, now at night: the sky dark, the lamps and the warm windows are the only light. Under a street lamp on the pavement {BARSUK} (second and third images: the third shows him from behind with his hands clasped on the small of his back; fourth for the face) has stopped a few steps ahead and turned round over his shoulder towards the viewer, his hands STILL clasped behind his back exactly as on the third image, his chest still out, but his face serious and a little scared, not grinning. In the near foreground on the right, seen from behind and cut by the frame, {PAPIK_OUT} (fifth image) has stopped too. Exactly two people. {HANDS} {NOTEXT}
+- shows: Барсук обернулся под фонарём, руки за спиной, серьёзный
+- avoid: 0.47 0.40 0.08 0.12; 0.74 0.05 0.18 0.25
+- barsuk: 0.51 0.46
+- papik: 0.83 0.16
+
+### walk_home
+Обратно: двое со спины идут под фонарями к его дому, ночь.
+- purpose: тишина по дороге назад
+- gen: edit walk_01
+- world: irl
+- time: night
+- refs: docs/characters/barsuk/barsuk-back.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same street, the same camera and the same two small figures walking away from us, but it is NIGHT now: the sky is dark navy with no sunset band left, the street lamps and the warm windows are the only light, the shops have their shutters half down. The big man on the left walks with his hands clasped behind his back exactly as on the second image (him from behind), the slim one beside him with his hands in his pockets, a little closer to each other than before. {NOTEXT}
+- shows: двое со спины, ночь
+- avoid: 0.0 0.0 1.0 0.20
+
+### entrance_bye
+У его подъезда: Барсук хлопает его по плечу, уходит.
+- purpose: «в пятницу чтоб был»
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: walk_home docs/characters/barsuk/barsuk-face.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} At night by the entrance door of a tall grey panel apartment block (the one at the end of the street of the first image), a single lamp over the steel entrance door with an intercom. {BARSUK} (second image) claps his big hand on the shoulder of {PAPIK_OUT} (third image), grinning again, already half turned to go, his other hand behind his back. The young man stands by the door with a small tired smile. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- shows: Барсук хлопает по плечу у подъезда
+- avoid: 0.36 0.17 0.12 0.18; 0.69 0.34 0.10 0.15
+- barsuk: 0.415 0.27
+- papik: 0.74 0.42
+
+## Видеосвязь с Никой (маршрут Москвы, пн и ср ночью)
+
+Она звонит с той же кухни, что в «Не на два дня» (`09_not_two_days/nika_kitchen_mum`) и в эпилоге
+(`99_endings/jump_nika/nika_kitchen_moscow`). Кружки — те же: её зелёная с отбитой ручкой и синяя, его. В понедельник
+на столе одна её; в среду рядом стоит вторая. Слов про кружки нет: кадр наводит сам.
+
+### him_call_mon
+Понедельник ночью, после душа: мокрые волосы, полотенце на шее, на ноутбуке Ника.
+- purpose: «доехал?» — первый вечер дома
+- gen: edit 05_beforeparty/05_one_shirt/nika_call_flat
+- world: irl
+- time: night
+- refs: docs/characters/owner/papik-irl-full.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same room, desk, monitors, laptop with the young woman on its screen in her kitchen, the PC tower and the young man seen from behind, the same camera. Change: NO rain in the window, a dry dark late-autumn night with city lights; the young man's dark chestnut-BROWN hair (brown, not black) is damp and messy from the shower, and a white towel hangs around his neck over the tank top. Remove the cat: nothing on top of the PC tower. {HANDS} {NOTEXT}
+- avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
+- papik: 0.18 0.27
+- nika: 0.59 0.56
+
+### nika_cam_mon
+Её вебкамера в понедельник: кухня ночью, она за столом в худи, подбородок на кулаке, ухмылка; рядом ОДНА кружка (зелёная, отбитая ручка).
+- purpose: её вечер, одна кружка (посев)
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: 05_beforeparty/09_not_two_days/nika_kitchen_mum docs/characters/nika/nika-face.png docs/characters/nika/nika-full.png
+- prompt: {IRL7} {KAWAII7} The same small Moscow kitchen at night as in the first image (the same window with the blurred city lights, the hanging lamp, the kettle, the small table, the white tiles), but now seen from a laptop camera standing on the table: {NIKA7} (second and third images) sits at the table facing the viewer, waist up, a little off centre to the LEFT, her chin on her fist, a sly half-smile, looking straight into the camera. On the table on the RIGHT side of the frame, next to her, stands exactly ONE mug: the green mug with the chipped handle from the first image, steaming a little. Nothing else on that side of the table. Only her in the frame. {HANDS} {NOTEXT}
+- shows: она смотрит в камеру; одна зелёная кружка справа
+- avoid: 0.38 0.08 0.24 0.35; 0.60 0.72 0.13 0.18
+- nika: 0.49 0.27
+
+### nika_cam_wed
+Среда: тот же кадр её камеры, но на столе ДВЕ кружки — зелёная и синяя (как на кухне «Не на два дня»); она улыбается и смотрит в сторону.
+- purpose: вторая кружка; никто про неё не говорит
+- gen: edit nika_cam_mon
+- world: irl
+- time: night
+- refs: 05_beforeparty/09_not_two_days/nika_kitchen_mum
+- prompt: {EDIT_STYLE} {KAWAII7} The same kitchen, the same camera, the same night light, two days later. Change: on the table on the right, next to her green mug with the chipped handle, now stands a SECOND mug, the blue mug of the second image, close beside the green one, as if poured for someone. The girl no longer looks into the camera: her face is turned a little aside, to the left, looking away, a soft private smile, a faint blush, her fingers playing with a strand of her hair. Same hair, hoodie, headphones. {HANDS} {NOTEXT}
+- shows: две кружки; она смотрит в сторону и улыбается
+- avoid: 0.38 0.08 0.24 0.35; 0.60 0.70 0.25 0.20
+- nika: 0.49 0.27
+
+### nika_cam_mugs
+Крупно: две кружки на её столе. Немой кадр.
+- purpose: читатель замечает вторую кружку сам
+- gen: closeup nika_cam_wed 0.60 0.55 0.40 0.45
+- world: irl
+- time: night
+- prompt: only what is in the first image, nothing new: the green mug with the chipped handle and the blue mug standing side by side on the small kitchen table at night, the blurred city lights of the window behind, the edge of her green hoodie sleeve at the left. BOTH mugs whole in the frame, bottoms on the table visible.
+
+### him_call_wed
+Среда: он у ноутбука, волосы сухие, улыбается в экран.
+- purpose: он её слушает
+- gen: edit him_call_mon
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} {KAWAII7} The same room, desk, laptop with the woman on the screen and the young man seen from behind, two days later: his dark chestnut-BROWN hair (brown, not black) is dry and messy as usual, NO towel any more, he rests his chin on his hand, his head tilted towards the laptop, relaxed. {HANDS} {NOTEXT}
+- avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
+- papik: 0.18 0.27
+- nika: 0.59 0.56
+
+## Её мир, пока он гуляет (вт вечер)
+
+### k_hall_stairs
+Холл особняка вечером: она сидит на нижней ступеньке лестницы лицом к входной двери, телефон в руках.
+- purpose: она ждёт; пустой дом
+- gen: ref, 1216x728
+- world: house
+- time: evening
+- refs: docs/locations/mansion/hall.webp docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/props/iphone/iphone-back.webp
+- prompt: New panel for the same anime manga. {STYLE} The mansion hall of the first image in the evening, a few candles, long shadows, the big front door closed. {KUNI} (second image, third for the face) sits alone on the bottom step of the staircase, small in the big empty hall, her knees together, her phone ({IPHONE}) in both hands in her lap, looking at the closed front door; her tail lies limp on the step. Nobody else, no cat. {HANDS} {NOTEXT}
+- shows: она на ступеньке, лицом к двери, телефон
+- avoid: 0.66 0.50 0.16 0.20
+- kuni: 0.74 0.60
+
+### k_hall_stairs_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
+- gen: edit k_hall_stairs
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the phone, the background.
+- avoid: 0.66 0.50 0.16 0.20
+- kuni: 0.74 0.60
+
+### k_hall_phone
+Крупно: её телефон в ладонях, на экране чат (текст рисует движок), подол фартука.
+- purpose: одна серая галочка
+- gen: ref, 1024x920
+- world: house
+- time: evening
+- refs: k_hall_stairs docs/characters/kuni/kuni-maid.png docs/props/iphone/iphone-back.webp
+- prompt: New panel for the same anime manga. {STYLE} A close-up from above of her lap on the stair of the first image: her two small hands hold the phone ({IPHONE}) on her white frilled apron, the screen facing up towards the viewer; {BLANKSCREEN}. Warm candle light from the side, the end of her long hair over her shoulder (dark navy-blue with sky-blue ends). {HANDS} {NOTEXT}
+- shows: телефон в её ладонях
+- screen: 0.33 0.12 0.34 0.74
+- avoid: 0.33 0.12 0.34 0.74
+
+### k_hall_phone_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
+- gen: edit k_hall_phone
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the phone, the background.
+- avoid: 0.33 0.12 0.34 0.74
+
+### k_hall_door
+Её взгляд: закрытая входная дверь, свеча, никого.
+- purpose: «он вернётся. пока возвращается.»
+- gen: ref, 1024x920
+- world: house
+- time: evening
+- refs: k_hall_stairs docs/locations/mansion/hall.webp
+- prompt: New panel for the same anime manga. {STYLE} Her point of view from the bottom step: the big closed front door of the mansion hall of the first image, a single candle on a small table beside it, the door handle in the light, long shadows, empty and very quiet. Nobody in the frame. {NOTEXT}
+- shows: закрытая дверь, свеча
+
+## Дома после прогулки
+
+### home_phone_on
+Прихожая ночью, он в худи: телефон в руке, сообщения сыплются (текст рисует движок).
+- purpose: он выключил авиарежим
+- gen: edit 05_beforeparty/05_one_shirt/home_door_irl
+- world: irl
+- time: night
+- refs: docs/characters/owner/papik-irl-out.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same hallway, the same camera, the same single young man in the same place and pose. Change only: there is NO sports bag any more; he wears the black zip hoodie over a white t-shirt, dark jeans and sneakers of the second image (NOT a black shirt any more); his cheeks are red from the cold, a guilty little smile; he holds his phone ({IPHONE}) up looking at its screen (the screen faces him, we see the back of the phone). Still exactly one person in the picture. No cat. {HANDS} {NOTEXT}
+- shows: он у двери с телефоном
+- avoid: 0.57 0.08 0.17 0.30; 0.48 0.45 0.22 0.25
+- papik: 0.65 0.24
+
+## Добавлено: утро, курьер, ларёк, качели одному
+
+### bed_morning
+Вторник утром: он спит лицом в подушку, рука свесилась, телефон на полу светится (стендап через три минуты).
+- purpose: утро домоседа: до стендапа три минуты, а он в кровати
+- has: телефон экраном вверх на полу у кровати (текст рисует движок)
+- gen: ref, 1216x832
+- world: irl
+- time: day
+- refs: desk_day docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} The same small room as in the first image, grey early morning daylight through the window, the desk with the dark monitors in the background. In the bed in the foreground lies {PAPIK_IRL} (second image, third for the face), face down in the pillow, the blanket half off, one arm hanging off the bed towards the floor, asleep, his hair a mess. On the floor under his hand lies his phone ({IPHONE}) screen up, the screen glowing: {BLANKSCREEN}. No cat, nobody else. {HANDS} {NOTEXT}
+- shows: он спит, телефон светится на полу
+- papik: 0.60 0.33
+- avoid: 0.52 0.24 0.16 0.18; 0.58 0.84 0.14 0.12
+
+### door_courier
+Понедельник вечером (без Москвы): курьер в дверях с пакетом, он в домашнем; единственный человек за день.
+- purpose: «спасибо» — первое слово за день
+- gen: edit 05_beforeparty/05_one_shirt/home_door_irl
+- world: irl
+- time: night
+- refs: docs/characters/owner/papik-irl-full.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same hallway and the same camera, the ceiling light on. Change: NO sports bag; the young man now wears the white tank top and grey home sweatpants of the second image, barefoot, and stands at the OPEN front door, taking a paper delivery bag from a courier on the dim stairwell landing outside: a tired young delivery man in a plain bright yellow jacket and a cap (no logo, no letters), holding the bag out with one hand, already half turned to leave. The young man looks at the bag, not at the courier. Exactly two people. No phone in his hands. {HANDS} {NOTEXT}
+- shows: курьер отдаёт пакет, он в дверях
+- phone: none
+- papik: 0.37 0.22
+- courier: 0.18 0.30
+- avoid: 0.31 0.14 0.12 0.16; 0.13 0.22 0.11 0.16; 0.20 0.45 0.25 0.20
+
+### walk_kiosk
+Ночной ларёк у остановки: Барсук нагнулся к окошку, берёт семечки; руки впервые не за спиной (платит).
+- purpose: «Варя дома не даёт»: его дом показан запретом
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: walk_cafe docs/characters/barsuk/barsuk-face.png docs/characters/barsuk/barsuk-full.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} The same street and evening light as in the first image, a little further on: a small lit street kiosk (a white booth with a tiny window, shelves of snacks and drinks glowing behind the glass, every label blank) by a bus stop shelter. {BARSUK} (second and third images) bends down to the tiny kiosk window, paying with one hand, the other taking a small paper bag of sunflower seeds, grinning; {PAPIK_OUT} (fourth image) stands a step behind him with his hands in the hoodie pockets, waiting. The seller is not visible, only a hand in the window. Exactly two people in full. {HANDS} {NOTEXT}
+- shows: Барсук у окошка ларька, Папик сзади
+- phone: none
+- barsuk: 0.54 0.38
+- papik: 0.83 0.30
+- avoid: 0.49 0.30 0.11 0.16; 0.79 0.24 0.09 0.13; 0.38 0.50 0.20 0.10
+
+### walk_seeds
+Не нарисовано (openrouter 402): пока панель 2-й страницы ларька — кроп `walk_kiosk`. После генерации поставить на
+нижнюю правую панель второй страницы ларька («шелуха.» / «вот.»).
+- purpose: «дома не грызу. Варя не даёт.»: он грызёт на улице то, что дома нельзя — маленькая свобода
+- gen: edit walk_kiosk
+- world: irl
+- time: evening
+- refs: docs/characters/barsuk/barsuk-walk.png docs/characters/barsuk/barsuk-face.png docs/characters/owner/papik-irl-out.png
+- prompt: Keep the exact same anime art style, street, kiosk, bus stop and evening light as the first image. A step after: the two men have stepped away from the kiosk and walk on side by side towards the viewer. {BARSUK} (second and third images) cracks a sunflower seed between his teeth and pours more seeds from the small paper bag into his palm, grinning, a few husks falling to the pavement; {PAPIK_OUT} (fourth image) walks on his right with his hands in the hoodie pockets, looking at the husks. Exactly two people. {HANDS} {NOTEXT}
+- shows: Барсук грызёт семечки на ходу, шелуха на асфальте, Папик рядом
+- phone: none
+- barsuk: 0.40 0.30
+- papik: 0.68 0.30
+
+### yard_back
+Те же качели со спины: два силуэта под фонарём, окна пятиэтажек.
+- purpose: разговор на качелях продолжается, пауза
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: yard_swings docs/characters/barsuk/barsuk-back.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} The same yard, swings and night light as in the first image, but seen from BEHIND the swings: the two men sit on the two swings with their backs to the viewer, the lit windows of the five-storey building in front of them, the lamp post on the right. On the left {BARSUK} (second image, from behind: short dark hair, red and black flannel shirt), big and broad, his feet on the sand; on the right {PAPIK_OUT} (third image), slim, in the black hoodie, slouching. Exactly two people, seen from behind. {NOTEXT}
+- shows: оба на качелях со спины
+- phone: none
+- barsuk: 0.34 0.33
+- papik: 0.66 0.45
+- avoid: 0.27 0.25 0.14 0.18; 0.61 0.38 0.10 0.14
+
+### yard_alone
+Четверг, после релиза: он один на тех же качелях на закате, соседние качели пустые.
+- purpose: вышел сам, без Барсука
+- gen: edit yard_swings
+- world: irl
+- time: evening
+- refs: docs/characters/owner/papik-irl-out.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same yard, the same swings, the same camera, but at sunset now: a warm orange sky, long shadows, the lamp not lit yet. Remove the big bearded man completely: the LEFT swing is EMPTY, hanging still. On the right swing sits the slim young man alone, in the black hoodie of the second image, his phone ({IPHONE}) in one hand on his knee, looking at the empty swing next to him with a small quiet smile. Exactly one person. {HANDS} {NOTEXT}
+- shows: он один на качелях, левые пустые
+- papik: 0.67 0.44
+- avoid: 0.61 0.35 0.12 0.18
+

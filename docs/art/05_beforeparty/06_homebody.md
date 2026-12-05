@@ -459,7 +459,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - world: irl
 - time: day
 - refs: desk_day docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
-- prompt: {IRL7} {KAWAII7} The same small room as in the first image, grey early morning daylight through the window, the desk with the dark monitors in the background. In the bed in the foreground lies {PAPIK_IRL} (second image, third for the face), face down in the pillow, the blanket half off, one arm hanging off the bed towards the floor, asleep, his hair a mess. On the floor under his hand lies his phone ({IPHONE}) screen up, the screen glowing: {BLANKSCREEN}. No cat, nobody else. {HANDS} {NOTEXT}
+- prompt: {IRL7} {KAWAII7} The same small room as in the first image, grey early morning daylight through the window, the desk with the dark monitors in the background. In the bed in the foreground lies {PAPIK_IRL} (second image, third for the face), face down in the pillow, the blanket half off, one arm hanging off the bed towards the floor, asleep, his hair a mess. On the floor under his hand lies his phone ({IPHONE}) lying flat, screen up, buzzing: the screen is brightly lit and lights the floor boards and his hanging fingers around it with a cold glow, the screen itself plain bright white-blue with no text. The phone is clearly visible and the brightest spot of the picture. No cat, nobody else. {HANDS} {NOTEXT}
 - shows: он спит, телефон светится на полу
 - papik: 0.60 0.33
 - avoid: 0.52 0.24 0.16 0.18; 0.58 0.84 0.14 0.12
@@ -471,12 +471,12 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - world: irl
 - time: night
 - refs: docs/characters/owner/papik-irl-full.png
-- prompt: {EDIT_STYLE} {KAWAII7} The same hallway and the same camera, the ceiling light on. Change: NO sports bag; the young man now wears the white tank top and grey home sweatpants of the second image, barefoot, and stands at the OPEN front door, taking a paper delivery bag from a courier on the dim stairwell landing outside: a tired young delivery man in a plain bright yellow jacket and a cap (no logo, no letters), holding the bag out with one hand, already half turned to leave. The young man looks at the bag, not at the courier. Exactly two people. No phone in his hands. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} {KAWAII7} The same hallway and the same camera, the ceiling light on. Change: NO sports bag; there is exactly ONE paper bag in the whole picture and only the courier holds it, stretched out to the young man, whose hands are EMPTY, one hand reaching forward to take it, the other hanging by his side (no second bag anywhere); the young man now wears the white tank top and grey home sweatpants of the second image, barefoot, and stands at the OPEN front door, taking a paper delivery bag from a courier on the dim stairwell landing outside: a tired young delivery man in a plain bright yellow jacket and a cap (no logo, no letters), handing that one bag over to the young man, already half turned to leave. The young man looks at the bag, not at the courier. Composition: the two stand close, an arm's length apart, both inside the central half of the picture (the young man just left of the centre in the doorway, the courier just right of the centre on the landing), the bag between them at the centre. Exactly two people. No phone in his hands. {HANDS} {NOTEXT}
 - shows: курьер отдаёт пакет, он в дверях
 - phone: none
-- papik: 0.37 0.22
-- courier: 0.18 0.30
-- avoid: 0.31 0.14 0.12 0.16; 0.13 0.22 0.11 0.16; 0.20 0.45 0.25 0.20
+- papik: 0.36 0.36
+- courier: 0.71 0.35
+- avoid: 0.30 0.28 0.12 0.18; 0.66 0.28 0.12 0.18; 0.45 0.50 0.15 0.25
 
 ### walk_kiosk
 Ночной ларёк у остановки: Барсук нагнулся к окошку, берёт семечки; руки впервые не за спиной (платит).
@@ -493,8 +493,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - avoid: 0.49 0.30 0.11 0.16; 0.79 0.24 0.09 0.13; 0.38 0.50 0.20 0.10
 
 ### walk_seeds
-Не нарисовано (openrouter 402): пока панель 2-й страницы ларька — кроп `walk_kiosk`. После генерации поставить на
-нижнюю правую панель второй страницы ларька («шелуха.» / «вот.»).
+Нижняя правая панель второй страницы ларька: он грызёт семечки на ходу.
 - purpose: «дома не грызу. Варя не даёт.»: он грызёт на улице то, что дома нельзя — маленькая свобода
 - gen: edit walk_kiosk
 - world: irl
@@ -505,6 +504,28 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - phone: none
 - barsuk: 0.40 0.30
 - papik: 0.68 0.30
+
+### desk_deploy
+Четверг, 17:58: он за столом в золотом вечернем свете, релиз уходит.
+- purpose: кадр света-вечера для первой панели релиза (серый день `desk_day_talk` не подходил по времени)
+- gen: edit desk_day_talk
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same moment and pose, but it is now the golden hour in the evening: warm low orange-golden sunset light pours through the window on the left wall, long soft shadows across the desk and the floor, the room glowing amber, the monitors slightly dimmer against it. He is tired but relieved, a faint smile. Nothing else changes. {HANDS} {NOTEXT}
+- shows: он за столом в золотом вечернем свете
+- avoid: 0.33 0.33 0.09 0.13; 0.48 0.40 0.13 0.14
+- papik: 0.37 0.38
+- screen: 0.48 0.41 0.12 0.12
+
+### phone_wed
+Среда вечером: его рука с телефоном (чат с Барсуком), вечерний свет, однушка размыта.
+- purpose: не ночной кадр phone_hand для дневного/вечернего чата
+- gen: edit 05_beforeparty/01_invitation/phone_hand
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} Change only the light and the out-of-focus room: it is a calm early evening, soft warm golden-grey light from the window on the left, no city lights, the monitor behind is off and dark, a plain sofa and the window. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, {BLANKSCREEN}. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.41 0.15 0.20 0.62
+- screen: 0.428 0.195 0.167 0.53
 
 ### yard_back
 Те же качели со спины: два силуэта под фонарём, окна пятиэтажек.

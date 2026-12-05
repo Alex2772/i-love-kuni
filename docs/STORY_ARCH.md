@@ -128,15 +128,11 @@
 
 ## Кто что пишет
 
-| Папка | Исполнитель пишет | Свои файлы |
-|---|---|---|
-| `ch1/` | гл. 1 + 🌙 I | `story/src/story/ch1/*`, `events/Ch1.h`, `images/Ch1.h`, `images/Inv1.h`, `docs/art/ch1.md`, `docs/art/inv1.md`, `data/img/ch1/`, `data/img/inv1/` |
-| `ch2/` | гл. 2, гл. 3, 🌙 II | `ch2/*`, `events/Ch2.h`, `images/Ch2.h`, `Ch3.h`, `Inv2.h`, `docs/art/ch2.md`, `ch3.md`, `inv2.md` |
-| `ch4/` | гл. 4 + 🌙 III «Невидимка» | `ch4/*`, `events/Ch4.h`, `images/Ch4.h`, `Inv3.h`, `docs/art/ch4.md`, `inv3.md` |
-| `ch5/` | гл. 5 + 🌙 IV | `ch5/*`, `events/Ch5.h`, `images/Ch5.h`, `Inv4.h`, `docs/art/ch5.md`, `inv4.md` |
-| `ch6/` | гл. 6 + 🌙 V | `ch6/*`, `events/Ch6.h`, `images/Ch6.h`, `Inv5.h`, `docs/art/ch6.md`, `inv5.md` |
-| `ch7/` | гл. 7, гл. 8, 8.💀, все эпилоги и псевдоконцовки | `ch7/*` (кроме `Routes.cpp` — см. ниже), `events/Ch7.h`, `images/Ch7.h`, `Ch8.h`, `Epilogue.h`, `docs/art/ch7.md`, `ch8.md`, `epilogue.md` |
-| архитектура | граф, общие типы | `Start.cpp`, `Entry.h`, `Cast.h`, `events/Ledger.h`, `events/Common.h`, `common/*`, `99_endings/Routes.cpp`, `story/tests/*`, этот файл |
+Свои файлы главы — её папка в дереве актов (`story/src/story/README.md`): сцены и `Images.h` в
+`story/src/story/NN_act/NN_slug/`, промпты в `docs/art/NN_act/NN_slug.md`, картинки в `data/img/NN_act/NN_slug/` (и
+`art/base/…`, `art/spec/…` с тем же путём). События пока по старым главам: `events/Ch1.h` … `events/Ch8.h`, `Epilogue.h`.
+Архитектура (граф, общие типы): `Start.cpp`, `Entry.h`, `Cast.h`, `events/Ledger.h`, `events/Common.h`, `common/*`,
+`99_endings/Routes.cpp`, `story/tests/*`, этот файл.
 
 Правила контракта:
 
@@ -159,11 +155,16 @@
 
 ## Картинки
 
-- `story/src/story/images/<Dir>.h`: `namespace story::img::<dir> { KN_IMAGE(<dir>, <name>); }` →
-  `data/img/<dir>/<name>.webp`. Промпт — в `docs/art/<dir>.md` (`tools/art/generate.py` берёт имя файла как папку).
-- `<dir>`: `ch1`…`ch8`, интерлюдии — `inv1`…`inv5`, эпилоги и псевдоконцовки — `epilogue`.
-- Имена без префикса главы: в доке `ch1_fence` → `KN_IMAGE(ch1, fence)`.
-- Формат промптов и разметки — `docs/art/README.md`, образец — `images/Prologue.h` + `docs/art/prologue.md`.
+- Картинки лежат в папке сцен, которые их показывают: `story/src/story/03_memory/02_locked/Images.h` —
+  `namespace story::img::locked { KN_IMAGE_DIR("03_memory/02_locked"); KN_IMAGE(key); }` → `img::locked::key`,
+  id `03_memory/02_locked/key`, файл `data/img/03_memory/02_locked/key.webp`, промпт — `### key` в
+  `docs/art/03_memory/02_locked.md` (`tools/art/generate.py` берёт путь дока как папку).
+- Неймспейс — слаг папки без номера, поэтому перенумерация папки меняет в коде только строку `KN_IMAGE_DIR`; файлы
+  `data/img`, `art/base`, `art/spec`, `extras/img` и док `docs/art` переезжают вместе с папкой.
+- Картинка, которую показывают несколько глав, живёт в папке, где она появилась первой; остальные включают её `Images.h`.
+- `story/src/story/images/{Ch6,Inv5,Ch7}.h` — только старые имена для `04_crisis/03_delta/Delta.cpp` (автор держит
+  файл как есть), больше их никто не включает.
+- Формат промптов и разметки — `docs/art/README.md`, образец — `00_prologue/Images.h` + `docs/art/00_prologue.md`.
 
 ## Тесты
 

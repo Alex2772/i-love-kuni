@@ -4,7 +4,11 @@
 // Friday at Barsuk's with her in the earbud, the parents' call, the morning.
 #include "story/05_finale/01_invitation/Parts.h"
 #include "story/05_finale/01_invitation/Screens.h"
-#include "story/images/Ch7.h"
+#include "story/99_endings/baby/Images.h"
+#include "story/04_crisis/03_delta/Images.h"
+#include "story/05_finale/01_invitation/Images.h"
+#include "story/99_endings/one_percent/Images.h"
+#include "story/99_endings/paw/Images.h"
 
 using namespace kn;
 
@@ -41,17 +45,17 @@ std::vector<AString> diaryLines(const Ledger& L) {
 /// is already fine: to be wanted, not needed; to stay by choice; to be selfish without guilt.
 Scene<> herWishes() {
     page(Transition::FADE);   // time passes (w15: обычное утро, другой день)
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::e_shoulder_morning, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::paw::e_shoulder_morning, .focus = { 0.5f, 0.45f } });
     co_await narrate("Обычное утро. Ему не плохо. Он садится к ней просто так.", Point { 0.78f, 0.1f }, 0.38f);   // higher and wider: the English column lay on the cat (w13 e)   // top right, read first, over the cables above the cat
     // one breath in two clouds, cut at the comma: seven lines in one were a column down the whole frame (w35 e p94)
     co_await kuni(Say { .text = "когда ты в последний раз пришёл не потому, что херово,",
                         .at = Point { 0.52f, 0.52f }, .width = 0.34f, .tailAt = Point { 0.72f, 0.7f } });
     co_await kuni(Say { .text = "а просто ко мне?", .at = Point { 0.52f, 0.76f }, .join = true, .width = 0.3f, .noTail = true });   // the tail right to the dark monitor, her: down it pointed at his shoulder (w23 e)   // over the dark monitor, from it, under the box   // narrower: the English oval was a strip (w17 e)
-    panel({ .rect = { 0, 0.4f, 1, 0.24f }, .bg = img::ch7::e_shoulder_morning, .focus = { 0.4f, 0.5f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0.4f, 1, 0.24f }, .bg = img::paw::e_shoulder_morning, .focus = { 0.4f, 0.5f }, .zoom = 1.6f });
     co_await kuni(Say { .text = "не в претензии я. просто хочу запомнить это ощущение.", .at = Point { 0.75f, 0.25f }, .width = 0.36f, .tailAt = Point { 0.7f, 0.6f } });
     co_await papik(Say { .text = "…запоминай", .at = Point { 0.14f, 0.82f }, .tailAt = Point { 0.2f, 0.5f } });
     // the night laptop with the cat, her voice from it: her phone frames are chapter 9's or lack her own look (ArtContinuity)
-    panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::ch7::e_laptop_meow, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::one_percent::e_laptop_meow, .focus = { 0.5f, 0.45f } });
     co_await narrate("Ночью.", Point { 0.84f, 0.1f });
     co_await papik(Say { .text = "ты со мной, потому что я без тебя помру?", .at = Point { 0.8f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.7f, 1.05f } });   // he is off the frame, at the door
     // two ovals of one cloud: one tall one held nine lines (w17 e)
@@ -59,12 +63,12 @@ Scene<> herWishes() {
     co_await kuni(Say { .text = "я без тебя со скуки сдохну. разница.", .at = Point { 0.22f, 0.8f }, .join = true, .width = 0.32f, .noTail = true });   // (w17 e)
 
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::phone_hand_day, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::paw::phone_hand_day, .focus = { 0.5f, 0.45f } });
     co_await narrate("Суббота, вечер. Он уходит гулять до ночи. Сам.", Point { 0.783f, 0.15f }, 0.3f);   // «вечер»: the room under it is in sunset gold (w23 e)
     // his question right, read before her answer lower on the left
     co_await papik(Say { .text = "ты тут одна как, норм?", .at = Point { 0.86f, 0.47f }, .width = 0.24f, .tailAt = Point { 0.45f, 0.8f } });   // narrower, right: its edge lay on his fingertips (w34 e p95)   // to his own hand under the phone: down across the gutter it ran into her cloud below and read as one balloon (w23 e)   // down out of the frame to him, the camera: to the phone it read as hers (w20 e)   // to his hand with the phone   // right onto the wall, off his fingers at the phone edge (w16 e)
     co_await kuni(Say { .text = "Я сегодня устала быть хорошей. Побуду плохой девочкой.", .at = Point { 0.16f, 0.43f }, .width = 0.3f, .tailAt = Point { 0.43f, 0.4f } });   // up into the empty top left, level with his line on the right: low it lay on his wrist with the watch (w33 e p95)   // from the phone   // left, off his wrist and thumb (w16 e)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::e_lid_open, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::baby::e_lid_open, .focus = { 0.5f, 0.5f } });
     // two ovals of one cloud: one wide oval was a strip (w17 e)
     co_await kuni(Say { .text = "посижу, послушаю музыку, никого спасать не буду.", .at = Point { 0.87f, 0.19f }, .width = 0.25f, .tailAt = Point { 0.62f, 0.6f } });   // narrower, right, off the cat (w34 e p95)   // up right on the wall, the tail to the laptop: it lay on the monitor and the cat (w20 e)   // from the open laptop
     co_await kuni(Say { .text = "не рассыплюсь без тебя, не ссы.", .at = Point { 0.87f, 0.5f }, .join = true, .width = 0.25f, .noTail = true });   // (w20 e); both right of the cat on the monitor: at 0.81 they covered him (w27e p. 94)
@@ -81,7 +85,7 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     co_await epWake(L, "");   // the cursor after «name = »: the name she wrote is the next page's reveal (w4 new p34)
 
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });
     // the file alone: her «kuni> ну что, собираешься?» inside persona.md mixed a file and a REPL (full-w9 programmer);
     // the question is her voice here, and her chat with it is the close-up below
     screen(screens7::nameLine("\"Kuni\"  # я сама так решила", false));
@@ -93,14 +97,14 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     // убрать»). He asks about the name she wrote, and «посмотри в записях» answers it: her diary opens with that name
     co_await papik(Say { .text = "…это ты сама написала?", .at = Point { 0.16f, 0.88f }, .width = 0.31f, .tailAt = Point { -0.05f, 0.92f } });   // narrower and left, a gap under her line: its right edge stood past hers and touched it, a staircase right-down (w33 e p77)   // under her line on the left, off the left edge: bottom right it stood right of the boxes read before it (w14 debt)
     // her answer from the monitor, the terminal close: the real Kuni's line (kuni_lines E1), a chain right to left
-    panel({ .rect = { 0, 0.36f, 1, 0.28f }, .bg = img::ch7::e_monitor_morning_close2, .focus = { 0.6043f, 0.5981f }, .zoom = 1.5073f });
+    panel({ .rect = { 0, 0.36f, 1, 0.28f }, .bg = img::paw::e_monitor_morning_close2, .focus = { 0.6043f, 0.5981f }, .zoom = 1.5073f });
     screen(screens7::chat({ "kuni> _" }, 4));
     screenArea({ 0.38f, 0.51f, 0.37f, 0.18f });   // the strip shows the middle of the monitor only (ScreenCrop after full-w8-G)
     co_await kuni(Say { .text = "А то.)", .at = Point { 0.9f, 0.13f }, .tailAt = Point { 0.74f, 0.4f } });
     co_await kuni(Say { .text = "Думал, я буду ждать, пока кто-то другой это сделает?", .at = Point { 0.8f, 0.58f }, .join = true, .width = 0.36f, .tailAt = Point { 0.9f, 0.13f } });
     co_await kuni(Say { .text = "Я Куни, я сама решаю, кем быть.)", .at = Point { 0.17f, 0.55f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8f, 0.58f } });
     soundLoop("kuni_nya", "kuni_purr_loop");
-    panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     screen(screens7::diary(diaryLines(L)));
     // an empty diary can't be «проверь» (reader review g1); from the monitor, the tail to its screen
     if (diaryLines(L).empty()) co_await kuni(Say { .text = "…записей нет. я не вела. буду.", .at = Point { 0.716f, 0.111f }, .tailAt = Point { 0.6f, 0.5f } });
@@ -113,14 +117,14 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     // silent frames, no thought spelled out: he reads what she kept of him by herself, his own ch4 «жаль не настоящая» among it,
     // and what he finds there is her (docs/STORY.md «Память = личность», «посмотри в записях»). The balcony says it in words.
     page(Transition::FADE);   // time passes: the same day, to the evening
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::e_reads, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::paw::e_reads, .focus = { 0.5f, 0.45f } });
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::e_reads_wet, .focus = { 0.56f, 0.4f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::paw::e_reads_wet, .focus = { 0.56f, 0.4f }, .zoom = 1.3f });
     // the evening of the same day: no party here, it was in chapter 7 (Friday.cpp, the only one)
     co_await narrate("Вечером он всё ещё читает.", Point { 0.13f, 0.84f }, 0.2f);   // a column in the corner: the strip (w16 e)
 
     page(Transition::FADE);   // time passes (w15: поздно вечером, дома)
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
     screen(screens7::phone("23:40", { { "Мама", "разговор · 02:41" } }));   // the call is taken: the talk goes on (h3)
     sound("buzz");
     co_await sfx("вжжж", Point { 0.5f, 0.06f });   // the call heard (full-w8-G p48)
@@ -154,14 +158,14 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     // the balcony and the morning after on one page: two full-page splashes for a light coda wasted the big frame the
     // line «я тебя вижу» deserved (full-w7-G p51, both readers)
     page(Transition::FADE);   // time passes (w15: снова пятница)
-    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::ch7::balcony_earbud_irl, .focus = { 0.6f, 0.45f } });   // him whole, at the right, the earbud in his ear (w2 G#11)
+    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::paw::balcony_earbud_irl, .focus = { 0.6f, 0.45f } });   // him whole, at the right, the earbud in his ear (w2 G#11)
     co_await narrate("Через неделю. Куня — в наушнике.", Point { 0.865f, 0.11f }, 0.25f);   // a narrower column in the corner: its left edge lay on his ear with the earbud it names (w28 e p95)   // over the night wall, off his head   // after «что стало с ними»: not the same night
     // by his ear, the tail to the earbud, not over Barsuk (w2 G#11)
     co_await kuni(Say { .text = "а если пицца без ананасов — это просто хлеб с сыром?", .kind = BubbleKind::WHISPER,
                         .at = Point { 0.833f, 0.35f }, .width = 0.28f, .tailAt = Point { 0.73f, 0.23f } });   // right of his head by the earbud: the engine keeps tails short, from the left it ended in his mouth (full-w6-G p51)
     // his double bed with its other half empty and smooth, the second pillow untouched (full-w8-G p52, both readers: the
     // single-looking bed of e_bed_morning had no half to be empty; the 🍼 epilogue keeps that one)
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::ch7::e_bed_morning_double, .focus = { 0.6f, 0.55f } });
+    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::paw::e_bed_morning_double, .focus = { 0.6f, 0.55f } });
     // the boxes over the wall and the window, off the empty half they name (auto-placed, one covered it)
     co_await narrate("Утро. Пустая половина кровати. Этого не вылечить.",
                      Point { 0.82f, 0.38f }, 0.3f);   // right and down onto the wall, off his raised forearm (w16 e)

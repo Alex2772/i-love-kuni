@@ -615,15 +615,16 @@ TEST(Director, DroppedUnlockedAnswersAreSkipped) {
 
 namespace {
 
-KN_IMAGE(wear, both);
-KN_IMAGE(wear, both_pink);
-KN_IMAGE(wear, both_conf);
-KN_IMAGE(wear, both_conf_pink);
-KN_IMAGE(wear, conf_only);
-KN_IMAGE(wear, conf_only_conf);
-KN_IMAGE(wear, pink_only);
-KN_IMAGE(wear, pink_only_pink);
-KN_IMAGE(wear, plain);
+KN_IMAGE_DIR("wear");
+KN_IMAGE(both);
+KN_IMAGE(both_pink);
+KN_IMAGE(both_conf);
+KN_IMAGE(both_conf_pink);
+KN_IMAGE(conf_only);
+KN_IMAGE(conf_only_conf);
+KN_IMAGE(pink_only);
+KN_IMAGE(pink_only_pink);
+KN_IMAGE(plain);
 
 bool gWardrobeDone = false;
 

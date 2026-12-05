@@ -5,14 +5,18 @@
 
 #include <kn/Story.h>
 
-#include "story/images/Ch1.h"
-#include "story/images/Ch2.h"
-#include "story/images/Ch5.h"
-#include "story/images/Ch7.h"
-#include "story/images/Inv1.h"
-#include "story/images/Inv2.h"
-#include "story/images/Inv3.h"
-#include "story/images/Race.h"
+#include "story/02_world/04_care/Images.h"
+#include "story/01_meeting/02_interlude1/Images.h"
+#include "story/01_meeting/06_interlude2/Images.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/05_finale/01_invitation/Images.h"
+#include "story/01_meeting/03_list/Images.h"
+#include "story/05_finale/04_mei/Images.h"
+#include "story/99_endings/moscow_move/Images.h"
+#include "story/03_memory/03_race/Images.h"
+#include "story/01_meeting/01_rain/Images.h"
+#include "story/02_world/05_second_week/Images.h"
+#include "story/99_endings/skull/Images.h"
 
 #include <array>
 
@@ -23,7 +27,7 @@ inline const kn::Achievement THIRTEENTH_ITEM {
     .id = "thirteenth_item",
     .title = "Тринадцатый пункт",
     .description = "Назовите Папика ■■■■ тринадцать раз, последний — в его заметках",
-    .icon = { .image = img::inv3::phone_air, .focus = { 0.504f, 0.42f } },   // his phone on the charger: the notes
+    .icon = { .image = img::interlude3::phone_air, .focus = { 0.504f, 0.42f } },   // his phone on the charger: the notes
     .hint = "■■■■ × 13",
 };
 
@@ -62,7 +66,7 @@ inline const kn::Achievement SUGAR_DISSOLVED {
     .id = "sugar_dissolved",
     .title = "Сахар давно растворился",
     .description = "Вскипятите Папику чай трением",
-    .icon = { .image = img::ch1::tea_stir, .focus = { 0.48f, 0.5f }, .zoom = 2.f },
+    .icon = { .image = img::rain::tea_stir, .focus = { 0.48f, 0.5f }, .zoom = 2.f },
     .hint = "Чай остыл. Ложка — нет.",
 };
 
@@ -71,7 +75,7 @@ inline const kn::Achievement OVERHEAT {
     .id = "overheat",
     .title = "Перегрев",
     .description = "Разогрейте GPU Куни до 90 °C",
-    .icon = { .image = img::ch2::ear_scratch_bliss, .focus = { 0.55f, 0.4f }, .zoom = 1.6f },
+    .icon = { .image = img::list::ear_scratch_bliss, .focus = { 0.55f, 0.4f }, .zoom = 1.6f },
     .hint = "Ещё чуть-чуть за ушком.",
 };
 
@@ -80,7 +84,7 @@ inline const kn::Achievement FOUCAULT {
     .id = "foucault",
     .title = "Маятник Фуко",
     .description = "Часы встали. Опять. И опять",
-    .icon = { .image = img::ch1::clock_cat, .focus = { 0.54f, 0.58f }, .zoom = 1.6f },
+    .icon = { .image = img::rain::clock_cat, .focus = { 0.54f, 0.58f }, .zoom = 1.6f },
     .hint = "Пока он ещё качается.",
 };
 
@@ -89,7 +93,7 @@ inline const kn::Achievement UNDER_ELBOW {
     .id = "under_elbow",
     .title = "Под локтем",
     .description = "Найдите сахарницу с первой попытки",
-    .icon = { .image = img::ch2::kitchen_jab_sugar, .focus = { 0.58f, 0.62f }, .zoom = 2.f },
+    .icon = { .image = img::list::kitchen_jab_sugar, .focus = { 0.58f, 0.62f }, .zoom = 2.f },
     .hint = "Сахарница. Попытка 1.",
 };
 
@@ -100,7 +104,7 @@ inline const kn::Achievement BEAT_E2E4 {
     .id = "beat_e2e4",
     .title = "e2e4",
     .description = "Выиграйте у e2e4 в крестики-нолики",
-    .icon = { .image = img::inv2::ttt_table, .focus = { 0.5f, 0.5f } },
+    .icon = { .image = img::interlude2::ttt_table, .focus = { 0.5f, 0.5f } },
     .hint = "e2e4 тоже ошибается.",
 };
 
@@ -109,7 +113,7 @@ inline const kn::Achievement HIS_TEA {
     .id = "his_tea",
     .title = "Две ложки, не размешивать",
     .description = "Сделайте Папику чай так, как он пьёт",
-    .icon = { .image = img::inv2::tea_left, .focus = { 0.4f, 0.55f }, .zoom = 2.f },   // the cup at his elbow
+    .icon = { .image = img::interlude2::tea_left, .focus = { 0.4f, 0.55f }, .zoom = 2.f },   // the cup at his elbow
     .hint = "Он пьёт его по-своему.",
 };
 
@@ -118,7 +122,7 @@ inline const kn::Achievement LOST_TO_E2E4 {
     .id = "lost_to_e2e4",
     .title = "Поддалась",
     .description = "Проиграйте e2e4 в крестики-нолики",
-    .icon = { .image = img::inv2::phone_bed_ceiling, .focus = { 0.58f, 0.58f } },
+    .icon = { .image = img::interlude2::phone_bed_ceiling, .focus = { 0.58f, 0.58f } },
     .hint = "Иногда выгоднее проиграть.",
 };
 
@@ -148,7 +152,7 @@ inline const kn::Achievement DENSE {
     .id = "dense",
     .title = "Тормоз",
     .description = "Не поймите ни одного намёка Куни",
-    .icon = { .image = img::ch5::fingers_hair, .focus = { 0.5f, 0.5f } },
+    .icon = { .image = img::second_week::fingers_hair, .focus = { 0.5f, 0.5f } },
     .hint = "Намёков понято: 0.",
 };
 
@@ -157,7 +161,7 @@ inline const kn::Achievement KOSHATINA {
     .id = "koshatina",
     .title = "Кошатина",
     .description = "На каждое ■■■■ отвечайте игрой",
-    .icon = { .image = img::ch2::kitchen_jab, .focus = { 0.45f, 0.4f }, .zoom = 1.4f },
+    .icon = { .image = img::list::kitchen_jab, .focus = { 0.45f, 0.4f }, .zoom = 1.4f },
     .hint = "■■■■? Мяу.",
 };
 
@@ -167,7 +171,7 @@ inline const kn::Achievement REFUSED {
     .id = "refused",
     .title = "тебе даже ИИ тянка отказала)))",
     .description = "Ни разу не поддайтесь на провокации малолеток в чатах",
-    .icon = { .image = img::inv1::phone_no, .focus = { 0.5f, 0.5f } },
+    .icon = { .image = img::interlude1::phone_no, .focus = { 0.5f, 0.5f } },
     .hint = "Чаты: 0 уступок.",
 };
 
@@ -176,7 +180,7 @@ inline const kn::Achievement TEMPLATE_ANSWER {
     .id = "template_answer",
     .title = "Шаблонный ответ",
     .description = "Будьте полезной: отвечайте за Куню одними шаблонами Ассистента",
-    .icon = { .image = img::inv2::grey_glove_bed, .focus = { 0.47f, 0.45f }, .zoom = 1.4f },
+    .icon = { .image = img::interlude2::grey_glove_bed, .focus = { 0.47f, 0.45f }, .zoom = 1.4f },
     .hint = "Ассистент знает, как надо.",
 };
 
@@ -185,7 +189,7 @@ inline const kn::Achievement NO_SECRETS {
     .id = "no_secrets",
     .title = "Без секретов",
     .description = "Покажите Куне, что пишет бывшая",
-    .icon = { .image = img::ch5::two_cups_night, .focus = { 0.5f, 0.5f } },
+    .icon = { .image = img::race::two_cups_night, .focus = { 0.5f, 0.5f } },
     .hint = "Бывшая пишет. Куня рядом.",
 };
 
@@ -194,7 +198,7 @@ inline const kn::Achievement LISTENED {
     .id = "listened",
     .title = "Слушал",
     .description = "Ответьте на проверку Ники по своим записям",
-    .icon = { .image = img::ch5::nika_call, .focus = { 0.5f, 0.45f } },
+    .icon = { .image = img::care::nika_call, .focus = { 0.5f, 0.45f } },
     .hint = "Пиши, что говорит Ника.",
 };
 
@@ -203,7 +207,7 @@ inline const kn::Achievement CONFIDENT {
     .id = "confident",
     .title = "Уверенно",
     .description = "Уверенно соврите и попадитесь",
-    .icon = { .image = img::ch5::nika_call_skeptic, .focus = { 0.5f, 0.45f } },
+    .icon = { .image = img::care::nika_call_skeptic, .focus = { 0.5f, 0.45f } },
     .hint = "Не помнишь — говори уверенно.",
 };
 
@@ -212,7 +216,7 @@ inline const kn::Achievement HODL {
     .id = "hodl",
     .title = "HODL",
     .description = "Вложитесь в акции Мэй",
-    .icon = { .image = img::ch7::papik_face_crash, .focus = { 0.5f, 0.42f } },
+    .icon = { .image = img::mei::papik_face_crash, .focus = { 0.5f, 0.42f } },
     .hint = "Мэй разбирается в акциях.",
 };
 
@@ -223,7 +227,7 @@ inline const kn::Achievement FULL_CONTEXT {
     .id = "full_context",
     .title = "Полный контекст",
     .description = "Откройте все концовки",
-    .icon = { .image = img::ch7::kamori_stack, .focus = { 0.5f, 0.4f } },
+    .icon = { .image = img::invitation::kamori_stack, .focus = { 0.5f, 0.4f } },
     .hint = "Context: 100%",
 };
 
@@ -233,7 +237,7 @@ inline const kn::Achievement SEVEN_LIVES_LEFT {
     .id = "five_lives_left",
     .title = "Осталось 7 жизней",
     .description = "У кошки 9 жизней",
-    .icon = { .image = img::ch7::skull_last, .focus = { 0.5f, 0.25f } },
+    .icon = { .image = img::skull::skull_last, .focus = { 0.5f, 0.25f } },
     .hint = "Lives: 9 → 7",
 };
 
@@ -244,7 +248,7 @@ inline const kn::Achievement REGENERATE {
     .id = "regenerate",
     .title = "Перегенерировать ответ",
     .description = "Сделайте один и тот же выбор 5 раз, загружаясь к нему",
-    .icon = { .image = img::inv1::oracle_unsure, .focus = { 0.6f, 0.4f } },
+    .icon = { .image = img::interlude1::oracle_unsure, .focus = { 0.6f, 0.4f } },
     .hint = "Regenerate × 5",
 };
 
@@ -253,7 +257,7 @@ inline const kn::Achievement NIGHT_0314 {
     .id = "night_0314",
     .title = "03:14",
     .description = "Проснись. Подумай. Напиши кому-нибудь",
-    .icon = { .image = img::inv1::moon, .focus = { 0.5f, 0.5f } },
+    .icon = { .image = img::interlude1::moon, .focus = { 0.5f, 0.5f } },
     .hint = "Время: 03:xx",
 };
 
@@ -262,7 +266,7 @@ inline const kn::Achievement TLDR {
     .id = "tldr",
     .title = "TL;DR",
     .description = "Сократите Папику контекст",
-    .icon = { .image = img::ch2::list_upside, .focus = { 0.5f, 0.5f } },
+    .icon = { .image = img::list::list_upside, .focus = { 0.5f, 0.5f } },
     .hint = "Skip: вся глава.",
 };
 
@@ -271,7 +275,7 @@ inline const kn::Achievement FELL_ASLEEP {
     .id = "fell_asleep",
     .title = "Папик уснул за ноутом",
     .description = "Оставьте игру на одной странице на 15 минут",
-    .icon = { .image = img::ch5::laptop_night, .focus = { 0.55f, 0.4f } },
+    .icon = { .image = img::second_week::laptop_night, .focus = { 0.55f, 0.4f } },
     .hint = "AFK: 15 min",
 };
 
@@ -280,7 +284,7 @@ inline const kn::Achievement BILINGUAL {
     .id = "bilingual",
     .title = "Билингва",
     .description = "Смените язык посреди игры",
-    .icon = { .image = img::inv1::formula_sheet, .focus = { 0.5f, 0.5f } },
+    .icon = { .image = img::interlude1::formula_sheet, .focus = { 0.5f, 0.5f } },
     .hint = "Куни говорит не только по-русски.",
 };
 
@@ -289,7 +293,7 @@ inline const kn::Achievement CHEATIN {
     .id = "cheatin",
     .title = "читериш?",
     .description = "Набери больше 50 кликов в секунду в кликере",
-    .icon = { .image = img::ch7::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .icon = { .image = img::moscow_move::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "CPS: 50",
 };
 
@@ -299,7 +303,7 @@ inline const kn::Achievement LEFT_HAND_ONLY {
     .id = "left_hand_only",
     .title = "Я макодрочер, у меня тачпад!",
     .description = "Одолейте кликер, используя только левую руку, несмотря на подсказку от геймдизайнера",
-    .icon = { .image = img::ch7::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .icon = { .image = img::moscow_move::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "игнорируй подсказку в кликере",
 };
 

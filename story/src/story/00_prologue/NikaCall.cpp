@@ -2,7 +2,7 @@
 // Но она далеко… Дома тепло, комфортно, компик и котик.» The same movie he later shows Kuni in chapter 2: she says «гладь меня, фильм скучный»,
 // Nika says «прикольный кинчик». Nika must be funny and must not flatter him (docs/characters/nika/README.md).
 #include "Scenes.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

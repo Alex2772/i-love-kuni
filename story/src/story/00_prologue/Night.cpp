@@ -1,6 +1,6 @@
 // The city, the room, him, the cat, the cold plate.
 #include "Scenes.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

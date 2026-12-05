@@ -29,7 +29,7 @@ inline kn::Screen draft(AString time, AString text) {
              .button = std::move(text) };
 }
 
-/// The part of `inv4::diary`'s open page that a full-page portrait panel shows: the art is landscape, its own screen
+/// The part of `warmth::diary`'s open page that a full-page portrait panel shows: the art is landscape, its own screen
 /// rect (0.22..0.78) is wider than the crop, and the editor came out cut on both sides («евник», reader review 2026-11-13).
 inline constexpr kn::Rect DIARY_VISIBLE { 0.3f, 0.25f, 0.4f, 0.55f };
 
@@ -41,7 +41,7 @@ inline constexpr kn::Rect DIARY_BESIDE_PEN { 0.2978f, 0.25f, 0.3692f, 0.55f };
 /// under the pen and her hand stays in sight right of it.
 inline constexpr kn::Rect DIARY_UNDER_PEN { 0.42f, 0.25f, 0.2f, 0.5f };
 
-/// Her diary: the page that is open (the art `inv4::diary` has an empty page).
+/// Her diary: the page that is open (the art `warmth::diary` has an empty page).
 inline kn::Screen diary(std::vector<AString> lines) {
     lines.insert(lines.begin(), { "# мне", "" });
     return { .kind = kn::ScreenKind::EDITOR, .title = "дневник", .lines = std::move(lines), .rows = 7 };

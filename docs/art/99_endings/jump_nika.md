@@ -1,0 +1,485 @@
+# Арт: 99_endings/jump_nika
+
+Картинки: `data/img/99_endings/jump_nika/`, сцены: `story/src/story/99_endings/jump_nika/`, список id: `story/src/story/99_endings/jump_nika/Images.h`.
+Формат — `docs/art/README.md`. Собрано из старых доков: `ch7.md`.
+
+Из `ch7.md`:
+
+Глава 7: **7.1 — особняк (её мир), со 7.2 — IRL** (квартира Барсука, квартира папика, Москва; зонта нет: Куню в IRL видит только он,
+через телефон). Глава 8: **тихо, дождя нет**, дом выцветает; кадры уйдут в белый шум движком
+(`ch8_white_edges` — оверлей, не картинка). Эпилоги (`e_*`, `wb_*`): IRL, квартира пролога
+(`docs/locations/apartment/`), впервые утро с окном; 💀 — холод пролога. Формат — `docs/art/README.md`.
+Картинки: `data/img/99_endings/jump_nika/`. Сцены — `story/src/story/99_endings/jump_nika/`, сюжет — `docs/chapters/07-jump.md`, `08-morning.md`,
+`09-epilogues.md`. Фансервис — целомудренная камера (руки, пальцы, волосы). Текста на картинках нет: экраны, записки
+и телефоны рисует движок (`screen()`), поэтому у них пустой экран и разметка `- screen:`.
+Флешбэки главы 8 — выцветшие (`Tone::MONO`) версии кадров прошлых глав, новых картинок не требуют.
+
+## Общее
+
+- define STYLE: The same anime manga art style as the reference images: clean confident line art, soft painterly colouring, detailed background, cinematic lighting.
+- define PAPIK: the slim young man from the reference (dream version): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, brown eyes, calm face; black button-up shirt with the top two buttons open and the sleeves rolled to the elbows, a thin plain gold chain necklace with NO pendant, a silver steel wristwatch on his LEFT wrist, a very thin delicate gold chain bracelet on his RIGHT wrist, black trousers
+- define PAPIK_OUT: the young man from the reference (real-life version, going out; NO glasses): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie worn open over a white tank top, dark grey jeans, black sneakers, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define PAPIK_IRL: the young man from the reference (real-life version): slim, dark chestnut-brown hair with an undercut (shaved left side) and a fringe swept to the right, brown eyes, dark circles under the eyes, white tank top, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
+- define IRL7: New panel for the same anime manga, in the same cold digital anime style as the prologue reference images (clean line art, cool desaturated real-world palette, ordinary modern Russian flat, no candles, no mansion).
+- define HANDS: anatomically correct hands, exactly five fingers on each hand, no extra joints, slender smooth hands with no visible veins
+- define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
+- define CAT: the golden bengal cat from the reference, leopard-like rosettes on golden fur, green eyes
+- define BLANKSCREEN: the screen is completely blank, plain flat dark grey-blue, with no text, no icons and no reflections of text
+- define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
+- define POV: First-person point of view through the young man's own eyes (a POV shot): the viewer IS him. NO man in the frame: no male face, no male head, no male shoulders or torso, nobody else in the room; at most his own hands and forearms entering from the bottom edge of the frame, light warm skin (as the young man of the hands reference), a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist. She looks straight at the viewer.
+- define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
+- define IRINA: Irina, a 31-year-old woman, exactly the woman of the Irina reference images (docs/characters/irina): dark chestnut-brown hair with the LEFT temple cleanly shaved (a very short buzzed undercut on her left side, the scalp visible, a crisp edge), the rest of the hair swept over to her right side and braided into one long loose braid hanging over her right shoulder down to her chest, no grey hair, no glasses, a small stud earring, brown eyes, straight nose and brows, light shadows under the eyes, a calm wry half-smile
+
+## 🖼 «Камори»: та же ночь (IRL, псевдоконцовка)
+
+Автор: «папик никуда не сдвинулся, просто теперь дрочит не код, а кисть. про людей забыл». Псевдоконцовка уходит из её
+мира в IRL, в квартиру пролога (`docs/locations/apartment/`), и повторяет ночь пролога кадр в кадр: каждая картинка —
+edit-вариант кадра пролога с той же камерой, только вместо клавиатуры и IDE — кисть и холст с Камори. Рифму делает
+картинка, текст повторяет фразы пролога («Комната. Стол. Монитор.» → «…Мольберт.», «Так.», «Потом.», «Утром отвечу.»).
+
+### e_laptop_meow_moscow
+🪂 Ника, the last frame: «Утро в Москве… кот сидит между экраном и Никой» (e_laptop_meow was his empty flat at night; n_jump_nika, both readers).
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/nika/nika-full.png docs/characters/cat/cat.png
+- prompt: {IRL7} A small rented Moscow room in soft grey morning light from a window with snowy rooftops. On a narrow bed by the wall Nika (first image: dark ash-brown choppy hair) sleeps under a blanket, only her hair and one hand seen. On the small desk beside the bed an open laptop glows; between the laptop and the sleeping Nika sits {CAT} (second image), looking at the screen. Calm, warm, a little messy: a mug, a hoodie on the chair. {BLANKSCREEN} {NOTEXT}
+- avoid: 0.02 0.02 0.40 0.30
+- screen: 0.17 0.38 0.30 0.25
+- time: day
+
+## Эпилоги
+
+### e_cat_leaves_irl
+- gen: ref, 1216x832
+- refs: docs/locations/apartment/apartment.webp docs/characters/cat/cat.png
+- prompt: New panel for the same anime manga. {STYLE} The apartment of the first image in cold light. The golden bengal cat from the second image jumps off the computer tower and walks out of the room through the open door, tail low, not looking back; nobody else in the frame. {NOTEXT}
+- avoid: 0.30 0.30 0.40 0.40
+
+### e_empty_wallet
+- gen: ref, 1216x832
+- refs: docs/locations/apartment/apartment.webp docs/characters/owner/papik-irl-full.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up in the apartment of the first image: {PAPIK_IRL}'s hand (second image) holds a smartphone toward the viewer, cold bluish light, the lamp off. {BLANKSCREEN} {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.43 0.52 0.16 0.45
+- screen: 0.447 0.565 0.123 0.36
+- time: night
+- papik: 0.5 0.3
+
+### e_platform
+- gen: ref, 1216x832
+- refs: docs/locations/moscow/platform.webp docs/characters/nika/nika-full.png docs/characters/owner/papik-irl-full.png
+- prompt: New panel for the same anime manga. {STYLE} The station platform of the first image, a cold morning. Nika (second image, in her faded dark-green hoodie with headphones around her neck) waves with a wide tired smile; {PAPIK_IRL} (third image) in a jacket with a travel bag steps off the train toward her, breath visible in the cold. {HANDS} {NOTEXT}
+- avoid: 0.30 0.30 0.40 0.50
+- nika: 0.65 0.40
+- he: 0.35 0.45
+
+### e_platform2
+«Кот едет с ним», but there was no cat at the station (wave s, both 🪂 Nika readers): the cat in a carrier in his hand.
+- gen: edit e_platform
+- refs: docs/characters/cat/cat.png
+- prompt: {EDIT_STYLE} Add only one thing: in his free hand (the one not holding the train door) the young man now carries a small pet carrier with a mesh front, and through the mesh the golden bengal cat of the second image looks out, {CAT}. Everything else stays exactly the same: the man, his bag, Nika waving, the train, the station, the light. {HANDS} {NOTEXT}
+- avoid: 0.30 0.30 0.40 0.50; 0.34 0.28 0.07 0.11; 0.74 0.40 0.07 0.12
+- nika: 0.78 0.46
+- has: cat
+- papik: 0.38 0.33
+- time: day
+
+### e_nika_late
+🪂 Nika, «Она неудобная. Опаздывает…»: the epilogue repeated the bridge of ch7 (wave s, both readers); a new everyday frame.
+- gen: ref, 1216x832
+- phone: other
+- world: irl
+- refs: docs/characters/nika/nika-full.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} A Moscow street by a small coffee shop on a grey cold evening, wet pavement, shop lights. Nika (first image: tired young woman, faded dark-green hoodie, headphones around her neck, a backpack) hurries up late, a phone pressed to her ear, talking and rolling her eyes, waving one hand at him apologetically; {PAPIK_OUT} (second image) waits by the door holding two paper coffee cups, a patient crooked half-smile. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- avoid: 0.55 0.02 0.43 0.40
+- nika: 0.35 0.40
+- he: 0.70 0.40
+- time: day
+
+## v4: кадры, которые заменили v3
+
+Код `story/src/story/99_endings/jump_nika/` и `Edge*.cpp` стоит на новых кадрах ниже. Устаревшие v3-кадры (зонт, `party_enter`, `kuni_window`,
+`movie_home`, `irina_*`, мастерская Яры, `ticket`, `bag_shirt`, `nika_call`, `e_kkkk`, `e_*dawn/door/friday`) удалены вместе с файлами.
+`pinky` и `e_monitor` остались вспомогательными (`art/base/99_endings/jump_nika/`): это исходники правок `pinky_glass` и `e_monitor_morning`.
+
+### phone_kuni
+- gen: ref, 832x1216
+- world: house
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} Over-the-shoulder close-up of {PAPIK} (second image) holding a smartphone toward the viewer; on its glowing screen {KUNI} (first image, short puffed black sleeves with a white frill at the shoulder, bare forearms, no cuffs) stands full height, arms crossed, a small smile; a soft cool glow on his hand. The room is blurred. {HANDS} {NOTEXT} {IPHONE}
+- purpose: кадр «она на экране телефона, во весь рост»: 7.1, 7.2, 7.3, 7.7, эпилог 🐾
+- hair: hidden
+
+### yara_balcony_lamp
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/locations/apartment/apartment.webp docs/characters/yara/yara-full.png
+- prompt: New panel for the same anime manga. {STYLE} The balcony door and the desk of his apartment (first image) at night, one desk lamp, a blue helmet on the table with cat-ear stencils, an airbrush case open; Yara (second image, hands in blue paint) bends over it. Cold light of the apartment but warmer under the lamp. {HANDS} {NOTEXT}
+- yara: 0.66 0.25
+- time: night
+
+### yara_balcony_sandpaper
+7.5 «ну. мне тут до утра. шкурка, грунт, лак. не обязан, если что.»: она откинулась на стуле со шкуркой в руке и смотрит
+через стол на него. `yara_balcony_lamp` тем же кадром стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+- gen: edit yara_balcony_lamp
+- world: irl
+- refs: docs/characters/yara/yara-face.png
+- prompt: {EDIT_STYLE} The same balcony desk at night, the same lamp, the blue helmet, the open airbrush case, the bottles, the window and the light, the same girl in the same paint-stained work jacket and messy bun, in the same place in the frame. Change only her pose and face: she has sat back in the chair, away from the helmet, one hand resting on the table holding a folded sheet of grey sandpaper, the other hand rubbing the back of her neck; she looks up across the table straight at the viewer, tired but trying to look casual, a small crooked half smile, eyebrows slightly raised, as if she has just said "you don't have to stay". Her fingers still stained with blue paint. {HANDS} {NOTEXT}
+- yara: 0.66 0.25
+- time: night
+
+### yara_wrist
+7.5: «Она берёт его руку. Кладёт трафарет на запястье. Ведёт аэрографом» — кошка на запястье должна быть нарисована (QA 2026-11-12).
+- gen: ref, 1216x832
+- world: irl
+- refs: yara_balcony_lamp docs/characters/yara/yara-full.png
+- prompt: New panel for the same anime manga, same style and the same desk lamp light as the first image. Close-up on the desk under the lamp: Yara (second image, short dark hair in a bun, paint-stained jacket, blue paint on her fingers) holds a young man's bare forearm flat on the desk with one hand (his black hoodie sleeve is rolled up to the elbow, a silver watch on that wrist pushed up out of the way) and with the other hand sprays with a small airbrush pen through a paper stencil laid on the inside of his wrist; under the stencil a tiny blue cat silhouette is already visible on his skin. Her face is close, concentrated, lips pursed as if blowing on the paint. Only his forearm and hand are visible from him, nothing else of him. Exactly two of her hands and one of his. {NOTEXT}
+- avoid: 0.02 0.02 0.40 0.35; 0.54 0.04 0.30 0.40
+- yara: 0.68 0.24
+- papik: 0.06 0.04
+- time: night
+
+### yara_wrist_stencil
+7.5: трафарет уже на запястье, краски ещё нет — игрок держит руку неподвижно (`gesture::Hold`), пока она красит.
+- frozen: выровнен по `yara_wrist` и вклеен в него только по запястью, трафарету и аэрографу (`tools/art/merge_frame.py data/img/99_endings/jump_nika/yara_wrist.webp data/img/99_endings/jump_nika/yara_wrist_stencil.webp 0.3 0.3 0.55 0.65`): иначе комната дрожит при смене кадров
+- gen: edit yara_wrist
+- world: irl
+- prompt: {EDIT_STYLE} The paper stencil stays EXACTLY where it is in the input image: the same place on his wrist, the same size, the same shape and angle, nothing about it moves. One change only: there is no blue paint on his skin and none on the paper stencil yet: the stencil on the inside of his wrist is clean white paper with the small cat-shaped hole cut in it, his bare skin shows through the hole, no blue cat yet. The airbrush pen is held just above it, about to spray. Keep exactly the same: Yara, her face, her hands, the blue paint on her fingers, his forearm, the watch, the desk, the lamp and its light, the camera and the framing. Exactly two of her hands and one of his. {NOTEXT}
+- avoid: 0.02 0.02 0.40 0.35; 0.54 0.04 0.30 0.40
+- yara: 0.68 0.24
+- papik: 0.06 0.04
+- time: night
+
+### yara_wrist_mist
+Кадр трафарета (`gesture::Hold.frames`): пол-дела — синий туман над трафаретом, кошка только проступает.
+- frozen: выровнен по `yara_wrist` и вклеен в него только по запястью, трафарету и аэрографу (`tools/art/merge_frame.py data/img/99_endings/jump_nika/yara_wrist.webp data/img/99_endings/jump_nika/yara_wrist_mist.webp 0.3 0.3 0.55 0.65`): иначе комната дрожит при смене кадров
+- gen: edit yara_wrist
+- world: irl
+- prompt: {EDIT_STYLE} The paper stencil stays EXACTLY where it is in the input image: the same place on his wrist, the same size, the same shape and angle, nothing about it moves. One change only: the paint is half done: a fine blue mist sprays from the airbrush pen onto the paper stencil on his wrist, the small cat shape under it only faintly visible, pale and patchy blue. Keep exactly the same: Yara, her face, her hands, his forearm, the watch, the desk, the lamp and its light, the camera and the framing. Exactly two of her hands and one of his. {NOTEXT}
+- avoid: 0.02 0.02 0.40 0.35; 0.54 0.04 0.30 0.40
+- yara: 0.68 0.24
+- papik: 0.06 0.04
+- time: night
+
+### papik_wrist_blush
+7.5 «…не дыши. Не дыши, блять.»: his face as Yara blows on the paint on his wrist; the thought hung under her close-up with
+nobody's face in the frame (full-w8-H p54, romantichka: «ждала его красного лица и капли пота»).
+- gen: ref, 1216x832
+- world: irl
+- refs: yara_balcony_lamp docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} Close-up, head and shoulders, of {PAPIK_IRL} (second image), a black zip hoodie open over the white tank top, sitting at the desk by the balcony door of his flat at night (first image), lit warmly from below by the brass desk lamp, the dark balcony window with blurred city lights behind him. He holds his breath and does not move: lips pressed tight, shoulders stiff, eyes looking down at his own wrist below the frame, a strong red manga blush across his cheeks and the tips of his ears, one large hand-inked teardrop sweat drop with a white highlight by his temple, a few short tension lines by his head, drawn with a pen. Only his head and shoulders, no hands in the frame. {NOTEXT}
+- avoid: 0.30 0.10 0.40 0.60; 0.39 0.18 0.23 0.40
+- papik: 0.50 0.44
+- time: night
+
+### yara_sofa
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/locations/apartment/apartment.webp docs/characters/yara/yara-full.png
+- prompt: New panel for the same anime manga. {STYLE} His apartment at dawn: Yara (second image) asleep on the sofa under a man's dark jacket, one paint-stained hand hanging down; on the table a sanded blue helmet; the window light is pale. {HANDS} {NOTEXT}
+- time: morning
+
+### nika_kitchen_moscow
+Эпилог 🪂 Ника: признание про Куню — уже в Москве, вживую, у неё на кухне (раньше был созвон из его квартиры = дыра).
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/characters/nika/nika-full.png docs/characters/owner/papik-irl-full.png
+- prompt: {IRL7} A small rented Moscow kitchen at night, a window with cold city lights, a kettle, two mugs on a small table. Nika (first image: tired young woman, faded dark-green hoodie, headphones around her neck) sits at the table close beside {PAPIK_IRL} (second image, open black zip hoodie over a white tank top), turned to him, listening seriously; he looks down at his hands. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- avoid: 0.02 0.02 0.45 0.30
+- time: night
+- nika: 0.3 0.37
+- papik: 0.66 0.35
+
+### e_tell_phone
+Эпилог 🪂 Ника: «Он рассказывает всё» — показано, а не одной подписью (w1 H R2): его рука двигает к ней по столу телефон, её руки держат кружку.
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: nika_kitchen_moscow 05_finale/01_invitation/phone_hand
+- prompt: {IRL7} Close-up of the small table of the Moscow kitchen at night from the first image (the same two mugs, the kettle, the cold city lights in the window blurred behind). A man's hand with a silver wristwatch on the wrist (only the hand and forearm, the sleeve of a black zip hoodie) slowly slides the black smartphone from the second image across the table towards the other side, screen up and dark. On the far side of the table, at the edge of the frame, a young woman's hands in the sleeves of a faded dark-green hoodie rest around a mug. No faces. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.40 0.55 0.30 0.30
+
+### e_tell_nika
+Эпилог 🪂 Ника: она слушает признание (w1 H R2). Её лицо, крупно, молча; потом её «…ты хочешь сказать, что я научила твою нейронку говорить «нет»?».
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: nika_kitchen_moscow docs/characters/nika/nika-face.png
+- prompt: {IRL7} Close-up, head and shoulders, of Nika from the first and second images (tired young woman, messy dark hair, faded dark-green hoodie, headphones around her neck) at the small Moscow kitchen table at night, the cold city lights in the window blurred behind her, the warm ceiling lamp above. She listens to someone out of the frame on the right: eyes wide, brows slowly rising, lips slightly parted, one hand frozen halfway to her mug, a dawning disbelief that is about to turn into a crooked half smile. {HANDS} {NOTEXT}
+- avoid: 0.12 0.12 0.28 0.80; 0.28 0.28 0.12 0.21
+- nika: 0.34 0.41
+
+### e_tell_nika_blush
+Эпилог 🪂 Ника, «…ладно. вы мне обе нравитесь.»: она принимает это не гладко — смущается (full-w8-H p44, оба читателя:
+«ни румянца, ни смущения»).
+- gen: edit e_tell_nika
+- world: irl
+- prompt: {EDIT_STYLE} Change only her face: a soft pink-red manga blush across her cheeks and the bridge of her nose, one small hand-inked sweat drop with a white highlight by her temple, her eyes glancing aside and down, away from the person on the right, a shy crooked half smile she tries to hide. Keep exactly as they are: her hair, the hoodie, the headphones, her hand, the kitchen, the window, the lamp, the light, the composition. {HANDS} {NOTEXT}
+- avoid: 0.30 0.10 0.40 0.55
+- nika: 0.50 0.35
+- time: night
+
+### e_selfie_kiss
+Эпилог 🪂 Ника: селфи «на память» — он целует её в щёку, она соглашается. На самом деле фото уйдёт маме (автор 2026-11-19).
+- gen: ref, 1216x832
+- phone: none
+- world: irl
+- time: night
+- refs: nika_kitchen_moscow docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png
+- prompt: {IRL7} A selfie photo taken with a smartphone camera from his outstretched arm, slightly from above, in the same small Moscow kitchen at night as in the first image (the cold city lights in the window blurred behind, the warm ceiling lamp, the kettle). Two heads close together filling the frame: Nika (second image: tired young woman, messy dark hair, faded dark-green hoodie, headphones around her neck) looks into the camera with a crooked embarrassed half smile and a soft blush, eyes half rolled up in mock annoyance; {PAPIK_IRL} (third image, open black zip hoodie over a white tank top) kisses her on the cheek, eyes closed, his face pressed to her cheek. His one arm goes out of the frame towards the camera, no phone visible. Exactly two people. {HANDS} {NOTEXT}
+- avoid: 0.02 0.02 0.30 0.30
+- nika: 0.44 0.40
+- papik: 0.63 0.32
+
+### e_phone_mom_moscow
+Эпилог 🪂 Ника: он отправляет селфи маме, «Мы рады за тебя.» Его рука с телефоном — уже на её московской кухне.
+- gen: edit 05_finale/01_invitation/phone_hand
+- world: irl
+- prompt: {EDIT_STYLE} Change only the out-of-focus background behind the hand and the phone: now it is a small rented Moscow kitchen at night, blurred, a window with cold city lights, a warm ceiling lamp, a kettle and two mugs on a small table. Keep exactly as they are: the black smartphone, its blank dark screen, its place and size, the hand holding it, the wristwatch, the light on the hand, the composition. {NOTEXT} {IPHONE}
+- avoid: 0.40 0.15 0.21 0.60
+- screen: 0.413 0.165 0.185 0.565
+- time: night
+
+### nika_holds_phone
+Эпилог 🪂 Ника: «Она берёт телефон. Долго смотрит на экран» — Куня на экране смотрит на Нику.
+- gen: ref, 1216x832
+- world: irl
+- refs: nika_kitchen_moscow 05_finale/01_invitation/phone_irl_kuni docs/characters/nika/nika-face.png
+- prompt: {IRL7} The same Moscow kitchen at night as in the first image. Over-the-shoulder shot from behind Nika (third image: messy dark hair, faded dark-green hoodie, headphones around her neck): we see the side of her face and her two hands holding a black smartphone upright, its screen facing US, the viewer. On the flat glowing screen, drawn INSIDE the screen glass like a video and nowhere outside it, the small catgirl maid from the second image raises one hand in a shy hello. Nothing floats above the phone, no hologram. Only Nika in the frame, exactly two hands. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.02 0.02 0.40 0.30
+- time: night
+- nika: 0.78 0.15
+
+### ep_party_yara
+- gen: ref, 1216x832
+- world: irl
+- refs: docs/locations/barsuk/barsuk.webp docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-full.png docs/characters/irina/irina-face.png
+- prompt: New panel for the same anime manga. {STYLE} Barsuk's living room (first image): the girls lead Yara (second image, paint on her hands) away to the kitchen, the guys clap {PAPIK_IRL} (third image) on the shoulder, he smiles with a tight forced smile and holds a glowing smartphone in his other hand. Irina (fourth image: {IRINA}; a dark grey jacket) in the doorway with a coffee looks away. {HANDS} {NOTEXT} {IPHONE}
+
+### m_white_door
+- gen: edit 99_endings/skull/m_cat_leaves
+- prompt: Replace the empty wall section with a plain white door with a small chalk sun drawn on it; no cat in the frame, nobody in the hall. Calm, uncanny.
+
+### nika_holds_phone_pink
+After the cabinet: pink ends on the screen (Moment::KUNI_KEPT_PINK_HAIR).
+- gen: edit nika_holds_phone
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- world: irl
+- avoid: 0.02 0.02 0.40 0.30
+- time: night
+- nika: 0.78 0.15
+
+### nika_holds_phone_conf
+Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (05_finale/08_morning/conf_kitchen is the reference).
+- gen: edit nika_holds_phone
+- refs: 05_finale/08_morning/conf_kitchen
+- prompt: {EDIT_STYLE} Change ONLY the small drawn girl on the phone screen: she now wears her own look exactly as in the second image: a loose cropped black t-shirt, bare belly, a short black pleated skirt, black over-the-knee socks, the golden bell on her choker, no maid dress and no headband. Everything outside the phone screen stays exactly the same. {HANDS} {IPHONE}
+- world: irl
+- avoid: 0.02 0.02 0.40 0.30
+- time: night
+- nika: 0.78 0.15
+
+### nika_holds_phone_conf_pink
+- gen: edit nika_holds_phone_conf
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- world: irl
+- avoid: 0.02 0.02 0.40 0.30
+- time: night
+- nika: 0.78 0.15
+
+### e_cat_leaves_morning
+💀 and 🪂 Ника: the cat leaves in the same morning as e_lid_close_morning / e_monitor_morning; the night e_cat_leaves_irl
+in the middle of a morning beat read as another day (w1 I#10).
+- gen: edit e_cat_leaves_irl
+- world: irl
+- refs: 99_endings/baby/e_lid_close_morning
+- prompt: {EDIT_STYLE} The same room, the same cat walking out through the same open door, the same camera. Change only the light: it is the warm golden morning of the second image: low sun through the window on the left, a pale morning sky and sunlit buildings outside instead of the night, warm light on the walls, the chair, the desk and the bed; the computer fans glow only faintly, warm white, not blue (full-w8-F: blue here, warm on the frames before). {NOTEXT}
+- time: morning
+- screen: 0.25 0.25 0.40 0.34
+
+## full-w8-I2
+
+### phone_hand_dusk
+💀 Friday 19:58 after the deletion: on phone_hand a monitor glowed blue in the room behind the phone, right after «монитор гаснет» (full-w8-I2 p49).
+- gen: edit 05_finale/01_invitation/phone_hand
+- world: irl
+- prompt: {EDIT_STYLE} Change only the out-of-focus room behind the phone: there is NO glowing monitor and NO bluish screen light anywhere in it; the flat is dim in the early evening, lit only by a warm lamp and the grey-blue dusk from the window. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, {BLANKSCREEN}. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.41 0.15 0.20 0.62
+- screen: 0.428 0.195 0.167 0.53
+- time: evening
+
+## 7.8–7.9 гостевая поездка к Нике и ночь в Москве (WP4, 2026-12-03)
+
+Комната Ники — та же съёмная комнатка, что в `e_laptop_meow_moscow` (узкая кровать вдоль стены под окном, столик с
+ноутбуком у изголовья, худи на стуле): в гостях он засыпает там одетым, после переезда это их первая ночь. В гостях на
+нём чёрная рубашка (Куня: «Чёрную рубашку возьми»), в эпилоге — домашний IRL-вид (худи нараспашку поверх майки).
+
+### e_nika_room_pull
+Эпилог 🪂 Ника, первая ночь насовсем: её инициатива — тянет его за шнурок худи; оба одеты.
+- purpose: она хочет и показывает это первой
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_laptop_meow_moscow docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png
+- prompt: {IRL7} The same small rented Moscow room as in the first image (the narrow bed along the wall under the window, the small desk with the closed laptop), at night: the window dark with city lights, a warm small desk lamp. Nika (second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, faded oversized dark-green hoodie) sits on the edge of the narrow bed and looks up at him with a sly warm half-smile and a soft blush, pulling him down towards her by the drawstring of his hoodie; {PAPIK_IRL} (third image, an open black zip hoodie over the white tank top, grey sweatpants) stands in front of her, bending down to her, a flustered smile, a light blush. Both fully dressed. On the desk a smartphone lies screen up, softly glowing ({IPHONE}). No cat. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- shows: она тянет его за шнурок худи; телефон на столе светится
+- avoid: 0.02 0.02 0.30 0.25
+- nika: 0.40 0.45
+- papik: 0.62 0.25
+
+### e_nika_phone_down
+Эпилог 🪂 Ника: он сам кладёт телефон экраном вниз (её правило: экраном вниз — её нет).
+- purpose: Куня в курсе, он выключает её сам
+- gen: edit 05_finale/01_invitation/phone_down_bed
+- world: irl
+- time: night
+- refs: e_nika_room_pull
+- prompt: {EDIT_STYLE} Change the place and add a hand: the same black smartphone now lies FACE DOWN on the small wooden desk of the Moscow room of the second image, next to a closed laptop and a mug, at night in the warm light of a small desk lamp; a man's hand with a silver wristwatch on the wrist (the sleeve of a black zip hoodie) is just pressing it down with two fingers, the last thin line of light glowing out from under its edges. Out of focus behind: the narrow bed and the dark window with city lights. Keep the phone's back exactly: three lenses in a triangle, no logo. {HANDS} {NOTEXT} {IPHONE}
+- shows: телефон экраном вниз; его рука
+- avoid: 0.02 0.02 0.30 0.30
+
+### e_nika_pov_close
+Эпилог 🪂 Ника, ночь его глазами (автор 2026-12-03: длиннее, от первого лица, мужика в кадре нет; одеты — автор ретуширует). Её лицо близко, она ещё держит шнурок его худи: «только не ржи».
+- purpose: её лицо близко; она сомневается и хочет
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png
+- prompt: {IRL7} {POV} The same small rented Moscow room at night as in the first image (the narrow single bed along the wall under the window, the small desk with a low warm desk lamp, the dark window with blurred city lights). Nika is the girl of the second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear; she sits on the edge of the narrow bed in her faded oversized dark-green hoodie and looks up at the viewer from very close, a shy crooked half-smile, a soft blush, eyes a little unsure; her hand holds the drawstring of a black zip hoodie that enters from the bottom edge of the frame (his chest, only the bottom edge, no face). Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: её лицо близко, смотрит на него; держит шнурок худи
+- avoid: 0.40 0.14 0.24 0.40
+- nika: 0.51 0.36
+
+### e_nika_pov_kiss
+Ночь Ники его глазами: поцелуй, глаза закрыты, крупно.
+- purpose: первый поцелуй, тишина
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png e_nika_pov_close
+- prompt: {IRL7} {POV} The same small rented Moscow room at night as in the first image (the narrow single bed along the wall under the window, the small desk with a low warm desk lamp, the dark window with blurred city lights). Nika is the girl of the second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear; extreme close-up straight on, as if the camera were his lips: her face fills the frame, leaning in towards the viewer, eyes closed, lashes down, lips slightly parted just in front of the camera, a deep blush, her bob falling forward around her face; behind her only the dark blurred room and the warm lamp glow. NO second face, NO male face or profile, NO male head anywhere: the viewer is the camera. No hands in the picture. Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: поцелуй; её глаза закрыты
+- avoid: 0.12 0.05 0.65 0.90
+- nika: 0.47 0.45
+
+### e_nika_pov_hoodie
+Ночь Ники его глазами: снимает худи через голову и застревает в нём («бля. застряла.»); под ним чёрный спортивный топ.
+- purpose: смешно и тепло: живая, неидеальная
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png e_nika_pov_close
+- prompt: {IRL7} {POV} The same small rented Moscow room at night as in the first image (the narrow single bed along the wall under the window, the small desk with a low warm desk lamp, the dark window with blurred city lights). Nika is the girl of the second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear; she sits on the narrow bed and pulls her faded dark-green hoodie off over her head and is stuck in it: her arms raised, her face hidden inside the hoodie up to the nose, only her mouth and chin showing in a laughing grimace, tufts of her bob sticking out; under the hoodie a plain black sports top and black shorts (clothed). Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: застряла в худи, лицо внутри; чёрный топ
+- avoid: 0.33 0.05 0.25 0.40
+- nika: 0.43 0.30
+
+### e_nika_pov_hands
+Ночь Ники его глазами: его руки держат её руки у неё на коленях, она сжимает их в ответ («можно?» — «нужно.»). (Руки на талии — gemini IMAGE_SAFETY.)
+- purpose: согласие: её рука держит его руки
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png e_nika_pov_close
+- prompt: {IRL7} {POV} The same small rented Moscow room at night as in the first image (the narrow single bed along the wall under the window, the small desk with a low warm desk lamp, the dark window with blurred city lights). Nika is the girl of the second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear; she sits cross-legged on the narrow bed facing the viewer in a plain black sports top and black shorts, the green hoodie thrown on the bed beside her; the viewer's two hands (the watch on his LEFT wrist, the gold bracelet on his RIGHT) enter from the bottom of the frame and hold both of her hands on her knees, and she squeezes them back; her face is in the upper part of the frame, looking at the viewer, a soft serious look and a blush. Exactly one person in the picture plus his two hands. {HANDS} {NOTEXT}
+- shows: его руки держат её руки; она сжимает
+- avoid: 0.38 0.12 0.24 0.38
+- nika: 0.50 0.30
+
+### e_nika_pov_lying
+Ночь Ники его глазами: она лежит на спине на узкой кровати, смотрит вверх на него: «а если я не такая… как ты себе придумал?».
+- purpose: её страх «пикми»: увидит ли он её настоящую
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png e_nika_pov_close
+- prompt: {IRL7} {POV} The same small rented Moscow room at night as in the first image (the narrow single bed along the wall under the window, the small desk with a low warm desk lamp, the dark window with blurred city lights). Nika is the girl of the second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear; seen from directly above: she LIES ON HER BACK on the narrow bed, her head on the pillow, her bob spread messily over it, in a plain black sports top, both her own hands up by her face on the pillow, looking up at the viewer, unsure and open at once, a faint vulnerable smile, a blush. The viewer's two hands lean on the mattress on both sides of her shoulders, entering from the bottom corners (the watch on his LEFT wrist, the gold bracelet on his RIGHT wrist). Exactly four hands in the picture: her two and his two; no other arms. Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: лежит на спине, смотрит вверх; держит его предплечье
+- avoid: 0.36 0.24 0.22 0.30
+- nika: 0.47 0.40
+
+### e_nika_pov_lamp
+свет: его рука выключает настольную лампу («свет выруби. придурок.», автор 2026-12-04: в постели она стесняшка).
+- purpose: щёлк, темно
+- gen: edit e_nika_pov_lying
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} The same room and the same first-person view, but turned to the small desk beside the bed: a close-up of the low warm desk lamp, and the viewer's hand (the silver watch on his LEFT wrist, a dark sleeve) reaching in from the bottom and pressing its switch. No girl in the frame. Short manga motion lines at his fingers on the switch. {HANDS} {NOTEXT}
+- shows: рука на выключателе лампы
+
+### e_nika_pov_lying_dark
+лампа выключена: она лежит, теперь лица почти не видно, только холодный свет города из окна.
+- purpose: в темноте ей смелее
+- gen: edit e_nika_pov_lying
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} The same picture, the same girl, pose and camera, but the desk lamp is now switched OFF: the room is dark, lit only by the cold dim blue light of the city through the window; deep blue night shadows, her face softly lit from the side, her hands slipping down from her face to her collarbones, a shy small smile, still blushing. {HANDS} {NOTEXT}
+- shows: она в темноте, руки соскользнули с лица
+
+### e_nika_pov_after_dark
+после: тот же кадр, лампа так и выключена (свет вырубили до того).
+- purpose: после, в темноте
+- gen: edit e_nika_pov_after
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} The same picture, the same girl, pose and camera, but the desk lamp is switched OFF: the room is dark, lit only by the cold dim blue city light through the window, deep blue night shadows; everything else stays the same. {NOTEXT}
+- shows: после, лампа выключена
+
+### e_nika_pov_fingers
+Ночь Ники его глазами: немой кадр — пальцы переплетены на простыне у её волос.
+- purpose: немая пауза: близость без слов
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png e_nika_pov_close
+- prompt: {IRL7} {POV} Close-up on the sheet of the same narrow bed as in the first image, in the dark now (the lamp is switched off): only the cold dim blue city light through the window: exactly TWO hands: HER small slim pale hand (short plain nails, no watch, no bracelet) coming from the right, palm up on the pillow, and ONE hand of the viewer (his LEFT hand with the silver watch, a dark sleeve) coming from the bottom left, their fingers laced together between each other. NO second hand of his, no bracelet, pressed into the pillow beside a few strands of her dark ash-brown hair. No faces. {HANDS} {NOTEXT}
+- shows: пальцы переплетены на подушке у её волос
+- avoid: 0.30 0.20 0.45 0.65
+
+### e_nika_pov_after
+Ночь Ники его глазами, после: её лицо на подушке рядом, одеяло до плеч («кровать узкая.»).
+- purpose: после: тихо, тепло, её колкость
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png e_nika_pov_close
+- prompt: {IRL7} {POV} The same small rented Moscow room at night as in the first image (the narrow single bed along the wall under the window, the small desk with a low warm desk lamp, the dark window with blurred city lights). Nika is the girl of the second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear; the viewer lies on his side on the same narrow bed: her face is on the same pillow very close, turned to him, the blanket pulled up to her bare shoulders (black sports-top straps visible), her bob tousled, eyes half-open and sleepy, a lopsided teasing smile; the desk lamp behind her even lower. Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: её лицо на подушке рядом; одеяло до плеч
+- avoid: 0.38 0.24 0.32 0.45
+- nika: 0.54 0.48
+
+### e_nika_pov_sleep
+Ночь Ники его глазами: она спит у него на предплечье, в окне город — пауза перед утром.
+- purpose: пауза перед утром
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/characters/nika/nika-face.png docs/characters/owner/papik-irl-full.png e_nika_pov_close
+- prompt: {IRL7} {POV} The same small rented Moscow room at night as in the first image (the narrow single bed along the wall under the window, the small desk with a low warm desk lamp, the dark window with blurred city lights). Nika is the girl of the second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear; a wider calm view from the pillow: she sleeps curled up under the blanket with her head on the viewer's bare forearm (the silver watch on his LEFT wrist) that enters from the bottom edge, her face peaceful, mouth slightly open; the lamp is off now, only the cold blue city light from the window over the narrow bed. Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: спит у него на предплечье; лампа выключена; город в окне
+- avoid: 0.34 0.24 0.30 0.44
+- nika: 0.48 0.48
+
+### e_nika_phone_ask
+Эпилог 🪂 Ника, ALONG: он спрашивает Куню «до утра — экраном вниз. хорошо?»; она отвечает с телефона (её не рисуем: кадр
+эпилога, без близнецов `_pink`/`_conf`).
+- purpose: Куня в курсе и отпускает сама
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: e_nika_room_pull docs/props/iphone/iphone-back.webp
+- prompt: {IRL7} Close-up in the same small Moscow room at night as in the first image, the warm small desk lamp, the dark window with city lights blurred behind. A man's hand with a silver wristwatch on the wrist (the sleeve of a black zip hoodie) holds a black smartphone screen towards the viewer at chest height; the screen glows softly, plain and empty ({IPHONE}). Out of focus in the background: the edge of the narrow bed and a faded dark-green hoodie sleeve of someone sitting on it, waiting. No faces. {HANDS} {NOTEXT}
+- shows: его рука с телефоном экраном к нам; ночь у Ники
+- avoid: 0.33 0.1 0.34 0.72
+
+### e_train_earbud
+Эпилог 🪂 Ника, ALONG: день отъезда насовсем, «она с ним: в кармане, в одном наушнике».
+- purpose: Куня едет с ним, показана наушником, а не картинкой
+- gen: ref, 1216x832
+- world: irl
+- time: morning
+- refs: 05_finale/05_moscow_visit/train_back_night docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} Inside a Russian long-distance train carriage in the bright morning: sunlit fields and birch trees blur past the window. The young man from the first image (dark chestnut-brown undercut hair, brown eyes, a black jacket open over a white tank top) sits by the window, seen in profile from the side, a single white wireless earbud in his ear (only one), smiling a little as if listening to someone; a small sports bag on the seat beside him, the black smartphone peeking out of his jacket pocket ({IPHONE}). Only him in the foreground. {HANDS} {NOTEXT}
+- shows: поезд утром; он у окна с одним наушником
+- avoid: 0.02 0.02 0.40 0.30
+- papik: 0.55 0.35

@@ -1,18 +1,18 @@
 """Chroma-key cutout of a sprite: a flat green (#00FF00) background -> alpha, despilled, trimmed, scaled to a height.
 
 The white-background floodfill of generate.py (`cutout`) leaves a white rim between thin hair strands and white islands
-it cannot reach (between the legs): reader wave 3 E #1 / F #1 on `edge/kuni_corridor`. For a sprite with loose hair ask
+it cannot reach (between the legs): reader wave 3 E #1 / F #1 on `03_memory/04_edge/kuni_corridor`. For a sprite with loose hair ask
 gemini to repaint only the background flat green, then cut it out here:
 
-    python3 -I tools/art/chroma_key.py green.png data/img/edge/kuni_corridor.webp 1188
+    python3 -I tools/art/chroma_key.py green.png data/img/03_memory/04_edge/kuni_corridor.webp 1188
 
 `--largest` keeps only the biggest solid piece of the sprite: gemini leaves faded "afterimages" of a swung bat beside
-the figure (ch4/foe_laziness_windup), half green, so the key makes them half transparent instead of gone.
+the figure (02_world/02_workshop/foe_laziness_windup), half green, so the key makes them half transparent instead of gone.
 
-    python3 -I tools/art/chroma_key.py --largest green.png data/img/ch4/foe_laziness_windup.webp 1200
+    python3 -I tools/art/chroma_key.py --largest green.png data/img/02_world/02_workshop/foe_laziness_windup.webp 1200
 
 `--keep-frame` keeps the whole canvas instead of trimming it to the sprite: the frames of one animation, generated on
-one canvas size (ch4/clicker_papik and clicker_papik_punch_right), stay aligned.
+one canvas size (02_world/02_workshop/clicker_papik and clicker_papik_punch_right), stay aligned.
 """
 import sys
 from collections import deque

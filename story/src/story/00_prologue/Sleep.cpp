@@ -3,8 +3,7 @@
 // and a bridge page says that what follows is her world: he is still at the monitor, the same night is seen through her eyes.)
 #include "Scenes.h"
 #include "Screens.h"
-#include "story/images/Ch1.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 
@@ -71,7 +70,7 @@ Scene<> prSleep() {
     co_await narrate("А он всё там же. Ничего не изменилось.", Point { 0.27f, 0.1f }, 0.46f);   // wider and up: seven English lines reached his brow (w22 a); a column left of his head, as in English (w16 a)
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::prologue::world_grows, .focus = { 0.15f, 0.4f }, .zoom = 2.f });
     co_await narrate("Кроме одного: дальше мир — её глазами.", Point { 0.6f, 0.88f });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch1::dining, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::prologue::dining, .focus = { 0.5f, 0.45f } });
     co_await narrate("Не сон и не симуляция. Так она видит то, что есть.", Point { 0.8f, 0.12f });
     // the man at the table is the one at the monitor, as she sees him (w7a p35: «узнать его можно только по подписи»)
     co_await narrate("И его в нём. Таким, каким его видит она.", Point { 0.2f, 0.88f });

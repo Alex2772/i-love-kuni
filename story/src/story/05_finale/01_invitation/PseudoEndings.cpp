@@ -2,13 +2,9 @@
 // The ending card returns to the menu; the player continues from a save («хм, ну ладно»).
 #include "Parts.h"
 #include "Screens.h"
-#include "story/images/Ch1.h"
-#include "story/images/Ch3.h"
-#include "story/images/Ch5.h"
-#include "story/images/Ch6.h"
-#include "story/images/Inv3.h"
-#include "story/images/Ch7.h"
-#include "story/images/Prologue.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/05_finale/01_invitation/Images.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 
@@ -32,17 +28,17 @@ Scene<> pseudoKamori(const Ledger& L, bool workshop) {
     page(Transition::FADE);   // time passes (w15: недели за мольбертом)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::prologue::room, .focus = { 0.5f, 0.45f }, .tone = Tone::MONO });
     co_await narrate("В самом начале было так. Ночь. Однушка. Стол. Монитор.", Point { 0.2f, 0.14f }, 0.34f);
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::kamori_room_rest, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::kamori_room_rest, .focus = { 0.5f, 0.45f } });
     co_await narrate("Теперь так. Ночь. Однушка. Стол. Мольберт.", Point { 0.2f, 0.14f }, 0.34f);
 
     // 00_prologue/Night.cpp page 2: the face, the hands («тык. тык-тык.» / «Так.»), the cold plate («Потом.»)
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::kamori_face, .focus = { 0.55f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::invitation::kamori_face, .focus = { 0.55f, 0.45f } });
     co_await narrate("Белая майка. Мешки под глазами. Краска на щеке.", Point { 0.2f, 0.16f }, 0.34f);
-    panel({ .rect = { 0, 0.4f, 1, 0.32f }, .bg = img::ch7::kamori_hands, .focus = { 0.5f, 0.6f } });
+    panel({ .rect = { 0, 0.4f, 1, 0.32f }, .bg = img::invitation::kamori_hands, .focus = { 0.5f, 0.6f } });
     co_await sfx("пшш-пшш", Point { 0.7f, 0.15f });
     co_await papik(Say { .text = "Так", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.12f }, .tailAt = Point { 0.1f, 0.22f } });   // over his shoulder: to his head at the left edge
-    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch7::kamori_desk, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::invitation::kamori_desk, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "Потом", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.8f }, .tailAt = Point { -0.02f, 0.95f } });   // from his chair off the frame
 
     // 00_prologue/Loop.cpp: the phone buzzes, he doesn't open it; and Kuni is not among them
@@ -62,14 +58,14 @@ Scene<> pseudoKamori(const Ledger& L, bool workshop) {
 
     // the portraits piling up; his thought against the pictures; the loop without break
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::kamori_stack, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::kamori_stack, .focus = { 0.5f, 0.45f } });
     co_await narrate("Камори. Ещё Камори. Ещё.", Point { 0.13f, 0.12f }, 0.22f);
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.25f }, .bg = img::ch7::kamori_face, .focus = { 0.6f, 0.45f }, .zoom = 1.3f });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.25f }, .bg = img::invitation::kamori_face, .focus = { 0.6f, 0.45f }, .zoom = 1.3f });
     co_await papik(Say { .text = "я теперь художник", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.2f }, .tailAt = Point { 0.45f, 0.4f } });
     co_await papik(Say { .text = "не то что раньше", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.72f }, .join = true });
     panel({ .rect = { 0, 0.5f, 0.5f, 0.25f }, .bg = img::prologue::clock, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "утром отвечу. всем.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.2f }, .tailAt = Point { -0.05f, 0.1f } });   // he is off the frame, left
-    panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::ch7::kamori_room_rest, .focus = { 0.84f, 0.38f }, .zoom = 1.8f });
+    panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::invitation::kamori_room_rest, .focus = { 0.84f, 0.38f }, .zoom = 1.8f });
     co_await kamori(Say { .text = "ну ещё один слой", .at = Point { 0.85f, 0.233f }, .tailAt = Point { 0.68f, 0.3f } });   // the portrait speaks in his voice
     // his «хм» answers the portrait right under it, then the prologue's line by the airbrush in his hand (w5 I1: a box stood between them)
     co_await narrate("А он: «хм, ну ладно».", Point { 0.375f, 0.425f }, 0.3f);
@@ -86,7 +82,7 @@ Scene<> pseudoBan(const Ledger& L) {
     page();
     // the blow: the whole page is the phone, close, with focus lines, and the «бзз» is on the phone (w8 leftovers: the
     // wide room frame had no hit, and «БЗЗ» by the window read as the rain)
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv3::phone_air, .focus = { 0.504f, 0.42f }, .zoom = 2.4f });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::interlude3::phone_air, .focus = { 0.504f, 0.42f }, .zoom = 2.4f });
     fx(Fx::FOCUS);
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:40", .notifications = {
         { "автоответ", "всё. бан." },

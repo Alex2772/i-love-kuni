@@ -2,7 +2,7 @@
 // остаться; «остаться» is blocked at daughter ≥ 6).
 #include "story/02_world/01_wedding/Scenes.h"
 #include "story/01_meeting/03_list/Common.h"
-#include "story/images/Ch4.h"
+#include "story/02_world/02_workshop/Images.h"
 
 using namespace kn;
 
@@ -11,21 +11,21 @@ namespace story {
 namespace {
 
 /// The answer page: the back seat, then the rear-view mirror (Irina sees everything) or a close-up of the lap.
-void seat() { panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch4::car_lap, .focus = { 0.5743f, 0.6845f }, .zoom = 1.5847f, .ignoreValidationErrors = true }); }   // his lines over her: checked by the author (2026-11-30)
-void mirror() { panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::mirror_brow, .focus = { 0.5f, 0.5f } }); }
-void lapCloseUp() { panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch4::car_lap, .focus = { 0.48f, 0.45f }, .zoom = 1.6f }); }   // his head stays in: his lines are here too
+void seat() { panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::workshop::car_lap, .focus = { 0.5743f, 0.6845f }, .zoom = 1.5847f, .ignoreValidationErrors = true }); }   // his lines over her: checked by the author (2026-11-30)
+void mirror() { panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::mirror_brow, .focus = { 0.5f, 0.5f } }); }
+void lapCloseUp() { panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::car_lap, .focus = { 0.48f, 0.45f }, .zoom = 1.6f }); }   // his head stays in: his lines are here too
 
 Scene<> back() {
     // still on his lap, then sitting up beside him (the lap frame under «сажает обратно» showed her lying on him, reader
     // review w1-C), then the beat itself: her face, sulking with gloom lines (w8 leftovers: three equal strips and no
     // face for how it lands), beside Irina's mirror (right first, manga order)
-    panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::ch4::car_lap, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });   // his face and her head both in the low strip
+    panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::workshop::car_lap, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });   // his face and her head both in the low strip
     co_await papik(Say { .text = "Давай. Сядь нормально.", .at = Point { 0.8f, 0.42f }, .width = 0.2f, .tailAt = Point { 0.52f, 0.2f } });   // a column, not a strip (w20 c, two readers)
-    panel({ .rect = { 0, 0.28f, 1, 0.36f }, .bg = img::ch4::car_back, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });
-    panel({ .rect = { 0.45f, 0.64f, 0.55f, 0.36f }, .bg = img::ch4::car_back_gloom, .focus = { 0.8f, 0.32f }, .zoom = 2.4f });
+    panel({ .rect = { 0, 0.28f, 1, 0.36f }, .bg = img::workshop::car_back, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });
+    panel({ .rect = { 0.45f, 0.64f, 0.55f, 0.36f }, .bg = img::workshop::car_back_gloom, .focus = { 0.8f, 0.32f }, .zoom = 2.4f });
     co_await beat();   // a click to look at her face: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
     // the brow comes down, disappointed: drawn, no narration («В зеркале бровь Ирины опускается. Разочарованно.» is cut)
-    panel({ .rect = { 0, 0.64f, 0.45f, 0.36f }, .bg = img::ch4::mirror_brow_down, .focus = { 0.55f, 0.4f }, .zoom = 1.4f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.64f, 0.45f, 0.36f }, .bg = img::workshop::mirror_brow_down, .focus = { 0.55f, 0.4f }, .zoom = 1.4f, .ignoreValidationErrors = true });
 }
 
 Scene<> tease() {
@@ -60,7 +60,7 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
     page(Transition::FADE);   // time passes (w15: обратно, после кружка)
     // the rects are literals in each branch (no `purr ? a : b`): the editor hardcodes only literals
     const auto purr = KN_WHY(L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP));
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch4::car_lap, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::workshop::car_lap, .focus = { 0.5f, 0.5f } });
     // co_await narrate("Обратно. Ирина гонит по просёлку.", Point { 0.87f, 0.28f }, 0.22f);   // a column, not a strip (w20 c reader)
     // the pothole, then her soft landing on his lap: one hard «БАМ» for a head on knees read too rough (reader wave w8-C)
     co_await sfx("трях!", Point { 0.814f, 0.1677f });   // over the window: the car jolts
@@ -72,24 +72,24 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
     // no sound here: a second «БАМ» under «тсс. я сплю.» read as a second pothole mid-talk (reader wave w8-C, both readers)
     // Irina's brow (left) has no narration: «В зеркале заднего вида Ирина поднимает бровь.» is cut
     if (purr) {
-        panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.33f }, .bg = img::ch4::car_lap, .focus = { 0.47f, 0.42f }, .zoom = 1.6f });
+        panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.33f }, .bg = img::workshop::car_lap, .focus = { 0.47f, 0.42f }, .zoom = 1.6f });
         // her tails go down to her head on his lap, not to his head (reader waves w2-C, w3-C, п. 3); his line beside his head
         co_await kuni(Say { .text = "я сплю", .at = Point { 0.8f, 0.175f }, .width = 0.4f, .tailAt = Point { 0.63f, 0.72f } });   // lower, by his arm over her: from the top corner the tail ran through his face down to her (layout pass 2)
         co_await papik(Say { .text = "Ты не спишь", .at = Point { 0.275f, 0.525f }, .width = 0.36f, .tailAt = Point { 0.4125f, 0.3375f } });   // clearly under her line, left of his face; wider: «СПИ-ШЬ» broke (layout pass 2)
         co_await kuni(Say { .text = "тсс. я сплю.", .kind = BubbleKind::WHISPER, .at = Point { 0.075f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.85f } });
-        panel({ .rect = { 0, 0.42f, 0.5f, 0.33f }, .bg = img::ch4::mirror_brow, .focus = { 0.5f, 0.5f } });
-        panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::ch4::car_lap, .focus = { 0.3944f, 0.6358f }, .zoom = 1.6f });
+        panel({ .rect = { 0, 0.42f, 0.5f, 0.33f }, .bg = img::workshop::mirror_brow, .focus = { 0.5f, 0.5f } });
+        panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::workshop::car_lap, .focus = { 0.3944f, 0.6358f }, .zoom = 1.6f });
         soundLoop("kuni_nya", "kuni_purr_loop");
         co_await narrate("Она мурчит. Тихо, под шум мотора. Слышит только он. И Ирина.", Point { 0.16f, 0.6f }, 0.28f);   // wider, so shorter: the English column ran off the page bottom (layout pass 1)
     } else {
         // without the purr there is no bottom strip: the middle row takes the rest of the page
-        panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::ch4::car_lap, .focus = { 0.47f, 0.42f }, .zoom = 1.1f });
+        panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::workshop::car_lap, .focus = { 0.47f, 0.42f }, .zoom = 1.1f });
         // her tail at her head low in the frame, not his (w2-C)
         // his line up by his head, hers down by her head on his lap (w3-C: at the top both her tails went to his head)
         co_await papik(Say { .text = "Ты не спишь", .at = Point { 0.683f, 0.067f }, .tailAt = Point { 0.44f, 0.22f } });
         co_await kuni(Say { .text = "я сплю", .at = Point { 0.84f, 0.87f }, .width = 0.3f, .tailAt = Point { 0.619f, 0.8144f } });   // clearly higher and right: level with the whisper the order was a guess (w20 c, letterer and reader)
         co_await kuni(Say { .text = "тсс. я сплю.", .kind = BubbleKind::WHISPER, .at = Point { 0.22f, 0.93f }, .width = 0.42f, .tailAt = Point { 0.5169f, 0.8063f } });   // a clear gap from «я сплю»: a hair apart they read as one broken balloon (w16 c)   // half a bubble lower than «я сплю» (w20 c)
-        panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::ch4::mirror_brow, .focus = { 0.5f, 0.5f } });
+        panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::workshop::mirror_brow, .focus = { 0.5f, 0.5f } });
     }
 
     const auto blocked = KN_WHY(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::stayBlockedDaughter);

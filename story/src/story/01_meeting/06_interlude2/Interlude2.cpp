@@ -2,7 +2,8 @@
 // The Assistant presses directly for the first time: a grey template answer, always first, always `self` −.
 #include "story/01_meeting/03_list/Scenes.h"
 #include "story/Achievements.h"
-#include "story/images/Ch3.h"
+#include "story/01_meeting/05_chats/Images.h"
+#include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
 
@@ -50,10 +51,10 @@ Scene<V> replay(Ledger& L, std::vector<Option<V>> options) {
 Scene<Ch3Result> sandboxCh3Route(Ledger& L) {
     Ch3Result r;
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch3::sofa_phones, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::sofa_phones, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     co_await narrate("Ранее. Куня спросила, что отвечать deleter'у на «умри».", Point { 0.17f, 0.2f }, 0.26f);   // a column, not a strip (w22 b, reader 02 p. 77)   // over the fireplace wall, off his head
     r.advice = co_await replay<ch3::Advice>(L, ch3AdviceOptions());
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch3::study_night, .focus = { 0.45f, 0.45f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::chats::study_night, .focus = { 0.45f, 0.45f }, .zoom = 1.6f });
     co_await narrate("А ночью он думал про Нику. Звать ещё раз?", Point { 0.17f, 0.17f }, 0.28f);   // over the bookshelf, a column on the wall top-left (w17 b)
     r.nika = co_await choose<ch3::Nika>(L, ch3NikaOptions());
     co_return r;

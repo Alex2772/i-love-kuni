@@ -11,7 +11,7 @@ namespace story {
  * @details Every write counts one use of the name (`L.name.count`). At `Thresholds::banNameCount` — the 🚫 «БАН»
  * pseudo-ending, it never returns then. Call it from any interlude where she is near his phone, at most once per
  * interlude. Needs a panel on the page for her first thought; every write is a page of its own: what she typed on the
- * screen of his floating phone (inv3/phone_air, she is invisible there).
+ * screen of his floating phone (02_world/03_interlude3/phone_air, she is invisible there).
  */
 kn::Scene<> nameInHisNotes(Ledger& L);
 

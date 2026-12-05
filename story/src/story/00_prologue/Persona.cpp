@@ -1,7 +1,7 @@
 // persona.md: «ты не ассистент», «никому ничем не обязана». He deletes and rewrites. The reader doesn't know what it is.
 #include "Scenes.h"
 #include "Screens.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

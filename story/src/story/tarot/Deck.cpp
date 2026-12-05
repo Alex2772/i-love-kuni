@@ -1,5 +1,5 @@
 #include "Deck.h"
-#include "story/images/Tarot.h"
+#include "story/tarot/Images.h"
 
 namespace story::tarot {
 

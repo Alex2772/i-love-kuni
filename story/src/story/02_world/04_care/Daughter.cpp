@@ -1,7 +1,7 @@
 // 5.8 «Дочь»: evening, she tucks him in like a mother or a wife. Sleepy, warm, it slips out: «ты мне как дочь».
 // «дочка — перебор. я сама кого хочешь воспитаю». ⭐ Ch5Daughter (insist / sorry / «а кто тогда?»).
 #include "Scenes.h"
-#include "story/images/Ch5.h"
+#include "story/02_world/04_care/Images.h"
 
 using namespace kn;
 
@@ -14,11 +14,11 @@ namespace {
 // bed with her hand on him)
 
 void hisFace() {
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.45f }, .bg = img::ch5::blanket_bed_close, .focus = { 0.2707f, 0.6162f }, .zoom = 1.5138f });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.45f }, .bg = img::care::blanket_bed_close, .focus = { 0.2707f, 0.6162f }, .zoom = 1.5138f });
 }
 
 void herFace() {
-    panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::ch5::blanket_bed_close, .focus = { 0.7293f, 0.3838f }, .zoom = 1.5138f, .ignoreValidationErrors = true });   // the box order: checked by the author (2026-11-30)
+    panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::care::blanket_bed_close, .focus = { 0.7293f, 0.3838f }, .zoom = 1.5138f, .ignoreValidationErrors = true });   // the box order: checked by the author (2026-11-30)
 }
 
 Scene<> insist() {
@@ -40,11 +40,11 @@ Scene<> whoThen(bool byHand) {
     co_await papik(Say { .text = "А кто тогда?", .at = Point { 0.675f, 0.275f }, .width = 0.475f, .tailAt = Point { 0.575f, 0.4625f } });
     // her answer is two silent narrow frames, moment to moment: the lips part, then press shut (author 2026-12-01: show,
     // not «Она открывает рот. Закрывает.»)
-    panel({ .rect = { 0.25f, 0, 0.25f, 0.45f }, .bg = img::ch5::kuni_answer_open, .focus = { 0.66f, 0.36f }, .zoom = 1.3f, .ignoreValidationErrors = true });
-    panel({ .rect = { 0, 0, 0.25f, 0.45f }, .bg = img::ch5::kuni_answer_shut, .focus = { 0.66f, 0.36f }, .zoom = 1.3f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0.25f, 0, 0.25f, 0.45f }, .bg = img::care::kuni_answer_open, .focus = { 0.66f, 0.36f }, .zoom = 1.3f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0, 0.25f, 0.45f }, .bg = img::care::kuni_answer_shut, .focus = { 0.66f, 0.36f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     if (!byHand) co_return;
     // close to her already (Thresholds::whoThenByHand): she answers with an action, not a word (EDITS «Романтическая ветка», step 5)
-    panel({ .rect = { 0, 0.45f, 1, 0.27f }, .bg = img::ch5::choker_hand, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.27f }, .bg = img::care::choker_hand, .focus = { 0.5f, 0.5f } });
     // co_await narrate("Закрывает.", Point { 0.88f, 0.12f });
     // co_await narrate("Закрывает. Молча берёт его руку и кладёт себе на шею. На чокер, под самый колокольчик.", Point { 0.82f, 0.2f }, 0.34f);   // the art shows it
     co_await kuni(Say { .text = "вот кто.", .at = Point { 0.2f, 0.65f }, .width = 0.175f, .tailAt = Point { 0.4625f, 0.5125f } });
@@ -55,24 +55,24 @@ Scene<> whoThen(bool byHand) {
 Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch5::blanket_bed, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::care::blanket_bed, .focus = { 0.5f, 0.45f } });
     co_await narrate("Вечер. Она укладывает его спать.", Point { 0.8647f, 0.125f });
     co_await narrate("Как мать. Или как жена.", Point { 0.5899f, 0.1112f });
 
-    panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.3f }, .bg = img::ch5::blanket_bed, .focus = { 0.18f, 0.66f }, .zoom = 2.4f });   // his face on the pillow, she out of the crop
+    panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.3f }, .bg = img::care::blanket_bed, .focus = { 0.18f, 0.66f }, .zoom = 2.4f });   // his face on the pillow, she out of the crop
     co_await papik(Say { .text = "…ты мне как дочь", .kind = BubbleKind::WHISPER, .at = Point { 0.72f, 0.2f }, .width = 0.38f, .tailAt = Point { 0.5291f, 0.3841f } });   // narrower: the English one was a strip (w13 c)
 
     // her face close, frozen (full-w8-D p. 31: both readers never saw her reaction, she was in shadow, side-on)
     // her face to the right of the crop, the box beside it in the free left half (layout pass 1: the narrow column ran off
     // the frame top in English)
-    panel({ .rect = { 0, 0.42f, 0.5f, 0.3f }, .bg = img::ch5::blanket_kuni_face, .focus = { 0.5943f, 0.46f }, .zoom = 1.0869f });
+    panel({ .rect = { 0, 0.42f, 0.5f, 0.3f }, .bg = img::care::blanket_kuni_face, .focus = { 0.5943f, 0.46f }, .zoom = 1.0869f });
     KN_IF(L.bonds.papikBondToKuni >= Thresholds::loveSlipBond && L.bonds.papikPerceivesKuniAsDaughter <= 1) {
         // co_await narrate("Это не про дочь. Он испугался того, что почти сказал, и схватил самое безопасное слово.", Point { 0.25f, 0.375f }, 0.44f);
     } else {
         co_await narrate("Вырвалось. Он сам не понял, что сказал.", Point { 0.25f, 0.36f }, 0.48f);
     }
 
-    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch5::blanket_bed, .focus = { 0.5f, 0.42f }, .zoom = 1.4f });
+    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::care::blanket_bed, .focus = { 0.5f, 0.42f }, .zoom = 1.4f });
     fx(Fx::VIGNETTE);
     co_await kuni(Say { .text = "дочка — перебор", .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.525f, 0.6f } });
     co_await kuni(Say { .text = "я сама кого хочешь воспитаю~", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.27f, .tailAt = Point { 0.575f, 0.15f } });   // narrower: the English one was a strip (w20 c)
@@ -94,7 +94,7 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     const auto byHand = KN_WHY(std::holds_alternative<ch5::DaughterWhoThen>(daughter) && L.bonds.papikBondToKuni >= Thresholds::whoThenByHand);   // her hand on the choker took the strip above (whoThen)
     const float top = byHand ? 0.72f : 0.45f;
     // door_light: the open door is at the left edge, the crop keeps it in (wave 2 D: «дверь открытой» without a door)
-    panel({ .rect = { 0, top, 1, 1 - top }, .bg = sorry ? img::ch5::door_light : img::ch5::bedroom_door_bed, .focus = { sorry ? 0.42f : 0.5f, 0.55f } });
+    panel({ .rect = { 0, top, 1, 1 - top }, .bg = sorry ? img::care::door_light : img::care::bedroom_door_bed, .focus = { sorry ? 0.42f : 0.5f, 0.55f } });
     if (std::holds_alternative<ch5::DaughterInsist>(daughter)) {
         // a staircase down to the left (layout pass 1: three boxes on one level overlapped in English, «Хуже.» stood the
         // highest and was read first)

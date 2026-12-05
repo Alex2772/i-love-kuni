@@ -2,7 +2,7 @@
 // story one (chapter 2, the only one in the story, it cannot be skipped) and the reading from the main menu.
 #include "Scenes.h"
 #include "story/Cast.h"
-#include "story/images/Tarot.h"
+#include "story/tarot/Images.h"
 
 #include <array>
 

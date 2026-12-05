@@ -37,11 +37,13 @@ bool registerSandbox(AStringView name, SceneFn fn) {
     return true;
 }
 
-const Image& registerImage(AStringView id) {
-    // id is `#dir "/" #name` of KN_IMAGE: a string literal, lives forever. Same id from several TUs is the same
-    // inline variable, so it is registered once.
+const Image& registerImage(AStringView dir, AStringView name) {
+    // Image::id is a view: the joined id lives in a deque (stable addresses) for the whole run. Same id from several
+    // TUs is the same inline variable, so it is registered once.
+    static std::deque<AString> ids;
+    const auto& id = ids.emplace_back(AString(dir) + "/" + AString(name));
     auto& stored = imageStorage().emplace_back(Image { .id = id });
-    imageMap().emplace(AString(id), &stored);
+    imageMap().emplace(id, &stored);
     return stored;
 }
 

@@ -398,7 +398,7 @@ TEST(SourceEdit, StaleSourceIsNotWritten) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// A drag of a panel whose panel() line has no literal (2026-12-03: «can't hardcode it here» on 05_finale/04_mei/Mei.cpp:78, «written:
+// A drag of a panel whose panel() line has no literal (2026-12-03: «can't hardcode it here» on 05_finale/04_mei/Mei.cpp:79, «written:
 // 0 calls»): the drag goes where the values come from, or to a retouch at the helper's call, or to out/edit_pending.txt.
 
 namespace {

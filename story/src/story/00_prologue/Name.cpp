@@ -1,7 +1,7 @@
 // The name: `name = ` and nothing. (v5: the test run «Здравствуйте!» is iteration 1 now, `Iter1.cpp`.)
 #include "Scenes.h"
 #include "Screens.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

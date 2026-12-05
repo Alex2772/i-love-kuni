@@ -351,7 +351,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
 длинные строки переносятся, экран прокручивается к курсору. Тексты экранов пролога — `00_prologue/Screens.h`.
 
 **Экран должен читаться.** Текст рисует движок, поэтому экран в кадре занимает не меньше 1,2% площади картинки (`- screen:`), иначе строки
-не разобрать (так было с `study_night`, скрин 11-23-39). Нужен крупный план: отдельная картинка (`ch3/study_laptop`). Это
+не разобрать (так было с `study_night`, скрин 11-23-39). Нужен крупный план: отдельная картинка (`01_meeting/05_chats/study_laptop`). Это
 проверяет `ArtContinuity.ScreenWithTextIsBigEnoughToRead`.
 
 **Пустой экран не бывает.** `screen()` на картинке без `- screen:` ничего не рисует, телефон остаётся пустым.
@@ -603,7 +603,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
    **ниже и левее** стимула: `kuni.think("Хм.", Spot::BOTTOM_LEFT)`. Реплика вверху панели про объект, который
    читатель ещё не рассмотрел, — ошибка.
 4. Проверки: `Story.BubblesAppearInMangaOrder`, `Story.PanelsAppearInMangaOrder` (порядок), `--lint` (purpose).
-   Образец: `story/src/story/01_meeting/02_interlude1/Walk.cpp`, `docs/art/inv1.md` (`mirror_door`).
+   Образец: `story/src/story/01_meeting/02_interlude1/Walk.cpp`, `docs/art/01_meeting/02_interlude1.md` (`mirror_door`).
 
 ## Отладка
 
@@ -656,7 +656,7 @@ Debug-сборка: `./build/bin/i_love_kuni --dump <папка>`. Проход�
 
 ### Телефон рядом с кадром (`phoneBed`, `.silent`)
 
-Чат на телефоне в кровати показывается отдельным плоским кадром слева (`inv2/phone_flat`, без перспективы), Куня справа (`phone_bed`):
+Чат на телефоне в кровати показывается отдельным плоским кадром слева (`01_meeting/03_list/phone_flat`, без перспективы), Куня справа (`phone_bed`):
 `phoneBed(rect, sc::chat(...))` из `story/01_meeting/03_list/PhoneBed.h`. Панель `.silent = true` не принимает бабблы, они уходят на ближайшую
 предыдущую панель (Куню), а `screen()` остаётся на ней. Обложка интерлюдий Куни: портретная картинка `data/img/ui/kuni_cover.webp`,
 плашка с заголовком рисуется движком отдельным слоем (`Chrome.cpp`).

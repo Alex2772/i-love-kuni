@@ -39,7 +39,7 @@ bool stamped(const AString& text) {
     return !seconds(t);
 }
 
-/// "…/story/src/story/01_meeting/04_dare/Friday.cpp:14" -> "01_meeting/04_dare/Friday.cpp:14"
+/// "…/story/src/story/01_meeting/04_dare/Friday.cpp:15" -> "01_meeting/04_dare/Friday.cpp:15"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);

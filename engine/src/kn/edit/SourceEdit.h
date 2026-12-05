@@ -28,7 +28,7 @@
 namespace kn::edit {
 
 struct PanelEdit {
-    AString origin;   // "story/src/story/01_meeting/01_rain/Bell.cpp:46"
+    AString origin;   // "story/src/story/01_meeting/01_rain/Bell.cpp:47"
     Rect rect;
     Quad quad;   // a polygon panel: `.quad = { { 0, 0 }, ... }`, written only when it is not a rectangle
     AOptional<Point> focus;   // the picture was panned (Alt + drag): `.focus = { x, y }`; empty = leave the call as it is

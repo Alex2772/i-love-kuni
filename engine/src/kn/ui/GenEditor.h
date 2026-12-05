@@ -138,7 +138,7 @@ private:
     void showDetails();
     _<AView> sourceRow();
     _<AView> pieceArea();
-    /// The id written in the field as a full id ("nika_room_noodles" → "ch7/nika_room_noodles").
+    /// The id written in the field as a full id ("nika_room_noodles" → "05_finale/05_moscow_visit/nika_room_noodles").
     [[nodiscard]] AString sourceId() const;
     [[nodiscard]] AString previousName() const;
 };

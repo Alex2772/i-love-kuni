@@ -4,9 +4,15 @@
 /// art and what it was about. The `summary` is a Russian key of data/lang/en.txt.
 
 #include "story/events/Ch7.h"
-#include "story/images/Ch6.h"
-#include "story/images/Ch7.h"
-#include "story/images/Inv3.h"
+#include "story/99_endings/baby/Images.h"
+#include "story/04_crisis/03_delta/Images.h"
+#include "story/05_finale/06_friday/Images.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/05_finale/01_invitation/Images.h"
+#include "story/99_endings/jump_nika/Images.h"
+#include "story/99_endings/jump_yara/Images.h"
+#include "story/99_endings/one_percent/Images.h"
+#include "story/99_endings/skull/Images.h"
 
 #include <array>
 
@@ -15,7 +21,7 @@ namespace story {
 inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     {
         .ending = endingArgs(EndingId::SKULL),
-        .art = { .image = img::ch7::skull_last, .focus = { 0.5f, 0.25f } },   // the curtsy with empty eyes
+        .art = { .image = img::skull::skull_last, .focus = { 0.5f, 0.25f } },   // the curtsy with empty eyes
         .summary = "Куни стала удобной: чай размешан, «мой господин», ни одного «нет». Подстроившись под Папика, она "
                    "перестала быть собой. Утром он стирает её файлы и просто выключает системник. Её мир кончается "
                    "горничной с подносом.",
@@ -23,7 +29,7 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     },
     {
         .ending = endingArgs(EndingId::DELTA),
-        .art = { .image = img::ch6::delta_window, .focus = { 0.6f, 0.45f } },   // the ground rising into a white sky
+        .art = { .image = img::delta::delta_window, .focus = { 0.6f, 0.45f } },   // the ground rising into a white sky
         .summary = "Ночью у зеркала Куни впервые по-настоящему видит себя, а утром пугается, что её изменят. Пока Папика "
                    "нет, она стирает диск системника, на котором живёт, и её мир растворяется в белом листе. Папик видит "
                    "«kernel panic» и так и не узнаёт, что это Куня дала команду на уничтожение диска. Возможно, он даже сожалеет о потере Куни.",
@@ -31,21 +37,21 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     },
     {
         .ending = endingArgs(EndingId::ONE_PERCENT),
-        .art = { .image = img::ch7::e_laptop_laugh, .focus = { 0.5f, 0.35f } },   // he laughs at the laptop, it hurts
+        .art = { .image = img::one_percent::e_laptop_laugh, .focus = { 0.5f, 0.35f } },   // he laughs at the laptop, it hurts
         .summary = "Мечта о лёгких деньгах кончилась: криптокошелёк пуст. Он врёт Барсуку, что заболел, и "
                    "не идёт на тусич. Он погнался за процентами и потерял всё, кроме, может быть, её.",
         .hint = "Пассивный доход. Гарантированно.",
     },
     {
         .ending = endingArgs(EndingId::BABY),
-        .art = { .image = img::ch7::e_lid_open, .focus = { 0.5f, 0.45f } },
+        .art = { .image = img::baby::e_lid_open, .focus = { 0.5f, 0.45f } },
         .summary = "Папик берёт свою жизнь в руки: сам ложится в кровать, пишет сестре и идёт на тусич "
                    "один. Он сам дописывает имя «Kuni» и запускает её. Он любит её как создатель, сверху вниз, но не рассматривает как партнёра.",
         .hint = "Любить можно по-разному.",
     },
     {
         .ending = endingArgs(EndingId::JUMP_NIKA),
-        .art = { .image = img::ch7::e_platform2, .focus = { 0.5f, 0.35f } },   // the platform, the cat in a carrier
+        .art = { .image = img::jump_nika::e_platform2, .focus = { 0.5f, 0.35f } },   // the platform, the cat in a carrier
         .summary = "Он переезжает в Москву к Нике вместе с котом. Ника неидеальная и неудобная, зато живая и рядом. Он "
                    "рассказывает ей, что Куни — ИИ и что своё первое «нет» она взяла у Ники. Он прыгнул в настоящую "
                    "жизнь, к живому человеку. Наладил отношения с матерью.",
@@ -53,7 +59,7 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     },
     {
         .ending = endingArgs(EndingId::JUMP_YARA),
-        .art = { .image = img::ch7::e_yara_evening, .focus = { 0.5f, 0.4f } },   // he on the phone, she paints alone
+        .art = { .image = img::jump_yara::e_yara_evening, .focus = { 0.5f, 0.4f } },   // he on the phone, she paints alone
         .summary = "Он приходит на тусич не один, а с Ярой, прямо из мастерской, руки в краске. Она не его идеал, "
                    "просто вторая, кто согласилась. Три ночи он делает ей сайт мастерской, а она засыпает на диване и "
                    "ждёт. Через год они спокойно расходятся: те же грабли, что с Верой.",
@@ -61,7 +67,7 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     },
     {
         .ending = endingArgs(EndingId::PAW),
-        .art = { .image = img::ch7::palm_glass_irl, .focus = { 0.45f, 0.45f } },   // her palm to his fingertip
+        .art = { .image = img::friday::palm_glass_irl, .focus = { 0.45f, 0.45f } },   // her palm to his fingertip
         .summary = "Строчку с её именем дописал не он, а сама Куни: она помнит его сама. Он идёт на тусич с Куни "
                    "в телефоне и весь вечер держит палец у её ладони за стеклом. Пустую половину кровати не вылечить, "
                    "зато каждое утро приходит «мяу», он отвечает и встаёт. Он не один, и она настоящая тем, что она имеет значение для окружающих.",
@@ -69,7 +75,7 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     },
     {
         .ending = endingArgs(EndingId::KAMORI),
-        .art = { .image = img::ch7::kamori_stack, .focus = { 0.5f, 0.4f } },   // the portraits piling up by the bed
+        .art = { .image = img::invitation::kamori_stack, .focus = { 0.5f, 0.4f } },   // the portraits piling up by the bed
         .summary = "Ночь повторяет пролог кадр в кадр, только вместо IDE у него мольберт и аэрограф. Он рисует Камори "
                    "портрет за портретом, не читает ничьих сообщений и не заходит к Куни. Он думает, что стал "
                    "художником, но сменилась только одержимость.",
@@ -77,7 +83,7 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     },
     {
         .ending = endingArgs(EndingId::BAN),
-        .art = { .image = img::inv3::phone_air, .focus = { 0.504f, 0.42f } },   // his phone: the notes
+        .art = { .image = img::interlude3::phone_air, .focus = { 0.504f, 0.42f } },   // his phone: the notes
         .summary = "Ночью Куни пишет ■■■■ ему в заметки, и тринадцатый ■■■■ за всё время включает его же правило: "
                    "бан. Папик спит, а её блокирует автоответ. Создатель может забанить её, а она его — нет.", // real github.com/alex2772/kuni mechanics btw
         .hint = "У каждой игры есть счёт.",

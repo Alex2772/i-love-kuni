@@ -7,7 +7,7 @@
 #include <kn/Director.h>
 #include <story/Entry.h>
 #include <story/common/Scenes.h>
-#include <story/images/Inv3.h>
+#include "story/02_world/03_interlude3/Images.h"
 
 namespace {
 
@@ -15,7 +15,7 @@ kn::Scene<> lastWrites() {
     story::Ledger L;
     L.name.count = story::Thresholds::banNameCount - 3;
     kn::page();
-    kn::panel({ .rect = { 0, 0, 1, 1 }, .bg = story::img::inv3::phone_air });
+    kn::panel({ .rect = { 0, 0, 1, 1 }, .bg = story::img::interlude3::phone_air });
     co_await story::nameInHisNotes(L);
 }
 
@@ -41,7 +41,7 @@ TEST(NameHim, EveryWriteShowsHisPhoneWithWhatSheWrote) {
         const bool hers = first.contains("хи. ещё?") || first.contains("ещё одно") || first.contains("Тринадцатый");
         if (!hers) return {};
         for (const auto& p : panels) {
-            if (p.bg != "inv3/phone_air") return "«" + first + "» on " + p.bg + ": she is invisible, the frame is his floating phone";
+            if (p.bg != "02_world/03_interlude3/phone_air") return "«" + first + "» on " + p.bg + ": she is invisible, the frame is his floating phone";
             if (!namesOnScreen(p)) return "«" + first + "»: the phone does not show what she wrote";
         }
         return {};

@@ -1,6 +1,6 @@
 // The phone: parents, Barsuk, a dating app. He doesn't answer. «Сил нет, потому что ничего не делаю…»
 #include "Scenes.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

@@ -42,7 +42,7 @@ public:
 class RedrawDialog : public AViewContainer {
 public:
     struct Args {
-        AString id;         // "ch7/guest_shirt_him"
+        AString id;         // "05_finale/05_moscow_visit/guest_shirt_him"
         AString previous;   // the art of the panel before it: «+ предыдущая панель» puts it first into refs
         float aspect = 1.f; // the panel's w / h: the frame of a close-up keeps it
         std::function<void()> onClose;

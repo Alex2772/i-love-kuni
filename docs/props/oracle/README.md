@@ -9,7 +9,7 @@
 
 - `oracle.webp` — канон: весь автомат и тумба, ¾ спереди-справа. Передавай в `refs` каждой панели, где Оракул виден,
   и пиши в промпте: «exactly the Oracle machine from the reference: NO glass dome, ...» (готовый текст — `define ORACLE`
-  в `docs/art/inv1.md`).
+  в `docs/art/01_meeting/02_interlude1.md`).
 
 ## Устройство
 

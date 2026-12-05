@@ -4,7 +4,7 @@
 #include "Deck.h"
 #include "Scenes.h"
 #include "story/Cast.h"
-#include "story/images/Tarot.h"
+#include "story/tarot/Images.h"
 
 #include <algorithm>
 #include <array>

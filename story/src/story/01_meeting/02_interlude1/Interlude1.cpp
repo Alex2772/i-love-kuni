@@ -1,7 +1,6 @@
 // Interlude I «sat» (docs/chapters/01n-sat.md), POV Kuni, the night after ch1's morning. She walks the house, plays with the Oracle,
 // writes the first line into the diary, says «нет» to a stranger in the chat, and falls asleep by his sofa.
 #include "story/01_meeting/01_rain/Scenes.h"
-#include "story/images/Inv1.h"
 
 using namespace kn;
 

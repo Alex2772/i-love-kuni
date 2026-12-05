@@ -22,6 +22,8 @@
 #include <sstream>
 #include <string>
 
+#include "ArtDocs.h"
+
 namespace {
 
 namespace fs = std::filesystem;
@@ -62,10 +64,9 @@ Art parseArt(const fs::path& root) {
     static const std::regex derived(R"(^(?:edit|closeup)\s+([\w/]+))");
     static const std::regex irina(R"(\bIrina\b(?!'s)|\{IRINA\})");
     Art art;
-    for (const auto& e : fs::directory_iterator(root / "docs" / "art")) {
-        if (e.path().extension() != ".md" || e.path().filename() == "README.md") continue;
-        const std::string doc = e.path().stem().string();
-        std::ifstream f(e.path());
+    for (const auto& md : artdocs::docs(root)) {
+        const std::string doc = artdocs::folderOf(root, md);   // "03_memory/02_locked": the prefix of its ids
+        std::ifstream f(md);
         Picture* cur = nullptr;
         for (std::string l; std::getline(f, l);) {
             std::smatch m;

@@ -145,8 +145,8 @@ Line sfx(AString text, Point at, float width, Where where = Where::current());
 // ---------------------------------------------------------------------------------------------------------------------
 // Art
 
-/// Story image: `data/img/<id>.{webp,png,jpg}`, id is `<dir>/<name>` (a folder per act: `prologue/room`). Declare
-/// with KN_IMAGE so ids are checked by the compiler.
+/// Story image: `data/img/<id>.{webp,png,jpg}`, id is `<folder>/<name>`, the folder of the scenes that show it
+/// (`03_memory/02_locked/key`, story/src/story/README.md). Declare with KN_IMAGE so ids are checked by the compiler.
 /// Prompts, generator settings and layout hints (where the subject is, where each character's head is) live in
 /// `docs/art/*.md`, not in code; `tools/art/generate.py` turns them into the files and their `<id>.json` sidecars.
 struct Image {
@@ -165,11 +165,24 @@ struct Cover {
 inline Notification minePhoto(const Image& photo) { return { .mine = true, .image = AString(photo.id) }; }
 
 namespace detail {
-const Image& registerImage(AStringView id);
+const Image& registerImage(AStringView dir, AStringView name);
 }
 
-/// `namespace story::img::prologue { KN_IMAGE(prologue, room); }` -> `img::prologue::room`, `data/img/prologue/room.webp`.
-#define KN_IMAGE(dir, name) inline const ::kn::Image name = ::kn::detail::registerImage(#dir "/" #name)
+/**
+ * @brief The folder of the pictures declared below it in the same namespace (once per `Images.h`).
+ * @details
+ * ```cpp
+ * namespace story::img::locked {
+ * KN_IMAGE_DIR("03_memory/02_locked");
+ * KN_IMAGE(key);   // img::locked::key, data/img/03_memory/02_locked/key.webp
+ * }
+ * ```
+ * The namespace is the folder's slug without its number, so renumbering a folder changes this one line only.
+ */
+#define KN_IMAGE_DIR(dir) inline constexpr char kImageDir[] = dir
+
+/// A picture of the folder named by KN_IMAGE_DIR above it.
+#define KN_IMAGE(name) inline const ::kn::Image name = ::kn::detail::registerImage(kImageDir, #name)
 
 /**
  * @brief From now on every picture is shown as its `<id><suffix>` twin wherever one is declared (story/events/KuniLook.cpp:
@@ -770,7 +783,7 @@ ChoiceAwaiter<ttt::Outcome> ticTacToe(TicTacToeArgs args);
  * ```cpp
  * minigame(true, "Лень", MinigameBy::PAPIK);
  * page();
- * const auto r = co_await clicker({ .background = img::ch4::clicker_hall, .foe = img::ch4::foe_laziness, .name = "лень" });
+ * const auto r = co_await clicker({ .background = img::workshop::clicker_hall, .foe = img::workshop::foe_laziness, .name = "лень" });
  * minigame(false);
  * ```
  */
@@ -818,7 +831,7 @@ struct [[nodiscard]] CreditsAwaiter {
  * and the walks of the tests do not take an index of their route for it. Call it on a page of its own.
  * ```cpp
  * page();
- * co_await credits({ .art = img::ch7::credits_bell, .music = "ending", .lines = creditsRoll(creditsMd()) });
+ * co_await credits({ .art = img::credits::credits_bell, .music = "ending", .lines = creditsRoll(creditsMd()) });
  * ```
  */
 CreditsAwaiter credits(CreditsArgs args, std::source_location where = std::source_location::current());
@@ -846,7 +859,7 @@ struct [[nodiscard]] InteractAwaiter {
  * the save, `--dump` (which makes it at once without taking an index of `--choices`), aui-remote `game.choose` and the
  * walks of the tests see it as a plain choice. The panel needs its setup line, like any choice (Story.ChoicesHaveSetupBeat).
  * ```cpp
- * panel({ .bg = img::ch1::clock_cat });
+ * panel({ .bg = img::rain::clock_cat });
  * co_await papik(Say { .text = "А если толкнуть?", .kind = BubbleKind::THOUGHT });
  * co_await interact(gesture::Tap { .zone = { 0.45f, 0.38f, 0.18f, 0.24f } }, "маятник");
  * ```

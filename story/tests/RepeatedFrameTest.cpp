@@ -1,6 +1,6 @@
 // One frame is not the panel of page after page: the reader takes it for a picture stuck on screen. Reader waves w3 G
 // #13 and w4 (QA.md «Волны w3/w4» №4): ch7 «Чаты» put every chat on the same «у камина с телефоном» frame
-// (ch7/phone_hand_home at one crop), on four pages in a row. A panel whose frame (picture and crop, see Frame) was also
+// (05_finale/01_invitation/phone_hand_home at one crop), on four pages in a row. A panel whose frame (picture and crop, see Frame) was also
 // on the previous page AND the page before that is an offender: a frame repeated on two pages is a callback, on three it
 // is a stuck frame. Checked on every page of every branch, in reading order; a VN screen, a chapter card and a minigame page
 // break the run.
@@ -52,7 +52,7 @@ struct Frame {
 struct RepeatedFrameCheck {
     struct State {
         std::vector<std::vector<Frame>> pages;   // the frames of every page of the current path so far, by page index
-        std::set<std::string> found;             // "05_finale/07_her_chats/Chats.cpp:41": panel() call sites of the offenders
+        std::set<std::string> found;             // "05_finale/07_her_chats/Chats.cpp:42": panel() call sites of the offenders
         std::map<std::string, AString> what;     // the offender's picture, for the message
     };
     std::shared_ptr<State> state = std::make_shared<State>();

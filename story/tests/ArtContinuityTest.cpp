@@ -15,7 +15,7 @@
 //  - `- world: house|irl`: Kuni's house or the real world; one page never mixes them (a mansion phone shot on a page of
 //    Barsuk's party = «где он вообще?»). A page break is the only way between the worlds.
 //  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::KUNI_KEPT_PINK_HAIR). Every picture of her in the chapters
-//    after the cabinet (docs/art/ch7.md) has the twin unless `- hair: hidden`. The code names only the plain picture: the
+//    after the cabinet (docs/art/05_finale/05_moscow_visit.md) has the twin unless `- hair: hidden`. The code names only the plain picture: the
 //    engine shows the twin from the cabinet's event on (story/events/KuniLook.cpp, kn::wear), so «в зеркале розовые, через
 //    страницу опять голубые» can't come back.
 //  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::KUNI_SHOWED_HER_OWN_LOOK, only at high self). Every picture of her
@@ -38,6 +38,8 @@
 #include <sstream>
 #include <string>
 #include <vector>
+
+#include "ArtDocs.h"
 
 namespace {
 
@@ -86,14 +88,14 @@ struct Art {
     std::string editOf;        // `- gen: edit <doc>/<id>` → "doc::id"
 };
 
-/// "ch2::group" -> facts, from `### group` + `- has:` / `- needs:` in docs/art/ch2.md.
+/// "dare::group" -> facts, from `### group` + `- has:` / `- needs:` in docs/art/01_meeting/04_dare.md.
 std::map<std::string, Art> readArt(const fs::path& root) {
     std::map<std::string, Art> r;
-    for (const auto& e : fs::directory_iterator(root / "docs" / "art")) {
-        if (e.path().extension() != ".md") continue;
-        const auto act = e.path().stem().string();
+    for (const auto& md : artdocs::docs(root)) {
+        const auto folder = artdocs::folderOf(root, md);
+        const auto act = artdocs::slugOf(folder);
         Art* cur = nullptr;
-        for (const auto& l : linesOf(e.path())) {
+        for (const auto& l : linesOf(md)) {
             if (l.rfind("### ", 0) == 0) {
                 cur = &r[act + "::" + l.substr(4)];
                 continue;
@@ -109,8 +111,8 @@ std::map<std::string, Art> readArt(const fs::path& root) {
                 std::istringstream ss(l.substr(12));
                 std::string src;
                 ss >> src;
-                if (src.find('/') == std::string::npos) src = act + "/" + src;
-                cur->editOf = src.replace(src.find('/'), 1, "::");
+                if (src.find('/') == std::string::npos) src = folder + "/" + src;
+                cur->editOf = artdocs::codeName(src);
             }
             if (cur && l.rfind("- time:", 0) == 0) {
                 std::istringstream ss(l.substr(l.find(':') + 1));
@@ -137,6 +139,9 @@ std::map<std::string, Art> readArt(const fs::path& root) {
                 for (std::string w; ss >> w;) (has ? cur->has : cur->needs).insert(w);
             }
         }
+    }
+    for (const auto& [old, now] : artdocs::aliases(root)) {
+        if (const auto it = r.find(now); it != r.end()) r.emplace(old, it->second);   // Delta.cpp's `img::ch6::…`
     }
     return r;
 }
@@ -200,6 +205,13 @@ std::map<std::string, std::string> helperTexts(const std::vector<std::string>& l
         for (size_t j = i; j < lines.size() && (j == i || lines[j].rfind('}', 0) != 0); ++j) t += text[j];
     }
     return r;
+}
+
+/// "moscow_visit::x": a picture of the finale or an ending, i.e. after the cabinet (the old ch7 doc).
+bool afterCabinet(const fs::path& root, const std::string& codeName) {
+    const auto& f = artdocs::folders(root);
+    const auto it = f.find(codeName.substr(0, codeName.find("::")));
+    return it != f.end() && (it->second.starts_with("05_finale") || it->second.starts_with("99_endings"));
 }
 
 std::vector<std::smatch> presentUses(const std::string& line) {
@@ -631,24 +643,33 @@ TEST(ArtContinuity, Ch6KuniNeverWearsTheShirt) {
     const auto root = repoRoot();
     const std::regex shirtOnHer(R"(KSHIRT|kuni-shirt|oversized (black )?(men's )?(black )?(button-up )?shirt)", std::regex::icase);
     const std::regex deltaNight(R"(^### delta_(room|mirror|unbutton|shirt_off|glance|reflection|look|hide)\w*$)");
-    const auto lines = linesOf(root / "docs" / "art" / "ch6.md");
-    ASSERT_FALSE(lines.empty());
-    bool alone = false;
-    for (size_t i = 0; i < lines.size(); ++i) {
-        if (lines[i].starts_with("#")) alone = std::regex_search(lines[i], deltaNight);
-        if (alone) continue;
-        EXPECT_FALSE(std::regex_search(lines[i], shirtOnHer))
-            << "docs/art/ch6.md:" << i + 1 << ": in chapter 6 she never wears the shirt, only the uniform (docs/characters/kuni/README.md «Одежда по сценам»)";
+    int docs = 0;
+    for (const auto& md : artdocs::docs(root)) {
+        if (!artdocs::folderOf(root, md).starts_with("04_crisis/")) continue;
+        ++docs;
+        const auto lines = linesOf(md);
+        bool alone = true;   // the head of the doc: notes taken over from other docs (inv3: the shirt night)
+        for (size_t i = 0; i < lines.size(); ++i) {
+            if (lines[i].starts_with("### ")) alone = std::regex_search(lines[i], deltaNight);
+            if (alone) continue;
+            EXPECT_FALSE(std::regex_search(lines[i], shirtOnHer))
+                << md.string() << ":" << i + 1 << ": in chapter 6 she never wears the shirt, only the uniform (docs/characters/kuni/README.md «Одежда по сценам»)";
+        }
     }
+    EXPECT_EQ(docs, 3) << "docs/art/04_crisis/*.md";
 }
 
 TEST(ArtContinuity, PinkHairTwinsExistAfterTheCabinet) {
-    const auto art = readArt(repoRoot());
+    const auto root = repoRoot();
+    const auto art = readArt(root);
     for (const auto& [id, a] : art) {
-        if (id.rfind("ch7::", 0) != 0 || !a.kuni || a.hairHidden || id.ends_with("_pink") || id.ends_with("_home")) continue;
+        // drawn for the chapters before the finale and shown again by it: «Помнишь?» memories, the 💀 morning's ch6 frames
+        static const std::set<std::string> earlier = { "morning::laugh_together", "skull::curtsy", "skull::still_ear", "skull::towel_freeze" };
+        if (earlier.contains(id)) continue;
+        if (!afterCabinet(root, id) || !a.kuni || a.hairHidden || id.ends_with("_pink") || id.ends_with("_home")) continue;
         EXPECT_TRUE(art.contains(id + "_pink"))
-            << "docs/art/ch7.md: «" << id << "» shows Kuni after the inv5 cabinet but has no «" << id
-            << "_pink» twin (QA.md #1: the pink ends stay); add `### " << id.substr(5)
+            << "docs/art: «" << id << "» shows Kuni after the cabinet but has no «" << id
+            << "_pink» twin (QA.md #1: the pink ends stay); add `### " << id.substr(id.find("::") + 2)
             << "_pink` (gen: edit) or mark `- hair: hidden`";
     }
 }
@@ -696,12 +717,12 @@ TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
             static const std::regex ref(R"(img::(\w+)::(\w+))");
             for (std::sregex_iterator m(lines[i].begin(), lines[i].end(), ref), end; m != end; ++m) {
                 const std::string key = std::string((*m)[1]) + "::" + std::string((*m)[2]);
-                if (key.ends_with("_pink") || key.ends_with("_conf") || key == "ch7::conf_kitchen") continue;
+                if (key.ends_with("_pink") || key.ends_with("_conf") || key == "morning::conf_kitchen") continue;
                 const auto a = art.find(key);
                 if (a == art.end() || !a->second.kuni || a->second.outfitHidden) continue;
                 EXPECT_TRUE(art.contains(key + "_conf"))
                     << path.string() << ":" << i + 1 << ": «" << key << "» shows Kuni after the reveal of her own look (8.1) but has no «"
-                    << key << "_conf» twin; add it (gen: edit, refs: ch7/conf_kitchen) or mark `- outfit: hidden`";
+                    << key << "_conf» twin; add it (gen: edit, refs: 05_finale/08_morning/conf_kitchen) or mark `- outfit: hidden`";
             }
         }
     }
@@ -751,7 +772,7 @@ TEST(ArtContinuity, PrologueBridgesIntoHerWorld) {
 /// chapter 7 now, Friday.cpp); `phone_hand` (a hand with a phone, no face) and its day twin are inserts.
 TEST(ArtContinuity, EpiloguesDrawNewFrames) {
     const auto root = repoRoot();
-    const std::regex use(R"(img::ch7::(\w+))");
+    const std::regex use(R"(img::\w+::(\w+))");
     const std::set<std::string> inserts = { "phone_hand", "phone_hand_day" };
     const auto epilogue = [](const fs::path& p) {
         const auto n = p.filename().string();
@@ -774,8 +795,8 @@ TEST(ArtContinuity, EpiloguesDrawNewFrames) {
         if (!epilogue(path)) continue;
         const auto lines = linesOf(path);
         for (size_t i = 0; i < lines.size(); ++i)
-            for (std::sregex_iterator m(lines[i].begin(), lines[i].end(), use), end; m != end; ++m) {
-                const auto c = chapter.find((*m)[1]);
+            for (const auto& m : presentUses(lines[i])) {   // a montage() insert is a memory, not a frame drawn again
+                const auto c = chapter.find(m[2]);
                 if (c == chapter.end() || inserts.count(c->first)) continue;
                 ADD_FAILURE() << path.string() << ":" << i + 1 << ": «" << c->first << "» is a frame of " << c->second
                               << "; the epilogue repeats it (reads as a flashback): draw a new one";
@@ -827,20 +848,21 @@ TEST(ArtContinuity, CaptionNamesWhatThePictureShows) {
 
 
 // The brass Oracle is his computer as seen from the house; in the Cabinet it turns out to be a macbook, and it is not
-// drawn again after that (docs/STORY.md «Оракул = его компьютер»). Chapter 9 (docs/art/ch7.md) is always after the
+// drawn again after that (docs/STORY.md «Оракул = его компьютер»). Chapter 9 (docs/art/05_finale/05_moscow_visit.md) is always after the
 // Cabinet, yet the study ref kept bringing it back: under a glass dome behind Mei's dashboard and behind the tea
 // (full-w6-I1 p15–16, both readers: «латунный прибор ничем не объяснён»). A picture that draws it says `- has: oracle`
 // and is only a base for an edit that removes it.
 TEST(ArtContinuity, NoOracleInChapterNine) {
     const auto root = repoRoot();
     const auto art = readArt(root);
-    const std::regex use(R"(img::ch7::(\w+))");
+    const std::regex use(R"(img::(\w+::\w+))");
     for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src")) {
         if (e.path().extension() != ".cpp" && e.path().extension() != ".h") continue;
         const auto lines = linesOf(e.path());
         for (size_t i = 0; i < lines.size(); ++i) {
             for (std::sregex_iterator it(lines[i].begin(), lines[i].end(), use), end; it != end; ++it) {
-                const auto a = art.find("ch7::" + (*it)[1].str());
+                if (!afterCabinet(root, (*it)[1])) continue;
+                const auto a = art.find((*it)[1].str());
                 if (a == art.end()) continue;
                 EXPECT_FALSE(a->second.has.contains("oracle"))
                     << e.path().string() << ":" << i + 1 << ": «" << (*it)[1] << "» draws the brass Oracle (`- has: oracle`), "

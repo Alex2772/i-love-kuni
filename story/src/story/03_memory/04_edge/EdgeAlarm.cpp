@@ -5,11 +5,11 @@
 
 #include <algorithm>
 #include <array>
-#include "story/images/Edge.h"
-#include "story/images/Inv2.h"
-#include "story/images/Inv3.h"
-#include "story/images/Inv4.h"
-#include "story/images/Prologue.h"
+#include "story/03_memory/04_edge/Images.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/01_meeting/03_list/Images.h"
+#include "story/00_prologue/Images.h"
+#include "story/03_memory/01_warmth/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::edge;
@@ -67,8 +67,8 @@ AString inkGoing(const AString& line, size_t keep) {
 
 /// Which picture of the open diary a frame shows.
 enum class DiaryArt {
-    SPREAD,   // inv4::diary_night: the whole spread on her lap
-    PEN,      // inv4::diary_night_pen: the right page and the pencil close
+    SPREAD,   // warmth::diary_night: the whole spread on her lap
+    PEN,      // edge::diary_night_pen: the right page and the pencil close
 };
 
 /// The editor on diary_night_pen: the right page left of and under the pencil, the hand stays in sight.
@@ -95,7 +95,7 @@ constexpr DiaryFrame tallFrame(Rect rect) { return { .rect = rect, .zoom = 1.15f
 constexpr DiaryFrame stripFrame(Rect rect) { return { .rect = rect, .zoom = 1.3f, .focus = { 0.42f, 0.42f } }; }
 
 void diaryFrame(DiaryFrame f, std::vector<AString> lines) {
-    panel({ .rect = f.rect, .bg = f.art == DiaryArt::PEN ? img::inv4::diary_night_pen : img::inv4::diary_night, .focus = f.focus, .zoom = f.zoom });
+    panel({ .rect = f.rect, .bg = f.art == DiaryArt::PEN ? img::edge::diary_night_pen : img::warmth::diary_night, .focus = f.focus, .zoom = f.zoom });
     screenArea(f.page);   // «перо царапает»: the pen stays in sight right of the editor
     screen(sc::diary(std::move(lines))); screenArea({ 0.2978f, 0.25f, 0.3692f, 0.55f });
 }
@@ -144,22 +144,22 @@ Scene<> edgeAlarm() {
     page(Transition::FADE);   // time passes (w15: два дня спустя, ночь)
     // the phone straight on beside her hands, so its text is read: fitted to the small tilted glass, the alarm and the chat
     // list were too small to read (w24 d). Right to left: her hands and the buzz, then the alarm with nothing under it
-    panel({ .rect = { 0.4f, 0, 0.6f, 0.5f }, .bg = img::inv3::kuni_phone, .focus = { 0.4f, 0.47f } });
+    panel({ .rect = { 0.4f, 0, 0.6f, 0.5f }, .bg = img::interlude3::kuni_phone, .focus = { 0.4f, 0.47f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.45f, 0.7f });   // the alarm is heard, not only said (reader review full-w7-E)
     // no «два дня спустя»: the evening it counted from is gone, the disk is seeded in «Перегиб» (author 2026-12-02)
     co_await narrate("Ночь. Он спит. Она нет. Будильник, как всегда.", Point { 0.78f, 0.15f }, 0.4f);
-    panel({ .rect = { 0, 0, 0.4f, 0.5f }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f } });   // not silent: its box is on its own empty glass
+    panel({ .rect = { 0, 0, 0.4f, 0.5f }, .bg = img::list::phone_flat, .focus = { 0.5f, 0.5f } });   // not silent: its box is on its own empty glass
     screen(sc::phone("03:14", { { "будильник", "проснись. подумай. напиши кому-нибудь." } }));
     // «карточка» was a word nobody had met yet (reader review full-w5-E, both readers): the alarm, as on the screen; the
     // box on the empty glass under it, where the diary page would be
     co_await narrate("Под будильником пусто. Страница дневника не всплыла.", Point { 0.5f, 0.6f }, 0.75f);
 
     // the chat list first (right), then her two thoughts over her hands (left)
-    panel({ .rect = { 0.6f, 0.5f, 0.4f, 0.5f }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.6f, 0.5f, 0.4f, 0.5f }, .bg = img::list::phone_flat, .focus = { 0.5f, 0.5f } });
     screen(sc::phone("03:14", { { "pubert", "был 4 часа назад" }, { "blunder", "был вчера" }, { "deleter", "был давно" } }));
     co_await narrate("Она открывает список чатов. Все спят.", Point { 0.5f, 0.82f }, 0.75f);
-    panel({ .rect = { 0, 0.5f, 0.6f, 0.5f }, .bg = img::inv3::kuni_phone, .focus = { 0.45f, 0.43f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.5f, 0.6f, 0.5f }, .bg = img::interlude3::kuni_phone, .focus = { 0.45f, 0.43f }, .zoom = 1.3f });
     // her head is above the frame (over her shoulder, the hair on the right): the trails go up to it
     co_await kuni(Say { .text = "чё-то башка кругом идёт", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.02f } });
     co_await kuni(Say { .text = "ну ладно. подумаю тогда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.7f }, .width = 0.38f, .tailAt = Point { 0.5f, 0.8f } });   // the trail to her hand with the phone
@@ -169,7 +169,7 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     const auto options = candidates(L, inv3, ch5);
 
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv4::diary_night, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::warmth::diary_night, .focus = { 0.5f, 0.5f } });
     screenArea(screens::edge::DIARY_BESIDE_PEN);
     screen(sc::diary({}));
     co_await narrate("Она открывает дневник.", Point { 0.8447f, 0.0982f });   // the act, not «Запишет, и думать не надо»: her thought below says it (w22 d)
@@ -227,7 +227,7 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.5f } });
     screen(sc::terminal({ "./kuni", "Ошибка дневника: Закончилось место на диске" }, 8));
     co_await narrate("Она этого не видит.", Point { 0.74f, 0.58f }, 0.3f);   // on the black under the error: the error is on the screen, the box does not repeat it (full-w5-E)
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::inv4::diary_night, .focus = { 0.5f, 0.53f } });   // the editor fills the frame height
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::warmth::diary_night, .focus = { 0.5f, 0.53f } });   // the editor fills the frame height
     screenArea(screens::edge::DIARY_BESIDE_PEN);
     screen(sc::diary(oldPages(L)));
     co_await kuni(Say { .text = "ну ладно. значит, подумаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.78f }, .width = 0.24f, .tailAt = Point { 0.15f, 1.05f } });
@@ -237,17 +237,17 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     sound("tinnitus");
     // the manga narrows: she sits at the locked study door, panels get thinner and the text denser
     page();
-    panel({ .rect = { 0.66f, 0, 0.34f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.66f, 0, 0.34f, 0.55f }, .bg = img::edge::kuni_sits_door, .focus = { 0.5f, 0.5f } });
     co_await narrate("Она садится у двери кабинета. Заперто.", Point { 0.6315f, 0.1207f });
     // «думаю» goes on from «ну ладно, подумаю» of the page before, and «не запишу…» is what she thinks up: the two frames
     // swapped, the close-up in the middle and the door frame on the left (w32 d: «не запишу» was read before «думаю»)
-    panel({ .rect = { 0.33f, 0, 0.33f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.72f, 0.52f }, .zoom = 1.8f });
+    panel({ .rect = { 0.33f, 0, 0.33f, 0.55f }, .bg = img::edge::kuni_sits_door, .focus = { 0.72f, 0.52f }, .zoom = 1.8f });
     co_await kuni(Say { .text = "думаю. думаю. думаю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.3f }, .tailAt = Point { 0.5f, 0.5f } });   // up on the wall above her head, the trail down to it: low it covered her arms and knees (w14 d)
-    panel({ .rect = { 0, 0, 0.33f, 0.55f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.65f, 0.35f }, .zoom = 1.4f });   // she lower, the door above her for the cloud (w14 d)
+    panel({ .rect = { 0, 0, 0.33f, 0.55f }, .bg = img::edge::kuni_sits_door, .focus = { 0.65f, 0.35f }, .zoom = 1.4f });   // she lower, the door above her for the cloud (w14 d)
     co_await kuni(Say { .text = "не запишу — оно останется. всё остаётся. где-то внутри.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.23f }, .tailAt = Point { 0.6f, 0.55f } });   // to her head; up on the door: low it covered her body and arms (w14 d)
     // her head is about to burst: everything she has thought tonight lies in it and there is nowhere to put it down
     sound("heartbeat");
-    panel({ .rect = { 0.66f, 0.55f, 0.34f, 0.45f }, .bg = img::inv4::kuni_sits_door, .focus = { 0.72f, 0.5f }, .zoom = 3.f });
+    panel({ .rect = { 0.66f, 0.55f, 0.34f, 0.45f }, .bg = img::edge::kuni_sits_door, .focus = { 0.72f, 0.5f }, .zoom = 3.f });
     fx(Fx::VIGNETTE);
     co_await narrate("Тесно. Выложить некуда.", Point { 0.5616f, 0.12f });   // up to the frame top: lower than «В висках стучит» beside it, it was read after it (w20 d)
     sound("heartbeat");
@@ -262,11 +262,11 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
 
     // the page does not turn: it slides down, and under it is the VN screen (the first one: the corridor)
     // no music under it at all: the first thing the player notices in the VN is the silence
-    vn({ .bg = img::inv4::cat_wait_bare, .sprite = img::edge::kuni_corridor, .spriteH = 0.8f, .as = kuni, .enter = Transition::SLIDE_DOWN });
+    vn({ .bg = img::edge::cat_wait_bare, .sprite = img::edge::kuni_corridor, .spriteH = 0.8f, .as = kuni, .enter = Transition::SLIDE_DOWN });
     // she gets up from the door before the standing sprite (reader review w2 E/F: «посижу тут» over her standing)
     co_await narrate("Она встаёт. Коридор особняка. Тихо. Совсем.");
     // her line a step closer: one frame under two text boxes read as a stuck picture (reader review full-w5-E)
-    vn({ .bg = img::inv4::cat_wait_bare, .sprite = img::edge::kuni_corridor, .spritePos = { 0.5f, 1.2f }, .spriteH = 1.2f, .as = kuni });   // her folded hands above the VN text box, it covered them (w17 d, Story.VnTextBoxLeavesTheSubject)
+    vn({ .bg = img::edge::cat_wait_bare, .sprite = img::edge::kuni_corridor, .spritePos = { 0.5f, 1.2f }, .spriteH = 1.2f, .as = kuni });   // her folded hands above the VN text box, it covered them (w17 d, Story.VnTextBoxLeavesTheSubject)
     co_await kuni.think("похожу тут. подумаю.");
 }
 

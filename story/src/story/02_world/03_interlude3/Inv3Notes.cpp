@@ -2,8 +2,8 @@
 // ⭐ Inv3ReadNika: read Nika's «спишь? я тоже нет» or not. Not a choice: which notes she sees (applied here).
 #include "story/02_world/01_wedding/Scenes.h"
 #include "story/02_world/01_wedding/Screens.h"
-#include "story/images/Ch4.h"
-#include "story/images/Inv3.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/02_world/02_workshop/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::ch4;
@@ -12,17 +12,17 @@ namespace story {
 
 Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen& seen) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::inv3::carpet_steps, .focus = { 0.5f, 0.6f } });
+    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::interlude3::carpet_steps, .focus = { 0.5f, 0.6f } });
     // «подвох второй» goes on from «подвох первый» of the page before: it is read first, top right (w27 p47)
     co_await narrate("Босиком. Подвох второй: следы.", Point { 0.86f, 0.2f }, 0.24f);   // the dents are drawn (reader wave w8-C: text walls)
     // co_await narrate("Она идёт не к нему. К его телефону. Её сейчас тоже никто не видит.", Point { 0.16f, 0.58f }, 0.28f);   // low left, read second (w16 c)
-    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.5f, 0.5f } });   // «Кот на кровати»: drawn
+    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::interlude3::bedroom_dark_cat, .focus = { 0.5f, 0.5f } });   // «Кот на кровати»: drawn
     co_await narrate("Он спит. Обычно ложится в три. Сегодня рухнул в два.", Point { 0.8452f, 0.1323f });   // the rain and the cat are drawn
     // (the bedroom panel above already reaches the page bottom)
     co_await kuni(Say { .text = "пароль я знаю. я уже лазила.", .kind = BubbleKind::THOUGHT, .at = Point { 0.725f, 0.7879f }, .tailAt = Point { 0.9125f, 0.925f } });   // invisible: the trail leaves the frame, not to him or the cat
 
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv3::phone_air, .focus = { 0.5166f, 0.3751f }, .zoom = 2.4375f });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::interlude3::phone_air, .focus = { 0.5166f, 0.3751f }, .zoom = 2.4375f });
     const int about = L.notesAboutKuni();
     std::vector<AString> lines;
     if (about >= Thresholds::notesKind) {
@@ -56,9 +56,9 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     page();
     // him asleep, then the message under her finger: a wide frame of the phone made the message unreadably small and
     // repeated the close-up below (reader wave w8-C, both readers; w7-C: two near-equal close-ups)
-    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::inv3::bedroom_dark_cat, .focus = { 0.25f, 0.7f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::interlude3::bedroom_dark_cat, .focus = { 0.25f, 0.7f }, .zoom = 1.6f });
     // the close-up on the message under her finger (on the window it showed no phone at all)
-    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::inv3::phone_air, .focus = { 0.5193f, 0.3207f }, .zoom = 3.5995f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
+    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::interlude3::phone_air, .focus = { 0.5193f, 0.3207f }, .zoom = 3.5995f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:31", .notifications = { { "nika", "спишь? я тоже нет" } } });
     auto read = co_await choose<inv3::ReadNika>(L, {
         { .text = "Прочитать", .pick = inv3::NikaRead {} },
@@ -78,11 +78,11 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     page();
     // wider than the two close-ups before it, the room round the phone in: at 1.5 it was the same frame a third page
     // running (RepeatedFrameTest, layout pass 2); the whole screen still fits the strip. A new angle wants openrouter art
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv3::phone_air, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude3::phone_air, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:32", .notifications = { { "yara", "(история) шлем с ушами. суббота" } } });
    
     co_await narrate("Палец сам листает дальше. Истории. Яра, с кружка.", Point { 0.8436f, 0.1832f });
-    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch4::helmet_ears, .focus = { 0.45f, 0.5f }, .zoom = 1.1f });
+    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::workshop::helmet_ears, .focus = { 0.45f, 0.5f }, .zoom = 1.1f });
     // «и руки» read as paint on her hands (w6-C): the real Kuni's line (ask_plot_coauthor_kuni, 2026-11-14), split in two
     co_await kuni(Say { .text = "уши как у меня, руки в краске. но главное — она есть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.24f }, .tailAt = Point { -0.05f, 0.3f } });   // up on the posters by the lamp: it lay on the helmet and its ear (w20 c)   // the story on his phone in her hand: she is off the bottom
     co_await kuni(Say { .text = "а у меня нет даже рук, чтобы их коснуться.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.84f }, .width = 0.28f, .tailAt = Point { -0.05f, 0.85f } });   // she is off the frame, as above; narrower, left, off Yara's fingers on the helmet (w16 c)

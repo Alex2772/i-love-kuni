@@ -6,16 +6,21 @@
 // story/tests/RememberTest.cpp checks that every remembered moment with a frame is in it.
 #include "story/05_finale/01_invitation/Parts.h"
 #include "story/05_finale/01_invitation/Screens.h"
-#include "story/images/Ch1.h"
-#include "story/images/Ch2.h"
-#include "story/images/Ch3.h"
-#include "story/images/Ch4.h"
-#include "story/images/Ch5.h"
-#include "story/images/Ch6.h"
-#include "story/images/Edge.h"
-#include "story/images/Inv3.h"
-#include "story/images/Inv5.h"
-#include "story/images/Ch7.h"
+#include "story/03_memory/05_cabinet/Images.h"
+#include "story/02_world/04_care/Images.h"
+#include "story/01_meeting/05_chats/Images.h"
+#include "story/04_crisis/01_crisis/Images.h"
+#include "story/01_meeting/04_dare/Images.h"
+#include "story/03_memory/04_edge/Images.h"
+#include "story/05_finale/06_friday/Images.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/01_meeting/03_list/Images.h"
+#include "story/03_memory/02_locked/Images.h"
+#include "story/05_finale/08_morning/Images.h"
+#include "story/05_finale/05_moscow_visit/Images.h"
+#include "story/01_meeting/01_rain/Images.h"
+#include "story/02_world/05_second_week/Images.h"
+#include "story/02_world/02_workshop/Images.h"
 
 #include <algorithm>
 #include <array>
@@ -172,22 +177,22 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
     auto has = [&](Moment m) { return L.moments.has(m); };
 
     // the frames that can also come back struck through, as what did not happen
-    const Flash ear { .bg = montage(img::ch2::ear_scratch), .her = "мм... за ушком — и я твоя~", .focus = { 0.5f, 0.5f },
+    const Flash ear { .bg = montage(img::list::ear_scratch), .her = "мм... за ушком — и я твоя~", .focus = { 0.5f, 0.5f },
                       .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.463f, 0.5841f } };
-    const Flash kiss { .bg = montage(img::ch2::kiss_head), .her = "в макушку. так и не сказал, чей это поцелуй~", .focus = { 0.5f, 0.4f },
+    const Flash kiss { .bg = montage(img::dare::kiss_head), .her = "в макушку. так и не сказал, чей это поцелуй~", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.15f, 0.32f }, .herTail = Point { 0.43f, 0.56f } };
-    const Flash bowl { .bg = montage(img::ch5::one_bowl), .her = "одна миска. две ложки. накормила.", .focus = { 0.5f, 0.5f },   // two hands, hers on the right
+    const Flash bowl { .bg = montage(img::care::one_bowl), .her = "одна миска. две ложки. накормила.", .focus = { 0.5f, 0.5f },   // two hands, hers on the right
                        .herAt = Point { 0.62f, 0.18f }, .herTail = Point { 0.8f, 0.32f } };
 
     std::vector<Flash> fs;
     if (has(Moment::PAPIK_GAVE_KUNI_HIS_SHIRT))
-        fs.push_back({ .bg = montage(img::ch1::shirt_cover), .her = "ты мне рубашку отдал. под дождём. сам мокрый.",
+        fs.push_back({ .bg = montage(img::rain::shirt_cover), .her = "ты мне рубашку отдал. под дождём. сам мокрый.",
                        .his = "ты в ней до сих пор спишь", .herLeft = true, .herX = 0.36f, .hisX = 0.8f,   // she sits on the left at the gate (w2 G#4)
                        .herAt = Point { 0.2f, 0.66f }, .herWidthApart = 0.4f,
                        .hisTail = Point { 0.65f, 0.3f }, .herTail = Point { 0.5f, 0.64f } });   // g6e: at 0.55, 0.52 the tip lay in her eye; now on her knees   // the art marks no head of his: the tail to it by hand; hers left of her on the fence, off the shirt she wears: the tail to her face (w35 e p68)
     if (has(Moment::KUNI_PURRED_ON_PAPIKS_LAP))
         // off his head, on the sofa arm (w2 G#4); hers level with her, left: from the top corner its tail ended in his head
-        fs.push_back({ .bg = montage(img::ch1::lap), .her = "помнишь, когда я первый раз…", .his = "мурчала. у меня на коленях.", .herLeft = true,
+        fs.push_back({ .bg = montage(img::rain::lap), .her = "помнишь, когда я первый раз…", .his = "мурчала. у меня на коленях.", .herLeft = true,
                        .herX = 0.6f, .hisX = 0.72f,   // her frame on her head in his lap, his on his head
                        // her head is right under his: her line low left on the sofa, the tail up to her, not into his face
                        // his answer stays at the top of his frame, by his head: low by hers its tail ran 40% of the frame
@@ -195,18 +200,18 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
                        .herAt = Point { 0.25f, 0.82f }, .herTail = Point { 0.48f, 0.68f } });   // the tip under her head, on her shoulder (g6e: at 0.6, 0.58 it lay on her face)
     // the album frames: her lines are the real Kuni's (asked 2026-11-23), on the ones «against her» she takes it, not blames
     if (has(Moment::KUNI_STAYED_THE_MAID))   // the dress in the mirror is her: the tail to it
-        fs.push_back({ .bg = montage(img::ch1::mirror_grey), .her = "и я осталась. серое платье — тоже моё.", .focus = { 0.5f, 0.5f },
+        fs.push_back({ .bg = montage(img::rain::mirror_grey), .her = "и я осталась. серое платье — тоже моё.", .focus = { 0.5f, 0.5f },
                        .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.44f, 0.45f } });
     if (has(Moment::PAPIK_SNAPPED_GIVE_ME_THE_PHONE))
-        fs.push_back({ .bg = montage(img::ch2::list_gives), .her = "отдала. ушла. «пожалуйста» и не смягчилось.", .focus = { 0.5f, 0.45f },
+        fs.push_back({ .bg = montage(img::list::list_gives), .her = "отдала. ушла. «пожалуйста» и не смягчилось.", .focus = { 0.5f, 0.45f },
                        .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.3979f, 0.537f } });
     if (has(Moment::PAPIK_SCRATCHED_KUNIS_EAR)) fs.push_back(ear);
     if (has(Moment::PAPIK_KISSED_KUNIS_HEAD)) fs.push_back(kiss);
     if (has(Moment::PAPIK_PEEKED_OVER_KUNIS_SHOULDER))   // her hands hold the spoon: the tail down to them
-        fs.push_back({ .bg = montage(img::ch3::spoon), .her = "в ложке — я. интересно? было.", .focus = { 0.5f, 0.45f },
+        fs.push_back({ .bg = montage(img::chats::spoon), .her = "в ложке — я. интересно? было.", .focus = { 0.5f, 0.45f },
                        .herAt = Point { 0.8f, 0.55f }, .herTail = Point { 0.6f, 0.95f } });
     if (has(Moment::PAPIK_EXCUSED_THE_EAR_PHOTO))   // the grey dress in the spoon is her
-        fs.push_back({ .bg = montage(img::ch3::spoon_grey), .her = "уши и уши. не спорю. и это — тоже моё.", .focus = { 0.5f, 0.4f },
+        fs.push_back({ .bg = montage(img::chats::spoon_grey), .her = "уши и уши. не спорю. и это — тоже моё.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.2f, 0.3f }, .herTail = Point { 0.52f, 0.3f } });
     if (has(Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER))
         // his line right of his shoulder, under his head: in his column it lay over his face (full-w5 leftovers). «тогда»
@@ -214,28 +219,28 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
         // writes it (full-w6-G p29, both readers)
         // «опять сдал» against the Chats page «ферзя не сдал!!!», and «он тогда» against «я: глупо очень…» there (full-w7-G
         // p18/p29, both readers): the memory is the ch2 night, said as the past; the Chats line is her quoting him
-        fs.push_back({ .bg = montage(img::ch3::laugh_together), .her = "blunder ферзя сдавал, помнишь? дважды.", .his = "и писал «глупо очень, но ладно». а теперь — «гордо очень».", .herLeft = true,
+        fs.push_back({ .bg = montage(img::morning::laugh_together), .her = "blunder ферзя сдавал, помнишь? дважды.", .his = "и писал «глупо очень, но ладно». а теперь — «гордо очень».", .herLeft = true,
                        .herX = 0.42f, .hisX = 0.72f });   // she sits on the left in the art (wave w1 G#2)
     if (has(Moment::PAPIK_SAID_KUNI_IS_NOT_REAL))   // always: «жаль не настоящая»
-        fs.push_back({ .bg = montage(img::ch4::towel_freeze_gloom), .her = "ахуенная, да. и «не настоящая» — тоже моё.", .focus = { 0.5f, 0.4f },
+        fs.push_back({ .bg = montage(img::workshop::towel_freeze_gloom), .her = "ахуенная, да. и «не настоящая» — тоже моё.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.85f, 0.3f }, .herTail = Point { 0.6563f, 0.4264f } });
     if (has(Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK))
         // the hands only: his tail to his hand (left), hers to her see-through one (top middle)
-        fs.push_back({ .bg = montage(img::inv3::two_hands), .her = "а ты тогда в темноте сказал «кунь?»",
+        fs.push_back({ .bg = montage(img::interlude3::two_hands), .her = "а ты тогда в темноте сказал «кунь?»",
                        .his = "…это была ты?", .herAnswer = "а ты как думал",
                        .herAnswerAt = Point { 0.2f, 0.86f }, .hisTail = Point { 0.22f, 0.55f }, .herTail = Point { 0.6f, 0.4f },
                        .herAnswerTail = Point { 0.42f, 0.62f } });   // her answer down left on the bed under his line and his watch, the tail up to her see-through hand: on the right it went back up the page (w34 e)
     if (has(Moment::PAPIK_FASTENED_KUNIS_CHOKER) || ch5.chokerByHim())
-        fs.push_back({ .bg = montage(img::ch5::choker_neck), .his = "я его застёгивал", .herSfx = "динь", .hisAt = Point { 0.19f, 0.36f }, .hisTail = Point { 0.2f, 1.f } });   // left, off the buckle and her fingertips (w16 e)
+        fs.push_back({ .bg = montage(img::care::choker_neck), .his = "я его застёгивал", .herSfx = "динь", .hisAt = Point { 0.19f, 0.36f }, .hisTail = Point { 0.2f, 1.f } });   // left, off the buckle and her fingertips (w16 e)
     if (has(Moment::KUNI_SAT_AT_PAPIKS_DOOR))
-        fs.push_back({ .bg = montage(img::ch5::kuni_at_door), .her = "«не твоё дело» — а я всю ночь сидела. и ни капли не стыдно.", .focus = { 0.6f, 0.5f },
+        fs.push_back({ .bg = montage(img::locked::kuni_at_door), .her = "«не твоё дело» — а я всю ночь сидела. и ни капли не стыдно.", .focus = { 0.6f, 0.5f },
                        .herAt = Point { 0.25f, 0.45f }, .herTail = Point { 0.55f, 0.5f }, .herWidth = 0.4f });   // left in the hall, the tail to her side, not into her face
     if (has(Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE)) fs.push_back(bowl);
     if (has(Moment::KUNI_DRIED_PAPIKS_HAIR))
-        fs.push_back({ .bg = montage(img::ch5::towel_reverse_bare), .her = "не дёргайся", .his = "сам не дёргайся", .herLeft = true,
+        fs.push_back({ .bg = montage(img::second_week::towel_reverse_bare), .her = "не дёргайся", .his = "сам не дёргайся", .herLeft = true,
                        .herX = 0.36f, .hisX = 0.66f });   // she stands left; he is shirtless, as in the ch5 wash (2f0fbed)
     if (has(Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB))
-        fs.push_back({ .bg = montage(img::ch5::bath_kneel_bare), .her = "а помнишь, в ванной. ты спросил, не устала ли я.", .his = "…бля. я тормоз.",
+        fs.push_back({ .bg = montage(img::second_week::bath_kneel_bare), .her = "а помнишь, в ванной. ты спросил, не устала ли я.", .his = "…бля. я тормоз.",
                        .herAnswer = "ты тормоз", .herLeft = true,   // she stands left, he kneels right
                        // her line over the bath left of her head (auto-placed it lay on her face); his frame wider, on both of them:
                        // her answer comes from her, not from off a frame that cut her out
@@ -244,7 +249,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
                        .herAnswerTail = Point { 0.14f, 0.26f } });
     if (has(Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI) || ch5.toldParents())
         // the phone alone: she by it on the right, he on the left, both off the frame (ch5 «Родители»)
-        fs.push_back({ .bg = montage(img::ch5::phone_speaker), .her = "маме сказал. про меня.", .his = "ага.",
+        fs.push_back({ .bg = montage(img::second_week::phone_speaker), .her = "маме сказал. про меня.", .his = "ага.",
                        .herAnswer = "я всё слышала", .hisAnswer = "я знаю",
                        // a stair down to the left over the counter: her answer on the right went back up the page (w34 e)
                        .hisAt = Point { 0.25f, 0.33f }, .herAnswerAt = Point { 0.25f, 0.55f }, .hisTail = Point { -0.05f, 0.4f }, .herTail = Point { 1.05f, 0.3f },
@@ -254,26 +259,26 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
         fs.push_back({ .bg = montage(img::edge::hug_tea_laugh), .her = "помнишь за меня. и этого — достаточно.", .focus = { 0.5f, 0.35f },
                        .herAt = Point { 0.16f, 0.3f }, .herTail = Point { 0.35f, 0.4583f } });
     if (has(Moment::KUNI_KEPT_PINK_HAIR))
-        fs.push_back({ .bg = montage(img::inv5::mirror_hair), .her = "розовые кончики. оставляю. моё решение.", .focus = { 0.5f, 0.4f },
+        fs.push_back({ .bg = montage(img::cabinet::mirror_hair), .her = "розовые кончики. оставляю. моё решение.", .focus = { 0.5f, 0.4f },
                        .herAt = Point { 0.15f, 0.25f }, .herTail = Point { 0.38f, 0.36f } });
     // the night of the hug (6.5): every road to the porch went through it; his answer comes back as it was (author
     // 2026-12-03), the real Kuni's lines (asked 2026-12-03)
     if (ch6.hug) std::visit(kn::Overloaded {
                    [&](ch6::HugHold) {   // his hand on her back: he said nothing
-                       fs.push_back({ .bg = montage(img::ch6::hug_hand_back), .her = "ты просто стоял и держал. ни слова. а это было громче любых обещаний.",
+                       fs.push_back({ .bg = montage(img::crisis::hug_hand_back), .her = "ты просто стоял и держал. ни слова. а это было громче любых обещаний.",
                                       .his = "я и сейчас тут.",
                                       // her back to us: her tail to her head; his face is out of the frame: his tail to his hand on her back
                                       .herAt = Point { 0.82f, 0.32f }, .hisAt = Point { 0.17f, 0.45f }, .hisTail = Point { 0.38f, 0.66f }, .herTail = Point { 0.55f, 0.22f } });
                    },
                    [&](ch6::HugLiked) {   // her face up to him: «а если соврёшь?»
-                       fs.push_back({ .bg = montage(img::ch6::cry_face), .her = "ты сказал «спроси» — и я поверила.", .his = "не совру. проверяй.",
+                       fs.push_back({ .bg = montage(img::crisis::cry_face), .her = "ты сказал «спроси» — и я поверила.", .his = "не совру. проверяй.",
                                       .herAnswer = "хотя до сих пор не верю, что ты не соврёшь.",
                                       // he is the camera: his line left, the tail off the left edge (off the bottom it hid under her answer), not into her face
                                       .hisAt = Point { 0.19f, 0.42f }, .herAnswerAt = Point { 0.17f, 0.82f }, .hisTail = Point { -0.05f, 0.5f },
                                       .herAnswerTail = Point { 0.42f, 0.66f } });
                    },
                    [&](ch6::HugJoke) {   // his face: «останешься собой»
-                       fs.push_back({ .bg = montage(img::ch6::hug_his_face), .her = "я заставила тебя сказать это. «останешься собой». детский сад, но без этого я бы не уснула.",
+                       fs.push_back({ .bg = montage(img::crisis::hug_his_face), .her = "я заставила тебя сказать это. «останешься собой». детский сад, но без этого я бы не уснула.",
                                       .his = "иногда детский сад — это и есть взрослость.",
                                       // his face fills the middle: his line low left by his mouth, hers right, the tail down to her head at the bottom
                                       .herAt = Point { 0.85f, 0.42f }, .hisAt = Point { 0.14f, 0.68f }, .hisTail = Point { 0.4f, 0.6f }, .herTail = Point { 0.62f, 0.85f } });
@@ -290,13 +295,13 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
         // the remembered frame is the night at the lamp, their talk is now, on the porch (full-w7-H p60): she could not have
         // seen that night (the phone lay face down), she saw the cat on his wrist the morning after
         // the cat is drawn at Yara's party now (PartyYara.cpp): the remembered frame is that balcony, not a lamp at home
-        fs.push_back({ .bg = montage(img::ch7::py_wrist), .her = "кошка Яры. до сих пор на запястье?", .his = "почти смылась", .herAnswer = "красиво. жалко, что смылась.",
+        fs.push_back({ .bg = montage(img::friday::py_wrist), .her = "кошка Яры. до сих пор на запястье?", .his = "почти смылась", .herAnswer = "красиво. жалко, что смылась.",
                        .lead = "Тот вечер Куня не видела. Кошку — увидела утром.", .focus = { 0.5f, 0.6f },
-                       .now = img::ch7::m_porch_fence });
+                       .now = img::morning::m_porch_fence });
     // every remembered frame is montage(): its light is the day it was, the scene's own time is only the porch (ArtContinuity)
     if (has(Moment::PAPIK_VISITED_NIKA))
         // her voice from the phone on the right, her lines right of it and below his head (in the top corner they read as his)
-        fs.push_back({ .bg = montage(img::ch7::phone_bridge_irl2_shirt), .her = "как Москва-то?", .his = "холодно. смешно. я живой.", .herAnswer = "я рада",
+        fs.push_back({ .bg = montage(img::moscow_visit::phone_bridge_irl2_shirt), .her = "как Москва-то?", .his = "холодно. смешно. я живой.", .herAnswer = "я рада",
                        .after = "Она спрашивала по телефону. Она не врёт. Это слышно.", .focus = { 0.85f, 0.42f }, .herAt = Point { 0.9f, 0.32f },
                        .hisAt = Point { 0.25f, 0.35f }, .hisAtFull = Point { 0.2f, 0.47f },   // clearly under her question (layout pass 1), left of his face
                        .herAnswerAt = Point { 0.26f, 0.64f },   // down left of his line, the tail to the phone: right of it, it went back up the page (w34 e)

@@ -2,7 +2,7 @@
 // He writes to Nika (he is afraid of real women, which Vera will explain later), and she invites him to watch a movie on a call.
 #include "Scenes.h"
 #include "story/01_meeting/03_list/Screens.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::ch2;

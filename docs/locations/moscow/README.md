@@ -8,7 +8,7 @@
 ## Референсы
 
 **Город рисуем только с реальных фото** (автор 2026-12-03), гемини адаптирует их в аниме-стиль (`{PHOTOBG}` в
-`docs/art/ch7.md`). Фото не в репозитории и не в игре (чужие права): лежат в gitignored `art/refs-local/moscow/` (не в `extras/`: оно уходит в `extras.zip`):
+`docs/art/05_finale/05_moscow_visit.md`). Фото не в репозитории и не в игре (чужие права): лежат в gitignored `art/refs-local/moscow/` (не в `extras/`: оно уходит в `extras.zip`):
 
 - `leningradsky-platforms.jpg` — платформы Ленинградского вокзала: навесы на тёмно-красных гранитных колоннах, ряды
   белых шаров-фонарей. Прибытие и встреча (`msk_page_train`, `msk_page_meet`), прощание (`station_goodbye`).
@@ -41,8 +41,8 @@
 ## Комната Ники
 
 Съёмная комнатка: узкая кровать вдоль стены под окном, столик с ноутбуком и лампой у изголовья, её зелёное худи на
-стуле. Канон — `ch7/e_laptop_meow_moscow`; от него `ch7/nika_room_guest_night` (гостевая ночь, оба одеты),
-`ch7/nika_room_guest_morning`, `ch7/e_nika_room_pull`, комната поездки (`nika_room_*`, `guest_*`: в углу — целый
+стуле. Канон — `99_endings/jump_nika/e_laptop_meow_moscow`; от него `05_finale/05_moscow_visit/nika_room_guest_night` (гостевая ночь, оба одеты),
+`05_finale/05_moscow_visit/nika_room_guest_morning`, `99_endings/jump_nika/e_nika_room_pull`, комната поездки (`nika_room_*`, `guest_*`: в углу — целый
 маленький серый двухместный диван, тот, что она называет сломанным), `ch7/e_nika_pov_*` (эпилог 🪂 Ника, ночь его глазами).
 
 ```

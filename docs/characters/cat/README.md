@@ -5,4 +5,4 @@
 
 ## Референсы
 
-- `cat.png` — канон внешности: полный рост, сидит, белый фон (из `data/img/prologue/cat_cut.webp`).
+- `cat.png` — канон внешности: полный рост, сидит, белый фон (из `data/img/00_prologue/cat_cut.webp`).

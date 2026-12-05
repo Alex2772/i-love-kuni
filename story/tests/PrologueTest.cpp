@@ -84,13 +84,13 @@ TEST(Prologue, TheNameIsNotSaidBeforeChapterOne) {
     }
 }
 
-/// The nameless ai-girl and the white room (docs/art/prologue.md, «Белая комната»): no cat ears, whiskers, tail, bell/choker, maid dress and no
+/// The nameless ai-girl and the white room (docs/art/00_prologue.md, «Белая комната»): no cat ears, whiskers, tail, bell/choker, maid dress and no
 /// IRL props (cat, monitor, plaid) in their art descriptions: they all come later (docs/characters/ai-girl/README.md, ArtContinuity).
 TEST(Prologue, AiGirlArtHasNoKuniTraits) {
     fs::path root = prologueDir();
     while (!fs::is_directory(root / "docs" / "art") && root != root.parent_path()) root = root.parent_path();   // empty/unknown root ends the climb (an empty path is its own parent: it hung build-d Tests 2026-11-23)
     ASSERT_TRUE(fs::is_directory(root / "docs" / "art")) << "docs/art not found above " << prologueDir();
-    const auto text = read(root / "docs" / "art" / "prologue.md");
+    const auto text = read(root / "docs" / "art" / "00_prologue.md");
     std::istringstream in(text);
     std::string line, id;
     const std::regex header(R"(^###\s+(\w+))"), banned(R"(\b(ears?|whiskers?|tail|choker|collar|bell|maid|catgirl|\bcat\b|monitor|plaid|blanket)\b)");
@@ -108,7 +108,7 @@ TEST(Prologue, AiGirlArtHasNoKuniTraits) {
                 << id << ": «" << it->str() << "» in the prompt: the ai-girl and the white room have no Kuni traits and no IRL props";
         }
     }
-    EXPECT_GE(checked, 10u) << "the white-room section of docs/art/prologue.md was not found";
+    EXPECT_GE(checked, 10u) << "the white-room section of docs/art/00_prologue.md was not found";
 }
 
 /// The bell is Kuni's symbol of autonomy and self-sufficiency (author's decision, 2026-11-11): the nameless ai-girl of the white room gets no

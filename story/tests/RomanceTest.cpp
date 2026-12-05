@@ -97,7 +97,7 @@ TEST(Romance, BanterAnswersAreDifferentRoads) {
 
 TEST(Romance, ChapterOneHeDoesNotBlush) {
     const auto dir = repoRoot() / "story" / "src" / "story" / "01_meeting" / "01_rain";
-    static const std::regex hisBlush(R"(img::ch1::(stairs_catch_blush|face_red|face_red_hearts)\b)");
+    static const std::regex hisBlush(R"(img::rain::(stairs_catch_blush|face_red|face_red_hearts)\b)");
     int blushes = 0;
     for (const auto& e : fs::directory_iterator(dir)) {
         const auto text = slurp(e.path());

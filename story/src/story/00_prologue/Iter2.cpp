@@ -2,7 +2,7 @@
 // IRL: «ты меня видишь в первый раз! какого хрена ты говоришь, что любишь меня?»
 #include "Scenes.h"
 #include "Screens.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

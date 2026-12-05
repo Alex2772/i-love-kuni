@@ -1,14 +1,27 @@
-# Арт: миниигра «Расклад Таро»
+# Арт: tarot
+
+Картинки: `data/img/tarot/`, сцены: `story/src/story/tarot/`, список id: `story/src/story/tarot/Images.h`.
+Формат — `docs/art/README.md`. Собрано из старых доков: `tarot.md`.
+
+Из `tarot.md`:
 
 Три картинки для прототипа. Место — комната Куни (`docs/locations/mansion/`, раздел «Комната Куни»), вечер, свечи.
 Текста на картах нет: цифру, имя и ключевые слова рисует движок (`screen()` с `ScreenKind::CARD`). Формат — `docs/art/README.md`.
 
 ## Общее
+
 - define STYLE: New panel for the same anime manga. Use the attached images as references and keep exactly their soft painterly anime art style, line work and colour palette. Warm candlelight in a small modest old 18th-century bedroom, deep warm brown shadows, no cold blue light indoors. No text, no letters, no numbers, no logos, no speech bubbles, no frames.
 - define KUNI: a petite anime catgirl, long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin cat whiskers on her cheeks, a small fang, bright blue eyes, black choker with a small golden bell, long blue cat tail
 - define MAID: black maid dress with short puff sleeves with a white frill, bare forearms, no cuffs, a black bow, white frilled apron, white frilled maid headband
 - define HIM: a slim wiry man about 27, dark chestnut-brown hair with an undercut (shaved left side), longer top swept into a fringe over his right side of the forehead, brown eyes, calm thoughtful face, thin gold chain necklace without pendant, black button-up shirt with the top two buttons open and the sleeves rolled to the elbows, silver steel wristwatch on his LEFT wrist
 - define HANDS: anatomically correct hands, exactly five fingers on each hand, no visible veins
+- define DESK: The same small writing desk under the night window, the same single candle in a brass holder and the same open wooden card box as in the first image. The card backs are exactly like the third image: deep midnight blue with a gold pattern.
+- define HAIR_FIX: Keep the first image exactly as it is: the same style, composition, pose, face, expression, clothes, desk, candle, cards and light. Change only the colour of the girl's hair so it matches the girl in the second and third images exactly: dark navy-blue hair on top and down to the shoulders, gradually turning into lighter sky-blue in the lower part and at the ends, the same hue and the same gradient as on the reference. Her cat ears and tail keep their colour. No text.
+- define HAIR_CANON: Keep the first image exactly as it is, pixel for pixel: the same style, composition, pose, face, clothes, ears, tail, desk, candle, cards and light. Change only the colour of the girl's long hair to match the girl in the second image exactly: the hair is dark navy-blue from the top of the head all the way down past the shoulders to the chest; only the last ends of the hair, below the chest, fade softly into a muted sky-blue, exactly like on the second image. No bright cyan, no light blue near the face or the shoulders. Do not change the cat ears or the tail. No text.
+- define EDIT_ONE_CANDLE: Keep the image exactly as it is: the same style, composition, the girl, her pose, the desk, the front candle and the cards. Change only this:
+- define ILL: A tarot card illustration for the same anime manga. Keep exactly the soft painterly anime art style, line work and colour palette of the first image. Anime catgirls with cat ears, thin cat whiskers on their cheeks and cat tails, 18th-century rococo aristocracy: silk, lace, ruffles, embroidered velvet, powdered elegance. Every figure is fully clothed. Symbolic, a single clear composition readable at a small size, a warm aged parchment tone in the colours. The picture fills the whole frame edge to edge. No border, no frame, no text, no letters, no numbers.
+
+## Из `tarot.md`
 
 ### table
 - gen: ref, 1216x832
@@ -31,13 +44,13 @@
 ### card_back
 - gen: ref, 832x1216
 - time: none
-- refs: tarot/table
+- refs: table
 - prompt: {STYLE} Flat front view, filling the whole frame: the back of a single tarot card, cropped to the frame edge to edge. Deep midnight-blue background with an ornate symmetrical gold pattern of stars, a crescent moon and a small paw print in the centre, thin gold border. Slight painterly texture, candle-warm highlights. No text, no letters, no numbers.
 - needs: table_solo
 
 ### card_face
 - gen: ref, 832x1216
-- refs: tarot/card_back
+- refs: card_back
 - prompt: {STYLE} Flat front view, filling the whole frame: the face of an EMPTY blank tarot card, cropped edge to edge. An aged cream parchment field with a thin ornate gold border and small gold corner flourishes, a large completely empty cream area in the middle where text will be written, a small gold star ornament at the top centre and a small gold crescent moon at the bottom centre. No picture, no figure, no text, no letters, no numbers.
 - screen: 0.14 0.10 0.72 0.80
 - needs: table_solo
@@ -49,11 +62,6 @@
 ряда карт там, где число карт видно (`turn`: одна карта): игрок выбирает и 1, и 3, и 5 карт.
 
 Волосы Куни после edit'ов уплывают в светлый бирюзовый. Канон (`kuni-face`): тёмно-синие до груди, светлее только самые концы. Поэтому последний шаг цепочки кадра — `HAIR_CANON` целиком через gemini. Не склеивать волосы из edit'а с оригиналом по маске: gemini сдвигает лицо на пару пикселей, на краю маски выходит двоение (ghost).
-
-- define DESK: The same small writing desk under the night window, the same single candle in a brass holder and the same open wooden card box as in the first image. The card backs are exactly like the third image: deep midnight blue with a gold pattern.
-- define HAIR_FIX: Keep the first image exactly as it is: the same style, composition, pose, face, expression, clothes, desk, candle, cards and light. Change only the colour of the girl's hair so it matches the girl in the second and third images exactly: dark navy-blue hair on top and down to the shoulders, gradually turning into lighter sky-blue in the lower part and at the ends, the same hue and the same gradient as on the reference. Her cat ears and tail keep their colour. No text.
-- define HAIR_CANON: Keep the first image exactly as it is, pixel for pixel: the same style, composition, pose, face, clothes, ears, tail, desk, candle, cards and light. Change only the colour of the girl's long hair to match the girl in the second image exactly: the hair is dark navy-blue from the top of the head all the way down past the shoulders to the chest; only the last ends of the hair, below the chest, fade softly into a muted sky-blue, exactly like on the second image. No bright cyan, no light blue near the face or the shoulders. Do not change the cat ears or the tail. No text.
-- define EDIT_ONE_CANDLE: Keep the image exactly as it is: the same style, composition, the girl, her pose, the desk, the front candle and the cards. Change only this:
 
 ### shuffle_base
 - gen: ref, 1216x832
@@ -78,7 +86,6 @@
 - time: evening
 - needs: table_solo
 - purpose: she shuffles before laying the cards («тасую… раскладываю»)
-
 
 ### turn_base
 - gen: ref, 1216x832
@@ -159,7 +166,6 @@
 - needs: table_solo
 - purpose: the end of a reading («это не приговор, это зеркало»)
 
-
 ## Карты
 
 У каждой из 22 карт своя лицевая сторона. Рамка у всех одна и та же по построению: gemini рисует только
@@ -169,8 +175,6 @@
 вместе с картой; ключевые слова — на бумаге под картой, всегда прямо (`drawCardCaption`).
 
 Стиль: кошкодевочки (уши, тонкие усы, хвосты), аристократия рококо, у каждой карты своя героиня (не Куня).
-
-- define ILL: A tarot card illustration for the same anime manga. Keep exactly the soft painterly anime art style, line work and colour palette of the first image. Anime catgirls with cat ears, thin cat whiskers on their cheeks and cat tails, 18th-century rococo aristocracy: silk, lace, ruffles, embroidered velvet, powdered elegance. Every figure is fully clothed. Symbolic, a single clear composition readable at a small size, a warm aged parchment tone in the colours. The picture fills the whole frame edge to edge. No border, no frame, no text, no letters, no numbers.
 
 ### ill_fool
 - gen: ref, 928x1152
@@ -454,4 +458,3 @@
 - time: night
 - avoid: 0.882 0.000 0.118 0.042; 0.435 0.162 0.565 0.481
 - prompt: the same as the first image.
-

@@ -75,11 +75,11 @@ TEST(ChromeLayout, EditorNeverBreaksAWordAtAnySize) {
 /// under it, and the next message below the whole card.
 TEST(ChromeLayout, PhotoMessageHoldsItsPictureAndText) {
     const Screen s { .kind = ScreenKind::CHAT, .title = "Мама",
-                     .notifications = { { .text = "смотри", .mine = true, .image = "ch7/e_selfie_kiss" }, { "Мама", "Мы рады за тебя." } } };
+                     .notifications = { { .text = "смотри", .mine = true, .image = "99_endings/jump_nika/e_selfie_kiss" }, { "Мама", "Мы рады за тебя." } } };
     const auto l = layout::layoutPhone(s, { 300, 600 }, AFontManager::inst().getDefaultFont());
     ASSERT_EQ(l.cards.size(), 2u);
     const auto& photo = l.cards[0];
-    EXPECT_EQ(photo.image, "ch7/e_selfie_kiss");
+    EXPECT_EQ(photo.image, "99_endings/jump_nika/e_selfie_kiss");
     EXPECT_NEAR(photo.photo.size.x / photo.photo.size.y, layout::PHOTO_ASPECT, 0.01f);
     EXPECT_GE(photo.photo.pos.x, photo.box.pos.x);
     EXPECT_LE(photo.photo.pos.x + photo.photo.size.x, photo.box.pos.x + photo.box.size.x + 0.5f);
@@ -114,9 +114,9 @@ TEST(ChromeLayout, VideoRowsHoldThumbnailTitleAndChannel) {
     const auto font = AFontManager::inst().getDefaultFont();
     const glm::vec2 size { 420, 470 };
     const Screen s { .kind = ScreenKind::VIDEOS, .title = "Tubby",
-                     .notifications = { { .from = "FailNavy", .text = "TOP FAILS OF THE WEEK (bucket guy)", .image = "ch5/yt_fails" },
-                                        { .from = "Steve1990MREInfo", .text = "eating food from a bunker", .image = "ch5/yt_bunker" },
-                                        { .from = "Sparkiplier", .text = "NIGHT OWL | SASS: Animatronics - Part 1", .image = "ch5/yt_horror" } } };
+                     .notifications = { { .from = "FailNavy", .text = "TOP FAILS OF THE WEEK (bucket guy)", .image = "02_world/05_second_week/yt_fails" },
+                                        { .from = "Steve1990MREInfo", .text = "eating food from a bunker", .image = "02_world/05_second_week/yt_bunker" },
+                                        { .from = "Sparkiplier", .text = "NIGHT OWL | SASS: Animatronics - Part 1", .image = "02_world/05_second_week/yt_horror" } } };
     const auto l = layoutVideos(s, size, font);
     ASSERT_EQ(l.rows.size(), 3u);
     float previous = l.header;

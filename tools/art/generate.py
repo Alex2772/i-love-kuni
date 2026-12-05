@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate story art from docs/art/*.md (format: docs/art/README.md).
 
-An id is `<doc>/<name>`: `### room` in docs/art/prologue.md is `prologue/room` (KN_IMAGE(prologue, room)); `edit` and
+An id is `<doc>/<name>`: `### key` in docs/art/03_memory/02_locked.md is `03_memory/02_locked/key` (KN_IMAGE(key) under
+KN_IMAGE_DIR("03_memory/02_locked") in story/src/story/03_memory/02_locked/Images.h); `edit` and
 `refs` may name an image of the same doc by its short name. Images used by the game (KN_IMAGE ids from
 `i_love_kuni --dump-images`) go to data/img/<id>.webp, helper images (bases for edits) to art/base/<id>.webp. Every image gets a json with the spec it was made from, so an
 image is regenerated only when its description changed: art/spec/<id>.json for game images (data/ ships with the game,
@@ -10,10 +11,10 @@ character head points, screens), and nothing else, are written into data/img/<id
 regenerating anything.
 
     python3 -I tools/art/generate.py                  # everything missing or stale
-    python3 -I tools/art/generate.py prologue/room    # these ids (regenerated even if up to date)
+    python3 -I tools/art/generate.py 00_prologue/room    # these ids (regenerated even if up to date)
     python3 -I tools/art/generate.py --list           # status only
-    python3 -I tools/art/generate.py --adopt prologue/city  # accept the existing file as matching its description
-    python3 -I tools/art/generate.py --review ch1/sofa_sleep  # self-review sheet: the lines over the image + checklist
+    python3 -I tools/art/generate.py --adopt 00_prologue/city  # accept the existing file as matching its description
+    python3 -I tools/art/generate.py --review 01_meeting/01_rain/sofa_sleep  # self-review sheet: the lines over the image + checklist
     # `- frozen: <why>` in a spec: a hand-made file, never regenerated (batch run skips it, by id refuses); `--adopt` it after a hand edit
     python3 -I tools/art/generate.py --lint           # text vs `- shows:` and banned prompt phrases (README `- ban:`)
 """
@@ -60,9 +61,7 @@ def parse_docs(overrides=None):
     overrides = overrides or {}
     images = {}
     shared = shared_defines()
-    for md in sorted(DOCS.glob("*.md")):
-        if md.name == "README.md":
-            continue
+    for md in doc_files():
         defines, cur = dict(shared), None
 
         def close(cur, where):
@@ -164,7 +163,7 @@ def parse_docs(overrides=None):
                 defines[m.group(1)] = m.group(2).strip()
             elif m := re.match(r"^### `?(\w+)`?\s*$", line):
                 close(cur, where)
-                img_id = f"{md.stem}/{m.group(1)}"
+                img_id = f"{doc_id(md)}/{m.group(1)}"
                 if img_id in images:
                     sys.exit(f"{where}: duplicate image {img_id}")
                 cur = images[img_id] = {"id": img_id, "doc": where, "md": md, "avoid": [], "censor": [], "anchors": {},
@@ -217,7 +216,7 @@ def inherit_twin_layout(images):
     """A `_pink` twin (pink hair ends after the cabinet) is an edit of its source with the same geometry: the screen,
     the zones to keep free, the head anchors and the censor boxes of the source hold for it. A field the twin's entry
     does not set is taken from the source, so a twin written without `- screen:` still gets its screen
-    (ch7/k_alone_send_pink lost the phone screen that way, author 2026-12-04)."""
+    (05_finale/05_moscow_visit/k_alone_send_pink lost the phone screen that way, author 2026-12-04)."""
     for img in images.values():
         base = images.get(img["id"][:-len("_pink")]) if img["id"].endswith("_pink") else None
         if not base or img.get("gen") != "edit" or img.get("source") != base["id"]:
@@ -235,10 +234,20 @@ def is_file_ref(name):
     return Path(name).suffix.lower() in (".png", ".webp", ".jpg", ".jpeg")
 
 
+def doc_files():
+    """docs/art/<folder>.md, one per folder of the story tree (`03_memory/02_locked.md`), README.md aside."""
+    return sorted(p for p in DOCS.rglob("*.md") if p != DOCS / "README.md")
+
+
+def doc_id(md):
+    """docs/art/03_memory/02_locked.md -> `03_memory/02_locked`: the folder of its pictures, the prefix of their ids."""
+    return md.relative_to(DOCS).with_suffix("").as_posix()
+
+
 def qualify(name, md):
-    """`room` in prologue.md -> `prologue/room`; a full id (`prologue/room`) names an image of another doc;
+    """`key` in 03_memory/02_locked.md -> `03_memory/02_locked/key`; a full id names an image of another doc;
     a path with an image extension (`docs/characters/kuni/kuni-maid.png`) is a file relative to the repo root."""
-    return name if "/" in name or is_file_ref(name) else f"{md.stem}/{name}"
+    return name if "/" in name or is_file_ref(name) else f"{doc_id(md)}/{name}"
 
 
 def parse_gen(cur, val, where):
@@ -260,7 +269,7 @@ def parse_gen(cur, val, where):
     elif m := re.match(r"^ref( cutout)?,\s*(\d+)x(\d+)$", val):
         cur.update(gen="ref", cutout=bool(m.group(1)), width=int(m.group(2)), height=int(m.group(3)))
     elif m := re.match(r"^text,\s*(\d+)x(\d+)$", val):
-        # gemini from the prompt alone, no picture to follow: the textures of a minigame (docs/art/race.md), not panels
+        # gemini from the prompt alone, no picture to follow: the textures of a minigame (docs/art/03_memory/03_race.md), not panels
         cur.update(gen="text", cutout=False, width=int(m.group(1)), height=int(m.group(2)))
     else:
         sys.exit(f"{where}: bad gen {val!r} (want `sdxl[ cutout], WxH, seed N`, `edit <id>[ cutout]` "
@@ -383,7 +392,7 @@ def image_size(path):
 
 
 def aspect_for(w, h):
-    # 21:9 and 4:1 too: a 2.4:1 close-up asked as 16:9 came back redrawn in the wrong proportions (ch6/irina_hall_close3)
+    # 21:9 and 4:1 too: a 2.4:1 close-up asked as 16:9 came back redrawn in the wrong proportions (04_crisis/01_crisis/irina_hall_close3)
     ratios = {"21:9": 21 / 9, "4:1": 4, "1:4": 0.25, "1:1": 1, "3:2": 1.5, "2:3": 2 / 3, "16:9": 16 / 9, "9:16": 9 / 16, "4:3": 4 / 3, "3:4": 0.75, "4:5": 0.8, "5:4": 1.25}
     return min(ratios, key=lambda k: abs(ratios[k] - w / h))
 
@@ -501,6 +510,7 @@ def story_lines():
     to the last `panel(... .bg = img::doc::name ...)` above it, `page()` starts a new page. Heuristic (branches and
     helper scenes are not followed), good enough to put the text next to the picture."""
     out = {}
+    folders = image_folders()
     for cpp in sorted(STORY.rglob("*.cpp")):
         if "debug" in cpp.parts:
             continue   # engine test scenes, not story
@@ -510,7 +520,7 @@ def story_lines():
             if re.search(r"\bpage\((\)|Transition::)", line) or re.match(r"^(Scene|KN_SANDBOX)", line):
                 bgs, page = [], []
             if "panel(" in line:
-                ids = [f"{a}/{b}" for a, b in re.findall(r"img::(\w+)::(\w+)", " ".join(lines[n - 1:n + 1]))]
+                ids = [f"{folders.get(a, a)}/{b}" for a, b in re.findall(r"img::(\w+)::(\w+)", " ".join(lines[n - 1:n + 1]))]
                 if ids:
                     bgs = ids
                     page += [i for i in ids if i not in page]
@@ -518,6 +528,17 @@ def story_lines():
                 text = m.group(1) or m.group(2)
                 for bg in bgs:
                     out.setdefault(bg, []).append((f"{cpp.relative_to(ROOT)}:{n}", text, page))
+    return out
+
+
+def image_folders():
+    """{namespace slug: folder}: `KN_IMAGE_DIR("03_memory/02_locked")` in story/src/story/**/Images.h of
+    `namespace story::img::locked`."""
+    out = {}
+    for h in STORY.rglob("Images.h"):
+        t = h.read_text()
+        if (ns := re.search(r"namespace story::img::(\w+)", t)) and (d := re.search(r'KN_IMAGE_DIR\("([^"]+)"\)', t)):
+            out[ns.group(1)] = d.group(1)
     return out
 
 
@@ -532,7 +553,7 @@ def claims_of(text):
 
 
 def lint(images, only=()):
-    """`only`: ids or doc prefixes (`ch1`, `inv1/trash`) to limit the report to."""
+    """`only`: ids or doc prefixes (`ch1`, `01_meeting/02_interlude1/trash`) to limit the report to."""
     pick = lambda i: not only or any(i == o or i.startswith(o.rstrip("/") + "/") for o in only)
     problems = 0
     for img in images.values():
@@ -548,7 +569,7 @@ def lint(images, only=()):
             print(f"purpose {img['id']} ({img['doc']}): focus-line panel needs `- purpose:` (what it shows and why)")
             problems += 1
     for img in images.values():
-        # every run rewrites data/img/<id>.json from docs: a hand edit of the json is lost on the next one (inv1/diary_line:
+        # every run rewrites data/img/<id>.json from docs: a hand edit of the json is lost on the next one (01_meeting/02_interlude1/diary_line:
         # the line moved off the notebook onto the desk). Tune `- screen:`/`- avoid:` in docs/art instead
         file = GAME_DIR / f"{img['id']}.json"
         if pick(img["id"]) and file.exists() and read_json(file) != layout_of(img):
@@ -684,7 +705,7 @@ def main():
     if a.lint:
         return lint(images, a.ids)
     used = game_ids(Path(a.binary))
-    undocumented = sorted(i for i in used - images.keys() if not i.startswith("edge/kuni_twin_"))   # made by tools/art/twin.py
+    undocumented = sorted(i for i in used - images.keys() if not i.startswith("03_memory/04_edge/kuni_twin_"))   # made by tools/art/twin.py
     if undocumented:
         sys.exit("KN_IMAGE without a description in docs/art: " + ", ".join(undocumented))
     sources = {i["source"] for i in images.values() if i["gen"] in ("edit", "closeup")}

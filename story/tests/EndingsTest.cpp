@@ -185,7 +185,7 @@ TEST(Endings, NoDreamAndNoUmbrellaInChaptersSevenToNine) {
     while (!fs::is_directory(root / "story" / "src") && root != root.root_path()) root = root.parent_path();
     const std::regex str(R"re("((?:[^"\\]|\\.)*)")re");
     const std::regex bad(R"re(просыпа|проснул|проснись|проснёт|снится|во сне|\bсон\b|зонт)re", std::regex::icase);
-    const std::regex stale(R"re(img::ch7::(e_kkkk|umbrella)\b)re");
+    const std::regex stale(R"re(img::\w+::(e_kkkk|umbrella)\b)re");
     int files = 0;
     std::vector<fs::path> sources;
     for (const char* act : { "05_finale", "99_endings" }) {

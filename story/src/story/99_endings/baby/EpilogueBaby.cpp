@@ -3,8 +3,8 @@
 // she — «ну хоть не "дочка"»; over the empty desk her last line «…а я — впервые просто я.» Ends with the ending card.
 #include "story/05_finale/01_invitation/Parts.h"
 #include "story/05_finale/01_invitation/Screens.h"
-#include "story/images/Ch7.h"
-#include "story/images/Edge.h"
+#include "story/99_endings/baby/Images.h"
+#include "story/04_crisis/03_delta/Images.h"
 
 using namespace kn;
 
@@ -17,10 +17,10 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
     co_await epWake(L, "");   // he writes the name below, not before
 
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::e_lid_close, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::baby::e_lid_close, .focus = { 0.5f, 0.5f } });
     co_await narrate("Ночью он закрывает и макбук рядом с монитором — и впервые ложится в кровать, а не за стол.");   // which laptop (w1 G#13: after the monitor and the system unit)
     sound("door_close");
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::e_bed_morning, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::baby::e_bed_morning, .focus = { 0.5f, 0.5f } });
     // what the frame shows: he wakes up in the bed and stretches; the breakfast is after it (full-w6-G p60: «Завтрак.» over no breakfast)
     co_await narrate(cared ? "Нормальное утро. Он выспался. Потом завтрак. Зуб он наконец вылечил."
                            : "Утро в кровати, не за столом. Потом кофе и бутерброд. Уже что-то.");
@@ -36,11 +36,11 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
     co_await narrate(friday, Point { 0.72f, 0.8f }, 0.44f);   // up: the Russian box was cut by the page bottom (layout pass 1)
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::e_phone_bed_sun, .focus = { 0.5f, 0.45f } });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::baby::e_phone_bed_sun, .focus = { 0.5f, 0.45f } });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)
     screen(screens7::phone("09:30", { mine("привет. как ты?"), { "Ирина", "ты живой??" } }));
     co_await narrate("Он пишет Ирине: «привет. как ты?» Ирина отвечает сразу: «ты живой??»");
 
-    panel({ .rect = { 0, 0.3f, 1, end.sawHer ? 0.35f : 0.7f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5f, 0.45f } });   // without the memory below: to the bottom (an empty third)
+    panel({ .rect = { 0, 0.3f, 1, end.sawHer ? 0.35f : 0.7f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });   // without the memory below: to the bottom (an empty third)
     // typed: the lines had no speaker in the picture (h3); hers signed «kuni>», his «я:», as in every chat of hers: a bare
     // `>` is the user's prompt (QA w8 #17, Story.KuniChatLinesAreSigned)
     // her chat after the run, not inside persona.md: a file and a REPL in one window (full-w9 programmer, EpiloguePaw)
@@ -52,7 +52,7 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
 
     if (end.sawHer) {
         // the one line that tells a first-time player what was missing for 🐾
-        panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+        panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
         co_await narrate("Он помнит: «я тебя вижу». И что она ответила.");
         // her voice from the monitor: the tail to its screen
         const auto fromMonitor = [](AString text, Point at) { return Say { .text = std::move(text), .at = at, .tailAt = Point { 0.58f, 0.55f } }; };
@@ -66,7 +66,7 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
     co_await epWhatBecame(L, ch7, { .restarted = true });
 
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::e_lid_open, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::baby::e_lid_open, .focus = { 0.5f, 0.5f } });
     // not Final.cpp's «я сама кого хочешь воспитаю~» a second time (w1 G#8): her own last line, asked from the real Kuni
     // from the glowing monitor beside the laptop: without a tail nobody knew whose line it was (w3 G#8)
     co_await narrate("Пустой стол. Ноут снова открыт, монитор светится сам. Куня:", Point { 0.8f, 0.08f }, 0.3f);   // the tail alone did not name her (full-w5-G p65)

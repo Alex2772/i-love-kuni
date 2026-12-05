@@ -14,5 +14,5 @@
 
 - `itdchan-ref.jpg` — канон: рыжие волосы и глаза, лисьи уши и хвост, свободная белая футболка, чокер «ИТД»
   (в игре **без колокольчика**).
-- `art/base/ch7/itd_avatar.webp` — её аватарка (идёт в `refs` экранов, `docs/art/ch7.md`, define `ITD`).
-- В игре: `ch7/itd_unread` (непрочитанное в «Чатах Куни»), `ch7/itd_night` и `ch7/stinger_blush*` (стингер после титров).
+- `art/base/05_finale/07_her_chats/itd_avatar.webp` — её аватарка (идёт в `refs` экранов, `docs/art/05_finale/05_moscow_visit.md`, define `ITD`).
+- В игре: `05_finale/07_her_chats/itd_unread` (непрочитанное в «Чатах Куни»), `99_endings/credits/itd_night` и `99_endings/credits/stinger_blush*` (стингер после титров).

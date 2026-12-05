@@ -3,8 +3,8 @@
 // press at once, so Papik presses it himself. E.11 «Стикер» is cut (STORY.md «Открытые вопросы» 3): nothing survives.
 #include "Edge.h"
 #include <kn/EditorHint.h>
-#include "story/images/Edge.h"
-#include "story/images/Prologue.h"
+#include "story/03_memory/04_edge/Images.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::edge;
@@ -20,9 +20,9 @@ Scene<> edgeEvening() {
     // «Кот у стола» over a frame with no cat (reader review full-w8-E, both readers): the cat comes in the frames below
     co_await narrate("Вечер. Он приходит домой в хорошем настроении.", Point { 0.14f, 0.3f });
     music("fans");   // the same hum the prologue ends on: the one she came from under the rain
-    panel({ .rect = { 0.4f, 0.3f, 0.6f, 0.35f }, .bg = img::prologue::fans, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.4f, 0.3f, 0.6f, 0.35f }, .bg = img::edge::fans, .focus = { 0.5f, 0.5f } });
     co_await sfx("шшшшшш", Point { 0.3605f, 0.5f });   // the lettered word of the fans (GameView::onomatopoeiaKey): «ШШШШ» had no picture and was printed (w22 d)
-    panel({ .rect = { 0, 0.3f, 0.4f, 0.35f }, .bg = img::prologue::fans, .focus = { 0.3f, 0.5f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0.3f, 0.4f, 0.35f }, .bg = img::edge::fans, .focus = { 0.3f, 0.5f }, .zoom = 1.6f });
     co_await narrate("Комп ревёт кулерами. Кот слез с системника на пол: горячо.", Point { 0.6351f, 0.3511f });
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::edge::pc_hot, .focus = { 0.4f, 0.5f } });
 

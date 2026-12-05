@@ -1,7 +1,8 @@
 // 5.10 📝 «Заметка»: one thing about someone. About Kuni it depends on the soup (Ch5Food).
 // «записаться к стоматологу» books it, if he hasn't yet (care +1 once).
 #include "story/02_world/04_care/Scenes.h"
-#include "story/images/Ch5.h"
+#include "story/02_world/04_care/Images.h"
+#include "story/02_world/05_second_week/Images.h"
 
 using namespace kn;
 
@@ -20,7 +21,7 @@ Screen notes(AString heading, AString line) {
 Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, bool workshop) {
     const bool askedIfAte = std::holds_alternative<ch5::FoodAskedIfAte>(food);
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch5::phone, .focus = { 0.5f, 0.46f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::second_week::phone, .focus = { 0.5f, 0.46f } });
     screen(notes("про кого-нибудь", ""));
     co_await narrate("Ночью он открывает заметки. Одна строчка. Про кого-нибудь.", Point { 0.17f, 0.1725f }, 0.28f);   // left, on the wallpaper: it lay on his thumb (w31 c p119)
 
@@ -50,7 +51,7 @@ Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, 
     screen(notes(heading, line));
     sound("keys");
 
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch5::bedroom_door_bed, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });   // he is in bed with the phone, at night: the bed is not empty
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::care::bedroom_door_bed, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });   // he is in bed with the phone, at night: the bed is not empty
     if (std::holds_alternative<ch5::NoteDentist>(note) && !dentist) {
         co_await narrate("Подумал. Открыл сайт клиники. Записался. Сразу, пока не передумал.", Point { 0.8595f, 0.1989f });
         L.apply(ch5::DentistBooked {});

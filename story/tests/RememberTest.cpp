@@ -144,5 +144,5 @@ TEST(Remember, OneUnchosenFrameIsStruckThrough) {
 
     const auto notKissed = seen({ Moment::PAPIK_GAVE_KUNI_HIS_SHIRT });
     EXPECT_EQ(notKissed.crossed.size(), 1u);
-    EXPECT_TRUE(notKissed.crossed.contains("ch2/kiss_head")) << "the kiss he did not choose comes first";
+    EXPECT_TRUE(notKissed.crossed.contains("01_meeting/04_dare/kiss_head")) << "the kiss he did not choose comes first";
 }

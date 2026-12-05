@@ -1,10 +1,10 @@
 // His bed is a full-size double bed and he is drawn to its scale (author 2026-11-14): every picture where Papik is in
-// his bed in the mansion is built from the one right frame, `ch5/door_light` (a copy is
+// his bed in the mansion is built from the one right frame, `02_world/04_care/door_light` (a copy is
 // docs/locations/mansion/bedroom_bed.webp). A picture drawn from `bedroom.webp` alone comes out with a single bed and
 // him huge. Read from docs/art as text, so it covers pictures no test walks.
 //
 // "In his bed": the picture has a `- papik:` anchor, its prompt/shows/notes speak of the bed (bed|кроват), and its
-// `edit`/`refs` chain reaches docs/locations/mansion/bedroom.webp. Such a picture must have ch5/door_light or
+// `edit`/`refs` chain reaches docs/locations/mansion/bedroom.webp. Such a picture must have 02_world/04_care/door_light or
 // bedroom_bed.webp somewhere in the same chain. Exceptions are in story/tests/bed_scale_debt.txt (only shrinks).
 #include <gtest/gtest.h>
 
@@ -16,6 +16,8 @@
 #include <sstream>
 #include <string>
 #include <vector>
+
+#include "ArtDocs.h"
 
 namespace {
 
@@ -47,10 +49,9 @@ std::map<std::string, Picture> parseArt(const fs::path& root) {
     static const std::regex field(R"(^- (\w+):\s*(.*)$)");
     static const std::regex bed(R"(\bbed\b|кроват)", std::regex::icase);
     std::map<std::string, Picture> art;
-    for (const auto& e : fs::directory_iterator(root / "docs" / "art")) {
-        if (e.path().extension() != ".md" || e.path().filename() == "README.md") continue;
-        const std::string doc = e.path().stem().string();
-        std::ifstream f(e.path());
+    for (const auto& md : artdocs::docs(root)) {
+        const std::string doc = artdocs::folderOf(root, md);   // "03_memory/02_locked": the prefix of its ids
+        std::ifstream f(md);
         Picture* cur = nullptr;
         for (std::string l; std::getline(f, l);) {
             std::smatch m;
@@ -112,7 +113,7 @@ std::set<std::string> usedByStory(const fs::path& root) {
         std::ifstream f(e.path());
         const std::string text { std::istreambuf_iterator<char>(f), {} };
         for (auto it = std::sregex_iterator(text.begin(), text.end(), use); it != std::sregex_iterator(); ++it) {
-            used.insert((*it)[1].str() + "/" + (*it)[2].str());
+            used.insert(artdocs::idOf(root, (*it)[1], (*it)[2]));
         }
     }
     return used;
@@ -139,10 +140,10 @@ TEST(BedScale, PapikInHisBedIsDrawnFromTheDoubleBedCanon) {
         if (p == art.end() || !p->second.papik || !p->second.speaksOfBed) continue;
         const auto chain = chainOf(art, id);
         if (!chain.contains("docs/locations/mansion/bedroom.webp")) continue;
-        if (chain.contains("ch5/door_light") || chain.contains("docs/locations/mansion/bedroom_bed.webp")) continue;
+        if (chain.contains("02_world/04_care/door_light") || chain.contains("docs/locations/mansion/bedroom_bed.webp")) continue;
         offenders.insert(id);
         EXPECT_TRUE(listed.contains(id)) << id << ": Papik in his bed drawn without the double-bed canon: make it an edit "
-                                         << "of ch5/door_light or put docs/locations/mansion/bedroom_bed.webp in its refs "
+                                         << "of 02_world/04_care/door_light or put docs/locations/mansion/bedroom_bed.webp in its refs "
                                          << "(docs/locations/mansion/README.md «Его спальня»)";
     }
     for (const auto& id : listed) {

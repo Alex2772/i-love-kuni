@@ -2,8 +2,7 @@
 // «Ника: аватарка у меня кот» needs that they wrote.
 #include "story/01_meeting/03_list/Common.h"
 #include "story/01_meeting/03_list/Screens.h"
-#include "story/images/Ch2.h"
-#include "story/images/Ch3.h"
+#include "story/01_meeting/04_dare/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::ch2;
@@ -14,7 +13,7 @@ Scene<ch3::NoteChoice> ch3Note(Ledger& L, const ch3::Advice& advice, const ch3::
     (void)advice;
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::phone_his, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::dare::phone_his, .focus = { 0.5f, 0.5f } });
     screen(sc::note("про Куню\u00A0·\u00A03", {}));
     co_await narrate("Ночью он снова открывает заметки. Одна строчка.", Point { 0.8562f, 0.1725f });
     const bool wrote = std::holds_alternative<ch3::NikaStarted>(nika);
@@ -33,7 +32,7 @@ Scene<ch3::NoteChoice> ch3Note(Ledger& L, const ch3::Advice& advice, const ch3::
         [](ch3::NoteNika) -> AString { return "Ника: аватарка у меня кот, она заметила первая"; },
         [](ch3::NoteGpu) -> AString { return "gpu спрашивал про видюху. странно"; });
     sound("keys");   // the first frame keeps the blank note: written on both, «Записал.» added nothing (full-w6-B p. 24)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::phone_his, .focus = { 0.2913f, 0.342f }, .zoom = 1.615f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::dare::phone_his, .focus = { 0.2913f, 0.342f }, .zoom = 1.615f });
     screen(sc::note("про Куню\u00A0·\u00A03", { line }));   // the close-up of the same phone shows the same note, not a dead screen
     co_await narrate("Записал.", Point { 0.8892f, 0.0667f });
     if (std::holds_alternative<ch3::NoteGpu>(note)) {

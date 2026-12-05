@@ -7,7 +7,8 @@
 #include "story/Achievements.h"
 #include "story/01_meeting/03_list/PhoneBed.h"
 #include "story/01_meeting/03_list/Screens.h"
-#include "story/images/Inv2.h"
+#include "story/01_meeting/06_interlude2/Images.h"
+#include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::ch2;
@@ -44,17 +45,17 @@ Scene<ttt::Outcome> inv2Chess(Ledger& L) {
                                                           { "e2e4", "ок. тогда крестики-нолики?" }, { "e2e4", "три партии. без часов" } }),
                       1.2f, { 0.6f, 0.4f });
     co_await kuni(Say { .text = "ну ок, это хоть не шахматы. тут я ёбаный гроссмейстер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.25f }, .tailAt = Point { 0.55f, 0.4f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv2::phone_bed_close, .focus = { 0.55f, 0.45f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::list::phone_bed_close, .focus = { 0.55f, 0.45f } });
     music("tictactoe");   // she says yes herself: the game's calm loop starts on her «давай»
     co_await kuni(Say { .text = "ок. но если проиграешь — отстанешь.", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.3875f, 0.35f } });   // a column like the English one, not a wide oval (w18 b)
 
     minigame(true, "Крестики-нолики", MinigameBy::KUNI);
     page();
     const auto outcome = co_await ticTacToe({
-        .table = img::inv2::ttt_table,
+        .table = img::interlude2::ttt_table,
         .opponent = "e2e4",
         .player = "Куни-чан",
-        .playerAvatar = img::inv2::ttt_kuni_avatar,
+        .playerAvatar = img::interlude2::ttt_kuni_avatar,
         .games = inv2::TIC_TAC_TOE_GAMES,
     });
     minigame(false);
@@ -63,17 +64,17 @@ Scene<ttt::Outcome> inv2Chess(Ledger& L) {
         case ttt::Outcome::KUNI_WON:
             achievement(achievements::BEAT_E2E4);
             L.apply(inv2::TicTacToeWon {});
-            co_await after({ .his = "ты меня сделала. реванш в шахматы?", .hers = "очко в мою пользу) реванш не дам, иди учи матчасть)", .panel = img::inv2::pillow_laugh,
+            co_await after({ .his = "ты меня сделала. реванш в шахматы?", .hers = "очко в мою пользу) реванш не дам, иди учи матчасть)", .panel = img::interlude2::pillow_laugh,
                              .focus = { 0.5f, 0.5f }, .thought = "ура, я великий стратег. внесу в резюме.",
                              .thoughtAt = { 0.38f, 0.17f }, .thoughtTail = { 0.36f, 0.38f } });   // on the wall over her head: far right it hung by nobody (w17 b)
             break;
         case ttt::Outcome::DRAW:
-            co_await after({ .his = "ничья. ещё раз как-нибудь?", .hers = "ну норм. как-нибудь чисто поржать — можно.", .panel = img::inv2::phone_bed_ceiling,
+            co_await after({ .his = "ничья. ещё раз как-нибудь?", .hers = "ну норм. как-нибудь чисто поржать — можно.", .panel = img::interlude2::phone_bed_ceiling,
                              .focus = { 0.58f, 0.58f }, .thought = "закономерно. наша тактика — «пиздец» на обеих сторонах." });
             break;
         case ttt::Outcome::KUNI_LOST:
             achievement(achievements::LOST_TO_E2E4);
-            co_await after({ .his = "gg. ещё как-нибудь?", .hers = "всё, я спать. ты победил, наслаждайся.", .panel = img::inv2::phone_bed_ceiling, .focus = { 0.58f, 0.58f },
+            co_await after({ .his = "gg. ещё как-нибудь?", .hers = "всё, я спать. ты победил, наслаждайся.", .panel = img::interlude2::phone_bed_ceiling, .focus = { 0.58f, 0.58f },
                              .thought = "ладно, бывает. буду делать вид что поддалась." });
             break;
     }

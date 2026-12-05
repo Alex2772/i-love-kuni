@@ -2,7 +2,7 @@
 #include "story/02_world/01_wedding/Scenes.h"
 #include "story/01_meeting/03_list/Common.h"
 #include "story/02_world/01_wedding/Screens.h"
-#include "story/images/Ch4.h"
+#include "story/02_world/01_wedding/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::ch4;
@@ -14,7 +14,7 @@ Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall, bool wo
     page(Transition::FADE);   // time passes (w14: through the black)
     // one tall frame of the phone, the note is written on it: two frames cut it either at the top or at the bottom
     // (w2-C: «Куня: спит у меня на…» cut by the panel edge)
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch4::phone_night, .focus = { 0.5f, 0.46f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::wedding::phone_night, .focus = { 0.5f, 0.46f } });
     screen(sc::note("про Куню · 4", {}));
     co_await narrate("Ночью он открывает заметки. Одна строчка.");
 

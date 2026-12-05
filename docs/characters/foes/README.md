@@ -4,4 +4,4 @@
 больше). Рисуются в стиле мема нарочно: они не из мира Куни, это мем у него в голове.
 
 - `bigger-fish-ref.webp` — стиль-референс (кадр мема, третья сторона; в игру не идёт, только в промпты).
-- «лень» — `data/img/ch4/foe_laziness.webp` (гл. 6 «Мастерская», `docs/art/ch4.md` `foe_laziness`).
+- «лень» — `data/img/02_world/02_workshop/foe_laziness.webp` (гл. 6 «Мастерская», `docs/art/02_world/02_workshop.md` `foe_laziness`).

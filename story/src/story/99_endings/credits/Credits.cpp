@@ -2,7 +2,7 @@
 // root (embedded by story/CMakeLists.txt, never copied here); then the stinger if Kuni lives (Stinger.cpp), then the
 // ending card.
 #include "story/05_finale/01_invitation/Parts.h"
-#include "story/images/Ch7.h"
+#include "story/99_endings/credits/Images.h"
 
 #include <AUI/Common/AStringVector.h>
 #include <story/CreditsMd.h>
@@ -38,7 +38,7 @@ Scene<> theEnd(const Ledger& L, EndingId id, KuniAfter kuni) {
     // themselves for exactly one play of their own song (`ending`, 166 bpm, Kuni's theme in the chorus); a click skips it.
     // The stinger after it is silent (Stinger.cpp); without one the song goes on under the ending card
     page();
-    co_await credits({ .art = img::ch7::credits_bell, .music = "ending", .lines = creditsRoll(creditsMd()) });
+    co_await credits({ .art = img::credits::credits_bell, .music = "ending", .lines = creditsRoll(creditsMd()) });
     if (kuni == KuniAfter::LIVES) co_await stinger(L, id);
     co_await ending(endingArgs(id));
 }

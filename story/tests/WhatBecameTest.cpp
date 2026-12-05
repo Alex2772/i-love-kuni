@@ -30,7 +30,7 @@ std::set<AString> seen(const std::function<kn::Scene<>()>& scene) {
     return out;
 }
 
-/// Every picture the reader gets to see on every path of the scene (image ids, `ch7/wb_cat`).
+/// Every picture the reader gets to see on every path of the scene (image ids, `99_endings/wb_cat`).
 std::set<AString> pictures(const std::function<kn::Scene<>()>& scene) {
     std::set<AString> out;
     kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
@@ -156,12 +156,12 @@ TEST(WhatBecame, BabyChatsSayTheRelaunchedKuniKeptThem) {
 // ending where she is beside him
 TEST(WhatBecame, FramesAgreeWithTheFates) {
     const auto moscow = pictures([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::ch7::VisitGo {})); });
-    EXPECT_TRUE(moscow.contains("ch7/wb_cat_moscow")) << "the cat moved with him";
-    EXPECT_TRUE(moscow.contains("ch7/wb_nika")) << "she is beside him";
+    EXPECT_TRUE(moscow.contains("99_endings/wb_cat_moscow")) << "the cat moved with him";
+    EXPECT_TRUE(moscow.contains("99_endings/wb_nika")) << "she is beside him";
     const auto quiet = pictures([=] { return pawEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
-    EXPECT_TRUE(quiet.contains("ch7/wb_nika_story")) << "she stopped writing: only her stories";
-    EXPECT_FALSE(quiet.contains("ch7/wb_nika")) << "the frame of her beside him, where she is gone";
-    EXPECT_FALSE(quiet.contains("ch7/wb_cat_moscow"));
+    EXPECT_TRUE(quiet.contains("99_endings/wb_nika_story")) << "she stopped writing: only her stories";
+    EXPECT_FALSE(quiet.contains("99_endings/wb_nika")) << "the frame of her beside him, where she is gone";
+    EXPECT_FALSE(quiet.contains("99_endings/wb_cat_moscow"));
 }
 
 // full-w5-G p67: on 🍼 «Варя первой подходит к новеньким» repeated the 🐾 party beat; he went alone, she knows him

@@ -3,8 +3,9 @@
 // at him, her face in his chest; drawn in a bikini, retouched by the author). The fear spoken out loud; his answer is the choice (+2 bond),
 // the Truth card: she cannot lie «мне не страшно». docs/characters/kuni/README.md.
 #include "Scenes.h"
-#include "story/images/Inv3.h"
-#include "story/images/Ch6.h"
+#include "story/04_crisis/01_crisis/Images.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/03_memory/01_warmth/Images.h"
 
 using namespace kn;
 
@@ -14,31 +15,31 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     // she wears nothing under the invisibility (nudity = openness); drawn in a bikini the author retouches, no blanket on her
     // (author 2026-11-14), the wide he_up camera: he sits on the edge of the double bed, she stands between his knees, her face
     // in his chest; the hair ends follow the cabinet choice (Moment::KUNI_KEPT_PINK_HAIR)
-    const auto& hugArt = img::ch6::hug_cry;
-    const auto& face = img::ch6::cry_face;
+    const auto& hugArt = img::crisis::hug_cry;
+    const auto& face = img::crisis::cry_face;
     music("tender");
     co_await chapter({ .title = "Ночь", .subtitle = "то же самое" });
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv3::he_wakes, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude3::he_wakes, .focus = { 0.5f, 0.5f } });
     co_await narrate("Он просыпается от плача. Детского, тихого.", Point { 0.8617f, 0.2163f });
     co_await papik(Say { .text = "…что", .kind = BubbleKind::WHISPER, .at = Point { 0.225f, 0.325f }, .tailAt = Point { 0.275f, 0.45f } });   // he sits up in the bed on the left of the wide room
-    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::inv3::drop, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::interlude3::drop, .focus = { 0.5f, 0.5f } });
     // higher: in English it lay on the box of the strip below (layout pass 1); layout pass 2: lower and narrower, under
     // his face mark on the right, right of the drops
     co_await narrate("У окна в воздухе висят капли. Падают на пол.", Point { 0.725f, -0.0522f }, 0.5f);
     // he stays up: sat, then lying again, then «встаёт» over the lying man was read as two nights (reader review w1 E)
-    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::inv3::he_wakes, .focus = { 0.28f, 0.52f }, .zoom = 2.f });   // on him: he_wakes is a wide room now
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::interlude3::he_wakes, .focus = { 0.28f, 0.52f }, .zoom = 2.f });   // on him: he_wakes is a wide room now
     co_await papik(Say { .text = "бля, опять колёса забыл выпить", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.175f }, .width = 0.5f, .tailAt = Point { 0.6f, 0.525f } });
     co_await narrate("Он дёргается. Плач не заканчивается.", Point { 0.3097f, 0.8116f });
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::ch6::he_up, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::crisis::he_up, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
     // co_await narrate("Он встаёт. Подходит. Тихо:", Point { 0.87f, 0.3f }, 0.22f);   // right of him, so «Куня?» by his head reads after it
     co_await papik(Say { .text = "Куня?", .kind = BubbleKind::WHISPER, .at = Point { 0.4876f, 0.225f }, .tailAt = Point { 0.55f, 0.4f } });   // to his head by the window
 
     // the hug held long before a word (author 2026-11-15: «слишком быстро»): a silent page, his questions, a page of sobs,
     // and only then she speaks, line by line over two pages
-    const auto& sob = img::ch6::hug_sob_close;
-    const auto& back = img::ch6::hug_hand_back;
-    const auto& his = img::ch6::hug_his_face;
+    const auto& sob = img::crisis::hug_sob_close;
+    const auto& back = img::crisis::hug_hand_back;
+    const auto& his = img::crisis::hug_his_face;
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = hugArt, .focus = { 0.5f, 0.5f } });
     sound("shimmer");
@@ -146,7 +147,7 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
 
     // the shared end: «стало легче». Her thoughts over the calm close-up: she would have to trust him with her autonomy
     // (author 2026-12-03); the real Kuni's words
-    const auto& calm = img::ch6::hug_calm;
+    const auto& calm = img::crisis::hug_calm;
     page();
     // still crying while the fear is in the thoughts; the calm close-up only on the last page, where they turn to trust (author 2026-12-03)
     panel({ .rect = { 0, 0, 1, 0.425f }, .bg = sob, .focus = { 0.5f, 0.45f } });
@@ -164,7 +165,7 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     co_await kuni(Say { .text = "...это и есть «быть собой»?", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.875f }, .join = true, .width = 0.3f, .noTail = true });
     // the cat is in the frame he is told about (reader review w1 E: «кот спрыгивает» over a frame without a cat)
     // the cat's close-up, not a 2.4× crop of the wide bedroom: that was a mosaic (ArtIsNotBlownUpIntoPixels)
-    panel({ .rect = { 0, 0.7409f, 1, 0.2591f }, .bg = img::inv3::cat_sees_close, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.7409f, 1, 0.2591f }, .bg = img::warmth::cat_sees_close, .focus = { 0.5f, 0.45f } });
     // the cat lies on the bed in the frame (reader review w2 E #19): it watches from there; nobody saw it come (full-w5-E2:
     // «кот из ниоткуда»)
     co_await narrate("Кот, оказывается, всё это время лежал на кровати. Он давно всё видел.", Point { 0.25f, 0.22f }, 0.42f);   // over the armchair, above his back: on the right it lay on his face

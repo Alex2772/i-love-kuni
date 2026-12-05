@@ -28,6 +28,8 @@
 #include <string>
 #include <vector>
 
+#include "ArtDocs.h"
+
 namespace {
 
 namespace fs = std::filesystem;
@@ -271,7 +273,7 @@ namespace {
 
 /// The hall clock she hears from the nursery cuts in for a click (reader review w3 F #6: «Часы в холле» over the beds,
 /// no dial): those frames are the hall, not the nursery.
-bool hallClock(const AString& bg) { return bg == "edge/hall_clock_0314" || bg == "edge/hall_clock_0341"; }
+bool hallClock(const AString& bg) { return bg == "03_memory/04_edge/hall_clock_0314" || bg == "03_memory/04_edge/hall_clock_0341"; }
 
 }   // namespace
 
@@ -284,8 +286,8 @@ TEST(Edge, EveryFrameOfTheNurseryRoundShowsTheSleepers) {
         const auto& bg = page.panels.front().bg;   // lying or sat up, the sleepers are in every frame
         if (hallClock(bg)) continue;
         // her crying face drawn close over the blurred sitters: she is the picture, no sprite on it (reader review full-w5-E)
-        if (bg == "edge/nursery_face_scared") continue;
-        EXPECT_TRUE(bg == "inv4/sleeping_maids" || bg == "edge/nursery_sitting") << "a nursery frame without the sleepers: " << page.panels.front().origin;
+        if (bg == "03_memory/04_edge/nursery_face_scared") continue;
+        EXPECT_TRUE(bg == "03_memory/04_edge/sleeping_maids" || bg == "03_memory/04_edge/nursery_sitting") << "a nursery frame without the sleepers: " << page.panels.front().origin;
         EXPECT_FALSE(page.panels.front().layers.empty()) << "her sprite is on every frame of the round";
     }
 }
@@ -307,7 +309,7 @@ TEST(Edge, TheNurseryHangsOnceOverTheSitters) {
         const auto& p = page.panels.front();
         if (!p.lag) continue;
         ++hangs;
-        EXPECT_EQ(p.bg, "edge/nursery_sitting") << p.origin;
+        EXPECT_EQ(p.bg, "03_memory/04_edge/nursery_sitting") << p.origin;
     }
     EXPECT_EQ(hangs, 1u);
 }
@@ -447,7 +449,7 @@ TEST(Edge, BothBranchesRestartLikeHerFirstLaunchAndWriteTheFix) {
         EXPECT_TRUE(s.said(spinUp)) << name << ": the fans of her first launch";
         EXPECT_TRUE(s.shown("notify(phone, \"позови меня\");")) << name << ": the fix is shown in code";
         EXPECT_TRUE(s.said("Он вписывает её слова в код. Теперь телефон скажет их её голосом.")) << name;
-        EXPECT_TRUE(s.bgs.count("edge/pc_cat_back")) << name << ": the last frame of the night, the cat on the case";
+        EXPECT_TRUE(s.bgs.count("03_memory/04_edge/pc_cat_back")) << name << ": the last frame of the night, the cat on the case";
     }
 }
 
@@ -458,13 +460,13 @@ TEST(Edge, TheHighBranchTurnsHisDayFaceDownAndTheLowOneOnlyFixes) {
     for (const auto& [route, from] : { std::pair { Route::NIKA, "nika: " }, std::pair { Route::YARA, "Яра: " }, std::pair { Route::MEI, "Мэй: " } }) {
         const auto s = branch(true, route);
         EXPECT_TRUE(s.shown(from)) << "on the floor the girl of his route writes: " << from;
-        EXPECT_TRUE(s.bgs.count("edge/remorse_floor_phone_close") && s.bgs.count("edge/remorse_floor_laptop"));
-        EXPECT_TRUE(s.bgs.count("edge/remorse_laptop_code")) << "he writes the fix on the floor, where he sat all night";
-        EXPECT_TRUE(s.bgs.count("edge/hug_tea"));
+        EXPECT_TRUE(s.bgs.count("03_memory/04_edge/remorse_floor_phone_close") && s.bgs.count("03_memory/04_edge/remorse_floor_laptop"));
+        EXPECT_TRUE(s.bgs.count("03_memory/04_edge/remorse_laptop_code")) << "he writes the fix on the floor, where he sat all night";
+        EXPECT_TRUE(s.bgs.count("03_memory/04_edge/hug_tea"));
     }
     const auto low = branch(false);
-    EXPECT_FALSE(low.bgs.count("edge/hug_tea")) << "the low branch does not hug her";
-    EXPECT_FALSE(low.bgs.count("edge/remorse_floor_phone_close"));
+    EXPECT_FALSE(low.bgs.count("03_memory/04_edge/hug_tea")) << "the low branch does not hug her";
+    EXPECT_FALSE(low.bgs.count("03_memory/04_edge/remorse_floor_phone_close"));
     ASSERT_FALSE(low.lines.empty());
     EXPECT_EQ(low.lines.back(), "ну, починил же.");
 }
@@ -588,15 +590,15 @@ kn::Scene<> loopWithEverything() {
     co_await story::edgeLapN(inv3, ch5);
 }
 
-/// "edge/kuni_sprite_empty" for every `### id` of docs/art/*.md with a `- bell: none` line: the picture has no bell.
+/// "03_memory/04_edge/kuni_sprite_empty" for every `### id` of docs/art/*.md with a `- bell: none` line: the picture has no bell.
 std::set<std::string> bellless() {
     std::set<std::string> ids;
-    for (const auto& e : fs::directory_iterator(repoRoot() / "docs" / "art")) {
-        if (e.path().extension() != ".md") continue;
-        std::ifstream f(e.path());
+    const auto root = repoRoot();
+    for (const auto& md : artdocs::docs(root)) {
+        std::ifstream f(md);
         std::string id;
         for (std::string l; std::getline(f, l);) {
-            if (l.rfind("### ", 0) == 0) id = e.path().stem().string() + "/" + l.substr(4);
+            if (l.rfind("### ", 0) == 0) id = artdocs::folderOf(root, md) + "/" + l.substr(4);
             if (l.rfind("- bell: none", 0) == 0 && !id.empty()) ids.insert(id);
         }
     }
@@ -621,7 +623,7 @@ TEST(Edge, EveryVnLineFitsTheTextBox) {
 /// it (the copies in the beds, her scared face). «Только у неё звякает колокольчик» came over the bell-less sprite.
 TEST(Edge, TheBellRingsOnlyOverAPictureWithTheBell) {
     const auto none = bellless();
-    ASSERT_TRUE(none.contains("edge/kuni_sprite_empty")) << "docs/art/edge.md: the empty sprite is marked `- bell: none`";
+    ASSERT_TRUE(none.contains("03_memory/04_edge/kuni_sprite_empty")) << "docs/art/03_memory/04_edge.md: the empty sprite is marked `- bell: none`";
     size_t rings = 0;
     for (const auto& c : vnClicksOf(&loopWithEverything)) {
         const std::string line = c.line.toStdString();
@@ -696,7 +698,7 @@ kn::Scene<> lap1Only() { co_await story::edgeLap1(); }
 kn::Scene<> lap2Only() { co_await story::edgeLap2(); }
 
 bool corridor(const AString& bg) {
-    return bg == "edge/corridor_empty" || bg == "edge/corridor_extra_door" || bg == "inv4/cat_wait_bare";
+    return bg == "02_world/05_second_week/corridor_empty" || bg == "03_memory/04_edge/corridor_extra_door" || bg == "03_memory/04_edge/cat_wait_bare";
 }
 
 }   // namespace
@@ -709,8 +711,8 @@ TEST(Edge, TheCorridorShowsHerOwnSpriteAndNoCat) {
         for (const auto& page : vnPagesOf(entry)) {
             const auto& p = page.panels.front();
             if (!corridor(p.bg)) continue;
-            EXPECT_NE(p.bg, "inv4/cat_wait_bare") << "the cat sits in the rounds' corridor: " << p.origin;
-            for (const auto& l : p.layers) EXPECT_EQ(l.image, "edge/kuni_corridor") << p.origin;
+            EXPECT_NE(p.bg, "03_memory/04_edge/cat_wait_bare") << "the cat sits in the rounds' corridor: " << p.origin;
+            for (const auto& l : p.layers) EXPECT_EQ(l.image, "03_memory/04_edge/kuni_corridor") << p.origin;
         }
     }
 }
@@ -724,7 +726,7 @@ TEST(Edge, TheExtraDoorIsShownAlone) {
         const bool door = std::ranges::any_of(p.bubbles, [](const kn::Bubble& b) { return b.text.contains("лишняя дверь"); });
         if (!door) continue;
         said = true;
-        EXPECT_EQ(p.bg, "edge/corridor_extra_door");
+        EXPECT_EQ(p.bg, "03_memory/04_edge/corridor_extra_door");
         EXPECT_TRUE(p.layers.empty()) << "her sprite hides the door";
         EXPECT_GE(p.zoom, 1.5f) << "the door is a sliver of the wide corridor";
     }

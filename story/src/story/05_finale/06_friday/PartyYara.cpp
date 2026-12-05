@@ -6,7 +6,7 @@
 // «…поедешь ко мне?» or walks her to the taxi; her «поеду» only at yara ≥ Thresholds::yaraGoesHome (→ YaraHome, the night
 // in YaraNight.cpp, 🪂 Яра), else «не сегодня»: friends. Both decide: his question, her answer.
 #include "story/05_finale/01_invitation/Parts.h"
-#include "story/images/Ch7.h"
+#include "story/05_finale/06_friday/Images.h"
 
 using namespace kn;
 
@@ -17,48 +17,48 @@ namespace {
 Scene<> arrive() {
     music("jump");
     page(Transition::FADE);   // the next evening
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::py_arrive, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::friday::py_arrive, .focus = { 0.5f, 0.45f } });
     co_await varya(Say { .text = "ты нам не говорил, что придёшь не один!", .at = Point { 0.58f, 0.1f }, .width = 0.26f, .tailAt = Point { 0.47f, 0.26f } });
     // the same room cropped on who speaks: Barsuk on the sofa, a strip; then the two of them at the door, her first
-    panel({ .rect = { 0, 0.4f, 1, 0.28f }, .bg = img::ch7::py_arrive, .focus = { 0.2f, 0.5f }, .zoom = 2.f });   // his grin at the left, the room right of it free
+    panel({ .rect = { 0, 0.4f, 1, 0.28f }, .bg = img::friday::py_arrive, .focus = { 0.2f, 0.5f }, .zoom = 2.f });   // his grin at the left, the room right of it free
     co_await barsuk(Say { .text = "отшельник, ты где её нашёл?", .at = Point { 0.6f, 0.22f }, .width = 0.2f, .tailAt = Point { 0.45f, 0.58f } });
     co_await barsuk(Say { .text = "она ж пиздец красотка.", .at = Point { 0.55f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.6f, 0.22f } });
     // the two of them at the door, three narrow frames right to left: her, him, her grin closer (one wide strip hid her
     // face under her own box)
-    panel({ .rect = { 0.67f, 0.68f, 0.33f, 0.32f }, .bg = img::ch7::py_arrive, .focus = { 0.88f, 0.26f }, .zoom = 2.8f });
+    panel({ .rect = { 0.67f, 0.68f, 0.33f, 0.32f }, .bg = img::friday::py_arrive, .focus = { 0.88f, 0.26f }, .zoom = 2.8f });
     co_await yara(Say { .text = "в кружке. сидел в углу, пришлось забрать.", .at = Point { 0.5f, 0.15f }, .width = 0.84f, .tailAt = Point { 0.5f, 0.4f } });
-    panel({ .rect = { 0.34f, 0.68f, 0.33f, 0.32f }, .bg = img::ch7::py_arrive, .focus = { 0.74f, 0.255f }, .zoom = 2.8f });
+    panel({ .rect = { 0.34f, 0.68f, 0.33f, 0.32f }, .bg = img::friday::py_arrive, .focus = { 0.74f, 0.255f }, .zoom = 2.8f });
     co_await papik(Say { .text = "я вообще-то сам подошёл.", .at = Point { 0.5f, 0.15f }, .width = 0.75f, .tailAt = Point { 0.5f, 0.4f } });
-    panel({ .rect = { 0, 0.68f, 0.34f, 0.32f }, .bg = img::ch7::py_arrive, .focus = { 0.9f, 0.26f }, .zoom = 2.8f });
+    panel({ .rect = { 0, 0.68f, 0.34f, 0.32f }, .bg = img::friday::py_arrive, .focus = { 0.9f, 0.26f }, .zoom = 2.8f });
     co_await yara(Say { .text = "ага. после того как стоял и мялся.", .at = Point { 0.5f, 0.15f }, .width = 0.84f, .tailAt = Point { 0.5f, 0.4f } });
 }
 
 /// Their own moment on the balcony, hers: a beer each, the marker cat on his wrist.
 Scene<> balcony(Ledger& L) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::py_balcony, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.5f, 0.45f } });
     sound("dishes");
     co_await sfx("пшш", Point { 0.4f, 0.9f });   // her bottle opened: one each, and that is all
     co_await yara(Say { .text = "садись. там Варя на нас смотрит, как на сериал.", .at = Point { 0.5f, 0.09f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.22f } });   // between the two heads, off his
     co_await papik(Say { .text = "пусть смотрит.", .at = Point { 0.56f, 0.6f }, .width = 0.16f, .tailAt = Point { 0.63f, 0.22f } });
     co_await yara(Say { .text = "одна бутылка — и всё. мне завтра шлем красить, а пьяная я крашу как Пикассо.", .at = Point { 0.15f, 0.72f }, .width = 0.26f, .tailAt = Point { 0.27f, 0.42f } });
     // her «дай руку» on her face, his «зачем?» on his: the row read right to left, she first
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::ch7::py_balcony, .focus = { 0.31f, 0.35f }, .zoom = 2.f });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.31f, 0.35f }, .zoom = 2.f });
     co_await yara(Say { .text = "дай руку.", .at = Point { 0.75f, 0.1f }, .tailAt = Point { 0.6f, 0.3f } });
-    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::ch7::py_balcony, .focus = { 0.66f, 0.2f }, .zoom = 2.f });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.66f, 0.2f }, .zoom = 2.f });
     co_await papik(Say { .text = "зачем?", .at = Point { 0.25f, 0.12f }, .tailAt = Point { 0.4f, 0.28f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::ch7::py_wrist_half, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::friday::py_wrist_half, .focus = { 0.5f, 0.5f } });
     // «надо.» on her own frame, the start of her drawing: on his crop it stood where she was cut out
     co_await yara(Say { .text = "надо.", .at = Point { 0.88f, 0.08f }, .tailAt = Point { 0.5f, 0.2f } });
     co_await yara(Say { .text = "не дёргайся.", .at = Point { 0.84f, 0.28f }, .join = true, .tailAt = Point { 0.88f, 0.08f } });
     // ✋ his part is to keep still (kn::interact): the player holds the wrist while she draws
-    co_await interact(gesture::Hold { .zone = { 0.53f, 0.58f, 0.16f, 0.16f }, .seconds = 2.f, .frames = { img::ch7::py_wrist }, .sound = "pencil_strike" },
+    co_await interact(gesture::Hold { .zone = { 0.53f, 0.58f, 0.16f, 0.16f }, .seconds = 2.f, .frames = { img::friday::py_wrist }, .sound = "pencil_strike" },
                       "не двигать рукой");
     L.apply(ch7::YaraCat {});
     co_await yara(Say { .text = "маркер по металлу. не сотрёшь.", .at = Point { 0.16f, 0.88f }, .width = 0.26f, .tailAt = Point { 0.27f, 0.5f } });   // to her shoulder, under the cap in her teeth
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::ch7::py_wrist, .focus = { 0.36f, 0.62f }, .zoom = 2.f });
+    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::friday::py_wrist, .focus = { 0.36f, 0.62f }, .zoom = 2.f });
     co_await papik(Say { .text = "кошка на руке. ты это специально?", .at = Point { 0.75f, 0.15f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.3f } });   // his arm runs off the right edge: not onto the cat
     co_await yara(Say { .text = "чтоб не забыл, что ты не один дома сидишь.", .at = Point { 0.22f, 0.8f }, .width = 0.32f, .tailAt = Point { 0.25f, -0.05f } });   // her face is above the crop
 }
@@ -67,16 +67,16 @@ Scene<> balcony(Ledger& L) {
 /// нравится» says Nika out loud (what she was afraid nobody would, ch5 «пикми») and Yara steps back to friends.
 Scene<bool> moscow(Ledger& L) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch7::py_balcony_ask, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_balcony_ask, .focus = { 0.5f, 0.45f } });
     co_await yara(Say { .text = "а та, из Москвы?", .at = Point { 0.57f, 0.12f }, .tailAt = Point { 0.38f, 0.26f } });
     const auto answer = co_await choose<ch7::MoscowAsked>(L, {
         { .text = "«ездил к ней в гости. что дальше — не знаю»", .pick = ch7::MoscowHonest {} },
         { .text = "«она мне нравится. по-настоящему»", .pick = ch7::MoscowLikesHer {} },
     });
     const bool honest = std::holds_alternative<ch7::MoscowHonest>(answer);
-    panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::ch7::py_balcony_ask, .focus = { 0.8f, 0.3f }, .zoom = 1.8f });
+    panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::friday::py_balcony_ask, .focus = { 0.8f, 0.3f }, .zoom = 1.8f });
     co_await papik(Say { .text = honest ? "ездил к ней в гости. что дальше — не знаю. честно." : "она мне нравится. по-настоящему.", .at = Point { 0.3f, 0.6f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.3f } });
-    panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::ch7::py_balcony_ask, .focus = { 0.32f, 0.35f }, .zoom = 1.8f });
+    panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::friday::py_balcony_ask, .focus = { 0.32f, 0.35f }, .zoom = 1.8f });
     if (honest) {
         co_await yara(Say { .text = "ок. спасибо, что не наврал.", .at = Point { 0.5f, 0.1f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.3f } });
         co_await yara(Say { .text = "я тебе не жена. мне просто надо знать, куда я крашу.", .at = Point { 0.45f, 0.82f }, .join = true, .width = 0.7f, .tailAt = Point { 0.5f, 0.1f } });
@@ -91,16 +91,16 @@ Scene<bool> moscow(Ledger& L) {
 /// `open`: she did not step back on the balcony (he did not say he likes Nika).
 Scene<bool> leave(Ledger& L, bool open) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch7::py_condoms, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::friday::py_condoms, .focus = { 0.5f, 0.45f } });
     co_await barsuk(Say { .text = "держи. на всякий случай.", .kind = BubbleKind::WHISPER, .at = Point { 0.86f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.3f } });
     co_await papik(Say { .text = "ты ебанулся?", .kind = BubbleKind::WHISPER, .at = Point { 0.15f, 0.14f }, .tailAt = Point { 0.28f, 0.28f } });
     // his answer on a strip of his grin: on the wide frame it stood right of «ты ебанулся?», read before it
-    panel({ .rect = { 0, 0.34f, 1, 0.2f }, .bg = img::ch7::py_condoms, .focus = { 0.62f, 0.25f }, .zoom = 2.f });
+    panel({ .rect = { 0, 0.34f, 1, 0.2f }, .bg = img::friday::py_condoms, .focus = { 0.62f, 0.25f }, .zoom = 2.f });
     co_await barsuk(Say { .text = "немножко.", .kind = BubbleKind::WHISPER, .at = Point { 0.88f, 0.22f }, .tailAt = Point { 0.66f, 0.5f } });
     // under it, right of his face: on the left the chain's tail ran across his eyes and the box onto the other face
     co_await barsuk(Say { .text = "так ты спроси хотя бы, поедет она с тобой или нет.", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.68f }, .join = true, .width = 0.36f, .tailAt = Point { 0.88f, 0.22f } });
 
-    panel({ .rect = { 0, 0.54f, 1, 0.46f }, .bg = img::ch7::py_hall, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.54f, 1, 0.46f }, .bg = img::friday::py_hall, .focus = { 0.5f, 0.45f } });
     const auto exit = co_await choose<ch7::YaraExit>(L, {
         { .text = "«…поедешь ко мне?»", .pick = ch7::YaraAsk {} },
         { .text = "«до такси провожу»", .pick = ch7::YaraWalk {} },

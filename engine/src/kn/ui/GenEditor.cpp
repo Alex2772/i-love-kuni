@@ -399,7 +399,7 @@ AString GenEditor::sourceId() const {
 }
 
 AString GenEditor::previousName() const {
-    const auto slash = mArgs.previous.find('/');
+    const auto slash = mArgs.previous.rfind('/');
     if (slash == AString::NPOS || mArgs.previous.substr(0, slash) != mArgs.doc) return mArgs.previous;
     return AString(mArgs.previous.substr(slash + 1));
 }

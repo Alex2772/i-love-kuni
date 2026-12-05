@@ -18,7 +18,7 @@
 | Квартира (IRL) | пролог, гл. 7, IRL-эпилоги | [`apartment/`](apartment/README.md) | `apartment.webp`, `apartment_morning.webp` + `data/img/prologue/*` |
 | Особняк: фасад, двор, ограда, ворота, крыльцо | гл. 1, 8 | [`mansion/`](mansion/README.md) | `facade.webp`, `facade_night.webp`, `yard.webp` |
 | Особняк: холл (часы 03:47, лестница, зеркало) | гл. 1, 6, 8 | ↑ | `hall.webp`, `hall_reverse.webp` |
-| Особняк: столовая на 12 персон | гл. 1, I | ↑ | `dining.webp` (+ `prologue/rain_window`) |
+| Особняк: столовая на 12 персон | гл. 1, I | ↑ | `dining.webp` (+ `01_meeting/01_rain/rain_window`) |
 | Особняк: гостиная с камином | гл. 1–4, 6, I | ↑ | `living.webp`, `living_reverse.webp` |
 | Особняк: кабинет с Оракулом | I, III, гл. 3, 5, 6, 8 | ↑ | `study.webp` |
 | Особняк: кухня | гл. 1, 2, 3, 5, 8 | ↑ | `kitchen.webp` |

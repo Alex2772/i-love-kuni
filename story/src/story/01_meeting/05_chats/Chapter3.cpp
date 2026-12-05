@@ -1,7 +1,7 @@
 // Chapter 4 «Чужие чаты» (docs/chapters/03-chats.md). POV Papik: he sees how many people write to her; «ты не
 // ассистент» — his line from the prologue — said aloud to a living Kuni. And he goes out into the world (Nika).
 #include "story/01_meeting/03_list/Scenes.h"
-#include "story/images/Ch2.h"
+#include "story/01_meeting/04_dare/Images.h"
 
 using namespace kn;
 
@@ -27,7 +27,7 @@ Scene<Ch3Result> chapter3(Ledger& L, const Inv1Result& inv1, const Ch2Result& ch
 /// The sandbox replays the dare's menu on a page of its own, with the dare read out, so the menu is set up (Story.ChoicesHaveSetupBeat).
 Scene<Ch2Result> sandboxCh2Route(Ledger& L) {
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch2::deck, .focus = { 0.5f, 0.5f }, .zoom = 1.5f });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::dare::deck, .focus = { 0.5f, 0.5f }, .zoom = 1.5f });
     co_await narrate("Ранее. Пятница, гости у него дома, «правда или действие». Его очередь. «Действие»: «поцелуй любого в этой комнате».", Point { 0.18f, 0.17f }, 0.3f);   // a column top-left, not a strip (w17 b)
     co_return Ch2Result { .dare = co_await choose<ch2::Dare>(L, ch2DareOptions()) };
 }

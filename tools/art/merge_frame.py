@@ -5,7 +5,7 @@ An edit by the model redraws the whole picture a few px off (shifted, a little s
 the room trembles. This aligns the frame to the base by what did not change (outside `zone`), then takes only the
 `zone` from it, feathered, over the base: outside it the frame IS the base, pixel for pixel.
 
-    tools/music/.venv/bin/python tools/art/merge_frame.py data/img/ch1/clock_cat.webp data/img/ch1/clock_cat_swing_l.webp 0.45 0.38 0.2 0.3
+    tools/music/.venv/bin/python tools/art/merge_frame.py data/img/01_meeting/01_rain/clock_cat.webp data/img/01_meeting/01_rain/clock_cat_swing_l.webp 0.45 0.38 0.2 0.3
 
 `zone` is x y w h in fractions of the picture: what moves (the pendulum in its glass, the cup with the hand). The frame
 is rewritten in place; mark its spec `- frozen:` so generate.py does not draw it over again.

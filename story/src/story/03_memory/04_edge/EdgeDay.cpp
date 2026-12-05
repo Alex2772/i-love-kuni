@@ -1,4 +1,4 @@
-// E.1 «Хорошее утро», E.3 «Свидание, часть 1», E.6 «Свидание, часть 2» (docs/art/edge.md): Papik's good day,
+// E.1 «Хорошее утро», E.3 «Свидание, часть 1», E.6 «Свидание, часть 2» (docs/art/03_memory/04_edge.md): Papik's good day,
 // manga, IRL ONLY (author's rule: Kuni is in the loop and does not see him, so no mansion and no workshop here). Nika
 // lives in Moscow: her best day is a walk through his city on a video call, they do not meet. Yara's day is the longest,
 // in person, in her own outfit for the chapter (the black sports top, author 2026-12-01): the helmet flea market, «мне
@@ -7,9 +7,8 @@
 // «прочитано 08:40» (she read it at once: her log in E.9 says so), silence, and he decides «занята, наверное». His side is
 // cut between her loops: the player sees both, the characters only their own (15:09: his erased draft beside her log).
 #include "Edge.h"
-#include "story/images/Ch4.h"
-#include "story/images/Edge.h"
-#include "story/images/Prologue.h"
+#include "story/03_memory/04_edge/Images.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::edge;

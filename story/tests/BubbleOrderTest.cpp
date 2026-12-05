@@ -519,7 +519,7 @@ struct PassedZoneCheck {
     AString operator()(const kn::Director& d) const {
         for (const auto& p : d.page().panels) {
             if (p.bubbles.size() < 2 || p.vn || !state->seen.insert(keyOf(p)).second) continue;
-            // a whole page drawn with its own frames in one picture (ch4/lazy_wakes): the zone of a box ends at a frame
+            // a whole page drawn with its own frames in one picture (02_world/02_workshop/lazy_wakes): the zone of a box ends at a frame
             // this check can't see; the author checked it by eye (Panel::checkedByAuthor)
             if (p.checkedByAuthor()) continue;
             auto layout = kn::layout::layoutPanel(

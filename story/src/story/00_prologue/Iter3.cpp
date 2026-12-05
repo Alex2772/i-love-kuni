@@ -1,7 +1,7 @@
 // Iteration 3 (the next day). Her first logic: «нет, конечно! я тебя в первый раз вижу». The deliberate tautology: he asks a check question, gets
 // an answer, edits the code, the loop repeats. Cats. He leaves calmly this time.
 #include "Scenes.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

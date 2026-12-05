@@ -27,7 +27,7 @@ struct Stats {
     size_t textLen = 0;
 };
 
-/// "02_world/01_wedding/Mei.cpp:18" -> "02_world"; the act of the scene is the part of the story
+/// "02_world/01_wedding/Mei.cpp:19" -> "02_world"; the act of the scene is the part of the story
 std::string partOf(const kn::Page& page) {
     for (const auto& p : page.panels) {
         if (p.origin.empty()) continue;

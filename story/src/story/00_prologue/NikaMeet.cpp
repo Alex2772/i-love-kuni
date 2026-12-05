@@ -3,7 +3,7 @@
 #include "Scenes.h"
 #include "Screens.h"
 #include "story/01_meeting/03_list/Screens.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::ch2;

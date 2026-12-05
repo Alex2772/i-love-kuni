@@ -3,7 +3,7 @@
 #include "Scenes.h"
 #include "story/Achievements.h"
 #include "story/05_finale/01_invitation/Scenes.h"
-#include "story/images/Inv3.h"
+#include "story/02_world/03_interlude3/Images.h"
 
 using namespace kn;
 
@@ -41,7 +41,7 @@ Scene<> nameInHisNotes(Ledger& L) {
         }
         page();   // one beat per page: a long run of «хи. ещё?» must not pile boxes on a single panel
         const bool close = written % 2 == 1;
-        panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv3::phone_air, .focus = { 0.5f, close ? 0.4f : 0.5f }, .zoom = close ? 1.8f : 1.0f });
+        panel({ .rect = { 0, 0, 1, 1 }, .bg = img::interlude3::phone_air, .focus = { 0.5f, close ? 0.4f : 0.5f }, .zoom = close ? 1.8f : 1.0f });
         screen(notes(written));
         co_await kuni(Say { .text = L.name.count >= Thresholds::banNameCount - 1 ? "…ещё одно. и всё. наверное." : "хи. ещё?",
                             .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.88f }, .tailAt = Point { 1.05f, 0.88f } });   // invisible: the trail leaves the frame
@@ -55,7 +55,7 @@ KN_SANDBOX(end_ban) {
     story::Ledger L;
     L.name.count = story::Thresholds::banNameCount - 1;
     kn::page();
-    kn::panel({ .rect = { 0, 0, 1, 1 }, .bg = story::img::inv3::phone_air, .focus = { 0.5f, 0.5f } });
+    kn::panel({ .rect = { 0, 0, 1, 1 }, .bg = story::img::interlude3::phone_air, .focus = { 0.5f, 0.5f } });
     co_await story::nameInHisNotes(L);
     co_await kn::ending({ .title = "Заметки закрыты" });
 }

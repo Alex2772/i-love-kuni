@@ -30,7 +30,7 @@ namespace {
 
 namespace fs = std::filesystem;
 
-/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain/Bell.cpp:30"
+/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:31" -> "01_meeting/01_rain/Bell.cpp:31"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);

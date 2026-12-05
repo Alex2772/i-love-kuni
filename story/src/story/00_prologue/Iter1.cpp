@@ -2,7 +2,7 @@
 // IRL: he winces at the terminal, rewrites the prompt: «ты — девушка 20 лет».
 #include "Scenes.h"
 #include "Screens.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

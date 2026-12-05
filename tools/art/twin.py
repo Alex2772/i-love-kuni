@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Distorted twins of Kuni's «empty» VN sprite (data/img/edge/kuni_twin_{1,2,3}.webp), «На краю контекста».
+"""Distorted twins of Kuni's «empty» VN sprite (data/img/03_memory/04_edge/kuni_twin_{1,2,3}.webp), «На краю контекста».
 
 img2img on the local SDXL WebUI, WITHOUT resize (the sprite is only padded to a multiple of 8): the denoise is 0.45..0.55 and
 the CFG goes up from twin to twin, so the SDXL artifacts grow: empty black eyes, an extra eye, an extra arm, blood.
@@ -11,7 +11,7 @@ import argparse, base64, json, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "data/img/edge/kuni_sprite_empty.webp"
+SRC = ROOT / "data/img/03_memory/04_edge/kuni_sprite_empty.webp"
 TWINS = [  # prompt, cfg, denoise, seed
     ("1girl solo, creepy, unsettling, dead empty eyes, wrong anatomy", 12, 0.45, 11),
     ("1girl solo, creepy, horror, empty black eyes, extra eye, distorted face, uncanny, glitch", 18, 0.50, 22),
@@ -27,7 +27,7 @@ TWINS = [  # prompt, cfg, denoise, seed
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--endpoint", default="http://localhost:7860/")
-    ap.add_argument("--out", default=str(ROOT / "data/img/edge"))
+    ap.add_argument("--out", default=str(ROOT / "data/img/03_memory/04_edge"))
     ap.add_argument("--from", dest="first", type=int, default=1, help="make only the twins from this number on")
     a = ap.parse_args()
     w, h = map(int, subprocess.run(["magick", "identify", "-format", "%w %h", str(SRC)], capture_output=True, text=True,

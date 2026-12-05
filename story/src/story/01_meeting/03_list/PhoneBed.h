@@ -3,7 +3,7 @@
 // `phone_bed`), her phone full-screen and straight on the left (`phone_flat`), so a chat is readable without being
 // squeezed into a tilted screen (docs/art/README.md «Экраны»).
 #include "Screens.h"
-#include "story/images/Inv2.h"
+#include "story/01_meeting/03_list/Images.h"
 
 namespace story {
 
@@ -15,12 +15,12 @@ struct BedShot {
     kn::Ref<kn::Image> flat;   // the same phone straight on, the chat on it
     bool chatFirst = false;    // the chat on the right, read before her face (phoneBedChatFirst())
 };
-inline const BedShot WIDE { .bed = img::inv2::phone_bed, .flat = img::inv2::phone_flat };
+inline const BedShot WIDE { .bed = img::list::phone_bed, .flat = img::list::phone_flat };
 /// The answer page: her own message is on the chat, so the chat goes first (right), her face reacts after it. On the left
 /// it was read after the face (w24 d: her sad face before «игра классная, но сыровата»).
-inline const BedShot CLOSE { .bed = img::inv2::phone_bed_close, .flat = img::inv2::phone_flat_hand, .chatFirst = true };
+inline const BedShot CLOSE { .bed = img::list::phone_bed_close, .flat = img::list::phone_flat_hand, .chatFirst = true };
 /// The wide shot without her smile: a message that hurts (full-w8-B pp. 56, 60: she smiled at «я тупая?»).
-inline const BedShot WORRIED { .bed = img::inv2::phone_bed_worried, .flat = img::inv2::phone_flat };
+inline const BedShot WORRIED { .bed = img::list::phone_bed_worried, .flat = img::list::phone_flat };
 
 /// A phone-in-bed row with the chat on the right, read first: for a thought that answers the chat (letterer w17 b p. 64: on the
 /// left the chat was read after her answer to it).
@@ -58,7 +58,7 @@ template <typename Image>
 void phoneBeside(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f, 0.5f }, float zoom = 1.f, FlatFrame flat = {}) {
     const float flatW = r.w * 0.36f;
     kn::panel({ .rect = { r.x + flatW, r.y, r.w - flatW, r.h }, .bg = bg, .focus = focus, .zoom = zoom });
-    kn::panel({ .rect = { r.x, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = flat.focus, .zoom = flat.zoom, .silent = true });
+    kn::panel({ .rect = { r.x, r.y, flatW, r.h }, .bg = img::list::phone_flat, .focus = flat.focus, .zoom = flat.zoom, .silent = true });
     kn::screen(std::move(chat));
 }
 
@@ -67,7 +67,7 @@ void phoneBeside(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f
 template <typename Image>
 void phoneBesideChatFirst(kn::Rect r, Image bg, kn::Screen chat, kn::Point focus = { 0.5f, 0.5f }, float zoom = 1.f, FlatFrame flat = {}) {
     const float flatW = r.w * 0.36f;
-    kn::panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = img::inv2::phone_flat, .focus = flat.focus, .zoom = flat.zoom, .silent = true });
+    kn::panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = img::list::phone_flat, .focus = flat.focus, .zoom = flat.zoom, .silent = true });
     kn::screen(std::move(chat));
     kn::panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = bg, .focus = focus, .zoom = zoom });
 }

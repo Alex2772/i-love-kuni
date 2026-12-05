@@ -2,7 +2,7 @@
 // Scenes: Inv3Alarm, Inv3Potion, Inv3Notes, Inv3Centimetre, Inv3Shirt. Б.7 (the morning, the choker) is chapter 5.
 #include "story/02_world/01_wedding/Scenes.h"
 #include "story/common/Scenes.h"
-#include "story/images/Inv3.h"
+#include "story/02_world/03_interlude3/Images.h"
 
 using namespace kn;
 
@@ -18,9 +18,9 @@ Scene<Inv3Result> interlude3(Ledger& L, const Ch1Result& ch1, const Ch4Result& c
     page();
     // him asleep over the empty new note: the phone alone on the page was the fourth near-same frame in a row (reader
     // wave w8-C, both readers; w7-C: the same wide frame two pages apart)
-    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::inv3::bedroom_dark_cat_close, .focus = { 0.4717f, 0.5000f }, .zoom = 1.0600f });   // closer than p37: his sleeping face
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::interlude3::bedroom_dark_cat_close, .focus = { 0.4717f, 0.5000f }, .zoom = 1.0600f });   // closer than p37: his sleeping face
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
-    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::inv3::phone_air_close, .focus = { 0.4851f, 0.5140f }, .zoom = 1.2272f });   // tighter than the close-ups around it (Story.NoFrameIsStuckForThreePages)
+    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::interlude3::phone_air_close, .focus = { 0.4851f, 0.5140f }, .zoom = 1.2272f });   // tighter than the close-ups around it (Story.NoFrameIsStuckForThreePages)
     co_await nameInHisNotes(L);   // 🚫 «БАН» hook: the only place she can write ■■■■ into his notes
     r.freeze = co_await inv3Centimetre(L);
     // (the page above is one full panel: the notes screen)

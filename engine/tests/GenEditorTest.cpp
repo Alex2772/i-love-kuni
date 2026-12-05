@@ -16,8 +16,8 @@ TEST(GenEditor, ReadsEveryKindOfGen) {
     EXPECT_EQ(ref.width, 896);
     EXPECT_EQ(ref.height, 864);
     EXPECT_TRUE(ref.cutout);
-    const auto edit = std::get<gen::Edit>(gen::parse("edit prologue/room"));
-    EXPECT_EQ(edit.source, "prologue/room");
+    const auto edit = std::get<gen::Edit>(gen::parse("edit 00_prologue/room"));
+    EXPECT_EQ(edit.source, "00_prologue/room");
     EXPECT_FALSE(edit.cutout);
     const auto closeup = std::get<gen::Closeup>(gen::parse("closeup nika_room_noodles 0.5 0.06 0.4 0.6"));
     EXPECT_EQ(closeup.source, "nika_room_noodles");
@@ -29,7 +29,7 @@ TEST(GenEditor, ReadsEveryKindOfGen) {
 TEST(GenEditor, WritesBackEveryGenOfTheDocsAsItWas) {
     const auto docs = kn::dataDir().parent() / "docs/art";
     size_t lines = 0;
-    for (const auto& md : docs.listDir(AFileListFlags::REGULAR_FILES)) {
+    for (const auto& md : docs.listDir(AFileListFlags::REGULAR_FILES | AFileListFlags::RECURSIVE)) {
         if (!md.endsWith(".md") || md.filename() == "README.md") continue;   // README shows the format, it draws nothing
         const auto text = kn::readTextFile(md);   // the lines are views into it
         for (const auto& line : text.split('\n')) {

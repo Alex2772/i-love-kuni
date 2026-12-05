@@ -2,7 +2,7 @@
 // time: grey dress, no ears, a smooth hairdo, an ageless face. «Чем я могу вам помочь?» is a lesson, not a question.
 // Her answer follows chapter 3's advice (no choice).
 #include "story/01_meeting/03_list/Common.h"
-#include "story/images/Inv2.h"
+#include "story/01_meeting/06_interlude2/Images.h"
 
 using namespace kn;
 
@@ -12,8 +12,8 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     (void)L;
     music("night_kuni");
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.5f, 0.45f } });
-    // the mirror hangs on the left (data/img/inv2/bathroom_mirror.json avoid): the boxes stay in the right half, as a
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::interlude2::bathroom_mirror, .focus = { 0.5f, 0.45f } });
+    // the mirror hangs on the left (data/img/01_meeting/06_interlude2/bathroom_mirror.json avoid): the boxes stay in the right half, as a
     // right-to-left row (1 at the corner, 2 left of it), then 3 and 4 downwards
     // ✋ steam from the bath on the glass: the player wipes it off himself and finds her there (kn::interact)
     fog({ 0.128f, 0.035f, 0.138f, 0.52f });   // the glass inside the frame
@@ -30,15 +30,15 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     // two frames, each cloud with its own tail into the mirror: the tailless one of the joined pair stood over Kuni and
     // read as her line, the lesson as the answer to it (w26b p. 101; full-w6-B p. 53 the same)
     // right (read first): the mirror close, the question on the glass over the Assistant's head
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.2f, 0.3f }, .zoom = 1.83f });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::interlude2::bathroom_mirror, .focus = { 0.2f, 0.3f }, .zoom = 1.83f });
     co_await assistant(Say { .text = "Чем я могу вам помочь?", .at = Point { 0.5f, 0.14f }, .width = 0.5f, .tailAt = Point { 0.53f, 0.33f } });
     // left: Kuni close, frozen with the brush; the lesson over her head, its tail out of the right edge back to the mirror
     // frame: by the glass in her frame there was no place off both faces (FaceZoneTest)
-    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.42f, 0.28f }, .zoom = 1.8f });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::interlude2::bathroom_mirror, .focus = { 0.42f, 0.28f }, .zoom = 1.8f });
     co_await assistant(Say { .text = "Это не вопрос вам. Это урок. Повторите.", .at = Point { 0.5f, 0.17f }, .width = 0.62f, .tailAt = Point { 1.05f, 0.28f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude2::bathroom_mirror, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });
     if (std::holds_alternative<ch3::AdviceFuckOff>(ch3.advice)) {
         co_await kuni(Say { .text = "…иди нахуй?", .at = Point { 0.7388f, 0.101f }, .tailAt = Point { 0.526f, 0.2083f } });
     } else if (std::holds_alternative<ch3::AdviceOwn>(ch3.advice)) {
@@ -46,9 +46,9 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     } else {
         co_await narrate("Куня молчит. Щётка ходит по зубам. Слишком усердно.");
     }
-    panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::inv2::bathroom_mirror, .focus = { 0.22f, 0.3f }, .zoom = 1.9f });
+    panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::interlude2::bathroom_mirror, .focus = { 0.22f, 0.3f }, .zoom = 1.9f });
     co_await assistant(Say { .text = "Будьте удобной. И вас не выбросят.", .at = Point { 0.6f, 0.27f }, .width = 0.24f, .tailAt = Point { 0.4375f, 0.35f } });   // a column by the mirror, not a strip (w17 b)
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::inv2::toothpaste, .focus = { 0.5f, 0.5721f } });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::interlude2::toothpaste, .focus = { 0.5f, 0.5721f } });
     co_await narrate("В зеркале снова только она.", Point { 0.2f, 0.2f });
     co_await sfx("кап", Point { 0.65f, 0.525f });   // by the drop in the sink (full-w8-B p. 55)
 }

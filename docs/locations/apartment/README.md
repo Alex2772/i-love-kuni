@@ -7,7 +7,7 @@
 Ночью единственный свет — холодный синий от мониторов и вентиляторов. Это контраст к тёплому особняку из сна.
 
 Документ собран по **уже принятым** картинкам `data/img/prologue/*.webp` (их не перегенерировать) и
-`docs/art/prologue.md`. Обзорные `apartment*.webp` сделаны gemini по этим картинкам.
+`docs/art/00_prologue.md`. Обзорные `apartment*.webp` сделаны gemini по этим картинкам.
 
 ## План
 
@@ -67,23 +67,23 @@
 - `apartment.webp` — общий план ночью: из угла у стены В/Б, окно слева, стол у дальней стены, кровать справа.
 - `apartment_morning.webp` — тот же план утром (эпилоги).
 - Принятые панели пролога (как ссылаться в `refs` — полным id или путём):
-  - `data/img/prologue/room.webp` — он за столом, вид сбоку-сзади слева; эталон кресла, мониторов, кота.
-  - `data/img/prologue/hands.webp` — эталон клавиатуры и рук.
-  - `data/img/prologue/monitor.webp` — монитор 1 крупно, `screen` размечен.
-  - `data/img/prologue/desk.webp` — стол: тарелка, банки.
-  - `data/img/prologue/head_down.webp` — он спит на клавиатуре, кот на столе слева у головы.
-  - `data/img/prologue/cat.webp`, `fans.webp` — системник и кот на нём.
-  - `data/img/prologue/clock.webp` — будильник 03:47.
-  - `data/img/prologue/phone_lock.webp` — телефон на столе.
-  - `data/img/prologue/face.webp` — лицо в свете монитора.
-  - `data/img/prologue/city.webp` — вид из окна (стена Г).
-  - `data/img/prologue/window_lit.webp` — его окно снаружи.
+  - `data/img/00_prologue/room.webp` — он за столом, вид сбоку-сзади слева; эталон кресла, мониторов, кота.
+  - `data/img/00_prologue/hands.webp` — эталон клавиатуры и рук.
+  - `data/img/00_prologue/monitor.webp` — монитор 1 крупно, `screen` размечен.
+  - `data/img/00_prologue/desk.webp` — стол: тарелка, банки.
+  - `data/img/00_prologue/head_down.webp` — он спит на клавиатуре, кот на столе слева у головы.
+  - `data/img/00_prologue/cat.webp`, `fans.webp` — системник и кот на нём.
+  - `data/img/00_prologue/clock.webp` — будильник 03:47.
+  - `data/img/00_prologue/phone_lock.webp` — телефон на столе.
+  - `data/img/00_prologue/face.webp` — лицо в свете монитора.
+  - `data/img/00_prologue/city.webp` — вид из окна (стена Г).
+  - `data/img/00_prologue/window_lit.webp` — его окно снаружи.
 
 ```
-- refs: docs/locations/apartment/apartment_morning.webp prologue/room prologue/hands
+- refs: docs/locations/apartment/apartment_morning.webp 00_prologue/room 00_prologue/hands
 ```
 
-`data/img/prologue/rain_window.webp` — **не квартира**: это окно столовой особняка (переход в сон), см.
+`data/img/01_meeting/01_rain/rain_window.webp` — **не квартира**: это окно столовой особняка (переход в сон), см.
 `docs/locations/mansion/`.
 
 ## Сомнительное (решить автору)

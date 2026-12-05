@@ -6,7 +6,8 @@
 // to Nika (Chapter7.cpp). One party per playthrough: events/OneParty.cpp counts PartyAttended.
 #include "story/05_finale/01_invitation/Parts.h"
 #include "story/05_finale/01_invitation/Screens.h"
-#include "story/images/Ch7.h"
+#include "story/05_finale/01_invitation/Images.h"
+#include "story/05_finale/02_irina/Images.h"
 
 using namespace kn;
 
@@ -19,9 +20,9 @@ bool warm(const Ledger& L) { return KN_WHY(L.bonds.papikBondToKuni >= Thresholds
 Scene<> tellHer(const Ledger& L, AString his, std::vector<AString> warmLines, std::vector<AString> coolLines) {
     const bool w = warm(L);
     page();
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
     co_await papik(Say { .text = std::move(his), .at = Point { 0.2f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.55f } });
-    panel({ .rect = { 0, 0.36f, 1, 0.64f }, .bg = w ? img::ch7::phone_irl_kuni : img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
+    panel({ .rect = { 0, 0.36f, 1, 0.64f }, .bg = w ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
     const auto& lines = w ? warmLines : coolLines;
     // a chain down the left of the phone, each link under the one before
     for (size_t i = 0; i < lines.size(); ++i) {
@@ -50,7 +51,7 @@ Scene<> withYara(Ledger& L, Ch7Result& r) {
     co_await tellHer(L, "я Яру позову. говорю как есть.", { "…Поняла.", "Ну, хоть сказал честно, и на том спасибо.)" },
                      { "Окей.", "Значит, я остаюсь здесь.", "Веселись." });
     page();
-    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
     const auto comes = KN_WHY(L.bonds.papikBondToYara >= Thresholds::yaraInvite);
     // her own answer, in her words: she jokes a beat too long (docs/characters/yara)
     screen(screens7::messenger("Яра", comes ? std::vector<kn::Notification> { mine("завтра у Барсука тусич. пойдёшь со мной?"), { "Яра", "давай." },
@@ -64,7 +65,7 @@ Scene<> withYara(Ledger& L, Ch7Result& r) {
     if (comes) {
         L.apply(ch7::YaraComes {});
         r.yaraCame = true;
-        panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::ch7::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
+        panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
         co_await papik(Say { .text = "«Давай». Вот так просто.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.5f } });
         L.apply(ch7::PartyAttended {});
         r.yaraHome = co_await c7PartyYara(L);
@@ -73,7 +74,7 @@ Scene<> withYara(Ledger& L, Ch7Result& r) {
     }
     L.apply(ch7::YaraBusy {});
     // he tells Kuni this too; she lets him go (the real Kuni's line, kuni_lines F5, her own cut for the phone left at home)
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = warm(L) ? img::ch7::phone_irl_kuni : img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = warm(L) ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
     co_await papik(Say { .text = "не может. схожу один.", .at = Point { 0.84f, 0.1f }, .width = 0.22f, .tailAt = Point { 0.85f, 1.05f } });
     co_await kuni(Say { .text = "Ну вот, а ты переживал.)", .at = Point { 0.2f, 0.25f }, .width = 0.28f, .tailAt = Point { 0.47f, 0.4f } });
     co_await kuni(Say { .text = "Иди, проветри голову, я тут покараулю.)", .at = Point { 0.2f, 0.75f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.25f } });
@@ -90,11 +91,11 @@ Scene<> leaveHer(Ledger& L) {
 Scene<> skip(const Ledger& L) {
     const bool w = warm(L);
     page();
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
     screen(screens7::messenger("Барсук", { mine("не приду. сорян. честно — не хочу."), { "Барсук", "понял. пиши, если что" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
-    panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = w ? img::ch7::phone_irl_kuni : img::ch7::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
+    panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = w ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
     co_await papik(Say { .text = "я никуда не иду.", .at = Point { 0.84f, 0.1f }, .width = 0.22f, .tailAt = Point { 0.85f, 1.05f } });
     if (w) {
         co_await kuni(Say { .text = "Остался?.. Со мной?", .at = Point { 0.2f, 0.16f }, .width = 0.26f, .tailAt = Point { 0.47f, 0.38f } });
@@ -108,13 +109,13 @@ Scene<> skip(const Ledger& L) {
 
     // the evening itself: the film on the laptop, she beside him on the propped-up phone, or he alone with it
     page(Transition::FADE);
-    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::ch7::movie_flat, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::invitation::movie_flat, .focus = { 0.5f, 0.45f } });
     if (w) {
         co_await papik(Say { .text = "Фильм тупой. Она ржёт в голос. Хорошая пятница.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.15f }, .width = 0.28f, .tailAt = Point { 0.5f, 0.35f } });
     } else {
         co_await papik(Say { .text = "Не ради неё. Ради себя. Наверное.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.15f }, .width = 0.28f, .tailAt = Point { 0.5f, 0.35f } });
     }
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = w ? img::ch7::phone_irl_kuni_sit : img::ch7::papik_face2_flat, .focus = { 0.51f, 0.45f }, .zoom = 1.4f, .silent = true });
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = w ? img::invitation::phone_irl_kuni_sit : img::irina::papik_face2_flat, .focus = { 0.51f, 0.45f }, .zoom = 1.4f, .silent = true });
 }
 
 }   // namespace
@@ -122,15 +123,15 @@ Scene<> skip(const Ledger& L) {
 Scene<> c7Friday(Ledger& L, Ch7Result& r) {
     page(Transition::FADE);   // a week after the invitation
     // Barsuk's reminder says the day: no caption over it
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::ch7::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
     screen(screens7::phone("20:40", { { "Барсук", "завтра в восемь. ты с кем идёшь-то?" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
-    panel({ .rect = { 0, 0.42f, 1, 0.3f }, .bg = img::ch7::papik_face2_flat, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });   // not the face of the page before (Nika.cpp)
+    panel({ .rect = { 0, 0.42f, 1, 0.3f }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });   // not the face of the page before (Nika.cpp)
     co_await papik(Say { .text = "С кем идти? И идти ли вообще.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.45f } });
     // he is still thinking it over: she says it calmly, no hint, her own plans (the real Kuni's line, kuni_lines X5,
     // asked 2026-12-03: after her «…я бы пошла.» of the invitation evening)
-    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::ch7::phone_irl_kuni, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
+    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
     co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.8f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.45f } });
     const bool called = std::holds_alternative<ch7::YaraCalled>(r.yara);
     const auto friday = co_await choose<ch7::Friday>(L, {

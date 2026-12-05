@@ -150,7 +150,7 @@ using namespace redraw;
 class FullRedrawTab : public RedrawTab {
 public:
     explicit FullRedrawTab(const RedrawDialog::Args& args) : mArgs(args) {
-        mDocShort = mArgs.id.substr(0, mArgs.id.find('/'));
+        mDocShort = mArgs.id.substr(0, mArgs.id.rfind('/'));
         mPrompt->setMaxTextLength(std::numeric_limits<size_t>::max());   // AUI caps it at 512, and prompts are longer
         mStatus->setVisibility(Visibility::GONE);
         mGen = _new<GenEditor>(GenEditor::Args { .doc = mDocShort, .previous = mArgs.previous, .aspect = mArgs.aspect });
@@ -230,7 +230,7 @@ private:
     _<AViewContainer> mAfter = Vertical {};
     _<ALabel> mStatus = Label {};
     _<AViewContainer> mButtons = Horizontal {} AUI_OVERRIDE_STYLE { LayoutSpacing { 4_dp } };
-    AString mDocShort;   // "ch7": refs of the same doc are written by their short name
+    AString mDocShort;   // "03_memory/02_locked": refs of the same doc are written by their short name
     bool mLoading = true;
     bool mBusy = false;
     bool mFrozen = false;
@@ -281,7 +281,7 @@ private:
     void addPrevious() {
         if (mArgs.previous.empty()) return;
         // same doc: by its short name, as the docs write it
-        const auto slash = mArgs.previous.find('/');
+        const auto slash = mArgs.previous.rfind('/');
         const auto name = mArgs.previous.substr(0, slash) == mDocShort ? AString(mArgs.previous.substr(slash + 1)) : mArgs.previous;
         auto refs = AString(mRefs->text()).split(' ');
         refs.removeIf([&](const AString& r) { return r.empty() || r == name || r == mArgs.previous; });

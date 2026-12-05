@@ -21,6 +21,8 @@
 #include <set>
 #include <string>
 
+#include "ArtDocs.h"
+
 namespace {
 
 namespace fs = std::filesystem;
@@ -57,10 +59,9 @@ std::map<std::string, Picture> parseArt(const fs::path& root) {
     // tear-off «phone-number tabs» of a notice on the garage door failed four pictures without a phone in them)
     static const std::regex phone(R"(\b(?:smart)?phones?\b(?![- ]numbers?\b)|iphone|телефон|смартфон|айфон)", std::regex::icase);
     std::map<std::string, Picture> art;
-    for (const auto& e : fs::directory_iterator(root / "docs" / "art")) {
-        if (e.path().extension() != ".md" || e.path().filename() == "README.md") continue;
-        const std::string doc = e.path().stem().string();
-        std::ifstream f(e.path());
+    for (const auto& md : artdocs::docs(root)) {
+        const std::string doc = artdocs::folderOf(root, md);   // "03_memory/02_locked": the prefix of its ids
+        std::ifstream f(md);
         Picture* cur = nullptr;
         for (std::string l; std::getline(f, l);) {
             std::smatch m;

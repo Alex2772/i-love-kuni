@@ -146,7 +146,7 @@ constexpr float TEXT_HIDDEN_SHARE = 0.03f;
 /// ellipse in the box: its corners are empty).
 constexpr float FACE_INSET = 0.2f;
 
-/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain/Bell.cpp:30"
+/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:31" -> "01_meeting/01_rain/Bell.cpp:31"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
@@ -154,7 +154,7 @@ std::string shortOrigin(const AString& o) {
 }
 
 /// The part of the story a scene file belongs to, as the reader meets it: its folder in the act tree
-/// ("01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain").
+/// ("01_meeting/01_rain/Bell.cpp:31" -> "01_meeting/01_rain").
 std::string partOf(const std::string& origin) {
     if (origin.find('/') == std::string::npos || origin.starts_with("/")) return "?";
     return origin.substr(0, origin.rfind('/'));

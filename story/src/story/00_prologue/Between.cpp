@@ -1,6 +1,6 @@
 // The day between iterations: cold tea, the ceiling, the cat. Time without conversations.
 #include "Scenes.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

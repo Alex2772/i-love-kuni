@@ -1,6 +1,6 @@
 // Visual check of every text box kind; not part of the story.
 #include "story/Cast.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

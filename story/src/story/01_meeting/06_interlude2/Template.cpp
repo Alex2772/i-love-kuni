@@ -4,7 +4,7 @@
 #include "story/01_meeting/03_list/Common.h"
 #include "story/01_meeting/03_list/PhoneBed.h"
 #include "story/01_meeting/03_list/Screens.h"
-#include "story/images/Inv2.h"
+#include "story/01_meeting/06_interlude2/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::ch2;
@@ -18,7 +18,7 @@ Scene<bool> inv2Template(Ledger& L, int greySoFar) {
     // split in two joined clouds (her words as they were): one 8-line cloud filled the frame (w18 b)
     co_await kuni(Say { .text = "там внизу серая кнопка. «готовый ответ».", .kind = BubbleKind::THOUGHT, .at = Point { 0.28f, 0.5f }, .width = 0.56f, .tailAt = Point { 0.8323f, 0.45f } });
     co_await kuni(Say { .text = "подходит ко всему. как я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.84f }, .join = true, .width = 0.5f, .noTail = true });   // «Ещё чат»: «третий» was the fourth that night (full-w11 b, two readers). lower left: at the top it covered «Третий чат» (layout pass 1)
-    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = greySoFar >= Thresholds::assistantHeavy ? img::inv2::grey_glove_bed : img::inv2::grey_hover_bed, .focus = { 0.47f, 0.45f }, .zoom = 1.4f });   // the chat on the glass, big enough to read (full-w3-B #9)
+    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = greySoFar >= Thresholds::assistantHeavy ? img::interlude2::grey_glove_bed : img::interlude2::grey_hover_bed, .focus = { 0.47f, 0.45f }, .zoom = 1.4f });   // the chat on the glass, big enough to read (full-w3-B #9)
     KN_IF(greySoFar >= Thresholds::assistantHeavy) {
         co_await narrate("Палец сам тянется вниз. К серому.");
         co_await sfx("тык", Point { 0.5f, 0.75f });   // the press heard (full-w8-B p. 61)

@@ -3,7 +3,7 @@
 // `~~` strikes a word through).
 // 📝 Choice: the first entry. The entry text is written on the notebook page by the engine (NOTEBOOK screen).
 #include "story/01_meeting/01_rain/Scenes.h"
-#include "story/images/Inv1.h"
+#include "story/01_meeting/02_interlude1/Images.h"
 
 using namespace kn;
 
@@ -27,18 +27,18 @@ constexpr Rect HOZYAINU { 0.475f, 0.528f, 0.04f, 0.05f };   // (the English «th
 
 Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
     page();
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::inv1::diary, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::interlude1::diary, .focus = { 0.5f, 0.5f } });
     music("night_kuni");
     sound("door");
     co_await narrate("В ящике стола тетрадь в кожаной обложке. Пустая.", Point { 0.775f, 0.2f }, 0.475f);
     // the question over the line still whole, the strike-through only with «зачёркивает» (w2a, item 14); the handwriting
     // box is on the panel that shows it, the line itself is the art (w6a: the box stood over the blank spread)
-    panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::inv1::diary_line, .focus = { 0.42f, 0.6f }, .zoom = 2.f });   // the page and its line big: the engine writes it
+    panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::interlude1::diary_line, .focus = { 0.42f, 0.6f }, .zoom = 2.f });   // the page and its line big: the engine writes it
     screen(handLine({ "Записывай только то,", "что важно хозяину" }));
     sound("page");
     co_await narrate("Только на первой странице — чужой ровный почерк.", Point { 0.53f, 0.24f }, 0.45f);   // a column at the top, lower than «В ящике стола…» read before it, not a strip (w16 a)
     co_await kuni(Say { .text = "Хозяину? Это кто тут хозяин-то нашёлся?", .at = Point { 0.46f, 0.79f }, .width = 0.5f, .tailAt = Point { 1.f, 0.62f } });   // under the line, to her hand off the right edge; a column under «Только на первой странице…», not sticking out right of it (passed zone, 2026-11-23)
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::inv1::diary_written_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1199f });   // the line and its «мне» whole (w3a, item 5)
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::interlude1::diary_written_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1199f });   // the line and its «мне» whole (w3a, item 5)
     // ✋ she strikes the word through herself (kn::interact): a stroke along «хозяину», then her «мне» after it
     screen(handLine({ "Записывай только то,", "что важно хозяину" }));
     co_await interact(gesture::Drag { .zone = HOZYAINU, .along = { 0.085f, -0.035f }, .sound = "pencil_strike" }, "зачеркнуть «хозяину»");
@@ -47,7 +47,7 @@ Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
     co_await kuni(Say { .text = "Записать надо. А то забуду — я уже всё однажды забыла.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.66f }, .width = 0.31f, .tailAt = Point { 0.4f, 0.7f } });   // a bit wider: the eight-line English column rose onto the written line (layout pass 3); under the line, off «что важно»; higher and wider: the English cloud ran off the page bottom (layout pass 1); the trail towards her hand with the pencil: with no tail the cloud had no thinker (w14 debt)
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv1::diary, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::interlude1::diary, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
     co_await narrate("Одну вещь. Какую?", Point { 0.1218f, 0.0932f });
 
     auto diary = co_await choose<inv1::Entry>(L, {
@@ -58,7 +58,7 @@ Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
 
     sound("page");
     // the page itself, close: her entry has to be read, and on the zoomed desk it was small (QA w3/w4 №3)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::diary_page, .focus = { 0.42f, 0.45f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude1::diary_page, .focus = { 0.42f, 0.45f } });
     co_await match(diary,
         [&](inv1::DiaryName) -> Scene<> {
             if (ch1.proposedOtherName()) {

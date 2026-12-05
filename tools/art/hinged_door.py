@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hinged door in perspective: composes `prologue/wr_slam` / `ai2_door_slam` bases (see docs/art/README.md,
+"""Hinged door in perspective: composes `00_prologue/wr_slam` / `ai2_door_slam` bases (see docs/art/README.md,
 «Геометрию считаем сами»). Run: uv run --with numpy --with pillow --with scipy tools/art/hinged_door.py <out_dir>
 Output: comp_wr.png (empty room) and comp_ai.png (girl in front): the leaf rotated around the hinge edge in 3 phases,
 ghosts at 42% / 30% opacity. The model then only adds speed lines/dust (prompts in docs/art/README.md)."""

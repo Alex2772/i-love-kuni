@@ -2,7 +2,7 @@
 // it loops. So she needs a memory that survives a restart: the diary. (A setup for «На краю контекста».)
 #include "Scenes.h"
 #include "Screens.h"
-#include "story/images/Prologue.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 

@@ -8,11 +8,11 @@
 #include <array>
 #include <source_location>
 #include "story/common/Oracle.h"
-#include "story/images/Ch1.h"
-#include "story/images/Edge.h"
-#include "story/images/Inv3.h"
-#include "story/images/Inv4.h"
-#include "story/images/Ch5.h"
+#include "story/02_world/04_care/Images.h"
+#include "story/03_memory/04_edge/Images.h"
+#include "story/02_world/03_interlude3/Images.h"
+#include "story/01_meeting/01_rain/Images.h"
+#include "story/02_world/05_second_week/Images.h"
 
 using namespace kn;
 namespace sc = story::screens::edge;
@@ -35,7 +35,7 @@ enum class Shot { WIDE, FAR, MEDIUM, CLOSE };
 struct Corridor {
     Shot shot = Shot::WIDE;
     int nameDecay = 0;
-    Ref<Image> bg = img::edge::corridor_empty;   // no cat: under the text box it showed through like a ghost (w3 F #7)
+    Ref<Image> bg = img::second_week::corridor_empty;   // no cat: under the text box it showed through like a ghost (w3 F #7)
     float x = 0.5f;            // where she stands across the frame
     float focusX = 0.5f;       // the camera across the background
 };
@@ -126,7 +126,7 @@ Scene<> edgeLap1() {
     // her kitchen runs on his day, the hall clock on her night: the morning light is said, not left to look like a slip;
     // and she read his «доброе» at 08:40 (her log in E.9), so the next «он скоро проснётся» shows what she lost (reader
     // review full-w6-E, both readers)
-    // daylight and the candles out: on ch1/kitchen_maid they burned and «утро» read as evening (reader review full-w7-E)
+    // daylight and the candles out: on 01_meeting/01_rain/kitchen_maid they burned and «утро» read as evening (reader review full-w7-E)
     vn({ .bg = img::edge::kitchen_morning_hair, .focus = { 0.48f, 0.5f }, .zoom = 1.15f });   // the wide kitchen, the window in sight
     co_await narrate("Кухня. За окном уже утро, а в холле ночь.");
     vn({ .bg = img::edge::kitchen_morning_close_hair, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1200f });   // her, from the waist up
@@ -215,7 +215,7 @@ namespace {
 /// (every 50..200 frames) it is replaced with a distorted twin, img2img of the same sprite (tools/art/twin.py).
 struct Nursery {
     int nameDecay = 3;
-    Ref<Image> bg = img::inv4::sleeping_maids;
+    Ref<Image> bg = img::edge::sleeping_maids;
     Ref<Image> sprite = img::edge::kuni_sprite_fever;
     float zoom = 1.f;          // the heat grows frame by frame: the camera creeps in
     float spriteH = 0.8f;
@@ -242,10 +242,10 @@ void memory(const Image& picture, Point at) { layer({ .image = picture, .pos = a
 
 /// The collage: the pages that were there, on both sides of her, below her face.
 void memories(const Inv3Result& inv3, const Ch5Result& ch5) {
-    memory(img::ch1::shirt_cover, { 0.17f, 0.42f });
-    memory(img::inv3::kuni_phone, { 0.83f, 0.4f });
-    if (inv3.touched()) memory(img::inv3::two_hands, { 0.17f, 0.62f });
-    if (ch5.chokerByHim()) memory(img::ch5::choker_neck, { 0.83f, 0.6f });
+    memory(img::rain::shirt_cover, { 0.17f, 0.42f });
+    memory(img::interlude3::kuni_phone, { 0.83f, 0.4f });
+    if (inv3.touched()) memory(img::interlude3::two_hands, { 0.17f, 0.62f });
+    if (ch5.chokerByHim()) memory(img::care::choker_neck, { 0.83f, 0.6f });
 }
 
 
@@ -279,7 +279,7 @@ Scene<> edgeLapN(const Inv3Result& inv3, const Ch5Result& ch5) {
     // the splash of the round breaks out of the VN: a full-bleed page, the rows of beds, she is small among them (reader
     // review w2 E: the sprite hid the beds; full-w7-E, both readers: the VN text box covered the beds of the key reveal)
     page();
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::inv4::sleeping_maids, .focus = { 0.5f, 0.45f }, .border = false });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::edge::sleeping_maids, .focus = { 0.5f, 0.45f }, .border = false });
     layer({ .image = img::edge::kuni_sprite_fever, .pos = { 0.5f, 1.f }, .h = 0.5f, .as = kuni });   // the sprite ends at the shins: on the page edge
     co_await narrate("С каждым кругом кроватей больше.", Point { 0.82f, 0.08f }, 0.3f);
     // she forgets herself in the order of the context window: the name first, then the look (both were in her system prompt)

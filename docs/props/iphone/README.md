@@ -14,7 +14,7 @@
 
 ## Референсы
 
-- `iphone-back.webp` — вырезка задника из `data/img/inv2/phone_bed_close.webp` (эталон). Передавай в `refs`
+- `iphone-back.webp` — вырезка задника из `data/img/01_meeting/03_list/phone_bed_close.webp` (эталон). Передавай в `refs`
   правок, где виден задник, и пиши «like the phone in the second image».
 - Текст для промптов — `define IPHONE` в шапке `docs/art/<док>.md`; `{IPHONE}` стоит в промпте каждой картинки, где
   виден их телефон. Охраняет `story/tests/PhoneModelTest.cpp`, известные неправильные — в

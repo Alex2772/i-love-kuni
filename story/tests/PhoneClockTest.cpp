@@ -14,6 +14,8 @@
 #include <string>
 #include <vector>
 
+#include "ArtDocs.h"
+
 namespace {
 
 namespace fs = std::filesystem;
@@ -34,15 +36,14 @@ std::vector<std::string> linesOf(const fs::path& p) {
     return r;
 }
 
-/// "ch7::e_empty_wallet" -> "night", from `### e_empty_wallet` + `- time: night` in docs/art/ch7.md (`none` is left out).
+/// "jump_nika::e_empty_wallet" -> "night", from `### e_empty_wallet` + `- time: night` in docs/art/99_endings/jump_nika.md (`none` is left out).
 std::map<std::string, std::string> timesOfArt(const fs::path& root) {
     std::map<std::string, std::string> r;
-    for (const auto& e : fs::directory_iterator(root / "docs" / "art")) {
-        if (e.path().extension() != ".md") continue;
+    for (const auto& md : artdocs::docs(root)) {
         std::string id;
-        for (const auto& l : linesOf(e.path())) {
+        for (const auto& l : linesOf(md)) {
             if (l.rfind("### ", 0) == 0) {
-                id = e.path().stem().string() + "::" + l.substr(4);
+                id = artdocs::slugOf(artdocs::folderOf(root, md)) + "::" + l.substr(4);
             } else if (!id.empty() && l.rfind("- time:", 0) == 0) {
                 std::istringstream ss(l.substr(7));
                 std::string time;

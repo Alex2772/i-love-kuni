@@ -43,14 +43,14 @@ struct Subject {
 };
 
 constexpr std::array SUBJECTS {
-    Subject { .image = "edge/kuni_corridor", .what = "her folded hands", .rect = { 0.35f, 0.49f, 0.22f, 0.08f } },
-    Subject { .image = "edge/kuni_sprite_fever", .what = "her folded hands", .rect = { 0.36f, 0.64f, 0.22f, 0.1f } },
-    Subject { .image = "edge/kitchen_steam", .what = "the steaming teapot", .rect = { 0.47f, 0.64f, 0.07f, 0.07f } },
-    Subject { .image = "inv1/oracle", .what = "the Oracle", .rect = { 0.82f, 0.48f, 0.13f, 0.27f } },
-    Subject { .image = "edge/oracle_moon", .what = "the Oracle", .rect = { 0.82f, 0.48f, 0.13f, 0.27f } },   // its moonlit twin
-    Subject { .image = "edge/oracle_hot_close", .what = "the fist on the lever", .rect = { 0.46f, 0.36f, 0.16f, 0.3f } },
-    Subject { .image = "edge/aisle_face", .what = "her hand at the chin", .rect = { 0.4f, 0.86f, 0.2f, 0.14f } },
-    Subject { .image = "edge/aisle_face_wide", .what = "her hand at the bell", .rect = { 0.38f, 0.45f, 0.18f, 0.22f } },
+    Subject { .image = "03_memory/04_edge/kuni_corridor", .what = "her folded hands", .rect = { 0.35f, 0.49f, 0.22f, 0.08f } },
+    Subject { .image = "03_memory/04_edge/kuni_sprite_fever", .what = "her folded hands", .rect = { 0.36f, 0.64f, 0.22f, 0.1f } },
+    Subject { .image = "03_memory/04_edge/kitchen_steam", .what = "the steaming teapot", .rect = { 0.47f, 0.64f, 0.07f, 0.07f } },
+    Subject { .image = "01_meeting/02_interlude1/oracle", .what = "the Oracle", .rect = { 0.82f, 0.48f, 0.13f, 0.27f } },
+    Subject { .image = "03_memory/04_edge/oracle_moon", .what = "the Oracle", .rect = { 0.82f, 0.48f, 0.13f, 0.27f } },   // its moonlit twin
+    Subject { .image = "03_memory/04_edge/oracle_hot_close", .what = "the fist on the lever", .rect = { 0.46f, 0.36f, 0.16f, 0.3f } },
+    Subject { .image = "03_memory/04_edge/aisle_face", .what = "her hand at the chin", .rect = { 0.4f, 0.86f, 0.2f, 0.14f } },
+    Subject { .image = "03_memory/04_edge/aisle_face_wide", .what = "her hand at the bell", .rect = { 0.38f, 0.45f, 0.18f, 0.22f } },
 };
 
 /// The share of a subject's height that may be under the top of the text box.

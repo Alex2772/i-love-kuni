@@ -69,7 +69,7 @@ constexpr float PAST_MIDDLE = 0.1f;
 /// her head 0.15 of the width further: SIDE skipped the pair, the reader gave it to him).
 constexpr float NEARER = 0.6f;
 
-/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain/Bell.cpp:30"
+/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:31" -> "01_meeting/01_rain/Bell.cpp:31"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
@@ -115,7 +115,7 @@ const Collector& collector() {
 }
 
 // Story.FacesFreeAndLinesByTheirSpeakers is switched off (author, 2026-11-24): it makes more trouble than it catches.
-// Its face zones come from the art's json, and a crop of the art, a censored data/ copy (ch6/hug_cry) or a tail the
+// Its face zones come from the art's json, and a crop of the art, a censored data/ copy (04_crisis/01_crisis/hug_cry) or a tail the
 // author aimed at a face by hand all read as faults while the pages look right in both the censored and the full art.
 // const size_t CHECK = walk::add("Story.FacesFreeAndLinesByTheirSpeakers", [] { return kn::ExploreCheck(collector()); });
 const size_t TAIL_CHECK = walk::add("Story.TailShowsPastItsBalloon", [] { return kn::ExploreCheck(collector()); });
@@ -394,7 +394,7 @@ std::map<std::string, size_t> debt(const char* file = "face_zone_debt.txt") {
 }   // namespace
 
 // Story.FacesFreeAndLinesByTheirSpeakers is switched off (author, 2026-11-24): it makes more trouble than it catches.
-// Its face zones come from the art's json, and a crop of the art, a censored data/ copy (ch6/hug_cry) or a tail the
+// Its face zones come from the art's json, and a crop of the art, a censored data/ copy (04_crisis/01_crisis/hug_cry) or a tail the
 // author aimed at a face by hand all read as faults while the pages look right in both the censored and the full art.
 // TEST(Story, FacesFreeAndLinesByTheirSpeakers) {
 //     walk::reports(CHECK);

@@ -39,6 +39,8 @@ Scene<> yaraReveal() {
     co_await sfx("бам", Point { 0.42f, 0.72f });
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::edge::boxes_fallen, .focus = { 0.5f, 0.45f } });
     co_await yara(Say { .text = "чё завис? это топ, а не стриптиз.", .at = Point { 0.475f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.325f, 0.2625f } });
+    // the gym seed (TASK_side_cast_expansion.md, decision 6; paid off in «Абонемент»): on the empty floor between them, under her line
+    co_await yara(Say { .text = "пресс — из зала. пошли со мной.", .at = Point { 0.46f, 0.8f }, .join = true, .width = 0.28f, .tailAt = Point { 0.475f, 0.2f } });
 }
 
 /// E.3 Yara, page 3: Irina asks him where Yara is (Saturday: the workshop) and calls, Yara takes the phone, the wink: «щас отмажу.»

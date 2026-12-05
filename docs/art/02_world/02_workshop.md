@@ -36,7 +36,7 @@
 
 ### sofa_quiet
 «Тихий вечер. Они сидят рядом. Он вдруг, как между делом» (`ch2/Ignore`). Правка `laugh_together`: никто не смеётся.
-- gen: edit 05_finale/08_morning/laugh_together
+- gen: edit 06_finale/03_morning/laugh_together
 - time: evening
 - refs: docs/characters/owner/papik-dream-face.png docs/characters/kuni/kuni-face.png
 - prompt: {EDIT_STYLE_CH3} Nobody is laughing now: a quiet evening. The girl sits calmly beside him, relaxed, eyes open, a soft neutral face, looking at nothing in particular; the man sits upright, not looking at her, his eyes forward, saying something casually in passing, mouth slightly open as if speaking, an even, offhand face. Keep exactly as they are: their places on the sofa, her tail around his arm, the clothes and hair (her maid dress has short puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs), the fireplace, the room, the light and the camera. {HANDS_CH3}
@@ -418,6 +418,16 @@ Base of `irina_who`: the frame with a black bow cuff on Kuni's wrist (canon: bar
 - shows: лицо Куни за его плечом; смотрит на шлем
 - avoid: 0.45 0.12 0.25 0.40
 - kuni: 0.58 0.32
+
+### hands_shake
+Посев зала (TASK_side_cast_expansion.md, решение 6): после клика «соц. неловкость» у него трясутся руки, Яра видит и зовёт в зал.
+- gen: ref, 1216x832
+- time: day
+- refs: yara_helmet helmet_ears docs/characters/owner/papik-dream-full.png docs/characters/yara/yara-full.png
+- prompt: New panel for the same anime manga. {STYLE} Close-up at Yara's small helmet table from the first image (the same work lamp on its arm, the same warm pool of lamp light, the stencil board on the wall behind, out of focus). In the lower middle of the frame, resting on the edge of the table, the two hands of the man from the third image: his rolled black shirt sleeves, a silver steel wristwatch on his LEFT wrist, a very thin gold chain bracelet on his RIGHT wrist; his fingers are slightly spread and trembling, drawn with short thin black manga tremble lines around the fingertips and a couple of tiny sweat drops. Behind his hands, on its stand and a little out of focus, the blue metallic motorcycle helmet with the pale-blue cat ears and the dried run of paint from the second image. From the top right edge of the frame comes the young woman's hand from the fourth image (blue and red paint on the fingers, short nails, the end of a charcoal coverall sleeve tied at her waist not visible), her index finger pointing down at his trembling hands, teasing. Nobody's face in the frame. Only what is in the first two images, nothing new. {HANDS} Three hands only: his two on the table, her one pointing from the top right; fifteen fingers total, clearly separate and readable. {NOTEXT}
+- purpose: «чё руки трясутся? от кнопки?» — Яра замечает его дрожь после «соц. неловкости» и подводит к залу
+- shows: его руки дрожат на краю стола; её палец в краске указывает на них; шлем с ушами за ними
+- avoid: 0.28 0.42 0.47 0.45; 0.62 0.05 0.38 0.32
 
 ### kuni_apron_hands
 - gen: ref, 1024x1024

@@ -50,6 +50,7 @@ KN_IMAGE(yara_asks);   // «можно я завтра бокс возьму? с
 KN_IMAGE(helmet_ears);
 KN_IMAGE(kuni_apron_hands);
 KN_IMAGE(kuni_shoulder);   // her face over his shoulder, staring at the cat ears on Yara's helmet
+KN_IMAGE(hands_shake);   // the gym seed: his hands tremble after «соц. неловкость», her finger points at them
 // 4.6 the bumps
 KN_IMAGE(car_lap);
 KN_IMAGE(car_back);   // «Отступить»: she sits up beside him and buckles in

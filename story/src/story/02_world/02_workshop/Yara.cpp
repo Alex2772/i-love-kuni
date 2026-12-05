@@ -40,6 +40,16 @@ Scene<> helmet() {
     // co_await narrate("Тряпка лежит рядом. Она её не берёт. Красит второе ухо.", Point { 0.32f, 0.82f }, 0.62f);
     panel({ .rect = { 0, 0.5f, 0.42f, 0.5f }, .bg = img::workshop::kuni_shoulder, .focus = { 0.58f, 0.36f }, .zoom = 1.3f });
     // co_await narrate("Куня за его плечом молча смотрит на уши.", Point { 0.5f, 0.1f }, 0.95f);   // a strip over her ears, off her face (w7-C)
+
+    // the gym seed (TASK_side_cast_expansion.md, decision 6; paid off in «Абонемент»): his hands still shake after
+    // «соц. неловкость», she takes it for weak arms; the cause on top, her offer on her face under it
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::workshop::hands_shake, .focus = { 0.5f, 0.5f } });
+    co_await yara(Say { .text = "чё руки трясутся? от кнопки?", .at = Point { 0.55f, 0.13f }, .width = 0.22f, .tailAt = Point { 0.72f, 0.2f } });   // on the wall, the tail to her pointing hand (she is off the right border)
+    co_await papik(Say { .text = "Это не от кнопки.", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.58f }, .width = 0.22f, .tailAt = Point { 0.2f, 1.05f } });   // his POV: the trail off the bottom, to him
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::yara_asks, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "в зал тебе надо.", .at = Point { 0.3f, 0.13f }, .width = 0.2f, .tailAt = Point { 0.5f, 0.33f } });   // left of her face: she looks at him there
+    co_await yara(Say { .text = "я хожу. могу взять с собой. будешь блины подавать. для начала.", .at = Point { 0.15f, 0.56f }, .join = true, .width = 0.24f, .tailAt = Point { 0.3f, 0.13f } });
 }
 
 Scene<> phone() {

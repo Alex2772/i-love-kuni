@@ -146,8 +146,8 @@ Scene<> membership(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::gym::door_out, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "в четверг в семь.", .at = Point { 0.62f, 0.1f }, .width = 0.22f, .tailAt = Point { 0.76f, 0.3f } });
-    co_await yara(Say { .text = "мышцы будут болеть. это нормально.", .at = Point { 0.6f, 0.3f }, .join = true, .width = 0.24f, .tailAt = Point { 0.62f, 0.1f } });
-    co_await papik(Say { .text = "а ныть можно?", .at = Point { 0.15f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.38f, 0.3f } });
+    co_await yara(Say { .text = "мышцы будут болеть. это нормально.", .at = Point { 0.56f, 0.42f }, .join = true, .width = 0.24f, .tailAt = Point { 0.62f, 0.2f } });
+    co_await papik(Say { .text = "а ныть можно?", .at = Point { 0.14f, 0.55f }, .width = 0.2f, .tailAt = Point { 0.36f, 0.3f } });
     // closer on her: the answer gets its own beat
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::gym::door_out, .focus = { 0.72f, 0.45f }, .zoom = 1.5f });
     co_await yara(Say { .text = "можно. не мне.", .at = Point { 0.84f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.66f, 0.25f } });
@@ -156,10 +156,10 @@ Scene<> membership(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::gym::yara_alone, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "Сам пришёл. В семь.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.22f } });
-    co_await yara(Say { .text = "Гриф чуть не уронил — и не ушёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.66f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.12f } });
+    co_await yara(Say { .text = "Гриф чуть не уронил — и не ушёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.66f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.2f } });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::gym::yara_alone, .focus = { 0.55f, 0.3f }, .zoom = 1.5f });
     co_await yara(Say { .text = "Полгода купил.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.3f } });
-    co_await yara(Say { .text = "…посмотрим, дойдёт ли до четверга.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.72f }, .join = true, .width = 0.28f, .tailAt = Point { 0.84f, 0.2f } });
+    co_await yara(Say { .text = "…посмотрим, дойдёт ли до четверга.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.72f }, .join = true, .width = 0.28f, .tailAt = Point { 0.84f, 0.32f } });
 }
 
 /// Thursday: he can hardly get up, and comes anyway.
@@ -276,7 +276,7 @@ Scene<> lastSet() {
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::gym::street_out, .focus = { 0.5f, 0.5f }, .border = false });
     co_await papik(Say { .text = "Всё болит.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.56f, 0.2f } });
-    co_await papik(Say { .text = "…нормально.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.8f }, .join = true, .width = 0.22f, .tailAt = Point { 0.8f, 0.12f } });
+    co_await papik(Say { .text = "…нормально.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.4f }, .width = 0.22f, .tailAt = Point { 0.42f, 0.22f } });
 }
 
 /// Her mum, the law school, what she wants; then «а ты?» and his answer.

@@ -39,7 +39,7 @@ inline constexpr glm::uvec2 DUMP_PAGE_SIZE { 618, 927 };
  * @details
  * Without `route` every path is explored and the pages come in story-tree order. With `route` the pages come in the
  * order the reader sees them (first visit of the final state): two scenes that start with the same panel (a shared
- * helper like ch2/PhoneBed.h) must not be grouped together, the reader read them hours apart (reports/reader-review/
+ * helper like 01_meeting/03_list/PhoneBed.h) must not be grouped together, the reader read them hours apart (reports/reader-review/
  * full-w1-B.md, inv2 «время идёт назад»).
  */
 PageWalk walkPages(const Director::Entry& entry, const AOptional<std::vector<size_t>>& route = std::nullopt);

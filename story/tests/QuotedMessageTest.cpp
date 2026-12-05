@@ -60,7 +60,7 @@ bool writes(const std::string& text) {
     return std::ranges::any_of(WRITES, [&](const char* w) { return text.find(w) != std::string::npos; });
 }
 
-/// "…/story/src/story/ch1/Pubert.cpp:24" -> "ch1/Pubert.cpp:24"
+/// "…/story/src/story/01_meeting/02_interlude1/Pubert.cpp:24" -> "01_meeting/02_interlude1/Pubert.cpp:24"
 std::string shortOrigin(std::string s) {
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
     return s;

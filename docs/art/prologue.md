@@ -701,7 +701,7 @@ The call after the laughter: he listens to her yawn, smiling quietly (repeated_f
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### ai_final_close
-Крупный план `ai_final` для prologue/Sleep.cpp:61: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `ai_final` для 00_prologue/Sleep.cpp:61: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup ai_final 0.2867 0.4243 0.4667 0.3516
 - time: none
 - avoid: 0.157 0.000 0.643 0.927

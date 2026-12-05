@@ -610,7 +610,7 @@
 - papik: 0.60 0.43
 
 ### laptop_night_tee
-5.9 «Не спится»: та же ночь, что в кровати (`night_eyes_open`): он встал к ноутбуку в той же серой футболке, а не переоделся в рубашку (автор 2026-11-30). Весь звонок Ники в `ch5/Nika.cpp`.
+5.9 «Не спится»: та же ночь, что в кровати (`night_eyes_open`): он встал к ноутбуку в той же серой футболке, а не переоделся в рубашку (автор 2026-11-30). Весь звонок Ники в `02_world/04_care/Nika.cpp`.
 - gen: edit laptop_night
 - refs: night_eyes_open
 - prompt: {EDIT_STYLE} The first image is the base: keep the dark study, the arched rainy windows, the bookcase, the armchair, the globe, the laptop with its blank glowing screen, the cup, the light, the camera, the framing, his pose, his hands on the laptop and the mouse, his face and hair exactly as they are. Change only his clothes: instead of the black shirt he wears the plain grey crew-neck t-shirt of the man in the second image, short sleeves, bare forearms, slightly rumpled as if he just got out of bed; dark sweatpants. {HANDS} {NOTEXT}
@@ -1700,7 +1700,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - kuni: 0.68 0.32
 
 ### kuni_answer_open
-«А кто тогда?» (ch5/Daughter.cpp whoThen): она открывает рот, чтобы ответить. Вместо плашки «Она открывает рот.» (автор 2026-12-01: показывай, а не narrate). Немая узкая панель.
+«А кто тогда?» (02_world/04_care/Daughter.cpp whoThen): она открывает рот, чтобы ответить. Вместо плашки «Она открывает рот.» (автор 2026-12-01: показывай, а не narrate). Немая узкая панель.
 - gen: edit blanket_kuni_face
 - refs: docs/characters/kuni/kuni-face.png
 - time: evening
@@ -1718,7 +1718,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - kuni: 0.68 0.32
 
 ### choker_hand
-«А кто тогда?» при близости (ch5/Daughter.cpp whoThen): она молча берёт его руку и кладёт себе на шею, на чокер, под колокольчик. Вместо `choker_neck` (утренняя кухня, застёгивает со спины — не тот кадр). Выбран автором из трёх вариантов.
+«А кто тогда?» при близости (02_world/04_care/Daughter.cpp whoThen): она молча берёт его руку и кладёт себе на шею, на чокер, под колокольчик. Вместо `choker_neck` (утренняя кухня, застёгивает со спины — не тот кадр). Выбран автором из трёх вариантов.
 - gen: ref, 1216x832
 - time: evening
 - refs: blanket_kuni_face docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-face.png
@@ -1762,7 +1762,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - papik: 0.19 0.65
 
 ### awake_sketch
-Ночь перед кружком (`ch5/YaraShop.cpp` nightBefore): он дорисовывает Куню, рисунок НАПОЛОВИНУ готов, между наброском гл. 4 (`ch4/study_draw_kamori`) и готовым `sketch_kuni` в лавке (автор 2026-11-30). Его глазами, как `sketch_kuni` в магазине: он лежит в кровати и держит раскрытый скетчбук над лицом, в руке карандаш. На груди блокнот у моделей выходил ненатурально (плакат, висит в воздухе), а так рисунок смотрит прямо в камеру.
+Ночь перед кружком (`02_world/04_care/YaraShop.cpp` nightBefore): он дорисовывает Куню, рисунок НАПОЛОВИНУ готов, между наброском гл. 4 (`ch4/study_draw_kamori`) и готовым `sketch_kuni` в лавке (автор 2026-11-30). Его глазами, как `sketch_kuni` в магазине: он лежит в кровати и держит раскрытый скетчбук над лицом, в руке карандаш. На груди блокнот у моделей выходил ненатурально (плакат, висит в воздухе), а так рисунок смотрит прямо в камеру.
 - gen: edit sketch_kuni
 - refs: awake_night
 - prompt: {EDIT_STYLE} The first image is the base: keep the man's two hands (the left one holds the book from behind, palm hidden behind the back cover, only the thumb over the page edge; nothing lies flat on the left page), the small black pocket sketchbook, its open pages and the catgirl maid drawing on the right page where they are, the same pose mid-turn and the long tail in a strong S-curve; the drawing stays large and fully visible. Change the drawing: it is HALF-FINISHED, between a rough draft and the finished sketch: her face, eyes and hair outline already drawn in clean confident lines, the hair only half hatched, the apron and the skirt frill drawn on one side while the other side is still loose construction strokes, faint guide lines and an oval of the first draft still showing through around the body, the tail outlined but without its motion lines yet, shading only begun on one side. Change this too: the camera is now his eyes as he lies on his back in bed at night and holds the open sketchbook up above his face with both hands; his right hand also holds a short pencil between its fingers, its tip near the edge of the drawing. The shop counter, the shelves and the lamp are gone: behind the sketchbook is the dark wooden canopy of the four-poster bed of the second image seen from below, with its dark red drapes, and at the bottom edge the dark red blanket over his chest; the short grey t-shirt sleeves show at his wrists' end of the frame. Night: the only light is the cold bluish glow of a phone lying on the blanket off the bottom edge (not visible; {IPHONE}) and faint blue moonlight; the pages glow pale in it. Exactly two hands, exactly one sketchbook. {HANDS} {NOTEXT}
@@ -1918,7 +1918,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### blanket_bed_close
-Крупный план `blanket_bed` для ch5/Daughter.cpp:17, ch5/Daughter.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `blanket_bed` для 02_world/04_care/Daughter.cpp:17, 02_world/04_care/Daughter.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup blanket_bed 0.0207 0.2158 0.5886 0.6882
 - time: evening
 - avoid: 0.101 0.486 0.255 0.291; 0.610 0.239 0.238 0.761
@@ -1927,7 +1927,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - prompt: the same as the first image.
 
 ### door_hall_close
-Крупный план `door_hall` для ch5/Key.cpp:77: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `door_hall` для 03_memory/02_locked/Key.cpp:77: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup door_hall 0.5182 0.3519 0.4818 0.3961
 - time: day
 - avoid: 0.066 0.000 0.623 1.000
@@ -1935,7 +1935,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - prompt: the same as the first image.
 
 ### floor_talk_close
-Крупный план `floor_talk` для ch5/Vera.cpp:169: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `floor_talk` для 03_memory/02_locked/Vera.cpp:169: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup floor_talk 0.2702 0.0649 0.1796 0.3500
 - time: night
 - avoid: 0.166 0.100 0.834 0.900
@@ -1949,7 +1949,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - prompt: the same as the first image.
 
 ### kuni_plaid_door_close
-ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Рукава по канону (автор 2026-11-30: «Куня не по канону»): `kuni_plaid_door_close_raw` в платье без рукавов.
+02_world/04_care/Nika.cpp:136: Куня замерла в дверях с пледом. Рукава по канону (автор 2026-11-30: «Куня не по канону»): `kuni_plaid_door_close_raw` в платье без рукавов.
 - gen: edit kuni_plaid_door_close_raw
 - refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
 - time: night
@@ -1981,7 +1981,7 @@ ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Ру�
 - kuni: 0.53 0.35
 
 ### oka_behind_close
-Крупный план `oka_behind` для ch5/YaraShop.cpp:187: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `oka_behind` для 02_world/04_care/YaraShop.cpp:187: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup oka_behind 0.3936 0.2667 0.2129 0.4667
 - time: day
 - prompt: the same as the first image.
@@ -1997,7 +1997,7 @@ ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Ру�
 - yara: 0.68 0.32
 
 ### paint_shop_close
-Крупный план `paint_shop` для ch5/YaraShop.cpp:49: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `paint_shop` для 02_world/04_care/YaraShop.cpp:49: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup paint_shop 0.2840 0.1954 0.2322 0.5090
 - time: none
 - avoid: 0.000 0.000 1.000 0.048
@@ -2006,7 +2006,7 @@ ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Ру�
 - prompt: the same as the first image.
 
 ### plates_close
-Крупный план `plates` для ch5/Burnout.cpp:52: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `plates` для 02_world/04_care/Burnout.cpp:52: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup plates 0.4894 0.7291 0.1841 0.2018
 - time: day
 - avoid: 0.000 0.000 1.000 0.104
@@ -2014,7 +2014,7 @@ ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Ру�
 
 
 ### phone_close
-Крупный план `phone` для ch5/Vera.cpp:199, ch5/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Тот же кусок, что у `hand_on_phone_close`: панель на Vera.cpp:225 меняет одну на другую.
+Крупный план `phone` для 03_memory/02_locked/Vera.cpp:199, 03_memory/02_locked/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Тот же кусок, что у `hand_on_phone_close`: панель на Vera.cpp:225 меняет одну на другую.
 - gen: closeup phone 0.2425 0.2873 0.7575 0.2915
 - time: night
 - avoid: 0.300 0.000 0.475 1.000
@@ -2022,14 +2022,14 @@ ch5/Nika.cpp:136: Куня замерла в дверях с пледом. Ру�
 - prompt: the same as the first image.
 
 ### hand_on_phone_close
-Крупный план `hand_on_phone` для ch5/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Кусок тот же, что у `phone_close`.
+Крупный план `hand_on_phone` для 03_memory/02_locked/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Кусок тот же, что у `phone_close`.
 - gen: closeup hand_on_phone 0.2425 0.2873 0.7575 0.2915
 - time: none
 - avoid: 0.010 0.000 0.660 1.000
 - prompt: the same as the first image.
 
 ### bath_wash_lean_close_base
-Крупный план `bath_wash_lean` для ch5/HairWash.cpp:79: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Кусок шире панели: кусок только с его голым торсом gemini не рисует (IMAGE_PROHIBITED_CONTENT), с её лицом и его головой рисует.
+Крупный план `bath_wash_lean` для 02_world/05_second_week/HairWash.cpp:79: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Кусок шире панели: кусок только с его голым торсом gemini не рисует (IMAGE_PROHIBITED_CONTENT), с её лицом и его головой рисует.
 - gen: closeup bath_wash_lean 0.3235 0.1000 0.4450 0.5200
 - time: night
 - prompt: the same as the first image.

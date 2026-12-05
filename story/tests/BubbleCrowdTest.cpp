@@ -146,27 +146,24 @@ constexpr float TEXT_HIDDEN_SHARE = 0.03f;
 /// ellipse in the box: its corners are empty).
 constexpr float FACE_INSET = 0.2f;
 
-/// "…/story/src/story/ch1/Bell.cpp:30" -> "ch1/Bell.cpp:30"
+/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain/Bell.cpp:30"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
     return s;
 }
 
-/// The part of the story a scene file belongs to, as the reader meets it (folders mix parts: interludes live in the
-/// chapters, the edge in ch5, the epilogues in ch7).
+/// The part of the story a scene file belongs to, as the reader meets it: its folder in the act tree
+/// ("01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain").
 std::string partOf(const std::string& origin) {
-    const auto dir = origin.substr(0, origin.find('/'));
-    const auto file = origin.substr(origin.find('/') + 1);
-    if (file.starts_with("Interlude") || file.starts_with("Inv")) return "interludes";
-    if (dir == "ch5" && file.starts_with("Edge")) return "edge";
-    if (dir == "ch7" && (file.starts_with("Epilogue") || file.starts_with("PseudoEndings"))) return "epilogues";
-    if (dir == "ch2" && file.starts_with("Chapter3")) return "ch3";
     if (origin.find('/') == std::string::npos || origin.starts_with("/")) return "?";
-    return dir;
+    return origin.substr(0, origin.rfind('/'));
 }
 
-bool baseline(const std::string& part) { return part == "prologue" || part == "ch1" || part == "ch2"; }
+/// The hand-polished parts: the prologue and chapters 1–3.
+bool baseline(const std::string& part) {
+    return part == "00_prologue" || part == "01_meeting/01_rain" || part == "01_meeting/03_list" || part == "01_meeting/04_dare";
+}
 
 struct Issue {
     Kind kind;

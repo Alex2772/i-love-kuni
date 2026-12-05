@@ -174,7 +174,7 @@ Reader wave w6 D («Тепло»): on inv3/door_stack a bright moonlit square la
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### door_stack_rain_close
-Крупный план `door_stack_rain` для ch5/Warmth.cpp:67: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `door_stack_rain` для 03_memory/01_warmth/Warmth.cpp:67: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup door_stack_rain 0.1500 0.6653 0.7000 0.2694
 - time: night
 - avoid: 0.257 0.203 0.600 0.742
@@ -182,7 +182,7 @@ Reader wave w6 D («Тепло»): on inv3/door_stack a bright moonlit square la
 
 
 ### diary_night_pen
-Крупный план правой страницы `diary_night` с карандашом для второй попытки в ch5/EdgeAlarm.cpp: дневник одним кадром
+Крупный план правой страницы `diary_night` с карандашом для второй попытки в 03_memory/04_edge/EdgeAlarm.cpp: дневник одним кадром
 стоял на четырёх страницах подряд (story/tests/RepeatedFrameTest.cpp).
 - gen: closeup diary_night 0.3863 0.1400 0.5474 0.6400
 - time: night

@@ -20,14 +20,14 @@ namespace {
 constexpr std::array LATER = { "через минуту", "Через минуту", "минуту спустя", "Минуту спустя", "через час", "Через час" };
 
 struct Phone {
-    std::string file;   // "ch1/Pubert.cpp"
+    std::string file;   // "01_meeting/02_interlude1/Pubert.cpp"
     int line = 0;
     std::string time;   // the lock-screen clock (Screen::title)
     bool later = false;    // a box on its panel says the time went by
     auto operator<=>(const Phone&) const = default;
 };
 
-/// "…/story/src/story/ch1/Pubert.cpp:24" -> { "ch1/Pubert.cpp", 24 }
+/// "…/story/src/story/01_meeting/02_interlude1/Pubert.cpp:24" -> { "01_meeting/02_interlude1/Pubert.cpp", 24 }
 std::pair<std::string, int> where(std::string s) {
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
     const auto colon = s.rfind(':');

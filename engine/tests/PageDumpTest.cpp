@@ -1,6 +1,6 @@
 // `--dump --choices`: the pages of one route come in the order the reader sees them. The dump keeps pages in a trie of
 // their tokens, and the trie groups pages that start alike: in inv2 four scenes open with the same bed panel
-// (story/ch2/PhoneBed.h), and the dump put Ege, CrushAnswer, Diary before CrushStory and Template — both readers of
+// (story/01_meeting/03_list/PhoneBed.h), and the dump put Ege, CrushAnswer, Diary before CrushStory and Template — both readers of
 // reports/reader-review/full-w1-B.md complained that time goes backwards.
 #include <gtest/gtest.h>
 

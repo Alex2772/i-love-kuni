@@ -35,7 +35,7 @@ std::map<std::string, std::vector<std::string>> debtOf(const char* name) {
     return r;
 }
 
-/// "…/story/src/story/ch1/Bell.cpp:30" -> "ch1/Bell.cpp:30"
+/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain/Bell.cpp:30"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
@@ -65,7 +65,7 @@ constexpr float MIN_BOTTOM = 0.98f;   // 0.95 still read as «пустая бе�
 struct Seen {
     std::vector<AString> origins;   // panel() call sites in order: identifies the page
     AString firstLine;              // the first text box of the page: two pages that start with the same helper panels
-                                    // (ch2/PhoneBed.h) are different pages, not one growing page (reports/reader-review/
+                                    // (01_meeting/03_list/PhoneBed.h) are different pages, not one growing page (reports/reader-review/
                                     // full-w1-B.md: a half-empty inv2 page passed as «the start» of the next scene)
     float bottom = 0;
 };

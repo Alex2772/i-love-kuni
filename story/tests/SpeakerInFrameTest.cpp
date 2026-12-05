@@ -102,7 +102,7 @@ TEST(Story, SpeakerIsInTheFrameOfHisLine) {
         for (const auto& e : r.errors) {
             auto head = AString(e.substr(0, e.find(" after")));
             if (!seen.insert(head).second) continue;
-            // the origin is «story/src/story/ch5/Vera.cpp:65»: the file is the unit of the debt
+            // the origin is «story/src/story/03_memory/02_locked/Vera.cpp:65»: the file is the unit of the debt
             const auto from = head.find("story/src/");
             const auto colon = head.find(':', from);
             const std::string file = from == AString::NPOS ? "?" : head.substr(from, colon - from).toStdString();

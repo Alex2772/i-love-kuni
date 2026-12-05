@@ -471,7 +471,7 @@ Cabinet: after «но играбельный прототип за десять 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### study_macbook_code_close
-Крупный план `study_macbook_code` для ch6/Cabinet.cpp:232, ch6/Cabinet.cpp:217: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `study_macbook_code` для 03_memory/05_cabinet/Cabinet.cpp:232, 03_memory/05_cabinet/Cabinet.cpp:217: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup study_macbook_code 0.5923 0.3817 0.4077 0.4767
 - time: night
 - avoid: 0.019 0.000 0.417 0.038

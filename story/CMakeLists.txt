@@ -6,7 +6,7 @@ aui_link(kn_story PUBLIC kn_engine)
 aui_link(kn_story PUBLIC magic_enum::magic_enum)
 
 # a `-> Scene<>` lambda whose only co_await was commented out (`--edit` Del) is no longer a coroutine: it falls off its
-# end, UB, a SIGILL at run time (ch4/Bumps.cpp brow). Make it a compile error instead.
+# end, UB, a SIGILL at run time (02_world/02_workshop/Bumps.cpp brow). Make it a compile error instead.
 target_compile_options(kn_story PRIVATE $<$<CXX_COMPILER_ID:GNU,Clang>:-Werror=return-type>)
 
 aui_enable_tests(kn_story)
@@ -15,7 +15,7 @@ aui_enable_tests(kn_story)
 # includes "ASet.h" by a relative path, and after a PCH that already has it (via AString.h) GCC includes it twice
 target_precompile_headers(kn_story PRIVATE <kn/Story.h> <AUI/Common/AVector.h> <variant>)
 
-# CREDITS.md at the repo root is the one source of the credits roll at the end of every ending (ch7/Credits.cpp, kn::credits):
+# CREDITS.md at the repo root is the one source of the credits roll at the end of every ending (99_endings/credits/Credits.cpp, kn::credits):
 # embedded here as a string, re-read when it changes. Story.CreditsAreCreditsMd checks the build is not stale.
 set(_kn_credits ${CMAKE_SOURCE_DIR}/CREDITS.md)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${_kn_credits})

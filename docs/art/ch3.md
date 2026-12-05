@@ -593,7 +593,7 @@ The buzzing phone of the breakfast in the same pale grey morning daylight as `br
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### mirror_butt_close
-Крупный план `mirror_butt` для ch2/Flour.cpp:51: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `mirror_butt` для 01_meeting/05_chats/Flour.cpp:51: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup mirror_butt 0.4152 0.3997 0.1696 0.4406
 - time: none
 - prompt: the same as the first image.

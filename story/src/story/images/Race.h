@@ -2,7 +2,7 @@
 
 #include <kn/Story.h>
 
-/// The racing minigame of the guy from the chat (kn::race, story/src/story/ch5/Race.cpp): the textures of its 3D,
+/// The racing minigame of the guy from the chat (kn::race, story/src/story/03_memory/03_race/Race.cpp): the textures of its 3D,
 /// not panels. Files: data/img/race/, prompts: docs/art/race.md.
 namespace story::img::race {
 

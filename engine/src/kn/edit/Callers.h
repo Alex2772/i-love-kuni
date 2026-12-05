@@ -14,9 +14,9 @@
 
 namespace kn::edit {
 
-/// "/home/me/i-love-kuni/story/src/story/ch2/Dare.cpp" -> "story/src/story/ch2/Dare.cpp": the path in the repo.
+/// "/home/me/i-love-kuni/story/src/story/01_meeting/04_dare/Dare.cpp" -> "story/src/story/01_meeting/04_dare/Dare.cpp": the path in the repo.
 [[nodiscard]] AString repoPath(AStringView file);
-/// "story/src/story/ch2/Dare.cpp:15"
+/// "story/src/story/01_meeting/04_dare/Dare.cpp:15"
 [[nodiscard]] AString originOf(const std::source_location& where);
 
 /// `--edit` is on: kn::panel() records its callers (Panel::callers). Off: nothing is captured, nothing costs.

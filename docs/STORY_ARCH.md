@@ -4,6 +4,13 @@
 пороги и сами концовки уже типизированы, и компилятор их проверяет. Сюжет — `docs/STORY.md`, `docs/CHAPTERS.md`,
 `docs/chapters/*.md`; механика — `docs/MECHANICS.md`; API сцен — `docs/STORY_API.md`.
 
+## Дерево папок
+
+Код сюжета лежит деревом актов и глав в порядке событий: `story/src/story/NN_акт/NN_глава/`, концовки — в
+`99_endings/<slug>/`. Номер папки всегда отражает последовательность: новая или распиленная глава перенумеровывает соседей.
+Правила — `story/src/story/README.md`, проверка — `story/tests/StoryTreeTest.cpp`. Арт (`data/img`, `art/`, `extras/img`) и
+`docs/art` повторяют то же дерево.
+
 ## Граф
 
 ```
@@ -129,7 +136,7 @@
 | `ch5/` | гл. 5 + 🌙 IV | `ch5/*`, `events/Ch5.h`, `images/Ch5.h`, `Inv4.h`, `docs/art/ch5.md`, `inv4.md` |
 | `ch6/` | гл. 6 + 🌙 V | `ch6/*`, `events/Ch6.h`, `images/Ch6.h`, `Inv5.h`, `docs/art/ch6.md`, `inv5.md` |
 | `ch7/` | гл. 7, гл. 8, 8.💀, все эпилоги и псевдоконцовки | `ch7/*` (кроме `Routes.cpp` — см. ниже), `events/Ch7.h`, `images/Ch7.h`, `Ch8.h`, `Epilogue.h`, `docs/art/ch7.md`, `ch8.md`, `epilogue.md` |
-| архитектура | граф, общие типы | `Start.cpp`, `Entry.h`, `Cast.h`, `events/Ledger.h`, `events/Common.h`, `common/*`, `ch7/Routes.cpp`, `story/tests/*`, этот файл |
+| архитектура | граф, общие типы | `Start.cpp`, `Entry.h`, `Cast.h`, `events/Ledger.h`, `events/Common.h`, `common/*`, `99_endings/Routes.cpp`, `story/tests/*`, этот файл |
 
 Правила контракта:
 
@@ -167,7 +174,7 @@
   проверка «на каждом клике» регистрируется через `walk::add("Suite.Test", фабрика)`, а не запускает свой обход.
 - `Story.AllBranchesReachAnEnding` / `Endings.StartCoverage` — `walk::NONE` общего обхода: каждый вариант каждого
   выбора хотя бы раз, без падений.
-- `Endings.RoutesReachTheirEndings` — route-песочницы (`ch7/Routes.cpp`): заданный `Ledger` → настоящие гл. 6–8 →
+- `Endings.RoutesReachTheirEndings` — route-песочницы (`99_endings/Routes.cpp`): заданный `Ledger` → настоящие гл. 6–8 →
   ожидаемая концовка. Это скетч-проверка достижимости, которая не зависит от того, как авторы гл. 1–5 расставят
   дельты.
 - `Endings.EveryEndingIsReachable` — объединение start() и песочниц покрывает все 8 заголовков. 🚫 — только через

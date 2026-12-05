@@ -14,7 +14,7 @@
 
 namespace {
 
-/// "…/story/src/story/ch7/Mei.cpp:75" -> "ch7/Mei.cpp:75"
+/// "…/story/src/story/05_finale/04_mei/Mei.cpp:75" -> "05_finale/04_mei/Mei.cpp:75"
 std::string shortOrigin(std::string s) {
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
     return s;

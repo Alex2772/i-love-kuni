@@ -34,13 +34,13 @@ V («Кабинет» + зеркало) → 7 → 8 → эпилог. Закон
 
 ### Известные дыры (todo)
 
-- ~~🖼 «Камори»~~ — **закрыто:** гл. 4 (`ch4/Evening.cpp`: «Дописывать портрет» вместо камина, `ch4::EveningPortrait`, −1 `papikOpenToWorld`)
-  даёт серии стартовую единицу, гл. 7 (`ch7/Evening.cpp`) добирает: три портрета подряд (`Thresholds::kamoriStreak`) →
+- ~~🖼 «Камори»~~ — **закрыто:** гл. 4 (`02_world/02_workshop/Evening.cpp`: «Дописывать портрет» вместо камина, `ch4::EveningPortrait`, −1 `papikOpenToWorld`)
+  даёт серии стартовую единицу, гл. 7 (`05_finale/01_invitation/Evening.cpp`) добирает: три портрета подряд (`Thresholds::kamoriStreak`) →
   `pseudoKamori()`. Псевдоконцовка не стирает автосейв: «Продолжить» ведёт к последнему выбору перед ней
   (`EndingArgs::pseudo`). Тесты: `ClosedHolesTest` (`KamoriNeedsThreePortraitsInARow`, `KamoriReturnsToTheSave`), `EndingsTest` (`route_kamori`).
-- ~~Счётчик `name_count`~~ — **закрыто:** по одному `nameBeat`/`NameReaction` в гл. 2, 3 (`ch2/Breakfast.cpp`), 4 (`ch4/Wedding.cpp`),
-  5 (`ch5/Morning.cpp`), 7; тест `ClosedHoles.ChaptersThreeAndFourHaveANameReaction`.
-- ~~🚫 «БАН»~~ — **закрыто:** `nameInHisNotes(L)` вызывается в интерлюдии III (`ch4/Interlude3.cpp`), после бана счётчик 12 и
+- ~~Счётчик `name_count`~~ — **закрыто:** по одному `nameBeat`/`NameReaction` в гл. 2, 3 (`01_meeting/05_chats/Breakfast.cpp`), 4 (`02_world/01_wedding/Wedding.cpp`),
+  5 (`02_world/04_care/Morning.cpp`), 7; тест `ClosedHoles.ChaptersThreeAndFourHaveANameReaction`.
+- ~~🚫 «БАН»~~ — **закрыто:** `nameInHisNotes(L)` вызывается в интерлюдии III (`02_world/03_interlude3/Interlude3.cpp`), после бана счётчик 12 и
   ачивка «Тринадцатый пункт» (`achievements::THIRTEENTH_ITEM`, story/src/story/Achievements.h).
 - ~~Утро после «Невидимки» (Б.7)~~ — **закрыто:** чокер лежит на сложенной форме у двери кабинета (где она раздевалась), при `invisible_touch` у папика покраснение на ладони.
 - ~~«спрашивать её»~~ — **закрыто:** после «в следующий раз спроси меня» (`inv5::HairAskFirst`) в заметки добавляется `Note::ASK_HER`

@@ -316,7 +316,7 @@ The same moment a beat later: the smile gone. «Почему тогда так �
 
 ### irina_hall_phone
 Тот же крупный план Ирины, миг спустя: в кармане зажужжал телефон, она достаёт его и смотрит на экран («отчёт. в субботу.
-ага.»). Её собственная работа впервые в кадре до главы 11 (ночь с заявлением, ch7/Irina.cpp).
+ага.»). Её собственная работа впервые в кадре до главы 11 (ночь с заявлением, 05_finale/02_irina/Irina.cpp).
 - purpose: у неё самой та же беда, что у него: работа звонит в субботу, она сбрасывает
 - gen: edit irina_hall_close1
 - world: house
@@ -739,7 +739,7 @@ bell, the doll's dead eyes); here it is Kuni herself, by day, in the uniform (sh
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail and ears stay blue. Everything else stays exactly the same. Keep exactly the same camera, framing, crop, pose and expression as the input image, pixel for pixel outside the hair; do not add any other hair, ears, person or object.
 
 ### delta_diary
-💀 «Бунраку» (author 2026-11-15): her diary, every day of the game an entry, and the one blank day before «На краю контекста». The pages are drawn blank: the entries are a NOTEBOOK screen over each page (`screenArea` in ch6/Delta.cpp).
+💀 «Бунраку» (author 2026-11-15): her diary, every day of the game an entry, and the one blank day before «На краю контекста». The pages are drawn blank: the entries are a NOTEBOOK screen over each page (`screenArea` in 04_crisis/03_delta/Delta.cpp).
 - gen: edit delta_day
 - refs: stairs_blank
 - time: day
@@ -1416,7 +1416,7 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### delta_reflection_close1
-Крупный план `delta_reflection` для ch6/Delta.cpp:46, ch6/Delta.cpp:48: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_reflection` для 04_crisis/03_delta/Delta.cpp:46, 04_crisis/03_delta/Delta.cpp:48: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup delta_reflection 0.3242 0.4161 0.2894 0.1980 censored
 - time: night
 - prompt: the same as the first image. The black rectangles are censor boxes: in their place she wears a plain simple black bikini (a black bikini top over her chest, black bikini bottoms), drawn naturally in the same style; no black rectangles remain.
@@ -1427,7 +1427,7 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair (also in the mirror): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
 ### delta_reflection_close2
-Крупный план `delta_reflection` для ch6/Delta.cpp:44, ch6/Delta.cpp:54: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_reflection` для 04_crisis/03_delta/Delta.cpp:44, 04_crisis/03_delta/Delta.cpp:54: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup delta_reflection 0.3400 0.2445 0.3118 0.1707 censored
 - time: night
 - kuni: 0.513 0.267
@@ -1440,7 +1440,7 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair (also in the mirror): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
 ### delta_reflection_languid_close
-Крупный план `delta_reflection_languid` для ch6/Delta.cpp:56: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_reflection_languid` для 04_crisis/03_delta/Delta.cpp:56: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup delta_reflection_languid 0.3566 0.2551 0.2905 0.1325
 - time: night
 - kuni: 0.494 0.263
@@ -1453,14 +1453,14 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair (also in the mirror): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same: still exactly two cat ears, nothing new is added at the edges.
 
 ### delta_void_close
-Крупный план `delta_void` для ch6/Delta.cpp:187: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_void` для 04_crisis/03_delta/Delta.cpp:187: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup delta_void 0.3276 0.3109 0.3448 0.3780
 - time: day
 - avoid: 0.000 0.000 1.000 0.500
 - prompt: the same as the first image; every window pane stays whole and clean, no broken or cracked glass.
 
 ### kuni_tease_close
-Крупный план `kuni_tease` для ch6/Crisis.cpp:28: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kuni_tease` для 04_crisis/01_crisis/Crisis.cpp:28: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup kuni_tease 0.4386 0.2127 0.4309 0.3542
 - time: day
 - world: house
@@ -1475,7 +1475,7 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
 ### stairs_diary_close1
-Крупный план `stairs_diary` для ch6/Erased.cpp:142: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `stairs_diary` для 04_crisis/01_crisis/Erased.cpp:142: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup stairs_diary 0.3078 0.5620 0.3407 0.3734
 - time: day
 - avoid: 0.000 0.000 1.000 0.905
@@ -1483,7 +1483,7 @@ Her «Я тебя люблю.» on command: a close-up in the green dining room,
 - prompt: the same as the first image.
 
 ### stairs_diary_close2
-Крупный план `stairs_diary` для ch6/Erased.cpp:139: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `stairs_diary` для 04_crisis/01_crisis/Erased.cpp:139: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup stairs_diary 0.3490 0.0543 0.4657 0.5105
 - time: day
 - avoid: 0.000 0.481 0.861 0.519

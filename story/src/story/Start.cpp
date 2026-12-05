@@ -2,14 +2,14 @@
 // The graph is described in docs/STORY_ARCH.md. Owned by the architecture: chapter authors don't edit this file.
 #include "story/Entry.h"
 #include "story/Achievements.h"
-#include "story/ch1/Scenes.h"
-#include "story/ch2/Scenes.h"
-#include "story/ch4/Scenes.h"
-#include "story/ch5/Edge.h"
-#include "story/ch5/Scenes.h"
-#include "story/ch6/Scenes.h"
-#include "story/ch7/Scenes.h"
-#include "story/prologue/Scenes.h"
+#include "story/01_meeting/01_rain/Scenes.h"
+#include "story/01_meeting/03_list/Scenes.h"
+#include "story/02_world/01_wedding/Scenes.h"
+#include "story/03_memory/04_edge/Edge.h"
+#include "story/02_world/04_care/Scenes.h"
+#include "story/04_crisis/01_crisis/Scenes.h"
+#include "story/05_finale/01_invitation/Scenes.h"
+#include "story/00_prologue/Scenes.h"
 
 using namespace kn;
 

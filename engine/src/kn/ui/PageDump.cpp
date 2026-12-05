@@ -108,7 +108,7 @@ std::string hashOf(const std::vector<AString>& tokens) {
     return s;
 }
 
-/// `story/ch2/Dare.cpp:15` -> `ch2-Dare`
+/// `story/01_meeting/04_dare/Dare.cpp:15` -> `ch2-Dare`
 std::string sceneOf(const Page& page) {
     for (const auto& p : page.panels) {
         if (p.origin.empty()) continue;

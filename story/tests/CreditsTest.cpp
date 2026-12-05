@@ -1,11 +1,11 @@
 // The credits roll (kn::credits) closes every real ending (not the pseudo ones) exactly once, CREDITS.md to the `ending` song; the stinger after it
-// (ИТД, ch7/Stinger.cpp) follows only where Kuni is still there; its text is CREDITS.md at the repo root, the one source.
+// (ИТД, 99_endings/credits/Stinger.cpp) follows only where Kuni is still there; its text is CREDITS.md at the repo root, the one source.
 // Yuki's line in «что стало с ними» is kept by Kuni, so it is there only where the stinger is.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 #include <story/Entry.h>
-#include <story/ch7/Scenes.h>
+#include <story/05_finale/01_invitation/Scenes.h>
 
 #include "SharedWalk.h"
 
@@ -53,7 +53,7 @@ constexpr std::string_view ROLL = "Титры";
 AString creditsCloseTheEnding(const kn::Director& d) {
     // the cliffhanger after the credits is silent (the author, 2026-11-21)
     if (d.wait() == kn::Wait::CLICK && !d.pages().empty() && !d.music().empty() &&
-        std::any_of(d.pages().back().lines.begin(), d.pages().back().lines.end(), [](const auto& b) { return from(b, "ch7/Stinger.cpp"); })) {
+        std::any_of(d.pages().back().lines.begin(), d.pages().back().lines.end(), [](const auto& b) { return from(b, "99_endings/credits/Stinger.cpp"); })) {
         return "the stinger plays «" + d.music() + "»: it is silent";
     }
     if (d.wait() == kn::Wait::CHOICE && d.choiceStyle().credits) {
@@ -70,7 +70,7 @@ AString creditsCloseTheEnding(const kn::Director& d) {
     const auto& pages = d.pages();
     const auto after = std::find_if(pages.begin(), pages.end(), [&](const auto& p) { return p.start.choices.size() > roll; });
     for (auto p = after; p != pages.end(); ++p) {
-        if (!std::all_of(p->lines.begin(), p->lines.end(), [](const auto& b) { return from(b, "ch7/Stinger.cpp"); })) {
+        if (!std::all_of(p->lines.begin(), p->lines.end(), [](const auto& b) { return from(b, "99_endings/credits/Stinger.cpp"); })) {
             return "«" + d.ending().title + "»: after the credits comes something else than the stinger (" + p->chapter + ")";
         }
     }
@@ -81,7 +81,7 @@ AString creditsCloseTheEnding(const kn::Director& d) {
                                               : "»: Kuni lives, but no stinger after the credits");
     }
     const bool yuki = std::any_of(pages.begin(), after, [](const auto& p) {
-        return std::any_of(p.lines.begin(), p.lines.end(), [](const auto& b) { return from(b, "ch7/Epilogues.cpp") && b.text.startsWith("Юки."); });
+        return std::any_of(p.lines.begin(), p.lines.end(), [](const auto& b) { return from(b, "99_endings/Epilogues.cpp") && b.text.startsWith("Юки."); });
     });
     if (yuki && gone) return "«" + d.ending().title + "»: Yuki's voice message is kept in «что стало с ними», though Kuni is gone";
     return {};

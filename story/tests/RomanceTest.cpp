@@ -1,6 +1,6 @@
 // The romantic ladder (EDITS «Романтическая ветка между папиком и Куней»): every step is higher than the last one and is opened by
 // the player's own picks. Ledger arithmetic (no Director) and the sources read as text.
-//  - Romance.NightNeedsEveryKey: she comes to his door (ch6/Night.cpp) only if she decided herself (Moment::KUNI_KEPT_PINK_HAIR), he is
+//  - Romance.NightNeedsEveryKey: she comes to his door (04_crisis/01_crisis/Night.cpp) only if she decided herself (Moment::KUNI_KEPT_PINK_HAIR), he is
 //    close, no daughter in her, and he played back at least `nightFlirts` times; whoever never jabbed back does not get there;
 //  - Romance.WarmPlayReachesTheNight / Romance.JabbingBackIsNotTheOnlyFlirt: the night is reachable;
 //  - Romance.BanterAnswersAreDifferentRoads: the three answers to her jab are a jab (bond), a wave (nothing), a daughter;
@@ -96,7 +96,7 @@ TEST(Romance, BanterAnswersAreDifferentRoads) {
 }
 
 TEST(Romance, ChapterOneHeDoesNotBlush) {
-    const auto dir = repoRoot() / "story" / "src" / "story" / "ch1";
+    const auto dir = repoRoot() / "story" / "src" / "story" / "01_meeting" / "01_rain";
     static const std::regex hisBlush(R"(img::ch1::(stairs_catch_blush|face_red|face_red_hearts)\b)");
     int blushes = 0;
     for (const auto& e : fs::directory_iterator(dir)) {
@@ -111,13 +111,13 @@ TEST(Romance, EveryLadderStepIsInTheStory) {
     const auto has = [&](const char* file, const char* needle) {
         EXPECT_NE(slurp(src / file).find(needle), std::string::npos) << file << " lost «" << needle << "»";
     };
-    has("ch2/Chapter2.cpp", "ch2Banter");             // step 2: her jab, three answers
-    has("ch2/Chapter3.cpp", "ch3Jealous");            // step 3: the first jealousy
-    has("ch4/NotReal.cpp", "fireplace_lean");         // step 4: the almost-kiss before the phrase
-    has("ch5/Daughter.cpp", "whoThenByHand");         // step 5: «а кто тогда?» answered by her hand on the choker
-    has("ch5/Key.cpp", "плед");                       // «зеркальные жесты»: he covers her with the plaid
-    has("ch4/Workshop.cpp", "Она не горничная");      // he stands up for her before Irina
-    has("ch5/Morning.cpp", "ChokerByHim");            // he fastens her choker himself
-    has("ch6/Chapter6.cpp", "ch6Night");              // step 7: she comes to his door herself
-    has("ch7/Quiet.cpp", "KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT");           // the morning after: the tea with two spoons
+    has("01_meeting/03_list/Chapter2.cpp", "ch2Banter");             // step 2: her jab, three answers
+    has("01_meeting/05_chats/Chapter3.cpp", "ch3Jealous");            // step 3: the first jealousy
+    has("02_world/02_workshop/NotReal.cpp", "fireplace_lean");         // step 4: the almost-kiss before the phrase
+    has("02_world/04_care/Daughter.cpp", "whoThenByHand");         // step 5: «а кто тогда?» answered by her hand on the choker
+    has("03_memory/02_locked/Key.cpp", "плед");                       // «зеркальные жесты»: he covers her with the plaid
+    has("02_world/02_workshop/Workshop.cpp", "Она не горничная");      // he stands up for her before Irina
+    has("02_world/04_care/Morning.cpp", "ChokerByHim");            // he fastens her choker himself
+    has("04_crisis/01_crisis/Chapter6.cpp", "ch6Night");              // step 7: she comes to his door herself
+    has("05_finale/08_morning/Quiet.cpp", "KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT");           // the morning after: the tea with two spoons
 }

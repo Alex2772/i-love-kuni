@@ -52,7 +52,7 @@ const size_t TWO_OPTIONS = walk::add("Story.EveryMenuHasTwoOptions", [] {
         if (d.choiceStyle().interact) return {};   // kn::interact: a gesture on the panel is made, not picked
         if (d.choiceStyle().indexIsValue()) return {};   // kn::race: the one «option» is the race itself, played
         if (d.choiceStyle().credits) return {};          // kn::credits: the one «option» is the roll, watched or skipped
-        // the Oracle's slips (ch1/Oracle.cpp, inv. I): she asks all three in any order, so the last one left is the end of
+        // the Oracle's slips (01_meeting/02_interlude1/Oracle.cpp, inv. I): she asks all three in any order, so the last one left is the end of
         // the round, not a choice
         if (d.options().size() == 1 && d.crossedOutOptions().empty() && isOracleQuestion(d.options().front())) return {};
         AString texts;

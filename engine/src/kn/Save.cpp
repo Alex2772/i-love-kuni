@@ -39,7 +39,7 @@ constexpr uint64_t fnv(uint64_t h, std::string_view bytes) {
 }
 constexpr uint64_t FNV_BASIS = 0xcbf29ce484222325ull;
 
-/// "story/src/story/ch2/Dare.cpp:15" -> "story/src/story/ch2/Dare.cpp": a line added above must not unsee the text.
+/// "story/src/story/01_meeting/04_dare/Dare.cpp:15" -> "story/src/story/01_meeting/04_dare/Dare.cpp": a line added above must not unsee the text.
 std::string_view sourceFile(const AString& origin) {
     std::string_view o = origin.toStdString();
     return o.substr(0, o.rfind(':'));

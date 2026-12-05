@@ -352,7 +352,7 @@ TEST(SourceEdit, BoxesOnlyInTheirOwnCalls) {
     EXPECT_FALSE(rewriteBubble("case Y: co_await papik(name(\"x\")); break;\n", 1, e));
     EXPECT_FALSE(rewriteBubble("panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::x });\n", 1, e));
     EXPECT_FALSE(rewriteBubble("sound(\"bell_collar\");\n", 1, e));
-    EXPECT_FALSE(rewriteBubble("Scene<> nextDay(const Ledger& L) {\n", 1, e));   // ch6/Delta.cpp: a Point in the signature
+    EXPECT_FALSE(rewriteBubble("Scene<> nextDay(const Ledger& L) {\n", 1, e));   // 04_crisis/03_delta/Delta.cpp: a Point in the signature
     EXPECT_FALSE(rewriteBubble("const auto brow = [&]() -> Scene<> {\n", 1, e));
 
     auto arm = rewriteBubble("    [](NameExplode) { return papik(Say { .text = \"x\", .at = Point { 0.4f, 0.76f } }); },\n", 1, e);
@@ -364,7 +364,7 @@ TEST(SourceEdit, BoxesOnlyInTheirOwnCalls) {
 }
 
 /// A source changed under a running `--edit` (another session, the IDE) has its calls on other lines than the build
-/// recorded: it is not written, or the values land on the neighbouring calls (2026-12-01, ch5/NikaWatch.cpp).
+/// recorded: it is not written, or the values land on the neighbouring calls (2026-12-01, 02_world/05_second_week/NikaWatch.cpp).
 TEST(SourceEdit, StaleSourceIsNotWritten) {
     const APath root = APath::getDefaultPath(APath::TEMP).file("kn-source-guard-test");
     root.makeDirs();
@@ -398,7 +398,7 @@ TEST(SourceEdit, StaleSourceIsNotWritten) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// A drag of a panel whose panel() line has no literal (2026-12-03: «can't hardcode it here» on ch7/Mei.cpp:78, «written:
+// A drag of a panel whose panel() line has no literal (2026-12-03: «can't hardcode it here» on 05_finale/04_mei/Mei.cpp:78, «written:
 // 0 calls»): the drag goes where the values come from, or to a retouch at the helper's call, or to out/edit_pending.txt.
 
 namespace {
@@ -504,7 +504,7 @@ TEST(SourceEdit, HelperParameterIsWrittenAtItsCall) {
     EXPECT_TRUE(repo.pending().empty());
 }
 
-/// A scene helper with a frame struct (`publish(PublishFrame f)`, ch7/Chapter7.cpp) called by two co_awaits: a field
+/// A scene helper with a frame struct (`publish(PublishFrame f)`, 05_finale/01_invitation/Chapter7.cpp) called by two co_awaits: a field
 /// given at the call is written there; one left to its default goes into `.retouch({ ... })` on that co_await.
 TEST(SourceEdit, SceneHelperIsWrittenAtItsAwait) {
     const AString src = "struct PublishFrame {\n"
@@ -547,7 +547,7 @@ TEST(SourceEdit, SceneHelperIsWrittenAtItsAwait) {
     EXPECT_EQ(lines(text), lines(src));
 }
 
-/// A ternary on the panel() line or in a box's `.at` (ch7/Irina.cpp): the branch the game took is written, the other
+/// A ternary on the panel() line or in a box's `.at` (05_finale/02_irina/Irina.cpp): the branch the game took is written, the other
 /// stays — told by the value the game had.
 TEST(SourceEdit, TernaryBranchOfTheGame) {
     const AString src = "Scene<> call(bool recall, bool quit) {\n"

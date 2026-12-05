@@ -27,7 +27,7 @@ struct Stats {
     size_t textLen = 0;
 };
 
-/// "ch4/Mei.cpp:18" -> "ch4"; the folder of the scene is the part of the story
+/// "02_world/01_wedding/Mei.cpp:18" -> "02_world"; the act of the scene is the part of the story
 std::string partOf(const kn::Page& page) {
     for (const auto& p : page.panels) {
         if (p.origin.empty()) continue;
@@ -136,7 +136,7 @@ TEST(Story, MangaLanguageReport) {
     };
     // baseline: the hand-polished parts
     Stats base;
-    for (const char* b : { "prologue", "ch1", "ch2" }) {
+    for (const char* b : { "00_prologue", "01_meeting" }) {
         if (!c.stats->count(b)) continue;
         const auto& s = c.stats->at(b);
         base.pages += s.pages; base.panels += s.panels; base.shaped += s.shaped; base.closeups += s.closeups;

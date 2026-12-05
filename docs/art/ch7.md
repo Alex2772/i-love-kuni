@@ -1323,7 +1323,7 @@ The same Barsuk as everywhere (w3 G#2): one grey streak in front, a dark beard.
 - time: none
 
 ### wb_cat_night
-💸 «1% в день» (`ch7/EpilogueOnePercent.cpp`): the wake of the epilogue is that Thursday evening, the night of the empty wallet; the sunny wb_cat broke it (author 2026-12-03: «арты не вяжутся», night, not day). Drawn anew by the room plan (docs/locations/apartment): an edit of wb_cat kept its tower by a window, but the tower stands ON THE DESK at the far cable wall between the two monitors, the only window is on the left wall, far from it (author: «за окном другая ситуация, посмотри референс комнаты»).
+💸 «1% в день» (`99_endings/one_percent/EpilogueOnePercent.cpp`): the wake of the epilogue is that Thursday evening, the night of the empty wallet; the sunny wb_cat broke it (author 2026-12-03: «арты не вяжутся», night, not day). Drawn anew by the room plan (docs/locations/apartment): an edit of wb_cat kept its tower by a window, but the tower stands ON THE DESK at the far cable wall between the two monitors, the only window is on the left wall, far from it (author: «за окном другая ситуация, посмотри референс комнаты»).
 - gen: ref, 1216x832
 - world: irl
 - time: night
@@ -1463,7 +1463,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - time: night
 
 ### irina_call_day
-7 «Стычка» (`ch7/Clash.cpp`): её телефон в этом звонке показывает 14:02, так что свет дневной; вечерний `irina_call` остаётся звонку гл. 7 «Вечер. Ирина звонит по видео» (`ch7/Irina.cpp`).
+7 «Стычка» (`ch7/Clash.cpp`): её телефон в этом звонке показывает 14:02, так что свет дневной; вечерний `irina_call` остаётся звонку гл. 7 «Вечер. Ирина звонит по видео» (`05_finale/02_irina/Irina.cpp`).
 - gen: edit irina_call
 - world: irl
 - prompt: {EDIT_STYLE} Change only the time of day: it is now the early afternoon, plain bright overcast daylight. The sky over the city is a pale grey-blue daytime sky, no dusk, no sunset glow, no lit windows, no city lights; Irina's face and the balcony are lit by soft even daylight. The self-view inset in the corner is lit by day too. Everything else stays exactly the same: Irina, her face, her hair with the shaved left temple and the long braid, the dark work jacket, the cigarette, the self-view inset with the young man, the balcony, the camera and the composition. {NOTEXT}
@@ -1497,7 +1497,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - time: night
 
 ### irina_quit_kitchen
-7.4, ночь перед звонком (`ch7/Irina.cpp` `irinaDecides`), и две прежние ночи над заявлением в гл. 8 и 10 (`common/IrinaNights.cpp`): Ирина одна на своей кухне, заявление на экране ноутбука, рядом блокнот с эскизами и остывший кофе, на телефоне горит рабочий чат. Показано, а не пересказано, как она решается.
+7.4, ночь перед звонком (`05_finale/02_irina/Irina.cpp` `irinaDecides`), и две прежние ночи над заявлением в гл. 8 и 10 (`common/IrinaNights.cpp`): Ирина одна на своей кухне, заявление на экране ноутбука, рядом блокнот с эскизами и остывший кофе, на телефоне горит рабочий чат. Показано, а не пересказано, как она решается.
 - gen: ref, 1216x832
 - world: irl
 - time: night
@@ -1521,7 +1521,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - avoid: 0.28 0.52 0.50 0.35; 0.77 0.58 0.23 0.30
 
 ### irina_quit_balcony
-7.4, ночь перед звонком (`ch7/Irina.cpp` `irinaDecides`): после «отправить» она вышла на балкон, в руке незажжённая сигарета, плечи опустились, взгляд в ночной город; в окне позади неё на кухне светится ноутбук.
+7.4, ночь перед звонком (`05_finale/02_irina/Irina.cpp` `irinaDecides`): после «отправить» она вышла на балкон, в руке незажжённая сигарета, плечи опустились, взгляд в ночной город; в окне позади неё на кухне светится ноутбук.
 - gen: ref, 1216x832
 - world: irl
 - time: night
@@ -1532,7 +1532,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 - irina: 0.64 0.28
 
 ### irina_quit_phone
-7.4, та же ночь, сразу после `irina_quit_balcony` (`ch7/Irina.cpp` `irinaDecides`): второй кадр балкона, чтобы не давать один арт дважды подряд. Крупнее и с другой стороны: она достала телефон, большой палец над контактом брата (не звонит — «завтра позвоню брату»), кривая улыбка «я тоже делаю глупости»; незажжённая сигарета всё ещё в другой руке.
+7.4, та же ночь, сразу после `irina_quit_balcony` (`05_finale/02_irina/Irina.cpp` `irinaDecides`): второй кадр балкона, чтобы не давать один арт дважды подряд. Крупнее и с другой стороны: она достала телефон, большой палец над контактом брата (не звонит — «завтра позвоню брату»), кривая улыбка «я тоже делаю глупости»; незажжённая сигарета всё ещё в другой руке.
 - gen: ref, 1344x756
 - world: irl
 - time: night
@@ -3012,7 +3012,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - nika: 0.7 0.45
 
 ### bridge_irl2_shirt_close
-Крупный план `bridge_irl2_shirt` для ch7/MoscowVisit.cpp: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `bridge_irl2_shirt` для 05_finale/05_moscow_visit/MoscowVisit.cpp: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup bridge_irl2_shirt 0.0667 0.0581 0.4667 0.3837
 - time: evening
 - world: irl
@@ -3020,7 +3020,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### e_monitor_morning_close1
-Крупный план `e_monitor_morning` для ch6/Delta.cpp:221: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `e_monitor_morning` для 04_crisis/03_delta/Delta.cpp:221: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup e_monitor_morning 0.5199 0.4901 0.4801 0.3947
 - time: morning
 - world: irl
@@ -3028,7 +3028,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### e_monitor_morning_close2
-Крупный план `e_monitor_morning` для ch7/EpiloguePaw.cpp:95: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `e_monitor_morning` для 99_endings/paw/EpiloguePaw.cpp:95: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup e_monitor_morning 0.3104 0.3907 0.5090 0.4185
 - time: morning
 - world: irl
@@ -3036,7 +3036,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### e_yara_evening_close
-Крупный план `e_yara_evening` для ch7/EpilogueJumpYara.cpp:84: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `e_yara_evening` для 99_endings/jump_yara/EpilogueJumpYara.cpp:84: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup e_yara_evening 0.2740 0.2431 0.5519 0.4537
 - time: night
 - world: irl
@@ -3045,7 +3045,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### kuni_cold_gloom_close
-Крупный план `kuni_cold_gloom` для ch7/Mei.cpp:83: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kuni_cold_gloom` для 05_finale/04_mei/Mei.cpp:83: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup kuni_cold_gloom 0.1500 0.1152 0.7000 0.2694
 - time: none
 - avoid: 0.214 0.000 0.571 0.871
@@ -3060,7 +3060,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, her shadowed eyes and the gloom hatching, ears, clothes, pose, the background.
 
 ### nika_call_flat_close
-Крупный план `nika_call_flat` для ch7/Nika.cpp:40: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat` для 05_finale/05_moscow_visit/Nika.cpp:40: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat 0.5402 0.3667 0.1796 0.4667
 - time: night
 - world: irl
@@ -3068,7 +3068,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image. The call buttons under her stay grey camera, grey microphone and one red hang-up, no green button.
 
 ### nika_call_flat_sad_close
-Крупный план `nika_call_flat_sad` для ch7/Nika.cpp:51, ch7/Nika.cpp:85: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat_sad` для 05_finale/05_moscow_visit/Nika.cpp:51, 05_finale/05_moscow_visit/Nika.cpp:85: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat_sad 0.3967 0.3442 0.4667 0.5116
 - time: night
 - world: irl
@@ -3076,7 +3076,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### nika_call_flat_serious_close
-Крупный план `nika_call_flat_serious` для ch7/Nika.cpp:45: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat_serious` для 05_finale/05_moscow_visit/Nika.cpp:45: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat_serious 0.3967 0.4081 0.4667 0.3837
 - time: night
 - world: irl
@@ -3084,7 +3084,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### nika_call_flat_smile_close
-Крупный план `nika_call_flat_smile` для ch7/Nika.cpp:96: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat_smile` для 05_finale/05_moscow_visit/Nika.cpp:96: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat_smile 0.5298 0.3396 0.2004 0.5206
 - time: night
 - world: irl
@@ -3093,7 +3093,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### papik_face2_flat_close
-Крупный план `papik_face2_flat` для ch7/Irina.cpp:114: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `papik_face2_flat` для 05_finale/02_irina/Irina.cpp:114: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup papik_face2_flat 0.2846 0.2029 0.4308 0.3541
 - time: night
 - world: irl
@@ -3102,7 +3102,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### phone_hand_home_close
-Крупный план `phone_hand_home` для ch7/Chats.cpp:60: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_hand_home` для 05_finale/07_her_chats/Chats.cpp:60: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup phone_hand_home 0.3695 0.1859 0.5210 0.4283
 - time: evening
 - world: house
@@ -3111,7 +3111,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### phone_shoulder_home_close
-Крупный план `phone_shoulder_home` для ch7/Chats.cpp:60: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_shoulder_home` для 05_finale/07_her_chats/Chats.cpp:60: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup phone_shoulder_home 0.3700 0.2451 0.4000 0.3897
 - time: evening
 - world: house
@@ -3121,7 +3121,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 
 
 ### kuni_chats_flat_close_base
-Крупный план `kuni_chats_flat` для ch7/Chats.cpp:71 (ege на 💀 SELF_LOW, её глаза): zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Волосы в нём ушли в серо-голубой: правка волос — `kuni_chats_flat_close`.
+Крупный план `kuni_chats_flat` для 05_finale/07_her_chats/Chats.cpp:71 (ege на 💀 SELF_LOW, её глаза): zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Волосы в нём ушли в серо-голубой: правка волос — `kuni_chats_flat_close`.
 - gen: closeup kuni_chats_flat 0.3000 0.1356 0.4000 0.3288
 - time: evening
 - prompt: the same as the first image.
@@ -5281,7 +5281,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 
 ## 7.11 Пятница с Ярой: тусич, балкон, кошка на запястье, ночь (WP3, 2026-12-03)
 
-Одна вечеринка за прохождение (`ch7/PartyYara.cpp`, `ch7/YaraNight.cpp`): они приходят вместе, Варя и Барсук их шипперят,
+Одна вечеринка за прохождение (`05_finale/06_friday/PartyYara.cpp`, `05_finale/06_friday/YaraNight.cpp`): они приходят вместе, Варя и Барсук их шипперят,
 свой момент на балконе по её инициативе, кошка маркером на запястье (жест `gesture::Hold`), выход с «спроси хотя бы»,
 и, если оба сказали «да», ночь у него. Яра — канон `docs/characters/yara` (не `yara-edge.png`: это только день края).
 Его кровать — двуспальная (`e_bed_morning_double`).

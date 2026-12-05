@@ -1,7 +1,7 @@
 // The text of a monitor or a phone chat is read like the bubbles: every row must be whole in the part of the screen the
 // panel shows. The engine lays the rows out in that part (kn::layout::visibleTextScreen), this measures them there with
 // the game's mono font: a row too long for it is broken or cut, and the story line has to be shorter
-// (reader wave 2, full-w2-E #9: «…сейчас поставлю чай и» clipped by the panel edge in ch5/EdgeEvening.cpp).
+// (reader wave 2, full-w2-E #9: «…сейчас поставлю чай и» clipped by the panel edge in 03_memory/04_edge/EdgeEvening.cpp).
 #include <gtest/gtest.h>
 
 #include <AUI/Platform/AFontManager.h>

@@ -39,7 +39,7 @@ fs::path repoRoot() {
     return root;
 }
 
-/// "…/story/src/story/ch4/Bumps.cpp:70" -> "ch4/Bumps.cpp:70"
+/// "…/story/src/story/02_world/02_workshop/Bumps.cpp:70" -> "02_world/02_workshop/Bumps.cpp:70"
 AString shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
@@ -361,7 +361,7 @@ std::vector<size_t> headerLines(const std::string& text) {
 
 /**
  * An entry with an empty `en` shows its Russian text in the English game (letterer w34 d p24: Kuni's «первая. кто
- * молодец? я молодец.» and nitro_dev's «стоп. ты первая??» of ch5/Race.cpp in the English column). Every live entry is
+ * молодец? я молодец.» and nitro_dev's «стоп. ты первая??» of 03_memory/03_race/Race.cpp in the English column). Every live entry is
  * translated, by hand (Kuni's lines by Kuni); a text that reads the same in English (a clock) repeats it in `en`.
  * KN_LANG_WRITE=1 adds new texts with an empty `en`: they fail here until translated.
  */

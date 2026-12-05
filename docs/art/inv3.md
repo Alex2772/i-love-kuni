@@ -160,7 +160,7 @@ POV Куни, ночь после главы 4. Дом спит: свечи по
 ### warmth_haze
 - gen: edit bedroom_dark
 - time: night
-- purpose: 🌙 «тепло» (ch5/Warmth.cpp, смысл 1/5): её жар виден как воздух, а не как тело; холод из окна и горячий воздух, уходящий вверх, показаны кадром, а не только боксами
+- purpose: 🌙 «тепло» (03_memory/01_warmth/Warmth.cpp, смысл 1/5): её жар виден как воздух, а не как тело; холод из окна и горячий воздух, уходящий вверх, показаны кадром, а не только боксами
 - prompt: {EDIT_STYLE} Change only the air in the exact horizontal centre of the image, standing on the patterned rug in the foreground just right of the bedpost, in front of the armchair (NOT at the desk, NOT at the window, NOT at the right wall). There the air is subtly distorted like hot air above asphalt in summer: a barely visible, glassy, transparent vertical shimmer, the rug pattern and the far wall behind it look slightly wavy and refracted, rising towards the ceiling. It is NOT smoke, NOT a vortex, NOT a ghost, NOT a column or beam of light, has no straight edges and no glow: only the things behind it look wavy, has no colour of its own and no human shape: no outline, no body, no silhouette. Low on the floor a few very thin faint wisps of cold mist from the open window creep along the parquet towards that spot. The man in the bed keeps sleeping in exactly the same pose. The candle by the bed stays unlit, no new light sources. SCALE: the bed stays the wide DOUBLE bed of the first image, exactly its size and place; the man keeps exactly his size and place in it (he takes less than half of the bed's width, his head on the pillow at the headboard, his feet well before the foot posts). {NOTEXT}
 - avoid: 0.06 0.40 0.30 0.30; 0.45 0.35 0.25 0.50
 - papik: 0.17 0.66
@@ -377,7 +377,7 @@ Base of `silhouette_back`: the armchair was empty, the shirt she takes «с кр
 - purpose: она у запертой двери кабинета, не внутри (w8-C, оба читателя: стол и шкафы с книгами читались как кабинет, в который «нельзя»)
 
 ### vial
-Пузырёк открыт, она сейчас выпьет («глоть», ch4/Inv3Potion.cpp). На `vial_corked` горлышко было заткнуто пробкой, а белое
+Пузырёк открыт, она сейчас выпьет («глоть», 02_world/03_interlude3/Inv3Potion.cpp). На `vial_corked` горлышко было заткнуто пробкой, а белое
 в другой руке читалось второй пробкой (reader review w10 c, стр. 6).
 - gen: edit vial_corked
 - prompt: {EDIT_STYLE} The bottle is now OPEN: remove the cork from the neck of the small dark brown glass bottle, so its round glass mouth is open and empty at the top. The pulled-out cork is a small light-brown cork stopper held between the thumb and index finger of her other (upper right) hand; nothing white is in that hand any more. Keep the bottle in exactly the same place, size and angle in her palm, with its blank paper label on a string; keep both hands, every finger, her hair, her ear, her sleeve, the corridor and the strip of light under the door exactly as they are. {NOTEXT}
@@ -450,7 +450,7 @@ ch5 Morning, later: he has taken the choker, the folded uniform stays at the doo
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### bedroom_dark_cat_close
-Крупный план `bedroom_dark_cat` для ch4/Interlude3.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `bedroom_dark_cat` для 02_world/03_interlude3/Interlude3.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup bedroom_dark_cat 0.0000 0.4524 0.4077 0.3352
 - time: night
 - has: cat
@@ -460,14 +460,14 @@ ch5 Morning, later: he has taken the choker, the folded uniform stays at the doo
 - prompt: the same as the first image.
 
 ### cable_hand_close
-Крупный план `cable_hand` для ch4/Inv3Centimetre.cpp:46: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `cable_hand` для 02_world/03_interlude3/Inv3Centimetre.cpp:46: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup cable_hand 0.4964 0.2758 0.5036 0.4907
 - time: night
 - avoid: 0.000 0.000 0.504 1.000
 - prompt: the same as the first image.
 
 ### cat_sees_close
-Крупный план `cat_sees` для ch5/Warmth.cpp:102: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `cat_sees` для 03_memory/01_warmth/Warmth.cpp:102: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup cat_sees 0.2473 0.5040 0.2838 0.3111
 - time: night
 - has: cat
@@ -476,7 +476,7 @@ ch5 Morning, later: he has taken the choker, the folded uniform stays at the doo
 - prompt: the same as the first image.
 
 ### phone_air_close
-Крупный план `phone_air` для ch4/Interlude3.cpp:23, ch6/Peek.cpp:22: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_air` для 02_world/03_interlude3/Interlude3.cpp:23, 04_crisis/01_crisis/Peek.cpp:22: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup phone_air 0.2539 0.2216 0.5072 0.3471
 - time: night
 - avoid: 0.288 0.082 0.414 0.836
@@ -485,7 +485,7 @@ ch5 Morning, later: he has taken the choker, the folded uniform stays at the doo
 
 
 ### kuni_phone_glass
-Крупный план телефона `kuni_phone` для ch4/Inv3Alarm.cpp «отвечает только nowarm»: общий план стоял на трёх страницах
+Крупный план телефона `kuni_phone` для 02_world/03_interlude3/Inv3Alarm.cpp «отвечает только nowarm»: общий план стоял на трёх страницах
 подряд (story/tests/RepeatedFrameTest.cpp).
 - gen: closeup kuni_phone 0.2398 0.2000 0.4604 0.4200
 - time: night

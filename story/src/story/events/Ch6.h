@@ -107,7 +107,7 @@ using Ch6Result = ch6::Result;
 using Inv5Result = inv5::Result;
 
 /**
- * Chapter 9 «Ночь» (ch6/Night.cpp, EDITS «Романтическая ветка», step 7): she comes to his door herself. Her «да» is worth
+ * Chapter 9 «Ночь» (04_crisis/01_crisis/Night.cpp, EDITS «Романтическая ветка», step 7): she comes to his door herself. Her «да» is worth
  * something only if she has a «нет», so every key is hers or his earned one: she decided herself in the study
  * (`Moment::KUNI_KEPT_PINK_HAIR`: she kept the hair, or asked him to ask first), he is close to her and does not see a daughter in her,
  * and he played back (jabbed, stayed, teased) at least `nightFlirts` times. Whoever never jabbed back does not get here.

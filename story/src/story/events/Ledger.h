@@ -103,7 +103,7 @@ struct Thresholds {
     static constexpr int irinaQuitWorld = 5;        // ch7: «я ушла» (with Note::IRINA_30)
     static constexpr int callNameCount = 3;         // ch6 detail «назови меня, как обычно»
     static constexpr int callForbiddenCount = 5;    // ch6 call: he calls himself ■■■■
-    static constexpr int witnessWorld = 4;          // ch6 Crisis: Irina comes with a pie (papikOpenToWorld ≥), ch6/Crisis.cpp irinaPie
+    static constexpr int witnessWorld = 4;          // ch6 Crisis: Irina comes with a pie (papikOpenToWorld ≥), 04_crisis/01_crisis/Crisis.cpp irinaPie
     static constexpr int seriousNameCount = 5;      // ch8: ■■■■ said seriously
     static constexpr int seriousNameKuni = 6;
     static constexpr int seeBlockedDaughter = 7;    // ch8: «я тебя вижу» crossed out
@@ -234,7 +234,7 @@ enum class Moment {
     PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF,             // ch5 «Пять минут»: «а себе ты это сказать можешь?»
     KUNI_PRAISED_NITRO_RACE,                            // 🌙 «честно»: «классная, но сыровата» (the epilogue: he made it)
     KUNI_TRASHED_NITRO_RACE,                            // 🌙 «честно»: «говно» or «лагает» (the epilogue: he gave up programming)
-    // the ⭐ choices «against her» and the rest with a frame of their own: chapter 12 «Помнишь?» shows each (ch7/Remember.cpp)
+    // the ⭐ choices «against her» and the rest with a frame of their own: chapter 12 «Помнишь?» shows each (05_finale/08_morning/Remember.cpp)
     KUNI_STAYED_THE_MAID,                               // ch1: «ну давай», the grey dress in the mirror
     PAPIK_SNAPPED_GIVE_ME_THE_PHONE,                    // ch2: «отдай телефон» — «да пожалуйста»
     PAPIK_PEEKED_OVER_KUNIS_SHOULDER,                   // ch3: she saw him in the spoon
@@ -265,7 +265,7 @@ enum class Note {
     YARA_HELMET,      // «Яра — шлем, синий металлик, уши на трафарете»
     IRINA_30,         // «Ирина к 30 не знает, чего хочет»
     KUNI_CAR_LAP,     // «спит у меня на коленях в машине»
-    KUNI_HOME_DAY,    // «целый день дома, и ей не скучно» (instead of the car: he stayed home, ch4/Morning.cpp)
+    KUNI_HOME_DAY,    // «целый день дома, и ей не скучно» (instead of the car: he stayed home, 02_world/02_workshop/Morning.cpp)
     // ch5
     KUNI_ATE,         // «спросил, ела ли она. она не знает, надо ли ей»
     KUNI_HAIR,        // «моет голову лучше всех»

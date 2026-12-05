@@ -288,7 +288,7 @@ using MeiAsk = std::variant<MeiTips, MeiCasino>;
 
 // «тепло» (interlude after the new chapter 5): the last diary entry before «На краю контекста». She chooses what to
 // write, as in every diary scene; every entry is about the heat she has no answer for, so it is the same Diary::WARMTH (the
-// memory boundary: ch5/EdgeAlarm.cpp oldPages, ch7/EpiloguePaw.cpp)
+// memory boundary: 03_memory/04_edge/EdgeAlarm.cpp oldPages, 99_endings/paw/EpiloguePaw.cpp)
 struct WarmthItself {   // «тепло. внутри. не знаю, что это. … нет ответа. только вопрос»
     static constexpr Diary diary = Diary::WARMTH;
 };
@@ -322,14 +322,14 @@ struct Result {
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsKuni>(parents); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
     [[nodiscard]] bool meiTips() const { return meiAsk && std::holds_alternative<MeiTips>(*meiAsk); }
-    [[nodiscard]] bool meiGift() const { return meiAsk.hasValue(); }   // the parcel came right before her question (ch5/MeiGift.cpp)
+    [[nodiscard]] bool meiGift() const { return meiAsk.hasValue(); }   // the parcel came right before her question (02_world/05_second_week/MeiGift.cpp)
     [[nodiscard]] bool workshop() const { return saturday.hasValue(); }   // Ch4Result.workshop: he went in ch5
     [[nodiscard]] bool yaraRight() const { return saturday && saturday->yara && std::holds_alternative<YaraRight>(*saturday->yara); }
 };
 
 }   // namespace ch5
 
-/// 🌙 «честно» (ch5/Race.cpp), Kuni's night (an `inv` namespace: story/tests/PovTest.cpp): nitro_dev from the chats asks
+/// 🌙 «честно» (03_memory/03_race/Race.cpp), Kuni's night (an `inv` namespace: story/tests/PovTest.cpp): nitro_dev from the chats asks
 /// her to try his space racing game (kn::race).
 namespace invRace {
 

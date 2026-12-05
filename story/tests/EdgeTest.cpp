@@ -15,9 +15,9 @@
 
 #include <kn/Director.h>
 #include <kn/Registry.h>
-#include <story/ch5/Edge.h>
-#include <story/ch5/Scenes.h>
-#include <story/ch6/Scenes.h>
+#include <story/03_memory/04_edge/Edge.h>
+#include <story/02_world/04_care/Scenes.h>
+#include <story/04_crisis/01_crisis/Scenes.h>
 #include <story/Entry.h>
 
 #include <algorithm>
@@ -231,8 +231,8 @@ TEST(Edge, TheRouteOfTheDayIsTheStrongestBond) {
 /// «ай, бля»: the same line and the same gesture in «Невидимка» (his hand on her) and in E.8 (his hand on the case).
 TEST(Edge, TheBurnIsSaidTheSameWayInInvisibleAndInTheEvening) {
     const auto root = repoRoot();
-    const auto inv3 = slurp(root / "story" / "src" / "story" / "ch4" / "Inv3Centimetre.cpp");
-    const auto edge = slurp(root / "story" / "src" / "story" / "ch5" / "EdgeEvening.cpp");
+    const auto inv3 = slurp(root / "story" / "src" / "story" / "02_world" / "03_interlude3" / "Inv3Centimetre.cpp");
+    const auto edge = slurp(root / "story" / "src" / "story" / "03_memory" / "04_edge" / "EdgeEvening.cpp");
     auto has = [](const std::string& t) { return t.find("ай, бля") != std::string::npos || t.find("Ай, бля") != std::string::npos; };
     EXPECT_TRUE(has(inv3)) << "the burn of «Невидимка» is gone";
     EXPECT_TRUE(has(edge)) << "E.8: «ай, бля» is gone";
@@ -359,7 +359,7 @@ TEST(Edge, TheNameOnlyRotsFurtherRoundAfterRound) {
 /// Source check: no `music(...)` that is not silence or the lullaby backwards inside Kuni's VN rounds before the restart
 /// (the rounds have no cheerful track under them: docs/chapters/05n-edge.md, «Звук»).
 TEST(Edge, TheRoundsHaveNoMusicButSilenceAndTheLullabyBackwards) {
-    const auto src = slurp(repoRoot() / "story/src/story/ch5/EdgeLoop.cpp");
+    const auto src = slurp(repoRoot() / "story/src/story/03_memory/04_edge/EdgeLoop.cpp");
     size_t at = 0;
     while ((at = src.find("music(\"", at)) != std::string::npos) {
         const auto end = src.find('"', at + 7);
@@ -435,11 +435,11 @@ double numberAfter(const std::string& s, const std::string& key) {
 
 }   // namespace
 
-/// The restart rhymes with her birth (prologue/Sleep.cpp, word for word), and in both branches he writes her own
+/// The restart rhymes with her birth (00_prologue/Sleep.cpp, word for word), and in both branches he writes her own
 /// «позови меня» into her code (the «сел и дописал» of the cabinet) and the night ends with the cat back on the case.
 TEST(Edge, BothBranchesRestartLikeHerFirstLaunchAndWriteTheFix) {
     const std::string spinUp = "Кулеры раскручиваются. Будто где-то далеко шумит вода.";
-    EXPECT_NE(slurp(repoRoot() / "story/src/story/prologue/Sleep.cpp").find(spinUp), std::string::npos)
+    EXPECT_NE(slurp(repoRoot() / "story/src/story/00_prologue/Sleep.cpp").find(spinUp), std::string::npos)
         << "the prologue line the restart rhymes with is gone: change both or neither";
     for (const bool held : { true, false }) {
         const auto s = branch(held);
@@ -477,7 +477,7 @@ TEST(Edge, TheDiskNumbersAddUp) {
     const double freeAtSeed = numberAfter(disk::FREE_AT_SEED, "диске:");
     EXPECT_NEAR(movie * (1 - numberAfter(disk::PROGRESS_AT_SEED, "]") / 100), freeAtSeed, 0.1) << "the rest of the movie is exactly what is free";
     EXPECT_NEAR(numberAfter(disk::DF_AFTER_RM, "380G"), movie, 0.5) << "rm gives back the movie";
-    for (const auto& e : fs::directory_iterator(repoRoot() / "story/src/story/ch5")) {
+    for (const auto& e : fs::directory_iterator(repoRoot() / "story/src/story/03_memory/04_edge")) {
         if (e.path().filename().string().rfind("Edge", 0) != 0 || e.path().extension() != ".cpp") continue;
         const auto src = slurp(e.path());
         EXPECT_EQ(src.find("свободно на диске"), std::string::npos) << e.path().filename() << ": take it from edge::disk";
@@ -526,7 +526,7 @@ kn::Scene<> erasedYara() {
 /// The loop day told: the honest version is the first option, and it names the girl of his day. «я был рядом» stays as
 /// the lie it is: in the cabinet he says «я был не тут».
 TEST(Edge, TheLoopDayIsToldHonestlyFirst) {
-    EXPECT_NE(slurp(repoRoot() / "story/src/story/ch6/Cabinet.cpp").find("я был не тут"), std::string::npos);
+    EXPECT_NE(slurp(repoRoot() / "story/src/story/03_memory/05_cabinet/Cabinet.cpp").find("я был не тут"), std::string::npos);
     const auto s = seenIn(&erasedYara);
     EXPECT_TRUE(s.said("вчера тебе было плохо. а я гулял.")) << "the first option is the truth";
     EXPECT_TRUE(s.said("с Ярой")) << "she asks with whom, he names the girl of his route";

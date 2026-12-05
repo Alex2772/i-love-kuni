@@ -30,7 +30,7 @@ bool buzzes(const AString& text) {
     return std::ranges::any_of(TWITCH, [&](const char* w) { return t.contains(w); });
 }
 
-/// "…/story/src/story/ch1/Pubert.cpp:24" -> "ch1/Pubert.cpp:24"
+/// "…/story/src/story/01_meeting/02_interlude1/Pubert.cpp:24" -> "01_meeting/02_interlude1/Pubert.cpp:24"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);

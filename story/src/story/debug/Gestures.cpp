@@ -4,10 +4,10 @@
 // the key of «Ключ» (pick «открыть»), the diary of interlude I and its Oracle lever, the sugar bowl of «Подъёбы» (found
 // on the art or two buttons), the ear of «Мяу» (pick «почесать за ушком»), the tea of «Имя», the pendulum of «03:47»,
 // the steam on the mirror of interlude II. Not part of the story.
-#include "story/ch1/Scenes.h"
-#include "story/ch2/Scenes.h"
-#include "story/ch5/Scenes.h"
-#include "story/ch7/Parts.h"
+#include "story/01_meeting/01_rain/Scenes.h"
+#include "story/01_meeting/03_list/Scenes.h"
+#include "story/02_world/04_care/Scenes.h"
+#include "story/05_finale/01_invitation/Parts.h"
 
 KN_SANDBOX(debug_gestures) {
     story::Ledger L;

@@ -29,7 +29,7 @@ inline constexpr kn::Character kamori { .id = "kamori", .name = "Камори" }
 
 // the dream: magic
 inline constexpr kn::Character assistant { .id = "assistant", .name = "Ассистент" };   // the voice of «будь удобной»: the white-room girl of iteration 1 (docs/characters/ai-girl), no longer a Assistant
-inline constexpr kn::Character second { .id = "second", .name = "Вторая" };   // the empty Kunis of the loop (ch5/EdgeLoop.cpp)
+inline constexpr kn::Character second { .id = "second", .name = "Вторая" };   // the empty Kunis of the loop (03_memory/04_edge/EdgeLoop.cpp)
 inline constexpr kn::Character oracle { .id = "oracle", .name = "Оракул" };
 
 // Kuni's chats (archetypes, never real nicknames): mostly drawn by screen(), these are for bubbles and toasts

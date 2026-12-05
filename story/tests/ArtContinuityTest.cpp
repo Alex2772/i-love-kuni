@@ -52,6 +52,16 @@ fs::path repoRoot() {
     return {};
 }
 
+/// A scene file of the finale or the endings by its name (05_finale/06_friday/Party.cpp); empty if none.
+fs::path sceneFile(const fs::path& root, const std::string& name) {
+    for (const char* act : { "05_finale", "99_endings" }) {
+        for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story" / act)) {
+            if (e.path().filename() == name) return e.path();
+        }
+    }
+    return {};
+}
+
 std::vector<std::string> linesOf(const fs::path& p) {
     std::ifstream f(p);
     std::vector<std::string> r;
@@ -552,7 +562,7 @@ TEST(ArtContinuity, FourCouplesPartyIsIrl) {
     const auto art = readArt(root);
     const std::regex use(R"(img::(\w+)::(\w+))");
     for (const char* file : { "Party.cpp", "Balcony.cpp", "PartyYara.cpp", "YaraNight.cpp", "EpilogueJumpYara.cpp" }) {
-        const auto path = root / "story" / "src" / "story" / "ch7" / file;
+        const auto path = sceneFile(root, file);
         const auto lines = linesOf(path);
         ASSERT_FALSE(lines.empty()) << path;
         for (size_t i = 0; i < lines.size(); ++i) {   // the film at home (Film.cpp) is not the party
@@ -679,8 +689,8 @@ TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
     // chapter 7 now, before the reveal (Friday.cpp)
     for (const char* f : { "Quiet", "Clock", "Porch", "Name", "WhoAmI", "Final", "Epilogues", "EpiloguePaw", "EpilogueJumpNika",
                            "EpilogueJumpYara", "Stinger" }) {
-        const auto path = root / "story" / "src" / "story" / "ch7" / (std::string(f) + ".cpp");
-        if (!fs::exists(path)) continue;
+        const auto path = sceneFile(root, std::string(f) + ".cpp");
+        if (path.empty()) continue;   // Clock and WhoAmI are scenes inside Quiet.cpp and Name.cpp
         const auto lines = linesOf(path);
         for (size_t i = 0; i < lines.size(); ++i) {
             static const std::regex ref(R"(img::(\w+)::(\w+))");
@@ -705,7 +715,7 @@ TEST(ArtContinuity, PrologueBridgesIntoHerWorld) {
     const auto art = readArt(root);
     bool bridge = false;
     static const std::regex ref(R"(img::(\w+)::(\w+))");
-    for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "prologue")) {
+    for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "00_prologue")) {
         if (e.path().extension() != ".cpp") continue;
         const auto lines = linesOf(e.path());
         for (size_t i = 0; i < lines.size(); ++i) {
@@ -721,7 +731,7 @@ TEST(ArtContinuity, PrologueBridgesIntoHerWorld) {
     EXPECT_TRUE(bridge) << "the prologue must end on prologue::world_grows: the white room becoming her world";
     const std::regex str(R"re("((?:[^"\\]|\\.)*)")re");
     const std::regex bad(R"re(симуляц|\bсон\b|снится|приснил|проснулся в)re", std::regex::icase);
-    for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "ch1")) {
+    for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "01_meeting" / "01_rain")) {
         if (e.path().extension() != ".cpp") continue;
         const auto lines = linesOf(e.path());
         for (size_t i = 0; i < lines.size(); ++i) {
@@ -748,20 +758,26 @@ TEST(ArtContinuity, EpiloguesDrawNewFrames) {
         return n.starts_with("Epilogue");
     };
     std::map<std::string, std::string> chapter;   // frame -> a chapter file that shows it
-    const auto dir = root / "story" / "src" / "story" / "ch7";
-    for (const auto& e : fs::directory_iterator(dir)) {
-        if (e.path().extension() != ".cpp" || epilogue(e.path())) continue;
-        for (const auto& l : linesOf(e.path()))
-            for (std::sregex_iterator m(l.begin(), l.end(), use), end; m != end; ++m) chapter.emplace((*m)[1], e.path().filename().string());
+    // the old ch7: the finale and the endings
+    std::vector<fs::path> files;
+    for (const char* act : { "05_finale", "99_endings" }) {
+        for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story" / act)) {
+            if (e.path().extension() == ".cpp") files.push_back(e.path());
+        }
     }
-    for (const auto& e : fs::directory_iterator(dir)) {
-        if (e.path().extension() != ".cpp" || !epilogue(e.path())) continue;
-        const auto lines = linesOf(e.path());
+    for (const auto& path : files) {
+        if (epilogue(path)) continue;
+        for (const auto& l : linesOf(path))
+            for (std::sregex_iterator m(l.begin(), l.end(), use), end; m != end; ++m) chapter.emplace((*m)[1], path.filename().string());
+    }
+    for (const auto& path : files) {
+        if (!epilogue(path)) continue;
+        const auto lines = linesOf(path);
         for (size_t i = 0; i < lines.size(); ++i)
             for (std::sregex_iterator m(lines[i].begin(), lines[i].end(), use), end; m != end; ++m) {
                 const auto c = chapter.find((*m)[1]);
                 if (c == chapter.end() || inserts.count(c->first)) continue;
-                ADD_FAILURE() << e.path().string() << ":" << i + 1 << ": «" << c->first << "» is a frame of " << c->second
+                ADD_FAILURE() << path.string() << ":" << i + 1 << ": «" << c->first << "» is a frame of " << c->second
                               << "; the epilogue repeats it (reads as a flashback): draw a new one";
             }
     }

@@ -8,7 +8,7 @@
 namespace story::img::inv3 {
 
 // А. the alarm (v3: no Oracle here any more, the study is locked)
-KN_IMAGE(inv3, oracle);         // v2, not used since v3 (the Oracle scene moved into the loop, ch5/EdgeLoop.cpp)
+KN_IMAGE(inv3, oracle);         // v2, not used since v3 (the Oracle scene moved into the loop, 03_memory/04_edge/EdgeLoop.cpp)
 KN_IMAGE(inv3, oracle_close);   // v2, not used since v3
 KN_IMAGE(inv3, kuni_phone);   // empty screen: her chat and diary are drawn by the engine
 KN_IMAGE(inv3, kuni_phone_glass);   // its glass close: «отвечает только nowarm» between two pages of the wide shot
@@ -42,7 +42,7 @@ KN_IMAGE(inv3, door_stack_morning);   // door_stack in the grey morning: ch5 Mor
 KN_IMAGE(inv3, door_stack_morning_taken);   // the same pile after he took the choker
 KN_IMAGE(inv3, burn);          // his palm on emptiness, fingers along an invisible form
 KN_IMAGE(inv3, palm);          // he looks at the reddened palm in the dark
-// 🌙 «тепло» (ch5/Warmth.cpp): edits of bedroom_dark
+// 🌙 «тепло» (03_memory/01_warmth/Warmth.cpp): edits of bedroom_dark
 KN_IMAGE(inv3, warmth_haze);      // heat shimmer in the empty middle of the room, cold mist from the window
 KN_IMAGE(inv3, warmth_shame);     // blush lines and a sweat drop floating in the empty air: her shame, no body
 KN_IMAGE(inv3, warmth_slipped);  // he pushed the blanket down in his sleep

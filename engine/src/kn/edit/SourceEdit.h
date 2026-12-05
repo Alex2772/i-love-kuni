@@ -28,7 +28,7 @@
 namespace kn::edit {
 
 struct PanelEdit {
-    AString origin;   // "story/src/story/ch1/Bell.cpp:46"
+    AString origin;   // "story/src/story/01_meeting/01_rain/Bell.cpp:46"
     Rect rect;
     Quad quad;   // a polygon panel: `.quad = { { 0, 0 }, ... }`, written only when it is not a rectangle
     AOptional<Point> focus;   // the picture was panned (Alt + drag): `.focus = { x, y }`; empty = leave the call as it is
@@ -120,7 +120,7 @@ struct ApplyReport {
 
 /// The lines `--edit` writes to are the ones the running build recorded (std::source_location): a source changed after the
 /// build (another session, the IDE) has its calls on other lines, and a write lands on the neighbours (2026-12-01: an
-/// agent added a line to ch5/NikaWatch.cpp under a running editor, and five calls below it got the values of the next
+/// agent added a line to 02_world/05_second_week/NikaWatch.cpp under a running editor, and five calls below it got the values of the next
 /// call). A file is written only while it is as the build saw it, or as this editor last wrote it.
 class SourceGuard {
 public:

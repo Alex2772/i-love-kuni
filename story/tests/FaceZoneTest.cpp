@@ -69,7 +69,7 @@ constexpr float PAST_MIDDLE = 0.1f;
 /// her head 0.15 of the width further: SIDE skipped the pair, the reader gave it to him).
 constexpr float NEARER = 0.6f;
 
-/// "…/story/src/story/ch1/Bell.cpp:30" -> "ch1/Bell.cpp:30"
+/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain/Bell.cpp:30"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);

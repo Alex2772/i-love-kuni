@@ -15,10 +15,10 @@ namespace fs = std::filesystem;
 
 fs::path prologueDir() {
     for (fs::path p = fs::current_path();; p = p.parent_path()) {
-        if (fs::is_directory(p / "story" / "src" / "story" / "prologue")) return p / "story" / "src" / "story" / "prologue";
+        if (fs::is_directory(p / "story" / "src" / "story" / "00_prologue")) return p / "story" / "src" / "story" / "00_prologue";
         if (p == p.root_path()) break;
     }
-    ADD_FAILURE() << "story/src/story/prologue not found above " << fs::current_path();
+    ADD_FAILURE() << "story/src/story/00_prologue not found above " << fs::current_path();
     return {};
 }
 
@@ -64,7 +64,7 @@ TEST(Prologue, NikaHasScreenTime) {
     EXPECT_GE(panels, 4u) << "Nika must be on screen in the prologue, not only on the phone";
 }
 
-/// The plaid is a prop of chapters 1–2 (ch1/Night.cpp, ch2/Nika.cpp): in the prologue nobody covers him (the armchair is empty), and the word
+/// The plaid is a prop of chapters 1–2 (01_meeting/01_rain/Night.cpp, 01_meeting/05_chats/Nika.cpp): in the prologue nobody covers him (the armchair is empty), and the word
 /// is not mentioned before its first appearance (docs/characters/kuni/README.md, «Плед»).
 TEST(Prologue, NoPlaidBeforeItsIntroduction) {
     for (const auto& p : sources()) {

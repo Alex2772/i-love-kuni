@@ -39,7 +39,7 @@ void setLang(Lang lang);
  * @brief One text of the story or the UI and its translation.
  * @details In the file:
  * ```
- * @ ch1/Bell.cpp:62 papik
+ * @ 01_meeting/01_rain/Bell.cpp:62 papik
  * ru Показалось.
  * en Just hearing things.
  * ```

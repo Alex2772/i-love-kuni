@@ -59,7 +59,7 @@ constexpr float UNDER = 0.25f;
 /// The windows a VN screen fills: the dump's portrait one (tools/review/headless.sh) and a MacBook fullscreen.
 constexpr std::array SCREENS { glm::vec2 { 1000, 1560 }, glm::vec2 { 2560, 1664 } };
 
-/// "…/story/src/story/ch5/EdgeLoop.cpp:125" -> "ch5/EdgeLoop.cpp:125", empty for the engine's own test scenes.
+/// "…/story/src/story/03_memory/04_edge/EdgeLoop.cpp:125" -> "03_memory/04_edge/EdgeLoop.cpp:125", empty for the engine's own test scenes.
 std::string shortOrigin(const AString& o) {
     const std::string s = o.toStdString();
     const auto cut = s.find("story/src/story/");

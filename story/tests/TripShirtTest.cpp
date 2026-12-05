@@ -3,7 +3,7 @@
 // tank top and a hoodie (ch7/metro, metro_before, metro_irl*), and a new panel drawn from a stale reference brings that
 // back unnoticed.
 //
-// Every picture of story/src/story/ch7/MoscowVisit.cpp that shows him must be drawn in the shirt: its description in
+// Every picture of story/src/story/05_finale/05_moscow_visit/MoscowVisit.cpp that shows him must be drawn in the shirt: its description in
 // docs/art/ch7.md, or one it is drawn from (`gen: edit|closeup <id>` and picture ids in `refs:`), says {PAPIK_TRIP}, has
 // the papik-trip reference, or asks for the black shirt in words.
 #include <gtest/gtest.h>
@@ -85,7 +85,7 @@ bool anyDrawnFrom(const std::map<std::string, Picture>& pictures, const std::str
 std::set<std::string> scenePictures(const APath& root) {
     static const std::regex comment(R"(//[^\n]*)");
     static const std::regex image(R"(img::ch7::(\w+))");
-    const auto code = std::regex_replace(kn::readTextFile(root.file("story/src/story/ch7/MoscowVisit.cpp")).toStdString(), comment, "");
+    const auto code = std::regex_replace(kn::readTextFile(root.file("story/src/story/05_finale/05_moscow_visit/MoscowVisit.cpp")).toStdString(), comment, "");
     std::set<std::string> ids;
     for (std::sregex_iterator it(code.begin(), code.end(), image), end; it != end; ++it) ids.insert((*it)[1]);
     return ids;

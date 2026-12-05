@@ -106,7 +106,7 @@ struct ClockGoesForward {
         uint64_t steps = 0;
         AString group;   // "interlude" or the scene file
         int minutes = -1;
-        AString shown;   // "03:14 (ch4/Inv3Alarm.cpp:30)"
+        AString shown;   // "03:14 (02_world/03_interlude3/Inv3Alarm.cpp:30)"
         size_t page = 0;
         std::map<size_t, AString> titles;   // panel -> the title already counted on this page
     };

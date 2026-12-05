@@ -39,7 +39,7 @@ bool stamped(const AString& text) {
     return !seconds(t);
 }
 
-/// "…/story/src/story/ch2/Friday.cpp:14" -> "ch2/Friday.cpp:14"
+/// "…/story/src/story/01_meeting/04_dare/Friday.cpp:14" -> "01_meeting/04_dare/Friday.cpp:14"
 std::string shortOrigin(const AString& o) {
     std::string s = o.toStdString();
     if (auto cut = s.find("story/src/story/"); cut != std::string::npos) s = s.substr(cut + 16);
@@ -76,7 +76,7 @@ std::set<std::string> debt() {
     std::ifstream f(root / "story" / "tests" / "time_jump_debt.txt");
     for (std::string l; std::getline(f, l);) {
         if (l.empty() || l[0] == '#') continue;
-        r.insert(l.substr(0, l.find(' ')));   // "ch5/Key.cpp:12  # the same morning" -> "ch5/Key.cpp:12"
+        r.insert(l.substr(0, l.find(' ')));   // "03_memory/02_locked/Key.cpp:12  # the same morning" -> "03_memory/02_locked/Key.cpp:12"
     }
     return r;
 }

@@ -740,14 +740,14 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### cs_lime_close
-Крупный план `cs_lime` для ch2/Friday.cpp:76: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `cs_lime` для 01_meeting/04_dare/Friday.cpp:76: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup cs_lime 0.5675 0.4660 0.4325 0.5057
 - time: night
 - avoid: 0.000 0.000 0.191 0.463
 - prompt: the same as the first image.
 
 ### ear_scratch_close
-Крупный план `ear_scratch` для ch2/Meow.cpp:34: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `ear_scratch` для 01_meeting/03_list/Meow.cpp:34: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup ear_scratch 0.4861 0.0374 0.3525 0.3435
 - time: evening
 - avoid: 0.38 0.04 0.45 0.73; 0.50 0.33 0.24 0.35
@@ -755,7 +755,7 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 - prompt: the same as the first image.
 
 ### ear_bite_close
-Крупный план `ear_bite` для ch2/Meow.cpp:58: на zoom общего плана было мыло, а его голова не влезала в кадр, и «ты меня укусила» висело на ней одной (автор, 2026-11-30: «перерисуй»). Оба лица и палец в зубах.
+Крупный план `ear_bite` для 01_meeting/03_list/Meow.cpp:58: на zoom общего плана было мыло, а его голова не влезала в кадр, и «ты меня укусила» висело на ней одной (автор, 2026-11-30: «перерисуй»). Оба лица и палец в зубах.
 - gen: closeup ear_bite 0.3600 0.0500 0.4800 0.5270
 - time: evening
 - refs: docs/characters/kuni/kuni-face.png
@@ -763,7 +763,7 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 - prompt: the same as the first image.
 
 ### group_close
-Крупный план `group` для ch2/Dare.cpp:64: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `group` для 01_meeting/04_dare/Dare.cpp:64: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup group 0.7412 0.1933 0.1976 0.5133
 - time: evening
 - has: cat
@@ -772,7 +772,7 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 - prompt: the same as the first image.
 
 ### list_upside_close
-Крупный план `list_upside` для ch2/List.cpp:76: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `list_upside` для 01_meeting/03_list/List.cpp:76: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup list_upside 0.3839 0.2454 0.2322 0.5090
 - time: evening
 - avoid: 0.000 0.000 1.000 0.795
@@ -780,7 +780,7 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 - prompt: the same as the first image.
 
 
-## 2.3б «Сестра» (ch2/Sister.cpp)
+## 2.3б «Сестра» (01_meeting/03_list/Sister.cpp)
 
 ### irina_photo
 Фото на его телефоне, которое он показывает Куне («у тебя есть сестра? покажи»): Ирина в мастерской у его капота. Первое

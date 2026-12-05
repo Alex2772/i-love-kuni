@@ -19,9 +19,9 @@ struct LangGuard {
 
 TEST(Lang, TableRoundTrips) {
     const std::vector<LangEntry> entries {
-        { .ru = "Показалось.", .en = "Just hearing things.", .where = "ch1/Bell.cpp:62", .who = "papik" },
+        { .ru = "Показалось.", .en = "Just hearing things.", .where = "01_meeting/01_rain/Bell.cpp:62", .who = "papik" },
         { .ru = "две\nстроки \\ слэш", .en = "", .where = "chapter" },
-        { .ru = "Старое", .en = "Old", .where = "ch2/Dare.cpp:15", .who = "kuni", .stale = true },
+        { .ru = "Старое", .en = "Old", .where = "01_meeting/04_dare/Dare.cpp:15", .who = "kuni", .stale = true },
     };
     EXPECT_EQ(parseLangTable(writeLangTable(entries)), entries);
 }

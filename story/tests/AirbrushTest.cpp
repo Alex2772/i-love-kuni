@@ -1,4 +1,4 @@
-// Chapter 6 «Мастерская» opens with a choice (ch4/Morning.cpp, author 2026-11-23): go to the airbrush circle or stay
+// Chapter 6 «Мастерская» opens with a choice (02_world/02_workshop/Morning.cpp, author 2026-11-23): go to the airbrush circle or stay
 // home. Staying home takes the airbrush out of the story entirely: no workshop, no paint shop, no Irina's car, no ch7
 // hood or Yara night, Yara never appears again and her ending is locked. Irina stays a person on the phone.
 #include <gtest/gtest.h>
@@ -103,7 +103,7 @@ kn::ExploreCheck airbrushGone() {
     };
 }
 
-/// «соц. неловкость» (ch4/Yara.cpp) lost or never fought: he does not drive to the paint shop with Yara (ch5/YaraShop.cpp).
+/// «соц. неловкость» (02_world/02_workshop/Yara.cpp) lost or never fought: he does not drive to the paint shop with Yara (02_world/04_care/YaraShop.cpp).
 /// A road that reaches it has won both clickers, «лень» and «соц. неловкость».
 kn::ExploreCheck shopNeedsAwkwardnessBeaten() {
     return [](const kn::Director& d) -> AString {
@@ -129,7 +129,7 @@ const size_t AIRBRUSH = walk::add("Airbrush.StayingHomeTakesTheWorkshopOut", air
 TEST(Airbrush, StayingHomeTakesTheWorkshopOut) {
     const auto& r = walk::reports(AIRBRUSH).front().second;
     for (const auto& e : r.errors) ADD_FAILURE() << e;
-    EXPECT_GT(seen->stayWalks, 0u) << "no walk stayed home: the choice in ch4/Morning.cpp is gone";
+    EXPECT_GT(seen->stayWalks, 0u) << "no walk stayed home: the choice in 02_world/02_workshop/Morning.cpp is gone";
     EXPECT_GT(seen->goWalks, 0u) << "no walk went to the workshop";
     EXPECT_GT(seen->gaveUpWalks, 0u) << "no walk gave up to «лень» at the door (ch4Door)";
 }
@@ -138,7 +138,7 @@ namespace { std::string sourceOf(const std::string& scene); }
 
 /// The walk above only samples roads, so the gate itself is pinned too: the shop call is guarded by the moment.
 TEST(Airbrush, ShopCallIsGuardedByTheMoment) {
-    const auto text = sourceOf("ch5/Chapter5.cpp");
+    const auto text = sourceOf("02_world/04_care/Chapter5.cpp");
     const auto call = text.find("co_await ch5YaraShop(L)");
     ASSERT_NE(call, std::string::npos);
     const auto line = text.rfind('\n', call);
@@ -169,11 +169,11 @@ std::string sourceOf(const std::string& scene) {
 }   // namespace
 
 /// Before the morning choice of chapter 4 the reader learns twice that he airbrushes (author 2026-11-22: «до гл. 4 добавить 2+
-/// намёка»): Irina's «капот сам себя не покрасит» (ch2/Later.cpp), the hood on her photo and «не могу заставить себя пойти на
-/// аэрографию» (ch2/Sister.cpp), the plan «завтра на аэрографию» (ch4/Sister.cpp).
+/// намёка»): Irina's «капот сам себя не покрасит» (01_meeting/05_chats/Later.cpp), the hood on her photo and «не могу заставить себя пойти на
+/// аэрографию» (01_meeting/03_list/Sister.cpp), the plan «завтра на аэрографию» (02_world/01_wedding/Sister.cpp).
 TEST(Airbrush, HintsComeBeforeTheMorningChoice) {
     size_t hints = 0;
-    for (const char* scene : { "ch2/Later.cpp", "ch2/Sister.cpp", "ch4/Sister.cpp" }) {
+    for (const char* scene : { "01_meeting/05_chats/Later.cpp", "01_meeting/03_list/Sister.cpp", "02_world/01_wedding/Sister.cpp" }) {
         const auto text = sourceOf(scene);
         if (text.find("капот") != std::string::npos || text.find("аэрографи") != std::string::npos) ++hints;
     }

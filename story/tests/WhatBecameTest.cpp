@@ -1,11 +1,11 @@
-// «Что стало с ними» (ch7/Epilogues.cpp epWhatBecame) agrees with the ending it closes: whoever is beside him is not news
-// from someone else, and Nika who stopped writing in 7.7 (ch7/Nika.cpp) does not write once a month (w2 H#1–3: «Ника пишет раз
+// «Что стало с ними» (99_endings/Epilogues.cpp epWhatBecame) agrees with the ending it closes: whoever is beside him is not news
+// from someone else, and Nika who stopped writing in 7.7 (05_finale/05_moscow_visit/Nika.cpp) does not write once a month (w2 H#1–3: «Ника пишет раз
 // в месяц» while he lives with her, Yara's fate «от Ирины» while she is on his sofa, Nika writing after «больше не пишет»).
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 #include <story/Entry.h>
-#include <story/ch7/Scenes.h>
+#include <story/05_finale/01_invitation/Scenes.h>
 
 #include <functional>
 #include <set>

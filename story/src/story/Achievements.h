@@ -27,7 +27,7 @@ inline const kn::Achievement THIRTEENTH_ITEM {
     .hint = "■■■■ × 13",
 };
 
-/// 🌙 «честно»: the race won in under 1000 frames, given right at the finish (ch5/Race.cpp).
+/// 🌙 «честно»: the race won in under 1000 frames, given right at the finish (03_memory/03_race/Race.cpp).
 inline const kn::Achievement OPTIMIZED_CAT {
     .id = "optimized_cat",
     .title = "Оптимизированная кошка",
@@ -36,7 +36,7 @@ inline const kn::Achievement OPTIMIZED_CAT {
     .hint = "Frames: 999",
 };
 
-/// 🌙 «честно»: the race won on 20000 frames or more, given right at the finish (ch5/Race.cpp).
+/// 🌙 «честно»: the race won on 20000 frames or more, given right at the finish (03_memory/03_race/Race.cpp).
 inline const kn::Achievement WASTEFUL_CAT {
     .id = "wasteful_cat",
     .title = "Расточительная кошка",
@@ -46,7 +46,7 @@ inline const kn::Achievement WASTEFUL_CAT {
 };
 
 /// 🌙 «честно»: 200 km/h on the speedometer in the race (kart::FAST_KMH: over the top speed, only in an air pocket), given
-/// the moment it shows (RaceArgs::fastAchievement, ch5/Race.cpp).
+/// the moment it shows (RaceArgs::fastAchievement, 03_memory/03_race/Race.cpp).
 inline const kn::Achievement EARS_BACK {
     .id = "ears_back",
     .title = "Уши назад",
@@ -57,7 +57,7 @@ inline const kn::Achievement EARS_BACK {
 
 // --- gestures (kn::gesture::Overdo, gesture::Find::firstTry: the game window gives them, the story never waits) ---------
 
-/// Ch. 1 «Имя»: the tea stirred 30 turns without lifting the finger, 3 are needed (ch1/Name.cpp). Two spoons she left unstirred: he stirs for the fidget, not the sugar.
+/// Ch. 1 «Имя»: the tea stirred 30 turns without lifting the finger, 3 are needed (01_meeting/01_rain/Name.cpp). Two spoons she left unstirred: he stirs for the fidget, not the sugar.
 inline const kn::Achievement SUGAR_DISSOLVED {
     .id = "sugar_dissolved",
     .title = "Сахар давно растворился",
@@ -66,7 +66,7 @@ inline const kn::Achievement SUGAR_DISSOLVED {
     .hint = "Чай остыл. Ложка — нет.",
 };
 
-/// Ch. 2 «Мяу»: scratched behind her ear 30 strokes without lifting the finger, 6 are needed (ch2/Meow.cpp).
+/// Ch. 2 «Мяу»: scratched behind her ear 30 strokes without lifting the finger, 6 are needed (01_meeting/03_list/Meow.cpp).
 inline const kn::Achievement OVERHEAT {
     .id = "overheat",
     .title = "Перегрев",
@@ -75,7 +75,7 @@ inline const kn::Achievement OVERHEAT {
     .hint = "Ещё чуть-чуть за ушком.",
 };
 
-/// Ch. 1 «03:47»: the pendulum pushed 10 times while it still swings (ch1/Clock.cpp).
+/// Ch. 1 «03:47»: the pendulum pushed 10 times while it still swings (01_meeting/01_rain/Clock.cpp).
 inline const kn::Achievement FOUCAULT {
     .id = "foucault",
     .title = "Маятник Фуко",
@@ -84,7 +84,7 @@ inline const kn::Achievement FOUCAULT {
     .hint = "Пока он ещё качается.",
 };
 
-/// Ch. 2 «Подъёбы»: the sugar bowl found with the very first tap (ch2/Jabs.cpp).
+/// Ch. 2 «Подъёбы»: the sugar bowl found with the very first tap (01_meeting/03_list/Jabs.cpp).
 inline const kn::Achievement UNDER_ELBOW {
     .id = "under_elbow",
     .title = "Под локтем",
@@ -95,7 +95,7 @@ inline const kn::Achievement UNDER_ELBOW {
 
 // --- minigames --------------------------------------------------------------------------------------------------------
 
-/// Interlude II: the tic-tac-toe match against e2e4 won (ch2/Chess.cpp).
+/// Interlude II: the tic-tac-toe match against e2e4 won (01_meeting/06_interlude2/Chess.cpp).
 inline const kn::Achievement BEAT_E2E4 {
     .id = "beat_e2e4",
     .title = "e2e4",
@@ -104,7 +104,7 @@ inline const kn::Achievement BEAT_E2E4 {
     .hint = "e2e4 тоже ошибается.",
 };
 
-/// Interlude II «Подсмотреть»: the tea made for him the way he drinks it, two spoons and not stirred (ch2/Spy.cpp).
+/// Interlude II «Подсмотреть»: the tea made for him the way he drinks it, two spoons and not stirred (01_meeting/06_interlude2/Spy.cpp).
 inline const kn::Achievement HIS_TEA {
     .id = "his_tea",
     .title = "Две ложки, не размешивать",
@@ -113,7 +113,7 @@ inline const kn::Achievement HIS_TEA {
     .hint = "Он пьёт его по-своему.",
 };
 
-/// Interlude II: the tic-tac-toe match against e2e4 lost (ch2/Chess.cpp): «буду делать вид что поддалась».
+/// Interlude II: the tic-tac-toe match against e2e4 lost (01_meeting/06_interlude2/Chess.cpp): «буду делать вид что поддалась».
 inline const kn::Achievement LOST_TO_E2E4 {
     .id = "lost_to_e2e4",
     .title = "Поддалась",
@@ -122,7 +122,7 @@ inline const kn::Achievement LOST_TO_E2E4 {
     .hint = "Иногда выгоднее проиграть.",
 };
 
-/// 🌙 «честно»: she came last in nitro_dev's race (ch5/Race.cpp).
+/// 🌙 «честно»: she came last in nitro_dev's race (03_memory/03_race/Race.cpp).
 inline const kn::Achievement GIRLS_DONT_PLAY {
     .id = "girls_dont_play",
     .title = "Девочки не играют в эти ваши игры",
@@ -131,7 +131,7 @@ inline const kn::Achievement GIRLS_DONT_PLAY {
     .hint = "Место: последнее.",
 };
 
-/// 🌙 «честно»: «игра лагает», offered only when it did lag (ch5/Race.cpp).
+/// 🌙 «честно»: «игра лагает», offered only when it did lag (03_memory/03_race/Race.cpp).
 inline const kn::Achievement LAGGY {
     .id = "laggy",
     .title = "Лагает",
@@ -142,7 +142,7 @@ inline const kn::Achievement LAGGY {
 
 // --- choices ----------------------------------------------------------------------------------------------------------
 
-/// Backed off in every scene on the edge (1.4, 2.4, 3.5, 4.6), then «ты не устала?» over the bathtub (ch5/HairWash.cpp,
+/// Backed off in every scene on the edge (1.4, 2.4, 3.5, 4.6), then «ты не устала?» over the bathtub (02_world/05_second_week/HairWash.cpp,
 /// Habit::DENSE).
 inline const kn::Achievement DENSE {
     .id = "dense",
@@ -162,7 +162,7 @@ inline const kn::Achievement KOSHATINA {
 };
 
 /// 🌙 «честно»: «я тебе чё, цирк по вызову?» to the kid who wants a joke, and no ear photo to pubert in Interlude I
-/// either (Habit::FIRM; ch5/Race.cpp).
+/// either (Habit::FIRM; 03_memory/03_race/Race.cpp).
 inline const kn::Achievement REFUSED {
     .id = "refused",
     .title = "тебе даже ИИ тянка отказала)))",
@@ -171,7 +171,7 @@ inline const kn::Achievement REFUSED {
     .hint = "Чаты: 0 уступок.",
 };
 
-/// Interlude II: the Assistant's template on every chat that offered one (ch2/Interlude2.cpp).
+/// Interlude II: the Assistant's template on every chat that offered one (01_meeting/06_interlude2/Interlude2.cpp).
 inline const kn::Achievement TEMPLATE_ANSWER {
     .id = "template_answer",
     .title = "Шаблонный ответ",
@@ -180,7 +180,7 @@ inline const kn::Achievement TEMPLATE_ANSWER {
     .hint = "Ассистент знает, как надо.",
 };
 
-/// Ch. 5 «Вера пишет»: he shows Kuni the message (ch5/Vera.cpp).
+/// Ch. 5 «Вера пишет»: he shows Kuni the message (03_memory/02_locked/Vera.cpp).
 inline const kn::Achievement NO_SECRETS {
     .id = "no_secrets",
     .title = "Без секретов",
@@ -189,7 +189,7 @@ inline const kn::Achievement NO_SECRETS {
     .hint = "Бывшая пишет. Куня рядом.",
 };
 
-/// Ch. 5 «Ника: проверка»: «Савельев» from his note (ch5/Nika.cpp).
+/// Ch. 5 «Ника: проверка»: «Савельев» from his note (02_world/04_care/Nika.cpp).
 inline const kn::Achievement LISTENED {
     .id = "listened",
     .title = "Слушал",
@@ -198,7 +198,7 @@ inline const kn::Achievement LISTENED {
     .hint = "Пиши, что говорит Ника.",
 };
 
-/// Ch. 5 «Ника: проверка»: a confident wrong name, and she corrects him (ch5/Nika.cpp).
+/// Ch. 5 «Ника: проверка»: a confident wrong name, and she corrects him (02_world/04_care/Nika.cpp).
 inline const kn::Achievement CONFIDENT {
     .id = "confident",
     .title = "Уверенно",
@@ -207,7 +207,7 @@ inline const kn::Achievement CONFIDENT {
     .hint = "Не помнишь — говори уверенно.",
 };
 
-/// Ch. 7: «давай. вместе» — he puts his money into Mei's «shares» (ch7/Mei.cpp, → 💸).
+/// Ch. 7: «давай. вместе» — he puts his money into Mei's «shares» (05_finale/04_mei/Mei.cpp, → 💸).
 inline const kn::Achievement HODL {
     .id = "hodl",
     .title = "HODL",
@@ -284,7 +284,7 @@ inline const kn::Achievement BILINGUAL {
     .hint = "Куни говорит не только по-русски.",
 };
 
-/// ch7 «приезжай»: «одиночество», the boss after «переезд», beaten: it takes ~50 clicks a second (ch7/Nika.cpp).
+/// ch7 «приезжай»: «одиночество», the boss after «переезд», beaten: it takes ~50 clicks a second (05_finale/05_moscow_visit/Nika.cpp).
 inline const kn::Achievement CHEATIN {
     .id = "cheatin",
     .title = "читериш?",

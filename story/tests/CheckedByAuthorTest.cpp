@@ -40,6 +40,7 @@ constexpr std::array FUNCTIONAL = {
     Functional { "SandboxRouteTest.cpp", "what a sandbox route takes" },
     Functional { "SkipTest.cpp", "what the skip marks as read" },
     Functional { "SkullEpilogueTest.cpp", "the lines of the skull epilogue" },
+    Functional { "StoryTreeTest.cpp", "which folder of the story tree a page comes from" },
     Functional { "TarotTest.cpp", "the tarot minigame" },
     Functional { "TimeJumpTest.cpp", "a time jump fades to black" },
     Functional { "VisibleTest.cpp", "every click shows something, a clock goes forward" },

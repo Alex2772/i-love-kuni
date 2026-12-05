@@ -156,7 +156,7 @@ viewer»).
 - time: night
 
 ### oracle_unfair
-«…так нечестно» (`ch1/Oracle.cpp`, бумажка «Я тут случайно»): обе лампы погасли, на панели её лицо, а не один автомат
+«…так нечестно» (`01_meeting/02_interlude1/Oracle.cpp`, бумажка «Я тут случайно»): обе лампы погасли, на панели её лицо, а не один автомат
 (рецензия w1a: «на ключевых эмоциях Куни нет»). Правка `ask`: тот же кадр, другой момент.
 - gen: edit ask
 - refs: docs/characters/kuni/kuni-face.png
@@ -168,7 +168,7 @@ viewer»).
 - time: night
 
 ### oracle_unsure
-«Значит, оставят и без пользы? …мм.» (`ch1/Oracle.cpp`, четвёртая бумажка): правая лампа красная, она перечитывает
+«Значит, оставят и без пользы? …мм.» (`01_meeting/02_interlude1/Oracle.cpp`, четвёртая бумажка): правая лампа красная, она перечитывает
 бумажку и не знает, радоваться ли. Правка `ask`. w8a p63: красный свет лампы читался как розовая прядь (розовые волосы —
 канон только после Кабинета); прядь перекрашена openrouter-правкой старого файла (`art/base/inv1/oracle_unsure_redlock.webp`), `--adopt`.
 - gen: edit ask
@@ -264,7 +264,7 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
 
 ### phone_ew_daylight
-Реакция на «ну и не только ушек))» (`ch1/Pubert.cpp`; рецензия w1a: «хочется её лица»). Правка `purr`: тот же
+Реакция на «ну и не только ушек))» (`01_meeting/02_interlude1/Pubert.cpp`; рецензия w1a: «хочется её лица»). Правка `purr`: тот же
 крупный план, свет телефона снизу вместо тёплой лампы.
 - gen: edit phone_ew_oldphone
 - refs: docs/props/iphone/iphone-back.webp
@@ -282,7 +282,7 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - time: night
 
 ### phone_no
-«Я сказала нет.» (`ch1/Pubert.cpp`): её лицо, а не только руки с телефоном. Правка `purr`, как `phone_ew`.
+«Я сказала нет.» (`01_meeting/02_interlude1/Pubert.cpp`): её лицо, а не только руки с телефоном. Правка `purr`, как `phone_ew`.
 - gen: edit purr
 - refs: docs/characters/kuni/kuni-face.png
 - prompt: {EDIT_STYLE} The same extreme close-up of the girl, but now her eyes are OPEN and look down at a phone she holds below the frame: the warm golden lamp glow on the left is gone, instead her face is lit coldly from below by the white glow of a phone screen, the room behind her is dark with pale moonlight. Her expression: calm and firm, a little cold, half-lidded steady eyes, mouth closed in a straight line, chin slightly raised, no smile; both cat ears upright and still. No manga effects. Keep her hair exactly dark navy-blue with lighter sky-blue ends (as in the second image, not teal, not lighter), the maid headband, the choker with the small golden bell, the whiskers and the camera angle. {IPHONE}
@@ -392,7 +392,7 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### chairs_gloom_close
-Крупный план `chairs_gloom` для ch1/Walk.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `chairs_gloom` для 01_meeting/02_interlude1/Walk.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup chairs_gloom 0.5312 0.3996 0.1975 0.3607
 - time: night
 - avoid: 0.000 0.000 0.348 0.833
@@ -400,7 +400,7 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - prompt: the same as the first image.
 
 ### diary_written_close
-Крупный план `diary_written` для ch1/Diary.cpp:38: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `diary_written` для 01_meeting/02_interlude1/Diary.cpp:38: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup diary_written 0.1971 0.3920 0.5060 0.4160
 - time: night
 - avoid: 0.105 0.000 0.895 1.000
@@ -408,7 +408,7 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - prompt: the same as the first image.
 
 ### lamp_unsat_close
-Крупный план `lamp_unsat` для ch5/EdgeLoop.cpp:181: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `lamp_unsat` для 03_memory/04_edge/EdgeLoop.cpp:181: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup lamp_unsat 0.2946 0.3101 0.4308 0.4197
 - time: night
 - avoid: 0.000 0.000 1.000 1.000
@@ -416,7 +416,7 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 
 
 ### oracle_close_close
-Крупный план `oracle_close` для ch1/Oracle.cpp:104 (раунд со щелью): zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `oracle_close` для 01_meeting/02_interlude1/Oracle.cpp:104 (раунд со щелью): zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup oracle_close 0.3329 0.3496 0.2742 0.5009
 - time: night
 - avoid: 0.000 0.000 1.000 1.000

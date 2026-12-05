@@ -75,7 +75,7 @@ using Yara = std::variant<YaraHelmet, YaraPhone>;
 struct YaraTalk {};
 using YaraOpen = std::variant<YaraTalk, YaraPhone>;
 
-// 4.5 «Заговорить с ней»: not at once. A page of his doubts (ch4/Yara.cpp), then «всё-таки» and the clicker
+// 4.5 «Заговорить с ней»: not at once. A page of his doubts (02_world/02_workshop/Yara.cpp), then «всё-таки» and the clicker
 // «соц. неловкость»; backing out or losing ends in the phone to Nika (YaraPhone applied) after all
 struct ShyGo {};     // «всё-таки заговорить»: the clicker
 struct ShyBack {};   // «…не. в телефон к Нике»
@@ -161,7 +161,7 @@ struct IrinaFine {};  // «да нормально всё будет» → ch7 �
 using Irina30 = std::variant<IrinaToo, IrinaLeave, IrinaFine>;
 
 /**
- * Chapter 6 «Мастерская» opens on a typical morning: «ну чё, идёшь на аэрографию? тебе собираться пора» (ch4/Morning.cpp).
+ * Chapter 6 «Мастерская» opens on a typical morning: «ну чё, идёшь на аэрографию? тебе собираться пора» (02_world/02_workshop/Morning.cpp).
  * Staying home cuts the airbrush out of the story whole: no workshop, hood, paint shop, Irina's car, Yara never appears
  * again and her ending is locked (story/tests/AirbrushTest.cpp). Irina stays his sister: a message, the pie in ch8.
  */
@@ -175,14 +175,14 @@ struct AirbrushStay {   // «да нее, дома остаёмся»: a day at 
 };
 using Airbrush = std::variant<AirbrushGo, AirbrushStay>;
 
-// 6.0а «Сомнения»: «да, собираемся» said, he dresses in the bedroom and «лень» talks him out of it (ch4/Morning.cpp, ch4Doubt)
+// 6.0а «Сомнения»: «да, собираемся» said, he dresses in the bedroom and «лень» talks him out of it (02_world/02_workshop/Morning.cpp, ch4Doubt)
 struct DoubtGo {};      // «всё-таки еду»: on to the front door and the clicker
 struct DoubtStay {      // «всё-таки остаюсь дома»: AirbrushStay after all, worse than saying so at breakfast (−1 in all with the +1)
     static constexpr Delta delta { .papikOpenToWorld = -2 };
 };
 using Doubt = std::variant<DoubtGo, DoubtStay>;
 
-// 6.0б «Сборы»: «да, собираемся, выходим» said, and at the door «лень» stands in the way (a clicker, ch4/Morning.cpp)
+// 6.0б «Сборы»: «да, собираемся, выходим» said, and at the door «лень» stands in the way (a clicker, 02_world/02_workshop/Morning.cpp)
 inline constexpr kn::clicks::Foe LAZINESS { .hp = 3500 };   // story/tests/ClickerTest.cpp: a calm 5 clicks a second only just, ~51 s
 struct LazinessBeaten {   // he is out of the door: and the stronger for it (Strength::LAZINESS)
     static constexpr int strength = Strength::LAZINESS;

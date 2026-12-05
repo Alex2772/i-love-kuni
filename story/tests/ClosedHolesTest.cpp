@@ -4,8 +4,8 @@
 
 #include <kn/Director.h>
 #include <story/Entry.h>
-#include <story/ch4/Scenes.h>
-#include <story/ch7/Parts.h>
+#include <story/02_world/01_wedding/Scenes.h>
+#include <story/05_finale/01_invitation/Parts.h>
 
 #include <filesystem>
 #include <fstream>
@@ -137,15 +137,15 @@ TEST(ClosedHoles, ChaptersThreeAndFourHaveANameReaction) {
         ss << f.rdbuf();
         return ss.str().find("nameBeat(L,") != std::string::npos;
     };
-    EXPECT_TRUE(has("ch2/Breakfast.cpp")) << "chapter 3 (its scenes live in ch2/)";
-    EXPECT_TRUE(has("ch4/Wedding.cpp")) << "chapter 4";
+    EXPECT_TRUE(has("01_meeting/05_chats/Breakfast.cpp")) << "chapter 4 «Чужие чаты»";
+    EXPECT_TRUE(has("02_world/01_wedding/Wedding.cpp")) << "chapter 5";
 }
 
 /// What Kuni reads off his phone in 4.2 is word for word what Mei said or wrote in 4.1 on that route (reader review
 /// w1-C: «ты настоящий» on the call, «ой, ты настоящий» in the quote). The quote, without its «» and the dot, must be a
 /// literal piece of Mei.cpp.
 TEST(Story, KuniQuotesMeiWordForWord) {
-    std::ifstream f(root() / "story/src/story/ch4/Mei.cpp");
+    std::ifstream f(root() / "story/src/story/02_world/01_wedding/Mei.cpp");
     const std::string mei((std::istreambuf_iterator<char>(f)), {});
     const Ch3Result ch3;
     ASSERT_FALSE(ch3.meiBlocked());

@@ -3,7 +3,7 @@
 
 Heroika has no ■, so «■■■■» (his name, hidden) was drawn by the system's fallback font: another width on every OS
 (Symbola here, others on the CI runners), and the layout tests around it passed on one machine and failed on another
-(ch2/Common.h:54 EN glue on ubuntu, ch2/Morning.cpp:39 ladder on macOS and Windows, 2026-11-24). With the glyph in the
+(01_meeting/03_list/Common.h:54 EN glue on ubuntu, 01_meeting/03_list/Morning.cpp:39 ladder on macOS and Windows, 2026-11-24). With the glyph in the
 font the width is the same everywhere. OFL 1.1 allows it; the font has no reserved name.
 
     python3 tools/fonts/add_black_square.py        # idempotent: a font that has ■ already is left alone

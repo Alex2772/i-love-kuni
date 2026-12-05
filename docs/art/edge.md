@@ -65,7 +65,7 @@
 - time: night
 
 ### paper_real
-E.5 «Она пишет бумажку: «я настоящая». Кладёт в Оракул.» (ch5/EdgeLoop.cpp). На `inv1/paper` бумажка пустая (она только
+E.5 «Она пишет бумажку: «я настоящая». Кладёт в Оракул.» (03_memory/04_edge/EdgeLoop.cpp). На `inv1/paper` бумажка пустая (она только
 начинает писать), а здесь фраза уже написана (reader review w10 d). Строка — кириллицей «Я настоящая» (латинские каракули читались чужими, автор w24 d); свет — луна (03:14).
 - gen: edit inv1/paper
 - prompt: {EDIT_STYLE} Change only two things. First, the slip of paper under her hands: on the uncovered white part of the slip, in the gap between her left fingertips and her writing hand, there is now one short line of neat girlish handwriting in dark grey pencil, in RUSSIAN CYRILLIC letters: the two words Я настоящая (capital Я, then настоящая), without any quotation marks. The line is written the right way up for the viewer of the picture (not upside down, not mirrored), from left to right, and it is fully visible: it lies on the uncovered paper between her left fingertips and the pencil tip, ending right at the pencil tip, as if she has just written the last letter; nothing covers the words. Large and thick for the slip, clearly readable. The line is written ON THE PAPER only, nothing at all is drawn on her skin. Second, the light: it is 3 a.m., deep night: the bright pale diagonal shafts of light that look like sunbeams are gone; the room is dark and lit only by dim cold silver-blue MOONLIGHT; in the tall window a clear thin crescent moon and a few small stars in a deep navy-black night sky; the moonlight lies faint and soft on the windowsill and the floor, no sharp bright beams, deep blue shadows everywhere. Keep exactly as they are: both hands and every finger, the pencil, the stack of blank slips, the pencil stub, the cabinet, the brass Oracle machine with its lamps and slot, her sleeve and dress. Only that one slip has writing; the other slips stay blank. No other text anywhere.
@@ -202,7 +202,7 @@ E.3, 11:20: его большой палец на «прочитано 08:40» �
 До `yara_unzip` худи застёгнуто, после — завязано рукавами на поясе. Комбинезона в этой главе нет.
 Страницы: барахолка и жара → раскрытие, его «…пресс.», коробки падают → Ирина: «ты не знаешь, где Яра?», видеозвонок, «щас
 отмажу.» → селфи с ним в кадре: «привет, ир. брат занят.» (отмазывает его перед сестрой; «мной» и «квиты» сняты, автор 2026-12-02) → шаурмичная: рисуют друг друга на салфетках → бокс Валеры, который она ещё не сняла (язычок от объявления у
-неё в кармане, `ch5/Workshop.cpp`; снимет в `ch7/Workshop.cpp`): «твоя полоска. / маркер по металлу. не сотрёшь.» → домой.
+неё в кармане, `02_world/05_second_week/Workshop.cpp`; снимет в `ch7/Workshop.cpp`): «твоя полоска. / маркер по металлу. не сотрёшь.» → домой.
 Стон и ладонь на животе убраны (автор 2026-12-02): из тела остаётся одно «пресс», день — про «без Ctrl+Z».
 
 - define YARA_DAY: the girl from the Yara references, looking exactly like the girl in docs/characters/yara/yara-edge.png (her face, body and outfit; the same flat matte cel shading): 21, black hair in a messy high bun with loose strands, dark brown calm eyes, faint freckles, no makeup, a small smudge of blue paint on her cheek, fingers stained with blue paint; a plain black sports crop top with thick straps, the light grey zip hoodie tied around her waist by its sleeves, high-waisted loose black cargo trousers, white sneakers, thin silver chain, small silver hoop earrings. She is slim and ordinary, NOT muscular: a soft flat belly with at most a faint hint of muscle, no six-pack, no defined abs; matte skin, no shine, no oil, no glossy highlights, no sweat sheen on her body
@@ -1347,14 +1347,14 @@ E.8 «Первый раз она понимает, что она в цикле»
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### eyes_lines_close
-Крупный план `eyes_lines` для ch5/EdgeAlarm.cpp:241, ch5/EdgeAlarm.cpp:236: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `eyes_lines` для 03_memory/04_edge/EdgeAlarm.cpp:241, 03_memory/04_edge/EdgeAlarm.cpp:236: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup eyes_lines 0.3805 0.0644 0.1963 0.5099
 - time: none
 - avoid: 0.000 0.070 1.000 0.930
 - prompt: the same as the first image.
 
 ### kitchen_morning_close_base
-Крупный план `kitchen_morning` для ch5/EdgeLoop.cpp:132: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kitchen_morning` для 03_memory/04_edge/EdgeLoop.cpp:132: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 На чокере вышла оранжевая подвеска вместо колокольчика: правится в `kitchen_morning_close`.
 - gen: closeup kitchen_morning 0.2454 0.1720 0.5090 0.4960
 - time: morning
@@ -1371,14 +1371,14 @@ E.8 «Первый раз она понимает, что она в цикле»
 - kuni: 0.500 0.298
 
 ### oracle_hot_close
-Крупный план `oracle_hot` для ch5/EdgeLoop.cpp:192: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `oracle_hot` для 03_memory/04_edge/EdgeLoop.cpp:192: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup oracle_hot 0.4267 0.2926 0.4667 0.4547
 - time: night
 - avoid: 0.000 0.000 0.800 1.000
 - prompt: the same as the first image.
 
 ### remorse_floor_phone_close
-Крупный план `remorse_floor_phone` для ch5/EdgeEvening.cpp:184: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `remorse_floor_phone` для 03_memory/04_edge/EdgeEvening.cpp:184: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
 - gen: closeup remorse_floor_phone 0.6248 0.6960 0.3505 0.2882
 - time: night
 - world: irl

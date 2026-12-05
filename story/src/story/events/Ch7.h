@@ -178,7 +178,7 @@ constexpr kn::clicks::Foe aloneFoe(bool workshop) { return workshop ? ALONE : AL
 struct MoveBeaten {   // «переезд» down: stronger for it, as after every win
     static constexpr int strength = Strength::MOSCOW;
 };
-struct AloneBeaten {};   // «одиночество» down (the CHEATIN achievement is given by the fight itself, ch7/Nika.cpp)
+struct AloneBeaten {};   // «одиночество» down (the CHEATIN achievement is given by the fight itself, 05_finale/05_moscow_visit/Nika.cpp)
 struct OneWayTicket {    // both down: the ticket «в один конец» (→ 🪂 Ника; no Friday for him after it)
     static constexpr Delta delta { .papikOpenToWorld = +2 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_ONE_WAY_TICKET;

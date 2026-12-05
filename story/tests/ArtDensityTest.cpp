@@ -1,4 +1,4 @@
-// The art is not blown up into visible pixels. Author 2026-11-18, MacBook fullscreen: ch1/Morning.cpp «Она стоит на
+// The art is not blown up into visible pixels. Author 2026-11-18, MacBook fullscreen: 01_meeting/01_rain/Morning.cpp «Она стоит на
 // своём. Хвост дёргается…» (kitchen_maid, 1216×832 at zoom 3.57) is a mosaic: the panel shows a 305×233 px piece of the
 // picture, one pixel of it is ~7×7 pixels of the screen (density 0.15).
 //
@@ -52,7 +52,7 @@ constexpr float MIN_DENSITY = 0.25f;
 
 /// Frames left soft on purpose, by their image id (any panel of them, wherever it moves).
 /// Author placed this crop deliberately, 2026-12-02 — do not regenerate or reframe (memory delta-cpp-hands-off):
-/// ch6/Delta.cpp, Kuni in the mirror, her close-ups are crops of the hand-retouched reflection and its pink twin.
+/// 04_crisis/03_delta/Delta.cpp, Kuni in the mirror, her close-ups are crops of the hand-retouched reflection and its pink twin.
 bool isDeliberateCrop(AStringView bg) {
     const std::array crops = { story::img::ch6::delta_reflection.id, story::img::ch6::delta_reflection_pink.id };
     return std::ranges::find(crops, bg) != crops.end();
@@ -96,7 +96,7 @@ Shown shownOf(glm::vec2 box, glm::vec2 image, kn::Point focus, float zoom) {
     return { .density = image.x / fit.size.x, .region = { -fit.pos / fit.size, box / fit.size } };
 }
 
-/// "…/story/src/story/ch1/Bell.cpp:30" -> "ch1/Bell.cpp:30", empty for the engine's own test scenes.
+/// "…/story/src/story/01_meeting/01_rain/Bell.cpp:30" -> "01_meeting/01_rain/Bell.cpp:30", empty for the engine's own test scenes.
 std::string shortOrigin(const AString& o) {
     const std::string s = o.toStdString();
     const auto cut = s.find("story/src/story/");
@@ -106,7 +106,7 @@ std::string shortOrigin(const AString& o) {
 std::string fileOf(const std::string& where) { return where.substr(0, where.rfind(':')); }
 
 struct Offender {
-    std::string where;   // ch1/Morning.cpp:80
+    std::string where;   // 01_meeting/01_rain/Morning.cpp:80
     std::string art;
     float density = 0;
     glm::vec4 region {};   // what the panel shows of the picture (Shown::region)

@@ -116,7 +116,7 @@ struct Bubble {
     AString target;        // cast id the tail points to; empty = the speaker
     bool noTail = false;   // no tail at all (a balloon that belongs to nobody in the picture)
     AOptional<Point> tailAt;   // the tail points at this place of the panel (panel fractions) instead of a head
-    AString origin;        // "story/src/story/ch2/Dare.cpp:15": where the line was written (for `--edit`)
+    AString origin;        // "story/src/story/01_meeting/04_dare/Dare.cpp:15": where the line was written (for `--edit`)
     AOptional<Point> storyAt;   // `at` as the story code gave it, before a drag: `--edit` finds the branch of a ternary by it
     size_t seq = 0;        // reading order on the page (across panels): how many text boxes the page had before this one
     AString key;           // a text with numbers counted at run time: the Russian template ("{0} {0:кадр|кадра|кадров}"); `text` is it formatted
@@ -224,7 +224,7 @@ struct Panel {
     AString screenOrigin;         // where the first screen() of the panel was called (for `--edit`)
     AOptional<Fog> fog;           // kn::fog
 
-    AString origin;   // "story/ch2/Dare.cpp:15": where panel() was called (for --dump)
+    AString origin;   // "story/01_meeting/04_dare/Dare.cpp:15": where panel() was called (for --dump)
     Framing story;    // the frame as the code of the panel() line gave it, before a retouch and a drag (`--edit`)
     AString retouchOrigin;   // where a kn::retouch / Scene::retouch reframed it (`--edit` writes the next drag there)
     int sceneOrdinal = 0;    // how many panels the running scene made before this one (Retouch::panel)

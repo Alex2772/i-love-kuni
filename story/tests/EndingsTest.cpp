@@ -1,5 +1,5 @@
 // Every ending of docs/STORY_ARCH.md is reachable: through story::start() itself or through the route sandboxes
-// (story/src/story/ch7/Routes.cpp), which run the real chapters 6–8 with preset ledgers.
+// (story/src/story/99_endings/Routes.cpp), which run the real chapters 6–8 with preset ledgers.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
@@ -13,6 +13,7 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <vector>
 #include <regex>
 #include <sstream>
 
@@ -175,7 +176,7 @@ TEST(Endings, EveryEndingHasACard) {
 }
 
 /// The v4 frame of docs/STORY.md: nobody sleeps or wakes up, the black umbrella is gone (in IRL only he sees her, through the
-/// phone). Chapters 7–8 and the epilogues (story/src/story/ch7) must not say otherwise in any string, nor draw the stale
+/// phone). Chapters 11–12 and the epilogues (story/src/story/05_finale, 99_endings) must not say otherwise in any string, nor draw the stale
 /// pictures that are about the dream (`e_kkkk`: asleep on the keyboard) or the umbrella (`umbrella`). «без зонта» stays: it is
 /// her diary about the first rain.
 TEST(Endings, NoDreamAndNoUmbrellaInChaptersSevenToNine) {
@@ -186,20 +187,25 @@ TEST(Endings, NoDreamAndNoUmbrellaInChaptersSevenToNine) {
     const std::regex bad(R"re(просыпа|проснул|проснись|проснёт|снится|во сне|\bсон\b|зонт)re", std::regex::icase);
     const std::regex stale(R"re(img::ch7::(e_kkkk|umbrella)\b)re");
     int files = 0;
-    for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "ch7")) {
-        if (e.path().extension() != ".cpp") continue;
+    std::vector<fs::path> sources;
+    for (const char* act : { "05_finale", "99_endings" }) {
+        for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story" / act)) {
+            if (e.path().extension() == ".cpp") sources.push_back(e.path());
+        }
+    }
+    for (const auto& path : sources) {
         ++files;
-        std::ifstream f(e.path());
+        std::ifstream f(path);
         std::string l;
         for (int n = 1; std::getline(f, l); ++n) {
             if (l.rfind("//", 0) == 0 || l.find("KN_SANDBOX") != std::string::npos) continue;
-            if (std::regex_search(l, stale)) ADD_FAILURE() << e.path().string() << ":" << n << ": a picture of the old frame: " << l;
+            if (std::regex_search(l, stale)) ADD_FAILURE() << path.string() << ":" << n << ": a picture of the old frame: " << l;
             for (std::sregex_iterator it(l.begin(), l.end(), str), end; it != end; ++it) {
                 std::string text = (*it)[1];
                 for (size_t p; (p = text.find("без зонта")) != std::string::npos;) text.erase(p, 9);
                 std::smatch m;
                 if (std::regex_search(text, m, bad)) {
-                    ADD_FAILURE() << e.path().string() << ":" << n << ": «" << m.str() << "» belongs to the dream/umbrella frame of v3: " << text;
+                    ADD_FAILURE() << path.string() << ":" << n << ": «" << m.str() << "» belongs to the dream/umbrella frame of v3: " << text;
                 }
             }
         }
@@ -212,14 +218,17 @@ TEST(Endings, EpiloguesShowWhatBecameOfThem) {
     namespace fs = std::filesystem;
     fs::path root = fs::current_path();
     while (!fs::is_directory(root / "story" / "src") && root != root.root_path()) root = root.parent_path();
-    for (const char* name : { "EpilogueBaby.cpp", "EpilogueJumpNika.cpp", "EpilogueJumpYara.cpp", "EpiloguePaw.cpp" }) {
-        std::ifstream f(root / "story" / "src" / "story" / "ch7" / name);
+    const auto endings = root / "story" / "src" / "story" / "99_endings";
+    for (const char* name : { "baby/EpilogueBaby.cpp", "jump_nika/EpilogueJumpNika.cpp", "jump_yara/EpilogueJumpYara.cpp", "paw/EpiloguePaw.cpp" }) {
+        std::ifstream f(endings / name);
+        ASSERT_TRUE(f) << endings / name;
         std::stringstream ss;
         ss << f.rdbuf();
         EXPECT_NE(ss.str().find("epWhatBecame"), std::string::npos) << name;
     }
-    for (const char* name : { "EpilogueSkull.cpp" }) {
-        std::ifstream f(root / "story" / "src" / "story" / "ch7" / name);
+    for (const char* name : { "skull/EpilogueSkull.cpp" }) {
+        std::ifstream f(endings / name);
+        ASSERT_TRUE(f) << endings / name;
         std::stringstream ss;
         ss << f.rdbuf();
         EXPECT_EQ(ss.str().find("epWhatBecame"), std::string::npos) << name << ": the credits only";

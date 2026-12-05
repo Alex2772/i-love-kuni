@@ -7,7 +7,7 @@
 #include <kn/Director.h>
 #include <kn/Registry.h>
 #include <story/Entry.h>
-#include <story/ch6/Scenes.h>
+#include <story/04_crisis/01_crisis/Scenes.h>
 
 #include <algorithm>
 #include <filesystem>
@@ -22,12 +22,22 @@ namespace {
 
 namespace fs = std::filesystem;
 
-fs::path ch6Dir() {
+/// The scenes of chapter 6 and interlude V: the whole act «04_crisis» and the cabinet.
+std::vector<fs::path> ch6Sources() {
     for (fs::path p = fs::current_path();; p = p.parent_path()) {
-        if (fs::is_directory(p / "story" / "src" / "story" / "ch6")) return p / "story" / "src" / "story" / "ch6";
+        const auto story = p / "story" / "src" / "story";
+        if (fs::is_directory(story / "04_crisis")) {
+            std::vector<fs::path> r;
+            for (const auto& dir : { story / "04_crisis", story / "03_memory" / "05_cabinet" }) {
+                for (const auto& e : fs::recursive_directory_iterator(dir)) {
+                    if (e.path().extension() == ".cpp") r.push_back(e.path());
+                }
+            }
+            return r;
+        }
         if (p == p.root_path()) break;
     }
-    ADD_FAILURE() << "story/src/story/ch6 not found above " << fs::current_path();
+    ADD_FAILURE() << "story/src/story/04_crisis not found above " << fs::current_path();
     return {};
 }
 
@@ -52,14 +62,13 @@ kn::Scene<> walkChapter6() {
 /// «Один раз. Второй.» is a numeral and stays). The doc says it in one line: «Второй нет».
 TEST(Ch6, TheSecondIsGone) {
     const std::regex second(R"re("[^"]*Втор(ая|ую)\b[^"]*")re");
-    for (const auto& e : fs::directory_iterator(ch6Dir())) {
-        if (e.path().extension() != ".cpp") continue;
-        std::ifstream f(e.path());
+    for (const auto& path : ch6Sources()) {
+        std::ifstream f(path);
         size_t n = 0;
         for (std::string l; std::getline(f, l);) {
             ++n;
             if (const auto c = l.find("//"); c != std::string::npos && l.find('"') > c) continue;
-            EXPECT_FALSE(std::regex_search(l, second)) << e.path().string() << ":" << n << ": the Second is gone in v4: " << l;
+            EXPECT_FALSE(std::regex_search(l, second)) << path.string() << ":" << n << ": the Second is gone in v4: " << l;
         }
     }
 }
@@ -68,14 +77,13 @@ TEST(Ch6, TheSecondIsGone) {
 /// (the signatures keep the parameter until Start.cpp passes the edge instead).
 TEST(Ch6, DoesNotReadTheRemovedInterludeIV) {
     const std::regex reads(R"re(\binv4\s*[.]|inv4::)re");
-    for (const auto& e : fs::directory_iterator(ch6Dir())) {
-        if (e.path().extension() != ".cpp") continue;
-        std::ifstream f(e.path());
+    for (const auto& path : ch6Sources()) {
+        std::ifstream f(path);
         size_t n = 0;
         for (std::string l; std::getline(f, l);) {
             ++n;
             if (const auto c = l.find("//"); c != std::string::npos && l.find('"') > c) continue;
-            EXPECT_FALSE(std::regex_search(l, reads)) << e.path().string() << ":" << n << ": reads interlude IV, which v4 replaced: " << l;
+            EXPECT_FALSE(std::regex_search(l, reads)) << path.string() << ":" << n << ": reads interlude IV, which v4 replaced: " << l;
         }
     }
 }

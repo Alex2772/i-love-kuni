@@ -182,9 +182,9 @@ Scene<> herRoom(const ch7::Meow& meow) {
     co_await nika(Say { .text = "нет. это говно.", .at = Point { 0.125f, 0.625f }, .width = 0.15f, .tailAt = Point { 0.275f, 0.425f } });
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::one_shirt::nika_noodles_him, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "это классика.", .at = Point { 0.82f, 0.12f }, .tailAt = Point { 0.62f, 0.25f } });
-    co_await nika(Say { .text = "гость не выбирает.", .at = Point { 0.3f, 0.85f }, .width = 0.4f, .tailAt = Point { -0.05f, 0.9f } });   // her voice from the left, off his frame
+    co_await nika(Say { .text = "гость не выбирает.", .at = Point { 0.3f, 0.62f }, .width = 0.4f, .tailAt = Point { -0.05f, 0.75f } });   // her voice from the left, off his frame
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::one_shirt::nika_noodles_her, .focus = { 0.55f, 0.4f } });
-    co_await nika(Say { .text = "…странно. без дискорда.", .kind = BubbleKind::WHISPER, .at = Point { 0.275f, 0.775f }, .width = 0.36f, .tailAt = Point { 0.4375f, 0.55f } });
+    co_await nika(Say { .text = "…странно. без дискорда.", .kind = BubbleKind::WHISPER, .at = Point { 0.275f, 0.86f }, .width = 0.36f, .tailAt = Point { 0.4375f, 0.55f } });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::one_shirt::nika_noodles_poke, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "лага не хватает.", .at = Point { 0.9176f, 0.275f }, .width = 0.16f, .tailAt = Point { 0.8125f, 0.3625f } });
     co_await sfx("тык", Point { 0.1851f, 0.9f });   // her elbow

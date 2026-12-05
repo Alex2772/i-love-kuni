@@ -517,13 +517,24 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - papik: 0.37 0.38
 - screen: 0.48 0.41 0.12 0.12
 
+### phone_room_night
+Ночь, его комната: его рука с iPhone 15 Pro, размыто за ней кровать и стол с двумя мониторами (чаты Барсука/Ники и «пропущенные» после прогулки).
+- purpose: прежний `invitation/phone_hand` показывал диван и лампу, а не его комнату (ревью читателя «Домоседа»)
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: 05_beforeparty/01_invitation/phone_hand docs/locations/apartment/apartment.webp docs/characters/owner/papik-irl-full.png
+- prompt: {IRL7} {KAWAII7} The same black smartphone as in the first image, held upright in the centre of the frame in the same place and size by his LEFT hand, screen facing the viewer straight-on, {BLANKSCREEN}. The hand is a living human hand with natural warm light skin, the same skin tone as the young man in the third image (only his hand and wrist show, dark chestnut hair is not in the frame), visible knuckles and nails, a silver wristwatch on the wrist. Behind it, strongly out of focus, is HIS ROOM from the second image at night, taken from the same side: on the left the unmade bed with a dark blanket, on the right the dark desk with two monitors glowing cold blue and the black PC tower with blue fans. NO sofa, NO floor lamp, NO cat, NO window in the middle. The room's only light is the cold blue glow of the monitors. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.41 0.15 0.20 0.62
+- screen: 0.428 0.195 0.167 0.53
+
 ### phone_wed
-Среда вечером: его рука с телефоном (чат с Барсуком), вечерний свет, однушка размыта.
-- purpose: не ночной кадр phone_hand для дневного/вечернего чата
-- gen: edit 05_beforeparty/01_invitation/phone_hand
+Среда вечером: его рука с телефоном (чат с Барсуком), вечерний свет, его комната размыта.
+- purpose: не ночной кадр для вечернего чата
+- gen: edit phone_room_night
 - world: irl
 - time: evening
-- prompt: {EDIT_STYLE} Change only the light and the out-of-focus room: it is a calm early evening, soft warm golden-grey light from the window on the left, no city lights, the monitor behind is off and dark, a plain sofa and the window. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, {BLANKSCREEN}. {HANDS} {NOTEXT} {IPHONE}
+- prompt: {EDIT_STYLE} {KAWAII7} Change only the light of the out-of-focus room: it is a calm early evening, soft warm golden-grey light from the window on the left, the monitors on the desk are off and dark, the bed and the desk stay exactly where they are. The walls stay plain solid-coloured walls, NO window, NO sky, NO clouds anywhere, the light is just a warm tint on the plain walls and the bed. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, {BLANKSCREEN}. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
 - screen: 0.428 0.195 0.167 0.53
 

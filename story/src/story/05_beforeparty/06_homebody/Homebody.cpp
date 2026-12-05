@@ -417,7 +417,7 @@ Scene<> backHome(bool moscow) {
     sound("buzz");
     co_await sfx("вжж", Point { 0.2f, 0.62f });   // the phone in his hands (the empty hallway, not on his hands)
     co_await papik(Say { .text = moscow ? "десять. бля." : "ой.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.25f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::phone_room_night, .focus = { 0.5f, 0.45f } });
     std::vector<kn::Notification> missed { { "Kuni~", "ты где" }, { "Kuni~", "приходи уже" } };
     if (moscow) missed.push_back({ "Ника", "ну и ладно" });
     screen(screens7::phone("23:06", missed));
@@ -500,7 +500,7 @@ Scene<> wednesdayChat() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::desk_noodles, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await beat();
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::phone_room_night, .focus = { 0.5f, 0.45f } });
     screen(screens7::messenger("Ника", { { "Ника", "чё делаешь" }, mine("работаю"), { "Ника", "как всегда" }, { "Ника", "у нас снег обещают. первый" } }));
     co_await papik(Say { .text = "у нас тоже.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.85f }, .width = 0.2f, .tailAt = Point { 0.6f, 0.6f } });
 }

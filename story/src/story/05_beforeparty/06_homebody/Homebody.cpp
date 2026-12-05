@@ -399,9 +399,9 @@ Scene<> kuniWaits() {
 Scene<> walkHome() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::walk_home, .focus = { 0.5f, 0.5f } });
-    co_await barsuk(Say { .text = "холодно, бля.", .at = Point { 0.5f, 0.1f }, .tailAt = Point { 0.3f, 0.45f } });
-    co_await papik(Say { .text = "ты сам вытащил.", .at = Point { 0.52f, 0.33f }, .width = 0.2f, .tailAt = Point { 0.43f, 0.5f } });
-    co_await barsuk(Say { .text = "и ещё вытащу.", .at = Point { 0.14f, 0.28f }, .tailAt = Point { 0.28f, 0.45f } });
+    co_await barsuk(Say { .text = "холодно, бля.", .at = Point { 0.5f, 0.1f }, .tailAt = Point { 0.3f, 0.52f } });
+    co_await papik(Say { .text = "ты сам вытащил.", .at = Point { 0.52f, 0.33f }, .width = 0.2f, .tailAt = Point { 0.41f, 0.53f } });
+    co_await barsuk(Say { .text = "и ещё вытащу.", .at = Point { 0.14f, 0.28f }, .tailAt = Point { 0.27f, 0.52f } });
     panel({ .rect = { 0.35f, 0.55f, 0.65f, 0.45f }, .bg = img::homebody::entrance_bye, .focus = { 0.55f, 0.45f } });
     co_await sfx("хлоп", Point { 0.62f, 0.68f });   // his hand on the shoulder
     co_await barsuk(Say { .text = "в пятницу чтоб был.", .at = Point { 0.85f, 0.12f }, .width = 0.25f, .tailAt = Point { 0.35f, 0.22f } });

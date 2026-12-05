@@ -259,10 +259,10 @@ Scene<> hoodBreak(Ledger& L, const Ch7Result& ch7) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::irina_break_close, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     if (std::holds_alternative<ch7::HoodJumped>(answer)) {
-        co_await irina(Say { .text = "засчитано.", .at = Point { 0.82f, 0.12f }, .tailAt = Point { 0.62f, 0.45f } });
+        co_await irina(Say { .text = "засчитано.", .at = Point { 0.82f, 0.12f }, .tailAt = Point { 0.76f, 0.26f } });
         co_await irina(Say { .text = "маленький, но прыжок. я с маленького бака начала.", .at = Point { 0.8f, 0.7f }, .join = true, .width = 0.3f, .tailAt = Point { 0.82f, 0.12f } });
     } else {
-        co_await irina(Say { .text = "нормально. я тоже не знала.", .at = Point { 0.82f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.45f } });
+        co_await irina(Say { .text = "нормально. я тоже не знала.", .at = Point { 0.82f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.76f, 0.26f } });
         co_await irina(Say { .text = "знала только, где не хочу.", .at = Point { 0.8f, 0.7f }, .join = true, .width = 0.26f, .tailAt = Point { 0.82f, 0.12f } });
     }
     // how the jump looked from inside: the lift and the knee, or thirty-four drafts in her notes

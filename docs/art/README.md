@@ -52,6 +52,16 @@
                                        долг (чёлка вместо Dynamic Island) — story/tests/phone_model_debt.txt
 ```
 
+## Макросы для всех доков
+
+Макросы этого раздела видны в каждом доке (`generate.py` читает только `- define` между этим заголовком и следующим);
+`- define` в самом доке с тем же именем главнее.
+
+- define QUICK_EDIT: A small correction of a finished picture, the first image. Keep EVERYTHING in it exactly as it is: the same people, faces, eyes, hair, poses, hands, fingers, clothes, objects, background, light, colours, line art and art style, the same camera, framing and size; do not redraw, restyle, re-crop, clean up or improve anything. No text, no letters. Change ONLY this, and nothing else:
+
+«Быстрая правка» окна перерисовки (`--edit`, Shift+клик по панели) пишет картинку как `gen: edit <id>_eN` с промптом
+`{QUICK_EDIT} <что поменять>`: прежняя картинка становится основой `<id>_eN` в `art/base/`.
+
 ## Канон: референсы персонажей и мест
 
 Соседние картинки обязаны состыковываться: окно, камин, дверь, лестница стоят на тех же местах, персонаж выглядит
@@ -118,6 +128,29 @@ python3 -I tools/art/generate.py --adopt prologue/city     # принять уж
 
 SDXL работает локально (`localhost:7860`), OpenRouter — по ключу `OPENROUTER_API_KEY`. В окружении есть
 `HTTP_PROXY`: скрипт сам ставит `no_proxy` для localhost.
+
+## Комната с нового ракурса: 3D-болванка в Blender
+
+Gemini не двигает камеру: на «тот же кадр, но с кровати» он рисует комнату заново и расставляет мебель как
+попало. Камеру и места вещей задаёт 3D-сцена `art/blockout/<комната>.blend` (мебель из простых деталей,
+текстуры из `art/blockout/textures/`, ночной свет, контуры Freestyle), Gemini только рисует по её рендеру.
+
+- `.blend` — правда о комнате: вещи, дверь (`door_hinge`, поворот по Z), камеры двигают руками в Blender и
+  сохраняют. `tools/art/blockout/build_nika_room.py` собрал квартиру Ники один раз: комнату по раскладке автора,
+  прихожую по `ch7/nika_hall_shoes`, кухню по `ch7/nika_kitchen_moscow` (камеры `cam_hall_shoes`, `cam_kitchen`
+  повторяют эти кадры). Повторный запуск затрёт ручные правки.
+- Рендер с камеры (`-` — активная) и легенда «слева/посередине/справа: что это» из свойства `what` объектов:
+  ```
+  flatpak run --filesystem=$PWD org.blender.Blender -b $PWD/art/blockout/nika_room.blend \
+      --python $PWD/tools/art/blockout/render.py -- cam_enter /tmp/shot.png
+  ```
+  Пути абсолютные: flatpak не видит относительных.
+- Gemini: первая картинка — канонная панель комнаты, ПОСЛЕДНЯЯ — рендер; промпт «нарисуй вторую в стиле первой,
+  камеру и место каждой вещи не трогать» и легенда из `shot.txt`. Без легенды он путает ящики (стул ↔ тумбочка).
+  Рендер последним: flash (по умолчанию) с рендером первым 2 раза из 2 рисовала комнату с другого места, с рендером
+  последним 3 из 3 держала его камеру (один раз чуть съехала). `google/gemini-3-pro-image` и
+  `google/gemini-nano-banana-2.1` держат камеру и с рендером первым — если flash съезжает, взять их.
+- Персонажей и позы (ноги на кровати и т.п.) ставят простыми фигурами в ту же сцену и называют в промпте.
 
 ## Панель с объектом внимания
 

@@ -18,6 +18,7 @@ regenerating anything.
     python3 -I tools/art/generate.py --lint           # text vs `- shows:` and banned prompt phrases (README `- ban:`)
 """
 import argparse
+import datetime
 import fcntl
 import json
 import os
@@ -50,107 +51,130 @@ LOCAL_ENV = dict(os.environ, no_proxy="localhost,127.0.0.1", NO_PROXY="localhost
 
 # ------------------------------------------------------------------------------------------------------ parsing
 
-def parse_docs():
-    """{id: spec}. spec: gen ('sdxl'|'edit'), cutout, width, height, seed, source, prompt, avoid, anchors, doc."""
+EDITABLE = ("gen", "refs", "prompt")   # what the in-game redraw window (`--entry`, `--try`, `--accept`) may change
+
+
+def parse_docs(overrides=None):
+    """{id: spec}. spec: gen ('sdxl'|'edit'), cutout, width, height, seed, source, prompt, avoid, anchors, doc.
+    `overrides`: {id: {key: raw value}} for EDITABLE keys, read instead of what the doc says (a redraw on trial)."""
+    overrides = overrides or {}
     images = {}
+    shared = shared_defines()
     for md in sorted(DOCS.glob("*.md")):
         if md.name == "README.md":
             continue
-        defines, cur = {}, None
-        for n, line in enumerate(md.read_text().splitlines(), 1):
+        defines, cur = dict(shared), None
+
+        def close(cur, where):
+            # an override of a key the entry does not have yet (`refs` of an `edit`)
+            for key, val in overrides.get(cur["id"], {}).items() if cur else ():
+                if key not in cur["raw"]:
+                    field(cur, key, val, where)
+
+        def field(cur, key, val, where):
+            val = overrides.get(cur["id"], {}).get(key, val)
+            if key in EDITABLE:
+                cur["raw"][key] = val
+            if key == "gen":
+                parse_gen(cur, val, where)
+                if cur.get("source"):
+                    cur["source"] = qualify(cur["source"], md)
+            elif key == "prompt":
+                cur["prompt"] = val
+            elif key == "negative":
+                cur["negative"] = val
+            elif key == "refs":
+                cur["refs"] = [qualify(r, md) for r in val.split()]
+            elif key == "frozen":
+                # a hand-picked/hand-drawn file (a copy of a repo reference): never remade from the prompt, not in spec
+                cur["frozen"] = val
+            elif key in ("avoid", "censor"):
+                # censor: nudity, painted black by the engine with «Цензурировать наготу»; layout, not spec
+                for box in filter(None, (b.strip() for b in val.split(";"))):
+                    nums = [float(x) for x in box.split()]
+                    if len(nums) != 4:
+                        sys.exit(f"{where}: {key} box needs x y w h, got {box!r}")
+                    cur[key].append(nums)
+            elif key == "shows":
+                # what the panel text claims and the picture must show; checked by eye (`--review`), linted
+                # against the story text (`--lint`); not part of the spec, so it never makes an image stale
+                cur["shows"] = [x.strip().lower() for x in val.split(",") if x.strip()]
+            elif key == "time":
+                # time of day of the picture (morning|day|evening|night, none = no light cue), read by ArtContinuityTest; not in spec
+                if val not in ("morning", "day", "evening", "night", "none"):
+                    sys.exit(f"{where}: time is morning|day|evening|night|none")
+                cur["time"] = val
+            elif key == "world":
+                # house (Kuni's world) | irl, read by ArtContinuityTest: one page never mixes them; not in spec
+                if val not in ("house", "irl"):
+                    sys.exit(f"{where}: world is house|irl")
+                cur["world"] = val
+            elif key == "outfit":
+                # `outfit: hidden` = Kuni's clothes are not in the picture: no `_conf` twin (her own look) needed
+                if val != "hidden":
+                    sys.exit(f"{where}: outfit is hidden")
+                cur["outfit"] = val
+            elif key == "hair":
+                # `hair: hidden` = Kuni's hair ends are not in the picture, so no PINK_HAIR twin is needed
+                # (ArtContinuityTest.PinkHairTwins); not in spec
+                if val != "hidden":
+                    sys.exit(f"{where}: hair is hidden")
+                cur["hair"] = val
+            elif key == "irina_look":
+                # `irina_look: hidden` = Irina is in the picture, but not her hair or clothes (eyes in a mirror):
+                # no {IRINA} needed (story/tests/IrinaLookTest.cpp); not in spec
+                if val != "hidden":
+                    sys.exit(f"{where}: irina_look is hidden")
+                cur["irina_look"] = val
+            elif key == "bell":
+                # `bell: none` = Kuni's choker in the picture has no bell; a line that rings it may not be shown
+                # over it (story/tests/EdgeTest.cpp TheBellRingsOnlyOverAPictureWithTheBell); not in spec
+                if val != "none":
+                    sys.exit(f"{where}: bell is none")
+                cur["bell"] = val
+            elif key == "phone":
+                # `phone: other` = the phone in the picture is not Kuni's or Papik's; `phone: none` = the prompt names a
+                # phone that is not in the picture. Else a prompt that names a phone needs {IPHONE}
+                # (story/tests/PhoneModelTest.cpp); not in spec
+                if val not in ("other", "none"):
+                    sys.exit(f"{where}: phone is other|none")
+                cur["phone"] = val
+            elif key in ("has", "needs"):
+                # continuity facts read by story/tests/ArtContinuityTest.cpp, never part of the spec:
+                # `has: cat` = a cat is drawn in it; `needs: deck` = shows what is introduced by ch?/deck
+                cur[key] = val.split()
+            elif key == "purpose":
+                # why the reader needs this panel (docs/STORY_API.md «Панель с объектом внимания»); not in spec
+                cur["purpose"] = val
+            elif key == "screen":
+                nums = [float(x) for x in val.split()]
+                if len(nums) not in (4, 5):
+                    sys.exit(f"{where}: screen needs x y w h [angle]")
+                cur["screen"] = nums
+            else:
+                nums = val.split()
+                if len(nums) != 2:
+                    sys.exit(f"{where}: unknown key {key!r} (an anchor needs `x y`)")
+                cur["anchors"][key] = [float(x) for x in nums]
+
+        lines = md.read_text().splitlines()
+        for n, line in enumerate(lines, 1):
             where = f"{md.relative_to(ROOT)}:{n}"
             if m := re.match(r"^- define (\w+):\s*(.+)$", line):
                 defines[m.group(1)] = m.group(2).strip()
             elif m := re.match(r"^### `?(\w+)`?\s*$", line):
+                close(cur, where)
                 img_id = f"{md.stem}/{m.group(1)}"
                 if img_id in images:
                     sys.exit(f"{where}: duplicate image {img_id}")
-                cur = images[img_id] = {"id": img_id, "doc": where, "avoid": [], "censor": [], "anchors": {}, "defines": defines}
+                cur = images[img_id] = {"id": img_id, "doc": where, "md": md, "avoid": [], "censor": [], "anchors": {},
+                                        "defines": defines, "raw": {}}
             elif line.startswith("#"):
+                close(cur, where)
                 cur = None
             elif cur is not None and (m := re.match(r"^- (\w+):\s*(.*)$", line)):
-                key, val = m.group(1), m.group(2).strip()
-                if key == "gen":
-                    parse_gen(cur, val, where)
-                    if cur.get("source"):
-                        cur["source"] = qualify(cur["source"], md)
-                elif key == "prompt":
-                    cur["prompt"] = val
-                elif key == "negative":
-                    cur["negative"] = val
-                elif key == "refs":
-                    cur["refs"] = [qualify(r, md) for r in val.split()]
-                elif key == "frozen":
-                    # a hand-picked/hand-drawn file (a copy of a repo reference): never remade from the prompt, not in spec
-                    cur["frozen"] = val
-                elif key in ("avoid", "censor"):
-                    # censor: nudity, painted black by the engine with «Цензурировать наготу»; layout, not spec
-                    for box in filter(None, (b.strip() for b in val.split(";"))):
-                        nums = [float(x) for x in box.split()]
-                        if len(nums) != 4:
-                            sys.exit(f"{where}: {key} box needs x y w h, got {box!r}")
-                        cur[key].append(nums)
-                elif key == "shows":
-                    # what the panel text claims and the picture must show; checked by eye (`--review`), linted
-                    # against the story text (`--lint`); not part of the spec, so it never makes an image stale
-                    cur["shows"] = [x.strip().lower() for x in val.split(",") if x.strip()]
-                elif key == "time":
-                    # time of day of the picture (morning|day|evening|night, none = no light cue), read by ArtContinuityTest; not in spec
-                    if val not in ("morning", "day", "evening", "night", "none"):
-                        sys.exit(f"{where}: time is morning|day|evening|night|none")
-                    cur["time"] = val
-                elif key == "world":
-                    # house (Kuni's world) | irl, read by ArtContinuityTest: one page never mixes them; not in spec
-                    if val not in ("house", "irl"):
-                        sys.exit(f"{where}: world is house|irl")
-                    cur["world"] = val
-                elif key == "outfit":
-                    # `outfit: hidden` = Kuni's clothes are not in the picture: no `_conf` twin (her own look) needed
-                    if val != "hidden":
-                        sys.exit(f"{where}: outfit is hidden")
-                    cur["outfit"] = val
-                elif key == "hair":
-                    # `hair: hidden` = Kuni's hair ends are not in the picture, so no PINK_HAIR twin is needed
-                    # (ArtContinuityTest.PinkHairTwins); not in spec
-                    if val != "hidden":
-                        sys.exit(f"{where}: hair is hidden")
-                    cur["hair"] = val
-                elif key == "irina_look":
-                    # `irina_look: hidden` = Irina is in the picture, but not her hair or clothes (eyes in a mirror):
-                    # no {IRINA} needed (story/tests/IrinaLookTest.cpp); not in spec
-                    if val != "hidden":
-                        sys.exit(f"{where}: irina_look is hidden")
-                    cur["irina_look"] = val
-                elif key == "bell":
-                    # `bell: none` = Kuni's choker in the picture has no bell; a line that rings it may not be shown
-                    # over it (story/tests/EdgeTest.cpp TheBellRingsOnlyOverAPictureWithTheBell); not in spec
-                    if val != "none":
-                        sys.exit(f"{where}: bell is none")
-                    cur["bell"] = val
-                elif key == "phone":
-                    # `phone: other` = the phone in the picture is not Kuni's or Papik's; `phone: none` = the prompt names a
-                    # phone that is not in the picture. Else a prompt that names a phone needs {IPHONE}
-                    # (story/tests/PhoneModelTest.cpp); not in spec
-                    if val not in ("other", "none"):
-                        sys.exit(f"{where}: phone is other|none")
-                    cur["phone"] = val
-                elif key in ("has", "needs"):
-                    # continuity facts read by story/tests/ArtContinuityTest.cpp, never part of the spec:
-                    # `has: cat` = a cat is drawn in it; `needs: deck` = shows what is introduced by ch?/deck
-                    cur[key] = val.split()
-                elif key == "purpose":
-                    # why the reader needs this panel (docs/STORY_API.md «Панель с объектом внимания»); not in spec
-                    cur["purpose"] = val
-                elif key == "screen":
-                    nums = [float(x) for x in val.split()]
-                    if len(nums) not in (4, 5):
-                        sys.exit(f"{where}: screen needs x y w h [angle]")
-                    cur["screen"] = nums
-                else:
-                    nums = val.split()
-                    if len(nums) != 2:
-                        sys.exit(f"{where}: unknown key {key!r} (an anchor needs `x y`)")
-                    cur["anchors"][key] = [float(x) for x in nums]
+                field(cur, m.group(1), m.group(2).strip(), where)
+        close(cur, f"{md.relative_to(ROOT)}:{len(lines)}")
     for img in images.values():
         if "gen" not in img or "prompt" not in img:
             sys.exit(f"{img['doc']}: {img['id']} needs `gen` and `prompt`")
@@ -171,7 +195,38 @@ def parse_docs():
                     sys.exit(f"{img['doc']}: {img['id']} refers to missing file {ref}")
             elif ref not in images:
                 sys.exit(f"{img['doc']}: {img['id']} refers to unknown image {ref}")
+    inherit_twin_layout(images)
     return images
+
+
+SHARED_DEFINES = "## Макросы для всех доков"
+
+
+def shared_defines():
+    """The macros of every doc: the `- define` lines of README's SHARED_DEFINES section ({QUICK_EDIT})."""
+    defines, inside = {}, False
+    for line in README.read_text().splitlines():
+        if line.startswith("## "):
+            inside = line.strip() == SHARED_DEFINES
+        elif inside and (m := re.match(r"^- define (\w+):\s*(.+)$", line)):
+            defines[m.group(1)] = m.group(2).strip()
+    return defines
+
+
+def inherit_twin_layout(images):
+    """A `_pink` twin (pink hair ends after the cabinet) is an edit of its source with the same geometry: the screen,
+    the zones to keep free, the head anchors and the censor boxes of the source hold for it. A field the twin's entry
+    does not set is taken from the source, so a twin written without `- screen:` still gets its screen
+    (ch7/k_alone_send_pink lost the phone screen that way, author 2026-12-04)."""
+    for img in images.values():
+        base = images.get(img["id"][:-len("_pink")]) if img["id"].endswith("_pink") else None
+        if not base or img.get("gen") != "edit" or img.get("source") != base["id"]:
+            continue
+        if "screen" not in img and "screen" in base:
+            img["screen"] = base["screen"]
+        for key in ("avoid", "anchors", "censor"):
+            if not img[key] and base[key]:
+                img[key] = base[key]
 
 
 def is_file_ref(name):
@@ -333,11 +388,14 @@ def aspect_for(w, h):
     return min(ratios, key=lambda k: abs(ratios[k] - w / h))
 
 
-def generate(img, images, used):
+def generate(img, images, used, dst=None):
+    """Draws `img` into its place (data/img or art/base) and records the spec it was made from; a `dst` given (a trial
+    of the redraw window, `--try`) gets the picture alone, nothing else changes."""
+    trial = dst is not None
     if img.get("frozen"):
         sys.exit(f"{img['id']} is frozen ({img['frozen']}): it is a hand-made file, do not regenerate; "
                  f"edit it by hand or through a new `edit` image")
-    dst = path_of(img["id"], used)
+    dst = dst or path_of(img["id"], used)
     dst.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         if img["gen"] == "sdxl":
@@ -395,7 +453,8 @@ def generate(img, images, used):
             if res.returncode != 0 or not out.exists():
                 raise RuntimeError(f"openrouter failed for {img['id']}:\n{res.stderr or res.stdout}")
             to_webp(out, dst, img["cutout"], size=(w, h))
-    write_meta(dst, {"spec": spec_of(img, images)})
+    if not trial:
+        write_meta(dst, {"spec": spec_of(img, images)})
     print(f"    -> {dst.relative_to(ROOT)}", flush=True)
 
 
@@ -536,6 +595,64 @@ def review(img_id, images):
 
 # ------------------------------------------------------------------------------------------------------ main
 
+# ------------------------------------------------------------------------------------------------------ redraw window
+# `--edit` of the game (engine/src/kn/ui/RedrawDialog.cpp): Shift+click on a panel shows its entry (`--entry`),
+# draws a trial with the prompt and refs typed there (`--try`, into art/try/, nothing else touched), and on «Заменить»
+# writes them into the doc and puts the trial in place of the picture (`--accept`).
+
+TRY_DIR = ROOT / "art" / "try"
+
+
+def try_path(img_id):
+    return TRY_DIR / f"{img_id}.webp"
+
+
+def entry_json(img, images, used):
+    raw = img["raw"]
+    refs = img["refs"] if img["gen"] not in ("edit", "closeup") else [img["source"], *img["refs"]]
+    return {
+        "id": img["id"],
+        "doc": img["doc"],
+        "gen": raw.get("gen", ""),
+        "prompt": raw.get("prompt", ""),
+        "refs": raw.get("refs", ""),
+        "expanded": img["prompt"],
+        "frozen": img.get("frozen", ""),
+        "path": str(path_of(img["id"], used)),
+        "inputs": [{"name": r, "path": str(original_of(r, used))} for r in refs],
+    }
+
+
+def set_fields(img, fields):
+    """Writes `fields` ({key: raw value}, EDITABLE keys) into the entry of `img` in its doc; a key it lacks goes before
+    its prompt. Single-line values: a doc field is one line."""
+    md = img["md"]
+    lines = md.read_text().split("\n")
+    start = int(img["doc"].rsplit(":", 1)[1]) - 1
+    end = next((k for k in range(start + 1, len(lines)) if lines[k].startswith("#")), len(lines))
+    for key, val in fields.items():
+        val = " ".join(val.split())
+        at = next((k for k in range(start + 1, end) if re.match(rf"^- {key}:", lines[k])), None)
+        if at is not None and val:
+            lines[at] = f"- {key}: {val}"
+            continue
+        if at is not None:   # emptied: the key goes away
+            del lines[at]
+            end -= 1
+            continue
+        if not val:
+            continue
+        before = next(k for k in range(start + 1, end) if lines[k].startswith("- prompt:"))
+        lines.insert(before, f"- {key}: {val}")
+        end += 1
+    md.write_text("\n".join(lines))
+
+
+def overrides_of(a):
+    fields = {k: getattr(a, k) for k in EDITABLE if getattr(a, k) is not None}
+    return {a.ids[0]: {k: " ".join(v.split()) for k, v in fields.items()}} if fields else {}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("ids", nargs="*", help="only these image ids")
@@ -544,8 +661,21 @@ def main():
     p.add_argument("--adopt", action="store_true", help="mark existing files of `ids` as up to date")
     p.add_argument("--review", metavar="ID", help="print the self-review sheet of one image")
     p.add_argument("--lint", action="store_true", help="check story text against `- shows:` and README bans")
+    p.add_argument("--entry", action="store_true", help="print the entry of one id as JSON (the redraw window)")
+    p.add_argument("--try", dest="trial", action="store_true",
+                   help="draw one id into art/try/<id>.webp, with --gen/--refs/--prompt instead of its doc's")
+    p.add_argument("--accept", action="store_true",
+                   help="write --gen/--refs/--prompt into the doc of one id and put art/try/<id>.webp in its place")
+    p.add_argument("--quick", action="store_true",
+                   help="with --try/--accept and --prompt: a quick edit of one picture, everything else kept")
+    for key in EDITABLE:
+        p.add_argument(f"--{key}", help=f"the entry's `- {key}:` (with --try / --accept)")
     a = p.parse_args()
 
+    if a.entry or a.trial or a.accept:
+        if len(a.ids) != 1:
+            sys.exit("--entry, --try and --accept take one id")
+        return quick(a) if a.quick and not a.entry else redraw(a)
     images = parse_docs()
     if a.review:
         if a.review not in images:
@@ -592,6 +722,124 @@ def main():
             print("all images are up to date")
     for img in images.values():
         write_layout(img, used)
+
+
+def redraw(a):
+    img_id = a.ids[0]
+    overrides = overrides_of(a)
+    images = parse_docs(overrides)
+    if img_id not in images:
+        sys.exit(f"unknown image id: {img_id}")
+    img = images[img_id]
+    used = game_ids(Path(a.binary))
+    if a.entry:
+        print(json.dumps(entry_json(img, images, used), ensure_ascii=False))
+        return
+    if a.trial:
+        try_path(img_id).unlink(missing_ok=True)
+        generate(img, images, used, dst=try_path(img_id))
+        return
+    trial = try_path(img_id)
+    if not trial.exists():
+        sys.exit(f"{trial.relative_to(ROOT)} does not exist: --try first")
+    set_fields(img, overrides.get(img_id, {}))
+    images = parse_docs()   # the doc as written: what the spec of the picture is
+    dst = path_of(img_id, used)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    trial.replace(dst)
+    write_meta(dst, {**read_meta(dst), "spec": spec_of(images[img_id], images)})
+    write_layout(images[img_id], used)
+    print(f"accepted {dst.relative_to(ROOT)}")
+
+
+# ------------------------------------------------------------------------------------------------------ quick edit
+# «Быстрая правка» of the redraw window: the picture as it is, changed only where asked (the colour of the socks). The
+# trial is an edit of the current file; accepted, the current picture becomes the base `<id>_eN` (art/base) and the
+# entry of `<id>` turns into `gen: edit <id>_eN` with the prompt `{QUICK_EDIT} <what>`: every later run makes it the same
+# way, and the pictures drawn from `<id>` (its pink twin) see it as changed.
+
+QUICK_KEEP = ("gen", "refs", "prompt", "frozen")   # the keys of the entry the quick edit does not carry over
+
+
+def quick_try_path(img_id):
+    """Apart from the trial of a full redraw: the two tabs of the window keep their own trials."""
+    return TRY_DIR / f"{img_id}.quick.webp"
+
+
+def quick_prompt(text):
+    return f"{{QUICK_EDIT}} {' '.join(text.split())}"
+
+
+def quick_image(img, text):
+    """The quick edit of `img` as an image spec: an edit of its own file."""
+    prompt = re.sub(r"\{(\w+)\}", lambda m: shared_defines().get(m.group(1), m.group(0)), quick_prompt(text))
+    return {"id": img["id"], "gen": "edit", "source": img["id"], "cutout": img.get("cutout", False), "refs": [],
+            "prompt": prompt}
+
+
+def free_base_id(img_id, images):
+    n = 1
+    while f"{img_id}_e{n}" in images:
+        n += 1
+    return f"{img_id}_e{n}"
+
+
+def rebase_entry(img, base_id, text):
+    """In the doc: the entry of `img` is renamed to `base_id`, and a new entry of `img` follows it: the same keys but
+    gen/refs/prompt, drawn as an edit of the base."""
+    md = img["md"]
+    lines = md.read_text().split("\n")
+    start = int(img["doc"].rsplit(":", 1)[1]) - 1
+    end = next((k for k in range(start + 1, len(lines)) if lines[k].startswith("#")), len(lines))
+    while end > start + 1 and not lines[end - 1].strip():
+        end -= 1
+    short, base_short = img["id"].split("/", 1)[1], base_id.split("/", 1)[1]
+    entry = lines[start + 1:end]
+    lines[start] = f"### {base_short}"
+    carried = [l for l in entry if not any(l.startswith(f"- {k}:") for k in QUICK_KEEP)]
+    note = f"Быстрая правка ({datetime.date.today().isoformat()}): {' '.join(text.split())}"
+    new = ["", f"### {short}", note, *[l for l in carried if l.startswith("- ")],
+           f"- gen: edit {base_short}{' cutout' if img.get('cutout') else ''}", f"- prompt: {quick_prompt(text)}"]
+    lines[end:end] = new
+    md.write_text("\n".join(lines))
+
+
+def quick(a):
+    img_id = a.ids[0]
+    images = parse_docs()
+    if img_id not in images:
+        sys.exit(f"unknown image id: {img_id}")
+    img = images[img_id]
+    used = game_ids(Path(a.binary))
+    if img_id not in used:
+        sys.exit(f"{img_id} is not a picture of the game: a quick edit changes what the game shows")
+    path = path_of(img_id, used)
+    if not path.exists():
+        sys.exit(f"{path.relative_to(ROOT)} does not exist: draw it first")
+    if original_of(img_id, used) != path:
+        sys.exit(f"{img_id} is censored (its original is in extras/): gemini refuses it, retouch it by hand")
+    if not (a.prompt or "").strip():
+        sys.exit("--quick needs --prompt: what to change")
+    trial = quick_try_path(img_id)
+    if a.trial:
+        trial.unlink(missing_ok=True)
+        generate(quick_image(img, a.prompt), images, used, dst=trial)
+        return
+    if not trial.exists():
+        sys.exit(f"{trial.relative_to(ROOT)} does not exist: --quick --try first")
+    base_id = free_base_id(img_id, images)
+    base = BASE_DIR / f"{base_id}.webp"
+    base.parent.mkdir(parents=True, exist_ok=True)
+    # the picture as it was and its spec become the base's: its entry is the same, so it is up to date as it is
+    path.replace(base)
+    if (spec := spec_file(path)).exists():
+        spec.replace(spec_file(base))
+    rebase_entry(img, base_id, a.prompt)
+    images = parse_docs()
+    trial.replace(path)
+    write_meta(path, {"spec": spec_of(images[img_id], images)})
+    write_layout(images[img_id], used)
+    print(f"accepted {path.relative_to(ROOT)} (the picture before it: {base.relative_to(ROOT)})")
 
 
 if __name__ == "__main__":

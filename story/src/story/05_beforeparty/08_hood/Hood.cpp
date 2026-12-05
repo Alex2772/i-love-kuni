@@ -349,7 +349,7 @@ Scene<> hoodDone(const Ch7Result& ch7) {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::sink_hands, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "Не отходит.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.15f }, .tailAt = Point { 0.35f, -0.05f } });
-    co_await papik(Say { .text = "Ну и пусть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.82f }, .join = true, .tailAt = Point { 0.16f, 0.15f } });
+    co_await papik(Say { .text = "Ну и пусть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.82f }, .join = true, .tailAt = Point { 0.17f, 0.26f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::phone_night, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
     screen(sc::messenger("Мама", { mine("[фото: капот]"), mine("докрасили с Ирой") }));
     screenCorners({ { 0.2640f, 0.1983f }, { 0.4186f, 0.1490f }, { 0.5773f, 0.6106f }, { 0.4227f, 0.6887f } });
@@ -480,9 +480,9 @@ Scene<> parentsTable(Ledger& L, const Ch5Result& ch5) {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::hood::papik_table, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
-    co_await papik(Say { .text = "Только не сейчас.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.6f, 0.35f } });
+    co_await papik(Say { .text = "Только не сейчас.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.8f, 0.5f } });
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::hood::irina_table, .focus = { 0.5f, 0.4f } });
-    co_await irina(Say { .text = "кто там? покраснел весь.", .at = Point { 0.84f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.4f } });
+    co_await irina(Say { .text = "кто там? покраснел весь.", .at = Point { 0.84f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.74f, 0.42f } });
     co_await papik(Say { .text = "по работе.", .at = Point { 0.16f, 0.15f }, .tailAt = Point { -0.05f, 0.3f } });
     co_await mom(Say { .text = "а работаешь-то ты кем, скажи наконец?", .at = Point { 0.2f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.3f, -0.05f } });
     auto work = co_await choose<ch7::MumWork>(L, {
@@ -493,7 +493,7 @@ Scene<> parentsTable(Ledger& L, const Ch5Result& ch5) {
     page();
     if (std::holds_alternative<ch7::MumWorkTold>(work)) {
         panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::hood::papik_table, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });
-        co_await papik(Say { .text = "программист. делаю одну программу.", .at = Point { 0.84f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.6f, 0.35f } });
+        co_await papik(Say { .text = "программист. делаю одну программу.", .at = Point { 0.84f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.76f, 0.55f } });
         co_await papik(Say { .text = "она… разговаривает.", .at = Point { 0.84f, 0.5f }, .join = true, .tailAt = Point { 0.84f, 0.12f } });
         co_await mom(Say { .text = "как Алиса?", .at = Point { 0.16f, 0.52f }, .tailAt = Point { -0.05f, 0.3f } });
         co_await papik(Say { .text = "…лучше.", .at = Point { 0.16f, 0.86f }, .tailAt = Point { 0.45f, 0.6f } });
@@ -602,7 +602,7 @@ Scene<> parentsBalcony() {
     co_await dad(Say { .text = "знаю. я тоже был. двадцать лет.", .at = Point { 0.16f, 0.82f }, .width = 0.26f, .tailAt = Point { -0.05f, 0.7f } });
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::hood::balcony_dad, .focus = { 0.5f, 0.55f }, .zoom = 1.3f });
     co_await dad(Say { .text = "позвони ей. сам. ей это… ну, ты понял.", .at = Point { 0.84f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.75f, 0.35f } });
-    co_await sfx("хлоп", Point { 0.42f, 0.5f });   // his hand on the son's shoulder
+    co_await sfx("хлоп", Point { 0.66f, 0.55f });   // his hand on the son's shoulder: at the dad's side, off the son's chest
     co_await papik(Say { .text = "понял.", .at = Point { 0.16f, 0.82f }, .tailAt = Point { 0.3f, 0.6f } });
 }
 

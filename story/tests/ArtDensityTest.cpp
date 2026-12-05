@@ -29,7 +29,10 @@
 
 #include "SharedWalk.h"
 
+#include <story/images/Ch6.h>
+
 #include <algorithm>
+#include <array>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -46,6 +49,14 @@ using kn::layout::REF_WIDTH;
 /// Pixels of the picture per pixel of the screen, below which the reader sees pixels (author 2026-11-18: 0.4 at first, 0.25 to start with). A full-width
 /// panel at zoom 1 of a 1216 px picture is ~0.59 on TARGET, the complained-about one 0.15.
 constexpr float MIN_DENSITY = 0.25f;
+
+/// Frames left soft on purpose, by their image id (any panel of them, wherever it moves).
+/// Author placed this crop deliberately, 2026-12-02 — do not regenerate or reframe (memory delta-cpp-hands-off):
+/// ch6/Delta.cpp, Kuni in the mirror, her close-ups are crops of the hand-retouched reflection and its pink twin.
+bool isDeliberateCrop(AStringView bg) {
+    const std::array crops = { story::img::ch6::delta_reflection.id, story::img::ch6::delta_reflection_pink.id };
+    return std::ranges::find(crops, bg) != crops.end();
+}
 
 /// MacBook Air 13" fullscreen, physical pixels.
 constexpr glm::vec2 TARGET { 2560, 1664 };
@@ -111,6 +122,7 @@ struct DensityCheck {
         if (page.panels.empty()) return {};
         const auto& p = page.panels.back();
         if (p.bg.empty() || p.checkedByAuthor()) return {};   // checked by the author's eye (Panel::checkedByAuthor)
+        if (isDeliberateCrop(p.bg)) return {};
         const auto where = shortOrigin(p.origin);
         if (where.empty()) return {};
         const auto size = kn::layout::imageFileSize(p.bg);

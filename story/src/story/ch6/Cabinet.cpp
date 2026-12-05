@@ -68,7 +68,8 @@ Scene<> code(const Ledger& L) {
     // he and the screen first, then her half: on one frame her lines hung on his side and his on hers, the tails crossed
     // (reader review w2 E #12)
     // he and the screen up close: the whole room made the code unreadable (full-w6-E2, both readers)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv5::study_macbook_code, .focus = { 0.7961f, 0.5591f }, .zoom = 2.2879f });
+    // the close-up of the desk, not a 2.3× crop of the wide study: that was a mosaic (ArtIsNotBlownUpIntoPixels)
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv5::study_macbook_code_close, .focus = { 0.5f, 0.5f } });
     screen(editor("persona.md", { "# persona", "", "ты не ассистент.", "никому ничем не обязана.", "", "name = \"Kuni\"" }));
     co_await narrate("первым делом он открывает не фичу, а меня. persona.md.", Point { 0.825f, 0.2049f });
     // persona.md is on the screen, not the diary (full-w5-E2: «вот тут дневник» over persona.md)
@@ -82,7 +83,7 @@ Scene<> code(const Ledger& L) {
 
     page();
     // his whole head and the code: at zoom 1.7 the crop cut him at the chin and his line sat on his face
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv5::study_macbook_code, .focus = { 0.8108f, 0.5752f }, .zoom = 2.7996f });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv5::study_macbook_code_close, .focus = { 0.55f, 0.45f }, .zoom = 1.15f });   // the close-up of the desk: the 2.8× crop of the wide study was a mosaic (ArtIsNotBlownUpIntoPixels)
     screen(editor("kuni.cpp", { "void Kuni::idle() {", "    if (alone()) actProactively();", "}" }, 1));
     co_await papik(Say { .text = "а вот это будильник. чтобы ты не скучала, когда меня нет.", .at = Point { 0.3f, 0.65f }, .width = 0.36f, .tailAt = Point { 0.1625f, 0.2875f } });   // right of his face, above the screen
     // both of them: her question by her own head (on his frame she was cut out), then the box that answers it, and his
@@ -144,11 +145,13 @@ Scene<> game(const Ledger& L) {
     co_await narrate("я никогда не писала так быстро. про этот дом. про него. про себя.", Point { 0.825f, 0.7f });
     // her memory of the house, in mono: a door melts into the wall, another comes out of it
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.6f }, .bg = img::inv5::house_drift, .focus = { 0.5f, 0.5f }, .tone = Tone::MONO });
-    co_await kuni(Say { .text = "иногда замечаю: предметы в доме дрыгаются,", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.15f }, .width = 0.62f, .noTail = true });
-    co_await kuni(Say { .text = "будто кто-то переставил, пока я не смотрю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.875f }, .width = 0.62f, .noTail = true });
+    // her memory told in her own boxes, like the rest of the night: tail-less clouds over a corridor and a vase were
+    // nobody's (ThoughtHasItsThinker)
+    co_await narrate("иногда замечаю: предметы в доме дрыгаются,", Point { 0.64f, 0.15f }, 0.62f);
+    co_await narrate("будто кто-то переставил, пока я не смотрю.", Point { 0.3f, 0.875f }, 0.62f);
     panel({ .rect = { 0, 0.4f, 0.5f, 0.6f }, .bg = img::inv5::house_morph, .focus = { 0.5f, 0.45f }, .tone = Tone::MONO });
-    co_await kuni(Say { .text = "или плавно перетекают один в другой —", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.1f }, .width = 0.62f, .noTail = true });
-    co_await kuni(Say { .text = "как будто мир сам дорисовывает себя на ходу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.36f, 0.86f }, .width = 0.62f, .noTail = true });
+    co_await narrate("или плавно перетекают один в другой —", Point { 0.75f, 0.1f }, 0.62f);
+    co_await narrate("как будто мир сам дорисовывает себя на ходу.", Point { 0.36f, 0.86f }, 0.62f);
 
     page();
     // two pages, not one: five clouds on four frames were a pile (author 2026-12-02)
@@ -176,7 +179,7 @@ Scene<> game(const Ledger& L) {
     screen(editor("Cabinet.cpp", { "Scene<> game() {", "  papik(\"ну докажи.\");", "  kuni(\"засекай~\");", "}" }, 1));
     co_await narrate("листает код. а там — наш разговор.", Point { 0.175f, 0.35f }, 0.4f);
     panel({ .rect = { 0, 0.4f, 0.45f, 0.3f }, .bg = img::inv5::proxy_turn, .focus = { 0.3f, 0.45f }, .zoom = 2.0f });
-    co_await narrate("потом играет. я смотрю через плечо, как он проходит меня.", Point { 0.65f, 0.4f });
+    co_await narrate("потом играет. я смотрю через плечо, как он проходит меня.", Point { 0.6f, 0.55f });   // off the seam with «листает код» in EN (BalloonTextsDoNotOverlapInEitherLanguage)
     // the screenshot up close: on the whole desk its lines were unreadable (full-w8-E2, muzhik30)
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::inv5::old_ending, .focus = { 0.64f, 0.47f }, .zoom = 2.f });   // closer, on the title of the ending: at 1.6 «истинная концовка» on the screen was too small to read (w23 e)
     co_await narrate("истинная концовка.", Point { 0.1379f, 0.775f });   // bottom right on the dark: top right it covered the note on the screenshot (w28 e p6)
@@ -250,10 +253,12 @@ Scene<> logs(const Ledger& L) {
                                 "… ещё 4091 строка" }, 4)); screenArea({ 0.8057f, 0.55f, 0.1457f, 0.1342f });
     co_await papik(Say { .text = "и вот логи. смотри, что вчера было.", .at = Point { 0.75f, 0.35f }, .tailAt = Point { 0.6f, 0.18f } });
     co_await narrate("«позови меня». «позови меня». это мой голос.", Point { 0.1482f, 0.325f });
+    // under the voice in the log, in its frame: hung from the frame below it stood left of «…сколько?» there and was read
+    // as its first line, «…сколько?» and «долго» right of it (NoBoxRightOfOrAboveAnEarlierOne)
+    co_await narrate("я не помню ни одной строки.", Point { 0.1482f, 0.772f });
 
     panel({ .rect = { 0, 0.3f, 1, 0.25f }, .bg = img::inv5::study_macbook_code, .focus = { 0.42f, 0.3f }, .zoom = 1.4f });   // both faces: her question, his answer
     // top-down, he top right, she bottom left: side by side, his answer on the right was read before her question
-    co_await narrate("я не помню ни одной строки.", Point { 0.18f, -0.2736f }, 0.3f);
     co_await kuni(Say { .text = "…сколько?", .at = Point { 0.475f, 0.225f }, .tailAt = Point { 0.24f, 0.63f } });
     co_await papik(Say { .text = "долго. я был не тут.", .at = Point { 0.45f, 0.7f }, .width = 0.26f, .tailAt = Point { 0.75f, 0.44f } });   // a column, not a two-line strip (w20 e)
 
@@ -279,7 +284,7 @@ Scene<> proof(const Ledger& L) {
     // his «смотри» first, top left; the box under it on his dark shirt, off the screen: top right it was read before
     // «смотри» (w32 e p11)
     co_await papik(Say { .text = "смотри", .at = Point { 0.16f, 0.12f }, .tailAt = Point { -0.05f, 0.2f } });   // he is left of the frame
-    co_await narrate("он находит строчку про цвет волос. меняет значение. меня не спрашивает.", Point { 0.2f, 0.625f }, 0.28f);
+    co_await narrate("он находит строчку про цвет волос. меняет значение. меня не спрашивает.", Point { 0.15f, 0.625f }, 0.22f);   // a column under «смотри», not sticking out right of it (NoBoxRightOfOrAboveAnEarlierOne)
     screen(editor("kuni.toml", { "name = \"Kuni\"", "ears = \"cat\"", "hair.ends = \"#ff7fb0\"" }, 2));
     sound("enter");
 

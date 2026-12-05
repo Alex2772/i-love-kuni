@@ -35,9 +35,21 @@ bool personsLine(const std::string& line) {
     return true;
 }
 
+/// Kuni's name in a chat (sender, contact, her terminal's window) other than the canon «Kuni~», in every language.
+bool wrongKuniName(const AString& name) {
+    static const std::set<std::string> WRONG = { "Куни", "Куня", "Kuni", "kuni", "Kuni ~", "Куни~" };
+    return WRONG.contains(name.toStdString());
+}
+
 /// Empty if the screen is fine, otherwise what is wrong.
 std::string problem(const kn::Screen& s) {
+    const auto kuniName = [](const AString& name) {
+        return "«" + name.toStdString() + "»: Kuni is «Kuni~» in every chat, in every language";
+    };
+    if (s.kind != kn::ScreenKind::EDITOR && wrongKuniName(s.title)) return kuniName(s.title);
+    if (s.kind == kn::ScreenKind::TERMINAL && !s.lines.empty() && wrongKuniName(s.lines.front())) return kuniName(s.lines.front());
     for (const auto& n : s.notifications) {
+        if (wrongKuniName(n.from)) return kuniName(n.from);
         const auto from = n.from.toStdString();
         if (!n.mine && (from == "Я" || from == "я" || from.starts_with("→"))) {
             return "his own message «" + n.text.toStdString() + "» (from «" + from + "») is not `mine`: it sits on the left "

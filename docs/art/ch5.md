@@ -988,10 +988,10 @@
 - papik: 0.55 0.40
 
 ### vid_bunker_still
-5.8б «Ваня Бластер»: после «всем мира и добра» — тизер следующего выпуска: Ваня у самодельного самогонного аппарата («нас ещё самогонный аппарат ждёт»). Композиция по кадру из реального DIY-видео, который прислал автор (2026-11-30): самого человека с того кадра не рисуем и в refs не даём, в кадре только наш Ваня. Набивка колонны — мелко порубленные металлические мочалки, как на вырезке колонны из того кадра (`extras/refs/still-column.png`, без человека, в git не идёт); база композиции — первый вариант кадра (`extras/refs/still-base.webp`): в нём мочалки вышли тёмными комками, похожими на какашки, потом круглыми шарами (автор: «перерисуй»).
+5.8б «Ваня Бластер»: после «всем мира и добра» — тизер следующего выпуска: Ваня у самодельного самогонного аппарата («нас ещё самогонный аппарат ждёт»). Композиция по кадру из реального DIY-видео, который прислал автор (2026-11-30): самого человека с того кадра не рисуем и в refs не даём, в кадре только наш Ваня. Набивка колонны — мелко порубленные металлические мочалки, как на вырезке колонны из того кадра (`art/refs-local/still-column.png`, без человека, в git не идёт); база композиции — первый вариант кадра (`art/refs-local/still-base.webp`): в нём мочалки вышли тёмными комками, похожими на какашки, потом круглыми шарами (автор: «перерисуй»).
 - gen: ref, 1024x1024
 - time: none
-- refs: extras/refs/still-base.webp extras/refs/still-column.png
+- refs: art/refs-local/still-base.webp art/refs-local/still-column.png
 - prompt: {EDIT_STYLE} The first image is the base: keep the man, his pose, his face and grin, the bunker, the lamps, the shelves, the milk-can boiler with the thermometer, the hoses, the copper coil in the top jar and the framing exactly as they are. Change only what fills the lower glass jars of the tall column: no round balls, no lumps, no separate pads. Every lower jar is densely and evenly packed from wall to wall with small chopped pieces of stainless-steel scouring wire, exactly like the jars of the column in the second image: a fine glittering silver-grey granular texture of thousands of tiny metal curls with tiny white glints, the same everywhere in the jar, light silver, not dark. Blue rubber rings where the jars join, a thin metal rod running along the column. {NOTEXT}
 - purpose: тизер: «нас ещё самогонный аппарат ждёт»
 - avoid: 0.62 0.00 0.38 1.00; 0.40 0.62 0.30 0.38

@@ -43,9 +43,10 @@ Scene<ch6::PeekVerdict> ch6Peek(Ledger& L) {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv3::bedroom_dark, .focus = { 0.4f, 0.55f }, .zoom = 1.6f });
-    // she stands over him, the camera: the trails go down out of the frame, not to his face
-    co_await kuni(Say { .text = "да бля, чё я как дура по строчкам гадаю? можно же просто спросить.", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.25f }, .tailAt = Point { 0.9125f, 0.5625f } });   // the trail out of the right edge, short: down it ran 42% of the panel; to the frame edge, not the page margin (layout pass 3)   // lower: the page top cut the cloud (layout pass 1)
-    co_await kuni(Say { .text = "…нет. не сейчас. он ведь спит.", .kind = BubbleKind::THOUGHT, .at = Point { 0.65f, 0.775f }, .join = true, .width = 0.2f, .tailAt = Point { 0.675f, 0.7375f } });   // lower: the cloud above steps in off the border now, its trail inside the frame (w20 d); the trail out of the frame to her, not into his face (layout pass 2)
+    // she stands over him, the camera: her thoughts are her boxes, as «заметки» above; clouds over his sleeping face
+    // were read as his (ThoughtIsNotOnSomeoneElsesFace)
+    co_await narrate("да бля, чё я как дура по строчкам гадаю? можно же просто спросить.", Point { 0.775f, 0.25f }, 0.3f);
+    co_await narrate("…нет. не сейчас. он ведь спит.", Point { 0.65f, 0.775f }, 0.2f);
     // he sleeps (inv3/drop had him awake under «он ведь спит»), her tears fall from nothing: reader review w1 E
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch6::peek_tears, .focus = { 0.5f, 0.5f } });
     co_await kuni(Say { .text = "…но мне правда хреново. мне страшно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.18f }, .tailAt = Point { 0.65f, 0.4375f } });   // to the tears falling from nothing

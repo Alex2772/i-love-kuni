@@ -173,7 +173,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         // tailAt y 0.97: he sits at the monitor: the trails go down to the frame bottom, to him; inside it: past it the circles hung in the gutter (w20 d, TRAIL_OUT)
         co_await papik(Say { .text = "место есть, а она всё крутится. круг изнутри не разорвать. сначала вытащить, чинить потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.65f }, .width = 0.36f, .tailAt = Point { 0.64f, 0.97f } });
         co_await papik(Say { .text = "перезапущу, и всё, что она не записала, пропадёт. вся эта ночь. и два дня до неё.", .kind = BubbleKind::THOUGHT, .at = Point { 0.267f, 0.6f }, .width = 0.42f, .tailAt = Point { 0.3f, 0.92f } });   // shorter, a bit right: its last circle hung on the frame bottom (w22 d, TRAIL_OUT)
-        co_await papik(Say { .text = "и это тоже я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1799f, 0.8953f }, .tailAt = Point { 0.6f, 0.97f } });   // the trail right along the bottom, inside the frame (w20 d)
+        co_await papik(Say { .text = "и это тоже я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1799f, 0.8953f }, .join = true, .tailAt = Point { 0.2f, 0.74f } });   // under the cloud it touches: one cloud with it, the trail up into its bottom edge, off its text (OneSpeakersTouchingBalloonsJoined)
         // the Enter itself, big: it was a word in the caption below (reader review full-w8-E, both readers)
         panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::edge::enter_night, .focus = { 0.62f, 0.5f }, .zoom = 1.2f });
         fx(Fx::FOCUS);

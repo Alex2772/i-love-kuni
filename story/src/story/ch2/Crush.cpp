@@ -36,7 +36,7 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
         co_await narrate("Ответ уходит сам: «Возможно, стоит выразить свои чувства прямо. Честность — основа…»", Point { 0.24f, 0.17f }, 0.3f);   // wider and left, over the dark wood: top right its bottom lay on the glove (w31 b p. 110)
         co_await narrate("В ответ: «ок». Всё. Правильный совет. Вежливый. Бесполезный.", Point { 0.2f, 0.88f }, 0.35f);
     } else if (std::holds_alternative<inv2::CrushDirect>(crush)) {
-        phoneBed({ 0, 0, 1, 0.5f }, sc::chat("00:52", { { "Куни", "скажи прямо. кошка не сработала" }, { "crush", "а если он скажет нет" }, { "Куни", "тогда он дурак, а ты свободна" } }), 1.f, { 0.5f, 0.5f }, CLOSE);   // the answer page turns the camera
+        phoneBed({ 0, 0, 1, 0.5f }, sc::chat("00:52", { { "Kuni~", "скажи прямо. кошка не сработала" }, { "crush", "а если он скажет нет" }, { "Kuni~", "тогда он дурак, а ты свободна" } }), 1.f, { 0.5f, 0.5f }, CLOSE);   // the answer page turns the camera
         co_await kuni(Say { .text = "скажи прямо. кошка не сработала.", .at = Point { 0.4f, 0.15f }, .tailAt = Point { 0.5875f, 0.3625f } });   // to her mouth in the close-up
         // «а если он скажет нет» — «тогда он дурак…» is on the phone on the left: a box with it read it a third time (full-w5-B p. 58)
         // the bottom half was white (reader review full-w1-B): her own advice comes back to her
@@ -49,7 +49,7 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::inv2::phone_bed_worried, .focus = { 0.6f, 0.45f }, .zoom = 1.4f });
         co_await narrate("Она пишет: «мужики тормоза. мой тоже».", Point { 0.871f, 0.146f });
         co_await narrate("Смотрит на слово «мой». Не стирает.", Point { 0.1427f, 0.1196f });
-        phoneBed({ 0, 0.5f, 1, 0.5f }, sc::chat("00:53", { { "Куни", "мужики тормоза. мой тоже" }, { "crush", "твой??? 👀" } }), 1.f, { 0.5f, 0.5f }, CLOSE);
+        phoneBed({ 0, 0.5f, 1, 0.5f }, sc::chat("00:53", { { "Kuni~", "мужики тормоза. мой тоже" }, { "crush", "твой??? 👀" } }), 1.f, { 0.5f, 0.5f }, CLOSE);
         co_await kuni(Say { .text = "…мой", .kind = BubbleKind::WHISPER, .at = Point { 0.55f, 0.15f }, .tailAt = Point { 0.6375f, 0.25f } });   // to her mouth in the close-up
     }
     co_return crush;

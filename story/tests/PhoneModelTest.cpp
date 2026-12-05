@@ -53,8 +53,9 @@ std::map<std::string, Picture> parseArt(const fs::path& root) {
     static const std::regex header(R"(^### `?(\w+)`?\s*$)");
     static const std::regex field(R"(^- (\w+):\s*(.*)$)");
     static const std::regex derived(R"(^(?:edit|closeup)\s+([\w/]+))");
-    // \b keeps out «headphones» and «microphone»
-    static const std::regex phone(R"(\b(?:smart)?phones?\b|iphone|телефон|смартфон|айфон)", std::regex::icase);
+    // \b keeps out «headphones» and «microphone»; a «phone-number» is digits on paper, not a device (edge/garage_*: the
+    // tear-off «phone-number tabs» of a notice on the garage door failed four pictures without a phone in them)
+    static const std::regex phone(R"(\b(?:smart)?phones?\b(?![- ]numbers?\b)|iphone|телефон|смартфон|айфон)", std::regex::icase);
     std::map<std::string, Picture> art;
     for (const auto& e : fs::directory_iterator(root / "docs" / "art")) {
         if (e.path().extension() != ".md" || e.path().filename() == "README.md") continue;

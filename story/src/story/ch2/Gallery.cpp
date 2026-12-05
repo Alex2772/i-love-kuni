@@ -43,7 +43,7 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.4f }, .zoom = 1.5f });
     screen(sc::chat("19:27", { { "e2e4", "сыграем партию?" }, { "e2e4", "блиц 3+2. могу дать фору ладью" },
-                               { "Куни", "не играю, скучно и банально)" }, { "e2e4", "зря. e4!" } }));
+                               { "Kuni~", "не играю, скучно и банально)" }, { "e2e4", "зря. e4!" } }));
     // right to left: hers at the top right (her tails go off the right edge, his off the left, as on the sofa above)
     co_await kuni(Say { .text = "чувак шахматами бредит. e4 — типа он уже сходил, ждёт ответа.", .at = Point { 0.825f, 0.3f }, .width = 0.25f, .tailAt = Point { 1.05f, 0.22f } });   // lower and a set width: in English its auto width made it a tall column, its top on the page edge (w34 b p. 75)
     co_await papik(Say { .text = "а чего не сыграешь?", .at = Point { 0.175f, 0.775f }, .tailAt = Point { -0.05f, 0.7f } });
@@ -71,7 +71,7 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
                 { 0.5f, 0.5f }, 1.f, { .focus = { 0.5058f, 0.4529f }, .zoom = 1.1041f });
     // co_await narrate("Смех обрывается. Он читает третий чат.", Point { 0.8f, 0.2098f });
     // co_await narrate("Он забирает у неё телефон. Пишет сам: «а почему ты спрашиваешь?»", Point { 0.8f, 0.7f }, 0.4f);
-    phoneBeside({ 0, 0.35f, 1, 0.3f }, img::ch3::phone_sofa_shoulder, sc::chat("19:41", { { "Куни", "а почему ты спрашиваешь?" }, { "gpu", "…просто" } }),
+    phoneBeside({ 0, 0.35f, 1, 0.3f }, img::ch3::phone_sofa_shoulder, sc::chat("19:41", { { "Kuni~", "а почему ты спрашиваешь?" }, { "gpu", "…просто" } }),
                 { 0.5f, 0.5f }, 1.f, { .focus = { 0.4998f, 0.3566f }, .zoom = 1.219f });
     // both faces from the phone, lit by it: sofa_phones was the frame of the pages around this one
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::ch3::sofa_faces, .focus = { 0.5f, 0.45f } });
@@ -94,7 +94,7 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
         panel({ .rect = { 0.36f, 0, 0.64f, 0.45f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.5f } });
         co_await papik(Say { .text = "шли нахуй просто", .at = Point { 0.25f, 0.84f }, .tailAt = Point { 0.2f, 1.05f } });   // he is off the frame, below
         panel({ .rect = { 0, 0, 0.36f, 0.45f }, .bg = img::inv2::phone_flat, .focus = { 0.5f, 0.5f }, .silent = true });
-        screen(sc::chat("19:52", { { "Куни", "иди нахуй" }, { "deleter", "ок" } }));
+        screen(sc::chat("19:52", { { "Kuni~", "иди нахуй" }, { "deleter", "ок" } }));
         co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
         // co_await narrate("Она набирает. Стирает. Набирает снова. Отправляет: «иди нахуй».", Point { 0.85f, 0.225f });
         // co_await narrate("Deleter не удаляет. Deleter пишет: «ок».", Point { 0.2548f, 0.1625f });
@@ -110,7 +110,7 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
         co_await narrate("Долгая пауза. Хвост замирает.", Point { 0.1626f, 0.8596f });   // under her moved line (layout pass 1)
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch3::sofa_phones, .focus = { 0.55f, 0.4f }, .zoom = 1.5f });
         co_await kuni(Say { .text = "я хочу ответить blunder'у", .at = Point { 0.873f, 0.1211f }, .tailAt = Point { 0.8f, 0.375f } });
-        screen(sc::chat("19:52", { { "Куни", "ферзя жалко. давай реванш" } })); screenArea({ 0.2985f, 0.2064f, 0.1867f, 0.492f });
+        screen(sc::chat("19:52", { { "Kuni~", "ферзя жалко. давай реванш" } })); screenArea({ 0.2985f, 0.2064f, 0.1867f, 0.492f });
         co_await narrate("Телефон у него в руке, но печатает она. Сама. Не оглядываясь на него.", Point { 0.6f, 0.1612f });   // sofa_phones: he holds it (full-w3-B #12); its top no higher than her line's, read after it (layout pass 1)
     } else {
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::ch3::phone_kuni_eve, .focus = { 0.5f, 0.5f } });

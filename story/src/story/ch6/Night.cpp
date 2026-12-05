@@ -25,19 +25,19 @@ Scene<> ch6Night(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch6::night_hand, .focus = { 0.5f, 0.5f } });
     co_await sfx("мрррр", Point { 0.675f, 0.25f });
     co_await narrate("Её ладонь ложится ему на рубашку. На ту самую, чёрную.", Point { 0.18f, 0.175f }, 0.3f);
-    co_await kuni(Say { .text = "ткань та же. а мы уже другие~", .at = Point { 0.35f, 0.775f }, .width = 0.3f, .tailAt = Point { 0.5375f, 0.55f } });
+    co_await kuni(Say { .text = "ткань та же. а мы уже другие~", .at = Point { 0.18f, 0.72f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.55f } });   // under the box, not right of it (NoBoxRightOfOrAboveAnEarlierOne)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch6::night_bell, .focus = { 0.5f, 0.45f } });
     sound("bell_collar");
     co_await sfx("динь", Point { 0.5f, 0.78f });
     co_await narrate("Колокольчик звякает. Она сама расстёгивает чокер. Он не помогает: это её застёжка.", Point { 0.85f, 0.12f }, 0.3f);
-    co_await sfx("мрррр", Point { 0.45f, 0.0395f });
+    // no second «мрррр» on this page: it read as her purring again (NoSfxRepeatsOnAPage)
     co_await narrate("Колокольчик замолкает.", Point { 0.15f, 0.9f }, 0.3f);
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch6::night_door_shut, .focus = { 0.5f, 0.5f } });
     sound("door_close");
     co_await narrate("Дверь закрывается. Свет под ней гаснет.", Point { 0.85f, 0.975f }, 0.3f);
-    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch6::night_door_shut_dark, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::ch6::night_door_shut_dark, .focus = { 0.372f, 0.5f } });
     // co_await sfx("мрррр", Point { 0.25f, 0.22f });   // from behind his door on the left: she is a cat
     co_await narrate("Кот смотрит на дверь ещё минуту. Потом уходит. Он всё понял и не хочет это обсуждать.", Point { 0.85f, 0.325f }, 0.28f);
 

@@ -32,7 +32,8 @@ struct ScreenCropCheck {
     AString errorOf(const kn::Panel& p) const {
         const auto& s = *p.screen;
         auto e = state->art(kn::ImageCache::key(p.bg, p.tone));
-        if (!e || !e->layout || e->layout->screenAngle != 0 || !(e->layout->screen || p.screenArea)) return {};
+        // a turned screen or one set by its corners is laid out in its own rectangle, not cropped by the panel
+        if (!e || !e->layout || e->layout->screenAngle != 0 || p.screenCorners || !(e->layout->screen || p.screenArea)) return {};
         const auto sc = p.screenArea ? glm::vec4(p.screenArea->x, p.screenArea->y, p.screenArea->w, p.screenArea->h)
                                      : *e->layout->screen;
         const glm::vec2 pageSize(kn::layout::REF_WIDTH, kn::layout::REF_WIDTH * kn::layout::PAGE_ASPECT);

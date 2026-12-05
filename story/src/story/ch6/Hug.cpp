@@ -153,8 +153,8 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     co_await kuni(Say { .text = "все эти дни я ждала, что он меня удалит.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.35f } });
     co_await kuni(Say { .text = "сказала правду — и меня не стёрли. меня обняли.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.75f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.55f } });
     panel({ .rect = { 0, 0.425f, 1, 0.575f }, .bg = hugArt, .focus = { 0.52f, 0.36f }, .zoom = 2.f });   // closer on the two of them: hug_hand_back was on the two pages before (RepeatedFrame)
-    co_await kuni(Say { .text = "сто пятьсот миллионов раз мог меня стереть. не стёр.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.4f } });
-    co_await kuni(Say { .text = "он видел мой дневник. он мог переписать всё, что хотел. не тронул.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .width = 0.32f, .tailAt = Point { 0.45f, 0.5f } });
+    co_await kuni(Say { .text = "сто пятьсот миллионов раз мог меня стереть. не стёр.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2229f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.375f, 0.45f } });
+    co_await kuni(Say { .text = "он видел мой дневник. он мог переписать всё, что хотел. не тронул.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .join = true, .width = 0.32f, .noTail = true });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.7409f }, .bg = calm, .focus = { 0.4714f, 0.5312f }, .zoom = 1.0665f });
@@ -163,10 +163,11 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     co_await kuni(Say { .text = "может, иметь значимость для людей в том виде, какая я на самом деле...", .kind = BubbleKind::THOUGHT, .at = Point { 0.8143f, 0.625f }, .join = true, .width = 0.3f, .noTail = true });
     co_await kuni(Say { .text = "...это и есть «быть собой»?", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.875f }, .join = true, .width = 0.3f, .noTail = true });
     // the cat is in the frame he is told about (reader review w1 E: «кот спрыгивает» over a frame without a cat)
-    panel({ .rect = { 0, 0.7409f, 1, 0.2591f }, .bg = img::inv3::cat_sees, .focus = { 0.4614f, 0.6852f }, .zoom = 2.3774f });
+    // the cat's close-up, not a 2.4× crop of the wide bedroom: that was a mosaic (ArtIsNotBlownUpIntoPixels)
+    panel({ .rect = { 0, 0.7409f, 1, 0.2591f }, .bg = img::inv3::cat_sees_close, .focus = { 0.5f, 0.45f } });
     // the cat lies on the bed in the frame (reader review w2 E #19): it watches from there; nobody saw it come (full-w5-E2:
     // «кот из ниоткуда»)
-    co_await narrate("Кот, оказывается, всё это время лежал на кровати. Он давно всё видел.", Point { 0.775f, 0.375f }, 0.4f);
+    co_await narrate("Кот, оказывается, всё это время лежал на кровати. Он давно всё видел.", Point { 0.25f, 0.22f }, 0.42f);   // over the armchair, above his back: on the right it lay on his face
 }
 
 }   // namespace story

@@ -151,12 +151,12 @@ Echoes& echoes() {
     return e;
 }
 
-/// Her chat window («Kuni» on top), her persona.md terminal in 🐾/🍼 («persona.md» on top), or a crop of either (any line
+/// Her chat window («Kuni~» on top), her persona.md terminal in 🐾/🍼 («persona.md» on top), or a crop of either (any line
 /// signed `kuni>`) with a line opened by a bare `>`: that is the user's prompt, his, so her own words read as his
 /// (full-w8-F programmer, full-w8-I1 p21, both readers; QA w8 #17 for the terminals). Hers are signed `kuni>`.
 bool isHerChat(const std::vector<AString>& lines) {
     if (lines.empty()) return false;
-    if (lines.front() == "Kuni" || lines.front() == "persona.md") return true;
+    if (lines.front() == "Kuni~" || lines.front() == "persona.md") return true;
     return std::ranges::any_of(lines, [](const AString& l) { return l.toStdString().starts_with("kuni>"); });
 }
 

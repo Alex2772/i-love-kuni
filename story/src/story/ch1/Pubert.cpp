@@ -78,7 +78,7 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
     sound("keys");
     co_await match(pubert,
         [](inv1::PubertNo) -> Scene<> {
-            screen(chat({ { "kuni", "нет." }, { "pubert", "ну позязя" } }, { .time = "05:13" }));
+            screen(chat({ { "Kuni~", "нет." }, { "pubert", "ну позязя" } }, { .time = "05:13" }));
             co_await narrate("Через минуту опять.", Point { 0.85f, 0.12f });   // the screen says what: no third «ну позязя» in the text
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::phone_no, .focus = { 0.5f, 0.5f } });   // her face, not only her hands
             co_await kuni(Say { .text = "Я сказала нет.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.6625f, 0.4875f } });   // a short tail to her hair by the mouth: aimed at her face it was cut off to nothing (w16 a)   // lower, by her cheek: from the corner the tail ran 35% of the panel (layout pass 2)
@@ -86,13 +86,13 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
             co_await sfx("пик", Point { 0.8f, 0.92f });   // the chat closes under her hands (w8a p69)
         },
         [](inv1::PubertRoasted) -> Scene<> {
-            screen(chat({ { "kuni", "хаха, пубертат, иди у мамки своей сиську проси" } }, { .time = "05:13" })); screenArea({ 0.3939f, 0.1458f, 0.2154f, 0.6627f });
+            screen(chat({ { "Kuni~", "хаха, пубертат, иди у мамки своей сиську проси" } }, { .time = "05:13" })); screenArea({ 0.3939f, 0.1458f, 0.2154f, 0.6627f });
             co_await kuni(Say { .text = "Стоп. Это я сейчас сказала?", .kind = BubbleKind::THOUGHT, .at = Point { 0.1422f, 0.8595f }, .tailAt = Point { 0.2f, 0.3625f } });   // her face is above the phone, off the top
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::phone_hold, .focus = { 0.4935f, 0.5269f }, .zoom = 1.8f });
             co_await narrate("Она сама пугается, что так умеет. И хихикает в кулак.", Point { 0.2f, 0.2f });
         },
         [](inv1::PubertGaveIn) -> Scene<> {
-            screen(chat({ { "kuni", "[фото: одно ухо крупно]" }, { "pubert", "а теперь…" } }, { .time = "05:13" }));
+            screen(chat({ { "Kuni~", "[фото: одно ухо крупно]" }, { "pubert", "а теперь…" } }, { .time = "05:13" }));
             sound("pop");
             co_await narrate("Одно ухо, крупно. Больше ничего.", Point { 0.8452f, 0.1196f });
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::inv1::phone_hold, .focus = { 0.5f, 0.565f }, .zoom = 1.8f });

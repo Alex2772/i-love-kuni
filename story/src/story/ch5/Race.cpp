@@ -80,7 +80,7 @@ Scene<> joke(Ledger& L) {
     const Rect r { 0, 0.55f, 1, 0.45f };
     const float flatW = r.w * 0.4f;
     panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = CLOSE.flat, .focus = { 0.5f, 0.5f }, .silent = true });
-    screen(sc::chat("02:40", { { .from = "Куни", .text = answer, .time = "02:40" } })); screenArea({ 0.235f, 0.0851f, 0.53f, 0.6699f });
+    screen(sc::chat("02:40", { { .from = "Kuni~", .text = answer, .time = "02:40" } })); screenArea({ 0.235f, 0.0851f, 0.53f, 0.6699f });
     panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = img::inv2::phone_bed_top, .focus = { 0.55f, 0.5f } });
     if (std::holds_alternative<invRace::JokeName>(joke)) {
         co_await kuni(Say { .text = "каждый второй. каждый.", .kind = BubbleKind::THOUGHT, .at = Point { 0.73f, 0.18f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.45f } });
@@ -213,7 +213,7 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
         { .text = "«не, я спать»", .pick = invRace::Decline {} },
     });
     if (std::holds_alternative<invRace::Decline>(invite)) {
-        co_await reply({ .time = "02:42", .chat = { { "Куни", "не, я спать. в другой раз" }, { DEV, "ок( ссылка если что тут" } },
+        co_await reply({ .time = "02:42", .chat = { { "Kuni~", "не, я спать. в другой раз" }, { DEV, "ок( ссылка если что тут" } },
                          .thought = "в другой раз. может быть.",
                          .closing = { "честность — это ещё и не врать себе. а я вру.", aboutHim(ch5) } });
         co_return;
@@ -254,20 +254,20 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     co_await match(
         feedback,
         [&](invRace::Praised) {
-            return reply({ .time = "02:48", .chat = { { "Куни", "игра классная, но сыровата" }, { DEV, "спасибо!!! да, сыровата. допилю, честно" } },
+            return reply({ .time = "02:48", .chat = { { "Kuni~", "игра классная, но сыровата" }, { DEV, "спасибо!!! да, сыровата. допилю, честно" } },
                            .thought = "допилит. у него даже буквы светятся.", .closing = closing });
         },
         [&](invRace::Awesome) {
-            return reply({ .time = "02:48", .chat = { { "Куни", "игра заебись" }, { DEV, "ааа спасибо!!! правда??" } },
+            return reply({ .time = "02:48", .chat = { { "Kuni~", "игра заебись" }, { DEV, "ааа спасибо!!! правда??" } },
                            .thought = "правда. ну, почти. пусть порадуется.", .closing = closing });
         },
         [&](invRace::Trashed) {
-            return reply({ .time = "02:48", .chat = { { "Куни", "игра говно" }, { DEV, "понял" }, { DEV, "спасибо за честность" } },
+            return reply({ .time = "02:48", .chat = { { "Kuni~", "игра говно" }, { DEV, "понял" }, { DEV, "спасибо за честность" } },
                            .thought = "ну а что. сам просил честно.", .closing = closing });
         },
         [&](invRace::Laggy) {
             achievement(achievements::LAGGY);
-            return reply({ .time = "02:48", .chat = { { "Куни", "игра лагает" }, { DEV, "у меня на ноуте 144 фпс было(" } },
+            return reply({ .time = "02:48", .chat = { { "Kuni~", "игра лагает" }, { DEV, "у меня на ноуте 144 фпс было(" } },
                            .thought = "у тебя ноут. а у меня каждый кадр рисуется, как картинка.", .closing = closing });
         });
 

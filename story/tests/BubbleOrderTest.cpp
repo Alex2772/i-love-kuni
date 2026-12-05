@@ -162,11 +162,18 @@ struct BubbleOrderCheck {
                 // rect was wider than the portrait panel shows)
                 if (error.empty() && p.screen && p.screen->kind != kn::ScreenKind::PHONE && !p.bg.empty()) {
                     if (auto e = state->art(kn::ImageCache::key(p.bg, p.tone)); e && e->layout &&
-                        (e->layout->screen || p.screenArea) && e->layout->screenAngle == 0) {
+                        (e->layout->screen || p.screenArea) && e->layout->screenAngle == 0 && !p.screenCorners) {
                         const auto sc = p.screenArea ? glm::vec4(p.screenArea->x, p.screenArea->y, p.screenArea->w, p.screenArea->h)
                                                      : *e->layout->screen;
                         const auto fit = kn::layout::coverFit({}, layout.rect.size, e->size, p.focus, p.zoom);
-                        const glm::vec2 lo = fit.map({ sc.x, sc.y }), hi = fit.map({ sc.x + sc.z, sc.y + sc.w });
+                        // a monitor's rows (editor, terminal, chat window, video site) are laid out in the part of
+                        // the screen the panel shows (kn::layout::visibleTextScreen, GameView::drawScreen): the crop
+                        // of the art cuts the monitor, not the text; ScreenCropTest measures the rows in that part.
+                        // The whole screen rect here failed pages whose text is whole (ch5 overdo_laptop, the tall
+                        // diary frames of EdgeAlarm)
+                        const auto shown = kn::layout::visibleTextScreen(
+                            *p.screen, { fit.map({ sc.x, sc.y }), glm::vec2(sc.z, sc.w) * fit.size }, layout.rect.size);
+                        const glm::vec2 lo = shown.pos, hi = shown.pos + shown.size;
                         const float slack = layout.rect.size.x * 0.02f;
                         // the first rows are the text (a terminal, an editor): the top must be in; the bottom of a tall
                         // screen may go (the cabinet's «building kuni…» line was above a 2.5× crop, reader saw a torso)

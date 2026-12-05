@@ -75,7 +75,7 @@ Scene<ch1::Approach> ch1Bell(Ledger& L) {
 
     panel({ .rect = { 0, 0.55f, 0.45f, 0.45f }, .bg = img::ch1::porch_alert, .focus = { 0.45f, 0.5f } });   // attention lines, not gloom: «Проверим» is interest (w8a p40); his head in the frame: the trail ends on him, not by her in the panel above
     co_await papik(Say { .text = "Так. Так. Так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.3f }, .width = 0.5f, .tailAt = Point { 0.4f, 0.2f } });   // right of his head over the gate, inside the panel: «Не боится» next door stays readable
-    co_await papik(Say { .text = "Работает. Сама решила, как на меня смотреть. Проверим.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.8f }, .join = true, .width = 0.66f, .noTail = true });   // across his legs, a column, not a strip over the panel
+    co_await papik(Say { .text = "Либо это пранк, либо я окончательно ебанулся.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.8f }, .join = true, .width = 0.66f, .noTail = true });   // across his legs, a column, not a strip over the panel
 
     auto approach = co_await choose<ch1::Approach>(L, {
         { .text = "(снять рубашку и укрыть девушку... молча)", .pick = ch1::ApproachShirt {} },

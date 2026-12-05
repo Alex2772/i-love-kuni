@@ -85,7 +85,7 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
     // (reader review full-w2-B #2), so the clock shows the morning and the night chat is «вверх»
     page();
     if (inv1.roasted()) {
-        co_await phoneAtBreakfast({ 0, 0, 1, 0.45f }, sc::chat(MORNING, { { "pubert", "ну кошечка" }, { "Куни", "иди у мамки своей сиську проси" } }),
+        co_await phoneAtBreakfast({ 0, 0, 1, 0.45f }, sc::chat(MORNING, { { "pubert", "ну кошечка" }, { "Kuni~", "иди у мамки своей сиську проси" } }),
                                   "Она сама пододвигает ему телефон. Ночной чат.");
         panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch3::papik_kitchen_laugh, .focus = { 0.5f, 0.35f }, .zoom = 1.2f });
         co_await narrate("Ржёт так, что давится чаем.", Point { 0.75f, 0.08f });
@@ -96,7 +96,7 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
         L.apply(p);
         co_return p;
     }
-    co_await phoneAtBreakfast({ 0, 0, 1, 0.45f }, sc::chat(MORNING, { { "pubert", "ну кошечка" }, { "Куни", "я сказала нет" } }),
+    co_await phoneAtBreakfast({ 0, 0, 1, 0.45f }, sc::chat(MORNING, { { "pubert", "ну кошечка" }, { "Kuni~", "я сказала нет" } }),
                               "Она сама пододвигает ему телефон. Тот самый чат.");
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::ch3::papik_kitchen, .focus = { 0.5f, 0.35f }, .zoom = 1.2f });
     co_await papik(Say { .text = "нормально", .at = Point { 0.3f, 0.075f }, .tailAt = Point { 0.5f, 0.264f } });

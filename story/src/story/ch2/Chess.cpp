@@ -29,7 +29,7 @@ struct After {
 
 Scene<> after(const After& a) {
     page();
-    phoneBed({ 0, 0, 1, 0.5f }, sc::chat("01:21", { { "e2e4", a.his }, { "Куни", a.hers } }), 1.f, { 0.5f, 0.5f }, CLOSE);
+    phoneBed({ 0, 0, 1, 0.5f }, sc::chat("01:21", { { "e2e4", a.his }, { "Kuni~", a.hers } }), 1.f, { 0.5f, 0.5f }, CLOSE);
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = a.panel, .focus = a.focus });
     co_await kuni(Say { .text = a.thought, .kind = BubbleKind::THOUGHT, .at = a.thoughtAt, .tailAt = a.thoughtTail });
     music("night_kuni");   // the night of the interlude goes on (kn::Audio resumes it where it paused)
@@ -40,7 +40,7 @@ Scene<> after(const After& a) {
 Scene<ttt::Outcome> inv2Chess(Ledger& L) {
     page();
     // the chat first (right), her thought on it second: the bed on the right was read before «крестики-нолики» (w17 b)
-    phoneBedChatFirst({ 0, 0, 1, 0.5f }, sc::chat("01:02", { { "e2e4", "не спишь? партию?" }, { "Куни", "иди спать, я устала и хочу спать" },
+    phoneBedChatFirst({ 0, 0, 1, 0.5f }, sc::chat("01:02", { { "e2e4", "не спишь? партию?" }, { "Kuni~", "иди спать, я устала и хочу спать" },
                                                           { "e2e4", "ок. тогда крестики-нолики?" }, { "e2e4", "три партии. без часов" } }),
                       1.2f, { 0.6f, 0.4f });
     co_await kuni(Say { .text = "ну ок, это хоть не шахматы. тут я ёбаный гроссмейстер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.25f }, .tailAt = Point { 0.55f, 0.4f } });

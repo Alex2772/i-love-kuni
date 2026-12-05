@@ -86,7 +86,7 @@ ChatFrame inCloseup(ChatFrame frame, float h) {
     const glm::vec2 size(MEI_CLOSE_PIECE.z, MEI_CLOSE_PIECE.w), origin(MEI_CLOSE_PIECE.x, MEI_CLOSE_PIECE.y);
     const glm::vec2 newView = view / size;
     const glm::vec2 focus = (glm::vec2(frame.focus.x, frame.focus.y) - origin) / size;
-    const float zoom = std::min(std::min(1.f, panel / CLOSE) / newView.x, std::min(1.f, CLOSE / panel) / newView.y);
+    const float zoom = std::max(1.f, std::min(std::min(1.f, panel / CLOSE) / newView.x, std::min(1.f, CLOSE / panel) / newView.y));   // never below 1: the picture would end inside the panel (white strip right of the first thread frame)
     return { Point { std::clamp(focus.x, 0.f, 1.f), std::clamp(focus.y, 0.f, 1.f) }, zoom };
 }
 

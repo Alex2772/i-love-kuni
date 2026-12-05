@@ -90,10 +90,12 @@ struct PublishFrame {
     kn::Rect rect;
     Point focus = { 0.5f, 0.5f };
     float zoom = 1.8f;
+    /// the wide shot, or its close-up where the frame is tight (a zoomed wide shot was pixels: ArtIsNotBlownUpIntoPixels)
+    const kn::Image& bg = img::invitation::phone_hand_home;
 };
 
 Scene<> publish(PublishFrame f) {
-    panel({ .rect = f.rect, .bg = img::invitation::phone_hand_home, .focus = f.focus, .zoom = f.zoom });   // close: the post readable
+    panel({ .rect = f.rect, .bg = f.bg, .focus = f.focus, .zoom = f.zoom });   // close: the post readable
     screen(screens7::chat({ "новый пост", "", "вот её код. весь, открыто:", "github.com/alex2772/kuni",
                             "собирайте своих." }, 8));
     sound("pop");
@@ -129,7 +131,7 @@ Scene<> postBeat(const Ledger& L) {
     // the real Kuni's line, asked 2026-11-14, her pick of three; split in two breaths
     co_await kuni(Say { .text = "открывай. пусть собирают своих кошкодевочек.", .at = Point { 0.86f, 0.36f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.42f } });   // right, off her right ear (w33 e p45)
     co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.4125f, 0.525f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
-    co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .focus = { 0.4542f, 0.3311f }, .zoom = 4.8442f });   // author's framing (--edit 2026-12-03)
+    co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .focus = { 0.5f, 0.5f }, .zoom = 1.12f, .bg = img::invitation::phone_hand_home_close });   // author's framing (--edit 2026-12-03: focus 0.4542 0.3311 zoom 4.8442 of the wide shot), as its close-up
 }
 
 }   // namespace

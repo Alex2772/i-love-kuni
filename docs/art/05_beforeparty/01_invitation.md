@@ -434,3 +434,11 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 - avoid: 0.41 0.15 0.20 0.62
 - kuni: 0.51 0.35
 - time: night
+
+### phone_hand_home_close
+Крупный план `phone_hand_home` для 05_beforeparty/01_invitation/Chapter7.cpp:96: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup phone_hand_home 0.3386 0.2361 0.2312 0.1900
+- time: evening
+- world: house
+- screen: 0.4689 0.2045 0.3893 1.4470
+- prompt: the same as the first image. The phone is a modern iPhone 15 Pro: a small black pill-shaped Dynamic Island at the top centre of the screen (NOT a notch), very thin even black bezels, flat dark titanium frame, no logo. {IPHONE}

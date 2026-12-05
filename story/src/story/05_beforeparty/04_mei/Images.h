@@ -10,6 +10,8 @@ KN_IMAGE_DIR("05_beforeparty/04_mei");
 // 7.6 Mei
 KN_IMAGE(mei_shoulder);  // Kuni reads over his shoulder, the tail doesn't move
 KN_IMAGE(mei_shoulder_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(mei_shoulder_close);   // close-up of mei_shoulder
+KN_IMAGE(mei_shoulder_close_pink);
 KN_IMAGE(tea_unstirred);         // 💸 her tea by the laptop: two spoons, not stirred (wave o)
 KN_IMAGE(papik_face_library_morning);   // 7.6 Mei «Вывелось»: his face in the library, grey morning
 KN_IMAGE(phone_library_day);       // 7.6б 07:12 «пользователь не найден»: his phone in the mansion library

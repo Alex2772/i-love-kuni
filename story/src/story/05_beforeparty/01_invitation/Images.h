@@ -11,6 +11,7 @@ KN_IMAGE_DIR("05_beforeparty/01_invitation");
 KN_IMAGE(phone_hand);
 KN_IMAGE(papik_face);    // IRL: his face, thinking, evening
 KN_IMAGE(phone_hand_home);   // 7.1 in the house: his hand with the phone, the living room
+KN_IMAGE(phone_hand_home_close);   // 7.1 close-up of phone_hand_home (ArtIsNotBlownUpIntoPixels)
 KN_IMAGE(papik_face_home);   // 7.1 in the house: his face, warm daylight
 KN_IMAGE(papik_face_home_what);   // 7.1 «подержи это.» — «что?»: baffled
 KN_IMAGE(papik_face2);        // papik_face without the pale smear on his chin (wave w1 H#8)

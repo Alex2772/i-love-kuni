@@ -483,3 +483,11 @@ in the middle of a morning beat read as another day (w1 I#10).
 - shows: поезд утром; он у окна с одним наушником
 - avoid: 0.02 0.02 0.40 0.30
 - papik: 0.55 0.35
+
+### e_empty_wallet_close
+Крупный план `e_empty_wallet` для 99_endings/one_percent/EpilogueOnePercent.cpp:43: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup e_empty_wallet 0.4041 0.5149 0.2381 0.3480
+- time: night
+- avoid: 0.109 0.015 0.672 0.985
+- screen: 0.1800 0.1440 0.5166 1.0345
+- prompt: the same as the first image. The phone is a modern iPhone 15 Pro: a small black pill-shaped Dynamic Island at the top centre of the screen (NOT a notch), very thin even black bezels, flat dark titanium frame, no logo; the blank screen stays dark. {IPHONE}

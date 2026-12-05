@@ -40,7 +40,7 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
     // the evening is said once, on the wake page (EpilogueWake.TheTimeJumpIsSaidOnce)
     co_await narrate("Крипто-кошелёк: всё так же $0. Деньги были настоящие. Их нет.", Point { 0.83f, 0.26f }, 0.3f);   // pinned right of his thought (layout pass 1)
     co_await papik(Say { .text = "Какой же я еблан", .kind = BubbleKind::THOUGHT, .at = Point { 0.52f, 0.1f }, .width = 0.26f, .tailAt = Point { 0.4459f, 0.2552f } });   // left, of the box: the English cloud lay on it (layout pass 1)
-    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::jump_nika::e_empty_wallet, .focus = { 0.5232f, 0.6889f }, .zoom = 3.4986f });
+    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::jump_nika::e_empty_wallet_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });   // the close-up of the phone: the wide shot at zoom 3.5 was pixels
     // Barsuk's reminder and his lie in one thread; the box doesn't retell the screen
     screen(screens7::phone("22:14", { { "Барсук", "пятница, в 8, без отмазок" }, mine("заболел"), { "Барсук", "ага" } })); screenArea({ 0.445f, 0.565f, 0.1176f, 0.36f });
     // the Friday never came to a choice: the invitation was a week ago (FourCouples.cpp, «ближе к делу скажу»), the crash

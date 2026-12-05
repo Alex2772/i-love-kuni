@@ -75,9 +75,25 @@ struct ChatFrame {
     float zoom;
 };
 
+/// The piece of mei_shoulder that mei_shoulder_close redraws (`- gen: closeup` in docs/art): every chat frame lies inside it.
+constexpr glm::vec4 MEI_CLOSE_PIECE { 0.0617f, 0.2912f, 0.4161f, 0.3421f };
+
+/// `focus`/`zoom` of a panel `h` of the page tall that show of mei_shoulder_close what `frame` shows of mei_shoulder.
+ChatFrame inCloseup(ChatFrame frame, float h) {
+    constexpr float SRC = 1216.f / 832.f, CLOSE = 1216.f / 688.f;   // picture aspects
+    const float panel = 1.f / (h * 1.5f);   // panel aspect: the page is 1.5 times taller than wide (kn::layout::PAGE_ASPECT)
+    const glm::vec2 view(std::min(1.f, panel / SRC) / frame.zoom, std::min(1.f, SRC / panel) / frame.zoom);   // what it shows, fractions
+    const glm::vec2 size(MEI_CLOSE_PIECE.z, MEI_CLOSE_PIECE.w), origin(MEI_CLOSE_PIECE.x, MEI_CLOSE_PIECE.y);
+    const glm::vec2 newView = view / size;
+    const glm::vec2 focus = (glm::vec2(frame.focus.x, frame.focus.y) - origin) / size;
+    const float zoom = std::min(std::min(1.f, panel / CLOSE) / newView.x, std::min(1.f, CLOSE / panel) / newView.y);
+    return { Point { std::clamp(focus.x, 0.f, 1.f), std::clamp(focus.y, 0.f, 1.f) }, zoom };
+}
+
 void meiChat(float y, float h, kn::Screen screen, AOptional<ChatFrame> frame = {}) {
-    panel({ .rect = { 0, y, 1, h }, .bg = img::mei::mei_shoulder, .focus = frame ? frame->focus : MEI_CHAT, .zoom = frame ? frame->zoom : h > 0.3f ? MEI_CHAT_TALL_ZOOM : MEI_CHAT_STRIP_ZOOM });
-    ::kn::screen(std::move(screen)); screenArea({ 0.0465f, 0.2961f, 0.35f, 0.3f });
+    const auto shown = inCloseup(frame ? *frame : ChatFrame { MEI_CHAT, h > 0.3f ? MEI_CHAT_TALL_ZOOM : MEI_CHAT_STRIP_ZOOM }, h);
+    panel({ .rect = { 0, y, 1, h }, .bg = img::mei::mei_shoulder_close, .focus = shown.focus, .zoom = shown.zoom });
+    ::kn::screen(std::move(screen)); screenArea({ 0.092f, 0.0258f, 0.8412f, 0.877f });
 }
 
 /// The mirror (docs/CAST.md «Кто есть кто рядом с Куней»): he looks her shop up and finds the thread where other men post
@@ -90,9 +106,9 @@ Scene<> mirror() {
     sound("enter");
     co_await sfx("клац", Point { 0.8f, 0.9f });
     meiChat(0.3f, 0.36f, screens7::messenger("тред", { { "dimon_88", "«увидела аватарку твою с собакой и не смогла себя удержать»" },
-                                                       { "dimon_88", "«у меня в детстве был Пёс. тоже просто Пёс»" } })); retouch({ .focus = Point { 0.2219f, 0.4488f }, .zoom = 2.4379f });
+                                                       { "dimon_88", "«у меня в детстве был Пёс. тоже просто Пёс»" } }), ChatFrame { .focus = { 0.2219f, 0.4488f }, .zoom = 2.4379f });
     co_await beat();
-    meiChat(0.66f, 0.34f, screens7::messenger("тред", { { "serg_k", "«значит, у нас много общего))»" }, { "serg_k", "потом «1% в день». минус три ляма" } })); retouch({ .focus = Point { 0.2363f, 0.4502f }, .zoom = 2.4379f });
+    meiChat(0.66f, 0.34f, screens7::messenger("тред", { { "serg_k", "«значит, у нас много общего))»" }, { "serg_k", "потом «1% в день». минус три ляма" } }), ChatFrame { .focus = { 0.2363f, 0.4502f }, .zoom = 2.4379f });
     co_await beat();
 
     // his face as it lands, then her answer

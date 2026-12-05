@@ -233,3 +233,20 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 - prompt: New panel for the same anime manga. {STYLE} Grey early-morning light and rain on the tall arched window of the dark wood mansion library of the second image. Close-up at eye level on the edge of one bookshelf: between old leather-bound books stands alone the same smoky dark-amber square perfume bottle with the heavy matte black cap as in the first image, the cold window light glowing through the amber glass and throwing a small warm amber reflection on the wood. Nobody in the frame. Quiet, empty. {NOTEXT}
 - shows: флакон
 - avoid: 0.00 0.00 0.30 0.30
+
+### mei_shoulder_close
+Крупный план `mei_shoulder` для 05_beforeparty/04_mei/Mei.cpp:79: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup mei_shoulder 0.0617 0.2912 0.4161 0.3421
+- time: night
+- world: house
+- avoid: 0.092 0.026 0.908 0.974
+- screen: 0.0920 0.0258 0.8412 0.8770
+- prompt: the same as the first image. Keep it a rainy night: any window shows rain streaks on dark blue glass, no moon, no snow, no stars.
+
+### mei_shoulder_close_pink
+- gen: edit mei_shoulder_close
+- time: night
+- world: house
+- avoid: 0.092 0.026 0.908 0.974
+- screen: 0.0920 0.0258 0.8412 0.8770
+- prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.

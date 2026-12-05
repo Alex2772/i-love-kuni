@@ -26,6 +26,7 @@ KN_IMAGE(nika_holds_phone);    // 🪂 Nika: she holds his phone, Kuni on the sc
 KN_IMAGE(m_white_door);   // 💀: the white door with a chalk sun in the hall
 KN_IMAGE(e_cat_leaves_irl);
 KN_IMAGE(e_empty_wallet);
+KN_IMAGE(e_empty_wallet_close);
 KN_IMAGE(e_platform);
 KN_IMAGE(ep_party_yara);   // 🪂 Yara: the girls take her away, the guys clap him
 KN_IMAGE(nika_holds_phone_pink);

@@ -7,4 +7,45 @@ namespace story::img::gym {
 
 KN_IMAGE_DIR("05_beforeparty/07_gym");
 
+// Tuesday, his flat at dawn
+KN_IMAGE(alarm);          // on the edge of the bed, the phone in his hand
+KN_IMAGE(alarm_phone);    // the phone close: Yara's chat (screen: the engine)
+KN_IMAGE(shoes);          // the hallway: he ties his old sneakers, the phone on the shoe shelf
+KN_IMAGE(kuni_shelf);     // Kuni on the phone on the shelf, arms crossed: «домашняя качалка»
+KN_IMAGE(kuni_shelf_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(door_turn);      // at the door, looking back at the shelf: «она… переехала»
+// Tuesday, the gym
+KN_IMAGE(gym_wide);       // the opening frame (docs/locations/gym): she waves from the dumbbells, he at the entrance
+KN_IMAGE(greet_papik);    // «и?»
+KN_IMAGE(greet_yara);     // «проиграла. приятно.»
+KN_IMAGE(treadmill);      // he gasps, she runs easily
+KN_IMAGE(rack_bar);       // the empty bar on his shoulders, she with her arms crossed
+KN_IMAGE(bar_wobble);     // the bar tilts, his knees cave
+KN_IMAGE(hands_elbows);   // her painted hands on his elbows
+KN_IMAGE(yara_squat_back);   // her squat from behind, he in the mirror
+KN_IMAGE(mirror_caught);  // in the mirror: she caught his look
+KN_IMAGE(papik_blush);    // he looks away, red
+KN_IMAGE(plates);         // he carries two plates to her bar
+KN_IMAGE(pulldown);       // the lat pulldown, the pin at a tiny weight
+KN_IMAGE(bench_dead);     // flat on the bench, she holds the bottle over him
+KN_IMAGE(reception);      // the counter by the entrance: «полгода выгодней»
+KN_IMAGE(card_tap);       // his phone at the terminal (screen: the engine)
+KN_IMAGE(door_out);       // the glass door: he goes, she stays
+KN_IMAGE(yara_alone);     // her page: alone at the rack, looking at the door
+// Thursday
+KN_IMAGE(sore_bed);       // he cannot get up
+KN_IMAGE(sore_shoes);     // he cannot bend to his sneakers
+KN_IMAGE(gym_walk);       // the penguin walk, she laughs
+KN_IMAGE(legpress);       // the leg press, she counts
+KN_IMAGE(talk_bench);     // both on the bench by the window
+KN_IMAGE(talk_yara);      // her close, serious, at the window
+KN_IMAGE(talk_yara_soft);    // her half-smile at him
+KN_IMAGE(talk_yara_away);    // she looks away
+KN_IMAGE(talk_papik);     // his close, honest
+KN_IMAGE(spot);           // the bench press, she spots
+KN_IMAGE(spot_up);        // the bar up, her hands open under it
+KN_IMAGE(stretch);        // her side lunge at the mirror, he at the cooler
+KN_IMAGE(fist);           // the fist bump at the door
+KN_IMAGE(street_out);     // the street in the morning sun, stiff legs, a smile
+
 }   // namespace story::img::gym

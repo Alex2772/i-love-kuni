@@ -13,7 +13,8 @@ KN_SANDBOX(debug_gestures) {
     story::Ledger L;
     co_await story::ch3Nika(L, story::Ch2Result {});
     co_await story::c7FourCouples(L);
-    co_await story::c7PartyYara(L);
+    story::Ch7Result r;
+    co_await story::c7PartyYara(L, r);
     co_await story::ch5Key(L);
     co_await story::inv1Diary(L, story::Ch1Result {});
     co_await story::inv1Oracle();

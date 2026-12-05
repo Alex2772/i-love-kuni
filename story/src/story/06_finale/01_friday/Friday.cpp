@@ -3,7 +3,7 @@
 // call; she answers herself), alone with the phone left at home, or «не приду» to Barsuk honestly — and then he really
 // stays home with her, that evening is shown. Whatever he picks, he says it to Kuni, and she answers for herself, warm or
 // cool by how he has treated her (the real Kuni's lines, kuni_lines F1–F5). After the one-way ticket to Nika it is his
-// farewell (Farewell.cpp): he goes, with Kuni or alone, and Barsuk learns there. One party per playthrough:
+// farewell (Farewell.cpp): he goes, with Kuni, with Yara or alone, and Barsuk learns there («не приду» is not offered). One party per playthrough:
 // events/OneParty.cpp counts PartyAttended.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
@@ -69,7 +69,7 @@ Scene<> withYara(Ledger& L, Ch7Result& r) {
         panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
         co_await papik(Say { .text = "«Давай». Вот так просто.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.5f } });
         L.apply(ch7::PartyAttended {});
-        r.yaraHome = co_await c7PartyYara(L);
+        r.yaraHome = co_await c7PartyYara(L, r);
         if (r.yaraHome) co_await c7YaraNight(L);
         co_return;
     }
@@ -136,11 +136,12 @@ Scene<> c7Friday(Ledger& L, Ch7Result& r) {
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
     co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.8f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.45f } });
     const bool called = std::holds_alternative<ch7::YaraCalled>(r.yara);
-    // the farewell: he is leaving on Saturday, so he goes and tells them himself; no date with Yara the night before
+    // the farewell: he is leaving on Saturday, so he goes and tells them himself: no «не приду» (Barsuk learns in person).
+    // Yara stays on this route (the owner, 2026-12-06): the farewell is then part of her party, before the door (PartyYara.cpp)
     const bool moving = r.movedToNika();
     const auto friday = co_await choose<ch7::Friday>(L, {
         { .text = "«пошли вместе»", .pick = ch7::FridayWithKuni {} },
-        { .text = "(позвать Яру)", .pick = ch7::FridayYara {}, .visible = KN_WHY(called && !moving) },
+        { .text = "(позвать Яру)", .pick = ch7::FridayYara {}, .visible = KN_WHY(called) },
         { .text = "(схожу один. телефон оставлю дома)", .pick = ch7::FridayAlone {} },
         { .text = "(написать Барсуку «не приду»)", .pick = ch7::FridaySkip {}, .visible = KN_WHY(!moving) },
     });
@@ -148,7 +149,7 @@ Scene<> c7Friday(Ledger& L, Ch7Result& r) {
     co_await match(friday, [&](ch7::FridayWithKuni) { return withKuni(L, r); }, [&](ch7::FridayYara) { return withYara(L, r); },
                    [&](ch7::FridayAlone) { return leaveHer(L); }, [&](ch7::FridaySkip) { return skip(L); });
     if (!moving) co_return;
-    co_await c7Farewell(L, r);
+    if (!r.yaraCame) co_await c7Farewell(L, r);   // with Yara it was said at her party, before the door
     r.barsuk = ch7::Barsuk::FAREWELL;   // he learned it at the party, whatever he said to her before
 }
 
@@ -161,10 +162,19 @@ KN_SANDBOX(c7_friday) {
     co_await story::c7Friday(L, r);
 }
 
-/// The eve of the farewell: the one-way ticket is bought, Yara and «не приду» are not offered.
+/// The eve of the farewell: the one-way ticket is bought; Yara is offered (her party holds the farewell), «не приду» is not.
 KN_SANDBOX(c7_friday_moving) {
     story::Ledger L;
     L.apply(story::ch7::OneWayTicket {});
+    story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET };
+    co_await story::c7Friday(L, r);
+}
+
+/// The same eve with her «давай»: the party holds the farewell, then her night.
+KN_SANDBOX(c7_friday_moving_yara) {
+    story::Ledger L;
+    L.apply(story::ch7::OneWayTicket {});
+    L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET };
     co_await story::c7Friday(L, r);
 }

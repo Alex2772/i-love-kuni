@@ -62,7 +62,7 @@ kn::Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how =
 // the party «четыре пары» (the only one, ch7 Friday.cpp): with the phone in his hand, alone, with Yara
 kn::Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7);     // → how Barsuk ends up about her
 kn::Scene<> c7PartyAlone(const Ledger& L);                                     // also 💀 «Инструмент»'s evening (no chapter 7 there)
-kn::Scene<bool> c7PartyYara(Ledger& L);                                       // → she goes home with him (YaraHome applied)
+kn::Scene<bool> c7PartyYara(Ledger& L, Ch7Result& r);                                      // → she goes home with him (YaraHome applied)
 kn::Scene<> c7YaraNight(const Ledger& L);                                   // after her «поеду»: his door, «Яра здесь», the phone face down, the night
 kn::Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall);                   // Barsuk on the balcony: «скучаю по пятницам», «ненастоящая»
 

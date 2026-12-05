@@ -1,7 +1,8 @@
 // 7.11 the Friday with Yara (FridayYara and her «давай»): they come in together, Varya and Barsuk ship them at the door
 // («ты нам не говорил, что придёшь не один!», «отшельник, ты где её нашёл?»), she takes him out on the balcony herself, a
 // beer each and no more, and draws a cat on his wrist with her marker (the hold gesture, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST).
-// If he went to Moscow she asks about «та, из Москвы» and he answers it himself (Q4 of the ch7 refactor: a deed instead of
+// On the move route (the one-way ticket) she asks too and gets the truth, then the farewell to Barsuk happens right there
+// (c7Farewell, between the balcony and the door; the owner, 2026-12-06: Yara stays on every route). If he went to Moscow she asks about «та, из Москвы» and he answers it himself (Q4 of the ch7 refactor: a deed instead of
 // the old Clash of two numbers). At the door Barsuk slips him two condoms — «так ты спроси хотя бы» — and he asks
 // «…поедешь ко мне?» or walks her to the taxi; her «поеду» only at yara ≥ Thresholds::yaraGoesHome (→ YaraHome, the night
 // in YaraNight.cpp, 🪂 Яра), else «не сегодня»: friends. Both decide: his question, her answer.
@@ -87,6 +88,19 @@ Scene<bool> moscow(Ledger& L) {
     co_return false;   // she stepped back: friends tonight, whatever he asks at the door
 }
 
+/// The move route (the one-way ticket is bought): her «а та, из Москвы?» gets the truth, no menu; she takes it her way and
+/// keeps tonight open without promises. Barsuk learns it later on the balcony (Farewell.cpp), from him.
+Scene<> movingAsked() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_balcony_ask, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "а та, из Москвы?", .at = Point { 0.57f, 0.12f }, .tailAt = Point { 0.38f, 0.26f } });
+    panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::friday::py_balcony_ask, .focus = { 0.8f, 0.3f }, .zoom = 1.8f });
+    co_await papik(Say { .text = "завтра еду к ней. билет уже есть. насовсем.", .at = Point { 0.3f, 0.6f }, .width = 0.4f, .tailAt = Point { 0.55f, 0.3f } });
+    panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::friday::py_balcony_ask, .focus = { 0.32f, 0.35f }, .zoom = 1.8f });
+    co_await yara(Say { .text = "…ясно. спасибо, что сам сказал.", .at = Point { 0.5f, 0.1f }, .width = 0.6f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await yara(Say { .text = "тогда сегодня без обещаний. и без «потом».", .at = Point { 0.45f, 0.82f }, .join = true, .width = 0.7f, .tailAt = Point { 0.5f, 0.1f } });
+}
+
 /// The door: Barsuk's two foil squares and «спроси хотя бы», his question, her answer. → she goes home with him.
 /// `open`: she did not step back on the balcony (he did not say he likes Nika).
 Scene<bool> leave(Ledger& L, bool open) {
@@ -125,11 +139,16 @@ Scene<bool> leave(Ledger& L, bool open) {
 
 }   // namespace
 
-Scene<bool> c7PartyYara(Ledger& L) {
+Scene<bool> c7PartyYara(Ledger& L, Ch7Result& r) {
     co_await arrive();
     co_await balcony(L);
     bool open = true;
-    KN_IF(L.moments.has(Moment::PAPIK_VISITED_NIKA)) open = co_await moscow(L);
+    if (r.movedToNika()) {
+        co_await movingAsked();
+        co_await c7Farewell(L, r);   // the party ends, he says it to Barsuk; then the door
+    } else {
+        KN_IF(L.moments.has(Moment::PAPIK_VISITED_NIKA)) open = co_await moscow(L);
+    }
     co_return co_await leave(L, open);
 }
 
@@ -138,7 +157,16 @@ Scene<bool> c7PartyYara(Ledger& L) {
 KN_SANDBOX(c7_party_yara) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
-    co_await story::c7PartyYara(L);
+    story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .friday = story::ch7::FridayYara {} };
+    co_await story::c7PartyYara(L, r);
+}
+
+/// The farewell route: the one-way ticket is bought, the party holds the farewell between the balcony and the door.
+KN_SANDBOX(c7_party_yara_moving) {
+    story::Ledger L;
+    L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
+    story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET, .friday = story::ch7::FridayYara {}, .yaraCame = true };
+    co_await story::c7PartyYara(L, r);
 }
 
 /// The same party after the guest trip to Nika: «а та, из Москвы?»
@@ -146,5 +174,6 @@ KN_SANDBOX(c7_party_yara_moscow) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     L.moments.add(story::Moment::PAPIK_VISITED_NIKA);
-    co_await story::c7PartyYara(L);
+    story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .friday = story::ch7::FridayYara {} };
+    co_await story::c7PartyYara(L, r);
 }

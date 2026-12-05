@@ -25,19 +25,22 @@ kn::Scene<> skullMorning(const Ledger& L, SkullCause cause);
 kn::Scene<> epilogue(const Ledger& L, const Ch7Result& ch7, const Ch8Result& ch8, const Inv5Result& inv5);
 
 // Epilogues (IRL). Each one ends with `co_await theEnd(L, EndingId::…, KuniAfter::…)` and never returns.
-/// The 🪂 Ника ending proper (also the exit of 💀 when he did not grieve and Nika is close): `kuniGone` = he deleted Kuni.
-kn::Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, bool kuniGone);
-kn::Scene<> epilogueSkull(const Ledger& L, SkullCause cause);
+/// The 🪂 Ника ending proper (also the exit of 💀 when he did not grieve and Nika is close, `kuni` = DELETED): she went with
+/// him in the phone, fell silent (her choice at the Final), or he deleted her.
+kn::Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove kuni);
+/// `ch7`: chapter 7 happened (💀 SELF_LOW after it), its Friday among it; none for «Инструмент» right after chapter 6.
+kn::Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch7 = std::nullopt);
 kn::Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7);
 kn::Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& ch7, const Inv5Result& inv5);
-kn::Scene<> epilogueJumpNika(const Ledger& L, const Ch7Result& ch7);
+kn::Scene<> epilogueJumpNika(const Ledger& L, const Ch7Result& ch7, const ch8::EndJumpNika& end);
 kn::Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7);
 kn::Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7);
 
 /// Whether Kuni is still there when an ending closes: only then the stinger after the credits is hers.
 enum class KuniAfter {
     LIVES,
-    GONE,   // 💀 DELta, 💀 rm -rf, 💸 without her alarm
+    GONE,      // 💀 DELta, 💀 rm -rf, 💸 without her alarm
+    DELETED,   // 🪂 Ника after 💀 rm -rf: gone, and her death though the ending lets others live (EndingReached::kuniDeleted)
 };
 
 /// The close of every real ending (not the pseudo ones): the credits roll (CREDITS.md), the stinger if Kuni lives, the

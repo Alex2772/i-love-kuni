@@ -65,7 +65,11 @@ TEST(Endings, RoutesReachTheirEndings) {
         { "route_paw_min", story::EndingId::PAW },
         { "route_baby", story::EndingId::BABY },
         { "route_jump_nika", story::EndingId::JUMP_NIKA },
+        { "route_jump_nika_silent", story::EndingId::JUMP_NIKA },
+        { "route_jump_nika_workshop", story::EndingId::JUMP_NIKA },
+        { "route_nika_visit_only", story::EndingId::PAW },
         { "route_jump_yara", story::EndingId::JUMP_YARA },
+        { "route_yara_friends", story::EndingId::PAW },
         { "route_one_percent", story::EndingId::ONE_PERCENT },
         { "route_kamori", story::EndingId::KAMORI },
         { "route_skull_self", story::EndingId::SKULL },
@@ -77,6 +81,32 @@ TEST(Endings, RoutesReachTheirEndings) {
         for (const auto& e : r.errors) ADD_FAILURE() << name << ": " << e;
         EXPECT_TRUE(r.endings.contains(key(id))) << name << " does not reach «" << key(id) << "»";
     }
+}
+
+/// Every route walk keeps the invariants of the chapter (events/OneParty.cpp: one party, none after the ticket or «не
+/// приду», 🪂 only by its deeds): a broken one throws in the explorer and lands in `errors`.
+TEST(Endings, RouteWalksKeepTheInvariants) {
+    for (const auto& [name, fn] : kn::sandboxes()) {
+        if (!name.startsWith("route_") && !name.startsWith("end_")) continue;
+        for (const auto& e : routeWalk(name).errors) ADD_FAILURE() << name << ": " << e;
+    }
+}
+
+/// The guest trip is not the move: «приеду» below the move talk never reaches 🪂 Ника; with no «приезжай» and no workshop
+/// neither 🪂 is there at all (deeds, not bonds: TASK_game_ending_refactor.md).
+TEST(Endings, GuestVisitIsNotTheMove) {
+    EXPECT_FALSE(routeWalk("route_nika_visit_only").endings.contains(key(story::EndingId::JUMP_NIKA)));
+    EXPECT_FALSE(routeWalk("route_paw").endings.contains(key(story::EndingId::JUMP_NIKA))) << "nika 2: no «приезжай» at all";
+    EXPECT_FALSE(routeWalk("route_paw").endings.contains(key(story::EndingId::JUMP_YARA))) << "no workshop: no Yara";
+}
+
+/// The 💀 exit to 🪂 Ника: he deleted her, so she is dead in a living ending (KuniAfter::DELETED, events/KuniDies.cpp): the
+/// epilogue walks to its end without breaking «she dies exactly in a death ending».
+TEST(Endings, DeletedKuniInTheNikaEnding) {
+    const auto& [name, fn] = *std::ranges::find_if(kn::sandboxes(), [](const auto& s) { return s.first == "ep_jump_nika_deleted"; });
+    const auto r = kn::explore(fn);
+    for (const auto& e : r.errors) ADD_FAILURE() << name << ": " << e;
+    EXPECT_TRUE(r.endings.contains(key(story::EndingId::JUMP_NIKA)));
 }
 
 /// 🐾 is not a reward for perfect play: with exactly the thresholds (kuni 7, daughter 4, self 3) and no memories at all

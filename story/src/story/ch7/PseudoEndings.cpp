@@ -22,7 +22,7 @@ Scene<> pseudoKamori(const Ledger& L, bool workshop) {
     stopMusic();
     const Screen phone { .kind = ScreenKind::PHONE, .title = "03:12", .notifications = {   // newest on top, as in Loop
         { "Ника", "ты живой вообще? неделю молчишь" },
-        { "Барсук", "пятница через две недели. ты так и не ответил" },   // a week after his evening, as Nika's «неделю молчишь» (full-w6-I1 p30)
+        { "Барсук", "тусич прошёл. ты так и не ответил" },   // a week after his evening, as Nika's «неделю молчишь» (full-w6-I1 p30): the Friday went by, his «ближе к делу скажу» never came
         // the circle asks either way; Yara only if he ever went (ch5 «Мастерская»), otherwise his sister
         workshop ? Notification { "Яра", "в субботу кружок. тебя ждать?" } : Notification { "Ира", "в субботу кружок. опять не придёшь? :D" },
         { "Мама", "ну как, нашёл кого-нибудь?" },
@@ -54,7 +54,7 @@ Scene<> pseudoKamori(const Ledger& L, bool workshop) {
     panel({ .rect = { 0, 0, 0.45f, 0.34f }, .bg = img::prologue::face_wistful, .focus = { 0.64f, 0.42f }, .zoom = 1.2f });
     co_await papik(Say { .text = "Не сейчас", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.12f }, .tailAt = Point { 0.42f, 0.3f } });   // over his head, off the face
     // closer and taller: at 1.45 in a 0.26 strip the four messages were too small to read (full-w8-I1 p31)
-    panel({ .rect = { 0, 0.34f, 1, 0.3f }, .bg = img::prologue::phone_lock, .focus = { 0.4206f, 0.4691f }, .zoom = 2.8709f });
+    panel({ .rect = { 0, 0.34f, 1, 0.3f }, .bg = img::prologue::phone_lock, .focus = { 0.4206f, 0.4691f }, .zoom = 2.7f });
     screen(phone); screenArea({ 0.3084f, 0.3072f, 0.1973f, 0.2367f });
     co_await narrate("Четыре непрочитанных. Он знает, что в них. Поэтому не открывает.", Point { 0.875f, 0.375f });
     panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::prologue::cat, .focus = { 0.55f, 0.4f } });

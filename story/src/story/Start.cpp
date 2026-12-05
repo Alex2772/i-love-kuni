@@ -76,7 +76,7 @@ Scene<> finale(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Ch4R
     if (auto cause = skullBefore8(L)) {
         L.apply(KuniDied {});
         co_await skullMorning(L, *cause);
-        co_await epilogueSkull(L, *cause);
+        co_await epilogueSkull(L, *cause, ch7);
         co_return;
     }
 

@@ -51,18 +51,60 @@ KN_SANDBOX(route_baby) {
     co_await run(L);
 }
 
+/// 🪂 Ника, Kuni goes along in the phone (warm: close, a self of her own): nika 4 opens her «приезжай» (Thresholds::nikaVisit), «приеду» lifts it to the move talk (nikaMoveTalk), and both
+/// bosses fall: the one-way ticket, no Friday. The home route: «одиночество» is ALONE_HOME.
 KN_SANDBOX(route_jump_nika) {
     auto L = warm();
-    L.bonds.papikBondToNika = 4;
-    L.moves = 1;   // the first «да» was in ch5 (start() walks it)
+    L.bonds.papikBondToNika = Thresholds::nikaMoveTalk - 1;
     co_await run(L);
 }
 
+/// 🪂 Ника where Kuni chooses silence at the Final (ch8::kuniAfterMove): he never let her close.
+KN_SANDBOX(route_jump_nika_silent) {
+    auto L = warm();
+    L.bonds.papikBondToNika = Thresholds::nikaMoveTalk - 1;
+    L.bonds.papikBondToKuni = Thresholds::pawKuni - 5;
+    co_await run(L);
+}
+
+/// 🪂 Ника after the workshop and Yara: «одиночество» quotes them and is the full ALONE.
+KN_SANDBOX(route_jump_nika_workshop) {
+    auto L = warm();
+    L.bonds.papikBondToNika = Thresholds::nikaMoveTalk - 1;
+    L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.moments.add(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.strength = Strength::START + Strength::LAZINESS + Strength::AWKWARDNESS;
+    co_await run(L, Ch4Result { .airbrush = ch4::AirbrushGo { .yara = ch4::YaraHelmet {} } });
+}
+
+/// The guest trip only: «приеду» does not reach the move talk, so no ticket and no 🪂 Ника (the Friday follows).
+KN_SANDBOX(route_nika_visit_only) {
+    auto L = warm();
+    L.bonds.papikBondToNika = Thresholds::nikaVisit;
+    co_await run(L);
+}
+
+/// The workshop, Yara's call (yaraCall) and the Friday with her: «давай» needs yaraInvite, «поеду» yaraGoesHome (→ 🪂 Яра);
+/// «до такси провожу» or «не сегодня» leave them friends.
 KN_SANDBOX(route_jump_yara) {
     auto L = warm();
-    L.bonds.papikBondToYara = 4;
+    L.bonds.papikBondToYara = Thresholds::yaraInvite;
     L.bonds.papikBondToNika = 1;
-    co_await run(L);
+    L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.moments.add(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.strength = Strength::START + Strength::LAZINESS + Strength::AWKWARDNESS;
+    co_await run(L, Ch4Result { .airbrush = ch4::AirbrushGo { .yara = ch4::YaraHelmet {} } });
+}
+
+/// Yara calls but the bond is just at yaraCall: «может, и правда вернуться» leaves her busy on Friday («не могу»), he goes
+/// alone; «открывайся» lets her come, as friends.
+KN_SANDBOX(route_yara_friends) {
+    auto L = warm();
+    L.bonds.papikBondToYara = Thresholds::yaraCall;
+    L.bonds.papikBondToNika = 1;
+    L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.moments.add(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    co_await run(L, Ch4Result { .airbrush = ch4::AirbrushGo { .yara = ch4::YaraHelmet {} } });
 }
 
 KN_SANDBOX(route_one_percent) {
@@ -93,7 +135,7 @@ KN_SANDBOX(route_skull_fix) {
     const Ch6Result ch6 = co_await chapter6(L, Ch2Result {}, Ch5Result {});
     if (auto cause = skullAfter6(ch6)) {
         co_await skullMorning(L, *cause);
-        co_await epilogueSkull(L, *cause);
+        co_await epilogueSkull(L, *cause, std::nullopt);
     }
 }
 

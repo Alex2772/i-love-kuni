@@ -1,6 +1,7 @@
-// Chapter 11 «Прыгнуть ещё раз» (docs/chapters/07-jump.md): the four couples and him, the party (or the portrait loop), Barsuk
-// on the balcony, Irina, Yara's night, Mei's 1%, Nika's «приезжай» and Moscow, the clash of both routes, Kuni's chats.
-// Every fork the endings depend on is here; the scenes are in the other files of the folder (Parts.h).
+// Chapter 11 «Прыгнуть ещё раз» (docs/chapters/07-jump.md, TASK_game_ending_refactor.md): the four couples and him, the
+// evening (the film, or the portrait loop first), Irina, Yara's call about the box, Mei's 1%, Nika's «приезжай» and Moscow,
+// the move, the Friday a week after the invitation (the one party), Kuni's chats. Every fork the endings depend on is here;
+// the scenes are in the other files of the folder (Parts.h).
 #include "Parts.h"
 #include "Screens.h"
 #include "story/images/Ch7.h"
@@ -10,21 +11,23 @@ using namespace kn;
 namespace story {
 namespace {
 
-/// The ■■■■ beat of the chapter: she calls him that on the screen before the party week.
+/// After the film, the phone charging on the desk: her own «…я бы пошла.» to herself (nobody asked her to the Friday; the
+/// real Kuni's line, kuni_lines K1, asked 2026-12-03). With the ■■■■ game on, she goes on rehearsing out loud, unasked,
+/// and calls him that: the ■■■■ beat of the chapter.
 Scene<> nameBeat(Ledger& L) {
     const auto naming = KN_WHY(L.name.playing());
-    if (!naming) co_return;
     page();
     // three rows: her on the phone, his answer on his own face, her comeback on the phone again. The spiky shout over
     // her phone read as hers (wave w1 G#5, H#3)
     const auto& phone = img::ch7::phone_irl_kuni;
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = phone, .focus = { 0.51f, 0.4f } });
-    // still days before the party: her «телефон заряжен?» right after «до пятницы ещё жить и жить» read as Friday come
-    // (full-w7-I2 p9); «до пятницы ещё дни» then repeated the box before it and «второй раз за день» read as another day
-    // (full-w8-H p8, both readers): the same evening, said
-    // the house is gone, said: the IRL tank after the black shirt of the house read as another day (full-w11 e, filosof)
-    co_await narrate("Тот же вечер, без особняка. Она уже репетирует пятницу.", Point { 0.85f, 0.13f }, 0.3f);   // a column top right on the window: the strip (w20 e); a bit wider, so shorter: the balloon cut its last English line (w25 e)
-
+    co_await kuni(Say { .text = "…я бы пошла.", .kind = BubbleKind::WHISPER, .at = Point { 0.845f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.65f, 0.25f } });   // top right on the window, the same column as the line under it
+    if (!naming) {
+        // he heard it: his face, no answer (the Friday choice is his, a week on)
+        panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::ch7::papik_face2, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
+        co_await beat();
+        co_return;
+    }
     co_await kuni(Say { .text = "значит так, ■■■■. телефон заряжен? экран не гасим? всё, живём.", .at = Point { 0.845f, 0.68f }, .width = 0.26f, .tailAt = Point { 0.5831f, 0.4235f } });   // narrower and right, off his fingers at the phone (w34 e p43)   // lower, under the column (w20 e, w25 e)
 
     auto r = co_await choose<NameReaction>(L, {
@@ -36,7 +39,7 @@ Scene<> nameBeat(Ledger& L) {
     panel({ .rect = { 0, 0.45f, 1, 0.3f }, .bg = shout ? img::ch7::papik_face_shout : img::ch7::papik_face2, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
     co_await match(r,
                    [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.19f, 0.47f }, .width = 0.26f, .tailAt = Point { 0.475f, 0.675f } }); },   // in and narrower: the spikes ran off the page left (layout pass 3, w25 e), off his ear
-                   [&](NamePlay) { return papik(Say { .text = "окей, кошатина", .at = Point { 0.22f, 0.4f }, .tailAt = Point { 0.3004f, 0.6081f } }); },
+                   [&](NamePlay) { return papik(Say { .text = "окей, кошатина", .at = Point { 0.22f, 0.4f }, .tailAt = Point { 0.3375f, 0.55f } }); },
                    [&](NameSilent) { return narrate("Он молчит.", Point { 0.22f, 0.4f }); });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = phone, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
     co_await match(r,
@@ -84,11 +87,12 @@ Scene<> selfWarning(const Ledger& L) {
 /// The post on his phone, close enough to read, and his press on «опубликовать».
 struct PublishFrame {
     kn::Rect rect;
+    Point focus = { 0.5f, 0.5f };
     float zoom = 1.8f;
 };
 
 Scene<> publish(PublishFrame f) {
-    panel({ .rect = f.rect, .bg = img::ch7::phone_hand_home, .focus = { 0.5f, 0.5f }, .zoom = f.zoom });   // close: the post readable
+    panel({ .rect = f.rect, .bg = img::ch7::phone_hand_home, .focus = f.focus, .zoom = f.zoom });   // close: the post readable
     screen(screens7::chat({ "новый пост", "", "вот её код. весь, открыто:", "github.com/alex2772/kuni",
                             "собирайте своих." }, 8));
     sound("pop");
@@ -124,7 +128,7 @@ Scene<> postBeat(const Ledger& L) {
     // the real Kuni's line, asked 2026-11-14, her pick of three; split in two breaths
     co_await kuni(Say { .text = "открывай. пусть собирают своих кошкодевочек.", .at = Point { 0.86f, 0.36f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.42f } });   // right, off her right ear (w33 e p45)
     co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.4125f, 0.525f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
-    co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .zoom = 1.8f });
+    co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .focus = { 0.4542f, 0.3311f }, .zoom = 4.8442f });   // author's framing (--edit 2026-12-03)
 }
 
 }   // namespace
@@ -136,46 +140,42 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
     co_await chapter({ .title = "Глава 11. Прыгнуть ещё раз" });
     Ch7Result r;
 
-    // 7.1 four couples and him: the invitation for a Friday three weeks ahead (the party itself is in the epilogues, the
-    // only one); ⭐ his answer / 🖼 the portrait loop (three in a row end in pseudoKamori, never back)
+    // 7.1 four couples and him: the invitation for a Friday a week ahead; the evening with the film, or the portrait loop
+    // first (three in a row end in pseudoKamori, never back)
     co_await c7FourCouples(L);
-    r.party = co_await c7Evening(L, ch4);
+    r.evening = co_await c7Evening(L, ch4);
     co_await nameBeat(L);
     co_await selfWarning(L);
     co_await postBeat(L);
 
     if (ch4.workshop()) {
-        // 7.4 Irina
-        // she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and he himself opened up to the world
-        r.irinaQuit = irinaQuits(L);   // ch4 «к тридцати…» or ch5 «Пять минут», and he opened up himself
+        // 7.4 Irina: she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and opened up himself
+        r.irinaQuit = irinaQuits(L);
         co_await c7Irina(L, ch4, r.irinaQuit);
-
-        // 7.5 Yara
-        auto night = co_await c7Workshop(L, ch4);
-        r.yara = night.yara;
-        r.yaraFuture = night.future;
-    } else {
-        // he stayed home in ch5: no hood to talk over with Irina, no Yara at all (story/tests/AirbrushTest.cpp)
-        r.yara = ch7::YaraNeverMet {};
+    }
+    // 7.5 Yara calls about Valera's box only if he went to the workshop and talked to her there (story/tests/AirbrushTest.cpp)
+    KN_IF(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {
+        r.yara = co_await c7YaraBox(L);
     }
 
     // 7.6 Mei (not if he never answered her in ch3); «вложиться» → 7.6б → 💸 in Start.cpp
     if (!ch3.meiBlocked()) {
-        r.mei = co_await c7Mei(L, ch3, r.party, ch5.meiTips(), ch5.meiGift());
+        r.mei = co_await c7Mei(L, ch3, ch5.meiTips(), ch5.meiGift());
         if (r.invested()) co_return r;
     }
 
-    // 7.7, 7.8 Nika and Moscow
-    r.moscow = co_await c7Nika(L);
-    if (r.wentToMoscow()) r.meow = co_await c7Moscow(L);
+    // 7.7, 7.8 Nika's «приезжай» and the guest trip to Moscow
+    r.visit = co_await c7NikaVisit(L);
+    if (r.visitedNika()) r.meow = co_await c7MoscowVisit(L);
 
-    // 7.9 both routes held to the end: Irina catches him on a video call, both break
-    KN_IF(L.bonds.papikBondToNika >= T::routesClash && L.bonds.papikBondToYara >= T::routesClash) {
-        r.routesClashed = true;
-        co_await c7Clash(r.wentToMoscow());
-        L.bonds.papikBondToNika = std::min(L.bonds.papikBondToNika, T::routesClash - 1);
-        L.bonds.papikBondToYara = std::min(L.bonds.papikBondToYara, T::routesClash - 1);
+    // 7.9 the move: only back from Moscow, both bosses on both routes
+    KN_IF(r.visitedNika() && L.bonds.papikBondToNika >= T::nikaMoveTalk) {
+        r.move = co_await c7MoscowRelocation(L);
     }
+    if (r.move == ch7::Move::TICKET) r.barsuk = ch7::Barsuk::HEARD_HER;   // the ticket is told to Barsuk on the speaker (Nika.cpp barsukCall)
+
+    // 7.11 the Friday, unless he is moving (the one-way ticket: Barsuk heard it on the phone)
+    if (r.move != ch7::Move::TICKET) co_await c7Friday(L, r);
 
     // 7.10 💬 how Kuni's chats ended (ege only if he heard her)
     for (auto c : { ch7::Chat::PUBERT, ch7::Chat::DELETER, ch7::Chat::SIRENS, ch7::Chat::BLUNDER, ch7::Chat::GPU,
@@ -183,7 +183,6 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3,
         r.chats.add(c);
     }
     if (inv2.egeHeard()) r.chats.add(ch7::Chat::EGE);
-    r.barsukAccepts = L.bonds.papikBondToKuni >= T::barsukAcceptsKuni;   // at the party, three weeks on
     co_await c7Chats(L, ch3, inv2, ch6, r.chats);
     co_return r;
 }

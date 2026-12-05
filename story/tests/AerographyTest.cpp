@@ -62,12 +62,6 @@ AString textOf(const AString& name, size_t pick = 0) {
 
 }   // namespace
 
-/// Nika's story «с моста» exists only after Moscow: the clash without the trip shows another story (7.9).
-TEST(Aerography, ClashStoryNeedsMoscow) {
-    EXPECT_TRUE(textOf("c7_clash").contains("мост"));
-    EXPECT_FALSE(textOf("c7_clash_home").contains("мост")) << "he never went to Moscow, there is no bridge";
-}
-
 /// Yara doesn't play and doesn't watch anime (docs/CAST.md): no line of hers says she played.
 TEST(Aerography, YaraDoesNotPlay) {
     const std::regex line(R"re(yara\s*\(\s*"([^"]*)")re");
@@ -85,14 +79,11 @@ TEST(Aerography, YaraDoesNotPlay) {
     }
 }
 
-/// 🪂 Яра goes to «четыре пары» even after «не смогу» in 7.1, so the text has to say why; and she arrives one way only.
-TEST(Aerography, YaraEpilogueKnowsHisPartyAnswer) {
-    const auto skip = textOf("ep_jump_yara_skip");
-    EXPECT_TRUE(skip.contains("не смогу")) << "he told Barsuk «не смогу»: the epilogue must say why he goes";
-    for (const auto& t : { skip, textOf("ep_jump_yara") }) {
-        EXPECT_TRUE(t.contains("из мастерской"));
-        EXPECT_FALSE(t.contains("уже там")) << "«приедет из мастерской» and «уже там» at once";
-    }
+/// 🪂 Яра comes to the one Friday party straight from the workshop, and she arrives one way only.
+TEST(Aerography, YaraComesToThePartyFromTheWorkshop) {
+    const auto t = textOf("c7_friday", 1);   // (позвать Яру)
+    EXPECT_TRUE(t.contains("из мастерской"));
+    EXPECT_FALSE(t.contains("уже там")) << "«из мастерской» and «уже там» at once";
 }
 
 /// IRL Irina never met Kuni (the circle with Kuni is her world): she knows her only from his phone.

@@ -1,4 +1,4 @@
-// The common epilogue opener (Epilogues.cpp epWake): three weeks later, morning, the monitor. Guards for full-w7-H/I1.
+// The common epilogue opener (Epilogues.cpp epWake): the morning (the caller says which), the monitor. Guards for full-w7-H/I1.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
@@ -9,6 +9,11 @@
 #include <set>
 
 namespace {
+
+/// The tail of the wake box (Epilogues.cpp epWake): its first part is the caller's time.
+constexpr const char* WAKE = "Свет — из окна, не от монитора.";
+/// 💸 wakes the same night as the empty wallet (EpilogueOnePercent.cpp, author 2026-12-03: night, not day).
+constexpr const char* WAKE_NIGHT = "Свет — только от монитора.";
 
 using Epilogue = std::function<kn::Scene<>(const story::Ledger&)>;
 
@@ -22,18 +27,29 @@ struct Case {
     const char* name;
     Epilogue run;
     story::Ledger L;
+    const char* wake = WAKE;
 };
 
 std::vector<Case> cases() {
     using T = story::Thresholds;
     static const story::Ch7Result ch7 {};
     auto onePercent = [](const story::Ledger& L) { return story::epilogueOnePercent(L, ch7); };
-    auto nika = [](const story::Ledger& L) { return story::epilogueJumpNika(L, ch7); };
-    auto yara = [](const story::Ledger& L) { return story::epilogueJumpYara(L, ch7); };
+    // the deeds of the 🪂 endings are on the ledger (events/OneParty.cpp): the ticket, the party with Yara and the night
+    static const story::Ch7Result moved { .move = story::ch7::Move::TICKET };
+    static const story::Ch7Result home { .friday = story::ch7::FridayYara {}, .yaraCame = true, .yaraHome = true };
+    // coroutines themselves: the ledger copy lives in their frame
+    auto nika = [](story::Ledger L) -> kn::Scene<> {
+        L.apply(story::ch7::OneWayTicket {});
+        co_await story::epilogueJumpNika(L, moved, {});
+    };
+    auto yara = [](story::Ledger L) -> kn::Scene<> {
+        L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
+        co_await story::epilogueJumpYara(L, home);
+    };
     auto paw = [](const story::Ledger& L) { return story::epiloguePaw(L, ch7); };
     return {
-        { "💸 alone", onePercent, ledger(0) },
-        { "💸 hug", onePercent, ledger(T::onePercentHugKuni) },
+        { "💸 alone", onePercent, ledger(0), WAKE_NIGHT },
+        { "💸 hug", onePercent, ledger(T::onePercentHugKuni), WAKE_NIGHT },
         { "🪂 Nika", nika, ledger(0) },
         { "🪂 Yara", yara, ledger(0) },
         { "🐾", paw, ledger(0) },
@@ -60,20 +76,26 @@ void eachPage(const Case& c, const std::function<AString(const std::vector<AStri
 
 }   // namespace
 
-/// «Прошло три недели» under two boxes already in that morning read as a jump back, and Barsuk's Thursday 22:10 under
-/// «…Утро.» jumped time on one page (full-w7-I1 p18, full-w7-I2 p30): the jump opens the wake page, its evening is elsewhere.
+/// The wake box (epWake: «… Свет — из окна, не от монитора.») under two boxes already in that morning read as a jump back,
+/// and Barsuk's Thursday 22:10 under «…Утро.» jumped time on one page (full-w7-I1 p18, full-w7-I2 p30): the time opens the
+/// wake page, its evening is elsewhere.
 TEST(EpilogueWake, TheTimeJumpOpensAMorningPage) {
     for (const auto& c : cases()) {
-        eachPage(c, [](const std::vector<AString>& texts) -> AString {
+        bool seen = false;
+        eachPage(c, [&](const std::vector<AString>& texts) -> AString {
             bool wake = false;
-            for (const auto& t : texts) wake |= t.contains("Прошло три недели");
+            for (const auto& t : texts) wake |= t.contains(c.wake);
             if (!wake) return {};
-            if (!texts.front().contains("Прошло три недели")) return "«Прошло три недели» is not the first box of its page";
+            seen = true;
+            if (!texts.front().contains(c.wake)) return "the wake box is not the first box of its page";
+            if (c.wake == WAKE_NIGHT) return texts.front().contains("Вечер") ? AString() : "the night wake box names no evening: " + texts.front();
+            if (!texts.front().contains("Утро") && !texts.front().contains("утро")) return "the wake box names no morning: " + texts.front();
             for (const auto& t : texts) {
                 if (t.contains("вечер") || t.contains("Вечер") || t.contains("22:")) return "the wake morning page has an evening on it: " + t;
             }
             return {};
         });
+        EXPECT_TRUE(seen) << c.name << ": no wake page";
     }
 }
 
@@ -98,19 +120,20 @@ TEST(EpilogueWake, OnePercentNameMatchesHerFate) {
 
 /// «Прошло три недели» on the morning and «Три недели прошло» on the night page right after it read as two jumps, and the
 /// order of the morning and the evening was lost (full-w8-I1 p19/p20, both readers): the jump is said once, the night page
-/// says it is the same day.
-TEST(EpilogueWake, TheThreeWeeksAreSaidOnce) {
+/// says it is the same day. And no «три/две недели» at all: Barsuk's Friday is a week after the invitation, before the
+/// Final; the epilogues come after it (TASK_game_ending_refactor.md, the one-week timeline).
+TEST(EpilogueWake, TheTimeJumpIsSaidOnce) {
     for (const auto& c : cases()) {
         std::set<std::string> said;   // the check runs on every step of a page: count the boxes, not the steps
         eachPage(c, [&](const std::vector<AString>& texts) -> AString {
             for (const auto& t : texts) {
-                // the jump itself, not a line about those weeks: Kuni's «три недели готовилась» in 🪂 Nika is not a jump
-                const bool jump = t.contains("Прошло три недели") || t.contains("прошло три недели") || t.contains("Три недели прошло") ||
-                                  t.contains("три недели прошло");
-                if (jump) said.insert(t.toStdString());
+                if (t.contains(c.wake)) said.insert(t.toStdString());
+                for (const char* weeks : { "три недели", "Три недели", "две недели", "Две недели" }) {
+                    if (t.contains(weeks)) return "an old timeline in an epilogue after chapter 11: " + t;
+                }
             }
             return {};
         });
-        EXPECT_LE(said.size(), 1u) << c.name;
+        EXPECT_EQ(said.size(), 1u) << c.name;
     }
 }

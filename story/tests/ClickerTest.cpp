@@ -116,7 +116,22 @@ TEST(Clicker, TheMoveIsLikeLaziness) {
     EXPECT_GT(story::ch7::MOVE.hp, story::ch4::LAZINESS.hp);
 }
 
-/// «одиночество» after «переезд» (only with the workshop behind him): ~50 clicks a second win, which nobody does by hand
+/// «одиночество» on the home route (no workshop, author 2026-12-03: both bosses on both routes): the same wall made for his
+/// 13 (START + MOSCOW), a program only just, no hand ever; and the workshop's foe would be out of reach there.
+TEST(Clicker, AloneAtHomeTakesAProgramToo) {
+    constexpr int home = Strength::START + Strength::MOSCOW;   // 13
+    EXPECT_EQ(story::ch7::aloneFoe(false).hp, story::ch7::ALONE_HOME.hp);
+    EXPECT_EQ(story::ch7::aloneFoe(true).hp, story::ch7::ALONE.hp);
+    const auto program = fight(story::ch7::ALONE_HOME, float(home), PROGRAM);
+    ASSERT_TRUE(program) << PROGRAM << " clicks a second should beat «одиночество» at home";
+    EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "and only just";
+    for (float cps : { PC, PHONE }) {
+        EXPECT_FALSE(fight(story::ch7::ALONE_HOME, float(home), cps)) << cps << " clicks a second should lose to «одиночество»";
+    }
+    EXPECT_FALSE(fight(story::ch7::ALONE_HOME, float(home), PROGRAM * 0.9f));
+}
+
+/// «одиночество» after «переезд» on the workshop route: ~50 clicks a second win, which nobody does by hand
 /// (the «читериш?» achievement): PC and phone hands lose, and so does a hand just short of it. With the least strength of
 /// that way (no Yara) it is only just; with all of it a little easier, never by hand.
 TEST(Clicker, AloneTakesAProgram) {

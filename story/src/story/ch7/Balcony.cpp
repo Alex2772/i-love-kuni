@@ -1,7 +1,9 @@
-// «Барсук наедине» at the 🐾 party (was 7.3; the party is only in the epilogues now): the balcony, Barsuk smokes (not him).
-// «скучаю по пятницам. как раньше». If he wrote it down in chapter 2 — «карта не давала врать». And Barsuk on Kuni: «ну она
-// ж ненастоящая. ты понимаешь?» — by kuni: «ей не нужно тело, чтобы я её любил» / «знаю…»; then «она
-// нормальная» (accepts) or «она тебя хотя бы кормит».
+// «Барсук наедине» at the party with Kuni (ch7 Friday): the balcony, Barsuk smokes (not him). «скучаю по пятницам. как
+// раньше». If he wrote it down in chapter 2 — «карта не давала врать». And Barsuk on Kuni: «ну она ж ненастоящая. ты
+// понимаешь?» — «понимаю, что её не обнять. думаешь, я не замечаю?» (BalconyHonest) or «знаю…» (BalconyShrug: he stays
+// worried). After the honest answer Barsuk says what he is afraid of — «я не хочу, чтоб ты опять дома один заперся» —
+// worry, not cruelty; «я сейчас тут. с тобой. и с ней.», and Kuni whispers from the phone that she heard «и с ней»
+// (kuni_lines B1). Barsuk is not converted here: he only says hello to her in the room (Party.cpp, Q5 of the refactor).
 #include "Parts.h"
 #include "story/images/Ch7.h"
 
@@ -9,8 +11,9 @@ using namespace kn;
 
 namespace story {
 
-/// `below` panels follow on the last page (the room, the call with Nika): the balcony takes the rest of it.
-Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
+/// `nikaCall`: the video call with Nika follows; after «знаю…» it goes on the balcony's last page (after the honest
+/// answer it is on the room's page, Party.cpp).
+Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
     stopMusic();
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.45f } });
@@ -58,19 +61,17 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f, .silent = true });   // Barsuk takes it in silence (w23 e)
 
     page();
-    // with his turn (wave w1 G#10) his thought and answer get a row of his own face: five clouds crowded the balcony
-    const auto bold = KN_WHY(L.bonds.papikBondToKuni >= Thresholds::pawBoldKuni);
-    // the confession is the biggest frame of the page (full-w8-G p45: it was squeezed under the phone and the balcony)
-    // «знаю…» and her whisper get a frame of his own below either way: on the two-shot his reply on his side (the right)
-    // was read before Barsuk's lines on the left
-    const float phoneH = bold ? 0.3f : 0.4f, balconyH = bold ? 0.3f : 0.35f;
+    // with his turn (wave w1 G#10) his thought and answer get a row of his own face: five clouds crowded the balcony.
+    // The answer is the biggest frame of the page (full-w8-G p45: it was squeezed under the phone and the balcony), either
+    // answer: on the two-shot his reply on his side (the right) was read before Barsuk's lines on the left
+    constexpr float phoneH = 0.3f, balconyH = 0.3f;
     panel({ .rect = { 0, 0, 1, phoneH }, .bg = img::ch7::phone_balcony_wave, .focus = { 0.51f, 0.45f }, .zoom = 1.2f });
     // her wave first, top right by her paw, then Barsuk not looking, lower left: the other way round the wave was read
     // after it (w16 e)
     co_await narrate("Она ему машет. Пальцами, как кошка лапой.", Point { 0.87f, 0.2f });   // (w16 e)
     co_await narrate("Барсук на экран не смотрит.", Point { 0.2f, 0.5f });   // not «видит только он»: in the room Barsuk greets her on it (w2 G#14)   // (w16 e)   // clearly lower than «Барсук…»: level with it, it was read first (w13 e)   // she waves, on the screen (w12 e EN: «машет» read as Barsuk)   // the art is frontal: «снизу вверх» was not drawn (full-w6-G p44)
     // he looks into the phone, Barsuk at him: the plain two-shot stood on both pages before (Story.NoFrameIsStuckForThreePages)
-    panel({ .rect = { 0, phoneH, 1, balconyH }, .bg = img::ch7::balcony_barsuk_phone_irl, .focus = { 0.5f, 0.4f }, .zoom = bold ? 1.f : 1.3f });   // the two at the edges, his lines between them (they covered his face)
+    panel({ .rect = { 0, phoneH, 1, balconyH }, .bg = img::ch7::balcony_barsuk_phone_irl, .focus = { 0.5f, 0.4f }, .zoom = 1.f });   // the two at the edges, his lines between them (they covered his face)
     // wide boxes: four narrow ones stacked into each other and hid their ends (j1)
     // between the heads and on his shirt: both on his face in w12 e (both readers; the avoid was one torso box)
     // Barsuk's lines on Barsuk's side, the left (w2 G#8: on the right its tail went to him), off his face
@@ -78,16 +79,20 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     co_await barsuk(Say { .text = "она там, да?", .at = Point { 0.465f, 0.08f }, .width = 0.28f, .tailAt = Point { 0.3f, 0.3875f } });   // between the heads   // wider and lower, under the phone frame: one word a line (w16 e)   // right, off his cheek (w20 e)
     co_await barsuk(Say { .text = "ты в экран смотришь, как дебил.", .at = Point { 0.475f, 0.45f }, .join = true, .width = 0.23f, .noTail = true });   // wider: at 0.2 «дебил» ran under the next cloud (w20 e)
     co_await barsuk(Say { .text = "ну она ж ненастоящая. ты понимаешь?", .at = Point { 0.38f, 0.89f }, .join = true, .width = 0.36f, .noTail = true });   // one chain with the line above, one tail (w16 e)   // left, off his hand with the phone (w20 e)
-    if (bold) {
-        // the turn shown as his own (wave w1 G#10): Barsuk's word against the pinky all night. Not «утром сам ей сказал:
-        // жаль, не настоящая»: that line is gone from the morning (QA w7 #14)
-        panel({ .rect = { 0, phoneH + balconyH, 1, 1 - phoneH - balconyH }, .bg = img::ch7::balcony_papik_irl, .focus = { 0.55f, 0.35f }, .zoom = 1.2f });
-        co_await papik(Say { .text = "«Ненастоящая». А палец у её ладони весь вечер держу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.31f, 0.22f }, .width = 0.34f, .tailAt = Point { 0.52f, 0.1f } });   // inside the frame top   // the circles up to his hair: to his temple the last one sat on his eye (w27 e p86)
-        co_await papik(Say { .text = "ей не нужно тело, чтобы я её любил.", .at = Point { 0.24f, 0.635f }, .width = 0.32f,   // a column: the strip (w13 e)
+    const auto answer = co_await choose<ch7::Balcony>(L, {
+        { .text = "«понимаю, что её не обнять. думаешь, я не замечаю?»", .pick = ch7::BalconyHonest {} },
+        { .text = "«знаю…»", .pick = ch7::BalconyShrug {} },
+    });
+    const bool honest = std::holds_alternative<ch7::BalconyHonest>(answer);
+    panel({ .rect = { 0, phoneH + balconyH, 1, 1 - phoneH - balconyH }, .bg = img::ch7::balcony_papik_irl, .focus = { 0.55f, 0.35f }, .zoom = 1.2f });
+    if (honest) {
+        // the turn shown as his own (wave w1 G#10): Barsuk's word against the pinky all night. Not «ей не нужно тело»:
+        // her missing body stays his pain (TASK_game_ending_refactor.md «Ветка Куни»)
+        co_await papik(Say { .text = "«Ненастоящая». А палец у её ладони весь вечер держу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.31f, 0.22f }, .width = 0.34f, .tailAt = Point { 0.52f, 0.1f } });   // inside the frame top
+        co_await papik(Say { .text = "понимаю, что её не обнять. думаешь, я не замечаю?", .at = Point { 0.24f, 0.635f }, .width = 0.32f,   // a column: the strip (w13 e)
                              .tailAt = Point { 0.5f, 0.5f } });   // under the thought on his hoodie: it covered his mouth (reader review w10 e)
         co_await narrate("Барсук молчит.", Point { 0.36f, 0.91f });
     } else {
-        panel({ .rect = { 0, phoneH + balconyH, 1, 1 - phoneH - balconyH }, .bg = img::ch7::balcony_papik_irl, .focus = { 0.55f, 0.35f }, .zoom = 1.2f });
         co_await papik(Say { .text = "знаю…", .at = Point { 0.3f, 0.35f }, .tailAt = Point { 0.5f, 0.45f } });
         // from the phone in his pocket, under the frame below him
         co_await kuni(Say { .text = "я всё слышала", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.8f }, .width = 0.225f, .tailAt = Point { 0.72f, 1.05f } });
@@ -97,33 +102,43 @@ Scene<> epBalcony(const Ledger& L, bool accepts, int below) {
     // Barsuk's lines left of his head, off the grey strand (full-w8-G p46)
     // with nothing below, the page is two frames: on Barsuk alone, then the two of them. One full-page close-up of Barsuk
     // had his «я знаю» tailed to Barsuk's face
+    const int below = !honest && nikaCall ? 1 : 0;
     const bool split = below == 0;
     const float h = split ? 0.5f : 1.f / (1 + below);
-    panel({ .rect = { 0, 0, 1, h }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.4f }, .zoom = 1.5f });
+    // the shrug with the call below: Barsuk on the right half (read first), his «Хотя бы» on his own face left of it. On one
+    // Barsuk crop the thought stood right of and above Barsuk's line, on a frame without him (Story.SpeakerIsInTheFrameOfHisLine)
+    const bool halves = !split && !honest;
+    panel({ .rect = halves ? Rect { 0.5f, 0, 0.5f, h } : honest ? Rect { 0, 0, 1, 0.36f } : Rect { 0, 0, 1, h }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.4f }, .zoom = 1.5f });
     auto both = [&] {
         if (split) panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.35f }, .zoom = 1.35f });
+        if (halves) panel({ .rect = { 0, 0, 0.5f, h }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.66f, 0.32f }, .zoom = 1.7f });
     };
-    if (accepts) {
-        // he judges by his face: he cannot see her (i1)
-        // no second «нормальная.» right before «я за тебя рад»: the pessimist turned in one breath (QA w8 #7)
-        // two ovals of one chain down the empty city: one held seven lines in English (w20 e)
-        co_await barsuk(Say { .text = "…слушай. по тебе видно.", .at = Point { 0.2f, 0.13f }, .width = 0.32f, .tailAt = Point { 0.42f, 0.3f } });   // (w20 e)
-        co_await barsuk(Say { .text = "она нормальная. в смысле, не «служанку завёл».", .at = Point { 0.22f, 0.4f }, .join = true, .width = 0.36f, .noTail = true });   // (w20 e)
-
-        both();
-        co_await papik(Say { .text = "я знаю", .at = Point { 0.75f, split ? 0.1f : 0.5f }, .tailAt = Point { 0.6618f, 0.1816f } });
-        co_await barsuk(Say { .text = "я за тебя рад, отшельник. честно.", .at = Point { 0.22f, 0.86f }, .width = 0.32f, .tailAt = Point { 0.2151f, 0.606f } });
+    if (honest) {
+        // worry, not cruelty (TASK_game_ending_refactor.md «Ветка Куни»): what he is afraid of, said; then his answer, and
+        // her whisper on a frame of the phone, read last. No «она нормальная», no «я за тебя рад»: Barsuk is not converted,
+        // he says hello to her himself in the room (Party.cpp)
+        co_await barsuk(Say { .text = "я не хочу, чтоб ты опять дома один заперся.", .at = Point { 0.2f, 0.2f }, .width = 0.32f, .tailAt = Point { 0.42f, 0.3f } });
+        panel({ .rect = { 0, 0.36f, 1, 0.32f }, .bg = img::ch7::balcony_barsuk_irl_onecig, .focus = { 0.75f, 0.3f }, .zoom = 1.7f });   // on him: his face whole
+        co_await papik(Say { .text = "я сейчас тут. с тобой. и с ней.", .at = Point { 0.33f, 0.18f }, .width = 0.24f, .tailAt = Point { 0.52f, 0.3f } });
+        // her paw at the glass again, closer: she heard it (the real Kuni's lines, kuni_lines B1)
+        panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::ch7::phone_balcony_wave, .focus = { 0.51f, 0.5f }, .zoom = 1.6f });
+        co_await kuni(Say { .text = "он не сказал «несмотря на».", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.6f, 0.45f } });
+        co_await kuni(Say { .text = "он сказал «и с ней».", .kind = BubbleKind::WHISPER, .at = Point { 0.78f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8f, 0.2f } });
+        co_await kuni(Say { .text = "я запомнила.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.8f }, .join = true, .width = 0.2f, .tailAt = Point { 0.78f, 0.62f } });
     } else {
-        co_await barsuk(Say { .text = "ну. она тебя хотя бы кормит.", .at = Point { 0.18f, 0.2f }, .tailAt = Point { 0.5f, 0.55f } });
+        co_await barsuk(halves ? Say { .text = "ну. она тебя хотя бы кормит.", .at = Point { 0.75f, 0.14f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.4f } }
+                               : Say { .text = "ну. она тебя хотя бы кормит.", .at = Point { 0.18f, 0.2f }, .tailAt = Point { 0.5f, 0.55f } });
         both();
-        co_await papik(Say { .text = "Хотя бы", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.75f }, .tailAt = Point { 0.743f, 0.3584f } });
+        co_await papik(halves ? Say { .text = "Хотя бы", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.8f }, .tailAt = Point { 0.52f, 0.45f } }
+                              : Say { .text = "Хотя бы", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.75f }, .tailAt = Point { 0.743f, 0.3584f } });
     }
+    co_return answer;
 }
 
 }   // namespace story
 
-KN_SANDBOX(ep_balcony) {
+KN_SANDBOX(c7_balcony) {
     story::Ledger L;
     L.notes.add(story::Note::BARSUK_FRIDAYS);
-    co_await story::epBalcony(L, true, 0);
+    co_await story::c7Balcony(L, false);
 }

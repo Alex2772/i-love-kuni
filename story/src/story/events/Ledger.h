@@ -22,7 +22,8 @@
  * ```
  * Supported static members: `delta`, `moment`, `note`, `diary`, `flirt` (he played back: counts for the night), `nameStyle` (a reaction to ■■■■, counts one use),
  * `names` (she used ■■■■ that many times), `grey` (the Assistant's template answer), `breaks` (a Habit), `strength` (the
- * strength a won clicker gave, story::Strength), `dead` (Kuni died: events/KuniDies.cpp).
+ * strength a won clicker gave, story::Strength), `dead` (Kuni died: events/KuniDies.cpp), `party` (he came to Barsuk's
+ * Friday: events/OneParty.cpp).
  * After it is applied, every event is told to its listeners (`KN_ON`, events/On.h).
  * Thresholds that read the ledger live in one place: `events/Endings.h` (`Thresholds`).
  */
@@ -92,11 +93,13 @@ struct Thresholds {
     static constexpr int serveMaxSelf = -3;         // inv3: «Чем я могу вам помочь?» shown at self ≤ this
     static constexpr int dentistCare = 4;           // ch5: after the soup he books the dentist himself (care ≥)
     static constexpr int thanksSelf = 3;            // inv5: «спасибо, дальше я сама» (one less with Diary::ASSISTANT)
-    static constexpr int yaraScene = 3;             // ch7: the night workshop with Yara
-    static constexpr int nikaScene = 3;             // ch7: «приезжай»
+    static constexpr int yaraCall = 3;              // ch7: Yara calls about Valera's box (papikBondToYara ≥; and he went to the workshop and talked to her)
+    static constexpr int yaraInvite = 4;            // ch7 Friday: «позвать Яру» — she says yes (papikBondToYara ≥)
+    static constexpr int yaraGoesHome = 6;          // ch7 Friday: «…поедешь ко мне?» — «поеду» (papikBondToYara ≥, after her yes's +1: one more than yaraInvite + 1, so «давай» alone is friends)
+    static constexpr int nikaVisit = 3;             // ch7: «приезжай» — the guest trip is offered (papikBondToNika ≥)
+    static constexpr int nikaMoveTalk = 5;          // ch7: back from Moscow, «переезжай» (papikBondToNika ≥, after the visit's +1)
+    static constexpr int kuniWarm = 6;              // ch7, the Nika road: her warm cut of a line (the trip, the return, the move) at papikBondToKuni ≥, else the cool one
     static constexpr int meiInvest = 4;             // ch7: «вложиться» (→ 💸)
-    static constexpr int routesClash = 5;           // ch7: nika ≥ 5 && yara ≥ 5 → Irina: «ты Яре то же самое говорил?»
-    static constexpr int barsukAcceptsKuni = 6;     // ch7: Barsuk accepts Kuni (papikBondToKuni ≥)
     static constexpr int irinaQuitWorld = 5;        // ch7: «я ушла» (with Note::IRINA_30)
     static constexpr int callNameCount = 3;         // ch6 detail «назови меня, как обычно»
     static constexpr int callForbiddenCount = 5;    // ch6 call: he calls himself ■■■■
@@ -134,12 +137,8 @@ struct Thresholds {
     static constexpr int pawDaughterMax = 4;
     static constexpr int pawSelf = 3;
     static constexpr int confidentLookSelf = 5;   // «Утро» 8.1: her own look instead of the uniform (kunisCharacterDevelopment ≥)
-    static constexpr int pawBoldKuni = 9;           // 🐾 party: «ей не нужно тело, чтобы я её любил» (kuni ≥); below: «знаю…»
-    static constexpr int jumpNika = 6;              // 🪂 Ника: nika ≥, world ≥, went to Moscow
-    static constexpr int jumpNikaWorld = 6;
-    static constexpr int jumpNikaMoves = 3;         // … and he said «да» to the move three times (ch5 «приезжай», ch7 «переезжай», the ticket): the author 2026-11-22, it breaks him
-    static constexpr int jumpYara = 6;              // 🪂 Яра: yara ≥, world ≥, stayed in the workshop
-    static constexpr int jumpYaraWorld = 5;
+    // 🪂 have no numbers here: they are deeds (the one-way ticket after both bosses, the night with Yara after both said
+    // yes), resolveEnding (events/Ch7.h) reads them from ch7::Result
     static constexpr int onePercentHugKuni = 5;     // 💸: she hugs him (papikBondToKuni ≥) or is gone
     static constexpr int babyCare = 5;              // 🍼 / 🪂: the good morning (care ≥)
 };
@@ -156,7 +155,7 @@ struct Strength {
     // what the wins give
     static constexpr int LAZINESS = 2;     // ch6 «Мастерская»: out of the door
     static constexpr int AWKWARDNESS = 2;  // talked to Yara
-    static constexpr int MOSCOW = 1;       // ch7: the move beaten (and then the one after it)
+    static constexpr int MOSCOW = 1;       // ch7: «переезд» beaten (and then «одиночество» after it)
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -223,8 +222,8 @@ enum class Moment {
     KUNI_DRIED_PAPIKS_HAIR,                             // ch5: «не дёргайся» mirrored
     PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB,             // ch5: «ты не устала?» — the brake
     PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI,           // ch5: «у меня есть девушка… Куни» (ParentsKuni; the other names do not set it)
-    YARA_PAINTED_CAT_ON_PAPIKS_WRIST,                   // ch7
-    PAPIK_WENT_TO_MOSCOW,                               // ch7
+    YARA_PAINTED_CAT_ON_PAPIKS_WRIST,                   // ch7 Friday, her party: the marker cat on his wrist (ch7::YaraCat)
+    PAPIK_VISITED_NIKA,                                 // ch7: «приеду» — the guest trip to Moscow (two days, a return ticket)
     PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH,           // ch6 (the clicker): «лень» down, out of the door to the workshop
     PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA,          // ch6 (the clicker): «соц. неловкость» down (ch7 «одиночество» quotes it)
     PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER,             // ch4: to «к тридцати…» he said «я тоже не знаю» (ch7 Irina quotes it)
@@ -243,6 +242,10 @@ enum class Moment {
     KUNI_SAT_AT_PAPIKS_DOOR,                            // ch5: «не твоё дело», all night
     PAPIK_HELD_KUNI_AFTER_LOOP_LOG,                     // «Край»: she does not remember the day, he does
     KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT,                  // ch9 «Ночь»: needs flirts, bond, her own decision; ch11 and the 💀 morning remember it
+    // ch11: the one Friday and the move (events/OneParty.cpp checks them against the endings)
+    PAPIK_BOUGHT_ONE_WAY_TICKET,                        // ch7: both bosses beaten, the ticket to Nika «в один конец» (→ 🪂 Ника, no party after it)
+    PAPIK_SKIPPED_BARSUKS_PARTY,                        // ch7 Friday: «не приду» — no party in this playthrough at all
+    PAPIK_AND_YARA_WENT_HOME,                           // ch7 Friday: «…поедешь ко мне?» — «поеду» (→ 🪂 Яра)
 };
 
 /// Papik's notes: «one thing about someone» at the end of chapters 2–5 (docs/MECHANICS.md §5).
@@ -387,7 +390,7 @@ struct Ledger {
     Flags<Diary> diary;
     Flags<Habit> broken;   // habits the player broke
     int flirts = 0;        // how many times he played back (jabbed, stayed, teased: `static constexpr bool flirt = true;` on the event); the night of chapter 10 needs Thresholds::nightFlirts
-    int moves = 0;         // how many times he said «да» to Moscow (ch5, ch7: `static constexpr bool moves = true;` on the event)
+    int parties = 0;       // how many times he came to Barsuk's Friday (`static constexpr bool party = true;`): at most once (events/OneParty.cpp)
     int strength = Strength::START;   // his click's base for the clickers, given by the fights he wins (`static constexpr int strength = +N;`)
     bool kuniDead = false;   // her death is decided (story::KuniDied, `static constexpr bool dead = true;`); never undone. events/KuniDies.cpp
 
@@ -463,7 +466,7 @@ private:
         if constexpr (requires { T::nameStyle; }) react(T::nameStyle);
         if constexpr (requires { T::names; }) said(T::names);
         if constexpr (requires { T::breaks; }) broken.add(T::breaks);
-        if constexpr (requires { T::moves; }) moves += T::moves ? 1 : 0;
+        if constexpr (requires { T::party; }) parties += T::party ? 1 : 0;
         if constexpr (requires { T::flirt; }) flirts += T::flirt ? 1 : 0;
         if constexpr (requires { T::strength; }) strength += T::strength;
         if constexpr (requires { T::dead; }) kuniDead = kuniDead || T::dead;

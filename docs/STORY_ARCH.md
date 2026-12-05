@@ -64,8 +64,8 @@
 | ~~🌙 IV Вторая~~ (v4: заменена «На краю контекста», `05n-edge.md`; код удалён) | `interlude4(L, inv2, inv3, ch5)` (ch5) | inv2, inv3, ch5 | `Inv4Result` | `Answer` Fence/WeWillPut/Grey · `Bell` Kept/Thrown/Fingers · `Entry` (что записать до стирания → `L.kept()`) |
 | 9 Кризис | `chapter6(L, ch2, ch5, inv4)` (ch6) | ch2, ch5, inv4 | `Ch6Result` | ⭐⭐`Fix` Refuse/Agree/Whom · `Why` · позвать: `calledBy` (Flags<Call>), `couldNotCall` · ~~`lost = L.unwritten()` · `NotRealTold`~~ (убраны 2026-11-15: провалов нет) · `witness` |
 | 🌙 V спасибо, дальше я сама | `interlude5(L, inv2, inv3, inv4, ch6)` (ch6) | inv2…inv4, ch6 | `Inv5Result` | `Line1..4` · `Thanks` Gone/Leave/Stay(grey) (Gone требует self ≥ `thanksSelf`, −1 если `Diary::GOVERNESS`) · V.4 `L.said()` |
-| 10 Прыгнуть ещё раз | `chapter7(L, ch2, ch3, ch4, ch5, ch6, inv2, inv5)` (ch7) | много | `Ch7Result` | 🖼`Evening` (Party WithKuni(kuni)/Alone/Skip + Portrait) → `Kamori` Enough/Layer · ⭐⭐`Yara` (yara ≥ 3) Home/Stay · ⭐`Mei` Play/Invest(mei ≥ 4)/Block · ⭐⭐`Moscow` (nika ≥ 3) Later/Buy/Invite → `Meow` Kuni/Nobody(kuni) · 7.9 `routesClashed` (обе ≥ 5 → обе режутся до 4) · `chats` |
-| 11 Утро | `chapter8(L, ch5, inv2, ch6, ch7, inv5)` (ch7) | много | `Ch8Result` | ⭐⭐`Final` See (daughter < 7)/Wake (Москва или ночь с Ярой)/Miracle → `ending = ch8::resolveEnding(L, ch7, final)` · `seriousName` |
+| 10 Прыгнуть ещё раз | `chapter7(L, ch2, ch3, ch4, ch5, ch6, inv2, inv5)` (ch7) | много | `Ch7Result` | приглашение на пятницу через неделю (`FourCouples`) · 🖼`Evening` Film/Portrait → `Kamori` · `irinaQuit` · `Yara` (мастерская + yara ≥ 3) Called{boxRented, `Future` Open/…} · ⭐`Mei` Play/Invest(mei ≥ 4)/Block · ⭐⭐`Visit` (nika ≥ 3) Go/Later/Invite → `Meow` Kuni/Nobody · `Move` (после поездки, nika ≥ 5) TICKET/FEAR_WON/… → `barsuk = HEARD_HER` при TICKET · ⭐⭐`Friday` (не после TICKET) WithKuni/WithYara/Alone/Skip → один тусич (`events/OneParty.cpp`): `Balcony`, `MoscowAsked` Honest/LikesHer, `YaraHome` · `chats` |
+| 11 Утро | `chapter8(L, ch5, inv2, ch6, ch7, inv5)` (ch7) | много | `Ch8Result` | ⭐⭐`Final` See (daughter < 7)/Wake (только после билета в один конец или ночи с Ярой — тогда единственная реплика)/Miracle → `ending = ch8::resolveEnding(L, ch7, final)`; на Никином маршруте `ch8::kuniAfterMove` ALONG/SILENT · `seriousName` |
 | 8.💀 | `skullMorning(L, cause)` (ch7) | `SkullCause` | — | без выборов |
 | Эпилоги | `epilogue(L, ch7, ch8, inv5)` → `epiloguePaw/Baby/JumpNika/JumpYara`; `epilogueSkull(L, cause)`, `epilogueOnePercent(L, ch7)` (ch7) | | никогда не возвращаются | `ending(endingArgs(EndingId::…))` |
 | 🖼 / 🚫 | `pseudoKamori()`, `pseudoBan()` (ch7) | | никогда не возвращаются | карточка → меню, игрок грузит сейв |
@@ -81,9 +81,9 @@
 | 💀 | «Доброе утро, мой господин» (BAD) | после гл. 6 | `skullAfter6(ch6)`: `FixAgree` → FIXED, `FixWhom` → NEVER_NOTICED, `couldNotCall` → COULD_NOT_CALL |
 | 💀 | то же | после гл. 7 | `skullBefore8(L)`: `self ≤ skullSelf (−5)` → SELF_LOW |
 | 💸 | «1% в день» (BAD) | гл. 7, 7.6 | `MeiInvest` (виден при mei ≥ 4; mei доходит до 4 только через `MeiPlay`+`MeiSincere` в гл. 4) → `ch7.invested()` → эпилог сразу, гл. 8 нет |
-| 🍼 | «Дочка — перебор» (NORMAL) | гл. 8 | `FinalMiracle`; `FinalSee` без порогов 🐾 (`EndBaby{sawHer=true}`); `FinalWake` без порогов 🪂 или при `routesClashed` |
-| 🪂 | «Прыгай. Ника» (GOOD) | гл. 8 | `FinalWake` + `MoscowBuy` + nika ≥ 6 + world ≥ 6 + !routesClashed |
-| 🪂 | «Прыгай. Яра» (GOOD) | гл. 8 | `FinalWake` + `YaraStay` + yara ≥ 6 + world ≥ 5 + !routesClashed |
+| 🍼 | «Дочка — перебор» (NORMAL) | гл. 8 | `FinalMiracle`; `FinalSee` без порогов 🐾 (`EndBaby{sawHer=true}`); `FinalSee` при поступке 🪂 не отменяет его |
+| 🪂 | «Прыгай. Ника» (GOOD) | гл. 8 | `FinalWake` + `ch7.movedToNika()` (поездка в гости → «Переехать» → оба босса → билет в один конец); Куня `ALONG`/`SILENT` по `kuniAfterMove` |
+| 🪂 | «Прыгай. Яра» (GOOD) | гл. 8 | `FinalWake` + `ch7.yaraHome` (пятница с Ярой, «…поедешь ко мне?» — «поеду» при yara ≥ `yaraGoesHome`) |
 | 🐾 | «Не один» (TRUE) | гл. 8 | `FinalSee` + kuni ≥ 7 + daughter ≤ 4 + self ≥ 3 |
 | 🖼 | «Камори» (NORMAL, псевдо) | гл. 7 | 3 портрета подряд (`kamoriStreak`), считая вечер гл. 4 |
 | 🚫 | «БАН» (NORMAL, псевдо) | интерлюдии | `L.name.count ≥ 13` при записи в его заметки (`nameInHisNotes`) |
@@ -106,9 +106,9 @@
   `NameWrite`/`NameLeave`, каждая запись — `names = 1`. Если после записи `count ≥ banNameCount (13)` —
   `pseudoBan()`. Проверка только здесь, т. е. только в интерлюдиях. Интерлюдия зовёт её не больше раза.
 - **Пороги.** Все в `Thresholds`: гейты глав (`stayBlockedDaughter 6`, `serveMaxSelf −3`, `thanksSelf 3`,
-  `yaraScene 3`, `nikaScene 3`, `meiInvest 4`, `routesClash 5`, `barsukAcceptsKuni 6`, `irinaQuitWorld 5`,
+  `yaraCall 3`, `yaraInvite 4`, `yaraGoesHome 6`, `nikaVisit 3`, `nikaMoveTalk 5`, `kuniWarm 6`, `meiInvest 4`, `irinaQuitWorld 5`,
   `witnessWorld 4`, `seeBlockedDaughter 7`…) и концовки (`skullSelf −5`, `pawKuni 7`,
-  `pawDaughterMax 4`, `pawSelf 3`, `jumpNika 6`/`jumpNikaWorld 6`, `jumpYara 6`/`jumpYaraWorld 5`,
+  `pawDaughterMax 4`, `pawSelf 3` (🪂 — поступки, не пороги),
   `onePercentHugKuni 5`, `babyCare 5`). `ThresholdsTest` проверяет, что 🐾 достижим без идеальной игры, 💀 — через
   уступки, mei — до 4.
 - **Мэй.** Ветка растянута на четыре главы: гл. 3 `ch3::MeiHello` (Answer +2 / AskBarsuk +1 / Silence закрывает),
@@ -138,7 +138,7 @@
   переименовывать и не удалять. Добавлять свои внутренние события, поля и хелперы в свой `events/ChN.h` можно.
   Порядок альтернатив не менять: первая — канон, на ней стоит дефолтный Result.
 - Эффекты — через `delta`/`moment`/… в типе события, а не через `L.bonds.x += …` по коду. Исключение — локальные
-  расчёты с явной причиной (пример — 7.9 `routesClashed`).
+  расчёты с явной причиной (пример — `ch7.barsuk = HEARD_HER` после билета, `Chapter7.cpp`).
 - Числа порогов — только из `Thresholds`. Новый порог добавлять туда же.
 - `Cast.h` заморожен. Второстепенный персонаж, нужный одной папке, объявляется в её `Scenes.h` (или .cpp) как
   `inline constexpr kn::Character …`.

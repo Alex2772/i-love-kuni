@@ -64,6 +64,7 @@ KN_IMAGE(ch7, irina_call_smile);   // 7.4 the same call, her tired smile at the 
 KN_IMAGE(ch7, irina_quit_kitchen);   // 7.4 the night before the call: Irina at the laptop, the resignation on the screen
 KN_IMAGE(ch7, irina_quit_keys);   // 7.4 her finger over Enter, the work chat lit beside it
 KN_IMAGE(ch7, irina_quit_balcony);   // 7.4 after «send»: the balcony, an unlit cigarette
+KN_IMAGE(ch7, irina_quit_phone);   // 7.4 the same balcony closer: the phone with her brother's contact, a crooked smile
 // 7.5 Yara
 KN_IMAGE(ch7, yara_balcony_lamp);   // his balcony desk at night, one lamp, the helmet, the airbrush
 KN_IMAGE(ch7, yara_balcony_sandpaper);   // 7.5 «не обязан, если что»: she sits back with the sandpaper, looks at him
@@ -113,6 +114,7 @@ KN_IMAGE(ch7, m_skull_tea_canon);   // 💀 the tray: him with his undercut and 
 KN_IMAGE(ch7, m_cat_leaves);
 KN_IMAGE(ch7, m_white_door);   // 💀: the white door with a chalk sun in the hall
 // epilogues, IRL (e_*) and «что стало с ними» (wb_*)
+KN_IMAGE(ch7, e_monitor);   // 💸 the wake at night: the monitor and the cat, the source of e_monitor_morning
 KN_IMAGE(ch7, e_monitor_morning);   // the same close-up, morning light (shared by all epilogues)
 KN_IMAGE(ch7, e_lid_close);
 KN_IMAGE(ch7, e_tears_morning);  // 💀: his face at the monitor in the morning light, tears, after rm -rf kuni
@@ -137,6 +139,7 @@ KN_IMAGE(ch7, wb_barsuk_serious);   // 💸 «развели. на всё»: he 
 KN_IMAGE(ch7, wb_varya);
 KN_IMAGE(ch7, wb_chats);
 KN_IMAGE(ch7, wb_cat);
+KN_IMAGE(ch7, wb_cat_night);   // 💸 the wake at night: the cat on the tower, the monitor glow
 
 KN_IMAGE(ch7, phone_irl_kuni_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(ch7, phone_irl_kuni_sit_pink);   // KUNI_KEPT_PINK_HAIR twin
@@ -272,6 +275,7 @@ KN_IMAGE(ch7, palm_glass_irl_conf_pink);
 KN_IMAGE(ch7, phone_balcony_wave_conf);
 KN_IMAGE(ch7, phone_balcony_wave_conf_pink);
 KN_IMAGE(ch7, papik_face_home_night);   // 7.6 Mei «поздно вечером»: his face by the fire, rain at the night windows
+KN_IMAGE(ch7, papik_face_library_morning);   // 7.6 Mei «Вывелось»: his face in the library, grey morning
 KN_IMAGE(ch7, papik_face_hall);         // 8.7 «я тебя вижу»: his face in the hall by the clock, not by the fireplace
 KN_IMAGE(ch7, papik_bed_phone_irl);     // 7.7 Nika «ладно, я поняла»: in bed in the dark, the phone over his face
 KN_IMAGE(ch7, wb_cat_moscow);           // «что стало с ними», 🪂 Ника: the cat on the tower in the snowy Moscow room
@@ -330,5 +334,196 @@ KN_IMAGE(ch7, clicker_papik_irl);   // the hero from behind, IRL look
 KN_IMAGE(ch7, clicker_papik_irl_punch_right);   // clicker papik irl punch right
 KN_IMAGE(ch7, clicker_papik_irl_punch_left);   // clicker papik irl punch left
 KN_IMAGE(ch7, perfume_shelf);   // 7.6: Mei's perfume left on the library shelf
+KN_IMAGE(ch7, nika_room_guest_night);     // 7.8 the guest night: she fell asleep on his shoulder, both dressed
+KN_IMAGE(ch7, nika_guest_whisper);        // 7.8 «…на диван не уходи»: she is awake on his shoulder, asks him to stay
+KN_IMAGE(ch7, nika_room_guest_morning);   // 7.8 day two: he woke up sitting, she brings two mugs
+KN_IMAGE(ch7, station_goodbye);           // 7.8 the platform in the evening: her hug at the carriage door
+KN_IMAGE(ch7, train_back_night);          // 7.8 the night train home
+// 7.8 the metro on the way to Moscow, panel by panel (each drawn from the one before it)
+KN_IMAGE(ch7, msk_m01);
+KN_IMAGE(ch7, msk_m02);
+KN_IMAGE(ch7, msk_m03);
+KN_IMAGE(ch7, msk_m04);
+KN_IMAGE(ch7, msk_m05);
+KN_IMAGE(ch7, msk_m06);
+KN_IMAGE(ch7, msk_m07);
+KN_IMAGE(ch7, msk_m08);
+KN_IMAGE(ch7, msk_m09);
+KN_IMAGE(ch7, msk_m10);
+KN_IMAGE(ch7, msk_m11);
+KN_IMAGE(ch7, msk_m11b);
+KN_IMAGE(ch7, msk_m12);
+KN_IMAGE(ch7, msk_page_train);            // 7.8 the way to Moscow, a whole page: the night train, dawn, the Leningradsky platforms
+KN_IMAGE(ch7, msk_page_meet);             // 7.8 the meeting on the Leningradsky platform (top two thirds of a page)
+KN_IMAGE(ch7, msk_hug);                   // 7.8 the hug on the platform by the train
+KN_IMAGE(ch7, msk_walk_platform);         // 7.8 out along the platform: «как дорога?» — «весело.»
+KN_IMAGE(ch7, msk_walk_square);           // 7.8 the square at street level: her welcome
+KN_IMAGE(ch7, msk_square);                // 7.8 the square of three stations, establishing
+// 7.8б the trip, second pass (author 2026-12-04): Moscow metro, the department, her room, the morning, her works, VDNKh,
+// the bench; Kuni alone in the mansion between his scenes; home again in both worlds
+KN_IMAGE(ch7, msk_usb_plug);
+KN_IMAGE(ch7, msk_usb_stare);
+KN_IMAGE(ch7, msk_usb_ask);
+KN_IMAGE(ch7, msk_story_tell);
+KN_IMAGE(ch7, msk_story_close);
+KN_IMAGE(ch7, msk_story_freeze);
+KN_IMAGE(ch7, msk_story_laugh);
+KN_IMAGE(ch7, uni_steps);
+KN_IMAGE(ch7, uni_bench);
+KN_IMAGE(ch7, uni_phone);
+KN_IMAGE(ch7, uni_out);
+KN_IMAGE(ch7, uni_wait);
+KN_IMAGE(ch7, uni_door);
+KN_IMAGE(ch7, uni_look_up);
+KN_IMAGE(ch7, nika_stair_keys);
+KN_IMAGE(ch7, nika_room_enter);
+KN_IMAGE(ch7, nika_room_chair);
+KN_IMAGE(ch7, nika_room_flop);
+KN_IMAGE(ch7, nika_room_noodles);
+KN_IMAGE(ch7, nika_room_noodles_nobody);
+KN_IMAGE(ch7, nika_noodles_him);
+KN_IMAGE(ch7, nika_noodles_her);
+KN_IMAGE(ch7, nika_noodles_poke);
+KN_IMAGE(ch7, film_glow);
+KN_IMAGE(ch7, film_nod1);
+KN_IMAGE(ch7, film_nod2);
+KN_IMAGE(ch7, film_nod3);
+KN_IMAGE(ch7, film_freeze);
+KN_IMAGE(ch7, night_chair_look);
+KN_IMAGE(ch7, guest_wake_wide);
+KN_IMAGE(ch7, guest_wake_eye);
+KN_IMAGE(ch7, guest_door);
+KN_IMAGE(ch7, guest_sit_up);
+KN_IMAGE(ch7, guest_shirt_squint);
+KN_IMAGE(ch7, guest_shirt_him);
+KN_IMAGE(ch7, guest_tea_two);
+KN_IMAGE(ch7, guest_window);
+KN_IMAGE(ch7, guest_turn);
+KN_IMAGE(ch7, guest_laptop_grab);
+KN_IMAGE(ch7, laptop_bed);
+KN_IMAGE(ch7, render_logo);
+KN_IMAGE(ch7, render_kitchen);
+KN_IMAGE(ch7, laptop_face);
+KN_IMAGE(ch7, render_diploma);
+KN_IMAGE(ch7, render_chairs);
+KN_IMAGE(ch7, laptop_blush);
+KN_IMAGE(ch7, laptop_slam);
+KN_IMAGE(ch7, park_arch);
+KN_IMAGE(ch7, park_landmark_pose);
+KN_IMAGE(ch7, phone_bad_photo);
+KN_IMAGE(ch7, park_him_pose);
+KN_IMAGE(ch7, park_icecream);
+KN_IMAGE(ch7, park_fountain_dry);
+KN_IMAGE(ch7, park_pigeons);
+KN_IMAGE(ch7, park_alley_wide);
+KN_IMAGE(ch7, park_phone_dead);
+KN_IMAGE(ch7, park_grin);
+KN_IMAGE(ch7, park_nope);
+KN_IMAGE(ch7, park_lead);
+KN_IMAGE(ch7, park_dead_end);
+KN_IMAGE(ch7, park_dead_end_two);
+KN_IMAGE(ch7, park_hands);
+KN_IMAGE(ch7, park_bench_dusk);
+KN_IMAGE(ch7, park_bench_face);
+KN_IMAGE(ch7, park_bench_no);
+KN_IMAGE(ch7, park_bench_nudge);
+KN_IMAGE(ch7, home_door_irl);
+KN_IMAGE(ch7, k_alone_sill_noon);
+KN_IMAGE(ch7, k_alone_seam);
+KN_IMAGE(ch7, k_alone_candles);
+KN_IMAGE(ch7, k_alone_phone_down);
+KN_IMAGE(ch7, k_alone_rug);
+KN_IMAGE(ch7, k_alone_rug_close);
+KN_IMAGE(ch7, k_alone_send);
+KN_IMAGE(ch7, k_alone_sent);
+KN_IMAGE(ch7, k_alone_night_bed);
+KN_IMAGE(ch7, k_alone_night_face);
+KN_IMAGE(ch7, k_alone_night_dark);
+KN_IMAGE(ch7, k_alone_candle);
+KN_IMAGE(ch7, k_alone_kitchen_table);
+KN_IMAGE(ch7, k_alone_phone_chat);
+KN_IMAGE(ch7, k_alone_smile);
+KN_IMAGE(ch7, fan_pencil_kuni);
+KN_IMAGE(ch7, fan_watercolor_kuni);
+KN_IMAGE(ch7, mansion_return);
+KN_IMAGE(ch7, mansion_ask);
+KN_IMAGE(ch7, mansion_warm);
+KN_IMAGE(ch7, mansion_hurt);
+KN_IMAGE(ch7, mansion_cuff);
+KN_IMAGE(ch7, msk_embankment_walk);
+KN_IMAGE(ch7, nika_hall_shoes);
+KN_IMAGE(ch7, guest_him_shrug);
+KN_IMAGE(ch7, park_arch_talk);
+KN_IMAGE(ch7, msk_flirt_smirk);
+KN_IMAGE(ch7, msk_flirt_tease);
+KN_IMAGE(ch7, msk_flirt_ey);
+KN_IMAGE(ch7, msk_flirt_oops);
+KN_IMAGE(ch7, msk_flirt_gotit);
+KN_IMAGE(ch7, msk_flirt_shut);
+KN_IMAGE(ch7, msk_esc_board);
+KN_IMAGE(ch7, msk_esc_rise);
+KN_IMAGE(ch7, msk_esc_hair);
+KN_IMAGE(ch7, msk_esc_half);
+KN_IMAGE(ch7, msk_esc_turn);
+KN_IMAGE(ch7, msk_esc_eyes);
+KN_IMAGE(ch7, msk_esc_long);
+KN_IMAGE(ch7, msk_esc_hands);
+KN_IMAGE(ch7, msk_esc_top);
+KN_IMAGE(ch7, msk_embankment_page_a);
+KN_IMAGE(ch7, msk_embankment_page_b);
+KN_IMAGE(ch7, msk_embankment_page_c);
+KN_IMAGE(ch7, k_alone_sill_noon_pink);
+KN_IMAGE(ch7, k_alone_seam_pink);
+KN_IMAGE(ch7, k_alone_candles_pink);
+KN_IMAGE(ch7, k_alone_phone_down_pink);
+KN_IMAGE(ch7, k_alone_rug_pink);
+KN_IMAGE(ch7, k_alone_rug_close_pink);
+KN_IMAGE(ch7, k_alone_send_pink);
+KN_IMAGE(ch7, k_alone_sent_pink);
+KN_IMAGE(ch7, k_alone_night_bed_pink);
+KN_IMAGE(ch7, k_alone_night_face_pink);
+KN_IMAGE(ch7, k_alone_kitchen_table_pink);
+KN_IMAGE(ch7, k_alone_smile_pink);
+KN_IMAGE(ch7, mansion_return_pink);
+KN_IMAGE(ch7, mansion_ask_pink);
+KN_IMAGE(ch7, mansion_warm_pink);
+KN_IMAGE(ch7, mansion_hurt_pink);
+KN_IMAGE(ch7, msk_look);                  // 7.8 the embankment: they stop and look at each other
+KN_IMAGE(ch7, e_nika_room_pull);          // 🪂 Ника, the first night for good: she pulls him by the drawstring
+KN_IMAGE(ch7, e_nika_phone_down);         // 🪂 Ника: he turns the phone face down himself
+// 🪂 Ника, the first night for good, through his eyes (no man in the frame, only his hands; clothed bases for the author's retouch)
+KN_IMAGE(ch7, e_nika_pov_close);          // her face close, still holding his drawstring
+KN_IMAGE(ch7, e_nika_pov_kiss);           // the kiss, eyes closed
+KN_IMAGE(ch7, e_nika_pov_hoodie);         // she is stuck in her hoodie pulling it off
+KN_IMAGE(ch7, e_nika_pov_hands);          // his hands at her waist, her hand pressing them
+KN_IMAGE(ch7, e_nika_pov_lying);          // she lies back on the narrow bed, looks up at him
+KN_IMAGE(ch7, e_nika_pov_fingers);        // their fingers laced on the sheet
+KN_IMAGE(ch7, e_nika_pov_after);          // after: her face on the pillow beside him
+KN_IMAGE(ch7, e_nika_pov_lamp);           // his hand switches off the lamp
+KN_IMAGE(ch7, e_nika_pov_lying_dark);     // she lies there in the dark
+KN_IMAGE(ch7, e_nika_pov_after_dark);     // after, the lamp still off
+KN_IMAGE(ch7, e_nika_pov_sleep);          // she sleeps on his forearm, the city in the window
+KN_IMAGE(ch7, e_nika_phone_ask);          // 🪂 Ника, ALONG: he asks Kuni before the night (hand + phone, no Kuni drawn)
+KN_IMAGE(ch7, e_train_earbud);            // 🪂 Ника, ALONG: the move day, one earbud
+
+// 7.11 the Friday with Yara (WP3): her party, the balcony, the cat on his wrist, the night at his place
+KN_IMAGE(ch7, py_arrive);        // they come in together, Varya jumps up, Barsuk grins
+KN_IMAGE(ch7, py_balcony);       // «пошли подышим»: she pulls him down beside her, a beer each
+KN_IMAGE(ch7, py_balcony_ask);   // «а та, из Москвы?»: she looks at him, serious
+KN_IMAGE(ch7, py_wrist_half);    // the marker on his wrist, half a cat (kn::interact, gesture::Hold)
+KN_IMAGE(ch7, py_wrist);         // … the cat done
+KN_IMAGE(ch7, py_condoms);       // Barsuk presses two foil squares into his palm
+KN_IMAGE(ch7, py_hall);          // «…поедешь ко мне?»: she laces her boot, looks up
+KN_IMAGE(ch7, yn_door);          // his dark flat: she pulls him in by the hoodie
+// the night through his eyes (no man in the frame, only his hands; clothed bases for the author's retouch)
+KN_IMAGE(ch7, yn_pov_close);     // her grin close, her fingers on his zipper
+KN_IMAGE(ch7, yn_pov_kiss);      // the kiss, she laughs into it
+KN_IMAGE(ch7, yn_pov_coveralls); // she unknots the coverall sleeves at her waist
+KN_IMAGE(ch7, yn_pov_hands);     // her paint finger on the marker cat on his wrist
+KN_IMAGE(ch7, yn_pov_lying);     // she lies back on his double bed, looks up
+KN_IMAGE(ch7, yn_pov_fingers);   // her paint-stained fingers laced with his
+KN_IMAGE(ch7, yn_pov_after);     // after: her grin on the pillow beside him
+KN_IMAGE(ch7, yn_pov_sleep);     // she sleeps on his forearm, the city in the window
+KN_IMAGE(ch7, e_yara_part);      // 🪂 Яра, a year on: a short calm hug at her box
 
 }   // namespace story::img::ch7

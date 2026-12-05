@@ -28,11 +28,15 @@ Scene<> c7Portrait(const Ledger&, int streak) {
 
     // her voice from the phone face down on the bed: in IRL she is only the phone (docs/STORY.md «В IRL Куню никто не видит»)
     panel({ .rect = { 0, 0.42f, 0.45f, 0.33f }, .bg = img::ch7::kamori_easel, .focus = { 0.9f, 0.84f }, .zoom = 2.4f });
+    // the real Kuni's lines (kuni_lines K2, asked 2026-12-03): no «суббота, барсук ждёт» any more, nobody waits for an
+    // answer tonight. First time: the jab, then her «я подожду» low, a pause between; again: «не застрял?», no answer, «…ладно.»
     if (streak <= 1) {
-        co_await kuni(Say { .text = "суббота же. барсук ждёт.", .at = Point { 0.35f, 0.15f }, .tailAt = Point { 0.5f, 0.45f } });
+        co_await kuni(Say { .text = "…ты её рисуешь, а я тут лежу.", .at = Point { 0.5f, 0.13f }, .width = 0.62f, .tailAt = Point { 0.55f, 0.45f } });
+        co_await kuni(Say { .text = "романтика.", .at = Point { 0.33f, 0.4f }, .join = true, .width = 0.56f, .tailAt = Point { 0.5f, 0.13f } });
         co_await kuni(Say { .text = "…ну рисуй. я подожду.", .at = Point { 0.35f, 0.82f }, .tailAt = Point { 0.5f, 0.6f } });
     } else {
-        co_await kuni(Say { .text = "…ладно.", .kind = BubbleKind::WHISPER, .at = Point { 0.62f, 0.3f }, .tailAt = Point { 0.65f, 0.5125f } });   // right over the phone, the tail into it (w5 I1: «он или она?»)
+        co_await kuni(Say { .text = "…ты там не застрял.", .kind = BubbleKind::WHISPER, .at = Point { 0.62f, 0.14f }, .width = 0.5f, .tailAt = Point { 0.62f, 0.5f } });
+        co_await kuni(Say { .text = "…ладно.", .kind = BubbleKind::WHISPER, .at = Point { 0.25f, 0.8f }, .tailAt = Point { 0.45f, 0.6f } });   // low left, far from the question: the pause (w5 I1: «он или она?» → the tails into the phone)
     }
 
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = streak <= 1 ? img::ch7::kamori_easel : img::ch7::kamori_easel_dark, .focus = { 0.6f, 0.55f } });

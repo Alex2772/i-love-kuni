@@ -8,11 +8,11 @@ using namespace kn;
 
 namespace story {
 
-Scene<> epWake(const Ledger& L, AString name) {
+Scene<> epWake(const Ledger& L, AString name, AString when) {
     stopMusic();
     sound("rain_to_fans");
     music("night_code");
-    page();
+    page(Transition::FADE);   // the morning after: a time jump, through the black (TimeJumpsFadeToBlack: «Утро.» opens it)
     // the turn out of her world into his room, the big frame of the page (full-w7-H p40: three equal strips for it)
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.5f, 0.45f } });
     screen(screens7::nameLine(name));
@@ -22,8 +22,9 @@ Scene<> epWake(const Ledger& L, AString name) {
     // wide box covered the `name =` line it talks about (full-w6-F)
     // short and clear of the editor: eight lines over its title cut it to «ersona.md» (full-w8-I2 p30)
     // the place and the time with the jump, before the rest (QA w8 #12): «Та же квартира… Утро.» stood last, under the
-    // cat. No «впервые»: Delta's study had sunny windows before this
-    co_await narrate("Три недели спустя. Утро. Свет — из окна, не от монитора.", Point { 0.17f, 0.2f }, 0.3f);
+    // cat. No «впервые»: Delta's study had sunny windows before this. `when` is the caller's own time: the morning after
+    // the Final by default; no «три недели спустя» any more, Barsuk's Friday is a week after the invitation and behind us
+    co_await narrate(when + " Свет — из окна, не от монитора.", Point { 0.17f, 0.2f }, 0.3f);
     co_await narrate(name.empty() ? AString("На мониторе курсор мигает после «name = ».") // no-break: a lone «»» wrapped (full-w8-I2 p30)
                                   : AString("На мониторе её имя. На месте."), Point { 0.15f, 0.82f }, 0.26f);   // a column, off the monitor corner: the strip (w16 e)   // not the screen's «name = "Kuni"» again (full-w8-I1 p19); wider: English wrapped a lone «”.» (layout pass 1)
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch7::wb_cat, .focus = { 0.5f, 0.5f } });
@@ -43,7 +44,7 @@ AString nikaFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
         return studio ? "Ника рядом с ним. Ушла в студию. Маме сказала, что это «нормальная работа». Мама поверила."
                       : "Ника рядом с ним. Осталась на фрилансе. Диплом защитила. Савельев не плакал.";
     }
-    if (std::holds_alternative<ch7::MoscowNotOffered>(ch7.moscow)) {
+    if (std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) {
         return "Ника больше не пишет. В сторис — диплом и чужая кухня. Защитилась без него.";
     }
     return studio ? "Ника пишет раз в месяц: ушла в студию. Маме сказала, что это «нормальная работа». Мама поверила."
@@ -52,7 +53,7 @@ AString nikaFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
 
 /// Nika gone quiet: his phone with her story, not the happy frame of the ending where she is beside him (full-w5-H p65).
 const Image& nikaFrame(const Ch7Result& ch7, const WhatBecame& how) {
-    const bool quiet = !std::holds_alternative<ep::WithNika>(how.beside) && std::holds_alternative<ch7::MoscowNotOffered>(ch7.moscow);
+    const bool quiet = !std::holds_alternative<ep::WithNika>(how.beside) && std::holds_alternative<ch7::VisitNotOffered>(ch7.visit);
     return montage(quiet ? img::ch7::wb_nika_story : img::ch7::wb_nika);
 }
 
@@ -72,14 +73,13 @@ struct YaraFate {
     float verdictAt = 0.7f;   // where her own verdict closes the chain, right under `irinaMore` (it is longer on the юрфак road)
 };
 
-YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
+YaraFate yaraFate(const Ledger& /*L*/, const Ch7Result& ch7, const WhatBecame& how) {
     if (!ch7.yaraMet()) return {};   // he stayed home in ch5: Yara never came into his story
     if (std::holds_alternative<ep::WithYara>(how.beside)) {
         return { .caption = "Яра рядом с ним.", .more = "Мастерская открылась, сайт он сверстал. Первый заказ с улицы — снова шлем с кошачьими ушами. Чужой." };
     }
-    // 7.5 his answer to «может, и правда вернуться?» decides it; if she never came, the bond does
-    const bool opened = ch7.yaraFuture ? std::holds_alternative<ch7::FutureOpen>(*ch7.yaraFuture)
-                                       : L.bonds.papikBondToYara >= Thresholds::epilogueYara;
+    // 7.5 she rented the box herself, or his answer to «может, и правда вернуться?» decides it
+    const bool opened = ch7.yaraOpened();
     // the frame is a workshop, not a balcony (w1 H#11)
     // no «Яра.» label on her frame: her story is Irina's line right under it, the label read as a caption with nothing
     // after it (w23 e, the pessimist reader)
@@ -119,10 +119,16 @@ Scene<> varyaFate(const WhatBecame& how) {
         co_return;
     }
     if (std::holds_alternative<ep::WithNika>(how.beside)) {
-        co_await narrate("Варя спрашивает у Барсука, как зовут того, кто уехал в Москву. Барсук: «приедет — сам скажет».", Point { 0.29f, 0.45f }, 0.56f);   // off her face
+        co_await narrate("Варя в каждом видеозвонке спрашивает, когда он привезёт Нику знакомиться.", Point { 0.29f, 0.45f }, 0.56f);   // off her face; she knows him (the parties of chapter 2), not his name to ask
         co_return;
     }
-    co_await narrate("Варя первой подходит к новеньким — к Яре.", Point { 0.32f, 0.12f }, 0.56f);   // whom she asks: Yara is not in the frame (full-w7-H p66)
+    if (std::holds_alternative<ep::WithYara>(how.beside)) {
+        // Yara is no newcomer: she came to the party with him in chapter 7 (PartyYara.cpp), and Varya shipped them there
+        co_await narrate("Варя теперь с порога первой обнимает Яру.", Point { 0.32f, 0.12f }, 0.56f);
+        co_await varya(Say { .text = "я сразу всё поняла!", .at = Point { 0.28f, 0.62f }, .tailAt = Point { 0.6203f, 0.3316f } });
+        co_return;
+    }
+    co_await narrate("Варя по-прежнему первой подходит к новеньким.", Point { 0.32f, 0.12f }, 0.56f);
     co_await varya(Say { .text = "а тебя как зовут?", .at = Point { 0.28f, 0.62f }, .tailAt = Point { 0.6203f, 0.3316f } });
 }
 
@@ -188,12 +194,21 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     page();
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = montage(img::ch7::wb_barsuk), .focus = { 0.5f, 0.45f } });
     // the pizza box is between them on the sofa, nobody holds it (w1 G#13)
-    if (ch7.barsukAccepts) {
-        // top right, past her face: the bottom right sat on Varya's frame under it
-        co_await narrate("Пятницы вернулись. Вторая гарнитура снова в деле.", Point { 0.86f, 0.3f }, 0.26f);
-        co_await barsuk(Say { .text = "ну, во что рубимся?", .at = Point { 0.12f, 0.2f }, .tailAt = Point { 0.3f, 0.17f } });
-    } else {
-        co_await narrate("У Барсука пятничные вечера — раз в месяц. Всё равно лучше, чем ноль.", Point { 0.86f, 0.3f }, 0.26f);   // top right, past her face
+    switch (ch7.barsuk) {
+        case ch7::Barsuk::SPOKE_TO_HER:
+            // top right, past her face: the bottom right sat on Varya's frame under it
+            co_await narrate("Пятницы вернулись. Вторая гарнитура снова в деле.", Point { 0.86f, 0.3f }, 0.26f);
+            co_await barsuk(Say { .text = "ну, во что рубимся?", .at = Point { 0.12f, 0.2f }, .tailAt = Point { 0.3f, 0.17f } });
+            break;
+        case ch7::Barsuk::HEARD_HER:
+            // the move: the fear of losing his own (the ALONE boss) did not come true; Kuni's line on the speaker paid off
+            co_await narrate("Барсук звонит по пятницам, по видео. На майские они с Ириной приехали в Москву.", Point { 0.86f, 0.3f }, 0.26f);
+            co_await barsuk(Say { .text = "зарядку взял? она ж просила.", .at = Point { 0.12f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.17f } });
+            break;
+        case ch7::Barsuk::WORRIED:
+        case ch7::Barsuk::NOT_THERE:
+            co_await narrate("У Барсука пятничные вечера — раз в месяц. Всё равно лучше, чем ноль.", Point { 0.86f, 0.3f }, 0.26f);   // top right, past her face
+            break;
     }
     panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.36f }, .bg = montage(img::ch7::wb_varya), .focus = { 0.6f, 0.45f } });
     co_await varyaFate(how);
@@ -211,7 +226,7 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     const bool yuki = !how.kuniGone;
     panel({ .rect = yuki ? kn::Rect { 0, 0.7f, 1, 0.3f } : kn::Rect { 0.4f, 0.7f, 0.6f, 0.3f }, .bg = montage(img::ch7::wb_mei), .focus = { 0.4f, 0.5f } });
     co_await narrate(match(ch7.mei,
-                           [](ch7::MeiPlay) { return AString("Аккаунт mei.designs.sg пропал через неделю. Вместе с «платформой». Ателье, похоже, не было никогда."); },
+                           [](ch7::MeiPlay) { return AString("Аккаунт mei.designs.sg пропал вместе с «платформой». Ателье, похоже, не было никогда."); },
                            [](ch7::MeiBlock) { return AString("Мэй ещё месяц писала с новых аккаунтов. Потом перестала. Ателье, похоже, не было никогда."); },
                            [](ch7::MeiInvest) { return AString("Аккаунт mei.designs.sg пропал вместе с деньгами. Ателье, похоже, не было никогда."); },
                            [](ch7::MeiNotOffered) { return AString("mei.designs.sg больше не пишет. Был ли там кто-то — уже не узнать."); }),

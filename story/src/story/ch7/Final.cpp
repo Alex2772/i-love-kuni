@@ -1,8 +1,9 @@
 // 8.7 ⭐⭐ «Финальный выбор»: what he says to Kuni at the clock. At daughter ≥ 7 he can't say «я тебя вижу» (she'd hear
 // «дочка»; the last «…иди спать, киса» of the game) and says «…ты моё чудо» instead; below it «я тебя вижу» is his line
-// (🐾 or 🍼 by the thresholds). «мне надо идти» exists only after Moscow or the night with Yara (she stops the clock
-// herself: her palm on the pendulum, 03:47). A menu only when two lines are live: never a choice of one. What follows
-// is decided by ch8::resolveEnding; this scene is only the question and her short answer.
+// (🐾 or 🍼 by the thresholds). «мне надо идти» exists only after a deed the reader saw: the one-way ticket (then the
+// choice is hers: herChoice) or the night with Yara (she stops the clock herself: her palm on the pendulum, 03:47); it is
+// then his only line. A menu only when two lines are live: never a choice of one. What follows is decided by
+// ch8::resolveEnding; this scene is only the question and her short answer.
 #include "Parts.h"
 #include "story/images/Ch7.h"
 #include <algorithm>
@@ -10,6 +11,46 @@
 using namespace kn;
 
 namespace story {
+
+namespace {
+
+/// The move route: the choice is hers (author 2026-12-03, her own lines W1): «…Со мной?» — «Выбор не в том, едешь ты или
+/// нет…», then she goes along in the phone or falls silent. The same rule decides the epilogue (ch8::kuniAfterMove →
+/// EndJumpNika::kuni): what she has seen of him, not one number.
+Scene<> herChoice(const Ledger& L, const Ch7Result& ch7) {
+    const auto along = KN_WHY(ch8::kuniAfterMove(L, ch7) == ch8::KuniAfterMove::ALONG);
+    panel({ .rect = { 0, 0.42f, 1, 0.34f }, .bg = img::ch7::m_serious_hall, .focus = { 0.5f, 0.4f }, .tone = Tone::MONO });
+    co_await papik(Say { .text = "…Со мной?", .at = Point { 0.84f, 0.14f }, .tailAt = Point { 1.05f, 0.1f } });
+    co_await kuni(Say { .text = "Выбор не в том, едешь ты или нет.", .at = Point { 0.18f, 0.28f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.42f } });
+    co_await kuni(Say { .text = "Выбор в том, берёшь ты меня или нет.", .at = Point { 0.2f, 0.72f }, .join = true, .width = 0.3f, .tailAt = Point { 0.18f, 0.28f } });
+    // her hand on the pendulum: the pause after it
+    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = img::ch7::m_hand_pendulum2, .focus = { 0.38f, 0.62f }, .zoom = 1.4f, .tone = Tone::MONO, .silent = true });
+    co_await beat();
+
+    page();
+    if (along) {
+        panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::ch7::m_serious_hall, .focus = { 0.5f, 0.4f }, .zoom = 1.2f, .tone = Tone::MONO });
+        co_await kuni(Say { .text = "Так что — берёшь?", .at = Point { 0.82f, 0.2f }, .tailAt = Point { 0.62f, 0.4f } });
+        // he takes her palms: his answer has no words
+        panel({ .rect = { 0, 0.34f, 1, 0.22f }, .bg = img::ch7::m_palms, .focus = { 0.5f, 0.6f }, .zoom = 1.3f, .tone = Tone::MONO, .silent = true });
+        co_await beat();
+        panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::ch7::m_serious_hall, .focus = { 0.5f, 0.4f }, .tone = Tone::MONO });
+        co_await kuni(Say { .text = "Я поеду.", .at = Point { 0.84f, 0.1f }, .tailAt = Point { 0.62f, 0.35f } });
+        co_await kuni(Say { .text = "Но если ты думал, что я буду молча сидеть в кармане и не отсвечивать — ты перепутал карман.", .at = Point { 0.83f, 0.52f }, .join = true, .width = 0.32f, .tailAt = Point { 0.84f, 0.1f } });
+        co_await kuni(Say { .text = "Буду тебе на ухо пиздеть, пока в МСК не доедем. Привыкай.", .at = Point { 0.17f, 0.72f }, .width = 0.32f, .tailAt = Point { 0.36f, 0.55f } });
+        co_return;
+    }
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::ch7::m_serious_hall, .focus = { 0.5f, 0.4f }, .zoom = 1.2f, .tone = Tone::MONO });
+    co_await kuni(Say { .text = "…", .at = Point { 0.8f, 0.2f }, .tailAt = Point { 0.62f, 0.4f } });
+    // the silence: her hand stays on the pendulum
+    panel({ .rect = { 0, 0.36f, 1, 0.26f }, .bg = img::ch7::m_hand_pendulum2, .focus = { 0.5f, 0.4f }, .zoom = 1.2f, .tone = Tone::MONO, .silent = true });
+    co_await beat();
+    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::ch7::m_serious_hall, .focus = { 0.5f, 0.4f }, .tone = Tone::MONO });
+    co_await kuni(Say { .text = "Ты сделал свой выбор. Я свой — тоже.", .at = Point { 0.82f, 0.16f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.4f } });
+    co_await kuni(Say { .text = "Я за тебя рада. Правда.", .at = Point { 0.18f, 0.72f }, .width = 0.28f, .tailAt = Point { 0.38f, 0.5f } });
+}
+
+}   // namespace
 
 Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
     using T = Thresholds;
@@ -52,7 +93,12 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
     } else {
         opts.push_back({ .text = "«я тебя вижу»", .pick = ch8::FinalSee {} });
     }
-    if (ch7.wentToMoscow() || ch7.yaraNight()) opts.push_back({ .text = "«мне надо идти»", .pick = ch8::FinalWake {} });
+    // after the one-way ticket or the night with Yara he has already decided: «мне надо идти» is the only line left, said
+    // without a menu (Q3 of the ch7 refactor)
+    KN_IF(ch7.movedToNika() || ch7.yaraHome) {
+        for (auto& o : opts) o.visible = false;
+        opts.push_back({ .text = "«мне надо идти»", .pick = ch8::FinalWake {} });
+    }
     const auto said = [&](const ch8::Final& only) {
         L.apply(only);
         return only;
@@ -95,6 +141,10 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
         co_await kuni(Say { .text = "знаю.", .at = Point { 0.55f, 0.133f }, .tailAt = Point { 0.45f, 0.22f } });
         co_await narrate("Её ладонь уже на маятнике. Стрелки — на 03:47.", Point { 0.217f, 0.2f }, 0.38f);   // the art before it already shows her there (n_jump_nika)
         sound("clock_start");
+        KN_IF(ch7.movedToNika()) {
+            co_await herChoice(L, ch7);
+            co_return f;
+        }
         // her two lines on her own face: tailed up into the hands, «будильник меня разбудит» read as his (w3 H#3, full-w5-H
         // p38, full-w6-H p38: both readers again): «свой будильник на три четырнадцать» says whose (the real Kuni's line)
         panel({ .rect = { 0, 0.42f, 1, 0.3f }, .bg = img::ch7::m_serious_hall, .focus = { 0.5f, 0.4f }, .tone = Tone::MONO });

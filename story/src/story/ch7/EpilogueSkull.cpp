@@ -129,7 +129,10 @@ Scene<> rmKuni(const Ledger& L) {
     // her diary goes, in her own words
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch7::e_shoulder_morning, .focus = { 0.5518f, 0.5738f }, .zoom = 1.3458f });
-    screen(screens7::chat(upTo(gone.size() - 2), 6)); screenArea({ 0.4101f, 0.41f, 0.3399f, 0.41f });   // all but persona.md and the folder: the diary goes last of them
+    // all but persona.md and the folder, the diary last of them: the terminal has scrolled, its last four lines are on the
+    // narrow screen (the whole log, 14–18 rows with a long diary, cut its top line in half)
+    const auto sofar = upTo(gone.size() - 2);
+    screen(screens7::chat(std::vector<AString>(sofar.end() - std::min<size_t>(4, sofar.size()), sofar.end()), 6)); screenArea({ 0.4101f, 0.41f, 0.3399f, 0.41f });
     co_await narrate("Строчка за строчкой. Он не моргает.", Point { 0.85f, 0.14f }, 0.28f);
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::inv1::diary_page, .focus = { 0.42f, 0.45f }, .tone = Tone::MONO });
     const auto named = KN_WHY(L.diary.has(Diary::NAME));
@@ -149,7 +152,7 @@ Scene<> rmKuni(const Ledger& L) {
     co_await narrate("Строчки кончились.", Point { 0.5f, 0.1f });
     panel({ .rect = { 0, 0.38f, 0.62f, 0.62f }, .bg = img::ch7::e_reads, .focus = { 0.55f, 0.36f }, .zoom = 1.8f });   // his eyes
     co_await papik(Say { .text = named ? "Она сама себя назвала. А я ей так и не дописал." : "Это же была она. Вся.",
-                         .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.88f }, .width = 0.7f, .tailAt = Point { 0.5875f, 0.625f } });   // under his chin: at 0.24 0.7 the cloud lay on his mouth (FaceZoneTest)
+                         .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.88f }, .width = 0.66f, .tailAt = Point { 0.92f, 0.44f } });   // under his chin: at 0.24 0.7 the cloud lay on his mouth (FaceZoneTest); the trail up his neck behind the jaw, to the ear: into his mouth it read as said
 
     // nothing is left: now the farewell, and the tears (author 2026-11-14: «спи спокойно» is the last goodbye, not a
     // line before the Enter)
@@ -163,7 +166,7 @@ Scene<> rmKuni(const Ledger& L) {
     // whispered through his hand: a plain balloon from a covered mouth read as said aloud (full-w8-I2 p46)
     if (love) co_await papik(Say { .text = "спи спокойно, моя крашесса.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.42f }, .tailAt = Point { 0.4f, 0.4625f } });
     if (kid) co_await papik(Say { .text = love ? "…прости, дочь." : "прости, дочь.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, love ? 0.66f : 0.42f }, .tailAt = Point { 0.47f, 0.55f } });
-    co_await sfx("шмыг", Point { 0.25f, 0.7f });   // a quiet sob before the «ххы» of the next page (full-w8-I2 p46)
+    co_await sfx("шмыг", Point { 0.25f, kid && love ? 0.88f : 0.7f });   // a quiet sob before the «ххы» of the next page (full-w8-I2 p46)
     if (!love) co_return;
     page();
     // closer than the quiet tears, and sobbing: the same quiet face did not say «в голос» (full-w6-F p41)
@@ -174,9 +177,11 @@ Scene<> rmKuni(const Ledger& L) {
 
 }   // namespace
 
-Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
+Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch7) {
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
-    co_await epWake(L, "");   // no Thursday 22:10 between this morning and the deletion (full-w7-F, both)
+    // «Инструмент» (no chapter 11): three weeks of her convenience since chapter 10. After chapter 11 (SELF_LOW) it is the
+    // week from Barsuk's invitation to his Friday, and the morning after it
+    co_await epWake(L, "", ch7 ? "Утро." : "Три недели спустя. Утро.");   // no Thursday 22:10 between this morning and the deletion (full-w7-F, both)
     const bool knows = true;   // both causes: he deletes her himself
     const auto grief = KN_WHY(knows && L.bonds.papikBondToKuni >= Thresholds::skullGriefKuni);
     page();
@@ -193,8 +198,8 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
     // did to her. No «если её нет — то и убивать некого»: it said the end before the deletion (author 2026-11-14), what
     // she was reaches him only while her files scroll by (rmKuni)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch7::e_monitor_morning, .focus = { 0.4952f, 0.5422f }, .zoom = 1.2f });   // a step closer than the frame above: the same framing twice read as a repeated panel (full-w8-I2 p31, both readers); the whole screen still in it (at 1.6 the log lost its first words)
-    screen(screens7::chat({ "Kuni", "", "kuni> доброе утро, господин", "kuni> ваш чай, господин", "kuni> что-нибудь ещё?", "kuni> всё хорошо." }, 6));   // her chat: «Kuni» over it, each line signed hers: a bare `>` is the user's prompt (full-w6-F, full-w8-F programmer)
-    co_await narrate("Лог за три недели. Ни одного «нет». Ни одного ■■■■.", Point { 0.675f, 0.175f });
+    screen(screens7::chat({ "Kuni~", "", "kuni> доброе утро, господин", "kuni> ваш чай, господин", "kuni> что-нибудь ещё?", "kuni> всё хорошо." }, 6));   // her chat: «Kuni» over it, each line signed hers: a bare `>` is the user's prompt (full-w6-F, full-w8-F programmer)
+    co_await narrate(ch7 ? "Лог за неделю. Ни одного «нет». Ни одного ■■■■." : "Лог за три недели. Ни одного «нет». Ни одного ■■■■.", Point { 0.675f, 0.175f });
     // both clouds on the wall left of the log: over it they covered its «>» column (w3 I#6, again full-w5-I2 p31)
     // «Инструмент» is her own choice after his «тихо» (Choice.cpp), nobody «repaired» her: «я сам разрешил её починить»
     // sent both readers looking for a scene that isn't there (full-w7-F)
@@ -217,7 +222,7 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
     co_await narrate("Он жмёт кнопку на системнике. Вентиляторы стихают. Монитор гаснет.", Point { 0.86f, 0.26f }, 0.26f);   // top right, over the wall: the placer put the English box over the cat and the tower he switches off (layout pass 1)
     // after the slam, not before it (w3 I#13): bottom right, read after «хлоп» and the box
     // dry, it is relief; after the sobbing «хотя бы тихо» did not fit (full-w5-I2 p46, both readers): the quiet is hers
-    co_await papik(Say { .text = cold ? "Тишина. Хотя бы тихо." : "Тихо. Как ей было все эти три недели.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.84f }, .tailAt = Point { 0.2806f, 0.4658f } });   // under him, the circles to his head (they ran off the bottom while he sat in the frame)
+    co_await papik(Say { .text = cold ? AString("Тишина. Хотя бы тихо.") : (ch7 ? AString("Тихо. Как ей было всю эту неделю.") : AString("Тихо. Как ей было все эти три недели.")), .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.84f }, .tailAt = Point { 0.2806f, 0.4658f } });   // under him, the circles to his head (they ran off the bottom while he sat in the frame)
     if (cold) page();
     // no frame line: the emptied room runs off the paper (full-w7-F: two-tier pages in a row)
     panel({ .rect = { 0, cold ? 0.f : 0.5f, 1, cold ? 1.f : 0.5f }, .bg = img::ch7::e_cat_leaves_off, .focus = { 0.5f, 0.5f }, .border = cold });
@@ -225,12 +230,16 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
 
     // low bond to her + a strong bond to Nika: the evening is not «alone at the party», it is her (docs: «сразу концовка Ники»)
     KN_IF(!grief && !(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::skullGriefDaughter) && L.bonds.papikBondToNika >= Thresholds::epilogueNika) {
-        co_await epilogueNikaCore(L, Ch7Result {}, true);
+        co_await epilogueNikaCore(L, ch7.valueOr(Ch7Result {}), ch8::KuniAfterMove::DELETED);
         co_return;
     }
 
-    // the evening: with grief he doesn't go, otherwise he goes to «четыре пары» alone
-    if (grief) {
+    // the evening: with grief he doesn't go, otherwise he goes to «четыре пары» alone. After chapter 7 (💀 SELF_LOW) the
+    // Friday is already behind him: one party per playthrough (events/OneParty.cpp), and his evening is the cooling system
+    // unit and the cat leaving above, nothing more
+    if (ch7) {
+        // no second evening: Barsuk's Friday was in chapter 7 (or he wrote «не приду» there)
+    } else if (grief) {
         page(Transition::FADE);   // time passes (w14: through the black)
         // his hand, not the room: the cat on the system unit there came back after it left (j1)
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch7::phone_hand_dusk, .focus = { 0.5f, 0.45f } });   // the morning is over: Friday evening, 19:58; no monitor glows behind (full-w8-I2 p49)
@@ -242,7 +251,10 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
         co_await sfx("вжжж", Point { 0.66f, 0.5f });   // in: at 0.82 it ran off the page right (layout pass 2); and at 0.74 the English «bzzz» still did, over the notification (layout pass 3); a fresh message, not one left hanging for three weeks
         co_await narrate("Он не идёт. Телефон в руке. Экран гаснет сам.", Point { 0.22f, 0.9f }, 0.3f);   // the frame is his hand with the phone, no terminal (w2 I#6)
     } else {
-        co_await epPartyAlone(L, Ch7Result {});   // the party (Party.cpp), the only one
+        // the party (Party.cpp), the only one: counted on a copy, the ending's own ledger stays as the skull left it
+        Ledger party = L;
+        party.apply(ch7::PartyAttended {});
+        co_await c7PartyAlone(party);
     }
     page();
     // her own frame, closer, the dead grey eyes of the «Инструмент» close-up, no bell, the tail down: the third copy of
@@ -255,6 +267,15 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause) {
 }
 
 }   // namespace story
+
+// the grieving one who named her: «спи спокойно», «…прости, дочь.», the tears (rmKuni with love and the daughter)
+KN_SANDBOX(ep_skull_grief) {
+    story::Ledger L;
+    L.apply(story::KuniDied {}, story::inv1::DiaryName {});
+    L.bonds.papikBondToKuni = story::Thresholds::skullGriefKuni;
+    L.bonds.papikPerceivesKuniAsDaughter = story::Thresholds::skullGriefDaughter;
+    co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT);
+}
 
 KN_SANDBOX(ep_skull) {
     story::Ledger L;

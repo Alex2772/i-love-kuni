@@ -23,18 +23,17 @@ ch4::Doubt: DoubtStay < DoubtGo   # like Airbrush: home cuts the workshop, Irina
 inv3::Freeze: FreezeStill < FreezeBlow
 inv3::Freeze: FreezeServe < FreezeStill
 inv3::Freeze: FreezeServe < FreezeBlow
-ch7::Party: PartySkip < PartyWithKuni
-ch7::Evening: PartySkip < PartyWithKuni
-ch7::Evening: EveningPortrait < PartyWithKuni
+# the ch7 refactor (TASK_game_ending_refactor.md, WP1 2026-12-03): the roads differ after each pick, the values are the plan's
+ch7::Evening: EveningPortrait < EveningFilm   # the portrait loop is the Kamori trap, told in the scene (as ch4::Evening)
+ch7::Visit: VisitLater < VisitInvite   # «посмотрим» is her «ладно, я поняла» road (as the old MoscowLater < MoscowInvite)
+ch7::Friday: FridayYara < FridayWithKuni   # who he goes with is the choice: her «давай» (YaraComes) carries Yara's value
+ch7::Friday: FridayYara < FridayAlone
+ch7::Friday: FridayAlone < FridayWithKuni   # «пошли вместе» is the Kuni road; alone is the 🍼 road, both told
+ch7::Balcony: BalconyShrug < BalconyHonest   # honesty with Barsuk is the test; «знаю…» keeps him worried (Q5)
 ch7::IrinaNorm: IrinaQuiet < IrinaNotNorm
 ch7::Hood: HoodMonth < HoodPaint
 ch7::YaraFuture: FutureBack < FutureOpen
 ch7::Mei: MeiInvest < MeiPlay
-ch7::Moscow: MoscowLater < MoscowInvite
-ch7::MoscowOffer: MoscowLater < MoscowInvite
-# «(купить билет)» gives nothing itself: it is the fight with «переезд», and only beating it is MoscowBuy (ch7/Nika.cpp)
-ch7::MoscowOffer: MoscowLater < MoscowTry
-ch7::MoscowOffer: MoscowTry < MoscowInvite
 ch7::Meow: MeowNobody < MeowKuni
 ch2::Master: MasterStop < MasterAnything
 ch2::Dare: DareVarya < DareRefuse

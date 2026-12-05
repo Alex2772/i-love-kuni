@@ -33,7 +33,7 @@ AVector<AString> creditsLines(AStringView md) {
 }
 
 Scene<> theEnd(const Ledger& L, EndingId id, KuniAfter kuni) {
-    tell(L, EndingReached { id });
+    tell(L, EndingReached { .id = id, .kuniDeleted = kuni == KuniAfter::DELETED });
     // the roll is not a manga page (the author, 2026-11-21): the art over the whole window, the names scroll up by
     // themselves for exactly one play of their own song (`ending`, 166 bpm, Kuni's theme in the chorus); a click skips it.
     // The stinger after it is silent (Stinger.cpp); without one the song goes on under the ending card

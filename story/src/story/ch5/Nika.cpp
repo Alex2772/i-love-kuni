@@ -173,8 +173,8 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
     panel({ .rect = { 0.45f, lastY, 0.55f, 1 - lastY }, .bg = img::ch5::nika_call_soft, .focus = { 0.5f, 0.34f }, .zoom = inv3.readNikaMessage() ? 1.f : 1.6f });   // a tall frame on its own page needs no zoom (2026-11-30)   // her face lower: the cloud lay on her fringe (reader review w11 c)
     co_await nika(Say { .text = "приезжай как-нибудь", .at = Point { 0.27f, 0.12f }, .tailAt = inv3.readNikaMessage() ? Point { 0.4f, 0.3f } : Point { 0.5f, 0.468f } });
     panel({ .rect = { 0, lastY, 0.45f, 1 - lastY }, .bg = img::ch5::laptop_night_tee, .focus = { 0.58f, 0.4f } });   // both boxes under his head (FaceZoneTest)
-    // the first of the three times he is offered the move (the author 2026-11-22): the button runs away from the cursor, he
-    // breaks himself to press it; the second is ch7 «переезжай», the third the ticket (Ledger::moves, Thresholds::jumpNikaMoves)
+    // the first time he is offered the move (the author 2026-11-22): the button runs away from the cursor, he breaks himself
+    // to press it; the real move is ch7, after the guest trip («Переехать» runs away again, then both bosses)
     auto move = co_await chooseRunaway<ch5::NikaMove>(L, {
         { .text = "«Посмотрим.»", .pick = ch5::MoveLater {} },
         { .text = "«А если я перееду к тебе?»", .pick = ch5::MoveYes {} },

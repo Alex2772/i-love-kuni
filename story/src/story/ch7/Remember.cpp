@@ -30,7 +30,7 @@ struct Flash {
     AString her, his, herAnswer = {}, hisAnswer = {};
     AString herSfx = {};      // a sound instead of her line («динь»: the bell is not a line, reader review 2026-11-13)
     AString after = {};       // a caption after the pair
-    AString lead = {};        // a caption before her line, naming her where no face of theirs is drawn (yara_wrist)
+    AString lead = {};        // a caption before her line, naming her where no face of theirs is drawn (py_wrist)
     Point focus = { 0.5f, 0.5f };   // the full-page one is portrait: aim it at who speaks (the Moscow phone, o_nika)
     bool herLeft = false;           // she is on the left in the art: two frames of it, hers read first (playApart)
     float herX = 0.33f, hisX = 0.7f;   // herLeft: where in the art each of the two frames is centred
@@ -38,9 +38,9 @@ struct Flash {
     AOptional<float> herWidthApart = {};       // herLeft: her box narrower, off the face of the art (the shirt: it lay on her cheek)
     AOptional<Point> hisAtFull = {};           // the full page crops the art otherwise: his head moves (the Moscow phone)
     AOptional<Point> herAnswerAt = {};
-    AOptional<Point> hisTail = {};   // (herLeft: in his frame, herTail in hers) he is not drawn, only a part of him: the tail to it, not into the other face (yara_wrist)
-    AOptional<Point> herTail = {};   // she is not drawn (yara_wrist): her lines from off the frame, not from Yara
-    AOptional<Point> herAnswerTail = {};   // her answer's own tail, off the same edge level with it (yara_wrist)
+    AOptional<Point> hisTail = {};   // (herLeft: in his frame, herTail in hers) he is not drawn, only a part of him: the tail to it, not into the other face (py_wrist)
+    AOptional<Point> herTail = {};   // she is not drawn (py_wrist): her lines from off the frame, not from Yara
+    AOptional<Point> herAnswerTail = {};   // her answer's own tail, off the same edge level with it (py_wrist)
     AOptional<Screen> screen = {};         // a phone in the art is lit while she is on it (the Moscow call, docs/STORY.md «экран погас — меня нет»)
     AOptional<Ref<Image>> now = {};        // she was not in the remembered frame: the memory above, the two of them talking now below
     float zoom = 1.f;
@@ -90,14 +90,14 @@ std::vector<Slot> layout(const std::vector<Flash>& fs) {
     return slots;
 }
 
-/// A memory she was not in (yara_wrist): the remembered night as a grey frame with the caption, their talk about it under
+/// A memory she was not in (py_wrist): the remembered night as a grey frame with the caption, their talk about it under
 /// it on the porch, the tails to their heads. From off the frame her lines had nobody to come from (full-w7-H p60, both
 /// readers: «Кунь в кадре нет, хвосты уходят за левый край»)
 Scene<> playNow(const Flash& f, float y, float h, bool first, const AString& intro) {
     const float split = h * 0.42f;
     panel({ .rect = { 0, y, 1, split }, .bg = f.bg, .focus = f.focus, .tone = Tone::MONO });
     if (first) co_await narrate(intro, Point { 0.5f, 0.14f }, 0.3f);   // a narrow column: the wide row read as a strip (w23 e)
-    co_await narrate(f.lead, Point { 0.3f, first ? 0.75f : 0.5f }, 0.5f);   // left, off Yara's face top right
+    co_await narrate(f.lead, Point { 0.2f, first ? 0.75f : 0.5f }, 0.36f);   // a column on the left, off the cat on his wrist in the middle
     panel({ .rect = { 0, y + split, 1, h - split }, .bg = *f.now, .focus = { 0.5f, 0.45f } });
     // her head at about (0.33, 0.48) of the frame, his at (0.66, 0.36): her lines left, his right
     co_await kuni(Say { .text = f.her, .at = Point { 0.47f, 0.1f }, .tailAt = Point { 0.33f, 0.44f } });
@@ -289,11 +289,12 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
         // the night at the lamp, remembered; their lines are about now
         // the remembered frame is the night at the lamp, their talk is now, on the porch (full-w7-H p60): she could not have
         // seen that night (the phone lay face down), she saw the cat on his wrist the morning after
-        fs.push_back({ .bg = montage(img::ch7::yara_wrist), .her = "кошка Яры. до сих пор на запястье?", .his = "почти смылась", .herAnswer = "красиво. жалко, что смылась.",
-                       .lead = "Ту ночь у лампы Куня не видела: телефон лежал экраном вниз. Кошку на запястье она увидела утром.", .focus = { 0.44f, 0.5f },
+        // the cat is drawn at Yara's party now (PartyYara.cpp): the remembered frame is that balcony, not a lamp at home
+        fs.push_back({ .bg = montage(img::ch7::py_wrist), .her = "кошка Яры. до сих пор на запястье?", .his = "почти смылась", .herAnswer = "красиво. жалко, что смылась.",
+                       .lead = "Тот вечер Куня не видела. Кошку — увидела утром.", .focus = { 0.5f, 0.6f },
                        .now = img::ch7::m_porch_fence });
     // every remembered frame is montage(): its light is the day it was, the scene's own time is only the porch (ArtContinuity)
-    if (has(Moment::PAPIK_WENT_TO_MOSCOW))
+    if (has(Moment::PAPIK_VISITED_NIKA))
         // her voice from the phone on the right, her lines right of it and below his head (in the top corner they read as his)
         fs.push_back({ .bg = montage(img::ch7::phone_bridge_irl2_shirt), .her = "как Москва-то?", .his = "холодно. смешно. я живой.", .herAnswer = "я рада",
                        .after = "Она спрашивала по телефону. Она не врёт. Это слышно.", .focus = { 0.85f, 0.42f }, .herAt = Point { 0.9f, 0.32f },
@@ -301,7 +302,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
                        .herAnswerAt = Point { 0.26f, 0.64f },   // down left of his line, the tail to the phone: right of it, it went back up the page (w34 e)
                        .herTail = Point { 0.75f, 0.55f }, .herAnswerTail = Point { 0.66f, 0.6f },   // a short tail to the phone
                        // her voice from a dark screen broke «экран погас — меня нет» (full-w6-H p34, the burned-out reader)
-                       .screen = screens7::phone("21:40", { { "Куни", "звонок · 02:14" } }) });   // his line by his face: top right on a half page, mid-left on the full portrait one
+                       .screen = screens7::phone("21:40", { { "Kuni~", "звонок · 02:14" } }) });   // his line by his face: top right on a half page, mid-left on the full portrait one
 
     // the last frame: one of what he did not choose, struck through, as a locked option (docs/MECHANICS.md §2): she
     // remembers what did not happen too
@@ -338,7 +339,7 @@ KN_SANDBOX(c8_remember) {
     for (auto m : { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_PURRED_ON_PAPIKS_LAP, Moment::KUNI_STAYED_THE_MAID, Moment::PAPIK_SNAPPED_GIVE_ME_THE_PHONE, Moment::PAPIK_SCRATCHED_KUNIS_EAR, Moment::PAPIK_KISSED_KUNIS_HEAD,
                     Moment::PAPIK_PEEKED_OVER_KUNIS_SHOULDER, Moment::PAPIK_EXCUSED_THE_EAR_PHOTO, Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK,
                     Moment::PAPIK_FASTENED_KUNIS_CHOKER, Moment::KUNI_SAT_AT_PAPIKS_DOOR, Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::KUNI_DRIED_PAPIKS_HAIR, Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB,
-                    Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, Moment::PAPIK_WENT_TO_MOSCOW }) {
+                    Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, Moment::PAPIK_VISITED_NIKA }) {
         L.moments.add(m);
     }
     L.apply(story::inv5::HairKeep {});   // the pink ends: through the cabinet's event, so her pictures follow (events/KuniLook.cpp)

@@ -40,9 +40,9 @@ constexpr bool kuniDies(EndingId id) {
 KN_ON(KuniDied) { kn::doom(); }
 
 // she dies exactly on the way to a death ending: a forgotten KuniDied leaves the menu clean, a stray one kills her in a
-// living ending
+// living ending. The one living ending she is dead in: 🪂 Ника after 💀 rm -rf, the ending says he deleted her
 KN_ON(EndingReached) {
-    if (L.kuniDead == kuniDies(e.id)) return;
+    if (L.kuniDead == (kuniDies(e.id) || e.kuniDeleted)) return;
     const AString ending = magic_enum::enum_name(e.id).data();
     kn::invariantBroken(L.kuniDead ? "KuniDied, but ending " + ending + " lets her live"
                                    : "ending " + ending + " kills her, but no KuniDied on the way");

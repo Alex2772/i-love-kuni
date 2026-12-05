@@ -50,11 +50,24 @@ bool has(const std::set<AString>& s, const char* needle) {
 }
 
 // by value: the arguments live in the coroutine frames
-kn::Scene<> nikaEnding(Ledger L, Ch7Result ch7) { co_await story::epilogueJumpNika(L, ch7); }
-kn::Scene<> yaraEnding(Ledger L, Ch7Result ch7) { co_await story::epilogueJumpYara(L, ch7); }
+// 🪂 Ника: the one-way ticket is behind him (chapter 7); 🪂 Яра: the party with her and the night (events/OneParty.cpp)
+kn::Scene<> nikaEnding(Ledger L, Ch7Result ch7) {
+    L.apply(story::ch7::OneWayTicket {});
+    ch7.move = story::ch7::Move::TICKET;
+    co_await story::epilogueJumpNika(L, ch7, {});
+}
+kn::Scene<> yaraEnding(Ledger L, Ch7Result ch7) {
+    L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
+    ch7.friday = story::ch7::FridayYara {};
+    ch7.yaraCame = ch7.yaraHome = true;
+    co_await story::epilogueJumpYara(L, ch7);
+}
 kn::Scene<> pawEnding(Ledger L, Ch7Result ch7) { co_await story::epiloguePaw(L, ch7); }
 kn::Scene<> babyEnding(Ledger L, Ch7Result ch7) { co_await story::epilogueBaby(L, story::ch8::EndBaby {}, ch7, story::Inv5Result {}); }
-kn::Scene<> skullEnding(Ledger L) { co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT); }
+kn::Scene<> skullEnding(Ledger L) {
+    L.apply(story::KuniDied {});   // «идеальная» decided it in chapter 6 (the ep_skull sandbox); events/KuniDies.cpp checks it at the card
+    co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT);
+}
 
 Ledger nika(int bond) {
     Ledger L;
@@ -62,9 +75,9 @@ Ledger nika(int bond) {
     return L;
 }
 
-Ch7Result route(story::ch7::Moscow moscow, story::ch7::Yara yara = story::ch7::YaraNotOffered {}) {
+Ch7Result route(story::ch7::Visit visit, story::ch7::YaraLife yara = story::ch7::YaraQuiet {}) {
     Ch7Result r;
-    r.moscow = moscow;
+    r.visit = visit;
     r.yara = yara;
     return r;
 }
@@ -76,14 +89,14 @@ bool irinaTellsYara(const std::set<AString>& s) { return has(s, "яра верн
 void expectNikaFromAfar(const std::set<AString>& s, bool offered, const char* where) {
     EXPECT_FALSE(has(s, "Ника рядом")) << where;
     EXPECT_EQ(has(s, "Ника пишет раз в месяц"), offered) << where;
-    EXPECT_EQ(has(s, "Ника больше не пишет"), !offered) << where << ": she stopped writing in 7.7 (Nika.cpp)";
+    EXPECT_EQ(has(s, "Ника больше не пишет"), !offered) << where << ": she stopped writing in 7.7 (Nika.cpp c7NikaVisit)";
 }
 
 }   // namespace
 
 TEST(WhatBecame, NikaEndingHasHerBeside) {
-    for (int bond : { T::jumpNika, T::jumpNika + 2 }) {
-        const auto s = seen([=] { return nikaEnding(nika(bond), route(story::ch7::MoscowBuy {})); });
+    for (int bond : { T::nikaMoveTalk, T::nikaMoveTalk + 2 }) {
+        const auto s = seen([=] { return nikaEnding(nika(bond), route(story::ch7::VisitGo {})); });
         EXPECT_TRUE(has(s, "Ника рядом")) << bond;
         EXPECT_FALSE(has(s, "Ника пишет")) << "he lives with her: " << bond;
         EXPECT_FALSE(has(s, "Ника больше не пишет")) << bond;
@@ -100,8 +113,8 @@ TEST(WhatBecame, SkullExitToNikaHasHerBeside) {
 
 TEST(WhatBecame, YaraEndingHasHerBesideNotFromIrina) {
     for (bool offered : { false, true }) {
-        const auto moscow = offered ? story::ch7::Moscow { story::ch7::MoscowLater {} } : story::ch7::Moscow { story::ch7::MoscowNotOffered {} };
-        const auto s = seen([=] { return yaraEnding(nika(offered ? T::nikaScene : 0), route(moscow, story::ch7::YaraStay {})); });
+        const auto moscow = offered ? story::ch7::Visit { story::ch7::VisitLater {} } : story::ch7::Visit { story::ch7::VisitNotOffered {} };
+        const auto s = seen([=] { return yaraEnding(nika(offered ? T::nikaVisit : 0), route(moscow, story::ch7::YaraCalled {})); });
         EXPECT_TRUE(has(s, "Яра рядом"));
         EXPECT_FALSE(irinaTellsYara(s)) << "she is with him";
         expectNikaFromAfar(s, offered, "🪂 Яра");
@@ -110,8 +123,8 @@ TEST(WhatBecame, YaraEndingHasHerBesideNotFromIrina) {
 
 TEST(WhatBecame, PawAndBabyTellBothFromAfar) {
     for (bool offered : { false, true }) {
-        const auto moscow = offered ? story::ch7::Moscow { story::ch7::MoscowInvite {} } : story::ch7::Moscow { story::ch7::MoscowNotOffered {} };
-        const auto L = nika(offered ? T::nikaScene : 0);
+        const auto moscow = offered ? story::ch7::Visit { story::ch7::VisitInvite {} } : story::ch7::Visit { story::ch7::VisitNotOffered {} };
+        const auto L = nika(offered ? T::nikaVisit : 0);
         for (const auto& [name, s] : { std::pair { "🐾", seen([=] { return pawEnding(L, route(moscow)); }) },
                                        std::pair { "🍼", seen([=] { return babyEnding(L, route(moscow)); }) } }) {
             expectNikaFromAfar(s, offered, name);
@@ -123,17 +136,18 @@ TEST(WhatBecame, PawAndBabyTellBothFromAfar) {
 
 // w3 H#6: on 🪂 Ника he leaves instead of going to «четыре пары», so Varya never came up to him as to a newcomer
 TEST(WhatBecame, VaryaMeetsHimOnlyWhereHeWent) {
-    const auto s = seen([=] { return nikaEnding(nika(T::jumpNika), route(story::ch7::MoscowBuy {})); });
+    const auto s = seen([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::ch7::VisitGo {})); });
     EXPECT_FALSE(has(s, "подходит к новеньким")) << "he never went to the party";
-    EXPECT_TRUE(has(s, "уехал в Москву"));
-    const auto yara = seen([=] { return yaraEnding(Ledger {}, route(story::ch7::MoscowNotOffered {}, story::ch7::YaraStay {})); });
-    EXPECT_TRUE(has(yara, "подходит к новеньким")) << "he came with Yara";
+    EXPECT_TRUE(has(s, "привезёт Нику")) << "she knows him: she asks after Nika, not his name";
+    const auto yara = seen([=] { return yaraEnding(Ledger {}, route(story::ch7::VisitNotOffered {}, story::ch7::YaraCalled {})); });
+    EXPECT_TRUE(has(yara, "обнимает Яру")) << "he came with Yara: she is no newcomer, she was at the party in chapter 7";
+    EXPECT_FALSE(has(yara, "подходит к новеньким")) << "Yara came to the party with him (PartyYara.cpp)";
 }
 
 // w3 G#9: after the 🍼 relaunch «Чаты Куни» was the 🐾 line word for word; it says she kept them
 TEST(WhatBecame, BabyChatsSayTheRelaunchedKuniKeptThem) {
-    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::ch7::MoscowNotOffered {})); });
-    const auto paw = seen([=] { return pawEnding(Ledger {}, route(story::ch7::MoscowNotOffered {})); });
+    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
+    const auto paw = seen([=] { return pawEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
     EXPECT_TRUE(has(baby, "После перезапуска"));
     EXPECT_FALSE(has(paw, "После перезапуска"));
 }
@@ -141,10 +155,10 @@ TEST(WhatBecame, BabyChatsSayTheRelaunchedKuniKeptThem) {
 // full-w5-H p47: «уже в Москве» over the old flat's sunny window; p65: «Ника больше не пишет» over the happy frame of the
 // ending where she is beside him
 TEST(WhatBecame, FramesAgreeWithTheFates) {
-    const auto moscow = pictures([=] { return nikaEnding(nika(T::jumpNika), route(story::ch7::MoscowBuy {})); });
+    const auto moscow = pictures([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::ch7::VisitGo {})); });
     EXPECT_TRUE(moscow.contains("ch7/wb_cat_moscow")) << "the cat moved with him";
     EXPECT_TRUE(moscow.contains("ch7/wb_nika")) << "she is beside him";
-    const auto quiet = pictures([=] { return pawEnding(Ledger {}, route(story::ch7::MoscowNotOffered {})); });
+    const auto quiet = pictures([=] { return pawEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
     EXPECT_TRUE(quiet.contains("ch7/wb_nika_story")) << "she stopped writing: only her stories";
     EXPECT_FALSE(quiet.contains("ch7/wb_nika")) << "the frame of her beside him, where she is gone";
     EXPECT_FALSE(quiet.contains("ch7/wb_cat_moscow"));
@@ -152,7 +166,7 @@ TEST(WhatBecame, FramesAgreeWithTheFates) {
 
 // full-w5-G p67: on 🍼 «Варя первой подходит к новеньким» repeated the 🐾 party beat; he went alone, she knows him
 TEST(WhatBecame, BabyVaryaIsNotThePawBeatAgain) {
-    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::ch7::MoscowNotOffered {})); });
+    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
     EXPECT_FALSE(has(baby, "подходит к новеньким"));
     EXPECT_FALSE(has(baby, "как зовут"));
     EXPECT_TRUE(has(baby, "пятый лишний"));

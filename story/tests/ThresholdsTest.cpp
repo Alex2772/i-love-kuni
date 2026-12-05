@@ -38,7 +38,7 @@ TEST(Thresholds, PawWithoutPerfectPlay) {
     L.apply(ch4::OnlyDodge {}, ch4::LapStay {}, NamePlay {});
     L.apply(ch5::ChokerByHim {}, ch5::DoorTold {}, ch5::FoodAskedIfAte {}, ch5::HairBrake {}, ch5::ParentsKuni {},
             ch5::DaughterSorry {}, NamePlay {});
-    L.apply(ch7::PartyWithKuni {}, ch7::MeiPlay {});
+    L.apply(ch7::FridayWithKuni {}, ch7::MeiPlay {});
     // self is hers alone (docs/MECHANICS.md §3): it comes only from Kuni's picks in the interludes
     L.apply(inv1::PubertRoasted {}, inv2::EgeHeard {}, inv2::CrushDirect {}, inv3::NotesOne {}, inv2::CrushMine {}, inv5::HairKeep {});
     EXPECT_GE(L.bonds.papikBondToKuni, Thresholds::pawKuni);
@@ -118,20 +118,43 @@ TEST(Thresholds, ParentsNameMovesBonds) {
     }
 }
 
-/// 🪂: Moscow or Yara's night with enough bonds; a clash of both routes leads to 🍼.
-TEST(Thresholds, Jump) {
+/// 🪂 endings are deeds, not numbers (TASK_game_ending_refactor.md): every bond at the top and no deed is 🍼; the one-way
+/// ticket is 🪂 Ника, the night with Yara is 🪂 Яра, whatever the bonds.
+TEST(Thresholds, JumpEndingsAreDeeds) {
     Ledger L;
-    L.bonds.papikBondToNika = 6;
-    L.bonds.papikBondToYara = 6;
-    L.bonds.papikOpenToWorld = 6;
-    L.moves = Thresholds::jumpNikaMoves;
-    ch7::Result moscow { .moscow = ch7::MoscowBuy {} };
-    ch7::Result yara { .yara = ch7::YaraStay {} };
-    EXPECT_TRUE(std::holds_alternative<ch8::EndJumpNika>(resolve(L, moscow, ch8::FinalWake {})));
-    EXPECT_TRUE(std::holds_alternative<ch8::EndJumpYara>(resolve(L, yara, ch8::FinalWake {})));
-    moscow.routesClashed = true;
-    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, moscow, ch8::FinalWake {})));
-    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, moscow, ch8::FinalMiracle {})));
+    L.bonds = { .papikBondToKuni = 10, .papikPerceivesKuniAsDaughter = 10, .kunisCharacterDevelopment = 10, .papikBondToNika = 10, .papikBondToYara = 10, .papikBondToMei = 10, .papikSelfCare = 10, .papikOpenToWorld = 10 };
+    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, {}, ch8::FinalWake {}))) << "no deed: no 🪂";
+    Ledger low;
+    EXPECT_TRUE(std::holds_alternative<ch8::EndJumpNika>(resolve(low, { .move = ch7::Move::TICKET }, ch8::FinalWake {})));
+    EXPECT_TRUE(std::holds_alternative<ch8::EndJumpYara>(resolve(low, { .yaraHome = true }, ch8::FinalWake {})));
+    for (auto m : { ch7::Move::NOT_OFFERED, ch7::Move::NOT_NOW, ch7::Move::FEAR_WON }) {
+        EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, { .move = m }, ch8::FinalWake {}))) << "the move without the ticket";
+    }
+    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, { .move = ch7::Move::TICKET }, ch8::FinalMiracle {})));
+}
+
+/// On the move route the Final is Kuni's choice (author 2026-12-03): she goes along when he keeps her close, she has a
+/// self of her own and he did not call her «никто» on the bridge, else she falls silent. Both are reachable, and neither
+/// is a single number.
+TEST(Thresholds, KuniChoosesOnTheMoveRoute) {
+    using T = Thresholds;
+    const ch7::Result moved { .move = ch7::Move::TICKET };
+    const auto kuni = [&](const Ledger& L) { return std::get<ch8::EndJumpNika>(resolve(L, moved, ch8::FinalWake {})).kuni; };
+    Ledger along;
+    along.bonds = { .papikBondToKuni = T::pawKuni, .papikPerceivesKuniAsDaughter = T::pawDaughterMax, .kunisCharacterDevelopment = T::pawSelf };
+    EXPECT_EQ(kuni(along), ch8::KuniAfterMove::ALONG);
+    for (int missing = 0; missing < 3; ++missing) {
+        auto M = along;
+        if (missing == 0) --M.bonds.papikBondToKuni;
+        if (missing == 1) ++M.bonds.papikPerceivesKuniAsDaughter;
+        if (missing == 2) --M.bonds.kunisCharacterDevelopment;
+        EXPECT_EQ(kuni(M), ch8::KuniAfterMove::SILENT) << missing;
+    }
+    // «кто это?» — «никто»: she was in his hand and heard it
+    const ch7::Result denied { .meow = ch7::Meow { ch7::MeowNobody {} }, .move = ch7::Move::TICKET };
+    EXPECT_EQ(std::get<ch8::EndJumpNika>(resolve(along, denied, ch8::FinalWake {})).kuni, ch8::KuniAfterMove::SILENT);
+    const ch7::Result named { .meow = ch7::Meow { ch7::MeowKuni {} }, .move = ch7::Move::TICKET };
+    EXPECT_EQ(std::get<ch8::EndJumpNika>(resolve(along, named, ch8::FinalWake {})).kuni, ch8::KuniAfterMove::ALONG);
 }
 
 /// ■■■■: two silences in a row and she stops playing (self −1).
@@ -157,43 +180,94 @@ TEST(Thresholds, SkullAfter6) {
     EXPECT_FALSE(skullAfter6(r).hasValue());
 }
 
-/// 🐾 party (docs/chapters/09-epilogues.md): both answers to «так она ж ненастоящая» are reachable inside 🐾: «ей не нужно
-/// тело…» from kuni ≥ pawBoldKuni, «знаю…» from the 🐾 floor up to it. The 🍼 hint needs all three gaps nameable.
-TEST(Thresholds, PawPartyHasBothAnswers) {
-    static_assert(Thresholds::pawKuni < Thresholds::pawBoldKuni && Thresholds::pawBoldKuni <= 10);
+/// 🐾 floor (docs/chapters/09-epilogues.md): exactly the thresholds are 🐾. Both balcony answers are a choice of his now
+/// (ch7::BalconyHonest / BalconyShrug, not a bond split), and neither moves Kuni's bond.
+TEST(Thresholds, PawFloorAndBalconyAnswers) {
     Ledger L;
     L.bonds = { .papikBondToKuni = Thresholds::pawKuni, .papikPerceivesKuniAsDaughter = Thresholds::pawDaughterMax, .kunisCharacterDevelopment = Thresholds::pawSelf };
     EXPECT_TRUE(std::holds_alternative<ch8::EndPaw>(resolve(L, {}, ch8::FinalSee {})));
-    EXPECT_LT(L.bonds.papikBondToKuni, Thresholds::pawBoldKuni) << "«знаю…» is reachable";
-    L.add({ .papikBondToKuni = +10 });
-    EXPECT_GE(L.bonds.papikBondToKuni, Thresholds::pawBoldKuni) << "the bold answer is reachable";
-    EXPECT_TRUE(std::holds_alternative<ch8::EndPaw>(resolve(L, {}, ch8::FinalSee {})));
+    for (const ch7::Balcony& b : { ch7::Balcony { ch7::BalconyHonest {} }, ch7::Balcony { ch7::BalconyShrug {} } }) {
+        auto M = L;
+        std::visit([&](auto e) { M.apply(e); }, b);
+        EXPECT_EQ(M.bonds.papikBondToKuni, L.bonds.papikBondToKuni);
+        EXPECT_TRUE(std::holds_alternative<ch8::EndPaw>(resolve(M, {}, ch8::FinalSee {})));
+    }
 }
 
-/// «Переехать» is offered three times (ch5 «приезжай как-нибудь», ch7 «переезжай», the ticket) and 🪂 Ника needs the «да» three
-/// times (the author 2026-11-22: it breaks him): the ticket alone with the bonds in order is 🍼.
-TEST(Thresholds, MoscowNeedsThreeYes) {
+/// The guest trip is not the move (author 2026-12-03): «приеду» buys a return ticket and sets PAPIK_VISITED_NIKA only; the
+/// first boss alone buys nothing; only OneWayTicket (both bosses down) is the deed of 🪂 Ника, and it gives no party.
+TEST(Thresholds, GuestTicketIsNotTheMove) {
     Ledger L;
-    L.bonds.papikBondToNika = 6;
-    L.bonds.papikOpenToWorld = 6;
-    const ch7::Result moscow { .moscow = ch7::MoscowBuy {} };
-    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, moscow, ch8::FinalWake {})));
-    L.apply(ch5::MoveYes {});
-    L.apply(ch5::MoveLater {});   // «Посмотрим.» is not a «да»
-    L.apply(ch7::MoveYes {});
-    EXPECT_EQ(L.moves, 2);
-    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, moscow, ch8::FinalWake {})));
-    L.apply(ch7::MoscowBuy {});   // the ticket is the third
-    EXPECT_EQ(L.moves, Thresholds::jumpNikaMoves);
-    EXPECT_TRUE(std::holds_alternative<ch8::EndJumpNika>(resolve(L, moscow, ch8::FinalWake {})));
+    L.apply(ch7::VisitGo {}, ch7::MoveBeaten {});
+    EXPECT_TRUE(L.moments.has(Moment::PAPIK_VISITED_NIKA));
+    EXPECT_FALSE(L.moments.has(Moment::PAPIK_BOUGHT_ONE_WAY_TICKET));
+    EXPECT_EQ(L.strength, Strength::START + Strength::MOSCOW) << "«переезд» beaten pays";
+    L.apply(ch7::AloneBeaten {}, ch7::OneWayTicket {});
+    EXPECT_TRUE(L.moments.has(Moment::PAPIK_BOUGHT_ONE_WAY_TICKET));
+    EXPECT_EQ(L.parties, 0);
 }
 
-/// Clash of Nika and Yara (7.9) cuts both below the clash threshold and closes 🪂 (chapter7 uses Thresholds::routesClash).
-TEST(Thresholds, ClashClosesBothJumps) {
-    static_assert(Thresholds::routesClash - 1 < Thresholds::jumpNika && Thresholds::routesClash - 1 < Thresholds::jumpYara);
+/// The new gates are on real roads (ch3–ch5 picks), and each later one is a step up from the one before, never a jump:
+/// Nika's «приезжай», «приеду» → the move talk; Yara's call, «открывайся» → her «давай» → «поеду» one step warmer.
+TEST(Thresholds, NewGatesAreReachable) {
+    using T = Thresholds;
+    Ledger nika;
+    nika.apply(ch3::NikaStarted {}, ch4::NikaHeard {});
+    EXPECT_GE(nika.bonds.papikBondToNika, T::nikaVisit);
+    nika.apply(ch7::VisitGo {});
+    EXPECT_GE(nika.bonds.papikBondToNika, T::nikaMoveTalk) << "the guest trip opens the move talk";
+    Ledger shy;
+    shy.apply(ch3::NikaStarted {});
+    EXPECT_LT(shy.bonds.papikBondToNika, T::nikaVisit) << "one message is not «приезжай»";
+
+    Ledger yara;
+    yara.apply(ch4::YaraHelmet {}, ch5::YaraColour {});   // the helmet at the circle, then the colour at the workshop
+    EXPECT_GE(yara.bonds.papikBondToYara, T::yaraCall);
+    yara.apply(ch7::FutureOpen {});
+    EXPECT_GE(yara.bonds.papikBondToYara, T::yaraInvite);
+    yara.apply(ch7::YaraComes {});
+    EXPECT_LT(yara.bonds.papikBondToYara, T::yaraGoesHome) << "the call and «давай» alone are friends (route_yara_friends)";
+    Ledger close;
+    close.apply(ch4::YaraHelmet {}, ch5::YaraColour {}, ch5::StrokeSteady {});   // + the steady line on the hood
+    EXPECT_GE(close.bonds.papikBondToYara, T::epilogueYara) << "she rents the box herself";
+    close.apply(ch7::YaraComes {});
+    EXPECT_GE(close.bonds.papikBondToYara, T::yaraGoesHome);
+    Ledger open;
+    open.apply(ch4::YaraHelmet {}, ch5::YaraColour {}, ch5::ShopKuni {}, ch7::FutureOpen {}, ch7::YaraComes {});
+    EXPECT_GE(open.bonds.papikBondToYara, T::yaraGoesHome) << "«открывайся» on a warmer road (route_jump_yara)";
+    Ledger back = Ledger {};
+    back.apply(ch4::YaraHelmet {}, ch5::YaraColour {}, ch7::FutureBack {});
+    EXPECT_LT(back.bonds.papikBondToYara, T::yaraInvite) << "«вернуться» leaves her busy on Friday";
+    static_assert(T::nikaVisit < T::nikaMoveTalk && T::yaraCall < T::yaraInvite && T::yaraInvite < T::yaraGoesHome);
+}
+
+/// One party per playthrough: PartyAttended counts it, the second one, one after the ticket or after «не приду» breaks
+/// the invariant (events/OneParty.cpp; with no sink set kn::invariantBroken throws).
+TEST(Thresholds, OnePartyPerPlaythrough) {
     Ledger L;
-    L.bonds.papikBondToNika = Thresholds::routesClash - 1;
-    L.bonds.papikBondToYara = Thresholds::routesClash - 1;
-    L.bonds.papikOpenToWorld = 10;
-    EXPECT_TRUE(std::holds_alternative<ch8::EndBaby>(resolve(L, { .moscow = ch7::MoscowBuy {} }, ch8::FinalWake {})));
+    L.apply(ch7::PartyAttended {});
+    EXPECT_EQ(L.parties, 1);
+    EXPECT_ANY_THROW(L.apply(ch7::PartyAttended {}));
+    Ledger moved;
+    moved.apply(ch7::OneWayTicket {});
+    EXPECT_ANY_THROW(moved.apply(ch7::PartyAttended {}));
+    Ledger skipped;
+    skipped.apply(ch7::FridaySkip {});
+    EXPECT_ANY_THROW(skipped.apply(ch7::PartyAttended {}));
+}
+
+/// The 🪂 endings need their deeds at the end (events/OneParty.cpp, EndingReached): the ticket and no party for Nika, the
+/// night and its one party for Yara.
+TEST(Thresholds, JumpEndingsCheckTheirDeeds) {
+    EXPECT_ANY_THROW(Ledger {}.apply(EndingReached { .id = EndingId::JUMP_NIKA }));
+    EXPECT_ANY_THROW(Ledger {}.apply(EndingReached { .id = EndingId::JUMP_YARA }));
+    Ledger nika;
+    nika.apply(ch7::OneWayTicket {});
+    EXPECT_NO_THROW(nika.apply(EndingReached { .id = EndingId::JUMP_NIKA }));
+    Ledger yara;
+    yara.apply(ch7::PartyAttended {}, ch7::YaraHome {});
+    EXPECT_NO_THROW(yara.apply(EndingReached { .id = EndingId::JUMP_YARA }));
+    Ledger yaraNoParty;
+    yaraNoParty.apply(ch7::YaraHome {});
+    EXPECT_ANY_THROW(yaraNoParty.apply(EndingReached { .id = EndingId::JUMP_YARA }));
 }

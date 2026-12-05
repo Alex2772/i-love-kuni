@@ -41,5 +41,6 @@ inline constexpr kn::Character gpu { .id = "gpu", .name = "gpu" };
 inline constexpr kn::Character ege { .id = "ege", .name = "ege" };
 inline constexpr kn::Character crush { .id = "crush", .name = "crush" };
 inline constexpr kn::Character nowarm { .id = "nowarm", .name = "nowarm" };
+inline constexpr kn::Character girl { .id = "girl", .name = "girl" };
 
 }   // namespace story

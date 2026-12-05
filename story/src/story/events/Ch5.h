@@ -235,12 +235,11 @@ struct CheckBluff {      // «Уверенно: Сергеев» and the other l
 };
 using NikaCheck = std::variant<CheckHonest, CheckExact, CheckBluff>;
 
-// 5.9 the end of her call: «приезжай как-нибудь». The first time he is offered the move (ch7.h Move is the second, the
-// ticket the third); the button «Переехать» runs away from the cursor (kn::runaway). He thinks «херовая идея» either way.
+// 5.9 the end of her call: «приезжай как-нибудь». The first time he is offered the move (the real one is ch7: after the
+// guest trip, «Переехать» and both bosses); the button runs away from the cursor (kn::runaway). He thinks «херовая идея»
+// either way. Nothing later counts it: the ch7 runaway and the bosses are the breaks (2026-12-03, Q2 of the ch7 refactor)
 struct MoveLater {};   // «Посмотрим.»
-struct MoveYes {       // «Переехать»
-    static constexpr bool moves = true;
-};
+struct MoveYes {};     // «А если я перееду к тебе?»
 using NikaMove = std::variant<MoveLater, MoveYes>;
 
 // 5.9 if Inv3Result.readNikaMessage: «ты в ту ночь прочитал и не ответил»

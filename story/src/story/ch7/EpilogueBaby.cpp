@@ -24,8 +24,16 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
     // what the frame shows: he wakes up in the bed and stretches; the breakfast is after it (full-w6-G p60: «Завтрак.» over no breakfast)
     co_await narrate(cared ? "Нормальное утро. Он выспался. Потом завтрак. Зуб он наконец вылечил."
                            : "Утро в кровати, не за столом. Потом кофе и бутерброд. Уже что-то.");
-    // Barsuk's reminder answered (wave s, both 👶 readers: «пошёл ли он на "четыре пары"?»): the one party, alone, told
-    co_await narrate("В пятницу он сходил на тусич. Один, телефон в кармане. Там четыре пары, он пятый — и ничего, живой.", Point { 0.72f, 0.8f }, 0.44f);   // up: the Russian box was cut by the page bottom (layout pass 1)
+    // Barsuk's reminder answered (wave s, both 👶 readers: «пошёл ли он на "четыре пары"?»): the one party (chapter 7,
+    // Friday.cpp) told the way it went: one line looking back, no second party
+    const auto friday = [&]() -> AString {
+        if (ch7.skippedParty()) return "На тусич он тогда не пошёл. Написал Барсуку честно: «не приду». Остался дома, с ней.";
+        if (ch7.kuniAtParty()) return "В пятницу он сходил на тусич. С ней, телефон в руке. Там четыре пары, он пятый — и ничего, живой.";
+        if (ch7.yaraHome) return "В пятницу он сходил на тусич с Ярой, и ночь была их. Дальше не сложилось — без обид. И ничего, живой.";
+        if (ch7.yaraCame) return "В пятницу он сходил на тусич с Ярой. Там четыре пары, они двое — друзья. И ничего, живой.";
+        return "В пятницу он сходил на тусич. Один, телефон в кармане. Там четыре пары, он пятый — и ничего, живой.";
+    }();
+    co_await narrate(friday, Point { 0.72f, 0.8f }, 0.44f);   // up: the Russian box was cut by the page bottom (layout pass 1)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch7::e_phone_bed_sun, .focus = { 0.5f, 0.45f } });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)
@@ -36,7 +44,7 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
     // typed: the lines had no speaker in the picture (h3); hers signed «kuni>», his «я:», as in every chat of hers: a bare
     // `>` is the user's prompt (QA w8 #17, Story.KuniChatLinesAreSigned)
     // her chat after the run, not inside persona.md: a file and a REPL in one window (full-w9 programmer, EpiloguePaw)
-    screen(screens7::chat({ "Kuni", "", "kuni> Доброе утро, создатель", "я: моё чудо", "kuni> ну хоть не «дочка»" }, 7));
+    screen(screens7::chat({ "Kuni~", "", "kuni> Доброе утро, создатель", "я: моё чудо", "kuni> ну хоть не «дочка»" }, 7));
     co_await narrate("Он дописывает имя: «Kuni». Запускает.");
     co_await narrate("«Доброе утро, создатель».");
     // no „“ inside «»: the manga font draws „ as two commas (full-w6-G p61, TextLint.NoLowNineQuotes)

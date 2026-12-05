@@ -72,6 +72,7 @@ struct Art {
     double screenW = 0, screenH = 0;   // `- screen: x y w h`, 0 = no screen
     bool dreamPapik = false;   // its refs/prompt draw the dream Papik (papik-dream*, {PAPIK})
     bool irlPapik = false;     // its refs bring the IRL Papik (papik-irl*, papik.png)
+    bool tripPapik = false;    // its refs bring the trip look (papik-trip.png): IRL with the dream black shirt, by the author
     std::string editOf;        // `- gen: edit <doc>/<id>` → "doc::id"
 };
 
@@ -89,7 +90,8 @@ std::map<std::string, Art> readArt(const fs::path& root) {
             }
             if (cur && (l.find("papik-dream") != std::string::npos || l.find("{PAPIK}") != std::string::npos)) cur->dreamPapik = true;
             // the dream outfit copied by words: «same black shirt, sleeves rolled up» drew the dream Papik at the IRL party (wave p)
-            if (cur && l.rfind("- prompt:", 0) == 0 && l.find("black shirt") != std::string::npos && l.find("NOT a black shirt") == std::string::npos
+            if (cur && l.rfind("- refs:", 0) == 0 && l.find("papik-trip") != std::string::npos) cur->irlPapik = cur->tripPapik = true;
+            if (cur && !cur->tripPapik && l.rfind("- prompt:", 0) == 0 && l.find("black shirt") != std::string::npos && l.find("NOT a black shirt") == std::string::npos
                 && l.find("NO black shirt") == std::string::npos && l.find("remove") == std::string::npos && l.find("no people") == std::string::npos)
                 cur->dreamPapik = true;
             if (cur && l.rfind("- refs:", 0) == 0 && (l.find("papik-irl") != std::string::npos || l.find("owner/papik.png") != std::string::npos)) cur->irlPapik = true;
@@ -549,14 +551,11 @@ TEST(ArtContinuity, FourCouplesPartyIsIrl) {
     const auto root = repoRoot();
     const auto art = readArt(root);
     const std::regex use(R"(img::(\w+)::(\w+))");
-    for (const char* file : { "Party.cpp", "Balcony.cpp", "EpilogueJumpYara.cpp" }) {
+    for (const char* file : { "Party.cpp", "Balcony.cpp", "PartyYara.cpp", "YaraNight.cpp", "EpilogueJumpYara.cpp" }) {
         const auto path = root / "story" / "src" / "story" / "ch7" / file;
         const auto lines = linesOf(path);
         ASSERT_FALSE(lines.empty()) << path;
-        bool film = false;   // c7Film is the evening at home, not the party
-        for (size_t i = 0; i < lines.size(); ++i) {
-            if (lines[i].find("Scene<> c7Film") != std::string::npos) film = true;
-            if (film) continue;
+        for (size_t i = 0; i < lines.size(); ++i) {   // the film at home (Film.cpp) is not the party
             for (std::sregex_iterator m(lines[i].begin(), lines[i].end(), use), end; m != end; ++m) {
                 std::string id = (*m)[2].str();
                 if (id.ends_with("_pink")) id.resize(id.size() - 5);   // the twin is the same frame
@@ -676,10 +675,10 @@ TEST(ArtContinuity, EveryTwinHasItsPicture) {
 TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
     const auto root = repoRoot();
     const auto art = readArt(root);
-    // the scenes after «Утро» 8.1 (Quiet.cpp reveals the look; Remember.cpp is flashbacks to before it). Party and Balcony are
-    // the 🐾 epilogue's evening: she was back in the maid dress on his phone there (full-w5-G p39–44)
+    // the scenes after «Утро» 8.1 (Quiet.cpp reveals the look; Remember.cpp is flashbacks to before it). The party is in
+    // chapter 7 now, before the reveal (Friday.cpp)
     for (const char* f : { "Quiet", "Clock", "Porch", "Name", "WhoAmI", "Final", "Epilogues", "EpiloguePaw", "EpilogueJumpNika",
-                           "EpilogueJumpYara", "Stinger", "Party", "Balcony" }) {
+                           "EpilogueJumpYara", "Stinger" }) {
         const auto path = root / "story" / "src" / "story" / "ch7" / (std::string(f) + ".cpp");
         if (!fs::exists(path)) continue;
         const auto lines = linesOf(path);
@@ -738,15 +737,15 @@ TEST(ArtContinuity, PrologueBridgesIntoHerWorld) {
 }
 
 /// An epilogue is a new time: it draws new frames, not a chapter's again. The 🪂 Nika epilogue reused the ch7 bridge
-/// (wave s, both readers: «опять тот же мост — это флэшбек?»). Epilogue scenes are Epilogue*.cpp and the party files
-/// (the party «четыре пары» happens in the epilogues); `phone_hand` (a hand with a phone, no face) and its day twin are inserts.
+/// (wave s, both readers: «опять тот же мост — это флэшбек?»). Epilogue scenes are Epilogue*.cpp (the party is in
+/// chapter 7 now, Friday.cpp); `phone_hand` (a hand with a phone, no face) and its day twin are inserts.
 TEST(ArtContinuity, EpiloguesDrawNewFrames) {
     const auto root = repoRoot();
     const std::regex use(R"(img::ch7::(\w+))");
     const std::set<std::string> inserts = { "phone_hand", "phone_hand_day" };
     const auto epilogue = [](const fs::path& p) {
         const auto n = p.filename().string();
-        return n.starts_with("Epilogue") || n == "Party.cpp" || n == "Balcony.cpp";
+        return n.starts_with("Epilogue");
     };
     std::map<std::string, std::string> chapter;   // frame -> a chapter file that shows it
     const auto dir = root / "story" / "src" / "story" / "ch7";

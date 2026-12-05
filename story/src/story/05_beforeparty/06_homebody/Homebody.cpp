@@ -415,7 +415,7 @@ Scene<> backHome(bool moscow) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::home_phone_on, .focus = { 0.5f, 0.45f } });
     sound("buzz");
-    co_await sfx("вжж", Point { 0.45f, 0.6f });   // the phone in his hands
+    co_await sfx("вжж", Point { 0.2f, 0.62f });   // the phone in his hands (the empty hallway, not on his hands)
     co_await papik(Say { .text = moscow ? "десять. бля." : "ой.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.25f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
     std::vector<kn::Notification> missed { { "Kuni~", "ты где" }, { "Kuni~", "приходи уже" } };
@@ -527,7 +527,7 @@ Scene<> thursdayRelease() {
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::yard_alone, .focus = { 0.5f, 0.5f } });
     sound("buzz");
-    co_await sfx("вжж", Point { 0.8f, 0.72f });   // the phone in his hand
+    co_await sfx("вжж", Point { 0.2f, 0.78f });   // the phone in his hand (the empty ground, not on his legs)
     co_await barsuk(Say { .text = "ты где?", .at = Point { 0.86f, 0.1f }, .tailAt = Point { 0.76f, 0.6f } });
     co_await papik(Say { .text = "на качелях.", .at = Point { 0.6f, 0.24f }, .width = 0.2f, .tailAt = Point { 0.7f, 0.38f } });
     co_await barsuk(Say { .text = "один?", .at = Point { 0.38f, 0.42f }, .tailAt = Point { 0.74f, 0.6f } });

@@ -12828,8 +12828,8 @@ ru будет на капоте твой отпечаток. как у тебя 
 en then the hood gets your print. like you got mine.
 
 @ 05_beforeparty/08_hood/Hood.cpp:344 irina
-ru маме фотку скинь. она про этот капот третий год спрашивает.
-en send mom a photo. she's been asking about that hood for three years.
+ru маме фотку скинь. она про этот капот третий месяц спрашивает.
+en send mom a photo. she's been asking about that hood for three months.
 
 @ 05_beforeparty/08_hood/Hood.cpp:345 irina
 ru в субботу?

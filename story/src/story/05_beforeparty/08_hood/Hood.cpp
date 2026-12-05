@@ -352,7 +352,7 @@ Scene<> hoodDone(const Ch7Result& ch7) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::lock_up, .focus = { 0.68f, 0.5f } });
     sound("key_turn");
     co_await sfx("клац", Point { 0.55f, 0.75f });
-    co_await irina(Say { .text = "маме фотку скинь. она про этот капот третий год спрашивает.", .at = Point { 0.82f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.82f, 0.5f } });
+    co_await irina(Say { .text = "маме фотку скинь. она про этот капот третий месяц спрашивает.", .at = Point { 0.82f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.82f, 0.5f } });
     co_await irina(Say { .text = "в субботу?", .at = Point { 0.8f, 0.4f }, .join = true, .tailAt = Point { 0.82f, 0.13f } });
     co_await papik(Say { .text = "в субботу.", .at = Point { 0.3f, 0.45f }, .tailAt = Point { 0.55f, 0.4f } });
 

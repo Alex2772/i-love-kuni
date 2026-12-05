@@ -21,3 +21,9 @@ deploy.sh
 # local leftovers
 rpid
 *-autosave.kra
+# real photos/frames given as art refs (rights not ours): never in git, never in a pack (extras/ goes to extras.zip)
+art/refs-local/
+art/try/
+
+# Blender backups next to art/blockout/*.blend
+*.blend1

@@ -148,7 +148,7 @@ Scene<ch7::Mei> hooked(Ledger& L, bool tips) {
     co_await papik(Say { .text = "Всё, с процентами. Настоящие.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.675f }, .join = true, .width = 0.55f, .noTail = true });   // wide: narrow, the two clouds broke every word and met (author 2026-12-01)
 
     page(Transition::FADE);   // a few days on, by day: the balance grows
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::mei::phone_library_day, .focus = { 0.5215f, 0.3367f }, .zoom = 2.3787f });
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::mei::phone_library_day, .focus = { 0.5215f, 0.3367f }, .zoom = 2.1f });
     ::kn::screen(screens7::phone("07:05", { { "платформа", "баланс: 0,00 USDT" }, { "платформа", "вы пропустили +1% за сутки" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.86f, 0.12f });

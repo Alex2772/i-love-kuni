@@ -112,8 +112,14 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = kuniPhone, .focus = { 0.51f, 0.45f } });
         co_await narrate("Звонок — на ноуте, Куня — на телефоне. Ирина её не видит.", Point { 0.17f, 0.25f }, 0.28f);   // after her lines it explains them; a column over the window, off the phone (w16 e)
     } else {
-        panel({ .rect = { 0, 0.42f, 0.375f, 0.58f }, .bg = kuniPhone, .focus = { 0.5019f, 0.4353f }, .zoom = 1.1485f });
-        co_await narrate("Звонок — на ноуте, Куня — на телефоне. Тихо. Ирина её не видит.", Point { 0.5968f, 0.15f });   // phone_irl_kuni has no Irina window (wave w1 I#4)
+        if (quit) {
+            panel({ .rect = { 0, 0.42f, 0.375f, 0.58f }, .bg = kuniPhone, .focus = { 0.5019f, 0.4353f }, .zoom = 1.1485f });
+            co_await narrate("Звонок — на ноуте, Куня — на телефоне. Тихо. Ирина её не видит.", Point { 0.5968f, 0.15f });   // phone_irl_kuni has no Irina window (wave w1 I#4)
+        } else {
+            // under the whole call row (he stays: no split page): the left column of the quit page lay on her frame
+            panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = kuniPhone, .focus = { 0.5f, 0.45f } });
+            co_await narrate("Звонок — на ноуте, Куня — на телефоне. Тихо. Ирина её не видит.", Point { 0.78f, 0.5f }, 0.34f);
+        }
     }
 
     if (!quit) {

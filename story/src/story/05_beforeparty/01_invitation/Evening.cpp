@@ -15,7 +15,7 @@ Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4) {
     // the same evening as the invitation: his answer to Barsuk on the screen, no «с кем» (the Friday choice is a week on,
     // Friday.cpp), then her on the phone waiting and the evening's one choice
     page();
-    panel({ .rect = { 0, 0, 1, 0.375f }, .bg = img::invitation::phone_hand, .focus = { 0.487f, 0.3658f }, .zoom = 2.2288f });
+    panel({ .rect = { 0, 0, 1, 0.375f }, .bg = img::invitation::phone_hand, .focus = { 0.487f, 0.3658f }, .zoom = 2.15f });
     screen(screens7::phone("19:40", { { "Барсук", "го на тусич у нас в пятницу" }, {.text = "через две недели"}, {.text = "приходи отшельник" }, mine("понял. ближе к делу отпишу чё как") })); screenArea({ 0.428f, 0.1965f, 0.167f, 0.3661f });
     sound("enter");
     co_await papik(Say { .text = "Ближе к делу. То есть потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.5f }, .width = 0.26f, .tailAt = Point { 0.2f, 1.05f } });   // left of the phone, the trail down to him holding it

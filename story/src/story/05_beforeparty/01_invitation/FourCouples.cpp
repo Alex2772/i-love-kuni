@@ -17,7 +17,6 @@ Scene<> c7FourCouples(Ledger& L) {
     const auto invite = screens7::phone("19:12", { { "Барсук", "го на тусич у нас в пятницу" }, {.text = "через две недели"}, {.text = "приходи отшельник" } });   // evening: at 14:12 the room was dark with the fire lit (reader review w10 e)
     sound("buzz");
     co_await sfx("бзз", Point { 0.825f, 0.075f });
-    screen(invite); screenArea({ 0.455f, 0.2765f, 0.09f, 0.275f });
     // co_await narrate("Четверг. Барсук пишет первым — редкость.", Point { 0.2f, 0.16f }, 0.3f);   // no «Дождь»: the living room is sunny on all three pages (full-w5-G p2, both readers)
 
     // the phone close, right, read first: the message itself

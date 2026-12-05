@@ -38,7 +38,8 @@ Scene<> talkedInto(const Ledger& L) {
         y += 0.3f;
     }
     panel({ .rect = { 0, y, 1, 1 - y }, .bg = img::one_shirt::nika_call_flat_serious_close, .focus = { 0.5f, 0.36f }, .zoom = 1.12f });
-    co_await nika(Say { .text = "ну?", .at = Point { 0.72f, 0.3f }, .tailAt = Point { 0.6f, 0.35f } });
+    // the wide strip under Irina's chat: beside her face; the tall frame without it: below her cheek, on the hoodie
+    co_await nika(Say { .text = "ну?", .at = sister ? Point { 0.72f, 0.3f } : Point { 0.8f, 0.64f }, .tailAt = sister ? Point { 0.6f, 0.35f } : Point { 0.62f, 0.5f } });
 }
 
 }   // namespace
@@ -86,7 +87,14 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
     panel({ .rect = { 0, 0.77f, 1, 0.23f }, .bg = img::one_shirt::nika_call_flat_sad_close, .focus = { 0.5247f, 0.387f }, .zoom = 1.3652f });
     co_await nika(Say { .text = "не «как-нибудь». просто приезжай.", .at = Point { 0.8f, 0.5f }, .tailAt = Point { 0.6f, 0.4375f } });
 
-    co_await talkedInto(L).retouch({ .panel = 1, .rect = Rect { 0.525f, 0.16f, 0.475f, 0.66f }, .focus = Point { 0.5171f, 0.4181f }, .zoom = 1.4018f }).retouch({ .panel = 2, .rect = Rect { 0, 0.16f, 0.525f, 0.66f }, .focus = Point { 0.5008f, 0.4333f }, .zoom = 1.3458f });
+    // the author's framing (--edit) is for the page with Irina's chat (four panels: the retouches' ordinals); without Irina
+    // the page has three, and the same rects laid the face over the top row and left white under the page: there the two
+    // tall panels run from the top row (0.22) to the bottom
+    KN_IF(L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH)) {
+        co_await talkedInto(L).retouch({ .panel = 1, .rect = Rect { 0.525f, 0.16f, 0.475f, 0.66f }, .focus = Point { 0.5171f, 0.4181f }, .zoom = 1.4018f }).retouch({ .panel = 2, .rect = Rect { 0, 0.16f, 0.525f, 0.66f }, .focus = Point { 0.5008f, 0.4333f }, .zoom = 1.3458f });
+    } else {
+        co_await talkedInto(L).retouch({ .panel = 1, .rect = Rect { 0.525f, 0.22f, 0.475f, 0.78f }, .focus = Point { 0.5171f, 0.4181f }, .zoom = 1.2f }).retouch({ .panel = 2, .rect = Rect { 0, 0.22f, 0.525f, 0.78f }, .focus = Point { 0.5008f, 0.4333f }, .zoom = 1.1f });
+    }
     const auto m = co_await choose<ch7::Visit>(L, {
         { .text = "«приеду»", .pick = ch7::VisitGo {} },
         { .text = "«посмотрим»", .pick = ch7::VisitLater {} },

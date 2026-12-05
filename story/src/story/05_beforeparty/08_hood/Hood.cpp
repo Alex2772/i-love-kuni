@@ -492,8 +492,8 @@ Scene<> parentsTable(Ledger& L, const Ch5Result& ch5) {
 
     page();
     if (std::holds_alternative<ch7::MumWorkTold>(work)) {
-        panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::hood::papik_table, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });
-        co_await papik(Say { .text = "программист. делаю одну программу.", .at = Point { 0.84f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.76f, 0.55f } });
+        panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::hood::papik_table, .focus = { 0.62f, 0.42f }, .zoom = 1.2f });   // his face left of centre: at focus 0.5 the first cloud lay on his eye and the tail was hidden under the second (reader, 2026-12-05)
+        co_await papik(Say { .text = "программист. делаю одну программу.", .at = Point { 0.84f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.68f, 0.45f } });
         co_await papik(Say { .text = "она… разговаривает.", .at = Point { 0.84f, 0.5f }, .join = true, .tailAt = Point { 0.84f, 0.12f } });
         co_await mom(Say { .text = "как Алиса?", .at = Point { 0.16f, 0.52f }, .tailAt = Point { -0.05f, 0.3f } });
         co_await papik(Say { .text = "…лучше.", .at = Point { 0.16f, 0.86f }, .tailAt = Point { 0.45f, 0.6f } });
@@ -503,8 +503,8 @@ Scene<> parentsTable(Ledger& L, const Ch5Result& ch5) {
         co_await dad(Say { .text = "…молодец.", .at = Point { 0.14f, 0.8f }, .tailAt = Point { 0.4f, 0.55f } });
     } else {
         // on him, not on Irina: her frame was on the two pages before
-        panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::hood::papik_table, .focus = { 0.5f, 0.42f }, .zoom = 1.2f });
-        co_await papik(Say { .text = "потом расскажу, мам.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.6f, 0.35f } });
+        panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::hood::papik_table, .focus = { 0.62f, 0.42f }, .zoom = 1.2f });   // his face left of centre: at focus 0.5 the first cloud lay on his eye and the tail was hidden under the second (reader, 2026-12-05)
+        co_await papik(Say { .text = "потом расскажу, мам.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.68f, 0.45f } });
         co_await irina(Say { .text = "опять «потом».", .at = Point { 0.16f, 0.45f }, .tailAt = Point { -0.05f, 0.5f } });
         co_await mom(Say { .text = "ну потом так потом…", .at = Point { 0.16f, 0.84f }, .tailAt = Point { -0.05f, 0.9f } });
         panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::hood::dad_hands, .focus = { 0.5f, 0.45f } });

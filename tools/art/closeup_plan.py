@@ -104,7 +104,7 @@ def main():
                     break
             else:
                 groups.append([[row], piece_for([row[1]], size)])
-        doc, name = art.split("/")
+        doc, name = art.rsplit("/", 1)
         src = images[art]
         pink = images.get(art + "_pink")
         for n, (rows_, piece) in enumerate(groups, 1):
@@ -128,6 +128,7 @@ def main():
                 zoom = (box[0] / rw) / (cw * max(box[0] / cw, box[1] / ch))
                 edits.append((where, art, f"{doc}/{cid}", bool(pink), rx + rw / 2, ry + rh / 2, zoom, density, density * k))
     for doc, lines in sorted(blocks.items()):
+        Path(a.out, f"{doc}.md").parent.mkdir(parents=True, exist_ok=True)
         Path(a.out, f"{doc}.md").write_text("\n".join(lines))
     Path(a.out, "edits.tsv").write_text("".join(
         f"{w}\t{o}\t{n}\t{int(pk)}\t{fx:.4f}\t{fy:.4f}\t{z:.4f}\t{d0:.2f}\t{d1:.2f}\n" for w, o, n, pk, fx, fy, z, d0, d1 in edits))

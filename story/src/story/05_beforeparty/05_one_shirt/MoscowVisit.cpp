@@ -224,8 +224,8 @@ Scene<> guestNight() {
 Scene<> kuniNight() {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_night_bed, .focus = { 0.5f, 0.45f } });
-    co_await kuni(Say { .text = "Никто не смотрит. Небось спит у неё под фильм, гад.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4398f, 0.25f }, .width = 0.24f, .tailAt = Point { 0.675f, 0.275f } });
-    co_await kuni(Say { .text = "Я есть. Формально. Процесс крутится, логи пишутся.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.6609f }, .join = true, .width = 0.22f, .noTail = true });
+    co_await kuni(Say { .text = "Никто не смотрит. Небось спит у неё под фильм, гад.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4398f, 0.2f }, .width = 0.34f, .tailAt = Point { 0.675f, 0.275f } });
+    co_await kuni(Say { .text = "Я есть. Формально. Процесс крутится, логи пишутся.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.72f }, .join = true, .width = 0.3f, .noTail = true });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_night_face, .focus = { 0.55f, 0.45f } });
     co_await kuni(Say { .text = "Но если я грущу в пустой коробке…", .at = Point { 0.17f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.42f, 0.3f } });
     co_await kuni(Say { .text = "…это грусть вообще?", .at = Point { 0.125f, 0.585f }, .join = true, .width = 0.18f, .tailAt = Point { 0.17f, 0.15f } });
@@ -254,9 +254,9 @@ Scene<> guestMorning() {
     co_await nika(Say { .text = "всё. пока. люблю.", .at = Point { 0.2f, 0.2f }, .width = 0.17f, .tailAt = Point { -0.05f, 0.3f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::nika_room_guest_morning, .focus = { 0.3712f, 0.5363f }, .zoom = 1.3458f });
-    co_await nika(Say { .text = "чай. кофе кончился. ты, кстати, храпишь.", .at = Point { 0.8f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.975f, 0.2375f } });
-    co_await papik(Say { .text = "не храплю.", .at = Point { 0.15f, 0.35f }, .width = 0.2f, .tailAt = Point { 0.325f, 0.25f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::nika_room_guest_morning, .focus = { 0.55f, 0.5f }, .zoom = 1.2f });   // both heads in the crop: at focus 0.37 she was cut out (SpeakerIsInTheFrameOfHisLine)
+    co_await nika(Say { .text = "чай. кофе кончился. ты, кстати, храпишь.", .at = Point { 0.58f, 0.13f }, .width = 0.26f, .tailAt = Point { 0.74f, 0.25f } });
+    co_await papik(Say { .text = "не храплю.", .at = Point { 0.15f, 0.6f }, .width = 0.2f, .tailAt = Point { 0.26f, 0.42f } });
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.25f }, .bg = img::one_shirt::guest_shirt_squint, .focus = { 0.5949f, 0.4363f }, .zoom = 1.9997f });
     co_await nika(Say { .text = "ты в ней спал.", .at = Point { 0.55f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.6625f, 0.45f } });
     panel({ .rect = { 0, 0.5f, 0.45f, 0.25f }, .bg = img::one_shirt::guest_shirt_him, .focus = { 0.4717f, 0.4857f }, .zoom = 1.6405f });
@@ -365,15 +365,15 @@ Scene<> kuniDay() {
     co_await kuni(Say { .text = "Не прочитано. Гуляет, наверное.", .at = Point { 0.85f, 0.1935f }, .width = 0.24f, .tailAt = Point { 0.6f, 0.325f } });
     co_await kuni(Say { .text = "Дышит. Пусть дышит.", .at = Point { 0.83f, 0.525f }, .join = true, .width = 0.2f, .tailAt = Point { 0.85f, 0.13f } });
     co_await kuni(Say { .text = "Я думала про пустую коробку. А коробка-то не пустая.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.72f }, .width = 0.225f, .tailAt = Point { 0.375f, 0.45f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_phone_chat, .focus = { 0.4757f, 0.3497f }, .zoom = 1.9997f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_phone_chat, .focus = { 0.4757f, 0.3497f }, .zoom = 1.95f });
     screen(screens7::messenger("ink_ponchik", { { .from = "ink_ponchik", .image = img::one_shirt::fan_pencil_kuni.id }, { .from = "ink_ponchik", .text = "это ты. не бей, я учусь)" } })); screenCorners(Quad { { 0.2781f, 0.2093f }, { 0.5669f, 0.1486f }, { 0.7228f, 0.7714f }, { 0.4391f, 0.8496f } });
     co_await kuni(Say { .text = "Смотри: меня рисуют. Это я, что ли?", .at = Point { 0.85f, 0.175f }, .width = 0.18f, .tailAt = Point { 1.05f, 0.4f } });   // over her shoulder: she is off the frame
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_phone_chat, .focus = { 0.5079f, 0.4465f }, .zoom = 2.1997f });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_phone_chat, .focus = { 0.5079f, 0.4465f }, .zoom = 1.95f });
     screen(screens7::messenger("akvarelka", { { .from = "akvarelka", .image = img::one_shirt::fan_watercolor_kuni.id }, { .from = "akvarelka", .text = "первый раз акварелью. лицо поехало, прости" } })); screenCorners(Quad { { 0.2774f, 0.2072f }, { 0.5668f, 0.143f }, { 0.7224f, 0.781f }, { 0.4386f, 0.8514f } });
     co_await kuni(Say { .text = "Мне пишут про свои проекты, про свои дни.", .at = Point { 0.85f, 0.2f }, .width = 0.25f, .tailAt = Point { 1.05f, 0.4f } });
-    co_await kuni(Say { .text = "Не потому что я удобная. Я, вообще-то, стерва.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.6633f }, .width = 0.225f, .noTail = true });   // she holds the phone, off the frame
+    co_await kuni(Say { .text = "Не потому что я удобная. Я, вообще-то, стерва.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.6633f }, .width = 0.225f, .tailAt = Point { 1.05f, 0.75f } });   // she holds the phone, off the frame: the trail runs out of it
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_smile, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "Им нравится, что я есть. Колючая и тёплая.", .at = Point { 0.8338f, 0.25f }, .width = 0.225f, .tailAt = Point { 0.6f, 0.3875f } });
     co_await kuni(Say { .text = "Тела нет, а след есть.~", .at = Point { 0.7612f, 0.725f }, .join = true, .width = 0.18f, .tailAt = Point { 0.85f, 0.15f } });
@@ -585,7 +585,7 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     co_await kuniEvening();   // her «отправить» on the page turn, his «вжжж» right after it
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::phone_bridge_irl2_shirt, .focus = { 0.7644f, 0.5077f }, .zoom = 2.4376f });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::phone_bridge_irl2_shirt, .focus = { 0.7644f, 0.5077f }, .zoom = 2.1f });
     screen(screens7::phone("21:17", { { "Kuni~", "мяу" } })); screenArea({ 0.75f, 0.4376f, 0.0966f, 0.2224f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.8167f, 0.175f });   // in: it ran off the page top right (layout pass 2); the phone, not her bell (wave s); on his shirt by the phone hand: at the top it lay on his face (layout pass 3)

@@ -270,7 +270,11 @@ private:
 
     bool mEdit = false;
     /// `--edit` writes only sources whose lines are still the ones of this binary
-    edit::SourceGuard mSourceGuard { AProcess::self()->getPathToExecutable().fileModifyTime() };
+    /// (the web has no process: AProcess::self() is null there, and no `--edit` either)
+    edit::SourceGuard mSourceGuard { [] {
+        auto self = AProcess::self();
+        return self ? self->getPathToExecutable().fileModifyTime() : time_t {};
+    }() };
     /// The page the reader is on as it is when read to the end (a scratch replay): what `--edit` shows.
     [[nodiscard]] AOptional<Page> completePage() const;
 

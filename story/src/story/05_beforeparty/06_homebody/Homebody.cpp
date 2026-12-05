@@ -108,7 +108,7 @@ Scene<> standup() {
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::desk_day_talk, .focus = { 0.55f, 0.47f }, .zoom = 2.f });
     screen(screens7::chat({ "$ make test", "running 412 tests…", "ok" }, 6));
     co_await lead(Say { .text = "красава. только не как в прошлый раз.", .at = Point { 0.3f, 0.13f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.4f } });
-    co_await papik(Say { .text = "в прошлый раз упало не у меня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.8f }, .width = 0.45f, .tailAt = Point { 0.0125f, 0.8125f } });
+    co_await papik(Say { .text = "в прошлый раз упало не у меня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.8f }, .width = 0.45f, .tailAt = Point { 0.0125f, 0.8125f } });
 }
 
 /// The afternoon: three tests of 412 fall on his migration; the lead in the work chat.

@@ -585,7 +585,7 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     co_await kuniEvening();   // her «отправить» on the page turn, his «вжжж» right after it
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::phone_bridge_irl2_shirt, .focus = { 0.7602f, 0.5022f }, .zoom = 2.3185f });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::phone_bridge_irl2_shirt, .focus = { 0.7602f, 0.5022f }, .zoom = 2.12f });
     screen(screens7::phone("21:17", { { "Kuni~", "мяу" } })); screenCorners(Quad { { 0.7512f, 0.4207f }, { 0.8472f, 0.4283f }, { 0.8431f, 0.6777f }, { 0.7431f, 0.6684f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.8167f, 0.175f });   // in: it ran off the page top right (layout pass 2); the phone, not her bell (wave s); on his shirt by the phone hand: at the top it lay on his face (layout pass 3)

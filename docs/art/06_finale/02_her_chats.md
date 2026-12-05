@@ -220,7 +220,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 - time: evening
 - world: house
 - avoid: 0.558 0.000 0.442 0.407
-- screen: 0.149 0.208 0.173 0.642
+- screen: 0.154 0.173 0.193 0.69 -9
 - prompt: the same as the first image.
 
 ### phone_shoulder_home_close
@@ -229,7 +229,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 - time: evening
 - world: house
 - avoid: 0.000 0.000 0.075 0.782
-- screen: 0.385 0.259 0.225 0.493 12
+- screen: 0.361 0.241 0.236 0.76 12
 - prompt: the same as the first image.
 
 ### kuni_chats_flat_close_base

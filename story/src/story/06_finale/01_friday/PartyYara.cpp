@@ -40,7 +40,7 @@ Scene<> balcony(Ledger& L) {
     sound("dishes");
     co_await sfx("пшш", Point { 0.4f, 0.9f });   // her bottle opened: one each, and that is all
     co_await yara(Say { .text = "садись. там Варя на нас смотрит, как на сериал.", .at = Point { 0.5f, 0.09f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.22f } });   // between the two heads, off his
-    co_await papik(Say { .text = "пусть смотрит.", .at = Point { 0.56f, 0.6f }, .width = 0.16f, .tailAt = Point { 0.63f, 0.22f } });
+    co_await papik(Say { .text = "пусть смотрит.", .at = Point { 0.56f, 0.6f }, .width = 0.16f, .tailAt = Point { 0.66f, 0.31f } });   // to his mouth: at 0.22 the tail ended on his eye (w15)
     co_await yara(Say { .text = "одна бутылка — и всё. мне завтра шлем красить, а пьяная я крашу как Пикассо.", .at = Point { 0.15f, 0.72f }, .width = 0.26f, .tailAt = Point { 0.27f, 0.42f } });
     // her «дай руку» on her face, his «зачем?» on his: the row read right to left, she first
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.31f, 0.35f }, .zoom = 2.f });

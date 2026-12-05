@@ -77,9 +77,11 @@
 | 🌙 V спасибо, дальше я сама | `interlude5(L, inv2, inv3, inv4, ch6)` (ch6) | inv2…inv4, ch6 | `Inv5Result` | `Line1..4` · `Thanks` Gone/Leave/Stay(grey) (Gone требует self ≥ `thanksSelf`, −1 если `Diary::GOVERNESS`) · V.4 `L.said()` |
 | 11 Прыгнуть ещё раз | `chapter7(L, ch3, ch4, ch5)` (05_beforeparty/01_invitation … 04_mei, звонок Ники 05_one_shirt/Nika.cpp) | ch3, ch4, ch5 | `Ch7Result` | приглашение на пятницу через две недели (`FourCouples`) · 🖼`Evening` Film/Portrait → `Kamori` · `irinaQuit` · `Yara` (мастерская + yara ≥ 3) Called{garageRented, `Future` Open/…} · ⭐`Mei` Play/Invest(mei ≥ 4)/Block · ⭐⭐`Visit` (nika ≥ 3) Go/Later/Invite |
 | «Одна рубашка» | `chapterOneShirt(L)` (05_beforeparty/05_one_shirt) | — | `ch7.meow` | только после `VisitGo`: поезд, Москва, `Meow` Kuni/Nobody, «иди в душ» |
-| 12 Домосед | `chapterHomebody(L, ch7)` (05_beforeparty/06_homebody) | ch7 | — | заглушка: Барсук, работа, видеосвязь с Никой |
-| «Абонемент» | `chapterGym(L, ch7)` (05_beforeparty/07_gym) | ch7 | — | заглушка; только `gymWithYara(L)` |
-| 13 Капот | `chapterHood(L, ch4, ch7)` (05_beforeparty/08_hood) | ch4, ch7 | — | заглушка: Ирина и капот (`ch4.workshop()`) или обед у родителей |
+| 12 Домосед | `chapterHomebody(L, ch7)` (05_beforeparty/06_homebody) | ch7 | — | неделя 2 пн–вт: созвон с Никой / курьер, стендап, прогулка с Барсуком, Куня ждёт |
+| «Абонемент» | `chapterGym(L, ch7)` (05_beforeparty/07_gym) | ch7 | — | только `gymWithYara(L)`; ср 7:00, `GymPass` HalfYear/OneOff |
+| (без плашки) | `wednesdayNoon(L)` (05_beforeparty/08_hood/Week.cpp) | — | — | ср полдень: тимлид, «живой?» Барсука |
+| 13 Капот | `chapterHood(L, ch4, ch5, ch7)` (05_beforeparty/08_hood) | ch4, ch5, ch7 | — | ср с обеда: Ирина и капот (`ch4.workshop()`) или обед у родителей · `HoodAnswer` · `MumWork` |
+| (без плашки) | `weekClose(L, ch7)` (05_beforeparty/08_hood/Week.cpp, GymThursday.cpp) | ch7 | — | ср ночь: Ника (две чашки) / её чат; чт: `gymThursday` (`GymTalk` Honest/Shrug), релиз, качели |
 | «Не на два дня» | `chapterNotTwoDays(L)` (05_beforeparty/09_not_two_days) | — | `ch7.move` | после поездки, nika ≥ 5: `Move` TICKET/FEAR_WON/NOT_NOW, билет на субботу, он говорит Куне |
 | 14 Пятница | `chapterFriday(L, ch7, ch3, inv2, ch6)` (06_finale/01_friday, 02_her_chats) | ch7, ch3, inv2, ch6 | `ch7.friday/barsuk/yara*/chats` | ⭐⭐`Friday` WithKuni/WithYara/Alone/Skip → один тусич (`events/OneParty.cpp`): `Balcony`, `MoscowAsked` Honest/LikesHer, `YaraHome`; после TICKET — проводы (без Яры и «не приду», `c7Farewell`, `barsuk = FAREWELL`) · `chats` |
 | 15 Утро | `chapter8(L, ch5, inv2, ch6, ch7, inv5)` (06_finale/03_morning) | много | `Ch8Result` | ⭐⭐`Final` See (daughter < 7)/Wake (только после билета в один конец или ночи с Ярой — тогда единственная реплика)/Miracle → `ending = ch8::resolveEnding(L, ch7, final)`; на Никином маршруте `ch8::kuniAfterMove` ALONG/SILENT · `seriousName` |

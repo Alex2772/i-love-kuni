@@ -505,6 +505,20 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - barsuk: 0.40 0.30
 - papik: 0.68 0.30
 
+### walk_kiosk_vot
+Нижняя левая панель второй страницы ларька: Барсук доволен, его пятница при нём.
+- purpose: «вот. и чтоб так и было.»: он охраняет свою пятницу; свой кадр вместо четвёртой нарезки walk_kiosk
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: walk_seeds walk_kiosk docs/characters/barsuk/barsuk-face.png docs/characters/barsuk/barsuk-walk.png docs/characters/barsuk/barsuk-back.png docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} Continue the first image (the two men walking on from the kiosk) with the same street, the lit kiosk and bus stop shelter softly behind, the same evening light as in the first and second images. A medium close-up, a little from below: {BARSUK} (third, fourth and fifth images) stands on the left half of the frame with his chest out and a content, smug grin, a sunflower seed between his teeth, his left hand holds the small paper bag of seeds against his plaid shirt and his right hand is cupped under it catching a few seeds, so both his hands are busy and no third hand or arm hangs at his side. {PAPIK_OUT} (sixth image) is only partly in frame at the far right edge, out of focus, hands in the hoodie pockets. The top-right corner and the bottom of the frame are calm empty street and dusk sky, with no detail. Exactly two people. {HANDS} {NOTEXT}
+- shows: Барсук с довольной ухмылкой и пакетиком семечек, Папик на краю кадра
+- phone: none
+- barsuk: 0.35 0.35
+- papik: 0.92 0.35
+- avoid: 0.30 0.25 0.12 0.16
+
 ### desk_deploy
 Четверг, 17:58: он за столом в золотом вечернем свете, релиз уходит.
 - purpose: кадр света-вечера для первой панели релиза (серый день `desk_day_talk` не подходил по времени)

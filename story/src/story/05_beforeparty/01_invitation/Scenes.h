@@ -19,16 +19,31 @@ kn::Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& 
 /// Friday night of week 1 to «иди в душ» at home on Monday of week 2.
 kn::Scene<ch7::Meow> chapterOneShirt(Ledger& L);
 
-/// «Глава 12. Домосед» (05_beforeparty/06_homebody), every route: week 2 Monday to Thursday evenings.
+/// «Глава 12. Домосед» (05_beforeparty/06_homebody), every route: week 2 Monday and Tuesday (Barsuk's walk, Kuni waiting,
+/// the night at the migration). The rest of its week is `wednesdayNoon` and `weekClose`, played where those days fall.
 kn::Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7);
 
-/// «Абонемент» (05_beforeparty/07_gym), no number: only with Yara (`gymWithYara`, events/Ch7.h). Week 2 Tuesday or
-/// Thursday morning.
+/// «Абонемент» (05_beforeparty/07_gym), no number: only with Yara (`gymWithYara`, events/Ch7.h). Week 2 Wednesday 7:00:
+/// the first morning, «полгода» or «разовое» at the reception (ch7::GymPass).
 kn::Scene<> chapterGym(Ledger& L, const Ch7Result& ch7);
 
-/// «Глава 13. Капот» (05_beforeparty/08_hood), every route: week 2 Wednesday. Irina and the hood if he went to the
-/// workshop (`ch4.workshop()`), dinner at his parents' without it (mum remembers what he told her in ch5 «Родители»).
+/// Wednesday noon (08_hood/Week.cpp), no card, every route: the tail of chapter 12, or of «Абонемент» after the gym: the lead
+/// about the night commit, Barsuk's «живой?».
+kn::Scene<> wednesdayNoon(const Ledger& L);
+
+/// «Глава 13. Капот» (05_beforeparty/08_hood), every route: week 2 Wednesday from midday into the night. Irina and the
+/// hood if he went to the workshop (`ch4.workshop()`), dinner at his parents' without it (mum remembers what he told her
+/// in ch5 «Родители»).
 kn::Scene<> chapterHood(Ledger& L, const Ch4Result& ch4, const Ch5Result& ch5, const Ch7Result& ch7);
+
+/// The rest of week 2 after «Капот» (08_hood/Week.cpp), no card, every route: Wednesday night (Nika's call with the two mugs
+/// after Moscow, her chat if she called and he did not go), Thursday: `gymThursday` with Yara, the release, the swings
+/// alone and Barsuk's call. «Не на два дня» (Thursday 19:52) and the Friday follow it.
+kn::Scene<> weekClose(Ledger& L, const Ch7Result& ch7);
+
+/// «Абонемент», Thursday 7:00 (08_hood/GymThursday.cpp, pictures of 07_gym), played by `weekClose`: sore, the second session (a one-off buys
+/// another), the real talk (ch7::GymTalk), «в субботу я тут в десять».
+kn::Scene<> gymThursday(Ledger& L, const Ch7Result& ch7);
 
 /// «Не на два дня» (05_beforeparty/09_not_two_days), no number: back from Moscow and nika ≥ Thresholds::nikaMoveTalk. Week 2
 /// Thursday evening: Nika's «приезжай ещё. только не на два дня», both bosses, the ticket for Saturday, he tells Kuni.

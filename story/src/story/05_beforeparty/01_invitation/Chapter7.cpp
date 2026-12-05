@@ -97,7 +97,7 @@ struct PublishFrame {
 Scene<> publish(PublishFrame f) {
     panel({ .rect = f.rect, .bg = f.bg, .focus = f.focus, .zoom = f.zoom });   // close: the post readable
     screen(screens7::chat({ "новый пост", "", "вот её код. весь, открыто:", "github.com/alex2772/kuni",
-                            "собирайте своих." }, 8));
+                            "собирайте своих." }, 8)); screenCorners(Quad { { 0.42f, 0.3221f }, { 0.8506f, 0.1936f }, { 0.9377f, 1.0692f }, { 0.4964f, 1.1867f } });
     sound("pop");
     co_await narrate("Второй пост. Первый был про девчонку. Этот — с её кодом.", Point { 0.18f, 0.3f }, 0.3f);
     co_await sfx("тык", Point { 0.225f, 0.75f });   // in: it ran off the page right and bottom (layout pass 2); the press heard (full-w8-G p9, both readers)

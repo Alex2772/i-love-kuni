@@ -3,11 +3,40 @@
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/04_crisis/03_delta/Images.h"
+#include "story/99_endings/paw/Images.h"
 #include "story/99_endings/Images.h"
 
 using namespace kn;
 
 namespace story {
+
+namespace {
+
+/// Yara's «в субботу я тут в десять» (gymThursday, 05_beforeparty/07_gym) comes due the morning after the Final: 10:04, she
+/// pings him from the gym. Not when she woke up here (🪂 Яра's night) and not on a 💀 morning.
+Scene<> yaraSaturday(const Ledger& L) {
+    if (!gymWithYara(L) || L.kuniDead || L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) co_return;
+    const bool leaving = L.moments.has(Moment::PAPIK_BOUGHT_ONE_WAY_TICKET);
+    const bool halfYear = L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP);
+    const AString his = leaving ? "собираюсь. поезд днём" : "проспал. до утра не спал";
+    const AString hers = [&]() -> AString {
+        if (leaving) return "ну. в Москве тоже залы есть. не забрасывай, блиноподаватель";
+        return halfYear ? "полгода оплачено, а он спит. в четверг в семь" : "разовое не сгорит. в четверг в семь";
+    }();
+    page();   // the same morning
+    const auto& phone = img::paw::phone_hand_day;   // his hand with the phone, by day: an insert, not a chapter frame
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = phone, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
+    screen(screens7::phone("10:04", { { "Яра", "ну и где ты?" } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.82f, 0.2f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = phone, .focus = { 0.5f, 0.42f }, .zoom = 1.3f, .ignoreValidationErrors = true });
+    screen(screens7::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his) }));
+    co_await beat();
+    screen(screens7::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his), { "Яра", hers } }));
+    co_await beat();
+}
+
+}   // namespace
 
 Scene<> epWake(const Ledger& L, AString name, AString when) {
     stopMusic();
@@ -32,6 +61,7 @@ Scene<> epWake(const Ledger& L, AString name, AString when) {
     // one time of day per page: Barsuk's Thursday 22:10 reminder under this morning read as time jumping (full-w7-I1 p18,
     // full-w7-F): each epilogue says the evening on its own night page (Epilogues.MorningAndEveningAreNotOnOnePage)
     co_await narrate("Вместо дождя — кулеры. Кот на системнике.", Point { 0.17f, 0.2297f }, 0.28f);   // top left over the window: auto-placed it lay on the hand petting the cat (w16 e)   // the tower he sleeps on is the fans
+    co_await yaraSaturday(L);
 }
 
 namespace {
@@ -261,4 +291,13 @@ KN_SANDBOX(ep_wake) {
 /// He stayed home in ch5: no Yara, Nika's frame takes the row (story/tests/AirbrushTest.cpp).
 KN_SANDBOX(ep_what_became_home) {
     co_await story::epWhatBecame(story::Ledger {}, story::Ch7Result { .yara = story::ch7::YaraNeverMet {} });
+}
+
+/// The morning after the Final with Yara's gym behind him («полгода»): her 10:04 «ну и где ты?» after the wake.
+KN_SANDBOX(ep_wake_gym) {
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.moments.add(story::Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP);
+    co_await story::epWake(L);
 }

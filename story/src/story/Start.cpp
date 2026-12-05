@@ -77,9 +77,12 @@ Scene<> finale(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Ch4R
         co_return;
     }
     if (ch7.visitedNika()) ch7.meow = co_await chapterOneShirt(L);   // «Одна рубашка»: the weekend in Moscow
-    co_await chapterHomebody(L, ch7);                                 // 12 «Домосед»: week 2, Monday to Thursday evenings
-    KN_IF(gymWithYara(L)) co_await chapterGym(L, ch7);               // «Абонемент»: Tuesday or Thursday morning with Yara
-    co_await chapterHood(L, ch4, ch5, ch7);                          // 13 «Капот»: Wednesday, Irina or the parents
+    // week 2 strictly forward in time on every route (owner, 2026-12-06): no chapter goes back to a day already played
+    co_await chapterHomebody(L, ch7);                                 // 12 «Домосед»: week 2 Monday, Tuesday (Barsuk's walk)
+    KN_IF(gymWithYara(L)) co_await chapterGym(L, ch7);               // «Абонемент»: Wednesday 7:00, the first morning with Yara
+    co_await wednesdayNoon(L);                                        // Wednesday noon, no card: the lead, Barsuk's «живой?»
+    co_await chapterHood(L, ch4, ch5, ch7);                          // 13 «Капот»: Wednesday from midday, Irina or the parents
+    co_await weekClose(L, ch7);                                       // no card: Wednesday night, Thursday (Yara's 2nd morning, the release)
     // «Не на два дня»: Thursday evening, only back from Moscow: «переезд» and «одиночество», the ticket for Saturday
     KN_IF(ch7.visitedNika() && L.bonds.papikBondToNika >= T::nikaMoveTalk) ch7.move = co_await chapterNotTwoDays(L);
     co_await chapterFriday(L, ch7, ch3, inv2, ch6);                  // 14 «Пятница»: the one party (the farewell after the ticket), her chats

@@ -31954,3 +31954,111 @@ en salary on the fifteenth. bonus. vacation. stability!
 @! 05_beforeparty/02_irina/Irina.cpp:36 irina
 ru а я за неё отдаю все субботы и тридцать один год.
 en and what I pay for it is every Saturday and thirty-one years.
+
+@ 05_beforeparty/07_gym
+ru «полгода»
+en «half a year»
+
+@ 05_beforeparty/07_gym
+ru «разовое»
+en «one visit»
+
+@ 05_beforeparty/07_gym
+ru полгода.
+en half a year.
+
+@ 05_beforeparty/07_gym
+ru разовое.
+en one visit.
+
+@ 05_beforeparty/07_gym
+ru о как.
+en oh, look at you.
+
+@ 05_beforeparty/07_gym
+ru ну всё. полгода я тебя пинаю. сам подписался.
+en that's it. six months of me kicking you. you signed up yourself.
+
+@ 05_beforeparty/07_gym
+ru лучше, чем полгода купить и к декабрю сдуться.
+en better than buying six months and fizzling out by december.
+
+@ 05_beforeparty/07_gym
+ru Покупка 400 ₽ · разовое посещение
+en Purchase 400 ₽ · single visit
+
+@ 05_beforeparty/07_gym
+ru Один раз.
+en Once.
+
+@ 05_beforeparty/07_gym
+ru Прийти ещё — решу сам. Без бумажки.
+en Whether I come again, I decide myself. No paper for it.
+
+@ 05_beforeparty/07_gym
+ru завтра в семь.
+en tomorrow at seven.
+
+@ 05_beforeparty/07_gym
+ru Разовое взял. Честный.
+en Took one visit. Honest one.
+
+@ 05_beforeparty/07_gym
+ru …посмотрим, дойдёт ли до завтра.
+en …let's see if he makes it to tomorrow.
+
+@ 05_beforeparty/07_gym
+ru и опять разовое взял. сам.
+en and one visit again. by yourself.
+
+@ 05_beforeparty/07_gym
+ru упёртый. ты мне всю статистику портишь.
+en stubborn. you're ruining all my stats.
+
+@ 05_beforeparty/07_gym
+ru разовые тоже продают. не отвертишься.
+en they sell single visits too. no wriggling out.
+
+@ 05_beforeparty/07_gym
+ru в зал сходил. в семь утра
+en went to the gym. at seven a.m.
+
+@ 05_beforeparty/07_gym
+ru пиздишь
+en bullshit
+
+@ 05_beforeparty/07_gym
+ru [фото: гриф]
+en [photo: a barbell]
+
+@ 05_beforeparty/07_gym
+ru охуеть. прогресс
+en holy shit. progress
+
+@ 05_beforeparty/07_gym
+ru «Прогресс». От Барсука это орден.
+en «Progress». From Barsuk that's a medal.
+
+@ 05_beforeparty/07_gym
+ru ну и где ты?
+en so where are you?
+
+@ 05_beforeparty/07_gym
+ru собираюсь. поезд днём
+en packing. the train's this afternoon
+
+@ 05_beforeparty/07_gym
+ru проспал. до утра не спал
+en overslept. was up till morning
+
+@ 05_beforeparty/07_gym
+ru ну. в Москве тоже залы есть. не забрасывай, блиноподаватель
+en well. moscow has gyms too. don't quit, plate-passer
+
+@ 05_beforeparty/07_gym
+ru полгода оплачено, а он спит. в четверг в семь
+en six months paid and he's asleep. thursday at seven
+
+@ 05_beforeparty/07_gym
+ru разовое не сгорит. в четверг в семь
+en a one-off doesn't expire. thursday at seven

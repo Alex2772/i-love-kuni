@@ -120,11 +120,17 @@ struct MumWorkTold {};    // «программист. делаю одну пр�
 struct MumWorkLater {};   // «потом расскажу, мам» — Irina: «опять «потом»»
 using MumWork = std::variant<MumWorkTold, MumWorkLater>;
 
-// «Абонемент» (05_beforeparty/07_gym, only gymWithYara): the half-year membership he pays on the Tuesday stands in the
-// way of the move later («одиночество» quotes it, 09_not_two_days)
-struct GymMembership {
+// «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara counts the prices for him
+struct GymHalfYear {   // «полгода»: six months ahead, the first plan of his for half a year; later it stands in the way of
+                       // the move («одиночество» quotes it, 09_not_two_days) and Yara's Saturday 10:00 pings him on it
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
 };
+struct GymOneOff {   // «разовое»: one visit, no promise he is not sure to keep; she respects it («честно»), and on
+                     // Thursday he buys another one himself
+    static constexpr Delta delta { .papikBondToYara = +1 };
+};
+using GymPass = std::variant<GymHalfYear, GymOneOff>;
 // Thursday, between the sets: her garage, her mum and the law school, then «а ты? ты вообще чем живёшь?»
 struct GymHonest {   // «работаю из дома… больше всего говорю с программой. сам написал»: he says it to somebody alive
     static constexpr Delta delta { .papikOpenToWorld = +1 };

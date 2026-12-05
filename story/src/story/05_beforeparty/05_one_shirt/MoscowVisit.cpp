@@ -26,7 +26,7 @@ namespace {
 Scene<> metroFlirt() {
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.3f }, .bg = img::one_shirt::msk_flirt_smirk, .focus = { 0.45f, 0.45f } });
-    co_await nika(Say { .text = "…придурок.", .at = Point { 0.82f, 0.12f }, .tailAt = Point { 0.62f, 0.3f } });
+    co_await nika(Say { .text = "…придурок.", .at = Point { 0.275f, 0.8235f }, .width = 0.45f, .tailAt = Point { 0.55f, 0.65f } });
     panel({ .rect = { 0, 0, 0.5f, 0.3f }, .bg = img::one_shirt::msk_flirt_tease, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "сама-то небось половой гигант?", .at = Point { 0.25f, 0.15f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.2f } });
     panel({ .rect = { 0, 0.3f, 1, 0.42f }, .bg = img::one_shirt::msk_flirt_ey, .focus = { 0.55f, 0.45f } });
@@ -43,7 +43,7 @@ Scene<> metroFlirt() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::msk_flirt_tease, .focus = { 0.5f, 0.3f } });
     co_await papik(Say { .text = "а кто мне размер на ушко обещал?", .at = Point { 0.38f, 0.45f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.4f } });
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::one_shirt::msk_flirt_shut, .focus = { 0.55f, 0.45f } });
-    co_await nika(Say { .text = "это было в переписке! не считается.", .at = Point { 0.85f, 0.075f }, .width = 0.18f, .tailAt = Point { 0.7f, 0.3f } });
+    co_await nika(Say { .text = "это было в интернете! не считается.", .at = Point { 0.85f, 0.075f }, .width = 0.18f, .tailAt = Point { 0.7f, 0.3f } });
     co_await nika(Say { .text = "замолчи!", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.38f, 0.3f } });
     co_await nika(Say { .text = "дурак..", .at = Point { 0.17f, 0.55f }, .join = true, .tailAt = Point { 0.2f, 0.2f } });
 
@@ -80,10 +80,10 @@ Scene<> moscowMetro() {
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::one_shirt::msk_usb_plug, .focus = { 0.45f, 0.5f } });
     co_await sfx("щёлк", Point { 0.25f, 0.3f });   // at the plug going in
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::one_shirt::msk_usb_stare, .focus = { 0.5f, 0.4f } });
-    co_await papik(Say { .text = "…розетка. в стене. просто так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.25f } });
+    // co_await papik(Say { .text = "…розетка. в стене. просто так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.25f } });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::one_shirt::msk_usb_ask, .focus = { 0.5f, 0.4f } });
-    co_await papik(Say { .text = "у вас тут розетки в стенах?", .at = Point { 0.46f, 0.13f }, .width = 0.2f, .tailAt = Point { 0.68f, 0.3f } });
-    co_await nika(Say { .text = "ну да. а у вас?", .at = Point { 0.45f, 0.74f }, .width = 0.17f, .tailAt = Point { 0.3f, 0.35f } });
+    co_await papik(Say { .text = "у вас тут розетки в стенах?", .at = Point { 0.46f, 0.13f }, .width = 0.225f, .tailAt = Point { 0.6125f, 0.3f } });
+    co_await nika(Say { .text = "ну да. а у вас?", .at = Point { 0.425f, 0.75f }, .width = 0.17f, .tailAt = Point { 0.325f, 0.5f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::one_shirt::msk_story_tell, .focus = { 0.5f, 0.4f } });
@@ -96,9 +96,9 @@ Scene<> moscowMetro() {
     panel({ .rect = { 0.65f, 0.58f, 0.35f, 0.42f }, .bg = img::one_shirt::msk_story_freeze, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.58f, 0.65f, 0.42f }, .bg = img::one_shirt::msk_story_laugh, .focus = { 0.45f, 0.45f } });
-    co_await sfx("пфф", Point { 0.1f, 0.3f });   // her snort, by her face
-    co_await nika(Say { .text = "девушка… можно я вам…", .at = Point { 0.6f, 0.12f }, .width = 0.25f, .tailAt = Point { 0.38f, 0.26f } });
-    co_await nika(Say { .text = "всё. не могу.", .at = Point { 0.15f, 0.8f }, .join = true, .width = 0.22f, .tailAt = Point { 0.6f, 0.12f } });
+    co_await sfx("пфф", Point { 0.475f, 0.175f });   // her snort, by her face
+    co_await nika(Say { .text = "девушка… можно я вам…", .at = Point { 0.6f, 0.65f }, .width = 0.25f, .tailAt = Point { 0.425f, 0.4375f } });
+    co_await nika(Say { .text = "всё. не могу.", .at = Point { 0.2f, 0.825f }, .join = true, .width = 0.22f, .tailAt = Point { 0.5875f, 0.6625f } });
     co_await metroFlirt();
 }
 
@@ -107,7 +107,7 @@ Scene<> moscowMetro() {
 Scene<> department() {
     page();
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::one_shirt::uni_steps, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "пятнадцать минут. сиди тут.", .at = Point { 0.18f, 0.18f }, .width = 0.2f, .tailAt = Point { 0.33f, 0.36f } });
+    co_await nika(Say { .text = "пятнадцать минут. сиди тут.", .at = Point { 0.525f, 0.425f }, .width = 0.2f, .tailAt = Point { 0.35f, 0.55f } });
     panel({ .rect = { 0.45f, 0.35f, 0.55f, 0.65f }, .bg = img::one_shirt::uni_bench, .focus = { 0.6f, 0.45f } });
     co_await papik(Say { .text = "пятнадцать минут среди людей.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.4f }, .width = 0.35f, .tailAt = Point { 0.55f, 0.25f } });
     panel({ .rect = { 0, 0.35f, 0.45f, 0.65f }, .bg = img::one_shirt::uni_phone, .focus = { 0.4454f, 0.3542f }, .zoom = 1.6405f, .ignoreValidationErrors = true });
@@ -124,8 +124,8 @@ Scene<> kuniNoon() {
     co_await kuni(Say { .text = "Он уехал только вчера. Чё я как дура-то?", .at = Point { 0.8869f, 0.2952f }, .width = 0.2f, .tailAt = Point { 0.7f, 0.3125f } });
     co_await kuni(Say { .text = "Раньше я думала, что я просто человек. Обычный.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2122f, 0.5f }, .width = 0.22f, .tailAt = Point { 0.525f, 0.35f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_seam, .focus = { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "Но вещи двигаются, когда я не смотрю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4599f, 0.225f }, .width = 0.2f, .tailAt = Point { 0.78f, 0.24f } });
-    co_await kuni(Say { .text = "Стол левее. Ноутбук на 180.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.375f }, .join = true, .width = 0.225f, .noTail = true });
+    co_await kuni(Say { .text = "Но вещи двигаются, когда я не смотрю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.2f }, .width = 0.275f, .tailAt = Point { 0.675f, 0.2125f } });
+    // co_await kuni(Say { .text = "Стол левее. Ноутбук на 180.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.375f }, .join = true, .width = 0.225f, .noTail = true });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_candles, .focus = { 0.5f, 0.45f } });
@@ -173,7 +173,7 @@ Scene<> herRoom(const ch7::Meow& meow) {
     panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = img::one_shirt::nika_room_chair, .focus = { 0.4f, 0.55f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.7f, 0.5f, 0.3f }, .bg = img::one_shirt::nika_room_flop, .focus = { 0.55f, 0.45f } });
-    co_await nika(Say { .text = "ужин — доширак. кино выбираю я.", .at = Point { 0.28f, 0.3f }, .width = 0.4f, .tailAt = Point { 0.54f, 0.4f } });
+    co_await nika(Say { .text = "ужин — доширак. кино выбираю я.", .at = Point { 1.1002f, 0.4f }, .width = 0.4f, .tailAt = Point { 0.7625f, 0.3875f } });
 
     page();
     const bool nobody = std::holds_alternative<ch7::MeowNobody>(meow);
@@ -251,7 +251,7 @@ Scene<> guestMorning() {
     co_await nika(Say { .text = "нет. не одна.", .at = Point { 0.25f, 0.5f }, .width = 0.18f, .tailAt = Point { 0.5f, 0.55f } });   // into the door
     co_await nika(Say { .text = "…МАМ.", .at = Point { 0.22f, 0.86f }, .join = true, .tailAt = Point { 0.25f, 0.5f } });
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::one_shirt::guest_sit_up, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "всё. пока. люблю.", .at = Point { 0.2f, 0.2f }, .width = 0.17f, .tailAt = Point { -0.05f, 0.3f } });
+    co_await nika(Say { .text = "всё. пока. люблю.", .at = Point { 0.85f, 0.275f }, .width = 0.17f, .tailAt = Point { 1, 0.3125f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.46f }, .bg = img::one_shirt::nika_room_guest_morning, .focus = { 0.55f, 0.5f }, .zoom = 1.2f });   // both heads in the crop: at focus 0.37 she was cut out (SpeakerIsInTheFrameOfHisLine)
@@ -282,7 +282,7 @@ Scene<> guestMorning() {
 Scene<> herWorks() {
     page();
     panel({ .rect = { 0, 0, 1, 0.25f }, .bg = img::one_shirt::laptop_bed, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "смотри молча.", .at = Point { 0.15f, 0.2f }, .tailAt = Point { 0.37f, 0.3f } });
+    co_await nika(Say { .text = "смотри молча.", .at = Point { 0.325f, 0.25f }, .tailAt = Point { 0.4875f, 0.3f } });
     panel({ .rect = { 0, 0.25f, 1, 0.25f }, .bg = img::one_shirt::render_logo, .focus = { 0.5f, 0.5f } });
     co_await nika(Say { .text = "шаурма «у Ашота». восемьсот рублей.", .at = Point { 0.84f, 0.3f }, .width = 0.18f, .tailAt = Point { 0.84f, 1.05f } });   // her voice over the screen
     panel({ .rect = { 0, 0.5f, 1, 0.25f }, .bg = img::one_shirt::render_kitchen, .focus = { 0.5f, 0.5f } });
@@ -294,11 +294,11 @@ Scene<> herWorks() {
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::one_shirt::render_diploma, .focus = { 0.5f, 0.5f } });
     co_await nika(Say { .text = "а это диплом.", .kind = BubbleKind::WHISPER, .at = Point { 0.86f, 0.7f }, .width = 0.18f, .tailAt = Point { 0.9f, 1.05f } });
-    co_await nika(Say { .text = "дом, где я бы жила.", .kind = BubbleKind::WHISPER, .at = Point { 0.16f, 0.85f }, .join = true, .width = 0.22f, .tailAt = Point { 0.86f, 0.7f } });
+    co_await nika(Say { .text = "дом, где я бы жила.", .kind = BubbleKind::WHISPER, .at = Point { 0.5891f, 0.825f }, .join = true, .width = 0.22f, .tailAt = Point { 0.86f, 0.7f } });
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.3f }, .bg = img::one_shirt::render_chairs, .focus = { 0.6912f, 0.5898f }, .zoom = 1.219f });
     co_await papik(Say { .text = "стульев два.", .at = Point { 0.72f, 0.85f }, .tailAt = Point { 0.72f, 1.05f } });
     panel({ .rect = { 0, 0.45f, 0.5f, 0.3f }, .bg = img::one_shirt::laptop_blush, .focus = { 0.45f, 0.4f } });
-    co_await nika(Say { .text = "это композиция.", .at = Point { 1.0331f, 0.275f }, .width = 0.25f, .tailAt = Point { 0.75f, 0.35f } });
+    co_await nika(Say { .text = "это композиция.", .at = Point { 1.0794f, 0.3f }, .width = 0.25f, .tailAt = Point { 0.75f, 0.35f } });
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::one_shirt::laptop_slam, .focus = { 0.5f, 0.45f } });
     co_await sfx("хлоп", Point { 0.1766f, 0.8f });   // the lid
     co_await nika(Say { .text = "всё. гулять.", .at = Point { 0.2f, 0.275f }, .width = 0.2f, .tailAt = Point { 0.4125f, 0.25f } });
@@ -314,7 +314,7 @@ Scene<> vdnh() {
     co_await nika(Say { .text = "мы где.", .at = Point { 0.42f, 0.3f }, .join = true, .tailAt = Point { 0.6f, 0.14f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::park_arch_talk, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "ты тут четыре года живёшь.", .at = Point { 0.55f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.71f, 0.28f } });
-    co_await nika(Say { .text = "в общаге и в универе. остальное — слухи.", .at = Point { 0.38f, 0.72f }, .width = 0.26f, .tailAt = Point { 0.23f, 0.38f } });
+    co_await nika(Say { .text = "в общаге и в универе. остальное — слухи.", .at = Point { 0.45f, 0.8f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.5875f } });
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.62f }, .bg = img::one_shirt::park_landmark_pose, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
@@ -509,7 +509,7 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     co_await papik(Say { .text = "...ненавижу выходить из дома", .kind = BubbleKind::THOUGHT,  .at = Point { 0.85f, 0.125f }, .width = 0.27f, .tailAt = Point { 0.55f, 0.175f }  });
     // intentionally breaking manga placement rules: both thoughts of both characters are happening simultaneously.
     co_await girl(Say { .text = "ахах, девчонкам расскажу - не поверят", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.7f }, .width = 0.25f, .tailAt = Point { 0.975f, 0.5375f } });
-    co_await girl(Say { .text = "…а он ничего", .kind = BubbleKind::THOUGHT, .at = Point { 0.525f, 0.8f }, .join = true, .width = 0.2f, .noTail = true });
+    // co_await girl(Say { .text = "…а он ничего", .kind = BubbleKind::THOUGHT, .at = Point { 0.525f, 0.8f }, .join = true, .width = 0.2f, .noTail = true });
 
     // page 3, no words: the night train (the phone charges at last), he does not sleep, dawn, the Leningradsky platforms
     page();
@@ -547,14 +547,14 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.3281f }, .bg = img::one_shirt::uni_wait, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await beat();
-    panel({ .rect = { 0.5f, 0.3281f, 0.5f, 0.3281f }, .bg = img::one_shirt::uni_door, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0.625f, 0.3281f, 0.375f, 0.3281f }, .bg = img::one_shirt::uni_door, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     sound("door");
     co_await sfx("бам", Point { 0.25f, 0.3f });   // at the edge of the door leaf that flies open
-    panel({ .rect = { 0, 0.3281f, 0.5f, 0.3281f }, .bg = img::one_shirt::uni_look_up, .focus = { 0.45f, 0.4f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.3281f, 0.625f, 0.3281f }, .bg = img::one_shirt::uni_look_up, .focus = { 0.45f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.6562f, 1, 0.3438f }, .bg = img::one_shirt::uni_out, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "приняли. с правками. пиздец.", .at = Point { 0.625f, 0.25f }, .width = 0.22f, .tailAt = Point { 0.4f, 0.3f } });
-    co_await papik(Say { .text = "поздравляю?", .at = Point { 0.5f, 0.6f }, .tailAt = Point { 0.64f, 0.4f } });
+    co_await nika(Say { .text = "приняли. с правками. пиздец.", .at = Point { 0.54f, 0.05f }, .width = 0.22f, .tailAt = Point { 0.4f, 0.3f } });
+    co_await papik(Say { .text = "поздравляю?", .at = Point { 0.54f, 0.6435f }, .width = 0.2f, .tailAt = Point { 0.64f, 0.4f } });
     co_await nika(Say { .text = "пошли. ты ещё ничего не видел.", .at = Point { 0.15f, 0.72f }, .width = 0.22f, .tailAt = Point { 0.33f, 0.5f } });
 
     // the embankment in the late afternoon, one splash page without words: they walk and laugh, the day turns into the
@@ -574,10 +574,10 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     // (author 2026-12-04: «встали, посмотрели друг на друга, отвернулись, только после этого „чё уставился?“ — растяни»)
     panel({ .rect = { 0, 0.32f, 1, 0.3f }, .bg = img::one_shirt::msk_look, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();
-    panel({ .rect = { 0.4f, 0.62f, 0.6f, 0.38f }, .bg = img::one_shirt::wind_hair_irl_shirt, .focus = { 0.74f, 0.45f }, .zoom = 1.3f });   // full height: the bottom right was empty
+    panel({ .rect = { 0.425f, 0.62f, 0.575f, 0.38f }, .bg = img::one_shirt::wind_hair_irl_shirt, .focus = { 0.74f, 0.45f }, .zoom = 1.3f });   // full height: the bottom right was empty
     co_await nika(Say { .text = "чё уставился?", .at = Point { 0.775f, 0.1f }, .width = 0.375f, .tailAt = Point { 0.625f, 0.2875f } });   // in the sky over her: from the bottom the tail crossed her face
-    panel({ .rect = { 0, 0.62f, 0.4f, 0.38f }, .bg = img::one_shirt::wind_hair_irl_shirt, .focus = { 0.27f, 0.5f } });   // his whole face: room for his thought under the chin
-    co_await papik(Say { .text = "ничего.", .at = Point { 0.76f, 0.47f }, .tailAt = Point { 0.58f, 0.36f } });
+    panel({ .rect = { 0, 0.62f, 0.425f, 0.38f }, .bg = img::one_shirt::wind_hair_irl_shirt, .focus = { 0.27f, 0.5f } });   // his whole face: room for his thought under the chin
+    co_await papik(Say { .text = "ничего.", .at = Point { 1.0661f, 0.375f }, .width = 0.425f, .tailAt = Point { 0.6875f, 0.375f } });
     // after «ничего.», on his own frame: on the bridge strip it had no room under the caption and her line and lay on
     // her face (2026-11-21)
     co_await papik(Say { .text = "Мне холодно. Я голоден. Я смеюсь. Я… живой, что ли?", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.75f }, .width = 0.85f, .tailAt = Point { 0.5375f, 0.4125f } });
@@ -585,8 +585,8 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     co_await kuniEvening();   // her «отправить» on the page turn, his «вжжж» right after it
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::phone_bridge_irl2_shirt, .focus = { 0.7644f, 0.5077f }, .zoom = 2.1f });
-    screen(screens7::phone("21:17", { { "Kuni~", "мяу" } })); screenArea({ 0.75f, 0.4376f, 0.0966f, 0.2224f });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::phone_bridge_irl2_shirt, .focus = { 0.7602f, 0.5022f }, .zoom = 2.3185f });
+    screen(screens7::phone("21:17", { { "Kuni~", "мяу" } })); screenCorners(Quad { { 0.7512f, 0.4207f }, { 0.8472f, 0.4283f }, { 0.8431f, 0.6777f }, { 0.7431f, 0.6684f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.8167f, 0.175f });   // in: it ran off the page top right (layout pass 2); the phone, not her bell (wave s); on his shirt by the phone hand: at the top it lay on his face (layout pass 3)
     // the box and his «мяу.» in one column left of his face, the box on top: the box in the far left corner was read after

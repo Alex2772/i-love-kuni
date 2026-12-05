@@ -50,6 +50,7 @@ KN_IMAGE(bed_morning);     // Tuesday morning: asleep, the phone on the floor
 KN_IMAGE(door_courier);    // Monday evening (no Moscow): the courier, the only person of the day
 KN_IMAGE(walk_kiosk);      // the kiosk: seeds, «Варя дома не даёт»
 KN_IMAGE(walk_seeds);      // the seeds on the walk
+KN_IMAGE(walk_kiosk_vot);  // «вот. и чтоб так и было.»: his Friday is his own
 KN_IMAGE(desk_deploy);     // Thursday 17:58, golden evening at the desk
 KN_IMAGE(phone_room_night);   // night, his room blurred behind his hand with the phone (the missed messages, Nika's chat)
 KN_IMAGE(phone_wed);       // Wednesday evening: his hand with the phone (Barsuk's chat)

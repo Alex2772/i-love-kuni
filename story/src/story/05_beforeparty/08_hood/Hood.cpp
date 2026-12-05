@@ -1,4 +1,5 @@
-// «Глава 13. Капот» (TASK_side_cast_expansion.md «Календарь», week 2 Wednesday), every route.
+// «Глава 13. Капот» (TASK_side_cast_expansion.md «Календарь», week 2 Wednesday from midday), every route. Before it: the
+// noon at his desk (wednesdayNoon); after it, with no card: Wednesday night and Thursday (weekClose, Week.cpp; GymThursday.cpp).
 // - The workshop route (`ch4.workshop()`): Irina and he finally paint the hood of his old American car in her workshop,
 //   in Kuni's world as in chapter 6 (docs/locations/workshop; the author, 2026-12-05). Never «гараж» in the lines: that
 //   word is Yara's (Valera's garage). Her «капот сам себя не покрасит» and
@@ -34,7 +35,7 @@ namespace sc = screens7;
 // ---------------------------------------------------------------------------------------------------------------------
 // The workshop route: Irina's workshop
 
-/// Wednesday morning: the hood promised on her call. «давай докрасим» — she holds him to it; «ещё месяц» — he breaks it first.
+/// Wednesday after the noon at his desk (wednesdayNoon, Week.cpp): the hood promised on her call. «давай докрасим» — she holds him to it; «ещё месяц» — he breaks it first.
 Scene<> garageMessage(const Ch7Result& ch7) {
     const bool heFirst = ch7.hood && std::holds_alternative<ch7::HoodMonth>(*ch7.hood);
     const AString when = ch7.irinaQuit ? "в два. я там с утра" : "в 19:30. я с работы прямо";
@@ -406,7 +407,7 @@ bool mumKnowsAGirl(const Ledger& L, const Ch5Result& ch5) {
            std::holds_alternative<ch5::ParentsYara>(ch5.parents);
 }
 
-/// Wednesday morning: Irina's order, his «по—», and by day mum's call he picks up (in ch8 it was «мам, я занят. потом»).
+/// Wednesday after the noon at his desk: Irina's order, his «по—», and by day mum's call he picks up (in ch8 it was «мам, я занят. потом»).
 Scene<> parentsMorning() {
     page();
     const auto& phone = img::chats::phone;

@@ -60,15 +60,15 @@ Scene<> wednesdayBarsuk(bool gym) {
     co_await papik(Say { .text = "«Прогресс». От Барсука это орден.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.4f } });
 }
 
-/// The Moscow route, Wednesday night: «ты вчера продинамил»; she talks about the snow and looks aside; on her table there
+/// The Moscow route, Wednesday night: «вчера в одиннадцать позвонил. как дед.» (Tuesday he called her himself, Homebody tuesdayCall); she talks about the snow and looks aside; on her table there
 /// are two mugs now. Nobody says a word about them. «…что?» — «ничего.» (the bridge: «чё уставился?» — «ничего.»)
 Scene<> wednesdayCall() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::homebody::him_call_wed, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "ты вчера продинамил.", .at = Point { 0.85f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.62f, 0.45f } });
-    co_await papik(Say { .text = "Барсук вытащил гулять. телефон в авиарежиме.", .at = Point { 0.45f, 0.14f }, .width = 0.25f, .tailAt = Point { 0.31f, 0.3f } });
+    co_await nika(Say { .text = "вчера в одиннадцать позвонил. как дед.", .at = Point { 0.85f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.62f, 0.45f } });
+    co_await papik(Say { .text = "зато позвонил.", .at = Point { 0.45f, 0.14f }, .width = 0.25f, .tailAt = Point { 0.31f, 0.3f } });
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::homebody::nika_cam_mon, .focus = { 0.42f, 0.4f }, .zoom = 1.15f });
-    co_await nika(Say { .text = "Барсук молодец.", .at = Point { 0.86f, 0.1f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.3f } });
+    co_await nika(Say { .text = "ну да.", .at = Point { 0.86f, 0.1f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.3f } });
     co_await nika(Say { .text = "а то ты бы корни пустил.", .at = Point { 0.86f, 0.36f }, .join = true, .width = 0.2f, .tailAt = Point { 0.86f, 0.1f } });
 
     page();

@@ -351,6 +351,31 @@
 - avoid: 0.38 0.08 0.24 0.35; 0.60 0.72 0.13 0.18
 - nika: 0.49 0.27
 
+### him_call_tue
+Вторник, ~23:10, после прогулки с Барсуком и пропущенного звонка: тот же стол и ноутбук с Никой, волосы сухие, он в чёрной худи на молнии поверх белой футболки, в которой пришёл.
+- purpose: он сам позвал её созвониться после «извини»; пара слов перед сном
+- gen: edit him_call_mon
+- world: irl
+- time: night
+- refs: 05_beforeparty/06_homebody/home_phone_on docs/characters/owner/papik-irl-out.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same room, desk, monitors, laptop with the young woman on its screen, the PC tower and the young man seen from behind, the same camera, the same dry dark late-autumn night in the window. Change: the young man's dark chestnut-BROWN hair (brown, not black) is DRY and a little wind-tousled from the street, NO towel, NO water drops anywhere; instead of the tank top he wears the black zip hoodie over a white t-shirt of the second image (the hoodie on his back and both sleeves black, a bit of white collar at the neck), so no bare shoulders or arms, only his hands come out of the black sleeves; his cheeks and ear a little red from the cold. On the laptop screen the young woman is sleepy, in a pale sleep shirt instead of the hoodie. Still exactly one person in the room. No cat. {HANDS} {NOTEXT}
+- shows: он в худи, сухие волосы, на экране сонная Ника
+- avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
+- papik: 0.18 0.27
+- nika: 0.59 0.56
+
+### nika_cam_tue
+Её вебкамера во вторник ночью, после его «давай созвонимся»: та же кухня, та же лампа, она сонная, в пижаме, на столе всё ещё ОДНА зелёная кружка.
+- purpose: «ты? гулял?» — короткий созвон перед сном, она рада и сонная
+- gen: edit nika_cam_mon
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same small kitchen at night, the same laptop camera, the same window with the blurred city lights, the hanging lamp, the kettle, the table. Change: it is late and she is ready for bed: instead of the green hoodie she wears soft loose pajamas, a pale grey-blue long-sleeved pajama top with a few buttons, NO headphones; her hair EXACTLY the same dark ashy olive-brown colour as in the first image and the second (dark, cool, greyish, NOT lighter, NOT golden or warm brown), the same length, only a bit messier, one strand tucked behind the ear; sleepy half-closed eyes, a small surprised-glad smile, eyebrows slightly raised, her cheek resting on her palm. On the table on the right exactly ONE mug, the same green mug with the chipped handle, no steam now. Nothing else new. Only her in the frame. {HANDS} {NOTEXT}
+- shows: сонная Ника в пижаме, одна кружка
+- avoid: 0.38 0.08 0.24 0.35; 0.60 0.72 0.13 0.18
+- nika: 0.49 0.27
+
 ### nika_cam_wed
 Среда: тот же кадр её камеры, но на столе ДВЕ кружки — зелёная и синяя (как на кухне «Не на два дня»); она улыбается и смотрит в сторону.
 - purpose: вторая кружка; никто про неё не говорит

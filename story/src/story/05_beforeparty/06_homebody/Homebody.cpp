@@ -411,7 +411,7 @@ Scene<> walkHome() {
 
 /// Home: off airplane mode, the messages come at once (Kuni's two, and Nika's on the Moscow route: he missed ten
 /// o'clock); he answers Kuni, and sits down to the failing tests till night.
-Scene<> backHome(bool moscow) {
+Scene<> backHome(Ledger& L, bool moscow) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::home_phone_on, .focus = { 0.5f, 0.45f } });
     sound("buzz");
@@ -422,9 +422,14 @@ Scene<> backHome(bool moscow) {
     if (moscow) missed.push_back({ "Ника", "ну и ладно" });
     screen(screens7::phone("23:06", missed));
     co_await beat();
-    screen(screens7::messenger("Kuni~", { { "Kuni~", "ты где" }, { "Kuni~", "приходи уже" }, mine("я дома. гуляли с барсуком.") }));
+    const auto back = co_await choose<ch7::BackHome>(L, {
+        { .text = "«я дома. гуляли с барсуком.»", .pick = ch7::BackHonest {} },
+        { .text = "«прости. больше так не пропаду.»", .pick = ch7::BackSorry {} },
+    });
+    const AString reply = std::holds_alternative<ch7::BackHonest>(back) ? "я дома. гуляли с барсуком." : "прости. больше так не пропаду.";
+    screen(screens7::messenger("Kuni~", { { "Kuni~", "ты где" }, { "Kuni~", "приходи уже" }, mine(reply) }));
     co_await beat();
-    screen(screens7::messenger("Kuni~", { { "Kuni~", "приходи уже" }, mine("я дома. гуляли с барсуком."), { "Kuni~", "я уж думала, ты там навсегда остался. чай будешь?" } }));
+    screen(screens7::messenger("Kuni~", { { "Kuni~", "приходи уже" }, mine(reply), { "Kuni~", "я уж думала, ты там навсегда остался. чай будешь?" } }));
     co_await beat();
 
     page();
@@ -464,7 +469,8 @@ Scene<> chapterHomebody([[maybe_unused]] Ledger& L, const Ch7Result& ch7) {
     music("jump");
     co_await walkHome();
     music("daily");
-    co_await backHome(moscow);
+    co_await backHome(L, moscow);
+    KN_IF(yaraOffersGym(L)) co_await yaraOffer(L, gym::garageOf(ch7));   // yes → «Абонемент» (Start.cpp: gymWithYara)
 }
 
 }   // namespace story

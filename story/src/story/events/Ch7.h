@@ -112,18 +112,34 @@ using Hood = std::variant<HoodPaint, HoodMonth>;
 
 // 13 «Капот» (05_beforeparty/08_hood): with the workshop, Irina's «я прыгнула, а ты?» in the break between the coats; his
 // answer is his voice, not a number (the jump itself is what he did: the Moscow trip, «сам тебе написал», the door)
-struct HoodJumped {};   // «…это мой прыжок» — «засчитано»
-struct HoodNotYet {};   // «не знаю пока, куда прыгать» — «я тоже не знала. знала только, где не хочу»
+struct HoodJumped { static constexpr Delta delta { .papikOpenToWorld = +1 }; };   // he counts his own step out loud   // «…это мой прыжок» — «засчитано»
+struct HoodNotYet { static constexpr Delta delta { .papikSelfCare = +1 }; };   // honest with himself: no jump claimed   // «не знаю пока, куда прыгать» — «я тоже не знала. знала только, где не хочу»
 using HoodAnswer = std::variant<HoodJumped, HoodNotYet>;
 // … without it, at the parents' table: mum's «а работаешь-то ты кем, скажи наконец?» (ch8 «Родители» asked it on the phone)
-struct MumWorkTold {};    // «программист. делаю одну программу. она разговаривает» — dad's first «…молодец»
-struct MumWorkLater {};   // «потом расскажу, мам» — Irina: «опять «потом»»
+struct MumWorkTold { static constexpr Delta delta { .papikOpenToWorld = +1 }; };    // the first time the family hears of her   // «программист. делаю одну программу. она разговаривает» — dad's first «…молодец»
+struct MumWorkLater { static constexpr Delta delta { .papikBondToKuni = +1 }; };   // keeps her to himself (as GymShrug)   // «потом расскажу, мам» — Irina: «опять «потом»»
 using MumWork = std::variant<MumWorkTold, MumWorkLater>;
 
 // «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara counts the prices for him
 struct GymHalfYear {   // «полгода»: six months ahead, the first plan of his for half a year; later it stands in the way of
                        // the move («одиночество» quotes it, 09_not_two_days) and Yara's Saturday 10:00 pings him on it
     static constexpr Delta delta { .papikOpenToWorld = +1 };
+// 12 «Домосед», Tuesday 23:06, every route: her «ты где» / «приходи уже» went undelivered while Barsuk walked him; what he
+// answers is the one thing the player decides in that chapter outside Yara's route (her reply is the same line)
+struct BackHonest { static constexpr Delta delta { .papikOpenToWorld = +1 }; };   // «я дома. гуляли с барсуком.»: the walk is his, said plainly
+struct BackSorry { static constexpr Delta delta { .papikBondToKuni = +1 }; };     // «прости. больше так не пропаду.»: she waited, he says so
+using BackHome = std::variant<BackHonest, BackSorry>;
+
+// Tuesday night, chapter 12 (06_homebody, only yaraOffersGym): her chat asks whether he comes to her gym tomorrow at 7
+struct GymYes {   // «давай. буду в семь»: he says yes to the world and to her (author 2026-12-06), the alarm he sets himself,
+                  // «Абонемент» and the Thursday morning
+    static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
+    static constexpr Moment moment = Moment::PAPIK_SAID_YES_TO_YARAS_GYM;
+};
+struct GymNo {   // «не, зал — это не моё…»: she takes it lightly («честно — это я ценю»); his mornings stay his and Kuni's
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+using GymOffer = std::variant<GymYes, GymNo>;
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
 };
 struct GymOneOff {   // «разовое»: one visit, no promise he is not sure to keep; she respects it («честно»), and on

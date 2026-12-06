@@ -58,5 +58,22 @@ KN_IMAGE(phone_room_night);   // night, his room blurred behind his hand with th
 KN_IMAGE(phone_wed);       // Wednesday evening: his hand with the phone (Barsuk's chat)
 KN_IMAGE(yard_back);       // the swings from behind
 KN_IMAGE(yard_alone);      // Thursday sunset: alone on the swings
+// Tuesday night in her world: «доброй ночи» at his bedroom door (each Kuni frame has its KUNI_KEPT_PINK_HAIR twin)
+KN_IMAGE(gn_door);
+KN_IMAGE(gn_door_pink);
+KN_IMAGE(gn_door_surprised);
+KN_IMAGE(gn_door_surprised_pink);
+KN_IMAGE(gn_bed_laptop);
+KN_IMAGE(gn_bed_close);
+KN_IMAGE(gn_bed_back);
+KN_IMAGE(gn_door_laugh);
+KN_IMAGE(gn_door_laugh_pink);
+KN_IMAGE(gn_door_pose);
+KN_IMAGE(gn_door_pose_pink);
+KN_IMAGE(gn_door_smirk);
+KN_IMAGE(gn_door_smirk_pink);
+KN_IMAGE(gn_door_peek);
+KN_IMAGE(gn_door_peek_pink);
+KN_IMAGE(gn_bed_dark);
 
 }   // namespace story::img::homebody

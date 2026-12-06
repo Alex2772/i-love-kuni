@@ -10,7 +10,9 @@
 //        photo, «вы поебались?» (only after the trip) or his own road; Barsuk stops, turns round, hands still behind his
 //        back: «ты ж не свалишь туда, а?» / «ты ж не запрёшься опять?» («выйду. на качели. сам.»); Kuni alone on the
 //        stairs of her hall, one grey tick; home, the messages come at once, the night at the migration; past the push,
-//        after the workshop day only, Yara's «завтра в 7… пойдёшь?»: «давай» (→ «Абонемент») or a polite no
+//        after the workshop day only, Yara's «завтра в 7… пойдёшь?»: «давай» (→ «Абонемент») or a polite no; lights out
+//        in her world (every route): «доброй ночи» at his door, he in the double bed hugging the laptop, «ок»; her
+//        «с девушкой так лежал~», his «пиздуй в свою комнату, хуйня усатая.», her last word through the gap
 // Its Wednesday noon, Wednesday night and Thursday (the lead, Barsuk's «живой?», Nika's two mugs, the release, the swings
 // alone) are 08_hood/Week.cpp.
 // Kuni's lines are hers (kuni_proxy, 2026-12-05). Days by the light, the phone clock and the fades, no weekday captions.
@@ -467,6 +469,45 @@ Scene<> yaraOffer(Ledger& L) {
     co_await papik(Say { .text = yes ? "Будильник. На шесть. Сам." : "«Спрашиваю, а не записываю». Надо же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.75f }, .width = 0.26f, .tailAt = Point { 0.25f, 1.05f } });
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Tuesday night: her world
+
+/// Lights out in her world (owner, 2026-12-06): she opens his door to say good night and finds him in the big double bed
+/// curled round the laptop. Her teasing «с девушкой так лежал», his «пиздуй в свою комнату», and her last word through
+/// the gap. Her lines and her reaction are hers (kuni_proxy, 2026-12-06: the silent smirk, the door, the head back in).
+Scene<> goodNight() {
+    page(Transition::FADE);
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::gn_door, .focus = { 0.5f, 0.45f } });
+    co_await kuni(Say { .text = "Я спать. Не возись там долго, споки.", .at = Point { 0.8f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.4f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::gn_door_surprised, .focus = { 0.42f, 0.35f }, .zoom = 1.5f, .ignoreValidationErrors = true });
+    co_await beat();
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::homebody::gn_bed_laptop, .focus = { 0.45f, 0.55f }, .ignoreValidationErrors = true });
+    co_await beat();
+    panel({ .rect = { 0.4f, 0.45f, 0.6f, 0.55f }, .bg = img::homebody::gn_bed_close, .focus = { 0.3f, 0.55f } });
+    co_await papik(Say { .text = "ок", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.6f, 0.5f } });
+    panel({ .rect = { 0, 0.45f, 0.4f, 0.55f }, .bg = img::homebody::gn_door_laugh, .focus = { 0.42f, 0.4f }, .ignoreValidationErrors = true });
+    co_await beat();
+
+    page();
+    panel({ .rect = { 0.45f, 0, 0.55f, 0.62f }, .bg = img::homebody::gn_door_pose, .focus = { 0.45f, 0.45f } });
+    co_await kuni(Say { .text = "ты бы лучше с девушкой так лежал, как со своим ноутом~", .at = Point { 0.78f, 0.17f }, .width = 0.42f, .tailAt = Point { 0.55f, 0.27f } });
+    panel({ .rect = { 0, 0, 0.45f, 0.62f }, .bg = img::homebody::gn_bed_back, .focus = { 0.27f, 0.6f } });
+    co_await papik(Say { .text = "ага.", .at = Point { 0.7f, 0.12f }, .tailAt = Point { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "пиздуй в свою комнату, хуйня усатая.", .at = Point { 0.4f, 0.3f }, .join = true, .width = 0.45f, .tailAt = Point { 0.7f, 0.12f } });
+    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::homebody::gn_door_smirk, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
+    sound("door_close");
+    co_await sfx("клац", Point { 0.8f, 0.8f });   // by the door edge, off her
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::gn_door_peek, .focus = { 0.55f, 0.45f } });
+    co_await kuni(Say { .text = "И да — хуйня усатая тебя любит~", .at = Point { 0.25f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::gn_bed_dark, .focus = { 0.35f, 0.6f }, .ignoreValidationErrors = true });
+    co_await beat();
+}
+
 }   // namespace
 
 Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7) {
@@ -497,6 +538,7 @@ Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7) {
     music("daily");
     co_await backHome(L, moscow);
     KN_IF(yaraOffersGym(ch7)) co_await yaraOffer(L);   // yes → «Абонемент» (Start.cpp: gymWithYara)
+    co_await goodNight();   // lights out in her world, every route
 }
 
 }   // namespace story
@@ -505,6 +547,9 @@ KN_SANDBOX(homebody) {
     story::Ledger L;
     co_await story::chapterHomebody(L, story::Ch7Result {});
 }
+
+/// Tuesday night in her world only: «доброй ночи» at his door.
+KN_SANDBOX(homebody_good_night) { co_await story::goodNight(); }
 
 KN_SANDBOX(homebody_moscow) {
     story::Ledger L;

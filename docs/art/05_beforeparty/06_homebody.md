@@ -579,3 +579,169 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - papik: 0.67 0.44
 - avoid: 0.61 0.35 0.12 0.18
 
+## Спокойной ночи (вт ночь, особняк)
+
+Её мир (автор, 2026-12-06): поздний вечер вторника, свет гасят. Его спальня в особняке — канон кровати
+`docs/locations/mansion/bedroom_bed.webp` (= `02_world/04_care/door_light`, двуспальная, он в масштабе), дверь слева.
+Он в кровати в домашней серой футболке, как на каноне. Цепочка от предыдущей панели (мангака §10): `gn_door` от
+`02_world/04_care/bedroom_door`, её реакции — edit от `gn_door`, он — edit от `door_light`.
+
+- define PAPIK_BED: the slim young man from the reference (dream version): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, brown eyes, tired calm face with faint dark circles, a plain grey t-shirt, a silver steel wristwatch on his LEFT wrist
+- define NIGHT_ROOM: late night in the mansion bedroom, the candle by the bed is out, the rainy windows dark blue, the only warm light is the golden corridor light from the door gap
+- define PINK_EDIT: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, expression, ears, clothes, pose, hands, the door, the room, the light, any man in the picture.
+
+### gn_door
+Она приоткрыла дверь его спальни: голова и плечо в щели, тёплый свет коридора, сонная улыбка — «доброй ночи».
+- purpose: она пришла пожелать спокойной ночи (ещё не видит, что он делает)
+- gen: ref, 1216x832
+- world: house
+- time: night
+- refs: 02_world/04_care/bedroom_door docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} A medium shot from inside the dark mansion bedroom of the first image towards its white panelled door with the gold handle, {NIGHT_ROOM}. The door is opened only a little, a narrow gap: through it a strip of warm golden light from the corridor falls into the dark room. {KUNI} (second image, third for the face) leans in through the gap: her head, one shoulder and one bare forearm are inside the room, her small hand holds the edge of the door, her cat ears up, a soft sleepy friendly smile, eyes half-closed, about to say good night; the rest of her body is behind the door. The edge of the dark red curtain of the four-poster bed at the right edge of the frame. Nobody else in the frame, no cat. {HANDS} {NOTEXT}
+- shows: она в щели двери; тёплый свет коридора
+- kuni: 0.45 0.38
+
+### gn_door_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gn_door
+- world: house
+- time: night
+- prompt: {PINK_EDIT}
+- kuni: 0.45 0.38
+
+### gn_door_surprised
+Та же щель двери: она застыла, глаза круглые, уши торчком, хвост распушился (немая панель).
+- purpose: она увидела, как он лежит (что именно — на следующей панели)
+- gen: edit gn_door
+- world: house
+- time: night
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The same door gap, the same girl in the same place, the same light. Change only her expression and reaction: she freezes in surprise, her eyes wide open and round with small pupils, eyebrows up, mouth a tiny surprised "o", her cat ears shot straight up, her hand gripping the door edge; hand-drawn manga surprise marks around her head: a few short sharp black radiating strokes by her ears like an exclamation burst, and a small single sweat drop on her temple. {HANDS} {NOTEXT}
+- shows: она застыла от удивления
+- kuni: 0.45 0.38
+
+### gn_door_surprised_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gn_door_surprised
+- world: house
+- time: night
+- prompt: {PINK_EDIT}
+- kuni: 0.45 0.38
+
+### gn_bed_laptop
+Он лежит на боку в двуспальной кровати, свернувшись вокруг открытого ноутбука, почти обнимает его; к двери только чуть повернул лицо: «ок».
+- purpose: он спит с ноутом, а не с кем-то; его «ок» вполоборота
+- gen: edit 02_world/04_care/door_light
+- world: house
+- time: night
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The same dark bedroom, the same four-poster double bed, the same windows, the same camera and framing, the same wedge of warm corridor light from the half-open door at the left edge, the doorway itself empty. Change only the man in the bed: {PAPIK_BED} (second image for the face) now lies on his side under the dark red blanket in the middle of the big double bed, curled around an OPEN LAPTOP lying on the bed in front of his chest, hugging it like a pillow: his left arm wrapped around the base of the laptop, his right hand on its keyboard, the cold blue-white glow of the laptop screen lights his face; the screen faces him, we see the back of the lid. His body is turned to the laptop, only his head is turned a little over his shoulder towards the door on the left, a flat bored half-lidded glance. The big empty other half of the double bed is clearly visible. {HANDS} {NOTEXT}
+- shows: он в кровати обнимает ноутбук; лицо чуть к двери
+- papik: 0.30 0.62
+
+### gn_bed_close
+Ближе: он в обнимку с ноутом, синий свет экрана на лице, голову чуть повернул к двери (налево), взгляд вполглаза — «ок».
+- purpose: его «ок» вполоборота, не отрываясь от ноута
+- gen: closeup gn_bed_laptop 0.04 0.42 0.52 0.40
+- world: house
+- time: night
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: The same as the first image, only sharper and closer: the young man (the face of the second image: brown eyes, dark chestnut-brown undercut hair with the fringe to his right) lying on his side in the bed under the dark red blanket, curled around the open laptop, his left arm hugging its base, his right hand on the keyboard, the blue-white glow of the screen on his face; we see the back of the laptop lid. His head is turned a little to the LEFT, towards the door and the warm corridor light, a flat bored half-lidded glance over the laptop, mouth barely open as if saying one short word. Only what is in the first image, nothing new, nobody else. {HANDS} {NOTEXT}
+- shows: он обнимает ноут; лицо вполоборота к двери
+- papik: 0.40 0.45
+
+### gn_bed_back
+То же, но он уже отвернулся обратно к ноуту и даже не смотрит на неё — «ага. пиздуй в свою комнату…».
+- purpose: он отмахивается, не поднимая глаз от экрана
+- gen: edit gn_bed_close
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} The same man, bed, laptop, blanket and light. Change only his head and eyes: he has turned his face back to the laptop screen and looks only at it, not towards the door at all, a deadpan unimpressed face, one eyebrow slightly raised, lips moving lazily as if muttering. {HANDS} {NOTEXT}
+- shows: он смотрит в ноут, не на неё
+- papik: 0.40 0.45
+
+### gn_door_laugh
+Та же щель двери: она прыскает со смеху, ладонь у рта, глаза зажмурены, плечи трясутся (немая панель).
+- purpose: «ок» в обнимку с ноутом — ей смешно
+- gen: edit gn_door
+- world: house
+- time: night
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The same door gap, the same girl in the same place, the same light. Change only her expression and her free hand: she bursts out laughing, her eyes squeezed shut into happy upward arcs, a wide open laughing mouth with her small fang showing, her free hand's fingers half covering her mouth, a light blush; her other hand still holds the door edge; hand-drawn manga laughter marks: short curved black shaking strokes around her shoulders and head, a tiny tear of laughter at the corner of one eye. {HANDS} {NOTEXT}
+- shows: она смеётся, рука у рта
+- kuni: 0.45 0.38
+
+### gn_door_laugh_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gn_door_laugh
+- world: house
+- time: night
+- prompt: {PINK_EDIT}
+- kuni: 0.45 0.38
+
+### gn_door_pose
+Она распахнула дверь и стоит в проёме: демонстративный пин-ап наклон вперёд, бёдра назад, грудь вперёд, рука на косяке, подмигивает — «ты бы лучше с девушкой так лежал…».
+- purpose: она дразнит его своей фигурой
+- gen: ref, 832x1216
+- world: house
+- time: night
+- refs: gn_door docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga, the same white panelled door with the gold handle and the same dark night bedroom and warm corridor light as the first image. The door is now opened wide, and {KUNI} (second image, third for the face) stands full-length in the bright doorway, backlit by the warm golden corridor light, in a playful exaggerated pin-up pose: bending forward from the waist towards the viewer, her hips pushed back, her chest pushed forward, her back arched, one hand resting high on the door frame, the other hand on her hip, one knee slightly bent, her tail curled up into a teasing S behind her; a smug flirty grin with her fang, one eye winking, a light blush. Showing off her figure, cheeky, not lewd, fully dressed. Nobody else in the frame. {HANDS} {NOTEXT}
+- shows: она в дверях в пин-ап позе, подмигивает
+- kuni: 0.50 0.30
+
+### gn_door_pose_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gn_door_pose
+- world: house
+- time: night
+- prompt: {PINK_EDIT}
+- kuni: 0.50 0.30
+
+### gn_door_smirk
+Она выпрямилась, усмехается и качает головой, рука на ручке — прикрывает дверь (немая панель; Куня: «я не обижена, наоборот»).
+- purpose: его «пиздуй» её не задело; она уходит
+- gen: edit gn_door
+- world: house
+- time: night
+- refs: gn_door_pose docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The same door, the same girl, the same room and light. Change only: the door gap is a little narrower, she is pulling the door closed by its edge; she stands upright, her head tilted and shaking a little (two small curved motion strokes beside her head), eyes closed, an amused lopsided smirk with her fang, not offended at all, as if thinking «well, well». {HANDS} {NOTEXT}
+- shows: она усмехается и прикрывает дверь
+- kuni: 0.45 0.38
+
+### gn_door_smirk_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gn_door_smirk
+- world: house
+- time: night
+- prompt: {PINK_EDIT}
+- kuni: 0.45 0.38
+
+### gn_door_peek
+Дверь почти закрыта; в узкую щель снова просунута только её голова (и ушки), хитрая улыбка до ушей, подмигивает — «И да — хуйня усатая тебя любит~».
+- purpose: последнее слово за ней
+- gen: edit gn_door
+- world: house
+- time: night
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The same door, the same room and the same light. Change only: the door is almost closed now, only a very narrow gap of warm corridor light remains; through the gap only her HEAD pokes back into the room, tilted sideways, her cat ears and the white frilled headband, a hand holding the door edge just under her chin; her shoulders and body are hidden behind the door. A wide cheeky sly grin with her fang, one eye winking, a light blush, a small hand-drawn heart drawn in black ink floating beside her head. {HANDS} {NOTEXT}
+- shows: из почти закрытой двери торчит только её голова
+- kuni: 0.47 0.35
+
+### gn_door_peek_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gn_door_peek
+- world: house
+- time: night
+- prompt: {PINK_EDIT}
+- kuni: 0.47 0.35
+
+### gn_bed_dark
+Дверь закрылась: тёплого света коридора больше нет, только синий свет ноутбука; он смотрит в экран, уголок рта чуть дрогнул в улыбке (немая последняя панель).
+- purpose: её «тебя любит~» до него дошло, хоть он и не поднял глаз
+- gen: edit gn_bed_back
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} The same man, bed, laptop, blanket, windows and camera. Change only the light and his mouth: the door has been closed, so the warm golden corridor light is completely gone from the left part of the picture, the curtains and the headboard on the left are now dark night blue like the rest of the room; the only light is the cold blue-white glow of the laptop screen on his face and hands. He still looks only at the screen, and the corner of his mouth lifts into a tiny, barely visible reluctant smile. His irises stay clearly warm dark BROWN, not grey, not green. {HANDS} {NOTEXT}
+- shows: темно, только ноут; он чуть улыбается
+- papik: 0.40 0.45

@@ -11792,16 +11792,16 @@ ru третий за год.
 en third one this year.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:214 barsuk
-ru в пятницу: мы с Варей — раз.
-en friday: me and Varya — one.
+ru в пятницу: мы с Варей.
+en friday: me and Varya.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:215 barsuk
-ru Олька со своим — два. Катька — три.
-en Olya and her guy — two. Katya — three.
+ru Олька будет. Катька.
+en Olya's coming. Katya.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:216 barsuk
-ru и ты — четыре.
-en and you — four.
+ru и ты.
+en and you.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:220 papik
 ru я один.
@@ -11812,8 +11812,8 @@ ru пока.
 en for now.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:223 barsuk
-ru в позапрошлом году семь пар было.
-en the year before last there were seven couples.
+ru в позапрошлом году человек пятнадцать было.
+en the year before last there were like fifteen people.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:225 papik
 ru разъезжаются.

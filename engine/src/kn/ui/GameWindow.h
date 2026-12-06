@@ -160,6 +160,9 @@ public:
     /// Index of the current page in history().
     [[nodiscard]] size_t currentPage() const;
     bool jumpToPage(size_t index);
+    /// Replays the story to where the reader is (the same click, the same choices), with the pages ahead kept: the code
+    /// of the scenes changed under the running game (hot code reload, src/main.cpp). False outside a game.
+    bool replayHere();
     /// Back to `to` by `go`: when that passes a choice and the playthrough is in no manual slot, asks first whether to
     /// save it (another choice there would leave it nowhere); `stay` is the «Отмена».
     void confirmRollback(const Position& to, std::function<void()> go, std::function<void()> stay);

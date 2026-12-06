@@ -631,6 +631,15 @@ bool GameWindow::jumpToPage(size_t index) {
     return true;
 }
 
+bool GameWindow::replayHere() {
+    if (!inGame()) return false;
+    auto future = std::move(mFuture);   // load() forgets the pages ahead
+    if (!load({ .entry = mEntry, .position = mDirector.position(), .session = playthrough() })) return false;
+    mFuture = std::move(future);
+    mSeenPages = mDirector.pages().size();
+    return true;
+}
+
 void GameWindow::captureShot() {
     mShot = nullptr;
     mHud->setVisibility(Visibility::GONE);

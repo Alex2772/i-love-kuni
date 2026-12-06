@@ -17,6 +17,10 @@
 #include <AUI/Json/AJson.h>
 #include <iostream>
 
+#if KN_HOT_RELOAD
+#include <AUI/Remote/AHotCodeReload.h>
+#endif
+
 namespace {
 /// `--lang en|ru`: the language of this run over the one of the settings (not stored).
 AOptional<kn::Lang> langArg(const AStringVector& args) {
@@ -118,6 +122,10 @@ AUI_ENTRY {
     }
 #endif
     kn::startRemoteDebug(window);
+#if KN_HOT_RELOAD
+    // a scene's object file rebuilt: its new code is linked in (CMakeLists.txt), the page is replayed with it
+    AObject::connect(AHotCodeReload::inst().patchEnd, AUI_SLOT(window)::replayHere);
+#endif
     window->show();
     // `--play <sandbox>`: straight into a sandbox (KN_SANDBOX), e.g. to profile the race: `perf record -- i_love_kuni --play inv4_race`
     if (auto it = std::find(args.begin(), args.end(), "--play"); it != args.end() && std::next(it) != args.end()) {

@@ -9,7 +9,7 @@ option(BUILD_SHARED_LIBS "Build shared libs" OFF)
 option(AUIB_FORCE_PRECOMPILED "AUI.Boot: force precompiled dependencies" OFF)
 option(AUIB_NO_PRECOMPILED "AUI.Boot: disable precompiled dependencies" OFF)
 
-set(AUI_VERSION 7da98ae6a28eb7503c6b78cd38917902e7628c14)
+set(AUI_VERSION 2c380a37525533b9adec28d4a144956d6bef88b2)
 
 # Use AUI.Boot
 include(aui.boot.cmake)
@@ -43,6 +43,16 @@ endif()
 
 aui_executable(${PROJECT_NAME})
 aui_link(${PROJECT_NAME} PRIVATE kn_story kn_engine)
+
+# Hot code reload (Debug, Linux): the game watches the object files of the story, and a scene's .o rebuilt (CLion:
+# Ctrl+F9, or `cmake --build build -t i_love_kuni`) is linked into the running game, which replays the page it is on
+# (src/main.cpp, AHotCodeReload::patchEnd). Not aui_enable_hotswap(kn_story): that would watch from bin/Tests as well.
+if (CMAKE_BUILD_TYPE STREQUAL "Debug" AND AUI_PLATFORM_LINUX)
+    file(GENERATE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/HotReload.cpp
+         CONTENT "#include <AUI/Remote/AHotCodeReload.h>\nstatic const bool kn_hot_reload = [] { AHotCodeReload::inst().addFiles(\"$<FILTER:$<TARGET_OBJECTS:kn_story>,INCLUDE,\\.o$>\"); return true; }();\n")
+    target_sources(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated/HotReload.cpp)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE KN_HOT_RELOAD=1)
+endif ()
 
 # <Version.h> and BuildTime.cpp: regenerated on every build, since a commit doesn't reconfigure; each is rewritten only
 # when it changed (the version: a commit; the build time: a minute), so a repeated build recompiles nothing

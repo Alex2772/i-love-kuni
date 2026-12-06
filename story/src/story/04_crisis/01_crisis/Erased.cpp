@@ -96,7 +96,7 @@ Scene<> loopRow(Ledger& L, Ch6Result& r) {
     // her finger on the empty page up close: the upper landing was the frame of the «маме» page (full-w6-E2, both readers)
     // the page drawn empty (full-w7-E2, both readers: «пустая» over two written pages)
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::crisis::stairs_blank, .focus = { 0.55f, 0.65f }, .zoom = 1.5f });
-    co_await narrate("Вчерашняя страница пустая.");
+    co_await narrate("Страница того дня пустая.");
     // her frown over the empty page: the diary close-up was the frame of the page before and of the page after
     // the big diary of every other frame, not a small notebook (full-w7-E2, both readers)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::crisis::stairs_frown_book, .focus = { 0.5f, 0.4f } });

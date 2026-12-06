@@ -163,7 +163,7 @@ Scene<ch7::Mei> hooked(Ledger& L, bool tips) {
     co_await papik(Say { .text = "Вывелось.", .kind = BubbleKind::THOUGHT, .at = Point { 0.35f, 0.225f }, .width = 0.525f, .tailAt = Point { 0.45f, 0.4f } });
     co_await papik(Say { .text = "Всё, с процентами. Настоящие.", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.675f }, .join = true, .width = 0.55f, .noTail = true });   // wide: narrow, the two clouds broke every word and met (author 2026-12-01)
 
-    page(Transition::FADE);   // a few days on, by day: the balance grows
+    page(Transition::FADE);   // the same Wednesday, by day (docs/CALENDAR.md): the balance grows
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::mei::phone_library_day, .focus = { 0.5215f, 0.3367f }, .zoom = 2.1f });
     ::kn::screen(screens7::phone("07:05", { { "платформа", "баланс: 0,00 USDT" }, { "платформа", "вы пропустили +1% за сутки" } }));
     sound("buzz");
@@ -177,7 +177,7 @@ Scene<ch7::Mei> hooked(Ledger& L, bool tips) {
 
     page(Transition::FADE);   // that night: the old rate ends in the morning
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::papik_face_home_night, .focus = { 0.64f, 0.4f }, .zoom = 1.3f });
-    co_await papik(Say { .text = "Закинул бы пять неделю назад — уже плюс триста пятьдесят.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.57f, 0.32f } });
+    co_await papik(Say { .text = "Закинул бы пять вчера — уже плюс пятьдесят.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.2f }, .width = 0.4f, .tailAt = Point { 0.57f, 0.32f } });
     co_await papik(Say { .text = "Я на щиткоинах за год столько не поднял.", .kind = BubbleKind::THOUGHT, .at = Point { 0.775f, 0.625f }, .join = true, .width = 0.275f, .noTail = true });   // close under the first: one joined cloud, not two on a trail (author 2026-12-01)
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::mei::phone_library_night, .focus = { 0.51f, 0.46f }, .zoom = 1.9f });
     ::kn::screen(screens7::messenger("платформа", { screens7::status("пополнение: 5 000 USDT"), screens7::status("всё, что на бирже") }, "перевести")); screenArea(Rect { 0.4094f, 0.195f, 0.1856f, 0.53f });
@@ -222,10 +222,10 @@ Scene<> meiItch(const Ledger& L, bool blocked) {
 
     // the days in one chat: the date lines say how long, the +1% says what
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::mei::phone_library_night, .focus = { 0.51f, 0.45f }, .zoom = 1.4f });
-    // one day of it (the Sunday): Barsuk's Friday is this same week, and Nika's call comes after Mei is over (Chapter7.cpp)
-    screen(screens7::messenger(contact, blocked ? std::vector<Notification> { { "Мэй", "не блокируй( просто смотри" }, screens7::status("воскресенье"), { "Мэй", "+1%" },
+    // one day of it (Wednesday of week 1, docs/CALENDAR.md): the crash is Thursday 07:40, Nika's call that same Thursday evening
+    screen(screens7::messenger(contact, blocked ? std::vector<Notification> { { "Мэй", "не блокируй( просто смотри" }, screens7::status("среда"), { "Мэй", "+1%" },
                                                                              { "Мэй", "+1%. а ты всё думаешь)" } }
-                                                : std::vector<Notification> { screens7::status("воскресенье"), { "Мэй", "смотри) +1%" },
+                                                : std::vector<Notification> { screens7::status("среда"), { "Мэй", "смотри) +1%" },
                                                                              { "Мэй", "а ты всё думаешь)" }, { "Мэй", "+1%. мы могли бы вместе(" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.15f });

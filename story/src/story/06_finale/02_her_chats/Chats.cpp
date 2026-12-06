@@ -127,8 +127,11 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
     // not «она»: after Nika's Moscow «она» read as Nika (w2 H#10)
     // the phone goes from hand to hand, said: «даёт ему» over her own frilled cuffs holding it read as a jump (full-w8-I2
     // pp20–23, both readers)
-    co_await narrate(fades ? "Вечером Куня показывает ему чаты. Те, что закончились. Как отчёт."
-                           : "Вечером Куня показывает ему чаты. Те, что закончились.");
+    // when: the party took the whole Friday evening (home by 23:40, the farewell later still), so «Вечером» after it read
+    // as one more evening before the 03:48 of the same night; only «не приду» leaves him an evening at home
+    const AString when = L.moments.has(Moment::PAPIK_SKIPPED_BARSUKS_PARTY) ? "Вечером" : "После тусича";
+    co_await narrate(when + (fades ? " Куня показывает ему чаты. Те, что закончились. Как отчёт."
+                                   : " Куня показывает ему чаты. Те, что закончились."));
     co_await chatPanel(IN_HIS_HAND, { 0.3f, 0.35f }, { "pubert", "", ch3.scolded() ? "(запрос на переписку)" : "pubert: извини за тогда. мне 18, я дебил", ch3.scolded() ? "" : "я: ок" }, chats.has(Chat::PUBERT));
     if (chats.has(Chat::PUBERT)) {
         herFace({ 0.3f, 0.35f }, face(img::her_chats::kuni_chats), 1.2f);   // 1.2 (w12 e: at 1.4 «ок» still sat on her chin); her face smaller in the strip: at 2.2 the lines above and under it lay on her chin and mouth (full-w11 e, worst page of both readers)

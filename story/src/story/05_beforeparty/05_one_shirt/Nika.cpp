@@ -126,7 +126,7 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
         // the ticket itself on the screen: ticket_phone has her on it and no ticket (wave w1 H#9). After midnight: Mei's
         // «я ж говорил» came at 23:40, 22:31 here ran the clock backwards (full-w6-H p15→p17, both)
         panel({ .rect = { 0, 0.3f, 1, 0.24f }, .bg = img::invitation::phone_hand, .focus = { 0.4987f, 0.3311f }, .zoom = 1.8284f });
-        screen(screens7::phone("00:12", { { "Билет оплачен", "Москва · сегодня 07:40 · туда-обратно" } })); screenArea({ 0.4271f, 0.1908f, 0.167f, 0.53f });
+        screen(screens7::phone("00:12", { { "Билет оплачен", "Москва · сегодня 21:40 · туда-обратно" } })); screenArea({ 0.4271f, 0.1908f, 0.167f, 0.53f });
         co_await narrate("Покупает сразу, пока не передумал. Она видит.", Point { 0.84f, 0.24f }, 0.28f);   // the ticket on the same screen as her
         co_await sfx("тык", Point { 0.175f, 0.85f });   // in: it ran off the page left (layout pass 2); the finger on the button, the sound the readers missed (full-w6-H)
         co_await sfx("дзынь", Point { 0.82f, 0.84f });   // paid; «динь» is Kuni's bell only

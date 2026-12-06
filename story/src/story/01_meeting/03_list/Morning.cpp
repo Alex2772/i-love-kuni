@@ -73,7 +73,7 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
     co_await papik(Say { .text = "лонги все прогорели", .at = Point { 0.77f, 0.62f }, .join = true, .width = 0.3f, .tailAt = Point { 0.9f, 0.25f } });
     panel({ .rect = { 0, 0.24f, 1, 0.36f }, .bg = img::list::tray, .focus = { 0.5f, 0.45f } });
     sound("bell_collar");
-    co_await narrate("Утро. Первое утро, когда в доме кто-то есть.", Point { 0.86f, 0.2f }, 0.26f);   // the panel is lower now, under the strip of his phone
+    co_await narrate("Утро. В доме теперь кто-то есть.", Point { 0.86f, 0.2f }, 0.26f);   // the panel is lower now, under the strip of his phone
     co_await kuni(Say { .text = "доброе утро, мой господин~", .at = Point { 0.8f, 0.7f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.42f } });
     if (inv1.gaveIn()) co_await narrate("На подносе, рядом с чашкой, её телефон. Экраном вниз.", Point { 0.2f, 0.86f }, 0.34f);   // bottom left on the bed edge: under her line it met it in the lower panel
 

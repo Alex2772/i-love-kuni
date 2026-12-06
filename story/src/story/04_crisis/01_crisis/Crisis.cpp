@@ -51,7 +51,7 @@ Scene<> irinaPie(const Ledger& L, bool metIrina) {
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::crisis::irina_hall_phone, .focus = { 0.55f, 0.4f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.86f, 0.3f });   // at the phone in her hand
-    co_await irina(Say { .text = "отчёт. в субботу. ага.", .at = Point { 0.17f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.32f } });
+    co_await irina(Say { .text = "отчёт. в выходной. ага.", .at = Point { 0.17f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.32f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::crisis::irina_hall_phone, .focus = { 0.56f, 0.3f }, .zoom = 1.7f });   // closer: her face over the phone, the fear said to the screen, not to him
     co_await irina(Say { .text = "я, если что, тоже боюсь.", .at = Point { 0.82f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.3f } });
     co_await irina(Say { .text = "просто не шучу.", .at = Point { 0.8f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.82f, 0.2f } });
@@ -101,7 +101,7 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::crisis::crisis_day, .focus = { 0.6f, 0.4f }, .zoom = 1.3f });
     // the night of the loop, two days back: he sat up till morning over her code, waiting for her to talk (03_memory/04_edge/EdgeEvening.cpp)
     // (the thought carries «раньше он бы огрызнулся. сейчас просто устал»: the narration under it is gone)
-    co_await papik(Say { .text = "Позавчера я бы всё отдал, чтоб она заговорила. Сегодня прошу тишины.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.25f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.3f } });   // left of his head
+    co_await papik(Say { .text = "Той ночью я бы всё отдал, чтоб она заговорила. Сегодня прошу тишины.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.25f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.3f } });   // left of his head
     co_await papik(Say { .text = "Не смешно.", .at = Point { 0.3f, 0.8f }, .tailAt = Point { 0.47f, 0.66f } });   // short, under his chin: to 0.55, 0.5 it ran across his hand up to the nose (g6e p24)
     // her «…ладно.» on her own face, not on his close-up (reader review w2 F #10)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::crisis::kuni_tease_sulk, .focus = { 0.7f, 0.4f }, .zoom = 1.4f });

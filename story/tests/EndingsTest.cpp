@@ -71,6 +71,7 @@ TEST(Endings, RoutesReachTheirEndings) {
         { "route_nika_visit_only", story::EndingId::PAW },
         { "route_jump_yara", story::EndingId::JUMP_YARA },
         { "route_yara_friends", story::EndingId::PAW },
+        { "route_yara_quiet", story::EndingId::PAW },
         { "route_one_percent", story::EndingId::ONE_PERCENT },
         { "route_kamori", story::EndingId::KAMORI },
         { "route_skull_self", story::EndingId::SKULL },

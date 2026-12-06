@@ -179,10 +179,9 @@ KN_SANDBOX(c7_friday_moving_yara) {
     co_await story::c7Friday(L, r);
 }
 
-/// After her «ок, поняла» (YaraQuiet): which Friday options are there.
+/// A cold Yara (YaraQuiet: they talked at the workshop, she never called in chapter 11, no gym): no «позвать Яру».
 KN_SANDBOX(c7_friday_yara_quiet) {
     story::Ledger L;
-    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);
     story::Ch7Result r { .yara = story::ch7::YaraQuiet {} };
     co_await story::c7Friday(L, r);
 }

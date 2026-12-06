@@ -22,24 +22,22 @@ using namespace kn;
 namespace story {
 namespace {
 
-using gym::Garage;
-
 /// Tuesday night's chat (chapter 12 ends on it: her offer and his «давай», gym::offerAccepted), read again at Wednesday's
 /// dawn: its tail, from her question on.
-std::vector<kn::Notification> invitation(Garage garage) {
-    const auto thread = gym::offerAccepted(garage);
+std::vector<kn::Notification> invitation() {
+    const auto thread = gym::offerAccepted();
     return { thread.end() - 4, thread.end() };
 }
 
 /// Wednesday dawn: the alarm, her chat, the sneakers; Kuni from the shoe shelf pays off «у меня дома качалка».
-Scene<> wednesdayHome(Garage garage) {
+Scene<> wednesdayHome() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::h_alarm, .focus = { 0.5f, 0.5f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.6f, 0.42f });   // right of the phone in his hand, off his face
     co_await papik(Say { .text = "Шесть утра. Будильник сам поставил.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.3f, 0.3f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::h_alarm_phone, .focus = { 0.5f, 0.5f } });
-    screen(screens7::messenger("Яра", invitation(garage))); screenArea({ 0.3875f, 0.1597f, 0.225f, 0.6291f });
+    screen(screens7::messenger("Яра", invitation())); screenArea({ 0.3875f, 0.1597f, 0.225f, 0.6291f });
     co_await papik(Say { .text = "«Для начала». Это сколько?", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.8f }, .width = 0.26f, .tailAt = Point { 0.3f, 1.05f } });
 
     page();
@@ -167,7 +165,7 @@ Scene<> membership(Ledger& L) {
 
 Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
     co_await chapter({ .title = "Абонемент" });
-    co_await wednesdayHome(gym::garageOf(ch7));
+    co_await wednesdayHome();
     co_await firstSets();
     co_await herTerritory();
     co_await membership(L);
@@ -175,11 +173,12 @@ Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
 
 }   // namespace story
 
-// default: no chat in chapter 11 (her garage unknown: he writes first); both mornings, as the week plays them
+// default: her call of chapter 11 without his answer on record (the garage «thinking»); both mornings, as the week plays them
 KN_SANDBOX(gym) {
     story::Ledger L;
-    co_await story::chapterGym(L, story::Ch7Result {});
-    co_await story::gymThursday(L, story::Ch7Result {});
+    const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled {} };
+    co_await story::chapterGym(L, ch7);
+    co_await story::gymThursday(L, ch7);
 }
 
 // she took the garage herself (yara ≥ epilogueYara in chapter 11)

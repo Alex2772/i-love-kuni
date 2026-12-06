@@ -442,16 +442,12 @@ Scene<> backHome(Ledger& L, bool moscow) {
     co_await beat();
 }
 
-/// Past the push, the same night (only yaraOffersGym): Yara keeps the workshop's promise as a question, «пойдёшь?», and he
-/// may say no (ch7::GymOffer; owner, 2026-12-06: an offer, not a fact). After «ок, поняла» he writes to her first.
-Scene<> yaraOffer(Ledger& L, gym::Garage garage) {
-    const auto thread = gym::offer(garage);
+/// Past the push, the same night (only yaraOffersGym: after her call of chapter 11): Yara keeps the workshop's promise as a
+/// question, «пойдёшь?», and he may say no (ch7::GymOffer; owner, 2026-12-06: an offer, not a fact).
+Scene<> yaraOffer(Ledger& L) {
+    const auto thread = gym::offer();
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.5f } });
-    if (garage == gym::Garage::UNKNOWN) {
-        screen(screens7::messenger("Яра", { thread.front() }));   // he writes first
-        co_await beat();
-    }
     sound("buzz");
     co_await sfx("вжж", Point { 0.74f, 0.12f });   // by the top of the phone, off the screen
     screen(screens7::messenger("Яра", thread));
@@ -500,7 +496,7 @@ Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7) {
     co_await walkHome();
     music("daily");
     co_await backHome(L, moscow);
-    KN_IF(yaraOffersGym(L)) co_await yaraOffer(L, gym::garageOf(ch7));   // yes → «Абонемент» (Start.cpp: gymWithYara)
+    KN_IF(yaraOffersGym(ch7)) co_await yaraOffer(L);   // yes → «Абонемент» (Start.cpp: gymWithYara)
 }
 
 }   // namespace story
@@ -524,19 +520,11 @@ KN_SANDBOX(homebody_nika_called) {
     co_await story::chapterHomebody(L, ch7);
 }
 
+/// Yara called in chapter 11: Barsuk asks about her on the swings, and her «пойдёшь?» to the gym closes the Tuesday (yes
+/// or a polite no). A cold Yara (YaraQuiet) offers nothing: that is `homebody`.
 KN_SANDBOX(homebody_yara) {
     story::Ledger L;
     story::Ch7Result ch7;
     ch7.yara = story::ch7::YaraCalled { .garageRented = true };
     co_await story::chapterHomebody(L, ch7);
-}
-
-/// Yara's offer on Tuesday night after the workshop day (both bosses beaten), her garage unknown («ок, поняла» in chapter
-/// 11): he writes first, «как ты? как гараж?», she answers with «пойдёшь?» — yes or a polite no. (week_yara has her
-/// garage known.)
-KN_SANDBOX(homebody_gym_offer) {
-    story::Ledger L;
-    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
-    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
-    co_await story::chapterHomebody(L, story::Ch7Result {});
 }

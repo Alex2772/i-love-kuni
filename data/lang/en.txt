@@ -19856,22 +19856,6 @@ ru not_real.md
 en not_real.md
 
 @ 05_beforeparty/08_hood/GymThursday.cpp:69 yara
-ru у Валеры гараж ещё сдаётся.
-en Valera's garage is still for rent.
-
-@ 05_beforeparty/08_hood/GymThursday.cpp:70 yara
-ru язычок в кармане ношу. постирала уже раз.
-en i carry the tab in my pocket. already washed it once.
-
-@ 05_beforeparty/08_hood/GymThursday.cpp:75 yara
-ru и ничего. смешно, да?
-en and nothing. funny, huh?
-
-@ 05_beforeparty/08_hood/GymThursday.cpp:76 yara
-ru шестьдесят приседаю, а Валере позвонить — боюсь.
-en i squat sixty, but calling Valera scares me.
-
-@ 05_beforeparty/08_hood/GymThursday.cpp:69 yara
 ru я Валере так и не позвонила.
 en i never called Valera.
 
@@ -19930,18 +19914,6 @@ en …yeah.
 @ 05_beforeparty/06_homebody/Homebody.cpp:355 barsuk
 ru а я — гулять.
 en and I chase you outside.
-
-@ 05_beforeparty/06_homebody/Homebody.cpp:452
-ru как ты? как гараж?
-en how are you? how's the garage?
-
-@ 05_beforeparty/06_homebody/Homebody.cpp:452
-ru о. живой.
-en oh. alive.
-
-@ 05_beforeparty/06_homebody/Homebody.cpp:452
-ru гараж — долгая история. давай я тебе её в качалке расскажу.
-en the garage is a long story. i'll tell you at the gym.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:304 barsuk
 ru а та, с гаража? Ирка говорила.
@@ -20658,26 +20630,6 @@ en you made your choice. i made mine.
 @ 06_finale/03_morning/Final.cpp:50 kuni
 ru Я за тебя рада. Правда.
 en i'm happy for you. really.
-
-@ 05_beforeparty/03_yara_garage/YaraGarage.cpp:29
-ru 21:05
-en 21:05
-
-@ 05_beforeparty/03_yara_garage/YaraGarage.cpp:29
-ru ок, поняла
-en ok, got it
-
-@ 05_beforeparty/03_yara_garage/YaraGarage.cpp:33
-ru Яра неделю молчала. Он не заметил. Теперь — «ок, поняла».
-en Yara was silent for a week. He didn't notice. Now: “ok, got it”.
-
-@ 05_beforeparty/03_yara_garage/YaraGarage.cpp:36
-ru Не отвечает.
-en No answer.
-
-@ 05_beforeparty/03_yara_garage/YaraGarage.cpp:37 papik
-ru Что поняла? …Потом спрошу. Узнаю как-нибудь, как она.
-en Got what? …I'll ask later. Find out how she's doing, somehow.
 
 @ 99_endings/Epilogues.cpp:34
 ru собираюсь. поезд днём

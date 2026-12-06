@@ -50,7 +50,7 @@ Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4) {
     for (;;) {
         co_await c7Portrait(L, streak);
         KN_IF(streak >= T::kamoriStreak) {
-            co_await pseudoKamori(L, ch4.workshop() && L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));
+            co_await pseudoKamori(L);
             co_return evening;
         }
         auto more = co_await choose<ch7::Kamori>(L, {

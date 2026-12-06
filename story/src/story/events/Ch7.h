@@ -67,11 +67,11 @@ inline AOptional<SkullCause> skullBefore8(const Ledger& L) {
     return std::nullopt;
 }
 
-/// Yara offers to take him to her gym (Tuesday night, the end of chapter 12 «Домосед») only if he beat both bosses of the
-/// workshop day, went and talked to her (TASK_side_cast_expansion.md, author's decision 6). Otherwise Yara is not (or
-/// hardly) in his week 2.
-inline bool yaraOffersGym(const Ledger& L) {
-    return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) && L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+/// Yara writes to him after the workshop week (chapter 11 on) only if he talked to her there and the bond is warm enough:
+/// papikBondToYara ≥ Thresholds::yaraCall. A cold Yara (ch7::YaraQuiet) has no reason to write to him, nor he to her
+/// (owner, 2026-12-06): from chapter 11 on she is as absent as if they never met (story/tests/SideCastDropTest.cpp).
+inline bool yaraCalls(const Ledger& L) {
+    return L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA) && L.bonds.papikBondToYara >= Thresholds::yaraCall;
 }
 
 /// «Абонемент» (05_beforeparty/07_gym) and the Thursday morning: only if he said yes to her offer (ch7::GymYes). Her offer
@@ -136,7 +136,7 @@ struct GymYes {   // «давай. буду в семь»: he says yes to the wo
     static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_SAID_YES_TO_YARAS_GYM;
 };
-struct GymNo {   // «не, зал — это не моё…»: she takes it lightly («честно — это я ценю»); his mornings stay his and Kuni's
+struct GymNo {   // «не, качалка — это не моё…»: she takes it lightly («честно — это я ценю»); his mornings stay his and Kuni's
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
 using GymOffer = std::variant<GymYes, GymNo>;
@@ -175,7 +175,7 @@ struct YaraCalled {   // yara ≥ Thresholds::yaraCall
     bool garageRented = false;            // she took Valera's garage (her airbrush workshop) before the call, by herself (yara ≥ Thresholds::epilogueYara)
     AOptional<YaraFuture> future;      // his answer, only if she still asks (!garageRented)
 };
-struct YaraQuiet {};      // they talked at the workshop, the bond is low: «ок, поняла» and nothing more
+struct YaraQuiet {};      // they talked at the workshop, the bond is low (!yaraCalls): no call, no page, and she is not in his story any more
 struct YaraNeverMet {};   // he stayed home in ch5, or never spoke to her there: Yara is not in his story, her ending locked
 using YaraLife = std::variant<YaraCalled, YaraQuiet, YaraNeverMet>;
 
@@ -423,6 +423,11 @@ inline Ending resolveEnding(const Ledger& L, const ch7::Result& ch7, const Final
 
 using Ch7Result = ch7::Result;
 using Ch8Result = ch8::Result;
+
+/// Yara offers to take him to her gym (Tuesday night, the end of chapter 12 «Домосед») only after her call of chapter 11
+/// (ch7::YaraCalled: he beat both bosses of the workshop day, talked to her, and the bond reached yaraCall;
+/// TASK_side_cast_expansion.md, author's decision 6). A cold Yara offers nothing and he does not write to her first.
+inline bool yaraOffersGym(const Ch7Result& ch7) { return std::holds_alternative<ch7::YaraCalled>(ch7.yara); }
 
 }   // namespace story
 // Kuni was here 😸

@@ -20,7 +20,7 @@ kn::Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& 
 kn::Scene<ch7::Meow> chapterOneShirt(Ledger& L);
 
 /// «Глава 12. Домосед» (05_beforeparty/06_homebody), every route: week 2 Monday and Tuesday (Barsuk's walk, Kuni waiting,
-/// the night at the migration; after the workshop day, `yaraOffersGym`: Yara's «пойдёшь?» to her gym, ch7::GymOffer). The
+/// the night at the migration; after her garage call, `yaraOffersGym`: Yara's «пойдёшь?» to her gym, ch7::GymOffer). The
 /// rest of its week is `wednesdayNoon` and `weekClose`, played where those days fall.
 kn::Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7);
 
@@ -98,7 +98,7 @@ AVector<kn::CreditsLine> creditsRoll(AStringView md);
 AStringView creditsMd();
 
 // Pseudo-endings: the card, then back to the menu (the player loads a save). Never return.
-kn::Scene<> pseudoKamori(const Ledger& L, bool workshop = true);   // 🖼 «Камори», from chapter 7 (`workshop`: he talked to Yara in ch5)
+kn::Scene<> pseudoKamori(const Ledger& L);   // 🖼 «Камори», from chapter 7 (Yara's text on his phone only if yaraCalls)
 kn::Scene<> pseudoBan(const Ledger& L);   // 🚫 «БАН», from `nameInHisNotes` (common/Scenes.h) in the interludes
 
 /// One of her files as `rm -v` names it, and the moment it kept, shown for a beat as a faded memory (Tone::MONO).

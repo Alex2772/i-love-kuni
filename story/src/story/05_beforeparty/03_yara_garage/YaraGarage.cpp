@@ -2,7 +2,9 @@
 // yara ≥ Thresholds::yaraCall. A short chat, no visit: the garage is hers, not a place of his. If she has already rented it
 // herself (yara ≥ Thresholds::epilogueYara) she only tells him: «гараж мой. страшно пиздец.»; else she asks — «мама
 // говорит, восстановят. на юрфак» — he answers, and she answers him: his word weighs, the decision is hers («решу сама»).
-// Below yaraCall: «ок, поняла» and nothing more. No balcony, no night here: the party is the only place (Friday.cpp).
+// Below yaraCall (!yaraCalls, a cold Yara): no page at all, she has no reason to write and he none to write to her (owner,
+// 2026-12-06); from here on she is out of his story (story/tests/SideCastDropTest.cpp). No balcony, no night here: the
+// party is the only place (Friday.cpp).
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
@@ -22,22 +24,6 @@ Scene<> yaraChat(Rect rect, std::vector<kn::Notification> messages) {
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
 }
 
-/// Below yaraCall: a week of silence he did not notice.
-Scene<ch7::YaraLife> quiet() {
-    page();
-    panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
-    screen(screens7::phone("21:05", { { "Яра", "ок, поняла" } }));
-    sound("buzz");
-    co_await sfx("вжжж", Point { 0.85f, 0.12f });   // the notification heard (full-w7-G p13)
-    // the buzz is now, the silence before it was the part he missed (full-w7-H p13)
-    co_await narrate("Яра неделю молчала. Он не заметил. Теперь — «ок, поняла».");
-    // his face after it: one notification and no reaction read as if she never mattered (wave w1 G#12)
-    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::yara_garage::papik_face2_flat_gloom, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });   // no smile under it (w3 H#8); gloom (full-w7-I2 p16)
-    co_await narrate("Не отвечает.", Point { 0.18f, 0.12f }, 0.26f);   // top left on the dark room, off the gloom in his hair (w17 e)
-    co_await papik(Say { .text = "Что поняла? …Потом спрошу. Узнаю как-нибудь, как она.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.66f }, .width = 0.3f, .tailAt = Point { 0.2787f, 0.3534f } });
-    co_return ch7::YaraQuiet {};
-}
-
 /// She rented it before asking anyone: she only tells him.
 Scene<ch7::YaraLife> rented() {
     page();
@@ -52,7 +38,7 @@ Scene<ch7::YaraLife> rented() {
 }   // namespace
 
 Scene<ch7::YaraLife> c7YaraGarage(Ledger& L) {
-    KN_IF(L.bonds.papikBondToYara < Thresholds::yaraCall) co_return co_await quiet();
+    KN_IF(!yaraCalls(L)) co_return ch7::YaraQuiet {};
     KN_IF(L.bonds.papikBondToYara >= Thresholds::epilogueYara) co_return co_await rented();
 
     page();
@@ -79,14 +65,7 @@ Scene<ch7::YaraLife> c7YaraGarage(Ledger& L) {
 
 KN_SANDBOX(c7_yara_garage) {
     story::Ledger L;
-    L.bonds.papikBondToYara = story::Thresholds::yaraCall;
-    co_await story::c7YaraGarage(L);
-}
-
-/// They talked at the workshop, the bond is low: a week of silence, her «ок, поняла».
-KN_SANDBOX(c7_yara_garage_quiet) {
-    story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
-    L.bonds.papikBondToYara = story::Thresholds::yaraCall - 1;
+    L.bonds.papikBondToYara = story::Thresholds::yaraCall;
     co_await story::c7YaraGarage(L);
 }

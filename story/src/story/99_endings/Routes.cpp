@@ -107,6 +107,17 @@ KN_SANDBOX(route_yara_friends) {
     co_await run(L, Ch4Result { .airbrush = ch4::AirbrushGo { .yara = ch4::YaraHelmet {} } });
 }
 
+/// A cold Yara (owner, 2026-12-06): they talked at the workshop, the bond stays below yaraCall (ch7::YaraQuiet). No call in
+/// chapter 11, no gym, no «позвать Яру»: from chapter 11 on she is out of his story (story/tests/SideCastDropTest.cpp).
+KN_SANDBOX(route_yara_quiet) {
+    auto L = warm();
+    L.bonds.papikBondToYara = Thresholds::yaraCall - 1;
+    L.bonds.papikBondToNika = 1;
+    L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.moments.add(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    co_await run(L, Ch4Result { .airbrush = ch4::AirbrushGo { .yara = ch4::YaraHelmet {} } });
+}
+
 KN_SANDBOX(route_one_percent) {
     auto L = warm();
     L.bonds.papikBondToMei = 4;

@@ -19,14 +19,16 @@ namespace edge {
 enum class Route { NIKA, YARA, MEI };
 
 /// `talkedToYara`: Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA; without it her day is never his.
-/// A cold Nika (papikBondToNika < Thresholds::edgeNika) never writes first (owner 2026-12-06): the day goes to the next
-/// girl by the same order, Yara on a tie, else Mei. Mei is the last resort even at 0: she is the trap, she writes to anyone.
+/// A cold girl never writes first (owner 2026-12-06): a cold Nika (papikBondToNika < Thresholds::edgeNika) or a cold Yara
+/// (papikBondToYara < Thresholds::edgeYara) is out of reach, and the day goes to the next girl by the same order. Mei is
+/// the last resort even at 0: she is the trap, she writes to anyone.
 [[nodiscard]] constexpr Route routeOf(const Bonds& b, bool talkedToYara = true) noexcept {
+    const bool yaraInReach = talkedToYara && b.papikBondToYara >= Thresholds::edgeYara;
     if (b.papikBondToNika < Thresholds::edgeNika) {
-        return talkedToYara && b.papikBondToYara >= b.papikBondToMei ? Route::YARA : Route::MEI;
+        return yaraInReach && b.papikBondToYara >= b.papikBondToMei ? Route::YARA : Route::MEI;
     }
     if (b.papikBondToMei > b.papikBondToNika && b.papikBondToMei > b.papikBondToYara) return Route::MEI;
-    if (talkedToYara && b.papikBondToYara > b.papikBondToNika) return Route::YARA;
+    if (yaraInReach && b.papikBondToYara > b.papikBondToNika) return Route::YARA;
     return Route::NIKA;
 }
 

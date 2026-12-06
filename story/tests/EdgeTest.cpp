@@ -223,7 +223,9 @@ TEST(Edge, TheRouteOfTheDayIsTheStrongestBond) {
         b.papikBondToMei = mei;
         return story::edge::routeOf(b);
     };
-    EXPECT_EQ(route(0, 0, 0), Route::YARA) << "a cold Nika: the tie goes to Yara (he talked to her)";
+    EXPECT_EQ(route(0, 1, 1), Route::YARA) << "a cold Nika: the tie goes to Yara (he talked to her, she is warm)";
+    EXPECT_EQ(route(0, 0, 0), Route::MEI) << "a cold Nika and a cold Yara: Mei, the last resort";
+    EXPECT_EQ(route(0, 2, 1), Route::YARA);
     EXPECT_EQ(route(3, 3, 3), Route::NIKA);
     EXPECT_EQ(route(2, 3, 3), Route::YARA);
     EXPECT_EQ(route(2, 2, 3), Route::MEI);
@@ -259,6 +261,7 @@ TEST(Edge, AColdNikaNeverGetsTheDay) {
                     const auto route = story::edge::routeOf(b, talked);
                     EXPECT_NE(route, Route::NIKA) << "nika " << nika << " yara " << yara << " mei " << mei << " talked " << talked;
                     if (!talked) EXPECT_NE(route, Route::YARA) << "he never talked to Yara";
+                    if (yara < story::Thresholds::edgeYara) EXPECT_NE(route, Route::YARA) << "a cold Yara, yara " << yara;
                 }
             }
         }
@@ -274,11 +277,36 @@ TEST(Edge, AColdNikaNeverGetsTheDay) {
     EXPECT_EQ(route(2, 3, true), Route::MEI);
     EXPECT_EQ(route(1, 1, false), Route::MEI) << "untalked Yara's bond does not block Mei";
     EXPECT_EQ(route(0, 0, false), Route::MEI) << "nobody else in reach: Mei, the trap, writes anyway";
+    EXPECT_EQ(route(0, 0, true), Route::MEI) << "a cold Yara is out of reach even on a tie with Mei";
 
     // the chapter itself on the coldest road
     const auto w = walk(&coldNikaEdge);
     EXPECT_EQ(gColdRoute, Route::MEI);
     for (const auto& l : w.allLines) EXPECT_FALSE(l.contains("Ника")) << "a cold Nika is in his day: " << l;
+}
+
+/// Owner 2026-12-06, the same rule for Yara: a cold Yara (papikBondToYara < Thresholds::edgeYara) never gets his good day,
+/// whatever Nika and Mei are and even though he talked to her; the day goes to Nika by the usual order, else Mei.
+TEST(Edge, AColdYaraNeverGetsTheDay) {
+    using story::edge::Route;
+    for (int nika = 0; nika <= 10; ++nika) {
+        for (int yara = -3; yara < story::Thresholds::edgeYara; ++yara) {
+            for (int mei = 0; mei <= 5; ++mei) {
+                story::Bonds b;
+                b.papikBondToNika = nika;
+                b.papikBondToYara = yara;
+                b.papikBondToMei = mei;
+                const auto route = story::edge::routeOf(b, true);
+                EXPECT_NE(route, Route::YARA) << "nika " << nika << " yara " << yara << " mei " << mei;
+                if (nika < story::Thresholds::edgeNika) EXPECT_EQ(route, Route::MEI) << "both cold: Mei, the last resort; mei " << mei;
+            }
+        }
+    }
+    // a warm Yara still wins a day she is strongest on
+    story::Bonds warm;
+    warm.papikBondToNika = story::Thresholds::edgeNika;
+    warm.papikBondToYara = story::Thresholds::edgeYara + 1;
+    EXPECT_EQ(story::edge::routeOf(warm, true), Route::YARA);
 }
 
 /// «ай, бля»: the same line and the same gesture in «Невидимка» (his hand on her) and in E.8 (his hand on the case).

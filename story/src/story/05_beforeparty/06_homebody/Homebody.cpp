@@ -197,6 +197,7 @@ Scene<> walkKiosk() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::walk_kiosk, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
+    co_await papik(Say { .text = "странно, что такому красавчику не дают.", .at = Point { 0.15f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.325f, 0.425f } });
     co_await barsuk(Say { .text = "у нас в пятницу корпоратив.", .at = Point { 0.15f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.325f, 0.425f } });
     co_await barsuk(Say { .text = "не иду. у меня пятница.", .at = Point { 0.1129f, 0.575f }, .join = true, .width = 0.22f, .tailAt = Point { 0.1625f, 0.15f } });
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::walk_seeds, .focus = { 0.72f, 0.38f }, .zoom = 1.25f });
@@ -248,7 +249,7 @@ Scene<> swingsNika() {
     co_await barsuk(Say { .text = "а чё она кулак подняла?", .at = Point { 0.84f, 0.32f }, .join = true, .width = 0.2f, .tailAt = Point { 0.84f, 0.1f } });
     co_await papik(Say { .text = "под памятник косит.", .at = Point { 0.16f, 0.82f }, .width = 0.22f, .tailAt = Point { 0.3f, 1.05f } });
     panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::homebody::yard_ask, .focus = { 0.5f, 0.35f }, .zoom = 1.4f });
-    co_await barsuk(Say { .text = "смешная.", .at = Point { 0.82f, 0.1f }, .tailAt = Point { 0.62f, 0.22f } });
+    co_await barsuk(Say { .text = "смешная.", .at = Point { 0.82f, 0.1f }, .width = 0.325f, .tailAt = Point { 0.62f, 0.22f } });
     co_await barsuk(Say { .text = "криво ж сфоткал.", .at = Point { 0.76f, 0.46f }, .join = true, .width = 0.3f, .tailAt = Point { 0.82f, 0.1f } });
     panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::homebody::yard_swings, .focus = { 0.69f, 0.45f }, .zoom = 2.f });
     co_await papik(Say { .text = "она так же сказала.", .at = Point { 0.25f, 0.78f }, .width = 0.35f, .tailAt = Point { 0.42f, 0.56f } });
@@ -264,8 +265,8 @@ Scene<> swingsNika() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::yard_swings, .focus = { 0.5f, 0.5f } });
-    co_await barsuk(Say { .text = "…в одежде.", .at = Point { 0.12f, 0.12f }, .tailAt = Point { 0.3f, 0.35f } });
-    co_await barsuk(Say { .text = "и тебе норм?", .at = Point { 0.12f, 0.55f }, .join = true, .tailAt = Point { 0.12f, 0.12f } });
+    co_await barsuk(Say { .text = "…в одежде.", .at = Point { 0.1375f, 0.125f }, .width = 0.225f, .tailAt = Point { 0.3f, 0.35f } });
+    co_await barsuk(Say { .text = "и тебе норм?", .at = Point { 0.125f, 0.375f }, .join = true, .width = 0.225f, .tailAt = Point { 0.1375f, 0.125f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::yard_answer, .focus = { 0.55f, 0.4f }, .zoom = 1.3f });
     co_await papik(Say { .text = "мне хорошо было.", .at = Point { 0.82f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.35f } });
     co_await barsuk(Say { .text = "ну ты даёшь, отшельник.", .at = Point { 0.15f, 0.8f }, .width = 0.25f, .tailAt = Point { -0.05f, 0.5f } });
@@ -479,7 +480,7 @@ Scene<> yaraOffer(Ledger& L) {
 Scene<> goodNight() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::gn_door, .focus = { 0.5f, 0.45f } });
-    co_await kuni(Say { .text = "Я спать. Не возись там долго, споки.", .at = Point { 0.8f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.52f, 0.42f } });
+    co_await kuni(Say { .text = "я спать, споки", .at = Point { 0.8f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.52f, 0.42f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::gn_door_surprised, .focus = { 0.42f, 0.35f }, .zoom = 1.5f, .ignoreValidationErrors = true });
     co_await beat();
 

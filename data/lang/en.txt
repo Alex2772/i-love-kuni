@@ -11740,8 +11740,8 @@ ru Будильник. На шесть. Сам.
 en Alarm. For six. Set it myself.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:482 kuni
-ru Я спать. Не возись там долго, споки.
-en I'm going to sleep. Don't mess around too long, g'nite.
+ru я спать, споки
+en off to bed, g'nite
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:496 kuni
 ru ты бы лучше с девушкой так лежал,

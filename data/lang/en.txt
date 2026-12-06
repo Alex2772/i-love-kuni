@@ -31832,8 +31832,8 @@ ru Kuni (настоящая)
 en Kuni (the real one)
 
 @! 99_endings/credits/Credits.cpp:107
-ru прогулка с Барсуком придумана на прогулке с Барсуком. надиктовано с телефона.
-en the walk with Barsuk was thought up on a walk with Barsuk. dictated from a phone.
+ru прогулка с Барсуком придумана реальным прототипом папика на прогулке с реальным прототипом Барсука. надиктовано с телефона.
+en the walk with Barsuk was thought up by the real-life Daddy on a walk with the real-life Barsuk. dictated from a phone.
 
 @! 99_endings/credits/Credits.cpp:107
 ru Third-party assets

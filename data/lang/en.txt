@@ -11471,295 +11471,299 @@ en you don't even eat them.
 ru дома не грызу. Варя не даёт.
 en not at home. Varya won't let me.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:200 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:200 papik
+ru странно, что такому красавчику не дают.
+en weird that nobody gives it up to a handsome guy like that.
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:201 barsuk
 ru у нас в пятницу корпоратив.
 en there's a work party on friday.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:201 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:202 barsuk
 ru не иду. у меня пятница.
 en not going. I've got friday.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:203 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:204 papik
 ru у тебя каждую неделю пятница.
 en you've got friday every week.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:205 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:206 barsuk
 ru вот.
 en see.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:206 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:207 barsuk
 ru и чтоб так и было.
 en and let it stay that way.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:214 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:215 barsuk
 ru у нас Тёмыч уволился. в Питер.
 en Tyoma quit at our place. moved to Piter.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:215 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:216 barsuk
 ru третий за год.
 en third one this year.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:217 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:218 barsuk
 ru в пятницу: мы с Варей.
 en friday: me and Varya.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:218 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:219 barsuk
 ru Олька будет. Катька.
 en Olya's coming. Katya.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:219 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:220 barsuk
 ru и ты.
 en and you.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:223 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:224 papik
 ru я один.
 en I'm alone.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:225 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:226 barsuk
 ru пока.
 en for now.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:226 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:227 barsuk
 ru в позапрошлом году человек пятнадцать было.
 en the year before last there were like fifteen people.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:228 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:229 papik
 ru разъезжаются.
 en people move away.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:230 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:231 barsuk
 ru ну.
 en yeah.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:231 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:232 barsuk
 ru о. качели. пошли посидим.
 en oh. swings. let's sit.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:238 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:239 barsuk
 ru ну чё. как Ника?
 en so. how's Nika?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:240 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:241 papik
 ru …нормально.
 en …fine.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:242 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:243 barsuk
 ru «нормально».
 en "fine".
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:243 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:244 barsuk
 ru фотку покажи. ты ж с телефоном, авиарежимщик.
 en show me a photo. you've got your phone, mr. airplane mode.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:247 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:248 barsuk
 ru о.
 en oh.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:248 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:249 barsuk
 ru а чё она кулак подняла?
 en why's she got her fist up?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:249 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:250 papik
 ru под памятник косит.
 en copying the monument.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:251 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:252 barsuk
 ru смешная.
 en she's funny.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:252 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:253 barsuk
 ru криво ж сфоткал.
 en crooked shot, though.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:254 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:255 papik
 ru она так же сказала.
 en that's what she said.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:258 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:259 barsuk
 ru вы поебались?
 en did you fuck?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:261 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:262 papik
 ru спали рядом. в одежде.
 en we slept side by side. dressed.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:267 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:268 barsuk
 ru …в одежде.
 en …dressed.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:268 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:269 barsuk
 ru и тебе норм?
 en and you're fine with that?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:270 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:271 papik
 ru мне хорошо было.
 en I felt good.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:271 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:272 barsuk
 ru ну ты даёшь, отшельник.
 en well damn, hermit.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:366 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:367 barsuk
 ru ты ж не свалишь туда, а?
 en you're not gonna move there, are you?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:369 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:370 barsuk
 ru …честно хоть.
 en …honest, at least.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:386 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:387 kuni
 ru Боже, я сижу и жду, как собака.
 en goddammit. sitting here waiting like a dog.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:388
+@ 05_beforeparty/06_homebody/Homebody.cpp:389
 ru ты где
 en where are you
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:388
+@ 05_beforeparty/06_homebody/Homebody.cpp:389
 ru приходи уже
 en get your ass over here already
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:388
+@ 05_beforeparty/06_homebody/Homebody.cpp:389
 ru не доставлено
 en not delivered
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:395 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:396 kuni
 ru Он вернётся. Пока возвращается.
 en he'll come back. eventually.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:396 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:397 kuni
 ru А потом — нет.
 en until he doesn't.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:398 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:399 kuni
 ru Мир без него — это просто пустой дом.
 en without him it's just... an empty house.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:405 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:406 barsuk
 ru холодно, бля.
 en fucking cold.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:406 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:407 papik
 ru ты сам вытащил.
 en you dragged me out yourself.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:407 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:408 barsuk
 ru и ещё вытащу.
 en and I'll do it again.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:410 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:411 barsuk
 ru в пятницу шоб пришёл на тусич!
 en come to the party on friday, y'hear!
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:412 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:413 papik
 ru буду.
 en I'll be there.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:422 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:423 papik
 ru десять. бля.
 en ten o'clock. shit.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:426
+@ 05_beforeparty/06_homebody/Homebody.cpp:427
 ru 23:06
 en 23:06
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:426
+@ 05_beforeparty/06_homebody/Homebody.cpp:427
 ru ну и ладно
 en fine then
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:426 choice
+@ 05_beforeparty/06_homebody/Homebody.cpp:427 choice
 ru «я дома. гуляли с барсуком.»
 en «I'm home. went for a walk with barsuk.»
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:426 choice
+@ 05_beforeparty/06_homebody/Homebody.cpp:427 choice
 ru «прости. больше так не пропаду.»
 en «sorry. I won't vanish like that again.»
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:426
+@ 05_beforeparty/06_homebody/Homebody.cpp:427
 ru я дома. гуляли с барсуком.
 en I'm home. went for a walk with barsuk.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:426
+@ 05_beforeparty/06_homebody/Homebody.cpp:427
 ru я уж думала, ты там навсегда остался. чай будешь?
 en i was starting to think you moved in there. tea?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:440
+@ 05_beforeparty/06_homebody/Homebody.cpp:441
 ru FAILED migration_42
 en FAILED migration_42
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:440
+@ 05_beforeparty/06_homebody/Homebody.cpp:441
 ru 3 failed, 409 passed
 en 3 failed, 409 passed
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:441 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:442 papik
 ru так. миграция.
 en right. the migration.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:443
+@ 05_beforeparty/06_homebody/Homebody.cpp:444
 ru 412 passed
 en 412 passed
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:443
+@ 05_beforeparty/06_homebody/Homebody.cpp:444
 ru $ git push
 en $ git push
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:455
+@ 05_beforeparty/06_homebody/Homebody.cpp:456
 ru помнишь, обещала взять тебя в качалку?
 en remember i promised to take you to the gym?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:455
+@ 05_beforeparty/06_homebody/Homebody.cpp:456
 ru завтра в 7. у остановки, над аптекой. пойдёшь?
 en tomorrow at 7. by the bus stop, above the pharmacy. you in?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:455
+@ 05_beforeparty/06_homebody/Homebody.cpp:456
 ru не хочешь — так и скажи. я спрашиваю, а не записываю.
 en if you don't want to, just say so. i'm asking, not signing you up.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:456 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:457 papik
 ru В семь утра. Добровольно.
 en Seven a.m. Voluntarily.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:456 choice
+@ 05_beforeparty/06_homebody/Homebody.cpp:457 choice
 ru «давай. буду в семь»
 en “sure. i'll be there at seven”
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:456 choice
+@ 05_beforeparty/06_homebody/Homebody.cpp:457 choice
 ru «не, качалка — это не моё. спасибо, что позвала»
 en “nah, the gym's not my thing. thanks for asking me”
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:464
+@ 05_beforeparty/06_homebody/Homebody.cpp:465
 ru давай. буду в семь
 en sure. i'll be there at seven
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:464
+@ 05_beforeparty/06_homebody/Homebody.cpp:465
 ru принято. будешь блины подавать. для начала.
 en deal. you'll hand me the plates. for starters.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:469 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:470 papik
 ru Будильник. На шесть. Сам.
 en Alarm. For six. Set it myself.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:482 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:483 kuni
 ru я спать, споки
 en off to bed, g'nite
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:496 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:497 kuni
 ru ты бы лучше с девушкой так лежал,
 en you should lie with a girl like that,
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:497 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:498 kuni
 ru как со своим ноутом~
 en not with your laptop~
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:499 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:500 papik
 ru ага.
 en yeah.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:500 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:501 papik
 ru пиздуй в свою комнату, хуйня усатая.
 en fuck off to your room, you whiskered little shit.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:507 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:508 kuni
 ru И да — хуйня усатая тебя любит~
 en Oh and — your whiskered little shit loves you~
 
@@ -14151,19 +14155,19 @@ en they sell single visits too. no wriggling out.
 ru разовое не сгорит. в четверг в семь
 en a one-off doesn't expire. thursday at seven
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:464
+@ 05_beforeparty/06_homebody/Homebody.cpp:465
 ru не, качалка — это не моё. спасибо, что позвала
 en nah, the gym's not my thing. thanks for asking me
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:464
+@ 05_beforeparty/06_homebody/Homebody.cpp:465
 ru ок. честно — это я ценю.
 en ok. honest — i like that.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:464
+@ 05_beforeparty/06_homebody/Homebody.cpp:465
 ru передумаешь — я там по утрам. спокойной.
 en change your mind — i'm there every morning. night.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:469 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:470 papik
 ru «Спрашиваю, а не записываю». Надо же.
 en “Asking, not signing you up.” Huh.
 
@@ -14175,7 +14179,7 @@ en for tea
 ru прогресс
 en progress
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:426
+@ 05_beforeparty/06_homebody/Homebody.cpp:427
 ru прости. больше так не пропаду.
 en sorry. I won't vanish like that again.
 
@@ -14259,83 +14263,83 @@ en first word all day.
 ru понедельник. вторник. какая разница.
 en monday. tuesday. what's the difference.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:278 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:279 barsuk
 ru а москвичка твоя? звала ж.
 en and your Moscow girl? she invited you, right?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:280 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:281 papik
 ru звала.
 en she did.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:281 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:282 papik
 ru не поехал.
 en I didn't go.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:283 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:284 barsuk
 ru ссышь?
 en scared?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:287 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:288 papik
 ru …ссу.
 en …I am.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:289 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:290 barsuk
 ru я тоже ссу.
 en I'm scared too.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:290 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:291 barsuk
 ru всего.
 en of everything.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:294 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:295 barsuk
 ru напиши ей хоть.
 en at least text her.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:295 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:296 papik
 ru телефон в авиарежиме.
 en phone's in airplane mode.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:296 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:297 barsuk
 ru жук.
 en sly bastard.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:298 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:299 papik
 ru напишу.
 en I will.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:299 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:300 barsuk
 ru сегодня.
 en today.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:366 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:367 barsuk
 ru ты ж не запрёшься опять, а?
 en you won't lock yourself in again, right?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:368 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:369 papik
 ru постараюсь.
 en I'll try.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:369 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:370 barsuk
 ru не «постараюсь».
 en not "I'll try".
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:375 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:376 papik
 ru выйду.
 en I'll go out.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:376 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:377 barsuk
 ru куда?
 en where?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:378 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:379 papik
 ru на качели. сам.
 en to the swings. on my own.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:379 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:380 barsuk
 ru ну-ну.
 en yeah, sure.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:422 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:423 papik
 ru ой.
 en oops.
 
@@ -19939,87 +19943,87 @@ en and i don't know. honestly.
 ru вот и хожу сюда. тут всё понятно: поднял — молодец.
 en so i come here. everything's clear here: lifted it, good job.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:334 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:335 barsuk
 ru а Куня твоя как?
 en and how's your Kuni?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:336 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:337 papik
 ru нормально. ругается.
 en fine. she scolds me.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:338 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:339 barsuk
 ru а из дома ты когда выходил?
 en and when did you last leave the house?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:339 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:340 barsuk
 ru не ко мне.
 en not to my place.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:345 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:346 papik
 ru …не помню.
 en …I don't remember.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:348 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:349 barsuk
 ru поэтому качели.
 en hence the swings.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:352 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:353 barsuk
 ru Куня твоя тебя хоть гулять гонит?
 en does your Kuni at least chase you outside?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:353 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:354 papik
 ru гонит. спать.
 en she chases me. to bed.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:354 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:355 barsuk
 ru во. даже она.
 en see. even she does.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:356 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:357 papik
 ru …ага.
 en …yeah.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:357 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:358 barsuk
 ru а я — гулять.
 en and I chase you outside.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:306 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:307 barsuk
 ru а та, с гаража? Ирка говорила.
 en and the one from the garage? Ira told me.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:309 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:310 papik
 ru гараж у Валеры берёт. мастерскую.
 en she's taking Valera's garage. for a workshop.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:315 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:316 papik
 ru а я чё.
 en what about me.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:317 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:318 barsuk
 ru вот именно.
 en exactly.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:318 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:319 barsuk
 ru а ты чё?
 en so what about you?
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:322 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:323 barsuk
 ru гараж — это ж руками.
 en a garage — that's with your hands.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:323 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:324 papik
 ru у меня тоже руки.
 en I've got hands too.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:324 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:325 barsuk
 ru клавиатура не считается.
 en a keyboard doesn't count.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:326 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:327 papik
 ru …считается.
 en …it counts.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:327 barsuk
+@ 05_beforeparty/06_homebody/Homebody.cpp:328 barsuk
 ru вот и сходи. посмотри, как руками.
 en so go. see what hands are for.
 
@@ -20707,7 +20711,7 @@ en yara went back to law school. talking to her parents again.
 ru шлемы — по выходным, у меня в кружке.
 en helmets on weekends, at my shop.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:309 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:310 papik
 ru думает. на юрфак вернуться или гараж.
 en thinking. back to law school or the garage.
 

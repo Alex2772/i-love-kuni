@@ -55,3 +55,11 @@ KN_SANDBOX(edge_yara_romance) {
     co_await story::edgeOfContext(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
                                   story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
 }
+
+/// All side girls cold (owner 2026-12-06): his good day is his alone; he holds her, and at 23:47 only Barsuk writes.
+KN_SANDBOX(edge_alone_romance) {
+    story::Ledger L;
+    L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
+    co_await story::edgeOfContext(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
+                                  story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
+}

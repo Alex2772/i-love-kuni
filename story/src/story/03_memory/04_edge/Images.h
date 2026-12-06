@@ -144,5 +144,10 @@ KN_IMAGE(bell_fist);          // the bell in her fist
 KN_IMAGE(choker_touch);       // her fingers at the clasp of the choker
 KN_IMAGE(diary_night_pen);    // its right page and the pencil close: the second try in Edge
 KN_IMAGE(fans);
+// the alone day (route ALONE: nobody writes first, owner 2026-12-06)
+KN_IMAGE(alone_out);          // E.3: he steps out of his block into the sunny yard, alone
+KN_IMAGE(alone_coffee);       // E.3: a takeaway coffee at the yard kiosk, the first sip
+KN_IMAGE(alone_birches);      // E.6: he walks the birch alley with the cup, looking up
+KN_IMAGE(alone_bench);        // E.6: on the back of a bench, his photo of the sky on the phone
 
 }   // namespace story::img::edge

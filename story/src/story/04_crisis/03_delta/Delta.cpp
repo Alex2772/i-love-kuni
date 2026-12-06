@@ -67,6 +67,7 @@ Screen herMessage(edge::Route route) {
         case edge::Route::NIKA: return screens7::messenger("Ника", { { "Ника", "до сих пор улыбаюсь с того дня)" }, { "Ника", "когда повторим?" } });
         case edge::Route::YARA: return screens7::messenger("Яра", { { "Яра", "шлем почти готов" }, { "Яра", "зайдёшь вечером глянуть?" } });
         case edge::Route::MEI: return screens7::messenger("Мэй", { { "Мэй", "хочу снова услышать твой голос" }, { "Мэй", "созвонимся вечером?" } });
+        case edge::Route::ALONE: return screens7::messenger("Барсук", { { "Барсук", "глянь, это ж ты за кодом" }, { "Барсук", "ахахах" } });   // nobody from his day: Barsuk, about nothing (owner 2026-12-06)
     }
     return screens7::chat({}, 4);
 }
@@ -86,7 +87,8 @@ Scene<> nextDay(const Ledger& L, edge::Route route) {
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch6::work, .focus = { 0.5f, 0.42f } });
     // «Утром»: IRL two minutes later is the golden morning of e_monitor_morning, «днём» read as a sunset jump (full-w6-F p19)
-    co_await narrate("Утром. Он в кабинете, переписывается с кем-то и улыбается в экран. Опять с ней.", Point { 0.175f, 0.45f }, 0.275f);   // four lines, not six (full-w8-F)
+    const bool alone = route == edge::Route::ALONE;   // his day was his alone: no «она» to be jealous of (owner 2026-12-06)
+    co_await narrate(alone ? "Утром. Он в кабинете, переписывается с кем-то и улыбается в экран." : "Утром. Он в кабинете, переписывается с кем-то и улыбается в экран. Опять с ней.", Point { 0.175f, 0.45f }, 0.275f);   // four lines, not six (full-w8-F)
     // what he smiles at, over his shoulder: the jealousy shown, not told
     panel({ .rect = { 0.5f, 0.3f, 0.5f, 0.28f }, .bg = img::ch6::work, .focus = { 0.3426f, 0.7006f }, .zoom = 3.4991f });
     screen(herMessage(route)); screenArea({ 0.2921f, 0.5806f, 0.159f, 0.1987f });
@@ -95,8 +97,14 @@ Scene<> nextDay(const Ledger& L, edge::Route route) {
     panel({ .rect = { 0, 0.3f, 0.5f, 0.28f }, .bg = img::ch6::delta_day, .focus = { 0.4873f, 0.3129f }, .zoom = 2.6746f });
     // co_await narrate("Она сама не своя. Внешне — ничего.", Point { 0.22f, 0.14f }, 0.4f);
     panel({ .rect = { 0, 0.58f, 1, 0.18f }, .bg = img::ch6::delta_day, .focus = { 0.4793f, 0.3042f }, .zoom = 1.8287f });
-    co_await kuni(Say { .text = "это она ему пишет?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8487f, 0.3f }, .tailAt = Point { 0.6964f, 0.501f } });   // clearly above the tall cloud on the left, read first (layout pass 1)
-    co_await kuni(Say { .text = "а если бы я была ей, он бы и меня так же переделал?", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.525f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.45f } });
+    if (alone) {
+        // only Barsuk: her paranoia goes past jealousy (ask_plot_coauthor_kuni 2026-12-06, her wording cut to two clouds)
+        co_await kuni(Say { .text = "он улыбается. пусть улыбается.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8487f, 0.3f }, .tailAt = Point { 0.6964f, 0.501f } });
+        co_await kuni(Say { .text = "я просто хочу знать — кому именно он улыбнётся, когда меня не станет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.525f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.45f } });
+    } else {
+        co_await kuni(Say { .text = "это она ему пишет?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8487f, 0.3f }, .tailAt = Point { 0.6964f, 0.501f } });   // clearly above the tall cloud on the left, read first (layout pass 1)
+        co_await kuni(Say { .text = "а если бы я была ей, он бы и меня так же переделал?", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.525f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.45f } });
+    }
     // last night at the mirror, in sepia: the euphoria, gone (never said what it was)
     panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = montage(img::ch6::delta_reflection_languid), .focus = { 0.4734f, 0.3177f }, .zoom = 1.3375f, .tone = Tone::SEPIA });
     // co_await narrate("Вчерашняя ночь.", Point { 0.85f, 0.15f });
@@ -310,6 +318,12 @@ KN_SANDBOX(ch6_delta) {
     auto L = story::ch6SandboxLedger();
     L.apply(story::KuniDied {});   // «забыть» decided it, as chapter6() does
     co_await story::ch6Delta(L, story::edge::Route::NIKA);
+}
+
+KN_SANDBOX(ch6_delta_alone) {   // his good day was his alone (all side girls cold): Barsuk writes, no «опять с ней»
+    auto L = story::ch6SandboxLedger();
+    L.apply(story::KuniDied {});
+    co_await story::ch6Delta(L, story::edge::Route::ALONE);
 }
 
 KN_SANDBOX(ch6_delta_pink) {   // the cabinet's pink ends kept: every picture of her goes through its _pink twin

@@ -15,23 +15,26 @@ namespace story {
 namespace edge {
 
 /// With whom his day goes: the strongest of the three bonds (a tie goes to Nika, then Yara). Mei wins only by being
-/// strictly ahead of both: she is the trap, not the default (unless nobody else is in reach: see routeOf).
-enum class Route { NIKA, YARA, MEI };
+/// strictly ahead of both: she is the trap, not the default. ALONE: nobody writes first, and for once he goes out by
+/// himself (owner 2026-12-06).
+enum class Route { NIKA, YARA, MEI, ALONE };
 
 /// `talkedToYara`: Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA; without it her day is never his.
 /// A cold girl never writes first (owner 2026-12-06): a cold Nika (papikBondToNika < Thresholds::edgeNika) or a cold Yara
-/// (papikBondToYara < Thresholds::edgeYara) is out of reach, and the day goes to the next girl by the same order. Mei is
-/// the last resort even at 0: she is the trap, she writes to anyone.
+/// (papikBondToYara < Thresholds::edgeYara) is out of reach, and the day goes to the next girl by the same order. Mei
+/// writes to anyone with a bond above 0 (MeiSilence clamps it to 0); when all three are cold, his good day is his alone.
 [[nodiscard]] constexpr Route routeOf(const Bonds& b, bool talkedToYara = true) noexcept {
+    const bool nikaInReach = b.papikBondToNika >= Thresholds::edgeNika;
     const bool yaraInReach = talkedToYara && b.papikBondToYara >= Thresholds::edgeYara;
-    if (b.papikBondToNika < Thresholds::edgeNika) {
+    const bool meiInReach = b.papikBondToMei > 0;
+    if (!nikaInReach && !yaraInReach && !meiInReach) return Route::ALONE;
+    if (!nikaInReach) {
         return yaraInReach && b.papikBondToYara >= b.papikBondToMei ? Route::YARA : Route::MEI;
     }
     if (b.papikBondToMei > b.papikBondToNika && b.papikBondToMei > b.papikBondToYara) return Route::MEI;
     if (yaraInReach && b.papikBondToYara > b.papikBondToNika) return Route::YARA;
     return Route::NIKA;
 }
-
 
 // E.10а: he saw the logs and understood what the loop is like from the inside. «Он это запомнит.»
 struct LoopHeld {

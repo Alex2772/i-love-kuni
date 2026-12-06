@@ -195,6 +195,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
             case edge::Route::NIKA: screen(sc::phone("23:47", { { "nika", "дошёл?)" } })); screenArea({ 0.5152f, 0.4256f, 0.3939f, 0.7506f }); break;
             case edge::Route::YARA: screen(sc::phone("23:47", { { "Яра", "спасибо за день" } })); break;
             case edge::Route::MEI: screen(sc::phone("23:47", { { "Мэй", "спасибо за день)" } })); break;
+            case edge::Route::ALONE: screen(sc::phone("23:47", { { "Барсук", "в субботу катка?" } })); break;   // nobody from his day: only Barsuk, about nothing
         }
         co_await sfx("вжжж", Point { 0.32f, 0.42f });   // in: at 0.2, 0.3 it ran off the page left and over the seam (layout pass 2); over the phone on the floor, not on the cat (reader review w1 E)
 

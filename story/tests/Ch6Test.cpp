@@ -175,6 +175,8 @@ TEST(Ch6, CrisisJabNamesTheRoutesGirl) {
     const auto mei = crisisLines(story::edge::Route::MEI);
     EXPECT_FALSE(mentions(mei, "москвич"));
     EXPECT_TRUE(mentions(mei, "видео"));
+    const auto alone = crisisLines(story::edge::Route::ALONE);   // his day was his alone (owner 2026-12-06)
+    for (const char* girl : { "москвич", "Ярой", "видео-свидания" }) EXPECT_FALSE(mentions(alone, girl)) << girl;
 }
 
 namespace {

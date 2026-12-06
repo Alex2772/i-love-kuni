@@ -74,6 +74,7 @@ AString jab(edge::Route route) {
         case edge::Route::NIKA: return "ну как, москвичка тебя ещё не бросила? или ты ей надоел раньше?";
         case edge::Route::YARA: return "накатал с Ярой вчера лишних километров? смотри, мотор не перегрей.";
         case edge::Route::MEI: return "экран не треснул от вчерашнего видео-свидания?";   // her line cut to the balloon: the rest ran over «я шучу~»
+        case edge::Route::ALONE: return "ну чё, воронам в парке анекдоты травил?";   // he walked alone (ask_plot_coauthor_kuni 2026-12-06, her first sentence)
     }
     return {};
 }
@@ -162,6 +163,11 @@ KN_SANDBOX(ch6_crisis_yara) {
 KN_SANDBOX(ch6_crisis_mei) {
     story::Ledger L;
     co_await story::ch6Crisis(L, story::edge::Route::MEI);
+}
+
+KN_SANDBOX(ch6_crisis_alone) {
+    story::Ledger L;
+    co_await story::ch6Crisis(L, story::edge::Route::ALONE);
 }
 
 /// `witnessWorld`: Irina comes with a pie.

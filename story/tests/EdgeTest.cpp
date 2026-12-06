@@ -224,7 +224,8 @@ TEST(Edge, TheRouteOfTheDayIsTheStrongestBond) {
         return story::edge::routeOf(b);
     };
     EXPECT_EQ(route(0, 1, 1), Route::YARA) << "a cold Nika: the tie goes to Yara (he talked to her, she is warm)";
-    EXPECT_EQ(route(0, 0, 0), Route::MEI) << "a cold Nika and a cold Yara: Mei, the last resort";
+    EXPECT_EQ(route(0, 0, 1), Route::MEI) << "a cold Nika and a cold Yara: Mei, the last resort, while her bond is above 0";
+    EXPECT_EQ(route(0, 0, 0), Route::ALONE) << "all three cold: nobody writes first, he goes out alone (owner 2026-12-06)";
     EXPECT_EQ(route(0, 2, 1), Route::YARA);
     EXPECT_EQ(route(3, 3, 3), Route::NIKA);
     EXPECT_EQ(route(2, 3, 3), Route::YARA);
@@ -236,8 +237,8 @@ namespace {
 
 story::edge::Route gColdRoute = story::edge::Route::NIKA;
 
-/// The coldest road to the edge day: Nika at 0 (Barsuk forwarded her, «а зачем ты мне это рассказываешь?»), Mei never
-/// answered, Yara never talked to.
+/// The coldest road to the edge day: Nika at 0 (Barsuk forwarded her, «а зачем ты мне это рассказываешь?»), Mei at 0
+/// (never answered), Yara never talked to: his good day is his alone.
 kn::Scene<> coldNikaEdge() {
     story::Ledger L;
     const auto r = co_await story::edgeOfContext(L, story::Inv3Result {}, story::Ch5Result {});
@@ -262,6 +263,8 @@ TEST(Edge, AColdNikaNeverGetsTheDay) {
                     EXPECT_NE(route, Route::NIKA) << "nika " << nika << " yara " << yara << " mei " << mei << " talked " << talked;
                     if (!talked) EXPECT_NE(route, Route::YARA) << "he never talked to Yara";
                     if (yara < story::Thresholds::edgeYara) EXPECT_NE(route, Route::YARA) << "a cold Yara, yara " << yara;
+                    const bool yaraCold = !talked || yara < story::Thresholds::edgeYara;
+                    EXPECT_EQ(route == Route::ALONE, yaraCold && mei == 0) << "alone exactly when Yara and Mei are cold too; yara " << yara << " mei " << mei << " talked " << talked;
                 }
             }
         }
@@ -276,12 +279,14 @@ TEST(Edge, AColdNikaNeverGetsTheDay) {
     EXPECT_EQ(route(2, 2, true), Route::YARA);
     EXPECT_EQ(route(2, 3, true), Route::MEI);
     EXPECT_EQ(route(1, 1, false), Route::MEI) << "untalked Yara's bond does not block Mei";
-    EXPECT_EQ(route(0, 0, false), Route::MEI) << "nobody else in reach: Mei, the trap, writes anyway";
-    EXPECT_EQ(route(0, 0, true), Route::MEI) << "a cold Yara is out of reach even on a tie with Mei";
+    EXPECT_EQ(route(0, 1, false), Route::MEI) << "nobody else in reach: Mei, the trap, writes while her bond is above 0";
+    EXPECT_EQ(route(0, 1, true), Route::MEI) << "a cold Yara is out of reach even when Mei is barely warm";
+    EXPECT_EQ(route(0, 0, false), Route::ALONE) << "Mei at 0 (MeiSilence clamps her there) does not write either";
+    EXPECT_EQ(route(0, 0, true), Route::ALONE);
 
     // the chapter itself on the coldest road
     const auto w = walk(&coldNikaEdge);
-    EXPECT_EQ(gColdRoute, Route::MEI);
+    EXPECT_EQ(gColdRoute, Route::ALONE);
     for (const auto& l : w.allLines) EXPECT_FALSE(l.contains("Ника")) << "a cold Nika is in his day: " << l;
 }
 
@@ -298,7 +303,7 @@ TEST(Edge, AColdYaraNeverGetsTheDay) {
                 b.papikBondToMei = mei;
                 const auto route = story::edge::routeOf(b, true);
                 EXPECT_NE(route, Route::YARA) << "nika " << nika << " yara " << yara << " mei " << mei;
-                if (nika < story::Thresholds::edgeNika) EXPECT_EQ(route, Route::MEI) << "both cold: Mei, the last resort; mei " << mei;
+                if (nika < story::Thresholds::edgeNika) EXPECT_EQ(route, mei > 0 ? Route::MEI : Route::ALONE) << "both cold: Mei, the last resort, or nobody; mei " << mei;
             }
         }
     }
@@ -536,7 +541,8 @@ TEST(Edge, BothBranchesRestartLikeHerFirstLaunchAndWriteTheFix) {
 /// the low one fixes the code and nothing more: no hug, no word to her, «ну, починил же».
 TEST(Edge, TheHighBranchTurnsHisDayFaceDownAndTheLowOneOnlyFixes) {
     using story::edge::Route;
-    for (const auto& [route, from] : { std::pair { Route::NIKA, "nika: " }, std::pair { Route::YARA, "Яра: " }, std::pair { Route::MEI, "Мэй: " } }) {
+    for (const auto& [route, from] : { std::pair { Route::NIKA, "nika: " }, std::pair { Route::YARA, "Яра: " }, std::pair { Route::MEI, "Мэй: " },
+                                       std::pair { Route::ALONE, "Барсук: " } }) {
         const auto s = branch(true, route);
         EXPECT_TRUE(s.shown(from)) << "on the floor the girl of his route writes: " << from;
         EXPECT_TRUE(s.bgs.count("03_memory/04_edge/remorse_floor_phone_close") && s.bgs.count("03_memory/04_edge/remorse_floor_laptop"));
@@ -548,6 +554,51 @@ TEST(Edge, TheHighBranchTurnsHisDayFaceDownAndTheLowOneOnlyFixes) {
     EXPECT_FALSE(low.bgs.count("03_memory/04_edge/remorse_floor_phone_close"));
     ASSERT_FALSE(low.lines.empty());
     EXPECT_EQ(low.lines.back(), "ну, починил же.");
+}
+
+namespace {
+
+/// The alone road (owner 2026-12-06): all side girls cold, the edge day, then the crisis and Delta's morning after the
+/// mirror, up to her command at his laptop.
+kn::Scene<> aloneRoad() {
+    story::Ledger L;
+    const auto edge = co_await story::edgeOfContext(L, story::Inv3Result {}, story::Ch5Result {});
+    EXPECT_EQ(edge.route, story::edge::Route::ALONE);
+    co_await story::ch6Crisis(L, edge.route);
+    co_await story::ch6Delta(L, edge.route);
+}
+
+}   // namespace
+
+/// Owner 2026-12-06: when every side girl is cold his good day is spent alone, and from the edge day through Delta's
+/// morning nobody names a girl he was with: no «Ника/Яра/Мэй» writing him, no «москвичка», no «опять с ней», no Kuni
+/// asking «это она ему пишет?». Only Barsuk writes, about nothing.
+TEST(Edge, TheAloneRoadNamesNoGirl) {
+    std::vector<std::string> texts;
+    kn::Director d;
+    auto r = d.start(&aloneRoad);
+    bool barsuk = false;
+    for (size_t guard = 0; guard < 20'000; ++guard) {
+        const auto atCommand = std::ranges::any_of(d.page().panels, [](const kn::Panel& p) { return std::string(p.bg).find("delta_study") != std::string::npos; });
+        if (atCommand) break;
+        for (const auto& p : d.page().panels) {
+            for (const auto& b : p.bubbles) texts.push_back(std::string(b.text));
+            if (!p.screen) continue;
+            for (const auto& n : p.screen->notifications) {
+                texts.push_back(std::string(n.from) + ": " + std::string(n.text));
+                barsuk |= n.from == "Барсук";
+            }
+        }
+        if (r.wait == kn::Wait::CLICK) r = d.advance();
+        else if (r.wait == kn::Wait::CHOICE) r = d.choose(0);
+        else break;
+    }
+    EXPECT_TRUE(barsuk) << "on the alone road only Barsuk writes him";
+    for (const auto& t : texts) {
+        for (const char* girl : { "Ника", "nika", "Нике", "Яра", "Ярой", "Мэй", "москвич", "с ней", "она ему пишет", "я была ей" }) {
+            EXPECT_EQ(t.find(girl), std::string::npos) << "the alone road names a girl («" << girl << "»): " << t;
+        }
+    }
 }
 
 /// The disk: the movie takes exactly what was free, the diary gets 0 Б, `rm` gives the movie's size back. Every screen

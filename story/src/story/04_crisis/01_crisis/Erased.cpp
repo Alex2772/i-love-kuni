@@ -62,13 +62,15 @@ Scene<> confessed(const Ledger& L, edge::Route route) {
         case edge::Route::NIKA: co_await papik(name("Нике город по видео показывал")); break;   // by video, as in ch5 (they never meet before ch7); «С НИКОЙ» in caps read «ни с кой» (full-w7-E2), so no preposition first
         case edge::Route::YARA: co_await papik(Say { .text = "с Ярой", .at = Point { 0.3f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.27f } }); break;   // nearer his mouth: the tail ran over his chest (layout pass 1)
         case edge::Route::MEI: co_await papik(name("с Мэй. по видео.")); break;
+        case edge::Route::ALONE: co_await papik(name("один. просто гулял.")); break;
     }
     // her face from the side as she takes the name in: the diary close-up was the frame of the «ела?» page (full-w6-E2)
     {
         const auto f = sideFace();
         panel({ .rect = { 0.4f, 0.55f, 0.6f, 0.45f }, .bg = f.bg, .focus = f.focus, .zoom = f.zoom });
     }
-    co_await kuni(Say { .text = "…а. хорошо, что не один.", .at = Point { 0.72f, 0.84f }, .tailAt = Point { 0.56f, 0.62f } });
+    // alone, she lets him off the same way (ask_plot_coauthor_kuni 2026-12-06, the end of her answer)
+    co_await kuni(Say { .text = route == edge::Route::ALONE ? "…рада, что тебе было норм. правда." : "…а. хорошо, что не один.", .at = Point { 0.72f, 0.84f }, .tailAt = Point { 0.56f, 0.62f } });
     // the ears down and the closed diary on a frame of their own (reader review w1 E: told over the open-diary still)
     // the ears drawn down (w2 E #18), the gloom over them and the page corner in her fingers (full-w7-E2: the diary hugged shut)
     panel({ .rect = { 0, 0.55f, 0.4f, 0.45f }, .bg = img::crisis::stairs_ears_down_gloom, .focus = { 0.45f, 0.5f }, .zoom = 1.2f });

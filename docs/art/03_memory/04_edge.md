@@ -880,6 +880,65 @@ E.3, первый кадр: барахолка, ряды шлемов и мот�
 - papik: 0.50 0.40
 - time: day
 
+## Один: день в одиночку (автор 2026-12-06)
+
+Маршрут ALONE: все три девушки холодные, никто не пишет первым, и он впервые выходит гулять один. Не жалкий день, а
+тихий хороший: кофе навынос, двор, берёзы, фото неба. Город тот же, что у Ники и Яры (панельки, жёлтые берёзы,
+`walk_call_nika`), Папик IRL в своём уличном (`owner/papik-irl-out.png`), белые беспроводные наушники. Кадры — цепочкой:
+каждый следующий от предыдущего.
+
+### alone_out
+E.3, ALONE: он выходит из подъезда во двор, щурится на солнце. «когда я последний раз просто так выходил?»
+- purpose: он вышел один, просто так, и ему нормально
+- shows: он один; подъезд за спиной; солнце; наушники
+- gen: ref, 1216x832
+- world: irl
+- refs: walk_call_nika docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Bright autumn morning in the same district of grey panel apartment blocks with yellow birch trees as in the first image (only its style and buildings, NOT its street view). Three-quarter view from the side of the yard: on the LEFT half of the frame the wall of his panel block with its entrance (podyezd): a metal entrance door under a small concrete canopy, two concrete steps; the heavy door is swinging shut behind him. {PIRL} has just come down the steps, standing on the asphalt right of the door, alone, hands in the pockets of his open hoodie, white wireless earbuds in his ears, face tilted up to the sun, eyes squinting against the light, a small calm half-smile. On the right: the sunny yard, a birch, a bench, yellow leaves on the asphalt. Only ONE person in the picture, nothing in the foreground. {HANDS}
+- he: 0.69 0.28
+- avoid: 0.62 0.20 0.14 0.22
+- time: morning
+
+### alone_coffee
+E.3, ALONE: кофе навынос в окошке ларька во дворе; первый глоток. «…а вкусный.»
+- purpose: маленькая радость дня: кофе не из банки
+- shows: стаканчик кофе у него в руке; окошко ларька
+- needs: alone_out
+- gen: ref, 1216x832
+- world: irl
+- refs: alone_out docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} The same autumn morning, the same yard and panel blocks with yellow birches as in the first image, the same young man in the same clothes and earbuds. Medium shot: he stands at the small open service window of a little white coffee kiosk at the edge of the yard, holding a paper takeaway cup with a plastic lid in his RIGHT hand, taking the first careful sip, eyes half-closed, pleasantly surprised. Inside the kiosk window only a dark counter and a coffee machine, no people visible. Thin wisps of steam from the cup. Only ONE person in the picture. {HANDS}
+- he: 0.71 0.26
+- avoid: 0.56 0.14 0.24 0.30
+- time: morning
+
+### alone_birches
+E.6, ALONE: он идёт по аллее берёз со стаканчиком, листья падают, смотрит вверх. Немая панель.
+- purpose: тихий хороший день: идёт без цели, и это хорошо
+- shows: он один; аллея берёз; падающие листья; стаканчик
+- needs: alone_coffee
+- gen: ref, 1216x832
+- world: irl
+- refs: alone_coffee docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Midday, bright sun. A long path between two rows of tall yellow birch trees between the same grey panel blocks as in the first image. Wide shot from behind and a little to the side: the same young man in the same clothes and earbuds walks slowly and alone along the path, the same paper coffee cup in his RIGHT hand, his head tilted back, looking up at the golden leaves; a few yellow leaves fall around him. Calm, airy, lots of sky. Only ONE person in the picture. {HANDS}
+- he: 0.72 0.38
+- avoid: 0.66 0.30 0.12 0.16
+- time: day
+
+### alone_bench
+E.6, ALONE: он сидит на спинке лавочки во дворе и смотрит фото неба, которое снял; улыбается. Самый счастливый кадр
+его дня, дальше черновик Куне.
+- purpose: день удался; хочется кому-то показать
+- shows: он один на лавочке; телефон в руке; пустой стаканчик рядом
+- needs: alone_birches
+- gen: ref, 1216x832
+- world: irl
+- refs: alone_birches docs/characters/owner/papik-irl-out.png
+- prompt: {IRL} Afternoon, low warm sun, the same yard of grey panel blocks with yellow birches as in the first image. The same young man in the same clothes and white wireless earbuds sits alone on the backrest of a wooden bench, feet on the seat, looking down at the ONE phone in his LEFT hand with a quiet, content smile; the empty paper coffee cup stands on the bench beside him. The phone's back is towards the viewer. Only ONE person in the picture, nothing in the foreground. {HANDS} {IPHONE}
+- he: 0.77 0.17
+- avoid: 0.57 0.08 0.15 0.26
+- time: day
+
 ## Манга: вечер и диспетчер задач
 
 ### pc_hot

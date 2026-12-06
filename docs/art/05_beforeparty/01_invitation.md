@@ -32,13 +32,14 @@
 ### phone_hand
 IRL (гл. 7 после 7.1, гл. 8, эпилоги): его рука с телефоном. Фон — обычная квартира вечером, размыт (годится и для его
 однушки, и для квартиры Барсука). Экран пустой: сообщения рисует движок. Был кадром особняка — перерисован (QA 2026-11-12).
+2026-12-06: перерисован под iPhone 15 Pro (был вырез-«чёлка»): правка прежнего кадра, композиция та же, телефон теперь с Dynamic Island.
 Рука живая, тёплой кожи: серую «руку манекена» читатели не узнавали как его (ревью 2026-11-13).
 - gen: ref, 1216x832
 - world: irl
 - refs: 03_memory/04_edge/phone_bed docs/locations/apartment/apartment.webp docs/characters/owner/papik-irl-full.png
-- prompt: {IRL7} The same black smartphone as in the first image, held upright in the centre of the frame in the same place and size by his LEFT hand, screen facing the viewer straight-on, {BLANKSCREEN}. The hand is a living human hand with natural warm light skin, the same skin tone as the young man in the third image, with soft warm shading and visible knuckles and nails, a silver wristwatch on the wrist: NOT grey, NOT white plastic, NOT a mannequin, NOT a glove. Behind it, out of focus: an ordinary small modern flat in the evening, cold bluish light from a monitor and a warm lamp somewhere behind, a sofa and a window with city lights. {HANDS} {NOTEXT} {IPHONE}
+- prompt: {IRL7} The same black smartphone as in the first image, held upright in the centre of the frame in the same place and size by his LEFT hand, screen facing the viewer straight-on, {BLANKSCREEN}. The hand is a living human hand with natural warm light skin, the same skin tone as the young man in the third image, with soft warm shading and visible knuckles and nails, a silver wristwatch on the wrist: NOT grey, NOT white plastic, NOT a mannequin, NOT a glove. Behind it, out of focus: an ordinary small modern flat in the evening, cold bluish light from a monitor and a warm lamp somewhere behind, a sofa and a window with city lights. {HANDS} {NOTEXT} {IPHONE} (Dynamic Island pill, NOT a notch)
 - avoid: 0.41 0.15 0.20 0.62
-- screen: 0.428 0.195 0.167 0.53
+- screen: 0.42 0.17 0.172 0.568
 - time: night
 
 ### papik_face
@@ -323,7 +324,7 @@ The same frame later: the phone on the desk no longer glows (Portrait «…ла�
 - world: irl
 - prompt: Make the glass of the whole image look cracked like a shattered window: thin white fracture lines radiate over the whole picture from the centre, a few shards slightly displaced, colours slightly desaturated and a faint digital noise at the edges. Keep the content readable.
 - avoid: 0.41 0.15 0.20 0.62
-- screen: 0.428 0.195 0.167 0.53
+- screen: 0.42 0.17 0.172 0.568
 - time: none
 
 ### kuni_cold

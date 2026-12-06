@@ -84,7 +84,7 @@
 - prompt: {EDIT_STYLE} {KAWAII7} The same room in the warm late-afternoon light now: low golden sun from the window on the left lies across the desk. He has leaned far back in the chair with both hands behind his head, the headset pushed down around his neck, eyes half closed, a small tired satisfied smile. {HANDS} {NOTEXT}
 - shows: он откинулся, руки за головой, золотой свет
 - avoid: 0.24 0.36 0.10 0.14
-- papik: 0.29 0.44
+- papik: 0.33 0.43
 
 ### desk_noodles
 Понедельник вечером (кто не ездил в Москву): лапша из стаканчика за столом, мониторы, за окном темно.
@@ -270,7 +270,7 @@
 - prompt: {EDIT_STYLE} {KAWAII7} Change only his head and eyes: he turns his face to the RIGHT side of the picture and looks to the right, past the frame edge, where his friend sits on the next swing; the same plain curious face with raised eyebrows, not grinning. Everything else stays the same: his hair with the grey streak, beard, flannel shirt, hands on the chains, the playground, the light. {NOTEXT}
 - shows: Барсук спрашивает, смотрит вправо на друга
 - avoid: 0.30 0.10 0.30 0.35
-- barsuk: 0.50 0.27
+- barsuk: 0.43 0.30
 
 ### yard_answer
 Папик смотрит в песок, маленькая честная улыбка.
@@ -318,8 +318,8 @@
 - prompt: {IRL7} {KAWAII7} At night by the entrance door of a tall grey panel apartment block (the one at the end of the street of the first image), a single lamp over the steel entrance door with an intercom. {BARSUK} (second image) claps his big hand on the shoulder of {PAPIK_OUT} (third image), grinning again, already half turned to go, his other hand behind his back. The young man stands by the door with a small tired smile. Exactly two people, each with two hands. {HANDS} {NOTEXT}
 - shows: Барсук хлопает по плечу у подъезда
 - avoid: 0.36 0.17 0.12 0.18; 0.69 0.34 0.10 0.15
-- barsuk: 0.415 0.27
-- papik: 0.74 0.42
+- barsuk: 0.38 0.26
+- papik: 0.71 0.30
 
 ## Видеосвязь с Никой (маршрут Москвы, пн и ср ночью)
 
@@ -462,7 +462,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - refs: desk_day docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
 - prompt: {IRL7} {KAWAII7} The same small room as in the first image, grey early morning daylight through the window, the desk with the dark monitors in the background. In the bed in the foreground lies {PAPIK_IRL} (second image, third for the face), face down in the pillow, the blanket half off, one arm hanging off the bed towards the floor, asleep, his hair a mess. On the floor under his hand lies his phone ({IPHONE}) lying flat, screen up, buzzing: the screen is brightly lit and lights the floor boards and his hanging fingers around it with a cold glow, the screen itself plain bright white-blue with no text. The phone is clearly visible and the brightest spot of the picture. No cat, nobody else. {HANDS} {NOTEXT}
 - shows: он спит, телефон светится на полу
-- papik: 0.60 0.33
+- papik: 0.43 0.44
 - avoid: 0.52 0.24 0.16 0.18; 0.58 0.84 0.14 0.12
 
 ### door_courier
@@ -503,8 +503,8 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - prompt: Keep the exact same anime art style, street, kiosk, bus stop and evening light as the first image. A step after: the two men have stepped away from the kiosk and walk on side by side towards the viewer. {BARSUK} (second and third images) cracks a sunflower seed between his teeth and pours more seeds from the small paper bag into his palm, grinning, a few husks falling to the pavement; {PAPIK_OUT} (fourth image) walks on his right with his hands in the hoodie pockets, looking at the husks. Exactly two people. {HANDS} {NOTEXT}
 - shows: Барсук грызёт семечки на ходу, шелуха на асфальте, Папик рядом
 - phone: none
-- barsuk: 0.40 0.30
-- papik: 0.68 0.30
+- barsuk: 0.61 0.23
+- papik: 0.83 0.30
 
 ### walk_kiosk_vot
 Нижняя левая панель второй страницы ларька: Барсук доволен, его пятница при нём.
@@ -541,7 +541,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - refs: 05_beforeparty/01_invitation/phone_hand docs/locations/apartment/apartment.webp docs/characters/owner/papik-irl-full.png
 - prompt: {IRL7} {KAWAII7} The same black smartphone as in the first image, held upright in the centre of the frame in the same place and size by his LEFT hand, screen facing the viewer straight-on, {BLANKSCREEN}. The hand is a living human hand with natural warm light skin, the same skin tone as the young man in the third image (only his hand and wrist show, dark chestnut hair is not in the frame), visible knuckles and nails, a silver wristwatch on the wrist. Behind it, strongly out of focus, is HIS ROOM from the second image at night, taken from the same side: on the left the unmade bed with a dark blanket, on the right the dark desk with two monitors glowing cold blue and the black PC tower with blue fans. NO sofa, NO floor lamp, NO cat, NO window in the middle. The room's only light is the cold blue glow of the monitors. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
-- screen: 0.428 0.195 0.167 0.53
+- screen: 0.42 0.17 0.172 0.568
 
 ### phone_wed
 Среда вечером: его рука с телефоном (чат с Барсуком), вечерний свет, его комната размыта.

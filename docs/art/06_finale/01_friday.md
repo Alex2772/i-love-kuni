@@ -82,8 +82,8 @@ The real world: the IRL Papik (owner/README «два канона, не смеш
 - refs: docs/characters/owner/papik-irl-out.png
 - prompt: {EDIT_STYLE} Change only the man pulling Barsuk by the hand: he is now the real-life man from the second image: {PAPIK_OUT}. The same pose, the same place in the frame, the same action and expression. IMPORTANT: the man in the original image wears eyeglasses: REMOVE THEM, his face has no glasses and no frames at all, his bare brown eyes are visible (waves o, p: readers took the man in glasses for someone else). Everything else stays exactly the same: the other people, the place, the light, the composition. {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.50
-- papik: 0.45 0.40
-- barsuk: 0.60 0.45
+- papik: 0.42 0.30
+- barsuk: 0.57 0.34
 
 ### icebreaker_irl2_grey
 icebreaker_irl kept his eyeglasses through two edits (waves o, p: three readers): a glasses-only edit of it.
@@ -157,8 +157,8 @@ Varya on the sofa armrest at his side, asking «а ты правда любиш�
 - time: night
 - refs: docs/locations/barsuk/barsuk.webp docs/characters/owner/papik-irl-out.png docs/characters/varya/varya-face.png
 - prompt: New panel for the same anime manga. {STYLE} Barsuk's living room of the first image, evening, warm string lights, a crowded grey sofa. On the left the real-life man from the second image: {PAPIK_OUT}, sits on the sofa, his phone in his right hand resting on his knee, its screen glowing; he is caught off guard, coughing into his left fist, cheeks reddening. On the right Varya from the third image (long wavy honey-blonde hair, thin round gold glasses, freckles, cream knitted cardigan over a dusty-pink top) perches on the sofa armrest, leaning in, looking at him with a soft knowing smile. Medium shot, both faces clearly visible. {HANDS} {NOTEXT} {IPHONE}
-- papik: 0.30 0.45
-- varya: 0.72 0.40
+- papik: 0.55 0.34
+- varya: 0.73 0.28
 
 ### varya_armrest2
 varya_armrest drew him with eyeglasses (wave p): a glasses-only edit of it.
@@ -175,8 +175,8 @@ varya_armrest2 took Varya's glasses too: give back only hers.
 - world: irl
 - refs: docs/characters/varya/varya-full.png
 - prompt: {EDIT_STYLE} Change only one thing: the blonde woman in the cream cardigan behind the sofa now wears thin round gold-rimmed eyeglasses, like the woman in the second image. The young man coughing stays WITHOUT glasses. Everything else stays exactly the same. {NOTEXT}
-- papik: 0.30 0.45
-- varya: 0.72 0.40
+- papik: 0.54 0.36
+- varya: 0.74 0.30
 
 ### varya_armrest4
 varya_armrest3 gave the glasses back to Varya and to him as well (wave r): take only his off.
@@ -184,8 +184,8 @@ varya_armrest3 gave the glasses back to Varya and to him as well (wave r): take 
 - world: irl
 - refs: docs/characters/owner/papik-irl-out.png
 - prompt: {EDIT_STYLE} Change only one thing: the dark-haired young man in the black hoodie coughing into his fist on the sofa wears NO eyeglasses at all: remove his glasses completely, show his bare eyes and eyebrows, like the man in the second image. The blonde woman behind the sofa KEEPS her thin round gold-rimmed glasses. Everything else stays exactly the same. {NOTEXT}
-- papik: 0.30 0.45
-- varya: 0.72 0.40
+- papik: 0.54 0.36
+- varya: 0.74 0.30
 
 ### varya_armrest5
 varya_armrest4 still had his wire glasses on and lost hers (wave w1 G#1): canon is the other way round (IRL he wears no glasses, docs/characters/varya: thin round gold-rimmed glasses).
@@ -193,8 +193,8 @@ varya_armrest4 still had his wire glasses on and lost hers (wave w1 G#1): canon 
 - world: irl
 - refs: docs/characters/owner/papik-irl-out.png docs/characters/varya/varya-face.png
 - prompt: {EDIT_STYLE} Change only two things. 1) The dark-haired young man in the black hoodie coughing into his fist on the sofa wears NO eyeglasses at all: no frames, no lenses, nothing on his nose; his bare eyes and eyebrows show, like the man in the second image. 2) The blonde woman with long wavy honey hair behind the sofa now wears thin round gold-rimmed glasses, exactly like the woman in the third image. Everything else stays exactly the same: both poses, faces, clothes, the phone, the room, the light. {HANDS} {NOTEXT} {IPHONE}
-- papik: 0.30 0.45
-- varya: 0.72 0.40
+- papik: 0.52 0.32
+- varya: 0.72 0.29
 - time: evening
 
 ### ep_party_yara_out
@@ -265,7 +265,7 @@ The party balcony (🐾 bold): his turn «жаль, не настоящая… �
 - refs: balcony_barsuk_irl docs/characters/owner/papik-irl-out.png
 - prompt: {STYLE} Close-up, head and shoulders, of the slim young man from the first image on the same balcony at night: {PAPIK_OUT}, the same black zip hoodie open over the white tank top, the thin gold chain. He leans on the railing, the night city lights blurred behind him, the warm light of the party room from the left. He looks down at the phone in his hand below the frame, its faint glow on his chin, a quiet thoughtful face, a small sad half smile, eyes soft. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.50 0.03 0.30 0.45
-- papik: 0.65 0.22
+- papik: 0.54 0.27
 
 ### metro_irl_sweat
 Moscow, «нет!!» after the carriage laughs: his embarrassment drawn as manga marks (full-w6-H readers asked for it; manpu are art, never Fx).
@@ -309,8 +309,8 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::K
 - refs: docs/locations/barsuk/barsuk.webp docs/characters/barsuk/barsuk-full.png docs/characters/owner/papik-dream-full.png
 - prompt: New panel for the same anime manga. {STYLE} The doorway to the small kitchen with the tall white fridge from the first image, a crowd of guests around. {PAPIK} (third image) elbows through the crowd holding by the hand the big chubby bearded man Barsuk (second image: grey streak in dark hair, flannel shirt), who looks confused; Papik looks back over his shoulder in shock. {HANDS} {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.50
-- papik: 0.45 0.40
-- barsuk: 0.60 0.45
+- papik: 0.42 0.34
+- barsuk: 0.57 0.34
 
 ### pinky
 - gen: ref, 1216x832
@@ -346,8 +346,8 @@ Fixed by an openrouter edit of the frame: one cigarette in his mouth only (reade
 - refs: docs/locations/barsuk/barsuk.webp docs/characters/barsuk/barsuk-full.png docs/characters/owner/papik-dream-full.png
 - prompt: New panel for the same anime manga. {STYLE} The balcony of the first image at night, the city below. Barsuk (second image) leans on the rail with a cigarette, thoughtful, looking away; beside him {PAPIK} (third image) stands with empty hands, not smoking. Through the glass door behind them the sofa and the string lights glow. {HANDS} {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.50
-- barsuk: 0.40 0.35
-- papik: 0.65 0.35
+- barsuk: 0.32 0.38
+- papik: 0.66 0.24
 
 ## v4: кадры, которые заменили v3
 
@@ -592,10 +592,10 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - shows: они вдвоём в дверях; Варя вскочила и показывает на них; Барсук ухмыляется
 - phone: none
 - avoid: 0.71 0.11 0.12 0.17; 0.82 0.11 0.12 0.17; 0.38 0.21 0.12 0.17; 0.08 0.17 0.12 0.17
-- papik: 0.77 0.20
-- yara: 0.88 0.20
-- varya: 0.44 0.30
-- barsuk: 0.14 0.26
+- papik: 0.77 0.29
+- yara: 0.89 0.35
+- varya: 0.39 0.42
+- barsuk: 0.16 0.51
 
 ### py_balcony
 7.11 Яра: «пошли подышим» — она уводит его на балкон, их свой момент. По бутылке пива, не больше.
@@ -607,8 +607,8 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - prompt: New panel for the same anime manga, the same art style and the same small apartment balcony at night as the first image: the metal rail, the city lights below, warm light and string lights from the room through the open balcony door behind. Yara, the girl of the second image (black hair in a messy high bun, freckles, paint-stained charcoal-grey work coveralls with the top half pulled down and the sleeves tied around her waist over a black t-shirt, paint on her hands), sits sideways on a low wooden stool by the rail with a bottle of beer, leaning towards him, laughing with her nose wrinkled, the other hand pulling at the sleeve of his hoodie to make him sit down next to her. The real-life young man of the third image ({PAPIK_OUT}) stands by the rail with a bottle of beer, looking down at her, a surprised warm smile, a light blush. Only these two people. {HANDS} {NOTEXT}
 - shows: балкон ночью; она тянет его за рукав сесть рядом; по бутылке пива
 - avoid: 0.25 0.17 0.12 0.17; 0.76 0.04 0.12 0.17
-- yara: 0.31 0.26
-- papik: 0.82 0.13
+- yara: 0.38 0.36
+- papik: 0.64 0.20
 
 ### py_balcony_ask
 7.11 Яра, если он ездил к Нике: «а та, из Москвы?» — тот же кадр, она серьёзна, он рядом.
@@ -620,7 +620,7 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - shows: она серьёзно смотрит на него; он сидит у перил
 - avoid: 0.26 0.21 0.12 0.17; 0.76 0.07 0.12 0.17
 - yara: 0.32 0.30
-- papik: 0.82 0.16
+- papik: 0.63 0.22
 
 ### py_wrist
 7.11 Яра: кошка маркером на внутренней стороне его запястья — готова. Последний кадр жеста `gesture::Hold`.
@@ -667,8 +667,8 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - prompt: New panel for the same anime manga, the same art style and the same narrow hallway of the first image at night: coats on hooks, boots on the floor, warm light. Yara, the girl of the second image (black hair in a messy high bun, freckles, paint-stained charcoal-grey work coveralls with the top half pulled down and the sleeves tied around her waist over a black t-shirt), sits on a small shoe bench lacing up her black work boot and looks up at him with a calm, slightly amused, attentive look. The real-life young man of the third image ({PAPIK_OUT}) stands in front of her by the door, already in his hoodie, one hand rubbing the back of his neck, the other hand in his pocket, nervous. Exactly two people, each with two hands. {HANDS} {NOTEXT}
 - shows: она шнурует ботинок и смотрит на него снизу; он мнётся у двери
 - avoid: 0.32 0.48 0.12 0.17; 0.66 0.12 0.12 0.17
-- yara: 0.38 0.57
-- papik: 0.72 0.21
+- yara: 0.38 0.34
+- papik: 0.65 0.19
 
 ### yn_door
 7.11 ночь: его квартира, темно; она первой тянет его к себе за худи, дверь ещё не закрыта.
@@ -680,8 +680,8 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - prompt: {IRL7} The same small real-life flat as in the first image, but at night: dark, only the cold light of the stairwell falling in through the half-open front door and the city lights in the window. Just inside the door Yara, the girl of the second image (black hair in a messy high bun, freckles, paint-stained charcoal-grey work coveralls with the top half pulled down and the sleeves tied around her waist over a black t-shirt), stands on tiptoe and pulls the young man towards her by the open front of his black zip hoodie, smiling against his lips, eyes half closed; the real-life young man of the third image ({PAPIK_OUT}) leans down to her, one hand on the door frame, the other on her waist, a flustered happy smile. Both fully dressed. Exactly two people, each with two hands. {HANDS} {NOTEXT}
 - shows: она тянет его к себе за худи; дверь приоткрыта; темно
 - avoid: 0.65 0.21 0.12 0.17; 0.70 0.13 0.12 0.17
-- yara: 0.71 0.30
-- papik: 0.76 0.22
+- yara: 0.42 0.25
+- papik: 0.48 0.19
 
 ### yn_pov_close
 7.11 ночь его глазами (автор 2026-12-03: длиннее, от первого лица, мужика в кадре нет; одеты — автор ретуширует). Её ухмылка близко, пальцы в краске тянут вниз молнию его худи: «по технике безопасности положен анекдот».
@@ -764,7 +764,7 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - prompt: {IRL7} {POV} The same small real-life flat at night as in the first image, the wide full-size DOUBLE bed with two pillows, dark, only the bluish city light from the window and a faint cold glow of the monitor. Yara is the girl of the second image: black hair in a messy high bun coming loose, freckles across her nose and cheeks, dark eyes, small paint stains on her fingers; the viewer lies on his side on the same double bed: her face is on the other pillow close by, turned to him, the duvet pulled up to her bare shoulders (black sports-top straps visible), her black hair loose and messy, a sleepy cheeky grin, freckles. Exactly one person in the picture. {HANDS} {NOTEXT}
 - shows: её лицо на подушке рядом; одеяло до плеч; ухмылка
 - avoid: 0.28 0.30 0.30 0.42
-- yara: 0.40 0.50
+- yara: 0.39 0.43
 
 ### yn_pov_sleep
 Ночь Яры его глазами: она спит у него на предплечье, город в окне — пауза перед утром.

@@ -26,7 +26,7 @@ Scene<> hisEvening() {
     // the shirt on the window handle, then he holds it
     panel({ .rect = { 0.45f, 0.55f, 0.55f, 0.45f }, .bg = img::not_two_days::desk_evening, .focus = { 0.15f, 0.45f }, .zoom = 2.f, .silent = true });
     panel({ .rect = { 0, 0.55f, 0.45f, 0.45f }, .bg = img::not_two_days::shirt_hold, .focus = { 0.26f, 0.35f }, .zoom = 1.3f });
-    co_await papik(Say { .text = "…в шкаф бы убрать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.2f }, .width = 0.45f, .tailAt = Point { 0.5f, 0.08f } });
+    co_await papik(Say { .text = "…в шкаф бы убрать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.09f }, .width = 0.55f, .tailAt = Point { 0.66f, 0.28f } });   // above his head: beside it the cloud lay on his face (the anchor sits on the face now: audit 2026-12-06)
 
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });

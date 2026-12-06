@@ -30,7 +30,7 @@ The same hand and phone by day (PhoneClockTest: 14:02, 14:10, 17:40, 07:12 on th
 - world: irl
 - prompt: {EDIT_STYLE} Change only the light: it is now daytime. Behind the phone the same small flat is lit by soft grey daylight from the window, the sky outside the window is pale and cloudy, no city lights, no night, the lamp is off, the monitor is dim. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, the same out-of-focus room and composition. {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
-- screen: 0.428 0.195 0.167 0.53
+- screen: 0.42 0.17 0.172 0.568
 - time: day
 
 ## 🖼 «Камори»: та же ночь (IRL, псевдоконцовка)

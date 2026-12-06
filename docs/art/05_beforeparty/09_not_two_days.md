@@ -224,7 +224,7 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - refs: docs/characters/owner/papik-irl-full.png
 - prompt: {EDIT_STYLE} The same room, desk, closed laptop, monitors, PC tower with the sleeping cat, the same dark evening window, the same camera. Change: the chair is empty and turned a little; the young man of the second image (white tank top, gold chain, silver wristwatch on his LEFT wrist, thin gold bracelet on his RIGHT wrist) now stands by the window on the left in three-quarter view, holding the black button-up shirt on its plastic hanger up in front of him with one hand, the other hand smoothing its sleeve; he looks at the shirt with a quiet, lost little smile. Exactly one person, two hands. {HANDS} {NOTEXT} {KAWAII7}
 - has: cat
-- papik: 0.20 0.30
+- papik: 0.31 0.22
 - time: night
 
 ### nika_kitchen_mum
@@ -293,7 +293,7 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - refs: papik_bed_phone_irl docs/characters/owner/papik-irl-full.png docs/characters/cat/cat.png docs/locations/apartment/apartment.webp
 - prompt: {IRL7} The same dark bedroom corner as in the first image (the same grey bed linen and pillow, the same night window with city lights behind the bed), now seen from a little further away. The young man of the second image (white tank top, gold chain, silver wristwatch on his LEFT wrist, thin gold bracelet on his RIGHT wrist) sits on the edge of the bed, feet on the floor, elbows on his knees, holding the lit smartphone in both hands low between his knees, its screen facing him; the cold glow lights his face from below; he does not look at the phone but straight ahead into the dark room, stunned, quiet. The golden bengal cat of the third image has jumped onto the bed beside him and sits looking up at his face. Exactly one person with two hands, one cat. {HANDS} {NOTEXT} {IPHONE} {KAWAII7}
 - has: cat
-- papik: 0.48 0.30
+- papik: 0.50 0.22
 - time: night
 
 ### cat_look

@@ -305,7 +305,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 - world: irl
 - prompt: {EDIT_STYLE} Change only the out-of-focus room behind the phone: there is NO glowing monitor and NO bluish screen light anywhere in it; the flat is dim in the early evening, lit only by a warm lamp and the grey-blue dusk from the window. The same hand, the same wristwatch, the same phone in the same place and size with the same blank screen, {BLANKSCREEN}. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
-- screen: 0.428 0.195 0.167 0.53
+- screen: 0.42 0.17 0.172 0.568
 - time: evening
 
 ## 7.8–7.9 гостевая поездка к Нике и ночь в Москве (WP4, 2026-12-03)

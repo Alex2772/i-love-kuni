@@ -69,7 +69,7 @@
 - prompt: New panel for the same anime manga, the same hall, light and camera as the first image. {PAPIK_HOUSE} still crouches in the lower left tying his sneakers, seen from the side, a black sports duffel bag, unzipped, a rolled white towel and a shampoo bottle sticking out of it and the water bottle beside him, exactly as in the first image. In the right half of the frame, by the low wooden shoe bench, stands {KUNI} (second image, third for the face) full-length, her arms crossed under her chest, one eyebrow raised, a teasing smug little smile showing her fang, looking down at him; her blue tail curls behind her. Nobody else, no cat. {HANDS} {NOTEXT}
 - purpose: Куня окупает «у меня дома качалка» (02_world/01_wedding)
 - shows: он завязывает кеды; она рядом со скрещёнными руками
-- kuni: 0.72 0.35
+- kuni: 0.79 0.32
 - time: morning
 
 ### h_kuni_pink
@@ -77,7 +77,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - gen: edit h_kuni
 - world: house
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the hall, the light, the man.
-- kuni: 0.72 0.35
+- kuni: 0.79 0.32
 - time: morning
 
 ### h_door

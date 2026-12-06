@@ -179,12 +179,13 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
     if (chats.has(Chat::GPU)) co_await papik(Say { .text = "«Правильно понял». Жёстко. И честно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.08f, 1.02f } });   // the trail down to him holding the phone, the camera: to the side edge it went nowhere (w20 e)
    // to the frame edge: at -0.05 the dots hung in the page margin (layout pass 3); his thought, capitalised: as lowercase speech it read as her comment (full-w6 shared p22); over his shoulder his head is past the left edge, the trail to it; not the screen line again (i1)
     const Slot ege { 0.42f, 0.58f, FaceAt::BELOW };
-    co_await chatPanel(HER_HANDS, ege, { "ege", "", "ege: сдала. на 4. мама сказала «ну хоть так»", "я: на 4!!!" }, chats.has(Chat::EGE));
+    co_await chatPanel(HER_HANDS, ege, { "ege", "", "ege: сдала. на 4. мама сказала «ну хоть так»", "я: на 4!!!" }, chats.has(Chat::EGE), chats.has(Chat::EGE));
     if (chats.has(Chat::EGE)) {
+        // his question on the phone panel, read first (owner: «сама сдала. сама!» stood before the line it answers); her answer is the next panel
+        co_await papik(Say { .text = "Кунь, а ты ей не говорила «ты не тупая»?", .at = Point { 0.17f, 0.45f }, .width = 0.26f, .tailAt = Point { -0.05f, 0.6f } });   // he is off the frame, with the phone
         // on SELF_LOW the flat face is on every page: here it is her eyes, close, not the same strip a third time
         herFace(ege, fades ? img::her_chats::kuni_chats_flat_close : img::her_chats::kuni_chats_proud, fades ? 1.6f : 1.9f);   // 💀: the eyes close-up of its own (ArtDensityTest), ×0.7 under the phone = zoom 1.12
         co_await kuni(Say { .text = fades ? "да. сдала. на четыре." : "сама сдала. сама!", .at = Point { 0.84f, 0.16f }, .width = 0.24f, .tailAt = Point { 0.6397f, 0.3909f } });
-        co_await papik(Say { .text = "Кунь, а ты ей не говорила «ты не тупая»?", .at = Point { 0.167f, 0.43f }, .tailAt = Point { -0.05f, 0.3f } });   // he is off the strip, with the phone   // lower, clearly after the line on the right (w16 e)
         co_await kuni(Say { .text = "говорила. давно.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.867f }, .tailAt = Point { 0.2583f, 0.611f } });
     }
 

@@ -4,6 +4,8 @@ Alex2772
 
 Kuni (настоящая)
 
+прогулка с Барсуком придумана на прогулке с Барсуком. надиктовано с телефона.
+
 ## Third-party assets
 
 - Шрифт «Геройка» (Heroika): Namikus (Namik Mardakhaev), https://t.me/namikusmard, SIL Open Font License 1.1 (data/fonts/Heroika-LICENSE.txt)

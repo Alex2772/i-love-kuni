@@ -4,8 +4,8 @@
 //   пн вечер — after the shower, Nika on video (the Moscow route), her one green mug; otherwise the courier («спасибо» —
 //        the first word of the day) and noodles at the desk
 //   вт — asleep at 09:57, the standup (the release is on Thursday), a failing migration; the evening: Barsuk at the
-//        door, «одевайся. гулять.», «телефон оставь» — «я на связи должен быть»; out on the street Claude Code writes,
-//        «да убери ты свою нейронку», silent and into the pocket (no Kuni on the walk); the walk round their unnamed
+//        door, «одевайся. гулять.», «телефон оставь» — «я на связи должен быть»; out on the street his agent «Клоп» writes,
+//        he dictates «апрувни там миграцию» (the phone hears «а пру в ни»), «ты с телефоном разговариваешь?», «да убери ты свою нейронку», silent and into the pocket (no Kuni on the walk); the walk round their unnamed
 //        city: Varya's pottery Tuesdays and her crooked mug, his badge, the kiosk (seeds Varya does not allow at home,
 //        «у меня пятница»), Тёмыч gone to Piter, counting the couples for Friday; the swings: «ну чё, как Ника?», her
 //        photo, «вы поебались?» (only after the trip) or his own road; Barsuk stops, turns round, hands still behind his
@@ -168,12 +168,24 @@ Scene<> walkOut() {
 
     page();
     const auto work = std::vector<kn::Notification> {
-        { "Claude Code", "migration_42: 3 failed, 409 passed" },
-        { "Claude Code", "needs your approval: edit 042_users.sql" },
+        { "Клоп", "migration_42: 3 failed, 409 passed" },
+        { "Клоп", "needs your approval: edit 042_users.sql" },
     };
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::walk_phone_screen, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     screen(screens7::phone("19:21", work)); screenCorners(Quad { { 0.408f, 0.18f }, { 0.635f, 0.193f }, { 0.574f, 0.758f }, { 0.34f, 0.742f } });
     co_await beat();
+    // he answers the agent by voice, on the move (the scene itself was dictated so, on a walk with the real Barsuk)
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::walk_phone, .focus = { 0.6f, 0.35f }, .zoom = 1.4f });
+    co_await papik(Say { .text = "апрувни там миграцию.", .at = Point { 0.82f, 0.15f }, .width = 0.24f, .tailAt = Point { 0.58f, 0.4f } });
+    co_await papik(Say { .text = "я гуляю с барсуком.", .at = Point { 0.82f, 0.45f }, .join = true, .width = 0.24f, .tailAt = Point { 0.82f, 0.15f } });
+
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::homebody::walk_phone_screen, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
+    screen(screens7::messenger("Клоп", { work[0], work[1], mine("а пру в ни там миграцию я гуляю с бар суком"), screens7::status("голосовой ввод") }));
+    screenCorners(Quad { { 0.408f, 0.18f }, { 0.635f, 0.193f }, { 0.574f, 0.758f }, { 0.34f, 0.742f } });
+    co_await beat();
+    panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::homebody::walk_phone, .focus = { 0.47f, 0.2f }, .zoom = 1.3f });
+    co_await barsuk(Say { .text = "ты с телефоном разговариваешь?", .at = Point { 0.45f, 0.1f }, .width = 0.75f, .tailAt = Point { 0.33f, 0.32f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::walk_phone, .focus = { 0.4f, 0.4f }, .zoom = 1.4f });
     co_await barsuk(Say { .text = "да убери ты свою нейронку.", .at = Point { 0.15f, 0.15f }, .width = 0.24f, .tailAt = Point { 0.35f, 0.3f } });
     co_await barsuk(Say { .text = "погуляй.", .at = Point { 0.13f, 0.45f }, .join = true, .width = 0.2f, .tailAt = Point { 0.15f, 0.15f } });

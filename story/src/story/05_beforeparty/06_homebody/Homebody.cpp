@@ -4,12 +4,13 @@
 //   пн вечер — after the shower, Nika on video (the Moscow route), her one green mug; otherwise the courier («спасибо» —
 //        the first word of the day) and noodles at the desk
 //   вт — asleep at 09:57, the standup (the release is on Thursday), a failing migration; the evening: Barsuk at the
-//        door, «одевайся. гулять.», «телефон оставь» (airplane mode: no Kuni on the walk), the walk round their unnamed
+//        door, «одевайся. гулять.», «телефон оставь» — «я на связи должен быть»; out on the street Claude Code writes,
+//        «да убери ты свою нейронку», silent and into the pocket (no Kuni on the walk); the walk round their unnamed
 //        city: Varya's pottery Tuesdays and her crooked mug, his badge, the kiosk (seeds Varya does not allow at home,
 //        «у меня пятница»), Тёмыч gone to Piter, counting the couples for Friday; the swings: «ну чё, как Ника?», her
 //        photo, «вы поебались?» (only after the trip) or his own road; Barsuk stops, turns round, hands still behind his
 //        back: «ты ж не свалишь туда, а?» / «ты ж не запрёшься опять?» («выйду. на качели. сам.»); Kuni alone on the
-//        stairs of her hall, one grey tick; home, the messages come at once, the night at the migration; past the push,
+//        stairs of her hall, delivered, unread; home, the messages out of the pocket at once, the night at the migration; past the push,
 //        after the workshop day only, Yara's «завтра в 7… пойдёшь?»: «давай» (→ «Абонемент») or a polite no; lights out
 //        in her world (every route): «доброй ночи» at his door, he in the double bed hugging the laptop, «ок»; her
 //        «с девушкой так лежал~», his «пиздуй в свою комнату, хуйня усатая.», her last word through the gap
@@ -130,7 +131,7 @@ Scene<> tuesdayBug() {
 // Tuesday evening: Barsuk
 
 /// The doorbell: nobody is expected. Barsuk straight from work, his hands behind his back: «одевайся. гулять.» He
-/// decides one thing for him: that he goes out tonight, and without the phone.
+/// decides one thing for him: that he goes out tonight. The phone goes with him.
 Scene<> barsukAtTheDoor() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::homebody::desk_doorbell, .focus = { 0.5f, 0.5f } });
@@ -150,17 +151,41 @@ Scene<> barsukAtTheDoor() {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::door_phone, .focus = { 0.4813f, 0.4567f }, .zoom = 1.3458f });
     screen(screens7::phone("19:14", {})); screenArea(Rect { 0.386f, 0.2472f, 0.23f, 0.4998f });
     co_await barsuk(Say { .text = "и телефон оставь.", .at = Point { 0.85f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.675f, 0.025f } });
-    screen(screens7::phone("19:14", { screens7::status("авиарежим") }));
-    co_await papik(Say { .text = "…авиарежим.", .at = Point { 0.85f, 0.475f }, .width = 0.2f, .tailAt = Point { 0.3f, 1.05f } });
+    co_await papik(Say { .text = "…я на связи должен быть.", .at = Point { 0.85f, 0.475f }, .width = 0.22f, .tailAt = Point { 0.3f, 1.05f } });
     co_await barsuk(Say { .text = "ладно. отшельник.", .at = Point { 0.15f, 0.85f }, .width = 0.2f, .tailAt = Point { 0.025f, 0.7125f } });
 }
 
-/// Out of the door, the street of their city (docs/locations/city): Varya's Tuesdays, the badge, the crooked mug.
+/// Out of the door, the street of their city (docs/locations/city): his coding agent catches him on the pavement
+/// (owner 2026-12-06: «да убери ты свою нейронку»), the phone goes silent into the pocket; Varya's Tuesdays, the badge,
+/// the crooked mug.
 Scene<> walkOut() {
     page(Transition::FADE);
-    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::walk_01, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::homebody::walk_01, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await beat();
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::walk_02, .focus = { 0.4f, 0.3f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::homebody::walk_phone, .focus = { 0.5f, 0.45f } });
+    sound("buzz");
+    co_await sfx("вжж", Point { 0.85f, 0.42f });   // right of the phone in his hand, off his face
+
+    page();
+    const auto work = std::vector<kn::Notification> {
+        { "Claude Code", "migration_42: 3 failed, 409 passed" },
+        { "Claude Code", "needs your approval: edit 042_users.sql" },
+    };
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::walk_phone_screen, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
+    screen(screens7::phone("19:21", work)); screenCorners(Quad { { 0.408f, 0.18f }, { 0.635f, 0.193f }, { 0.574f, 0.758f }, { 0.34f, 0.742f } });
+    co_await beat();
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::walk_phone, .focus = { 0.4f, 0.4f }, .zoom = 1.4f });
+    co_await barsuk(Say { .text = "да убери ты свою нейронку.", .at = Point { 0.15f, 0.15f }, .width = 0.24f, .tailAt = Point { 0.35f, 0.3f } });
+    co_await barsuk(Say { .text = "погуляй.", .at = Point { 0.13f, 0.45f }, .join = true, .width = 0.2f, .tailAt = Point { 0.15f, 0.15f } });
+    co_await barsuk(Say { .text = "оставь работу хоть на часик.", .at = Point { 0.15f, 0.78f }, .join = true, .width = 0.24f, .tailAt = Point { 0.13f, 0.45f } });
+
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.45f }, .bg = img::homebody::walk_phone_screen, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
+    screen(screens7::phone("19:21", { screens7::status("без звука"), work[0], work[1] })); screenCorners(Quad { { 0.408f, 0.18f }, { 0.635f, 0.193f }, { 0.574f, 0.758f }, { 0.34f, 0.742f } });
+    co_await beat();
+    panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::homebody::walk_pocket, .focus = { 0.6f, 0.45f }, .zoom = 1.6f, .ignoreValidationErrors = true });
+    co_await beat();
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::homebody::walk_02, .focus = { 0.4f, 0.3f }, .zoom = 1.3f });
     co_await barsuk(Say { .text = "Варя на гончарку записалась.", .at = Point { 0.1675f, 0.2f }, .width = 0.275f, .tailAt = Point { 0.3875f, 0.3625f } });
     co_await barsuk(Say { .text = "по вторникам.", .at = Point { 0.12f, 0.6f }, .join = true, .width = 0.2f, .tailAt = Point { 0.1625f, 0.2125f } });
 
@@ -295,7 +320,7 @@ Scene<> swingsNikaCalled() {
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::yard_back, .focus = { 0.5f, 0.5f } });
     co_await barsuk(Say { .text = "напиши ей хоть.", .at = Point { 0.55f, 0.1f }, .width = 0.4f, .tailAt = Point { 0.32f, 0.24f } });
-    co_await papik(Say { .text = "телефон в авиарежиме.", .at = Point { 0.62f, 0.36f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.42f } });
+    co_await papik(Say { .text = "ты ж сам сказал убрать.", .at = Point { 0.62f, 0.36f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.42f } });
     co_await barsuk(Say { .text = "жук.", .at = Point { 0.15f, 0.5f }, .width = 0.22f, .tailAt = Point { 0.3f, 0.32f } });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::yard_swings, .focus = { 0.69f, 0.45f }, .zoom = 1.25f });
     co_await papik(Say { .text = "напишу.", .at = Point { 0.82f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.62f, 0.3f } });
@@ -382,7 +407,7 @@ Scene<> walkStop(const Ask& ask) {
     co_await barsuk(Say { .text = "ну-ну.", .at = Point { 0.14f, 0.8f }, .tailAt = Point { 0.3f, 0.62f } });
 }
 
-/// Her world while he is out: the hall, the bottom step, the front door; her messages do not go through (one grey tick).
+/// Her world while he is out: the hall, the bottom step, the front door; her messages are delivered and stay unread (his phone is silent in his pocket).
 Scene<> kuniWaits() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::k_hall_stairs, .focus = { 0.5f, 0.5f } });
@@ -390,7 +415,7 @@ Scene<> kuniWaits() {
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::k_hall_phone, .focus = { 0.5477f, 0.4763f }, .zoom = 1.219f, .ignoreValidationErrors = true });
     screen(screens7::messenger("■■■■", { mine("ты где") })); screenCorners(Quad { { 0.345f, 0.2852f }, { 0.5414f, 0.2292f }, { 0.6563f, 0.629f }, { 0.4613f, 0.6926f } });
     co_await sfx("тык", Point { 0.8f, 0.8f });
-    screen(screens7::messenger("■■■■", { mine("ты где"), mine("приходи уже"), screens7::status("не доставлено") }));
+    screen(screens7::messenger("■■■■", { mine("ты где"), mine("приходи уже"), screens7::status("доставлено") }));
     co_await sfx("тык", Point { 0.82f, 0.6f });
 
     page();
@@ -428,7 +453,7 @@ Scene<> tuesdayCall() {
     co_await papik(Say { .text = "передам.", .at = Point { 0.15f, 0.82f }, .width = 0.25f, .tailAt = Point { -0.05f, 1.05f } });
 }
 
-/// Home: off airplane mode. He answers Kuni first, on her own panel; on the Moscow route Nika's chat gets its own page
+/// Home: the phone out of the pocket, everything that came in silently at once. He answers Kuni first, on her own panel; on the Moscow route Nika's chat gets its own page
 /// after it (he missed ten o'clock; he apologizes and asks for the call himself: tuesdayCall), so the choice is never
 /// read as an answer to her (owner 2026-12-06: one chat at a time). Then the failing tests till night.
 Scene<> backHome(Ledger& L, bool moscow) {

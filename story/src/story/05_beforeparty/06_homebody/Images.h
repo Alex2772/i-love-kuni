@@ -23,6 +23,9 @@ KN_IMAGE(door_phone);
 // the walk, each panel drawn from the one before it (docs/locations/city/street.webp first)
 KN_IMAGE(walk_01);
 KN_IMAGE(walk_02);
+KN_IMAGE(walk_phone);         // Claude Code writes: he stops and reads, Barsuk turns round
+KN_IMAGE(walk_phone_screen);  // his phone on the street, the screen to us
+KN_IMAGE(walk_pocket);        // silent, into the hoodie pocket
 KN_IMAGE(walk_badge);
 KN_IMAGE(walk_cafe);
 KN_IMAGE(walk_count);

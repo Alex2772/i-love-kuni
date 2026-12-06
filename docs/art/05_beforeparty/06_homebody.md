@@ -147,8 +147,8 @@
 - papik: 0.53 0.17
 
 ### door_phone
-Крупно: его рука с телефоном, уже в худи, большой палец на экране (авиарежим).
-- purpose: «телефон оставь» → авиарежим
+Крупно: его рука с телефоном, уже в худи, палец на экране.
+- purpose: «телефон оставь» → «я на связи должен быть»: телефон идёт с ним
 - gen: ref, 1024x920
 - world: irl
 - time: evening
@@ -183,6 +183,43 @@
 - avoid: 0.36 0.18 0.12 0.18; 0.55 0.24 0.10 0.16
 - barsuk: 0.42 0.26
 - papik: 0.60 0.32
+
+### walk_phone
+Телефон дёрнулся в руке: он встал посреди тротуара и читает, Барсук на шаг впереди обернулся к нему.
+- purpose: работа догнала его на прогулке (Claude Code пишет), Барсук это видит
+- gen: edit walk_02
+- world: irl
+- time: evening
+- refs: docs/characters/owner/papik-irl-out.png docs/props/iphone/iphone-back.webp docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same street and the same evening light, a moment later. The young man on the right has STOPPED on the pavement: he holds his phone ({IPHONE}) in his right hand in front of his chest and looks down at it, frowning a little, his face lit cold blue by the screen; the screen faces him, we see the back of the phone with the square triple camera bump; his left hand stays in the hoodie pocket. The big bearded man on the left has walked one step on and turned his head and shoulders back towards him, hands still clasped behind his back, one eyebrow raised, an exasperated half-grin. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- shows: он встал и смотрит в телефон, Барсук обернулся
+- avoid: 0.37 0.20 0.10 0.15; 0.55 0.26 0.09 0.14; 0.57 0.40 0.05 0.08
+- barsuk: 0.41 0.27
+- papik: 0.59 0.32
+
+### walk_phone_screen
+Крупно: его рука с телефоном на вечерней улице, экран к нам (уведомления Claude Code, потом «без звука» — текст рисует движок).
+- purpose: что пишет: тесты упали, агент ждёт подтверждения; потом он ставит без звука
+- gen: ref, 1024x920
+- world: irl
+- time: evening
+- refs: door_phone walk_phone docs/props/iphone/iphone-back.webp docs/characters/owner/papik-irl-out.png
+- prompt: {IRL7} {KAWAII7} The same close-up framing as the first image (his hand holding the phone in front of his chest, the screen towards the viewer), but now OUTDOORS on the evening street of the second image: behind the phone, out of focus, the brick five-storey building with warm windows, the green pharmacy cross glowing, a lit street lamp, the dark blue evening sky; on the left edge, blurred, a bit of the red and black flannel shirt of his big friend. Only ONE hand in the frame: his right hand holds the phone ({IPHONE}), his thumb resting at the side of the screen; the cuff of the black zip hoodie at his wrist, a thin gold bracelet on this RIGHT wrist. On the phone: {BLANKSCREEN}. {HANDS} {NOTEXT}
+- shows: его рука с телефоном на улице, экран к нам
+- screen: 0.34 0.17 0.30 0.59
+
+### walk_pocket
+Он суёт телефон в карман худи, Барсук снова смотрит вперёд, довольный.
+- purpose: телефон без звука и в кармане: дальше прогулка без работы и без Куни
+- gen: edit walk_phone
+- world: irl
+- time: evening
+- refs: docs/characters/owner/papik-irl-out.png docs/characters/barsuk/barsuk-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same street, the same two men, a second later. The young man on the right is sliding the phone ({IPHONE}) into the front pocket of his black zip hoodie with his right hand (only the top edge of the phone still sticks out of the pocket), his eyes rolled a little to the side, a resigned tired half-smile, about to walk on. The big bearded man on the left faces forward again, chest out, hands clasped behind his back, a satisfied wide grin with his eyes closed. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- shows: он прячет телефон в карман худи, Барсук доволен
+- avoid: 0.37 0.20 0.10 0.15; 0.55 0.25 0.09 0.14; 0.56 0.48 0.08 0.08
+- barsuk: 0.41 0.27
+- papik: 0.58 0.31
 
 ### walk_badge
 Барсук снимает бейдж через голову и суёт в карман фланелевой рубашки.
@@ -432,7 +469,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 
 ### k_hall_phone
 Крупно: её телефон в ладонях, на экране чат (текст рисует движок), подол фартука.
-- purpose: одна серая галочка
+- purpose: доставлено, не прочитано: у него телефон без звука в кармане
 - gen: ref, 1024x920
 - world: house
 - time: evening
@@ -465,7 +502,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 
 ### home_phone_on
 Прихожая ночью, он в худи: телефон в руке, сообщения сыплются (текст рисует движок).
-- purpose: он выключил авиарежим
+- purpose: он достал телефон из кармана: всё, что пришло беззвучно, разом
 - gen: edit 05_beforeparty/05_one_shirt/home_door_irl
 - world: irl
 - time: night

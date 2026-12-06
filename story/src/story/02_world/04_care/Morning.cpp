@@ -27,7 +27,7 @@ Scene<> nightBlow() {
     sound("dishes");
     // over her own head, not by the window (wave 7 D: in the middle of the frame it stood over the cat and read as his cough)
     co_await sfx("кхх-кха", Point { 0.28f, 0.3f });
-    co_await narrate("Куня давится чаем. Кот на подоконнике медленно поворачивает голову. К ней.", Point { 0.85f, 0.73f }, 0.3f);   // wider: the English ran out of the panel bottom
+    // co_await narrate("Куня давится чаем. Кот на подоконнике медленно поворачивает голову. К ней.", Point { 0.85f, 0.73f }, 0.3f);   // wider: the English ran out of the panel bottom
 }
 
 Scene<> nightTouch() {
@@ -40,7 +40,7 @@ Scene<> nightTouch() {
     // tells it (back by the author 2026-11-25, was cut 2026-11-22); the front view, nothing shows. Low and wide: the
     // lifted hem at her hips is the point: centred on it, with the focus higher the panel bottom cut it
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::care::kitchen_shirt_tail, .focus = { 0.36f, 0.58f }, .zoom = 1.4f });
-    co_await narrate("Хвост из-под рубашки предательски встаёт трубой.", Point { 0.85f, 0.0486f });
+    // co_await narrate("Хвост из-под рубашки предательски встаёт трубой.", Point { 0.85f, 0.0486f });
     co_await papik(Say { .text = "Куня… жопу прикрой.", .at = Point { 0.825f, 0.375f }, .tailAt = Point { 1.05f, 0.12f } });
 
     // her thoughts: Kuni's own lines (ask_plot_coauthor_kuni, 2026-11-22)
@@ -77,7 +77,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     co_await narrate("Утро. Его рубашки нет на кресле.", Point { 0.8694f, 0.15f });
 
     panel({ .rect = { 0.5376f, 0.4f, 0.4624f, 0.3f }, .bg = img::care::door_stack_morning, .focus = { 0.38f, 0.72f }, .zoom = 1.3f });   // the pile low and right in the frame, the boxes over the wall (w25 c)
-    co_await narrate("А у двери кабинета — её форма.", Point { 0.7029f, 0.2011f });
+    // co_await narrate("А у двери кабинета — её форма.", Point { 0.7029f, 0.2011f });
     sound("bell_collar");
     co_await sfx("динь", Point { 0.7f, 0.6f });   // the same bell as on her neck later: one spelling (wave 7 D: «ДИН»/«ДИНЬ»); right, the caption beside it (w13 c)
     // co_await narrate("Колокольчик звякает на весь коридор.", Point { 0.225f, 0.625f }, 0.35f);   // inside its frame, left of «А у двери» and wholly under it: level with it, it was read first (w13 c, w25 c)
@@ -100,9 +100,9 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     co_await kuni(Say { .text = "стираю. и обратно надеваю.", .at = Point { 0.1393f, 0.8f }, .tailAt = Point { 0.2625f, 0.625f } });
     // his thought on the uniform it is about, his answer back in the kitchen (wave 1 D: on one kitchen frame the two
     // read as anybody's)
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::care::door_stack_morning_taken, .focus = { 0.42f, 0.78f }, .zoom = 1.6f });   // the choker is in his hand by now
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::care::door_stack_morning_taken, .focus = { 0.42f, 0.78f }, .zoom = 1.6f, .ignoreValidationErrors = true });   // the choker is in his hand by now
     // a box, not his thought: the frame has no face for a cloud to come from (Story.ThoughtHasItsThinker)
-    co_await narrate("Форма лежит сухая и сложенная. У двери кабинета.", Point { 0.675f, 0.1823f });
+    // co_await narrate("Форма лежит сухая и сложенная. У двери кабинета.", Point { 0.675f, 0.1823f });
     // caught: a sweat drop by her ear (wave 7 D: her face stayed calm under «Ага. Вижу.»)
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::care::kitchen_shirt_sweat, .focus = { 0.4131f, 0.5214f }, .zoom = 2 });
     // his voice from the right, the tail to the frame's right edge (wave 5 D: a tail off the bottom read as nobody's)

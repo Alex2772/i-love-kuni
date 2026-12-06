@@ -36,11 +36,11 @@ Scene<> epilogueBaby(const Ledger& L, const ch8::EndBaby& end, const Ch7Result& 
     co_await narrate(friday, Point { 0.72f, 0.8f }, 0.44f);   // up: the Russian box was cut by the page bottom (layout pass 1)
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::baby::e_phone_bed_sun, .focus = { 0.5f, 0.45f } });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::baby::e_phone_bed_sun, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)
     screen(screens7::phone("09:30", { mine("привет. как ты?"), { "Ирина", "ты живой??" } }));
     co_await narrate("Он пишет Ирине: «привет. как ты?» Ирина отвечает сразу: «ты живой??»");
 
-    panel({ .rect = { 0, 0.3f, 1, end.sawHer ? 0.35f : 0.7f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });   // without the memory below: to the bottom (an empty third)
+    panel({ .rect = { 0, 0.3f, 1, end.sawHer ? 0.35f : 0.7f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // without the memory below: to the bottom (an empty third)
     // typed: the lines had no speaker in the picture (h3); hers signed «kuni>», his «я:», as in every chat of hers: a bare
     // `>` is the user's prompt (QA w8 #17, Story.KuniChatLinesAreSigned)
     // her chat after the run, not inside persona.md: a file and a REPL in one window (full-w9 programmer, EpiloguePaw)

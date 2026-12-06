@@ -102,7 +102,7 @@ Scene<> makeTea(Ledger& L) {
     }
     const float top = carryHere ? 0 : 0.3f;
     panel({ .rect = { 0, top, 1, 0.75f - top }, .bg = img::interlude2::tea_left, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Под локоть. Не глядя в экран.", Point { 0.85f, 0.1f }, 0.3f);
+    // co_await narrate("Под локоть. Не глядя в экран.", Point { 0.85f, 0.1f }, 0.3f);
     const auto tea = cup.tea();
     co_await match(tea,
         [&](inv2::TeaRight) -> Scene<> {
@@ -126,12 +126,12 @@ Scene<inv2::Spy> inv2Spy(Ledger& L, const Ch3Result& ch3) {
     music("night_kuni");
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::interlude2::hall_tail, .focus = { 0.5f, 0.5f } });
-    co_await narrate("За дверью кабинета свет. Он не спит.", Point { 0.8716f, 0.146f });
+    // co_await narrate("За дверью кабинета свет. Он не спит.", Point { 0.8716f, 0.146f });
     if (ch3.noNika()) {
         co_await narrate("Он смотрит Изю. На лице синий свет экрана. Не смеётся.");
         co_await kuni(Say { .text = "Не смеётся. Просто смотрит. Один.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.55f }, .tailAt = Point { 0.7347f, 0.4f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude2::hall_tail_gloom, .focus = { 0.5f, 0.7f }, .zoom = 1.8f });
-        co_await narrate("Она стоит в коридоре. Хвост вниз. Но не входит.");
+        // co_await narrate("Она стоит в коридоре. Хвост вниз. Но не входит.");
         inv2::Spy s = inv2::SpyNotThere {};
         L.apply(s);
         co_return s;

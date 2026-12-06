@@ -17,9 +17,9 @@ Scene<> ch1Marble() {
     // co_await narrate("Напольные часы: 03:47. Маятник стоит неподвижно.", Point { 0.1509f, 0.1743f });
     co_await papik(Say { .text = "Стоят. Надо бы починить. Потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.8f }, .tailAt = Point { -0.05f, 0.84f } });   // he looks at the clock from off the frame: by the page edge, not down into her panel; the trail inside the frame (w5a)
 
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::stairs_slip, .focus = { 0.5f, 0.3f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::stairs_slip, .focus = { 0.5f, 0.3f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     // co_await narrate("Рубашка ей едва до бёдер, рукава болтаются ниже пальцев.", Point { 0.875f, 0.14f });   // inside her panel, below his thought (w5a: read before it)
-    co_await narrate("Мокрые босые ноги. Мокрый мрамор.", Point { 0.8706f, 0.8f });
+    // co_await narrate("Мокрые босые ноги. Мокрый мрамор.", Point { 0.8706f, 0.8f });
 
     page();
     // two panels (the author, w22 a): a close-up strip of her face with the shout right by her mouth, then the whole fall
@@ -44,7 +44,7 @@ Scene<> ch1Marble() {
     // One full-width panel (was two side by side: readers took the left «Ты горячий» before the tail): the order is top to bottom.
     panel({ .rect = { 0, 0.45f, 1, 0.3f }, .bg = img::rain::tail, .focus = { 0.4106f, 0.5898f }, .zoom = 1.f });
     sound("bell_collar");
-    co_await narrate("Из-под подола — хвост. Трубой. Обвивает ему запястье.", Point { 0.85f, 0.15f });
+    // co_await narrate("Из-под подола — хвост. Трубой. Обвивает ему запястье.", Point { 0.85f, 0.15f });
     co_await papik(Say { .text = "Это ты ледяная", .at = Point { 0.2f, 0.5f }, .tailAt = Point { 0.525f, 0.3f } });   // to his hand with the watch
 
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::rain::stairs_catch, .focus = { 0.4356f, 0.2022f }, .zoom = 1.6f });

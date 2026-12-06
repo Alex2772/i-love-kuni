@@ -25,7 +25,7 @@ Scene<> prPersona() {
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::prologue::hands_blur, .focus = { 0.55f, 0.6f }, .zoom = 1.3f });
     sound("backspace");
     co_await sfx("тр-р-р-р", Point { 0.54f, 0.1338f });   // the Russian word is as wide as the frame: centred it started off the page left (layout pass 3)
-    co_await narrate("Удалил.", Point { 0.2476f, 0.3153f });
+    // co_await narrate("Удалил.", Point { 0.2476f, 0.3153f });
     sound("keys");
     co_await narrate("Написал заново. Слово в слово.", Point { 0.2834f, 0.875f });   // clearly below «Удалил.»: almost level with it, it was read first (layout pass 1)
 

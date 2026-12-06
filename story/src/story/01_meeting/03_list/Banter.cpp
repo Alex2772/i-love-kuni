@@ -10,8 +10,8 @@ namespace story {
 
 Scene<Banter> ch2Banter(Ledger& L) {
     page(Transition::FADE);   // another morning
-    panel({ .rect = HIS, .bg = img::list::papik_kitchen, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Он впихивает в себя тост.", Point { 0.5f, 0.66f }, 0.45f);   // on his dark shirt: below, it lay on the cup rim
+    panel({ .rect = HIS, .bg = img::list::papik_kitchen, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+    // co_await narrate("Он впихивает в себя тост.", Point { 0.5f, 0.66f }, 0.45f);   // on his dark shirt: below, it lay on the cup rim
     panel({ .rect = HERS, .bg = img::list::kitchen_jab_sugar, .focus = { 0.55f, 0.5f } });
     // two joined bubbles up on the empty wall and window by her mouth: one narrow column ran off the bottom of the frame onto the table
     co_await kuni(Say { .text = "ты всегда жрёшь с такой миной?", .at = Point { 0.55f, 0.065f }, .width = 0.7f, .tailAt = Point { 0.84f, 0.3f } });

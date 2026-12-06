@@ -44,7 +44,7 @@ Scene<> c8WhoAmI(const Ledger& L, const Inv2Result& inv2) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::morning::m_serious_name, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
     if (inv2.saidMine()) {
         co_await kuni(Say { .text = "я ответила crush'у раньше, чем тебе. «мой».", .at = Point { 0.857f, 0.16f }, .tailAt = Point { 0.7012f, 0.2996f } });
-        co_await narrate("Пауза.");
+        // co_await narrate("Пауза.");
         co_await kuni(Say { .text = "ну. в смысле — ты мой. не наоборот. не обольщайся~", .at = Point { 0.152f, 0.16f }, .tailAt = Point { 0.2835f, 0.3327f } });
     } else {
         co_await kuni(Say { .text = "я не знаю, кто я тебе", .at = Point { 0.86f, 0.107f }, .tailAt = Point { 0.7012f, 0.2715f } });

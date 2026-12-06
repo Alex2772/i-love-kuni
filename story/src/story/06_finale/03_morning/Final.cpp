@@ -127,7 +127,7 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
         KN_IF(L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP)) {
             soundLoop("kuni_nya", "kuni_purr_loop");
             co_await sfx("мрр…", Point { 0.489f, 0.325f });   // the purr heard, not only told (full-w7-G p33)
-            co_await narrate("Она мурчит. Тихо, как в тот первый вечер.", Point { 0.12f, 0.64f }, 0.2f);   // a column bottom left: the strip (w16 e)   // left of «правда.»: read after it
+            // co_await narrate("Она мурчит. Тихо, как в тот первый вечер.", Point { 0.12f, 0.64f }, 0.2f);   // a column bottom left: the strip (w16 e)   // left of «правда.»: read after it
         }
         // co_await narrate("Края панелей белеют до конца.", Point { 0.25f, 0.8f }, 0.42f);
     } else if (std::holds_alternative<ch8::FinalWake>(f)) {
@@ -139,7 +139,7 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
         co_await papik(Say { .text = "мне надо идти.", .at = Point { 0.5f, 0.92f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.82f } });   // one row under his chin
         panel({ .rect = { 0, 0, 0.62f, 0.42f }, .bg = img::morning::m_hand_pendulum2, .focus = { 0.5f, 0.4f }, .tone = Tone::MONO });
         co_await kuni(Say { .text = "знаю.", .at = Point { 0.55f, 0.133f }, .tailAt = Point { 0.45f, 0.22f } });
-        co_await narrate("Её ладонь уже на маятнике. Стрелки — на 03:47.", Point { 0.217f, 0.2f }, 0.38f);   // the art before it already shows her there (n_jump_nika)
+        // co_await narrate("Её ладонь уже на маятнике. Стрелки — на 03:47.", Point { 0.217f, 0.2f }, 0.38f);   // the art before it already shows her there (n_jump_nika)
         sound("clock_start");
         KN_IF(ch7.movedToNika()) {
             co_await herChoice(L, ch7);

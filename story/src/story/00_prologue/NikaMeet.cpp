@@ -33,7 +33,7 @@ Scene<> prNikaMeet() {
     screen(sc::chat("03:58", { { "Вы", "я тот, кто про Изю" }, { "nika_msk", "я поняла. у тебя аватарка — кот" } })); screenArea({ 0.264f, 0.2539f, 0.2861f, 0.3432f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.45f, 0.1f });   // left and down: at 0.66 the wider English «bzzz» ran off the page right, both off the top (layout pass 3)
-    co_await narrate("Он пишет первым. В личку.", Point { 0.7962f, 0.2795f });
+    // co_await narrate("Он пишет первым. В личку.", Point { 0.7962f, 0.2795f });
 
     panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::prologue::face_smirk, .focus = { 0.6f, 0.32f }, .zoom = 1.3f });   // his face in the frame, not his chin (w12: the cloud lay where his eyes were cut off)
     co_await he(Say { .text = "Аватарка — кот. Действительно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.17f }, .width = 0.44f, .tailAt = Point { 0.45f, 0.42f } });

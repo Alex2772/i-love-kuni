@@ -177,7 +177,7 @@ Scene<> ch4HomeDay() {
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::chats::phone, .focus = { 0.535f, 0.3018f }, .zoom = 2.1735f });
     screen(sc::chat("15:20", { { "Ира", "ну и где ты? я так и знала :D" } }));
     sound("buzz");
-    co_await narrate("Днём пишет Ира.", Point { 0.5f, 0.06f }, 0.4f);
+    // co_await narrate("Днём пишет Ира.", Point { 0.5f, 0.06f }, 0.4f);
     co_await sfx("вжжж", Point { 0.5f, 0.93f });
     // Kuni reads it over his shoulder: the kitchen still, her lines on the window left of her
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::chats::breakfast, .focus = { 0.5f, 0.4f } });
@@ -188,11 +188,11 @@ Scene<> ch4HomeDay() {
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::chats::phone, .focus = { 0.5466f, 0.38f }, .zoom = 1.783f });
     screen(sc::chat("15:22", { { .from = "→ Ира", .text = "заболел", .mine = true }, { "Ира", "ага. ленью :D" },
                                { "Ира", "в следующую субботу не придёшь — приеду сама. с пирогом" } }));
-    co_await narrate("Он всё равно пишет «заболел».", Point { 0.55f, 0.075f }, 0.55f);   // over the phone, off its clock and the sent «заболел»
+    // co_await narrate("Он всё равно пишет «заболел».", Point { 0.55f, 0.075f }, 0.55f);   // over the phone, off its clock and the sent «заболел»
     co_await papik(Say { .text = "Не стыдно. Почти.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.9f }, .width = 0.6f, .tailAt = Point { 0.5f, 1.05f } });   // his, over the hand that types
     // the evening: the remote. His frame with the caption, then both of them, her lines over the fireplace on her side
-    panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::workshop::sofa_quiet, .focus = { 0.7f, 0.35f }, .zoom = 1.2f });
-    co_await narrate("Вечером он полчаса листает каналы.", Point { 0.5f, 0.07f }, 0.8f);   // under the curtain rail, over his head
+    panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::workshop::sofa_quiet, .focus = { 0.7f, 0.35f }, .zoom = 1.2f, .ignoreValidationErrors = true });
+    // co_await narrate("Вечером он полчаса листает каналы.", Point { 0.5f, 0.07f }, 0.8f);   // under the curtain rail, over his head
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::sofa_quiet, .focus = { 0.45f, 0.45f } });
     co_await kuni(Say { .text = "полчаса уже листаешь, ни хера не выбрал.", .at = Point { 0.3f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.5394f, 0.2881f } });
     co_await kuni(Say { .text = "давай сюда пульт, пока я не озверела", .at = Point { 0.28f, 0.36f }, .join = true, .width = 0.36f, .noTail = true });

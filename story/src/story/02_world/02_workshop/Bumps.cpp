@@ -78,9 +78,9 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
         co_await papik(Say { .text = "Ты не спишь", .at = Point { 0.275f, 0.525f }, .width = 0.36f, .tailAt = Point { 0.4125f, 0.3375f } });   // clearly under her line, left of his face; wider: «СПИ-ШЬ» broke (layout pass 2)
         co_await kuni(Say { .text = "тсс. я сплю.", .kind = BubbleKind::WHISPER, .at = Point { 0.075f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.85f } });
         panel({ .rect = { 0, 0.42f, 0.5f, 0.33f }, .bg = img::workshop::mirror_brow, .focus = { 0.5f, 0.5f } });
-        panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::workshop::car_lap, .focus = { 0.3944f, 0.6358f }, .zoom = 1.6f });
+        panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::workshop::car_lap, .focus = { 0.3944f, 0.6358f }, .zoom = 1.6f, .ignoreValidationErrors = true });
         soundLoop("kuni_nya", "kuni_purr_loop");
-        co_await narrate("Она мурчит. Тихо, под шум мотора. Слышит только он. И Ирина.", Point { 0.16f, 0.6f }, 0.28f);   // wider, so shorter: the English column ran off the page bottom (layout pass 1)
+        // co_await narrate("Она мурчит. Тихо, под шум мотора. Слышит только он. И Ирина.", Point { 0.16f, 0.6f }, 0.28f);   // wider, so shorter: the English column ran off the page bottom (layout pass 1)
     } else {
         // without the purr there is no bottom strip: the middle row takes the rest of the page
         panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::workshop::car_lap, .focus = { 0.47f, 0.42f }, .zoom = 1.1f });

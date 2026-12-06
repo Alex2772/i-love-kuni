@@ -99,7 +99,7 @@ Scene<> yaraGarage() {
 /// E.3 Nika, page 1: the yard, «мне жарко», the camera on the ceiling, he looks away anyway.
 Scene<> nikaHot() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::edge::walk_call_nika, .focus = { 0.5f, 0.4f } });
-    co_await narrate("Он показывает Нике свой двор.", Point { 0.85f, 0.175f });
+    // co_await narrate("Он показывает Нике свой двор.", Point { 0.85f, 0.175f });
     co_await nika(Say { .text = "это что, ваш главный небоскрёб? пять этажей?", .at = Point { 0.17f, 0.275f }, .width = 0.24f, .tailAt = Point { 0.325f, 0.35f } });   // left of his face, from the phone
     co_await papik(Say { .text = "девять. не позорь меня перед городом.", .at = Point { 0.16f, 0.775f }, .join = true, .width = 0.26f, .tailAt = Point { 0.1875f, 0.3625f } });
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::edge::nika_hot_screen, .focus = { 0.5f, 0.45f } });

@@ -35,7 +35,7 @@ Scene<> ch1Clock() {
                                             .sound = "pendulum_nudge",
                                             .overdo = gesture::Overdo { .at = 10, .achievement = achievements::FOUCAULT } }, "толкнуть маятник");   // a tick and a tock, and it stands
     co_await sfx("тук", Point { 0.75f, 0.55f });
-    co_await narrate("Маятник качнулся раз — и встал. Кот смотрит.", Point { 0.25f, 0.88f }, 0.46f);   // left of his thought: wider, the English box ran under it
+    // co_await narrate("Маятник качнулся раз — и встал. Кот смотрит.", Point { 0.25f, 0.88f }, 0.46f);   // left of his thought: wider, the English box ran under it
     // «на тебя» in the 3rd-person narration read as «кто ты?» (w7a p55, both readers): the reader is named
     // no Fx::DARK: the clock_cat art is the grey morning, darkened it read as night (w6a)
     // co_await narrate("И кот сидит на часах. Смотрит не на них — прямо на читателя.", Point { 0.35f, 0.85f });

@@ -119,7 +119,7 @@ Scene<> ch4Workshop(Ledger& L) {
             co_await papik(Say { .text = "я тоже не знаю", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.57f, 0.35f } });
             // the airbrush stops: no spray on this frame (w13 c RU p16)
             panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::workshop::irina_paint_still, .focus = { 0.85f, 0.3f }, .zoom = 1.2f });
-            co_await narrate("Аэрограф замолкает. Она не оборачивается.", Point { 0.84f, 0.15f }, 0.26f);   // a column, not a strip; right edge past her line below (w16 c EN)
+            // co_await narrate("Аэрограф замолкает. Она не оборачивается.", Point { 0.84f, 0.15f }, 0.26f);   // a column, not a strip; right edge past her line below (w16 c EN)
             co_await irina(Say { .text = "…ну хоть честно. первый раз за год.", .at = Point { 0.2f, 0.675f }, .width = 0.26f, .tailAt = Point { 0.375f, 0.475f } });   // on the hood over the airbrush, the tail to her mask (w27 p22: low, it pointed at her hand)   // a column under her arm, not a strip (w13 c)
         },
         [&](ch4::IrinaLeave) -> Scene<> {

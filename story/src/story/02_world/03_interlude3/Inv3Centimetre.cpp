@@ -17,7 +17,7 @@ void cableInHand() { panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::interlude3
 Scene<> still() {
     // the cable in his fist: cable_hand still has it hanging in the air over an empty hand (reader review w1-C)
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::interlude3::cable_caught, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Она отпускает провод. Он падает ему в руку.", Point { 0.8f, 0.125f });
+    // co_await narrate("Она отпускает провод. Он падает ему в руку.", Point { 0.8f, 0.125f });
     co_await he(Say { .text = "…а, вот", .at = Point { 0.167f, 0.283f }, .tailAt = Point { -0.05f, 0.3f } });   // his arm comes in from the left
     co_await narrate("Он втыкает телефон, ложится. Капля стекает вниз и исчезает.", Point { 0.15f, 0.467f });
     co_await kuni(Say { .text = "не видит меня. ну и чудненько — я ж это и проверяла.", .kind = BubbleKind::THOUGHT, .at = Point { 0.1694f, 0.8f }, .tailAt = Point { 0.7125f, 0.9f } });   // invisible: the trail goes down, never to his hand; it stops at the frame edge, below it it hung off the page (layout pass 1)
@@ -40,7 +40,7 @@ Scene<> touch() {
     // «показалось» on the next page, on his face: the two hands under «отдёргивает руку» still touched
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::interlude3::two_hands, .focus = { 0.5f, 0.5f } });
     co_await narrate("Один палец ложится на его костяшку. Он замирает тоже.", Point { 0.84f, 0.1f });
-    co_await narrate("Две руки. Одна видимая, одна нет. Он не отдёргивает.", Point { 0.225f, 0.3143f });
+    // co_await narrate("Две руки. Одна видимая, одна нет. Он не отдёргивает.", Point { 0.225f, 0.3143f });
     co_await he(Say { .text = "…кунь?", .kind = BubbleKind::WHISPER, .at = Point { 0.175f, 0.825f }, .tailAt = Point { -0.05f, 0.62f } });   // his arm comes in from the left
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::interlude3::cable_hand_close, .focus = { 0.5036f, 0.5000f }, .zoom = 1.1119f });
@@ -81,7 +81,7 @@ Scene<inv3::Freeze> inv3Centimetre(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::interlude3::cat_sees, .focus = { 0.4439f, 0.6794f }, .zoom = 2.4376f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
     sound("clock_tick");
-    co_await narrate("Кот на кровати поднимает голову. Смотрит прямо на неё. Не мимо: на неё.", Point { 0.8294f, 0.45f });
+    // co_await narrate("Кот на кровати поднимает голову. Смотрит прямо на неё. Не мимо: на неё.", Point { 0.8294f, 0.45f });
     // her threat to the cat on the next frame, and it names the cat: next to the cat it read as the cat's (w1-C, w2-C)
     panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::interlude3::cable_hand, .focus = { 0.6154f, 0.5128f }, .zoom = 1.3f });
     co_await kuni(Say { .text = "только попробуй мяукнуть", .kind = BubbleKind::THOUGHT, .at = Point { 0.825f, -0.0513f }, .tailAt = Point { 1.05f, 0.2f } });   // the trail leaves the frame: no cat, no hand

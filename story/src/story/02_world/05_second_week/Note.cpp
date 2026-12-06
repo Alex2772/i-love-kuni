@@ -21,9 +21,9 @@ Screen notes(AString heading, AString line) {
 Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, bool workshop) {
     const bool askedIfAte = std::holds_alternative<ch5::FoodAskedIfAte>(food);
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::second_week::phone, .focus = { 0.5f, 0.46f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::second_week::phone, .focus = { 0.5f, 0.46f }, .ignoreValidationErrors = true });
     screen(notes("про кого-нибудь", ""));
-    co_await narrate("Ночью он открывает заметки. Одна строчка. Про кого-нибудь.", Point { 0.17f, 0.1725f }, 0.28f);   // left, on the wallpaper: it lay on his thumb (w31 c p119)
+    // co_await narrate("Ночью он открывает заметки. Одна строчка. Про кого-нибудь.", Point { 0.17f, 0.1725f }, 0.28f);   // left, on the wallpaper: it lay on his thumb (w31 c p119)
 
     auto note = co_await choose<ch5::NoteChoice>(L, {
         { .text = "Про Куню: «спросил, ела ли она»", .pick = ch5::NoteKuniAte {}, .visible = askedIfAte },

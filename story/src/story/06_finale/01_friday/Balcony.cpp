@@ -17,8 +17,8 @@ Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
     stopMusic();
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Барсук курит. Он просто стоит рядом.", Point { 0.85f, 0.467f });   // up, clearly over «Долгая пауза.» read after it (w16 e)
-    co_await narrate("Долгая пауза.", Point { 0.15f, 0.38f }, 0.19f);   // up off Barsuk's tail, two lines in English too: one wide line lay on his beard (w34 e p85)   // down: level with «Барсук курит» it could be read first (w16 e)
+    // co_await narrate("Барсук курит. Он просто стоит рядом.", Point { 0.85f, 0.467f });   // up, clearly over «Долгая пауза.» read after it (w16 e)
+    // co_await narrate("Долгая пауза.", Point { 0.15f, 0.38f }, 0.19f);   // up off Barsuk's tail, two lines in English too: one wide line lay on his beard (w34 e p85)   // down: level with «Барсук курит» it could be read first (w16 e)
     co_await barsuk(Say { .text = "скучаю по пятницам. как раньше.", .at = Point { 0.15f, 0.717f }, .tailAt = Point { 0.265f, 0.466f } });
 
     // the two close-ups one under the other, full width: side by side, the half-width frames had no room for Barsuk's line
@@ -68,7 +68,7 @@ Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
     panel({ .rect = { 0, 0, 1, phoneH }, .bg = img::friday::phone_balcony_wave, .focus = { 0.51f, 0.45f }, .zoom = 1.2f });
     // her wave first, top right by her paw, then Barsuk not looking, lower left: the other way round the wave was read
     // after it (w16 e)
-    co_await narrate("Она ему машет. Пальцами, как кошка лапой.", Point { 0.87f, 0.2f });   // (w16 e)
+    // co_await narrate("Она ему машет. Пальцами, как кошка лапой.", Point { 0.87f, 0.2f });   // (w16 e)
     co_await narrate("Барсук на экран не смотрит.", Point { 0.2f, 0.5f });   // not «видит только он»: in the room Barsuk greets her on it (w2 G#14)   // (w16 e)   // clearly lower than «Барсук…»: level with it, it was read first (w13 e)   // she waves, on the screen (w12 e EN: «машет» read as Barsuk)   // the art is frontal: «снизу вверх» was not drawn (full-w6-G p44)
     // he looks into the phone, Barsuk at him: the plain two-shot stood on both pages before (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0, phoneH, 1, balconyH }, .bg = img::friday::balcony_barsuk_phone_irl, .focus = { 0.5f, 0.4f }, .zoom = 1.f });   // the two at the edges, his lines between them (they covered his face)
@@ -91,7 +91,7 @@ Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
         co_await papik(Say { .text = "«Ненастоящая». А палец у её ладони весь вечер держу.", .kind = BubbleKind::THOUGHT, .at = Point { 0.31f, 0.22f }, .width = 0.34f, .tailAt = Point { 0.52f, 0.1f } });   // inside the frame top
         co_await papik(Say { .text = "понимаю, что её не обнять. думаешь, я не замечаю?", .at = Point { 0.24f, 0.635f }, .width = 0.32f,   // a column: the strip (w13 e)
                              .tailAt = Point { 0.5f, 0.5f } });   // under the thought on his hoodie: it covered his mouth (reader review w10 e)
-        co_await narrate("Барсук молчит.", Point { 0.36f, 0.91f });
+        // co_await narrate("Барсук молчит.", Point { 0.36f, 0.91f });
     } else {
         co_await papik(Say { .text = "знаю…", .at = Point { 0.3f, 0.35f }, .tailAt = Point { 0.5f, 0.45f } });
         // from the phone in his pocket, under the frame below him

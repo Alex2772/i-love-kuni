@@ -13,7 +13,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     music("daily");
     page(Transition::FADE);   // time passes (w15: другой день)
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::chats::flour_kitchen, .focus = { 0.5f, 0.45f } });
-    co_await narrate("День. Куня печёт. Всё в муке.", Point { 0.833f, 0.167f }, 0.3f);
+    // co_await narrate("День. Куня печёт. Всё в муке.", Point { 0.833f, 0.167f }, 0.3f);
     if (ch2.kissedKuni()) co_await narrate("Макушка между ушами, куда он её целовал, белая. Она трогает её чаще обычного.", Point { 0.8f, 0.717f }, 0.34f);
     co_await narrate("Он заходит за водой. Она молча обнимает его сзади.", Point { 0.167f, 0.75f }, 0.3f);
     // the hug, the palm, and then their two lines on a frame with both of them: on the kitchen frame without him his
@@ -82,7 +82,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     } else if (std::holds_alternative<ch3::FlourTease>(flour)) {
         // the dot and the palm before the war: the first panel was already the war (reader review full-w2-B #3)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::flour_dot, .focus = { 0.5f, 0.45f } });
-        co_await narrate("Он берёт щепоть муки и ставит ей точку на нос.", Point { 0.8579f, 0.146f });
+        // co_await narrate("Он берёт щепоть муки и ставит ей точку на нос.", Point { 0.8579f, 0.146f });
         co_await narrate("Она, не моргнув, прикладывает ему всю ладонь к щеке.", Point { 0.15f, 0.85f });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::chats::flour_war, .focus = { 0.5f, 0.5f }, .zoom = 1.1f });
         co_await sfx("ПУФ", Point { 0.375f, 0.425f });

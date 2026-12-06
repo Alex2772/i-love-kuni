@@ -88,7 +88,7 @@ Scene<> answer(PaperPlace, const Round& round) {
     const Point place = slipAt(round, Point { 0.7024f, 0.27f });
     co_await kuni(Say { .text = "«" + Q_PLACE + ".»", .kind = BubbleKind::THOUGHT, .at = place, .width = 0.36f, .tailAt = slipTail(round, place) });   // her thought, as the fourth slip (w22 a); lower: its top met the English «Right. What could I check» cloud above (layout pass 2)
     co_await pull({ .rect = lamp, .focus = { 0.55f, 0.55f } }, img::interlude1::oracle_lever_sat, "oracle_sat");
-    co_await narrate("Левая лампа: sat.", Point { 0.8853f, 0.0775f });
+    // co_await narrate("Левая лампа: sat.", Point { 0.8853f, 0.0775f });
     co_await kuni(Say { .text = "Ну да. Места всем хватает. Людей нет.", .at = lamp.w < 1 ? lineAt(lamp, 0.62f) : Point { 0.15f, 0.62f }, .width = lamp.w < 1 ? 0.5f : 0.3f, .tailAt = tailTo(lamp, 0.86f) });   // left of lineAt's 0.2 under the full-width row: the English oval touched the lit left lamp, the answer itself (w33 a p61)   // narrower: the Russian was a low oval; at 0.28 the English ran off the page bottom (w17 a)   // wider and up: the tall English cloud ran out of the panel bottom (w16 a)   // higher: the 5-line English cloud ran off the page bottom under the short lamp row (layout pass 1); she stands at the machine, off the bottom: a short tail down, not up across the slip (w7a p61)
 }
 
@@ -97,7 +97,7 @@ Scene<> answer(PaperWarm, const Round& round) {
     const Point warmAt = slipAt(round, Point { 0.8f, 0.76f });
     co_await kuni(Say { .text = "«" + Q_WARM + ".»", .kind = BubbleKind::THOUGHT, .at = warmAt, .width = round.paper.w < 1 ? 0.5f : 0.33f, .tailAt = slipTail(round, warmAt) });   // her thought, as the fourth slip; wider in a part-width slip panel: a cloud is narrower inside than a box, 0.33 was a syllable column (w22 a); down onto the brass body and the gears: at 0.5 it hid the right lamp, the one that lights unsat (w22 a); lower, under the lamps: at the top it was read before «Ещё одну. Что теперь?» in the tall column; a column, not an English strip (w16 a)
     co_await pull({ .rect = lamp, .focus = { 0.55f, 0.55f } }, img::interlude1::oracle_lever_unsat, "oracle_unsat");
-    co_await narrate("Правая лампа: unsat.", Point { 0.775f, 0.1375f });
+    // co_await narrate("Правая лампа: unsat.", Point { 0.775f, 0.1375f });
     co_await kuni(Say { .text = "Я проверяла", .at = lineAt(lamp, 0.88f), .width = 0.44f, .tailAt = tailTo(lamp, 0.88f) });   // two lines, not a one-line strip (w20 a)
 }
 
@@ -107,7 +107,7 @@ Scene<> answer(PaperLucky, const Round& round) {
     co_await kuni(Say { .text = "«" + Q_LUCKY + ".»", .kind = BubbleKind::THOUGHT, .at = luckyAt, .width = round.paper.w < 0.5f ? 0.6f : 0.3f, .tailAt = slipTail(round, luckyAt) });   // her thought, as the fourth slip; wider in the narrow slanted slip of the third round: 0.3 broke «случайно» letter by letter (w22 a)
     co_await pull({ .rect = rightPart(lamp, 0.45f), .focus = { 0.55f, 0.55f } }, img::interlude1::oracle_lever_dark, "glitch");
     fx(Fx::DARK);
-    co_await narrate("Обе лампочки мигают. И гаснут.", Point { 0.75f, 0.18f });
+    // co_await narrate("Обе лампочки мигают. И гаснут.", Point { 0.75f, 0.18f });
     co_await sfx("миг-миг", Point { 0.45f, 0.7f });   // down onto the machine's body, under the lamps and gears the caption is about (w26 a p65; narrowed to the shelves it broke «МИ-Г-МИГ»)   // lower again: the right end of the turned word went under the caption (sfxCoverError)   // lower: it still lay on «гаснут.», the last Russian line (layout pass 3); under the caption, not over its last line (layout pass 1); over the lamps, before the «щёлк» (w8a p62)
     co_await sfx("щёлк", Point { 0.5f, 0.87f });   // on the base at the bottom edge: it covered the machine (w26 a p65)   // a step right: it crossed the gutter onto her frame (layout pass 3); higher, with «миг-миг» over it: the big letters ran off the page bottom (layout pass 2)   // the lamps go out with a sound (w7a p62, SFX asked by readers)
     // her face on the beat, not the machine alone (reader review w1a, item 1)
@@ -175,7 +175,7 @@ Scene<> inv1Oracle() {
     co_await kuni(Say { .text = "«" + Q_USEFUL + ".»", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.27f }, .width = 0.46f, .tailAt = Point { -0.05f, 0.27f } });   // out of the left border to her frame, level and short: down to her sleeve the trail lay on the writing hand (w33 a p67); to her sleeve at the left edge; up and right: its bottom was on her writing hand (w17 a)
     // the serious slip: the red lamp comes with the lever down, as in the game rounds
     co_await pull({ .rect = { 0.42f, 0.55f, 0.58f, 0.45f }, .focus = { 0.5f, 0.5f }, .zoom = 1.2f }, img::interlude1::oracle_lever_unsat, "oracle_unsat");
-    co_await narrate("Unsat.", Point { 0.82f, 0.1f });   // up by the window: at the bottom it was read after her lines across the gutter (w22 a)
+    // co_await narrate("Unsat.", Point { 0.82f, 0.1f });   // up by the window: at the bottom it was read after her lines across the gutter (w22 a)
     // her face rereading the slip: the emotion of the beat is hers, not the lamp's (reader review w1a, item 1)
     panel({ .rect = { 0, 0, 0.42f, 1 }, .bg = img::interlude1::oracle_unsure, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
     co_await kuni(Say { .text = "Значит, оставят и без пользы?", .kind = BubbleKind::THOUGHT, .at = Point { 0.65f, 0.1136f }, .width = 0.4f, .tailAt = Point { 0.5375f, 0.3375f } });   // right, over her sleeve: the tail of «…мм» to her mouth passes left of it (w32 a p. 67)   // a step right: the tail of «…мм» up to her face runs left of it, not through it (w22 a); under her chin: at the top of the tall column it was level with the slip and read before «Рычаг. Unsat.» (layout pass 2)
@@ -194,7 +194,7 @@ Scene<> inv1Oracle() {
     page();
     sound("oracle_sat");
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude1::lamp_sat, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Sat. Тихий звон лампочки.", Point { 0.8436f, 0.1168f });
+    // co_await narrate("Sat. Тихий звон лампочки.", Point { 0.8436f, 0.1168f });
     co_await sfx("пинь", Point { 0.2f, 0.45f });   // the «звон» heard, not only told (w7a p64): a glass ping, not a bell word (TextLint.BellSoundWordOnlyWithHerBell)
 
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::interlude1::purr, .focus = { 0.5f, 0.45f } });

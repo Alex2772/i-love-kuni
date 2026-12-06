@@ -48,7 +48,7 @@ Scene<inv2::Crush> inv2Crush(Ledger& L) {
         // her smile gone over «мой»: the plain bed shot was on the page before and is on the next one (Chess), the
         // ceiling one on the two before (Story.NoFrameIsStuckForThreePages)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::phone_bed_worried, .focus = { 0.6f, 0.45f }, .zoom = 1.4f });
-        co_await narrate("Она пишет: «мужики тормоза. мой тоже».", Point { 0.871f, 0.146f });
+        // co_await narrate("Она пишет: «мужики тормоза. мой тоже».", Point { 0.871f, 0.146f });
         co_await narrate("Смотрит на слово «мой». Не стирает.", Point { 0.1427f, 0.1196f });
         phoneBed({ 0, 0.5f, 1, 0.5f }, sc::chat("00:53", { { "Kuni~", "мужики тормоза. мой тоже" }, { "crush", "твой??? 👀" } }), 1.f, { 0.5f, 0.5f }, CLOSE);
         co_await kuni(Say { .text = "…мой", .kind = BubbleKind::WHISPER, .at = Point { 0.55f, 0.15f }, .tailAt = Point { 0.6375f, 0.25f } });   // to her mouth in the close-up

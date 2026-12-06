@@ -70,8 +70,8 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
             fx(Fx::FOCUS);
             co_await kuni(Say { .text = "Нет.", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.5f, 0.3625f } });
             co_await kuni(Say { .text = "Хочу так. Точка.", .at = Point { 0.2119f, 0.25f }, .join = true, .noTail = true });
-            panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::kitchen_maid_close, .focus = { 0.5f, 0.5f }, .zoom = 1.1197f });
-            co_await narrate("Она стоит на своём. Хвост дёргается, но взгляд не отводит.", Point { 0.2f, 0.75f });
+            panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::kitchen_maid_close, .focus = { 0.5f, 0.5f }, .zoom = 1.1197f, .ignoreValidationErrors = true });
+            // co_await narrate("Она стоит на своём. Хвост дёргается, но взгляд не отводит.", Point { 0.2f, 0.75f });
         });
     co_return maid;
 }

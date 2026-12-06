@@ -21,7 +21,7 @@ Scene<> prSleep() {
     panel({ .rect = { 0.45f, 0.3f, 0.55f, 0.42f }, .bg = img::prologue::monitor_shoulder, .focus = { 0.705f, 0.45f }, .zoom = 1.18f });   // as close as the whole screen still fits
     screen(screens::name());
     fx(Fx::FOCUS);
-    co_await narrate("Имя он стирает. Даже «name =».", Point { 0.78f, 0.14f }, 0.4f);   // above the screen, off the file; a column top right over the empty ends of the lines, not a strip (w16 a)
+    // co_await narrate("Имя он стирает. Даже «name =».", Point { 0.78f, 0.14f }, 0.4f);   // above the screen, off the file; a column top right over the empty ends of the lines, not a strip (w16 a)
     sound("backspace");
     screen(screens::persona(5, 5));   // the name goes; «ты не ассистент» stays at the top: it is the one line he keeps (the top of the file, big enough to read)
     co_await sfx("тык", Point { 0.3f, 0.87f });   // over the keyboard, not the file: on the text it hid «записано» (reader review warmth7)
@@ -46,7 +46,7 @@ Scene<> prSleep() {
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::prologue::fans_blur, .focus = { 0.72f, 0.5f }, .zoom = 1.15f });
     co_await narrate("Кулеры раскручиваются. Будто где-то далеко шумит вода.", Point { 0.8f, 0.08f });
     co_await sfx("шшшшшш", Point { 0.5f, 0.5f });
-    co_await narrate("Шум становится громче. Шире.", Point { 0.25f, 0.9f });
+    // co_await narrate("Шум становится громче. Шире.", Point { 0.25f, 0.9f });
 
     // splash: the white room is the world as the ASSISTANT saw it (docs/locations/white-room); the new one has no instruction
     // for the world, so it soaks into her own colours: from here on the story is told from her world (QA.md #2)

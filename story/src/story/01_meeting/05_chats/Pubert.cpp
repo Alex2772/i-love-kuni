@@ -59,7 +59,7 @@ Scene<ch3::PubertScene> scolding(Ledger& L) {
         co_await narrate("Одно слово. Просто «нет». Её почерком.");
     } else if (std::holds_alternative<ch3::PubertSilent>(pubert)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::phone_buzz_grey, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
-        co_await narrate("Он молча отдаёт телефон.");
+        // co_await narrate("Он молча отдаёт телефон.");
         co_await narrate("Она сама блокирует pubert. Не сразу. Палец долго висит над кнопкой.");
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::chats::scold, .focus = { 0.5f, 0.6f }, .zoom = 1.6f });
         co_await kuni(Say { .text = "…всё.", .at = Point { 0.38f, 0.12f }, .tailAt = Point { 0.2f, 0.15f } });   // by her head
@@ -88,7 +88,7 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
         co_await phoneAtBreakfast({ 0, 0, 1, 0.45f }, sc::chat(MORNING, { { "pubert", "ну кошечка" }, { "Kuni~", "иди у мамки своей сиську проси" } }),
                                   "Она сама пододвигает ему телефон. Ночной чат.");
         panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.55f }, .bg = img::chats::papik_kitchen_laugh, .focus = { 0.5f, 0.35f }, .zoom = 1.2f });
-        co_await narrate("Ржёт так, что давится чаем.", Point { 0.75f, 0.08f });
+        // co_await narrate("Ржёт так, что давится чаем.", Point { 0.75f, 0.08f });
         co_await papik(Say { .text = "ты где этому научилась?", .at = Point { 0.3f, 0.75f }, .width = 0.4f, .tailAt = Point { 0.4125f, 0.5625f } });   // by his face, not across the panel
         panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::chats::breakfast, .focus = { 0.68f, 0.35f }, .zoom = 1.3f });
         co_await kuni(Say { .text = "у тебя в телефоне", .at = Point { 0.3f, 0.125f }, .tailAt = Point { 0.3375f, 0.25f } });   // explicit tail to her head (layout pass 1)

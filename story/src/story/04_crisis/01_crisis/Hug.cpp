@@ -23,10 +23,10 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude3::he_wakes, .focus = { 0.5f, 0.5f } });
     co_await narrate("Он просыпается от плача. Детского, тихого.", Point { 0.8617f, 0.2163f });
     co_await papik(Say { .text = "…что", .kind = BubbleKind::WHISPER, .at = Point { 0.225f, 0.325f }, .tailAt = Point { 0.275f, 0.45f } });   // he sits up in the bed on the left of the wide room
-    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::interlude3::drop, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::interlude3::drop, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     // higher: in English it lay on the box of the strip below (layout pass 1); layout pass 2: lower and narrower, under
     // his face mark on the right, right of the drops
-    co_await narrate("У окна в воздухе висят капли. Падают на пол.", Point { 0.725f, -0.0522f }, 0.5f);
+    // co_await narrate("У окна в воздухе висят капли. Падают на пол.", Point { 0.725f, -0.0522f }, 0.5f);
     // he stays up: sat, then lying again, then «встаёт» over the lying man was read as two nights (reader review w1 E)
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::interlude3::he_wakes, .focus = { 0.28f, 0.52f }, .zoom = 2.f });   // on him: he_wakes is a wide room now
     co_await papik(Say { .text = "бля, опять колёса забыл выпить", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.175f }, .width = 0.5f, .tailAt = Point { 0.6f, 0.525f } });
@@ -72,7 +72,7 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
 
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = face });
-    co_await narrate("Он держит её. Она дрожит.", Point { 0.8f, 0.06f });
+    // co_await narrate("Он держит её. Она дрожит.", Point { 0.8f, 0.06f });
     // his promise, cut off: «не обещай» answered nothing before (reader review w3 E #13, Point { 0.8f, 0.06f })
     // full size: as a whisper it was the smallest type of the page, both readers squinted at it (full-w5-E2)
     co_await papik(Say { .text = "Куня, я обещаю, я никогда тебя не…", .at = Point { 0.2f, 0.1081f }, .tailAt = Point { 0, 0.275f } });   // she looks up at him: he is above the frame

@@ -104,7 +104,7 @@ Scene<ch5::Parents> girlfriend(Ledger& L, const Ch4Result& ch4) {
 }
 
 Scene<ch5::Parents> drop(ch5::ParentsDrop e) {
-    co_await narrate("Он сбрасывает. Не дослушав.", Point { 0.833f, 0.133f });
+    // co_await narrate("Он сбрасывает. Не дослушав.", Point { 0.833f, 0.133f });
     co_await kuni(Say { .text = "это мама была", .at = Point { 0.2f, 0.2f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.3f } });   // she, with the towel, left of the frame
     co_await papik(Say { .text = "Я знаю", .at = Point { 0.3f, 0.917f }, .width = 0.2f, .tailAt = Point { 0.34f, 1.05f } });   // under hers, from his hand with the phone off the bottom: from the right it stood right of her line (Story.NoBoxRightOfOrAboveAnEarlierOne)
     co_return e;
@@ -143,7 +143,7 @@ Scene<ch5::Parents> ch5Parents(Ledger& L, const Ch4Result& ch4, const ch5::Hair&
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::second_week::towel_reverse_bare_gloom, .focus = { 0.5f, 0.35f }, .zoom = 1.6f });
     fx(Fx::FOCUS);
     // layout pass 3: both boxes right of him, over the steam: on the left they lay on her gloomy face, the point of the frame
-    co_await narrate("Полотенце на его голове замирает.", Point { 0.88f, 0.18f }, 0.22f);
+    // co_await narrate("Полотенце на его голове замирает.", Point { 0.88f, 0.18f }, 0.22f);
     co_await narrate(ch4.list14() ? "«Настоящую». Четырнадцатый пункт. Он сам его вписал."
                                   : "«Настоящую».", Point { 0.88f, 0.62f }, 0.22f);
 

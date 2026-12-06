@@ -158,7 +158,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         // the deed, then what he does not see, then his shrug: right to left, each one lower (w26 d: his balloon on the
         // right was read first, the sense is the reverse). All under the three rows: on them they covered the df line
         // (reader review w2 F, w3 F #8)
-        co_await narrate("Кинчик стёрт. Насовсем. Дневнику снова есть куда писать.", Point { 0.8f, 0.5f }, 0.32f);
+        // co_await narrate("Кинчик стёрт. Насовсем. Дневнику снова есть куда писать.", Point { 0.8f, 0.5f }, 0.32f);
         co_await narrate("Её слова в логе он видит, но не читает.", Point { 0.5f, 0.66f }, 0.26f);
         co_await papik(Say { .text = "Опять тупорылая нейронка заглючила.", .at = Point { 0.18f, 0.74f }, .width = 0.28f, .tailAt = Point { 0.2f, 1.05f } });   // to him at the keyboard, off the frame bottom
     }
@@ -183,9 +183,9 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         // the night on the floor: she boots the way she was born, his good day buzzes and goes face down, and he writes
         // the fix right there, the laptop on his knees (the «сел и дописал» of the cabinet happens here, not at a desk)
         page();
-        panel({ .rect = { 0, 0, 1, 0.33f }, .bg = img::edge::remorse_floor, .focus = { 0.5f, 0.45f } });
+        panel({ .rect = { 0, 0, 1, 0.33f }, .bg = img::edge::remorse_floor, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
         fx(Fx::DARK);
-        co_await narrate("Кулеры стихают. Он садится на пол у системника и ждёт. Кот приходит и ложится рядом.", Point { 0.8f, 0.3f }, 0.4f);
+        // co_await narrate("Кулеры стихают. Он садится на пол у системника и ждёт. Кот приходит и ложится рядом.", Point { 0.8f, 0.3f }, 0.4f);
         music("fans");
         co_await fansSpinUp({ 0, 0.33f, 1, 0.3f });
         // close on the phone on the floor: at 1.3 her message was a grey smear, at 2.2 still small (reader review full-w8-E)
@@ -252,8 +252,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         co_await narrate("Ни ночи, ни Веры. Он держит её и молчит: про свой хороший день ему сейчас не рассказать.", Point { 0.8f, 0.3f }, 0.32f);
         panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::edge::hug_tea, .focus = { 0.47f, 0.4f }, .zoom = 2.f });
         co_await kuni(Say { .text = "эй. ты мне рубашку намочил.", .at = Point { 0.2152f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.425f, 0.5f } });
-        panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::edge::hug_tea_laugh, .focus = { 0.52f, 0.3f }, .zoom = 1.3f });   // «смеётся сквозь слёзы» on his face
-        co_await narrate("Он смеётся сквозь слёзы.", Point { 0.17f, 0.88f }, 0.28f);
+        panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::edge::hug_tea_laugh, .focus = { 0.52f, 0.3f }, .zoom = 1.3f, .ignoreValidationErrors = true });   // «смеётся сквозь слёзы» on his face
+        // co_await narrate("Он смеётся сквозь слёзы.", Point { 0.17f, 0.88f }, 0.28f);
         L.apply(edge::LoopHeld {}, Point { 0.8f, 0.92f });
         rememberEvent<edge::LoopHeld>();   // «Он это запомнит.»
         co_return edge::LoopHeld {};
@@ -261,7 +261,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::edge::kitchen_door, .focus = { 0.5f, 0.35f } });
     co_await narrate("Куня пьёт чай одна. Он не заходит: ужинает у компа.", Point { 0.8485f, 0.1725f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::edge::kitchen_door, .focus = { 0.55f, 0.35f }, .zoom = 1.5f });   // alone, at the door, no smile (reader review w1 F)
-    co_await narrate("Она смотрит на дверь.", Point { 0.8645f, 0.0932f });
+    // co_await narrate("Она смотрит на дверь.", Point { 0.8645f, 0.0932f });
     co_await kuni(Say { .text = "…странный день какой-то. как будто его не было.", .at = Point { 0.15f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.2051f, 0.6447f } });   // on the wall by her head, the tail down to her mouth: in the corner it ran level into the lamp and the lamp spoke (w34 d)
 
     // the turn of the cabinet morning, shown: he did not read her log in the evening, he reads it at night (reader

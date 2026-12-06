@@ -15,9 +15,9 @@ Scene<> ch1Night(const ch1::Lap& lap) {
         co_await narrate("Она засыпает на его коленях. Он ещё долго боится пошевелиться.", Point { 0.19f, 0.19f }, 0.36f);   // wider, so the three boxes of the column no longer overlap (layout pass 1, 2)
         co_await narrate("Потом всё-таки перекладывает её в кресло. Она не просыпается.", Point { 0.19f, 0.585f }, 0.36f);   // lower: it touched the caption above (layout pass 2)
     } else {
-        co_await narrate("Засыпает в кресле. В его рубашке.", Point { 0.1689f, 0.2213f });
+        // co_await narrate("Засыпает в кресле. В его рубашке.", Point { 0.1689f, 0.2213f });
     }
-    co_await narrate("Уши подрагивают во сне.", Point { 0.1636f, 0.95f });
+    // co_await narrate("Уши подрагивают во сне.", Point { 0.1636f, 0.95f });
     co_await sfx("дёрг", Point { 0.72f, 0.1f });   // by her ears (w8a p51)
 
     panel({ .rect = { 0.35f, 0.45f, 0.65f, 0.3f }, .bg = img::rain::hand_hover, .focus = { 0.5f, 0.45f } });

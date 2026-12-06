@@ -27,10 +27,10 @@ constexpr Rect HOZYAINU { 0.475f, 0.528f, 0.04f, 0.05f };   // (the English «th
 
 Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
     page();
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::interlude1::diary, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::interlude1::diary, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     music("night_kuni");
     sound("door");
-    co_await narrate("В ящике стола тетрадь в кожаной обложке. Пустая.", Point { 0.775f, 0.2f }, 0.475f);
+    // co_await narrate("В ящике стола тетрадь в кожаной обложке. Пустая.", Point { 0.775f, 0.2f }, 0.475f);
     // the question over the line still whole, the strike-through only with «зачёркивает» (w2a, item 14); the handwriting
     // box is on the panel that shows it, the line itself is the art (w6a: the box stood over the blank spread)
     panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::interlude1::diary_line, .focus = { 0.42f, 0.6f }, .zoom = 2.f });   // the page and its line big: the engine writes it

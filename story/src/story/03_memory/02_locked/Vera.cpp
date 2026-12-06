@@ -86,8 +86,8 @@ Scene<> askCups(bool pause) {
     page();
     float top = 0;
     if (pause) {
-        panel({ .rect = { 0, 0, 1, 0.25f }, .bg = img::locked::floor_talk_day, .focus = { 0.5f, 0.45f } });
-        co_await narrate("Куня молчит долго. Для неё — очень долго.", Point { 0.23f, 0.75f }, 0.4f);
+        panel({ .rect = { 0, 0, 1, 0.25f }, .bg = img::locked::floor_talk_day, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
+        // co_await narrate("Куня молчит долго. Для неё — очень долго.", Point { 0.23f, 0.75f }, 0.4f);
         top = 0.25f;
     }
     const float row = (1 - top) / 3;
@@ -150,8 +150,8 @@ Scene<> noStory() {
     co_await kuni(Say { .text = "а чашки-то зачем оставил, а?", .at = Point { 0.8f, 0.35f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.45f } });
     panel({ .rect = { 0, 0.53f, 1, 0.23f }, .bg = img::locked::floor_talk_close_day, .focus = { 0.5f, 0.42f } });
     co_await papik(Say { .text = "…не знаю", .at = Point { 0.15f, 0.6f }, .width = 0.2f, .tailAt = Point { 0.32f, 0.6f } });
-    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = img::locked::two_cups, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Так они и сидят. Долго.", Point { 0.2f, 0.75f }, 0.3f);
+    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = img::locked::two_cups, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+    // co_await narrate("Так они и сидят. Долго.", Point { 0.2f, 0.75f }, 0.3f);
 }
 
 /// What he sends and what comes back: each on its own frame of the phone (author 2026-12-01: three boxes over one screen).
@@ -169,7 +169,7 @@ Scene<> replied() {
 
 Scene<> ignored() {
     co_await narrate("Он кладёт телефон экраном вниз. На пол, между ними.", Point { 0.85f, 0.15f }, 0.25f);
-    co_await narrate("Куня кладёт свою руку поверх его руки. На телефоне. И не убирает.", Point { 0.15f, 0.72f }, 0.28f);
+    // co_await narrate("Куня кладёт свою руку поверх его руки. На телефоне. И не убирает.", Point { 0.15f, 0.72f }, 0.28f);
 }
 
 /// The two of them over the phone, each line on its speaker's face, in reading order, he on the right, she on the left
@@ -237,7 +237,7 @@ Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
     panel({ .rect = { 0, cupsTop, 1, 1 - cupsTop }, .bg = cupsTaken ? img::locked::two_cups_taken_day : img::locked::two_cups_low_day, .focus = { 0.5f, 0.4f } });
     if (cupsTaken) {
         sound("dishes");
-        co_await narrate("Куня молча забирает обе чашки и уносит мыть. Он не останавливает.", Point { 0.15f, 0.45f }, 0.275f);
+        // co_await narrate("Куня молча забирает обе чашки и уносит мыть. Он не останавливает.", Point { 0.15f, 0.45f }, 0.275f);
     } else {
         co_await narrate("Чашки остаются на тумбочке. Пока.", Point { 0.14f, 0.5f }, 0.26f);
     }

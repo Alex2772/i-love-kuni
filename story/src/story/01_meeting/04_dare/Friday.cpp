@@ -18,12 +18,12 @@ Scene<> ch2Friday(Ledger& L) {
     co_await narrate("Барсук и Варя. С пиццей.", Point { 0.1617f, 0.8073f });
 
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::dare::friday_door_in, .focus = { 0.4f, 0.45f }, .zoom = 1.3f });
-    co_await narrate("Барсук видит Куню за его спиной. Секунда.", Point { 0.76f, -0.03f }, 0.49f);   // wider, three lines: its bottom lay on his hair (w29b p. 30)
+    // co_await narrate("Барсук видит Куню за его спиной. Секунда.", Point { 0.76f, -0.03f }, 0.49f);   // wider, three lines: its bottom lay on his hair (w29b p. 30)
     // tails to his head at (0.71, 0.38) of this crop (friday_door_in head marks fixed, full-w8-B)
     // both over his own head: left of it, tailless, the second line was read as Varya's (ch2_run2 p. 14)
     co_await barsuk(Say { .text = "О", .at = Point { 0.575f, 0.125f } });
     co_await barsuk(Say { .text = "служанку завёл", .at = Point { 0.4868f, 0.3f }, .join = true, .tailAt = Point { 0.5875f, 0.1375f } });   // a bit left and down: the English oval touched the corner of the caption (w30 a, ch2 p. 30)
-    co_await narrate("Хлоп по плечу. Больно, по-дружески.", Point { 0.15f, 0.875f });
+    // co_await narrate("Хлоп по плечу. Больно, по-дружески.", Point { 0.15f, 0.875f });
     co_await sfx("хлоп", Point { 0.14f, 0.53f });   // narrower and left: the English «smack» lay on his hand on the shoulder (w28 b p. 30)   // left-down onto his back: the «!» lay on Kuni's hair peeking out (w18 b)   // lower: the English «smack» lay on «got yourself a maid» (layout pass 3); higher: it covered the top of «Хлоп по плечу» (layout pass 2)   // left, off Kuni's face peeking out (layout pass 1)   // by his shoulder (full-w8-B p. 14)   // later: on the art he still stands in the door (full-w6-B p. 14)
 
     page();

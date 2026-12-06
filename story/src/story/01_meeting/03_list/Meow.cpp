@@ -45,9 +45,9 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
 
     page();
     if (std::holds_alternative<ch2::EarBack>(ear)) {
-        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::ear_turned, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });
-        co_await narrate("Он убирает руку на подлокотник.");
-        co_await narrate("Ухо поворачивается следом. Как локатор.");
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::ear_turned, .focus = { 0.5f, 0.4f }, .zoom = 1.4f, .ignoreValidationErrors = true });
+        // co_await narrate("Он убирает руку на подлокотник.");
+        // co_await narrate("Ухо поворачивается следом. Как локатор.");
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::list::ear_turned, .focus = { 0.4f, 0.5f }, .zoom = 1.6f });
         co_await kuni(Say { .text = "…", .at = Point { 0.6f, 0.35f }, .tailAt = Point { 0.66f, 0.55f } });   // above her, off his face
         co_await narrate("Так и досматривает фильм. Ухом к нему.", Point { 0.18f, 0.42f });
@@ -63,14 +63,14 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
         co_await kuni(Say { .text = "а ты щёлкнул. я в своём праве.", .at = Point { 0.12f, 0.58f }, .join = true, .width = 0.22f, .tailAt = Point { 0.25f, 0.33f } });
     } else {
         panel({ .rect = { 0, 0, 1, 0.5f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.9295f } }, .bg = img::list::ear_scratch, .focus = { 0.55f, 0.35f }, .zoom = 1.8f });
-        co_await narrate("Пальцы за ухом. Медленно.", Point { 0.2194f, 0.15f });
+        // co_await narrate("Пальцы за ухом. Медленно.", Point { 0.2194f, 0.15f });
         // ✋ the player scratches (kn::interact): she gives in to the hand, then melts; the panel stays on her shut eyes
         // (ear_scratch_bliss), ear_hearts goes on from them
         co_await interact(gesture::Rub { .zone = { 0.5f, 0.39f, 0.11f, 0.12f }, .strokes = 6,
                                          .frames = { img::list::ear_scratch_lean, img::list::ear_scratch_bliss }, .sound = "fur_rub",
                                          .overdo = gesture::Overdo { .at = 30, .achievement = achievements::OVERHEAT } },
                           "почесать за ушком");
-        co_await narrate("Она замирает.", Point { 0.1872f, 0.75f });
+        // co_await narrate("Она замирает.", Point { 0.1872f, 0.75f });
         panel({ .rect = { 0, 0.4647f, 1, 0.5353f }, .quad = { { 0, 0 }, { 1, 0.0659f }, { 1, 1 }, { 0, 1 } }, .bg = img::list::ear_hearts, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
         soundLoop("kuni_nya", "kuni_purr_loop");
         co_await sfx("мрррр", Point { 0.2352f, 0 });

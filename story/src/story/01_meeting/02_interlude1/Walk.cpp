@@ -12,7 +12,7 @@ Scene<> inv1Walk() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude1::chairs, .focus = { 0.5f, 0.45f } });
     // the night after ch1's morning: she wears the uniform she found that morning (w6a: «какая это ночь?»)
     // co_await narrate("Следующая ночь. Луна в окнах. Дом спит. Она — нет.", Point { 0.8864f, 0.15f });
-    co_await narrate("Ночь. В окнах луна.", Point { 0.88f, 0.14f }, 0.2f);   // the scene first, in the first corner: bottom left it was read after her thought (w22 a); the light on the table is the moon: after the night title both readers took it for a sunny day (w20 a)
+    // co_await narrate("Ночь. В окнах луна.", Point { 0.88f, 0.14f }, 0.2f);   // the scene first, in the first corner: bottom left it was read after her thought (w22 a); the light on the table is the moon: after the night title both readers took it for a sunny day (w20 a)
     co_await kuni(Say { .text = "Большая. Зачем одному человеку столько места?", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.325f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.5375f } });   // a step left and down: under and left of the caption (w22 a); on the wall over her head: top left its trail stopped far from her (w17 a)
 
     panel({ .rect = { 0.4f, 0.4f, 0.6f, 0.3f }, .bg = img::interlude1::chairs, .focus = { 0.48f, 0.5f }, .zoom = 1.8f });

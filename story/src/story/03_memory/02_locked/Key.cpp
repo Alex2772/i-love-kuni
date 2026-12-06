@@ -29,7 +29,7 @@ Scene<> notYourBusiness() {
     page(Transition::FADE);   // the night passes
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::locked::kuni_at_door, .focus = { 0.5f, 0.5f } });
     fx(Fx::VIGNETTE);
-    co_await narrate("Утром она сидит у той двери. Спит.", Point { 0.2f, 0.15f }, 0.3f);
+    // co_await narrate("Утром она сидит у той двери. Спит.", Point { 0.2f, 0.15f }, 0.3f);
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::locked::kuni_at_door, .focus = { 0.8f, 0.6f }, .zoom = 1.8f });   // on her: at 0.5 the frame was an empty corridor
     co_await papik(Say { .text = "Всю ночь, что ли", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.2f }, .width = 0.4f, .tailAt = Point { -0.05f, 0.1f } });   // he stands left of the frame
     // the mirror of her plaid on his door handle (ch3 Nika, ch5 Nika): now he covers her (EDITS «Романтическая ветка»: «зеркальные жесты»)

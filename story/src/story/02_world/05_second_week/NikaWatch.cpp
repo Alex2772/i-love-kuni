@@ -292,7 +292,7 @@ Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::care::nika_dorm, .focus = { 0.5f, 0.45f } });
     // co_await narrate("Вторник, вечер. Ника пишет: «врубай ютуб».", Point { 0.86f, 0.3f }, 0.26f);
     co_await nika(Say { .text = "правила. смотрим вместе. смеёмся вслух. комментировать можно.", .at = Point { 0.1793f, 0.2687f }, .tailAt = Point { 0.475f, 0.3125f } });
-    co_await narrate("Ужин дипломника: сухая лапша прямо из пачки. Носки разные.", Point { 0.17f, 0.76f }, 0.3f);   // layout pass 1: at 0.86 it ran over the seam
+    // co_await narrate("Ужин дипломника: сухая лапша прямо из пачки. Носки разные.", Point { 0.17f, 0.76f }, 0.3f);   // layout pass 1: at 0.86 it ran over the seam
     // over his shoulder, smiling: the side shot of him at the laptop closed both pages of the call before (Story.NoFrameIsStuckForThreePages)
     // closer over his shoulder: the screen takes most of the panel, the three thumbnails are read before the choice
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::second_week::laptop_feed, .focus = { 0.47f, 0.5f } });

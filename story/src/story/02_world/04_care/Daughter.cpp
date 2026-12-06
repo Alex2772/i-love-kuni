@@ -56,7 +56,7 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::care::blanket_bed, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Вечер. Она укладывает его спать.", Point { 0.8647f, 0.125f });
+    // co_await narrate("Вечер. Она укладывает его спать.", Point { 0.8647f, 0.125f });
     co_await narrate("Как мать. Или как жена.", Point { 0.5899f, 0.1112f });
 
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.3f }, .bg = img::care::blanket_bed, .focus = { 0.18f, 0.66f }, .zoom = 2.4f });   // his face on the pillow, she out of the crop
@@ -98,12 +98,12 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     if (std::holds_alternative<ch5::DaughterInsist>(daughter)) {
         // a staircase down to the left (layout pass 1: three boxes on one level overlapped in English, «Хуже.» stood the
         // highest and was read first)
-        co_await narrate("Уходит. Дверью не хлопает.", Point { 0.86f, 0.1f });
+        // co_await narrate("Уходит. Дверью не хлопает.", Point { 0.86f, 0.1f });
         sound("door_close");
         co_await narrate("Закрывает за собой тихо-тихо. Колокольчик не звенит — она держит его рукой.", Point { 0.56f, 0.36f });
         co_await narrate("Хуже.", Point { 0.25f, 0.6f });
     } else if (sorry) {
-        co_await narrate("Она уходит. Но дверь оставляет открытой.", Point { 0.75f, 0.12f }, 0.27f);   // a column in English too (w17 c)
+        // co_await narrate("Она уходит. Но дверь оставляет открытой.", Point { 0.75f, 0.12f }, 0.27f);   // a column in English too (w17 c)
         co_await narrate("Он долго смотрит на свет из коридора.", Point { 0.7f, 0.8f });
     } else {
         co_await narrate("Не отвечает. Уходит. Дверь открыта, в коридоре затихает колокольчик.", Point { 0.825f, 0.25f });

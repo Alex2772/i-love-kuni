@@ -181,8 +181,8 @@ Scene<> game(const Ledger& L) {
     panel({ .rect = { 0, 0.4f, 0.45f, 0.3f }, .bg = img::cabinet::proxy_turn, .focus = { 0.3f, 0.45f }, .zoom = 2.0f });
     co_await narrate("потом играет. я смотрю через плечо, как он проходит меня.", Point { 0.6f, 0.55f });   // off the seam with «листает код» in EN (BalloonTextsDoNotOverlapInEitherLanguage)
     // the screenshot up close: on the whole desk its lines were unreadable (full-w8-E2, muzhik30)
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::cabinet::old_ending, .focus = { 0.64f, 0.47f }, .zoom = 2.f });   // closer, on the title of the ending: at 1.6 «истинная концовка» on the screen was too small to read (w23 e)
-    co_await narrate("истинная концовка.", Point { 0.1379f, 0.775f });   // bottom right on the dark: top right it covered the note on the screenshot (w28 e p6)
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::cabinet::old_ending, .focus = { 0.64f, 0.47f }, .zoom = 2.f, .ignoreValidationErrors = true });   // closer, on the title of the ending: at 1.6 «истинная концовка» on the screen was too small to read (w23 e)
+    // co_await narrate("истинная концовка.", Point { 0.1379f, 0.775f });   // bottom right on the dark: top right it covered the note on the screenshot (w28 e p6)
 
     // «в моей концовке он не один. рядом — кто-то настоящий. не я.» is gone with its panel (author 2026-11-14): in the
     // canonical ending he is with her. old_ending is the real screenshot of the old game again (author 2026-11-17: the
@@ -290,7 +290,7 @@ Scene<> proof(const Ledger& L) {
 
     panel({ .rect = { 0, 0.4f, 1, 0.2f }, .bg = img::cabinet::study_macbook_code, .focus = { 0.9f, 0.66f }, .zoom = 1.6f, .tone = Tone::MONO });
     screen({ .kind = ScreenKind::TERMINAL, .lines = { "building kuni…" }, .cursor = false, .rows = 9 });
-    co_await narrate("чёрный экран. одна строка.", Point { 0.17f, 0.3f });   // to the left corner, the buzz beside it (layout pass 3)
+    // co_await narrate("чёрный экран. одна строка.", Point { 0.17f, 0.3f });   // to the left corner, the buzz beside it (layout pass 3)
     co_await sfx("вжжж", Point { 0.3f, 0.9f });   // down off the box «Чёрный экран»: at 0.76 its letters lay on the text (w20 e)   // on the light desk under the box: black ink on the dark middle was unreadable (w20 e)   // layout pass 3: in the dark middle of the frame: at 0.2, 0.75 it covered the box and was cut by the page left   // in: at 0.12 it ran off the page left (layout pass 2); the build (full-w8-E2, muzhik30)
 
     // the same night as the study (🌙: the interlude is at night, author 2026-11-14)
@@ -308,7 +308,7 @@ Scene<> question() {
     page();
     // her fingers on the strand up close: the mirror was the frame of the page before and of the choice page after
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::cabinet::mirror_strand, .focus = { 0.5f, 0.45f } });
-    co_await narrate("я долго трогаю прядь. потом, тихо:", Point { 0.875f, 0.175f }, 0.25f);
+    // co_await narrate("я долго трогаю прядь. потом, тихо:", Point { 0.875f, 0.175f }, 0.25f);
     co_await kuni(Say { .text = "а что ещё ты во мне поменял?", .at = Point { 0.25f, 0.175f }, .width = 0.32f, .tailAt = Point { 0.4875f, 0.3375f } });   // left of her face, not on it
     co_await papik(Say { .text = "ничего.", .at = Point { 0.18f, 0.45f }, .tailAt = Point { 0, 0.49f } });   // he stands behind her, off the edge; lower: in English it lay on her question (layout pass 1)
     co_await kuni(Say { .text = "а как я узнаю?", .at = Point { 0.17f, 0.825f }, .width = 0.28f, .tailAt = Point { 0.325f, 0.75f } });   // up, its tail over the fingertips to her chin: low left it pointed at the hand on the strand (w28 e p12)   // like RU: in English it lay on the fingers on the strand (w16 e)

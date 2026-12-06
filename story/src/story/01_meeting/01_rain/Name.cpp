@@ -29,7 +29,7 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
     panel({ .rect = { 0, 0, 0.6f, 0.45f }, .bg = img::rain::kuni_name, .focus = { 0.6f, 0.4f } });
     // his voice from off the frame (the art draws only her): the tail past the right border, to his tea (OffFrameVoiceTest)
     co_await papik(Say { .text = "А имя у тебя есть?", .at = Point { 0.82f, 0.22f }, .width = 0.32f, .tailAt = Point { 1.05f, 0.3f } });   // not above «Сахара нет…» read before it (w17 a)
-    co_await narrate("Она думает. Долго.", Point { 0.2f, 0.87f }, 0.4f);   // wider and a step up: the four English lines crossed the gutter into the coughing panel (w20 a)
+    // co_await narrate("Она думает. Долго.", Point { 0.2f, 0.87f }, 0.4f);   // wider and a step up: the four English lines crossed the gutter into the coughing panel (w20 a)
 
     panel({ .rect = { 0.5f, 0.45f, 0.5f, 0.3f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0.15f, 1 } }, .bg = img::rain::kuni_name_sparkle, .focus = { 0.48f, 0.3f }, .zoom = 1.8f });
     // sparkles drawn into the art (openrouter manpu), not fx(Fx::SPARKLE)
@@ -55,11 +55,11 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
         [](ch1::NameLaugh) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::rain::tea_choke, .focus = { 0.5f, 0.4f } });
             co_await sfx("ха-ха-ха", Point { 0.7f, 0.62f });   // x 0.7: at 0.82 it ran off the page edge (layout pass 1); beside his head, off his eyes (w3a, item 10)
-            co_await narrate("Ржёт до слёз. Из-за имени.", Point { 0.14f, 0.2f }, 0.22f);   // a column, as in English: two long Russian lines were a strip (w22 a)
+            // co_await narrate("Ржёт до слёз. Из-за имени.", Point { 0.14f, 0.2f }, 0.22f);   // a column, as in English: two long Russian lines were a strip (w22 a)
             // the pout gets its own small panel (full-w8 leftovers): a box said it, the picture only smiled
             panel({ .rect = { 0, 0.42f, 1, 0.2f }, .bg = img::rain::kuni_name_pout, .focus = { 0.48f, 0.3f }, .zoom = 1.9f });
             co_await kuni(Say { .text = "Чё ржёшь-то, а?", .at = Point { 0.9f, 0.4f }, .width = 0.2f, .tailAt = Point { 0.75f, 0.6375f } });   // after his laugh, not before the choice (the author, w22 a)
-            co_await narrate("Она обижается на полсекунды.", Point { 0.15f, 0.7f });   // lower, under her line read first (w22 a)
+            // co_await narrate("Она обижается на полсекунды.", Point { 0.15f, 0.7f });   // lower, under her line read first (w22 a)
             panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::rain::kuni_name, .focus = { 0.48f, 0.35f } });
             co_await narrate("Потом улыбается тоже. Сама не знает чему.", Point { 0.85f, 0.23f }, 0.27f);   // lower and wider: at 0.14 its top crossed the gutter into the pout panel (w20 a)   // the right box first: nothing after it to its right or above (Story.NoBoxRightOfOrAboveAnEarlierOne)
             co_await kuni(Say { .text = "Ты странный~", .at = Point { 0.33f, 0.47f }, .width = 0.21f, .tailAt = Point { 0.525f, 0.425f } });   // beside her face: low by the fire the tail ran half the panel

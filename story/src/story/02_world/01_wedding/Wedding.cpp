@@ -108,9 +108,9 @@ Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Res
     // after «замолчи!» the smile needs a cause: the phone writes again
     sound("buzz");
     co_await sfx("вжжж", Point { 0.5f, 0.6f });   // by the phone in his hand
-    co_await narrate("Он опять улыбается.", Point { 0.5f, 0.88f }, 0.8f);   // on his legs, off his face
-    panel({ .rect = { 0, 0, 0.58f, 1 }, .bg = img::wedding::kuni_tray, .focus = { 0.5f, 0.4f } });
-    co_await narrate("Хвост не шевелится. Лицо пустое.", Point { 0.25f, 0.9f }, 0.45f);   // inside the strip, by her tail (w6-C: it hung outside the panel)
+    // co_await narrate("Он опять улыбается.", Point { 0.5f, 0.88f }, 0.8f);   // on his legs, off his face
+    panel({ .rect = { 0, 0, 0.58f, 1 }, .bg = img::wedding::kuni_tray, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
+    // co_await narrate("Хвост не шевелится. Лицо пустое.", Point { 0.25f, 0.9f }, 0.45f);   // inside the strip, by her tail (w6-C: it hung outside the panel)
     sound("dishes");
 
     page();

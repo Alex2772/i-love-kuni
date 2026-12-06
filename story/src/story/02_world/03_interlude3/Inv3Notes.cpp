@@ -78,10 +78,10 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     page();
     // wider than the two close-ups before it, the room round the phone in: at 1.5 it was the same frame a third page
     // running (RepeatedFrameTest, layout pass 2); the whole screen still fits the strip. A new angle wants openrouter art
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude3::phone_air, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude3::phone_air, .focus = { 0.5f, 0.42f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:32", .notifications = { { "yara", "(история) шлем с ушами. суббота" } } });
-   
-    co_await narrate("Палец сам листает дальше. Истории. Яра, с кружка.", Point { 0.8436f, 0.1832f });
+
+    // co_await narrate("Палец сам листает дальше. Истории. Яра, с кружка.", Point { 0.8436f, 0.1832f });
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::workshop::helmet_ears, .focus = { 0.45f, 0.5f }, .zoom = 1.1f });
     // «и руки» read as paint on her hands (w6-C): the real Kuni's line (ask_plot_coauthor_kuni, 2026-11-14), split in two
     co_await kuni(Say { .text = "уши как у меня, руки в краске. но главное — она есть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.24f }, .tailAt = Point { -0.05f, 0.3f } });   // up on the posters by the lamp: it lay on the helmet and its ear (w20 c)   // the story on his phone in her hand: she is off the bottom

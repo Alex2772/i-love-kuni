@@ -144,7 +144,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
         // the «хм» by the helmet up top, the box under it (wave 3 D: half the «ХМ» stood under the box)
         // a laugh through the nose (wave 7 D: «хм» is not a laugh)
         co_await sfx("пфф", Point { 0.3f, 0.18f });
-        co_await narrate("Она смеётся. Коротко, в нос. Как будто сама не ожидала.", Point { 0.5f, 0.8f }, 0.9f);
+        // co_await narrate("Она смеётся. Коротко, в нос. Как будто сама не ожидала.", Point { 0.5f, 0.8f }, 0.9f);
         L.apply(ch5::YaraColour {});
     } else {
         panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::care::workshop_yara, .focus = { 0.78f, 0.45f }, .zoom = 1.8f });   // a bit higher: his head in the frame, so the art's avoid rect over both of them is not taken for her face (w33 c p99)

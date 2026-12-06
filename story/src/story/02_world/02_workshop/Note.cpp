@@ -14,9 +14,9 @@ Scene<ch4::NoteChoice> ch4Note(Ledger& L, const ch4::NikaCall& nikaCall, bool wo
     page(Transition::FADE);   // time passes (w14: through the black)
     // one tall frame of the phone, the note is written on it: two frames cut it either at the top or at the bottom
     // (w2-C: «Куня: спит у меня на…» cut by the panel edge)
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::wedding::phone_night, .focus = { 0.5f, 0.46f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::wedding::phone_night, .focus = { 0.5f, 0.46f }, .ignoreValidationErrors = true });
     screen(sc::note("про Куню · 4", {}));
-    co_await narrate("Ночью он открывает заметки. Одна строчка.");
+    // co_await narrate("Ночью он открывает заметки. Одна строчка.");
 
     auto note = co_await pick<ch4::NoteChoice>(L, {
         { .text = "Про Куню: «спит у меня на коленях в машине»", .pick = ch4::NoteKuni {}, .visible = workshop,

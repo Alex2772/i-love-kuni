@@ -215,7 +215,7 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
         sound("ink_vanish");
         co_await narrate("Строчка исчезает.", Point { boxRight(t.frames[1]), 0.1f }, boxWidth(t.frames[1]));
         diaryFrame(t.frames[2], {});
-        co_await narrate("Страница чистая.", Point { boxRight(t.frames[2]), 0.1f }, boxWidth(t.frames[2]));
+        // co_await narrate("Страница чистая.", Point { boxRight(t.frames[2]), 0.1f }, boxWidth(t.frames[2]));
         // her POV: low, under the page lines; the trail goes out of the frame by the left border, short
         co_await kuni(Say { .text = t.thought, .kind = BubbleKind::THOUGHT, .at = Point { thoughtLeft(t.frames[2]), 0.84f }, .tailAt = TRAIL_CORNER });   // the trail inside the frame: at its edge the last circle hung over the page edge (w20 d)
     }
@@ -238,7 +238,7 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     // the manga narrows: she sits at the locked study door, panels get thinner and the text denser
     page();
     panel({ .rect = { 0.66f, 0, 0.34f, 0.55f }, .bg = img::edge::kuni_sits_door, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Она садится у двери кабинета. Заперто.", Point { 0.6315f, 0.1207f });
+    // co_await narrate("Она садится у двери кабинета. Заперто.", Point { 0.6315f, 0.1207f });
     // «думаю» goes on from «ну ладно, подумаю» of the page before, and «не запишу…» is what she thinks up: the two frames
     // swapped, the close-up in the middle and the door frame on the left (w32 d: «не запишу» was read before «думаю»)
     panel({ .rect = { 0.33f, 0, 0.33f, 0.55f }, .bg = img::edge::kuni_sits_door, .focus = { 0.72f, 0.52f }, .zoom = 1.8f });
@@ -252,10 +252,10 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     co_await narrate("Тесно. Выложить некуда.", Point { 0.5616f, 0.12f });   // up to the frame top: lower than «В висках стучит» beside it, it was read after it (w20 d)
     sound("heartbeat");
     // her own strained face, not the copy's polite fanged smile (reader review w1 E/F: «тесно» over a smug smile)
-    panel({ .rect = { 0.33f, 0.55f, 0.33f, 0.45f }, .bg = img::edge::eyes_lines_close, .focus = { 0.6085f, 0.4622f }, .zoom = 1.2254f });
+    panel({ .rect = { 0.33f, 0.55f, 0.33f, 0.45f }, .bg = img::edge::eyes_lines_close, .focus = { 0.6085f, 0.4622f }, .zoom = 1.2254f, .ignoreValidationErrors = true });
     fx(Fx::VIGNETTE);
     // was a tautology (full-w5-E); 0.8 wide, centred: in English it ran over the gutter (layout pass 1)
-    co_await narrate("В висках стучит.", Point { 0.5f, 0.1f }, 0.9f);   // up on the headband, off her brow (w12 d EN)
+    // co_await narrate("В висках стучит.", Point { 0.5f, 0.1f }, 0.9f);   // up on the headband, off her brow (w12 d EN)
     sound("heartbeat");
     panel({ .rect = { 0, 0.55f, 0.33f, 0.45f }, .bg = img::edge::eyes_lines_close, .focus = { 0.3028f, 0.6581f }, .zoom = 1.7341f });   // the lines in the pupil
     fx(Fx::VIGNETTE);

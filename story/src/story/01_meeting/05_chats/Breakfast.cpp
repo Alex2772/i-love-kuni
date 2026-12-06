@@ -97,7 +97,7 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::chats::breakfast, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
         co_await narrate("Он тянет шею. Как бы случайно. Как бы за солью.", Point { 0.8606f, 0.25f });
         panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::chats::spoon, .focus = { 0.5f, 0.5f } });
-        co_await narrate("Она ставит чайную ложку вертикально. Он в ней вверх ногами. Заглядывает.", Point { 0.8507f, 0.1654f });
+        // co_await narrate("Она ставит чайную ложку вертикально. Он в ней вверх ногами. Заглядывает.", Point { 0.8507f, 0.1654f });
         co_await kuni(Say { .text = "интересно?", .at = Point { 0.5606f, 0.067f }, .tailAt = Point { 0.575f, 0 } });
         co_await papik(Say { .text = "…прости", .at = Point { 0.272f, 0.3f }, .tailAt = Point { 0.4375f, 0.35f } });
         co_await kuni(Say { .text = "ничего. мне просто тоже теперь интересно, как это выглядит со стороны.", .at = Point { 0.225f, 0.7f }, .tailAt = Point { 0.0375f, 0.9375f } });

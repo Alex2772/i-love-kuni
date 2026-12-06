@@ -62,7 +62,7 @@ Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear) {
     screen(sc::note("про Куню\u00A0·\u00A02", { line }));   // «Записал.» on the written note, not on a blank grey phone
     // co_await narrate("Записал.", Point { 0.9024f, 0.0667f });
     if (isAboutKuni(std::visit([](const auto& n) { return std::decay_t<decltype(n)>::note; }, note))) {
-        co_await narrate("Она тоже не спит.", Point { 0.1407f, 0.8137f });
+        // co_await narrate("Она тоже не спит.", Point { 0.1407f, 0.8137f });
         sound("bell_collar");   // her bell behind the wall: the «динь» is hers (TextLint.BellSoundWordOnlyWithHerBell)
         co_await sfx("динь", Point { 0.84f, 0.9f });   // the bell behind the wall heard, not only told (full-w7-B p. 24)
     } else {

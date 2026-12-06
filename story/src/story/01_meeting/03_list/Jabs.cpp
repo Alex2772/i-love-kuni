@@ -48,7 +48,7 @@ Scene<ch2::Jabs> ch2Jabs(Ledger& L) {
         case ch2::Jab1::TABLE:
             co_await papik(Say { .text = "ты кошка. тебе нельзя на стол.", .at = Point { 0.22f, 0.8f }, .tailAt = Point { 0.15f, 1.05f } });   // she looks at him: he is the camera, off the bottom
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::list::table_sit, .focus = { 0.5f, 0.45f } });
-            co_await narrate("Она садится на стол. Молча. Смотрит ему в глаза.", Point { 0.85f, 0.15f });
+            // co_await narrate("Она садится на стол. Молча. Смотрит ему в глаза.", Point { 0.85f, 0.15f });
             co_await narrate("Медленно двигает пальцем его чашку к краю.", Point { 0.125f, 0.54f }, 0.225f);   // higher: the taller English box touched «…понял» below (layout pass 1)
             co_await papik(Say { .text = "…понял. можно.", .at = Point { 0.113f, 0.86f }, .tailAt = Point { 0.12f, 1.05f } });
             break;
@@ -79,7 +79,7 @@ Scene<ch2::Jabs> ch2Jabs(Ledger& L) {
             panel({ .rect = { 0, 0.4f, 1, 0.6f }, .quad = SLANT_BOTTOM, .bg = img::list::jam_tail, .focus = { 0.5f, 0.5f } });
             co_await papik(Say { .text = "у тебя хвост в варенье", .at = Point { 0.8097f, 0.025f }, .tailAt = Point { 0.9875f, 0.0625f } });   // he stays at the table: off the bottom
             co_await kuni(Say { .text = "ха-ха. очень смешно. не ведусь~", .at = Point { 0.75f, 0.2392f }, .width = 0.375f, .tailAt = Point { 0.3f, 0.325f } });   // over her, walking away on the left
-            co_await narrate("У неё правда хвост в варенье. Малиновом.", Point { 0.475f, 0.5f }, 0.2f);   // a column under the end of her line, not right of it (Story.NoBoxRightOfOrAboveAnEarlierOne), off her face
+            // co_await narrate("У неё правда хвост в варенье. Малиновом.", Point { 0.475f, 0.5f }, 0.2f);   // a column under the end of her line, not right of it (Story.NoBoxRightOfOrAboveAnEarlierOne), off her face
             // co_await narrate("Пауза.", Point { 0.9205f, 0.5f });
             co_await narrate("Она встаёт и уходит. С достоинством. Хвост держит на весу, как шлейф.", Point { 0.353f, 0.825f });
             break;

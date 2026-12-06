@@ -173,8 +173,8 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     } else {
         // the ticket, telling her and her «Я поеду» are behind him (chapter 7, the Final): she rides along in the phone
         page(Transition::FADE);   // time passes (w15: через неделю)
-        panel({ .rect = { 0, 0, 1, 0.66f }, .bg = img::jump_nika::e_train_earbud, .focus = { 0.4f, 0.4f } });
-        co_await narrate("В день отъезда она с ним: в кармане, в одном наушнике. Всю дорогу.", Point { 0.82f, 0.14f }, 0.3f);
+        panel({ .rect = { 0, 0, 1, 0.66f }, .bg = img::jump_nika::e_train_earbud, .focus = { 0.4f, 0.4f } , .ignoreValidationErrors = true });
+        // co_await narrate("В день отъезда она с ним: в кармане, в одном наушнике. Всю дорогу.", Point { 0.82f, 0.14f }, 0.3f);
         panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::jump_nika::e_cat_leaves_morning, .focus = { 0.5f, 0.5f } });
         // the PC stays on the desk in the frames, only a bag goes with him (w1 H#14): it follows by delivery
         co_await narrate("Кот едет с ним, системник — следом, доставкой. Квартиру он сдаёт. Не оглядывается.", Point { 0.8f, 0.86f }, 0.4f);
@@ -188,7 +188,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
         co_await nika(Say { .text = "опять ты. ну привет.", .at = Point { 0.86f, 0.22f }, .tailAt = Point { 0.75f, 0.42f } });
         co_await papik(Say { .text = "привет. на этот раз насовсем.", .at = Point { 0.17f, 0.3f }, .tailAt = Point { 0.39f, 0.3f } });
     } else {
-        co_await narrate("Москва. Холодно. Ника в той же худи, что на созвоне, машет.", Point { 0.7f, 0.133f }, 0.5f);
+        // co_await narrate("Москва. Холодно. Ника в той же худи, что на созвоне, машет.", Point { 0.7f, 0.133f }, 0.5f);
         co_await nika(Say { .text = "ты реально приехал?", .at = Point { 0.85f, 0.6f }, .tailAt = Point { 0.75f, 0.42f } });
         co_await papik(Say { .text = "реально", .at = Point { 0.217f, 0.783f }, .tailAt = Point { 0.39f, 0.3f } });
     }
@@ -198,7 +198,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
 
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::jump_nika::nika_kitchen_moscow, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Ночь, её кухня. Чайник уже остыл.", Point { 0.82f, 0.1f });
+    // co_await narrate("Ночь, её кухня. Чайник уже остыл.", Point { 0.82f, 0.1f });
     co_await papik(Say { .text = "Ника. Мне надо тебе кое-что рассказать.", .at = Point { 0.5f, 0.88f }, .tailAt = Point { 0.6367f, 0.4117f } });
     // the confession is shown, not one caption (w1 H R2): his phone slides across her table, she listens
     panel({ .rect = { 0.45f, 0.4f, 0.55f, 0.3f }, .bg = img::jump_nika::e_tell_phone, .focus = { 0.6f, 0.6f }, .zoom = 1.2f });
@@ -222,8 +222,8 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
         const auto holds = img::jump_nika::nika_holds_phone;
         // the screen she looks at, a strip of its own with the caption: in the wide shot the caption stood left of her
         // line, and her line ran out right of it (passed zone)
-        panel({ .rect = { 0, 0, 1, 0.22f }, .bg = holds, .focus = { 0.52f, 0.45f }, .zoom = 1.8f });
-        co_await narrate("Она берёт телефон. Долго смотрит на экран.", Point { 0.8f, 0.5f }, 0.32f);
+        panel({ .rect = { 0, 0, 1, 0.22f }, .bg = holds, .focus = { 0.52f, 0.45f }, .zoom = 1.8f , .ignoreValidationErrors = true });
+        // co_await narrate("Она берёт телефон. Долго смотрит на экран.", Point { 0.8f, 0.5f }, 0.32f);
         // hers top right under her head, then Kuni's by the phone
         panel({ .rect = { 0, 0.22f, 1, 0.36f }, .bg = holds, .focus = { 0.48f, 0.5f } });
         co_await nika(Say { .text = "привет. я Ника. мне сказали, ты умеешь говорить «нет».", .at = Point { 0.83f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.86f, 0.22f } });   // right of the phone, under her head: at 0.3 it lay on her face

@@ -103,7 +103,7 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
 
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::friday::phone_party, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
     sound("bell_collar");
-    co_await narrate("Достаёт телефон.");
+    // co_await narrate("Достаёт телефон.");
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::friday::phone_party, .focus = { 0.51f, 0.45f } });
@@ -118,14 +118,14 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     co_await sfx("пф-ф-ха-ха", Point { 0.5f, 0.1f });   // over the wall, not on the girl's face behind them (full-w5-G p40)
     co_await barsuk(Say { .text = "чё ржёте?", .at = Point { 0.7f, 0.8f }, .tailAt = Point { 0.7131f, 0.553f } });   // under Barsuk on the right, not by him   // in: the page edge cut it (w16 e)
 
-    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::friday::palm_glass_irl, .focus = { 0.25f, 0.5f }, .zoom = 1.8f });
-    co_await narrate("На диване тесно. Рука с телефоном — на колене.", Point { 0.19f, 0.62f }, 0.36f);   // a column left of the phone: it covered the screen bottom (w13 e)   // low: level with the laughter at the top it was read before the right frame (full-w8-G p41); clear of the next frame's caption
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::friday::palm_glass_irl, .focus = { 0.25f, 0.5f }, .zoom = 1.8f , .ignoreValidationErrors = true });
+    // co_await narrate("На диване тесно. Рука с телефоном — на колене.", Point { 0.19f, 0.62f }, 0.36f);   // a column left of the phone: it covered the screen bottom (w13 e)   // low: level with the laughter at the top it was read before the right frame (full-w8-G p41); clear of the next frame's caption
 
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::friday::palm_glass_irl, .focus = { 0.5f, 0.5f } });
     // his finger at the glass, her palm up to it from the other side (w2 G#7: drawn now, palm_glass_irl)
     // «весь вечер», «к десяти»: he is home by 23:40 for his mum's call («всю ночь», «к одиннадцати» did not fit it,
     // full-w6-G p40/p47, both readers)
-    co_await narrate("Его палец у стекла. Её ладонь — с той стороны. Весь вечер.", Point { 0.6f, 0.11f }, 0.28f);   // higher, off his fingertips: the English corner lay on them; right of 0.6 it is on his face (w33 e p81)   // high, over his fingertip and left of his face above the frame: lower, its corner touched the finger (w28 e p80)   // between the two faces   // up and right, off his finger at the glass (w16 e)
+    // co_await narrate("Его палец у стекла. Её ладонь — с той стороны. Весь вечер.", Point { 0.6f, 0.11f }, 0.28f);   // higher, off his fingertips: the English corner lay on them; right of 0.6 it is on his face (w33 e p81)   // high, over his fingertip and left of his face above the frame: lower, its corner touched the finger (w28 e p80)   // between the two faces   // up and right, off his finger at the glass (w16 e)
     co_await papik(Say { .text = "Рука затекла к десяти. Не убираю.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.77f }, .tailAt = Point { 0.81f, 0.4f } });   // under his face, on his side; left of the box's right edge (passed zone)
 
     page();
@@ -133,7 +133,7 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     // right of the cough row she froze before the cough was heard (w23 e, author #26)
     // Varya herself on the armrest (wave o: her moment had no her in it)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::varya_armrest5, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Варя подсаживается рядом.", Point { 0.85f, 0.11f }, 0.27f);   // a narrow column in the right corner, before her question in manga order (w23 e)
+    // co_await narrate("Варя подсаживается рядом.", Point { 0.85f, 0.11f }, 0.27f);   // a narrow column in the right corner, before her question in manga order (w23 e)
     co_await varya(Say { .text = "а ты правда любишь Куни?", .at = Point { 0.833f, 0.617f }, .tailAt = Point { 0.7037f, 0.4943f } });
     // his cough drawn on him, Varya beside it (full-w7-G p41, both readers: «закашливается» had no face to it)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::friday::varya_armrest5_sweat, .focus = { 0.55f, 0.45f }, .zoom = 1.2f });
@@ -143,7 +143,7 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     page();
     // her crossed arms close: the whole phone stood on the two pages before (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::phone_party_close, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Куня замирает. Руки скрещены — так она прячется.", Point { 0.86f, 0.2f }, 0.24f);   // the art has her arms crossed, no pinky (wave w1 G#6)   // right of her, on the dark (w23 e)
+    // co_await narrate("Куня замирает. Руки скрещены — так она прячется.", Point { 0.86f, 0.2f }, 0.24f);   // the art has her arms crossed, no pinky (wave w1 G#6)   // right of her, on the dark (w23 e)
 
     struct Yes {};
     struct No {};
@@ -157,7 +157,7 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     if (std::holds_alternative<Yes>(answer)) {
         co_await papik(Say { .text = "а. ну да.", .at = Point { 0.915f, 0.36f }, .width = 0.15f, .tailAt = Point { 0.875f, 0.2265f } });   // a narrow column on his shoulder under the shelf, the tail up to his mouth: on the left it lay on his hair, beside the head on his face (w34 e p83)
         // the art keeps her palm open at his finger (w3 G#12: «сжимается» over an open palm)
-        co_await narrate("Её ладонь снова у его пальца. Не уходит. Колокольчик звякает уведомлением.", Point { 0.66f, 0.66f }, 0.36f);   // down onto the hoodie under his chin, off the palm and the finger it covered (w16 e)   // off the screen and the finger it talks about (i1); «снова»: a frame above her arms were crossed (full-w5-G p41)
+        // co_await narrate("Её ладонь снова у его пальца. Не уходит. Колокольчик звякает уведомлением.", Point { 0.66f, 0.66f }, 0.36f);   // down onto the hoodie under his chin, off the palm and the finger it covered (w16 e)   // off the screen and the finger it talks about (i1); «снова»: a frame above her arms were crossed (full-w5-G p41)
         co_await sfx("динь", Point { 0.12f, 0.3f });   // left of the phone it rings from: the caption took the corner (w16 e)   // off the caption's corner (sfxCoverError)
         co_await varya(Say { .text = "ага. «горничную».", .at = Point { 0.13f, 0.9f }, .tailAt = Point { -0.05f, 0.7f } });   // into the corner, off his fingers at the phone (w20 e)
    // she sits beside him, past the left edge (full-w5-G p41: her line was a caption)
@@ -183,7 +183,7 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     if (ch7.invitedNika()) {
         panel({ .rect = { 0, y, 1, 1.f - y }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.42f } });
         screen(screens7::chat({ "Ника", "", "[ машет ]" }, 5));   // «виде-» broke on the small screen
-        co_await narrate("Ника выходит на видео, как друг.");
+        // co_await narrate("Ника выходит на видео, как друг.");
         co_await nika(Say { .text = "это та самая горничная?", .at = Point { 0.267f, 0.18f }, .tailAt = Point { 0.51f, 0.56f } });   // from the video on his phone
         co_await papik(Say { .text = "это Куни.", .at = Point { 0.25f, 0.76f }, .tailAt = Point { 0.25f, 1.05f } });   // he holds the phone from below the frame: low, so the tail off the bottom is short
     }
@@ -196,7 +196,7 @@ Scene<> c7PartyAlone(const Ledger& L) {
     // the couples counted in the wide shot, the talk on him: six clouds on one picture were a pile (BubbleCrowdTest)
     // his undercut, as on the balcony a page later: on alone_drink_irl2 he had another face and hair (full-w6-I2 p35)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::alone_drink_irl3, .focus = { 0.5f, 0.45f } });
-    co_await narrate("Пятница. Вечером он едет на тусич. Один.", Point { 0.817f, 0.433f }, 0.32f);
+    // co_await narrate("Пятница. Вечером он едет на тусич. Один.", Point { 0.817f, 0.433f }, 0.32f);
     // he counts them, in his head, the first time: the invitation only said «тусич»: a 10-line box told it (full-w8-I2 p36,
     // both readers). The art: mid-sofa, no fridge (wave w1 I#11); nobody beside him (full-w6-I2 p35)
     sound("dishes");

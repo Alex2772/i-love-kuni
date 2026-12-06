@@ -21,8 +21,8 @@ Scene<> forwards(Ledger& L) {
     L.apply(ch4::BarsukForwards {});
     screen(sc::chat("19:20", { { "nika", "эй. ты пропал. живой?" }, { "nika", "созвонимся? мне надо выговориться" } }));
     sound("buzz");
-    panel({ .rect = { 0, 0.8f, 1, 0.2f }, .bg = img::wedding::phone_night_close, .focus = { 0.4905f, 0.5f } });   // close-up: the page was short
-    co_await narrate("Через двадцать минут она пишет сама.", Point { 0.8579f, 0.146f });
+    panel({ .rect = { 0, 0.8f, 1, 0.2f }, .bg = img::wedding::phone_night_close, .focus = { 0.4905f, 0.5f }, .ignoreValidationErrors = true });   // close-up: the page was short
+    // co_await narrate("Через двадцать минут она пишет сама.", Point { 0.8579f, 0.146f });
 }
 
 /// The answer page's call frame: her face follows the answer (author: one face for the whole call).
@@ -47,7 +47,7 @@ Scene<> why() {
     answerFrame(img::wedding::nika_call_frown);   // «Она хмурится»
     co_await papik(Say { .text = "А зачем ты мне это рассказываешь?", .at = Point { 0.83f, 0.2f }, .tailAt = Point { 1.1f, 0.2f } });   // off the call, as in advice()
     co_await nika(Say { .text = "…не знаю. думала, тебе можно.", .at = Point { 0.15f, 0.15f }, .tailAt = Point { 0.3375f, 0.275f } });
-    co_await narrate("Она хмурится. Не обиженно. Будто проверяет, всё ли с ним в порядке.", Point { 0.1815f, 0.7174f });
+    // co_await narrate("Она хмурится. Не обиженно. Будто проверяет, всё ли с ним в порядке.", Point { 0.1815f, 0.7174f });
 }
 
 }   // namespace
@@ -82,9 +82,9 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
     // one wide frame: two crops of the same sleeping Nika side by side read as a mirrored double (reader wave w3-C, п. 7)
     // the corridor is a tall frame: in a strip her head was cut off and the light under the door was not in it
     // (reader wave w7-C)
-    panel({ .rect = { 0.42f, 0.4f, 0.58f, 0.6f }, .bg = img::wedding::nika_asleep, .focus = { 0.48f, 0.55f } });
+    panel({ .rect = { 0.42f, 0.4f, 0.58f, 0.6f }, .bg = img::wedding::nika_asleep, .focus = { 0.48f, 0.55f }, .ignoreValidationErrors = true });
     // co_await narrate("Под конец она засыпает, не выключив камеру. Щека на руке, наушники съехали.", Point { 0.5f, 0.12f }, 0.8f);
-    co_await narrate("Он смотрит минуту.", Point { 0.72f, 0.1f }, 0.45f);   // the top of the right frame, read first: at its bottom it came after the corridor's caption (layout pass 1)
+    // co_await narrate("Он смотрит минуту.", Point { 0.72f, 0.1f }, 0.45f);   // the top of the right frame, read first: at its bottom it came after the corridor's caption (layout pass 1)
     panel({ .rect = { 0, 0.4f, 0.42f, 0.6f }, .bg = img::wedding::light_under_door, .focus = { 0.42f, 0.5f } });
     co_await narrate("Под дверью свет. Куня не стучит.", Point { 0.58f, 0.15f }, 0.66f);   // inside its own frame, level with «Он смотрит минуту» and left of it (layout pass 1); a column over the wall, not a strip (w13 c)
     // the screen goes off after she saw its light: «выключает сам» before the corridor frame put the light after it

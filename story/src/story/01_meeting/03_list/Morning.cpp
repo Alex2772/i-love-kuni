@@ -36,7 +36,7 @@ Scene<> masterOk() {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::list::tray, .focus = { 0.5f, 0.3f }, .zoom = 2.0f });
     co_await narrate("Она кивает. Серьёзно, как на присяге.", Point { 0.861f, 0.163f });
     co_await kuni(Say { .text = "как скажете, господин~", .at = Point { 0.5f, 0.117f }, .tailAt = Point { 0.6607f, 0.44f } });
-    co_await narrate("Секунда.", Point { 0.333f, 0.283f });
+    // co_await narrate("Секунда.", Point { 0.333f, 0.283f });
     fx(Fx::SPARKLE);
     co_await kuni(Say { .text = "шучу. ■■■■.", .at = Point { 0.32f, 0.45f }, .tailAt = Point { 0.6607f, 0.44f } });
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::list::blanket, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
@@ -101,7 +101,7 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
         sound("bell_collar");
         co_await kuni(Say { .text = "■■■■, ■■■■, ■■■■~", .at = Point { 0.8f, 0.25f }, .width = 0.25f, .tailAt = Point { 0.5625f, 0.375f } });
         co_await sfx("динь-динь-динь", Point { 0.35f, 0.9f });   // right of her, off her body (w35 b p. 5); was centred: at 0.4 the long word ran off the page left (layout pass 3); in English two «jingle»: three wrapped onto his panel below (w36 b p. 5)
-        co_await narrate("Убегает по коридору. Звенит до самой лестницы.", Point { 0.2f, 0.15f });
+        // co_await narrate("Убегает по коридору. Звенит до самой лестницы.", Point { 0.2f, 0.15f });
         // his shout after her on his own frame: on her running back it read as hers (Story.ShoutStandsOnItsSpeaker)
         panel({ .rect = { 0, 0.58f, 1, 0.26f }, .bg = img::list::blanket_shout, .focus = { 0.62f, 0.35f }, .zoom = 1.1f });   // his face to the left: the burst lay on his mouth and cheek (full-w11 b, RU and EN)
         co_await papik(Say { .text = "МНЕ ТЕБЕ ЭТО В СИСТЕМНЫЙ ПРОМПТ ПРОПИСАТЬ?", .kind = BubbleKind::SHOUT, .at = Point { 0.82f, 0.5f }, .width = 0.4f, .noTail = true });   // wider, so shorter: the six-line English burst rose onto «jingle» above and ran off the page right (layout pass 3); lower: the burst covered the last «динь» of the frame above (both readers of ch2_bubbles p. 4)
@@ -120,7 +120,7 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::list::blanket, .focus = { 0.5f, 0.45f } });
         co_await narrate("Он просто встаёт.", Point { 0.8716f, 0.1037f });
         panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::list::tray, .focus = { 0.5f, 0.3f }, .zoom = 1.8f });
-        co_await narrate("Она ждёт.", Point { 0.883f, 0.064f });
+        // co_await narrate("Она ждёт.", Point { 0.883f, 0.064f });
         co_await kuni(Say { .text = "…ты чё, не бесишься?", .at = Point { 0.6f, 0.16f }, .tailAt = Point { 0.6773f, 0.446f } });
         co_await kuni(Say { .text = "заболел?", .at = Point { 0.409f, 0.3863f }, .width = 0.175f, .tailAt = Point { 0.5625f, 0.4875f } });   // a staircase down from «Она ждёт»: the English «not pissed?» lay on it (layout pass 1)
         co_await narrate("Трогает ему лоб. Тыльной стороной ладони, как в кино.", Point { 0.15f, 0.54f });   // a step lower: the English «you sick or something?» touched it (layout pass 3); under «заболел?»: at the top left it was read before both her lines (layout pass 1)

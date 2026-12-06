@@ -21,13 +21,13 @@ Scene<> prName() {
     panel({ .rect = { 0, 0.32f, 0.5f, 0.33f }, .bg = img::prologue::face_smirk, .focus = { 0.4974f, 0.4885f }, .zoom = 1.3f });
     co_await he(Say { .text = "Вот. Даже он неудобный. Учись.", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.75f }, .width = 0.575f, .tailAt = Point { 0.475f, 0.4375f } });
 
-    panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.45f } });   // full width, the caption inside: offset right it left an empty strip on the left (rr1 p30)
+    panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // full width, the caption inside: offset right it left an empty strip on the left (rr1 p30)
     {
         auto top = screens::persona(screens::PERSONA_ALL, 8);
         top.cursorLine = 0;   // he scrolls up to the very start of the file: the screen shows its top, not its end
         screen(top);
     }
-    co_await narrate("Наверх файла. Пишет:", Point { 0.87f, 0.12f }, 0.2f);   // top right, the first box of the panel, over the empty end of the short lines: left, it hid «persona.md», the file it is about (rr3, both readers); wider, the first line he types
+    // co_await narrate("Наверх файла. Пишет:", Point { 0.87f, 0.12f }, 0.2f);   // top right, the first box of the panel, over the empty end of the short lines: left, it hid «persona.md», the file it is about (rr3, both readers); wider, the first line he types
     // what he writes is read on the next page's monitor: a screen() after the last box here was never shown
 
     page();

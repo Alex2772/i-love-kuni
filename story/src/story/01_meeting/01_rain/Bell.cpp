@@ -26,7 +26,7 @@ Scene<> shirtOn() {
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::rain::shirt_cover, .focus = { 0.4f, 0.45f } });
     fx(Fx::RAIN);
     sound("bell_collar");
-    co_await narrate("Накинул и сразу отошёл.", Point { 0.15f, 0.2246f });   // seated: no length here, «едва до бёдер» standing in the hall (w8a p41/p43, both readers)
+    // co_await narrate("Накинул и сразу отошёл.", Point { 0.15f, 0.2246f });   // seated: no length here, «едва до бёдер» standing in the hall (w8a p41/p43, both readers)
     co_await sfx("шшш", Point { 0.5f, 0.12f });   // the rain at the gate is heard too (w8a p41)
 
     page();

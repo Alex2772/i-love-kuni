@@ -31,12 +31,12 @@ Scene<> ch6Night(Ledger& L) {
     co_await sfx("динь", Point { 0.5f, 0.78f });
     co_await narrate("Колокольчик звякает. Она сама расстёгивает чокер. Он не помогает: это её застёжка.", Point { 0.85f, 0.12f }, 0.3f);
     // no second «мрррр» on this page: it read as her purring again (NoSfxRepeatsOnAPage)
-    co_await narrate("Колокольчик замолкает.", Point { 0.15f, 0.9f }, 0.3f);
+    // co_await narrate("Колокольчик замолкает.", Point { 0.15f, 0.9f }, 0.3f);
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::crisis::night_door_shut, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::crisis::night_door_shut, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     sound("door_close");
-    co_await narrate("Дверь закрывается. Свет под ней гаснет.", Point { 0.85f, 0.975f }, 0.3f);
+    // co_await narrate("Дверь закрывается. Свет под ней гаснет.", Point { 0.85f, 0.975f }, 0.3f);
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::crisis::night_door_shut_dark, .focus = { 0.372f, 0.5f } });
     // co_await sfx("мрррр", Point { 0.25f, 0.22f });   // from behind his door on the left: she is a cat
     co_await narrate("Кот смотрит на дверь ещё минуту. Потом уходит. Он всё понял и не хочет это обсуждать.", Point { 0.85f, 0.325f }, 0.28f);

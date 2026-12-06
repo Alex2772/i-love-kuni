@@ -67,7 +67,7 @@ Screen herMessage(edge::Route route) {
         case edge::Route::NIKA: return screens7::messenger("Ника", { { "Ника", "до сих пор улыбаюсь с того дня)" }, { "Ника", "когда повторим?" } });
         case edge::Route::YARA: return screens7::messenger("Яра", { { "Яра", "шлем почти готов" }, { "Яра", "зайдёшь вечером глянуть?" } });
         case edge::Route::MEI: return screens7::messenger("Мэй", { { "Мэй", "хочу снова услышать твой голос" }, { "Мэй", "созвонимся вечером?" } });
-        case edge::Route::ALONE: return screens7::messenger("Барсук", { { "Барсук", "глянь, это ж ты за кодом" }, { "Барсук", "ахахах" } });   // nobody from his day: Barsuk, about nothing (owner 2026-12-06)
+        case edge::Route::ALONE: return screens7::messenger("Барсук", { { "Барсук", "глянь, это ж ты))" }, { "Барсук", "ахахах" } });   // nobody from his day: Barsuk, about nothing (owner 2026-12-06)
     }
     return screens7::chat({}, 4);
 }

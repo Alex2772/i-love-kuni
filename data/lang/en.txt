@@ -19024,8 +19024,8 @@ ru Утром. Он в кабинете, переписывается с кем-
 en Morning. He's in the study, texting someone and smiling at the screen.
 
 @ 04_crisis/03_delta/Delta.cpp:94
-ru глянь, это ж ты за кодом
-en look, it's you coding
+ru глянь, это ж ты))
+en look, it's you lol
 
 @ 04_crisis/03_delta/Delta.cpp:94
 ru ахахах

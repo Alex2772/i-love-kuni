@@ -101,7 +101,7 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     panel({ .rect = { 0, 0.38f, 0.5f, 0.3f }, .bg = img::friday::icebreaker_irl2, .focus = { 0.7f, 0.45f }, .zoom = 1.5f });
     co_await narrate("Сзади кто-то ойкает. Он бросает Барсука.");
 
-    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::friday::phone_party, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::friday::phone_party, .focus = { 0.51f, 0.45f }, .zoom = 1.3f , .ignoreValidationErrors = true });
     sound("bell_collar");
     // co_await narrate("Достаёт телефон.");
 

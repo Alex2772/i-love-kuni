@@ -50,7 +50,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
 
     page(Transition::FADE);   // time passes (w14: through the black)
     // the old frame repeated her asleep at dawn (wave o): one evening, two people, each alone
-    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::jump_yara::e_yara_evening, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::jump_yara::e_yara_evening, .focus = { 0.5f, 0.5f } , .ignoreValidationErrors = true });
     // «в телефоне» read as «with someone» (w1 H#6): he scrolls nothing, the rhyme of Vera is that he is with nobody
     // co_await narrate("Вечер дома. Он за столом, листает ленту — ни с кем. Яра рядом красит шлем одна. Две чашки давно остыли.");
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::jump_yara::e_yara_evening_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1199f });

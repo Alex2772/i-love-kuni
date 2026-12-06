@@ -161,9 +161,12 @@ Scene<> hoodPrep(const Ch7Result& ch7) {
     panel({ .rect = { 0, 0, 1, 0.48f }, .bg = img::hood::hood_masking, .focus = { 0.5f, 0.5f } });
     co_await irina(Say { .text = "скотч по краю. тяни и прижимай сразу.", .at = Point { 0.84f, 0.14f }, .width = 0.26f, .tailAt = Point { 1.05f, 0.3f } });
     co_await papik(Say { .text = "«потом поправлю» — потом не поправишь.", .at = Point { 0.5f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.5f, -0.05f } });
-    co_await irina(Say { .text = "…Яра?", .at = Point { 0.16f, 0.82f }, .tailAt = Point { -0.05f, 0.7f } });
+    // Yara's words from the paint shop (02_world/04_care/YaraShop.cpp); without the talk at the workshop he never went
+    // there with her, and the line is his own (story/tests/SideCastDropTest.cpp)
+    const bool yaraTaught = ch7.yaraMet();
+    co_await irina(Say { .text = yaraTaught ? "…это тебя Яра так учит?" : "…сам дошёл? не верю.", .at = Point { 0.2f, 0.82f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.7f } });
     panel({ .rect = { 0.6f, 0.48f, 0.4f, 0.52f }, .bg = img::hood::hood_evening, .focus = { 0.75f, 0.4f }, .zoom = 2.f });
-    co_await papik(Say { .text = "Яра.", .at = Point { 0.3f, 0.12f }, .tailAt = Point { 0.55f, 0.28f } });
+    co_await papik(Say { .text = yaraTaught ? "Яра." : "сам.", .at = Point { 0.3f, 0.12f }, .tailAt = Point { 0.55f, 0.28f } });
     panel({ .rect = { 0, 0.48f, 0.6f, 0.52f }, .bg = img::hood::paint_pour, .focus = { 0.58f, 0.45f }, .zoom = 1.2f });
     co_await irina(Say { .text = "вишня. три месяца банка стояла.", .at = Point { 0.25f, 0.12f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.25f } });
     co_await papik(Say { .text = "не испортилась?", .at = Point { 0.21f, 0.48f }, .width = 0.26f, .tailAt = Point { -0.05f, 0.6f } });
@@ -237,6 +240,10 @@ Scene<> hoodBreak(Ledger& L, const Ch7Result& ch7) {
     if (ch7.visitedNika()) {
         co_await irina(Say { .text = "Барсук сказал, ты из Москвы в одной рубашке вернулся. и рожа другая.", .at = Point { 0.8f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.36f } });
         co_await papik(Say { .text = "Барсук много говорит.", .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.35f, 1.05f } });
+    } else if (std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) {
+        // Nika never asked him over («ладно, я поняла», 05_one_shirt/Nika.cpp): nobody sent him to Moscow
+        co_await irina(Say { .text = "Барсук говорит, ты из дома не вылезаешь.", .at = Point { 0.8f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.36f } });
+        co_await papik(Say { .text = "Барсук много говорит.", .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.35f, 1.05f } });
     } else {
         co_await irina(Say { .text = "мы с Барсуком тебя в Москву гнали. не поехал?", .at = Point { 0.8f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.36f } });
         co_await papik(Say { .text = "не смог.", .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.35f, 1.05f } });
@@ -245,7 +252,7 @@ Scene<> hoodBreak(Ledger& L, const Ch7Result& ch7) {
     const AString jump = [&]() -> AString {
         if (ch7.visitedNika()) return "я съездил. это был прыжок";
         if (heFirst) return "я тебе сегодня сам написал. это мой прыжок";
-        return "я из дома вышел. в среду. для меня это прыжок";
+        return "я сегодня из дома вышел. для меня это прыжок";
     }();
     auto answer = co_await choose<ch7::HoodAnswer>(L, {
         { .text = "«" + jump + "»", .pick = ch7::HoodJumped {} },
@@ -297,7 +304,8 @@ Scene<> hoodKuni() {
     co_await sfx("вжжж", Point { 0.82f, 0.2f });
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::hood::hands_type, .focus = { 0.5f, 0.45f } });
     screen(sc::messenger("Kuni~", { { "Kuni~", kuniSays } }));
-    co_await irina(Say { .text = "это она? из телефона?", .at = Point { 0.84f, 0.1f }, .width = 0.24f, .tailAt = Point { 0.75f, 0.3f } });
+    // she knows of her since the workshop, and «а эту свою… в телефоне…» on the call (02_irina/Irina.cpp): recognition, not news
+    co_await irina(Say { .text = "это твоя? из телефона?", .at = Point { 0.84f, 0.1f }, .width = 0.24f, .tailAt = Point { 0.75f, 0.3f } });
     co_await papik(Say { .text = "она.", .at = Point { 0.6f, 0.45f }, .tailAt = Point { 0.45f, 1.05f } });
     co_await irina(Say { .text = "скучает.", .at = Point { 0.56f, 0.85f }, .tailAt = Point { 0.72f, 0.45f } });
 
@@ -355,7 +363,7 @@ Scene<> hoodDone(const Ch7Result& ch7) {
     co_await sfx("клац", Point { 0.55f, 0.75f });
     co_await irina(Say { .text = "маме фотку скинь. она про этот капот третий месяц спрашивает.", .at = Point { 0.82f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.82f, 0.5f } });
     co_await irina(Say { .text = "в субботу?", .at = Point { 0.8f, 0.4f }, .join = true, .tailAt = Point { 0.82f, 0.13f } });
-    co_await papik(Say { .text = "в субботу.", .at = Point { 0.3f, 0.45f }, .tailAt = Point { 0.55f, 0.4f } });
+    co_await papik(Say { .text = "в субботу.", .at = Point { 0.17f, 0.64f }, .tailAt = Point { 0.55f, 0.4f } });   // clearly lower-left of «в субботу?»: the answer is read last
 
     // at home, the same night: the paint does not come off, and the photo goes to mum before «потом» can start
     page(Transition::FADE);

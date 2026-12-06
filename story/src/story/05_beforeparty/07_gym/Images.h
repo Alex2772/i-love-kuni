@@ -7,13 +7,16 @@ namespace story::img::gym {
 
 KN_IMAGE_DIR("05_beforeparty/07_gym");
 
-// Tuesday, his flat at dawn
-KN_IMAGE(alarm);          // on the edge of the bed, the phone in his hand
-KN_IMAGE(alarm_phone);    // the phone close: Yara's chat (screen: the engine)
-KN_IMAGE(shoes);          // the hallway: he ties his old sneakers, the phone on the shoe shelf
-KN_IMAGE(kuni_shelf);     // Kuni on the phone on the shelf, arms crossed: «домашняя качалка»
-KN_IMAGE(kuni_shelf_pink);   // KUNI_KEPT_PINK_HAIR twin
-KN_IMAGE(door_turn);      // at the door, looking back at the shelf: «она… переехала»
+// Tuesday, Kuni's mansion at dawn (her world: the dream Papik)
+KN_IMAGE(h_alarm);        // on the edge of the bed, the phone in his hand
+KN_IMAGE(h_alarm_phone);  // the phone close: Yara's chat (screen: the engine)
+KN_IMAGE(h_shoes);        // the hall: he ties his old sneakers
+KN_IMAGE(h_kuni);         // Kuni by the shoe bench, arms crossed: «домашняя качалка»
+KN_IMAGE(h_kuni_pink);    // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(h_door);         // at the front door, looking back: «она… переехала»
+// Thursday, his flat (the bases of sore_bed / sore_shoes)
+KN_IMAGE(alarm);
+KN_IMAGE(shoes);
 // Tuesday, the gym
 KN_IMAGE(gym_wide);       // the opening frame (docs/locations/gym): she waves from the dumbbells, he at the entrance
 KN_IMAGE(greet_papik);    // «и?»
@@ -26,7 +29,7 @@ KN_IMAGE(yara_squat_back);   // her squat from behind, he in the mirror
 KN_IMAGE(mirror_caught);  // in the mirror: she caught his look
 KN_IMAGE(papik_blush);    // he looks away, red
 KN_IMAGE(plates);         // he carries two plates to her bar
-KN_IMAGE(pulldown);       // the lat pulldown, the pin at a tiny weight
+KN_IMAGE(bench_light);    // the bench press at a light weight, she spots: «двадцать пять»
 KN_IMAGE(bench_dead);     // flat on the bench, she holds the bottle over him
 KN_IMAGE(reception);      // the counter by the entrance: «полгода выгодней»
 KN_IMAGE(card_tap);       // his phone at the terminal (screen: the engine)

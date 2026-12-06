@@ -13,14 +13,15 @@ namespace story {
 namespace {
 
 /// Yara's «в субботу я тут в десять» (gymThursday, 05_beforeparty/07_gym) comes due the morning after the Final: 10:04, she
-/// pings him from the gym. Not when she woke up here (🪂 Яра's night) and not on a 💀 morning.
+/// pings him from the gym. Only if he said yes to her gym (gymWithYara: after «не, зал — это не моё» there is no Saturday
+/// date to miss). Not when she woke up here (🪂 Яра's night) and not on a 💀 morning.
 Scene<> yaraSaturday(const Ledger& L) {
     if (!gymWithYara(L) || L.kuniDead || L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) co_return;
     const bool leaving = L.moments.has(Moment::PAPIK_BOUGHT_ONE_WAY_TICKET);
     const bool halfYear = L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP);
     const AString his = leaving ? "собираюсь. поезд днём" : "проспал. до утра не спал";
     const AString hers = [&]() -> AString {
-        if (leaving) return "ну. в Москве тоже залы есть. не забрасывай, блиноподаватель";
+        if (leaving) return "ну. в Москве тоже качалки есть. не забрасывай, блиноподаватель";
         return halfYear ? "полгода оплачено, а он спит. в четверг в семь" : "разовое не сгорит. в четверг в семь";
     }();
     page();   // the same morning
@@ -298,6 +299,7 @@ KN_SANDBOX(ep_wake_gym) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);
     L.moments.add(story::Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP);
     co_await story::epWake(L);
 }

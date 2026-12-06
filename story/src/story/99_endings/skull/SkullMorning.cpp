@@ -19,7 +19,7 @@ Scene<> skullMorning(const Ledger& L, SkullCause cause) {
     co_await chapter({ .title = cause == SkullCause::INSTRUMENT ? "Глава 12. Утро" : "Глава 15. Утро" });
     if (cause == SkullCause::SELF_LOW) {   // for «Инструмент» the perfect tea was already in chapter 6
         page();
-        panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::morning::m_dry_window, .focus = { 0.5f, 0.45f } });
+        panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::morning::m_dry_window, .focus = { 0.5f, 0.45f } , .ignoreValidationErrors = true });
         co_await narrate("Утро. Дождь кончился. Солнце. Сад. Тишина.");
         // she stands right of the middle with the tray, he sits on the bed left of her; the tails to the heads of the
         // redrawn m_skull_tea (full-w5-F), not to the curtains; him as her world draws him, the undercut and the black

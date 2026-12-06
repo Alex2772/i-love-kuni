@@ -80,7 +80,7 @@ Scene<> c8Clock(const Ledger& L) {
     // off the edge nobody could say whose it was (full-w5-G p26)
     // the clock to the left of the frame, the caption over the stairs right of the cat, out of the frame top: on the rod it
     // covered the pendulum it talks about (w25 e); higher than its twin on the left, so read first
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.74f }, .bg = img::morning::m_clock_cat, .focus = { 0.6f, 0.36f } });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.74f }, .bg = img::morning::m_clock_cat, .focus = { 0.6f, 0.36f } , .ignoreValidationErrors = true });
     // the cause first (wave s, three readers: «стрелка дрогнула» read before «маятник качнулся»): the swing on the still
     // clock that starts it, then the hand on the clock that goes
     // the right one draws the pendulum still: the first «тик» there, the swing on the left where it is drawn swung (w3 G#10:

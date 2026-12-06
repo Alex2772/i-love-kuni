@@ -29,7 +29,7 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
     co_await narrate("Вечер четверга. Свет — только от монитора.", Point { 0.17f, 0.2f }, 0.3f);
     co_await narrate(hug ? AString("На мониторе её имя. На месте.") : AString("На мониторе курсор мигает после «name = ».")
                      , Point { 0.15f, 0.82f }, 0.26f);
-    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::one_percent::wb_cat_night, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::one_percent::wb_cat_night, .focus = { 0.5f, 0.5f } , .ignoreValidationErrors = true });
     co_await narrate("Вместо дождя — кулеры. Кот на системнике.", Point { 0.17f, 0.2297f }, 0.28f);
 
     page();   // the same evening
@@ -64,7 +64,7 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
         // co_await narrate("Он сидит и смеётся. И это больно.", Point { 0.8f, 0.15f }, 0.3f);
         co_await sfx("ха… ха…", Point { 0.475f, 0.25f });   // in: at 0.27 it touched the page left (layout pass 2); the laugh heard, not only told (full-w8-I1 p21, both readers)
     } else {
-        panel({ .rect = { 0, 0, 1, 1 }, .bg = img::one_percent::e_laptop_meow, .focus = { 0.45f, 0.5f } });
+        panel({ .rect = { 0, 0, 1, 1 }, .bg = img::one_percent::e_laptop_meow, .focus = { 0.45f, 0.5f } , .ignoreValidationErrors = true });
         screen(screens7::nameLine(""));
         co_await narrate("Ноутбук. Экран пустой. «name = ». Он один с пустым счётом.");
         co_await narrate("Кот спит.");

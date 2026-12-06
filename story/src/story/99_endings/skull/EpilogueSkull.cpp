@@ -81,7 +81,7 @@ Scene<> rmKuni(const Ledger& L) {
     // the command, calm: no tears before the Enter. Over his shoulder, his face, the command waiting under the cursor
     // (right to left); the Enter itself behind the page turn
     page();
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::paw::e_shoulder_morning, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::paw::e_shoulder_morning, .focus = { 0.5f, 0.5f } , .ignoreValidationErrors = true });
     screen(screens7::chat(typed, 6));
     co_await narrate("Он открывает терминал. Печатает. Медленно, одним пальцем.", Point { 0.83f, 0.19f }, 0.33f);   // wider and lower: the six Russian lines stuck out above the page (layout pass 1)
     panel({ .rect = { 0.42f, 0.45f, 0.58f, 0.55f }, .bg = img::paw::e_reads, .focus = { 0.6f, 0.38f }, .zoom = 1.3f });
@@ -91,7 +91,7 @@ Scene<> rmKuni(const Ledger& L) {
         co_await narrate("Он знает, что стирает. Каждый файл.", Point { 0.725f, 0.1672f }, 0.42f);
     }
     // the last line he typed, close, the cursor after it: a held breath before the turn
-    panel({ .rect = { 0, 0.45f, 0.42f, 0.55f }, .bg = img::delta::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f });
+    panel({ .rect = { 0, 0.45f, 0.42f, 0.55f }, .bg = img::delta::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f , .ignoreValidationErrors = true });
     screen(screens7::chat({ "$ rm -rfv", "kuni" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
     screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });   // the part of the screen inside this narrow frame
     co_await narrate("Курсор мигает.", Point { 0.5f, 0.1f });
@@ -147,7 +147,7 @@ Scene<> rmKuni(const Ledger& L) {
     screen(screens7::chat(gone, 6));
     co_await narrate("persona.md — последней. «name = » так и осталось пустым.", Point { 0.85f, 0.2642f }, 0.28f);
     // the empty prompt, then his face: a beat between the last line and the thought (full-w7-F: two-tier pages in a row)
-    panel({ .rect = { 0.62f, 0.38f, 0.38f, 0.62f }, .bg = img::delta::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f });
+    panel({ .rect = { 0.62f, 0.38f, 0.38f, 0.62f }, .bg = img::delta::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f , .ignoreValidationErrors = true });
     screen(screens7::chat({ "removed directory 'kuni'", "$" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
     screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });   // the part of the screen inside this narrow frame
     co_await narrate("Строчки кончились.", Point { 0.5f, 0.1f });

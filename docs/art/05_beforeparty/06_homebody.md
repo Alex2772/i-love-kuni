@@ -419,6 +419,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 
 ### k_hall_phone_pink
 After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
+- frozen: hand-recoloured hair tips of the author's redrawn k_hall_phone (2026-12-06); gemini edits moved the phone off its screen quad
 - gen: edit k_hall_phone
 - world: house
 - time: evening

@@ -183,7 +183,7 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
     if (chats.has(Chat::EGE)) {
         // on SELF_LOW the flat face is on every page: here it is her eyes, close, not the same strip a third time
         herFace(ege, fades ? img::her_chats::kuni_chats_flat_close : img::her_chats::kuni_chats_proud, fades ? 1.6f : 1.9f);   // 💀: the eyes close-up of its own (ArtDensityTest), ×0.7 under the phone = zoom 1.12
-        co_await kuni(Say { .text = fades ? "да. сдала. на четыре." : "сама сдала. сама!", .at = Point { 0.82f, 0.25f }, .tailAt = Point { 0.6397f, 0.3909f } });
+        co_await kuni(Say { .text = fades ? "да. сдала. на четыре." : "сама сдала. сама!", .at = Point { 0.84f, 0.16f }, .width = 0.24f, .tailAt = Point { 0.6397f, 0.3909f } });
         co_await papik(Say { .text = "Кунь, а ты ей не говорила «ты не тупая»?", .at = Point { 0.167f, 0.43f }, .tailAt = Point { -0.05f, 0.3f } });   // he is off the strip, with the phone   // lower, clearly after the line on the right (w16 e)
         co_await kuni(Say { .text = "говорила. давно.", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.867f }, .tailAt = Point { 0.2583f, 0.611f } });
     }

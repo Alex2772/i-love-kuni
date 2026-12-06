@@ -247,6 +247,7 @@ enum class Moment {
     PAPIK_SKIPPED_BARSUKS_PARTY,                        // ch7 Friday: «не приду» — no party in this playthrough at all
     PAPIK_AND_YARA_WENT_HOME,                           // ch7 Friday: «…поедешь ко мне?» — «поеду» (→ 🪂 Яра)
     PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP,              // «Абонемент» (05_beforeparty/07_gym): paid six months ahead at Yara's gym («одиночество» quotes it)
+    PAPIK_SAID_YES_TO_YARAS_GYM,                        // ch12 Tuesday night: «давай. буду в семь» to Yara's offer (→ «Абонемент», the Thursday gym)
 };
 
 /// Papik's notes: «one thing about someone» at the end of chapters 2–5 (docs/MECHANICS.md §5).

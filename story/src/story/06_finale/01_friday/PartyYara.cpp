@@ -22,8 +22,8 @@ Scene<> arrive() {
     co_await varya(Say { .text = "ты нам не говорил, что придёшь не один!", .at = Point { 0.58f, 0.1f }, .width = 0.26f, .tailAt = Point { 0.47f, 0.26f } });
     // the same room cropped on who speaks: Barsuk on the sofa, a strip; then the two of them at the door, her first
     panel({ .rect = { 0, 0.4f, 1, 0.28f }, .bg = img::friday::py_arrive, .focus = { 0.2f, 0.5f }, .zoom = 2.f });   // his grin at the left, the room right of it free
-    co_await barsuk(Say { .text = "отшельник, ты где её нашёл?", .at = Point { 0.6f, 0.22f }, .width = 0.2f, .tailAt = Point { 0.45f, 0.58f } });
-    co_await barsuk(Say { .text = "она ж пиздец красотка.", .at = Point { 0.55f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.6f, 0.22f } });
+    co_await barsuk(Say { .text = "отшельник, ты где её нашёл?", .at = Point { 0.3f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.34f, 0.5f } });
+    co_await barsuk(Say { .text = "она ж пиздец красотка.", .at = Point { 0.12f, 0.7f }, .join = true, .width = 0.2f, .tailAt = Point { 0.3f, 0.2f } });
     // the two of them at the door, three narrow frames right to left: her, him, her grin closer (one wide strip hid her
     // face under her own box)
     panel({ .rect = { 0.67f, 0.68f, 0.33f, 0.32f }, .bg = img::friday::py_arrive, .focus = { 0.88f, 0.26f }, .zoom = 2.8f });
@@ -39,7 +39,7 @@ Scene<> balcony(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.5f, 0.45f } });
     sound("dishes");
-    co_await sfx("пшш", Point { 0.4f, 0.9f });   // her bottle opened: one each, and that is all
+    co_await sfx("пшш", Point { 0.1f, 0.14f });   // her bottle opened: one each, and that is all
     co_await yara(Say { .text = "садись. там Варя на нас смотрит, как на сериал.", .at = Point { 0.5f, 0.09f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.22f } });   // between the two heads, off his
     co_await papik(Say { .text = "пусть смотрит.", .at = Point { 0.56f, 0.6f }, .width = 0.16f, .tailAt = Point { 0.66f, 0.31f } });   // to his mouth: at 0.22 the tail ended on his eye (w15)
     co_await yara(Say { .text = "одна бутылка — и всё. мне завтра шлем красить, а пьяная я крашу как Пикассо.", .at = Point { 0.15f, 0.72f }, .width = 0.26f, .tailAt = Point { 0.27f, 0.42f } });

@@ -21,7 +21,75 @@
 - define BLANKSCREEN: the screen is completely blank, plain flat dark grey-blue, with no text, no icons and no reflections of text
 - define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
 
-## Вторник: квартира
+## Вторник: особняк (мир Куни)
+
+Утро вт начинается в её мире (автор, 2026-12-06: «пускай этот диалог происходит в особняке Куни», у Папика внешность из особняка):
+спальня (`bedroom_bed.webp`) → холл (`hall.webp`). Цепочка от предыдущей панели (мангака §10). Рассвет: серый дождливый
+свет из высоких окон, свечи догорели. Квартирные `alarm` и `shoes` ниже остались только базами для чт (`sore_bed`, `sore_shoes`).
+
+- define PAPIK_HOUSE: the slim young man from the reference (dream version): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, brown eyes, tired calm face with faint dark circles; a black button-up shirt with the top two buttons open and the sleeves rolled to the elbows, thin forearms, a thin plain gold chain necklace with NO pendant, a silver steel wristwatch on his LEFT wrist, a very thin delicate gold chain bracelet on his RIGHT wrist, black trousers
+- define STYLE: The same anime manga art style as the reference images: clean confident line art, soft painterly colouring, detailed background, cinematic lighting.
+- define DAWN: the cold grey rain-washed dawn light of an early morning through the tall windows, the candles burnt out, a soft grey-blue light with a faint warm glow from one last wall sconce
+
+### h_alarm
+Спальня особняка на рассвете: он сидит на краю кровати с телефоном, будильник.
+- gen: ref, 1216x832
+- world: house
+- refs: docs/locations/mansion/bedroom_bed.webp docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- prompt: New panel for the same anime manga. {STYLE} The mansion bedroom of the first image at {DAWN}: the big four-poster bed with the dark maroon cover thrown back, the two tall rainy windows with dark red curtains, the leather armchair, the writing desk. {PAPIK_HOUSE} (second and third images) sits on the edge of the bed in the left half of the frame, hunched, sleepy and puffy-eyed, his hair a mess, barefoot, holding a glowing phone in his right hand and squinting at it. Medium shot from the side. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
+- purpose: рассвет вт: он проснулся по будильнику, в руке сообщение Яры
+- shows: он на краю кровати; телефон в руке; серый рассвет за окном
+- time: morning
+
+### h_alarm_phone
+Крупно: телефон в его руке, на экране чат с Ярой (экран рисует движок).
+- gen: ref, 1216x832
+- world: house
+- refs: h_alarm docs/characters/owner/papik-dream-full.png docs/props/iphone/iphone-back.webp
+- prompt: New panel for the same anime manga. {STYLE} Close-up of the phone from the first image held in his right hand (a thin gold bracelet on the RIGHT wrist, black rolled shirt sleeve), the phone upright and facing the viewer, filling the middle of the frame; ONLY ONE hand and ONE arm in the whole picture (his right hand holding the phone, the arm coming from the bottom right corner), no second hand, no other arm or sleeve anywhere; behind it, out of focus, the maroon bed cover and the grey rainy dawn light of the first image. Only what is in the first image, nothing new. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
+- purpose: экран: её «7:00. блины подавать»
+- screen: 0.39 0.11 0.225 0.73
+- time: morning
+
+### h_shoes
+Холл: он на корточках завязывает старые кеды у входной двери, бутылка воды.
+- gen: ref, 1216x832
+- world: house
+- refs: docs/locations/mansion/hall.webp h_alarm docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} The mansion hall of the first image at {DAWN}: the big white double front door with gold trim in the centre, the checkered marble floor, the grandfather clock, the staircase on the right; by the wall a low wooden shoe bench with a few pairs of shoes under it. {PAPIK_HOUSE} (the same man as in the second image, third for the full figure) crouches on one knee on the marble in front of the bench and ties the laces of old worn black sneakers, on the marble beside him a black sports duffel bag, unzipped, a rolled white towel and a shampoo bottle sticking out of it, a clear plastic water bottle on top of it. Sleepy determined face. {HANDS} {NOTEXT}
+- purpose: он собирается в зал
+- shows: старые кеды; бутылка воды; холл
+- time: morning
+
+### h_kuni
+Куня стоит в холле у обувной полки, руки скрещены, ехидная улыбка: «наконец-то решил найти ту самую домашнюю качалку?»
+- gen: ref, 1216x832
+- world: house
+- refs: h_shoes docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga, the same hall, light and camera as the first image. {PAPIK_HOUSE} still crouches in the lower left tying his sneakers, seen from the side, a black sports duffel bag, unzipped, a rolled white towel and a shampoo bottle sticking out of it and the water bottle beside him, exactly as in the first image. In the right half of the frame, by the low wooden shoe bench, stands {KUNI} (second image, third for the face) full-length, her arms crossed under her chest, one eyebrow raised, a teasing smug little smile showing her fang, looking down at him; her blue tail curls behind her. Nobody else, no cat. {HANDS} {NOTEXT}
+- purpose: Куня окупает «у меня дома качалка» (02_world/01_wedding)
+- shows: он завязывает кеды; она рядом со скрещёнными руками
+- kuni: 0.72 0.35
+- time: morning
+
+### h_kuni_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit h_kuni
+- world: house
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the hall, the light, the man.
+- kuni: 0.72 0.35
+- time: morning
+
+### h_door
+Он у двери особняка, рука на ручке, оглядывается на неё через плечо, сконфуженно: «она… переехала».
+- gen: ref, 1216x832
+- world: house
+- refs: h_shoes docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga, the same hall as the first image (the big white double front door with gold trim, the marble floor, the shoe bench, the dawn light). {PAPIK_HOUSE} (second image) now STANDS upright at the front door, the laces tied, a black sports duffel bag with a rolled white towel sticking out hanging from his left shoulder by its strap, the water bottle in his left hand, his right hand on the door handle, his head half turned back over his shoulder towards the right side of the room, an embarrassed sheepish crooked smile, a small sweat drop at his temple. Nobody else in the frame. {HANDS} {NOTEXT}
+- purpose: его ответ Куне: враньё про качалку признано шуткой
+- time: morning
+
+## Вторник: квартира (базы для чт)
 
 ### alarm
 Вт, рассвет: будильник и сообщение Яры. Первый кадр главы: где мы и когда (серый рассвет в окне).
@@ -33,15 +101,6 @@
 - shows: он на краю кровати; телефон в руке; рассвет в окне
 - time: morning
 
-### alarm_phone
-Крупно: телефон в его руке, на экране чат с Ярой (экран рисует движок).
-- gen: ref, 1216x832
-- world: irl
-- refs: alarm docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga. Close-up of the phone from the first image held in his right hand (a thin gold bracelet on the RIGHT wrist), the phone upright and facing the viewer, filling the middle of the frame; behind it, out of focus, the unmade dark duvet and the grey-blue dawn light of the first image. Only what is in the first image, nothing new. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
-- purpose: экран: её «7:00. блины подавать»
-- screen: 0.39 0.11 0.225 0.73
-- time: morning
 
 ### shoes
 Прихожая: он завязывает старые кеды, бутылка воды у ног, телефон стоит на обувной полке экраном к нему.
@@ -53,34 +112,8 @@
 - shows: старые кеды; бутылка воды; телефон на полке
 - time: morning
 
-### kuni_shelf
-Телефон на обувной полке крупно, на экране Куня в полный рост, руки скрещены: «наконец-то решил найти ту самую домашнюю качалку?»
-- gen: ref, 1216x832
-- world: irl
-- refs: shoes docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
-- prompt: New panel for the same anime manga. Close-up of the small phone from the first image propped against the wall on the low shoe shelf of the hallway, the cold dawn light; the camera is close to the phone, the hallway behind is out of focus. The phone screen shows, small and full-length inside the screen, {KUNI} (second and third images) standing on a plain soft-lit background, arms crossed, one eyebrow raised, a teasing smug little smile with her fang, looking up out of the screen at him. Far behind, out of focus: the hooks with the dark jacket. ONE phone only, seen from the front only (its back and camera are not visible), nobody's hands in the frame, no people. {IPHONE} {NOTEXT}
-- purpose: Куня окупает «у меня дома качалка» (02_world/01_wedding)
-- avoid: 0.38 0.12 0.26 0.70
-- time: morning
 
-### kuni_shelf_pink
-After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
-- gen: edit kuni_shelf
-- world: irl
-- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the phone, the shelf, the light.
-- avoid: 0.38 0.12 0.26 0.70
-- time: morning
 
-### door_turn
-Он уже у двери, рука на ручке, оглядывается на полку через плечо, сконфуженно: «она… переехала».
-- gen: ref, 1216x832
-- world: irl
-- refs: shoes docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga, the same tiny hallway as the first image (the plain grey metal front door, the hooks with a dark jacket, the low shoe shelf with the small phone on it, the cold dawn light). {PAPIK_GYM} (second image) now STANDS upright at the front door, the laces tied, the water bottle in his left hand, his right hand on the door handle, his head half turned back over his shoulder towards the small phone on the shoe shelf, an embarrassed sheepish crooked smile, a small sweat drop at his temple. The phone is small, the size of his palm. {IPHONE} {HANDS} {NOTEXT}
-- purpose: его ответ Куне: враньё про качалку признано шуткой
-- time: morning
-
-## Вторник: зал
 
 ### gym_wide
 Опорный кадр зала (от `gym.webp`): она у стойки гантелей оборачивается и поднимает руку, он со спины у входа.
@@ -185,13 +218,13 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::K
 - shows: он несёт два блина; она грузит гриф
 - time: morning
 
-### pulldown
-Тяга верхнего блока: она переставила штифт на маленький вес, он тянет.
+### bench_light
+Жим лёжа на лёгком весе: она подвинула блины, он на той же скамье, что и в `plates`, жмёт, она рядом.
 - gen: ref, 1216x832
 - world: irl
-- refs: gym_wide docs/characters/yara/yara-fit.png docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga, the gym of the first image, {MORNING}: the lat pulldown machine on the left wall (the one in the left of the first image). {PAPIK_GYM} (third image) sits on its seat, knees under the pads, pulling the wide bar down towards his chest with a strained face, teeth gritted. {YARA_GYM} (second image) crouches by the weight stack, her finger on the pin at one of the top plates (a tiny weight), looking up at him calmly. {HANDS} {NOTEXT}
-- purpose: «двадцать пять. для начала.» — его сила на деле
+- refs: plates docs/characters/yara/yara-fit.png docs/characters/owner/papik-irl-full.png
+- prompt: New panel for the same anime manga, the exact same gym, camera side and light as the first image, {MORNING}: the flat barbell bench behind the power rack (the bench at the back of the first image), in front of the wall of mirrors, now in the foreground. {PAPIK_GYM} (third image) lies on his back on that bench pressing a light barbell (one small plate on each side) up from his chest with both hands, a strained face, teeth gritted, red cheeks. {YARA_GYM} (second image) stands at the head of the bench, leaning over him, her two hands held open just under the bar without touching it, looking down at him calmly. Nothing else changes in the gym: the power rack, the dumbbell rack and the treadmills at the windows as in the first image. {HANDS} {NOTEXT}
+- purpose: «двадцать пять. для начала.» — его сила на деле: жим лёжа на той же скамье
 - time: morning
 
 ### bench_dead

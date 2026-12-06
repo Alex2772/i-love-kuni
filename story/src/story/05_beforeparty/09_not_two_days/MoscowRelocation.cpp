@@ -66,7 +66,7 @@ AVector<ClickerLine> aloneTalk(const Ledger& L, bool workshop) {
             lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
         }
         // «Абонемент» (05_beforeparty/07_gym): six months paid ahead at her gym
-        if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) lines << ClickerLine { .text = "абонемент в зал. на полгода вперёд. сам купил." };
+        if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) lines << ClickerLine { .text = "абонемент в качалку. на полгода вперёд. сам купил." };
     } else {
         // the home route has no workshop to quote: what he has just won back without it (Barsuk, mum, the door)
         lines << ClickerLine { .text = "ты же только начал выходить из дома." };

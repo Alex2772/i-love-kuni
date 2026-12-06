@@ -43,7 +43,9 @@ KN_IMAGE(nika_cam_mugs);
 KN_IMAGE(him_call_wed);
 // her world while he is out
 KN_IMAGE(k_hall_stairs);
+KN_IMAGE(k_hall_stairs_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(k_hall_phone);
+KN_IMAGE(k_hall_phone_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(k_hall_door);
 
 KN_IMAGE(bed_morning);     // Tuesday morning: asleep, the phone on the floor

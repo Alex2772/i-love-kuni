@@ -106,7 +106,7 @@ Scene<> shrug() {
     co_await papik(Say { .text = "да ничего интересного.", .at = Point { 0.84f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.3f } });
     co_await papik(Say { .text = "работа. дом.", .at = Point { 0.84f, 0.55f }, .join = true, .width = 0.18f, .tailAt = Point { 0.84f, 0.15f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::talk_yara_away, .focus = { 0.5f, 0.45f } });
-    co_await yara(Say { .text = "угу. «ничего интересного» в семь утра в зал не ходит.", .at = Point { 0.82f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await yara(Say { .text = "угу. «ничего интересного» в семь утра в качалку не ходит.", .at = Point { 0.82f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.5f, 0.3f } });
     co_await yara(Say { .text = "ладно. не хочешь — не говори. ещё подход.", .at = Point { 0.16f, 0.75f }, .width = 0.26f, .tailAt = Point { 0.33f, 0.45f } });
 }
 

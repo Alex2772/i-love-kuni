@@ -67,11 +67,16 @@ inline AOptional<SkullCause> skullBefore8(const Ledger& L) {
     return std::nullopt;
 }
 
-/// «Абонемент» (05_beforeparty/07_gym): Yara takes him to her gym only if he beat both bosses of the workshop day, went
-/// and talked to her (TASK_side_cast_expansion.md, author's decision 6). Otherwise Yara is not (or hardly) in his week 2.
-inline bool gymWithYara(const Ledger& L) {
+/// Yara offers to take him to her gym (Tuesday night, the end of chapter 12 «Домосед») only if he beat both bosses of the
+/// workshop day, went and talked to her (TASK_side_cast_expansion.md, author's decision 6). Otherwise Yara is not (or
+/// hardly) in his week 2.
+inline bool yaraOffersGym(const Ledger& L) {
     return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) && L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
 }
+
+/// «Абонемент» (05_beforeparty/07_gym) and the Thursday morning: only if he said yes to her offer (ch7::GymYes). Her offer
+/// is a question he may turn down (owner, 2026-12-06: nobody is taken to the gym without being asked).
+inline bool gymWithYara(const Ledger& L) { return L.moments.has(Moment::PAPIK_SAID_YES_TO_YARAS_GYM); }
 
 /// 7.4: Irina quits if he gave her a reason (ch4 «к тридцати…» answered honestly or written down; ch5 «Пять минут» sat
 /// through or «а себе ты это сказать можешь?») and he himself opened up to the world.
@@ -119,11 +124,6 @@ using HoodAnswer = std::variant<HoodJumped, HoodNotYet>;
 struct MumWorkTold { static constexpr Delta delta { .papikOpenToWorld = +1 }; };    // the first time the family hears of her   // «программист. делаю одну программу. она разговаривает» — dad's first «…молодец»
 struct MumWorkLater { static constexpr Delta delta { .papikBondToKuni = +1 }; };   // keeps her to himself (as GymShrug)   // «потом расскажу, мам» — Irina: «опять «потом»»
 using MumWork = std::variant<MumWorkTold, MumWorkLater>;
-
-// «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara counts the prices for him
-struct GymHalfYear {   // «полгода»: six months ahead, the first plan of his for half a year; later it stands in the way of
-                       // the move («одиночество» quotes it, 09_not_two_days) and Yara's Saturday 10:00 pings him on it
-    static constexpr Delta delta { .papikOpenToWorld = +1 };
 // 12 «Домосед», Tuesday 23:06, every route: her «ты где» / «приходи уже» went undelivered while Barsuk walked him; what he
 // answers is the one thing the player decides in that chapter outside Yara's route (her reply is the same line)
 struct BackHonest { static constexpr Delta delta { .papikOpenToWorld = +1 }; };   // «я дома. гуляли с барсуком.»: the walk is his, said plainly
@@ -140,6 +140,11 @@ struct GymNo {   // «не, зал — это не моё…»: she takes it lig
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
 using GymOffer = std::variant<GymYes, GymNo>;
+
+// «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara counts the prices for him
+struct GymHalfYear {   // «полгода»: six months ahead, the first plan of his for half a year; later it stands in the way of
+                       // the move («одиночество» quotes it, 09_not_two_days) and Yara's Saturday 10:00 pings him on it
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
 };
 struct GymOneOff {   // «разовое»: one visit, no promise he is not sure to keep; she respects it («честно»), and on

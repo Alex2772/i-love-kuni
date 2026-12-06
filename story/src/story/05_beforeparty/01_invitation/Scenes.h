@@ -20,10 +20,12 @@ kn::Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& 
 kn::Scene<ch7::Meow> chapterOneShirt(Ledger& L);
 
 /// «Глава 12. Домосед» (05_beforeparty/06_homebody), every route: week 2 Monday and Tuesday (Barsuk's walk, Kuni waiting,
-/// the night at the migration). The rest of its week is `wednesdayNoon` and `weekClose`, played where those days fall.
+/// the night at the migration; after the workshop day, `yaraOffersGym`: Yara's «пойдёшь?» to her gym, ch7::GymOffer). The
+/// rest of its week is `wednesdayNoon` and `weekClose`, played where those days fall.
 kn::Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7);
 
-/// «Абонемент» (05_beforeparty/07_gym), no number: only with Yara (`gymWithYara`, events/Ch7.h). Week 2 Wednesday 7:00:
+/// «Абонемент» (05_beforeparty/07_gym), no number: only if he said yes to Yara's offer (`gymWithYara`,
+/// events/Ch7.h). Week 2 Wednesday 7:00:
 /// the first morning, «полгода» or «разовое» at the reception (ch7::GymPass).
 kn::Scene<> chapterGym(Ledger& L, const Ch7Result& ch7);
 

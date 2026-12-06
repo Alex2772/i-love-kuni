@@ -23,10 +23,13 @@ constexpr std::string_view GO = "«да, собираемся, выходим»"
 constexpr std::string_view GAVE_UP = "Кликер: сдался";
 
 /// The scenes of the airbrush set: a panel made in one of them is the workshop line (Panel::origin).
+/// Panel::origin is the path under story/src/story (the act tree); the old `/ch4/…` names matched nothing after the move.
 constexpr std::array AIRBRUSH_SCENES = {
-    "/ch4/Workshop.cpp:", "/ch4/Yara.cpp:",         "/ch4/Bumps.cpp:",  "/ch5/YaraShop.cpp:",
-    "/ch5/IrinaCar.cpp:", "/ch5/Workshop.cpp:",     "/ch7/Workshop.cpp:", "/ch7/Irina.cpp:",
-    "/ch7/Clash.cpp:",    "/ch7/EpilogueJumpYara.cpp:",
+    "/02_world/02_workshop/Workshop.cpp:", "/02_world/02_workshop/Yara.cpp:",        "/02_world/02_workshop/Bumps.cpp:",
+    "/02_world/04_care/YaraShop.cpp:",     "/02_world/05_second_week/IrinaCar.cpp:", "/02_world/05_second_week/Workshop.cpp:",
+    "/05_beforeparty/02_irina/",           "/05_beforeparty/03_yara_garage/",        "/05_beforeparty/07_gym/",
+    "/05_beforeparty/08_hood/GymThursday.cpp:", "/06_finale/01_friday/PartyYara.cpp:", "/06_finale/01_friday/YaraNight.cpp:",
+    "/99_endings/jump_yara/",
 };
 
 /// Her name in any case (not «ярко», «ярость»).
@@ -109,7 +112,7 @@ kn::ExploreCheck shopNeedsAwkwardnessBeaten() {
     return [](const kn::Director& d) -> AString {
         if (d.pages().empty()) return {};
         for (const auto& p : d.page().panels) {
-            if (!p.origin.contains("/ch5/YaraShop.cpp:")) continue;
+            if (!p.origin.contains("/02_world/04_care/YaraShop.cpp:")) continue;
             size_t wins = 0;
             for (const auto& c : d.pages().back().start.choices) wins += c.text == "Кликер: победа";
             if (wins < 2) return "«соц. неловкость» was not beaten, yet he is at the paint shop with Yara: " + p.origin;

@@ -349,8 +349,8 @@ Scene<> vdnh() {
     co_await beat();
     panel({ .rect = { 0, 0.45f, 1, 0.25f }, .bg = img::one_shirt::park_dead_end_two, .focus = { 0.5f, 0.4f } });
     co_await nika(Say { .text = "турист.", .at = Point { 0.5779f, -0.094f }, .tailAt = Point { 0.425f, 0.1875f } });
-    co_await papik(Say { .text = "я из дома не выхожу. откуда мне знать.", .at = Point { 0.525f, 0.75f }, .width = 0.22f, .tailAt = Point { 0.64f, 0.35f } });
-    co_await nika(Say { .text = "…я тоже.", .at = Point { 0.12f, 0.75f }, .tailAt = Point { 0.3f, 0.5f } });
+    co_await papik(Say { .text = "я из дома не выхожу. откуда мне знать.", .at = Point { 0.5f, 0.45f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.3f } });
+    co_await nika(Say { .text = "…я тоже.", .at = Point { 0.12f, 0.88f }, .tailAt = Point { 0.3f, 0.5f } });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::one_shirt::park_hands, .focus = { 0.5f, 0.5f } });
     sound("buzz");
     co_await sfx("вжж", Point { 0.85f, 0.45f });   // his pocket: Kuni, he does not notice

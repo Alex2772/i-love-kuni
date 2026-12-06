@@ -674,6 +674,25 @@ TEST(ArtContinuity, PinkHairTwinsExistAfterTheCabinet) {
     }
 }
 
+/// A twin is picked by the engine only if its folder declares it (`KN_IMAGE(<id>_pink)` in Images.h): a drawn but undeclared
+/// twin leaves her blue in a pink story («Домосед» 2026-12-06: k_hall_stairs_pink / k_hall_phone_pink were never shown).
+TEST(ArtContinuity, DrawnTwinsAreDeclared) {
+    const auto root = repoRoot();
+    const std::regex twin(R"(^(\w+_(pink|conf|conf_pink|home))\.webp$)");
+    for (const auto& e : fs::recursive_directory_iterator(root / "data" / "img")) {
+        std::smatch m;
+        const auto name = e.path().filename().string();
+        if (!e.is_regular_file() || !std::regex_match(name, m, twin)) continue;
+        const auto folder = fs::relative(e.path().parent_path(), root / "data" / "img");
+        const auto header = root / "story" / "src" / "story" / folder / "Images.h";
+        if (!fs::exists(header)) continue;
+        bool declared = false;
+        for (const auto& l : linesOf(header)) declared = declared || l.find("KN_IMAGE(" + m[1].str() + ")") != std::string::npos;
+        EXPECT_TRUE(declared) << header.string() << ": data/img/" << folder.string() << "/" << name
+                              << " is drawn but not declared: add `KN_IMAGE(" << m[1].str() << ");` or the engine never shows it";
+    }
+}
+
 /// The scenes name only the plain picture; the engine picks the twin (events/KuniLook.cpp). A twin named in a scene would
 /// show the pink ends or her own look on a road where she never chose them. The one place that names them: the cabinet,
 /// where the hair is dyed before her answer.

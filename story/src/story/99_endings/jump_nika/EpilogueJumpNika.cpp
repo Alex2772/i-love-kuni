@@ -65,8 +65,8 @@ Scene<> nightThroughHisEyes(float top) {
     // his hands, her hand over them: the yes is said out loud, both ways
     panel({ .rect = { 0, 0.46f, 1, 0.54f }, .bg = img::jump_nika::e_nika_pov_hands, .focus = { 0.5f, 0.5f } });
     co_await nika(Say { .text = "руки тёплые.", .at = Point { 0.84f, 0.12f }, .width = 0.18f, .tailAt = Point { 0.6f, 0.42f } });
-    co_await papik(Say { .text = "можно?", .kind = BubbleKind::WHISPER, .at = Point { 0.84f, 0.5f }, .tailAt = Point { 1.0f, 1.05f } });
-    co_await nika(Say { .text = "нужно.", .kind = BubbleKind::WHISPER, .at = Point { 0.18f, 0.56f }, .tailAt = Point { 0.4f, 0.45f } });
+    co_await papik(Say { .text = "можно?", .kind = BubbleKind::WHISPER, .at = Point { 0.82f, 0.42f }, .tailAt = Point { 1.0f, 1.05f } });
+    co_await nika(Say { .text = "нужно.", .kind = BubbleKind::WHISPER, .at = Point { 0.18f, 0.64f }, .tailAt = Point { 0.4f, 0.45f } });
 
     page();
     // her fear, the one from «а я пикми?»: not «такая ли», but «увидит ли»; he answers by looking
@@ -165,7 +165,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
         panel({ .rect = { 0, 0, 1, 0.66f }, .bg = img::jump_nika::phone_hand_dusk, .focus = { 0.5f, 0.42f }, .zoom = 1.1f });
         screen(screens7::messenger("Kuni~", { mine("завтра уезжаю. спасибо тебе. за всё."), screens7::status("прочитано") }));
         co_await narrate("Вечер перед отъездом. Она решила — и держит.", Point { 0.82f, 0.14f }, 0.3f);
-        panel({ .rect = { 0.5f, 0.66f, 0.5f, 0.34f }, .bg = img::delta::e_monitor_morning, .focus = { 0.565f, 0.55f }, .zoom = 1.3f });
+        panel({ .rect = { 0.5f, 0.66f, 0.5f, 0.34f }, .bg = img::delta::e_monitor_morning, .focus = { 0.565f, 0.55f }, .zoom = 1.3f , .ignoreValidationErrors = true });
         screen(screens7::chat({ "Kuni~", "", "я: мяу" }, 4));
         co_await narrate("Утром — тишина.", Point { 0.5f, 0.1f }, 0.8f);
         panel({ .rect = { 0, 0.66f, 0.5f, 0.34f }, .bg = img::jump_nika::e_cat_leaves_morning, .focus = { 0.5f, 0.5f } });

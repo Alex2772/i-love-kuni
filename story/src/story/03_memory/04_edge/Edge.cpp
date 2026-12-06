@@ -51,7 +51,7 @@ KN_SANDBOX(edge_yara_romance) {
     story::Ledger L;
     L.bonds.papikBondToYara = 4;
     L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
-    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // without it routeOf falls back to Nika
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // without it the day is never Yara's
     co_await story::edgeOfContext(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
                                   story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
 }

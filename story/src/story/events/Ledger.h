@@ -109,6 +109,7 @@ struct Thresholds {
     static constexpr int seeBlockedDaughter = 7;    // ch8: «я тебя вижу» crossed out
     static constexpr int banNameCount = 13;         // interludes: 🚫 «БАН»
     static constexpr int kuniRomance = 6;           // edge: E.10 «обсудить» — the loop is held when bond ≥
+    static constexpr int edgeNika = 1;              // edge: his good day can be Nika's only from this bond (papikBondToNika ≥); at 0 she is cold (e.g. Barsuk's forward + «а зачем ты мне это рассказываешь?») and the day goes to the next girl (owner 2026-12-06)
     static constexpr int loveSlipBond = 6;          // inv5 0.2: «(люблю тебя, кстати)» (papikBondToKuni ≥)
     static constexpr int weWillPutSelf = 1;         // inv5: «так мы положим» (kunisCharacterDevelopment ≥)
     static constexpr int nikaWatch = 1;             // ch5: «ютуб на двоих» (papikBondToNika ≥)

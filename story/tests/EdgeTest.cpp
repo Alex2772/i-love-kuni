@@ -223,11 +223,62 @@ TEST(Edge, TheRouteOfTheDayIsTheStrongestBond) {
         b.papikBondToMei = mei;
         return story::edge::routeOf(b);
     };
-    EXPECT_EQ(route(0, 0, 0), Route::NIKA);
+    EXPECT_EQ(route(0, 0, 0), Route::YARA) << "a cold Nika: the tie goes to Yara (he talked to her)";
     EXPECT_EQ(route(3, 3, 3), Route::NIKA);
     EXPECT_EQ(route(2, 3, 3), Route::YARA);
     EXPECT_EQ(route(2, 2, 3), Route::MEI);
     EXPECT_EQ(route(5, 1, 4), Route::NIKA);
+}
+
+namespace {
+
+story::edge::Route gColdRoute = story::edge::Route::NIKA;
+
+/// The coldest road to the edge day: Nika at 0 (Barsuk forwarded her, «а зачем ты мне это рассказываешь?»), Mei never
+/// answered, Yara never talked to.
+kn::Scene<> coldNikaEdge() {
+    story::Ledger L;
+    const auto r = co_await story::edgeOfContext(L, story::Inv3Result {}, story::Ch5Result {});
+    gColdRoute = r.route;
+}
+
+}   // namespace
+
+/// Owner 2026-12-06: a cold Nika (papikBondToNika < Thresholds::edgeNika) never gets his good day: no «Ника пишет первой»,
+/// no city walk on video, no «Нике город по видео показывал» later. The day goes to the next girl by the same order.
+TEST(Edge, AColdNikaNeverGetsTheDay) {
+    using story::edge::Route;
+    for (int nika = 0; nika < story::Thresholds::edgeNika; ++nika) {
+        for (int yara = 0; yara <= 10; ++yara) {
+            for (int mei = 0; mei <= 5; ++mei) {
+                for (bool talked : { false, true }) {
+                    story::Bonds b;
+                    b.papikBondToNika = nika;
+                    b.papikBondToYara = yara;
+                    b.papikBondToMei = mei;
+                    const auto route = story::edge::routeOf(b, talked);
+                    EXPECT_NE(route, Route::NIKA) << "nika " << nika << " yara " << yara << " mei " << mei << " talked " << talked;
+                    if (!talked) EXPECT_NE(route, Route::YARA) << "he never talked to Yara";
+                }
+            }
+        }
+    }
+    // the next girl by the old order: Yara on a tie, Mei only strictly ahead; untalked Yara is out
+    auto route = [](int yara, int mei, bool talked) {
+        story::Bonds b;
+        b.papikBondToYara = yara;
+        b.papikBondToMei = mei;
+        return story::edge::routeOf(b, talked);
+    };
+    EXPECT_EQ(route(2, 2, true), Route::YARA);
+    EXPECT_EQ(route(2, 3, true), Route::MEI);
+    EXPECT_EQ(route(1, 1, false), Route::MEI) << "untalked Yara's bond does not block Mei";
+    EXPECT_EQ(route(0, 0, false), Route::MEI) << "nobody else in reach: Mei, the trap, writes anyway";
+
+    // the chapter itself on the coldest road
+    const auto w = walk(&coldNikaEdge);
+    EXPECT_EQ(gColdRoute, Route::MEI);
+    for (const auto& l : w.allLines) EXPECT_FALSE(l.contains("Ника")) << "a cold Nika is in his day: " << l;
 }
 
 /// «ай, бля»: the same line and the same gesture in «Невидимка» (his hand on her) and in E.8 (his hand on the case).

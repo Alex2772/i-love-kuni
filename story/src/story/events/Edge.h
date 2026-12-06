@@ -15,12 +15,16 @@ namespace story {
 namespace edge {
 
 /// With whom his day goes: the strongest of the three bonds (a tie goes to Nika, then Yara). Mei wins only by being
-/// strictly ahead of both: she is the trap, not the default.
+/// strictly ahead of both: she is the trap, not the default (unless nobody else is in reach: see routeOf).
 enum class Route { NIKA, YARA, MEI };
 
-/// `talkedToYara`: Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA; without it her day is never his (a bond of 0
-/// beats Nika's -1, but he never spoke to her).
+/// `talkedToYara`: Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA; without it her day is never his.
+/// A cold Nika (papikBondToNika < Thresholds::edgeNika) never writes first (owner 2026-12-06): the day goes to the next
+/// girl by the same order, Yara on a tie, else Mei. Mei is the last resort even at 0: she is the trap, she writes to anyone.
 [[nodiscard]] constexpr Route routeOf(const Bonds& b, bool talkedToYara = true) noexcept {
+    if (b.papikBondToNika < Thresholds::edgeNika) {
+        return talkedToYara && b.papikBondToYara >= b.papikBondToMei ? Route::YARA : Route::MEI;
+    }
     if (b.papikBondToMei > b.papikBondToNika && b.papikBondToMei > b.papikBondToYara) return Route::MEI;
     if (talkedToYara && b.papikBondToYara > b.papikBondToNika) return Route::YARA;
     return Route::NIKA;

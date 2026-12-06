@@ -82,3 +82,11 @@ KN_SANDBOX(c7_yara_garage) {
     L.bonds.papikBondToYara = story::Thresholds::yaraCall;
     co_await story::c7YaraGarage(L);
 }
+
+/// They talked at the workshop, the bond is low: a week of silence, her «ок, поняла».
+KN_SANDBOX(c7_yara_garage_quiet) {
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.bonds.papikBondToYara = story::Thresholds::yaraCall - 1;
+    co_await story::c7YaraGarage(L);
+}

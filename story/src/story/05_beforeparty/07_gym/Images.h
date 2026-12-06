@@ -31,6 +31,7 @@ KN_IMAGE(papik_blush);    // he looks away, red
 KN_IMAGE(plates);         // he carries two plates to her bar
 KN_IMAGE(bench_light);    // the bench press at a light weight, she spots: «двадцать пять»
 KN_IMAGE(bench_dead);     // flat on the bench, she holds the bottle over him
+KN_IMAGE(bench_pov);      // his eyes from the bench: she leans in upside down, grinning
 KN_IMAGE(reception);      // the counter by the entrance: «полгода выгодней»
 KN_IMAGE(card_tap);       // his phone at the terminal (screen: the engine)
 KN_IMAGE(door_out);       // the glass door: he goes, she stays

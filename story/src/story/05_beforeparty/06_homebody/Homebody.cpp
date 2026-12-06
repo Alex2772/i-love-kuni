@@ -181,16 +181,16 @@ Scene<> walkOut() {
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::homebody::walk_phone_screen, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
-    screen(screens7::messenger("Клоп", { work[0], work[1], mine("а пру в ни там миграцию я не у ком па"), screens7::status("голосовой ввод") }));
+    screen(screens7::messenger("Клоп", { work[0], work[1], mine("а пру в ни там миграцию я не у ком па"), screens7::status("голосовой ввод") })); screenCorners(Quad { { 0.408f, 0.18f }, { 0.635f, 0.193f }, { 0.574f, 0.758f }, { 0.34f, 0.742f } });
     screenCorners(Quad { { 0.408f, 0.18f }, { 0.635f, 0.193f }, { 0.574f, 0.758f }, { 0.34f, 0.742f } });
     co_await beat();
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::homebody::walk_phone, .focus = { 0.47f, 0.2f }, .zoom = 1.3f });
-    co_await barsuk(Say { .text = "ты с телефоном разговариваешь?", .at = Point { 0.45f, 0.1f }, .width = 0.75f, .tailAt = Point { 0.33f, 0.32f } });
-    co_await papik(Say { .text = "с клопом.", .at = Point { 0.64f, 0.88f }, .width = 0.36f, .tailAt = Point { 0.72f, 0.62f } });
+    co_await barsuk(Say { .text = "ты с телефоном разговариваешь?", .at = Point { 0.575f, 0.15f }, .width = 0.7f, .tailAt = Point { 0.4125f, 0.3375f } });
+    co_await papik(Say { .text = "с клопом.", .at = Point { 0.525f, 0.8591f }, .width = 0.4f, .tailAt = Point { 0.72f, 0.62f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::walk_phone, .focus = { 0.4f, 0.4f }, .zoom = 1.4f });
-    co_await barsuk(Say { .text = "да убери ты свою нейронку.", .at = Point { 0.15f, 0.15f }, .width = 0.24f, .tailAt = Point { 0.35f, 0.3f } });
-    co_await barsuk(Say { .text = "погуляй.", .at = Point { 0.13f, 0.45f }, .join = true, .width = 0.2f, .tailAt = Point { 0.15f, 0.15f } });
-    co_await barsuk(Say { .text = "оставь работу хоть на часик.", .at = Point { 0.15f, 0.78f }, .join = true, .width = 0.24f, .tailAt = Point { 0.13f, 0.45f } });
+    co_await barsuk(Say { .text = "да убери ты свою нейронку.", .at = Point { 0.2f, 0.175f }, .width = 0.24f, .tailAt = Point { 0.35f, 0.3f } });
+    co_await barsuk(Say { .text = "погуляй.", .at = Point { 0.175f, 0.45f }, .join = true, .width = 0.2f, .tailAt = Point { 0.1875f, 0.1625f } });
+    co_await barsuk(Say { .text = "оставь работу хоть на часик.", .at = Point { 0.15f, 0.78f }, .join = true, .width = 0.24f, .tailAt = Point { 0.1625f, 0.45f } });
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.45f }, .bg = img::homebody::walk_phone_screen, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
@@ -204,9 +204,9 @@ Scene<> walkOut() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::walk_02, .focus = { 0.5f, 0.35f } });
-    co_await papik(Say { .text = "и ты свободен.", .at = Point { 0.9f, 0.1f }, .tailAt = Point { 0.72f, 0.25f } });
-    co_await barsuk(Say { .text = "и я свободен.", .at = Point { 0.13f, 0.4f }, .tailAt = Point { 0.325f, 0.35f } });
-    co_await barsuk(Say { .text = "дома без неё тихо. как у тебя. бр-р.", .at = Point { 0.13f, 0.76f }, .join = true, .width = 0.25f, .tailAt = Point { 0.13f, 0.38f } });
+    co_await papik(Say { .text = "и ты свободен.", .at = Point { 0.8524f, 0.125f }, .tailAt = Point { 0.72f, 0.25f } });
+    co_await barsuk(Say { .text = "и я свободен.", .at = Point { 0.15f, 0.4f }, .tailAt = Point { 0.325f, 0.35f } });
+    co_await barsuk(Say { .text = "дома без неё тихо. как у тебя. бр-р.", .at = Point { 0.1403f, 0.75f }, .join = true, .width = 0.25f, .tailAt = Point { 0.13f, 0.38f } });
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::walk_02, .focus = { 0.51f, 0.35f }, .zoom = 1.8f });
     co_await papik(Say { .text = "бейдж.", .at = Point { 0.72f, 0.1f }, .tailAt = Point { 0.82f, 0.3f } });
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::walk_badge, .focus = { 0.32f, 0.35f }, .zoom = 1.8f });
@@ -235,8 +235,8 @@ Scene<> walkKiosk() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::walk_kiosk, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
-    co_await papik(Say { .text = "странно, что такому красавчику не дают.", .at = Point { 0.85f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.8f, 0.35f } });
-    co_await barsuk(Say { .text = "у нас в пятницу корпоратив.", .at = Point { 0.15f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.325f, 0.425f } });
+    co_await papik(Say { .text = "странно, что такому красавчику не дают.", .at = Point { 0.625f, 0.225f }, .width = 0.22f, .tailAt = Point { 0.7625f, 0.3875f } });
+    co_await barsuk(Say { .text = "у нас в пятницу корпоратив.", .at = Point { 0.15f, 0.225f }, .width = 0.22f, .tailAt = Point { 0.325f, 0.425f } });
     co_await barsuk(Say { .text = "не иду. у меня пятница.", .at = Point { 0.1129f, 0.575f }, .join = true, .width = 0.22f, .tailAt = Point { 0.1625f, 0.15f } });
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::walk_seeds, .focus = { 0.72f, 0.38f }, .zoom = 1.25f });
     co_await papik(Say { .text = "у тебя каждую неделю пятница.", .at = Point { 0.375f, 0.8f }, .width = 0.45f, .tailAt = Point { 0.775f, 0.5375f } });
@@ -256,7 +256,7 @@ Scene<> walkCount() {
     co_await papik(Say { .text = "кто на тусиче будет?", .at = Point { 0.825f, 0.075f }, .width = 0.22f, .tailAt = Point { 0.7125f, 0.225f } });
     co_await barsuk(Say { .text = "в пятницу: мы с Варей.", .at = Point { 0.2f, 0.125f }, .width = 0.22f, .tailAt = Point { 0.325f, 0.2625f } });
     co_await barsuk(Say { .text = "Олька будет. Катька.", .at = Point { 0.15f, 0.375f }, .join = true, .width = 0.22f, .tailAt = Point { 0.1875f, 0.1875f } });
-    co_await barsuk(Say { .text = "ещё несколько моих группашей", .at = Point { 0.125f, 0.65f }, .join = true, .width = 0.22f, .tailAt = Point { 0.1625f, 0.2f } });
+    co_await barsuk(Say { .text = "ещё несколько моих группашей", .at = Point { 0.125f, 0.65f }, .join = true, .width = 0.22f, .tailAt = Point { 0.1875f, 0.2f } });
     co_await barsuk(Say { .text = "и ты.", .at = Point { 0.115f, 0.925f }, .join = true, .width = 0.2f, .tailAt = Point { 0.1625f, 0.1625f } });
 
     page();
@@ -269,7 +269,7 @@ Scene<> walkCount() {
     co_await papik(Say { .text = "разъезжаются.", .at = Point { 0.75f, 0.1f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.3f } });
     panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::homebody::walk_01, .focus = { 0.4f, 0.6f }, .zoom = 1.4f });
     co_await barsuk(Say { .text = "ну.", .at = Point { 0.4f, 0.225f }, .tailAt = Point { 0.3f, 0.35f } });
-    co_await barsuk(Say { .text = "о. качели. пошли посидим.", .at = Point { 0.2066f, 0.825f }, .width = 0.25f, .tailAt = Point { 0.2125f, 0.575f } });
+    co_await barsuk(Say { .text = "о. качели. пошли посидим.", .at = Point { 0.225f, 0.825f }, .width = 0.45f, .tailAt = Point { 0.2125f, 0.575f } });
 }
 
 /// The swings: the trip and its photo, «вы поебались?» and the honest answer (they slept side by side, dressed).
@@ -290,13 +290,13 @@ Scene<> swingsNika() {
     co_await papik(Say { .text = "под памятник косит.", .at = Point { 0.8f, 0.825f }, .width = 0.22f, .tailAt = Point { 0.3f, 1.05f } });
     panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::homebody::yard_ask, .focus = { 0.5f, 0.35f }, .zoom = 1.4f });
     co_await barsuk(Say { .text = "смешная.", .at = Point { 0.82f, 0.1f }, .width = 0.325f, .tailAt = Point { 0.62f, 0.22f } });
-    co_await barsuk(Say { .text = "а у неё вайб присутствует.", .at = Point { 0.025f, 0.725f }, .join = true, .width = 0.3f, .tailAt = Point { 0.25f, 0.6f } });
+    co_await barsuk(Say { .text = "а у неё вайб присутствует.", .at = Point { 0.05f, 0.725f }, .join = true, .width = 0.475f, .tailAt = Point { 0.2875f, 0.6f } });
     panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::homebody::yard_swings, .focus = { 0.69f, 0.45f }, .zoom = 2.f });
     co_await papik(Say { .text = "знаю.", .at = Point { 0.25f, 0.78f }, .width = 0.35f, .tailAt = Point { 0.4125f, 0.625f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::yard_ask, .focus = { 0.45f, 0.4f } });
-    co_await barsuk(Say { .text = "вы поебались?", .at = Point { 0.82f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await barsuk(Say { .text = "вы поебались?", .at = Point { 0.82f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.6375f, 0.3625f } });
     panel({ .rect = { 0.45f, 0.5f, 0.55f, 0.5f }, .bg = img::homebody::yard_answer, .focus = { 0.55f, 0.4f } });
     co_await papik(Say { .text = "нет.", .at = Point { 0.85f, 0.12f }, .tailAt = Point { 0.625f, 0.225f } });
     co_await papik(Say { .text = "спали рядом. в одежде.", .at = Point { 0.25f, 0.8f }, .width = 0.35f, .tailAt = Point { 0.375f, 0.525f } });
@@ -308,7 +308,7 @@ Scene<> swingsNika() {
     co_await barsuk(Say { .text = "…в одежде.", .at = Point { 0.1375f, 0.125f }, .width = 0.225f, .tailAt = Point { 0.3f, 0.35f } });
     co_await barsuk(Say { .text = "и тебе норм?", .at = Point { 0.125f, 0.375f }, .join = true, .width = 0.225f, .tailAt = Point { 0.1375f, 0.125f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::yard_answer, .focus = { 0.55f, 0.4f }, .zoom = 1.3f });
-    co_await papik(Say { .text = "мне хорошо было.", .at = Point { 0.82f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.2875f } });
+    co_await papik(Say { .text = "мне хорошо было.", .at = Point { 0.82f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.65f, 0.3125f } });
     co_await barsuk(Say { .text = "ну ты даёшь, отшельник.", .at = Point { 0.15f, 0.8f }, .width = 0.25f, .tailAt = Point { -0.05f, 0.5f } });
 }
 
@@ -402,9 +402,9 @@ Scene<> swingsHome() {
 /// he never says comes out once, as a question.
 Scene<> walkStop(const Ask& ask) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::homebody::walk_stop, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::homebody::walk_stop, .focus = { 0.5645f, 0.583f }, .zoom = 1.4859f });
     const bool moscow = std::holds_alternative<AskNika>(ask);
-    co_await barsuk(Say { .text = moscow ? "ты ж не свалишь туда, а?" : "ты ж не запрёшься опять, а?", .at = Point { 0.25f, 0.225f }, .width = 0.22f, .tailAt = Point { 0.4375f, 0.3875f } });
+    co_await barsuk(Say { .text = moscow ? "ты ж не свалишь туда, а?" : "ты ж не запрёшься опять, а?", .at = Point { 0.7f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.475f, 0.2875f } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::homebody::walk_stop, .focus = { 0.8f, 0.3f }, .zoom = 1.25f });
     co_await papik(Say { .text = moscow ? "не знаю." : "постараюсь.", .at = Point { 0.55f, 0.2f }, .width = 0.175f, .tailAt = Point { 0.6875f, 0.3375f } });
     co_await barsuk(Say { .text = moscow ? "…честно хоть." : "не «постараюсь».", .at = Point { 0.16f, 0.78f }, .width = 0.22f, .tailAt = Point { 0.325f, 0.7f } });
@@ -424,8 +424,8 @@ Scene<> walkStop(const Ask& ask) {
 Scene<> kuniWaits() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::k_hall_stairs, .focus = { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "Боже, я сижу и жду, как собака.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.25f }, .width = 0.22f, .tailAt = Point { 0.8f, 0.4625f } });
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::k_hall_phone, .focus = { 0.5477f, 0.4763f }, .zoom = 1.219f, .ignoreValidationErrors = true });
+    co_await kuni(Say { .text = "Боже, я сижу и жду, как собака.", .kind = BubbleKind::THOUGHT, .at = Point { 0.625f, 0.325f }, .width = 0.22f, .tailAt = Point { 0.8f, 0.4625f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::k_hall_phone, .focus = { 0.5736f, 0.4459f }, .zoom = 1.4859f, .ignoreValidationErrors = true });
     screen(screens7::messenger("■■■■", { mine("ты где") })); screenCorners(Quad { { 0.345f, 0.2852f }, { 0.5414f, 0.2292f }, { 0.6563f, 0.629f }, { 0.4613f, 0.6926f } });
     co_await sfx("тык", Point { 0.8f, 0.8f });
     screen(screens7::messenger("■■■■", { mine("ты где"), mine("приходи уже"), screens7::status("доставлено") }));
@@ -462,8 +462,35 @@ Scene<> tuesdayCall() {
     co_await papik(Say { .text = "гулял с барсуком.", .at = Point { 0.12f, 0.55f }, .width = 0.22f, .tailAt = Point { 0.22f, 0.4f } });
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::homebody::nika_cam_tue, .focus = { 0.5f, 0.4f }, .zoom = 1.1f });
     co_await nika(Say { .text = "ты? гулял?", .at = Point { 0.82f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.6f, 0.3f } });
-    co_await nika(Say { .text = "передай ему спасибо.", .at = Point { 0.8f, 0.4f }, .join = true, .width = 0.26f, .tailAt = Point { 0.82f, 0.12f } });
-    co_await papik(Say { .text = "передам.", .at = Point { 0.15f, 0.82f }, .width = 0.25f, .tailAt = Point { -0.05f, 1.05f } });
+    co_await nika(Say { .text = "а барсук это вообще кто?", .at = Point { 0.8f, 0.4f }, .join = true, .width = 0.26f, .tailAt = Point { 0.82f, 0.12f } });
+    co_await papik(Say { .text = "лучший друг.", .at = Point { 0.15f, 0.82f }, .width = 0.25f, .tailAt = Point { -0.05f, 1.05f } });
+
+    // Barsuk introduced to her (owner 2026-12-07): Fridays, across the whole city (CAST: «да не ссы, я просто люблю водить»);
+    // she asks the obvious «сегодня ж вторник» — today he came on his own, unannounced (barsuk/README: «одевайся. гулять.»)
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::homebody::him_call_tue, .focus = { 0.42f, 0.4f }, .zoom = 1.3f });
+    co_await papik(Say { .text = "по пятницам ко мне ездит.", .at = Point { 0.62f, 0.15f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.3f } });
+    co_await papik(Say { .text = "через весь город.", .at = Point { 0.13f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.62f, 0.15f } });
+    panel({ .rect = { 0, 0.34f, 1, 0.33f }, .bg = img::homebody::nika_cam_tue, .focus = { 0.5f, 0.35f }, .zoom = 1.2f });
+    co_await nika(Say { .text = "так сегодня ж вторник.", .at = Point { 0.82f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.6f, 0.35f } });
+    panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::homebody::him_call_tue, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "а сегодня сам припёрся. без звонка.", .at = Point { 0.8f, 0.18f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.35f } });
+    co_await papik(Say { .text = "«одевайся. гулять.» и всё.", .at = Point { 0.13f, 0.6f }, .join = true, .width = 0.24f, .tailAt = Point { 0.8f, 0.18f } });
+
+    // the end of the call, closer to her (another frame, not the same two for three pages): he called, she thanks him
+    // for it; good night from the laptop (owner 2026-12-07)
+    page();
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::homebody::nika_cam_tue_close, .focus = { 0.5f, 0.4f } });
+    co_await nika(Say { .text = "ценный кадр.", .at = Point { 0.85f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.45f } });
+    co_await nika(Say { .text = "передай ему спасибо.", .at = Point { 0.84f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.85f, 0.15f } });
+    co_await papik(Say { .text = "передам.", .at = Point { 0.13f, 0.82f }, .width = 0.2f, .tailAt = Point { -0.05f, 1.05f } });
+    panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::homebody::nika_cam_tue_close, .focus = { 0.42f, 0.55f }, .zoom = 1.1f });
+    co_await nika(Say { .text = "спасибо, что набрал.", .at = Point { 0.84f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.62f, 0.5f } });
+    co_await papik(Say { .text = "да мелочь, хехе.", .at = Point { 0.14f, 0.78f }, .width = 0.22f, .tailAt = Point { -0.05f, 1.05f } });
+    panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::homebody::him_call_tue_screen, .focus = { 0.5f, 0.4f } });
+    co_await nika(Say { .text = "всё, мне пора, уже рубит.", .at = Point { 0.84f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await nika(Say { .text = "сладких снов.", .at = Point { 0.84f, 0.5f }, .join = true, .width = 0.2f, .tailAt = Point { 0.84f, 0.15f } });
+    co_await papik(Say { .text = "сладких.", .at = Point { 0.13f, 0.8f }, .width = 0.2f, .tailAt = Point { -0.05f, 1.05f } });
 }
 
 /// Home: the phone out of the pocket, everything that came in silently at once. He answers Kuni first, on her own panel; on the Moscow route Nika's chat gets its own page
@@ -495,7 +522,7 @@ Scene<> backHome(Ledger& L, bool moscow) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5093f, 0.3685f }, .zoom = 1.9997f });
         screen(screens7::messenger("Ника", { { "Ника", "[пропущенный в 22:01]" }, { "Ника", "ау" }, { "Ника", "ну и ладно" } }));
         co_await papik(Say { .text = "уже 11!.. созвон с Никой... бля", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.25f, 1.05f } });
-        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.4987f, 0.4437f }, .zoom = 1.5847f });
         const auto sorry = kn::mine("извини. друг вытащил гулять, телефон на беззвучном был.");
         screen(screens7::messenger("Ника", { { "Ника", "ау" }, { "Ника", "ну и ладно" }, sorry }));
         co_await beat();
@@ -521,7 +548,7 @@ Scene<> backHome(Ledger& L, bool moscow) {
 Scene<> yaraOffer(Ledger& L) {
     const auto thread = gym::offer();
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5231f, 0.5072f }, .zoom = 1.219f });
     sound("buzz");
     co_await sfx("вжж", Point { 0.74f, 0.12f });   // by the top of the phone, off the screen
     screen(screens7::messenger("Яра", thread));
@@ -538,7 +565,7 @@ Scene<> yaraOffer(Ledger& L) {
     std::vector<kn::Notification> hers { his };
     std::ranges::copy(gym::herAnswer(yes), std::back_inserter(hers));
     screen(screens7::messenger("Яра", hers));
-    co_await papik(Say { .text = yes ? "Будильник. На шесть. Сам." : "«Спрашиваю, а не записываю». Надо же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.75f }, .width = 0.26f, .tailAt = Point { 0.25f, 1.05f } });
+    co_await papik(Say { .text = yes ? "Будильник на шесть" : "Надо же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.75f }, .width = 0.26f, .tailAt = Point { 0.25f, 1.05f } });
 }
 
 
@@ -569,7 +596,7 @@ Scene<> goodNight() {
     co_await kuni(Say { .text = "как со своим ноутом~", .at = Point { 0.17f, 0.15f }, .join = true, .width = 0.28f, .tailAt = Point { 0.68f, 0.12f } });
     panel({ .rect = { 0, 0, 0.45f, 0.62f }, .bg = img::homebody::gn_bed_back, .focus = { 0.27f, 0.6f } });
     co_await papik(Say { .text = "ага.", .at = Point { 0.7f, 0.12f }, .tailAt = Point { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "пиздуй в свою комнату, хуйня усатая.", .at = Point { 0.4f, 0.3f }, .join = true, .width = 0.45f, .tailAt = Point { 0.7f, 0.12f } });
+    co_await papik(Say { .text = "пиздуй в свою комнату, хуйня усатая.", .at = Point { 0.255f, 0.9f }, .width = 0.45f, .tailAt = Point { 0.375f, 0.7f } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::homebody::gn_door_smirk, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
     sound("door_close");
     co_await sfx("клац", Point { 0.8f, 0.8f });   // by the door edge, off her

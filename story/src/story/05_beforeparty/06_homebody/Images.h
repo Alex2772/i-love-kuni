@@ -43,6 +43,8 @@ KN_IMAGE(him_call_mon);
 KN_IMAGE(nika_cam_mon);
 KN_IMAGE(him_call_tue);
 KN_IMAGE(nika_cam_tue);
+KN_IMAGE(nika_cam_tue_close);
+KN_IMAGE(him_call_tue_screen);
 KN_IMAGE(nika_cam_wed);
 KN_IMAGE(nika_cam_mugs);
 KN_IMAGE(him_call_wed);

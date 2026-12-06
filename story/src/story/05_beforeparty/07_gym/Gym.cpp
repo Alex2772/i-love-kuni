@@ -112,9 +112,9 @@ Scene<> herTerritory() {
     panel({ .rect = { 0, 0, 1, 0.58f }, .bg = img::gym::bench_dead, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "живой?", .at = Point { 0.75f, 0.12f }, .tailAt = Point { 0.6f, 0.12f } });
     co_await papik(Say { .text = "нет.", .at = Point { 0.7f, 0.38f }, .tailAt = Point { 0.82f, 0.58f } });
-    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::gym::bench_dead, .focus = { 0.5f, 0.25f }, .zoom = 1.5f });
-    co_await yara(Say { .text = "отлично.", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.62f, 0.3f } });
-    co_await yara(Say { .text = "значит, работал.", .at = Point { 0.8f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.8f, 0.15f } });
+    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::gym::bench_pov, .focus = { 0.5f, 0.4f } });   // his eyes from the bench (owner 2026-12-07: not bench_dead twice)
+    co_await yara(Say { .text = "отлично.", .at = Point { 0.82f, 0.15f }, .tailAt = Point { 0.58f, 0.22f } });
+    co_await yara(Say { .text = "значит, работал.", .at = Point { 0.85f, 0.45f }, .join = true, .width = 0.22f, .tailAt = Point { 0.82f, 0.15f } });
 }
 
 /// Wednesday: the reception, «полгода» or «разовое» (a real choice: GymHalfYear / GymOneOff), the door; then her page,

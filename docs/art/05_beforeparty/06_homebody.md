@@ -424,6 +424,30 @@
 - shows: две кружки; она смотрит в сторону и улыбается
 - avoid: 0.38 0.08 0.24 0.35; 0.60 0.70 0.25 0.20
 - nika: 0.49 0.27
+### nika_cam_tue_close
+Крупно она же во вторник ночью: щека на ладони, сонная улыбка, пижама.
+- purpose: «ценный кадр. передай ему спасибо.», «спасибо, что набрал.» — конец созвона ближе к её лицу (третья страница созвона, другой кадр)
+- gen: closeup nika_cam_tue 0.22 0.0 0.56 0.62
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: The same young woman in the same pale grey-blue pajama top with buttons, cheek resting on her palm, sleepy half-closed eyes, a small warm smile; her hair EXACTLY the same dark ashy olive-brown colour (dark, cool, greyish, NOT lighter, NOT golden or warm brown); behind her the same night window with blurred city lights. {NOTEXT}
+- shows: сонная Ника крупно, пижама
+- avoid: 0.30 0.10 0.40 0.55
+- nika: 0.50 0.35
+
+### him_call_tue_screen
+Крупно его ноутбук во вторник ночью: на экране сонная Ника в пижаме машет рукой «пока».
+- purpose: «всё, мне пора, уже рубит. сладких снов.» — она прощается с экрана
+- gen: closeup him_call_tue 0.44 0.36 0.36 0.42
+- world: irl
+- time: night
+- refs: 05_beforeparty/06_homebody/nika_cam_tue docs/characters/nika/nika-face.png
+- prompt: The laptop screen shows the young woman of the second image in her pale grey-blue long-sleeved pajama top with buttons (NOT a white shirt), her dark ashy olive-brown hair, sleepy, giving a small lazy wave goodbye with one hand; the dark desk at night, the laptop keyboard edge; the big monitor behind the laptop is a plain glowing blue screen (NO sky, NO clouds, NO picture on it), the room dark around. Nobody else. {NOTEXT}
+- shows: Ника на экране ноутбука машет «пока», пижама
+- avoid: 0.30 0.10 0.40 0.60
+- nika: 0.50 0.35
+
 
 ### nika_cam_mugs
 Крупно: две кружки на её столе. Немой кадр.

@@ -236,6 +236,16 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - purpose: «живой?» — «нет.» — «отлично. значит, работал.»
 - time: morning
 
+### bench_pov
+Снизу, со скамьи: Яра стоит над ним (по пояс), смотрит вниз с довольной ухмылкой, протягивает бутылку воды; за ней потолочные лампы зала.
+- gen: ref, 1216x832
+- world: irl
+- refs: bench_dead docs/characters/yara/yara-fit.png
+- prompt: New panel for the same anime manga, the same gym as the first image, {MORNING}. A low-angle shot from the barbell bench, looking up: {YARA_GYM} (second image, the same woman as in the first image) standing upright at the head of the bench, seen from the waist up from below, her head and shoulders against the gym ceiling with its long lamps, looking down into the camera with a satisfied teasing grin, one hand on her hip, the other holding the clear water bottle out and down towards the camera. She stands normally, upright, NOT upside down. Nobody else in the frame, no man, no faces but hers. {HANDS} {NOTEXT}
+- purpose: «отлично. значит, работал.» — второй кадр страницы, другой ракурс после bench_dead
+- time: morning
+- yara: 0.50 0.35
+
 ### reception
 Ресепшен у входа (за камерой `gym.webp`): стойка, скучающая админ, терминал; Яра облокотилась.
 - gen: ref, 1216x832

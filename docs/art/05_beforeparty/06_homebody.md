@@ -583,31 +583,33 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 
 Её мир (автор, 2026-12-06): поздний вечер вторника, свет гасят. Его спальня в особняке — канон кровати
 `docs/locations/mansion/bedroom_bed.webp` (= `02_world/04_care/door_light`, двуспальная, он в масштабе), дверь слева.
-Он в кровати в домашней серой футболке, как на каноне. Цепочка от предыдущей панели (мангака §10): `gn_door` от
-`02_world/04_care/bedroom_door`, её реакции — edit от `gn_door`, он — edit от `door_light`.
+Он в кровати в домашней серой футболке, как на каноне. Цепочка от предыдущей панели (мангака §10): `gn_door` — кадр, выбранный автором (стена с обоями, картина, без
+окна; frozen), все её кадры у двери — edit от `gn_door`, он — edit от `door_light`.
 
 - define PAPIK_BED: the slim young man from the reference (dream version): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, brown eyes, tired calm face with faint dark circles, a plain grey t-shirt, a silver steel wristwatch on his LEFT wrist
 - define NIGHT_ROOM: late night in the mansion bedroom, the candle by the bed is out, the rainy windows dark blue, the only warm light is the golden corridor light from the door gap
 - define PINK_EDIT: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, expression, ears, clothes, pose, hands, the door, the room, the light, any man in the picture.
 
 ### gn_door
-Она приоткрыла дверь его спальни: голова и плечо в щели, тёплый свет коридора, сонная улыбка — «доброй ночи».
+Она приоткрыла дверь его спальни: голова и плечо в щели слева от полотна, тёплый свет коридора, сонная улыбка — «доброй ночи». Кадр выбрал автор (2026-12-06): стена с обоями и картиной, без окна.
 - purpose: она пришла пожелать спокойной ночи (ещё не видит, что он делает)
 - gen: ref, 1216x832
+- frozen: the owner's pick from three variants (2026-12-06), the anchor frame of every Kuni door panel; edit it, never redraw
 - world: house
 - time: night
 - refs: 02_world/04_care/bedroom_door docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
-- prompt: New panel for the same anime manga. {STYLE} A medium shot from inside the dark mansion bedroom of the first image towards its white panelled door with the gold handle, {NIGHT_ROOM}. The door is opened only a little, a narrow gap: through it a strip of warm golden light from the corridor falls into the dark room. {KUNI} (second image, third for the face) leans in through the gap: her head, one shoulder and one bare forearm are inside the room, her small hand holds the edge of the door, her cat ears up, a soft sleepy friendly smile, eyes half-closed, about to say good night; the rest of her body is behind the door. The edge of the dark red curtain of the four-poster bed at the right edge of the frame. Nobody else in the frame, no cat. {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} A straight-on view from inside the dark mansion bedroom at its wall: a white moulded door casing with a cornice on top, centred in the frame, set in a wall of dark olive damask wallpaper above white panelled wainscoting, a gold-framed landscape painting on the right, a moulded wall panel on the left; the white panelled door with the brass knob is hinged on its RIGHT side and swings into the room. No window anywhere. The door is opened inward a little; through the gap on its LEFT side the warm golden corridor light glows. {KUNI} (second image, third for the face) peeks in through the gap: her head tilted, one shoulder, her small hand on the edge of the door, her cat ears up, a soft friendly smile, light blush, her long hair and her blue tail visible behind her in the corridor light; the rest of her body behind the door. Nobody else in the frame, no cat. {HANDS} {NOTEXT}
 - shows: она в щели двери; тёплый свет коридора
-- kuni: 0.45 0.38
+- kuni: 0.44 0.44
 
 ### gn_door_pink
 After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit gn_door
 - world: house
 - time: night
-- prompt: {PINK_EDIT}
-- kuni: 0.45 0.38
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {PINK_EDIT} Her hair on top stays dark navy-blue exactly as in the first image (the second image is her face for reference only).
+- kuni: 0.44 0.44
 
 ### gn_door_surprised
 Та же щель двери: она застыла, глаза круглые, уши торчком, хвост распушился (немая панель).
@@ -616,17 +618,18 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHai
 - world: house
 - time: night
 - refs: docs/characters/kuni/kuni-face.png
-- prompt: {EDIT_STYLE} The same door gap, the same girl in the same place, the same light. Change only her expression and reaction: she freezes in surprise, her eyes wide open and round with small pupils, eyebrows up, mouth a tiny surprised "o", her cat ears shot straight up, her hand gripping the door edge; hand-drawn manga surprise marks around her head: a few short sharp black radiating strokes by her ears like an exclamation burst, and a small single sweat drop on her temple. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The same wall, the same white moulded door casing with the cornice, the same white panelled door hinged on its right side, the same olive damask wallpaper and white wainscoting, the same gold-framed painting on the right, the same warm corridor light, the same camera. No window anywhere, do not add anything to the wall. The same girl in the same place in the door gap, the same pose. Change only her expression and reaction: she freezes in surprise, her bright blue eyes wide open and round with small pupils, eyebrows up, mouth a tiny surprised "o", her cat ears shot straight up, her hand gripping the door edge, her tail behind her puffed up; hand-drawn manga surprise marks around her head: a few short sharp black radiating strokes by her ears like an exclamation burst, and a single small sweat drop on her temple. short puffed black sleeves with a white frill, bare forearms, no cuffs, bright blue eyes, exactly one blue cat tail. {HANDS} {NOTEXT}
 - shows: она застыла от удивления
-- kuni: 0.45 0.38
+- kuni: 0.44 0.44
 
 ### gn_door_surprised_pink
 After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit gn_door_surprised
 - world: house
 - time: night
-- prompt: {PINK_EDIT}
-- kuni: 0.45 0.38
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {PINK_EDIT} Her hair on top stays dark navy-blue exactly as in the first image (the second image is her face for reference only).
+- kuni: 0.44 0.44
 
 ### gn_bed_laptop
 Он лежит на боку в двуспальной кровати, свернувшись вокруг открытого ноутбука, почти обнимает его; к двери только чуть повернул лицо: «ок».
@@ -667,74 +670,92 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHai
 - world: house
 - time: night
 - refs: docs/characters/kuni/kuni-face.png
-- prompt: {EDIT_STYLE} The same door gap, the same girl in the same place, the same light. Change only her expression and her free hand: she bursts out laughing, her eyes squeezed shut into happy upward arcs, a wide open laughing mouth with her small fang showing, her free hand's fingers half covering her mouth, a light blush; her other hand still holds the door edge; hand-drawn manga laughter marks: short curved black shaking strokes around her shoulders and head, a tiny tear of laughter at the corner of one eye. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The same wall, the same white moulded door casing with the cornice, the same white panelled door hinged on its right side, the same olive damask wallpaper and white wainscoting, the same gold-framed painting on the right, the same warm corridor light, the same camera. No window anywhere, do not add anything to the wall. The same girl in the same place in the door gap. Change only her expression and her free hand: she bursts out laughing, her eyes squeezed shut into happy upward arcs, a wide open laughing mouth with her small fang showing, the fingers of her other hand half covering her mouth, a light blush; one hand still holds the door edge; hand-drawn manga laughter marks: short curved black shaking strokes around her shoulders and head, a tiny tear of laughter at the corner of one eye. short puffed black sleeves with a white frill, bare forearms, no cuffs, bright blue eyes, exactly one blue cat tail. {HANDS} {NOTEXT}
 - shows: она смеётся, рука у рта
-- kuni: 0.45 0.38
+- kuni: 0.44 0.44
 
 ### gn_door_laugh_pink
 After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit gn_door_laugh
 - world: house
 - time: night
-- prompt: {PINK_EDIT}
-- kuni: 0.45 0.38
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {PINK_EDIT} Her hair on top stays dark navy-blue exactly as in the first image (the second image is her face for reference only).
+- kuni: 0.44 0.44
 
 ### gn_door_pose
-Она распахнула дверь и стоит в проёме: демонстративный пин-ап наклон вперёд, бёдра назад, грудь вперёд, рука на косяке, подмигивает — «ты бы лучше с девушкой так лежал…».
+Она распахнула дверь и стоит в проёме во весь рост: демонстративный пин-ап наклон вперёд, бёдра назад, грудь вперёд, рука на косяке, подмигивает — «ты бы лучше с девушкой так лежал…». Edit от `gn_door` (та же стена), в панели кадрируется по проёму.
 - purpose: она дразнит его своей фигурой
-- gen: ref, 832x1216
+- gen: edit gn_door
 - world: house
 - time: night
-- refs: gn_door docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
-- prompt: New panel for the same anime manga, the same white panelled door with the gold handle and the same dark night bedroom and warm corridor light as the first image. The door is now opened wide, and {KUNI} (second image, third for the face) stands full-length in the bright doorway, backlit by the warm golden corridor light, in a playful exaggerated pin-up pose: bending forward from the waist towards the viewer, her hips pushed back, her chest pushed forward, her back arched, one hand resting high on the door frame, the other hand on her hip, one knee slightly bent, her tail curled up into a teasing S behind her; a smug flirty grin with her fang, one eye winking, a light blush. Showing off her figure, cheeky, not lewd, fully dressed. Nobody else in the frame. {HANDS} {NOTEXT}
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The same wall, the same white moulded door casing with the cornice, the same white panelled door hinged on its right side, the same olive damask wallpaper and white wainscoting, the same gold-framed painting on the right, the same warm corridor light, the same camera. No window anywhere, do not add anything to the wall. Change only the door and the girl: the door is now swung open wide into the room (pushed to the right against the wall, we see its edge), the whole doorway is open and bright with the warm golden corridor light. {KUNI} (second image for the dress, third for the face) stands full-length in the middle of the doorway, backlit, in a playful exaggerated pin-up pose: bending forward from the waist towards the viewer, her hips pushed back, her back arched, her LEFT hand resting high on the left side of the door casing, her RIGHT hand on her hip, a smug flirty grin with her fang, one eye winking, a light blush, her cat ears up. Exactly two legs in black stockings and exactly two black shoes on the floor of the doorway, one knee slightly bent; exactly one blue cat tail curled up into a teasing S behind her. Cheeky, not lewd, fully dressed. short puffed black sleeves with a white frill, bare forearms, no cuffs, bright blue eyes, exactly one blue cat tail. Nobody else in the frame. {HANDS} {NOTEXT}
 - shows: она в дверях в пин-ап позе, подмигивает
-- kuni: 0.50 0.30
+- kuni: 0.41 0.36
 
 ### gn_door_pose_pink
 After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit gn_door_pose
 - world: house
 - time: night
-- prompt: {PINK_EDIT}
-- kuni: 0.50 0.30
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {PINK_EDIT} Her hair on top stays dark navy-blue exactly as in the first image (the second image is her face for reference only).
+- kuni: 0.41 0.36
+
+### gn_door_half
+Основа (не в игре): та же стена и дверь `gn_door`, дверь прикрыта до щели в плечо шириной, никого. Gemini не двигает дверь, пока в кадре девушка: сначала дверь, потом она.
+- gen: edit gn_door
+- world: house
+- time: night
+- prompt: Keep the exact same anime art style, colours, camera, wall, white moulded door casing with cornice, olive damask wallpaper, white wainscoting and the gold-framed painting on the right. Redraw the door more closed: the white panelled door, hinged on the right side of the casing, has swung further shut into the doorway, so only a gap of warm golden corridor light about as wide as a girl's head and shoulder remains between the left edge of the door and the left jamb, and a thin line of light under the door. Nobody in the picture: the girl is gone. No window anywhere. {NOTEXT}
 
 ### gn_door_smirk
 Она выпрямилась, усмехается и качает головой, рука на ручке — прикрывает дверь (немая панель; Куня: «я не обижена, наоборот»).
 - purpose: его «пиздуй» её не задело; она уходит
-- gen: edit gn_door
+- gen: edit gn_door_half
 - world: house
 - time: night
-- refs: gn_door_pose docs/characters/kuni/kuni-face.png
-- prompt: {EDIT_STYLE} The same door, the same girl, the same room and light. Change only: the door gap is a little narrower, she is pulling the door closed by its edge; she stands upright, her head tilted and shaking a little (two small curved motion strokes beside her head), eyes closed, an amused lopsided smirk with her fang, not offended at all, as if thinking «well, well». {HANDS} {NOTEXT}
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The same wall, the same white moulded door casing with the cornice, the same white panelled door hinged on its right side, the same olive damask wallpaper and white wainscoting, the same gold-framed painting on the right, the same warm corridor light, the same camera. No window anywhere, do not add anything to the wall. The door stays exactly where it is in the first image, do not open it wider. Keep the dark night lighting of the first image: the wall, wallpaper, wainscoting and door stay dark and dim, the only warm light comes from the gap. Add only the catgirl maid of the second image (third image for the face), her long dark navy-blue hair with sky-blue ends, the white frilled headband: she stands upright in the narrow lit gap on the LEFT side of the door, pulling the door closed by its edge with one hand; only her head, one shoulder, a bit of her dress and that hand are visible, her body behind the door. Her head is tilted and shaking a little (two small curved motion strokes beside her head), eyes closed, an amused lopsided smirk with her fang, not offended at all, as if thinking «well, well». short puffed black sleeves with a white frill, bare forearms, no cuffs, bright blue eyes, exactly one blue cat tail. {HANDS} {NOTEXT}
 - shows: она усмехается и прикрывает дверь
-- kuni: 0.45 0.38
+- kuni: 0.44 0.40
 
 ### gn_door_smirk_pink
 After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit gn_door_smirk
 - world: house
 - time: night
-- prompt: {PINK_EDIT}
-- kuni: 0.45 0.38
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {PINK_EDIT} Her hair on top stays dark navy-blue exactly as in the first image (the second image is her face for reference only).
+- kuni: 0.44 0.40
 
-### gn_door_peek
-Дверь почти закрыта; в узкую щель снова просунута только её голова (и ушки), хитрая улыбка до ушей, подмигивает — «И да — хуйня усатая тебя любит~».
-- purpose: последнее слово за ней
+### gn_door_shut
+Основа (не в игре): та же стена и дверь `gn_door`, дверь почти закрыта, щель в голову шириной, никого. Gemini не двигает дверь, пока в кадре девушка: сначала дверь, потом она.
 - gen: edit gn_door
 - world: house
 - time: night
-- refs: docs/characters/kuni/kuni-face.png
-- prompt: {EDIT_STYLE} The same door, the same room and the same light. Change only: the door is almost closed now, only a very narrow gap of warm corridor light remains; through the gap only her HEAD pokes back into the room, tilted sideways, her cat ears and the white frilled headband, a hand holding the door edge just under her chin; her shoulders and body are hidden behind the door. A wide cheeky sly grin with her fang, one eye winking, a light blush, a small hand-drawn heart drawn in black ink floating beside her head. {HANDS} {NOTEXT}
+- prompt: Keep the exact same anime art style, colours, camera, wall, white moulded door casing with cornice, olive damask wallpaper, white wainscoting and the gold-framed painting on the right. Redraw the door more closed: the white panelled door, hinged on the right side of the casing, has swung further shut into the doorway, so only a narrow vertical gap of warm golden corridor light, about as wide as a girl's head, remains between the left edge of the door and the left jamb, and a thin line of light under the door. Nobody in the picture: the girl is gone. No window anywhere. {NOTEXT}
+
+### gn_door_peek
+Дверь почти закрыта; в узкую щель слева от полотна снова просунута только её голова (и ушки), хитрая улыбка до ушей, подмигивает — «И да — хуйня усатая тебя любит~».
+- purpose: последнее слово за ней
+- gen: edit gn_door_shut
+- world: house
+- time: night
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} The same wall, the same white moulded door casing with the cornice, the same white panelled door hinged on its right side, the same olive damask wallpaper and white wainscoting, the same gold-framed painting on the right, the same warm corridor light, the same camera. No window anywhere, do not add anything to the wall. The door stays exactly where it is in the first image, almost shut, do not open it wider. Add only the catgirl maid of the second image (third image for the face), her long dark navy-blue hair with sky-blue ends, the white frilled headband: through the narrow lit gap between the LEFT edge of the door and the left jamb only her HEAD pokes back into the room, tilted sideways, her blue cat ears up, one small hand holding the door edge just under her chin; her shoulders, body and tail stay hidden behind the door. A wide cheeky sly grin with her fang, one eye winking, a light blush, bright blue eyes, a small hand-drawn heart in black ink floating beside her head. {HANDS} {NOTEXT}
 - shows: из почти закрытой двери торчит только её голова
-- kuni: 0.47 0.35
+- kuni: 0.35 0.48
 
 ### gn_door_peek_pink
 After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit gn_door_peek
 - world: house
 - time: night
-- prompt: {PINK_EDIT}
-- kuni: 0.47 0.35
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {PINK_EDIT} Her hair on top stays dark navy-blue exactly as in the first image (the second image is her face for reference only).
+- kuni: 0.35 0.48
 
 ### gn_bed_dark
 Дверь закрылась: тёплого света коридора больше нет, только синий свет ноутбука; он смотрит в экран, уголок рта чуть дрогнул в улыбке (немая последняя панель).

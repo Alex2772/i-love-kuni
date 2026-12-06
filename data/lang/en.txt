@@ -11744,18 +11744,22 @@ ru Я спать. Не возись там долго, споки.
 en I'm going to sleep. Don't mess around too long, g'nite.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:496 kuni
-ru ты бы лучше с девушкой так лежал, как со своим ноутом~
-en you should lie with a girl like that, not with your laptop~
+ru ты бы лучше с девушкой так лежал,
+en you should lie with a girl like that,
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:498 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:497 kuni
+ru как со своим ноутом~
+en not with your laptop~
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:499 papik
 ru ага.
 en yeah.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:499 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:500 papik
 ru пиздуй в свою комнату, хуйня усатая.
 en fuck off to your room, you whiskered little shit.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:506 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:507 kuni
 ru И да — хуйня усатая тебя любит~
 en Oh and — your whiskered little shit loves you~
 

@@ -479,7 +479,7 @@ Scene<> yaraOffer(Ledger& L) {
 Scene<> goodNight() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::gn_door, .focus = { 0.5f, 0.45f } });
-    co_await kuni(Say { .text = "Я спать. Не возись там долго, споки.", .at = Point { 0.8f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.5f, 0.4f } });
+    co_await kuni(Say { .text = "Я спать. Не возись там долго, споки.", .at = Point { 0.8f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.52f, 0.42f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::gn_door_surprised, .focus = { 0.42f, 0.35f }, .zoom = 1.5f, .ignoreValidationErrors = true });
     co_await beat();
 
@@ -493,7 +493,8 @@ Scene<> goodNight() {
 
     page();
     panel({ .rect = { 0.45f, 0, 0.55f, 0.62f }, .bg = img::homebody::gn_door_pose, .focus = { 0.45f, 0.45f } });
-    co_await kuni(Say { .text = "ты бы лучше с девушкой так лежал, как со своим ноутом~", .at = Point { 0.78f, 0.17f }, .width = 0.42f, .tailAt = Point { 0.55f, 0.27f } });
+    co_await kuni(Say { .text = "ты бы лучше с девушкой так лежал,", .at = Point { 0.68f, 0.12f }, .width = 0.5f, .tailAt = Point { 0.55f, 0.28f } });
+    co_await kuni(Say { .text = "как со своим ноутом~", .at = Point { 0.17f, 0.15f }, .join = true, .width = 0.28f, .tailAt = Point { 0.68f, 0.12f } });
     panel({ .rect = { 0, 0, 0.45f, 0.62f }, .bg = img::homebody::gn_bed_back, .focus = { 0.27f, 0.6f } });
     co_await papik(Say { .text = "ага.", .at = Point { 0.7f, 0.12f }, .tailAt = Point { 0.5f, 0.45f } });
     co_await papik(Say { .text = "пиздуй в свою комнату, хуйня усатая.", .at = Point { 0.4f, 0.3f }, .join = true, .width = 0.45f, .tailAt = Point { 0.7f, 0.12f } });
@@ -503,7 +504,7 @@ Scene<> goodNight() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::gn_door_peek, .focus = { 0.55f, 0.45f } });
-    co_await kuni(Say { .text = "И да — хуйня усатая тебя любит~", .at = Point { 0.25f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.45f } });
+    co_await kuni(Say { .text = "И да — хуйня усатая тебя любит~", .at = Point { 0.55f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.37f, 0.48f } });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::gn_bed_dark, .focus = { 0.35f, 0.6f }, .ignoreValidationErrors = true });
     co_await beat();
 }

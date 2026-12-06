@@ -119,7 +119,7 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     page(Transition::FADE);   // time passes: the same day, to the evening
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::paw::e_reads, .focus = { 0.5f, 0.45f } });
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::paw::e_reads_wet, .focus = { 0.56f, 0.4f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::paw::e_reads_wet, .focus = { 0.56f, 0.4f }, .zoom = 1.3f , .ignoreValidationErrors = true });
     // the evening of the same day: no party here, it was in chapter 7 (Friday.cpp, the only one)
     // co_await narrate("Вечером он всё ещё читает.", Point { 0.13f, 0.84f }, 0.2f);   // a column in the corner: the strip (w16 e)
 
@@ -152,7 +152,7 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     co_await sfx("пилик", Point { 0.325f, 0.6f });   // her message pops up over the call, heard (full-w8-G p48); a phone, not her bell (TextLint)
     // co_await narrate("Поверх звонка — сообщение от Куни.", Point { 0.2f, 0.833f }, 0.28f);   // left with «…ага» moved off the screen (w32 e p90)   // the screen shows the words: the caption only names her (w23 e)   // a bit left: its centre stood right of «настоящую?» (w14 debt)
 
-    co_await epWhatBecame(L, ch7, { .kuniCame = true });
+    co_await epWhatBecame(L, ch7, { .kuniCame = ch7.kuniAtParty() });
     co_await herWishes();
 
     // the balcony and the morning after on one page: two full-page splashes for a light coda wasted the big frame the

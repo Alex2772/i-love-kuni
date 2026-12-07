@@ -67,6 +67,7 @@
 - needs: tank_day
 - gen: closeup tank_day 0.0421 0.3269 0.4 0.45
 - world: house
+- prompt: Close-up of the same moment as the first image, only what is in it, nothing new: her hands with a small airbrush over the black motorcycle fuel tank with fresh thin orange flames, orange paint specks on her fingers, the burnt-orange sleeve rolled up. {HANDS} {NOTEXT}
 - time: day
 
 ### talk_day

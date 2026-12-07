@@ -47,8 +47,8 @@ Scene<> wednesdayHome() {
     co_await kuni(Say { .text = "О, наконец-то решил найти ту самую домашнюю качалку?", .at = Point { 0.52f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.3f } });
     co_await kuni(Say { .text = "Ну-ну, удачи.", .at = Point { 0.5f, 0.84f }, .join = true, .width = 0.2f, .tailAt = Point { 0.52f, 0.3f } });
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::gym::h_door, .focus = { 0.4f, 0.42f }, .zoom = 1.3f });
-    co_await papik(Say { .text = "она… переехала.", .at = Point { 0.2f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.5f } });
-    co_await papik(Say { .text = "в качалку.", .at = Point { 0.14f, 0.8f }, .join = true, .width = 0.12f, .tailAt = Point { 0.2f, 0.3f } });
+    co_await papik(Say { .text = "она… переехала.", .at = Point { 0.6357f, 0.225f }, .width = 0.2f, .tailAt = Point { 0.85f, 0.275f } });
+    co_await papik(Say { .text = "в качалку.", .at = Point { 0.5381f, 0.775f }, .join = true, .width = 0.12f, .tailAt = Point { 0.6375f, 0.225f } });
 }
 
 /// Wednesday: the gym from the door, the treadmill, the empty bar and her hands on his elbows.
@@ -72,7 +72,7 @@ Scene<> firstSets() {
     co_await yara(Say { .text = "ты дышишь, как мой компрессор.", .at = Point { 0.72f, 0.12f }, .width = 0.42f, .tailAt = Point { 0.5f, 0.3f } });
     co_await yara(Say { .text = "старый. которого я Валере на запчасти сдала.", .at = Point { 0.68f, 0.78f }, .join = true, .width = 0.46f, .tailAt = Point { 0.72f, 0.12f } });
     panel({ .rect = { 0, 0.45f, 0.45f, 0.55f }, .bg = img::gym::treadmill, .focus = { 0.22f, 0.35f }, .zoom = 1.6f });
-    co_await papik(Say { .text = "я… в норме…", .at = Point { 0.62f, 0.82f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.6f } });
+    co_await papik(Say { .text = "я… в норме…", .at = Point { 0.275f, 0.6f }, .width = 0.4f, .tailAt = Point { 0.5375f, 0.4625f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::gym::rack_bar, .focus = { 0.5f, 0.5f } });
@@ -81,9 +81,9 @@ Scene<> firstSets() {
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.6f }, .bg = img::gym::bar_wobble, .focus = { 0.45f, 0.5f } });
     co_await sfx("трр", Point { 0.3f, 0.65f });   // at his shaking knees
     panel({ .rect = { 0, 0.4f, 0.5f, 0.6f }, .bg = img::gym::hands_elbows, .focus = { 0.5f, 0.5f } });
-    co_await yara(Say { .text = "локти вниз. колени — наружу.", .at = Point { 0.475f, 0.175f }, .width = 0.5f, .tailAt = Point { 0.0125f, 0.1625f } });
-    co_await yara(Say { .text = "ты не стену красишь.", .at = Point { 0.35f, 0.475f }, .join = true, .width = 0.46f, .tailAt = Point { 0.4875f, 0.175f } });
-    co_await papik(Say { .text = "Тот же голос. Как тогда, у капота.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.86f }, .width = 0.5f, .tailAt = Point { 0.45f, 1.05f } });
+    co_await yara(Say { .text = "локти вниз. колени — наружу.", .at = Point { 0.375f, 0.175f }, .width = 0.5f, .tailAt = Point { 0, 0.175f } });
+    co_await yara(Say { .text = "ты не стену красишь.", .at = Point { 0.32f, 0.475f }, .join = true, .width = 0.46f, .tailAt = Point { 0.4125f, 0.225f } });
+    co_await papik(Say { .text = "Тот же голос. Как тогда, у капота.", .kind = BubbleKind::THOUGHT, .at = Point { 0.28f, 0.8f }, .width = 0.5f, .noTail = true });
 }
 
 /// Wednesday: she shows how (from behind, he in the mirror), the plates he carries for her, his tiny weight, flat on the bench.
@@ -99,18 +99,18 @@ Scene<> herTerritory() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::gym::plates, .focus = { 0.5f, 0.5f } });
-    co_await yara(Say { .text = "блины подавай. как договаривались.", .at = Point { 0.6f, 0.12f }, .width = 0.28f, .tailAt = Point { 0.76f, 0.25f } });
-    co_await papik(Say { .text = "я думал, ты шутила.", .at = Point { 0.45f, 0.475f }, .width = 0.22f, .tailAt = Point { 0.22f, 0.25f } });
+    co_await yara(Say { .text = "блины подавай. как договаривались.", .at = Point { 0.563f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.725f, 0.3375f } });
+    co_await papik(Say { .text = "я думал, ты шутила.", .at = Point { 0.45f, 0.55f }, .width = 0.22f, .tailAt = Point { 0.2625f, 0.4f } });
     panel({ .rect = { 0.58f, 0.45f, 0.42f, 0.55f }, .bg = img::gym::greet_yara, .focus = { 0.6f, 0.4f } });
     co_await yara(Say { .text = "шучу.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.6625f, 0.2125f } });
-    co_await yara(Say { .text = "…не шучу.", .at = Point { 0.82f, 0.5f }, .join = true, .width = 0.3f, .tailAt = Point { 0.84f, 0.12f } });   // far below the first: the beat she waits
+    co_await yara(Say { .text = "…не шучу.", .at = Point { 0.82f, 0.5f }, .join = true, .width = 0.3f, .tailAt = Point { 0.85f, 0.1f } });   // far below the first: the beat she waits
     panel({ .rect = { 0, 0.45f, 0.58f, 0.55f }, .bg = img::gym::bench_light, .focus = { 0.56f, 0.5f } });
     co_await yara(Say { .text = "двадцать пять. для начала.", .at = Point { 0.68f, 0.1f }, .width = 0.48f, .tailAt = Point { 0.25f, 0.2f } });
-    co_await yara(Say { .text = "не кривись. я с пятнадцати начинала.", .at = Point { 0.7f, 0.3f }, .join = true, .width = 0.5f, .tailAt = Point { 0.68f, 0.1f } });
+    co_await yara(Say { .text = "не кривись. я с пятнадцати начинала.", .at = Point { 0.625f, 0.35f }, .join = true, .width = 0.5f, .tailAt = Point { 0.68f, 0.1f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.58f }, .bg = img::gym::bench_dead, .focus = { 0.5f, 0.5f } });
-    co_await yara(Say { .text = "живой?", .at = Point { 0.75f, 0.12f }, .tailAt = Point { 0.6f, 0.12f } });
+    co_await yara(Say { .text = "живой?", .at = Point { 0.75f, 0.12f }, .tailAt = Point { 0.6375f, 0.1625f } });
     co_await papik(Say { .text = "нет.", .at = Point { 0.7f, 0.38f }, .tailAt = Point { 0.82f, 0.58f } });
     panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::gym::bench_pov, .focus = { 0.5f, 0.4f } });   // his eyes from the bench (owner 2026-12-07: not bench_dead twice)
     co_await yara(Say { .text = "отлично.", .at = Point { 0.82f, 0.15f }, .tailAt = Point { 0.58f, 0.22f } });
@@ -122,8 +122,8 @@ Scene<> herTerritory() {
 Scene<> membership(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::reception, .focus = { 0.5f, 0.5f } });
-    co_await yara(Say { .text = "разовое — четыреста. месяц — три. полгода — двенадцать.", .at = Point { 0.46f, 0.13f }, .width = 0.32f, .tailAt = Point { 0.43f, 0.26f } });   // the tail to her head, not to the counter
-    co_await yara(Say { .text = "выгодней. я не продаю, я считаю.", .at = Point { 0.2f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.38f, 0.22f } });
+    co_await yara(Say { .text = "разовое — четыреста. месяц — три. полгода — двенадцать.", .at = Point { 0.55f, 0.175f }, .width = 0.32f, .tailAt = Point { 0.4625f, 0.3625f } });   // the tail to her head, not to the counter
+    co_await yara(Say { .text = "выгодней. я не продаю, я считаю.", .at = Point { 0.5392f, 0.7f }, .join = true, .width = 0.26f, .tailAt = Point { 0.5625f, 0.25f } });
     const auto pass = co_await choose<ch7::GymPass>(L, {
         { .text = "«полгода»", .pick = ch7::GymHalfYear {} },
         { .text = "«разовое»", .pick = ch7::GymOneOff {} },

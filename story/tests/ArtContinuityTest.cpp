@@ -815,7 +815,7 @@ TEST(ArtContinuity, EpiloguesDrawNewFrames) {
         const auto lines = linesOf(path);
         for (size_t i = 0; i < lines.size(); ++i)
             for (const auto& m : presentUses(lines[i])) {   // a montage() insert is a memory, not a frame drawn again
-                if (m[1] == "prologue") continue;   // the opening again, as is: the loop closed (the 💀 mirror), not a flashback
+                if (m[1] == "prologue") continue;   // the opening again (the 💀 mirror: its lock screen a year later), not a flashback
                 const auto c = chapter.find(m[2]);
                 if (c == chapter.end() || inserts.count(c->first)) continue;
                 ADD_FAILURE() << path.string() << ":" << i + 1 << ": «" << c->first << "» is a frame of " << c->second

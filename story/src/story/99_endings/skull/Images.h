@@ -19,5 +19,6 @@ KN_IMAGE(e_enter_morning);       // 💀 his finger on Enter, morning
 KN_IMAGE(e_power_off_morning);   // 💀 he switches the computer off: no laptop, one monitor (full-w8-I2 p34)
 KN_IMAGE(e_power_off_wet);       // 💀 the same, after the sobbing: wet eyes
 KN_IMAGE(e_cat_leaves_off);      // 💀 the cat leaves the switched-off computer: fans and monitor dark
+KN_IMAGE(room_year_later);       // 💀 the last page: the prologue's room a year later, no cat (he left)
 
 }   // namespace story::img::skull

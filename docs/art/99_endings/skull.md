@@ -202,3 +202,12 @@ rain became the fans (Epilogues.cpp): he stops them, the cat leaves the cooling 
 - prompt: {EDIT_STYLE} Change only the computer: the fans inside the black tower are dark, no light at all, and the monitor screen is plain black, switched off. Everything else stays exactly the same: the cat walking out through the open door, the chair, the desk, the bed, the window and the warm golden morning light. {NOTEXT}
 - time: morning
 - screen: 0.25 0.25 0.40 0.34
+
+### room_year_later
+💀 the last page, silent: the prologue's opening frame (00_prologue/room) a year later, as is, only without the cat: the cat
+left the room in this ending (e_cat_leaves_off) and nothing says he came back (ArtContinuity, owner 2026-12-07).
+- gen: edit 00_prologue/room
+- prompt: {EDIT_STYLE} Change only one thing: remove the sleeping bengal cat from the desk completely. Where the cat was there is just the dark desk surface and the base of the monitor behind it, in the same cold blue night light, continued naturally and seamlessly. Keep EVERYTHING else exactly as it is: the young man, his pose, face, hair, white tank top, gold chain, watch and bracelet, his hands on the keyboard, the blue gaming chair, both monitors, the cables on the wall, the camera, the framing and the light. No cat anywhere. {NOTEXT}
+- avoid: 0.39 0.05 0.29 0.45
+- he: 0.52 0.40
+- time: night

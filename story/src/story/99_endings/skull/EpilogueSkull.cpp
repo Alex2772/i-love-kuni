@@ -177,12 +177,12 @@ Scene<> rmKuni(const Ledger& L) {
     co_await sfx("ххы…", Point { 0.8f, 0.86f });   // «в голос» heard through the hand (full-w7-F, vygorevshiy)
 }
 
-/// The computer won: the prologue's opening frame again (00_prologue/Night.cpp), as is, a year later to the day by his
+/// The computer won: the prologue's opening frame again (00_prologue/Night.cpp) without the cat, a year later to the day by his
 /// lock screen (the prologue's, Loop.cpp, reads «четверг, 9 октября»), and nobody writes any more. No words: the counter-
 /// thesis to «компик интереснее» is shown, not said (owner, 2026-12-07)
 Scene<> yearLater() {
     page(Transition::FADE);
-    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::prologue::room, .focus = { 0.45f, 0.5f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::skull::room_year_later, .focus = { 0.45f, 0.5f }, .ignoreValidationErrors = true });   // the prologue's room, no cat: he left
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::prologue::phone_lock, .focus = { 0.407f, 0.4256f }, .zoom = 1.45f, .ignoreValidationErrors = true });
     screen({ .kind = ScreenKind::PHONE, .title = "01:12", .date = "пятница, 9 октября" }); screenArea({ 0.3084f, 0.3072f, 0.1973f, 0.2367f });
     co_await beat();

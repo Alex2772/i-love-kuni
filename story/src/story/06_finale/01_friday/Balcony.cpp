@@ -6,10 +6,31 @@
 // (kuni_lines B1). Barsuk is not converted here: he only says hello to her in the room (Party.cpp, Q5 of the refactor).
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/06_finale/01_friday/Images.h"
+#include "story/05_beforeparty/07_gym/Images.h"
 
 using namespace kn;
 
 namespace story {
+namespace {
+
+/// After Yara's gym (gymWithYara), a page of his own after Barsuk's silence: why the computer is easier, Yara's bench line
+/// in sepia (a flashback, as Delta's), and it rubs back on the balcony: a talk that rubs is the workout (owner, 2026-12-07)
+Scene<> itWorked() {
+    page();
+    // his own frame (the two-shot was on the page before and comes back after: Story.NoFrameIsStuckForThreePages)
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::friday::balcony_papik_irl, .focus = { 0.55f, 0.35f }, .zoom = 1.2f });
+    co_await papik(Say { .text = "С компом удобно. Безопасно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.42f, 0.3f } });
+    co_await papik(Say { .text = "А с людьми — считайся. Ищи общий язык.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.72f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.4f } });   // to the bottom of the first: into its middle the last circle sat on its text
+    panel({ .rect = { 0, 0.34f, 1, 0.36f }, .bg = montage(img::gym::bench_pov), .focus = { 0.5f, 0.4f }, .tone = Tone::SEPIA });   // the gym, as he saw it from the bench (Gym.cpp)
+    co_await yara(Say { .text = "отлично.", .at = Point { 0.82f, 0.15f }, .tailAt = Point { 0.58f, 0.22f } });
+    co_await yara(Say { .text = "значит, работал.", .at = Point { 0.85f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.82f, 0.15f } });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::friday::balcony_papik_irl, .focus = { 0.57f, 0.3f }, .zoom = 1.6f });
+    // both on the city right of him, one under the other: across the panel the trail ran over his eyes
+    co_await papik(Say { .text = "неприятно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.64f, 0.14f } });
+    co_await papik(Say { .text = "…значит, работал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.72f }, .join = true, .width = 0.24f, .tailAt = Point { 0.84f, 0.36f } });   // to the first one's lower edge, not on its text
+}
+
+}   // namespace
 
 /// `nikaCall`: the video call with Nika follows; after «знаю…» it goes on the balcony's last page (after the honest
 /// answer it is on the room's page, Party.cpp).
@@ -58,15 +79,8 @@ Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
     // frame «лучшим другом» read as Barsuk's)
     panel({ .rect = { 0.5f, 0.64f, 0.5f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.66f, 0.32f }, .zoom = 1.7f });
     co_await papik(Say { .text = "ты всё равно остаёшься моим лучшим другом", .at = Point { 0.3f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.52f, 0.4f } });   // lower, the tail out of the cloud up to him: at 0.73 it hid under the cloud and the line read as nobody's (w3e p111)   // a column bottom left: the strip (w13 e)   // under his chin: from the bottom the tail ran half the frame (TAIL)
-    // after Yara's gym (gymWithYara) the silence splits in two narrow frames: Barsuk takes it, then his own face echoes her
-    // «значит, работал.» from the bench: a talk that rubs is the workout (owner, 2026-12-07: shown, not said)
-    const auto gym = KN_WHY(gymWithYara(L));
-    panel({ .rect = { gym ? 0.25f : 0, 0.64f, gym ? 0.25f : 0.5f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f, .silent = true });   // Barsuk takes it in silence (w23 e)
-    KN_IF(gym) {
-        panel({ .rect = { 0, 0.64f, 0.25f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.7f, 0.3f }, .zoom = 2.2f });
-        co_await papik(Say { .text = "неприятно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.1f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.3f } });
-        co_await papik(Say { .text = "…значит, работал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.82f }, .join = true, .width = 0.8f, .tailAt = Point { 0.5f, 0.1f } });
-    }
+    panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f, .silent = true });   // Barsuk takes it in silence (w23 e)
+    KN_IF(gymWithYara(L)) co_await itWorked();
 
     page();
     // with his turn (wave w1 G#10) his thought and answer get a row of his own face: five clouds crowded the balcony.
@@ -151,7 +165,7 @@ KN_SANDBOX(c7_balcony) {
     co_await story::c7Balcony(L, false);
 }
 
-/// After Yara's gym: his «…значит, работал.» under Barsuk's silence.
+/// After Yara's gym: the page of his own after Barsuk's silence, Yara's «значит, работал.» in sepia.
 KN_SANDBOX(c7_balcony_gym) {
     story::Ledger L;
     L.notes.add(story::Note::BARSUK_FRIDAYS);

@@ -186,6 +186,7 @@ void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& lay
             render.rectangle(ASolidBrush { CHAT_BG }, tl, size);
             render.rectangle(ASolidBrush { CHAT_BAR }, tl, { size.x, phone.header });
         }
+        if (!s.date.empty()) text(render, phone.datePos, s.date, phone.date, AColor(1, 1, 1, 0.85f));
         text(render, phone.timePos, s.title, phone.time, AColor(1, 1, 1, 0.92f));
         // a chat that does not fit scrolls: the newest messages stay (the story tests keep it from happening)
         float shift = 0;

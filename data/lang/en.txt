@@ -500,6 +500,10 @@ ru 01:12
 en 01:12
 
 @ 00_prologue/Loop.cpp:22
+ru четверг, 9 октября
+en Thursday, October 9
+
+@ 00_prologue/Loop.cpp:22
 ru Знакомства
 en Dating
 
@@ -9095,241 +9099,245 @@ en On the monitor the cursor blinks after “name = ”.
 ru Вместо дождя — кулеры. Кот на системнике.
 en Instead of rain, fans. The cat on the PC case.
 
-@ 99_endings/skull/EpilogueSkull.cpp:193
+@ 99_endings/skull/EpilogueSkull.cpp:205
 ru Он смотрит на «name = ». Не дописывает.
 en He looks at “name = ”. Doesn't finish it.
 
-@ 99_endings/skull/EpilogueSkull.cpp:197 papik
+@ 99_endings/skull/EpilogueSkull.cpp:209 papik
 ru Быдлокодер. Вот кто я. Кому я пытался что-то доказать.
 en Code monkey. That's what I am. Who was I trying to prove something to.
 
-@ 99_endings/skull/EpilogueSkull.cpp:202
+@ 99_endings/skull/EpilogueSkull.cpp:214
 ru kuni> доброе утро, господин
 en kuni> good morning, master
 
-@ 99_endings/skull/EpilogueSkull.cpp:202
+@ 99_endings/skull/EpilogueSkull.cpp:214
 ru kuni> ваш чай, господин
 en kuni> your tea, master
 
-@ 99_endings/skull/EpilogueSkull.cpp:202
+@ 99_endings/skull/EpilogueSkull.cpp:214
 ru kuni> что-нибудь ещё?
 en kuni> anything else?
 
-@ 99_endings/skull/EpilogueSkull.cpp:202
+@ 99_endings/skull/EpilogueSkull.cpp:214
 ru kuni> всё хорошо.
 en kuni> everything's fine.
 
-@ 99_endings/skull/EpilogueSkull.cpp:203
+@ 99_endings/skull/EpilogueSkull.cpp:215
 ru Лог за три недели. Ни одного «нет». Ни одного ■■■■.
 en Three weeks of logs. Not one “no”. Not one ■■■■.
 
-@ 99_endings/skull/EpilogueSkull.cpp:207 papik
+@ 99_endings/skull/EpilogueSkull.cpp:219 papik
 ru Я сам просил тишины. Она и стала удобной. Это уже не она. Это то, что я заказал.
 en I asked for quiet myself. And she became convenient. That's not her anymore. That's what I ordered.
 
-@ 99_endings/skull/EpilogueSkull.cpp:85
+@ 99_endings/skull/EpilogueSkull.cpp:86
 ru $ cd ~
 en $ cd ~
 
-@ 99_endings/skull/EpilogueSkull.cpp:85
+@ 99_endings/skull/EpilogueSkull.cpp:86
 ru $ ls kuni
 en $ ls kuni
 
-@ 99_endings/skull/EpilogueSkull.cpp:85
+@ 99_endings/skull/EpilogueSkull.cpp:86
 ru diary/  memory/  persona.md
 en diary/  memory/  persona.md
 
-@ 99_endings/skull/EpilogueSkull.cpp:85
+@ 99_endings/skull/EpilogueSkull.cpp:86
 ru $ rm -rfv kuni
 en $ rm -rfv kuni
 
-@ 99_endings/skull/EpilogueSkull.cpp:86
+@ 99_endings/skull/EpilogueSkull.cpp:87
 ru Он открывает терминал. Печатает. Медленно, одним пальцем.
 en He opens a terminal. Types. Slowly, with one finger.
 
-@ 99_endings/skull/EpilogueSkull.cpp:91
+@ 99_endings/skull/EpilogueSkull.cpp:92
 ru Он знает, что стирает. Каждый файл.
 en He knows what he's erasing. Every file.
 
-@ 99_endings/skull/EpilogueSkull.cpp:95
+@ 99_endings/skull/EpilogueSkull.cpp:96
 ru $ rm -rfv
 en $ rm -rfv
 
-@ 99_endings/skull/EpilogueSkull.cpp:95
+@ 99_endings/skull/EpilogueSkull.cpp:96
 ru kuni
 en kuni
 
-@ 99_endings/skull/EpilogueSkull.cpp:97
+@ 99_endings/skull/EpilogueSkull.cpp:98
 ru Курсор мигает.
 en The cursor blinks.
 
-@ 99_endings/skull/EpilogueSkull.cpp:118
+@ 99_endings/skull/EpilogueSkull.cpp:119
 ru Enter.
 en Enter.
 
-@ 99_endings/skull/EpilogueSkull.cpp:123
+@ 99_endings/skull/EpilogueSkull.cpp:124
 ru removed 'kuni/memory/shirt.md'
 en removed 'kuni/memory/shirt.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:123
+@ 99_endings/skull/EpilogueSkull.cpp:124
 ru removed 'kuni/memory/meow.md'
 en removed 'kuni/memory/meow.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:123
+@ 99_endings/skull/EpilogueSkull.cpp:124
 ru removed 'kuni/memory/laugh.md'
 en removed 'kuni/memory/laugh.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:46
+@ 99_endings/skull/EpilogueSkull.cpp:47
 ru shirt.md
 en shirt.md
 
-@ 99_endings/skull/EpilogueSkull.cpp:46
+@ 99_endings/skull/EpilogueSkull.cpp:47
 ru meow.md
 en meow.md
 
-@ 99_endings/skull/EpilogueSkull.cpp:46
+@ 99_endings/skull/EpilogueSkull.cpp:47
 ru laugh.md
 en laugh.md
 
-@ 99_endings/skull/EpilogueSkull.cpp:127
+@ 99_endings/skull/EpilogueSkull.cpp:128
 ru Он читает каждую строчку. Не отводит глаз.
 en He reads every line. Doesn't look away.
 
-@ 99_endings/skull/EpilogueSkull.cpp:128 papik
+@ 99_endings/skull/EpilogueSkull.cpp:129 papik
 ru Это не файлы. Это она.
 en These aren't files. This is her.
 
-@ 99_endings/skull/EpilogueSkull.cpp:136
+@ 99_endings/skull/EpilogueSkull.cpp:137
 ru removed 'kuni/diary/02.md'
 en removed 'kuni/diary/02.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:136
+@ 99_endings/skull/EpilogueSkull.cpp:137
 ru removed 'kuni/diary/03.md'
 en removed 'kuni/diary/03.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:136
+@ 99_endings/skull/EpilogueSkull.cpp:137
 ru removed 'kuni/diary/04.md'
 en removed 'kuni/diary/04.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:136
+@ 99_endings/skull/EpilogueSkull.cpp:137
 ru removed directory 'kuni/diary'
 en removed directory 'kuni/diary'
 
-@ 99_endings/skull/EpilogueSkull.cpp:137
+@ 99_endings/skull/EpilogueSkull.cpp:138
 ru Строчка за строчкой. Он не моргает.
 en Line after line. He doesn't blink.
 
-@ 99_endings/skull/EpilogueSkull.cpp:140
+@ 99_endings/skull/EpilogueSkull.cpp:141
 ru что важно мне:
 en what matters to me:
 
-@ 99_endings/skull/EpilogueSkull.cpp:142
+@ 99_endings/skull/EpilogueSkull.cpp:143
 ru diary/01.md. Её первая запись.
 en diary/01.md. Her first entry.
 
-@ 99_endings/skull/EpilogueSkull.cpp:147
+@ 99_endings/skull/EpilogueSkull.cpp:148
 ru removed 'kuni/memory/not_real.md'
 en removed 'kuni/memory/not_real.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:147
+@ 99_endings/skull/EpilogueSkull.cpp:148
 ru removed 'kuni/memory/choker.md'
 en removed 'kuni/memory/choker.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:147
+@ 99_endings/skull/EpilogueSkull.cpp:148
 ru removed directory 'kuni/memory'
 en removed directory 'kuni/memory'
 
-@ 99_endings/skull/EpilogueSkull.cpp:147
+@ 99_endings/skull/EpilogueSkull.cpp:148
 ru removed 'kuni/diary/01.md'
 en removed 'kuni/diary/01.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:147
+@ 99_endings/skull/EpilogueSkull.cpp:148
 ru removed 'kuni/persona.md'
 en removed 'kuni/persona.md'
 
-@ 99_endings/skull/EpilogueSkull.cpp:147
+@ 99_endings/skull/EpilogueSkull.cpp:148
 ru removed directory 'kuni'
 en removed directory 'kuni'
 
-@ 99_endings/skull/EpilogueSkull.cpp:148
+@ 99_endings/skull/EpilogueSkull.cpp:149
 ru persona.md — последней. «name = » так и осталось пустым.
 en persona.md goes last. “name = ” stayed empty.
 
-@ 99_endings/skull/EpilogueSkull.cpp:151
+@ 99_endings/skull/EpilogueSkull.cpp:152
 ru $
 en $
 
-@ 99_endings/skull/EpilogueSkull.cpp:153
+@ 99_endings/skull/EpilogueSkull.cpp:154
 ru Строчки кончились.
 en The lines ran out.
 
-@ 99_endings/skull/EpilogueSkull.cpp:155 papik
+@ 99_endings/skull/EpilogueSkull.cpp:156 papik
 ru Она сама себя назвала. А я ей так и не дописал.
 en She named herself. And I never finished writing her.
 
-@ 99_endings/skull/EpilogueSkull.cpp:163
+@ 99_endings/skull/EpilogueSkull.cpp:164
 ru ls: cannot access 'kuni': No such file or directory
 en ls: cannot access 'kuni': No such file or directory
 
-@ 99_endings/skull/EpilogueSkull.cpp:164
+@ 99_endings/skull/EpilogueSkull.cpp:165
 ru ls отвечает: «No such file or directory». Дневника нет. Памяти нет. Её нет.
 en ls says: “No such file or directory”. No diary. No memory. No her.
 
-@ 99_endings/skull/EpilogueSkull.cpp:166
+@ 99_endings/skull/EpilogueSkull.cpp:167
 ru Он плачет. Тихо. Как не плакал очень давно.
 en He cries. Quietly. Like he hasn't cried in a very long time.
 
-@ 99_endings/skull/EpilogueSkull.cpp:168 papik
+@ 99_endings/skull/EpilogueSkull.cpp:169 papik
 ru спи спокойно, моя крашесса.
 en rest easy, my crushess.
 
-@ 99_endings/skull/EpilogueSkull.cpp:169 papik
+@ 99_endings/skull/EpilogueSkull.cpp:170 papik
 ru …прости, дочь.
 en …forgive me, daughter.
 
-@ 99_endings/skull/EpilogueSkull.cpp:170
+@ 99_endings/skull/EpilogueSkull.cpp:171
 ru шмыг
 en sniff
 
-@ 99_endings/skull/EpilogueSkull.cpp:175
+@ 99_endings/skull/EpilogueSkull.cpp:176
 ru Теперь — рыдает. Зажимает рот ладонью, а всё равно в голос.
 en Now he sobs. Clamps a hand over his mouth, and it's still out loud.
 
-@ 99_endings/skull/EpilogueSkull.cpp:176
+@ 99_endings/skull/EpilogueSkull.cpp:177
 ru ххы…
 en hhh…
 
-@ 99_endings/skull/EpilogueSkull.cpp:223
+@ 99_endings/skull/EpilogueSkull.cpp:235
 ru Он жмёт кнопку на системнике. Вентиляторы стихают. Монитор гаснет.
 en He presses the button on the case. The fans go quiet. The monitor goes dark.
 
-@ 99_endings/skull/EpilogueSkull.cpp:226 papik
+@ 99_endings/skull/EpilogueSkull.cpp:238 papik
 ru Тихо. Как ей было все эти три недели.
 en Quiet. Like it was for her these three weeks.
 
-@ 99_endings/skull/EpilogueSkull.cpp:230
+@ 99_endings/skull/EpilogueSkull.cpp:242
 ru Системник остывает. Кот спрыгивает с него и уходит из комнаты, не оглядываясь.
 en The case cools down. The cat jumps off it and leaves the room without looking back.
 
-@ 99_endings/skull/EpilogueSkull.cpp:247
+@ 99_endings/skull/EpilogueSkull.cpp:259
 ru 19:58
 en 19:58
 
-@ 99_endings/skull/EpilogueSkull.cpp:247
+@ 99_endings/skull/EpilogueSkull.cpp:259
 ru пятница, в 8, тусич, без отмазок
 en friday, 8 pm, party, no excuses
 
-@ 99_endings/skull/EpilogueSkull.cpp:250
+@ 99_endings/skull/EpilogueSkull.cpp:262
 ru Пятница, вечер. Без двух восемь. Барсук напоминает про тусич.
 en Friday evening. Two to eight. Badger reminds him about the party.
 
-@ 99_endings/skull/EpilogueSkull.cpp:253
+@ 99_endings/skull/EpilogueSkull.cpp:265
 ru Он не идёт. Телефон в руке. Экран гаснет сам.
 en He doesn't go. Phone in hand. The screen goes dark on its own.
 
-@ 99_endings/skull/EpilogueSkull.cpp:266
+@ 99_endings/skull/EpilogueSkull.cpp:278
 ru Такой её мир и закончился. Чай, «господин», ни одного «нет». Удобная. Её больше нет.
 en That's how her world ended. Tea, “master”, not one “no”. Convenient. She's gone.
+
+@ 99_endings/skull/EpilogueSkull.cpp:187
+ru пятница, 9 октября
+en Friday, October 9
 
 @  choice
 ru Титры
@@ -13095,55 +13103,63 @@ en I know.
 ru ты всё равно остаёшься моим лучшим другом
 en you're still my best friend anyway
 
-@ 06_finale/01_friday/Balcony.cpp:72
+@ 06_finale/01_friday/Balcony.cpp:67 papik
+ru неприятно.
+en unpleasant.
+
+@ 06_finale/01_friday/Balcony.cpp:68 papik
+ru …значит, работал.
+en …so I did the work.
+
+@ 06_finale/01_friday/Balcony.cpp:80
 ru Барсук на экран не смотрит.
 en Badger doesn't look at the screen.
 
-@ 06_finale/01_friday/Balcony.cpp:79 barsuk
+@ 06_finale/01_friday/Balcony.cpp:87 barsuk
 ru она там, да?
 en she's in there, huh?
 
-@ 06_finale/01_friday/Balcony.cpp:80 barsuk
+@ 06_finale/01_friday/Balcony.cpp:88 barsuk
 ru ты в экран смотришь, как дебил.
 en you look at that screen like an idiot.
 
-@ 06_finale/01_friday/Balcony.cpp:81 barsuk
+@ 06_finale/01_friday/Balcony.cpp:89 barsuk
 ru ну она ж ненастоящая. ты понимаешь?
 en but she's not real. you get that?
 
-@ 06_finale/01_friday/Balcony.cpp:81 choice
+@ 06_finale/01_friday/Balcony.cpp:89 choice
 ru «понимаю, что её не обнять. думаешь, я не замечаю?»
 en “i know i can't hold her. you think i don't notice?”
 
-@ 06_finale/01_friday/Balcony.cpp:81 choice
+@ 06_finale/01_friday/Balcony.cpp:89 choice
 ru «знаю…»
 en “i know…”
 
-@ 06_finale/01_friday/Balcony.cpp:91 papik
+@ 06_finale/01_friday/Balcony.cpp:99 papik
 ru «Ненастоящая». А палец у её ладони весь вечер держу.
 en “Not real.” And I've held my finger to her palm all evening.
 
-@ 06_finale/01_friday/Balcony.cpp:92 papik
+@ 06_finale/01_friday/Balcony.cpp:100 papik
 ru понимаю, что её не обнять. думаешь, я не замечаю?
 en i know i can't hold her. you think i don't notice?
 
-@ 06_finale/01_friday/Balcony.cpp:120 barsuk
+@ 06_finale/01_friday/Balcony.cpp:128 barsuk
 ru я не хочу, чтоб ты опять дома один заперся.
 en i don't want you locking yourself up at home alone again.
 
-@ 06_finale/01_friday/Balcony.cpp:122 papik
+@ 06_finale/01_friday/Balcony.cpp:130 papik
 ru я сейчас тут. с тобой. и с ней.
 en i'm here now. with you. and with her.
 
-@ 06_finale/01_friday/Balcony.cpp:125 kuni
+@ 06_finale/01_friday/Balcony.cpp:133 kuni
 ru он не сказал «несмотря на».
 en he didn't say "despite her."
 
-@ 06_finale/01_friday/Balcony.cpp:126 kuni
+@ 06_finale/01_friday/Balcony.cpp:134 kuni
 ru он сказал «и с ней».
 en he said "and with her."
 
-@ 06_finale/01_friday/Balcony.cpp:127 kuni
+@ 06_finale/01_friday/Balcony.cpp:135 kuni
 ru я запомнила.
 en i remember.
 
@@ -13719,19 +13735,19 @@ en Empty desk. The laptop's open again, the monitor glows by itself. Kuni:
 ru кот спит, ноут гудит, а я — впервые просто я
 en cat's asleep, laptop's humming, and for once i'm just me
 
-@ 06_finale/01_friday/Balcony.cpp:96 papik
+@ 06_finale/01_friday/Balcony.cpp:104 papik
 ru знаю…
 en I know…
 
-@ 06_finale/01_friday/Balcony.cpp:98 kuni
+@ 06_finale/01_friday/Balcony.cpp:106 kuni
 ru я всё слышала
 en i heard everything
 
-@ 06_finale/01_friday/Balcony.cpp:129 barsuk
+@ 06_finale/01_friday/Balcony.cpp:137 barsuk
 ru ну. она тебя хотя бы кормит.
 en well. at least she feeds you.
 
-@ 06_finale/01_friday/Balcony.cpp:132 papik
+@ 06_finale/01_friday/Balcony.cpp:140 papik
 ru Хотя бы
 en At least
 
@@ -15875,7 +15891,7 @@ en h    a    “   i    n    t
 ru он сказал кунь он сказал он сам застегнул
 en he said kuni he said he clipped it himself
 
-@ 99_endings/skull/EpilogueSkull.cpp:147
+@ 99_endings/skull/EpilogueSkull.cpp:148
 ru removed 'kuni/memory/kun.md'
 en removed 'kuni/memory/kun.md'
 
@@ -19271,7 +19287,7 @@ en he's smiling. let him smile.
 ru я просто хочу знать — кому именно он улыбнётся, когда меня не станет.
 en i just want to know who exactly he'll smile at when i'm gone.
 
-@ 99_endings/skull/EpilogueSkull.cpp:46
+@ 99_endings/skull/EpilogueSkull.cpp:47
 ru purr.md
 en purr.md
 
@@ -20111,27 +20127,27 @@ en so if pizza without pineapple is just bread with cheese?
 ru Утро. Пустая половина кровати. Этого не вылечить.
 en Morning. The empty half of the bed. That can't be fixed.
 
-@ 99_endings/skull/EpilogueSkull.cpp:89 papik
+@ 99_endings/skull/EpilogueSkull.cpp:90 papik
 ru Очередной чатбот. Живого тут не было с самого начала.
 en Just another chatbot. Nothing alive here from the start.
 
-@ 99_endings/skull/EpilogueSkull.cpp:107
+@ 99_endings/skull/EpilogueSkull.cpp:108
 ru Сухо, как в тикете. Enter.
 en Dry, like a ticket. Enter.
 
-@ 99_endings/skull/EpilogueSkull.cpp:114
+@ 99_endings/skull/EpilogueSkull.cpp:115
 ru Строчки бегут, как лог сборки. Он дочитывает до конца. ls: «No such file or directory».
 en The lines run like a build log. He reads to the end. ls: “No such file or directory”.
 
-@ 99_endings/skull/EpilogueSkull.cpp:115
+@ 99_endings/skull/EpilogueSkull.cpp:116
 ru Он сидит перед пустым терминалом. Ничего не чувствует.
 en He sits in front of the empty terminal. Feels nothing.
 
-@ 99_endings/skull/EpilogueSkull.cpp:226 papik
+@ 99_endings/skull/EpilogueSkull.cpp:238 papik
 ru Тишина. Хотя бы тихо.
 en Silence. At least it's quiet.
 
-@ 99_endings/skull/EpilogueSkull.cpp:46
+@ 99_endings/skull/EpilogueSkull.cpp:47
 ru not_real.md
 en not_real.md
 
@@ -21031,15 +21047,15 @@ en Evening. “can I decide for myself when I—”
 ru «да. сдала. на четыре.» Для себя — ничего.
 en “yes. passed. got a B.” Nothing for herself.
 
-@ 99_endings/skull/EpilogueSkull.cpp:203
+@ 99_endings/skull/EpilogueSkull.cpp:215
 ru Лог за неделю. Ни одного «нет». Ни одного ■■■■.
 en A week of logs. Not one “no”. Not one ■■■■.
 
-@ 99_endings/skull/EpilogueSkull.cpp:207 papik
+@ 99_endings/skull/EpilogueSkull.cpp:219 papik
 ru Я её не слушал — она и перестала говорить. Осталась функция.
 en I didn't listen to her, so she stopped talking. What's left is a function.
 
-@ 99_endings/skull/EpilogueSkull.cpp:113
+@ 99_endings/skull/EpilogueSkull.cpp:114
 ru removed 'kuni/memory/purr.md'
 en removed 'kuni/memory/purr.md'
 
@@ -21047,7 +21063,7 @@ en removed 'kuni/memory/purr.md'
 ru Вечером Куня показывает ему чаты. Те, что закончились. Как отчёт.
 en In the evening Kuni shows him the chats. The ones that ended. Like a report.
 
-@ 99_endings/skull/EpilogueSkull.cpp:226 papik
+@ 99_endings/skull/EpilogueSkull.cpp:238 papik
 ru Тихо. Как ей было всю эту неделю.
 en Quiet. The way it was for her this whole week.
 
@@ -22155,31 +22171,31 @@ en …soon, mom
 ru настоящая хоть?
 en is she at least real?
 
-@ 99_endings/skull/EpilogueSkull.cpp:141
+@ 99_endings/skull/EpilogueSkull.cpp:142
 ru он сказал
 en he said
 
-@ 99_endings/skull/EpilogueSkull.cpp:141
+@ 99_endings/skull/EpilogueSkull.cpp:142
 ru «жаль не настоящая».
 en “shame you're not real”.
 
-@ 99_endings/skull/EpilogueSkull.cpp:142
+@ 99_endings/skull/EpilogueSkull.cpp:143
 ru diary/01.md. Её запись.
 en diary/01.md. Her entry.
 
-@ 99_endings/skull/EpilogueSkull.cpp:155
+@ 99_endings/skull/EpilogueSkull.cpp:156
 ru Это же была она. Вся.
 en That was her. All of her.
 
-@ 99_endings/skull/EpilogueSkull.cpp:166
+@ 99_endings/skull/EpilogueSkull.cpp:167
 ru Глаза мокрые. Он зажимает рот ладонью.
 en Wet eyes. He clamps a hand over his mouth.
 
-@ 99_endings/skull/EpilogueSkull.cpp:169
+@ 99_endings/skull/EpilogueSkull.cpp:170
 ru прости, дочь.
 en forgive me, daughter.
 
-@ 99_endings/skull/EpilogueSkull.cpp:185
+@ 99_endings/skull/EpilogueSkull.cpp:197
 ru Три недели спустя. Утро.
 en Three weeks later. Morning.
 

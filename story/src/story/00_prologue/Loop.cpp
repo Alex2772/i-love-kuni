@@ -8,7 +8,7 @@ namespace story {
 
 Scene<> prLoop() {
     // newest on top
-    const Screen phone { .kind = ScreenKind::PHONE, .title = "01:12", .notifications = {
+    const Screen phone { .kind = ScreenKind::PHONE, .title = "01:12", .date = "четверг, 9 октября", .notifications = {   // the date: the 💀 ending shows this screen a year later (EpilogueSkull.cpp)
         { "Знакомства", "У вас новая симпатия! Посмотрите, кто это" },
         { "Барсук", "в пятницу не смогу, мы с женой…" },
         { "Мама", "ну как, нашёл кого-нибудь?" },

@@ -58,7 +58,15 @@ Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
     // frame «лучшим другом» read as Barsuk's)
     panel({ .rect = { 0.5f, 0.64f, 0.5f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.66f, 0.32f }, .zoom = 1.7f });
     co_await papik(Say { .text = "ты всё равно остаёшься моим лучшим другом", .at = Point { 0.3f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.52f, 0.4f } });   // lower, the tail out of the cloud up to him: at 0.73 it hid under the cloud and the line read as nobody's (w3e p111)   // a column bottom left: the strip (w13 e)   // under his chin: from the bottom the tail ran half the frame (TAIL)
-    panel({ .rect = { 0, 0.64f, 0.5f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f, .silent = true });   // Barsuk takes it in silence (w23 e)
+    // after Yara's gym (gymWithYara) the silence splits in two narrow frames: Barsuk takes it, then his own face echoes her
+    // «значит, работал.» from the bench: a talk that rubs is the workout (owner, 2026-12-07: shown, not said)
+    const auto gym = KN_WHY(gymWithYara(L));
+    panel({ .rect = { gym ? 0.25f : 0, 0.64f, gym ? 0.25f : 0.5f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.3f, 0.42f }, .zoom = 1.7f, .silent = true });   // Barsuk takes it in silence (w23 e)
+    KN_IF(gym) {
+        panel({ .rect = { 0, 0.64f, 0.25f, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.7f, 0.3f }, .zoom = 2.2f });
+        co_await papik(Say { .text = "неприятно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.1f }, .width = 0.8f, .tailAt = Point { 0.5f, 0.3f } });
+        co_await papik(Say { .text = "…значит, работал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.82f }, .join = true, .width = 0.8f, .tailAt = Point { 0.5f, 0.1f } });
+    }
 
     page();
     // with his turn (wave w1 G#10) his thought and answer get a row of his own face: five clouds crowded the balcony.
@@ -140,5 +148,13 @@ Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
 KN_SANDBOX(c7_balcony) {
     story::Ledger L;
     L.notes.add(story::Note::BARSUK_FRIDAYS);
+    co_await story::c7Balcony(L, false);
+}
+
+/// After Yara's gym: his «…значит, работал.» under Barsuk's silence.
+KN_SANDBOX(c7_balcony_gym) {
+    story::Ledger L;
+    L.notes.add(story::Note::BARSUK_FRIDAYS);
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);
     co_await story::c7Balcony(L, false);
 }

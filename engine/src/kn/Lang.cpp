@@ -272,6 +272,7 @@ Page tr(Page page) {
         }
         if (!panel.screen) continue;
         t(panel.screen->title);
+        t(panel.screen->date);
         t(panel.screen->button);
         std::ranges::for_each(panel.screen->lines, t);
         for (auto& n : panel.screen->notifications) {
@@ -294,6 +295,7 @@ std::vector<PageText> textsOf(const Page& page) {
             const auto& sc = *panel.screen;
             const auto& where = panel.screenOrigin.empty() ? panel.origin : panel.screenOrigin;
             add(sc.title, where);
+            add(sc.date, where);
             for (const auto& l : sc.lines) add(l, where);
             for (const auto& n : sc.notifications) {
                 add(n.from, where);

@@ -166,6 +166,7 @@ inline Notification mine(AString text) { return { .text = std::move(text), .mine
 struct Screen {
     ScreenKind kind = ScreenKind::EDITOR;
     AString title;                            // EDITOR: tab name; PHONE: time on the lock screen; CHAT: the contact
+    AString date;                             // PHONE: the date over the clock, small, as on an iPhone lock screen (empty = none)
     std::vector<AString> lines;               // EDITOR, TERMINAL, NOTEBOOK; "#" starts a heading in EDITOR
     std::vector<Notification> notifications;  // PHONE, CHAT; VIDEOS: the videos
     AString button;                           // PHONE: grey template-reply button at the bottom (empty = none)

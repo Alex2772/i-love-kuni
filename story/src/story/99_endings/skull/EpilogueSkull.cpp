@@ -12,6 +12,7 @@
 #include "story/99_endings/paw/Images.h"
 #include "story/01_meeting/01_rain/Images.h"
 #include "story/99_endings/skull/Images.h"
+#include "story/00_prologue/Images.h"
 
 using namespace kn;
 
@@ -176,6 +177,17 @@ Scene<> rmKuni(const Ledger& L) {
     co_await sfx("ххы…", Point { 0.8f, 0.86f });   // «в голос» heard through the hand (full-w7-F, vygorevshiy)
 }
 
+/// The computer won: the prologue's opening frame again (00_prologue/Night.cpp), as is, a year later to the day by his
+/// lock screen (the prologue's, Loop.cpp, reads «четверг, 9 октября»), and nobody writes any more. No words: the counter-
+/// thesis to «компик интереснее» is shown, not said (owner, 2026-12-07)
+Scene<> yearLater() {
+    page(Transition::FADE);
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::prologue::room, .focus = { 0.45f, 0.5f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::prologue::phone_lock, .focus = { 0.407f, 0.4256f }, .zoom = 1.45f, .ignoreValidationErrors = true });
+    screen({ .kind = ScreenKind::PHONE, .title = "01:12", .date = "пятница, 9 октября" }); screenArea({ 0.3084f, 0.3072f, 0.1973f, 0.2367f });
+    co_await beat();
+}
+
 }   // namespace
 
 Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch7) {
@@ -264,6 +276,7 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch
     // wordless, it still read as a ghost or a memory (w2 I#12, F#14: 4/4 readers): the caption says what the frame is,
     // the last of her world as he made it, and that she is gone
     co_await narrate("Такой её мир и закончился. Чай, «господин», ни одного «нет». Удобная. Её больше нет.", Point { 0.5f, 0.88f }, 0.36f);   // a column, not a banner: half the page wide was a WIDE box (layout pass 1)
+    co_await yearLater();   // and his world goes on as it began
     co_await theEnd(L, EndingId::SKULL, KuniAfter::GONE);   // rm -rf: she is gone every time
 }
 

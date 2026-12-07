@@ -42,6 +42,8 @@ inline constexpr float PHOTO_ASPECT = 4.f / 3.f;
 struct PhoneLayout {
     AFontStyle time, from, body;
     glm::vec2 timePos {};   // PHONE: the clock; CHAT: the contact's name in the header bar
+    AFontStyle date;
+    glm::vec2 datePos {};   // PHONE: Screen::date over the clock
     float header = 0;       // CHAT: the height of the header bar
     float scale = 1;   // 1 = normal text, down to MIN_PHONE_SCALE
     float pad = 0, inner = 0, lineHeight = 0, corner = 0;

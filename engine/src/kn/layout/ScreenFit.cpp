@@ -48,7 +48,13 @@ PhoneLayout layoutPhoneAt(const Screen& s, glm::vec2 size, const _<AFont>& font,
         l.timePos = { (size.x - float(l.time.getWidth(s.title))) * 0.5f, (l.header - float(l.time.size)) * 0.5f };
         y = l.header + size.y * 0.025f * k;
     } else {
-        l.timePos = { (size.x - float(l.time.getWidth(s.title))) * 0.5f, size.y * 0.04f };
+        float top = size.y * 0.04f;
+        if (!s.date.empty()) {   // the date a line over the clock, as iOS draws it
+            l.date = sized(font, unit * 0.07f * k);
+            l.datePos = { (size.x - float(l.date.getWidth(s.date))) * 0.5f, top };
+            top += float(l.date.size) * 1.3f;
+        }
+        l.timePos = { (size.x - float(l.time.getWidth(s.title))) * 0.5f, top };
         y = l.timePos.y + float(l.time.size) * 1.25f;
     }
     if (hasButton) {

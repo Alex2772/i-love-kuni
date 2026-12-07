@@ -88,6 +88,7 @@ KN_IMAGE(yara_smile);      // Yara smiles to her helmet after the call
 KN_IMAGE(irina_breaks);    // Irina stops painting, «Работа» buzzing in her pocket: «я тоже человек, блядь»
 KN_IMAGE(irina_snort);     // Irina snorts at Yara's joke, eyes still red: «…ужасно.»
 KN_IMAGE(yara_eyes);       // Yara looks up at him
+KN_IMAGE(papik_looks_away);   // after «видно, что ты закрытый в себе»: he looks away into the distance (YaraRight)
 KN_IMAGE(irina_car_wait);  // Irina at the wheel, the key not turned: «эти пять минут — мои» (5.7б)
 KN_IMAGE(irina_keys_star);  // the key not turned, her first airbrushed keychain: a crooked star
 KN_IMAGE(car_phone);       // his phone in the parked car, Irina blurred behind (screen drawn by the engine)

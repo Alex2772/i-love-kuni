@@ -789,6 +789,16 @@
 - avoid: 0.20 0.05 0.60 0.85; 0.56 0.19 0.29 0.58
 - yara: 0.66 0.48
 
+### papik_looks_away
+5.7, «Ты правильно сделала»: Яра впервые спрашивает о нём самом («а ты чем живёшь?» … «тебе одиноко?» — «…ну да. а что?» — «ничего. видно, что ты закрытый в себе.»). Немая панель после её последней реплики: он отводит взгляд, смотрит вдаль.
+- gen: edit 02_world/04_care/workshop_yara
+- refs: docs/characters/owner/papik-dream-face.png
+- time: day
+- prompt: {EDIT_STYLE} Keep the same garage workshop, the cold fluorescent light, the same man (the face and hair of the second image) and his clothes exactly as they are. New camera: a medium close-up of only him, from the chest up, as he still leans with one forearm on Yara's grey table; she is out of the frame, only the edge of the blue metallic helmet on its stand at the far right edge, out of focus. He has turned his head away from the helmet and from her, to the left of the frame, and looks past everything into the distance, toward the high garage window with the grey daylight, brown eyes unfocused, lips closed, the face quiet and withdrawn, a little tired, not sad-dramatic: the look of a man who has just been seen through and does not want to answer. Behind him, out of focus, the workbench wall with the respirators and the paint stand. Plenty of empty wall above and left of his head. {HANDS} {NOTEXT}
+- purpose: немая пауза: Яра попала в точку («закрытый в себе»), он не отвечает и смотрит в сторону
+- shows: он у стола Яры, голова отвёрнута, взгляд вдаль
+- papik: 0.55 0.35
+
 ## 5.7б Пять минут
 
 ### irina_car_wait

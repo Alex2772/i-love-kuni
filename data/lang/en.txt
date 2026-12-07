@@ -6251,43 +6251,43 @@ en Hangs up. Goes to his room. Hair still wet.
 ru Куня остаётся в ванной. Полотенце в её руках так и висит. Мокрое.
 en Kuni stays in the bathroom. The towel just hangs from her hands. Wet.
 
-@ 02_world/05_second_week/Workshop.cpp:126
+@ 02_world/05_second_week/Workshop.cpp:174
 ru Суббота. Кружок. Пахнет растворителем.
 en Saturday. The club. Smells of solvent.
 
-@ 02_world/05_second_week/Workshop.cpp:134
+@ 02_world/05_second_week/Workshop.cpp:182
 ru Яра сама зовёт его к своему столу. Молча. Шлем уже ждёт.
 en Yara calls him over to her table herself. Silently. The helmet's waiting.
 
-@ 02_world/05_second_week/Workshop.cpp:152 yara
+@ 02_world/05_second_week/Workshop.cpp:200 yara
 ru садись. стул не кусается. я — по настроению.
 en sit. the chair doesn't bite. me — depends on my mood.
 
-@ 02_world/05_second_week/Workshop.cpp:158 yara
+@ 02_world/05_second_week/Workshop.cpp:206 yara
 ru я юрфак бросила. на втором курсе.
 en I dropped out of law school. second year.
 
-@ 02_world/05_second_week/Workshop.cpp:160 yara
+@ 02_world/05_second_week/Workshop.cpp:208 yara
 ru юрфак — мамина мечта, не моя
 en law school was mom's dream, not mine
 
-@ 02_world/05_second_week/Workshop.cpp:167 yara
+@ 02_world/05_second_week/Workshop.cpp:215 yara
 ru родители со мной полгода только про восстановление. говорят, я себе жизнь сломала.
 en for six months all my parents talk about is re-enrolling. they say I wrecked my life.
 
-@ 02_world/05_second_week/Workshop.cpp:170 yara
+@ 02_world/05_second_week/Workshop.cpp:218 yara
 ru а я хочу своё. бокс у Валеры есть. объявление неделю в кармане ношу.
 en and i want my own. Valera has a unit. i've carried the ad in my pocket for a week.
 
-@ 02_world/05_second_week/Workshop.cpp:170 choice
+@ 02_world/05_second_week/Workshop.cpp:218 choice
 ru (Яре) «Ты правильно сделала»
 en (to Yara) “You did the right thing”
 
-@ 02_world/05_second_week/Workshop.cpp:170 choice
+@ 02_world/05_second_week/Workshop.cpp:218 choice
 ru (Яре) «Ну может вернёшься»
 en (to Yara) “Well, maybe you'll go back”
 
-@ 02_world/05_second_week/Workshop.cpp:170 choice
+@ 02_world/05_second_week/Workshop.cpp:218 choice
 ru Перевести тему
 en Change the subject
 
@@ -6307,83 +6307,147 @@ en …say that again
 ru записала. включу маме.
 en recorded it. gonna play it for mom.
 
-@ 02_world/05_second_week/Workshop.cpp:53
+@ 02_world/05_second_week/Workshop.cpp:37 yara
+ru так. я тебе всё о себе, да о себе.
+en okay. I keep going on about me, me, me.
+
+@ 02_world/05_second_week/Workshop.cpp:38 yara
+ru а ты чем живёшь?
+en so what's your life about?
+
+@ 02_world/05_second_week/Workshop.cpp:41 papik
+ru я точно не программист.
+en I'm definitely not a programmer.
+
+@ 02_world/05_second_week/Workshop.cpp:43 yara
+ru ахах, ты выглядишь буквально как компуктерщик!
+en haha, you literally look like a computer guy!
+
+@ 02_world/05_second_week/Workshop.cpp:44 yara
+ru разве, только, у тебя очков нет
+en except, well, you've got no glasses
+
+@ 02_world/05_second_week/Workshop.cpp:49 yara
+ru а что за девчонка, с которой ты общаешься?
+en and who's that girl you hang out with?
+
+@ 02_world/05_second_week/Workshop.cpp:51 papik
+ru ты про Куни?
+en you mean Kuni?
+
+@ 02_world/05_second_week/Workshop.cpp:53 yara
+ru хех, да. забавное имя.
+en heh, yeah. funny name.
+
+@ 02_world/05_second_week/Workshop.cpp:57 papik
+ru это моя ИИшная кошкодевочка. сам сделал.
+en she's my AI catgirl. made her myself.
+
+@ 02_world/05_second_week/Workshop.cpp:60 yara
+ru руками? или...
+en with your hands? or...
+
+@ 02_world/05_second_week/Workshop.cpp:61 papik
+ru руками. я над ней уже полгода работаю.
+en with my hands. I've been working on her for half a year.
+
+@ 02_world/05_second_week/Workshop.cpp:65 yara
+ru у тебя хорошо получилось.
+en you did a good job.
+
+@ 02_world/05_second_week/Workshop.cpp:66 yara
+ru я даже не сразу поняла, что это ИИ.
+en I didn't even get she was an AI at first.
+
+@ 02_world/05_second_week/Workshop.cpp:71 yara
+ru тебе одиноко?
+en are you lonely?
+
+@ 02_world/05_second_week/Workshop.cpp:72 papik
+ru ...ну да. а что?
+en ...well, yeah. why?
+
+@ 02_world/05_second_week/Workshop.cpp:74 yara
+ru ничего. видно, что ты закрытый в себе.
+en no reason. you can tell you keep to yourself.
+
+@ 02_world/05_second_week/Workshop.cpp:101
 ru На столе жужжит телефон Яры. «Родители». Она не берёт.
 en Yara's phone buzzes on the table. “Parents.” She doesn't pick up.
 
-@ 02_world/05_second_week/Workshop.cpp:57 irina
+@ 02_world/05_second_week/Workshop.cpp:105 irina
 ru Трубку возьми, а то я им отвечу
 en Pick up, or I'll answer
 
-@ 02_world/05_second_week/Workshop.cpp:58 irina
+@ 02_world/05_second_week/Workshop.cpp:106 irina
 ru и скажу, что ты уже открываешь свой бизнес :D
 en and tell them you're opening your own business :D
 
-@ 02_world/05_second_week/Workshop.cpp:63 yara
+@ 02_world/05_second_week/Workshop.cpp:111 yara
 ru да, мам.
 en yeah, mom.
 
-@ 02_world/05_second_week/Workshop.cpp:65 yara
+@ 02_world/05_second_week/Workshop.cpp:113 yara
 ru нормально.
 en fine.
 
-@ 02_world/05_second_week/Workshop.cpp:67 yara
+@ 02_world/05_second_week/Workshop.cpp:115 yara
 ru ем.
 en i'm eating.
 
-@ 02_world/05_second_week/Workshop.cpp:69
+@ 02_world/05_second_week/Workshop.cpp:117
 ru Ирина красит тише. Яра кладёт трубку.
 en Irina paints quieter. Yara hangs up.
 
-@ 02_world/05_second_week/Workshop.cpp:70 irina
+@ 02_world/05_second_week/Workshop.cpp:118 irina
 ru Молодец. Могла бы и не брать.
 en Well done. You didn't have to pick up.
 
-@ 02_world/05_second_week/Workshop.cpp:71 yara
+@ 02_world/05_second_week/Workshop.cpp:119 yara
 ru Сама сказала взять.
 en You told me to.
 
-@ 02_world/05_second_week/Workshop.cpp:73 irina
+@ 02_world/05_second_week/Workshop.cpp:121 irina
 ru Сказала и сказала, ты же не обязана меня слушать.
 en So I did. You don't have to listen to me.
 
-@ 02_world/05_second_week/Workshop.cpp:88
+@ 02_world/05_second_week/Workshop.cpp:136
 ru Теперь звонит у Ирины. «Работа». В субботу.
 en Now it's Irina's phone ringing. “Work.” On a Saturday.
 
-@ 02_world/05_second_week/Workshop.cpp:90 papik
+@ 02_world/05_second_week/Workshop.cpp:138 papik
 ru Трубку возьми, а то я им отвечу.
 en Pick up, or I'll answer them.
 
-@ 02_world/05_second_week/Workshop.cpp:92 irina
+@ 02_world/05_second_week/Workshop.cpp:140 irina
 ru отъебись.
 en fuck off.
 
-@ 02_world/05_second_week/Workshop.cpp:94 irina
+@ 02_world/05_second_week/Workshop.cpp:142 irina
 ru я тоже человек, блядь.
 en i'm a person too, for fuck's sake.
 
-@ 02_world/05_second_week/Workshop.cpp:101 yara
+@ 02_world/05_second_week/Workshop.cpp:149 yara
 ru так. по технике безопасности после мата положен анекдот.
 en okay. safety regulations: after swearing, a joke is required.
 
-@ 02_world/05_second_week/Workshop.cpp:102 yara
+@ 02_world/05_second_week/Workshop.cpp:150 yara
 ru заходит грунт в бар. бармен: «вам какой?» — «белый. он всё прощает».
 en a primer walks into a bar. bartender: “what'll it be?” — “white. it forgives everything.”
 
-@ 02_world/05_second_week/Workshop.cpp:104
+@ 02_world/05_second_week/Workshop.cpp:152
 ru пфф
 en pff
 
-@ 02_world/05_second_week/Workshop.cpp:105 irina
+@ 02_world/05_second_week/Workshop.cpp:153 irina
 ru …ужасно.
 en …awful.
 
-@ 02_world/05_second_week/Workshop.cpp:108 yara
+@ 02_world/05_second_week/Workshop.cpp:156 yara
 ru зато ты хмыкнула.
 en but you snorted.
 
-@ 02_world/05_second_week/Workshop.cpp:109 papik
+@ 02_world/05_second_week/Workshop.cpp:157 papik
 ru Шутка тупая. Но сработала.
 en Dumb joke. But it worked.
 
@@ -15203,15 +15267,15 @@ en Can you say that to yourself?
 ru …через пять минут скажу
 en …I'll say it in five minutes
 
-@ 02_world/05_second_week/Workshop.cpp:40 papik
+@ 02_world/05_second_week/Workshop.cpp:88 papik
 ru А шлем какой будет?
 en So what's the helmet gonna be?
 
-@ 02_world/05_second_week/Workshop.cpp:41 yara
+@ 02_world/05_second_week/Workshop.cpp:89 yara
 ru металлик.
 en metallic.
 
-@ 02_world/05_second_week/Workshop.cpp:42
+@ 02_world/05_second_week/Workshop.cpp:90
 ru Нормально. Но не то. Она это знает, и он, кажется, тоже.
 en Fine. But not it. She knows, and he seems to as well.
 
@@ -15303,15 +15367,15 @@ en with Mei. on video.
 ru экран не треснул от вчерашнего видео-свидания?
 en screen didn't crack from yesterday's video date?
 
-@ 02_world/05_second_week/Workshop.cpp:32 papik
+@ 02_world/05_second_week/Workshop.cpp:80 papik
 ru Ну, может, вернёшься ещё. Восстановиться же можно.
 en Well, maybe you'll go back. You can re-enroll.
 
-@ 02_world/05_second_week/Workshop.cpp:33 yara
+@ 02_world/05_second_week/Workshop.cpp:81 yara
 ru может
 en maybe
 
-@ 02_world/05_second_week/Workshop.cpp:36
+@ 02_world/05_second_week/Workshop.cpp:84
 ru Она возвращается к шлему. Аэрограф шипит дальше.
 en She goes back to the helmet. The airbrush keeps hissing.
 
@@ -19131,7 +19195,7 @@ en “Saveliev”
 ru Подумал. Открыл сайт клиники. Записался. Сразу, пока не передумал.
 en Thought about it. Opened the clinic site. Booked. Right away, before he could change his mind.
 
-@ 02_world/05_second_week/Workshop.cpp:130
+@ 02_world/05_second_week/Workshop.cpp:178
 ru Яра в углу, над шлемом. Он к ней не подходит. Сидит у Ирины, в телефоне.
 en Yara's in the corner, over the helmet. He doesn't go to her. He sits by Irina, in his phone.
 
@@ -19147,7 +19211,7 @@ en …Nika
 ru Ника? хорошее имя.
 en Nika? nice name.
 
-@ 02_world/05_second_week/Workshop.cpp:142 papik
+@ 02_world/05_second_week/Workshop.cpp:190 papik
 ru Синий металлик, да? Под трафарет с кошачьими ушами.
 en Blue metallic, right? For the cat-ear stencil.
 
@@ -21611,7 +21675,7 @@ en “what's her name?” is not asked: nobody to name, he talks his way out him
 ru «Настоящую». Четырнадцатый пункт. Он сам его вписал.
 en “A real one.” Point fourteen. He wrote it in himself.
 
-@ 02_world/05_second_week/Workshop.cpp:135
+@ 02_world/05_second_week/Workshop.cpp:183
 ru Яра в углу. Он подходит к её столу. Сам.
 en Yara's in the corner. He walks over to her table. On his own.
 

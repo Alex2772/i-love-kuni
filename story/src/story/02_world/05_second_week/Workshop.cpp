@@ -28,6 +28,54 @@ Scene<> right() {
     co_await yara(Say { .text = "записала. включу маме.", .at = Point { 0.24f, 0.85f }, .tailAt = Point { 0.55f, 0.6875f } });
 }
 
+/// After Irina's look she turns it to him (the author's dialogue, 2026-12-07): until now Yara only talked about herself and
+/// read as using him. She saw Kuni with her own eyes in ch6 (02_workshop/Workshop.cpp, workshop_kuni: Yara at her table
+/// while Irina asks Kuni «ты кто вообще такая?»), so «девчонка, с которой ты общаешься» needs no setup on any route.
+Scene<> aboutHim() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::care::workshop_yara, .focus = { 0.7f, 0.4f }, .zoom = 1.6f });
+    co_await yara(Say { .text = "так. я тебе всё о себе, да о себе.", .at = Point { 0.86f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.72f, 0.4f } });
+    co_await yara(Say { .text = "а ты чем живёшь?", .at = Point { 0.8f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.86f, 0.2f } });
+    // his dry joke on his own face
+    panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::care::workshop_yara, .focus = { 0.56f, 0.32f }, .zoom = 1.8f });
+    co_await papik(Say { .text = "я точно не программист.", .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.4f } });
+    panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::second_week::yara_eyes, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });
+    co_await yara(Say { .text = "ахах, ты выглядишь буквально как компуктерщик!", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.52f, 0.74f } });   // the tail to her laughing mouth, off her eye
+    co_await yara(Say { .text = "разве, только, у тебя очков нет", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.2f, 0.2f } });
+
+    page();
+    // back to the helmet, eyes down: the next question asked in passing
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::workshop::yara_helmet, .focus = { 0.55f, 0.35f }, .zoom = 1.3f });
+    co_await yara(Say { .text = "а что за девчонка, с которой ты общаешься?", .at = Point { 0.85f, 0.25f }, .width = 0.26f, .tailAt = Point { 0.65f, 0.35f } });
+    panel({ .rect = { 0.5f, 0.36f, 0.5f, 0.32f }, .bg = img::care::workshop_yara, .focus = { 0.6f, 0.26f }, .zoom = 2.8f });
+    co_await papik(Say { .text = "ты про Куни?", .at = Point { 0.2f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.4f } });
+    panel({ .rect = { 0, 0.36f, 0.5f, 0.32f }, .bg = img::workshop::yara_helmet, .focus = { 0.58f, 0.3f }, .zoom = 2.2f });
+    co_await yara(Say { .text = "хех, да. забавное имя.", .at = Point { 0.25f, 0.25f }, .width = 0.35f, .tailAt = Point { 0.5f, 0.35f } });
+    // his answer on his face, her question and his reply on the two-shot left of it: on one wide two-shot her «руками?»
+    // stood right of his line, in its passed zone (he is on the left of the frame, she on the right)
+    panel({ .rect = { 0.5f, 0.68f, 0.5f, 0.32f }, .bg = img::care::workshop_yara, .focus = { 0.6f, 0.42f }, .zoom = 1.7f });
+    co_await papik(Say { .text = "это моя ИИшная кошкодевочка. сам сделал.", .at = Point { 0.24f, 0.3f }, .width = 0.48f, .tailAt = Point { 0.5f, 0.3f } });
+    panel({ .rect = { 0, 0.68f, 0.5f, 0.32f }, .bg = img::care::workshop_yara, .focus = { 0.7f, 0.42f }, .zoom = 1.8f });
+    // ...или хуём. то есть дочь
+    co_await yara(Say { .text = "руками? или...", .at = Point { 0.82f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.8f, 0.4f } });
+    co_await papik(Say { .text = "руками. я над ней уже полгода работаю.", .at = Point { 0.26f, 0.7f }, .width = 0.5f, .tailAt = Point { 0.4f, 0.45f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::workshop::yara_asks, .focus = { 0.5f, 0.4f } });
+    co_await yara(Say { .text = "у тебя хорошо получилось.", .at = Point { 0.85f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.62f, 0.35f } });
+    co_await yara(Say { .text = "я даже не сразу поняла, что это ИИ.", .at = Point { 0.84f, 0.65f }, .join = true, .width = 0.24f, .tailAt = Point { 0.85f, 0.2f } });
+    co_await papik(Say { .text = "спасибо", .at = Point { 0.12f, 0.8f }, .tailAt = Point { -0.05f, 0.9f } });   // he stands left of her table, off the frame
+    // her hands go on painting, her face out of the crop: she asks it in passing, between the compliments
+    panel({ .rect = { 0, 0.3f, 1, 0.32f }, .bg = img::workshop::yara_helmet, .focus = { 0.42f, 0.62f }, .zoom = 1.8f });
+    // это главный вопрос за весь диалог, закопанный посреди нейтральных вопросов: она прощупывает почву, проверяет теорию: он сделал себе ИИ-тян, потому что у него нет девушки
+    co_await yara(Say { .text = "тебе одиноко?", .at = Point { 0.86f, 0.2f }, .tailAt = Point { 0.85f, -0.05f } });   // from her face above the crop
+    co_await papik(Say { .text = "...ну да. а что?", .at = Point { 0.14f, 0.8f }, .width = 0.22f, .tailAt = Point { -0.05f, 0.9f } });   // he is off the frame, left of her table
+    panel({ .rect = { 0.45f, 0.62f, 0.55f, 0.38f }, .bg = img::workshop::yara_asks, .focus = { 0.6f, 0.32f }, .zoom = 1.8f });
+    co_await yara(Say { .text = "ничего. видно, что ты закрытый в себе.", .at = Point { 0.26f, 0.22f }, .width = 0.44f, .tailAt = Point { 0.5f, 0.35f } });
+    panel({ .rect = { 0, 0.62f, 0.45f, 0.38f }, .bg = img::second_week::papik_looks_away, .focus = { 0.64f, 0.4f }, .ignoreValidationErrors = true });
+    co_await beat();
+}
+
 Scene<> goBack() {
     co_await papik(Say { .text = "Ну, может, вернёшься ещё. Восстановиться же можно.", .at = Point { 0.8476f, 0.2f }, .tailAt = Point { 0.5625f, 0.35f } });
     co_await yara(Say { .text = "может", .at = Point { 0.5f, 0.525f }, .tailAt = Point { 0.6f, 0.6f } });   // under his line, by her head: higher than it, it was read first (passed zone)
@@ -189,6 +237,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
                        // a silent page: her look says it (was «Ирина смотрит на брата. Ничего не говорит.», full-w1)
                        panel({ .rect = { 0, 0, 1, 1 }, .bg = img::care::irina_look, .focus = { 0.6021f, 0.5f }, .ignoreValidationErrors = true });   // a closer crop than in YaraShop: not the same still twice
                        co_await beat();
+                       co_await aboutHim();   // and she turns it to him: the first time she asks about his life
                    },
                    [](ch5::YaraReturn) { return goBack(); },
                    [](ch5::YaraTopic) { return topic(); });

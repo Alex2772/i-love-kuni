@@ -49,7 +49,7 @@ Framing answerFraming() {
     return { img::crisis::stairs_sit, { 0.5f, 0.5f }, 1.f, { 0.74f, 0.3f }, Point { 0.3f, 0.2f } };
 }
 
-/// «а я гулял»: the truth, the same as his «я был не тут» in the cabinet. She asks one thing and lets him off.
+/// «а я гулял»: the truth, the same as his «долго. а я работал.» in the cabinet. She asks one thing and lets him off.
 Scene<> confessed(const Ledger& L, edge::Route route) {
     // the confession, her question and the name in the wide shot (he sits by her on her step), her letting him off in the
     // close-up: five clouds in the close-up were a pile (BubbleCrowdTest)
@@ -78,7 +78,7 @@ Scene<> confessed(const Ledger& L, edge::Route route) {
     // «листок» was a sheet from nowhere: it is the page of the diary under her fingers (reader review full-w5-E2)
 }
 
-/// «я был рядом»: the lie (in the cabinet he has just said «я был не тут»).
+/// «я был рядом»: the lie (in the cabinet he has just said «долго. а я работал.»).
 Scene<> toldBeside(const Ledger& L) {
     co_await papik(his(answerFraming(), "вчера тебе было плохо. я был рядом.", 0.14f));
     loopCloseUp();

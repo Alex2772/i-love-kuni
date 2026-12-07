@@ -656,9 +656,9 @@ kn::Scene<> erasedYara() {
 }   // namespace
 
 /// The loop day told: the honest version is the first option, and it names the girl of his day. «я был рядом» stays as
-/// the lie it is: in the cabinet he says «я был не тут».
+/// the lie it is: in the cabinet he says «долго. а я работал.».
 TEST(Edge, TheLoopDayIsToldHonestlyFirst) {
-    EXPECT_NE(slurp(repoRoot() / "story/src/story/03_memory/05_cabinet/Cabinet.cpp").find("я был не тут"), std::string::npos);
+    EXPECT_NE(slurp(repoRoot() / "story/src/story/03_memory/05_cabinet/Cabinet.cpp").find("долго. а я работал."), std::string::npos);
     const auto s = seenIn(&erasedYara);
     EXPECT_TRUE(s.said("вчера тебе было плохо. а я гулял.")) << "the first option is the truth";
     EXPECT_TRUE(s.said("с Ярой")) << "she asks with whom, he names the girl of his route";

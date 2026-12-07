@@ -260,7 +260,7 @@ Scene<> logs(const Ledger& L) {
     panel({ .rect = { 0, 0.3f, 1, 0.25f }, .bg = img::cabinet::study_macbook_code, .focus = { 0.42f, 0.3f }, .zoom = 1.4f });   // both faces: her question, his answer
     // top-down, he top right, she bottom left: side by side, his answer on the right was read before her question
     co_await kuni(Say { .text = "…сколько?", .at = Point { 0.475f, 0.225f }, .tailAt = Point { 0.24f, 0.63f } });
-    co_await papik(Say { .text = "долго. я был не тут.", .at = Point { 0.45f, 0.7f }, .width = 0.26f, .tailAt = Point { 0.75f, 0.44f } });   // a column, not a two-line strip (w20 e)
+    co_await papik(Say { .text = "долго. а я работал.", .at = Point { 0.45f, 0.7f }, .width = 0.26f, .tailAt = Point { 0.75f, 0.44f } });   // a column, not a two-line strip (w20 e)
 
     panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::cabinet::study_macbook_code_close, .focus = { 0.7055f, 0.5000f }, .zoom = 1.1439f });   // the files readable
     screen({ .kind = ScreenKind::TERMINAL, .lines = { "kuni_proxy $> ls memory/", "diary.md  persona.md  kuni.log" }, .rows = 9 }); screenArea({ 0.4877f, 0.5577f, 0.4287f, 0.3486f });

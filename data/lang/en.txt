@@ -7216,8 +7216,8 @@ ru «Не подошли» — это я красиво сказал.
 en “Weren't right for each other” is just the pretty version.
 
 @ 03_memory/02_locked/Vera.cpp:138 papik
-ru Я был не тут. За стенкой, с работой.
-en I wasn't here. Walled off, with work.
+ru Просто за компом было интереснее.
+en The computer was just more interesting.
 
 @ 03_memory/02_locked/Vera.cpp:139 papik
 ru Она говорит, я киваю. Не слышу.
@@ -7276,8 +7276,8 @@ ru 🌙 честно
 en 🌙 honest
 
 @ 03_memory/03_race/Race.cpp:107 kuni
-ru сказал «не тут». а я где? а я - «тут»?
-en he said "not here". and where am i? am i "here"?
+ru сказал, за компом интереснее. а я тогда где? в компе?
+en he said the computer's more interesting. so where am i? in the computer?
 
 @ 03_memory/03_race/Race.cpp:108 kuni
 ru я ему кто? пластырь, чтобы заклеить рану?
@@ -8628,8 +8628,8 @@ ru …сколько?
 en …how many?
 
 @ 03_memory/05_cabinet/Cabinet.cpp:263 papik
-ru долго. я был не тут.
-en long. i wasn't here.
+ru долго. а я работал.
+en long. and i was working.
 
 @ 03_memory/05_cabinet/Cabinet.cpp:266
 ru kuni_proxy $> ls memory/
@@ -12128,8 +12128,8 @@ ru разовое — четыреста. месяц — три. полгода 
 en single visit, four hundred. a month, three. half a year, twelve.
 
 @ 05_beforeparty/07_gym/Gym.cpp:126 yara
-ru полгода обычно берут, а на второй неделе сливаются.
-en people usually take half a year and bail by week two.
+ru когда полгода берут, на третьей неделе сливаются.
+en people who take half a year bail by week three.
 
 @ 05_beforeparty/07_gym/Gym.cpp:126 choice
 ru «полгода»
@@ -12188,16 +12188,16 @@ ru Сам пришёл. В семь.
 en Came by himself. At seven.
 
 @ 05_beforeparty/07_gym/Gym.cpp:158 yara
-ru Гриф чуть не уронил — и не ушёл.
-en Nearly dropped the bar and didn't leave.
+ru Гриф почти уронил — и не сдался.
+en Almost dropped the bar — and didn't give up.
 
 @ 05_beforeparty/07_gym/Gym.cpp:160 yara
 ru Полгода купил.
 en Bought half a year.
 
 @ 05_beforeparty/07_gym/Gym.cpp:161 yara
-ru …посмотрим, дойдёт ли до завтра.
-en …let's see if he makes it to tomorrow.
+ru …посмотрим, дойдёт ли до завтра
+en …let's see if he makes it till tomorrow
 
 @ 05_beforeparty/08_hood/Week.cpp:32 lead
 ru в три ночи коммитить — это не геройство.
@@ -14212,8 +14212,8 @@ ru Яра спит на диване, в комбинезоне. Ждала, к�
 en Yara sleeps on the couch, in her coveralls. She was waiting for him to finish.
 
 @ 99_endings/jump_yara/EpilogueJumpYara.cpp:47 papik
-ru Как с Верой, бывшей. Она тут. А я опять не тут.
-en Like with Vera, my ex. She's here. And I'm not, again.
+ru Как с Верой, бывшей. Компик опять интереснее.
+en Like with Vera, my ex. The computer wins again.
 
 @ 99_endings/Epilogues.cpp:212
 ru Яра рядом с ним.
@@ -14248,8 +14248,8 @@ ru Через год. Днём, у её гаража.
 en A year later. Daytime, by her garage.
 
 @ 99_endings/jump_yara/EpilogueJumpYara.cpp:66 yara
-ru ты хороший. просто тебя всё время нет. даже когда ты тут.
-en you're good. you're just never there. even when you're here.
+ru ты хороший. просто с компом тебе интереснее, чем со мной.
+en you're a good guy. the computer's just more interesting to you than me.
 
 @ 99_endings/jump_yara/EpilogueJumpYara.cpp:68 papik
 ru я знаю.
@@ -14260,8 +14260,8 @@ ru лучший сайт, с которым я встречалась.
 en best website i've ever dated.
 
 @ 99_endings/jump_yara/EpilogueJumpYara.cpp:70
-ru Двое хороших людей. Те же грабли, что с Верой: он опять был не тут.
-en Two good people. The same rake as with Vera: he wasn't there again.
+ru Двое хороших людей. Те же грабли, что с Верой.
+en Two good people. The same rake as with Vera.
 
 @ 06_finale/01_friday/PartyYara.cpp:123 papik
 ru до такси провожу.
@@ -14352,8 +14352,8 @@ ru Прийти ещё — решу сам. Без бумажки.
 en Whether I come again, I decide myself. No paper for it.
 
 @ 05_beforeparty/07_gym/Gym.cpp:160 yara
-ru Разовое взял. Турист.
-en Took a single visit. A tourist.
+ru Разовое взял
+en Took a single visit
 
 @ 05_beforeparty/08_hood/GymThursday.cpp:34 yara
 ru и опять разовое взял. сам.
@@ -28770,6 +28770,50 @@ en so
 @ tarot/Play.cpp:296
 ru  решаешь всё равно ты
 en you're still the one to decide
+
+@! 99_endings/jump_yara/EpilogueJumpYara.cpp:66 yara
+ru ты хороший. просто тебя всё время нет. даже когда ты тут.
+en you're good. you're just never there. even when you're here.
+
+@! 99_endings/jump_yara/EpilogueJumpYara.cpp:70
+ru Двое хороших людей. Те же грабли, что с Верой: компик опять оказался интереснее.
+en Two good people. The same rake as with Vera: the computer turned out more interesting again.
+
+@! 03_memory/02_locked/Vera.cpp:138 papik
+ru Я был не тут. За стенкой, с работой.
+en I wasn't here. Walled off, with work.
+
+@! 03_memory/03_race/Race.cpp:107 kuni
+ru сказал «не тут». а я где? а я - «тут»?
+en he said "not here". and where am i? am i "here"?
+
+@! 03_memory/05_cabinet/Cabinet.cpp:263 papik
+ru долго. я был не тут.
+en long. i wasn't here.
+
+@! 99_endings/jump_yara/EpilogueJumpYara.cpp:47 papik
+ru Как с Верой, бывшей. Она тут. А я опять не тут.
+en Like with Vera, my ex. She's here. And I'm not, again.
+
+@! 99_endings/jump_yara/EpilogueJumpYara.cpp:70
+ru Двое хороших людей. Те же грабли, что с Верой: он опять был не тут.
+en Two good people. The same rake as with Vera: he wasn't there again.
+
+@! 05_beforeparty/07_gym/Gym.cpp:126 yara
+ru полгода обычно берут, а на второй неделе сливаются.
+en people usually take half a year and bail by week two.
+
+@! 05_beforeparty/07_gym/Gym.cpp:158 yara
+ru Гриф чуть не уронил — и не ушёл.
+en Nearly dropped the bar and didn't leave.
+
+@! 05_beforeparty/07_gym/Gym.cpp:161 yara
+ru …посмотрим, дойдёт ли до завтра.
+en …let's see if he makes it to tomorrow.
+
+@! 05_beforeparty/07_gym/Gym.cpp:160 yara
+ru Разовое взял. Турист.
+en Took a single visit. A tourist.
 
 @! 05_beforeparty/07_gym/Gym.cpp:126 yara
 ru выгодней. я не продаю, я считаю.

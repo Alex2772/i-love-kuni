@@ -104,7 +104,7 @@ Scene<> awake(const Ch5Result& ch5) {
     if (told(ch5)) {
         // эти ИИшные фразы настолько ужасны что даже хорошо
         // оставлю их, Куня же ИИшка
-        co_await kuni(Say { .text = "сказал «не тут». а я где? а я - «тут»?", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.13f }, .tailAt = Point { 0.62f, 0.45f } });
+        co_await kuni(Say { .text = "сказал, за компом интереснее. а я тогда где? в компе?", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.13f }, .tailAt = Point { 0.62f, 0.45f } });
         co_await kuni(Say { .text = "я ему кто? пластырь, чтобы заклеить рану?", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.5f } });
         co_await kuni(Say { .text = "с другой стороны — хоть рассказал. прогресс.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.82f }, .tailAt = Point { 0.5f, 0.6f } });
     } else {

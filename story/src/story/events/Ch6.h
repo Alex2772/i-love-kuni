@@ -45,7 +45,7 @@ using Hug = std::variant<HugHold, HugLiked, HugJoke>;
 
 // yesterday's loop is gone from her whatever she wrote (the restart: the one gap of the game, docs/STORY.md «Провалов
 // памяти нет»): «…странный был день». If he held her (Loop::HELD) he decides
-// whether to tell. No toast. The honest telling goes first: «а я гулял» matches his «я был не тут» of the cabinet;
+// whether to tell. No toast. The honest telling goes first: «а я гулял» matches his «долго. а я работал.» of the cabinet;
 // «я был рядом» stays as the lie it is.
 struct LoopConfess {};   // «вчера тебе было плохо. а я гулял» → «…с кем?» → the name of his route girl
 struct LoopTell {};      // «вчера тебе было плохо. я был рядом»

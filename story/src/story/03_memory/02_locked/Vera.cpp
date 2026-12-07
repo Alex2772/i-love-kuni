@@ -118,7 +118,7 @@ Scene<> hisStory(bool throughDoor) {
     co_await askCups(true);
 }
 
-/// «Не подошли» taken back as «я был не тут», and the cups, said out loud: the answer to her «знаешь.» (wave 1 D). One chain per frame (author
+/// «Не подошли» taken back as «просто за компом было интереснее», and the cups, said out loud: the answer to her «знаешь.» (wave 1 D). One chain per frame (author
 /// 2026-12-01).
 Scene<> whyCups() {
     page();
@@ -133,9 +133,9 @@ Scene<> whyCups() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::locked::floor_talk_down_day, .focus = { 0.5f, 0.45f } });
-    // after «знаешь.» the cliché gives way: «не подошли» was a nice word for «я был не тут» (the motif of Race, EpilogueJumpYara)
+    // after «знаешь.» the cliché gives way: «не подошли» was a nice word for «за компом было интереснее» (the motif of Race, EpilogueJumpYara; author 2026-12-07: «просто компик интереснее», no AI «не тут»)
     co_await papik(Say { .text = "«Не подошли» — это я красиво сказал.", .at = Point { 0.225f, 0.175f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.4f } });
-    co_await papik(Say { .text = "Я был не тут. За стенкой, с работой.", .at = Point { 0.2f, 0.45f }, .join = true, .width = 0.3f, .tailAt = Point { 0.22f, 0.13f } });
+    co_await papik(Say { .text = "Просто за компом было интереснее.", .at = Point { 0.2f, 0.45f }, .join = true, .width = 0.3f, .tailAt = Point { 0.22f, 0.13f } });
     co_await papik(Say { .text = "Она говорит, я киваю. Не слышу.", .at = Point { 0.2f, 0.77f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.45f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::locked::two_cups_low_day, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();

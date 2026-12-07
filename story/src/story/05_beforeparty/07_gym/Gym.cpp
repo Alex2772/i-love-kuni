@@ -123,7 +123,7 @@ Scene<> membership(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::reception, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "разовое — четыреста. месяц — три. полгода — двенадцать.", .at = Point { 0.55f, 0.175f }, .width = 0.32f, .tailAt = Point { 0.4625f, 0.3625f } });   // the tail to her head, not to the counter
-    co_await yara(Say { .text = "выгодней. я не продаю, я считаю.", .at = Point { 0.5392f, 0.7f }, .join = true, .width = 0.26f, .tailAt = Point { 0.5625f, 0.25f } });
+    co_await yara(Say { .text = "полгода обычно берут, а на второй неделе сливаются.", .at = Point { 0.5392f, 0.7f }, .join = true, .width = 0.32f, .tailAt = Point { 0.5625f, 0.25f } });
     const auto pass = co_await choose<ch7::GymPass>(L, {
         { .text = "«полгода»", .pick = ch7::GymHalfYear {} },
         { .text = "«разовое»", .pick = ch7::GymOneOff {} },
@@ -133,8 +133,8 @@ Scene<> membership(Ledger& L) {
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::gym::reception, .focus = { 0.73f, 0.4f }, .zoom = 2.f });
     co_await papik(Say { .text = halfYear ? "полгода." : "разовое.", .at = Point { 0.3f, 0.12f }, .width = 0.5f, .tailAt = Point { 0.45f, 0.3f } });
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::gym::reception, .focus = { 0.45f, 0.42f }, .zoom = 2.f });
-    co_await yara(Say { .text = halfYear ? "о как." : "честно.", .at = Point { 0.72f, 0.1f }, .width = 0.46f, .tailAt = Point { 0.6f, 0.25f } });
-    co_await yara(Say { .text = halfYear ? "ну всё. полгода я тебя пинаю. сам подписался." : "лучше, чем полгода купить и к декабрю сдуться.", .at = Point { 0.3f, 0.78f }, .join = true, .width = 0.5f, .tailAt = Point { 0.72f, 0.1f } });
+    co_await yara(Say { .text = halfYear ? "о как." : "как знаешь.", .at = Point { 0.72f, 0.1f }, .width = 0.46f, .tailAt = Point { 0.6f, 0.25f } });
+    co_await yara(Say { .text = halfYear ? "ну всё. полгода я тебя пинаю. сам подписался." : "многие после первого раза не возвращаются.", .at = Point { 0.3f, 0.78f }, .join = true, .width = 0.5f, .tailAt = Point { 0.72f, 0.1f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::card_tap, .focus = { 0.52f, 0.5f }, .zoom = 2.0f });   // closer: the bank line has to be readable
@@ -157,7 +157,7 @@ Scene<> membership(Ledger& L) {
     co_await yara(Say { .text = "Сам пришёл. В семь.", .kind = BubbleKind::THOUGHT, .at = Point { 0.84f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.22f } });
     co_await yara(Say { .text = "Гриф чуть не уронил — и не ушёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.66f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.2f } });
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::gym::yara_alone, .focus = { 0.55f, 0.3f }, .zoom = 1.5f });
-    co_await yara(Say { .text = halfYear ? "Полгода купил." : "Разовое взял. Честный.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.3f } });
+    co_await yara(Say { .text = halfYear ? "Полгода купил." : "Разовое взял. Турист.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.3f } });
     co_await yara(Say { .text = "…посмотрим, дойдёт ли до завтра.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.72f }, .join = true, .width = 0.28f, .tailAt = Point { 0.84f, 0.32f } });
 }
 

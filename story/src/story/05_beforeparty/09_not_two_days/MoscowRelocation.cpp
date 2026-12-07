@@ -23,7 +23,7 @@ const ClickerFigure IRL_PAPIK { .image = img::not_two_days::clicker_papik_irl, .
 
 /// «одиночество»: the boss after «переезд», on a page of his own, so the one who lost replays him from the history
 /// (his card there) without «переезд» and the talk before him. Beaten: «читериш?».
-Scene<clicks::Outcome> aloneFight(Ledger& L, bool workshop) {
+Scene<clicks::Outcome> aloneFight(Ledger& L) {
     minigame(true, "Одиночество", MinigameBy::PAPIK);
     page();
     music("fear_alone");   // on the beat of the talk's loop: its card waits for it
@@ -32,7 +32,7 @@ Scene<clicks::Outcome> aloneFight(Ledger& L, bool workshop) {
         .foe = img::not_two_days::foe_alone,
         .hero = IRL_PAPIK,
         .name = "одиночество",
-        .stats = ch7::aloneFoe(workshop),
+        .stats = ch7::aloneFoe(L),   // stronger after «полгода» at Yara's gym
         .damage = float(L.strength),
         .giveUp = "…а, ну его",
         .beaten = "повержено!",
@@ -65,8 +65,11 @@ AVector<ClickerLine> aloneTalk(const Ledger& L, bool workshop) {
         if (L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {
             lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
         }
-        // «Абонемент» (05_beforeparty/07_gym): six months paid ahead at her gym
-        if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) lines << ClickerLine { .text = "абонемент в качалку. на полгода вперёд. сам купил." };
+        // «Абонемент» (05_beforeparty/07_gym): her mornings paid six months ahead, the punch (the foe is stronger for it, aloneFoe)
+        if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) {
+            lines << ClickerLine { .text = "ты полгода вперёд оплатил. сам.", .layers = { { .stem = "theme", .level = 1 } } };
+            lines << ClickerLine { .text = "она тебя каждое утро в семь ждёт." };
+        }
     } else {
         // the home route has no workshop to quote: what he has just won back without it (Barsuk, mum, the door)
         lines << ClickerLine { .text = "ты же только начал выходить из дома." };
@@ -123,7 +126,7 @@ Scene<ch7::Move> moveFight(Ledger& L) {
     if (fight == clicks::Outcome::WON || fight == clicks::Outcome::FIGHT_ON || fight == clicks::Outcome::BACK_DOWN) {
         L.apply(ch7::MoveBeaten {});
     }
-    if (fight == clicks::Outcome::FIGHT_ON) fight = co_await aloneFight(L, workshop);
+    if (fight == clicks::Outcome::FIGHT_ON) fight = co_await aloneFight(L);
     music("jump");
     page();
     if (fight == clicks::Outcome::WON) {

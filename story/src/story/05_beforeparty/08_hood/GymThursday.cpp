@@ -15,8 +15,9 @@ namespace {
 
 using gym::Garage;
 
-/// Thursday: he can hardly get up, and comes anyway (after «разовое» he buys another one at the door himself).
-Scene<> thursdayBack(bool halfYear) {
+/// Thursday: he can hardly get up, and comes anyway (after «разовое» he buys another one at the door himself: that deed,
+/// not the pass, wins her, ch7::GymCameBack).
+Scene<> thursdayBack(Ledger& L, bool halfYear) {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::sore_bed, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "Ноги.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.12f }, .tailAt = Point { 0.42f, 0.25f } });
@@ -32,6 +33,7 @@ Scene<> thursdayBack(bool halfYear) {
     panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::gym::greet_yara, .focus = { 0.6f, 0.4f } });
     co_await yara(Say { .text = halfYear ? "второй раз за неделю." : "и опять разовое взял. сам.", .at = Point { 0.26f, 0.12f }, .width = 0.46f, .tailAt = Point { 0.47f, 0.22f } });
     co_await yara(Say { .text = halfYear ? "ты мне всю статистику портишь." : "упёртый. ты мне всю статистику портишь.", .at = Point { 0.24f, 0.4f }, .join = true, .width = 0.46f, .tailAt = Point { 0.26f, 0.12f } });
+    if (!halfYear) L.apply(ch7::GymCameBack {});
     panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::gym::greet_papik, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "Ставила против меня. И рада, что проиграла.", .kind = BubbleKind::THOUGHT, .at = Point { 0.26f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.45f, 0.42f } });
 
@@ -168,7 +170,7 @@ Scene<> realTalk(Ledger& L) {
 
 Scene<> gymThursday(Ledger& L, const Ch7Result& ch7) {
     const auto halfYear = KN_WHY(L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP));
-    co_await thursdayBack(halfYear);
+    co_await thursdayBack(L, halfYear);
     co_await garageTalk(gym::garageOf(ch7));
     co_await realTalk(L);
     co_await lastSet(halfYear);

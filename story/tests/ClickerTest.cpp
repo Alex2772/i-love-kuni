@@ -120,8 +120,7 @@ TEST(Clicker, TheMoveIsLikeLaziness) {
 /// 13 (START + MOSCOW), a program only just, no hand ever; and the workshop's foe would be out of reach there.
 TEST(Clicker, AloneAtHomeTakesAProgramToo) {
     constexpr int home = Strength::START + Strength::MOSCOW;   // 13
-    EXPECT_EQ(story::ch7::aloneFoe(false).hp, story::ch7::ALONE_HOME.hp);
-    EXPECT_EQ(story::ch7::aloneFoe(true).hp, story::ch7::ALONE.hp);
+    EXPECT_EQ(story::ch7::aloneFoe(story::Ledger {}).hp, story::ch7::ALONE_HOME.hp);
     const auto program = fight(story::ch7::ALONE_HOME, float(home), PROGRAM);
     ASSERT_TRUE(program) << PROGRAM << " clicks a second should beat «одиночество» at home";
     EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "and only just";
@@ -146,4 +145,28 @@ TEST(Clicker, AloneTakesAProgram) {
     }
     EXPECT_FALSE(fight(story::ch7::ALONE, float(least), PROGRAM * 0.9f));
     EXPECT_TRUE(fight(story::ch7::ALONE, float(AT_ALONE), PROGRAM));
+}
+
+/// «полгода» at Yara's gym (owner 2026-12-07): her mornings paid ahead hold him here, so «одиночество» is a third stronger
+/// on that road; «разовое» (the guest) meets the plain workshop foe. Even the 50-a-second program loses to it at his full
+/// strength, a faster one still wins (the «читериш?» achievement stays reachable).
+TEST(Clicker, HalfYearGymMakesAloneStronger) {
+    const auto atTheGym = [](auto pass) {
+        story::Ledger L;
+        L.apply(story::ch4::LazinessBeaten {});
+        L.apply(story::ch4::AwkwardnessBeaten {});
+        L.apply(story::ch7::GymYes {});
+        L.apply(pass);
+        L.apply(story::ch7::MoveBeaten {});
+        return L;
+    };
+    const auto halfYear = atTheGym(story::ch7::GymHalfYear {});
+    const auto oneOff = atTheGym(story::ch7::GymOneOff {});
+    EXPECT_EQ(story::ch7::aloneFoe(halfYear).hp, story::ch7::ALONE_HALF_YEAR.hp);
+    EXPECT_EQ(story::ch7::aloneFoe(oneOff).hp, story::ch7::ALONE.hp);
+    EXPECT_GE(story::ch7::ALONE_HALF_YEAR.hp, story::ch7::ALONE.hp * 1.3f);
+    EXPECT_LE(story::ch7::ALONE_HALF_YEAR.hp, story::ch7::ALONE.hp * 1.4f);
+    ASSERT_EQ(halfYear.strength, AT_ALONE) << "the gym is only on the workshop road with Yara: all his strength";
+    EXPECT_FALSE(fight(story::ch7::ALONE_HALF_YEAR, float(AT_ALONE), PROGRAM));
+    EXPECT_TRUE(fight(story::ch7::ALONE_HALF_YEAR, float(AT_ALONE), PROGRAM * 1.25f)) << "a faster program still wins";
 }

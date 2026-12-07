@@ -141,17 +141,21 @@ struct GymNo {   // «не, качалка — это не моё…»: she take
 };
 using GymOffer = std::variant<GymYes, GymNo>;
 
-// «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara counts the prices for him
-struct GymHalfYear {   // «полгода»: six months ahead, the first plan of his for half a year; later it stands in the way of
-                       // the move («одиночество» quotes it, 09_not_two_days) and Yara's Saturday 10:00 pings him on it
-    static constexpr Delta delta { .papikOpenToWorld = +1 };
+// «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara brought him to HER gym, her
+// mornings; the pass says whether he moves in or stays a guest (owner 2026-12-07)
+struct GymHalfYear {   // «полгода»: he signs up for her mornings, a step towards her and towards staying here; she is glad
+                       // («полгода я тебя пинаю»). Later it stands in the way of the move: «одиночество» is stronger for it
+                       // (aloneFoe) and quotes it (09_not_two_days); Yara's Saturday 10:00 pings him on it
+    static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
 };
-struct GymOneOff {   // «разовое»: one visit, no promise he is not sure to keep; she respects it («честно»), and on
-                     // Thursday he buys another one himself
+struct GymOneOff {};   // «разовое»: a polite guest, a tourist («как знаешь», dry); no bond for a promise not given, it comes
+                       // with the deed: on Thursday he comes back and buys another one himself (GymCameBack)
+using GymPass = std::variant<GymHalfYear, GymOneOff>;
+struct GymCameBack {   // Thursday after «разовое»: back on his own, another one-off at the door («упёртый»). Not a choice: the
+                       // slower way to her, she believes deeds, not passes
     static constexpr Delta delta { .papikBondToYara = +1 };
 };
-using GymPass = std::variant<GymHalfYear, GymOneOff>;
 // Thursday, between the sets: her garage, her mum and the law school, then «а ты? ты вообще чем живёшь?»
 struct GymHonest {   // «работаю из дома… больше всего говорю с программой. сам написал»: he says it to somebody alive
     static constexpr Delta delta { .papikOpenToWorld = +1 };
@@ -229,8 +233,13 @@ using MoveTalk = std::variant<MoveStep, MoveNotNow>;
 inline constexpr kn::clicks::Foe MOVE { .hp = 3900 };          // made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
 inline constexpr kn::clicks::Foe ALONE { .hp = 50'000 };       // made for 15 strength (the least with the workshop): nobody without a program, ~50 clicks a second
 inline constexpr kn::clicks::Foe ALONE_HOME { .hp = 43'000 };  // the same wall for 13 (no workshop: START + MOSCOW), overpowered on purpose too (Q7)
-/// «одиночество» as strong as the road he comes by (story/tests/ClickerTest.cpp): the workshop gave him strength, home did not.
-constexpr kn::clicks::Foe aloneFoe(bool workshop) { return workshop ? ALONE : ALONE_HOME; }
+inline constexpr kn::clicks::Foe ALONE_HALF_YEAR { .hp = 67'500 };   // ALONE +35% after «полгода» (GymHalfYear): her mornings paid ahead hold him here; at his 17 even the 50-a-second program loses, ~58 a second wins
+/// «одиночество» as strong as the road he comes by (story/tests/ClickerTest.cpp): the workshop gave him strength, home did
+/// not; six months of Yara's mornings paid ahead (only on the workshop road: her gym needs her call) give it more to hold on to.
+inline kn::clicks::Foe aloneFoe(const Ledger& L) {
+    if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) return ALONE_HALF_YEAR;
+    return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) ? ALONE : ALONE_HOME;
+}
 struct MoveBeaten {   // «переезд» down: stronger for it, as after every win
     static constexpr int strength = Strength::MOSCOW;
 };

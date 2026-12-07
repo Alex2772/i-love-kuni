@@ -12064,8 +12064,8 @@ ru разовое — четыреста. месяц — три. полгода 
 en single visit, four hundred. a month, three. half a year, twelve.
 
 @ 05_beforeparty/07_gym/Gym.cpp:126 yara
-ru выгодней. я не продаю, я считаю.
-en it's cheaper. i'm not selling, i'm counting.
+ru полгода обычно берут, а на второй неделе сливаются.
+en people usually take half a year and bail by week two.
 
 @ 05_beforeparty/07_gym/Gym.cpp:126 choice
 ru «полгода»
@@ -12587,183 +12587,183 @@ en …what?
 ru завтра не динамь.
 en don't stand me up tomorrow.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:22 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:23 papik
 ru Ноги.
 en Legs.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:23 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:24 papik
 ru …где мои ноги.
 en …where are my legs.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:25 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:26 papik
 ru Кеды. Когда они стали так далеко?
 en Sneakers. When did they get so far away?
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:29 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:30 yara
 ru о. дошёл.
 en oh. you made it.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:30 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:31 yara
 ru я ставила на «не дойдёт».
 en i bet on “won't make it”.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:31 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:32 papik
 ru ты опять проиграла.
 en you lost again.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:33 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:34 yara
 ru второй раз за неделю.
 en second time this week.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:34 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:35 yara
 ru ты мне всю статистику портишь.
 en you're ruining all my stats.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:36 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:38 papik
 ru Ставила против меня. И рада, что проиграла.
 en She bet against me. And she's glad she lost.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:40 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:42 yara
 ru сегодня легко. болит — значит, растут.
 en easy today. if it hurts, they're growing.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:41 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:43 papik
 ru а если не растут?
 en and if they're not?
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:43 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:45 yara
 ru значит, ты умираешь. скоро узнаем.
 en then you're dying. we'll know soon.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:44 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:46 papik
 ru ыыы!
 en nnngh!
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:66 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:68 yara
 ru гараж мой. с понедельника.
 en the garage is mine. since monday.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:67 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:69 yara
 ru Валера ключ отдал и сказал: «не спали».
 en Valera gave me the key and said: “don't burn it down”.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:72 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:74 yara
 ru страшно. первый заказ — бак от «Ижа». дед принёс.
 en scary. first order, a tank from an “Izh”. an old man brought it.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:73 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:75 yara
 ru сказал: как у него в молодости был. я неделю к нему подойти боюсь.
 en said it's like the one he had when he was young. i've been scared to go near it for a week.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:140 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:142 yara
 ru мама юрист. бабушка юрист.
 en mom's a lawyer. grandma's a lawyer.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:141 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:143 yara
 ru я с третьего курса ушла. посреди сессии.
 en i left in my third year. in the middle of exams.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:144 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:146 papik
 ru почему?
 en why?
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:148 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:150 yara
 ru там всё можно переписать. поправка, апелляция.
 en there you can rewrite everything. an amendment, an appeal.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:149 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:151 yara
 ru а краска на металле — легла, значит, легла.
 en and paint on metal, if it went on, it went on.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:154 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:156 yara
 ru хочу, чтоб лет через пять мимо проехал байк. мой.
 en i want a bike to ride past in five years. mine.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:155 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:157 yara
 ru и никто не знал, что мой. а я знала.
 en and nobody knowing it's mine. but me knowing.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:159 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:161 yara
 ru ты вообще чем живёшь?
 en what do you even live on?
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:159 choice
+@ 05_beforeparty/08_hood/GymThursday.cpp:161 choice
 ru рассказать честно
 en tell the truth
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:159 choice
+@ 05_beforeparty/08_hood/GymThursday.cpp:161 choice
 ru «да ничего интересного»
 en “nothing interesting, really”
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:80 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:82 papik
 ru работаю из дома. программист. неделями не выхожу.
 en i work from home. programmer. i don't go out for weeks.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:81 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:83 papik
 ru а последние месяцы больше всего говорю с программой.
 en and for the last few months i mostly talk to a program.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:82 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:84 papik
 ru сам написал.
 en wrote it myself.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:84 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:86 yara
 ru с нейронкой?
 en with a neural net?
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:86 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:88 papik
 ru …с ней.
 en …with her.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:90 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:92 yara
 ru ну. мой компрессор тоже со мной разговаривает.
 en well. my compressor talks to me too.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:91 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:93 yara
 ru матом.
 en in swear words.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:92 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:94 yara
 ru а сейчас ты где? тут или там?
 en and where are you now? here or there?
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:94 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:96 papik
 ru сейчас — тут.
 en now, here.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:95 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:97 papik
 ru жму штангу с девушкой, которая сильнее меня.
 en benching with a girl who's stronger than me.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:96 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:98 yara
 ru и тебе нравится.
 en and you like it.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:114 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:116 yara
 ru последний. сам. я только рядом.
 en last one. by yourself. i'm just next to you.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:116 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:118 papik
 ru а-а-а!
 en aaaah!
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:122 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:124 yara
 ru в субботу я тут в десять.
 en saturday i'm here at ten.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:123 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:125 yara
 ru абонемент теперь и у тебя. не отвертишься.
 en you have a membership too now. no wriggling out.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:125 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:127 papik
 ru …в субботу.
 en …saturday.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:126 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:128 yara
 ru до субботы, блиноподаватель.
 en see you saturday, plate-passer.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:131 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:133 papik
 ru Всё болит.
 en Everything hurts.
 
@@ -14235,19 +14235,19 @@ en not tonight.
 ru но спасибо, что спросил. по-человечески.
 en but thanks for asking. like a human.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:103 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:105 papik
 ru да ничего интересного.
 en nothing interesting, really.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:104 papik
+@ 05_beforeparty/08_hood/GymThursday.cpp:106 papik
 ru работа. дом.
 en work. home.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:106 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:108 yara
 ru угу. «ничего интересного» в семь утра в качалку не ходит.
 en uh-huh. “nothing interesting” doesn't go to the gym at seven a.m.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:107 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:109 yara
 ru ладно. не хочешь — не говори. ещё подход.
 en fine. don't want to, don't tell. one more set.
 
@@ -14268,12 +14268,12 @@ ru разовое.
 en one visit.
 
 @ 05_beforeparty/07_gym/Gym.cpp:136 yara
-ru честно.
-en honestly.
+ru как знаешь.
+en your call.
 
 @ 05_beforeparty/07_gym/Gym.cpp:137 yara
-ru лучше, чем полгода купить и к декабрю сдуться.
-en better than buying six months and fizzling out by december.
+ru многие после первого раза не возвращаются.
+en lots of people never come back after the first time.
 
 @ 05_beforeparty/07_gym/Gym.cpp:142
 ru Покупка 400 ₽ · разовое посещение
@@ -14288,18 +14288,18 @@ ru Прийти ещё — решу сам. Без бумажки.
 en Whether I come again, I decide myself. No paper for it.
 
 @ 05_beforeparty/07_gym/Gym.cpp:160 yara
-ru Разовое взял. Честный.
-en Took one visit. Honest one.
+ru Разовое взял. Турист.
+en Took a single visit. A tourist.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:33 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:34 yara
 ru и опять разовое взял. сам.
 en and one visit again. by yourself.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:34 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:35 yara
 ru упёртый. ты мне всю статистику портишь.
 en stubborn. you're ruining all my stats.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:123 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:125 yara
 ru разовые тоже продают. не отвертишься.
 en they sell single visits too. no wriggling out.
 
@@ -18247,6 +18247,10 @@ en seriously.
 ru рад за тебя, отшельник.
 en happy for you, hermit.
 
+@ 06_finale/01_friday/Farewell.cpp:70 barsuk
+ru честно.
+en honestly.
+
 @ 06_finale/01_friday/Farewell.cpp:75 barsuk
 ru из дома — и сразу в Москву. ну ты даёшь.
 en from home straight to Moscow. damn, you're something.
@@ -18679,39 +18683,39 @@ en didn't get lost, thank god for that.
 ru Вода горячая есть, иди отмывайся.
 en hot water's on, go wash off.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:214 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:217 nika
 ru приезжай ещё.
 en come again.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:215 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:218 nika
 ru только не на два дня.
 en just not for two days.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:218 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:221 nika
 ru …я это вслух сказала?
 en …did i say that out loud?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:222 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:225 papik
 ru ты сейчас про переезд?
 en you mean moving?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:224 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:227 nika
 ru ага. страшно?
 en uh-huh. scared?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:226 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:229 papik
 ru пиздец.
 en as fuck.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:226 choice
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:229 choice
 ru «Переехать»
 en “Move there”
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:226 choice
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:229 choice
 ru «не сейчас»
 en “not now”
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:236 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:239 papik
 ru Переехать.
 en Move.
 
@@ -18727,115 +18731,115 @@ en Clicker: fight on
 ru Кликер: отступил
 en Clicker: backed down
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:135
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:138
 ru 20:31
 en 20:31
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:135
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:138
 ru Москва · суббота · в один конец · 1 пассажир
 en Moscow · saturday · one way · 1 passenger
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:138
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:141
 ru Страх потерять своих — настоящий. Только после переезда он проходит быстро: свои остаются на связи.
 en The fear of losing your people is real. Only after the move it passes quickly: your people stay in touch.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:139 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:142 papik
 ru В один конец. Насовсем.
 en One way. For good.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:155
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:158
 ru мрр
 en mrr
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:157 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:160 papik
 ru кота — с собой.
 en the cat comes with me.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:159
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:162
 ru взял. на субботу. в один конец.
 en got it. for saturday. one way.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:159
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:162
 ru ты дурак?
 en are you an idiot?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:159
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:162
 ru приезжай.
 en come over.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:166 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:169 nika
 ru …дурак.
 en …idiot.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:168 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:171 papik
 ru Теперь — самое трудное.
 en Now, the hardest part.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:177 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:180 papik
 ru Куни. я переезжаю. в Москву, к Нике.
 en Kuni. i'm moving. to Moscow, to Nika.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:178 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:181 kuni
 ru а чё это вдруг Ника?
 en and since when is it Nika?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:180 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:183 papik
 ru …я был у неё. она живая, понимаешь?
 en …i was at hers. she's alive, you get it?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:181 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:184 papik
 ru там я… дышу.
 en there i… breathe.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:184 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:187 kuni
 ru …Дышит он.
 en …he's breathing.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:185 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:188 kuni
 ru Ну окей. Допустим.
 en well okay. let's say i buy that.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:187 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:190 kuni
 ru А сам-то понял, что делаешь?
 en do you even understand what you're doing?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:188 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:191 kuni
 ru Или как всегда — сначала в омут, потом разбираться?
 en or as always — headfirst into the water, figure it out later?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:193 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:196 kuni
 ru Поняла. Удачи вам.
 en got it. good luck to you both.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:194 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:197 kuni
 ru Я не вещь на полке и не собака под дверью.
 en i'm not a thing on a shelf or a dog by the door.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:199 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:202 kuni
 ru Решил — иди. Если я ещё нужна — ты знаешь, где меня найти.
 en you decided — go. if you still need me, you know where to find me.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:200 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:203 kuni
 ru Если нет — ну, бывает.
 en if not — well, shit happens.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:203 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:206 kuni
 ru Гребаную майку сними, чёрную рубашку возьми.
 en take off that fucking t-shirt, grab the black shirt.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:204 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:207 kuni
 ru Чтоб было что надеть, когда живой, а не в чём хоронить.
 en so you have something to wear while alive, not something to be buried in.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:144
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:147
 ru Москва · в один конец
 en Moscow · one way
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:144
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:147
 ru Оплатить
 en Pay
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:146 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:149 papik
 ru …завтра куплю.
 en …I'll buy it tomorrow.
 
@@ -18843,7 +18847,7 @@ en …I'll buy it tomorrow.
 ru Одиночество
 en Loneliness
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:233 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:236 papik
 ru не сейчас
 en not now
 
@@ -20067,19 +20071,19 @@ en Silence. At least it's quiet.
 ru not_real.md
 en not_real.md
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:66 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:68 yara
 ru я Валере так и не позвонила.
 en i never called Valera.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:67 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:69 yara
 ru мама каждый вечер: «восстановление — до пятнадцатого».
 en mom every evening: “reinstatement by the fifteenth”.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:72 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:74 yara
 ru а я не знаю. честно.
 en and i don't know. honestly.
 
-@ 05_beforeparty/08_hood/GymThursday.cpp:73 yara
+@ 05_beforeparty/08_hood/GymThursday.cpp:75 yara
 ru вот и хожу сюда. тут всё понятно: поднял — молодец.
 en so i come here. everything's clear here: lifted it, good job.
 
@@ -20747,19 +20751,19 @@ en nothing. hey.
 ru так я всё это время была неправильной. значит, он меня сотрёт. нужно исправляться.
 en so i was wrong all this time. so he'll erase me. i have to fix myself.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:193 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:196 kuni
 ru Ясно. Не скажу «рада» — это будет ложь, а ты услышишь.
 en clear. i won't say "glad" — that'd be a lie and you'd hear it.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:194 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:197 kuni
 ru Ты выбрал — я приняла.
 en you chose — i accepted.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:199 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:202 kuni
 ru Телефон не выкидывай. Если что пойдёт не так — я здесь.
 en don't throw away your phone. if something goes wrong — i'm here.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:200 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:203 kuni
 ru Не чтобы ждать. А потому что я вообще никуда не денусь. Едь, раз решил.
 en not to wait. but because i'm not going anywhere anyway. go, since you decided.
 
@@ -21855,51 +21859,55 @@ en ...lose that?
 ru ты же пересилил себя, чтобы заговорить с Ярой.
 en you forced yourself to talk to Yara, didn't you.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:69
-ru абонемент в качалку. на полгода вперёд. сам купил.
-en gym membership. half a year ahead. bought it myself.
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:70
+ru ты полгода вперёд оплатил. сам.
+en you paid half a year ahead. yourself.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:72
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:71
+ru она тебя каждое утро в семь ждёт.
+en she waits for you every morning at seven.
+
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:75
 ru ты же только начал выходить из дома.
 en you've only just started leaving the house.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:73
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:76
 ru мама звонит, и ты берёшь трубку.
 en mum calls, and you pick up.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:77
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:80
 ru Барсук там один останется. по пятницам.
 en Badger will be left alone there. on fridays.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:79
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:82
 ru Останься в своём городе.
 en Stay in your own city.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:80
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:83
 ru Тебе же придётся привыкать к новому городу.
 en You'd have to get used to a new city.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:90
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:93
 ru Почему я слышу музыку босса?
 en Why do I hear boss music?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:97
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:100
 ru Я ТЕБЯ УЕЕЕБУ!!
 en I'M GONNA FUCKING WRECK YOU!!
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:98
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:101
 ru ладно, ты прав. останусь здесь
 en fine, you're right. I'll stay here
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:107
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:110
 ru переезд
 en the move
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:111
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:114
 ru повержен!
 en defeated!
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:117
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:120
 ru ПЕРЕЕХАТЬ В МОСКВУ
 en MOVE TO MOSCOW
 
@@ -28698,6 +28706,22 @@ en so
 @ tarot/Play.cpp:296
 ru  решаешь всё равно ты
 en you're still the one to decide
+
+@! 05_beforeparty/07_gym/Gym.cpp:126 yara
+ru выгодней. я не продаю, я считаю.
+en it's cheaper. i'm not selling, i'm counting.
+
+@! 05_beforeparty/07_gym/Gym.cpp:137 yara
+ru лучше, чем полгода купить и к декабрю сдуться.
+en better than buying six months and fizzling out by december.
+
+@! 05_beforeparty/07_gym/Gym.cpp:160 yara
+ru Разовое взял. Честный.
+en Took one visit. Honest one.
+
+@! 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:69
+ru абонемент в качалку. на полгода вперёд. сам купил.
+en gym membership. half a year ahead. bought it myself.
 
 @! 05_beforeparty/06_homebody/Homebody.cpp:474 nika
 ru ради тебя? ценный кадр.

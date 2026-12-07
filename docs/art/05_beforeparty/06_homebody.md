@@ -309,7 +309,7 @@
 - avoid: 0.30 0.10 0.30 0.35
 - barsuk: 0.43 0.30
 
-### 06_homebody/yard_answer_e1
+### yard_answer_e1
 Папик смотрит в песок, маленькая честная улыбка.
 - purpose: честный ответ: спали рядом, в одежде
 - gen: closeup yard_swings 0.4044 0.3128 0.5 0.559
@@ -321,7 +321,7 @@
 - avoid: 0.44 0.14 0.18 0.24
 - papik: 0.53 0.25
 
-### 06_homebody/yard_answer
+### yard_answer
 Быстрая правка (2026-12-07): make him a sad smile
 - purpose: честный ответ: спали рядом, в одежде
 - world: irl

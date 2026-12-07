@@ -83,7 +83,7 @@ Scene<> firstSets() {
     panel({ .rect = { 0, 0.4f, 0.5f, 0.6f }, .bg = img::gym::hands_elbows, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "локти вниз. колени — наружу.", .at = Point { 0.375f, 0.175f }, .width = 0.5f, .tailAt = Point { 0, 0.175f } });
     co_await yara(Say { .text = "ты не стену красишь.", .at = Point { 0.32f, 0.475f }, .join = true, .width = 0.46f, .tailAt = Point { 0.4125f, 0.225f } });
-    co_await papik(Say { .text = "Тот же голос. Как тогда, у капота.", .kind = BubbleKind::THOUGHT, .at = Point { 0.28f, 0.8f }, .width = 0.5f, .noTail = true });
+    co_await papik(Say { .text = "Тот же голос. Как тогда, у капота.", .kind = BubbleKind::THOUGHT, .at = Point { 0.28f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.62f, 0.62f } });   // the trail to his back: no face in this frame
 }
 
 /// Wednesday: she shows how (from behind, he in the mirror), the plates he carries for her, his tiny weight, flat on the bench.

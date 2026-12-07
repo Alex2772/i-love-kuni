@@ -149,7 +149,7 @@ Scene<> barsukAtTheDoor() {
     co_await barsuk(Say { .text = "ты всегда работаешь.", .at = Point { 0.775f, 0.2f }, .width = 0.45f, .tailAt = Point { 0.45f, 0.4125f } });
     co_await barsuk(Say { .text = "одевайся.", .at = Point { 0.3f, 0.85f }, .width = 0.4f, .tailAt = Point { 0.3625f, 0.6625f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::door_phone, .focus = { 0.4813f, 0.4567f }, .zoom = 1.3458f });
-    screen(screens7::phone("19:14", {})); screenArea(Rect { 0.386f, 0.2472f, 0.23f, 0.4998f });
+    screen(screens7::phone("17:40", {})); screenArea(Rect { 0.386f, 0.2472f, 0.23f, 0.4998f });   // 17:40: the pink sunset on the street; at 19:14 mid-October it is dark (r10, the author 2026-12-07)
     co_await barsuk(Say { .text = "и телефон оставь.", .at = Point { 0.85f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.675f, 0.025f } });
     co_await papik(Say { .text = "…я на связи должен быть.", .at = Point { 0.85f, 0.475f }, .width = 0.22f, .tailAt = Point { 0.3f, 1.05f } });
     co_await barsuk(Say { .text = "ладно. отшельник.", .at = Point { 0.15f, 0.85f }, .width = 0.2f, .tailAt = Point { 0.025f, 0.7125f } });

@@ -33,6 +33,7 @@ KN_IMAGE(guide_hands);         // the second coat: her hand over his on the gun
 KN_IMAGE(clear_coat);          // the last coat
 KN_IMAGE(reveal);              // the glossy hood, both silent
 KN_IMAGE(handprint);           // her painted palm on his shoulder
+KN_IMAGE(handprint_close);     // her grin up close: «не отстирается. носи.»
 KN_IMAGE(gun_wash);            // she rinses the gun, he wipes his hands: «сутки не трогать»
 KN_IMAGE(lock_up);             // the shutter's padlock at night: «в субботу?»
 KN_IMAGE(sink_hands);          // at home, the water runs pink

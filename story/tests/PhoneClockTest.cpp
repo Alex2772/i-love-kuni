@@ -63,7 +63,8 @@ const std::set<std::string> DEBT = {
 enum class Light { LIGHT, DARK, EITHER };
 
 constexpr Light lightOf(int hour) {
-    if (hour >= 6 && hour < 18) return Light::LIGHT;
+    // the book runs in October: by 17 the Moscow sky is going pink and it is dark at 18 (the walk at 17:40, r10)
+    if (hour >= 6 && hour < 17) return Light::LIGHT;
     if (hour >= 21 || hour < 5) return Light::DARK;
     return Light::EITHER;
 }

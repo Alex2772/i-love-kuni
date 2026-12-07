@@ -24,10 +24,18 @@ Scene<> irinaPie(const Ledger& L, bool metIrina) {
     co_await sfx("дзынь-", Point { 0.84f, 0.16f });   // over the threshold, read first
     co_await sfx("дон!", Point { 0.3f, 0.2f });   // left, over the wall: next to «дзынь-» the two words lay on each other
     // Kuni opens: from behind her, Irina on the threshold with the pie. Kuni meets her with the joke she had ready
-    panel({ .rect = { 0, 0.32f, 1, 0.68f }, .bg = img::crisis::irina_pie, .focus = { 0.5f, 0.5f } });
     // never met her when he stayed home in chapter 5 (02_world/02_workshop/Morning.cpp): only her photo in 01_meeting/03_list/Sister.cpp
-    co_await kuni(Say { .text = metIrina ? "ирина! я тебя помню. ты тогда спросила, кто я такая." : "сестра твоя. приехала, бля, с пирогом.", .at = Point { 0.14f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.3125f, 0.35f } });
-    co_await kuni(Say { .text = metIrina ? "до сих пор не знаю. но пирог давай." : "а ты сидишь как сыч и даже не открываешь.", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.14f, 0.3f } });
+    if (metIrina) {
+        panel({ .rect = { 0, 0.32f, 1, 0.68f }, .bg = img::crisis::irina_pie, .focus = { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = "ирина! я тебя помню. ты тогда спросила, кто я такая.", .at = Point { 0.14f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.3125f, 0.35f } });
+        co_await kuni(Say { .text = "до сих пор не знаю. но пирог давай.", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.14f, 0.3f } });
+    } else {
+        // to him, upstairs: she turns back into the house. With her looking at Irina (irina_pie) two r10 readers of four
+        // took «сестра твоя…» as said to Irina (2026-12-07)
+        panel({ .rect = { 0, 0.32f, 1, 0.68f }, .bg = img::crisis::irina_pie_call, .focus = { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = "сестра твоя. приехала, бля, с пирогом.", .at = Point { 0.13f, 0.14f }, .width = 0.22f, .tailAt = Point { 0.25f, 0.36f } });   // to her mouth, short of her cheek
+        co_await kuni(Say { .text = "а ты сидишь как сыч и даже не открываешь.", .at = Point { 0.14f, 0.62f }, .join = true, .width = 0.22f, .tailAt = Point { 0.13f, 0.14f } });
+    }
 
     // the pie is in Kuni's hands now; he came out on the stairs. All three in one frame, then up close
     page();

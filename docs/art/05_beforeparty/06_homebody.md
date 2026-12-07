@@ -329,7 +329,7 @@
 - shows: он смотрит в песок, улыбается
 - avoid: 0.44 0.14 0.18 0.24
 - papik: 0.53 0.25
-- gen: edit 06_homebody/yard_answer_e1
+- gen: edit yard_answer_e1
 - prompt: {QUICK_EDIT} make him a sad smile
 
 ### walk_stop

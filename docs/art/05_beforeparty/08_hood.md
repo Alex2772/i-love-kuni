@@ -285,6 +285,15 @@
 - shows: вишнёвый отпечаток ладони на его чёрной рубашке (одежда); она смеётся, он возмущён
 - time: evening
 
+### handprint_close
+Крупный план `handprint` для 05_beforeparty/08_hood/Hood.cpp:358: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+- gen: closeup handprint 0.4654 0.0907 0.5090 0.4185
+- time: evening
+- world: house
+- avoid: 0.225 0.000 0.432 0.978
+- prompt: the same as the first image.
+- irina: 0.47 0.48
+
 ### gun_wash
 - purpose: уборка: она промывает пистолет, он оттирает руки тряпкой; капот блестит сзади; «сутки не трогать»
 - needs: handprint

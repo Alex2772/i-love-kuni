@@ -24,6 +24,8 @@ KN_IMAGE(fence_repeat);     // Kuni sits by the door hugging her knees (the pose
 KN_IMAGE(hall_standoff);    // the Assistant vs him, Kuni behind his back (the v3 file still shows the Second: regenerate)
 KN_IMAGE(irina_pie);        // 6.2 (witnessWorld): Kuni opens the front door, Irina on the threshold with a pie
 KN_IMAGE(irina_pie_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(irina_pie_call);   // Kuni turned back into the house: «сестра твоя…» is to him (r10)
+KN_IMAGE(irina_pie_call_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(irina_pie_close1);        // her hand on the handle as the bell rings
 KN_IMAGE(irina_pie_close1_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(irina_hall);       // Irina in the hall, Kuni with the pie, him tired on the stairs

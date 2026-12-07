@@ -341,19 +341,22 @@ Scene<> hoodDone(const Ch7Result& ch7) {
     co_await papik(Say { .text = "ну вот.", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.45f, 0.35f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::hood::reveal, .focus = { 0.4f, 0.3f }, .zoom = 1.5f });
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::hood::reveal, .focus = { 0.4f, 0.3f }, .zoom = 1.5f });
     co_await irina(Say { .text = "и суббот не будет.", .at = Point { 0.84f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.55f, 0.3f } });
     if (kept) {
         co_await papik(Say { .text = "будут. просто так. я ж сказал.", .at = Point { 0.15f, 0.8f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.4f } });
     } else {
         co_await papik(Say { .text = "будут. там машины ещё на три года.", .at = Point { 0.15f, 0.8f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.4f } });
     }
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::hood::handprint, .focus = { 0.5f, 0.55f } });
+    panel({ .rect = { 0, 0.4f, 1, 0.36f }, .bg = img::hood::handprint, .focus = { 0.5f, 0.5f } });
     co_await sfx("хлоп", Point { 0.1f, 0.4f });   // beside his shoulder, off his face and off the print
-    co_await irina(Say { .text = "это тебе. на память.", .at = Point { 0.86f, 0.14f }, .width = 0.2f, .tailAt = Point { 0.72f, 0.32f } });
-    co_await irina(Say { .text = "не отстирается. носи.", .at = Point { 0.86f, 0.8f }, .join = true, .width = 0.2f, .tailAt = Point { 0.86f, 0.14f } });
-    // his protest comes late, bottom left, under the print: the reader sees the hand first
-    co_await papik(Say { .text = "ир! рубашка!", .kind = BubbleKind::SHOUT, .at = Point { 0.2f, 0.85f }, .width = 0.22f, .tailAt = Point { 0.3f, 0.6f } });
+    co_await irina(Say { .text = "это тебе. на память.", .at = Point { 0.86f, 0.16f }, .width = 0.2f, .tailAt = Point { 0.72f, 0.32f } });
+    // his protest bottom left, under the print: the reader sees the hand first
+    co_await papik(Say { .text = "ир! рубашка!", .kind = BubbleKind::SHOUT, .at = Point { 0.2f, 0.8f }, .width = 0.22f, .tailAt = Point { 0.3f, 0.6f } });
+    // her answer to his shout, her grin up close: in one panel «не отстирается» stood right of his shout and was read
+    // before it (r10 paw reader, the author 2026-12-07)
+    panel({ .rect = { 0, 0.76f, 1, 0.24f }, .bg = img::hood::handprint_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });
+    co_await irina(Say { .text = "не отстирается. носи.", .at = Point { 0.82f, 0.45f }, .width = 0.24f, .tailAt = Point { 0.64f, 0.6f } });   // on the empty wall right of her, the tail to her mouth: her slap and his shoulder are on the left
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::gun_wash, .focus = { 0.5f, 0.5f } });

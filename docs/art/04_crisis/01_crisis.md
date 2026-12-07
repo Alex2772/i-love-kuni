@@ -142,6 +142,26 @@ POV Куни, ночь после главы 6. Ванная из интерлю
 - irina: 0.62 0.25
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
+### irina_pie_call
+6.2, Ирина у них впервые (`!metIrina`): Куня, держа дверь, оборачивается назад в дом и кричит ему наверх «сестра твоя.
+приехала, бля, с пирогом.» Читатели r10 (2 из 4) приняли эти слова за сказанные Ирине: в `irina_pie` Куня смотрит на неё.
+- purpose: Куня кричит в дом, ему, а не Ирине
+- gen: edit irina_pie
+- world: house
+- time: day
+- irina: 0.62 0.25
+- kuni: 0.22 0.30
+- prompt: {EDIT_STYLE} The catgirl on the left keeps her right hand on the door handle, but she has turned her head and shoulders back over her left shoulder, away from the door, towards the inside of the house (towards the viewer and up the stairs, off-frame on the left): now her face is visible in three-quarter view, her mouth wide open, calling loudly into the house, eyebrows raised in a mocking grin, ears up. Irina in the doorway stays exactly the same, looking at the catgirl with the pie. Everything else stays exactly the same.
+
+### irina_pie_call_pink
+- frozen: gemini turned her back to Irina twice on the pink edit; the hair ends recoloured by hand from irina_pie_call (2026-12-07)
+- gen: edit irina_pie_call
+- world: house
+- time: day
+- irina: 0.62 0.25
+- kuni: 0.22 0.30
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Her pose stays EXACTLY as in the image: her head turned back over her shoulder towards the viewer, her face and open mouth seen in three-quarter view, NOT towards the woman in the doorway. Everything else stays exactly the same.
+
 ### irina_pie_close1
 Крупный план из `irina_pie`: звонок в дверь, рука Куни на ручке, дверь открывается (он не встал).
 - purpose: звонок, и открывает Куня, а не он

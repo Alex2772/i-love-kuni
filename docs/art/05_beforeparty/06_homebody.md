@@ -309,10 +309,10 @@
 - avoid: 0.30 0.10 0.30 0.35
 - barsuk: 0.43 0.30
 
-### yard_answer
+### 06_homebody/yard_answer_e1
 Папик смотрит в песок, маленькая честная улыбка.
 - purpose: честный ответ: спали рядом, в одежде
-- gen: ref, 1216x832
+- gen: closeup yard_swings 0.4044 0.3128 0.5 0.559
 - world: irl
 - time: night
 - refs: yard_swings docs/characters/owner/papik-irl-out.png docs/characters/owner/papik.png
@@ -320,6 +320,17 @@
 - shows: он смотрит в песок, улыбается
 - avoid: 0.44 0.14 0.18 0.24
 - papik: 0.53 0.25
+
+### 06_homebody/yard_answer
+Быстрая правка (2026-12-07): make him a sad smile
+- purpose: честный ответ: спали рядом, в одежде
+- world: irl
+- time: night
+- shows: он смотрит в песок, улыбается
+- avoid: 0.44 0.14 0.18 0.24
+- papik: 0.53 0.25
+- gen: edit 06_homebody/yard_answer_e1
+- prompt: {QUICK_EDIT} make him a sad smile
 
 ### walk_stop
 Снова улица: Барсук впереди останавливается под фонарём и оборачивается, руки так и сцеплены сзади. Серьёзный.
@@ -413,17 +424,6 @@
 - avoid: 0.38 0.08 0.24 0.35; 0.60 0.72 0.13 0.18
 - nika: 0.49 0.27
 
-### nika_cam_wed
-Среда: тот же кадр её камеры, но на столе ДВЕ кружки — зелёная и синяя (как на кухне «Не на два дня»); она улыбается и смотрит в сторону.
-- purpose: вторая кружка; никто про неё не говорит
-- gen: edit nika_cam_mon
-- world: irl
-- time: night
-- refs: 05_beforeparty/09_not_two_days/nika_kitchen_mum
-- prompt: {EDIT_STYLE} {KAWAII7} The same kitchen, the same camera, the same night light, two days later. Change: on the table on the right, next to her green mug with the chipped handle, now stands a SECOND mug, the blue mug of the second image, close beside the green one, as if poured for someone. The girl no longer looks into the camera: her face is turned a little aside, to the left, looking away, a soft private smile, a faint blush, her fingers playing with a strand of her hair. Same hair, hoodie, headphones. {HANDS} {NOTEXT}
-- shows: две кружки; она смотрит в сторону и улыбается
-- avoid: 0.38 0.08 0.24 0.35; 0.60 0.70 0.25 0.20
-- nika: 0.49 0.27
 ### nika_cam_tue_close
 Крупно она же во вторник ночью: щека на ладони, сонная улыбка, пижама.
 - purpose: «ценный кадр. передай ему спасибо.», «спасибо, что набрал.» — конец созвона ближе к её лицу (третья страница созвона, другой кадр)
@@ -448,6 +448,17 @@
 - avoid: 0.30 0.10 0.40 0.60
 - nika: 0.50 0.35
 
+### nika_cam_wed
+Среда: тот же кадр её камеры, но на столе ДВЕ кружки — зелёная и синяя (как на кухне «Не на два дня»); она улыбается и смотрит в сторону.
+- purpose: вторая кружка; никто про неё не говорит
+- gen: edit nika_cam_mon
+- world: irl
+- time: night
+- refs: 05_beforeparty/09_not_two_days/nika_kitchen_mum
+- prompt: {EDIT_STYLE} {KAWAII7} The same kitchen, the same camera, the same night light, two days later. Change: on the table on the right, next to her green mug with the chipped handle, now stands a SECOND mug, the blue mug of the second image, close beside the green one, as if poured for someone. The girl no longer looks into the camera: her face is turned a little aside, to the left, looking away, a soft private smile, a faint blush, her fingers playing with a strand of her hair. Same hair, hoodie, headphones. {HANDS} {NOTEXT}
+- shows: две кружки; она смотрит в сторону и улыбается
+- avoid: 0.38 0.08 0.24 0.35; 0.60 0.70 0.25 0.20
+- nika: 0.49 0.27
 
 ### nika_cam_mugs
 Крупно: две кружки на её столе. Немой кадр.

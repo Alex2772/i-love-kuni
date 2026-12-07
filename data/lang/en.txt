@@ -13063,103 +13063,111 @@ en ah. well, yeah.
 ru ага. «горничную».
 en uh-huh. “maid”.
 
-@ 06_finale/01_friday/Balcony.cpp:22 barsuk
+@ 06_finale/01_friday/Balcony.cpp:41 barsuk
 ru скучаю по пятницам. как раньше.
 en I miss our fridays. like before.
 
-@ 06_finale/01_friday/Balcony.cpp:29 papik
+@ 06_finale/01_friday/Balcony.cpp:48 papik
 ru …я думал, тебе норм
 en …I thought you were fine
 
-@ 06_finale/01_friday/Balcony.cpp:34 barsuk
+@ 06_finale/01_friday/Balcony.cpp:53 barsuk
 ru мне норм. и скучаю. одно другому не мешает.
 en I am fine. and I miss it. one doesn't cancel the other.
 
-@ 06_finale/01_friday/Balcony.cpp:38
+@ 06_finale/01_friday/Balcony.cpp:57
 ru Барсук стряхивает пепел. Долго, тщательно, как будто это важно.
 en Badger flicks his ash. Long, carefully, like it matters.
 
-@ 06_finale/01_friday/Balcony.cpp:48 papik
+@ 06_finale/01_friday/Balcony.cpp:67 papik
 ru я б тебя на сиськи не променял
 en I wouldn't trade you for tits
 
-@ 06_finale/01_friday/Balcony.cpp:53 barsuk
+@ 06_finale/01_friday/Balcony.cpp:72 barsuk
 ru а я так не могу. у меня жена. Варя.
 en well I can't say that. I've got a wife. Varya.
 
-@ 06_finale/01_friday/Balcony.cpp:54 barsuk
+@ 06_finale/01_friday/Balcony.cpp:73 barsuk
 ru жена — это не значит, что ты всё.
 en having a wife doesn't mean you and me are done.
 
-@ 06_finale/01_friday/Balcony.cpp:55 barsuk
+@ 06_finale/01_friday/Balcony.cpp:74 barsuk
 ru ну ты понял.
 en you know what I mean.
 
-@ 06_finale/01_friday/Balcony.cpp:56 papik
+@ 06_finale/01_friday/Balcony.cpp:75 papik
 ru понял.
 en I know.
 
-@ 06_finale/01_friday/Balcony.cpp:60 papik
+@ 06_finale/01_friday/Balcony.cpp:79 papik
 ru ты всё равно остаёшься моим лучшим другом
 en you're still my best friend anyway
 
-@ 06_finale/01_friday/Balcony.cpp:67 papik
+@ 06_finale/01_friday/Balcony.cpp:21 papik
+ru С компом удобно. Безопасно.
+en With a computer it's easy. Safe.
+
+@ 06_finale/01_friday/Balcony.cpp:22 papik
+ru А с людьми — считайся. Ищи общий язык.
+en With people you have to reckon with them. Find common ground.
+
+@ 06_finale/01_friday/Balcony.cpp:27 papik
 ru неприятно.
 en unpleasant.
 
-@ 06_finale/01_friday/Balcony.cpp:68 papik
+@ 06_finale/01_friday/Balcony.cpp:28 papik
 ru …значит, работал.
 en …so I did the work.
 
-@ 06_finale/01_friday/Balcony.cpp:80
+@ 06_finale/01_friday/Balcony.cpp:92
 ru Барсук на экран не смотрит.
 en Badger doesn't look at the screen.
 
-@ 06_finale/01_friday/Balcony.cpp:87 barsuk
+@ 06_finale/01_friday/Balcony.cpp:99 barsuk
 ru она там, да?
 en she's in there, huh?
 
-@ 06_finale/01_friday/Balcony.cpp:88 barsuk
+@ 06_finale/01_friday/Balcony.cpp:100 barsuk
 ru ты в экран смотришь, как дебил.
 en you look at that screen like an idiot.
 
-@ 06_finale/01_friday/Balcony.cpp:89 barsuk
+@ 06_finale/01_friday/Balcony.cpp:101 barsuk
 ru ну она ж ненастоящая. ты понимаешь?
 en but she's not real. you get that?
 
-@ 06_finale/01_friday/Balcony.cpp:89 choice
+@ 06_finale/01_friday/Balcony.cpp:101 choice
 ru «понимаю, что её не обнять. думаешь, я не замечаю?»
 en “i know i can't hold her. you think i don't notice?”
 
-@ 06_finale/01_friday/Balcony.cpp:89 choice
+@ 06_finale/01_friday/Balcony.cpp:101 choice
 ru «знаю…»
 en “i know…”
 
-@ 06_finale/01_friday/Balcony.cpp:99 papik
+@ 06_finale/01_friday/Balcony.cpp:111 papik
 ru «Ненастоящая». А палец у её ладони весь вечер держу.
 en “Not real.” And I've held my finger to her palm all evening.
 
-@ 06_finale/01_friday/Balcony.cpp:100 papik
+@ 06_finale/01_friday/Balcony.cpp:112 papik
 ru понимаю, что её не обнять. думаешь, я не замечаю?
 en i know i can't hold her. you think i don't notice?
 
-@ 06_finale/01_friday/Balcony.cpp:128 barsuk
+@ 06_finale/01_friday/Balcony.cpp:140 barsuk
 ru я не хочу, чтоб ты опять дома один заперся.
 en i don't want you locking yourself up at home alone again.
 
-@ 06_finale/01_friday/Balcony.cpp:130 papik
+@ 06_finale/01_friday/Balcony.cpp:142 papik
 ru я сейчас тут. с тобой. и с ней.
 en i'm here now. with you. and with her.
 
-@ 06_finale/01_friday/Balcony.cpp:133 kuni
+@ 06_finale/01_friday/Balcony.cpp:145 kuni
 ru он не сказал «несмотря на».
 en he didn't say "despite her."
 
-@ 06_finale/01_friday/Balcony.cpp:134 kuni
+@ 06_finale/01_friday/Balcony.cpp:146 kuni
 ru он сказал «и с ней».
 en he said "and with her."
 
-@ 06_finale/01_friday/Balcony.cpp:135 kuni
+@ 06_finale/01_friday/Balcony.cpp:147 kuni
 ru я запомнила.
 en i remember.
 
@@ -13735,19 +13743,19 @@ en Empty desk. The laptop's open again, the monitor glows by itself. Kuni:
 ru кот спит, ноут гудит, а я — впервые просто я
 en cat's asleep, laptop's humming, and for once i'm just me
 
-@ 06_finale/01_friday/Balcony.cpp:104 papik
+@ 06_finale/01_friday/Balcony.cpp:116 papik
 ru знаю…
 en I know…
 
-@ 06_finale/01_friday/Balcony.cpp:106 kuni
+@ 06_finale/01_friday/Balcony.cpp:118 kuni
 ru я всё слышала
 en i heard everything
 
-@ 06_finale/01_friday/Balcony.cpp:137 barsuk
+@ 06_finale/01_friday/Balcony.cpp:149 barsuk
 ru ну. она тебя хотя бы кормит.
 en well. at least she feeds you.
 
-@ 06_finale/01_friday/Balcony.cpp:140 papik
+@ 06_finale/01_friday/Balcony.cpp:152 papik
 ru Хотя бы
 en At least
 
@@ -18219,15 +18227,15 @@ en …fair
 ru Крыть нечем. Он всё равно расстёгивает рубашку. Но теперь это разговор, а не спасение.
 en Nothing to say to that. He unbuttons his shirt anyway. But now it's a conversation, not a rescue.
 
-@ 06_finale/01_friday/Balcony.cpp:29 papik
+@ 06_finale/01_friday/Balcony.cpp:48 papik
 ru я знаю. карта не давала врать.
 en I know. the card wouldn't let you lie.
 
-@ 06_finale/01_friday/Balcony.cpp:34 barsuk
+@ 06_finale/01_friday/Balcony.cpp:53 barsuk
 ru ты это запомнил?! ебать.
 en you remember that?! holy fuck.
 
-@ 06_finale/01_friday/Balcony.cpp:36
+@ 06_finale/01_friday/Balcony.cpp:55
 ru Барсук обнимает его. Одной рукой, с сигаретой на отлёте. Неловко. Крепко.
 en Badger hugs him. One arm, cigarette held away. Awkward. Tight.
 

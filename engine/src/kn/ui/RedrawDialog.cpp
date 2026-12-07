@@ -133,6 +133,8 @@ void keep(AOptional<AFuture<>>& slot, AFuture<> job) {
 }
 
 void setStatus(ALabel& label, AString text, bool error) {
+    // the red line under the dialog goes to the log too: the author missed one that was only on screen (2026-12-07)
+    if (error) ALogger::err(LOG_TAG) << text;
     label.setText(std::move(text));
     label.setCustomStyle({ FontSize { 9_pt }, TextColor { error ? AColor(0.75f, 0.1f, 0.1f) : AColor(0.2f, 0.2f, 0.2f) } });
     label.setVisibility(Visibility::VISIBLE);

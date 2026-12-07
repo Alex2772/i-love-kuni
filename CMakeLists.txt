@@ -9,7 +9,7 @@ option(BUILD_SHARED_LIBS "Build shared libs" OFF)
 option(AUIB_FORCE_PRECOMPILED "AUI.Boot: force precompiled dependencies" OFF)
 option(AUIB_NO_PRECOMPILED "AUI.Boot: disable precompiled dependencies" OFF)
 
-set(AUI_VERSION d66cf33c666e603723aea57d94f0db894fbfaf14)
+set(AUI_VERSION 153642ec888e16f7654ba19c9dce2daaaa17aff2)
 
 # Use AUI.Boot
 include(aui.boot.cmake)

@@ -36,8 +36,8 @@
 - purpose: где мы и когда: мастерская снаружи, день; Ирина уже на месте, у неё теперь каждый день суббота
 - gen: ref, 1216x832
 - world: house
-- refs: docs/locations/workshop/workshop.webp docs/characters/owner/papik-dream-full.png docs/characters/irina/irina-full.png
-- prompt: New panel for the same anime manga. {STYLE} A grey late-autumn DAY at the edge of a town: a row of brick workshop boxes with roll-up metal shutters, cracked asphalt with puddles and yellow leaves, bare birches and a low grey sky. One box on the right has its roll-up shutter raised: inside, exactly the airbrush workshop of the first image (the workbench, the grey hood on its paint stand, cold fluorescent light). In its opening stands a woman ({IRINA}; {IRINA_WORK}) with an airbrush in one hand, waving at him with the other, smiling. Seen from behind him, smaller in the frame on the left: {PAPIK}, walking towards her. {HANDS} {NOTEXT}
+- refs: 02_world/04_care/oka_aquarium docs/locations/workshop/workshop.webp docs/characters/owner/papik-dream-full.png docs/characters/irina/irina-full.png
+- prompt: New panel for the same anime manga. {STYLE} A grey late-autumn DAY. The place outside is exactly the exterior of the first image (keep the same building, the same big raised sectional door, the wet grey concrete yard, the chain-link fence, the parked cars far in the background, the overcast sky), but with NO painted car and no car in front of the door: only the empty wet concrete yard. Mirror the composition: the building with its big raised sectional door fills the RIGHT half of the frame, the open yard the LEFT half. Inside the door opening, exactly the airbrush workshop of the second image (the workbench, the grey hood on its paint stand, cold fluorescent light). EXACTLY TWO people in total and Irina appears ONCE only: in the door opening stands a woman ({IRINA}; {IRINA_WORK}) with an airbrush in one hand, waving at him with the other, smiling. Seen from behind him, in the left foreground, OUTSIDE on the wet yard, back to the camera, medium shot: {PAPIK} (the man of the third image), walking towards her across the yard. He is not inside the building. {HANDS} {NOTEXT}
 - avoid: 0.62 0.25 0.16 0.50; 0.20 0.35 0.15 0.50
 - time: day
 
@@ -47,7 +47,7 @@
 - gen: edit coop_day
 - world: house
 - refs: docs/characters/irina/irina-face.png docs/characters/owner/papik-dream-full.png
-- prompt: {EDIT_STYLE} Change it to a late-autumn EVENING: dark blue sky, a single street lamp with warm light, the roll-up shutter of the box on the right is now CLOSED and padlocked. He ({PAPIK}) now stands by the closed shutter, waiting, facing the camera. From the far end of the row walks the woman of the second image ({IRINA}), now in {IRINA_OFFICE}, a bunch of keys raised in her hand, tired, mouth open as she calls out to him. Keep the place, the row of boxes, the camera and the style. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} Change it to a late-autumn EVENING: dark blue sky, a single street lamp on a pole by the building with warm light, the big sectional door of the workshop building is now CLOSED and padlocked with a heavy padlock at its bottom edge. Keep the building, the yard, the chain-link fence and the parked cars exactly as in the first image (the oka_aquarium exterior), no painted car, no brick boxes. He ({PAPIK}) now stands by the closed door, waiting, facing the camera. From the far side of the yard walks the woman of the second image ({IRINA}), now in {IRINA_OFFICE}, a bunch of keys raised in her hand, tired, mouth open as she calls out to him. Keep the place, the camera and the style. {HANDS} {NOTEXT}
 - avoid: 0.55 0.25 0.15 0.50; 0.30 0.35 0.12 0.45
 - time: evening
 
@@ -65,9 +65,8 @@
 ### tank_close
 - purpose: крупно её руки и бак: заказ настоящий, руки в краске
 - needs: tank_day
-- gen: closeup tank_day 0.08 0.35 0.40 0.45
+- gen: closeup tank_day 0.0421 0.3269 0.4 0.45
 - world: house
-- prompt: Close-up of the same moment as the first image, only what is in it, nothing new: her hands with a small airbrush over the black motorcycle fuel tank with fresh thin orange flames, orange paint specks on her fingers, the burnt-orange sleeve rolled up. {HANDS} {NOTEXT}
 - time: day
 
 ### talk_day
@@ -96,8 +95,8 @@
 - needs: coop_evening
 - gen: ref, 1216x832
 - world: house
-- refs: coop_evening docs/characters/irina/irina-face.png docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} The same evening place and the same closed roll-up shutter as in the first image, closer. {IRINA} in {IRINA_OFFICE} crouches at the bottom of the shutter turning a key in a heavy padlock, her office bag slipping off her shoulder, tired, eyes half closed, a wry smile, saying something over her shoulder. {PAPIK} stands behind her, ready to lift the shutter. The street lamp light falls on them. {HANDS} {NOTEXT}
+- refs: coop_evening 02_world/04_care/oka_aquarium docs/characters/irina/irina-face.png docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} The same evening place and the same closed big sectional door as in the first image (the building style of the second image: grey corrugated metal and concrete, wet concrete yard, chain-link fence; no brick, no painted car), closer. {IRINA} in {IRINA_OFFICE} (the woman of the third image) crouches at the bottom of the door turning a key in a heavy padlock, her office bag slipping off her shoulder, tired, eyes half closed, a wry smile, saying something over her shoulder. {PAPIK} (the man of the fourth image) stands behind her, ready to lift the door. The street lamp light falls on them. {HANDS} {NOTEXT}
 - avoid: 0.15 0.15 0.25 0.40; 0.58 0.08 0.20 0.40
 - time: evening
 
@@ -310,7 +309,7 @@
 - gen: edit coop_evening
 - world: house
 - refs: docs/characters/irina/irina-full.png docs/characters/owner/papik-dream-full.png
-- prompt: {EDIT_STYLE} Change it to late NIGHT: black-blue sky, only the street lamp. In front of the closed roll-up shutter of the box on the right, the woman of the second image ({IRINA}; {IRINA_WORK} with a grey coat over it) crouches snapping the heavy padlock shut; the young man of the third image ({PAPIK}) stands next to her, a glossy dark-cherry handprint on the shoulder of his black shirt. Their breath is visible in the cold. Nobody else in the row. Keep the place, the row of boxes and the camera. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} Change it to late NIGHT: black-blue sky, only the street lamp. In front of the closed big sectional door of the workshop building, the woman of the second image ({IRINA}; {IRINA_WORK} with a grey coat over it) crouches snapping the heavy padlock shut; the young man of the third image ({PAPIK}) stands next to her, a glossy dark-cherry handprint on the shoulder of his black shirt. Their breath is visible in the cold. Nobody else around. Keep the place (the oka_aquarium exterior building, yard and fence, no painted car) and the camera. {HANDS} {NOTEXT}
 - avoid: 0.50 0.25 0.20 0.45; 0.72 0.25 0.18 0.45
 - time: night
 

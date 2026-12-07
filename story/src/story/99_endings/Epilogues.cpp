@@ -12,7 +12,7 @@ namespace story {
 
 namespace {
 
-/// Yara's «в субботу я тут в десять» (gymThursday, 05_beforeparty/07_gym) comes due the morning after the Final: 10:04, she
+/// Yara's «в субботу в десять» (at the gym door on Wednesday, 05_beforeparty/07_gym) comes due the morning after the Final: 10:04, she
 /// pings him from the gym. Only if he said yes to her gym (gymWithYara: after «не, зал — это не моё» there is no Saturday
 /// date to miss). Not when she woke up here (🪂 Яра's night) and not on a 💀 morning.
 Scene<> yaraSaturday(const Ledger& L) {

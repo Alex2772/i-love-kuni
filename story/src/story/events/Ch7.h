@@ -74,7 +74,7 @@ inline bool yaraCalls(const Ledger& L) {
     return L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA) && L.bonds.papikBondToYara >= Thresholds::yaraCall;
 }
 
-/// «Абонемент» (05_beforeparty/07_gym) and the Thursday morning: only if he said yes to her offer (ch7::GymYes). Her offer
+/// «Абонемент» (05_beforeparty/07_gym) and the sore Thursday morning: only if he said yes to her offer (ch7::GymYes). Her offer
 /// is a question he may turn down (owner, 2026-12-06: nobody is taken to the gym without being asked).
 inline bool gymWithYara(const Ledger& L) { return L.moments.has(Moment::PAPIK_SAID_YES_TO_YARAS_GYM); }
 
@@ -132,7 +132,7 @@ using BackHome = std::variant<BackHonest, BackSorry>;
 
 // Tuesday night, chapter 12 (06_homebody, only yaraOffersGym): her chat asks whether he comes to her gym tomorrow at 7
 struct GymYes {   // «давай. буду в семь»: he says yes to the world and to her (author 2026-12-06), the alarm he sets himself,
-                  // «Абонемент» and the Thursday morning
+                  // «Абонемент» and the sore Thursday morning
     static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_SAID_YES_TO_YARAS_GYM;
 };
@@ -149,14 +149,9 @@ struct GymHalfYear {   // «полгода»: he signs up for her mornings, a st
     static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
 };
-struct GymOneOff {};   // «разовое»: a polite guest, a tourist («как знаешь», dry); no bond for a promise not given, it comes
-                       // with the deed: on Thursday he comes back and buys another one himself (GymCameBack)
+struct GymOneOff {};   // «разовое»: a polite guest, a tourist («как знаешь», dry); no bond for a promise not given
 using GymPass = std::variant<GymHalfYear, GymOneOff>;
-struct GymCameBack {   // Thursday after «разовое»: back on his own, another one-off at the door («упёртый»). Not a choice: the
-                       // slower way to her, she believes deeds, not passes
-    static constexpr Delta delta { .papikBondToYara = +1 };
-};
-// Thursday, between the sets: her garage, her mum and the law school, then «а ты? ты вообще чем живёшь?»
+// Wednesday, between the sets: her garage, her mum and the law school, then «а ты? ты вообще чем живёшь?»
 struct GymHonest {   // «работаю из дома… больше всего говорю с программой. сам написал»: he says it to somebody alive
     static constexpr Delta delta { .papikOpenToWorld = +1 };
 };

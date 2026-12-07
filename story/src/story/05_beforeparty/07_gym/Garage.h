@@ -11,7 +11,7 @@
 namespace story::gym {
 
 /// Where Yara's garage stands after her call of chapter 11 (03_yara_garage): her offer of the gym on Tuesday night
-/// (06_homebody, `offer`) and her talk between the sets on Thursday (08_hood/GymThursday.cpp) read it. The gym is only
+/// (06_homebody, `offer`) and her talk between the sets on Wednesday (Gym.cpp) read it. The gym is only
 /// after her call (yaraOffersGym): a cold Yara (ch7::YaraQuiet) never offers it, so there is no «unknown» garage.
 enum class Garage {
     HERS,       // she rented it herself, or he said «открывайся» and she called Valera

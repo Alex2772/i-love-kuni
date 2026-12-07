@@ -6,7 +6,7 @@
 //   … chapter 13 «Капот» (Hood.cpp): Irina's hood or the parents, into the night …
 //   ср ночь (`weekClose`) — Nika on video, and now there are two mugs (never said: the frame lets the reader see), or her
 //        chat about the snow if she called and he did not go
-//   чт (`weekClose`) — Yara's second morning at the gym (GymThursday.cpp); the release goes out at 17:58; the street of
+//   чт (`weekClose`) — the sore legs after the gym (SoreThursday.cpp); the release goes out at 17:58; the street of
 //        the walk from his window; he goes to the swings alone, Barsuk calls. «Не на два дня» (19:52) follows.
 // The pictures are chapter 12's (img::homebody). The scenes live in this folder because the story plays them after 07_gym
 // and the hood (story/src/story/README.md rule 7).
@@ -29,7 +29,7 @@ namespace {
 Scene<> wednesdayWork() {
     page(Transition::FADE);   // Wednesday noon: after his night at the migration (or after the gym at seven)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::desk_day_talk, .focus = { 0.5f, 0.5f } });
-    co_await lead(Say { .text = "в три ночи коммитить — это не геройство.", .at = Point { 0.85f, 0.1f }, .width = 0.28f, .tailAt = Point { 0.56f, 0.45f } });
+    co_await lead(Say { .text = "в три утра коммитить — это пиздец.", .at = Point { 0.85f, 0.1f }, .width = 0.28f, .tailAt = Point { 0.56f, 0.45f } });
     co_await papik(Say { .text = "зато зелёное.", .at = Point { 0.14f, 0.55f }, .tailAt = Point { 0.38f, 0.6f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::desk_day_talk, .focus = { 0.38f, 0.42f }, .zoom = 1.25f });
     co_await lead(Say { .text = "у меня малой в три тоже орёт.", .at = Point { 0.85f, 0.12f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.3f } });
@@ -57,7 +57,8 @@ Scene<> wednesdayBarsuk(bool gym) {
     co_await beat();
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::desk_day, .focus = { 0.4319f, 0.4382f }, .zoom = 1.4f });
     screen(screens7::chat({ "$ make test", "412 passed" }, 6));
-    co_await papik(Say { .text = "«Прогресс». От Барсука это орден.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.4f } });
+    co_await papik(Say { .text = "«Прогресс»", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.4f } });
+    co_await papik(Say { .text = "От Барсука - это орден", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.6f }, .join = true, .width = 0.26f, .tailAt = Point { 0.82f, 0.2f } });
 }
 
 /// The Moscow route, Wednesday night: «вчера в одиннадцать позвонил. как дед.» (Tuesday he called her himself, Homebody tuesdayCall); she talks about the snow and looks aside; on her table there
@@ -145,7 +146,7 @@ Scene<> weekClose(Ledger& L, const Ch7Result& ch7) {
     const auto moscow = KN_WHY(ch7.visitedNika());
     if (moscow) co_await wednesdayCall();
     else if (!std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) co_await wednesdayChat();   // she called, he did not go
-    KN_IF(gymWithYara(L)) co_await gymThursday(L, ch7);
+    KN_IF(gymWithYara(L)) co_await soreThursday();
     co_await thursdayRelease();
 }
 
@@ -182,7 +183,7 @@ KN_SANDBOX(week_nika_called) {
     co_await week(Ledger {}, Ch7Result { .hood = ch7::Hood { ch7::HoodMonth {} }, .visit = ch7::VisitLater {} }, workshop());
 }
 
-/// Yara: her garage, the gym on Wednesday and Thursday, Irina quit (the hood by day).
+/// Yara: her garage, the gym on Wednesday (and the sore Thursday), Irina quit (the hood by day).
 KN_SANDBOX(week_yara) {
     Ledger L;
     L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);

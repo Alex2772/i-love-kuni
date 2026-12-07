@@ -28,7 +28,7 @@ constexpr std::array AIRBRUSH_SCENES = {
     "/02_world/02_workshop/Workshop.cpp:", "/02_world/02_workshop/Yara.cpp:",        "/02_world/02_workshop/Bumps.cpp:",
     "/02_world/04_care/YaraShop.cpp:",     "/02_world/05_second_week/IrinaCar.cpp:", "/02_world/05_second_week/Workshop.cpp:",
     "/05_beforeparty/02_irina/",           "/05_beforeparty/03_yara_garage/",        "/05_beforeparty/07_gym/",
-    "/05_beforeparty/08_hood/GymThursday.cpp:", "/06_finale/01_friday/PartyYara.cpp:", "/06_finale/01_friday/YaraNight.cpp:",
+    "/06_finale/01_friday/PartyYara.cpp:", "/06_finale/01_friday/YaraNight.cpp:",
     "/99_endings/jump_yara/",
 };
 

@@ -1,0 +1,20 @@
+// «Абонемент»: Thursday morning after the first time at the gym (the chapter itself is Wednesday, 07_gym/Gym.cpp; there is
+// no second session: nobody goes to the gym two days running, the first time least of all, the author 2026-12-08). Only
+// with Yara (`gymWithYara`); no card: `weekClose` (Week.cpp) plays it after chapter 13. Just the sore legs.
+#include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/07_gym/Images.h"
+
+using namespace kn;
+
+namespace story {
+
+Scene<> soreThursday() {
+    page(Transition::FADE);
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::sore_bed, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "Ноги.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.12f }, .tailAt = Point { 0.42f, 0.25f } });
+    co_await papik(Say { .text = "…где мои ноги.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.5f }, .join = true, .width = 0.2f, .tailAt = Point { 0.8f, 0.12f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::sore_shoes, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "Кеды. Когда они стали так далеко?", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.42f, 0.25f } });
+}
+
+}   // namespace story

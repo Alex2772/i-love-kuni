@@ -1,5 +1,5 @@
 // «Глава 13. Капот» (TASK_side_cast_expansion.md «Календарь», week 2 Wednesday from midday), every route. Before it: the
-// noon at his desk (wednesdayNoon); after it, with no card: Wednesday night and Thursday (weekClose, Week.cpp; GymThursday.cpp).
+// noon at his desk (wednesdayNoon); after it, with no card: Wednesday night and Thursday (weekClose, Week.cpp; SoreThursday.cpp).
 // - The workshop route (`ch4.workshop()`): Irina and he finally paint the hood of his old American car in her workshop,
 //   in Kuni's world as in chapter 6 (docs/locations/workshop; the author, 2026-12-05). Never «гараж» in the lines: that
 //   word is Yara's (Valera's garage). Her «капот сам себя не покрасит» and
@@ -38,7 +38,7 @@ namespace sc = screens7;
 /// Wednesday after the noon at his desk (wednesdayNoon, Week.cpp): the hood promised on her call. «давай докрасим» — she holds him to it; «ещё месяц» — he breaks it first.
 Scene<> garageMessage(const Ch7Result& ch7) {
     const bool heFirst = ch7.hood && std::holds_alternative<ch7::HoodMonth>(*ch7.hood);
-    const AString when = ch7.irinaQuit ? "в два. я там с утра" : "в 19:30. я с работы прямо";
+    const AString when = ch7.irinaQuit ? "к двум. я там с утра" : "в 19:30. я с работы прямо";
     page();
     const auto& phone = img::chats::phone;
     if (heFirst) {
@@ -61,7 +61,7 @@ Scene<> garageMessage(const Ch7Result& ch7) {
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = phone, .focus = { 0.45f, 0.62f }, .zoom = 2.2f });
     co_await papik(Say { .text = "По—", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.15f }, .tailAt = Point { 0.6f, 0.4f } });
     panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = phone, .focus = { 0.5f, 0.42f }, .zoom = 1.9f });
-    screen(sc::messenger("Ира", { { "Ира", "капот сам себя не покрасит :D" }, mine("еду. во сколько?"), { "Ира", when } }));
+    screen(sc::messenger("Ира", { { "Ира", "капот сам себя не покрасит :D" }, mine("ок, подкачусь. ко скольки?"), { "Ира", when } }));
     co_await papik(Say { .text = "Не потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.88f }, .tailAt = Point { 0.4f, 1.05f } });
 }
 
@@ -71,6 +71,7 @@ Scene<> garageDay(const Ch7Result& ch7) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::coop_day, .focus = { 0.5f, 0.5f } });
     co_await irina(Say { .text = "о! живой!", .kind = BubbleKind::SHOUT, .at = Point { 0.84f, 0.15f }, .tailAt = Point { 0.64f, 0.45f } });
     co_await irina(Say { .text = "заходи. только на бак не дыши.", .at = Point { 0.56f, 0.12f }, .join = true, .width = 0.22f, .tailAt = Point { 0.84f, 0.15f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::tank_day, .focus = { 0.5f, 0.45f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::tank_day, .focus = { 0.5f, 0.45f } });
     sound("airbrush");
     co_await sfx("пшш", Point { 0.52f, 0.58f });

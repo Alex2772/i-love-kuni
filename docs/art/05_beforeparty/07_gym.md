@@ -153,7 +153,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - shows: он задыхается; она бежит легко и смотрит на него
 - time: morning
 
-### rack_bar
+### rack_bar_e1
 Силовая рама у зеркал: пустой гриф у него на плечах, она рядом, руки скрещены.
 - gen: ref, 1216x832
 - world: irl
@@ -162,6 +162,15 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - purpose: «гриф. пустой. двадцать кило.»
 - shows: пустой гриф без блинов; она скрестила руки
 - time: morning
+
+### rack_bar
+Быстрая правка (2026-12-08): remove the persion in the reflection to the right
+- world: irl
+- purpose: «гриф. пустой. двадцать кило.»
+- shows: пустой гриф без блинов; она скрестила руки
+- time: morning
+- gen: edit rack_bar_e1
+- prompt: {QUICK_EDIT} remove the persion in the reflection to the right
 
 ### bar_wobble
 Он приседает: гриф перекосило, колени внутрь, дрожь.

@@ -867,7 +867,8 @@ def rebase_entry(img, base_id, text):
     end = next((k for k in range(start + 1, len(lines)) if lines[k].startswith("#")), len(lines))
     while end > start + 1 and not lines[end - 1].strip():
         end -= 1
-    short, base_short = img["id"].split("/", 1)[1], base_id.split("/", 1)[1]
+    # the short names: ids are <act>/<chapter>/<name> now, the first slash left «07_gym/rack_bar» in the heading
+    short, base_short = img["id"].rsplit("/", 1)[1], base_id.rsplit("/", 1)[1]
     entry = lines[start + 1:end]
     lines[start] = f"### {base_short}"
     carried = [l for l in entry if not any(l.startswith(f"- {k}:") for k in QUICK_KEEP)]

@@ -61,7 +61,7 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     co_await narrate("Пятница у Барсука. Он входит с Куней в телефоне.",
                      Point { 0.45f, 0.17f }, 0.42f);   // a column, under half the frame (w35 e p79); low, off the box of the strip above (w16 e); was wide, so short: two rows over the window; low, off the box of the strip above (w16 e)
     // over the sofa, not on a guest's head; his answer by him, not on the guests (w2 G#6)
-    co_await olya(Say { .text = "ой, а ты с кем?", .at = Point { 0.5f, 0.4f }, .width = 0.34f, .tailAt = Point { 0.3f, 0.5f } });   // on the window, down to her: on the wall left of the sofa his answer stood right of it (w28 e p78)   // on the wall by the lamp, off the guests' heads (w26 e)   // Olya hides her smile there (wave o)
+    co_await olya(Say { .text = "ой, а ты с кем?", .at = Point { 0.5f, 0.4f }, .width = 0.34f, .tailAt = Point { 0.31f, 0.6f } });   // down to Olya in green: the stub to the lamp read as his (r10, 2026-12-07)   // on the window, down to her: on the wall left of the sofa his answer stood right of it (w28 e p78)   // on the wall by the lamp, off the guests' heads (w26 e)   // Olya hides her smile there (wave o)
     co_await papik(Say { .text = "с Куней", .at = Point { 0.56f, 0.6f }, .tailAt = Point { 0.75f, 0.224f } });   // under Olya's line, above the phone, not right of it (w28 e p78)   // up to him, still under Olya's question: at 0.8 its tail ran the frame's height to his mouth (w27 e p78)
     // what the others see, after his answer, under it: between her question and his answer it was read
     // before «с Куней» (w16 e); off his face (w3 G#1: over half of it his hair read as glasses)

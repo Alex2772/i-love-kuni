@@ -142,7 +142,7 @@ Scene<> epiloguePaw(const Ledger& L, const Ch7Result& ch7) {
     } else {
         co_await mom(Say { .text = "ну что, нашёл кого-нибудь?", .at = Point { 0.17f, 0.1f }, .width = 0.3f, .tailAt = Point { 0.345f, 0.27f } });   // her voice from the phone, not a caption (full-w5-G p47); the tail to the phone's edge, off the «Мама» on the screen (w25 e)
         co_await papik(Say { .text = "…ага", .at = Point { 0.2f, 0.225f }, .tailAt = Point { 0, 0.25f } });   // above his thumb, on the blur: on the thumb it hid his hand (w34 e p90)   // left, off Kuni's message on the screen: it ate «Скажи» (w32 e p90)   // the phone in his hand; under mum's line, as «…скоро, мам»: on the right it stood right of her line read before it (w14 debt)
-        co_await mom(Say { .text = "настоящую?", .at = Point { 0.165f, 0.305f }, .tailAt = Point { 0.33f, 0.28f } });   // under «…ага», still above the thumb tip (w34 e p90)
+        co_await mom(Say { .text = "настоящую?", .at = Point { 0.165f, 0.305f }, .tailAt = Point { 0.36f, 0.31f } });   // into the phone: the tail at 0.33 vanished in the oval (r10, 2026-12-07)   // under «…ага», still above the thumb tip (w34 e p90)
     }
     // whose line (w2 G#10, both readers: only the call is on the screen, Kuni is not): it pops up on the call screen as
     // her message, her name on it, and the caption names her

@@ -153,8 +153,8 @@ Scene<> hoodPrep(const Ch7Result& ch7) {
         co_await irina(Say { .text = "месяц, между прочим, не прошёл.", .at = Point { 0.13f, 0.85f }, .width = 0.24f, .tailAt = Point { 0.25f, 0.55f } });
     }
     panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::hood::hood_sanding, .focus = { 0.5f, 0.5f } });
-    co_await irina(Say { .text = "шкуришь, обезжириваешь. потом скотч.", .at = Point { 0.84f, 0.15f }, .width = 0.26f, .tailAt = Point { 1.05f, 0.4f } });
-    co_await papik(Say { .text = "ты сказала «потом».", .at = Point { 0.6f, 0.5f }, .tailAt = Point { 0.6f, 1.05f } });
+    co_await irina(Say { .text = "шкуришь, обезжириваешь. потом скотч.", .at = Point { 0.84f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.4f } });   // to her pointing arm on the left: to the right edge it was his (r10 yara reader, 2026-12-07)
+    co_await papik(Say { .text = "ты сказала «потом».", .at = Point { 0.6f, 0.5f }, .tailAt = Point { 0.64f, 0.3f } });   // up into his black shirt, not out of the bottom
     co_await irina(Say { .text = "по делу можно.", .at = Point { 0.14f, 0.84f }, .tailAt = Point { -0.05f, 0.7f } });
 
     page();
@@ -286,9 +286,11 @@ Scene<> hoodBreak(Ledger& L, const Ch7Result& ch7) {
     }
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::buckets_break, .focus = { 0.55f, 0.55f }, .zoom = 1.3f });
-    co_await irina(Say { .text = "главное — не «потом».", .at = Point { 0.84f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.35f } });
-    co_await irina(Say { .text = "и маме позвони. она про тебя у меня спрашивает, а не у тебя.", .at = Point { 0.82f, 0.62f }, .join = true, .width = 0.28f, .tailAt = Point { 0.84f, 0.15f } });
+    // the whole frame, both on their buckets: the zoomed crop cut her off and her lines stood on his shoulder with the tail
+    // into the hood (r10 paw reader, 2026-12-07). Her chain goes between her and the hood: the ceiling, then the floor
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::buckets_break, .focus = { 0.5f, 0.5f } });
+    co_await irina(Say { .text = "главное — не «потом».", .at = Point { 0.47f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.3f } });
+    co_await irina(Say { .text = "и маме позвони. она про тебя у меня спрашивает, а не у тебя.", .at = Point { 0.48f, 0.8f }, .join = true, .width = 0.3f, .tailAt = Point { 0.47f, 0.12f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::papik_break_close, .focus = { 0.55f, 0.45f }, .zoom = 1.2f });
     co_await papik(Say { .text = "Она тоже три месяца тянула. Ради меня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.4f } });
 }
@@ -363,7 +365,7 @@ Scene<> hoodDone(const Ch7Result& ch7) {
     co_await sfx("клац", Point { 0.55f, 0.75f });
     co_await irina(Say { .text = "маме фотку скинь. она про этот капот третий месяц спрашивает.", .at = Point { 0.82f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.82f, 0.5f } });
     co_await irina(Say { .text = "в субботу?", .at = Point { 0.8f, 0.4f }, .join = true, .tailAt = Point { 0.82f, 0.13f } });
-    co_await papik(Say { .text = "в субботу.", .at = Point { 0.17f, 0.64f }, .tailAt = Point { 0.55f, 0.4f } });   // clearly lower-left of «в субботу?»: the answer is read last
+    co_await papik(Say { .text = "в субботу.", .at = Point { 0.17f, 0.64f }, .tailAt = Point { 0.6f, 0.3f } });   // clearly lower-left of «в субботу?»: the answer is read last
 
     // at home, the same night: the paint does not come off, and the photo goes to mum before «потом» can start
     page(Transition::FADE);

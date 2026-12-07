@@ -16,7 +16,7 @@ WORDS = {
     "ВЫБОР": "CHOICE",
     "взято": "taken",
     "закрыто": "closed",
-    "варианты этого выбора; дальше идёт взятый": "the options of this choice; the story goes on with the one taken",
+    "этот выбор игра задаёт на предыдущей странице, до реплики героя: реплика там — уже взятый ответ": "the game asks this on the previous page, before the hero's line: that line is already the answer taken",
     "[запретное слово]": "[forbidden word]",
 }
 
@@ -58,7 +58,9 @@ def card(size, choice, lang=None, en=False):
         for r in wrap(text(option) + f"   ({word('закрыто')})", font(0.042), w * 0.8):
             rows.append((r, font(0.042), DIM, True))
         rows.append(("", font(0.02), INK, False))
-    rows += [("", font(0.03), INK, False), (word("варианты этого выбора; дальше идёт взятый"), font(0.03), DIM, False)]
+    # a dump page is the whole page, the pick already on it: all four r10 readers (2026-12-07) read the card as a choice
+    # asked after the line was said
+    rows += [("", font(0.03), INK, False), (word("этот выбор игра задаёт на предыдущей странице, до реплики героя: реплика там — уже взятый ответ"), font(0.03), DIM, False)]
 
     y = h * 0.5 - sum(f.size * 1.4 for _, f, _, _ in rows) / 2
     for r, f, colour, struck in rows:

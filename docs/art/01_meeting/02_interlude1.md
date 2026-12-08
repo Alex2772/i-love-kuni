@@ -291,6 +291,18 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - kuni: 0.50 0.50
 - time: night
 
+### photo_ear
+Её фото pubert'у (`Pubert.cpp`, выбор «скинуть»: «это же просто уши»): одно ухо крупно, больше ничего. Движок рисует его
+карточкой в пузыре чата (автор, 2026-12-08: «[фото: …]» текстом — халтура; страж `Story.ChatPhotosArePictures`).
+Свет тот же, что `phone_hold`: пять утра, тёмно-синяя ночь, лицо и ухо светит экран.
+- purpose: что она отправила: только ухо — и от этого ей противно
+- gen: ref, 1024x768
+- phone: none
+- refs: phone_hold docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png
+- prompt: {STYLE} A selfie snapshot taken with a smartphone camera held close above her head, slightly tilted and a little clumsy: an extreme close-up of ONE single blue cat ear of the girl from the second image, filling most of the frame, the soft fluffy pale inner fur of the ear, the ear upright; at the bottom edge only a strip of her long dark navy-blue hair (not teal, not lighter) and a bit of the white frilled maid headband next to the ear; no face, no eyes, no mouth, no second ear in the frame. Before dawn: the dark navy-blue study behind is out of focus, the ear is lit coldly and flatly from the front by the white glow of the phone screen. An ordinary unposed photo. {HANDS}
+- shows: одно синее кошачье ухо крупно; лица нет
+- time: night
+
 ### grey_mirror
 - gen: ref, 832x1216
 - refs: docs/locations/mansion/study.webp docs/characters/kuni/kuni-maid.png docs/characters/governess/governess-full.png

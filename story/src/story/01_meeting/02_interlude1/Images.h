@@ -34,6 +34,7 @@ KN_IMAGE(phone_glow);   // empty screen: her chats are drawn by the engine
 KN_IMAGE(phone_hold);   // phone_glow held by the edges: no finger over the chat (w7a pp. 67–68)
 KN_IMAGE(phone_ew);   // `purr` lit by the phone: ears flat, «и не только ушек»
 KN_IMAGE(phone_no);   // `purr` lit by the phone: calm and firm, «Я сказала нет.»
+KN_IMAGE(photo_ear);   // her photo to pubert: one ear close up, sent in the chat (kn::Notification::image)
 KN_IMAGE(grey_mirror);
 KN_IMAGE(grey_mirror_startle);
 KN_IMAGE(floor_sleep);

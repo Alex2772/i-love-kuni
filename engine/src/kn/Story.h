@@ -164,6 +164,10 @@ struct Cover {
 /// His own photo on a CHAT screen: the picture the panels showed, sent.
 inline Notification minePhoto(const Image& photo) { return { .mine = true, .image = AString(photo.id) }; }
 
+/// Someone's photo on a PHONE or CHAT screen, `from` the sender, on the left as every incoming message. A photo is a
+/// picture, never a «[фото: …]» line (Story.ChatPhotosArePictures).
+inline Notification photo(AString from, const Image& photo) { return { .from = std::move(from), .image = AString(photo.id) }; }
+
 namespace detail {
 const Image& registerImage(AStringView dir, AStringView name);
 }

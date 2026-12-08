@@ -1,12 +1,15 @@
 // What a chat on a screen looks like: his own messages on the right, a person's chat in a messenger, a file apart from
 // Kuni's REPL. Reader review full-w9 (programmer, «БЛОК 3. ТЕХНИКА»): his «приду» to Barsuk on the left like an
 // incoming one (p53), Mei's chat in monospace with a cursor (p60–61), «kuni> ну что, собираешься?» inside persona.md (p83).
+// A photo in a chat is a picture (the author, 2026-12-08: «[фото: гриф]» as text is half-assed work).
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 
 #include "SharedWalk.h"
 
+#include <algorithm>
+#include <array>
 #include <memory>
 #include <set>
 #include <string>
@@ -71,13 +74,37 @@ std::string problem(const kn::Screen& s) {
     return {};
 }
 
+/// A message that stands for a picture instead of being one: «[фото: гриф]», «[photo: …]», «[видео]».
+bool placeholder(const AString& text) {
+    static constexpr std::array<std::string_view, 9> MARKS = { "[фото", "[фотк", "[видео", "[скрин", "[картинк", "[photo", "[video", "[image", "[pic" };
+    const auto lower = text.lowercase().toStdString();
+    return std::ranges::any_of(MARKS, [&](std::string_view m) { return lower.find(m) != std::string::npos; });
+}
+
+/// Empty if no message of the screen is a placeholder, otherwise which one.
+std::string photoProblem(const kn::Screen& s) {
+    const auto found = [](const AString& text) {
+        return "«" + text.toStdString() + "»: a photo written as text; send the picture (kn::minePhoto / kn::photo)";
+    };
+    for (const auto& n : s.notifications) {
+        if (placeholder(n.text)) return found(n.text);
+    }
+    if (s.kind != kn::ScreenKind::TERMINAL) return {};
+    for (const auto& line : s.lines) {
+        if (placeholder(line)) return found(line);
+    }
+    return {};
+}
+
 struct Chats {
     std::shared_ptr<std::set<std::string>> found = std::make_shared<std::set<std::string>>();
+    std::shared_ptr<std::set<std::string>> photos = std::make_shared<std::set<std::string>>();
 
     AString operator()(const kn::Director& d) const {
         for (const auto& p : d.page().panels) {
             if (!p.screen) continue;
             if (auto e = problem(*p.screen); !e.empty()) found->insert(shortOrigin(p.screenOrigin.toStdString()) + ": " + e);
+            if (auto e = photoProblem(*p.screen); !e.empty()) photos->insert(shortOrigin(p.screenOrigin.toStdString()) + ": " + e);
         }
         return {};
     }
@@ -95,4 +122,11 @@ const size_t CHATS = walk::add("Story.ChatsLookLikeChats", [] { return kn::Explo
 TEST(Story, ChatsLookLikeChats) {
     walk::reports(CHATS);
     for (const auto& f : *chats().found) ADD_FAILURE() << f;
+}
+
+/// Every chat on every route: no message is a «[фото: …]» placeholder, a photo is drawn as a picture in its bubble
+/// (kn::Notification::image). Checked by the same walk as Story.ChatsLookLikeChats.
+TEST(Story, ChatPhotosArePictures) {
+    walk::reports(CHATS);
+    for (const auto& f : *chats().photos) ADD_FAILURE() << f;
 }

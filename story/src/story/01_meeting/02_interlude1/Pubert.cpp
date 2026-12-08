@@ -92,7 +92,7 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
             co_await narrate("Она сама пугается, что так умеет. И хихикает в кулак.", Point { 0.2f, 0.2f });
         },
         [](inv1::PubertGaveIn) -> Scene<> {
-            screen(chat({ { "Kuni~", "[фото: одно ухо крупно]" }, { "pubert", "а теперь…" } }, { .time = "05:13" }));
+            screen(chat({ photo("Kuni~", img::interlude1::photo_ear), { "pubert", "а теперь…" } }, { .time = "05:13" }));
             sound("pop");
             // co_await narrate("Одно ухо, крупно. Больше ничего.", Point { 0.8452f, 0.1196f });
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude1::phone_hold, .focus = { 0.5f, 0.565f }, .zoom = 1.8f });

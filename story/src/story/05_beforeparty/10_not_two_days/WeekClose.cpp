@@ -111,6 +111,7 @@ using namespace story;
 
 /// Week 2 as Start.cpp plays it, from chapter 12 to Thursday evening (to «Не на два дня» when it comes): the seams.
 Scene<> week(Ledger L, const Ch7Result& ch7, const Ch4Result& ch4) {
+    L.moments.add(Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day: every route
     co_await chapterHomebody(L, ch7);
     KN_IF(gymWithYara(L)) co_await chapterGym(L, ch7);
     co_await wednesdayNoon(L);

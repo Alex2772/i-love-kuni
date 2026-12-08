@@ -28,6 +28,7 @@
  * Thresholds that read the ledger live in one place: `events/Endings.h` (`Thresholds`).
  */
 
+#include <AUI/Util/Assert.h>
 #include <kn/Runaway.h>
 #include <kn/EditorHint.h>
 #include <kn/Story.h>
@@ -250,7 +251,25 @@ enum class Moment {
     PAPIK_AND_YARA_WENT_HOME,                           // ch7 Friday: «…поедешь ко мне?» — «поеду» (→ 🪂 Яра)
     PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP,              // «Абонемент» (05_beforeparty/07_gym): paid six months ahead at Yara's gym («одиночество» quotes it)
     PAPIK_SAID_YES_TO_YARAS_GYM,                        // ch12 Tuesday night: «давай. буду в семь» to Yara's offer (→ «Абонемент», the Thursday gym)
+    // line continuity (the author, 2026-12-08): facts a later line leans on (KN_RECALLS)
+    PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE,              // ch7 the paint shop Saturday («Куня дома»), ch8 the circle; on every route the edge day (her «опять уходишь?»)
 };
+
+/**
+ * @brief Line continuity (the author, 2026-12-08): a line that leans on an earlier event («опять», «помнишь», «как тогда»,
+ * a person or a thing by name) states it right before itself. A full walk of the story graph (the tests) fires it on every
+ * route where the event did not happen; then the line needs a branch, not a new flag.
+ * ```cpp
+ * KN_RECALLS(L, Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE, "«опять уходишь?»: he has left her home before. Else branch: «опять уходишь?»/«уходишь?»");
+ * co_await kuni(Say { .text = "опять уходишь?", … });
+ * ```
+ * Debug builds only; a release build does not even read the ledger.
+ */
+#if AUI_DEBUG
+#define KN_RECALLS(ledger, moment, why) AUI_ASSERTX((ledger).moments.has(moment), why)
+#else
+#define KN_RECALLS(ledger, moment, why) ((void) 0)
+#endif
 
 /// Papik's notes: «one thing about someone» at the end of chapters 2–5 (docs/MECHANICS.md §5).
 enum class Note {

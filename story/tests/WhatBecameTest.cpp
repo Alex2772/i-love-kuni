@@ -49,6 +49,12 @@ bool has(const std::set<AString>& s, const char* needle) {
     return false;
 }
 
+/// Yara in his story means he talked to her at the workshop (Chapter7.cpp asks her only then): her fate quotes it (KN_RECALLS).
+Ledger& metHer(Ledger& L, const Ch7Result& ch7) {
+    if (ch7.yaraMet()) L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    return L;
+}
+
 // by value: the arguments live in the coroutine frames
 // 🪂 Ника: the one-way ticket and the farewell Friday are behind him («Не на два дня», «Пятница»); 🪂 Яра: the party with
 // her and the night (events/OneParty.cpp)
@@ -57,16 +63,16 @@ kn::Scene<> nikaEnding(Ledger L, Ch7Result ch7) {
     ch7.move = story::ch7::Move::TICKET;
     ch7.friday = story::ch7::FridayAlone {};
     ch7.barsuk = story::ch7::Barsuk::FAREWELL;
-    co_await story::epilogueJumpNika(L, ch7, {});
+    co_await story::epilogueJumpNika(metHer(L, ch7), ch7, {});
 }
 kn::Scene<> yaraEnding(Ledger L, Ch7Result ch7) {
     L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
     ch7.friday = story::ch7::FridayYara {};
     ch7.yaraCame = ch7.yaraHome = true;
-    co_await story::epilogueJumpYara(L, ch7);
+    co_await story::epilogueJumpYara(metHer(L, ch7), ch7);
 }
-kn::Scene<> pawEnding(Ledger L, Ch7Result ch7) { co_await story::epiloguePaw(L, ch7); }
-kn::Scene<> babyEnding(Ledger L, Ch7Result ch7) { co_await story::epilogueBaby(L, story::ch8::EndBaby {}, ch7, story::Inv5Result {}); }
+kn::Scene<> pawEnding(Ledger L, Ch7Result ch7) { co_await story::epiloguePaw(metHer(L, ch7), ch7); }
+kn::Scene<> babyEnding(Ledger L, Ch7Result ch7) { co_await story::epilogueBaby(metHer(L, ch7), story::ch8::EndBaby {}, ch7, story::Inv5Result {}); }
 kn::Scene<> skullEnding(Ledger L) {
     L.apply(story::KuniDied {});   // «идеальная» decided it in chapter 6 (the ep_skull sandbox); events/KuniDies.cpp checks it at the card
     co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT);

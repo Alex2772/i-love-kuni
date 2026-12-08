@@ -75,6 +75,7 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
         soundLoop("kuni_nya", "kuni_purr_loop");
         co_await sfx("мрррр", Point { 0.2352f, 0 });
         if (ch1.firstPurr()) {
+            KN_RECALLS(L, Moment::KUNI_PURRED_ON_PAPIKS_LAP, "«опять»: she purred on his lap in ch1");
             co_await papik(Say { .text = "опять", .at = Point { 0.88f, 0.32f }, .tailAt = Point { 0.7875f, 0.2f } });
             co_await narrate("Он улыбается. Не замечает, что улыбается.", Point { 0.86f, 0.6f }, 0.24f);   // (layout pass 3: lower, it lay on «опять.») under «опять.» on his side, level with the leg caption and right of it: on the left it lay on it (layout pass 2)
         } else {
@@ -90,5 +91,6 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
 
 KN_SANDBOX(ch2_meow) {
     story::Ledger L;
+    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);   // Ch1Result {}: LapStay, the first purr
     co_await story::ch2Meow(L, story::Ch1Result {});
 }

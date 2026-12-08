@@ -76,9 +76,10 @@ Scene<> parentsMorning() {
 
 /// He gets ready for the dinner, in Kuni's world (the author, 2026-12-08): the mansion hall of the hood's getting-ready
 /// page in the evening (08_hood/leave_*_evening), here she asks first and he answers out loud; her face at «невестами».
-Scene<> parentsGetReady() {
+Scene<> parentsGetReady(const Ledger& L) {
     page(Transition::FADE);   // from mum's call at lunch to the evening
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::hood::leave_kuni_evening, .focus = { 0.45f, 0.45f }, .zoom = 1.25f });
+    KN_RECALLS(L, Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE, "«опять уходишь?»: he has left her home before (the edge day on every route). Else branch the line: «опять уходишь?»/«уходишь?»");
     co_await kuni(Say { .text = "опять уходишь?", .at = Point { 0.62f, 0.2f }, .width = 0.18f, .tailAt = Point { 0.44f, 0.28f } });
     panel({ .rect = { 0.35f, 0.36f, 0.65f, 0.34f }, .bg = img::hood::leave_zip_evening, .focus = { 0.6f, 0.36f }, .zoom = 1.25f });
     co_await papik(Say { .text = "к родителям, отчитываться про мои успехи с невестами.", .at = Point { 0.3f, 0.25f }, .width = 0.5f, .tailAt = Point { 0.6f, 0.4f } });
@@ -303,7 +304,7 @@ Scene<> chapterParents(Ledger& L, const Ch5Result& ch5, const Ch7Result& ch7) {
     co_await chapter({ .title = "Глава 13. Родители" });
     music("daily");
     co_await parentsMorning();
-    co_await parentsGetReady();
+    co_await parentsGetReady(L);
     co_await parentsArrive(ch7);
     music("tender_fire");
     co_await parentsTable(L, ch5);
@@ -327,12 +328,14 @@ story::Ch4Result homeDay() { return story::Ch4Result { .airbrush = story::ch4::A
 /// No workshop, nobody named to mum: the dinner (`--choices 0` tells her the job).
 KN_SANDBOX(parents) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
     co_await story::chapterHood(L, homeDay(), story::Ch5Result {}, story::Ch7Result {});
 }
 
 /// No workshop, he named Kuni to mum in ch8 and went to Moscow.
 KN_SANDBOX(parents_kuni) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
     L.moments.add(story::Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI);
     co_await story::chapterHood(L, homeDay(), story::Ch5Result { .parents = story::ch5::ParentsKuni {} },
                                 story::Ch7Result { .visit = story::ch7::VisitGo {} });

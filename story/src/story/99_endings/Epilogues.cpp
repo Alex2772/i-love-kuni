@@ -105,7 +105,7 @@ struct YaraFate {
     float verdictAt = 0.7f;   // where her own verdict closes the chain, right under `irinaMore` (it is longer on the юрфак road)
 };
 
-YaraFate yaraFate(const Ledger& /*L*/, const Ch7Result& ch7, const WhatBecame& how) {
+YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
     if (!ch7.yaraMet()) return {};   // he stayed home in ch5: Yara never came into his story
     if (std::holds_alternative<ep::WithYara>(how.beside)) {
         return { .caption = "Яра рядом с ним.", .more = "Мастерская открылась, сайт он сверстал. Первый заказ с улицы — снова шлем с кошачьими ушами. Чужой." };
@@ -115,8 +115,9 @@ YaraFate yaraFate(const Ledger& /*L*/, const Ch7Result& ch7, const WhatBecame& h
     // the frame is a workshop, not a balcony (w1 H#11)
     // no «Яра.» label on her frame: her story is Irina's line right under it, the label read as a caption with nothing
     // after it (w23 e, the pessimist reader)
-    return opened ? YaraFate { .irinaTells = "яра мастерскую открыла. первый заказ с улицы —", .irinaMore = "опять шлем с ушами. чужой.", .moreAt = 0.48f, .verdictAt = 0.7f }
-                  : YaraFate { .irinaTells = "яра вернулась на юрфак. с родителями снова разговаривает.", .irinaMore = "шлемы — по выходным, у меня в кружке." };
+    if (opened) return YaraFate { .irinaTells = "яра мастерскую открыла. первый заказ с улицы —", .irinaMore = "опять шлем с ушами. чужой.", .moreAt = 0.48f, .verdictAt = 0.7f };
+    KN_RECALLS(L, Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA, "«вернулась на юрфак. с родителями снова»: her law school and her parents he heard only at her table (ch8 circle) or on her call (ch11). Else branch the line");
+    return YaraFate { .irinaTells = "яра вернулась на юрфак. с родителями снова разговаривает.", .irinaMore = "шлемы — по выходным, у меня в кружке." };
 }
 
 /// Irina's line about Yara on her own frame, between her caption and her own verdict («норм» still closes it): the verdict

@@ -38,6 +38,7 @@ Scene<> chapterSecondWeek(Ledger& L, const Ch4Result& ch4, Ch5Result& r) {
     r.parents = co_await ch5Parents(L, ch4, r.hair);
     // the second Saturday: the circle a week after the paint shop («язычок неделю в кармане ношу»), Irina's five minutes
     if (r.saturday) {
+        L.moments.add(Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the circle without her
         r.saturday->yara = co_await ch5Workshop(L, ch4);
         r.saturday->five = co_await ch5IrinaCar(L);
         co_await irinaNightDraft();   // that night at her kitchen: the first resignation, erased (common/IrinaNights.cpp)

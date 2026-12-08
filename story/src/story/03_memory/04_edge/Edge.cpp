@@ -14,6 +14,7 @@ Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Resu
     co_await edgeDiary(L, inv3, ch5);     // E.0б, the diary stops taking entries → the page slides down into the VN
     co_await edgeMorning(route, ch5.workshop());        // E.1, his good morning
     co_await edgeLap1();                  // E.2
+    L.moments.add(Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // his good day is out of the house on every route
     co_await edgeDate1(route);            // E.3
     co_await edgeLap2();                  // E.4
     co_await edgeOracle();                // E.5

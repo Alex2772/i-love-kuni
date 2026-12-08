@@ -36,6 +36,7 @@ Scene<ch2::TruthOrDare> chapterTruthOrDare(Ledger& L, const ch2::Ear& ear) {
 
 KN_SANDBOX(ch2) {
     story::Ledger L;
+    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);   // Ch1Result {}: LapStay, the first purr
     co_await story::chapter2(L, story::Ch1Result {}, story::Inv1Result {});
 }
 

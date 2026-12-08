@@ -155,6 +155,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     music("daily");
     co_await nightBefore();
     page(Transition::FADE);   // time passes (w15: суббота, кружок)
+    L.moments.add(Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // «Кружок аэрографии. Куня дома.»
     // днём, в мастерской: homecoming() above is the evening of this day (ArtContinuity reads the file top to bottom)
     // two rows on this page, the car on a page of its own: three rows were a crowd, the car's lines lay on him and on the
     // painted fish (w16 c)

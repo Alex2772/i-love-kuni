@@ -19,6 +19,7 @@ KN_SANDBOX(debug_gestures) {
     co_await story::inv1Diary(L, story::Ch1Result {});
     co_await story::inv1Oracle();
     co_await story::ch2Jabs(L);
+    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);   // Ch1Result {}: LapStay, the first purr
     co_await story::ch2Meow(L, story::Ch1Result {});
     co_await story::ch1Name(L);
     co_await story::ch1Clock();

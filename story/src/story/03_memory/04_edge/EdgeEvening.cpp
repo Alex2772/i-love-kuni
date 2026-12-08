@@ -244,6 +244,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         co_await papik(Say { .text = "Ты спрашивала меня про запертую комнату. Помнишь?", .at = Point { 0.82f, 0.16f }, .width = 0.32f, .tailAt = Point { 0.55f, 0.25f } });
         co_await kuni(Say { .text = "какую ещё запертую комнату?", .at = Point { 0.14f, 0.66f }, .width = 0.25f, .tailAt = Point { 0.3f, 0.56f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::edge::hug_tea, .focus = { 0.5f, 0.3f }, .zoom = 2.f });
+        // continuity: after «не твоё дело» at the locked door (ch5::DoorNotYours) he told her nothing about Vera, and that road
+        // reaches here too: the line waits for a branch from the author
         co_await papik(Say { .text = "Я рассказывал тебе про Веру", .at = Point { 0.83f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
         co_await kuni(Say { .text = "не помню ничего такого.", .at = Point { 0.15f, 0.76f }, .width = 0.25f, .tailAt = Point { 0.3f, 0.68f } });
         // her words first, then his laugh (author): he holds her silently crying, she speaks into his shirt, and only

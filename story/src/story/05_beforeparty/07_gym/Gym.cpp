@@ -46,6 +46,8 @@ Scene<> wednesdayHome() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::gym::h_shoes, .focus = { 0.42f, 0.66f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::gym::h_kuni, .focus = { 0.62f, 0.45f } });
+    // continuity: «ту самую домашнюю качалку» quotes his «у меня дома качалка» of ch5 «Подкол», which is cut when Mei is blocked
+    // and Nika never called (Wedding.cpp); the gym is open on that road too: the line waits for a branch from the author
     co_await kuni(Say { .text = "О, наконец-то решил найти ту самую домашнюю качалку?", .at = Point { 0.52f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.3f } });
     co_await kuni(Say { .text = "Ну-ну, удачи.", .at = Point { 0.5f, 0.84f }, .join = true, .width = 0.2f, .tailAt = Point { 0.52f, 0.3f } });
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::gym::h_door, .focus = { 0.4f, 0.42f }, .zoom = 1.3f });
@@ -54,7 +56,7 @@ Scene<> wednesdayHome() {
 }
 
 /// Wednesday: the gym from the door, the treadmill, the empty bar and her hands on his elbows.
-Scene<> firstSets() {
+Scene<> firstSets(const Ledger& L) {
     page();   // the turn reveals the place and her
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::gym::gym_wide, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "о. пришёл.", .at = Point { 0.9f, 0.1f }, .width = 0.16f, .tailAt = Point { 0.8f, 0.33f } });
@@ -85,6 +87,7 @@ Scene<> firstSets() {
     panel({ .rect = { 0, 0.4f, 0.5f, 0.6f }, .bg = img::gym::hands_elbows, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "локти вниз. колени — наружу.", .at = Point { 0.375f, 0.175f }, .width = 0.5f, .tailAt = Point { 0, 0.175f } });
     co_await yara(Say { .text = "ты не стену красишь.", .at = Point { 0.32f, 0.475f }, .join = true, .width = 0.46f, .tailAt = Point { 0.4125f, 0.225f } });
+    KN_RECALLS(L, Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH, "«как тогда, у капота»: Yara's «ты не стену красишь» at his hood in the workshop (ch6)");
     co_await papik(Say { .text = "Тот же голос. Как тогда, у капота.", .kind = BubbleKind::THOUGHT, .at = Point { 0.28f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.62f, 0.62f } });   // the trail to his back: no face in this frame
 }
 
@@ -253,7 +256,7 @@ Scene<> membership(Ledger& L) {
 Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
     co_await chapter({ .title = "Абонемент" });
     co_await wednesdayHome();
-    co_await firstSets();
+    co_await firstSets(L);
     co_await herTerritory();
     // between the sets, on the bench (it was a second morning on Thursday: nobody goes to the gym two days running, the
     // first time least of all, the author 2026-12-08)
@@ -267,6 +270,7 @@ Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
 // default: her call of chapter 11 without his answer on record (the garage «thinking»); both mornings, as the week plays them
 KN_SANDBOX(gym) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled {} };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();
@@ -275,6 +279,7 @@ KN_SANDBOX(gym) {
 // she took the garage herself (yara ≥ epilogueYara in chapter 11)
 KN_SANDBOX(gym_garage) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled { .garageRented = true } };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();
@@ -283,6 +288,7 @@ KN_SANDBOX(gym_garage) {
 // «может, и правда вернуться»: she still thinks about the law school
 KN_SANDBOX(gym_law) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled { .future = story::ch7::YaraFuture { story::ch7::FutureBack {} } } };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();

@@ -41,6 +41,8 @@ Scene<> metroFlirt() {
     page();
     // the callback to her chats (author 2026-12-04): bold through a screen, a blushing tsundere face to face
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::msk_flirt_tease, .focus = { 0.5f, 0.3f } });
+    // continuity: quotes her «могу сказать. на ушко.» of the edge day, which only her route has (edge::Route::NIKA); the trip
+    // is open after the other routes too: the line waits for a branch from the author
     co_await papik(Say { .text = "а кто мне размер на ушко обещал?", .at = Point { 0.38f, 0.45f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.4f } });
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::one_shirt::msk_flirt_shut, .focus = { 0.55f, 0.45f } });
     co_await nika(Say { .text = "это было в интернете! не считается.", .at = Point { 0.85f, 0.075f }, .width = 0.18f, .tailAt = Point { 0.7f, 0.3f } });

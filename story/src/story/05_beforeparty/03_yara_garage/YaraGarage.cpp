@@ -25,8 +25,9 @@ Scene<> yaraChat(Rect rect, std::vector<kn::Notification> messages) {
 }
 
 /// She rented it before asking anyone: she only tells him.
-Scene<ch7::YaraLife> rented() {
+Scene<ch7::YaraLife> rented(const Ledger& L) {
     page();
+    KN_RECALLS(L, Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA, "«помнишь объявление у Валеры?»: he saw her tear off the tab at the paint shop (ch7 Saturday, only after he talked to her)");
     co_await yaraChat({ 0, 0, 1, 0.62f }, { { "Яра", "помнишь объявление у Валеры? я всё-таки позвонила." }, mine("и как?"),
                                            { "Яра", "гараж мой. страшно пиздец." }, { "Яра", "зато теперь есть где пиздец как красить." } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
@@ -39,7 +40,7 @@ Scene<ch7::YaraLife> rented() {
 
 Scene<ch7::YaraLife> c7YaraGarage(Ledger& L) {
     KN_IF(!yaraCalls(L)) co_return ch7::YaraQuiet {};
-    KN_IF(L.bonds.papikBondToYara >= Thresholds::epilogueYara) co_return co_await rented();
+    KN_IF(L.bonds.papikBondToYara >= Thresholds::epilogueYara) co_return co_await rented(L);
 
     page();
     co_await yaraChat({ 0, 0, 1, 0.62f }, { { "Яра", "Валера гараж сдаёт. а мама говорит, восстановят. на юрфак." }, { "Яра", "может, и правда вернуться?" } });

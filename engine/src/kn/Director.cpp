@@ -751,7 +751,7 @@ std::vector<ExploreReport> exploreCoverage(const Director::Entry& entry, const s
         for (const auto& o : options) k += o + "\x1e";
         return k + "\x1f" + AString::number(i);
     };
-    std::vector<std::vector<ChoiceRecord>> stack { {} };
+    std::vector<ChoiceLog> stack { {} };
     while (!stack.empty()) {
         if (report.paths >= maxPaths) {
             report.truncated += stack.size();
@@ -759,7 +759,7 @@ std::vector<ExploreReport> exploreCoverage(const Director::Entry& entry, const s
         }
         auto prefix = std::move(stack.back());
         stack.pop_back();
-        std::vector<ChoiceRecord> path = prefix;
+        ChoiceLog path = prefix;
         auto describe = [&] {
             AString s;
             for (const auto& r : path) s += " → «" + r.text + "»";
@@ -869,13 +869,13 @@ namespace {
 /// How one prefix of `explore` ends: a choice to branch on, or a complete path (an ending, an error...).
 struct PathEnd {
     bool choice = false;   // not a path yet: `branches` go on
-    std::vector<std::vector<ChoiceRecord>> branches;   // the prefixes after the choice, the first option last
+    std::vector<ChoiceLog> branches;   // the prefixes after the choice, the first option last
     AOptional<AString> ending;
     bool fellOff = false;
     AOptional<AString> error;
 };
 
-PathEnd explorePath(const Director::Entry& entry, const std::vector<ChoiceRecord>& prefix, uint64_t maxStepsPerPath) {
+PathEnd explorePath(const Director::Entry& entry, const ChoiceLog& prefix, uint64_t maxStepsPerPath) {
     auto describe = [&] {
         AString s;
         for (const auto& r : prefix) s += " → «" + r.text + "»";
@@ -937,7 +937,7 @@ ExploreReport explore(const Director::Entry& entry, size_t maxPaths, uint64_t ma
     // as walked one by one (the errors are put back in the depth-first order, by their choice path)
     std::mutex mutex;
     std::condition_variable changed;
-    std::vector<std::vector<ChoiceRecord>> stack { {} };
+    std::vector<ChoiceLog> stack { {} };
     size_t walking = 0;
     ExploreReport report;
     std::vector<std::pair<std::vector<uint32_t>, AString>> errors;

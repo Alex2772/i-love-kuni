@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ChoiceLog.h"
 #include "Story.h"
 #include "Runaway.h"
 
@@ -13,13 +14,6 @@
 #include <vector>
 
 namespace kn {
-
-/// One choice the player made. The text guards replay against story edits.
-struct ChoiceRecord {
-    uint32_t index = 0;
-    AString text;
-    bool operator==(const ChoiceRecord&) const = default;
-};
 
 /// A real VN choice the replay re-made when a save was loaded, with the context the play statistics need
 /// (docs/ANALYTICS.md). The Director records these so a playthrough continued from a save rebuilds the choice history
@@ -59,7 +53,7 @@ struct StatsChoice {
  * beginning. Loading replays the story headless (no rendering, no sound) in milliseconds.
  */
 struct Position {
-    std::vector<ChoiceRecord> choices;
+    ChoiceLog choices;   // copied in O(1): every page of the history log keeps one
     uint64_t steps = 0;   // clicks passed
     bool operator==(const Position&) const = default;
 };
@@ -289,7 +283,7 @@ private:
     std::map<AString, AString, std::less<>> mThemes;   // kn::retheme
     bool mLooping = false;   // a looping sound is on; ends with the panel
 
-    std::vector<ChoiceRecord> mChoices;
+    ChoiceLog mChoices;
     uint64_t mSteps = 0;
 
     std::vector<PageRecord> mPages;

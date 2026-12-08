@@ -182,6 +182,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     }
 
     page(Transition::FADE);   // time passes (w15: переезд в Москву)
+    music("nika_meet");   // the first Nika page: the platform in Moscow, for good
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::jump_nika::e_platform2, .focus = { 0.5f, 0.5f } });
     co_await sfx("пшшш", Point { 0.19f, 0.62f });   // inside the page (layout pass 2); the train doors by him: the arrival «насовсем» was silent (full-w8-H p42, both readers)
     if (ch7.visitedNika()) {

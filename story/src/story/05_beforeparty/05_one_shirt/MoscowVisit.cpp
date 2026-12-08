@@ -522,6 +522,7 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     // with the bag dropped on the platform (author 2026-12-04: «пропал поезд, а сумка упала на рельсы»), then her first
     // question on the way out (author 2026-12-03: «при встрече Ника должна спросить — как дорога? — весело»)
     page();
+    music("nika_meet");   // face to face at last: her waltz, until the next scene sets its own
     panel({ .rect = { 0, 0, 1, 0.3636f }, .bg = img::one_shirt::msk_page_meet, .focus = { 0.5f, 0.0f }, .border = false });   // its top panels only
     co_await beat();
     panel({ .rect = { 0, 0.3636f, 1, 0.3333f }, .bg = img::one_shirt::msk_hug, .focus = { 0.5f, 0.5f } });

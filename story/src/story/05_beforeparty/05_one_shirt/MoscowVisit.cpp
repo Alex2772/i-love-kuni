@@ -11,6 +11,7 @@
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/05_beforeparty/05_one_shirt/Images.h"
+#include "story/events/Edge.h"
 
 using namespace kn;
 
@@ -23,7 +24,7 @@ namespace {
 /// After his socket story the joke turns to flirting (author 2026-12-04). She is inexperienced, and it shows: she blurts
 /// her jealousy out and is shocked at herself; he catches it and hints back. Then the escalator up, three silent pages:
 /// she on the step above him, turned round, their eyes level, and nobody says a word.
-Scene<> metroFlirt() {
+Scene<> metroFlirt(Ledger& L) {
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.3f }, .bg = img::one_shirt::msk_flirt_smirk, .focus = { 0.45f, 0.45f } });
     co_await nika(Say { .text = "…придурок.", .at = Point { 0.275f, 0.8235f }, .width = 0.45f, .tailAt = Point { 0.55f, 0.65f } });
@@ -41,9 +42,9 @@ Scene<> metroFlirt() {
     page();
     // the callback to her chats (author 2026-12-04): bold through a screen, a blushing tsundere face to face
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::msk_flirt_tease, .focus = { 0.5f, 0.3f } });
-    // continuity: quotes her «могу сказать. на ушко.» of the edge day, which only her route has (edge::Route::NIKA); the trip
-    // is open after the other routes too: the line waits for a branch from the author
-    co_await papik(Say { .text = "а кто мне размер на ушко обещал?", .at = Point { 0.38f, 0.45f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.4f } });
+    // continuity: quotes her «могу сказать. на ушко.» of the edge day (Moment::NIKA_OFFERED_TO_WHISPER_HER_SIZE_TO_PAPIK, raised
+    // at the beat itself, EdgeDay.cpp nikaSize); the trip is open after the other routes too: there he teases her chats instead
+    co_await papik(Say { .text = L.moments.has(Moment::NIKA_OFFERED_TO_WHISPER_HER_SIZE_TO_PAPIK) ? "а кто мне размер на ушко обещал?" : "а в переписке-то какая смелая была.", .at = Point { 0.38f, 0.45f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.4f } });
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::one_shirt::msk_flirt_shut, .focus = { 0.55f, 0.45f } });
     co_await nika(Say { .text = "это было в интернете! не считается.", .at = Point { 0.85f, 0.075f }, .width = 0.18f, .tailAt = Point { 0.7f, 0.3f } });
     co_await nika(Say { .text = "замолчи!", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.38f, 0.3f } });
@@ -75,7 +76,7 @@ Scene<> metroFlirt() {
     co_await beat();
 }
 
-Scene<> moscowMetro() {
+Scene<> moscowMetro(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_shirt::metro_before_shirt, .focus = { 0.5f, 0.45f } });
     co_await nika(Say { .text = "три процента. провод есть?", .at = Point { 0.85f, 0.18f }, .width = 0.22f, .tailAt = Point { 0.66f, 0.38f } });
@@ -101,7 +102,7 @@ Scene<> moscowMetro() {
     co_await sfx("пфф", Point { 0.475f, 0.175f });   // her snort, by her face
     co_await nika(Say { .text = "девушка… можно я вам…", .at = Point { 0.6f, 0.65f }, .width = 0.25f, .tailAt = Point { 0.425f, 0.4375f } });
     co_await nika(Say { .text = "всё. не могу.", .at = Point { 0.2f, 0.825f }, .join = true, .width = 0.22f, .tailAt = Point { 0.5875f, 0.6625f } });
-    co_await metroFlirt();
+    co_await metroFlirt(L);
 }
 
 /// Her department for fifteen minutes: her life does not stop for a guest, and he sits among people with his bag. His
@@ -540,7 +541,7 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     co_await nika(Say { .text = "добро пожаловать.", .at = Point { 0.8313f, 0.125f }, .tailAt = Point { 0.6f, 0.325f } });
     co_await nika(Say { .text = "не впечатляйся, тут всегда так орут.", .at = Point { 0.825f, 0.375f }, .join = true, .width = 0.28f, .tailAt = Point { 0.875f, 0.1375f } });
 
-    co_await moscowMetro();
+    co_await moscowMetro(L);
     co_await department();
     co_await kuniNoon();
 
@@ -642,6 +643,14 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
 KN_SANDBOX(c7_moscow) {
     story::Ledger L;
     L.bonds.papikBondToNika = story::Thresholds::nikaVisit;   // she asked him to come
+    co_await story::c7MoscowVisit(L);
+}
+
+// the same trip after Nika's route of the edge day: the metro quotes her «на ушко»
+KN_SANDBOX(c7_moscow_whisper) {
+    story::Ledger L;
+    L.bonds.papikBondToNika = story::Thresholds::nikaVisit;
+    L.apply(story::edge::NikaSizeOffer {});
     co_await story::c7MoscowVisit(L);
 }
 // Kuni was here 😸

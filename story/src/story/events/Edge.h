@@ -36,6 +36,11 @@ enum class Route { NIKA, YARA, MEI, ALONE };
     return Route::NIKA;
 }
 
+// E.6 Nika's route, page 4: «могу сказать. на ушко.» (EdgeDay.cpp nikaSize). The Moscow metro quotes it (MoscowVisit.cpp metroFlirt).
+struct NikaSizeOffer {
+    static constexpr Moment moment = Moment::NIKA_OFFERED_TO_WHISPER_HER_SIZE_TO_PAPIK;
+};
+
 // E.10а: he saw the logs and understood what the loop is like from the inside. «Он это запомнит.»
 struct LoopHeld {
     static constexpr auto remembers = &he;

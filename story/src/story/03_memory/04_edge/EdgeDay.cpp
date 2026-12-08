@@ -138,7 +138,7 @@ Scene<> nikaWindow() {
 }
 
 /// E.6 Nika, page 4: he leads her away from the window; she teases him about sizes and offers to whisper it.
-Scene<> nikaSize() {
+Scene<> nikaSize(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::edge::papik_walk_off, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "никуда мы не заходим.", .at = Point { 0.82f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.62f, 0.28f } });
@@ -148,6 +148,7 @@ Scene<> nikaSize() {
     panel({ .rect = { 0, 0.34f, 0.5f, 0.33f }, .bg = img::edge::papik_size, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "я и размера-то не знаю!", .kind = BubbleKind::SHOUT, .at = Point { 0.375f, 0.875f }, .width = 0.62f, .tailAt = Point { 0.45f, 0.5f } });
     panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::edge::nika_secret, .focus = { 0.5f, 0.45f } });
+    L.apply(edge::NikaSizeOffer {});   // → MoscowVisit.cpp metroFlirt: «а кто мне размер на ушко обещал?»
     co_await nika(Say { .text = "могу сказать.", .at = Point { 0.175f, 0.525f }, .width = 0.22f, .tailAt = Point { 0.3875f, 0.45f } });
     co_await nika(Say { .text = "на ушко.", .kind = BubbleKind::WHISPER, .at = Point { 0.175f, 0.875f }, .join = true, .tailAt = Point { 0.175f, 0.4375f } });
 }
@@ -344,13 +345,13 @@ Scene<> edgeDate1(edge::Route route) {
     co_await papik(Say { .text = "занята, наверное", .kind = BubbleKind::THOUGHT, .at = thought, .width = 0.18f, .tailAt = Point { thought.x + 0.05f, 0.97f } });   // the trail to his hand: at the frame edge its dot hung in the page margin (w20 d)   // to the frame edge: at 1.05 the dots hung under the page (layout pass 3)
 }
 
-Scene<> edgeDate2(edge::Route route) {
+Scene<> edgeDate2(Ledger& L, edge::Route route) {
     pov(Pov::PAPIK);
     music(dayTheme(route));
     switch (route) {
         case edge::Route::NIKA:
             co_await nikaWindow();
-            co_await nikaSize();
+            co_await nikaSize(L);
             co_await nikaFrozen();
             break;
         case edge::Route::YARA:
@@ -418,25 +419,29 @@ Scene<> edgeDate2(edge::Route route) {
 }   // namespace story
 
 KN_SANDBOX(edge_day_nika) {
+    story::Ledger L;
     co_await story::edgeMorning(story::edge::Route::NIKA, true);
     co_await story::edgeDate1(story::edge::Route::NIKA);
-    co_await story::edgeDate2(story::edge::Route::NIKA);
+    co_await story::edgeDate2(L, story::edge::Route::NIKA);
 }
 
 KN_SANDBOX(edge_day_yara) {
+    story::Ledger L;
     co_await story::edgeMorning(story::edge::Route::YARA, true);
     co_await story::edgeDate1(story::edge::Route::YARA);
-    co_await story::edgeDate2(story::edge::Route::YARA);
+    co_await story::edgeDate2(L, story::edge::Route::YARA);
 }
 
 KN_SANDBOX(edge_day_alone) {
+    story::Ledger L;
     co_await story::edgeMorning(story::edge::Route::ALONE, false);
     co_await story::edgeDate1(story::edge::Route::ALONE);
-    co_await story::edgeDate2(story::edge::Route::ALONE);
+    co_await story::edgeDate2(L, story::edge::Route::ALONE);
 }
 
 KN_SANDBOX(edge_day_mei) {
+    story::Ledger L;
     co_await story::edgeMorning(story::edge::Route::MEI, true);
     co_await story::edgeDate1(story::edge::Route::MEI);
-    co_await story::edgeDate2(story::edge::Route::MEI);
+    co_await story::edgeDate2(L, story::edge::Route::MEI);
 }

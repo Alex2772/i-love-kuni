@@ -270,6 +270,7 @@ enum class Moment {
     KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK,                  // ch4 «Мука»: the hug from behind, the whole palm (II.1 «Ночь после пятерни»)
     PAPIK_PUBLISHED_KUNIS_CODE,                         // ch11 the post with her code (ch14 her chats: «После того поста с её кодом…»)
     KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS,           // ch11 «Четыре пары»: «подержи это» (ch15: «Как тогда: «подержи это».»)
+    NIKA_OFFERED_TO_WHISPER_HER_SIZE_TO_PAPIK,          // edge day, Nika's route: «могу сказать. на ушко.» (EdgeDay.cpp nikaSize; Moscow metro «а кто мне размер на ушко обещал?», MoscowVisit.cpp metroFlirt)
 };
 
 /**

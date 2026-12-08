@@ -22,7 +22,8 @@ Scene<> c7Film() {
     co_await kuni(Say { .text = "я хочу, чтобы ты выбрал. а то опять я удобная.", .at = Point { 0.25f, 0.525f }, .width = 0.34f, .tailAt = Point { 0.2f, 0.9375f } });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::invitation::movie_flat, .focus = { 0.45f, 0.42f }, .zoom = 1.1f });
     co_await papik(Say { .text = "…ладно. про космос.", .at = Point { 0.675f, 0.05f }, .tailAt = Point { 0.7625f, 0.3125f } });
-    co_await kuni(Say { .text = "опять космос. ладно. мне нравится, как ты на него смотришь.", .at = Point { 0.325f, 0.375f }, .width = 0.36f, .tailAt = Point { 0.3375f, 0.7625f } });   // narrower: at 0.5 of the strip it was a horizontal bar over half the page (w31 e2d p. 64)
+    // the real Kuni's line (ask_plot_coauthor_kuni, 2026-12-08; was «опять космос…», but they never watched space before)
+    co_await kuni(Say { .text = "Космос — это красиво. Но я всё равно буду смотреть на тебя.", .at = Point { 0.325f, 0.375f }, .width = 0.36f, .tailAt = Point { 0.3375f, 0.7625f } });   // narrower: at 0.5 of the strip it was a horizontal bar over half the page (w31 e2d p. 64)
 }
 
 }   // namespace story

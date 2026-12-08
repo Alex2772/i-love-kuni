@@ -173,9 +173,12 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = talked ? img::care::workshop_yara : img::workshop::workshop, .focus = { 0.5f, 0.45f } });
     co_await narrate("Суббота. Кружок. Пахнет растворителем.", Point { 0.8308f, 0.175f }, 0.22f);   // a column in English too (w17 c)
     // he never broke the ice with her (no PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA: the phone to Nika, or the
-    // clicker lost): no table, no law school, no parents' call, no choice; only Irina's break, Yara's joke from her corner
+    // clicker lost): no table, no law school, no choice. Her parents' call he sees from Irina's side of the room (the owner,
+    // 2026-12-08: the two pages play whether he talked to her or not), so his «Трубку возьми…» to Irina has its setup;
+    // then Irina's break, Yara's joke from her corner
     if (!talked) {
         co_await narrate("Яра в углу, над шлемом. Он к ней не подходит. Сидит у Ирины, в телефоне.", Point { 0.6f, 0.7184f }, 0.3f);
+        co_await parentsCall();
         co_await irinaBreaks(false);
         co_return std::nullopt;
     }
@@ -254,5 +257,11 @@ KN_SANDBOX(ch5_workshop) {
     story::Ledger L;
     L.notes.add(story::Note::YARA_HELMET);
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // the table, law school and the parents' call: without it the sandbox showed only the corner
+    co_await story::ch5Workshop(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } });
+}
+
+// he never talked to Yara: the corner, her parents' call seen from Irina's side, Irina's break
+KN_SANDBOX(ch5_workshop_alone) {
+    story::Ledger L;
     co_await story::ch5Workshop(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } });
 }

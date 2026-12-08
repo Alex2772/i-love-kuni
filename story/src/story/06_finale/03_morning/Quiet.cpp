@@ -12,7 +12,8 @@ namespace story {
 Scene<> c8Quiet(Ledger& L) {
     // her own look (QA.md #6): only at high self, the latest morning of her world, so that it costs the fewest pictures;
     // it changes her pictures and the chapter's music from here on (events/KuniLook.cpp)
-    const auto own = KN_WHY(L.bonds.kunisCharacterDevelopment >= Thresholds::confidentLookSelf);
+    // never on the 3x road: its price (ch8::threeNightsDecided)
+    const auto own = KN_WHY(L.bonds.kunisCharacterDevelopment >= Thresholds::confidentLookSelf && !ch8::threeNightsDecided(L));
     if (own) L.apply(ch8::OwnLook {});
     music("morning");
     sound("rain_to_fans");

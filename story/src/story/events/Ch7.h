@@ -384,6 +384,15 @@ struct OwnLook {
     static constexpr Moment moment = Moment::KUNI_SHOWED_HER_OWN_LOOK;
 };
 
+/// «xxx» (the author): three girls in one playthrough is immoral, and the price is her own look: the 3x player never
+/// sees it. At «Утро» the 3x is already decided: her night, Yara's night and the ticket to Nika are behind, and the
+/// ticket leaves only FinalWake → 🪂 Ника with Nika's night in it. Guard: GameBalance.XXX
+inline bool threeNightsDecided(const Ledger& L) {
+    return L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT)
+        && L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)
+        && L.moments.has(Moment::PAPIK_BOUGHT_ONE_WAY_TICKET);
+}
+
 // 8.7 ⭐⭐ «Финальный выбор»
 struct FinalSee {};       // «я тебя вижу» → 🐾 if the thresholds hold, else 🍼 («ты меня видел. просто не так»)
 struct FinalWake {};      // «мне надо идти» (only after the one-way ticket or the night with Yara): she stops the clock herself → 🪂

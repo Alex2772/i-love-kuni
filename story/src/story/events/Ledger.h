@@ -385,6 +385,12 @@ private:
 };
 }   // namespace detail
 
+struct Ledger;
+namespace detail {
+/// Tests only (story/tests/BondDistributionReport.cpp): told with the ledger after every `apply`. Never read by the game.
+inline void (*ledgerObserver)(const Ledger&) = nullptr;
+}   // namespace detail
+
 struct Ledger {
     detail::EditorLedgerLink editorLink { *this };   // first: the Ledger's own fields are read only later, on a page
     Bonds bonds;
@@ -475,6 +481,7 @@ private:
         if constexpr (requires { T::strength; }) strength += T::strength;
         if constexpr (requires { T::dead; }) kuniDead = kuniDead || T::dead;
         tell(*this, event);
+        if (detail::ledgerObserver) detail::ledgerObserver(*this);
     }
 };
 

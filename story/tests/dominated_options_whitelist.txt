@@ -65,3 +65,5 @@ ch5::NikaWatch: WatchBlaster < WatchHundred
 ch5::NikaWatch: WatchBlaster < WatchHorror
 # «да, ты пикми» is the wrong answer on purpose (author 2026-11-30: Да −1, Нет +1)
 ch5::PickMe: PickMeYes < PickMeNo
+# gym «давай без работы» is the cold answer on purpose: she opened up, he shuts the door (the author, 2026-12-08: honest +1 Yara +1 open, shrug −1 Yara)
+ch7::GymTalk: GymShrug < GymHonest

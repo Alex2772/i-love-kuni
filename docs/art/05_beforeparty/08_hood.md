@@ -65,7 +65,8 @@
 ### tank_intro
 Ушла: первый кадр внутри, рядом с «о! живой!» снаружи — её заказ крупно, пока он ещё в дверях.
 - purpose: что у неё теперь на верстаке: живой заказ, аэрограф в работе, до любых слов
-- needs: tank_day
+- needs: coop_day
+- irina_look: hidden
 - gen: ref, 1216x832
 - world: house
 - refs: tank_day docs/characters/irina/irina-full.png

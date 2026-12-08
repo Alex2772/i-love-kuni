@@ -12305,7 +12305,7 @@ en so I saw. at least sleep in the daytime.
 
 @ 05_beforeparty/08_hood/Week.cpp:37 papik
 ru только после залива.
-en only after the flood.
+en only after the deploy.
 
 @ 05_beforeparty/08_hood/Week.cpp:47
 ru живой

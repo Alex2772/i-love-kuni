@@ -10,7 +10,7 @@
 // that take, at every choice, the option of the best playthrough so far, then a hill climb over single choices; it
 // prints the best route in ROUTE's format.
 //
-// The ledger is read through story::detail::ledgerObserver (events/Ledger.h), as BondDistributionReport does.
+// The ledger is read through story::detail::ledgerObserver (events/Ledger.h), as Balance.cpp does.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>

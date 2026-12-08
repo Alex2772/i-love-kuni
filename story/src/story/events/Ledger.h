@@ -97,7 +97,7 @@ struct Thresholds {
     static constexpr int thanksSelf = 3;            // inv5: «спасибо, дальше я сама» (one less with Diary::ASSISTANT)
     static constexpr int yaraCall = 3;              // ch7: Yara calls about Valera's garage (papikBondToYara ≥; and he went to the workshop and talked to her)
     static constexpr int yaraInvite = 4;            // ch7 Friday: «позвать Яру» — she says yes (papikBondToYara ≥)
-    static constexpr int yaraGoesHome = 8;          // ch7 Friday: «…поедешь ко мне?» — «поеду» (papikBondToYara ≥, after her yes's +1; the author 2026-12-08: 8 from the bond measurement, story/tests/BondDistributionReport.cpp — a Yara fan gets there with a slip or two, «давай» alone is friends)
+    static constexpr int yaraGoesHome = 8;          // ch7 Friday: «…поедешь ко мне?» — «поеду» (papikBondToYara ≥, after her yes's +1; the author 2026-12-08: 8 from the bond measurement, story/tests/GameBalanceTest.cpp — a Yara fan gets there with a slip or two, «давай» alone is friends)
     static constexpr int nikaVisit = 3;             // ch7: «приезжай» — the guest trip is offered (papikBondToNika ≥)
     static constexpr int nikaMoveTalk = 5;          // ch7: back from Moscow, «переезжай» (papikBondToNika ≥, after the visit's +1)
     static constexpr int kuniWarm = 6;              // ch7, the Nika road: her warm cut of a line (the trip, the return, the move) at papikBondToKuni ≥, else the cool one
@@ -446,7 +446,7 @@ private:
 
 struct Ledger;
 namespace detail {
-/// Tests only (story/tests/BondDistributionReport.cpp): told with the ledger after every `apply`. Never read by the game.
+/// Tests only (story/tests/Balance.cpp, AloneYaraBondTest.cpp): told with the ledger after every `apply`. Never read by the game.
 inline void (*ledgerObserver)(const Ledger&) = nullptr;
 }   // namespace detail
 

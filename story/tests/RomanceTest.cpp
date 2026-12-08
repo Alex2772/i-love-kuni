@@ -2,7 +2,7 @@
 // the player's own picks. Ledger arithmetic (no Director) and the sources read as text.
 //  - Romance.NightNeedsEveryKey: she comes to his door (04_crisis/01_crisis/Night.cpp) only if she decided herself (Moment::KUNI_KEPT_PINK_HAIR), he is
 //    close, no daughter in her, and he played back at least `nightFlirts` times; whoever never jabbed back does not get there;
-//  - Romance.WarmPlayReachesTheNight / Romance.JabbingBackIsNotTheOnlyFlirt: the night is reachable;
+//  - Romance.JabbingBackIsNotTheOnlyFlirt: the night is reachable (GameBalance.KuniNight measures it on whole playthroughs);
 //  - Romance.BanterAnswersAreDifferentRoads: the three answers to her jab are a jab (bond), a wave (nothing), a daughter;
 //  - Romance.ChapterOneHeDoesNotBlush: of the three blushes of his in chapter 1 at most one stays (she blushes, he is busy);
 //  - Romance.EveryLadderStepIsInTheStory: the scenes of the ladder are in the chapters, not only in the docs.
@@ -52,13 +52,11 @@ Ledger warmFlirt() {
 
 }   // namespace
 
-TEST(Romance, WarmPlayReachesTheNight) {
-    const auto L = warmFlirt();
-    EXPECT_TRUE(nightOpens(L)) << "bond " << L.bonds.papikBondToKuni << ", daughter " << L.bonds.papikPerceivesKuniAsDaughter
-                               << ", flirts " << L.flirts;
-}
-
 TEST(Romance, NightNeedsEveryKey) {
+    // the warm play opens the night: each case below takes away one key of it
+    const auto warm = warmFlirt();
+    ASSERT_TRUE(nightOpens(warm)) << "bond " << warm.bonds.papikBondToKuni << ", daughter " << warm.bonds.papikPerceivesKuniAsDaughter
+                                  << ", flirts " << warm.flirts;
     // she did not decide herself (the hair reverted: no Moment::KUNI_KEPT_PINK_HAIR)
     Ledger revert = warmFlirt();
     revert.moments.remove(Moment::KUNI_KEPT_PINK_HAIR);

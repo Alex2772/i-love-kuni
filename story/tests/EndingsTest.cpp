@@ -1,5 +1,6 @@
-// Every ending of docs/STORY_ARCH.md is reachable: through story::start() itself or through the route sandboxes
-// (story/src/story/99_endings/Routes.cpp), which run the real chapters 6–8 with preset ledgers.
+// The endings of docs/STORY_ARCH.md: the route sandboxes (story/src/story/99_endings/Routes.cpp) run the real chapters 6–8
+// with preset ledgers and reach theirs; cards, epilogues. That every ending is reachable through story::start() at an
+// honest pace is GameBalance.EveryEndingReachableByHand.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
@@ -47,7 +48,6 @@ const kn::ExploreReport& routeWalk(const AString& name) {
 
 /// The whole game in coverage mode: every option of every choice is taken at least once, no failures.
 const size_t START_COVERAGE = walk::add("Endings.StartCoverage", walk::noCheck, walk::startOnly);
-const size_t START_ENDINGS = walk::add("Endings.EveryEndingIsReachable", walk::noCheck, walk::startOnly);
 
 TEST(Endings, StartCoverage) {
     const auto& r = walk::reports(START_COVERAGE).front().second;
@@ -148,18 +148,6 @@ TEST(Endings, SkullHasIndependentCauses) {
     }
     const auto& r = routeWalk("route_delta");
     EXPECT_TRUE(r.endings.contains(key(story::EndingId::DELTA))) << "route_delta";
-}
-
-/// The union of start() and the sandboxes covers every ending of the game.
-TEST(Endings, EveryEndingIsReachable) {
-    std::set<AString> reached = walk::reports(START_ENDINGS).front().second.endings;
-    for (const auto& [name, fn] : kn::sandboxes()) {
-        if (name.startsWith("route_") || name.startsWith("end_")) {
-            const auto& r = routeWalk(name);
-            reached.insert(r.endings.begin(), r.endings.end());
-        }
-    }
-    for (auto id : ALL) EXPECT_TRUE(reached.contains(key(id))) << "unreachable: «" << key(id) << "»";
 }
 
 /// The «Концовки» screen of the main menu (story/src/story/Endings.h) has a card for every ending, one each.

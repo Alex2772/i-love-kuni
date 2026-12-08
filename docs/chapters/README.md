@@ -49,7 +49,7 @@ V («Кабинет» + зеркало) → 7 → 8 → эпилог. Закон
   картинки `img::inv4::*` живы (их берёт «На краю контекста»); тест `ClosedHoles.NoReferencesToTheDeletedInterludeIV`.
 - Прогон порогов: `story/tests/EndingsTest.cpp` — `PawWithoutPerfectPlay` (🐾 ровно на порогах, без воспоминаний, песочница
   `route_paw_min`, минус единица на любом из трёх ключей → 🍼), `SkullHasFourIndependentCauses` (💀 не только «согласиться»),
-  `EveryEndingIsReachable` (все 8). `ThresholdsTest.cpp`: арифметика порогов, оба ответа вечеринки 🐾.
+  `GameBalance.EveryEndingReachableByHand` (все концовки честной рукой). `ThresholdsTest.cpp`: арифметика порогов, оба ответа вечеринки 🐾.
 
 ## Правила фансервиса
 

@@ -184,6 +184,11 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
         panel({ .rect = { 0, y, 1, 1.f - y }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.42f } });
         screen(screens7::chat({ "Ника", "", "[ машет ]" }, 5));   // «виде-» broke on the small screen
         // co_await narrate("Ника выходит на видео, как друг.");
+        // TODO(автор): континюити — Ника называет Куни «той самой горничной», а «горничную» она слышала только на московском
+        //  мосту («Куни. горничная», MoscowVisit.cpp, ветка ch7::VisitGo). Здесь ветка ch7.invitedNika() (VisitInvite, «приезжай
+        //  ты») — Москвы и моста на ней не было ни разу, и в чатах гл. 4/7 «горничная» Нике тоже не звучит. Реплика ошибочна
+        //  при каждом показе. Варианты из отчёта: «так. а это кто?» → «это Куни.», или дать Нике услышать колокольчик на
+        //  звонке гл. 11 («а кто у тебя там звякает?» — «горничная.»). Решить и убрать этот TODO.
         co_await nika(Say { .text = "это та самая горничная?", .at = Point { 0.267f, 0.18f }, .tailAt = Point { 0.51f, 0.56f } });   // from the video on his phone
         co_await papik(Say { .text = "это Куни.", .at = Point { 0.25f, 0.76f }, .tailAt = Point { 0.25f, 1.05f } });   // he holds the phone from below the frame: low, so the tail off the bottom is short
     }

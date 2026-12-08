@@ -38,7 +38,7 @@
                                        с репликами, `--review ID` печатает чек-лист самопроверки; в spec не входит
 - time: morning                        свет в кадре: morning|day|evening|night|none (none = света нет: белая комната,
                                        страница крупно); обязателен у каждой картинки из story/src
-                                       (EveryUsedPictureSaysItsTimeOfDay, долг story/tests/untimed_art_debt.txt);
+                                       (EveryUsedPictureSaysItsTimeOfDay, долг story/tests/debt/untimed_art_debt.txt);
                                        читает ArtContinuityTest (смена светлого на тёмное в файле сцены — только после
                                        текста про время суток; текст со временем — на картинке того же света)
 - has: cat                             что нарисовано в кадре и важно для непрерывности (cat); читает ArtContinuityTest
@@ -49,7 +49,7 @@
 - phone: other                         телефон в кадре чужой (Ирина, Яра, Барсук…); `none` — промпт называет
                                        телефон, которого в кадре нет. Иначе промпт/shows с телефоном обязан нести
                                        `{IPHONE}` (iPhone 15 Pro Куни и Папика, `docs/props/iphone/`): PhoneModelTest,
-                                       долг (чёлка вместо Dynamic Island) — story/tests/phone_model_debt.txt
+                                       долг (чёлка вместо Dynamic Island) — story/tests/debt/phone_model_debt.txt
 ```
 
 ## Макросы для всех доков
@@ -264,7 +264,7 @@ Gemini не двигает камеру: на «тот же кадр, но с к
 - **Крупный план — своя картинка, не zoom общего.** `01_meeting/01_rain/kitchen_maid` (1216×832) на zoom 3.57 на MacBook во весь
   экран — мозаика: пиксель арта ≈ 7×7 пикселей экрана. Порог плотности, как его считать и как чинить (крупный план
   отдельной картинкой через openrouter или вся картинка в разрешении повыше) — в `story/tests/ArtDensityTest.cpp`,
-  долг в `story/tests/art_density_debt.txt`. Крупный план — `gen: closeup` (план: `tools/art/closeup_plan.py`).
+  долг в `story/tests/debt/art_density_debt.txt`. Крупный план — `gen: closeup` (план: `tools/art/closeup_plan.py`).
   Референсы персонажей в closeup не передавай: с `kuni-maid.png` gemini дорисовал колокольчик на чокер в ch1, где
   его ещё нет; без них кусок перерисовывается точно.
 - **После душа и ночью Куня в рубашке, не в форме** (таблица в `docs/characters/kuni/README.md`, «Одежда по сценам»):

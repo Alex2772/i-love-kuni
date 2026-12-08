@@ -13,6 +13,10 @@ target_include_directories(kn_story PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/delta_sh
 target_compile_options(kn_story PRIVATE $<$<CXX_COMPILER_ID:GNU,Clang>:-Werror=return-type>)
 
 aui_enable_tests(kn_story)
+if (TARGET Tests)
+    # story tests sit in subfolders (story/tests/README.md) and include their helpers from here: "infra/SharedWalk.h"
+    target_include_directories(Tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+endif()
 
 # AString.h pulls range-v3; precompile the authoring API so every small scene TU stays cheap. AVector.h is here too: it
 # includes "ASet.h" by a relative path, and after a PCH that already has it (via AString.h) GCC includes it twice

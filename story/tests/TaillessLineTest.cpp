@@ -7,7 +7,7 @@
 // heads, so a face the json does not know is invisible to them too. The fix: mark the head the art has (docs/art
 // anchors), give the line a `tailAt` to its speaker (off the frame: to the edge he is behind), or `.noTail` on purpose.
 //
-// Story.SpokenLineHasATail fails on an offender not in story/tests/tailless_line_debt.txt (counted per file, so moving
+// Story.SpokenLineHasATail fails on an offender not in story/tests/debt/tailless_line_debt.txt (counted per file, so moving
 // lines does not break it). A listed one that is fixed is printed, not failed: delete its line.
 // KN_TAILLESS_DEBT=<file> writes the current list in the debt format.
 #include <gtest/gtest.h>
@@ -17,6 +17,7 @@
 #include <kn/layout/PageLayout.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <filesystem>
 #include <fstream>
@@ -89,13 +90,8 @@ const size_t CHECK = walk::add("Story.SpokenLineHasATail", [] { return kn::Explo
 
 /// file -> how many are listed
 std::map<std::string, size_t> debt() {
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
     std::map<std::string, size_t> r;
-    std::ifstream f(root / "story" / "tests" / "tailless_line_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') ++r[fileOf(l)];
-    }
+    for (const auto& l : debts::entries("tailless_line_debt.txt")) ++r[fileOf(l)];
     return r;
 }
 
@@ -121,7 +117,7 @@ TEST(Story, SpokenLineHasATail) {
         const size_t allowed = listed.count(file) ? listed.at(file) : 0;
         if (list.size() <= allowed) continue;
         for (const auto& [where, what] : list) {
-            ADD_FAILURE() << where << ": " << what << " (" << allowed << " allowed in story/tests/tailless_line_debt.txt)";
+            ADD_FAILURE() << where << ": " << what << " (" << allowed << " allowed in story/tests/debt/tailless_line_debt.txt)";
         }
     }
     for (const auto& [file, n] : listed) {

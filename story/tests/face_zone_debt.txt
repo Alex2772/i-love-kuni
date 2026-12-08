@@ -1,1 +1,0 @@
-# Lines on a face or by the wrong speaker (story/tests/FaceZoneTest.cpp). Fix the panel, delete the line. Format: KIND file:line. Counted per kind and file.

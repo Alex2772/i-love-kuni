@@ -11,6 +11,7 @@
 #include <kn/layout/PageLayout.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -70,14 +71,10 @@ struct OffFrameVoiceCheck {
 
 const size_t VOICE = walk::add("Story.OffFrameVoiceIsNotOnSomeoneElsesFace", [] { return kn::ExploreCheck(OffFrameVoiceCheck {}); });
 
-/// story/tests/off_frame_voice_debt.txt: `<file> <count>`, counted per file (as speaker_frame_debt.txt).
+/// story/tests/debt/off_frame_voice_debt.txt: `<file> <count>`, counted per file (as speaker_frame_debt.txt).
 std::map<std::string, size_t> readDebt() {
     std::map<std::string, size_t> debt;
-    std::filesystem::path root = std::filesystem::current_path();
-    while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-    std::ifstream f(root / "story" / "tests" / "off_frame_voice_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (l.empty() || l[0] == '#') continue;
+    for (const auto& l : debts::entries("off_frame_voice_debt.txt")) {
         std::istringstream ss(l);
         std::string file;
         size_t count = 0;

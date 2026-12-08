@@ -1,2 +1,0 @@
-# Story.HandTailPointsAtItsSpeaker: `<file> <count>` hand tails (`tailAt`) that land on another marked head. Known
-# offenders of other chapters when the test went in (reader review w2-B); fix and lower the count.

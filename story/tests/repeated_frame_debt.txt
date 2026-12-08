@@ -1,1 +1,0 @@
-# Frames stuck for three pages in a row (story/tests/RepeatedFrameTest.cpp): the panel() whose picture at the same crop was on the two pages before it. Fix: another angle or a close-up drawn via openrouter, not a zoom of the same art; delete the line. Format: file:line of the panel().

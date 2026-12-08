@@ -9,6 +9,7 @@
 #include <kn/Director.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <cmath>
@@ -104,14 +105,9 @@ RepeatedFrameCheck& check() {
     return c;
 }
 
-std::map<std::string, std::vector<std::string>> debtOf(const char* name) {
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
+std::map<std::string, std::vector<std::string>> debtOf(AStringView name) {
     std::map<std::string, std::vector<std::string>> r;
-    std::ifstream f(root / "story" / "tests" / name);
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') r[l.substr(0, l.rfind(':'))].push_back(l);
-    }
+    for (const auto& l : debts::entries(name)) r[l.substr(0, l.rfind(':'))].push_back(l);
     return r;
 }
 
@@ -119,7 +115,7 @@ std::map<std::string, std::vector<std::string>> debtOf(const char* name) {
 
 const size_t REPEATED_FRAME = walk::add("Story.NoFrameIsStuckForThreePages", [] { return kn::ExploreCheck(check()); });
 
-/// Known offenders per FILE in story/tests/repeated_frame_debt.txt (as the other debt lists): a new one fails, so does a
+/// Known offenders per FILE in story/tests/debt/repeated_frame_debt.txt (as the other debt lists): a new one fails, so does a
 /// fixed one still listed. Fix: another frame of the scene (another angle, a close-up), not a zoom of the same picture.
 TEST(Story, NoFrameIsStuckForThreePages) {
     walk::reports(REPEATED_FRAME);
@@ -140,7 +136,7 @@ TEST(Story, NoFrameIsStuckForThreePages) {
         const size_t have = now.count(f) ? now.at(f).size() : 0;
         if (have < list.size()) {
             ADD_FAILURE() << f << ": " << have << " offenders, " << list.size() << " listed: delete " << (list.size() - have)
-                          << " line(s) from story/tests/repeated_frame_debt.txt";
+                          << " line(s) from story/tests/debt/repeated_frame_debt.txt";
         }
     }
 }

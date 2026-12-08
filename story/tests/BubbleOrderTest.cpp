@@ -17,6 +17,7 @@
 #include <story/Entry.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -587,7 +588,7 @@ std::string zoneFileOf(const AString& where) { return where.toStdString().substr
  * staircases «Помнишь или записано?» → «…Не знаю. Помню.», «А Варя хорошая» → «Хорошая» (letterers w28b, two runs in a
  * row). 7% keeps a ragged column (2-5%: the eye does not see it) and catches every staircase the letterers found (11%
  * and more); about 130 old boxes of the whole story went to the debt. Old offenders are listed in
- * story/tests/passed_zone_debt.txt (file:line, counted per file; KN_ZONE_DEBT=<file> writes the current list).
+ * story/tests/debt/passed_zone_debt.txt (file:line, counted per file; KN_ZONE_DEBT=<file> writes the current list).
  */
 TEST(Story, NoBoxRightOfOrAboveAnEarlierOne) {
     walk::reports(PASSED_ZONE);
@@ -603,21 +604,14 @@ TEST(Story, NoBoxRightOfOrAboveAnEarlierOne) {
         for (const auto& l : zoneFixes(PASSED_ZONE_CHECK.state->all)) f << l << "\n";
     }
     std::map<std::string, size_t> listed;
-    {
-        auto root = std::filesystem::current_path();
-        while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-        std::ifstream f(root / "story" / "tests" / "passed_zone_debt.txt");
-        for (std::string l; std::getline(f, l);) {
-            if (!l.empty() && l[0] != '#') ++listed[zoneFileOf(AString(l))];
-        }
-    }
+    for (const auto& l : debts::entries("passed_zone_debt.txt")) ++listed[zoneFileOf(AString(l))];
     std::map<std::string, std::vector<std::pair<AString, AString>>> now;
     for (const auto& [where, what] : issues) now[zoneFileOf(where)].emplace_back(where, what);
     for (const auto& [file, list] : now) {
         const size_t allowed = listed.count(file) ? listed.at(file) : 0;
         if (list.size() <= allowed) continue;
         for (const auto& [where, what] : list) {
-            ADD_FAILURE() << where << ": " << what << " (" << allowed << " allowed in story/tests/passed_zone_debt.txt): put it left of and below every earlier box";
+            ADD_FAILURE() << where << ": " << what << " (" << allowed << " allowed in story/tests/debt/passed_zone_debt.txt): put it left of and below every earlier box";
         }
     }
     for (const auto& [file, n] : listed) {

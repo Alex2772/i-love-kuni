@@ -10,6 +10,7 @@
 #include <kn/layout/PageLayout.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <filesystem>
 #include <fstream>
@@ -71,16 +72,12 @@ const size_t SPEAKER = walk::add("Story.SpeakerIsInTheFrameOfHisLine", [] { retu
 
 namespace {
 
-/// story/tests/speaker_frame_debt.txt: `<file> <count>` — how many such lines a scene file still has (counted per file,
+/// story/tests/debt/speaker_frame_debt.txt: `<file> <count>` — how many such lines a scene file still has (counted per file,
 /// so a line moved inside the file does not break the test). A reaction shot of the listener under a line that cannot
 /// be hers is the author's call; a file over its count has a new one to look at.
 std::map<std::string, size_t> readDebt() {
     std::map<std::string, size_t> debt;
-    std::filesystem::path root = std::filesystem::current_path();
-    while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-    std::ifstream f(root / "story" / "tests" / "speaker_frame_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (l.empty() || l[0] == '#') continue;
+    for (const auto& l : debts::entries("speaker_frame_debt.txt")) {
         std::istringstream ss(l);
         std::string file;
         size_t count = 0;

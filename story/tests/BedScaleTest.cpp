@@ -5,7 +5,7 @@
 //
 // "In his bed": the picture has a `- papik:` anchor, its prompt/shows/notes speak of the bed (bed|кроват), and its
 // `edit`/`refs` chain reaches docs/locations/mansion/bedroom.webp. Such a picture must have 02_world/04_care/door_light or
-// bedroom_bed.webp somewhere in the same chain. Exceptions are in story/tests/bed_scale_debt.txt (only shrinks).
+// bedroom_bed.webp somewhere in the same chain. Exceptions are in story/tests/debt/bed_scale_debt.txt (only shrinks).
 #include <gtest/gtest.h>
 
 #include <filesystem>
@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "ArtDocs.h"
+#include "infra/Debt.h"
 
 namespace {
 
@@ -119,13 +120,9 @@ std::set<std::string> usedByStory(const fs::path& root) {
     return used;
 }
 
-std::set<std::string> debt(const fs::path& root) {
-    std::ifstream f(root / "story" / "tests" / "bed_scale_debt.txt");
-    std::set<std::string> r;
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && !l.starts_with("#")) r.insert(l);
-    }
-    return r;
+std::set<std::string> debt() {
+    const auto entries = debts::entries("bed_scale_debt.txt");
+    return { entries.begin(), entries.end() };
 }
 
 }   // namespace
@@ -133,7 +130,7 @@ std::set<std::string> debt(const fs::path& root) {
 TEST(BedScale, PapikInHisBedIsDrawnFromTheDoubleBedCanon) {
     const fs::path root = repoRoot();
     const auto art = parseArt(root);
-    const auto listed = debt(root);
+    const auto listed = debt();
     std::set<std::string> offenders;
     for (const auto& id : usedByStory(root)) {
         const auto p = art.find(id);
@@ -148,6 +145,6 @@ TEST(BedScale, PapikInHisBedIsDrawnFromTheDoubleBedCanon) {
     }
     for (const auto& id : listed) {
         EXPECT_TRUE(offenders.contains(id)) << id << " is drawn from the bed canon now (or gone): delete it from "
-                                            << "story/tests/bed_scale_debt.txt";
+                                            << "story/tests/debt/bed_scale_debt.txt";
     }
 }

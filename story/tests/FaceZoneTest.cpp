@@ -22,7 +22,7 @@
 //              at the face edge (kn::layout::tailStop); this guards that rule.
 // The fix is typographic: move the box, give the line its own frame, or mark the head the art has (anchors).
 //
-// Story.FacesFreeAndLinesByTheirSpeakers fails on an offender not in story/tests/face_zone_debt.txt (counted per kind and
+// Story.FacesFreeAndLinesByTheirSpeakers fails on an offender not in story/tests/debt/face_zone_debt.txt (counted per kind and
 // file, so moving lines does not break it). A listed one that is fixed is printed, not failed: fixers work on the story in
 // parallel; delete its line. KN_FACE_DEBT=<file> writes the current list in the debt format.
 #include <gtest/gtest.h>
@@ -38,6 +38,7 @@
 
 #include "HandTail.h"
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -379,15 +380,10 @@ std::vector<Issue> tailIssues() {
     return out;
 }
 
-/// "KIND file" -> how many are listed in story/tests/<file>
-std::map<std::string, size_t> debt(const char* file = "face_zone_debt.txt") {
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
+/// "KIND file" -> how many are listed in story/tests/debt/<file>
+std::map<std::string, size_t> debt(AStringView file = "face_zone_debt.txt") {
     std::map<std::string, size_t> r;
-    std::ifstream f(root / "story" / "tests" / file);
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') ++r[fileOf(l)];
-    }
+    for (const auto& l : debts::entries(file)) ++r[fileOf(l)];
     return r;
 }
 
@@ -413,7 +409,7 @@ std::map<std::string, size_t> debt(const char* file = "face_zone_debt.txt") {
 //         if (list.size() <= allowed) continue;
 //         for (const auto* i : list) {
 //             ADD_FAILURE() << i->kind << " " << i->where << ": " << i->what << " (" << allowed
-//                           << " allowed in story/tests/face_zone_debt.txt): move the box off the face / to its speaker's side";
+//                           << " allowed in story/tests/debt/face_zone_debt.txt): move the box off the face / to its speaker's side";
 //         }
 //     }
 //     for (const auto& [file, n] : listed) {
@@ -427,7 +423,7 @@ std::map<std::string, size_t> debt(const char* file = "face_zone_debt.txt") {
  * A line whose speaker is in the frame (or with a `tailAt`) shows its tail: kn::layout::tailStop keeps the end a
  * MIN_TAIL past the outline, so a TAILLESS one is an engine bug; a SWALLOWED one is the script's (aim the first
  * balloon's tail away from the rest of its chain, or move the boxes); a TRAIL_OUT one too (aim the trail inside the
- * frame). Debt: story/tests/tail_shows_debt.txt, counted per
+ * frame). Debt: story/tests/debt/tail_shows_debt.txt, counted per
  * kind and file; KN_TAIL_SHOWS_DEBT=<file> writes the current list.
  */
 TEST(Story, TailShowsPastItsBalloon) {
@@ -447,7 +443,7 @@ TEST(Story, TailShowsPastItsBalloon) {
         if (list.size() <= allowed) continue;
         for (const auto* i : list) {
             ADD_FAILURE() << i->kind << " " << i->where << ": " << i->what << " (" << allowed
-                          << " allowed in story/tests/tail_shows_debt.txt)";
+                          << " allowed in story/tests/debt/tail_shows_debt.txt)";
         }
     }
     for (const auto& [file, n] : listed) {

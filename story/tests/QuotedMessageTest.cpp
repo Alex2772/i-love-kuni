@@ -1,12 +1,13 @@
 // A message the text quotes is on the phone it is written on: a narration box that says someone writes or answers
 // «…» on a panel with a phone screen has those words in the chat. Reader review w2a
 // (reports/reader-review/full-w2-A.md, item 8): «Он пишет Нике. «Не спишь?»» stood over a chat with no «не спишь?».
-// Known offenders of other chapters: story/tests/quoted_message_debt.txt (one «file:line: «quote»» per line).
+// Known offenders of other chapters: story/tests/debt/quoted_message_debt.txt (one «file:line: «quote»» per line).
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <array>
@@ -180,15 +181,8 @@ UnsignedKuniLines& unsignedKuniLines() {
 }
 
 std::set<std::string> debt() {
-    namespace fs = std::filesystem;
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-    std::set<std::string> r;
-    std::ifstream f(root / "story" / "tests" / "quoted_message_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') r.insert(l);
-    }
-    return r;
+    const auto entries = debts::entries("quoted_message_debt.txt");
+    return { entries.begin(), entries.end() };
 }
 
 }   // namespace
@@ -205,7 +199,7 @@ TEST(Story, QuotedMessageIsOnThePhone) {
         ADD_FAILURE() << o << ": the text quotes a message written on this panel's phone, the chat does not have it";
     }
     for (const auto& l : listed) {
-        if (!offenders().found->contains(l)) ADD_FAILURE() << l << ": fixed, delete it from story/tests/quoted_message_debt.txt";
+        if (!offenders().found->contains(l)) ADD_FAILURE() << l << ": fixed, delete it from story/tests/debt/quoted_message_debt.txt";
     }
 }
 

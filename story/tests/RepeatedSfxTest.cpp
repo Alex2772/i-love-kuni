@@ -1,12 +1,13 @@
 // One sound, one event: the same SFX written twice on one page reads as the thing happening twice. Reader wave w8-C
 // (reports/reader-review/full-w8-C.md, both readers): the pothole «БАМ» came back under «тсс. я сплю.» on the next frame
 // and read as a second bump in the middle of the talk. A real repeat (a knock that goes on, the compressor) is either one
-// SFX or two different spellings. Known offenders of other chapters: story/tests/repeated_sfx_debt.txt (counted per file).
+// SFX or two different spellings. Known offenders of other chapters: story/tests/debt/repeated_sfx_debt.txt (counted per file).
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <filesystem>
 #include <fstream>
@@ -49,14 +50,8 @@ Offenders& offenders() {
 
 /// "file" -> how many of its lines are listed
 std::map<std::string, size_t> debt() {
-    namespace fs = std::filesystem;
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
     std::map<std::string, size_t> r;
-    std::ifstream f(root / "story" / "tests" / "repeated_sfx_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') ++r[l.substr(0, l.rfind(':'))];
-    }
+    for (const auto& l : debts::entries("repeated_sfx_debt.txt")) ++r[l.substr(0, l.rfind(':'))];
     return r;
 }
 
@@ -74,14 +69,14 @@ TEST(Story, NoSfxRepeatsOnAPage) {
         if (lines.size() <= allowed) continue;
         for (const auto& o : lines) {
             ADD_FAILURE() << o << ": the same sfx is already on this page, it reads as the thing happening again ("
-                          << allowed << " allowed in story/tests/repeated_sfx_debt.txt)";
+                          << allowed << " allowed in story/tests/debt/repeated_sfx_debt.txt)";
         }
     }
     for (const auto& [file, count] : listed) {
         const size_t have = now.contains(file) ? now.at(file).size() : 0;
         if (have < count) {
             ADD_FAILURE() << file << ": " << have << " offenders, " << count << " listed: delete " << (count - have)
-                          << " line(s) from story/tests/repeated_sfx_debt.txt";
+                          << " line(s) from story/tests/debt/repeated_sfx_debt.txt";
         }
     }
 }

@@ -9,7 +9,7 @@
 // named but not in the frame: `- phone: none`. The rule needs no tag on the ~200 phone pictures, the prompts already say
 // «phone»; only the ~20 exceptions are tagged. `{IPHONE}` in the picture's chain is enough: an edit keeps the phone.
 //
-// story/tests/phone_model_debt.txt: pictures drawn with a wrong phone that stay as they are (a notch instead of the
+// story/tests/debt/phone_model_debt.txt: pictures drawn with a wrong phone that stay as they are (a notch instead of the
 // Dynamic Island, the author's decision of 2026-11-22). The test cannot see pixels, so it keeps the list honest: every
 // entry is a phone picture of docs/art, and its length is pinned by kDebtCeiling, a ratchet: lowered on every redraw.
 #include <gtest/gtest.h>
@@ -22,6 +22,7 @@
 #include <string>
 
 #include "ArtDocs.h"
+#include "infra/Debt.h"
 
 namespace {
 
@@ -103,13 +104,9 @@ bool showsTheirPhone(const std::map<std::string, Picture>& art, const std::strin
     return anyInChain(art, id, [](const Picture& x) { return x.namesPhone && !x.notTheirs; });
 }
 
-std::set<std::string> debt(const fs::path& root) {
-    std::ifstream f(root / "story" / "tests" / "phone_model_debt.txt");
+std::set<std::string> debt() {
     std::set<std::string> r;
-    for (std::string l; std::getline(f, l);) {
-        if (l.empty() || l.starts_with("#")) continue;
-        r.insert(l.substr(0, l.find_first_of(" \t#")));
-    }
+    for (const auto& l : debts::entries("phone_model_debt.txt")) r.insert(l.substr(0, l.find_first_of(" \t#")));
     return r;
 }
 
@@ -129,14 +126,14 @@ TEST(PhoneModel, TheirPhoneIsTheIPhone15ProInEveryPrompt) {
 TEST(PhoneModel, KnownWrongPhonesOnlyShrink) {
     const fs::path root = repoRoot();
     const auto art = parseArt(root);
-    const auto listed = debt(root);
+    const auto listed = debt();
     for (const auto& id : listed) {
-        EXPECT_TRUE(showsTheirPhone(art, id)) << id << " in story/tests/phone_model_debt.txt is not a picture with "
+        EXPECT_TRUE(showsTheirPhone(art, id)) << id << " in story/tests/debt/phone_model_debt.txt is not a picture with "
                                               << "their phone in docs/art (gone or renamed): delete the line";
     }
-    EXPECT_LE(listed.size(), kDebtCeiling) << "story/tests/phone_model_debt.txt grew: a new picture with a wrong phone "
+    EXPECT_LE(listed.size(), kDebtCeiling) << "story/tests/debt/phone_model_debt.txt grew: a new picture with a wrong phone "
                                            << "is redrawn (`edit` with {IPHONE}), not listed";
-    EXPECT_GE(listed.size(), kDebtCeiling) << "story/tests/phone_model_debt.txt shrank: lower kDebtCeiling to "
+    EXPECT_GE(listed.size(), kDebtCeiling) << "story/tests/debt/phone_model_debt.txt shrank: lower kDebtCeiling to "
                                            << listed.size() << " so it cannot grow back";
     RecordProperty("known_wrong_phones", static_cast<int>(listed.size()));
 }

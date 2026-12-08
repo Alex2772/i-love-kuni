@@ -12,6 +12,7 @@
 #include <story/common/Oracle.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 namespace {
 
@@ -62,15 +63,10 @@ const size_t TWO_OPTIONS = walk::add("Story.EveryMenuHasTwoOptions", [] {
     });
 });
 
-/// Legit one-option menus, by the option's text (story/tests/single_option_menu_debt.txt, with the reasons there).
+/// Legit one-option menus, by the option's text (story/tests/debt/single_option_menu_debt.txt, with the reasons there).
 TEST(Story, EveryMenuHasTwoOptions) {
-    std::set<std::string> debt;
-    {
-        auto root = std::filesystem::current_path();
-        while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-        std::ifstream f(root / "story" / "tests" / "single_option_menu_debt.txt");
-        for (std::string l; std::getline(f, l);) if (!l.empty() && l[0] != '#') debt.insert(l);
-    }
+    const auto entries = debts::entries("single_option_menu_debt.txt");
+    const std::set<std::string> debt(entries.begin(), entries.end());
     std::set<std::string> seen, reported;
     for (const auto& [entry, r] : walk::reports(TWO_OPTIONS)) {
         for (const auto& e : r.errors) {
@@ -268,13 +264,8 @@ const size_t CHOICE_SPOKEN = walk::add("Story.PickedQuoteIsSaid", [] { return kn
 /// Options still never said (the author's hand-made ch1/ch2 chats and the tarot questions): one option text per line.
 /// A line for an option that is said now fails too: delete it.
 TEST(Story, PickedQuoteIsSaid) {
-    std::set<std::string> debt;
-    {
-        auto root = std::filesystem::current_path();
-        while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-        std::ifstream f(root / "story" / "tests" / "unspoken_choices_debt.txt");
-        for (std::string l; std::getline(f, l);) if (!l.empty() && l[0] != '#') debt.insert(l);
-    }
+    const auto entries = debts::entries("unspoken_choices_debt.txt");
+    const std::set<std::string> debt(entries.begin(), entries.end());
     std::set<std::string> seen;
     for (const auto& [entry, r] : walk::reports(CHOICE_SPOKEN)) {
         kn::ExploreReport rest = r;

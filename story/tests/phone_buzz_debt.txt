@@ -1,1 +1,0 @@
-# Panels whose text says the phone buzzes (вибрирует/жужжит/телефон дёргается) without an sfx «вжжж» (PhoneBuzzTest.cpp). Add the sfx, delete the line.

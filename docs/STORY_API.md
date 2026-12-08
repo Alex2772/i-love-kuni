@@ -144,7 +144,7 @@ KN_SANDBOX(act1_said_hello) { co_await story::act1(story::SaidHello {}); }
 выходит из него, как после миниигры (`FADE_DURATION`). Реплики новой страницы ждут конца затемнения. В `--dump` между
 ними лежит чёрная страница (`NNNN_fade_*.png`), чтобы читатели прогонов видели переход. Перелистывание в пределах
 одной сцены (тот же вечер, тот же разговор) остаётся `page()`. `Story.TimeJumpsFadeToBlack` ловит страницу, которая
-начинается с метки времени, без затемнения (долг: `story/tests/time_jump_debt.txt`).
+начинается с метки времени, без затемнения (долг: `story/tests/debt/time_jump_debt.txt`).
 
 ## Миниигры
 
@@ -462,7 +462,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
 Помню.» правее правого края вопроса — проверка по центру её пропускала, w28b). Первый бокс панели — в правом верхнем углу, дальше
 влево и вниз; голос из-за кадра тоже из первого угла (хвост за правый край). `kn::layout::inPassedZone`, авторасстановщик
 его соблюдает, `Story.NoBoxRightOfOrAboveAnEarlierOne` падает на любом боксе, ручном тоже; старые нарушения в
-`story/tests/passed_zone_debt.txt` (чини панель — удаляй строку).
+`story/tests/debt/passed_zone_debt.txt` (чини панель — удаляй строку).
 
 ### Порядок баблов: читаемость кадра
 
@@ -483,7 +483,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
    Движок сам сдвигает такой бокс (`keepOffFaces`: до 30% меньшей стороны панели, порядок чтения и чужие боксы не
    трогает) и останавливает хвост и кружки мысли на краю лица (`tailStop`). Что сдвинуть нельзя — правь руками: кроп
    (`focus`/`zoom`) так, чтобы лицо ушло к краю и освободило место, узкий `.width`, деление реплики. Детектор:
-   `story/tests/FaceZoneTest.cpp` (`FACE_TOUCH`, `TAIL_FACE`), долг — `story/tests/face_zone_debt.txt`. Старый `FACE`
+   `story/tests/FaceZoneTest.cpp` (`FACE_TOUCH`, `TAIL_FACE`), долг — `story/tests/debt/face_zone_debt.txt`. Старый `FACE`
    (голова глубоко внутри бокса) и квадрат в 16% высоты панели пропускали крупные планы: читатели жаловались на лица
    (full-w10, w11: 20 страниц глав 6–7), тест показывал 0, и жалобы снимались как «бокс рядом, не на лице», пока бокс
    лежал на глазах и рту (ch7/Irina, автор 2026-11-21). Жалоба читателя на лицо проверяется по PNG, а не по тесту.
@@ -496,7 +496,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
    Хвост виден всегда: `tailStop` не даёт ему кончиться внутри овала (минимум `MIN_TAIL` за контуром, у края лица
    короткий хвост чуть поворачивает), у цепочки `.join` один хвост, и уходящий в соседнее облако цепочки хвост
    переезжает на него. Детектор: `Story.TailShowsPastItsBalloon` (`story/tests/FaceZoneTest.cpp`, долг —
-   `story/tests/tail_shows_debt.txt`).
+   `story/tests/debt/tail_shows_debt.txt`).
 5. **Перегруз — делить, а не ужимать.** Не уменьшать шрифт, не сжимать баблы и не громоздить их стопкой: разбей
    панель на две (тот же фон, другой кадр `.focus`/`.zoom`), добавь панель или начни `page()`; длинную плашку
    рассказчика сократи (или убери, если её говорит арт).
@@ -509,7 +509,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
 `CROWD` (п. 1), `ORDER` (п. 3, включая ручные панели), `UNSURE` (п. 3, только в отчёте).
 - Отчёт: `KN_BUBBLE_REPORT=report.md ./bin/Tests --gtest_filter=Story.BubbleReadabilityReport` — таблица по частям
   (prologue, ch1…ch7, interludes, edge, epilogues, tarot), гистограмма эталона, худшие места и все нарушения с `file:line`.
-- Тест `Story.BubblesReadableOrListed` падает на нарушении, которого нет в `story/tests/bubble_crowd_debt.txt`, и на
+- Тест `Story.BubblesReadableOrListed` падает на нарушении, которого нет в `story/tests/debt/bubble_crowd_debt.txt`, и на
   починенном, которое ещё в списке (счёт по виду и файлу: сдвиг строк его не ломает). Починил панель — удали строку.
   Новый список целиком: `KN_BUBBLE_DEBT=<файл>` при запуске отчёта. Список вычищается по главам; новых строк не добавлять.
 
@@ -544,7 +544,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
   внутри одной мысли).** Такие реплики рисуются как одно облако, а не как два отдельных бабла:
   `kuni(Say { .text = "а это что?", .at = Point { 0.53f, 0.515f }, .join = true })`. Поставь второй бабл так, чтобы
   овалы касались или слегка заходили друг на друга (и наоборот: касаются два бабла одного персонажа подряд — это одно
-  облако, склей; тест `Story.OneSpeakersTouchingBalloonsJoined`, долг `story/tests/glue_debt.txt`). Пример: `01_meeting/04_dare/Dare.cpp`, `KN_SANDBOX(ch2_dare_proposal)`
+  облако, склей; тест `Story.OneSpeakersTouchingBalloonsJoined`, долг `story/tests/debt/glue_debt.txt`). Пример: `01_meeting/04_dare/Dare.cpp`, `KN_SANDBOX(ch2_dare_proposal)`
   («сде-лай пред-ло-же-ние лю-бо-му»… + «а это что?» читаются одним облаком).
   В `--edit` бабл вливается кнопкой «влить в предыдущий» под страницей (выбрать второй бабл, нажать; ещё раз — разлить):
   в код пишется `.join = true` (`BubbleEdit::join`, `SourceEdit.cpp`, тест `SourceEdit.BubbleJoin`).

@@ -1,2 +1,0 @@
-# Boxes right of / above a box shown before them (story/tests/BubbleOrderTest.cpp, Story.NoBoxRightOfOrAboveAnEarlierOne).
-# Fix the panel, delete the line. Format: file:line. Counted per file.

@@ -1,1 +1,0 @@
-# Spoken lines without a tail (story/tests/TaillessLineTest.cpp). Mark the head, give a tailAt, delete the line. Format: file:line. Counted per file.

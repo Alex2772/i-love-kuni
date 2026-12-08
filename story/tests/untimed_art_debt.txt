@@ -1,1 +1,0 @@
-# Pictures used by story/src (img::<doc>::<id>) whose docs/art entry has no `- time: morning|day|evening|night|none` (story/tests/ArtContinuityTest.cpp EveryUsedPictureSaysItsTimeOfDay): the time-of-day checks skip them. Fix: look at the picture, write its `- time:` (`none` = no light cue, e.g. the white room), delete the line. Only shrinks.

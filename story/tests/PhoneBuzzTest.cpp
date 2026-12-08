@@ -1,12 +1,13 @@
 // A phone that buzzes in the text buzzes on the page too: the panel whose text says «вибрирует», «жужжит» or «телефон
 // дёргается» carries an SFX («вжжж»), as his phone always does (prologue Sterile, NikaMeet, Loop). Reader review w1a
 // (reports/reader-review/full-w1-A.md, item 3): her phone in inv1 «Ну позязя» buzzed only in the narration, the rhyme
-// with his phone was lost. Known offenders of other chapters: story/tests/phone_buzz_debt.txt (counted per file).
+// with his phone was lost. Known offenders of other chapters: story/tests/debt/phone_buzz_debt.txt (counted per file).
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <array>
@@ -59,14 +60,8 @@ Offenders& offenders() {
 
 /// "file" -> how many of its lines are listed
 std::map<std::string, size_t> debt() {
-    namespace fs = std::filesystem;
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
     std::map<std::string, size_t> r;
-    std::ifstream f(root / "story" / "tests" / "phone_buzz_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') ++r[l.substr(0, l.rfind(':'))];
-    }
+    for (const auto& l : debts::entries("phone_buzz_debt.txt")) ++r[l.substr(0, l.rfind(':'))];
     return r;
 }
 
@@ -84,14 +79,14 @@ TEST(Story, BuzzingPhoneHasSfx) {
         if (lines.size() <= allowed) continue;
         for (const auto& o : lines) {
             ADD_FAILURE() << o << ": the text says the phone buzzes, the panel has no sfx («вжжж») (" << allowed
-                          << " allowed in story/tests/phone_buzz_debt.txt)";
+                          << " allowed in story/tests/debt/phone_buzz_debt.txt)";
         }
     }
     for (const auto& [file, count] : listed) {
         const size_t have = now.contains(file) ? now.at(file).size() : 0;
         if (have < count) {
             ADD_FAILURE() << file << ": " << have << " offenders, " << count << " listed: delete " << (count - have)
-                          << " line(s) from story/tests/phone_buzz_debt.txt";
+                          << " line(s) from story/tests/debt/phone_buzz_debt.txt";
         }
     }
 }

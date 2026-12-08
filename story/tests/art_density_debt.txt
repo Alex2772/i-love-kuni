@@ -1,1 +1,0 @@
-# Panels whose art is blown up into pixels (story/tests/ArtDensityTest.cpp: how to fix). Fix the panel, delete the line. Format: file:line picture density. Counted per file. Only shrinks.

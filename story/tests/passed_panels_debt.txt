@@ -1,1 +1,0 @@
-# Panels with no click of their own, followed by one on another row: in landscape the camera goes past them (PageFillTest.cpp). Add co_await beat() (or a text box) after the panel, delete the line.

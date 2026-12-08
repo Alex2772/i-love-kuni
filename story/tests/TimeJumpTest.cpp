@@ -3,12 +3,13 @@
 // (kn::page(Transition::FADE), docs/STORY_API.md «Затемнение»), as around a minigame. Before it the jump was one more
 // page turn, and the readers lost the days in between (author, 2026-11-22: «пятница. домофон» needs it for sure).
 // A stamp that stays a page turn on purpose (the same evening, a chapter card right before it) is listed in
-// story/tests/time_jump_debt.txt with the reason.
+// story/tests/debt/time_jump_debt.txt with the reason.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <array>
@@ -69,13 +70,8 @@ Offenders& offenders() {
 }
 
 std::set<std::string> debt() {
-    namespace fs = std::filesystem;
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
     std::set<std::string> r;
-    std::ifstream f(root / "story" / "tests" / "time_jump_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (l.empty() || l[0] == '#') continue;
+    for (const auto& l : debts::entries("time_jump_debt.txt")) {
         r.insert(l.substr(0, l.find(' ')));   // "03_memory/02_locked/Key.cpp:12  # the same morning" -> "03_memory/02_locked/Key.cpp:12"
     }
     return r;
@@ -91,11 +87,11 @@ TEST(Story, TimeJumpsFadeToBlack) {
     for (const auto& o : *offenders().found) {
         if (listed.contains(o)) continue;
         ADD_FAILURE() << o << ": the page starts with a time stamp but turns like any page: page(Transition::FADE) "
-                      << "(vn: .enter = Transition::FADE), or list it in story/tests/time_jump_debt.txt with the reason";
+                      << "(vn: .enter = Transition::FADE), or list it in story/tests/debt/time_jump_debt.txt with the reason";
     }
     for (const auto& l : listed) {
         if (!offenders().found->contains(l)) {
-            ADD_FAILURE() << l << ": fades now or is gone: delete it from story/tests/time_jump_debt.txt";
+            ADD_FAILURE() << l << ": fades now or is gone: delete it from story/tests/debt/time_jump_debt.txt";
         }
     }
 }

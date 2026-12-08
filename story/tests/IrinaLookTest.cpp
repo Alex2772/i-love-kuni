@@ -9,7 +9,7 @@
 // reference sheet; an edit/closeup shows her when its source does. `- irina_look: hidden` = she is there, but not her
 // hair or clothes (her eyes in a mirror).
 //
-// story/tests/irina_look_debt.txt: pictures still drawn with the old look. The test reads what each picture was drawn
+// story/tests/debt/irina_look_debt.txt: pictures still drawn with the old look. The test reads what each picture was drawn
 // from (art/spec|base/<id>.json, edits carry their source's spec inside), so the list is exact both ways: a redrawn
 // picture must leave it, an old one must be on it; kDebtCeiling is a ratchet on top, lowered on every redraw.
 #include <gtest/gtest.h>
@@ -23,6 +23,7 @@
 #include <string>
 
 #include "ArtDocs.h"
+#include "infra/Debt.h"
 
 namespace {
 
@@ -124,13 +125,9 @@ std::string drawnSpec(const fs::path& root, const std::string& id) {
     return {};
 }
 
-std::set<std::string> debt(const fs::path& root) {
-    std::ifstream f(root / "story" / "tests" / "irina_look_debt.txt");
+std::set<std::string> debt() {
     std::set<std::string> r;
-    for (std::string l; std::getline(f, l);) {
-        if (l.empty() || l.starts_with("#")) continue;
-        r.insert(l.substr(0, l.find_first_of(" \t#")));
-    }
+    for (const auto& l : debts::entries("irina_look_debt.txt")) r.insert(l.substr(0, l.find_first_of(" \t#")));
     return r;
 }
 
@@ -167,7 +164,7 @@ TEST(IrinaLook, OldLookOnlyShrinks) {
     const fs::path root = repoRoot();
     const auto art = parseArt(root);
     const std::string canon = irinaCanon(art);
-    const auto listed = debt(root);
+    const auto listed = debt();
     std::set<std::string> old;
     for (const auto& [id, p] : art.pictures) {
         if (!showsIrina(art.pictures, id)) continue;
@@ -176,15 +173,15 @@ TEST(IrinaLook, OldLookOnlyShrinks) {
     }
     for (const auto& id : old) {
         EXPECT_TRUE(listed.contains(id)) << id << " is drawn with Irina's old look and is not in "
-                                         << "story/tests/irina_look_debt.txt: regenerate it (tools/art/generate.py " << id
+                                         << "story/tests/debt/irina_look_debt.txt: regenerate it (tools/art/generate.py " << id
                                          << ")";
     }
     for (const auto& id : listed) {
-        EXPECT_TRUE(old.contains(id)) << id << " in story/tests/irina_look_debt.txt is redrawn with the new look "
+        EXPECT_TRUE(old.contains(id)) << id << " in story/tests/debt/irina_look_debt.txt is redrawn with the new look "
                                       << "(or gone): delete the line";
     }
-    EXPECT_LE(listed.size(), kDebtCeiling) << "story/tests/irina_look_debt.txt grew";
-    EXPECT_GE(listed.size(), kDebtCeiling) << "story/tests/irina_look_debt.txt shrank: lower kDebtCeiling to "
+    EXPECT_LE(listed.size(), kDebtCeiling) << "story/tests/debt/irina_look_debt.txt grew";
+    EXPECT_GE(listed.size(), kDebtCeiling) << "story/tests/debt/irina_look_debt.txt shrank: lower kDebtCeiling to "
                                            << listed.size() << " so it cannot grow back";
     RecordProperty("irina_old_look", static_cast<int>(listed.size()));
 }

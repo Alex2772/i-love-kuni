@@ -15,6 +15,7 @@
 
 #include "HandTail.h"
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <glm/glm.hpp>
 
@@ -162,15 +163,11 @@ struct TailNearestCheck {
 
 const size_t NEAREST = walk::add("Story.TailEndsNearestItsSpeaker", [] { return kn::ExploreCheck(TailNearestCheck {}); });
 
-/// story/tests/tail_owner_debt.txt: `<file> <count>` — how many such tails a scene file still has (per file, so a line
+/// story/tests/debt/tail_owner_debt.txt: `<file> <count>` — how many such tails a scene file still has (per file, so a line
 /// moved inside the file does not break the test). A file over its count has a new one to look at.
-std::map<std::string, size_t> readDebt(const char* name = "tail_owner_debt.txt") {
+std::map<std::string, size_t> readDebt(AStringView name = "tail_owner_debt.txt") {
     std::map<std::string, size_t> debt;
-    std::filesystem::path root = std::filesystem::current_path();
-    while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-    std::ifstream f(root / "story" / "tests" / name);
-    for (std::string l; std::getline(f, l);) {
-        if (l.empty() || l[0] == '#') continue;
+    for (const auto& l : debts::entries(name)) {
         std::istringstream ss(l);
         std::string file;
         size_t count = 0;
@@ -216,6 +213,6 @@ void expectWithinDebt(size_t id, const char* debtName) {
  */
 TEST(Story, HandTailPointsAtItsSpeaker) { expectWithinDebt(TAIL, "tail_owner_debt.txt"); }
 
-/// Every tail ends nearer its speaker's head than any other marked head (TailNearestCheck); story/tests/tail_nearest_debt.txt
+/// Every tail ends nearer its speaker's head than any other marked head (TailNearestCheck); story/tests/debt/tail_nearest_debt.txt
 /// holds the files that still have such tails.
 TEST(Story, TailEndsNearestItsSpeaker) { expectWithinDebt(NEAREST, "tail_nearest_debt.txt"); }

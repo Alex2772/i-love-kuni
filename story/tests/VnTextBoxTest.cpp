@@ -12,7 +12,7 @@
 // sprite), or frame the shot so close that the subject leaves the screen. A picture with its subject at its very bottom
 // (no crop lifts it) is a question for the author: a new picture with room under it, or a manga page instead of the VN.
 //
-// Known offenders in story/tests/vn_text_box_debt.txt (file picture subject, counted per file): a new one fails, a fixed
+// Known offenders in story/tests/debt/vn_text_box_debt.txt (file picture subject, counted per file): a new one fails, a fixed
 // one is printed (delete its line). KN_VN_BOX_DEBT=<file> writes the current list in the debt format.
 #include <gtest/gtest.h>
 
@@ -21,6 +21,7 @@
 #include <kn/layout/PageLayout.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <array>
 #include <filesystem>
@@ -140,10 +141,7 @@ fs::path repoRoot() {
 /// file -> how many offenders are allowed there.
 std::map<std::string, size_t> debt() {
     std::map<std::string, size_t> r;
-    std::ifstream f(repoRoot() / "story" / "tests" / "vn_text_box_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') ++r[fileOf(l.substr(0, l.find(' ')))];
-    }
+    for (const auto& l : debts::entries("vn_text_box_debt.txt")) ++r[fileOf(l.substr(0, l.find(' ')))];
     return r;
 }
 
@@ -169,7 +167,7 @@ TEST(Story, VnTextBoxLeavesTheSubject) {
         if (list.size() <= allowed) continue;
         for (const auto* o : list) {
             ADD_FAILURE() << o->where << ": the VN text box covers " << "{:.0f}"_format(o->under * 100) << "% of " << o->what
-                          << " (" << o->image << "; " << allowed << " allowed in story/tests/vn_text_box_debt.txt): lift the art "
+                          << " (" << o->image << "; " << allowed << " allowed in story/tests/debt/vn_text_box_debt.txt): lift the art "
                           << "(a background: focus.y up with zoom > 1; a sprite: lower spritePos.y / spriteH) or frame it so "
                           << "close that it leaves the screen";
         }

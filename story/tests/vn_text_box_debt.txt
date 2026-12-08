@@ -1,1 +1,0 @@
-# VN screens whose text box hides the subject of the frame (story/tests/VnTextBoxTest.cpp: how to fix). Fix the frame, delete the line. Format: file:line picture under-share subject. Counted per file. Only shrinks.

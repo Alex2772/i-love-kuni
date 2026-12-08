@@ -18,7 +18,7 @@
 //      prompt/refs, a bigger image size), keep the frame.
 // Never fix it by lowering the zoom so the panel loses its subject, or by lowering MIN_DENSITY.
 //
-// Known offenders in story/tests/art_density_debt.txt, counted per file (moving lines does not break it): a new one fails,
+// Known offenders in story/tests/debt/art_density_debt.txt, counted per file (moving lines does not break it): a new one fails,
 // a fixed one is printed (delete its line). KN_DENSITY_DEBT=<file> writes the current list in the debt format,
 // KN_DENSITY_CROPS=<file> what each offender's panel shows of its picture (for tools/art/closeup_plan.py).
 #include <gtest/gtest.h>
@@ -30,6 +30,7 @@
 #include "SharedWalk.h"
 
 #include "story/04_crisis/03_delta/Images.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <array>
@@ -145,13 +146,8 @@ DensityCheck& check() {
 
 /// file -> how many offenders are allowed there.
 std::map<std::string, size_t> debt() {
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
     std::map<std::string, size_t> r;
-    std::ifstream f(root / "story" / "tests" / "art_density_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') ++r[fileOf(l.substr(0, l.find(' ')))];
-    }
+    for (const auto& l : debts::entries("art_density_debt.txt")) ++r[fileOf(l.substr(0, l.find(' ')))];
     return r;
 }
 
@@ -186,7 +182,7 @@ TEST(Story, ArtIsNotBlownUpIntoPixels) {
         if (list.size() <= allowed) continue;
         for (const auto* o : list) {
             ADD_FAILURE() << o->where << ": " << o->art << " is drawn at density " << "{:.2f}"_format(o->density)
-                          << " < " << MIN_DENSITY << " (" << allowed << " allowed in story/tests/art_density_debt.txt): "
+                          << " < " << MIN_DENSITY << " (" << allowed << " allowed in story/tests/debt/art_density_debt.txt): "
                           << "a close-up — draw the zoomed piece as its own picture via openrouter and show it at zoom 1; "
                           << "a soft wide panel — re-render the whole picture in higher resolution";
         }

@@ -1399,7 +1399,7 @@ E.8 «Первый раз она понимает, что она в цикле»
 - kuni: 0.500 0.298
 
 ### aisle_face_wide
-`aisle_face` снизу обрезан по руке у колокольчика: VN-окно её закрывало (story/tests/vn_text_box_debt.txt). Тот же кадр
+`aisle_face` снизу обрезан по руке у колокольчика: VN-окно её закрывало (story/tests/debt/vn_text_box_debt.txt). Тот же кадр
 дальше: под рукой есть место (автор, w24 d: «outpaint с местом снизу»).
 - gen: edit aisle_face
 - time: none

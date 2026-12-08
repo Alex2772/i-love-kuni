@@ -479,7 +479,7 @@ fx(Fx::DARK);
    Ключевые: `Story.PanelsAppearInMangaOrder`, `Story.BubblesAppearInMangaOrder`, `Story.NoBoxRightOfOrAboveAnEarlierOne`,
    `Story.BubblesReadableOrListed`, `Story.OneSpeakersTouchingBalloonsJoined`, `Story.TailShowsPastItsBalloon`,
    `FaceZoneTest`, `ArtContinuity.*`, `Story.ChoicesHaveSetupBeat`, `Story.EveryClickShowsSomething`.
-   Долги (`story/tests/*_debt.txt`) только убывают: починил — удали строку, новых не добавляй.
+   Долги (`story/tests/debt/*_debt.txt`) только убывают: починил — удали строку, новых не добавляй.
 2. Посмотри страницу глазами: `tools/review/dump.sh <run> <sandbox[:choices]>` или aui-remote `game.jump {"sandbox":…}`
    (скилл `aui-remote`). На PNG: лица свободны, хвосты короткие и в цель, порядок справа-сверху → слева-вниз, нет
    лишних плашек, текст совпадает с артом, низ страницы не пустой.

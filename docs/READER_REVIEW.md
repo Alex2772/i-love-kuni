@@ -37,13 +37,13 @@
 (сколько облаков на панель, без наслоений и без баблов на лицах, однозначный порядок справа налево сверху вниз, хвост к
 говорящему): `docs/STORY_API.md` «Порядок баблов: читаемость кадра». Перед прогоном главы смотри отчёт детектора
 (`KN_BUBBLE_REPORT=… --gtest_filter=Story.BubbleReadabilityReport`): места из него чиним до рецензии, а строки этой
-главы в `story/tests/bubble_crowd_debt.txt` вычищаем вместе с ней.
+главы в `story/tests/debt/bubble_crowd_debt.txt` вычищаем вместе с ней.
 
 **Время суток сверяем сами, по каждой сцене.** «Ночью…» над дневной картинкой проходило все волны: читатели об этом
 не пишут, а тесты (`ArtContinuity.TimeOfDayInTextMatchesItsPicture`, `LightChangesOnlyAfterTextThatSaysSo`,
 `PhoneClock.MatchesTheLightOfItsPicture`) видят только картинки с `- time:` в docs/art. Поэтому каждая картинка,
 которую использует story/src, обязана иметь `- time: morning|day|evening|night|none` (`none` = света нет, белая
-комната): `ArtContinuity.EveryUsedPictureSaysItsTimeOfDay`, долг в `story/tests/untimed_art_debt.txt` (только убывает).
+комната): `ArtContinuity.EveryUsedPictureSaysItsTimeOfDay`, долг в `story/tests/debt/untimed_art_debt.txt` (только убывает).
 Проверяющий волны смотрит текст и часы против света на PNG и свет соседних панелей одной сцены.
 
 Читатель, который не соблюдает правило записи журнала «строго в порядке чтения», не считается: сверяем его список с `raw_*`.
@@ -53,5 +53,5 @@
 - **Глава 7, чаты (`06_finale/02_her_chats/Chats.cpp`, `chatPanel`)**: чат, который она не комментирует (`chats.has(...)` ложно), теперь
   показывается молча, своим кликом (`beat()`, Story.NoPanelIsPassedByTheCamera), страница больше не переворачивается
   раньше него. Нужна ли там реплика, не решено: решаем, когда рецензирование дойдёт до главы 7.
-- **Страницы с пустым низом** (`story/tests/page_fill_debt.txt`): гл. 2–7 ещё не перекроены; чиним по главам вместе с
+- **Страницы с пустым низом** (`story/tests/debt/page_fill_debt.txt`): гл. 2–7 ещё не перекроены; чиним по главам вместе с
   рецензированием. Тест сравнивает число нарушителей **по файлам** (строки в списке для читателя), поэтому сдвиг строк при правках его не ломает.

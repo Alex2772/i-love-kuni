@@ -27,7 +27,7 @@
 // KN_LANG=en lays the pages out in English (the debt list is for the Russian text).
 // Story.BubbleReadabilityReport always passes; KN_BUBBLE_REPORT=<file.md> writes the table per part and every offender
 // (file:line of the line in the script). Story.BubblesReadableOrListed fails on an offender that is not in
-// story/tests/bubble_crowd_debt.txt and on a listed one that is fixed (counted per kind and file, so moving lines does
+// story/tests/debt/bubble_crowd_debt.txt and on a listed one that is fixed (counted per kind and file, so moving lines does
 // not break it). KN_BUBBLE_DEBT=<file> writes the current list in the debt format.
 #include <gtest/gtest.h>
 
@@ -44,6 +44,7 @@
 
 #include "HandTail.h"
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <array>
@@ -504,13 +505,8 @@ std::string fileOf(const std::string& where) { return where.substr(0, where.rfin
 
 /// "KIND file:line" -> the debt lines, by "KIND file"
 std::map<std::string, std::vector<std::string>> debt() {
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
     std::map<std::string, std::vector<std::string>> r;
-    std::ifstream f(root / "story" / "tests" / "bubble_crowd_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') r[fileOf(l)].push_back(l);
-    }
+    for (const auto& l : debts::entries("bubble_crowd_debt.txt")) r[fileOf(l)].push_back(l);
     return r;
 }
 
@@ -576,21 +572,21 @@ TEST(Story, BubblesReadableOrListed) {
         if (list.size() <= allowed) continue;
         for (const auto* i : list) {
             ADD_FAILURE() << nameOf(i->kind) << " " << i->where << ": " << i->what << " (" << allowed
-                          << " allowed in story/tests/bubble_crowd_debt.txt; rule: docs/STORY_API.md «Порядок баблов: читаемость кадра»)";
+                          << " allowed in story/tests/debt/bubble_crowd_debt.txt; rule: docs/STORY_API.md «Порядок баблов: читаемость кадра»)";
         }
     }
     for (const auto& [file, list] : listed) {
         const size_t have = now.count(file) ? now.at(file).size() : 0;
         if (have < list.size()) {
             ADD_FAILURE() << file << ": " << have << " offenders, " << list.size() << " listed: delete " << (list.size() - have)
-                          << " line(s) from story/tests/bubble_crowd_debt.txt";
+                          << " line(s) from story/tests/debt/bubble_crowd_debt.txt";
         }
     }
 }
 
 // СКЛЕЙКА (the author, w17): one speaker's balloons in a row whose ovals touch are one cloud (`.join`); a `.join` with a
 // gap between the ovals is a pause inside the speech (2026-11-25). Both languages at once, so the list holds whichever text shows it: «file:line» per offender,
-// story/tests/glue_debt.txt. Fix the balloons, delete the line.
+// story/tests/debt/glue_debt.txt. Fix the balloons, delete the line.
 TEST(Story, OneSpeakersTouchingBalloonsJoined) {
     walk::reports(GLUED);
     std::map<std::string, std::string> now;   // file:line -> what, in the language that shows it
@@ -599,18 +595,13 @@ TEST(Story, OneSpeakersTouchingBalloonsJoined) {
             if (i.kind == Kind::GLUE) now.emplace(i.where, (lang == kn::Lang::RU ? "RU " : "EN ") + i.what);
         }
     }
-    std::set<std::string> listed;
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-    std::ifstream f(root / "story" / "tests" / "glue_debt.txt");
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') listed.insert(l);
-    }
+    const auto entries = debts::entries("glue_debt.txt");
+    const std::set<std::string> listed(entries.begin(), entries.end());
     for (const auto& [where, what] : now) {
-        if (!listed.contains(where)) ADD_FAILURE() << "GLUE " << where << ": " << what << " (not in story/tests/glue_debt.txt)";
+        if (!listed.contains(where)) ADD_FAILURE() << "GLUE " << where << ": " << what << " (not in story/tests/debt/glue_debt.txt)";
     }
     for (const auto& where : listed) {
-        if (!now.contains(where)) ADD_FAILURE() << "GLUE " << where << ": fixed in both languages, delete it from story/tests/glue_debt.txt";
+        if (!now.contains(where)) ADD_FAILURE() << "GLUE " << where << ": fixed in both languages, delete it from story/tests/debt/glue_debt.txt";
     }
     if (const char* out = std::getenv("KN_GLUE_DEBT")) {
         std::ofstream d(out);

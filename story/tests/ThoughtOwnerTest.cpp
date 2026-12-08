@@ -14,6 +14,7 @@
 #include <kn/layout/PageLayout.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -99,13 +100,9 @@ const size_t THOUGHT = walk::add("Story.ThoughtIsNotOnSomeoneElsesFace", [] { re
 const size_t FACELESS = walk::add("Story.ThoughtHasItsThinker", [] { return kn::ExploreCheck(CloudCheck { .errorOf = withoutAThinker }); });
 
 /// `<file> <count>` per line, counted per file (see speaker_frame_debt.txt).
-std::map<std::string, size_t> readDebt(const char* name) {
+std::map<std::string, size_t> readDebt(AStringView name) {
     std::map<std::string, size_t> debt;
-    std::filesystem::path root = std::filesystem::current_path();
-    while (!std::filesystem::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
-    std::ifstream f(root / "story" / "tests" / name);
-    for (std::string l; std::getline(f, l);) {
-        if (l.empty() || l[0] == '#') continue;
+    for (const auto& l : debts::entries(name)) {
         std::istringstream ss(l);
         std::string file;
         size_t count = 0;

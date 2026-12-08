@@ -1,4 +1,0 @@
-# story/tests/OffFrameVoiceTest.cpp: spoken lines of someone the art does not draw, tailless on a crop with exactly one
-# other marked face (the reader gives them to that face). Format: <file> <count>, counted per file. Fix: the speaker's own
-# frame or `.tailAt` past the border (an off-frame voice), then lower the count. Listed 2026-11-13 when the guard came
-# (w3-D items 2 and 7); ch5 outside Edge*/Key is clean.

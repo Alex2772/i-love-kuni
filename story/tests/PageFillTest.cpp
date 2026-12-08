@@ -8,6 +8,7 @@
 #include <story/Entry.h>
 
 #include "SharedWalk.h"
+#include "infra/Debt.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -24,14 +25,9 @@ namespace fs = std::filesystem;
 /// Known offenders, one `file:line` per line of story/tests/<name> (the line is for the reader of the list). The story is
 /// being brought into line chapter by chapter. Lines of a scene move when it is edited, so only the number of offenders
 /// per FILE is compared: a new offender fails the test, and so does a fixed one that is still listed.
-std::map<std::string, std::vector<std::string>> debtOf(const char* name) {
-    fs::path root = fs::current_path();
-    while (!fs::is_directory(root / "story" / "tests") && root != root.root_path()) root = root.parent_path();
+std::map<std::string, std::vector<std::string>> debtOf(AStringView name) {
     std::map<std::string, std::vector<std::string>> r;
-    std::ifstream f(root / "story" / "tests" / name);
-    for (std::string l; std::getline(f, l);) {
-        if (!l.empty() && l[0] != '#') r[l.substr(0, l.rfind(':'))].push_back(l);
-    }
+    for (const auto& l : debts::entries(name)) r[l.substr(0, l.rfind(':'))].push_back(l);
     return r;
 }
 

@@ -8,6 +8,8 @@
 //   every third choice); the chapters over it are in toast_debt.txt.
 #include <gtest/gtest.h>
 
+#include "infra/Debt.h"
+
 #include <algorithm>
 #include <array>
 #include <filesystem>
@@ -79,7 +81,7 @@ std::string unqualified(const std::string& s) {
 /// Lines of `file` that are not tests' business: whitelists and debts, `#` comments and blank lines dropped.
 std::vector<std::string> listed(const char* file) {
     std::vector<std::string> r;
-    for (auto& l : linesOf(repoRoot() / "story" / "tests" / file)) {
+    for (auto l : debts::entries(file)) {
         l = trim(withoutComment(l.substr(0, l.find('#'))));
         if (!l.empty()) r.push_back(l);
     }
@@ -263,12 +265,12 @@ TEST(Choices, NoOptionIsDominated) {
                 ADD_FAILURE() << "story/src/story/events/" << v.file << ": " << line << ": «" << worse << "» ("
                               << describe(w->effect) << ") gives strictly less than «" << better << "» ("
                               << describe(b->effect) << "): give it a value of its own (reports/choices_audit.md §5.5), or add `"
-                              << line << "` to story/tests/dominated_options_whitelist.txt if it is meant";
+                              << line << "` to story/tests/debt/dominated_options_whitelist.txt if it is meant";
             }
         }
     }
     for (const auto& l : whitelist) {
-        EXPECT_TRUE(found.contains(l)) << l << ": not dominated any more, delete it from story/tests/dominated_options_whitelist.txt";
+        EXPECT_TRUE(found.contains(l)) << l << ": not dominated any more, delete it from story/tests/debt/dominated_options_whitelist.txt";
     }
 }
 
@@ -322,7 +324,7 @@ TEST(Choices, EveryFactWrittenIsRead) {
                       << "somewhere (ch6 Peek, ch7 Party, Remember, an epilogue) or drop it (reports/choices_audit.md §5.6)";
     }
     for (const auto& f : debt) {
-        EXPECT_TRUE(dead.contains(f)) << f << ": read now (or gone), delete it from story/tests/dead_facts_debt.txt";
+        EXPECT_TRUE(dead.contains(f)) << f << ": read now (or gone), delete it from story/tests/debt/dead_facts_debt.txt";
     }
 }
 
@@ -363,12 +365,12 @@ TEST(Choices, FewRememberToastsPerChapter) {
     for (const auto& [ch, n] : count) {
         const int allowed = std::max(MAX_TOASTS, debt.contains(ch) ? debt.at(ch) : 0);
         EXPECT_LE(n, allowed) << ch << ": " << n << " «… это запомнит» toasts, " << MAX_TOASTS
-                              << " at most per chapter (story/tests/toast_debt.txt allows " << allowed
+                              << " at most per chapter (story/tests/debt/toast_debt.txt allows " << allowed
                               << "): take `remembers` off the choices whose echo the reader sees anyway";
     }
     for (const auto& [ch, n] : debt) {
         const int have = count.contains(ch) ? count.at(ch) : 0;
-        EXPECT_GE(have, n) << ch << ": " << have << " toasts now, story/tests/toast_debt.txt says " << n
+        EXPECT_GE(have, n) << ch << ": " << have << " toasts now, story/tests/debt/toast_debt.txt says " << n
                            << ": lower it (or delete the line at " << MAX_TOASTS << " or less)";
     }
 }

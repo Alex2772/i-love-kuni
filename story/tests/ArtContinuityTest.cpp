@@ -9,9 +9,9 @@
 //    literals, phone clocks and the scene helpers called in between, not in `//`/`/* */` comments; each top-level
 //    function starts afresh (file order is not story order). A frame out of the scene's time is wrapped in
 //    `montage(img::…)` (the «Помнишь?» memories, a sepia flashback, the epilogue fates) or `farSide(img::…)` (the far
-//    end of a call in another time zone) and skipped: its light is its own. Debt: story/tests/light_change_debt.txt.
+//    end of a call in another time zone) and skipped: its light is its own. Debt: story/tests/debt/light_change_debt.txt.
 //    Every picture the story uses carries the tag (`none` = no light cue, e.g. the white room), so these checks can't
-//    skip it silently: EveryUsedPictureSaysItsTimeOfDay, debt in story/tests/untimed_art_debt.txt.
+//    skip it silently: EveryUsedPictureSaysItsTimeOfDay, debt in story/tests/debt/untimed_art_debt.txt.
 //  - `- world: house|irl`: Kuni's house or the real world; one page never mixes them (a mansion phone shot on a page of
 //    Barsuk's party = «где он вообще?»). A page break is the only way between the worlds.
 //  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::KUNI_KEPT_PINK_HAIR). Every picture of her in the chapters
@@ -40,6 +40,7 @@
 #include <vector>
 
 #include "ArtDocs.h"
+#include "infra/Debt.h"
 
 namespace {
 
@@ -334,11 +335,11 @@ TEST(ArtContinuity, LightChangesOnlyAfterTextThatSaysSo) {
     const std::regex marker(R"((утр|Утр|вечер|Вечер|ночь|Ночь|ночи|ночью|стемнел|смеркал|рассвел|рассвет|закат|днём|Днём|полдень|через час|Через час|\d\d:\d\d))");
     const auto dark = [](const std::string& t) { return t == "evening" || t == "night"; };
     constexpr size_t CAPTION_REACH = 8;   // lines after the panel() where its first caption may stand
-    // known since comments stopped counting, `file picture previous  # why` (story/tests/light_change_debt.txt): say the
+    // known since comments stopped counting, `file picture previous  # why` (story/tests/debt/light_change_debt.txt): say the
     // change in a caption (or tag/wrap the picture) and delete the line; a listed one that passes fails
     const auto storyDir = root / "story" / "src" / "story";
     std::set<std::string> debt, debtSeen;
-    for (const auto& l : linesOf(root / "story" / "tests" / "light_change_debt.txt")) {
+    for (const auto& l : debts::entries("light_change_debt.txt")) {
         const auto entry = l.substr(0, l.find("  #"));
         if (!entry.empty() && entry[0] != '#') debt.insert(entry);
     }
@@ -400,7 +401,7 @@ TEST(ArtContinuity, LightChangesOnlyAfterTextThatSaysSo) {
         }
     }
     for (const auto& d : debt) {
-        EXPECT_TRUE(debtSeen.contains(d)) << "«" << d << "» passes now: delete it from story/tests/light_change_debt.txt";
+        EXPECT_TRUE(debtSeen.contains(d)) << "«" << d << "» passes now: delete it from story/tests/debt/light_change_debt.txt";
     }
 }
 
@@ -503,7 +504,7 @@ TEST(ArtContinuity, TimeOfDayInTextMatchesItsPicture) {
 /// The time checks above skip a picture without `- time:`, and most pictures had none: «Ночью…» over a day picture
 /// slipped through every reader wave and every test (author 2026-11-14). So every picture the story uses says its light,
 /// `none` when it has no light cue (the white room, a page close-up). Untagged ones are listed in
-/// story/tests/untimed_art_debt.txt (`doc::id`, one per line); a new one fails, so does a listed one that got its tag.
+/// story/tests/debt/untimed_art_debt.txt (`doc::id`, one per line); a new one fails, so does a listed one that got its tag.
 /// Fix: look at the picture and write `- time:` in its docs/art entry, then delete its line.
 TEST(ArtContinuity, EveryUsedPictureSaysItsTimeOfDay) {
     const auto root = repoRoot();
@@ -529,14 +530,13 @@ TEST(ArtContinuity, EveryUsedPictureSaysItsTimeOfDay) {
         }
     }
     std::set<std::string> debt;
-    for (const auto& l : linesOf(root / "story" / "tests" / "untimed_art_debt.txt"))
-        if (!l.empty() && l[0] != '#') debt.insert(l);
+    for (const auto& l : debts::entries("untimed_art_debt.txt")) debt.insert(l);
     for (const auto& id : untimed) {
         EXPECT_TRUE(debt.contains(id)) << id << ": used by story/src but its docs/art entry has no `- time: morning|day|evening|night|none`; "
                                           "look at the picture and tag it (the time-of-day checks skip untagged pictures)";
     }
     for (const auto& id : debt) {
-        EXPECT_TRUE(untimed.contains(id)) << id << ": tagged now (or no longer used), delete it from story/tests/untimed_art_debt.txt";
+        EXPECT_TRUE(untimed.contains(id)) << id << ": tagged now (or no longer used), delete it from story/tests/debt/untimed_art_debt.txt";
     }
 }
 

@@ -2062,6 +2062,283 @@ def tictactoe():
     return circ_filter(np.tanh(music * 1.3) / 1.3, "lowpass", 11000, 2)
 
 
+# ============================================================== Nika (the girl from Moscow): her own world, not the mansion
+# No harpsichord and no Kuni theme: guitar, piano, e-piano, a little chiptune (she games). Her melodies come from how she
+# talks: two short notes, a gap, one long one («ну. да. …дурак.»).
+
+def clean_guitar(m, dur, vel):
+    """Clean electric guitar, neck pickup: round pluck, slight chorus."""
+    return pluck(m, dur, vel, pos=0.2, rolloff=1.05, hf_damp=0.28, max_hz=5500, chorus_cents=2.0,
+                 t60=float(np.clip(2.6 * (261.6 / midi_hz(m)) ** 0.4, 0.8, 3.0)), rel=0.09)
+
+
+def muted_guitar(m, vel):
+    """Palm-muted guitar chop."""
+    return pluck(m, 0.11, vel, pos=0.22, rolloff=1.3, hf_damp=0.6, max_hz=3500, t60=0.35, rel=0.03)
+
+
+def rim(vel=0.5, seed=0):
+    n = n_samples(0.12)
+    t = t_axis(n)
+    body = np.sin(TAU * 820 * t) * np.exp(-t / 0.012) + 0.5 * np.sin(TAU * 1720 * t) * np.exp(-t / 0.006)
+    nz = sos_filter(noise(n, seed), "bandpass", (1500, 6000), 2) * np.exp(-t / 0.015)
+    return (body * 0.7 + nz * 0.6) * (1 - np.exp(-t / 0.0005)) * vel
+
+
+def shaker(vel=0.2, seed=0):
+    n = n_samples(0.09)
+    t = t_axis(n)
+    x = sos_filter(noise(n, seed), "bandpass", (4000, 11000), 2)
+    return x * np.sin(np.pi * np.clip(t / 0.07, 0, 1)) ** 2 * vel
+
+
+def place3(tl, rng, bars, start_bar, bpm, inst, gain=0.6, transpose=0, vel=0.7, pan_pos=0.0, jitter=0.01):
+    """`place` for 3/4 bars."""
+    spb = 60 / bpm
+    for bi, bar in enumerate(bars):
+        t0 = (start_bar + bi) * 3 * spb
+        for beat, m, ln in bar:
+            v = vel * rng.uniform(0.88, 1.0) * (1.08 if beat == 0 else 1.0)
+            tl.add(inst(m + transpose, ln * spb, v), t0 + beat * spb + human(rng, jitter), gain, pan_pos)
+
+
+def lay_harmony(sections, bar_beats=4):
+    """[(bars of [(beat, chord)], ...)] -> [(abs beat, beats, chord)]."""
+    out, bar = [], 0
+    for prog in sections:
+        for bi, b in enumerate(prog):
+            for si, (beat, name) in enumerate(b):
+                end = b[si + 1][0] if si + 1 < len(b) else bar_beats
+                out.append(((bar + bi) * bar_beats + beat, end - beat, name))
+        bar += len(prog)
+    return out
+
+
+# ---- nika_meet: «Первый снег», the climax of Nika's route (the Moscow arrival, her epilogue)
+# 3/4 at 88 bpm, A major with a lydian D#; felt piano waltz figures, a celesta tune (her, the
+# «первый. я в окно смотрю, как дура»), a solo cello answering (him) in B, then both together;
+# glass and soft wind for snow. No drums: only a breathy shaker on the downbeat-and.
+NMEET_BPM = 88
+NMEET_CH = {  # (piano voicing low->high, bass)
+    "Aadd9": ([45, 52, 59, 61, 64], 33), "C#m7": ([49, 56, 59, 64, 68], 37), "Dmaj7#11": ([50, 57, 61, 64, 68], 38),
+    "Esus": ([52, 59, 62, 64, 69], 40), "E": ([52, 59, 62, 64, 68], 40), "F#m9": ([42, 49, 56, 57, 61], 30),
+    "Dmaj9": ([50, 57, 61, 64, 66], 38), "Bm11": ([47, 54, 57, 62, 64], 35),
+}
+NMEET_A = [[(0, "Aadd9")], [(0, "C#m7")], [(0, "Dmaj7#11")], [(0, "Esus"), (2, "E")]] * 2
+NMEET_B = [[(0, "F#m9")], [(0, "Dmaj9")], [(0, "Bm11")], [(0, "Esus"), (2, "E")]] * 2
+NMEET_SECTIONS = [("intro", NMEET_A[:4]), ("a", NMEET_A * 2), ("b", NMEET_B * 2), ("a2", NMEET_A)]
+NMEET_MEL_A = [
+    [(1, 73, .5), (1.5, 76, .5), (2, 81, 1)],
+    [(0, 80, 2), (2, 76, 1)],
+    [(0, 78, 1), (1, 80, 1), (2, 81, 1)],
+    [(0, 83, 2.5)],
+    [(1, 73, .5), (1.5, 76, .5), (2, 81, 1)],
+    [(0, 80, 1), (1, 76, 1), (2, 73, 1)],
+    [(0, 74, 1), (1, 78, 1), (2, 76, 1)],
+    [(0, 71, 2), (2, 68, 1)],
+]
+NMEET_MEL_A_END = [
+    [(0, 81, 1), (1, 83, .5), (1.5, 81, .5), (2, 80, 1)],
+    [(0, 76, 3)],
+    [(0, 78, 1.5), (1.5, 76, .5), (2, 74, 1)],
+    [(0, 76, 2.5)],
+]
+NMEET_CELLO = [
+    [(0, 69, 2), (2, 68, 1)],
+    [(0, 66, 2), (2, 69, 1)],
+    [(0, 71, 1), (1, 73, 1), (2, 74, 1)],
+    [(0, 76, 3)],
+    [(0, 78, 1.5), (1.5, 76, .5), (2, 73, 1)],
+    [(0, 74, 2), (2, 73, 1)],
+    [(0, 71, 1), (1, 69, 1), (2, 66, 1)],
+    [(0, 68, 3)],
+]
+NMEET_ANSWER = [(0.5, 88, .5), (1, 85, .5), (1.5, 81, 1.5)]
+
+
+def nika_meet():
+    spb = 60 / NMEET_BPM
+    rng = np.random.default_rng(4202)
+    st, bar = {}, 0
+    for name, prog in NMEET_SECTIONS:
+        st[name] = bar
+        bar += len(prog)
+    total = bar
+    sec_of = {st[name] + b: name for name, prog in NMEET_SECTIONS for b in range(len(prog))}
+    L = total * 3 * spb
+    tl, lead = Timeline(L), Timeline(L)
+    harm = lay_harmony([p for _, p in NMEET_SECTIONS], bar_beats=3)
+    for beat, ln, name in harm:
+        v, root = NMEET_CH[name]
+        sec = sec_of[int(beat // 3)]
+        # waltz figure in eighths: bass note, then up and down the voicing
+        fig = (0, 1, 2, 3, 4, 3) if ln >= 3 else (0, 2, 4, 3)[: int(ln * 2)]
+        soft = 0.5 if sec in ("intro", "a2") else 0.56
+        for e, k in enumerate(fig):
+            m = v[k]
+            vel = (0.5 if e == 0 else 0.34) * soft / 0.5 * rng.uniform(0.88, 1.0)
+            tl.add(piano(m, (ln - e * .5) * spb, vel), (beat + e * .5) * spb + human(rng, 0.007), 0.5,
+                   -0.3 + 0.12 * k)
+        if beat % 3 == 0:
+            tl.add(soft_bass(root + 12, ln * spb * 0.85, 0.5), beat * spb, 0.22)
+        top = v[-3:]
+        for j, m in enumerate(top):
+            tl.add(glass(m + 12, ln * spb, 0.3, attack=0.9, rel=1.6), beat * spb, 0.07 if sec != "intro" else 0.05,
+                   -0.5 + 0.5 * j)
+        if sec in ("b",):
+            for j, m in enumerate(v[2:]):
+                tl.add(strings(m, ln * spb, 0.4, attack=1.1, rel=1.2, voices=2, seed=60 + j), beat * spb, 0.05,
+                       -0.3 + 0.3 * j)
+    for b in range(total):
+        if sec_of[b] in ("a", "b"):
+            tl.add(shaker(0.16, seed=b), (b * 3 + 1.5) * spb + human(rng, 0.004), 0.5, 0.35)
+            tl.add(shaker(0.1, seed=b + 500), (b * 3 + 2.5) * spb + human(rng, 0.004), 0.5, 0.35)
+    cel = lambda m, d, v: bell(m + 12, min(d, 1.4), v, rel=1.6)
+    place3(lead, rng, NMEET_MEL_A, st["a"], NMEET_BPM, cel, gain=0.4, vel=0.7, pan_pos=0.15)
+    place3(lead, rng, NMEET_MEL_A[:4] + NMEET_MEL_A_END, st["a"] + 8, NMEET_BPM, cel, gain=0.4, vel=0.7, pan_pos=0.15)
+    place3(lead, rng, NMEET_MEL_A[:4] + NMEET_MEL_A_END, st["a"] + 8, NMEET_BPM,
+            lambda m, d, v: flute(m, d, v, seed=11), gain=0.18, vel=0.6, pan_pos=-0.2)
+    cello = lambda m, d, v: strings(m, d, v, attack=0.2, rel=0.7, solo=True, seed=17)
+    place3(lead, rng, NMEET_CELLO, st["b"], NMEET_BPM, cello, gain=0.55, transpose=-12, vel=0.72, pan_pos=-0.15)
+    place3(lead, rng, NMEET_CELLO, st["b"] + 8, NMEET_BPM, cello, gain=0.5, transpose=-12, vel=0.7, pan_pos=-0.15)
+    place3(lead, rng, NMEET_CELLO, st["b"] + 8, NMEET_BPM, cel, gain=0.26, vel=0.6, pan_pos=0.2)
+    for bi in (3, 7):
+        place3(lead, rng, [NMEET_ANSWER], st["b"] + bi, NMEET_BPM, cel, gain=0.3, vel=0.6, pan_pos=0.3)
+    pno = lambda m, d, v: piano(m, d, v)
+    place3(lead, rng, NMEET_MEL_A, st["a2"], NMEET_BPM, pno, gain=0.42, vel=0.55, pan_pos=0.1)
+    n = tl.n
+    wind = circ_filter(colored_noise(n, "pink", seed=421, channels=2, correlation=0.3), "bandpass", (300, 2500), 2)
+    wind = wind * (0.6 + 0.4 * smooth_random(n, 9, seed=422))[:, None] * 0.012
+    lb = lead.loop()
+    lb = lb + 0.3 * delay_echo(lb, spb * 1.0, 0.3, 3, lp_hz=3500)
+    music = circ_filter(tl.loop() + lb, "highpass", 35, 2)
+    music = reverb(music, reverb_ir(3.0, damp_hz=4500, seed=423), wet=0.36)
+    music = music + wind
+    return circ_filter(np.tanh(music * 1.2) / 1.2, "lowpass", 11000, 2)
+
+
+# ---- nika_unused: «Ну давай», a candidate Nika theme the author kept but does not use yet
+# 96 bpm bedroom-indie groove in E dorian: palm-muted guitar chops, a bouncy bass, dry kit
+# with a rimshot; her line on the chip lead (the gamer), short and cheeky with a blue Bb; the
+# B section drops to half time and warm major sevenths, the tune moves to e-piano + glass
+# (the soft side she hides). Loop ends on a drum break with the «…дурак» figure.
+NUNU_BPM = 96
+NUNU_CH = {
+    "Em9": ([55, 59, 62, 66], 40), "A9": ([55, 59, 61, 64], 45), "Cmaj7": ([55, 59, 60, 64], 36),
+    "Bm7": ([54, 57, 62, 66], 47), "Cmaj9": ([55, 59, 62, 64], 36), "G/B": ([55, 59, 62, 67], 47),
+    "Am9": ([55, 59, 60, 64], 45), "D7sus": ([55, 57, 60, 62], 38),
+}
+NUNU_A = [[(0, "Em9")], [(0, "A9")], [(0, "Cmaj7")], [(0, "Bm7")]] * 2
+NUNU_B = [[(0, "Cmaj9")], [(0, "G/B")], [(0, "Am9")], [(0, "D7sus")]] * 2
+NUNU_SECTIONS = [("intro", NUNU_A[:4]), ("a", NUNU_A), ("a2", NUNU_A), ("b", NUNU_B), ("turn", NUNU_A[:4])]
+NUNU_MEL_A = [
+    [(0.5, 79, .25), (0.75, 81, .25), (1, 83, .5), (2, 86, .25), (2.5, 83, 1)],
+    [(0, 85, .5), (0.5, 83, .5), (1, 81, .75), (3, 79, .25), (3.25, 78, .25), (3.5, 76, .5)],
+    [(0, 79, 1), (1.5, 76, .25), (1.75, 79, .25), (2, 83, 1.5)],
+    [(0, 82, .2), (0.2, 81, .3), (0.5, 78, 1.5)],
+    [(0.5, 79, .25), (0.75, 81, .25), (1, 83, .5), (2, 86, .5), (3, 88, 1)],
+    [(0, 85, .25), (0.25, 86, .25), (0.5, 85, .5), (1, 81, 1), (2.5, 79, .5), (3, 81, .5)],
+    [(0, 83, .5), (0.5, 79, .5), (1, 76, 1), (2.5, 74, .5), (3, 76, .5)],
+    [(0, 78, 2)],
+]
+NUNU_COUNTER = {  # bar in A' -> clean guitar answers in the lead's gaps
+    1: [(2, 71, .25), (2.25, 74, .25), (2.5, 76, .5)],
+    3: [(2.5, 74, .25), (2.75, 76, .25), (3, 78, .5), (3.5, 81, .5)],
+    7: [(2.5, 79, .25), (2.75, 78, .25), (3, 76, .25), (3.25, 74, .25), (3.5, 71, .5)],
+}
+NUNU_MEL_B = [
+    [(0, 79, 1.5), (1.5, 76, .5), (2, 74, 2)],
+    [(0, 74, 1), (1, 76, 1), (2, 71, 2)],
+    [(0, 72, 1.5), (1.5, 71, .5), (2, 76, 2)],
+    [(0, 74, 3), (3, 72, .5), (3.5, 74, .5)],
+    [(0, 79, 1.5), (1.5, 81, .5), (2, 83, 2)],
+    [(0, 81, 1), (1, 79, 1), (2, 74, 2)],
+    [(0, 76, 1), (1, 72, 1), (2, 71, 1), (3, 69, 1)],
+    [(0, 74, 4)],
+]
+NUNU_TURN = [[(2.5, 83, .5), (3, 81, 1)], [(0, 78, 2)], [], [(3, 74, .25), (3.25, 76, .25), (3.5, 78, .5)]]
+NUNU_CHOPS = (0.5, 1.75, 2.5, 3.25, 3.75)
+
+
+def nika_unused():
+    spb = 60 / NUNU_BPM
+    rng = np.random.default_rng(4303)
+    st, bar = {}, 0
+    for name, prog in NUNU_SECTIONS:
+        st[name] = bar
+        bar += len(prog)
+    total = bar
+    sec_of = {st[name] + b: name for name, prog in NUNU_SECTIONS for b in range(len(prog))}
+    L = total * 4 * spb
+    band, keys, lead = Timeline(L), Timeline(L), Timeline(L)
+    for beat, ln, name in lay_harmony([p for _, p in NUNU_SECTIONS]):
+        v, root = NUNU_CH[name]
+        b = int(beat // 4)
+        sec = sec_of[b]
+        if sec == "b":
+            for k, m in enumerate(v):
+                keys.add(epiano(m, ln * spb * 0.95, 0.36 * rng.uniform(0.9, 1.05), bright=0.7),
+                         beat * spb + k * 0.02 + human(rng, 0.006), 0.42, (k - 1.5) * 0.25)
+                keys.add(glass(m + 12, ln * spb, 0.3, attack=0.6, rel=1.2), beat * spb, 0.05, (k - 1.5) * 0.3)
+            band.add(soft_bass(root, 2.6 * spb, 0.6), beat * spb + human(rng, 0.004), 0.45)
+            band.add(soft_bass(root + 7, 1.2 * spb, 0.45), (beat + 2.75) * spb + human(rng, 0.004), 0.45)
+            continue
+        for c in NUNU_CHOPS:  # muted chops: upper three voicing notes
+            for k, m in enumerate(v[1:]):
+                band.add(muted_guitar(m, 0.5 * rng.uniform(0.85, 1.0) * (1.1 if c in (0.5, 2.5) else 0.9)),
+                         (beat + c) * spb + k * 0.006 + human(rng, 0.004), 0.42, 0.35)
+        keys.add(epiano(v[0], ln * spb * 0.9, 0.22, bright=0.5), beat * spb, 0.3, -0.3)
+        for k, m in enumerate(v[1:]):
+            keys.add(epiano(m, ln * spb * 0.9, 0.2, bright=0.5), beat * spb + 0.02 * (k + 1), 0.3, -0.3 + 0.2 * k)
+        if sec == "intro" and b < 1:
+            continue
+        line = [(0, root, .7), (0.75, root, .2), (1.5, root + 12, .25), (2, root + 7, .4), (2.5, root, .5),
+                (3.5, root + 10, .4)]
+        for off, m, d in line:
+            band.add(soft_bass(m, d * spb, 0.62), (beat + off) * spb + human(rng, 0.004), 0.45)
+    for b in range(total):
+        sec, t0 = sec_of[b], b * 4
+        if sec == "intro" and b < 2:
+            for e in range(8):
+                band.add(hat(0.06, seed=b * 16 + e), (t0 + e * .5) * spb, 0.6, -0.3)
+            continue
+        if sec == "b":  # half time
+            band.add(kick(0.5), t0 * spb + human(rng, 0.004))
+            band.add(kick(0.3), (t0 + 1.75) * spb + human(rng, 0.004))
+            band.add(snare(0.22, seed=b), (t0 + 2) * spb + human(rng, 0.004), 0.55, 0.05)
+            for e in range(4):
+                band.add(shaker(0.12, seed=b * 4 + e), (t0 + e + 0.5) * spb + human(rng, 0.004), 0.5, 0.35)
+            continue
+        last = sec == "turn" and b == total - 1
+        band.add(kick(0.55), t0 * spb + human(rng, 0.003))
+        band.add(kick(0.4), (t0 + 2.75) * spb + human(rng, 0.003))
+        band.add(kick(0.35), (t0 + 3.5) * spb + human(rng, 0.003))
+        for bt in (1, 3):
+            band.add(rim(0.42, seed=b * 2 + bt), (t0 + bt) * spb + human(rng, 0.003), 0.5, 0.1)
+        if last:
+            band.add(snare(0.25, seed=900), (t0 + 3.75) * spb, 0.5, 0.05)
+        for e in range(16):
+            acc = 0.07 if e % 4 == 2 else 0.04 if e % 2 == 0 else 0.03
+            band.add(hat(acc, seed=b * 16 + e), (t0 + e * .25) * spb + human(rng, 0.003), 0.7, -0.3)
+    place(lead, rng, NUNU_MEL_A, st["a"], NUNU_BPM, chip, gain=0.28, vel=0.7, pan_pos=0.05, jitter=0.006)
+    place(lead, rng, NUNU_MEL_A, st["a2"], NUNU_BPM, chip, gain=0.28, vel=0.7, pan_pos=0.05, jitter=0.006)
+    place(lead, rng, NUNU_MEL_A, st["a2"], NUNU_BPM, lambda m, d, v: clean_guitar(m, d, v), gain=0.22, transpose=-12,
+            vel=0.6, pan_pos=-0.3, jitter=0.006)
+    for bi, notes in NUNU_COUNTER.items():
+        place(lead, rng, [notes], st["a2"] + bi, NUNU_BPM, lambda m, d, v: clean_guitar(m, d, v), gain=0.42, vel=0.65,
+                pan_pos=-0.35)
+    ep = lambda m, d, v: epiano(m, d, v, bright=1.0)
+    place(lead, rng, NUNU_MEL_B, st["b"], NUNU_BPM, ep, gain=0.58, vel=0.68, pan_pos=0.05)
+    place(lead, rng, NUNU_MEL_B[4:], st["b"] + 4, NUNU_BPM, lambda m, d, v: bell(m + 12, min(d, 1.0), v, rel=1.2),
+            gain=0.18, vel=0.6, pan_pos=-0.25)
+    place(lead, rng, NUNU_TURN, st["turn"], NUNU_BPM, chip, gain=0.26, vel=0.66, pan_pos=0.05)
+    lb = lead.loop()
+    lb = lb + 0.3 * delay_echo(lb, spb * 0.75, 0.28, 3, lp_hz=3000)
+    music = circ_filter(band.loop() + keys.loop() + lb, "highpass", 35, 2)
+    music = reverb(music, reverb_ir(1.4, damp_hz=4500, seed=431), wet=0.2)
+    return circ_filter(np.tanh(music * 1.3) / 1.3, "lowpass", 11000, 2)
+
+
 def fire_layer(n, seed=91):
     """Fireplace: low roar, soft hiss, dense small crackles, a few louder pops. Loop-safe."""
     rng = np.random.default_rng(seed)
@@ -2585,6 +2862,8 @@ LOOPS = {  # name: (fn, target LUFS)
     "ending": (ending, -17.0),
     "game": (game, -16.0),
     "tictactoe": (tictactoe, -17.0),
+    "nika_meet": (nika_meet, -17.0),  # 3/4 waltz: piano, celesta (her) + cello (him); Moscow arrival, her epilogue
+    "nika_unused": (nika_unused, -17.0),  # E dorian indie groove, chip lead; a kept candidate, not in the story yet
     "fireplace": (fireplace, -20.0),
     "car": (car, -20.0),
     "swagger": (lambda: __import__("aggro").swagger(), -15.0),  # the author's hum (hum/aggro.json), half-time trap

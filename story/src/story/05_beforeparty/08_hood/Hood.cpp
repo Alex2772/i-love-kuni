@@ -65,6 +65,23 @@ Scene<> garageMessage(const Ch7Result& ch7) {
     co_await papik(Say { .text = "Не потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.88f }, .tailAt = Point { 0.4f, 1.05f } });
 }
 
+/// He gets ready at the hour Irina named: by day if she quit, after dark if she stayed. In Kuni's world (the author,
+/// 2026-12-08): the mansion hall, she at the foot of the stairs, «опять уходишь?» (the author's line); his answer is the
+/// look back from the door.
+Scene<> garageLeave(const Ch7Result& ch7) {
+    const bool day = ch7.irinaQuit;
+    page(Transition::FADE);   // from the noon message to the hour she named
+    panel({ .rect = { 0.45f, 0, 0.55f, 0.32f }, .bg = day ? img::hood::leave_zip_day : img::hood::leave_zip_evening, .focus = { 0.58f, 0.5f }, .zoom = 1.4f, .ignoreValidationErrors = true });
+    co_await sfx("вжж", Point { 0.28f, 0.8f });   // by the zipper
+    panel({ .rect = { 0, 0, 0.45f, 0.32f }, .bg = day ? img::hood::leave_keys_day : img::hood::leave_keys_evening, .focus = { 0.55f, 0.5f }, .zoom = 1.2f, .ignoreValidationErrors = true });
+    co_await sfx("клац", Point { 0.25f, 0.25f });   // above the swinging keys
+    panel({ .rect = { 0, 0.32f, 1, 0.38f }, .bg = day ? img::hood::leave_kuni_day : img::hood::leave_kuni_evening, .focus = { 0.5f, 0.45f } });
+    co_await kuni(Say { .text = "опять уходишь?", .at = Point { 0.62f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.42f, 0.3f } });
+    // the answer is a look back from the door across the empty hall
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = day ? img::hood::leave_door_day : img::hood::leave_door_evening, .focus = { 0.52f, 0.55f }, .zoom = 2.1f, .ignoreValidationErrors = true });
+    co_await beat();
+}
+
 /// She quit: the workshop by day, the shutter up, her first order on the bench; her life after the jump in daylight.
 Scene<> garageDay(const Ch7Result& ch7) {
     page(Transition::FADE);
@@ -390,6 +407,7 @@ Scene<> hoodDone(const Ch7Result& ch7) {
 Scene<> garage(Ledger& L, const Ch7Result& ch7) {
     music("daily");
     co_await garageMessage(ch7);
+    co_await garageLeave(ch7);
     if (ch7.irinaQuit) co_await garageDay(ch7);
     else co_await garageEvening();
     co_await hoodPrep(ch7);

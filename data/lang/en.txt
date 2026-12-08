@@ -12379,6 +12379,10 @@ en by two. I'm there from the morning
 ru Не потом.
 en Not later.
 
+@ 05_beforeparty/08_hood/Hood.cpp:79 kuni
+ru опять уходишь?
+en leaving again?
+
 @ 05_beforeparty/08_hood/Hood.cpp:72 irina
 ru о! живой!
 en oh! alive!

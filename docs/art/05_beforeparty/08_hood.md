@@ -28,6 +28,121 @@
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
 - define BLANKSCREEN: the screen is completely blank, plain flat dark grey-blue, with no text, no icons and no reflections of text
+- define IRL7: New panel for the same anime manga, in the same cold digital anime style as the prologue reference images (clean line art, cool desaturated real-world palette, ordinary modern Russian flat, no candles, no mansion).
+- define PAPIK_OUT: the young man from the reference (real-life version, going out; NO glasses): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie over a white tank top, dark grey jeans, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
+
+## Дома: собирается (ср, мир Куни)
+
+Перед мастерской (`Hood.cpp`, `garageLeave`): мир Куни (автор, 2026-12-08: сборы — её интерпретация мира), холл
+особняка (`docs/locations/mansion/hall_reverse.webp`, вид к входу: тёмно-зелёная двустворчатая дверь с фрамугой и два
+арочных окна на южной стене, лестница слева, зеркало, белая дверь в столовую и напольные часы справа). Папик — грёзный
+`{PAPIK}` (чёрная рубашка), поверх неё на выход — тёмная куртка на молнии. Куня — сама, в холле, у низа лестницы.
+Свет — к часу, который назвала Ира: `_day` — ушла с работы, «к двум» (серый дождливый день из арочных окон, свечи не
+горят); `_evening` — не ушла, «в 19:30» (окна тёмные, горят люстра и бра). Вечерние кадры — правка дневных только по
+свету. Каждый кадр — от предыдущего (мангака §10). Кота нет.
+
+### leave_zip_day
+Он в холле у зеркала натягивает тёмную куртку поверх рубашки и рывком застёгивает: «вжж».
+- purpose: он собирается уходить, быстро; без подписи
+- gen: ref, 1216x832
+- world: house
+- time: day
+- refs: docs/locations/mansion/hall_reverse.webp docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- prompt: New panel for the same anime manga. {STYLE} The same mansion entrance hall as in the first image, seen towards the entrance: the dark green double front door with the semicircular fanlight and an arched window on each side of it on the far wall, the white marble staircase with the black wrought-iron balustrade on the left, the gilded mirror, the white double door with gold trim and the grandfather clock on the right wall, the black-and-white checkered marble floor, the crystal chandelier. It is a grey rainy DAY: soft grey daylight through the two arched windows, rain on the glass, the candles of the chandelier and the sconces are NOT lit. {PAPIK} (second image, third for the face) stands in the middle of the hall, medium shot from the knees up, turned three-quarters to the viewer; he has just pulled a plain dark charcoal zip jacket on over the black shirt and yanks the zipper up with his right hand, the left hand holding the hem, his head down looking at the zipper, a quick determined face. Thin black manga motion lines along the zipper and short strokes by his pulling hand: he is in a hurry. Nobody else, no cat. {HANDS} {NOTEXT}
+- shows: он застёгивает куртку посреди холла; линии движения
+- papik: 0.59 0.38
+
+### leave_zip_evening
+- purpose: то же вечером («в 19:30»): свет вечерний
+- gen: edit leave_zip_day
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Change only the light: it is now evening after dark. The two arched windows and the fanlight are dark blue-black with rain on the glass; the crystal chandelier and the wall sconces are lit with warm candle light, warm golden light on the marble and on him. The same man, the same pose, the same clothes, the same motion lines, the same hall. {HANDS} {NOTEXT}
+- shows: он застёгивает куртку; за окнами темно, горят свечи
+- papik: 0.59 0.38
+
+### leave_keys_day
+Крупно: его рука сгребает ключи с низкой деревянной скамьи для обуви у стены холла.
+- purpose: ключи — он уходит из дома
+- needs: leave_zip_day
+- gen: ref, 1216x832
+- world: house
+- time: day
+- refs: leave_zip_day 05_beforeparty/07_gym/h_shoes
+- prompt: New panel for the same anime manga. {STYLE} Close-up in the same hall and the same grey rainy daylight as in the first image: the top of the low wooden shoe bench by the wall of the second image, the checkered marble floor below it. His right hand (a very thin gold chain bracelet on the RIGHT wrist, the dark charcoal jacket sleeve of the first image) snatches a small bunch of old keys on a ring off the bench in one grab; the keys swing and jingle. Thin black manga motion lines: an arc of the grab and short strokes around the swinging keys. Only one hand and one arm in the picture, nobody's face. Only what fits the first image, nothing new. {HANDS} {NOTEXT}
+- shows: рука хватает ключи со скамьи; линии движения
+- phone: none
+
+### leave_keys_evening
+- purpose: то же вечером
+- gen: edit leave_keys_day
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Change only the light: it is evening after dark, the bench, the hand and the marble are lit by warm golden candle light from the sconces above. The same hand, keys, bench and motion lines. {HANDS} {NOTEXT}
+- shows: рука хватает ключи; свечи
+- phone: none
+
+### leave_kuni_day
+Куня у низа лестницы: одной рукой держится за перила, другой обнимает себя за локоть, уши прижаты, смотрит на него
+(за кадром справа): «опять уходишь?».
+- purpose: ей без него пусто; «опять уходишь?» — его уход виден её глазами
+- needs: leave_keys_day
+- gen: ref, 1216x832
+- world: house
+- time: day
+- refs: leave_zip_day docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} The same mansion hall and the same grey rainy daylight as in the first image (candles not lit), closer on the foot of the white marble staircase with the black wrought-iron balustrade and the red mahogany handrail. {KUNI} (second image, third for the face) stands on the lowest step, full figure from the knees up, in the left half of the frame; her left hand rests on the round newel post of the banister, her right arm hugs her own waist; her cat ears are lowered, her tail hangs low; she looks to the RIGHT out of the frame, at him, with a small sulky, lonely face, her lips pressed. The right half of the frame is the calm empty hall with the arched window, nothing in it. Exactly one person, no man in the frame, no cat. {HANDS} {NOTEXT}
+- shows: Куня у лестницы, уши прижаты
+- kuni: 0.32 0.20
+
+### leave_kuni_day_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit leave_kuni_day
+- world: house
+- time: day
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the hall, the light.
+- kuni: 0.32 0.20
+
+### leave_kuni_evening
+- purpose: то же вечером
+- gen: edit leave_kuni_day
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Change only the light: it is evening after dark, the arched window is dark blue-black with rain on the glass, the wall sconces and the chandelier are lit with warm golden candle light on her and on the marble. The girl, her pose and her face stay exactly the same. {HANDS} {NOTEXT}
+- shows: Куня у лестницы, вечер
+- kuni: 0.32 0.20
+
+### leave_kuni_evening_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit leave_kuni_evening
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the hall, the light.
+- kuni: 0.32 0.20
+
+### leave_door_day
+Он уже у зелёной входной двери, рука на ручке, оглянулся через плечо назад, к лестнице, где она. Молчит.
+- purpose: его ответ — взгляд от двери; пауза перед уходом
+- needs: leave_kuni_day
+- gen: edit leave_zip_day
+- world: house
+- time: day
+- refs: docs/characters/owner/papik-dream-face.png
+- prompt: {EDIT_STYLE} The same hall, the same camera, the same grey rainy daylight, the same man in the same dark charcoal zip jacket (now zipped up) over the black shirt. A few seconds later: he has walked across the hall to the dark green double front door on the far wall and stands right in front of it, smaller in the frame, his right hand on its brass handle, the keys in his left hand; his body faces the door but he has turned his head back over his shoulder and looks back into the hall towards the camera and the staircase, a quiet guilty look, lips closed, brown eyes (the face of the second image). The middle of the hall in front of the camera is now empty checkered marble floor. There is exactly ONE front door, the one he stands at. Nobody else, no cat. {HANDS} {NOTEXT}
+- shows: он у двери, оглянулся, молчит; ключи в руке
+- phone: none
+- papik: 0.52 0.50
+
+### leave_door_evening
+- purpose: то же вечером
+- gen: edit leave_door_day
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Change only the light: it is evening after dark, the fanlight and the arched window are dark blue-black with rain on the glass, warm golden candle light from the sconces and the chandelier on him and on the door. The same man, the same pose, the same look. {HANDS} {NOTEXT}
+- shows: он у двери, оглянулся; вечер
+- phone: none
+- papik: 0.66 0.28
 
 ## Мастерская: приход
 

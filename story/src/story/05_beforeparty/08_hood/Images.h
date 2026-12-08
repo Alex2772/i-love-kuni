@@ -7,6 +7,18 @@ namespace story::img::hood {
 
 KN_IMAGE_DIR("05_beforeparty/08_hood");
 
+// the workshop route, before it: he gets ready in the mansion hall (Kuni's world); `_day` she quit, `_evening` she stayed
+KN_IMAGE(leave_zip_day);         // he zips a dark jacket up in the middle of the hall
+KN_IMAGE(leave_zip_evening);
+KN_IMAGE(leave_keys_day);        // his hand snatches the keys off the shoe bench
+KN_IMAGE(leave_keys_evening);
+KN_IMAGE(leave_kuni_day);        // Kuni at the foot of the stairs, ears down: «опять уходишь?»
+KN_IMAGE(leave_kuni_day_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(leave_kuni_evening);
+KN_IMAGE(leave_kuni_evening_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(leave_door_day);        // he at the green front door, looking back across the hall, silent
+KN_IMAGE(leave_door_evening);
+
 // the workshop route: Irina's workshop in Kuni's world (docs/locations/workshop)
 KN_IMAGE(coop_day);            // she quit: the garage workshop from outside by day, the shutter up, she waves
 KN_IMAGE(tank_day);            // her first order: a motorcycle tank on the bench

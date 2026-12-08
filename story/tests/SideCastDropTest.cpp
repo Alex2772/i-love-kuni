@@ -103,7 +103,7 @@ constexpr std::array QUIET_MENTIONS = {
     Mention { "05_beforeparty/08_hood/Hood.cpp", "…это тебя Яра так учит?" },
     Mention { "05_beforeparty/08_hood/Hood.cpp", "Яра." },
     // «одиночество» on the move route quotes his own deed of the workshop day, not her
-    Mention { "05_beforeparty/09_not_two_days/MoscowRelocation.cpp", "ты же пересилил себя, чтобы заговорить с Ярой." },
+    Mention { "05_beforeparty/10_not_two_days/MoscowRelocation.cpp", "ты же пересилил себя, чтобы заговорить с Ярой." },
 };
 
 bool quietMention(const AString& origin, const AString& text) {

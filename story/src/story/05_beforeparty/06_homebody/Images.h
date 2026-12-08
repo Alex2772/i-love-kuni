@@ -38,7 +38,7 @@ KN_IMAGE(walk_home);
 KN_IMAGE(entrance_bye);
 // after the walk
 KN_IMAGE(home_phone_on);
-// Nika on video, the Moscow route (her kitchen: 09_not_two_days/nika_kitchen_mum)
+// Nika on video, the Moscow route (her kitchen: 10_not_two_days/nika_kitchen_mum)
 KN_IMAGE(him_call_mon);
 KN_IMAGE(nika_cam_mon);
 KN_IMAGE(him_call_tue);

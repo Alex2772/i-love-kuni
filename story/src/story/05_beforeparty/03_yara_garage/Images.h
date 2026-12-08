@@ -7,6 +7,6 @@ namespace story::img::yara_garage {
 
 KN_IMAGE_DIR("05_beforeparty/03_yara_garage");
 
-KN_IMAGE(papik_face2_flat_gloom);      // his gloom, as on Nika's «поняла» (drawn for Yara's «ок, поняла», cut 2026-12-06; now 09_not_two_days)
+KN_IMAGE(papik_face2_flat_gloom);      // his gloom, as on Nika's «поняла» (drawn for Yara's «ок, поняла», cut 2026-12-06; now 10_not_two_days)
 
 }   // namespace story::img::yara_garage

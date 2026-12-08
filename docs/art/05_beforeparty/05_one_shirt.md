@@ -288,7 +288,7 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::K
 
 ### papik_bed_phone_irl_gloom_oldphone
 Прежняя `papik_bed_phone_irl_gloom` (файл в `art/base/05_beforeparty/05_one_shirt/`): телефон не по канону (одна круглая камера в углу (7/8/SE)); база правки телефона (автор, 2026-11-22).
-- gen: edit 05_beforeparty/09_not_two_days/papik_bed_phone_irl
+- gen: edit 05_beforeparty/10_not_two_days/papik_bed_phone_irl
 - prompt: {EDIT_STYLE} Add a manga gloom effect on the young man lying in bed ONLY: dense dark vertical hatching lines hanging down from the top over his forehead and eyes, a faint dark scribbled cloud of hatching above his head. Keep exactly as they are: his face and tired eyes, his hair, exactly two arms, the phone in his hand, the bracelet and the watch, the pillow, the blanket, the night light, the composition. {HANDS} {NOTEXT} {IPHONE}
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
 

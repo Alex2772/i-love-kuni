@@ -33,21 +33,24 @@ kn::Scene<> chapterGym(Ledger& L, const Ch7Result& ch7);
 /// about the night commit, Barsuk's «живой?».
 kn::Scene<> wednesdayNoon(const Ledger& L);
 
-/// «Глава 13. Капот» (05_beforeparty/08_hood), every route: week 2 Wednesday from midday into the night. Irina and the
-/// hood if he went to the workshop (`ch4.workshop()`), dinner at his parents' without it (mum remembers what he told her
-/// in ch5 «Родители»).
+/// Chapter 13, every route: week 2 Wednesday from midday into the night. «Капот» (05_beforeparty/08_hood): Irina and the
+/// hood if he went to the workshop (`ch4.workshop()`); without it it plays «Родители» (chapterParents) instead.
 kn::Scene<> chapterHood(Ledger& L, const Ch4Result& ch4, const Ch5Result& ch5, const Ch7Result& ch7);
 
-/// The rest of week 2 after «Капот» (08_hood/Week.cpp), no card, every route: Wednesday night (Nika's call with the two mugs
+/// «Глава 13. Родители» (05_beforeparty/09_parents): instead of «Капот» when he did not go to the workshop; chapterHood
+/// plays it. The dinner at the parents' (mum remembers what he told her in ch5 «Родители»), the real world with the IRL Papik.
+kn::Scene<> chapterParents(Ledger& L, const Ch5Result& ch5, const Ch7Result& ch7);
+
+/// The rest of week 2 after chapter 13 (10_not_two_days/WeekClose.cpp), no card, every route: Wednesday night (Nika's call with the two mugs
 /// after Moscow, her chat if she called and he did not go), Thursday: `soreThursday` with Yara, the release, the swings
 /// alone and Barsuk's call. «Не на два дня» (Thursday 19:52) and the Friday follow it.
 kn::Scene<> weekClose(Ledger& L, const Ch7Result& ch7);
 
-/// «Абонемент», Thursday morning (08_hood/SoreThursday.cpp, pictures of 07_gym), played by `weekClose` after the gym of
+/// «Абонемент», Thursday morning (10_not_two_days/SoreThursday.cpp, pictures of 07_gym), played by `weekClose` after the gym of
 /// Wednesday: sore legs, nothing more (no second session).
 kn::Scene<> soreThursday();
 
-/// «Не на два дня» (05_beforeparty/09_not_two_days), no number: back from Moscow and nika ≥ Thresholds::nikaMoveTalk. Week 2
+/// «Не на два дня» (05_beforeparty/10_not_two_days), no number: back from Moscow and nika ≥ Thresholds::nikaMoveTalk. Week 2
 /// Thursday evening: Nika's «приезжай ещё. только не на два дня», both bosses, the ticket for Saturday, he tells Kuni.
 kn::Scene<ch7::Move> chapterNotTwoDays(Ledger& L);
 

@@ -43,7 +43,7 @@ IRL, Party: «Достаёт телефон. Куня на экране» / «Т
 
 ### phone_balcony_wave
 IRL, Balcony: «Она смотрит на него снизу вверх. Машет» — on Barsuk's balcony.
-- gen: edit 05_beforeparty/09_not_two_days/phone_irl_kuni_wave
+- gen: edit 05_beforeparty/10_not_two_days/phone_irl_kuni_wave
 - world: irl
 - prompt: {EDIT_STYLE} Exactly the same hand, the same smartphone and the same waving girl on its screen, same place and size. Change ONLY the blurred background behind the phone: now it is a night city seen from a high-rise balcony, out of focus: a metal railing, city lights, a string of fairy lights behind a glass door. No room any more. {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62

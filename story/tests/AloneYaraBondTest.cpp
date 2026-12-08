@@ -31,7 +31,7 @@ thread_local int gYara = 0;   // papikBondToYara as the last Ledger::apply left 
 
 void observe(const story::Ledger& L) { gYara = L.bonds.papikBondToYara; }
 
-/// The boss «одиночество» is offered now (05_beforeparty/09_not_two_days/MoscowRelocation.cpp, aloneFight).
+/// The boss «одиночество» is offered now (05_beforeparty/10_not_two_days/MoscowRelocation.cpp, aloneFight).
 bool atAlone(const kn::Director& d) {
     const auto& clicker = d.choiceStyle().clicker;
     return d.wait() == kn::Wait::CHOICE && clicker && clicker->name == "одиночество";

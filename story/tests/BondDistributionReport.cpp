@@ -203,7 +203,7 @@ Playthrough play(const Learnt& learnt, int field, uint64_t seed) {
                     }
                     if (const auto& clicker = director.choiceStyle().clicker) {
                         pick = 0;   // a clicker is a fight the player wins (clicks::Outcome::WON), not a coin
-                        // the boss «одиночество» of the move (09_not_two_days/MoscowRelocation.cpp): the bond he comes to it with
+                        // the boss «одиночество» of the move (10_not_two_days/MoscowRelocation.cpp): the bond he comes to it with
                         if (!fought && (clicker->name.contains("одиночество") || clicker->name.contains("переезд"))) {
                             fought = true;   // «одиночество» lands after «переезд» in the same fight (ClickerSequel): the same bond
                             run.observations.push_back({ "aloneFight", "ch7::aloneFoe fight", true, gLast });

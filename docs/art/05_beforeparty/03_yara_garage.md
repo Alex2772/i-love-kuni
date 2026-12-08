@@ -22,7 +22,7 @@
 ## full-w7-H / I1
 
 ### papik_face2_flat_gloom
-Drawn for Yara's «ок, поняла» (the page is cut, owner 2026-12-06: a cold Yara does not write); his face flat with the gloom, as on Nika's «поняла» (reader review full-w7-I2 p16). Used now in 09_not_two_days (MoscowRelocation.cpp).
+Drawn for Yara's «ок, поняла» (the page is cut, owner 2026-12-06: a cold Yara does not write); his face flat with the gloom, as on Nika's «поняла» (reader review full-w7-I2 p16). Used now in 10_not_two_days (MoscowRelocation.cpp).
 - gen: edit 05_beforeparty/02_irina/papik_face2_flat
 - world: irl
 - prompt: {EDIT_STYLE} Add a manga gloom effect on the young man ONLY: dense dark vertical hatching lines hanging down from above over his forehead and eyes, his eyes shadowed under them, a faint dark scribbled cloud of hatching above his head. Keep exactly as they are: his face shape and flat expression, his hair and undercut, the white tank top, the chain, the camera angle, the flat behind him, the composition. {NOTEXT}

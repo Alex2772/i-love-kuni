@@ -12,7 +12,7 @@
 #include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/01_meeting/03_list/Images.h"
 #include "story/05_beforeparty/04_mei/Images.h"
-#include "story/05_beforeparty/09_not_two_days/Images.h"
+#include "story/05_beforeparty/10_not_two_days/Images.h"
 #include "story/03_memory/03_race/Images.h"
 #include "story/01_meeting/01_rain/Images.h"
 #include "story/02_world/05_second_week/Images.h"

@@ -4,15 +4,16 @@
 Формат — `docs/art/README.md`. Глава «Глава 13. Капот», что в ней: комментарий в начале её `.cpp` и `TASK_side_cast_expansion.md` «Календарь».
 
 **Мир Куни** (автор 2026-12-05: сцены капота — в мире Куни, мастерская как в гл. 6, стиль `{STYLE}` из
-`docs/art/02_world/02_workshop.md`, не `{IRL7}`/`{KAWAII7}`). Обе ветки главы в одном мире:
+`docs/art/02_world/02_workshop.md`, не `{IRL7}`/`{KAWAII7}`). Ветки главы:
 - **Мастерская** — `docs/locations/workshop` (в репликах — «мастерская», не «гараж»: гараж — у Яры, Валерин). Ушла с
   работы: он приходит днём (`*_day`, серый свет из окон под потолком), её первый заказ — бак мотоцикла; потом смеркается,
   и капот красят вечером. Не ушла: вечер с самого начала, она с работы в офисном. Покраска (`hood_*`) — общая для обоих,
   вечер: лампы и прожектор, окна тёмные. Машины в мастерской нет, только капот на стойке.
-- **Без мастерской** — ужин у родителей (`docs/locations/parents`, мир Куни): родители в кадре не появляются (голос
-  мамы, руки, тарелки, газета папы).
+- **Без мастерской** — ужин у родителей (`docs/locations/parents`): **реальный мир** (автор 2026-12-08), Папик в
+  IRL-образе `{PAPIK_OUT}` (раздел «Без мастерской: ужин у родителей», код — `ParentMeet.cpp`). Родители в кадре не
+  появляются (голос мамы, руки, тарелки, газета папы).
 
-Папик — грёзная версия `{PAPIK}` (чёрная рубашка, рукава закатаны), Ирина — `{IRINA}`; в мастерской — `{IRINA_WORK}`.
+В мастерской Папик — грёзная версия `{PAPIK}` (чёрная рубашка, рукава закатаны), Ирина — `{IRINA}`; в мастерской — `{IRINA_WORK}`.
 Цвет капота после покраски — тёмная вишня, металлик. Телефон утром — `01_meeting/05_chats/phone` (готовый кадр).
 
 ## Общее
@@ -448,178 +449,8 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: New panel for the same anime manga. {STYLE} Close-up at NIGHT in the same old-fashioned bathroom of the mansion as in the first image (marble, brass tap), candle-warm light, seen from his eyes: his two male hands (black shirt sleeves rolled up, the silver watch on his LEFT wrist, the thin gold bracelet on his RIGHT wrist), palms DOWN, rubbing each other under the running brass tap over a white basin, irregular dried smudges and specks of dark-cherry car paint on his knuckles and fingertips and a dark line of paint in the creases at the nail edges (unpainted short male nails, NOT nail polish, NOT a manicure), the water running pinkish-red into the drain, a cake of soap. {HANDS} {NOTEXT}
 - time: night
 
-## Без мастерской: ужин у родителей
-
-### phone_night
-- purpose: ночью он сразу шлёт маме фото капота: «сегодня, не потом»; на пальцах вишня
-- needs: sink_hands
-- gen: edit home_desk
-- world: house
-- prompt: {EDIT_STYLE} Change only this: remove the plastic food container, the small table beside him is empty; add dried smudges of dark-cherry car paint on his knuckles and fingertips. Keep the phone, its blank lit screen, the hands, the watch, the room and the light exactly the same. {HANDS} {NOTEXT}
-- screen: 0.264 0.149 0.313 0.540
-- time: night
-
-### podezd
-Вечер у подъезда родителей: Ирина ждёт с тортом. Их первая встреча вживую на этом маршруте.
-- purpose: новое место (дом родителей) с первого кадра; Ирина вживую — в офисном, с коробкой торта
-- gen: ref, 1216x832
-- world: house
-- refs: docs/locations/parents/kitchen.webp docs/characters/irina/irina-full.png docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} A late-autumn EVENING by the entrance of an ordinary nine-storey Russian panel apartment block: a concrete porch with a small canopy and a metal door with an intercom panel, a bench, yellow leaves on the asphalt, warm lit windows above, dark blue sky. {IRINA}, wearing {IRINA_OFFICE}, waits by the door holding a white cake box tied with string; she looks at {PAPIK}, who walks up from the left with his hands in his trouser pockets. Her eyebrow raised, sizing him up. {HANDS} {NOTEXT}
-- avoid: 0.55 0.15 0.20 0.45; 0.15 0.20 0.18 0.45
-- time: evening
-
-### irina_look
-- purpose: её лицо: «ну чё, живой? похудел, по роже видно»
-- needs: podezd
-- gen: closeup podezd 0.48 0.08 0.38 0.50
-- world: house
-- prompt: Close-up of the woman of the first image, only what is in it, nothing new: her face and shoulders in the evening light, the cake box at her chest, one eyebrow raised, a crooked teasing half-smile, mouth open speaking. {IRINA} {NOTEXT}
-- time: evening
-
-### hall_slippers
-- purpose: прихожая родителей: мамины руки протягивают ему тапочки (мама без лица); Ирина уже снимает пальто
-- needs: podezd
-- gen: ref, 1216x832
-- world: house
-- refs: docs/locations/parents/kitchen.webp docs/characters/owner/papik-dream-full.png docs/characters/irina/irina-face.png
-- prompt: New panel for the same anime manga. {STYLE} A narrow hallway of the same old couple's flat as in the first image (the same patterned wallpaper, linoleum, warm yellow light), EVENING: a coat rack with coats, a small mirror, a shoe shelf. From the right edge of the frame only an older woman's hands and forearms (a knitted cardigan sleeve, a wedding ring) hold out a pair of worn checkered house slippers to {PAPIK}, who stands just inside the door looking down at them, awkward; her face is NOT in the frame. Behind him {IRINA} hangs up her grey coat, smirking. {HANDS} {NOTEXT}
-- avoid: 0.25 0.10 0.20 0.45; 0.55 0.05 0.18 0.40
-- time: evening
-
-### table
-Опорный кадр ужина: они друг напротив друга, руки родителей входят с краёв.
-- purpose: кухня родителей: стол, он и Ирина; мама (руки с тарелкой) и папа (газета, руки) без лиц
-- needs: hall_slippers
-- gen: ref, 1216x832
-- world: house
-- refs: docs/locations/parents/kitchen.webp docs/characters/irina/irina-face.png docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} The same kitchen as in the first image, EVENING, the warm flowered lampshade over the table, the window with geraniums and the lit panel block opposite. At the table with the white cherry-pattern oilcloth: {PAPIK} sits on the left side facing right, {IRINA} in a cream blouse sits opposite him facing left, her braid over her shoulder. On the table cutlets, mashed potatoes, salad, bread, a flowered teapot, the cake box. From the top edge only an older woman's hands (knitted cardigan sleeve, wedding ring) set down a plate of cutlets; at the right edge only an older man's hands holding a folded newspaper and a pair of reading glasses lying on the oilcloth. No parent faces in the frame. {HANDS} {NOTEXT}
-- avoid: 0.10 0.25 0.22 0.40; 0.62 0.25 0.22 0.40
-- time: evening
-
-### papik_table
-- purpose: его лицо за столом: мамины вопросы бьют в него
-- needs: table
-- gen: closeup table 0.05 0.20 0.40 0.55
-- world: house
-- prompt: Close-up of the young man of the first image, only what is in it, nothing new: his face and shoulders in the warm lamp light, a fork in his hand, a strained awkward smile, a small drop of sweat at his temple. {PAPIK} {NOTEXT}
-- time: evening
-
-### irina_table
-- purpose: её лицо за столом: смешок старшей сестры
-- needs: table
-- gen: closeup table 0.55 0.20 0.40 0.55
-- world: house
-- prompt: Close-up of the woman of the first image, only what is in it, nothing new: her face and shoulders in the warm lamp light, a cup of tea at her lips hiding a smirk, eyes sliding sideways to her brother. {IRINA} {NOTEXT}
-- shows: её ухмылка за столом; румянец — у него, он в соседней панели, не здесь
-- time: evening
-
-### kick
-- purpose: под столом: её нога в офисной туфле пинает его кроссовок — «скажи уже»
-- needs: table
-- gen: ref, 1216x832
-- world: house
-- refs: table
-- prompt: New panel for the same anime manga. {STYLE} Under the same kitchen table, evening light: the cherry-pattern oilcloth hanging over the edge at the top, the table legs, linoleum floor; a woman's foot in a dark flat office shoe and dark trousers kicks the ankle of a man's black leather shoe under black trousers. A small wordless white impact star at the kick and short manga motion lines, absolutely no letters or sound-effect words anywhere. {NOTEXT}
-- time: evening
-
-### phone_lap
-- purpose: под столом в его руке жужжит телефон: Kuni~
-- needs: table
-- gen: ref, 1216x832
-- world: house
-- refs: kick
-- prompt: New panel for the same anime manga. {STYLE} Under the same kitchen table, the same evening light: his hand (black rolled shirt sleeve) holds his phone low on his lap over black trousers, the phone's FRONT with its lit blank screen facing up towards the viewer (the back and the cameras of the phone NOT visible), the Dynamic Island pill at the top of the screen,, half hidden under the cherry-pattern oilcloth edge, the screen lit and blank, buzzing (small vibration lines). The silver watch on his LEFT wrist. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
-- screen: 0.40 0.25 0.20 0.55
-- screen: 0.408 0.175 0.176 0.494 -9.5
-- time: evening
-
-### dad_hands
-- purpose: папа: газета опускается, руки снимают очки — он впервые что-то спрашивает (лица нет)
-- needs: table
-- gen: ref, 1216x832
-- world: house
-- refs: table
-- prompt: New panel for the same anime manga. {STYLE} The same kitchen table and evening light, close on the right side of the table: an older man's big hands (a worn checkered flannel shirt cuff, a wedding ring, an old steel wristwatch) lower a folded newspaper onto the oilcloth and take off a pair of reading glasses; his face is out of the frame above. A cup of tea and a plate with a cutlet in front of him. {HANDS} {NOTEXT}
-- time: evening
-
-### irina_surprised
-- purpose: «…серьёзно?» — она ставит чашку, впервые без усмешки
-- needs: irina_table
-- gen: edit irina_table
-- world: house
-- prompt: {EDIT_STYLE} Change only this: she has put the cup down, her eyes are wide open, her eyebrows up, lips parted, surprised, no smirk at all. Everything else stays the same. {NOTEXT}
-- time: evening
-
-### album_hands
-- purpose: мамины руки листают альбом: мальчик с моделькой; мама без лица
-- needs: table
-- gen: ref, 1216x832
-- world: house
-- refs: table
-- prompt: New panel for the same anime manga. {STYLE} The same kitchen table with the white cherry-pattern oilcloth and the same warm evening lamp light as the first image, close from above: an older woman's hands (a knitted beige cardigan sleeve, a wedding ring) hold open an old family photo album on the table, her finger pointing at one faded photo glued in it: a small boy of about ten at a desk proudly holding a turquoise plastic model car with a bare grey hood. Teacups and a plate with a cutlet at the edges. Her face is NOT in the frame. {HANDS} {NOTEXT}
-- avoid: 0.65 0.05 0.30 0.30
-- time: evening
-
-### old_room
-- purpose: его старая комната у родителей: всё как было, на полке модель американца 60-х с некрашеным капотом
-- needs: table
-- gen: ref, 1216x832
-- world: house
-- refs: docs/locations/parents/kitchen.webp docs/characters/owner/papik-dream-full.png docs/characters/irina/irina-face.png
-- prompt: New panel for the same anime manga. {STYLE} A small teenage boy's room in the same old couple's flat (the same wallpaper style and warm light), EVENING, a desk lamp on: a narrow bed with a plaid blanket, space posters with planets and a rocket on the wall (no text), an old CRT monitor and a console on the desk, a bookshelf. On the shelf a plastic scale model of a 1960s American sedan: its body painted turquoise, but its hood still bare unpainted grey plastic. {PAPIK} stands at the shelf holding the model car in his hands, looking at it; {IRINA} in a cream blouse leans on the doorframe behind him, arms crossed, smiling softly. {HANDS} {NOTEXT}
-- avoid: 0.55 0.15 0.20 0.45; 0.10 0.10 0.20 0.45
-- time: evening
-
-### model_close
-- purpose: крупно модель в его руках: кузов покрашен, капот — голый серый пластик, «потом» с детства
-- needs: old_room
-- gen: ref, 1216x832
-- world: house
-- refs: old_room
-- prompt: New panel for the same anime manga. {STYLE} Close-up in the same room and warm evening light: his two hands hold a small plastic scale model of a 1960s American sedan, the body painted turquoise with a little dust, the hood bare unpainted grey plastic, a tiny tube of model paint with a dried cap lying in his palm. The silver watch on his LEFT wrist. {HANDS} {NOTEXT}
-- time: evening
-
-### sink_dishes
-- purpose: после ужина они моют посуду вдвоём: она моет, он вытирает — разговор сестры
-- needs: table
-- gen: ref, 1216x832
-- world: house
-- refs: table docs/characters/irina/irina-face.png docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} The same parents' kitchen in the same evening light, the camera by the window looking towards the sink on the left wall: {IRINA} in a cream blouse with the sleeves rolled up washes a plate at the sink, soap foam on her hands, talking without looking at him; beside her {PAPIK} dries a plate with a checkered towel, listening. Steam, a stack of washed plates, the gas stove beside them. {HANDS} {NOTEXT}
-- avoid: 0.20 0.10 0.20 0.40; 0.50 0.10 0.20 0.40
-- time: evening
-
-### balcony_dad
-- purpose: застеклённый балкон ночью: папа и он у перил, папа без лица (со спины/руки), стакан чая в подстаканнике
-- needs: sink_dishes
-- gen: ref, 1216x832
-- world: house
-- refs: docs/locations/parents/kitchen.webp docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} A narrow old glazed balcony of the same panel-block flat at NIGHT: wooden-framed windows, jars and a folded drying rack, a dim warm light from the kitchen door behind, the lit windows of the panel block opposite and dark blue sky. Seen from behind at a slight angle: on the LEFT {PAPIK} leans his forearms on the rail, looking out; on the RIGHT an older heavy-set man in a worn checkered flannel shirt, seen strictly from BEHIND (only his back, grey short hair at the nape and shoulders, his face NOT visible), holds a glass of tea in an old metal glass holder on the rail with his big hand, an old steel wristwatch and a wedding ring. Quiet. {HANDS} {NOTEXT}
-- avoid: 0.10 0.10 0.30 0.45
-- shows: ночь на балконе (время суток); телефона мамы в кадре нет — папа рассказывает о нём
-- time: night
-- phone: none
-
-### door_container
-- purpose: у двери мамины руки суют ему контейнер с котлетами (лица нет): «звони. и фотку пришли!»
-- needs: hall_slippers
-- gen: edit hall_slippers
-- world: house
-- prompt: {EDIT_STYLE} Change only this: the older woman's hands at the right edge now hold out a plastic food container with cutlets inside instead of the slippers, and he has his shoes on, taking it with both hands, a small embarrassed smile; Irina behind him is putting her grey coat on. The mother's face stays out of the frame. Everything else stays the same. {HANDS} {NOTEXT}
-- time: evening
-
-### street_night
-- purpose: у подъезда ночью: Ирина уходит к остановке, «в субботу в гараже. и не «потом»»
-- needs: podezd
-- gen: edit podezd
-- world: house
-- prompt: {EDIT_STYLE} Change only this: it is later, NIGHT, the sky black-blue, fewer lit windows, the porch lamp on. Irina, now without the cake box, a grey coat buttoned, walks away to the right looking back over her shoulder with a crooked smile and a two-finger salute; he (the only man in the picture, exactly ONE of him, standing where he stood before) holds a plastic food container with cutlets, watching her go; nobody at the door. {HANDS} {NOTEXT}
-- time: night
-
-### home_desk
+### home_desk_e1
+Основа: гостиная особняка ночью; от неё `phone_night` (здесь) и `09_parents/home_desk` (его реальная квартира).
 - purpose: дома ночью: контейнер маминых котлет у монитора, он пишет маме сам
 - gen: ref, 1216x832
 - world: house
@@ -628,3 +459,54 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - screen: 0.40 0.30 0.20 0.55
 - screen: 0.280 0.147 0.300 0.536
 - time: night
+
+### phone_night
+- purpose: ночью он сразу шлёт маме фото капота: «сегодня, не потом»; на пальцах вишня
+- needs: sink_hands
+- gen: edit home_desk_e1
+- world: house
+- prompt: {EDIT_STYLE} Change only this: remove the plastic food container, the small table beside him is empty; add dried smudges of dark-cherry car paint on his knuckles and fingertips. Keep the phone, its blank lit screen, the hands, the watch, the room and the light exactly the same. {HANDS} {NOTEXT}
+- screen: 0.264 0.149 0.313 0.540
+- time: night
+
+## Фото в чатах
+
+Фото, которые он шлёт с телефона (`kn::minePhoto`): движок рисует их карточкой 4:3 в пузыре чата (автор, 2026-12-08:
+«[фото: …]» текстом — халтура; страж `Story.ChatPhotosArePictures`). Снимок с руки, первым лицом, чуть косо, без людей.
+
+### photo_bar
+Его снимок Барсуку в ср полдень (`Week.cpp`, «пиздишь» → фото → «охуеть. прогресс»): утром он был в зале у Яры
+(`05_beforeparty/07_gym`), пустой гриф в той же силовой раме у зеркал.
+- purpose: доказательство «в качалку сходил»: гриф в раме зала Яры, как его снимают на телефон
+- gen: ref, 1024x768
+- world: irl
+- phone: none
+- refs: 05_beforeparty/07_gym/rack_bar docs/locations/gym/gym.webp
+- prompt: New picture for the same anime manga, in its anime art style (not a real photo). {STYLE} A quick casual snapshot taken with a smartphone camera from the hand, first person, slightly tilted, in the same gym as the two images (light green walls, black rubber puzzle floor tiles, the wall of mirrors, fluorescent ceiling lamps), soft cold morning daylight from the windows. Taken at chest height from one side of the power rack of the first image, close and at a casual diagonal (the horizon tilted about ten degrees, the rack cut off by the frame edges, not centred, not symmetrical): the bare steel barbell (no plates on it) resting on the hooks of the dark power rack, the bar running diagonally across the frame from the near lower left to the far right, the steel shine of the bar in the window light; at the bottom two plain black rubber plates leaning on the rack's foot on the black puzzle floor. The plates and the bar are completely blank: no numbers, no letters, no markings on them. In the background, out of focus, a piece of the green wall and the windows; the wall of mirrors is behind the camera, not in the picture. Nobody in the picture, no hands. A little motion blur at one edge, an ordinary unposed photo. {NOTEXT}
+- shows: пустой гриф в силовой раме; людей нет
+- time: morning
+
+### photo_hood_half
+Ему пишет Kuni~ посреди первого слоя (`Hood.cpp`, `hoodKuni`): «скоро буду. руки в краске» и фото капота — левая
+половина уже вишнёвая, правая ещё в грунте, как в `spraying`.
+- purpose: его снимок для Kuni~: капот наполовину вишнёвый — чем он занят
+- needs: spraying
+- gen: ref, 1024x768
+- world: house
+- phone: none
+- refs: spraying hood_evening
+- prompt: New picture for the same anime manga, in its anime art style (not a real photo). {STYLE} A quick casual snapshot taken with a smartphone camera from the hand, first person, slightly tilted, in the same workshop and evening lamp light as the first image. The long car hood on its metal paint stand fills the frame: its LEFT half already glossy dark-cherry metallic paint, fresh and wet with the white reflection of the work lamp, its RIGHT half still matte grey primer, a straight soft edge of paint mist between them; beige masking tape along the hood's edge. Behind it the paint-splattered workshop out of focus. Nobody in the picture, no hands. An ordinary unposed photo, slightly soft focus. {NOTEXT}
+- shows: капот: левая половина вишнёвая, правая в грунте; людей нет
+- time: evening
+
+### photo_hood
+Фото маме ночью (`Hood.cpp`, `hoodDone`): «маме фотку скинь» — готовый капот, как в `reveal`, снятый перед уходом.
+- purpose: его снимок для мамы: докрашенный блестящий капот
+- needs: reveal
+- gen: ref, 1024x768
+- world: house
+- phone: none
+- refs: reveal clear_coat
+- prompt: New picture for the same anime manga, in its anime art style (not a real photo). {STYLE} A quick casual snapshot taken with a smartphone camera from the hand, first person, slightly from above and tilted, in the same workshop and evening lamp light as the first image. The long car hood on its metal paint stand fills the frame, all of it deep glossy dark-cherry metallic, mirror-smooth, the white reflection of the work lamp on the gloss, the masking tape already removed. Behind it the workshop out of focus. Nobody in the picture, no people reflected in the paint, no hands. An ordinary proud unposed photo. {NOTEXT}
+- shows: весь капот вишнёвый, блестит; людей нет
+- time: evening

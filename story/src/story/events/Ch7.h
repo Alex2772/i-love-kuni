@@ -146,7 +146,7 @@ using GymOffer = std::variant<GymYes, GymNo>;
 // «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara brought him to HER gym, her
 // mornings; the pass says whether he moves in or stays a guest (owner 2026-12-07)
 struct GymHalfYear {   // «полгода»: he signs up for her mornings, a step towards her and towards staying here; she is glad
-                       // («полгода я тебя пинаю»). Later «одиночество» quotes it (09_not_two_days) and is stronger by its
+                       // («полгода я тебя пинаю»). Later «одиночество» quotes it (10_not_two_days) and is stronger by its
                        // +1 Yara (aloneFoe); Yara's Saturday 10:00 pings him on it
     static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
@@ -268,7 +268,7 @@ inline float aloneYaraBonus(const Ledger& L) {
 inline AVector<kn::ClickerHpBonus> aloneBonuses(const Ledger& L) {
     const float hp = aloneYaraBonus(L);
     if (hp <= 0) return {};
-    return { { .label = "привязанность Папика к Яре", .current = L.bonds.papikBondToYara, .max = yaraBondMaxAtAlone, .hp = hp } };
+    return { { .label = "привязанность к Яре", .current = L.bonds.papikBondToYara, .max = yaraBondMaxAtAlone, .hp = hp } };
 }
 /// The whole foe: the base and the bonus.
 inline kn::clicks::Foe aloneFoe(const Ledger& L) { return { .hp = aloneBase(L).hp + aloneYaraBonus(L) }; }

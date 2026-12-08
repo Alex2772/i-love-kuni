@@ -6,7 +6,7 @@
 // walk (chapter 12 ends on Tuesday night): his first time in a real gym, Kuni pays off his old lie «у меня дома качалка»
 // (02_world/01_wedding) with one line from the phone (hers, asked 2026-12-05); he is weak and out of breath, she coaches
 // and teases, her hands put his elbows right (the rhyme of her hand over his at the hood), and at the reception he picks
-// «полгода» (GymHalfYear: «одиночество» quotes it, 09_not_two_days) or «разовое» (GymOneOff). Her page: alone at the
+// «полгода» (GymHalfYear: «одиночество» quotes it, 10_not_two_days) or «разовое» (GymOneOff). Her page: alone at the
 // rack, «дойдёт ли до завтра». The chapter ends there; the Wednesday goes on with the noon at his desk and chapter 13.
 // Between the sets on the bench: her garage as chapter 11 left it, her mum and the law school, what she wants; «а ты?» —
 // ⭐ honest or «ничего интересного»; at the door «в субботу в десять» (the Saturday pings him in epWake,
@@ -158,10 +158,10 @@ Scene<> honest() {
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::gym::talk_yara, .focus = { 0.4f, 0.45f } });
-    co_await yara(Say { .text = "и как? получается?", .at = Point { 0.72f, 0.12f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.34f } });
+    co_await yara(Say { .text = "и как? получается заменить общение с людьми?", .at = Point { 0.75f, 0.1668f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.34f } });
     panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::gym::talk_papik_wry, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "с ней — да.", .at = Point { 0.17f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.42f } });
-    co_await papik(Say { .text = "с людьми разучился.", .at = Point { 0.28f, 0.86f }, .join = true, .width = 0.34f, .tailAt = Point { 0.17f, 0.14f } });   // low, apart: it takes him a moment
+    co_await papik(Say { .text = "в какой-то мере - да.", .at = Point { 0.17f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.42f } });
+    co_await papik(Say { .text = "только с людьми разучился.", .at = Point { 0.2f, 0.8f }, .join = true, .width = 0.34f, .tailAt = Point { 0.17f, 0.14f } });   // low, apart: it takes him a moment
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::talk_yara_soft, .focus = { 0.5f, 0.45f } });
     co_await yara(Say { .text = "ну.", .at = Point { 0.7f, 0.16f }, .width = 0.14f, .tailAt = Point { 0.5f, 0.3f } });
     co_await yara(Say { .text = "со мной вроде получается.", .at = Point { 0.6f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.7f, 0.16f } });
@@ -195,7 +195,7 @@ Scene<> realTalk(Ledger& L) {
     // she turns to him: the top half of the page, honest()/shrug() continue in its lower half
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::talk_yara_soft, .focus = { 0.3326f, 0.3715f }, .zoom = 1.3458f });
-    co_await yara(Say { .text = "слушай. ты ж их делаешь.", .at = Point { 0.82f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.56f, 0.34f } });
+    co_await yara(Say { .text = "слушай. ты ж их делаешь.", .at = Point { 0.82f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.65f, 0.325f } });
     co_await yara(Say { .text = "скажи честно — заменят?", .at = Point { 0.82f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.82f, 0.15f } });
     const auto talk = co_await choose<ch7::GymTalk>(L, {
         { .text = "рассказать честно", .pick = ch7::GymHonest {} },

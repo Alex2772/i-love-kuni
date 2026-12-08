@@ -371,7 +371,7 @@
 
 ## Видеосвязь с Никой (маршрут Москвы, пн и ср ночью)
 
-Она звонит с той же кухни, что в «Не на два дня» (`09_not_two_days/nika_kitchen_mum`) и в эпилоге
+Она звонит с той же кухни, что в «Не на два дня» (`10_not_two_days/nika_kitchen_mum`) и в эпилоге
 (`99_endings/jump_nika/nika_kitchen_moscow`). Кружки — те же: её зелёная с отбитой ручкой и синяя, его. В понедельник
 на столе одна её; в среду рядом стоит вторая. Слов про кружки нет: кадр наводит сам.
 
@@ -393,7 +393,7 @@
 - gen: ref, 1216x832
 - world: irl
 - time: night
-- refs: 05_beforeparty/09_not_two_days/nika_kitchen_mum docs/characters/nika/nika-face.png docs/characters/nika/nika-full.png
+- refs: 05_beforeparty/10_not_two_days/nika_kitchen_mum docs/characters/nika/nika-face.png docs/characters/nika/nika-full.png
 - prompt: {IRL7} {KAWAII7} The same small Moscow kitchen at night as in the first image (the same window with the blurred city lights, the hanging lamp, the kettle, the small table, the white tiles), but now seen from a laptop camera standing on the table: {NIKA7} (second and third images) sits at the table facing the viewer, waist up, a little off centre to the LEFT, her chin on her fist, a sly half-smile, looking straight into the camera. On the table on the RIGHT side of the frame, next to her, stands exactly ONE mug: the green mug with the chipped handle from the first image, steaming a little. Nothing else on that side of the table. Only her in the frame. {HANDS} {NOTEXT}
 - shows: она смотрит в камеру; одна зелёная кружка справа
 - avoid: 0.38 0.08 0.24 0.35; 0.60 0.72 0.13 0.18
@@ -454,7 +454,7 @@
 - gen: edit nika_cam_mon
 - world: irl
 - time: night
-- refs: 05_beforeparty/09_not_two_days/nika_kitchen_mum
+- refs: 05_beforeparty/10_not_two_days/nika_kitchen_mum
 - prompt: {EDIT_STYLE} {KAWAII7} The same kitchen, the same camera, the same night light, two days later. Change: on the table on the right, next to her green mug with the chipped handle, now stands a SECOND mug, the blue mug of the second image, close beside the green one, as if poured for someone. The girl no longer looks into the camera: her face is turned a little aside, to the left, looking away, a soft private smile, a faint blush, her fingers playing with a strand of her hair. Same hair, hoodie, headphones. {HANDS} {NOTEXT}
 - shows: две кружки; она смотрит в сторону и улыбается
 - avoid: 0.38 0.08 0.24 0.35; 0.60 0.70 0.25 0.20

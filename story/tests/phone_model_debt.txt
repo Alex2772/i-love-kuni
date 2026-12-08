@@ -60,8 +60,8 @@
 05_beforeparty/01_invitation/phone_irl_kuni_pink  # notch, not redrawn: author 2026-11-22
 05_beforeparty/01_invitation/phone_irl_kuni_sit  # notch, not redrawn: author 2026-11-22
 05_beforeparty/01_invitation/phone_irl_kuni_sit_pink  # notch, not redrawn: author 2026-11-22
-05_beforeparty/09_not_two_days/phone_irl_kuni_wave  # notch, not redrawn: author 2026-11-22
-05_beforeparty/09_not_two_days/phone_irl_kuni_wave_pink  # notch, not redrawn: author 2026-11-22
+05_beforeparty/10_not_two_days/phone_irl_kuni_wave  # notch, not redrawn: author 2026-11-22
+05_beforeparty/10_not_two_days/phone_irl_kuni_wave_pink  # notch, not redrawn: author 2026-11-22
 99_endings/jump_nika/phone_kuni  # notch, not redrawn: author 2026-11-22
 05_beforeparty/04_mei/phone_library_day  # notch, not redrawn: author 2026-11-22
 05_beforeparty/04_mei/phone_library_night  # notch, not redrawn: author 2026-11-22
@@ -97,4 +97,4 @@
 05_beforeparty/05_one_shirt/metro_before  # wrong body (одна камера (как metro_irl)), not used by the story: not redrawn
 05_beforeparty/05_one_shirt/metro_irl  # wrong body (серебристый задник, одна камера (iPhone 7/8/SE)), not used by the story: not redrawn
 06_finale/01_friday/metro_irl_sweat  # wrong body (та же рука/телефон, что metro_irl: одна камера), not used by the story: not redrawn
-05_beforeparty/09_not_two_days/papik_bed_phone_irl  # wrong body (задник: ОДНА круглая камера в углу (iPhone 7/8/SE), без блока из трёх), not used by the story: not redrawn
+05_beforeparty/10_not_two_days/papik_bed_phone_irl  # wrong body (задник: ОДНА круглая камера в углу (iPhone 7/8/SE), без блока из трёх), not used by the story: not redrawn

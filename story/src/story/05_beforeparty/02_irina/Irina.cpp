@@ -85,7 +85,8 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         // his question on his own face, read first on the right; her answer on hers (w3 I#5: over her head the tail of
         // «ну что, ушла?» pointed at Irina)
         panel({ .rect = { 0.6f, topH, 0.4f, midH }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f } });   // the line under his chin (FaceZoneTest)
-        co_await papik(Say { .text = "ну что, ушла?", .at = Point { 0.62f, 0.9f }, .width = 0.7f, .tailAt = Point { 0.82f, 0.7f } });   // under his chin on the neck, off the fingers at it (w26 e)   // a little up, still under his chin: her answer on the left stood above it and was read first (w17 e)   // the question «я не ушла» answers (wave o)
+        // «ушла?» only if he told her to quit in ch6 («так уйди оттуда», ch4::IrinaLeave); otherwise he never spoke of it
+        co_await papik(Say { .text = L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT) ? "ну что, ушла?" : "как работа?", .at = Point { 0.62f, 0.9f }, .width = 0.7f, .tailAt = Point { 0.82f, 0.7f } });   // under his chin on the neck, off the fingers at it (w26 e)   // a little up, still under his chin: her answer on the left stood above it and was read first (w17 e)   // the question «я не ушла» answers (wave o)
         panel({ .rect = { 0, topH, 0.6f, midH }, .bg = img::irina::irina_call, .focus = { 0.3f, 0.38f }, .zoom = 2.f });
         // one joined chain under her face, the tail on the first only, to her mouth: two balloons with two tails overlapped
         // on her respirator (w25 e); in the taller frame of the split page her mouth is lower (w16 e)
@@ -214,5 +215,13 @@ KN_SANDBOX(c7_irina) {
 KN_SANDBOX(c7_irina_stay) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // AirbrushGo
+    co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapBack {} } }, false);
+}
+
+// she stayed, but he had told her «так уйди оттуда» in ch6: his «ну что, ушла?»
+KN_SANDBOX(c7_irina_stay_told) {
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // AirbrushGo
+    L.apply(story::ch4::IrinaLeave {});
     co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapBack {} } }, false);
 }

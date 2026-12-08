@@ -158,7 +158,7 @@ struct IrinaToo {     // «я тоже не знаю» — his first honest sent
     static constexpr Delta delta { .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER;
 };
-struct IrinaLeave {   // «так уйди оттуда»
+struct IrinaLeave {   // «так уйди оттуда» (ch11 her call: his «ну что, ушла?», 05_beforeparty/02_irina/Irina.cpp)
     static constexpr Delta delta { .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_TOLD_IRINA_TO_QUIT;
 };

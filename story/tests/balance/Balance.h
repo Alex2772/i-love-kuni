@@ -200,9 +200,16 @@ struct Sample {
 };
 const Sample& sample(double clickerCps = HUMAN_CPS);
 
+struct Measure {
+    double clickerCps = HUMAN_CPS;
+    Predicate outcome;
+    Predicate among = {};   // a conditional share: only the playthroughs where this holds (none: all)
+};
+
 /// A share with its 95% Wilson interval: `count` of `of` whole playthroughs (broken ones never count either way).
 struct Share {
     double clickerCps = HUMAN_CPS;
+    Measure measured;   // what was counted, for a chart drawn next to its tile (BalanceReport.h)
     size_t count = 0;
     size_t of = 0;
     AVector<std::reference_wrapper<const Playthrough>> routes;   // the playthroughs counted
@@ -211,13 +218,21 @@ struct Share {
     [[nodiscard]] double highPercent() const;
 };
 
-struct Measure {
-    double clickerCps = HUMAN_CPS;
-    Predicate outcome;
-    Predicate among = {};   // a conditional share: only the playthroughs where this holds (none: all)
-};
 /// The share of `outcome` in the sample at `clickerCps`.
 Share measure(const Measure& args);
+/// … in other playthroughs (Aimed).
+Share measure(std::span<const Playthrough> playthroughs, const Measure& args);
+
+/// Players aimed at a saved route: each follows `route` as replay() does, but at every choice takes a random other option
+/// with probability `deviation` (a fight too). How many of them still reach the goal says how fragile the road is, where
+/// uniform random players never assemble it (the 3x). Player i has seed i + 1, so the sample is the same on every run.
+struct Aimed {
+    Route route;
+    double deviation = 0.1;
+    size_t players = 2'000;
+    double clickerCps = AUTOCLICKER_CPS;
+};
+AVector<Playthrough> aimed(const Aimed& args);
 
 /// A climb to a goal for the «possible» claims: random players, then a hill climb over single choices of the best route
 /// (each other option tried, the rest played on by the old route) until `score` stops growing or `goal` holds; out of a

@@ -9,6 +9,7 @@
 #include <AUI/IO/APath.h>
 
 #include <ctime>
+#include <variant>
 
 namespace balance::report {
 
@@ -23,38 +24,71 @@ struct Section {
 };
 void section(Section s);
 
+// THE RULE OF A TILE AND ITS CHART. A chart drawn next to a tile shows the tile's own playthroughs and the tile's own
+// outcome, nothing else: the population is the tile's denominator (`Share::measured.among`, all whole playthroughs
+// without it), blue is the tile's outcome (`Share::measured.outcome`) and grey is the rest of the same population, so the
+// blue area IS the tile's share. A threshold line is only a reference, never the colour: «right of the line» is one gate
+// of several, and a chart coloured by it next to a 3 % tile read as 50/50 (the owner). When the blue is too thin to see,
+// a second view zooms to the blue playthroughs alone, under its own title; one population is never drawn with another's
+// numbers. histogram() and checkHistogram() take the Tile, so they cannot draw another population, and say in red if
+// their blue is not the tile's count; funnel() does the same for its last row.
+
+/// What a tile with zero hits means. Said in words, never a bare «0 %» with an interval from zero: that reads as «impossible».
+struct ZeroUnexplained {};   // nobody said: the tile says so
+struct ZeroByDesign {};      // «0 — так задумано»: a test demands it
+struct ZeroNotAssembled {    // possible, the sample never assembles it: where the proof is (the tile next to it, a route)
+    AString proof;
+};
+using Zero = std::variant<ZeroUnexplained, ZeroByDesign, ZeroNotAssembled>;
+
 /// A share as a big number with its 95% interval, «count of of», at its pace; also printed to stdout.
 struct Tile {
     AString label;
     Share share;
+    Zero zero = {};
+    AString who = "случайных";   // the players of the sample, «ни разу из 20000 случайных»
 };
 /// A row of share tiles.
 Html shares(AVector<Tile> tiles);
 
-/// A bar histogram of the bond at a threshold check over the sample: how many playthroughs came to the check with each
-/// value, the passed part filled, the threshold as a line between the bars.
-/// `among`: only the playthroughs that passed every other condition of the outcome (see Funnel), so the part right of
-/// the line is the share this check alone stops; none: all that came to the check.
-struct CheckHistogram {
-    Threshold threshold;
-    AString title;
-    double clickerCps = HUMAN_CPS;
-    Predicate among = {};
-    AString amongLabel;   // what `among` is, under the title
+/// A yes/no fact proved by a test (a route replays), as a tile.
+struct Fact {
+    AString label;
+    bool yes = false;
+    AString detail;
 };
-Html checkHistogram(const CheckHistogram& args);
+Html facts(AVector<Fact> facts);
 
-/// A bar histogram of any integer over the playthroughs where `value` gives one, `marker` a line «≥ marker» passes.
+/// What blue and grey mean in a chart of a tile: «ночь была» / «ночи не было».
+struct Legend {
+    AString yes;
+    AString no;
+};
+
+/// A bar histogram of any integer over the playthroughs of `tile` (see THE RULE above): a bar per value, blue the ones
+/// with the tile's outcome, grey the others; the population without a value (never came to it) is its own bar «—»,
+/// `missing` says who they are. `marker`: a dashed line «≥ marker», a reference only.
 struct Histogram {
     AString title;
     AString subtitle;
+    Tile tile;
+    Legend legend;
     std::function<AOptional<int>(const Playthrough&)> value;
+    AString missing;
     AOptional<int> marker;
     AString markerLabel;
-    double clickerCps = HUMAN_CPS;
-    Predicate among = {};   // as CheckHistogram::among
 };
 Html histogram(const Histogram& args);
+
+/// The same for the bond at a threshold check (the first one of the playthrough), the line at «≥ threshold».
+struct CheckHistogram {
+    Threshold threshold;
+    AString title;
+    Tile tile;
+    Legend legend;
+    AString missing;
+};
+Html checkHistogram(const CheckHistogram& args);
 
 /// An outcome that needs several conditions at once, as a funnel: a row per gate in story order, how many playthroughs
 /// pass it together with every row above, the share of the row above and of all, a bar; the gate that lets through the

@@ -39,7 +39,9 @@ of its test. `debt/dominated_options_whitelist.txt` is not a debt: the options t
 
 `balance/GameBalanceTest.cpp` runs with the suite (`GameBalance.*`): a Monte Carlo sample of random players at 10 and
 50 clicks a second, the same seeds every run, shares with their 95% Wilson interval, and saved routes
-(`balance/GameBalanceRoutes.h`) replayed as proofs. Every run writes `out/game_balance.html`, a section per test with
+(`balance/GameBalanceRoutes.h`) replayed as proofs, and players aimed at a route who stray from it now and then (`aimed()`:
+the 3x, which random players never assemble). A chart next to a tile shows the tile's population, blue = the tile's
+outcome (the rule at the top of `balance/BalanceReport.h`); a zero tile says why it is zero. Every run writes `out/game_balance.html`, a section per test with
 its shares, histograms and routes: each test leaves its fragment in `out/game_balance/`, the page is assembled from all
 of them in declaration order, so a filtered run or the split over processes keeps the other sections
 (`BalanceReportTest`). A route that stops replaying is found again by `KN_BALANCE_SEARCH=<name>`

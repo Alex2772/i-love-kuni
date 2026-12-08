@@ -38,6 +38,9 @@ using testing::Le;
 
 namespace {
 
+/// How often a player aimed at the 3x road strays from it: at every choice, a random other option (TEST XXX).
+constexpr double AIMED_DEVIATION = 0.05;
+
 /// Every bond to Yara «одиночество» may meet: its HP grows with it up to the clamp.
 constexpr auto EVERY_YARA_BOND = std::views::iota(0, story::ch7::yaraBondMaxAtAlone + 1);
 
@@ -99,7 +102,6 @@ bool cameToNightDoor(const Playthrough& p) { return bool(p.atNightDoor); }
 bool closeAtNightDoor(const Playthrough& p) { return p.atNightDoor->bonds.papikBondToKuni >= Thresholds::nightBond; }
 bool noDaughterAtNightDoor(const Playthrough& p) { return p.atNightDoor->bonds.papikPerceivesKuniAsDaughter <= Thresholds::nightDaughterMax; }
 bool flirtedEnough(const Playthrough& p) { return p.atNightDoor->flirts >= Thresholds::nightFlirts; }
-bool everyNightGateButFlirts(const Playthrough& p) { return keptPinkHair(p) && cameToNightDoor(p) && closeAtNightDoor(p) && noDaughterAtNightDoor(p); }
 AOptional<int> flirtsAtNightDoor(const Playthrough& p) {
     if (!p.atNightDoor) return std::nullopt;
     return p.atNightDoor->flirts;
@@ -180,13 +182,20 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     EXPECT_THAT(cheatShare.percent(), AllOf(Ge(0.0), Le(0.05)));
     EXPECT_TRUE(std::ranges::all_of(cheatShare.routes, gave(CHEATIN)));
     EXPECT_TRUE(std::ranges::all_of(cheatShare.routes, gave(THREE_NIGHTS)));
+    // … so the random sample says «ни разу», and that is no proof the 3x is possible. Players aimed at the 3x road, who
+    // stray from it at a choice now and then, do reach it: the share says how fragile the road is, and it must not be 0
+    const auto aimedPlayers = aimed({ .route = ROUTE_THREE_NIGHTS, .deviation = AIMED_DEVIATION });
+    const auto aimedShare = measure(aimedPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = sawThreeNights });
+    EXPECT_GT(aimedShare.count, 0u) << "no player aimed at ROUTE_THREE_NIGHTS (straying at p = " << AIMED_DEVIATION
+                                    << ") reached the three nights: the 3x road is a knife edge or closed, see the replay above";
 
     // 3. the price of the 3x (the owner): to sleep with three girls is immoral, and the player pays for it with her own
     //    look (the short skirt, the top that bares her belly, no bra). No playthrough with all three nights ever sees it at
     //    «Утро». Today nothing gates it: «Утро» shows the look at her self ≥ confidentLookSelf whatever the nights, and
     //    her self is set in her interludes, apart from the nights: ROUTE_THREE_NIGHTS comes to «Утро» at exactly 5, and the
     //    search finds 3x roads from 1 to 10 (KN_BALANCE_SEARCH=threeNightsHighSelf, threeNightsWithoutOwnLook)
-    const auto ownLookWithThreeNights = measure({ .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
+    // (on the aimed players: the random sample has no 3x to ask)
+    const auto ownLookWithThreeNights = measure(aimedPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
     EXPECT_EQ(ownLookWithThreeNights.count, 0u) << "a 3x playthrough saw her own look at «Утро»";
     // the three nights gate by gate in story order, the deeds the story keeps: where the honest hand stops, and the cheat
     const AVector<Gate> gates = {
@@ -209,9 +218,22 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
         .about = "Ночь с Куни (гл. 10), с Ярой (пятница) и с Никой (🪂 эпилог) в одном прохождении. Замысел: честно невозможно, "
                  "с автокликером (победа над «одиночеством» после аэрографа) — возможно, за это ачивка.",
         .blocks = {
-            report::shares({ { "три ночи, честно", honest }, { "три ночи, автокликер", cheatShare } }),
+            report::facts({ {
+                .label = "маршрут 3x воспроизводится (ROUTE_THREE_NIGHTS, автокликер)",
+                .yes = !cheat.diverged && sawThreeNights(cheat.playthrough) && cheat.playthrough.gave(THREE_NIGHTS),
+                .detail = cheat.diverged ? *cheat.diverged : AString("все три ночи и ачивка 3x, маршрут ниже"),
+            } }),
+            report::shares({
+                { .label = "три ночи, честно", .share = honest, .zero = report::ZeroByDesign {} },
+                { .label = "три ночи, автокликер", .share = cheatShare, .zero = report::ZeroNotAssembled {
+                      "случайная игра не собирает дорогу 3x целиком; нацеленные игроки собирают — плитка справа" } },
+                { .label = "нацеленные игроки (маршрут 3x, отклонение p = {})"_format(AIMED_DEVIATION), .share = aimedShare, .who = "нацеленных" },
+            }),
+            report::note("Нацеленный игрок идёт по маршруту 3x, но на каждом выборе (и в бою) с вероятностью p = {} жмёт случайную "
+                         "другую кнопку; {} игроков, автокликер. Доля дошедших до трёх ночей — насколько хрупка дорога."_format(
+                             AIMED_DEVIATION, aimedPlayers.size())),
             report::funnel({ .title = "Воронка 3x честной рукой", .gates = gates, .tile = { "три ночи, честно", honest } }),
-            report::funnel({ .title = "Воронка 3x с автокликером", .gates = gates, .tile = { "три ночи, автокликер", cheatShare } }),
+            report::funnel({ .title = "Воронка 3x с автокликером (случайные игроки)", .gates = gates, .tile = { "три ночи, автокликер", cheatShare } }),
             report::route("Маршрут 3x (автокликер)", cheat),
             report::route("Тот же маршрут честной рукой", byHand),
             report::route("Лучшее, что нашёл честный поиск", best),
@@ -220,10 +242,11 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
                          "Поиск опустил её «я» в кабинете до −7 (без ночи до −9), значит, к пятнице −4: не хватает ОДНОГО очка. "
                          "Любая правка, которая опустит её «я» на этой дороге, откроет честные 3x — этот тест скажет первым."),
             report::route("Самое низкое «я» на дороге с ночью Куни", lowest),
-            report::shares({ { "свой образ Куни при трёх ночах (автокликер)", ownLookWithThreeNights } }),
+            report::shares({ { .label = "свой образ Куни при трёх ночах (нацеленные игроки)", .share = ownLookWithThreeNights, .zero = report::ZeroByDesign {},
+                               .who = "нацеленных с тремя ночами" } }),
             report::note("Цена 3x: переспать с тремя девушками аморально, и игрок платит за это её собственным образом "
                          "(короткая юбка, топик с открытым животом, без лифчика). Ни одно прохождение с тремя ночами не видит его "
-                         "на «Утре»: в выборке {} из {}, на маршруте 3x её «я» {} при пороге {}. "
+                         "на «Утре»: у нацеленных игроков с тремя ночами {} из {}, на маршруте 3x её «я» {} при пороге {}. "
                          "Её «я» ставят её интерлюдии, ночи его не трогают: поиск (KN_BALANCE_SEARCH=threeNightsHighSelf и "
                          "threeNightsWithoutOwnLook) нашёл дороги 3x с «я» от 1 до 10 (потолок). Пока сторож не выбран, тест красный."_format(
                              ownLookWithThreeNights.count, ownLookWithThreeNights.of, cheat.playthrough.ledger.bonds.kunisCharacterDevelopment,
@@ -253,17 +276,23 @@ TEST(GameBalance, AloneUnbeatableByHandAfterAirbrush) {
     // 3. in the sample: nobody beat it by hand after the airbrush
     const auto beaten = measure({ .clickerCps = HUMAN_CPS, .outcome = wonAlone, .among = metAloneAfterAirbrush });
     EXPECT_EQ(beaten.count, 0u);
+    const auto unbeatable = measure({ .clickerCps = HUMAN_CPS, .outcome = std::not_fn(aloneBeatable), .among = metAlone });
 
     report::section({
         .title = "«Одиночество» после аэрографа честной рукой не одолеть",
         .about = "Расчёт по правилу движка (средний удар): при любой привязанности к Яре и самой сильной руке мастерской (17) "
                  "десяти кликов в секунду не хватает. Ниже — целый маршрут до боя и выборка.",
         .blocks = {
-            report::shares({ { "«одиночество» побеждено после аэрографа", beaten } }),
+            report::shares({
+                { .label = "«одиночество» побеждено после аэрографа", .share = beaten, .zero = report::ZeroByDesign {} },
+                { .label = "«одиночество» не по силам честной руке (среди встретивших бой)", .share = unbeatable },
+            }),
             report::route("Маршрут до «одиночества» после аэрографа", route),
             report::histogram({
                 .title = "Сколько кликов в секунду нужно на «одиночестве»",
-                .subtitle = "по всем встречам боя в выборке, с округлением вверх; синие — сверх честной руки",
+                .subtitle = "по всем встречам боя в выборке, с округлением вверх",
+                .tile = { "«одиночество» не по силам честной руке", unbeatable },
+                .legend = { .yes = "не одолеть 10 кликами/с", .no = "одолим честно" },
                 .value = cpsToBeatAlone,
                 .marker = int(HUMAN_CPS) + 1,
                 .markerLabel = "больше 10: честной руке не успеть",
@@ -338,7 +367,11 @@ TEST(GameBalance, CheatinOnlyOnTheWorkshopRoute) {
         .title = "«читериш?» — только за «одиночество» после аэрографа",
         .about = "Честно ачивку не получить никогда; с автокликером — только тем, кто ходил на аэрограф.",
         .blocks = {
-            report::shares({ { "«читериш?» честно", honest }, { "«читериш?» с автокликером", cheat }, { "«читериш?» у победивших дома", homeWinners } }),
+            report::shares({
+                { .label = "«читериш?» честно", .share = honest, .zero = report::ZeroByDesign {} },
+                { .label = "«читериш?» с автокликером", .share = cheat },
+                { .label = "«читериш?» у победивших дома", .share = homeWinners, .zero = report::ZeroByDesign {} },
+            }),
             report::routes(cheat, 1),
         },
     });
@@ -369,12 +402,14 @@ TEST(GameBalance, KuniNight) {
             report::funnel({ .title = "Воронка: что отсекает ночь", .gates = gates, .tile = { "ночь с Куни", night } }),
             report::histogram({
                 .title = "Флирт у её двери",
-                .subtitle = "сколько раз он играл в ответ (flirts) к концу объятия; только прохождения, где выполнены все ОСТАЛЬНЫЕ "
-                            "условия ночи (кончики, объятие, связь, не «дочка»): справа от линии — ночь, слева — кого остановил один флирт",
+                .subtitle = "сколько раз он играл в ответ (flirts) к концу объятия, все прохождения выборки; ночь — только справа от "
+                            "линии, но справа и серые: им не хватило другого условия (воронка выше)",
+                .tile = { "ночь с Куни", night },
+                .legend = { .yes = "ночь была", .no = "ночи не было" },
                 .value = flirtsAtNightDoor,
+                .missing = "не дошли до объятия в «Кризисе»",
                 .marker = Thresholds::nightFlirts,
-                .markerLabel = "nightFlirts",
-                .among = everyNightGateButFlirts,
+                .markerLabel = "≥ {}: nightFlirts"_format(Thresholds::nightFlirts),
             }),
             report::routes(night),
         },
@@ -399,8 +434,9 @@ TEST(GameBalance, YaraCall) {
             report::checkHistogram({
                 .threshold = KN_THRESHOLD(yaraCall),
                 .title = "Привязанность к Яре у звонка",
-                .amongLabel = "только позвонившие: отказ (KN_IF(!yaraCalls(L)) co_return) не оставляет страницы, отсеянных у звонка "
-                              "считает воронка выше",
+                .tile = { "Яра позвонила (среди заговоривших)", called },
+                .legend = { .yes = "позвонила", .no = "не позвонила" },
+                .missing = "проверка не записана: отказ (KN_IF(!yaraCalls(L)) co_return) не оставляет страницы, или не дошли до гл. 11",
             }),
             report::routes(called, 1),
         },
@@ -422,7 +458,13 @@ TEST(GameBalance, YaraInvite) {
         .blocks = {
             report::shares({ { "позвал Яру", invited }, { "Яра пришла (среди позвавших)", came } }),
             report::funnel({ .title = "Воронка до её «давай»", .gates = gates, .tile = { "Яра пришла", came } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(yaraInvite), .title = "Привязанность к Яре у приглашения", .amongLabel = "позвавшие её (все дошедшие до проверки)" }),
+            report::checkHistogram({
+                .threshold = KN_THRESHOLD(yaraInvite),
+                .title = "Привязанность к Яре у приглашения",
+                .tile = { "Яра пришла (среди позвавших)", came },
+                .legend = { .yes = "пришла", .no = "не пришла" },
+                .missing = "позвали, а проверки нет",
+            }),
             report::routes(came, 1),
         },
     });
@@ -455,8 +497,9 @@ TEST(GameBalance, YaraNight) {
             report::checkHistogram({
                 .threshold = KN_THRESHOLD(yaraGoesHome),
                 .title = "Привязанность к Яре у «поедешь ко мне?»",
-                .among = [](const Playthrough& p) { return askedYaraHome(p) && !saidHeLikesNika(p); },
-                .amongLabel = "спросившие у двери и не сказавшие про Нику: справа — ночь",
+                .tile = { "ночь с Ярой (среди тех, к кому она пришла)", amongCame },
+                .legend = { .yes = "ночь была", .no = "ночи не было" },
+                .missing = "не спросил «…поедешь ко мне?» (или сказал на балконе про Нику)",
             }),
             report::route("Честный маршрут до ночи с Ярой", route),
         },
@@ -483,7 +526,13 @@ TEST(GameBalance, NikaVisit) {
         .blocks = {
             report::shares({ { "Ника позвала", offered }, { "поехал (среди позванных)", went } }),
             report::funnel({ .title = "Воронка до поездки", .gates = gates, .tile = { "поехал", went } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(nikaVisit), .title = "Привязанность к Нике у «приезжай»", .amongLabel = "все дошедшие до звонка" }),
+            report::checkHistogram({
+                .threshold = KN_THRESHOLD(nikaVisit),
+                .title = "Привязанность к Нике у «приезжай»",
+                .tile = { "Ника позвала", offered },
+                .legend = { .yes = "позвала", .no = "не позвала" },
+                .missing = "не дошли до её звонка (DELta/💀 раньше, 💸 у Мэй)",
+            }),
             report::routes(went, 1),
         },
     });
@@ -495,6 +544,7 @@ TEST(GameBalance, NikaMove) {
     EXPECT_THAT(ticket.percent(), AllOf(Ge(0.05), Le(0.3)));   // measured 0.14% (29 of 20000), all of them without the workshop
     const auto amongVisits = measure({ .outcome = boughtTicket, .among = visitedNika });
     const auto withCheat = measure({ .clickerCps = AUTOCLICKER_CPS, .outcome = boughtTicket });
+    const auto moveTalk = measure({ .outcome = passed(KN_THRESHOLD(nikaMoveTalk)), .among = visitedNika });
     EXPECT_GE(withCheat.count, ticket.count);   // the autoclicker only adds tickets (the workshop ones)
     const AVector<Gate> gates = {
         { "съездил к Нике (PAPIK_VISITED_NIKA)", visitedNika },
@@ -509,9 +559,15 @@ TEST(GameBalance, NikaMove) {
         .title = "Переезд к Нике",
         .about = "После поездки: «переезд» и «одиночество», оба побеждены — билет в один конец.",
         .blocks = {
-            report::shares({ { "билет", ticket }, { "билет (среди съездивших)", amongVisits }, { "билет", withCheat } }),
+            report::shares({ { "билет", ticket }, { "билет (среди съездивших)", amongVisits }, { "билет", withCheat }, { "«переезжай» (среди съездивших)", moveTalk } }),
             report::funnel({ .title = "Воронка до билета", .gates = gates, .tile = { "билет", ticket } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(nikaMoveTalk), .title = "Привязанность к Нике у «переезжай»", .among = visitedNika, .amongLabel = "съездившие к ней" }),
+            report::checkHistogram({
+                .threshold = KN_THRESHOLD(nikaMoveTalk),
+                .title = "Привязанность к Нике у «переезжай»",
+                .tile = { "«переезжай» (среди съездивших)", moveTalk },
+                .legend = { .yes = "«переезжай»", .no = "не позвала насовсем" },
+                .missing = "проверка не записана: отказ не оставляет страницы",
+            }),
             report::routes(ticket, 1),
         },
     });
@@ -524,16 +580,19 @@ TEST(GameBalance, EarlyBadEndings) {
     EXPECT_NEAR(skull.percent(), 47, 2);   // checks [45, 49] %, measured 46.8%
     const auto delta = measure({ .outcome = endedIn(EndingId::DELTA) });
     EXPECT_NEAR(delta.percent(), 33, 2);   // checks [31, 35] %, measured 33.2%
+    const auto ownLook = measure({ .outcome = showedHerOwnLook });
 
     report::section({
         .title = "Ранние плохие концовки",
         .about = "💀 «Доброе утро, мой господин» и 💀 «DELta»: где заканчивает случайный игрок.",
         .blocks = {
-            report::shares({ { "«Доброе утро»", skull }, { "«DELta»", delta } }),
+            report::shares({ { "«Доброе утро»", skull }, { "«DELta»", delta }, { "её свой образ", ownLook } }),
             report::histogram({
                 .title = "Её «я» к концу прохождения",
-                .subtitle = "kunisCharacterDevelopment, все целые прохождения; линия — только одно условие из трёх для своего образа "
-                            "(ещё «Утро» и не 3x), см. воронку в «Роман с Куни»",
+                .subtitle = "kunisCharacterDevelopment, все целые прохождения; линия — только одно условие своего образа, "
+                            "серые справа не дошли до «Утра» (воронка в «Роман с Куни»)",
+                .tile = { "её свой образ", ownLook },
+                .legend = { .yes = "свой образ был", .no = "не было" },
                 .value = [](const Playthrough& p) -> AOptional<int> { return p.ledger.bonds.kunisCharacterDevelopment; },
                 .marker = Thresholds::confidentLookSelf,
                 .markerLabel = "confidentLookSelf: свой образ",
@@ -552,7 +611,9 @@ TEST(GameBalance, EveryEndingReachableByHand) {
         const auto share = measure({ .outcome = endedIn(id) });
         const bool byRoute = id == EndingId::JUMP_YARA && yaraRoute.playthrough.endedIn(id);
         EXPECT_TRUE(share.count > 0 || byRoute) << title << " is not reached by an honest hand";
-        tiles.push_back({ title, share });
+        tiles.push_back({ .label = title,
+                          .share = share,
+                          .zero = byRoute ? report::Zero(report::ZeroNotAssembled { "маршрут ROUTE_TWO_NIGHTS_HONEST её проходит" }) : report::Zero() });
     }
 
     report::section({
@@ -592,7 +653,13 @@ TEST(GameBalance, KuniRomance) {
             report::shares({ { "🐾 «Не один»", paw }, { "её свой образ", ownLook }, { "🐾 после ночи с ней", pawAfterNight } }),
             report::funnel({ .title = "Воронка до 🐾", .gates = pawGates, .tile = { "🐾 «Не один»", paw } }),
             report::funnel({ .title = "Воронка до её своего образа", .gates = lookGates, .tile = { "её свой образ", ownLook } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(confidentLookSelf), .title = "Её «я» в «Утре»", .among = notThreeNights, .amongLabel = "без 3x: справа — свой образ" }),
+            report::checkHistogram({
+                .threshold = KN_THRESHOLD(confidentLookSelf),
+                .title = "Её «я» в «Утре»",
+                .tile = { "её свой образ", ownLook },
+                .legend = { .yes = "свой образ был", .no = "не было" },
+                .missing = "не дошли до «Утра» (DELta, 💀, 💸 раньше)",
+            }),
             report::routes(paw, 1),
         },
     });

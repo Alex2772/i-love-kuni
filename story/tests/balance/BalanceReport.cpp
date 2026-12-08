@@ -16,6 +16,7 @@
 #include <mutex>
 #include <ranges>
 #include <set>
+#include <tuple>
 
 namespace balance::report {
 
@@ -37,11 +38,12 @@ h3 { font-size: 15px; margin: 18px 0 6px; }
 section { background: var(--surface); border-radius: 10px; padding: 18px 22px; margin: 18px 0; box-shadow: 0 1px 2px #0002; }
 .test { color: var(--muted); font: 12px ui-monospace, monospace; }
 .about { color: var(--muted); margin: 6px 0 12px; white-space: pre-line; }
-.shares { display: flex; flex-wrap: wrap; gap: 12px; }
+.shares { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
 .tile { border: 1px solid var(--grid); border-radius: 8px; padding: 10px 14px; min-width: 220px; flex: 1; }
 .tile .label { color: var(--muted); font-size: 13px; }
 .tile .big { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tile .ci { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+svg { overflow: visible; }
 svg text { fill: var(--text); font: 12px system-ui, sans-serif; }
 svg .muted { fill: var(--muted); }
 svg .grid { stroke: var(--grid); }
@@ -59,6 +61,10 @@ ol.choices li.fight { font-weight: 600; }
 .funnel td.bar div { height: 12px; border-radius: 3px; background: var(--s1); }
 .funnel tr.cut td { font-weight: 600; }
 .funnel tr.cut td.bar div { background: var(--s2); }
+.tile .why { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.tile .verdict-bad { font-size: 12px; margin-top: 4px; }
+.axis { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+h4 { font-size: 14px; margin: 14px 0 4px; color: var(--muted); font-weight: 500; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 )";
 
@@ -132,65 +138,142 @@ Html hbars(const AVector<Row>& rows, const AVector<AString>& series) {
     return legend + "</div>" + svg;
 }
 
-/// A bar of a vertical histogram: how many playthroughs have the value, how many of them passed.
+/// A bar of a vertical histogram: how many playthroughs have the value, how many of them with the tile's outcome.
 struct Bar {
     size_t count = 0;
-    size_t passed = 0;
+    size_t yes = 0;
 };
-using Bars = std::map<int, Bar>;   // by value
+/// The bars by value, and the column of the population with no value.
+struct Bars {
+    std::map<int, Bar> byValue;
+    Bar missing;
 
-/// What the two shades of a vertical histogram mean.
-struct Legend {
-    AString filled = "прошли проверку";
-    AString empty = "не прошли";
+    void add(AOptional<int> value, bool yes) {
+        auto& bar = value ? byValue[*value] : missing;
+        ++bar.count;
+        bar.yes += yes;
+    }
+    [[nodiscard]] Bar total() const {
+        Bar t = missing;
+        for (const auto& [v, bar] : byValue) {
+            t.count += bar.count;
+            t.yes += bar.yes;
+        }
+        return t;
+    }
+    /// Only the playthroughs with the outcome: the zoomed view.
+    [[nodiscard]] Bars onlyYes() const {
+        Bars out { .missing = { missing.yes, missing.yes } };
+        for (const auto& [v, bar] : byValue) {
+            if (bar.yes > 0) out.byValue[v] = { bar.yes, bar.yes };
+        }
+        return out;
+    }
 };
 
-/// A vertical histogram, `marker` a dashed line before its value.
+/// A vertical histogram of stacked bars, blue (the outcome) under grey (the rest), the «—» column first if there is one,
+/// `marker` a dashed line before its value.
 struct VBars {
     const Bars& bars;
+    Legend legend;
+    AString missing;
     AOptional<int> marker;
     AString markerLabel;
-    Legend legend = {};
 };
 Html vbars(const VBars& args) {
-    const auto& values = args.bars;
+    const auto& values = args.bars.byValue;
     const auto& marker = args.marker;
-    if (values.empty()) return note("(ни одно прохождение выборки сюда не дошло)");
-    const int from = marker ? std::min(values.begin()->first, *marker - 1) : values.begin()->first;
-    const int to = marker ? std::max(values.rbegin()->first, *marker) : values.rbegin()->first;
-    size_t top = 1, total = 0;
-    for (const auto& [v, bar] : values) {
-        top = std::max(top, bar.count);
-        total += bar.count;
-    }
-    constexpr int HEIGHT = 170, BOTTOM = 38, LEFT = 8;
-    const int columns = to - from + 1;
-    const int step = std::clamp(900 / columns, 18, 64);
+    const auto total = args.bars.total();
+    if (total.count == 0) return note("(ни одно прохождение выборки сюда не дошло)");
+    const bool hasMissing = args.bars.missing.count > 0;
+    const int from = values.empty() ? 0 : marker ? std::min(values.begin()->first, *marker - 1) : values.begin()->first;
+    const int to = values.empty() ? -1 : marker ? std::max(values.rbegin()->first, *marker) : values.rbegin()->first;
+    size_t top = std::max<size_t>(1, args.bars.missing.count);
+    for (const auto& [v, bar] : values) top = std::max(top, bar.count);
+    constexpr int HEIGHT = 170, BOTTOM = 38, LEFT = 8, GAP = 2;
+    const int columns = std::max(0, to - from + 1) + (hasMissing ? 2 : 0);   // «—» and a blank column after it
+    const int step = std::clamp(900 / std::max(columns, 1), 18, 64);
     const int width = LEFT * 2 + columns * step;
-    const auto heightOf = [&](size_t n) { return double(HEIGHT - 16) * double(n) / double(top); };
+    const auto heightOf = [&](size_t n) { return double(HEIGHT - 36) * double(n) / double(top); };   // the marker's label above the tallest
+    const auto pct = [&](size_t n) { return percent(100.0 * double(n) / double(total.count)); };
     Html svg = "<svg viewBox='0 0 {} {}' width='{}' role=img>"_format(width, HEIGHT + BOTTOM, std::min(width, 1'060));
     svg += "<line class=grid x1='0' x2='{}' y1='{}' y2='{}'/>"_format(width, HEIGHT, HEIGHT);
-    for (int v = from; v <= to; ++v) {
-        const int x = LEFT + (v - from) * step;
-        const auto it = values.find(v);
-        const auto [count, passed] = it == values.end() ? Bar {} : it->second;
-        if (count > 0) {
-            const double h = heightOf(count), hp = heightOf(passed);
-            const auto tip = "{}: {} прохожд. ({}), прошли {}"_format(v, count, percent(100.0 * double(count) / double(total)), passed);
-            svg += "<rect x='{}' y='{}' width='{}' height='{}' rx='3' fill='var(--neutral)'><title>{}</title></rect>"_format(x + 2, HEIGHT - h, step - 4, h, tip);
-            if (passed > 0) svg += "<rect x='{}' y='{}' width='{}' height='{}' rx='3' fill='var(--s1)'><title>{}</title></rect>"_format(x + 2, HEIGHT - hp, step - 4, hp, tip);
-            svg += "<text class=muted x='{}' y='{}' text-anchor=middle>{}</text>"_format(x + step / 2, HEIGHT - h - 4, count);
+    const auto column = [&](int x, AStringView label, Bar bar) {
+        if (bar.count > 0) {
+            const double hYes = heightOf(bar.yes), hNo = heightOf(bar.count - bar.yes);
+            const auto tip = "{}: {} прохожд. ({} всех); {}: {}, {}: {}"_format(label, bar.count, pct(bar.count), args.legend.yes, bar.yes, args.legend.no,
+                                                                             bar.count - bar.yes);
+            // blue anchored to the baseline, grey on top of it with a surface gap
+            if (bar.yes > 0) {
+                svg += "<rect x='{}' y='{}' width='{}' height='{}' rx='3' fill='var(--s1)'><title>{}</title></rect>"_format(
+                    x + 2, HEIGHT - hYes, step - 4, std::max(hYes, 1.5), escape(tip));
+            }
+            if (bar.count > bar.yes) {
+                const double bottom = HEIGHT - hYes - (bar.yes > 0 ? GAP : 0);
+                svg += "<rect x='{}' y='{}' width='{}' height='{}' rx='3' fill='var(--neutral)'><title>{}</title></rect>"_format(
+                    x + 2, bottom - hNo, step - 4, std::max(hNo, 1.5), escape(tip));
+            }
+            svg += "<text class=muted x='{}' y='{}' text-anchor=middle>{}</text>"_format(x + step / 2, HEIGHT - hYes - hNo - 6, bar.count);
         }
-        svg += "<text x='{}' y='{}' text-anchor=middle>{}</text>"_format(x + step / 2, HEIGHT + 15, v);
+        svg += "<text x='{}' y='{}' text-anchor=middle>{}</text>"_format(x + step / 2, HEIGHT + 15, escape(label));
+    };
+    if (hasMissing) column(LEFT, "—", args.bars.missing);
+    const int origin = LEFT + (hasMissing ? 2 * step : 0);
+    for (int v = from; v <= to; ++v) {
+        const auto it = values.find(v);
+        column(origin + (v - from) * step, "{}"_format(v), it == values.end() ? Bar {} : it->second);
     }
-    if (marker) {
-        const int x = LEFT + (*marker - from) * step;
+    if (marker && !values.empty()) {
+        const int x = origin + (*marker - from) * step;
         svg += "<line x1='{0}' x2='{0}' y1='4' y2='{1}' stroke='var(--text)' stroke-dasharray='4 3'/><text x='{2}' y='12'>{3}</text>"_format(
             x, HEIGHT + 4, x + 4, escape(args.markerLabel));
     }
-    svg += "<text class=muted x='{}' y='{}' text-anchor=middle>всего {} прохождений</text></svg>"_format(width / 2, HEIGHT + 33, total);
-    return "<div class=legend><span><i style='background:var(--s1)'></i>{}</span><span><i style='background:var(--neutral)'></i>{}</span></div>"_format(
-               escape(args.legend.filled), escape(args.legend.empty)) + svg;
+    svg += "<text class=muted x='{}' y='{}' text-anchor=middle>всего {} прохождений</text></svg>"_format(width / 2, HEIGHT + 33, total.count);
+    Html legend = "<div class=legend><span><i style='background:var(--s1)'></i>{} — {} ({})</span>"_format(escape(args.legend.yes), total.yes, pct(total.yes));
+    if (total.count > total.yes) {
+        legend += "<span><i style='background:var(--neutral)'></i>{} — {} ({})</span>"_format(escape(args.legend.no), total.count - total.yes,
+                                                                                          pct(total.count - total.yes));
+    }
+    legend += "</div>";
+    const auto missing = hasMissing ? "<p class=axis>«—»: {}</p>"_format(escape(args.missing)) : AString();
+    return legend + svg + missing;
+}
+
+/// The tile's chart (THE RULE in BalanceReport.h): the bars over the tile's population, blue its outcome; a zoom to the
+/// blue alone when it is too thin to see; red if the blue is not the tile.
+struct TileChart {
+    AString title;
+    AString subtitle;
+    const Tile& tile;
+    const Bars& bars;
+    Legend legend;
+    AString missing;
+    AOptional<int> marker;
+    AString markerLabel;
+};
+Html tileChart(const TileChart& args) {
+    const auto& share = args.tile.share;
+    const auto total = args.bars.total();
+    Html html = "<h3>{}</h3><p class=about>{}</p>"_format(escape(args.title), escape(args.subtitle));
+    html += vbars({ .bars = args.bars, .legend = args.legend, .missing = args.missing, .marker = args.marker, .markerLabel = args.markerLabel });
+    if (total.count != share.of || total.yes != share.count) {
+        return html + "<p class=verdict-bad>График не равен плитке «{}»: на нём {} из {}, в плитке {} из {}.</p>"_format(
+                          escape(args.tile.label), total.yes, total.count, share.count, share.of);
+    }
+    html += note("Синее — это плитка рядом, {}: {} из {} ({}), {}."_format(args.tile.label, share.count, share.of, percent(share.percent()),
+                                                                     paceLabel(share.clickerCps)));
+    // the blue too thin to read next to the grey: the zoom to the blue alone
+    size_t tallest = 0, tallestYes = 0;
+    for (const auto& [v, bar] : args.bars.byValue) {
+        tallest = std::max(tallest, bar.count);
+        tallestYes = std::max(tallestYes, bar.yes);
+    }
+    tallest = std::max(tallest, args.bars.missing.count);
+    tallestYes = std::max(tallestYes, args.bars.missing.yes);
+    if (total.yes == 0 || tallestYes * 20 >= tallest) return html;   // thinner than 1/20 of the tallest bar: a few pixels
+    const auto only = args.bars.onlyYes();
+    html += "<h4>Крупнее: только те, у кого «{}» — {} прохождений из {}, свой масштаб</h4>"_format(escape(args.legend.yes), share.count, share.of);
+    return html + vbars({ .bars = only, .legend = args.legend, .missing = args.missing, .marker = args.marker, .markerLabel = args.markerLabel });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -405,56 +488,88 @@ void section(Section s) {
 
 Html shares(AVector<Tile> tiles) {
     Html html = "<div class=shares>";
-    for (const auto& [label, s] : tiles) {
+    for (const auto& [label, s, zero, who] : tiles) {
         const auto pace = paceLabel(s.clickerCps);
-        const auto mid = percent(s.percent());
-        const auto low = percent(s.lowPercent());
-        const auto high = percent(s.highPercent());
-        std::cout << "[ BALANCE  ] {} · {}: {} [{} … {}], {} of {}\n"_format(label, pace, mid, low, high, s.count, s.of);
-        html += "<div class=tile><div class=label>{} · {}</div><div class=big>{}</div><div class=ci>[{} … {}] · {} из {}</div></div>"_format(
-            escape(label), pace, mid, low, high, s.count, s.of);
+        std::cout << "[ BALANCE  ] {} · {}: {} [{} … {}], {} of {}\n"_format(label, pace, percent(s.percent()), percent(s.lowPercent()),
+                                                                          percent(s.highPercent()), s.count, s.of);
+        const auto [big, ci, why] = [&]() -> std::tuple<AString, AString, AString> {
+            if (s.of == 0) return { "—", "некого считать: ни одного прохождения с условием", "" };
+            if (s.count > 0) return { percent(s.percent()), "[{} … {}] · {} из {}"_format(percent(s.lowPercent()), percent(s.highPercent()), s.count, s.of), "" };
+            return kn::match(
+                zero,
+                [&](ZeroUnexplained) -> std::tuple<AString, AString, AString> {
+                    return { "ни разу", "из {} {}"_format(s.of, who), "<div class=verdict-bad>не объяснено: возможно ли это, ни один тест не говорит</div>" };
+                },
+                [&](ZeroByDesign) -> std::tuple<AString, AString, AString> { return { "0", "из {} {} — так задумано"_format(s.of, who), "" }; },
+                [&](const ZeroNotAssembled& z) -> std::tuple<AString, AString, AString> {
+                    return { "ни разу", "из {} {}"_format(s.of, who), "<div class=why>{}</div>"_format(escape(z.proof)) };
+                });
+        }();
+        html += "<div class=tile><div class=label>{} · {}</div><div class=big>{}</div><div class=ci>{}</div>{}</div>"_format(escape(label), pace, escape(big),
+                                                                                                                         escape(ci), why);
     }
     return html + "</div>";
 }
 
-Html checkHistogram(const CheckHistogram& args) {
-    const auto& s = sample(args.clickerCps);
-    Bars values;
-    AString bond;
-    for (const auto& p : s.playthroughs) {
-        if (p.broken || (args.among && !args.among(p))) continue;
-        const auto c = p.check(args.threshold.name);
-        if (!c) continue;
-        bond = c->bond;
-        auto& bar = values[c->value];
-        ++bar.count;
-        bar.passed += c->pass;
+Html facts(AVector<Fact> facts) {
+    Html html = "<div class=shares>";
+    for (const auto& [label, yes, detail] : facts) {
+        std::cout << "[ BALANCE  ] {}: {}\n"_format(label, yes ? "да" : "нет");
+        html += "<div class=tile><div class=label>{}</div><div class='big{}'>{}</div><div class=ci>{}</div></div>"_format(
+            escape(label), yes ? "" : " verdict-bad", yes ? "да" : "нет", escape(detail));
     }
-    // the threshold is where the passes start: the lowest value with a pass
-    const auto withPass = std::ranges::find_if(values, [](const auto& v) { return v.second.passed > 0; });
-    const auto marker = withPass == values.end() ? AOptional<int>() : AOptional<int>(withPass->first);
-    const auto among = args.amongLabel.empty() ? AString() : "; только {}"_format(args.amongLabel);
-    return "<h3>{}</h3><p class=about>{} перед проверкой «{}» (первая проверка за прохождение), {}{}</p>"_format(
-               escape(args.title), escape(bond.empty() ? AString("значение") : bond), escape(args.threshold.name), paceLabel(s.clickerCps), escape(among)) +
-           vbars({ .bars = values, .marker = marker, .markerLabel = marker ? "≥ {} проходит"_format(*marker) : AString() });
+    return html + "</div>";
+}
+
+/// The tile's population with each playthrough's value and outcome.
+Bars barsOf(const Share& share, const std::function<AOptional<int>(const Playthrough&)>& value) {
+    Bars bars;
+    const auto& [cps, outcome, among] = share.measured;
+    for (const auto& p : sample(cps).playthroughs) {
+        if (p.broken || (among && !among(p))) continue;
+        bars.add(value(p), outcome(p));
+    }
+    return bars;
+}
+
+Html checkHistogram(const CheckHistogram& args) {
+    const auto& share = args.tile.share;
+    AString bond;
+    for (const auto& p : sample(share.clickerCps).playthroughs) {
+        if (const auto c = p.check(args.threshold.name)) {
+            bond = c->bond;
+            break;
+        }
+    }
+    const auto bars = barsOf(share, [&](const Playthrough& p) -> AOptional<int> {
+        if (const auto c = p.check(args.threshold.name)) return c->value;
+        return std::nullopt;
+    });
+    return tileChart({
+        .title = args.title,
+        .subtitle = "{} перед проверкой «{}» (первая проверка за прохождение); линия — порог, цвет — исход плитки"_format(
+            bond.empty() ? AString("значение") : bond, args.threshold.name),
+        .tile = args.tile,
+        .bars = bars,
+        .legend = args.legend,
+        .missing = args.missing,
+        .marker = args.threshold.value,
+        .markerLabel = "≥ {}: {}"_format(args.threshold.value, args.threshold.name),
+    });
 }
 
 Html histogram(const Histogram& args) {
-    Bars values;
-    for (const auto& p : sample(args.clickerCps).playthroughs) {
-        if (p.broken || (args.among && !args.among(p))) continue;
-        const auto v = args.value(p);
-        if (!v) continue;
-        auto& bar = values[*v];
-        ++bar.count;
-        if (args.marker && *v >= *args.marker) ++bar.passed;
-    }
-    const auto& m = args.marker;
-    return "<h3>{}</h3><p class=about>{}</p>"_format(escape(args.title), escape(args.subtitle)) +
-           vbars({ .bars = values,
-                   .marker = m,
-                   .markerLabel = args.markerLabel,
-                   .legend = { .filled = m ? "≥ {}"_format(*m) : AString("все"), .empty = m ? "< {}"_format(*m) : AString() } });
+    const auto bars = barsOf(args.tile.share, args.value);
+    return tileChart({
+        .title = args.title,
+        .subtitle = args.subtitle,
+        .tile = args.tile,
+        .bars = bars,
+        .legend = args.legend,
+        .missing = args.missing,
+        .marker = args.marker,
+        .markerLabel = args.markerLabel,
+    });
 }
 
 Html funnel(const Funnel& args) {

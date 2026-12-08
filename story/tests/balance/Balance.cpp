@@ -608,9 +608,11 @@ const Sample& sample(double clickerCps) {
 double Share::lowPercent() const { return wilson(count, of).low; }
 double Share::highPercent() const { return wilson(count, of).high; }
 
-Share measure(const Measure& args) {
-    Share share { .clickerCps = args.clickerCps };
-    for (const auto& p : sample(args.clickerCps).playthroughs) {
+Share measure(const Measure& args) { return measure(sample(args.clickerCps).playthroughs, args); }
+
+Share measure(std::span<const Playthrough> playthroughs, const Measure& args) {
+    Share share { .clickerCps = args.clickerCps, .measured = args };
+    for (const auto& p : playthroughs) {
         if (p.broken || (args.among && !args.among(p))) continue;
         ++share.of;
         if (!args.outcome(p)) continue;
@@ -618,6 +620,27 @@ Share measure(const Measure& args) {
         share.routes.emplace_back(p);
     }
     return share;
+}
+
+AVector<Playthrough> aimed(const Aimed& args) {
+    observeLedgers();
+    return parallel(args.players, [&](size_t i) {
+        std::mt19937_64 rng(i + 1);
+        size_t next = 0;
+        return playOne(args.clickerCps, [&](const Offer& offer) -> size_t {
+            const auto onRoute = [&]() -> size_t {
+                if (next >= args.route.size()) return 0;
+                const auto it = std::ranges::find(offer.options, args.route[next]);
+                if (it == offer.options.end()) return 0;   // not a step of the route: its first option, as replay() takes
+                ++next;
+                return size_t(it - offer.options.begin());
+            }();
+            if (offer.options.size() < 2 || std::uniform_real_distribution<>()(rng) >= args.deviation) return onRoute;
+            // a random option other than the route's
+            const size_t other = std::uniform_int_distribution<size_t>(0, offer.options.size() - 2)(rng);
+            return other < onRoute ? other : other + 1;
+        });
+    });
 }
 
 AVector<size_t> funnel(const AVector<Gate>& gates, double clickerCps) {

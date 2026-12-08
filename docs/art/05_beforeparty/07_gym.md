@@ -468,3 +468,41 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 ## Долг по арту (reader pass «Абонемент»)
 - `stretch`: синяя краска на её щеке только на этом кадре (на остальных страницах щёки чистые). Сейчас кадр обрезан ниже лица (`.focus`/`.zoom` в Gym.cpp, lastSet); перерисовать edit-вариантом без краски на щеке и вернуть полный кадр.
 - `shoes`, `door_turn`: на крючке тёмная куртка, а он уходит в майке (обрезано кропом, куртка остаётся за кадром); на последней странице (`street_out`) он в чёрной толстовке. Если нужен показ «надел куртку у выхода» — отдельный кадр.
+
+## Вторник: зеркало коридора (её мир, после его ухода)
+
+Цена его «давай. буду в семь» (ch7::GymYes, `kuniMirror` в Gym.cpp): дверь за ним закрылась, Куня одна у зеркала
+коридора (то же зеркало, что `01_meeting/02_interlude1/mirror_late`), ищет, что с ней не так. Её мысли: «Уши, хвост,
+сиськи, талия» → «Во мне дело». Одета по канону (форма горничной), SFW.
+
+### gym_k_mirror
+Куня одна у зеркала в коридоре особняка, утро после его ухода в качалку: щиплет себя за талию, ищет, что с ней не так.
+- gen: ref, 832x1216
+- world: house
+- refs: 01_meeting/02_interlude1/mirror_late docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {STYLE} The same upper corridor and the same tall gilded mirror on the right wall as the first image, but early morning: pale cold daylight from the window at the end, no moonlight, the wall sconces off. {KUNI} (second image, third for the face; black maid dress with SHORT PUFFED BLACK SLEEVES with a white frill, bare forearms, no cuffs, white frilled apron, maid headband, black stockings, barefoot) stands in front of the mirror in profile, exactly where the girl stands in the first image (the same camera: the long corridor, her full figure in the middle, the mirror on the right wall with her reflection facing her). EXACTLY ONE girl in the corridor plus her one reflection in the mirror: no second girl in the foreground, no duplicate. With both hands she pinches her own waist over the apron, studying her reflection critically; her cat ears are lowered a little, her tail hangs still. In the mirror her face: lips pressed, eyes searching her own body. Nobody else, no cat. {HANDS} {NOTEXT}
+- purpose: цена его «давай. буду в семь» (ch7::GymYes): он ушёл в чужие утра, она ищет проблему в своём теле («Уши, хвост, сиськи, талия»)
+- needs: h_door
+- time: morning
+
+### gym_k_mirror_pink
+After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gym_k_mirror
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair (in the room and in the mirror reflection alike): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, whiskers, clothes, hands, pose, the mirror, the corridor, the light.
+- needs: h_door
+- time: morning
+
+### gym_k_mirror_waist
+- gen: edit gym_k_mirror
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Closer on the mirror only: her reflection from the chest up, her fingers still pinching her waist at the bottom edge, her eyes lowered, a small manga gloom effect over her forehead (dark vertical hatching), ears flattened back. Same girl, same uniform, same morning light. Only HER OWN two hands in the picture (at her waist in the reflection); no other hands, no hands holding the mirror frame, nobody else, no viewer. Nothing new in the frame. {HANDS} {NOTEXT}
+- purpose: крупно — «Во мне дело»: реакция крупным планом (mangaka §6)
+- time: morning
+
+### gym_k_mirror_waist_pink
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit gym_k_mirror_waist
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair (in the room and in the mirror reflection alike): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, whiskers, clothes, hands, pose, the mirror, the corridor, the light.
+- time: morning

@@ -56,15 +56,14 @@ Scene<> wednesdayHome(const Ledger& L) {
 
 /// The door closes behind him (ch7::GymYes, KUNI_SELF_PRICE): Kuni alone with the mirror of the hall, his six o'clock
 /// alarm for another girl's mornings, and she looks for the fault in herself. Her own thoughts (kuni_proxy, 2026-12-08),
-/// cut to the bubbles. Art to do (spec in the «xxx» proposal, for docs/art/05_beforeparty/07_gym.md): gym_k_mirror, gym_k_mirror_waist;
-/// h_kuni crops stand in.
+/// cut to the bubbles. Art: gym_k_mirror, gym_k_mirror_waist (docs/art/05_beforeparty/07_gym.md, the inv1 corridor mirror).
 Scene<> kuniMirror() {
     page();
     music("night_kuni");   // her world for a page, as kuniWaits (06_homebody/Homebody.cpp)
-    panel({ .rect = { 0, 0, 1, 0.58f }, .bg = img::gym::h_kuni, .focus = { 0.79f, 0.4f }, .zoom = 1.6f });
+    panel({ .rect = { 0, 0, 1, 0.58f }, .bg = img::gym::gym_k_mirror, .focus = { 0.6f, 0.42f } });
     co_await kuni(Say { .text = "Смотрю на себя — вроде всё при мне. Уши, хвост, сиськи, талия.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.3f } });
     co_await kuni(Say { .text = "Он меня рисовал, он хотел меня. А идёт к Яре.", .kind = BubbleKind::THOUGHT, .at = Point { 0.24f, 0.72f }, .join = true, .width = 0.28f, .tailAt = Point { 0.3f, 0.18f } });
-    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::gym::h_kuni, .focus = { 0.8f, 0.45f }, .zoom = 2.1f });
+    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::gym::gym_k_mirror_waist, .focus = { 0.5f, 0.35f } });
     co_await kuni(Say { .text = "Значит, не в теле дело. Во мне дело.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.45f, 0.45f } });
 }
 

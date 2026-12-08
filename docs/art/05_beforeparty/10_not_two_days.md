@@ -304,3 +304,43 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - prompt: only what is in the first image, nothing new: the golden bengal cat sitting on the bed in the dark, looking up, the man's knee and hand with the glowing phone at the edge.
 - has: cat
 - time: night
+
+## После билета: зеркало коридора (её мир)
+
+Цена билета «в один конец» (ch7::OneWayTicket, конец `tellKuniMove` в MoscowRelocation.cpp): он собран, звонок кончился,
+Куня одна у зеркала коридора (`01_meeting/02_interlude1/mirror_late`) в особняке, который скоро опустеет. Её мысли:
+«С ней он «дышит». А со мной что — задыхается?» → «Я что, душила его всё это время?» (рука на собственном чокере).
+Одета по канону, SFW.
+
+- define STYLE: The same anime manga art style as the reference images: clean confident line art, soft painterly colouring, detailed background, cinematic lighting.
+- define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
+
+### nt_k_mirror
+Ночь после билета «в один конец»: она его собрала, звонок кончился. Она одна у зеркала в особняке, который скоро опустеет.
+- gen: ref, 832x1216
+- world: house
+- refs: 01_meeting/02_interlude1/mirror_late docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {STYLE} The same upper corridor and the same tall gilded mirror on the right wall as the first image at night, moonlight from the window at the end, the corridor behind her long, empty and darker than before. {KUNI} (as in the second image, third for the face; black maid dress with SHORT PUFFED BLACK SLEEVES with a white frill, bare forearms, no cuffs, white frilled apron, maid headband, black stockings, barefoot) stands in front of the mirror hugging her own elbows, shoulders up, seen over her shoulder so that her reflected face is clearly visible; in the reflection her eyes are lowered, her cat ears flat, her tail hanging straight down. Behind her in the mirror the empty corridor. Nobody else, no cat. {HANDS} {NOTEXT}
+- purpose: цена билета (ch7::OneWayTicket): «С ней он «дышит». А со мной что — задыхается?»
+- time: night
+
+### nt_k_mirror_pink
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit nt_k_mirror
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair (in the room and in the mirror reflection alike): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, whiskers, clothes, hands, pose, the mirror, the corridor, the light.
+- time: night
+
+### nt_k_mirror_close
+- gen: edit nt_k_mirror
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Re-frame as a TIGHT CLOSE-UP of the mirror: zoom in so that her reflected face, neck and shoulders fill the whole picture, the corridor out of frame (only a strip of the gilded frame at one edge). In the reflection her right hand now rests on her own black choker at the throat, fingers under the small golden bell, holding it so it does not ring; eyes lowered, ears flat. Only what is in the first image, nothing new. {HANDS} {NOTEXT}
+- purpose: «Я что, душила его всё это время?» — рука на собственном чокере
+- time: night
+
+### nt_k_mirror_close_pink
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit nt_k_mirror_close
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair (in the room and in the mirror reflection alike): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, whiskers, clothes, hands, pose, the mirror, the corridor, the light.
+- time: night

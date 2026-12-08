@@ -9,6 +9,7 @@
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/05_beforeparty/02_irina/Images.h"
+#include "story/06_finale/01_friday/Images.h"
 
 using namespace kn;
 
@@ -46,14 +47,14 @@ Scene<> withKuni(Ledger& L, Ch7Result& r) {
 
 /// ch7::FridayYara (KUNI_SELF_PRICE): he has said it, the call is over, and she is alone with the mirror in her mansion. The
 /// catgirl he wrote himself, the whiskers, the ears, and he calls another girl: so the fault must be hers. Her own thoughts
-/// (kuni_proxy, 2026-12-08), cut to the bubbles. Art to do (spec in the «xxx» proposal): fy_k_mirror, fy_k_mirror_whiskers
-/// (docs/art/06_finale/01_friday.md); phone_irl_kuni_hurt stands in.
+/// (kuni_proxy, 2026-12-08), cut to the bubbles. Art: fy_k_mirror, fy_k_mirror_whiskers (docs/art/06_finale/01_friday.md, the inv1
+/// corridor mirror).
 Scene<> kuniMirrorYara() {
     page();
-    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.4f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::friday::fy_k_mirror, .focus = { 0.6f, 0.4f } });
     co_await kuni(Say { .text = "Усики, ушки… я думала, это мило.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.3f } });
     co_await kuni(Say { .text = "А он всё равно зовёт её.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.8f, 0.14f } });
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.32f }, .zoom = 2.f });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::friday::fy_k_mirror_whiskers, .focus = { 0.6f, 0.5f } });
     co_await kuni(Say { .text = "Может, это не плюс, а минус?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.42f, 0.4f } });
 }
 
@@ -171,6 +172,7 @@ KN_SANDBOX(c7_friday) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
     story::Ch7Result r { .yara = story::ch7::YaraCalled {} };
     co_await story::c7Friday(L, r);
 }
@@ -189,6 +191,7 @@ KN_SANDBOX(c7_friday_moving_yara) {
     L.apply(story::ch7::OneWayTicket {});
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET };
     co_await story::c7Friday(L, r);
 }

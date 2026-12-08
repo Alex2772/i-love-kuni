@@ -20,6 +20,11 @@ KN_IMAGE(balcony_barsuk);
 KN_IMAGE(ep_party_phone);  // 🐾: the phone in his hand, Barsuk is sceptical, Varya says «oh»
 KN_IMAGE(phone_party_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(phone_balcony_wave_pink);   // KUNI_KEPT_PINK_HAIR twin
+// the corridor mirror after «я Яру позову» (kuniMirrorYara, ch7::FridayYara)
+KN_IMAGE(fy_k_mirror);                // a fingertip on her whiskers: «усики, ушки…»
+KN_IMAGE(fy_k_mirror_pink);           // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(fy_k_mirror_whiskers);       // the reflection close, wet eyes: «может, это минус?»
+KN_IMAGE(fy_k_mirror_whiskers_pink);  // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(party_enter_irl);       // the party entrance in the hoodie he wears all that night (wave o)
 KN_IMAGE(varya_armrest);         // Varya on the armrest: «а ты правда любишь Куни?» (wave o)
 KN_IMAGE(ep_party_yara_out);     // 🧡 the Yara party in the hoodie, Irina in the doorway (wave o)

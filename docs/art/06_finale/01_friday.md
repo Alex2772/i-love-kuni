@@ -899,3 +899,39 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - papik: 0.38 0.33
 - varya: 0.80 0.37
 - time: night
+
+## Пятница: зеркало коридора (её мир, после «я Яру позову»)
+
+Цена «позвать Яру» (ch7::FridayYara, `kuniMirrorYara` в Friday.cpp): он сказал, звонок кончился, Куня одна у зеркала
+коридора (`01_meeting/02_interlude1/mirror_late`). Её мысли: «Усики, ушки… я думала, это мило» → «Может, это не плюс,
+а минус?». Ночь, как у звонка перед ней (`papik_face2`, `phone_irl_kuni`), свет одного бра. Одета по канону, SFW.
+
+### fy_k_mirror
+Ночь накануне тусича: он только что сказал «я Яру позову». Она у зеркала трогает свои усики.
+- gen: ref, 832x1216
+- world: house
+- refs: 01_meeting/02_interlude1/mirror_late docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {STYLE} The same upper corridor and the same tall gilded mirror on the right wall as the first image, late evening: the warm low light of one lit wall sconce by the mirror, the window at the end dark blue night. {KUNI} (as in the second image, third for the face; black maid dress with SHORT PUFFED BLACK SLEEVES with a white frill, bare forearms, no cuffs, white frilled apron, maid headband, black stockings, barefoot) stands close to the mirror, facing it, three-quarter view from behind her shoulder so that her reflected face is clearly visible; the fingertips of her right hand touch the thin cat whiskers on her cheek, her left hand holds the tip of one cat ear. In the reflection her face: a tired, questioning look, as if seeing the whiskers for the first time and not liking them. Her tail curls tight around her leg. Nobody else, no cat. {HANDS} {NOTEXT}
+- purpose: цена «позвать Яру» (ch7::FridayYara): «Усики, ушки… я думала, это мило»
+- time: night
+
+### fy_k_mirror_pink
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit fy_k_mirror
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair (in the room and in the mirror reflection alike): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Only the lower third of the hair: the top and the middle stay dark navy-blue. Her cat TAIL stays blue, not pink. Do not add any lamps, lanterns or objects. Everything else stays exactly the same: her face, eyes, ears, whiskers, clothes, hands, pose, the mirror, the corridor, the light.
+- time: night
+
+### fy_k_mirror_whiskers
+- gen: edit fy_k_mirror
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} A close-up of the reflection only: her face, the fingertip on a whisker, the eyes wet at the lower lids and looking down, ears pressed back, a thin dark gloom hatching over her brow. Only what is in the first image, nothing new. {NOTEXT}
+- purpose: «Может, это не плюс, а минус?» крупно
+- time: night
+
+### fy_k_mirror_whiskers_pink
+After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit fy_k_mirror_whiskers
+- refs: docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair (in the room and in the mirror reflection alike): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, whiskers, clothes, hands, pose, the mirror, the corridor, the light.
+- time: night

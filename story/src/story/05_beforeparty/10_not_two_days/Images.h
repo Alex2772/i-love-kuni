@@ -35,5 +35,10 @@ KN_IMAGE(nika_kitchen_said);    // she hears what she has said
 KN_IMAGE(nika_kitchen_reply);   // she reads his «взял»
 KN_IMAGE(bed_sit_cat);          // after the ticket: he sits up in the dark, the cat beside him
 KN_IMAGE(cat_look);             // the cat looks up at him
+// the corridor mirror after the one-way ticket (tellKuniMove, ch7::OneWayTicket)
+KN_IMAGE(nt_k_mirror);             // hugging her elbows at the mirror: «с ней он дышит»
+KN_IMAGE(nt_k_mirror_pink);        // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(nt_k_mirror_close);       // her hand on her own choker: «я что, душила его?»
+KN_IMAGE(nt_k_mirror_close_pink);  // KUNI_KEPT_PINK_HAIR twin
 
 }   // namespace story::img::not_two_days

@@ -230,10 +230,11 @@ TEST(Thresholds, NewGatesAreReachable) {
     Ledger close;
     close.apply(ch4::YaraHelmet {}, ch5::YaraColour {}, ch5::StrokeSteady {});   // + the steady line on the hood
     EXPECT_GE(close.bonds.papikBondToYara, T::epilogueYara) << "she rents the box herself";
-    close.apply(ch7::YaraComes {});
+    EXPECT_GE(close.bonds.papikBondToYara, T::epilogueYara);
+    close.apply(ch5::ShopKamori {}, ch7::YaraComes {});   // + the Kamori portrait at the shop, then her «давай»
     EXPECT_GE(close.bonds.papikBondToYara, T::yaraGoesHome);
     Ledger open;
-    open.apply(ch4::YaraHelmet {}, ch5::YaraColour {}, ch5::ShopKuni {}, ch7::FutureOpen {}, ch7::YaraComes {});
+    open.apply(ch4::YaraHelmet {}, ch5::YaraColour {}, ch5::ShopKamori {}, ch5::ParentsYara {}, ch7::FutureOpen {}, ch7::YaraComes {});
     EXPECT_GE(open.bonds.papikBondToYara, T::yaraGoesHome) << "«открывайся» on a warmer road (route_jump_yara)";
     Ledger back = Ledger {};
     back.apply(ch4::YaraHelmet {}, ch5::YaraColour {}, ch7::FutureBack {});

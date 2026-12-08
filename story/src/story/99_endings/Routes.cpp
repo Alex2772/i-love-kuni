@@ -88,7 +88,7 @@ KN_SANDBOX(route_nika_visit_only) {
 /// «до такси провожу» or «не сегодня» leave them friends.
 KN_SANDBOX(route_jump_yara) {
     auto L = warm();
-    L.bonds.papikBondToYara = Thresholds::yaraInvite;
+    L.bonds.papikBondToYara = Thresholds::yaraGoesHome - 2;   // + her «давай» and «открывайся» on Friday = yaraGoesHome
     L.bonds.papikBondToNika = 1;
     L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.moments.add(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);

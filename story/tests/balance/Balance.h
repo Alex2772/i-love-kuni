@@ -107,6 +107,7 @@ struct Playthrough {
     AVector<Taken> choices;               // at every choice of 2+ options and every fight
     AVector<ChapterCard> chapters;        // in the order met
     AOptional<AString> broken;            // the story threw (a broken invariant, KN_RECALLS): what it said; the play ends there
+    AOptional<story::Ledger> atNightDoor; // the ledger at the last page of the hug (ch6Hug), where nightOpens decides her night
 
     [[nodiscard]] bool saw(Night night) const { return nights.has(night); }
     [[nodiscard]] bool has(story::Moment moment) const { return ledger.moments.has(moment); }
@@ -144,8 +145,22 @@ inline Predicate endedIn(story::EndingId id) {
 inline Predicate passed(Threshold threshold) {
     return [threshold](const Playthrough& p) { return p.passed(threshold); };
 }
+/// The threshold was checked at all: the playthrough came to it.
+inline Predicate checked(Threshold threshold) {
+    return [threshold](const Playthrough& p) { return bool(p.check(threshold.name)); };
+}
 /// «3x»: all three intimate scenes in one playthrough.
 inline bool sawThreeNights(const Playthrough& p) { return p.saw(Night::KUNI) && p.saw(Night::YARA) && p.saw(Night::NIKA); }
+
+/// One condition of an outcome that needs several at once (her night: the pink hair, the bond, no daughter, the flirts):
+/// what it is, with the predicate the story checks («связь с Куни ≥ 7 (nightBond)»), and the test of it.
+struct Gate {
+    AString label;
+    Predicate pass;
+};
+/// How many whole playthroughs of the sample at `clickerCps` pass each gate together with all the gates before it: the
+/// last one is the outcome itself, the same sample as `measure`.
+AVector<size_t> funnel(const AVector<Gate>& gates, double clickerCps = HUMAN_CPS);
 
 /// A choice as the player sees it: the options (a fight's are its outcomes, «⚔ одиночество: победа»), and how many choices
 /// of the playthrough came before it.

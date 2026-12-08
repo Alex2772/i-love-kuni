@@ -33,10 +33,14 @@ Html shares(AVector<Tile> tiles);
 
 /// A bar histogram of the bond at a threshold check over the sample: how many playthroughs came to the check with each
 /// value, the passed part filled, the threshold as a line between the bars.
+/// `among`: only the playthroughs that passed every other condition of the outcome (see Funnel), so the part right of
+/// the line is the share this check alone stops; none: all that came to the check.
 struct CheckHistogram {
     Threshold threshold;
     AString title;
     double clickerCps = HUMAN_CPS;
+    Predicate among = {};
+    AString amongLabel;   // what `among` is, under the title
 };
 Html checkHistogram(const CheckHistogram& args);
 
@@ -48,8 +52,20 @@ struct Histogram {
     AOptional<int> marker;
     AString markerLabel;
     double clickerCps = HUMAN_CPS;
+    Predicate among = {};   // as CheckHistogram::among
 };
 Html histogram(const Histogram& args);
+
+/// An outcome that needs several conditions at once, as a funnel: a row per gate in story order, how many playthroughs
+/// pass it together with every row above, the share of the row above and of all, a bar; the gate that lets through the
+/// smallest part of the row above is marked. The last row is the outcome itself: its count must be `tile`'s (the share at
+/// the head of the section; a conditional tile counts the same playthroughs among fewer), or the funnel says so in red.
+struct Funnel {
+    AString title;
+    AVector<Gate> gates;
+    Tile tile;
+};
+Html funnel(const Funnel& args);
 
 /// The playthroughs of a share: the choices that set them apart (taken by most of them, rarely by others) and the whole
 /// choice lists of the first `limit` ones.

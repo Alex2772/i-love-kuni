@@ -168,10 +168,12 @@ struct Recorder {
             const auto hint = parse(h.text.toStdString());
             if (!seenHints.insert(hint.expression).second) continue;
             const auto bond = bondIn(hint);
-            const bool pass = passes(hint);
             for (auto& threshold : thresholdsIn(hint)) {
-                // a KN_IF on the quiet branch only, its scene's own first page is the pass (see quietChecks)
-                if (pass && isQuiet(threshold)) continue;
+                // a KN_IF of a quiet check guards the failing branch, whichever way it is written (`!yaraCalls(L)`,
+                // `bond < T::nikaVisit`): true is the fail. On a pass its scene's own first page is recorded (quietChecks)
+                const bool quiet = isQuiet(threshold);
+                const bool pass = quiet ? !hint.verdict : passes(hint);
+                if (pass && quiet) continue;
                 out.checks.push_back({ .threshold = AString(threshold),
                                        .bond = AString(bond),
                                        .value = bond.empty() ? 0 : bondValue(before.bonds, bond),
@@ -184,6 +186,7 @@ struct Recorder {
     void quietChecks(const kn::Page& page) {
         for (const auto& q : QUIET_CHECKS) {
             if (quietSeen.contains(q.threshold.name)) continue;
+            if (std::ranges::any_of(out.checks, [&](const Check& c) { return c.threshold == q.threshold.name; })) continue;   // failed: its page is the quiet branch
             if (!std::ranges::any_of(page.panels, [&](const kn::Panel& p) { return p.origin.contains(q.origin); })) continue;
             quietSeen.insert(q.threshold.name);
             out.checks.push_back({ .threshold = AString(q.threshold.name), .bond = AString(bondName(q.bond)), .value = last.bonds.*q.bond, .pass = true });
@@ -203,6 +206,12 @@ struct Recorder {
         }
     }
 
+    /// The ledger where nightOpens decides: the hug's last page is right before it (04_crisis/01_crisis/Chapter6.cpp).
+    void nightDoor(const kn::Page& page) {
+        constexpr AStringView HUG = "01_crisis/Hug.cpp";
+        if (std::ranges::any_of(page.panels, [&](const kn::Panel& p) { return p.origin.contains(HUG); })) out.atNightDoor = out.ledger;
+    }
+
     void chapterCard(const kn::Page& page) {
         const auto& title = page.chapterTitle;
         if (!title) return;
@@ -216,6 +225,7 @@ struct Recorder {
         checks(page, last);
         quietChecks(page);
         nights(page);
+        nightDoor(page);
         chapterCard(page);
     }
 };
@@ -608,6 +618,15 @@ Share measure(const Measure& args) {
         share.routes.emplace_back(p);
     }
     return share;
+}
+
+AVector<size_t> funnel(const AVector<Gate>& gates, double clickerCps) {
+    AVector<size_t> passing(gates.size(), 0);
+    for (const auto& p : sample(clickerCps).playthroughs) {
+        if (p.broken) continue;
+        for (size_t g = 0; g < gates.size() && gates[g].pass(p); ++g) ++passing[g];
+    }
+    return passing;
 }
 
 Route routeOf(const Playthrough& p) {

@@ -55,6 +55,10 @@ ol.choices { columns: 2; column-gap: 28px; font-size: 13px; margin: 6px 0; }
 ol.choices li.fight { font-weight: 600; }
 .verdict-bad { color: var(--bad); font-weight: 600; }
 .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 4px 0; }
+.funnel td.bar { width: 340px; }
+.funnel td.bar div { height: 12px; border-radius: 3px; background: var(--s1); }
+.funnel tr.cut td { font-weight: 600; }
+.funnel tr.cut td.bar div { background: var(--s2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 )";
 
@@ -418,7 +422,7 @@ Html checkHistogram(const CheckHistogram& args) {
     Bars values;
     AString bond;
     for (const auto& p : s.playthroughs) {
-        if (p.broken) continue;
+        if (p.broken || (args.among && !args.among(p))) continue;
         const auto c = p.check(args.threshold.name);
         if (!c) continue;
         bond = c->bond;
@@ -429,15 +433,16 @@ Html checkHistogram(const CheckHistogram& args) {
     // the threshold is where the passes start: the lowest value with a pass
     const auto withPass = std::ranges::find_if(values, [](const auto& v) { return v.second.passed > 0; });
     const auto marker = withPass == values.end() ? AOptional<int>() : AOptional<int>(withPass->first);
-    return "<h3>{}</h3><p class=about>{} перед проверкой «{}» (первая проверка за прохождение), {}</p>"_format(
-               escape(args.title), escape(bond.empty() ? AString("значение") : bond), escape(args.threshold.name), paceLabel(s.clickerCps)) +
+    const auto among = args.amongLabel.empty() ? AString() : "; только {}"_format(args.amongLabel);
+    return "<h3>{}</h3><p class=about>{} перед проверкой «{}» (первая проверка за прохождение), {}{}</p>"_format(
+               escape(args.title), escape(bond.empty() ? AString("значение") : bond), escape(args.threshold.name), paceLabel(s.clickerCps), escape(among)) +
            vbars({ .bars = values, .marker = marker, .markerLabel = marker ? "≥ {} проходит"_format(*marker) : AString() });
 }
 
 Html histogram(const Histogram& args) {
     Bars values;
     for (const auto& p : sample(args.clickerCps).playthroughs) {
-        if (p.broken) continue;
+        if (p.broken || (args.among && !args.among(p))) continue;
         const auto v = args.value(p);
         if (!v) continue;
         auto& bar = values[*v];
@@ -450,6 +455,42 @@ Html histogram(const Histogram& args) {
                    .marker = m,
                    .markerLabel = args.markerLabel,
                    .legend = { .filled = m ? "≥ {}"_format(*m) : AString("все"), .empty = m ? "< {}"_format(*m) : AString() } });
+}
+
+Html funnel(const Funnel& args) {
+    const auto& share = args.tile.share;
+    const auto passing = balance::funnel(args.gates, share.clickerCps);
+    const auto whole = sample(share.clickerCps).whole();
+    // the passing part of the row above, per gate; a gate nobody came to has none
+    AVector<AOptional<double>> ofAbove;
+    for (size_t g = 0; g < passing.size(); ++g) {
+        const size_t above = g == 0 ? whole : passing[g - 1];
+        ofAbove.push_back(above == 0 ? AOptional<double>() : AOptional<double>(100.0 * double(passing[g]) / double(above)));
+    }
+    const auto tightest = std::ranges::min_element(ofAbove, [](const AOptional<double>& a, const AOptional<double>& b) {
+        return a.valueOr(101.0) < b.valueOr(101.0);
+    }) - ofAbove.begin();
+    const auto percentOfAll = [&](size_t n) { return whole == 0 ? 0.0 : 100.0 * double(n) / double(whole); };
+
+    Html html = "<h3>{}</h3><table class=funnel><tr><th>условие (все строки выше тоже)</th><th>прошли</th><th>из строки выше</th>"
+                "<th>от всех</th><th></th></tr>"_format(escape(args.title));
+    html += "<tr><td>все целые прохождения, {}</td><td class=num>{}</td><td></td><td class=num>100 %</td><td class=bar><div style='width:100%'></div></td></tr>"_format(
+        paceLabel(share.clickerCps), whole);
+    for (size_t g = 0; g < args.gates.size(); ++g) {
+        const bool cut = ptrdiff_t(g) == tightest;
+        const auto above = ofAbove[g] ? percent(*ofAbove[g]) : AString("—");
+        html += "<tr{}><td>{}{}</td><td class=num>{}</td><td class=num>{}</td><td class=num>{}</td><td class=bar><div style='width:{}%'></div></td></tr>"_format(
+            cut ? " class=cut" : "", escape(args.gates[g].label), cut ? " ← режет сильнее всех" : "", passing[g], above, percent(percentOfAll(passing[g])),
+            number(std::max(percentOfAll(passing[g]), passing[g] > 0 ? 0.3 : 0.0), 2));
+    }
+    html += "</table>";
+    const size_t last = passing.empty() ? whole : passing.back();
+    if (last != share.count) {
+        return html + "<p class=verdict-bad>Последняя строка ({}) не равна плитке «{}» ({}): воронка не повторяет условие истории.</p>"_format(
+                          last, escape(args.tile.label), share.count);
+    }
+    const auto conditional = share.of == whole ? AString() : " (плитка — доля среди {}, отсюда другой процент)"_format(share.of);
+    return html + note("Последняя строка — это и есть плитка «{}»: {} прохождений{}."_format(args.tile.label, share.count, conditional));
 }
 
 Html routes(const Share& s, size_t limit) {

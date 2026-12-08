@@ -76,8 +76,64 @@ AOptional<int> cpsToBeatAlone(const Playthrough& p) {
 /// «Утро» (06_finale/03_morning/Quiet.cpp) showed her own look: the short skirt, the top that bares her belly, no bra.
 bool showedHerOwnLook(const Playthrough& p) { return p.has(Moment::KUNI_SHOWED_HER_OWN_LOOK); }
 
-bool askedYara(const Playthrough& p) {
-    return std::ranges::any_of(p.choices, [](const Taken& c) { return choiceText(c.text) == "(позвать Яру)"; });
+/// The option with this text was taken somewhere in the playthrough.
+Predicate took(AStringView text) {
+    return [text = AString(text)](const Playthrough& p) {
+        return std::ranges::any_of(p.choices, [&](const Taken& c) { return choiceText(c.text) == text; });
+    };
+}
+const auto askedYara = took("(позвать Яру)");                                   // 06_finale/01_friday/Friday.cpp
+const auto saidHeLikesNika = took("«она мне нравится. по-настоящему»");         // PartyYara.cpp moscow(): Yara steps back
+const auto askedYaraHome = took("«…поедешь ко мне?»");                           // PartyYara.cpp leave()
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The gates of the outcomes that need several conditions at once, as the story checks them: the funnels of the report
+
+bool talkedToYara(const Playthrough& p) { return p.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA); }
+bool visitedNika(const Playthrough& p) { return p.has(Moment::PAPIK_VISITED_NIKA); }
+bool keptPinkHair(const Playthrough& p) { return p.has(Moment::KUNI_KEPT_PINK_HAIR); }
+bool cameToChapter11(const Playthrough& p) { return bool(p.bondsAt("Прыгнуть ещё раз")); }   // 05_beforeparty/01_invitation/Chapter7.cpp
+
+// nightOpens (events/Ch6.h) piece by piece, on the ledger it decides on: the end of the hug
+bool cameToNightDoor(const Playthrough& p) { return bool(p.atNightDoor); }
+bool closeAtNightDoor(const Playthrough& p) { return p.atNightDoor->bonds.papikBondToKuni >= Thresholds::nightBond; }
+bool noDaughterAtNightDoor(const Playthrough& p) { return p.atNightDoor->bonds.papikPerceivesKuniAsDaughter <= Thresholds::nightDaughterMax; }
+bool flirtedEnough(const Playthrough& p) { return p.atNightDoor->flirts >= Thresholds::nightFlirts; }
+bool everyNightGateButFlirts(const Playthrough& p) { return keptPinkHair(p) && cameToNightDoor(p) && closeAtNightDoor(p) && noDaughterAtNightDoor(p); }
+AOptional<int> flirtsAtNightDoor(const Playthrough& p) {
+    if (!p.atNightDoor) return std::nullopt;
+    return p.atNightDoor->flirts;
+}
+
+// «переезд» and «одиночество» (05_beforeparty/10_not_two_days/MoscowRelocation.cpp): the ticket is «в бой» after the first
+// and a win of the second
+bool beatMove(const Playthrough& p) { return p.fight("переезд") && p.fight("переезд")->won(); }
+bool foughtOnAfterMove(const Playthrough& p) { return p.fight("переезд")->outcome == kn::clicks::Outcome::FIGHT_ON; }
+bool beatAlone(const Playthrough& p) { return metAlone(p) && wonAlone(p); }
+
+// ch8::resolveEnding (events/Ch7.h) for «я тебя вижу» → 🐾, on the ledger as the playthrough ended
+bool cameToMorning(const Playthrough& p) { return bool(p.check("confidentLookSelf")); }   // «Утро» (Quiet.cpp) checks her look first
+bool noWayOut(const Playthrough& p) { return !boughtTicket(p) && !p.has(Moment::PAPIK_AND_YARA_WENT_HOME); }   // else «мне надо идти» only (Final.cpp)
+bool closeAtTheEnd(const Playthrough& p) { return p.ledger.bonds.papikBondToKuni >= Thresholds::pawKuni; }
+bool noDaughterAtTheEnd(const Playthrough& p) { return p.ledger.bonds.papikPerceivesKuniAsDaughter <= Thresholds::pawDaughterMax; }
+bool herselfAtTheEnd(const Playthrough& p) { return p.ledger.bonds.kunisCharacterDevelopment >= Thresholds::pawSelf; }
+bool notThreeNights(const Playthrough& p) { return !story::ch8::threeNightsDecided(p.ledger); }
+
+/// The Yara road up to her call, gate by gate.
+AVector<Gate> yaraCallGates() {
+    return {
+        { "пошёл на аэрограф (PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH)", afterAirbrush },
+        { "заговорил с Ярой: «соц. неловкость» побеждена (PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)", talkedToYara },
+        { "дошёл до гл. 11 «Прыгнуть ещё раз» (не DELta/💀 раньше)", cameToChapter11 },
+        { "Яра позвонила: привязанность ≥ {} (yaraCalls, yaraCall)"_format(Thresholds::yaraCall), passed(KN_THRESHOLD(yaraCall)) },
+    };
+}
+/// … and on to her «давай» on the Friday (YaraNight continues it).
+AVector<Gate> yaraInviteGates() {
+    auto gates = yaraCallGates();
+    gates.push_back({ "«(позвать Яру)» на пятнице (только после звонка)", askedYara });
+    gates.push_back({ "её «давай»: привязанность ≥ {} (yaraInvite)"_format(Thresholds::yaraInvite), passed(KN_THRESHOLD(yaraInvite)) });
+    return gates;
 }
 
 }   // namespace
@@ -132,6 +188,18 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     //    search finds 3x roads from 1 to 10 (KN_BALANCE_SEARCH=threeNightsHighSelf, threeNightsWithoutOwnLook)
     const auto ownLookWithThreeNights = measure({ .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
     EXPECT_EQ(ownLookWithThreeNights.count, 0u) << "a 3x playthrough saw her own look at «Утро»";
+    // the three nights gate by gate in story order, the deeds the story keeps: where the honest hand stops, and the cheat
+    const AVector<Gate> gates = {
+        { "пошёл на аэрограф: только там Яра (PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH)", afterAirbrush },
+        { "заговорил с Ярой (PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)", talkedToYara },
+        { "ночь с Куни (гл. 10, nightOpens)", saw(Night::KUNI) },
+        { "Яра позвонила (yaraCall)", passed(KN_THRESHOLD(yaraCall)) },
+        { "билет к Нике: «одиночество» побеждено после аэрографа (PAPIK_BOUGHT_ONE_WAY_TICKET)", boughtTicket },
+        { "ночь с Ярой (пятница, yaraGoesHome)", saw(Night::YARA) },
+        { "ночь с Никой (🪂 эпилог)", saw(Night::NIKA) },
+    };
+    EXPECT_EQ(funnel(gates, HUMAN_CPS).back(), honest.count);
+    EXPECT_EQ(funnel(gates, AUTOCLICKER_CPS).back(), cheatShare.count);
     EXPECT_FALSE(showedHerOwnLook(cheat.playthrough))
         << "the 3x route saw her own look at «Утро» (her self " << cheat.playthrough.ledger.bonds.kunisCharacterDevelopment
         << "): RED ON PURPOSE until the owner picks the gate that takes the look from the 3x (at «Утро», at FinalWake or in the epilogue)";
@@ -142,6 +210,8 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
                  "с автокликером (победа над «одиночеством» после аэрографа) — возможно, за это ачивка.",
         .blocks = {
             report::shares({ { "три ночи, честно", honest }, { "три ночи, автокликер", cheatShare } }),
+            report::funnel({ .title = "Воронка 3x честной рукой", .gates = gates, .tile = { "три ночи, честно", honest } }),
+            report::funnel({ .title = "Воронка 3x с автокликером", .gates = gates, .tile = { "три ночи, автокликер", cheatShare } }),
             report::route("Маршрут 3x (автокликер)", cheat),
             report::route("Тот же маршрут честной рукой", byHand),
             report::route("Лучшее, что нашёл честный поиск", best),
@@ -280,18 +350,31 @@ TEST(GameBalance, KuniNight) {
     const auto night = measure({ .outcome = saw(Night::KUNI) });
     EXPECT_THAT(night.percent(), AllOf(Ge(2.5), Le(4.0)));   // measured 3.2%
     const auto amongPink = measure({ .outcome = saw(Night::KUNI), .among = has(Moment::KUNI_KEPT_PINK_HAIR) });
+    // nightOpens gate by gate, on the ledger it decides on: the funnel ends exactly in the nights
+    const AVector<Gate> gates = {
+        { "розовые кончики остались: её решение в кабинете (KUNI_KEPT_PINK_HAIR)", keptPinkHair },
+        { "дошёл до объятия в «Кризисе» («подсмотреть», не «неправильная»)", cameToNightDoor },
+        { "связь с Куни ≥ {} после объятия (papikBondToKuni ≥ nightBond)"_format(Thresholds::nightBond), closeAtNightDoor },
+        { "«дочка» ≤ {} (papikPerceivesKuniAsDaughter ≤ nightDaughterMax)"_format(Thresholds::nightDaughterMax), noDaughterAtNightDoor },
+        { "играл в ответ ≥ {} раз (flirts ≥ nightFlirts)"_format(Thresholds::nightFlirts), flirtedEnough },
+    };
+    EXPECT_EQ(funnel(gates).back(), night.count) << "the gates are no longer nightOpens (events/Ch6.h), or the hug no longer comes right before it";
 
     report::section({
         .title = "Ночь с Куни",
-        .about = "Глава 10: она приходит сама. Нужны розовые кончики (её решение), близость, игра в ответ и не «дочка».",
+        .about = "Глава 10: она приходит сама. Нужно всё сразу (nightOpens, events/Ch6.h): розовые кончики (её решение), объятие "
+                 "в «Кризисе», близость, не «дочка» и игра в ответ. Воронка ниже — по условию за раз.",
         .blocks = {
             report::shares({ { "ночь с Куни", night }, { "ночь среди оставивших розовые кончики", amongPink } }),
+            report::funnel({ .title = "Воронка: что отсекает ночь", .gates = gates, .tile = { "ночь с Куни", night } }),
             report::histogram({
-                .title = "Флирт к концу прохождения",
-                .subtitle = "сколько раз он играл в ответ (flirts), все целые прохождения",
-                .value = [](const Playthrough& p) -> AOptional<int> { return p.ledger.flirts; },
+                .title = "Флирт у её двери",
+                .subtitle = "сколько раз он играл в ответ (flirts) к концу объятия; только прохождения, где выполнены все ОСТАЛЬНЫЕ "
+                            "условия ночи (кончики, объятие, связь, не «дочка»): справа от линии — ночь, слева — кого остановил один флирт",
+                .value = flirtsAtNightDoor,
                 .marker = Thresholds::nightFlirts,
                 .markerLabel = "nightFlirts",
+                .among = everyNightGateButFlirts,
             }),
             report::routes(night),
         },
@@ -300,46 +383,62 @@ TEST(GameBalance, KuniNight) {
 
 TEST(GameBalance, YaraCall) {
     // Yara calls after the workshop week only if he talked to her there and the bond reached yaraCall
-    const auto talked = has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
-    const auto met = measure({ .outcome = talked });
+    const auto met = measure({ .outcome = talkedToYara });
     EXPECT_THAT(met.percent(), AllOf(Ge(1.2), Le(2.0)));   // measured 1.6%: the workshop and the fight with «соц. неловкость», two steps
-    const auto called = measure({ .outcome = passed(KN_THRESHOLD(yaraCall)), .among = talked });
+    const auto called = measure({ .outcome = passed(KN_THRESHOLD(yaraCall)), .among = talkedToYara });
     EXPECT_THAT(called.percent(), AllOf(Ge(5.0), Le(20.0)));   // measured 11% (35 of 320): a warm talk at the workshop is not enough
+    const auto gates = yaraCallGates();
+    EXPECT_EQ(funnel(gates).back(), called.count);
 
     report::section({
         .title = "Яра звонит",
         .about = "Звонок про гараж Валеры: только если он заговорил с ней в мастерской и привязанность ≥ yaraCall.",
         .blocks = {
             report::shares({ { "заговорил с Ярой", met }, { "Яра позвонила (среди заговоривших)", called } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(yaraCall), .title = "Привязанность к Яре у звонка" }),
+            report::funnel({ .title = "Воронка до звонка", .gates = gates, .tile = { "Яра позвонила", called } }),
+            report::checkHistogram({
+                .threshold = KN_THRESHOLD(yaraCall),
+                .title = "Привязанность к Яре у звонка",
+                .amongLabel = "только позвонившие: отказ (KN_IF(!yaraCalls(L)) co_return) не оставляет страницы, отсеянных у звонка "
+                              "считает воронка выше",
+            }),
             report::routes(called, 1),
         },
     });
 }
 
 TEST(GameBalance, YaraInvite) {
-    // «позвать Яру» on the Friday: she says yes at yara ≥ yaraInvite
+    // «позвать Яру» on the Friday (only after her call): she says yes at yara ≥ yaraInvite
     const auto invited = measure({ .outcome = askedYara });
     EXPECT_THAT(invited.percent(), AllOf(Ge(0.0), Le(0.1)));   // measured 0.015% (3 of 20000)
     const auto came = measure({ .outcome = passed(KN_THRESHOLD(yaraInvite)), .among = askedYara });
     EXPECT_THAT(came.percent(), AllOf(Ge(50.0), Le(100.0)));   // measured 3 of 3: whoever she called is warm enough (yaraInvite 4 > yaraCall 3)
+    const auto gates = yaraInviteGates();
+    EXPECT_EQ(funnel(gates).back(), came.count);
 
     report::section({
         .title = "Яра на пятнице",
-        .about = "«(позвать Яру)» на пятничном выборе; её «давай» при привязанности ≥ yaraInvite.",
+        .about = "«(позвать Яру)» на пятничном выборе — только после её звонка; её «давай» при привязанности ≥ yaraInvite.",
         .blocks = {
             report::shares({ { "позвал Яру", invited }, { "Яра пришла (среди позвавших)", came } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(yaraInvite), .title = "Привязанность к Яре у приглашения" }),
+            report::funnel({ .title = "Воронка до её «давай»", .gates = gates, .tile = { "Яра пришла", came } }),
+            report::checkHistogram({ .threshold = KN_THRESHOLD(yaraInvite), .title = "Привязанность к Яре у приглашения", .amongLabel = "позвавшие её (все дошедшие до проверки)" }),
             report::routes(came, 1),
         },
     });
 }
 
 TEST(GameBalance, YaraNight) {
-    // the night with Yara: «…поедешь ко мне?» — «поеду» at yara ≥ yaraGoesHome (8: a Yara fan gets there with a slip or two)
+    // the night with Yara: «…поедешь ко мне?» — «поеду» at yara ≥ yaraGoesHome (8: a Yara fan gets there with a slip or two),
+    // and only if he did not say on the balcony that he likes Nika (PartyYara.cpp: `ask && open && bond`)
     const auto night = measure({ .outcome = saw(Night::YARA) });
     EXPECT_THAT(night.percent(), AllOf(Ge(0.0), Le(0.05)));   // measured 0.005% (1 of 20000): it takes a whole warm road
     const auto amongCame = measure({ .outcome = saw(Night::YARA), .among = passed(KN_THRESHOLD(yaraInvite)) });
+    auto gates = yaraInviteGates();
+    gates.push_back({ "на балконе не сказал «она мне нравится» про Нику", std::not_fn(saidHeLikesNika) });
+    gates.push_back({ "«…поедешь ко мне?» у двери", askedYaraHome });
+    gates.push_back({ "привязанность к Яре ≥ {} (yaraGoesHome)"_format(Thresholds::yaraGoesHome), passed(KN_THRESHOLD(yaraGoesHome)) });
+    EXPECT_EQ(funnel(gates).back(), night.count);
     // possible by an honest hand: a saved route
     const auto route = replay(ROUTE_TWO_NIGHTS_HONEST, HUMAN_CPS);
     EXPECT_FALSE(route.diverged) << *route.diverged;
@@ -348,10 +447,17 @@ TEST(GameBalance, YaraNight) {
 
     report::section({
         .title = "Ночь с Ярой",
-        .about = "После пятницы с ней: «…поедешь ко мне?» — «поеду» при привязанности ≥ yaraGoesHome.",
+        .about = "После пятницы с ней: «…поедешь ко мне?» — «поеду» при привязанности ≥ yaraGoesHome, если на балконе он не сказал, "
+                 "что ему нравится Ника. Это конец длинной дороги — воронка ниже.",
         .blocks = {
             report::shares({ { "ночь с Ярой", night }, { "ночь с Ярой (среди тех, к кому она пришла)", amongCame } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(yaraGoesHome), .title = "Привязанность к Яре у «поедешь ко мне?»" }),
+            report::funnel({ .title = "Воронка: что отсекает ночь с Ярой", .gates = gates, .tile = { "ночь с Ярой", night } }),
+            report::checkHistogram({
+                .threshold = KN_THRESHOLD(yaraGoesHome),
+                .title = "Привязанность к Яре у «поедешь ко мне?»",
+                .among = [](const Playthrough& p) { return askedYaraHome(p) && !saidHeLikesNika(p); },
+                .amongLabel = "спросившие у двери и не сказавшие про Нику: справа — ночь",
+            }),
             report::route("Честный маршрут до ночи с Ярой", route),
         },
     });
@@ -360,16 +466,24 @@ TEST(GameBalance, YaraNight) {
 TEST(GameBalance, NikaVisit) {
     // «приезжай»: Nika offers the guest trip at nika ≥ nikaVisit; «приеду» is the trip to Moscow
     const auto offered = measure({ .outcome = passed(KN_THRESHOLD(nikaVisit)) });
-    EXPECT_THAT(offered.percent(), AllOf(Ge(10.0), Le(15.0)));   // measured 12.6%
-    const auto went = measure({ .outcome = has(Moment::PAPIK_VISITED_NIKA), .among = passed(KN_THRESHOLD(nikaVisit)) });
-    EXPECT_THAT(went.percent(), AllOf(Ge(14.0), Le(22.0)));   // measured 18%: «приеду» is one of four answers
+    // measured 6.3% (1252 of 20000); the 12.6% before counted her «ладно, я поняла» as a pass too (Balance.cpp, quiet checks)
+    EXPECT_THAT(offered.percent(), AllOf(Ge(5.0), Le(7.5)));
+    const auto went = measure({ .outcome = visitedNika, .among = passed(KN_THRESHOLD(nikaVisit)) });
+    EXPECT_THAT(went.percent(), AllOf(Ge(30.0), Le(42.0)));   // measured 36% (453 of 1252): «приеду» is one of the answers
+    const AVector<Gate> gates = {
+        { "дошёл до её звонка (гл. 11: не DELta/💀 раньше, не 💸 у Мэй)", checked(KN_THRESHOLD(nikaVisit)) },
+        { "«приезжай»: привязанность к Нике ≥ {} (nikaVisit)"_format(Thresholds::nikaVisit), passed(KN_THRESHOLD(nikaVisit)) },
+        { "«приеду» (PAPIK_VISITED_NIKA)", visitedNika },
+    };
+    EXPECT_EQ(funnel(gates).back(), went.count);
 
     report::section({
         .title = "Ника зовёт в гости",
         .about = "«приезжай» при привязанности к Нике ≥ nikaVisit; «приеду» — поездка в Москву.",
         .blocks = {
             report::shares({ { "Ника позвала", offered }, { "поехал (среди позванных)", went } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(nikaVisit), .title = "Привязанность к Нике у «приезжай»" }),
+            report::funnel({ .title = "Воронка до поездки", .gates = gates, .tile = { "поехал", went } }),
+            report::checkHistogram({ .threshold = KN_THRESHOLD(nikaVisit), .title = "Привязанность к Нике у «приезжай»", .amongLabel = "все дошедшие до звонка" }),
             report::routes(went, 1),
         },
     });
@@ -379,16 +493,25 @@ TEST(GameBalance, NikaMove) {
     // back from Moscow at nika ≥ nikaMoveTalk: «переезд» and «одиночество», both beaten buy the one-way ticket (→ 🪂 Ника)
     const auto ticket = measure({ .outcome = boughtTicket });
     EXPECT_THAT(ticket.percent(), AllOf(Ge(0.05), Le(0.3)));   // measured 0.14% (29 of 20000), all of them without the workshop
-    const auto amongVisits = measure({ .outcome = boughtTicket, .among = has(Moment::PAPIK_VISITED_NIKA) });
+    const auto amongVisits = measure({ .outcome = boughtTicket, .among = visitedNika });
     const auto withCheat = measure({ .clickerCps = AUTOCLICKER_CPS, .outcome = boughtTicket });
     EXPECT_GE(withCheat.count, ticket.count);   // the autoclicker only adds tickets (the workshop ones)
+    const AVector<Gate> gates = {
+        { "съездил к Нике (PAPIK_VISITED_NIKA)", visitedNika },
+        { "«переезжай»: привязанность к Нике ≥ {} (nikaMoveTalk)"_format(Thresholds::nikaMoveTalk), passed(KN_THRESHOLD(nikaMoveTalk)) },
+        { "«переезд» побеждён", beatMove },
+        { "после него «в бой», не «отступить»", foughtOnAfterMove },
+        { "«одиночество» побеждено", beatAlone },
+    };
+    EXPECT_EQ(funnel(gates).back(), ticket.count);
 
     report::section({
         .title = "Переезд к Нике",
         .about = "После поездки: «переезд» и «одиночество», оба побеждены — билет в один конец.",
         .blocks = {
             report::shares({ { "билет", ticket }, { "билет (среди съездивших)", amongVisits }, { "билет", withCheat } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(nikaMoveTalk), .title = "Привязанность к Нике у «переезжай»" }),
+            report::funnel({ .title = "Воронка до билета", .gates = gates, .tile = { "билет", ticket } }),
+            report::checkHistogram({ .threshold = KN_THRESHOLD(nikaMoveTalk), .title = "Привязанность к Нике у «переезжай»", .among = visitedNika, .amongLabel = "съездившие к ней" }),
             report::routes(ticket, 1),
         },
     });
@@ -409,7 +532,8 @@ TEST(GameBalance, EarlyBadEndings) {
             report::shares({ { "«Доброе утро»", skull }, { "«DELta»", delta } }),
             report::histogram({
                 .title = "Её «я» к концу прохождения",
-                .subtitle = "kunisCharacterDevelopment, все целые прохождения",
+                .subtitle = "kunisCharacterDevelopment, все целые прохождения; линия — только одно условие из трёх для своего образа "
+                            "(ещё «Утро» и не 3x), см. воронку в «Роман с Куни»",
                 .value = [](const Playthrough& p) -> AOptional<int> { return p.ledger.bonds.kunisCharacterDevelopment; },
                 .marker = Thresholds::confidentLookSelf,
                 .markerLabel = "confidentLookSelf: свой образ",
@@ -442,16 +566,33 @@ TEST(GameBalance, KuniRomance) {
     // the true ending 🐾 «Не один» and her own look («Утро», self ≥ confidentLookSelf): the reward of the warm road with Kuni
     const auto paw = measure({ .outcome = endedIn(EndingId::PAW) });
     EXPECT_THAT(paw.percent(), AllOf(Ge(6.0), Le(8.5)));   // measured 7.2%
-    const auto ownLook = measure({ .outcome = has(Moment::KUNI_SHOWED_HER_OWN_LOOK) });
+    const auto ownLook = measure({ .outcome = showedHerOwnLook });
     EXPECT_THAT(ownLook.percent(), AllOf(Ge(10.0), Le(13.0)));   // measured 11.6%
     const auto pawAfterNight = measure({ .outcome = endedIn(EndingId::PAW), .among = saw(Night::KUNI) });
+    // ch8::resolveEnding for «я тебя вижу», and «Утро»'s KN_WHY for the look, gate by gate
+    const AVector<Gate> pawGates = {
+        { "дошёл до «Утра» (гл. 15: не DELta, не 💀, не 💸)", cameToMorning },
+        { "без билета к Нике и ночи с Ярой (иначе только «мне надо идти»)", noWayOut },
+        { "связь с Куни ≥ {} (pawKuni)"_format(Thresholds::pawKuni), closeAtTheEnd },
+        { "«дочка» ≤ {} (pawDaughterMax; так и «я тебя вижу» не зачёркнуто)"_format(Thresholds::pawDaughterMax), noDaughterAtTheEnd },
+        { "её «я» ≥ {} (pawSelf)"_format(Thresholds::pawSelf), herselfAtTheEnd },
+    };
+    EXPECT_EQ(funnel(pawGates).back(), paw.count) << "the gates are no longer ch8::resolveEnding (events/Ch7.h)";
+    const AVector<Gate> lookGates = {
+        { "дошёл до «Утра» (гл. 15: не DELta, не 💀, не 💸)", cameToMorning },
+        { "не 3x (ch8::threeNightsDecided: цена трёх ночей)", notThreeNights },
+        { "её «я» ≥ {} (confidentLookSelf)"_format(Thresholds::confidentLookSelf), passed(KN_THRESHOLD(confidentLookSelf)) },
+    };
+    EXPECT_EQ(funnel(lookGates).back(), ownLook.count) << "the gates are no longer «Утро»'s (06_finale/03_morning/Quiet.cpp)";
 
     report::section({
         .title = "Роман с Куни",
-        .about = "🐾 «Не один» и её собственный образ в «Утре».",
+        .about = "🐾 «Не один» и её собственный образ в «Утре». Оба — несколько условий сразу, воронки ниже.",
         .blocks = {
             report::shares({ { "🐾 «Не один»", paw }, { "её свой образ", ownLook }, { "🐾 после ночи с ней", pawAfterNight } }),
-            report::checkHistogram({ .threshold = KN_THRESHOLD(confidentLookSelf), .title = "Её «я» в «Утре»" }),
+            report::funnel({ .title = "Воронка до 🐾", .gates = pawGates, .tile = { "🐾 «Не один»", paw } }),
+            report::funnel({ .title = "Воронка до её своего образа", .gates = lookGates, .tile = { "её свой образ", ownLook } }),
+            report::checkHistogram({ .threshold = KN_THRESHOLD(confidentLookSelf), .title = "Её «я» в «Утре»", .among = notThreeNights, .amongLabel = "без 3x: справа — свой образ" }),
             report::routes(paw, 1),
         },
     });

@@ -450,7 +450,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - time: night
 
 ### home_desk_e1
-Основа: гостиная особняка ночью; от неё `phone_night` (здесь) и `09_parents/home_desk` (его реальная квартира).
+Основа: гостиная особняка ночью; от неё `phone_night` (здесь); тот же кадр — `09_parents/home_desk`.
 - purpose: дома ночью: контейнер маминых котлет у монитора, он пишет маме сам
 - gen: ref, 1216x832
 - world: house

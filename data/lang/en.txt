@@ -22416,8 +22416,8 @@ ru читериш?
 en cheatin?
 
 @ Achievements.h:295
-ru Набери больше 50 кликов в секунду в кликере
-en Click more than 50 times a second in a clicker
+ru Победи «одиночество» после аэрографа: честной рукой это не под силу
+en Beat «loneliness» after the airbrush: no honest hand can
 
 @ Achievements.h:304
 ru Я макодрочер, у меня тачпад!

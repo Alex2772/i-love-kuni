@@ -238,8 +238,8 @@ Scene<> parentsDishes() {
     page();
     panel({ .rect = { 0, 0, 1, 0.52f }, .bg = img::parents::sink_dishes, .focus = { 0.5f, 0.45f } });
     sound("dishes");
-    co_await irina(Say { .text = "я заявление писала. два раза. и стёрла.", .at = Point { 0.84f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.35f, 0.3f } });
-    co_await papik(Say { .text = "почему?", .at = Point { 0.84f, 0.85f }, .tailAt = Point { 0.65f, 0.6f } });
+    co_await irina(Say { .text = "я заявление писала. два раза. и стёрла.", .at = Point { 0.5f, 0.13f }, .width = 0.22f, .tailAt = Point { 0.36f, 0.3f } });
+    co_await papik(Say { .text = "почему?", .at = Point { 0.56f, 0.85f }, .width = 0.16f, .tailAt = Point { 0.72f, 0.42f } });
     co_await irina(Say { .text = "ипотека. и страшно.", .at = Point { 0.14f, 0.85f }, .tailAt = Point { 0.3f, 0.5f } });
     panel({ .rect = { 0, 0.52f, 1, 0.48f }, .bg = img::parents::sink_dishes, .focus = { 0.32f, 0.35f }, .zoom = 1.55f });
     co_await irina(Say { .text = "отчёты по субботам. ну в целом норм.", .at = Point { 0.84f, 0.15f }, .width = 0.24f, .tailAt = Point { 0.45f, 0.35f } });
@@ -286,13 +286,15 @@ Scene<> parentsLeave(const Ledger& L, const Ch5Result& ch5) {
     panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::parents::street_night, .focus = { 0.5f, 0.5f } });
     co_await irina(Say { .text = "в субботу в одиннадцать. в мастерской.", .at = Point { 0.84f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.75f, 0.3f } });
     co_await irina(Say { .text = "и не «потом».", .at = Point { 0.84f, 0.82f }, .join = true, .tailAt = Point { 0.84f, 0.12f } });
-    co_await papik(Say { .text = "не потом.", .at = Point { 0.16f, 0.82f }, .tailAt = Point { 0.25f, 0.4f } });
-    // at home, the same night: he writes to mum first
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::parents::home_desk, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
+    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::parents::street_night, .focus = { 0.18f, 0.45f }, .zoom = 1.8f });
+    co_await papik(Say { .text = "не потом.", .at = Point { 0.72f, 0.22f }, .width = 0.24f, .tailAt = Point { 0.5f, 0.55f } });
+    // at home, the same night, back in Kuni's mansion: he writes to mum first
+    page(Transition::FADE);
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::parents::home_desk, .focus = { 0.45f, 0.5f } });
     screen(sc::messenger("Мама", { mine("доехал. спасибо за котлеты"), { "Мама", "))) звони" } }));
     screenCorners({ { 0.2796f, 0.2248f }, { 0.4235f, 0.1466f }, { 0.5798f, 0.5986f }, { 0.4276f, 0.6827f } });
     sound("buzz");
-    co_await sfx("вжжж", Point { 0.15f, 0.2f });
+    co_await sfx("вжжж", Point { 0.14f, 0.12f });
 }
 
 }   // namespace

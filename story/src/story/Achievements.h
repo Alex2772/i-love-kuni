@@ -292,7 +292,7 @@ inline const kn::Achievement BILINGUAL {
 inline const kn::Achievement CHEATIN {
     .id = "cheatin",
     .title = "читериш?",
-    .description = "Набери больше 50 кликов в секунду в кликере",
+    .description = "Победи «одиночество» после аэрографа: честной рукой это не под силу",
     .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "CPS: 50",
 };

@@ -29,6 +29,6 @@ KN_IMAGE(sink_dishes);         // the dishes: she washes, he dries
 KN_IMAGE(balcony_dad);         // dad's hands on the balcony rail, tea in a glass
 KN_IMAGE(door_container);      // mum's hands with the cutlets
 KN_IMAGE(street_night);        // Irina walks off: «в субботу»
-KN_IMAGE(home_desk);           // at home (his real flat) he writes to mum himself
+KN_IMAGE(home_desk);           // at home (back in Kuni's mansion) he writes to mum himself
 
 }   // namespace story::img::parents

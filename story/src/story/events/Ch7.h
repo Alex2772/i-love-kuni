@@ -256,8 +256,10 @@ static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE_HOME), ALONE_STRENG
 // 3: the full bonus at the weakest workshop hand still falls to 90% of the autoclicker (~45 a second)
 static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE), ALONE_STRENGTH_WORKSHOP, ALONE_CHEAT_CPS * 0.9f) <= kn::clicks::TIME_LIMIT);
 inline constexpr int yaraBondMaxAtAlone = 10;   // = the clamp of the bond: a warm Yara road fills it before the move (AloneYaraBondTest)
+/// The workshop's «одиночество» is beaten only by an autoclicker (rule 1 above); the home one by an honest hand.
+inline constexpr bool aloneNeedsCheating(const Ledger& L) { return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH); }
 inline constexpr kn::clicks::Foe aloneBase(const Ledger& L) {
-    return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) ? ALONE : ALONE_HOME;
+    return aloneNeedsCheating(L) ? ALONE : ALONE_HOME;
 }
 /// The HP Yara's bond adds to aloneBase: lerp(0, ALONE_YARA_SHARE × base, bond / yaraBondMaxAtAlone), whole HP.
 inline float aloneYaraBonus(const Ledger& L) {

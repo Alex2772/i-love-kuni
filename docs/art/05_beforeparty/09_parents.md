@@ -8,8 +8,7 @@
 тёмно-серые джинсы; у родителей рукава худи поддёрнуты до локтя, на ногах после прихожей — клетчатые тапочки. Ирина —
 `{IRINA}` в офисном (`{IRINA_OFFICE}`, за столом — кремовая блузка). Родители в кадре не появляются (голос мамы,
 руки, тарелки, газета папы). Кадры с ним перерисованы правкой прежних (`<id>_e1` — прежний кадр с грёзным Папиком в
-`art/base/`, основа правки): композиция, Ирина, свет и место те же. Дома ночью (`home_desk`) — его реальная квартира,
-как `06_homebody/desk_night` (правка `08_hood/home_desk_e1`, кадра в гостиной особняка, от которого и `08_hood/phone_night`).
+`art/base/`, основа правки): композиция, Ирина, свет и место те же. Дома ночью (`home_desk`) он снова в мире Куни: особняк, как прежний кадр `08_hood/home_desk_e1`.
 
 ## Общее
 
@@ -310,12 +309,13 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - time: night
 
 ### home_desk
-Его реальная квартира ночью (правка `home_desk_e1`, прежнего кадра в гостиной особняка): телефон и руки те же.
-- gen: edit 05_beforeparty/08_hood/home_desk_e1
-- world: irl
-- refs: 05_beforeparty/06_homebody/desk_night docs/characters/owner/papik-irl-out.png
-- prompt: {EDIT_STYLE} Keep the phone, its lit blank screen, both hands, the fingers, the silver watch on his LEFT wrist and the camera exactly as they are. Change only this: it is his small modern real-life flat at night (the room of the second image), not a mansion: no fireplace, no candles, no old windows; behind the phone his dark desk with the black keyboard and the blue glow of the monitor and the PC fans, a dark window. The plastic food container with cutlets now stands on the desk next to the keyboard. His sleeves are the black zip-hoodie sleeves pushed up to the forearms (no shirt sleeves); add a very thin delicate gold chain bracelet on the RIGHT wrist of the typing hand. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
-- purpose: дома ночью, в его реальной квартире: контейнер маминых котлет у клавиатуры, он пишет маме сам
+Дома ночью он снова в мире Куни (автор 2026-12-08: после встречи с роднёй он возвращается к Куне): гостиная особняка, тот же кадр,
+что прежний `08_hood/home_desk_e1` (основа и для `08_hood/phone_night`).
+- purpose: дома ночью, в особняке Куни: контейнер маминых котлет у монитора, он пишет маме сам
+- gen: ref, 1216x832
+- world: house
+- refs: 05_beforeparty/01_invitation/phone_hand_home docs/locations/mansion/living.webp docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga. {STYLE} The same close-up as the first image, but at NIGHT: his hand holds the smartphone in the living room of the mansion, the fireplace embers glowing low and warm behind, dark windows; on the small table beside him in the frame stands a plastic food container with cutlets. The screen faces the viewer, lit and blank, his thumb typing. Only his forearm with the rolled black sleeve and the silver watch on the LEFT wrist. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
 - screen: 0.40 0.30 0.20 0.55
 - screen: 0.280 0.147 0.300 0.536
 - time: night

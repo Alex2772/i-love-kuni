@@ -197,6 +197,14 @@ TEST(Clicker, AutoclickerBeatsAloneAtAnyYaraBond) {
     EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "not instantly even for a program";
 }
 
+/// «читериш?» is for the boss only an autoclicker beats: the workshop's «одиночество»; the home one falls to an honest hand.
+TEST(Clicker, CheatinIsGivenOnlyForTheWorkshopAlone) {
+    EXPECT_FALSE(aloneNeedsCheating(atAloneHome(0)));
+    EXPECT_FALSE(aloneNeedsCheating(atAloneHome(yaraBondMaxAtAlone)));
+    EXPECT_TRUE(aloneNeedsCheating(atAloneAfterWorkshop(0, false)));
+    EXPECT_TRUE(aloneNeedsCheating(atAloneAfterWorkshop(yaraBondMaxAtAlone)));
+}
+
 /// Yara's bond adds to «одиночество» (author 2026-12-08), linear: nothing at 0, a quarter more (ALONE_YARA_SHARE) at the
 /// highest bond any route brings to the fight (yaraBondMaxAtAlone, AloneYaraBondTest), the same step per bond point, no
 /// more past it; shown in the fight as it is fought (kn::ClickerHpBonus, the bar grows by it).

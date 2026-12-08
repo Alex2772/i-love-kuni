@@ -22,7 +22,7 @@ const ClickerFigure IRL_PAPIK { .image = img::not_two_days::clicker_papik_irl, .
                                 .hitRight = img::not_two_days::clicker_papik_irl_punch_right };
 
 /// «одиночество»: the boss after «переезд», on a page of his own, so the one who lost replays him from the history
-/// (his card there) without «переезд» and the talk before him. Beaten: «читериш?».
+/// (his card there) without «переезд» and the talk before him. Beaten after the airbrush: «читериш?».
 Scene<clicks::Outcome> aloneFight(Ledger& L) {
     minigame(true, "Одиночество", MinigameBy::PAPIK);
     page();
@@ -47,7 +47,7 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
     });
     minigame(false);
     if (fight == clicks::Outcome::WON) {
-        achievement(achievements::CHEATIN);
+        if (ch7::aloneNeedsCheating(L)) achievement(achievements::CHEATIN);   // the home road is beaten honestly
         L.apply(ch7::AloneBeaten {});
     }
     co_return fight;

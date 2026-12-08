@@ -314,7 +314,7 @@ inline const kn::Achievement XXX {
     .id = "xxx",
     .title = "xxx",
     .description = "Трахните всех девушек, которых можно трахнуть в пределах одного прохождения.",
-    .icon = { .image = img::jump_nika::xxx_icon, .focus = { 0.5f, 0.45f }, .zoom = 1.1f },   // Yara, Kuni and Nika: faces and bare shoulders
+    .icon = { .image = img::jump_nika::xxx_icon, .focus = { 0.5f, 0.42f }, .zoom = 1.15f },   // Yara, Kuni and Nika: faces and bare shoulders
     .hint = "(скрытое достижение)",
 };
 

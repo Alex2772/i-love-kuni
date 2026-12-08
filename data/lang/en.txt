@@ -14919,13 +14919,9 @@ en i don't even know what's worse — the truth or the silence
 ru он ничего не сказал. а я всё равно знаю. это считается?
 en he said nothing. but i still know. does that count?
 
-@ 03_memory/04_edge/EdgeEvening.cpp:251 papik
-ru Тебе Вера писала.
-en Vera wrote to you.
-
 @ 03_memory/04_edge/EdgeEvening.cpp:252 papik
-ru Мы вместе сидели в той комнате.
-en We sat in that room together.
+ru Мне Вера написала. Ты сидела рядом.
+en Vera texted me. You were sitting right next to me.
 
 @ 03_memory/01_warmth/Warmth.cpp:150
 ru кот смотрел сквозь невидимость. не выдал.

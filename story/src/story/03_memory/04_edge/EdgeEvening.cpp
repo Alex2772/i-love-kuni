@@ -248,8 +248,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
         if (ch5.toldAboutVera()) {
             co_await papik(Say { .text = "Я рассказывал тебе про Веру", .at = Point { 0.83f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
         } else {
-            co_await papik(Say { .text = "Тебе Вера писала.", .at = Point { 0.83f, 0.14f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
-            co_await papik(Say { .text = "Мы вместе сидели в той комнате.", .at = Point { 0.82f, 0.37f }, .join = true, .width = 0.26f, .tailAt = Point { 0.83f, 0.14f } });
+            // «не твоё дело» at the door: he told her nothing, but Vera's message came while she sat next to him (Vera.cpp noStory)
+            co_await papik(Say { .text = "Мне Вера написала. Ты сидела рядом.", .at = Point { 0.83f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
         }
         co_await kuni(Say { .text = "не помню ничего такого.", .at = Point { 0.15f, 0.76f }, .width = 0.25f, .tailAt = Point { 0.3f, 0.68f } });
         // her words first, then his laugh (author): he holds her silently crying, she speaks into his shirt, and only

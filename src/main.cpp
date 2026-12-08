@@ -123,8 +123,9 @@ AUI_ENTRY {
 #endif
     kn::startRemoteDebug(window);
 #if KN_HOT_RELOAD
-    // a scene's object file rebuilt: its new code is linked in (CMakeLists.txt), the page is replayed with it
-    AObject::connect(AHotCodeReload::inst().patchEnd, AUI_SLOT(window)::replayHere);
+    // a scene's object file rebuilt: its new code is linked in (CMakeLists.txt), the page is replayed with it, and the
+    // drags `--edit` could not write before are written now
+    AObject::connect(AHotCodeReload::inst().patchEnd, AUI_SLOT(window)::codeReloaded);
 #endif
     window->show();
     // `--play <sandbox>`: straight into a sandbox (KN_SANDBOX), e.g. to profile the race: `perf record -- i_love_kuni --play inv4_race`

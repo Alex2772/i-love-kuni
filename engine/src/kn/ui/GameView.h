@@ -142,6 +142,13 @@ public:
     [[nodiscard]] bool editMode() const noexcept { return mEdit.on; }
     /// A line under the page: what was written into the sources (or why it could not be).
     void setEditStatus(AString status);
+
+    /// `--edit`: the page on screen, as the author has it now (drags included).
+    [[nodiscard]] const kn::Page& editedPage() const noexcept { return mCurrent.page; }
+
+    /// `--edit`: a drag written after a hot reload (GameWindow::retryPending): the page on screen shows it, as it showed
+    /// it before the reload replayed the page from the code that does not have it yet.
+    void adoptEdit(const kn::edit::PageEdit& edit);
     /// An item of the page as the editor sees it, in view coordinates.
     struct EditItem {
         bool bubble = false;
@@ -283,7 +290,7 @@ private:
         int panel = -1, bubble = -1;   // selected item; bubble -1 = the panel itself
         int cue = -1;                  // selected sound / music call of the page (instead of a panel and a bubble)
         glm::vec2 pointer {};
-        std::vector<AString> deletions;   // origins removed since the last write, sent with the next one
+        std::vector<kn::edit::Deletion> deletions;   // removed since the last write, sent with the next one
         // CORNER and TURN: the screen by its corners (sCorners at the press)
         enum class Drag { NONE, MOVE, RESIZE, VERTEX, TAIL, PAN, CORNER, TURN } drag = Drag::NONE;
         int edges = 0;                 // RESIZE: 1 left, 2 right, 4 top, 8 bottom

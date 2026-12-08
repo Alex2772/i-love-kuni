@@ -87,16 +87,7 @@ GameWindow::GameWindow(GameConfig config)
     connect(mGame->previousPageRequested, [this] {
         if (mEdit && mState == "game" && currentPage() > 0) jumpToPage(currentPage() - 1);
     });
-    connect(mGame->pageEdited, [this](const edit::PageEdit& e) {
-        auto report = edit::apply(edit::repositoryRoot(), e, mSourceGuard);
-        for (const auto& warning : report.warnings) ALogger::warn(LOG_TAG) << "edit: " << warning;
-        AString status = "written: " + AString::number(int(report.changed)) + " calls";
-        if (report.changed == 0 && report.warnings.empty()) status = "up to date";
-        if (!report.warnings.empty()) status += ", " + AString::number(int(report.warnings.size())) + " warnings (see log)";
-        if (!report.pending.empty()) status += ", " + AString::number(int(report.pending.size())) + " NOT written: out/edit_pending.txt";
-        ALogger::info(LOG_TAG) << "edit: " << status;
-        mGame->setEditStatus(status);
-    });
+    connect(mGame->pageEdited, me::writeEdit);
     // the mouse has Ctrl to hint on «Пропуск», a finger does not. `pressed` comes before the press goes down to the
     // views, and the strip is laid out at once: the press on the button itself finds the new one in place and clicks
     connect(pressed, [this](APointerIndex index) {
@@ -108,6 +99,10 @@ GameWindow::GameWindow(GameConfig config)
     });
     connect(keyDown, [this](AInput::Key key) {
         mStats->log().touch(StatsClient::Clock::now());
+        if (key == AInput::F9 && mEdit) {
+            mStoryBuildJob = rebuildStory();
+            return;
+        }
         if ((key == AInput::TAB || key == AInput::LCONTROL || key == AInput::RCONTROL) && !skipKeysFree()) return;
         if (key == AInput::TAB) {
             if (mSkipToggled) stopSkip();
@@ -149,6 +144,21 @@ GameWindow::GameWindow(GameConfig config)
     mAside->setVisibility(Visibility::GONE);
     updateHud();
 
+    // the ⚠ of «На краю контекста»: the code on screen is not the code in the editor
+    mSourcesAhead = Vertical {
+        Horizontal {
+            Label { "⚠" } AUI_OVERRIDE_STYLE { mFont, FontSize { 22_pt }, TextColor { AColor(1.f, 0.78f, 0.2f) } },
+            Vertical {
+                Label { "Исходники изменены" } AUI_OVERRIDE_STYLE { mFont, FontSize { 11_pt }, TextColor { AColor::WHITE } },
+                mSourcesAheadText = Label {} AUI_OVERRIDE_STYLE { mFont, FontSize { 9_pt }, TextColor { AColor(1, 1, 1, 0.75f) } },
+            } AUI_OVERRIDE_STYLE { LayoutSpacing { 2_dp } },
+        } AUI_OVERRIDE_STYLE {
+            LayoutSpacing { 8_dp }, Padding { 6_dp, 12_dp }, BackgroundSolid { AColor(0, 0, 0, 0.72f) }, BorderRadius { 6_dp },
+        },
+        SpacerExpanding {},
+    } AUI_OVERRIDE_STYLE { Expanding(), Padding { 8_dp } };
+    mSourcesAhead->setVisibility(Visibility::GONE);
+
     setContents(Stacked {
         mGameRow = Horizontal {   // `--edit` puts its panels beside the page and its status and toolbar over and under it
             mGameColumn = Vertical { mGame AUI_OVERRIDE_STYLE { Expanding() } } AUI_OVERRIDE_STYLE { Expanding() },
@@ -158,6 +168,7 @@ GameWindow::GameWindow(GameConfig config)
         mHud,
         mAchievements,   // over the menus too: a card never waits for the player to close them
         mVeil = _new<ui::Veil>(),
+        mSourcesAhead,
     } AUI_OVERRIDE_STYLE {
         BackgroundSolid { AColor(0.13f, 0.12f, 0.14f) },
         Padding { 0 },   // setContents gives this style to the window: no default AWindow padding, the page goes up to the edges
@@ -409,6 +420,14 @@ void GameWindow::buildEditPanels() {
 void GameWindow::setEditMode(bool on) {
     if (on && !mEdit) buildEditPanels();
     mEdit = on;
+    // `--edit` in a hot reload build (CMakeLists.txt): the ⚠ of a source ahead of the code
+    mSourcesTimer = nullptr;
+    mSourcesAhead->setVisibility(Visibility::GONE);
+    if (on && !edit::SourceGuard::registeredObjects().empty()) {
+        mSourcesTimer = _new<ATimer>(std::chrono::seconds(1));
+        connect(mSourcesTimer->fired, me::checkSources);
+        mSourcesTimer->start();
+    }
     edit::recordCallers(on);   // the panels built from now on know who called their helper (kn/edit/Callers.h)
     mGame->setEditMode(on);
 }
@@ -631,6 +650,172 @@ bool GameWindow::jumpToPage(size_t index) {
     return true;
 }
 
+void GameWindow::writeEdit(const edit::PageEdit& e) {
+    auto report = edit::apply(edit::repositoryRoot(), e, mSourceGuard);
+    for (const auto& warning : report.warnings) ALogger::warn(LOG_TAG) << "edit: " << warning;
+    AString status = "written: " + AString::number(int(report.changed)) + " calls";
+    if (report.changed == 0 && report.warnings.empty()) status = "up to date";
+    if (!report.warnings.empty()) status += ", " + AString::number(int(report.warnings.size())) + " warnings (see log)";
+    if (!report.refused.empty()) {
+        status += ", " + AString::number(int(report.pending.size())) + " wait for the rebuild (Ctrl+F9): out/edit_pending.txt";
+        mRefused.push_back({ .page = editedPage(), .generation = mSourceGuard.generation(), .edit = std::move(report.refused),
+                             .pendingBlock = std::move(report.pendingBlock) });
+    } else if (!report.pending.empty()) {
+        status += ", " + AString::number(int(report.pending.size())) + " NOT written: out/edit_pending.txt";
+    }
+    ALogger::info(LOG_TAG) << "edit: " << status;
+    mGame->setEditStatus(status);
+}
+
+GameWindow::EditedPage GameWindow::editedPage() const {
+    return { .entry = mEntry, .choices = mDirector.position().choices, .page = currentPage() };
+}
+
+void GameWindow::checkSources() {
+    if (!mEdit || mCheckingSources) return;
+    mSourcesCheck = lookForSourcesAhead();
+}
+
+AFuture<> GameWindow::lookForSourcesAhead() {
+    mCheckingSources = true;
+    auto probe = co_await (AUI_THREADPOOL_X[guard = mSourceGuard] { return guard.probe(); });
+    mCheckingSources = false;
+    mSourcesAheadNow = probe.ahead;
+    mSourceGuard.adopt(std::move(probe));   // the baselines: a source someone edits later is written through a line diff
+    showSourcesAhead();
+}
+
+void GameWindow::showSourcesAhead() {
+    const auto& ahead = mSourcesAheadNow;
+    const bool shown = mBuildingStory || !mStoryBuildError.empty() || !ahead.empty();
+    mSourcesAhead->setVisibility(shown ? Visibility::UNREACHABLE : Visibility::GONE);   // drawn, never in the way of a click
+    if (!shown) return;
+    if (mBuildingStory) {
+        mSourcesAheadText->setText(mStoryBuildProgress.empty() ? AString("собираю…") : mStoryBuildProgress);
+        return;
+    }
+    if (!mStoryBuildError.empty()) {
+        mSourcesAheadText->setText("сборка упала: " + mStoryBuildError + " · F9 — ещё раз");
+        return;
+    }
+    AString files = ahead.front().filename();
+    if (ahead.size() > 1) files += " и ещё " + AString::number(int(ahead.size() - 1));
+    mSourcesAheadText->setText(files + " · F9 — пересобрать для hot reload");
+}
+
+namespace {
+/// The last line of the build output as it is: what a terminal would show of it (after the last `\r`), without the
+/// other control characters.
+AOptional<AString> lastLine(const AString& output) {
+    std::string_view s = output.toStdString();
+    while (!s.empty() && (s.back() == '\n' || s.back() == '\r')) s.remove_suffix(1);
+    if (auto nl = s.find_last_of('\n'); nl != std::string_view::npos) s.remove_prefix(nl + 1);
+    if (auto cr = s.find_last_of('\r'); cr != std::string_view::npos) s.remove_prefix(cr + 1);
+    std::string line;
+    std::ranges::copy_if(s, std::back_inserter(line), [](char c) { return static_cast<unsigned char>(c) >= 0x20 && c != 0x7f; });
+    if (line.empty()) return std::nullopt;
+    return AString(line);
+}
+}   // namespace
+
+AFuture<> GameWindow::rebuildStory() {
+    const auto& build = edit::storyBuild();
+    if (!build || mBuildingStory) co_return;
+    mBuildingStory = true;
+    mStoryBuildError = {};
+    mStoryBuildProgress = {};
+    showSourcesAhead();
+    ALogger::info(LOG_TAG) << "edit: F9, building " << build->target << " in " << build->buildDir;
+    // output through a file: no pipe to drain while it compiles; the last run's is gone first, its steps are not these
+    const auto log = build->buildDir / "kn_story_build.log";
+    if (log.isRegularFileExists()) log.removeFile();
+    mStoryBuildTimer = _new<ATimer>(std::chrono::milliseconds(250));
+    connect(mStoryBuildTimer->fired, [this, log] {
+        if (!log.isRegularFileExists()) return;
+        auto progress = lastLine(readTextFile(log));
+        if (!progress || *progress == mStoryBuildProgress) return;
+        mStoryBuildProgress = std::move(*progress);
+        showSourcesAhead();
+    });
+    mStoryBuildTimer->start();
+    struct Run {
+        int code = 0;
+        AString output;
+    };
+    const auto run = co_await (AUI_THREADPOOL_X[build = *build, log] {
+        auto process = AProcess::create({
+            .executable = build.cmake,
+            .args = AProcess::ArgStringList { { "--build", build.buildDir, "--target", build.target } },
+            .stdOutFile = log,
+            .stdErrFile = log,
+        });
+        process->run();
+        const int code = process->waitForExitCode();
+        return Run { .code = code, .output = readTextFile(log) };
+    });
+    mStoryBuildTimer = nullptr;
+    mBuildingStory = false;
+    if (run.code == 0) {
+        ALogger::info(LOG_TAG) << "edit: built, the hot reload links it in";
+    } else {
+        ALogger::warn(LOG_TAG) << "edit: the build failed (" << run.code << "):\n" << run.output;
+        const auto lines = run.output.split('\n');
+        const auto error = std::ranges::find_if(lines, [](const AString& l) { return l.contains("error:"); });
+        mStoryBuildError = error != lines.end() ? *error : "код " + AString::number(run.code);
+        if (auto slash = mStoryBuildError.find("/story/src/story/"); slash != std::string::npos) {
+            mStoryBuildError = mStoryBuildError.substr(slash + 17);   // the path from the act folder on
+        }
+    }
+    showSourcesAhead();
+}
+
+void GameWindow::codeReloaded() {
+    mSourceGuard.rebase();
+    mStoryBuildError = {};
+    checkSources();
+    replayHere();   // shows the page again, and retries what was refused on it
+}
+
+void GameWindow::retryPending() {
+    if (!mEdit || mRefused.empty()) return;
+    const auto here = editedPage();
+    const auto root = edit::repositoryRoot();
+    size_t written = 0, waiting = 0, lost = 0;
+    std::erase_if(mRefused, [&](RefusedEdit& r) {
+        if (r.page != here || r.generation >= mSourceGuard.generation()) return false;
+        const auto remapped = edit::remap(r.edit, mGame->editedPage(), root);
+        if (!remapped) {
+            // the page is not what it was (panels, pictures or texts changed in the code): only by hand now
+            ALogger::warn(LOG_TAG) << "edit: the page changed in the code, the drags stay in out/edit_pending.txt: " << r.pendingBlock;
+            ++lost;
+            return true;
+        }
+        auto report = edit::apply(root, *remapped, mSourceGuard, { .savePending = false });
+        for (const auto& warning : report.warnings) ALogger::warn(LOG_TAG) << "edit (after the reload): " << warning;
+        mGame->adoptEdit(*remapped);
+        if (!report.refused.empty()) {
+            // still ahead of the code (edited again during the build): the next reload
+            r.generation = mSourceGuard.generation();
+            r.edit = std::move(report.refused);
+            ++waiting;
+            return false;
+        }
+        if (report.pending.empty()) {
+            edit::removePending(root, r.pendingBlock);
+            ++written;
+        } else {
+            ++lost;
+        }
+        return true;
+    });
+    if (written + waiting + lost == 0) return;
+    AString status = "after the reload: written " + AString::number(int(written));
+    if (waiting) status += ", " + AString::number(int(waiting)) + " still wait for the rebuild";
+    if (lost) status += ", " + AString::number(int(lost)) + " NOT written: out/edit_pending.txt";
+    ALogger::info(LOG_TAG) << "edit: " << status;
+    mGame->setEditStatus(status);
+}
+
 bool GameWindow::replayHere() {
     if (!inGame()) return false;
     auto future = std::move(mFuture);   // load() forgets the pages ahead
@@ -776,6 +961,7 @@ void GameWindow::handle(StepResult result) {
         // no page turn, no bubble pop: the arrow shows the whole page at once
         mGame->showStatic(completePage().valueOr(mDirector.page()));
         mGame->setEditStatus({});
+        retryPending();
     } else {
         mGame->showPage(mDirector.page(), result.newPage);
     }

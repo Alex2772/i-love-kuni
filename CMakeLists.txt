@@ -49,7 +49,7 @@ aui_link(${PROJECT_NAME} PRIVATE kn_story kn_engine)
 # (src/main.cpp, AHotCodeReload::patchEnd). Not aui_enable_hotswap(kn_story): that would watch from bin/Tests as well.
 if (CMAKE_BUILD_TYPE STREQUAL "Debug" AND AUI_PLATFORM_LINUX)
     file(GENERATE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/HotReload.cpp
-         CONTENT "#include <AUI/Remote/AHotCodeReload.h>\nstatic const bool kn_hot_reload = [] { AHotCodeReload::inst().addFiles(\"$<FILTER:$<TARGET_OBJECTS:kn_story>,INCLUDE,\\.o$>\"); return true; }();\n")
+         CONTENT "#include <AUI/Remote/AHotCodeReload.h>\n#include \"kn/edit/SourceEdit.h\"\nstatic const bool kn_hot_reload = [] {\n    constexpr auto objects = \"$<FILTER:$<TARGET_OBJECTS:kn_story>,INCLUDE,\\.o$>\";\n    AHotCodeReload::inst().addFiles(objects);\n    kn::edit::SourceGuard::registerObjects(\"$<TARGET_PROPERTY:kn_story,SOURCE_DIR>\", objects);   // --edit: a source is as new as its object file\n    kn::edit::registerStoryBuild({ .cmake = \"${CMAKE_COMMAND}\", .buildDir = \"${CMAKE_BINARY_DIR}\", .target = \"kn_story\" });   // --edit: F9\n    return true;\n}();\n")
     target_sources(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated/HotReload.cpp)
     target_compile_definitions(${PROJECT_NAME} PRIVATE KN_HOT_RELOAD=1)
 endif ()

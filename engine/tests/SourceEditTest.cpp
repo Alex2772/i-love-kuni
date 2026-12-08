@@ -381,15 +381,25 @@ TEST(SourceEdit, StaleSourceIsNotWritten) {
     ASSERT_EQ(report.warnings.size(), 1u);
     EXPECT_EQ(read(), original);
 
-    // built after the file: written; then the file is changed by someone else, the next write is refused
+    // built after the file: written; then someone else adds a line above (2026-12-08, 05_beforeparty/08_hood/Hood.cpp: a
+    // scene added by another session): the drags land on the calls where they are now, not on their neighbours
     SourceGuard fresh { file.fileModifyTime() + 10 };
     EXPECT_EQ(apply(root, edit, fresh).changed, 1u);
     EXPECT_EQ(read(), "co_await narrate(\"a\", Point { 0.5f, 0.5f });\nco_await narrate(\"b\", Point { 0.2f, 0.2f });\n");
     const AString shifted = "// a new line\n" + read();
     AFileOutputStream(file) << shifted;
     report = apply(root, PageEdit { .bubbles = { { .origin = "Scene.cpp:1", .at = { 0.7f, 0.7f } } } }, fresh);
-    EXPECT_EQ(report.changed, 0u);
-    EXPECT_EQ(read(), shifted);
+    EXPECT_EQ(report.changed, 1u);
+    EXPECT_EQ(read(), "// a new line\nco_await narrate(\"a\", Point { 0.7f, 0.7f });\nco_await narrate(\"b\", Point { 0.2f, 0.2f });\n");
+    EXPECT_EQ(apply(root, PageEdit { .bubbles = { { .origin = "Scene.cpp:2", .at = { 0.6f, 0.6f } } } }, fresh).changed, 1u);
+    EXPECT_EQ(read(), "// a new line\nco_await narrate(\"a\", Point { 0.7f, 0.7f });\nco_await narrate(\"b\", Point { 0.6f, 0.6f });\n");
+    // the call itself changed: refused, it waits for the rebuild; the other call is still written
+    AFileOutputStream(file) << AString("// a new line\nco_await narrate(\"a\", Point { 0.7f, 0.7f });\nco_await narrate(\"bee\", Point { 0.6f, 0.6f });\n");
+    report = apply(root, PageEdit { .bubbles = { { .origin = "Scene.cpp:2", .at = { 0.1f, 0.1f } }, { .origin = "Scene.cpp:1", .at = { 0.3f, 0.3f } } } }, fresh);
+    EXPECT_EQ(report.changed, 1u);
+    ASSERT_EQ(report.refused.bubbles.size(), 1u);
+    EXPECT_EQ(report.refused.bubbles.front().origin, "Scene.cpp:2");
+    EXPECT_EQ(read(), "// a new line\nco_await narrate(\"a\", Point { 0.3f, 0.3f });\nco_await narrate(\"bee\", Point { 0.6f, 0.6f });\n");
     // its own write is no reason to refuse the next one
     AFileOutputStream(file) << original;
     SourceGuard again { file.fileModifyTime() + 10 };
@@ -598,4 +608,126 @@ TEST(SourceEdit, UnwritableDragGoesToPending) {
     ASSERT_EQ(report.pending.size(), 1u);
     EXPECT_NE(report.warnings.front().find("changed after the build"), std::string::npos) << report.warnings.front();
     EXPECT_EQ(repo.read(), src);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Hot reload (2026-12-08: out/edit_pending.txt grew by the whole page on every drag after a Ctrl+F9): the reloaded code has
+// the lines of the source again, so the guard takes it in, and what it refused before is written then.
+
+/// A source edited after the build is refused until its object file is rebuilt and linked in (SourceGuard::rebase); a
+/// source this editor wrote and someone changed after is written again after the reload.
+TEST(SourceEdit, ReloadLetsTheSourceBeWritten) {
+    const AString src = "co_await narrate(\"a\", Point { 0.1f, 0.1f });\nco_await narrate(\"b\", Point { 0.2f, 0.2f });\n";
+    Repo repo("kn-edit-reload-test", src);
+    const APath object = repo.root.file("Scene.cpp.o");
+    const auto rebuild = [&] { AFileOutputStream(object) << "object";  };   // written after the source: as new as it
+    rebuild();
+    // the binary is from before the source: before a reload the object file rebuilt since is not what runs
+    SourceGuard guard { repo.file.fileModifyTime() - 10, { { repo.file, object } } };
+
+    const PageEdit edit { .bubbles = { { .origin = "Scene.cpp:1", .at = { 0.5f, 0.5f } } } };
+    auto report = apply(repo.root, edit, guard);
+    EXPECT_EQ(report.changed, 0u);
+    ASSERT_EQ(report.refused.bubbles.size(), 1u) << "refused by the guard: retried after the reload";
+    EXPECT_FALSE(report.pendingBlock.empty());
+
+    EXPECT_EQ(guard.ahead(), std::vector<APath> { repo.file }) << "the ⚠ «Исходники изменены» in the corner";
+
+    // the scene is linked in
+    guard.rebase();
+    EXPECT_EQ(guard.generation(), 1u);
+    EXPECT_TRUE(guard.ahead().empty());
+    EXPECT_EQ(apply(repo.root, edit, guard).changed, 1u);
+
+    // a line added above after this editor wrote it: «b», line 2 of the running code, is on line 3 now
+    const AString shifted = "// a new line\n" + repo.read();
+    AFileOutputStream(repo.file) << shifted;
+    EXPECT_EQ(guard.ahead(), std::vector<APath> { repo.file }) << "the code on screen is not the code in the editor";
+    EXPECT_EQ(apply(repo.root, PageEdit { .bubbles = { { .origin = "Scene.cpp:2", .at = { 0.7f, 0.7f } } } }, guard).changed, 1u);
+    EXPECT_NE(repo.read().find("narrate(\"b\", Point { 0.7f, 0.7f })"), std::string::npos) << repo.read();
+    // rebuilt and reloaded: the code has the lines of the file, line 2 is «a»
+    rebuild();
+    guard.rebase();
+    EXPECT_TRUE(guard.ahead().empty());
+    EXPECT_EQ(apply(repo.root, PageEdit { .bubbles = { { .origin = "Scene.cpp:2", .at = { 0.4f, 0.4f } } } }, guard).changed, 1u);
+    EXPECT_NE(repo.read().find("narrate(\"a\", Point { 0.4f, 0.4f })"), std::string::npos) << repo.read();
+}
+
+/// The line diff of the guard: the head and the tail are the same, the middle by the longest common subsequence; a changed
+/// line maps to nothing.
+TEST(SourceEdit, MapLines) {
+    const auto map = mapLines("a\nb\nc\nd\ne", "a\nx\ny\nb\nC\nd\ne");
+    EXPECT_EQ(map.at(1), 1);
+    EXPECT_EQ(map.at(2), 4);
+    EXPECT_EQ(map.at(3), 0) << "changed";
+    EXPECT_EQ(map.at(4), 6);
+    EXPECT_EQ(map.at(5), 7);
+    EXPECT_TRUE(mapLines("a\nb", "a\nb").at(2) == 2);
+    EXPECT_EQ(mapLines("a\nb\nc", "a\nc").at(3), 2) << "a line removed above";
+}
+
+/// What the guard refused is in out/edit_pending.txt at once (the game may crash after the reload) and goes from there
+/// only when it is written; a retry does not add it again; the other blocks stay.
+TEST(SourceEdit, PendingBlockGoesWhenWritten) {
+    const AString src = "co_await narrate(\"a\", Point { 0.1f, 0.1f });\n";
+    Repo repo("kn-edit-pending-block-test", src);
+    SourceGuard stale { repo.file.fileModifyTime() - 10, {} };
+    const PageEdit edit { .bubbles = { { .origin = "Scene.cpp:1", .at = { 0.5f, 0.5f } } } };
+    const auto first = apply(repo.root, edit, stale);
+    const auto second = apply(repo.root, edit, stale);
+    ASSERT_NE(first.pendingBlock, second.pendingBlock);
+    EXPECT_TRUE(apply(repo.root, edit, stale, { .savePending = false }).pendingBlock.empty());
+    EXPECT_EQ(lines(repo.pending()), 4) << repo.pending();
+
+    removePending(repo.root, first.pendingBlock);
+    EXPECT_EQ(repo.pending().find(first.pendingBlock), std::string::npos) << repo.pending();
+    EXPECT_NE(repo.pending().find(second.pendingBlock), std::string::npos) << repo.pending();
+    EXPECT_EQ(lines(repo.pending()), 2) << repo.pending();
+    removePending(repo.root, second.pendingBlock);
+    EXPECT_FALSE(repo.root.file("out").file("edit_pending.txt").isRegularFileExists()) << "nothing left: no file";
+}
+
+namespace {
+Page reloadPage(int line) {
+    Page page;
+    page.panels.push_back(Panel { .rect = { 0, 0, 1, 0.5f }, .bg = "gym", .origin = "Scene.cpp:" + AString::number(line) });
+    page.panels.front().bubbles = {
+        Bubble { .speaker = "kuni", .text = "Привет", .at = Point { 0.2f, 0.2f }, .origin = "Scene.cpp:" + AString::number(line + 1), .seq = 0 },
+        Bubble { .speaker = "papik", .text = "Ага", .at = Point { 0.6f, 0.6f }, .origin = "Scene.cpp:" + AString::number(line + 2), .seq = 1 },
+    };
+    page.cues = { Cue { .id = "door", .seq = 1, .origin = "Scene.cpp:" + AString::number(line + 3) } };
+    return page;
+}
+}   // namespace
+
+/// A drag made on the page of the old build lands on the lines of the reloaded one: the items are found by what they are.
+TEST(SourceEdit, RemapFindsItemsOnTheReloadedPage) {
+    auto old = reloadPage(10);
+    old.panels.front().rect = { 0, 0, 1, 0.6f };
+    old.panels.front().bubbles[1].at = Point { 0.7f, 0.3f };
+    auto edit = pageEditOf(old, { .reshaped = { 0 } });
+    edit.deletions.push_back({ .origin = "Scene.cpp:13", .what = Deletion::Cue { .id = "door", .seq = 1 } });
+
+    const auto fresh = reloadPage(15);   // five lines were added above the scene
+    const auto moved = remap(edit, fresh);
+    ASSERT_TRUE(moved);
+    ASSERT_EQ(moved->panels.size(), 1u);
+    EXPECT_EQ(moved->panels.front().origin, "Scene.cpp:15");
+    EXPECT_FLOAT_EQ(moved->panels.front().rect.h, 0.6f);
+    ASSERT_EQ(moved->bubbles.size(), 2u);
+    EXPECT_EQ(moved->bubbles[1].origin, "Scene.cpp:17");
+    EXPECT_FLOAT_EQ(moved->bubbles[1].at.x, 0.7f);
+    ASSERT_EQ(moved->deletions.size(), 1u);
+    EXPECT_EQ(moved->deletions.front().origin, "Scene.cpp:18");
+
+    // the code changed what the page is: not this page any more, the drag stays in out/edit_pending.txt
+    auto rewritten = fresh;
+    rewritten.panels.front().bubbles[1].text = "Не-а";
+    EXPECT_FALSE(remap(edit, rewritten));
+    auto another = fresh;
+    another.panels.front().bg = "kitchen";
+    EXPECT_FALSE(remap(edit, another));
+    auto more = fresh;
+    more.panels.push_back(fresh.panels.front());
+    EXPECT_FALSE(remap(edit, more));
 }

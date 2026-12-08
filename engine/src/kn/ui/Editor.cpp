@@ -462,7 +462,8 @@ void GameView::editDelete() {
     if (!editable()) return;
     auto& page = mCurrent.page;
     if (mEdit.cue >= 0 && size_t(mEdit.cue) < page.cues.size()) {
-        mEdit.deletions.push_back(page.cues[size_t(mEdit.cue)].origin);
+        const auto& cue = page.cues[size_t(mEdit.cue)];
+        mEdit.deletions.push_back({ .origin = cue.origin, .what = kn::edit::Deletion::Cue { .id = cue.id, .seq = cue.seq } });
         page.cues.erase(page.cues.begin() + mEdit.cue);
         mEdit.cue = -1;
     } else if (mEdit.panel >= 0 && mEdit.bubble >= 0 && size_t(mEdit.panel) < page.panels.size() &&
@@ -470,7 +471,9 @@ void GameView::editDelete() {
         const size_t pi = size_t(mEdit.panel), bi = size_t(mEdit.bubble);
         editFreeze();   // the rest keep the places they have now
         auto& p = page.panels[pi];
-        mEdit.deletions.push_back(p.bubbles[bi].origin);
+        const auto& b = p.bubbles[bi];
+        mEdit.deletions.push_back({ .origin = b.origin,
+                                    .what = kn::edit::Deletion::Box { .panel = pi, .seq = b.seq, .speaker = b.speaker, .text = b.text } });
         p.bubbles.erase(p.bubbles.begin() + std::ptrdiff_t(bi));
         // indexes after the removed one moved: the outlines of this panel are made again
         std::erase_if(mCurrent.layouts, [&](const auto& kv) { return kv.first.first == pi; });
@@ -1008,6 +1011,54 @@ void GameView::editDrag(glm::vec2 pos, bool snap) {
         b.width = w;
     }
     editInvalidate(pi, mEdit.drag == EditState::Drag::MOVE ? -2 : int(bi));
+}
+
+void GameView::adoptEdit(const kn::edit::PageEdit& edit) {
+    auto& page = mCurrent.page;
+    if (page.panels.size() != edit.panelCount) return;
+    for (const auto& p : edit.panels) {
+        auto& panel = page.panels[p.panel];
+        if (p.reshaped) {
+            panel.rect = p.rect;
+            panel.quad = p.quad;
+        }
+        if (p.focus) panel.focus = *p.focus;
+        if (p.zoom) panel.zoom = *p.zoom;
+    }
+    for (const auto& sc : edit.screens) {
+        auto& panel = page.panels[sc.panel];
+        if (sc.corners) panel.screenCorners = sc.corners;
+        else panel.screenArea = sc.area;
+    }
+    auto box = [&](size_t pi, size_t seq) -> AOptional<std::vector<kn::Bubble>::iterator> {
+        auto& bubbles = page.panels[pi].bubbles;
+        auto it = std::ranges::find(bubbles, seq, &kn::Bubble::seq);
+        if (it == bubbles.end()) return std::nullopt;
+        return it;
+    };
+    for (const auto& e : edit.bubbles) {
+        auto it = box(e.panel, e.seq);
+        if (!it) continue;
+        auto& b = **it;
+        b.at = e.at;
+        b.width = e.width;
+        if (e.kind) b.kind = *e.kind;
+        b.target = e.target;
+        b.noTail = e.noTail;
+        b.tailAt = e.tailAt;
+        if (e.join) b.join = *e.join;
+    }
+    for (const auto& d : edit.deletions) {
+        if (const auto* what = std::get_if<kn::edit::Deletion::Box>(&d.what)) {
+            if (auto it = box(what->panel, what->seq)) page.panels[what->panel].bubbles.erase(*it);
+            continue;
+        }
+        const auto& cue = std::get<kn::edit::Deletion::Cue>(d.what);
+        std::erase_if(page.cues, [&](const kn::Cue& c) { return c.id == cue.id && c.seq == cue.seq; });
+    }
+    mCurrent.layouts.clear();
+    mBubbleAnims.clear();
+    redraw();
 }
 
 void GameView::editCommit() {

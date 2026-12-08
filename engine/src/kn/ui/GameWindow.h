@@ -163,6 +163,9 @@ public:
     /// Replays the story to where the reader is (the same click, the same choices), with the pages ahead kept: the code
     /// of the scenes changed under the running game (hot code reload, src/main.cpp). False outside a game.
     bool replayHere();
+    /// A hot reload linked rebuilt scenes in (src/main.cpp): `--edit` may write their sources again (SourceGuard::rebase),
+    /// the page is replayed with the new code, and the drags refused before the reload are written (retryPending).
+    void codeReloaded();
     /// Back to `to` by `go`: when that passes a choice and the playthrough is in no manual slot, asks first whether to
     /// save it (another choice there would leave it nowhere); `stay` is the «Отмена».
     void confirmRollback(const Position& to, std::function<void()> go, std::function<void()> stay);
@@ -238,6 +241,18 @@ private:
     _<ui::PauseSky> mMenuSky;    // under every screen opened from the main menu (its own sky, ui::MENU_SKY); the screens only darken it
     _<ui::PauseSky> mPauseSky;   // under every screen of the game menu while its loop plays (Audio::pause)
     _<ui::Veil> mVeil;            // the black of throughBlack, over everything
+    _<AView> mSourcesAhead;       // `--edit`: ⚠ in the corner, a story source changed under the running game (hot reload builds)
+    _<ALabel> mSourcesAheadText;
+    _<ATimer> mSourcesTimer;
+    bool mCheckingSources = false;     // a check is on the thread pool: ~250 stats, too long for the UI thread
+    AOptional<AFuture<>> mSourcesCheck;
+    AOptional<AFuture<>> mStoryBuildJob;
+    bool mBuildingStory = false;
+    AString mStoryBuildProgress;       // the last line of the build output: «[3/7] Building CXX object …»
+    _<ATimer> mStoryBuildTimer;        // reads the build log while it runs
+    AString mStoryBuildError;          // the first error of the last failed F9 build; empty = none
+    std::vector<APath> mSourcesAheadNow;
+    /// Shows ⚠ while a story source is ahead of the running code (SourceGuard::ahead): rebuild for the hot reload.
     _<AViewContainer> mAside;     // the buttons beside a gesture (Option::gesture): under the page, the page stays live
     _<AViewContainer> mSkipSlot;  // the «Пропуск» button of the strip (empty before the first ending)
     _<AViewContainer> mMenuSlot;  // the «Меню» button of the strip: made again when the language changes
@@ -278,6 +293,31 @@ private:
         auto self = AProcess::self();
         return self ? self->getPathToExecutable().fileModifyTime() : time_t {};
     }() };
+    /// Which page of which playthrough a refused drag was made on: it is retried on that page only.
+    struct EditedPage {
+        AString entry;
+        std::vector<ChoiceRecord> choices;
+        size_t page = 0;
+        bool operator==(const EditedPage&) const = default;
+    };
+    [[nodiscard]] EditedPage editedPage() const;
+    /// A drag the guard refused (the source was ahead of the running code): saved in out/edit_pending.txt at once (a
+    /// crash after the reload loses nothing) and written after the next reload, then its block is removed from there.
+    struct RefusedEdit {
+        EditedPage page;
+        size_t generation = 0;   // SourceGuard::generation() when it was refused: retried after a later one
+        edit::PageEdit edit;
+        AString pendingBlock;
+    };
+    std::vector<RefusedEdit> mRefused;
+    void writeEdit(const edit::PageEdit& e);
+    /// Writes the refused drags of the page on screen, if a reload came after them.
+    void retryPending();
+    void checkSources();
+    AFuture<> lookForSourcesAhead();
+    void showSourcesAhead();
+    /// `--edit`: F9 rebuilds the story (edit::storyBuild), the hot reload links it in (codeReloaded).
+    AFuture<> rebuildStory();
     /// The page the reader is on as it is when read to the end (a scratch replay): what `--edit` shows.
     [[nodiscard]] AOptional<Page> completePage() const;
 

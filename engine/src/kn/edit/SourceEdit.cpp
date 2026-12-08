@@ -1258,7 +1258,7 @@ AOptional<Origin> parseOrigin(const AString& origin) {
 }   // namespace
 
 PageEdit pageEditOf(const Page& page, const Touched& touched, const APath& root) {
-    PageEdit edit;
+    PageEdit edit { .panelCount = page.panels.size() };
     for (size_t pi = 0; pi < page.panels.size(); ++pi) {
         const auto& p = page.panels[pi];
         if (p.vn) continue;
@@ -1267,6 +1267,8 @@ PageEdit pageEditOf(const Page& page, const Touched& touched, const APath& root)
         if (!p.origin.empty() && (framed || reshaped)) {
             PanelEdit pe {
                 .origin = p.origin,
+                .panel = pi,
+                .bg = p.bg,
                 .rect = p.rect,
                 .quad = p.quad,
                 .reshaped = reshaped,
@@ -1289,24 +1291,188 @@ PageEdit pageEditOf(const Page& page, const Touched& touched, const APath& root)
             edit.panels.push_back(std::move(pe));
         }
         if ((p.screenArea || p.screenCorners) && !p.screenOrigin.empty()) {
-            edit.screens.push_back({ p.screenOrigin, p.screenArea.valueOr(Rect {}), p.screenCorners });
+            edit.screens.push_back({ .origin = p.screenOrigin, .panel = pi, .area = p.screenArea.valueOr(Rect {}), .corners = p.screenCorners });
         }
         for (const auto& b : p.bubbles) {
             if (b.origin.empty() || !b.at) continue;
-            edit.bubbles.push_back({ b.origin, *b.at, b.width, b.kind, b.target, b.noTail, b.tailAt, b.join, b.storyAt });
+            edit.bubbles.push_back({ .origin = b.origin, .at = *b.at, .width = b.width, .kind = b.kind, .target = b.target,
+                                     .noTail = b.noTail, .tailAt = b.tailAt, .join = b.join, .storyAt = b.storyAt,
+                                     .panel = pi, .seq = b.seq, .speaker = b.speaker, .text = b.text });
         }
     }
     return edit;
 }
 
-AOptional<AString> SourceGuard::refusal(const APath& path, const AString& text) const {
-    if (auto it = mWritten.find(path); it != mWritten.end()) {
-        if (it->second == text) return std::nullopt;
-        return AString("changed since --edit wrote it (another session or the IDE): rebuild and reopen, the lines moved");
-    }
-    if (path.fileModifyTime() > mBuiltAt) return AString("changed after the build: rebuild and reopen, the lines moved");
-    return std::nullopt;
+SourceGuard::SourceGuard(time_t builtAt, std::map<APath, APath> objects) : mBuiltAt(builtAt), mObjects(std::move(objects)) {
+    takeObjectTimes();
 }
+
+void SourceGuard::takeObjectTimes() {
+    mCompiled.clear();
+    for (const auto& [source, object] : mObjects) {
+        if (!object.isRegularFileExists()) continue;
+        // before the first reload the binary is what runs: an object file rebuilt and not linked yet is not
+        const auto written = object.fileModifyTime();
+        mCompiled[source] = mGeneration == 0 ? std::min(written, mBuiltAt) : written;
+    }
+}
+
+void SourceGuard::rebase() {
+    ++mGeneration;
+    mFramed.clear();   // keyed by the old lines; the code gives the frames now
+    takeObjectTimes();
+    // a source compiled as it is has the lines of its text now (the baseline comes again from it); one still newer than
+    // its object file was not rebuilt and keeps its baseline (a source outside `objects`: rebuilt as far as the guard knows)
+    std::erase_if(mBaseline, [&](const auto& entry) {
+        const auto now = mCompiled.find(entry.first);
+        return now == mCompiled.end() || !entry.first.isRegularFileExists() || entry.first.fileModifyTime() <= now->second;
+    });
+}
+
+SourceGuard::Probe SourceGuard::probe() const {
+    Probe probe { .generation = mGeneration };
+    for (const auto& [source, object] : mObjects) {
+        if (!source.isRegularFileExists()) continue;
+        const auto modified = source.fileModifyTime();
+        const bool newer = modified > builtAt(source);
+        if (auto it = mBaseline.find(source); it != mBaseline.end()) {
+            if (modified >= builtAt(source) && readText(source) != *it->second) probe.ahead.push_back(source);
+            continue;
+        }
+        if (newer) {
+            probe.ahead.push_back(source);
+            continue;
+        }
+        // as compiled: its text is the baseline, if nobody writes it while it is read
+        auto text = readText(source);
+        if (text && source.fileModifyTime() == modified) probe.baselines[source] = _new<const AString>(std::move(*text));
+    }
+    return probe;
+}
+
+void SourceGuard::adopt(Probe probe) {
+    if (probe.generation != mGeneration) return;
+    for (auto& [source, text] : probe.baselines) mBaseline.try_emplace(source, std::move(text));
+}
+
+namespace {
+
+std::vector<std::string_view> splitLines(std::string_view s) {
+    std::vector<std::string_view> lines;
+    for (size_t start = 0;;) {
+        const auto end = s.find('\n', start);
+        lines.push_back(s.substr(start, end == std::string_view::npos ? std::string_view::npos : end - start));
+        if (end == std::string_view::npos) return lines;
+        start = end + 1;
+    }
+}
+
+}   // namespace
+
+LineMap mapLines(std::string_view from, std::string_view to) {
+    const auto a = splitLines(from), b = splitLines(to);
+    std::vector<int> map(a.size(), 0);
+    // the common head and tail first: an edit is one place, the rest is the same
+    size_t head = 0;
+    while (head < a.size() && head < b.size() && a[head] == b[head]) {
+        map[head] = int(head) + 1;
+        ++head;
+    }
+    size_t tail = 0;
+    while (tail < a.size() - head && tail < b.size() - head && a[a.size() - 1 - tail] == b[b.size() - 1 - tail]) {
+        map[a.size() - 1 - tail] = int(b.size() - tail);
+        ++tail;
+    }
+    // the middle: the longest common subsequence (a big rewrite of a big file is left unmatched: refused, not guessed)
+    const size_t n = a.size() - head - tail, m = b.size() - head - tail;
+    constexpr size_t MAX_CELLS = 4'000'000;
+    if (n == 0 || m == 0 || (n + 1) * (m + 1) > MAX_CELLS) return LineMap(std::move(map));
+    std::vector<uint32_t> lcs((n + 1) * (m + 1), 0);
+    const auto at = [&](size_t i, size_t j) -> uint32_t& { return lcs[i * (m + 1) + j]; };
+    for (size_t i = n; i-- > 0;) {
+        for (size_t j = m; j-- > 0;) {
+            at(i, j) = a[head + i] == b[head + j] ? at(i + 1, j + 1) + 1 : std::max(at(i + 1, j), at(i, j + 1));
+        }
+    }
+    for (size_t i = 0, j = 0; i < n && j < m;) {
+        if (a[head + i] == b[head + j]) {
+            map[head + i] = int(head + j) + 1;
+            ++i;
+            ++j;
+        } else if (at(i + 1, j) >= at(i, j + 1)) {
+            ++i;
+        } else {
+            ++j;
+        }
+    }
+    return LineMap(std::move(map));
+}
+
+time_t SourceGuard::builtAt(const APath& path) const {
+    if (auto it = mCompiled.find(path); it != mCompiled.end()) return it->second;
+    return mBuiltAt;
+}
+
+std::variant<LineMap, AString> SourceGuard::lines(const APath& path, const AString& text) const {
+    if (auto it = mBaseline.find(path); it != mBaseline.end()) {
+        if (*it->second == text) return LineMap {};
+        return mapLines(std::string_view(*it->second), std::string_view(text));
+    }
+    if (path.fileModifyTime() > builtAt(path)) return AString("changed after the build: F9 rebuilds, it is written after the reload");
+    return LineMap {};
+}
+
+void SourceGuard::seen(const APath& path, const AString& text) {
+    mBaseline.try_emplace(path, _new<const AString>(text));
+}
+
+void SourceGuard::wrote(const APath& path, const AString& text, const LineMap& lines) {
+    auto it = mBaseline.find(path);
+    if (it == mBaseline.end() || lines.identity()) {
+        mBaseline[path] = _new<const AString>(text);
+        return;
+    }
+    // the baseline keeps its lines (the running code's), each with the text its line has now
+    const auto now = splitLines(text);
+    const auto old = splitLines(*it->second);
+    std::string base;
+    for (size_t i = 0; i < old.size(); ++i) {
+        const int line = lines.at(int(i) + 1);
+        base += line > 0 && size_t(line) <= now.size() ? now[size_t(line) - 1] : old[i];
+        if (i + 1 < old.size()) base += '\n';
+    }
+    it->second = _new<const AString>(std::move(base));
+}
+
+namespace {
+std::map<APath, APath>& objectRegistry() {
+    static std::map<APath, APath> registry;
+    return registry;
+}
+}   // namespace
+
+void SourceGuard::registerObjects(AStringView sourceDir, AStringView objects) {
+    // ".../build/story/CMakeFiles/kn_story.dir/./src/story/00_prologue/Iter1.cpp.o" -> "<sourceDir>/src/story/00_prologue/Iter1.cpp"
+    for (const auto& object : AString(objects).split(';')) {
+        const auto dir = object.find(".dir/");
+        if (dir == std::string::npos || !object.endsWith(".o")) continue;
+        AString relative = object.substr(dir + 5, object.length() - dir - 5 - 2);
+        while (relative.startsWith("./")) relative = relative.substr(2);
+        objectRegistry()[APath(sourceDir).file(relative)] = APath(object);
+    }
+}
+
+const std::map<APath, APath>& SourceGuard::registeredObjects() { return objectRegistry(); }
+
+namespace {
+AOptional<StoryBuild>& storyBuildSlot() {
+    static AOptional<StoryBuild> build;
+    return build;
+}
+}   // namespace
+
+void registerStoryBuild(StoryBuild build) { storyBuildSlot() = std::move(build); }
+const AOptional<StoryBuild>& storyBuild() { return storyBuildSlot(); }
 
 AOptional<Framing> SourceGuard::framed(const AString& key) const {
     if (auto it = mFramed.find(key); it != mFramed.end()) return it->second;
@@ -1321,19 +1487,33 @@ public:
     Workspace(const APath& root, SourceGuard& guard) : mRoot(root), mGuard(guard) {}
 
     std::map<AString, std::string> texts;   // file -> its text as changed so far
+    bool guardRefused = false;              // a load was refused by the guard since this was reset (the source is ahead of the code)
 
     /// Loads `file`; why it can't be changed if it can't.
     AOptional<AString> load(const AString& file) {
         if (texts.contains(file)) return std::nullopt;
-        if (auto it = mRefused.find(file); it != mRefused.end()) return it->second;
+        if (auto it = mRefused.find(file); it != mRefused.end()) {
+            guardRefused = guardRefused || mByGuard.contains(file);
+            return it->second;
+        }
         const auto path = mRoot / file;
         auto text = readText(path);
         if (!text) return mRefused[file] = "can't read " + file;
-        if (auto why = mGuard.refusal(path, *text)) return mRefused[file] = file + ": not written, " + *why;
+        auto lines = mGuard.lines(path, *text);
+        if (const auto* why = std::get_if<AString>(&lines)) {
+            mByGuard.insert(file);
+            guardRefused = true;
+            return mRefused[file] = file + ": not written, " + *why;
+        }
+        auto& map = mLines[file] = std::get<LineMap>(std::move(lines));
+        if (map.identity()) mGuard.seen(path, *text);
         mOriginal[file] = *text;
         texts[file] = std::move(*text);
         return std::nullopt;
     }
+
+    /// The line `line` of the running code has in the loaded `file` now (LineMap); 0 = it was changed itself.
+    [[nodiscard]] int line(const AString& file, int line) const { return mLines.at(file).at(line); }
 
     /// A reader for the Resolver: the current text, or nothing if the file can't be changed.
     TextSource source() {
@@ -1354,7 +1534,7 @@ public:
             const auto path = mRoot / file;
             try {
                 AFileOutputStream(path) << AString(text);
-                mGuard.wrote(path, AString(text));
+                mGuard.wrote(path, AString(text), mLines.at(file));
             } catch (const AException& e) {
                 warnings.push_back("can't write " + file + ": " + e.getMessage());
             }
@@ -1367,7 +1547,14 @@ private:
     SourceGuard& mGuard;
     std::map<AString, std::string> mOriginal;
     std::map<AString, AString> mRefused;
+    std::set<AString> mByGuard;   // the refused files the guard refused
+    std::map<AString, LineMap> mLines;   // loaded file -> where the lines of the running code are in it
 };
+
+/// Why a line of the running code can't be written: someone changed that line itself.
+AString lineChanged(const AString& where) {
+    return where + ": this very line was changed under --edit (another session or the IDE): F9 rebuilds, it is written after the reload";
+}
 
 /// The fields of a panel the author changed.
 enum class Field { SHAPE, FOCUS, ZOOM };
@@ -1492,9 +1679,39 @@ AString panelKey(const PanelEdit& p) {
     return p.origin + "|" + (p.callers.empty() ? AString {} : p.callers.front().where()) + "|" + AString::number(p.sceneOrdinal);
 }
 
+/// `p` with the lines of the running code moved to where they are in the sources now (LineMap). The error: its panel()
+/// line or its retouch was changed itself (ws.guardRefused: worth retrying after the reload).
+std::variant<PanelEdit, AString> movedPanel(Workspace& ws, PanelEdit p) {
+    const auto move = [&](AString& origin) -> AOptional<AString> {
+        const auto o = parseOrigin(origin);
+        if (!o) return std::nullopt;
+        if (auto e = ws.load(o->file)) return e;
+        const int line = ws.line(o->file, o->line);
+        if (line == 0) {
+            ws.guardRefused = true;
+            return lineChanged(origin);
+        }
+        origin = o->file + ":" + AString::number(line);
+        return std::nullopt;
+    };
+    if (auto e = move(p.origin)) return *e;
+    if (auto e = move(p.retouchOrigin)) return *e;
+    for (size_t i = 0; i < p.callers.size(); ++i) {
+        auto& site = p.callers[i];
+        const int line = ws.load(site.file) ? 0 : ws.line(site.file, site.line);
+        if (line == 0) {
+            p.callers.resize(i);   // the calls from there on are not known any more
+            break;
+        }
+        site.line = line;
+    }
+    return p;
+}
+
 /// Writes one dragged panel: the literals of its panel() line, the branch of a ternary, the argument of the helper's
 /// call, or a retouch at that call. The error says what is left and what to do.
-AOptional<AString> writePanel(Workspace& ws, const PanelEdit& p, SourceGuard& guard) {
+/// `key`: panelKey of the panel as the running code has it (its lines do not move with the source).
+AOptional<AString> writePanel(Workspace& ws, const PanelEdit& p, SourceGuard& guard, const AString& key) {
     std::set<Field> fields;
     if (p.reshaped) fields.insert(Field::SHAPE);
     if (p.focus) fields.insert(Field::FOCUS);
@@ -1504,7 +1721,7 @@ AOptional<AString> writePanel(Workspace& ws, const PanelEdit& p, SourceGuard& gu
     const auto o = parseOrigin(p.origin);
     if (!o) return "no source position";
     if (auto e = ws.load(o->file)) return e;
-    const auto old = p.story ? AOptional<Framing>(guard.framed(panelKey(p)).valueOr(*p.story)) : std::nullopt;
+    const auto old = p.story ? AOptional<Framing>(guard.framed(key).valueOr(*p.story)) : std::nullopt;
 
     // 1. the literals of the panel() line, as they always were
     std::set<Field> computed;
@@ -1592,29 +1809,38 @@ AString describe(const PanelEdit& p) {
     return s;
 }
 
-/// Appends what could not be written to `root`/out/edit_pending.txt: the author's drags are never lost.
-void savePending(const APath& root, const std::vector<AString>& lines) {
-    if (lines.empty()) return;
+APath pendingFile(const APath& root) { return root / "out" / "edit_pending.txt"; }
+
+/// Appends what could not be written to `root`/out/edit_pending.txt: the author's drags are never lost (a crash after a
+/// reload included). Returns the header of the block (removePending); empty if nothing was saved.
+AString savePending(const APath& root, const std::vector<AString>& lines) {
+    if (lines.empty()) return {};
+    static size_t counter = 0;
     try {
-        const auto dir = root / "out";
-        dir.makeDirs();
-        const auto file = dir / "edit_pending.txt";
+        const auto file = pendingFile(root);
+        file.parent().makeDirs();
         AString text = readText(file).valueOr("");
         const auto now = std::time(nullptr);
         std::array<char, 32> stamp {};
         std::strftime(stamp.data(), stamp.size(), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
-        text += "# " + AString(stamp.data()) + "\n";
+        // the block is removed by its header: unique within the process, and the process by its start
+        static const auto session = now;
+        const AString header = "# {} [{}.{}]"_format(stamp.data(), session, ++counter);
+        text += header + "\n";
         for (const auto& l : lines) text += l + "\n";
         AFileOutputStream(file) << text;
+        return header;
     } catch (const AException& e) {
         ALogger::warn(LOG_TAG) << "can't save out/edit_pending.txt: " << e;
+        return {};
     }
 }
 
 }   // namespace
 
-ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard) {
+ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard, ApplyOptions options) {
     ApplyReport report;
+    report.refused.panelCount = edit.panelCount;
     Workspace ws(root, guard);
     auto fail = [&](const AString& where, const AString& what, const AString& why) {
         report.warnings.push_back(where + ": " + why + " — " + what);
@@ -1623,9 +1849,18 @@ ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard) {
 
     for (const auto& p : edit.panels) {
         const auto before = ws.texts;
-        if (auto e = writePanel(ws, p, guard)) {
+        ws.guardRefused = false;
+        auto moved = movedPanel(ws, p);
+        if (const auto* why = std::get_if<AString>(&moved)) {
+            ws.texts = before;
+            fail(p.origin, describe(p), *why);
+            if (ws.guardRefused) report.refused.panels.push_back(p);
+            continue;
+        }
+        if (auto e = writePanel(ws, std::get<PanelEdit>(moved), guard, panelKey(p))) {
             ws.texts = before;   // nothing half-written
             fail(p.origin, describe(p), *e);
+            if (ws.guardRefused) report.refused.panels.push_back(p);
             continue;
         }
         const bool changed = std::ranges::any_of(ws.texts, [&](const auto& entry) {
@@ -1647,26 +1882,29 @@ ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard) {
         AString origin;
         std::function<AOptional<AString>(const AString&, int)> rewrite;
         AString what;
+        std::function<void(PageEdit&)> keep;   // puts the item into ApplyReport::refused
     };
     std::vector<Job> jobs;
     for (const auto& sc : edit.screens) {
         if (sc.corners) {
             jobs.push_back({ sc.origin, [q = *sc.corners](const AString& s, int line) { return rewriteScreenCorners(s, line, q); },
-                             "screenCorners(" + quadLiteral(*sc.corners) + ")" });
+                             "screenCorners(" + quadLiteral(*sc.corners) + ")", [sc](PageEdit& e) { e.screens.push_back(sc); } });
             continue;
         }
         jobs.push_back({ sc.origin, [a = sc.area](const AString& s, int line) { return rewriteScreenArea(s, line, a); },
-                         "screenArea(" + rectLiteral(sc.area) + ")" });
+                         "screenArea(" + rectLiteral(sc.area) + ")", [sc](PageEdit& e) { e.screens.push_back(sc); } });
     }
     for (const auto& b : edit.bubbles) {
         jobs.push_back({ b.origin, [b](const AString& s, int line) { return rewriteBubble(s, line, b); },
                          "bubble at " + pointLiteral(b.at) + (b.width ? " width " + formatCoordinate(*b.width) : AString {}) +
                              (b.tailAt ? " tailAt " + pointLiteral(*b.tailAt) : AString {}) + (b.target.empty() ? AString {} : " target " + b.target) +
-                             (b.noTail ? " noTail" : "") + (b.join && *b.join ? " join" : "") });
+                             (b.noTail ? " noTail" : "") + (b.join && *b.join ? " join" : ""),
+                         [b](PageEdit& e) { e.bubbles.push_back(b); } });
     }
     // the last: the lines stay in place, but a call that was moved and removed is not worth two rewrites
-    for (const auto& origin : edit.deletions) {
-        jobs.push_back({ origin, [](const AString& s, int line) { return rewriteDelete(s, line); }, "delete" });
+    for (const auto& d : edit.deletions) {
+        jobs.push_back({ d.origin, [](const AString& s, int line) { return rewriteDelete(s, line); }, "delete",
+                         [d](PageEdit& e) { e.deletions.push_back(d); } });
     }
     std::map<AString, AString> seen;   // origin -> what was written, to catch two items sharing a source line
     for (const auto& job : jobs) {
@@ -1679,12 +1917,20 @@ ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard) {
             report.warnings.push_back(job.origin + ": drawn by one line of code several times (a loop or a helper), the last position wins");
         }
         seen[job.origin] = job.what;
+        ws.guardRefused = false;
         if (auto e = ws.load(o->file)) {
             fail(job.origin, job.what, *e);
+            if (ws.guardRefused) job.keep(report.refused);
+            continue;
+        }
+        const int line = ws.line(o->file, o->line);
+        if (line == 0) {
+            fail(job.origin, job.what, lineChanged(job.origin));
+            job.keep(report.refused);
             continue;
         }
         auto& text = ws.texts.at(o->file);
-        auto next = job.rewrite(AString(text), o->line);
+        auto next = job.rewrite(AString(text), line);
         if (!next) {
             fail(job.origin, job.what, "can't hardcode it here (the value is computed, or the line is not that call): write it by hand");
             continue;
@@ -1696,8 +1942,110 @@ ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard) {
     }
 
     for (auto& w : ws.commit()) report.warnings.push_back(std::move(w));
-    savePending(root, report.pending);
+    if (options.savePending) report.pendingBlock = savePending(root, report.pending);
     return report;
+}
+
+void removePending(const APath& root, AStringView block) {
+    if (block.empty()) return;
+    const auto file = pendingFile(root);
+    const auto text = readText(file);
+    if (!text) return;
+    // the block: its header line and the lines up to the next header
+    AString kept;
+    bool inBlock = false;
+    for (const auto& line : text->split('\n')) {
+        if (line.startsWith("# ")) inBlock = line == block;
+        if (inBlock || line.empty()) continue;
+        kept += line + "\n";
+    }
+    try {
+        if (kept.empty()) file.removeFile();
+        else AFileOutputStream(file) << kept;
+    } catch (const AException& e) {
+        ALogger::warn(LOG_TAG) << "can't update out/edit_pending.txt: " << e;
+    }
+}
+
+namespace {
+
+/// The text box of `fresh` that is `who` (the same panel, speaker and text; the nearest in the reading order of those).
+template <typename Who>
+AOptional<Bubble> findBox(const Page& fresh, const Who& who) {
+    if (who.panel >= fresh.panels.size()) return std::nullopt;
+    const auto distance = [&](const Bubble& x) { return x.seq > who.seq ? x.seq - who.seq : who.seq - x.seq; };
+    AOptional<Bubble> best;
+    for (const auto& b : fresh.panels[who.panel].bubbles) {
+        if (b.speaker != who.speaker || b.text != who.text || b.origin.empty()) continue;
+        if (!best || distance(b) < distance(*best)) best = b;
+    }
+    return best;
+}
+
+}   // namespace
+
+AOptional<PageEdit> remap(const PageEdit& edit, const Page& fresh, const APath& root) {
+    if (fresh.panels.size() != edit.panelCount) return std::nullopt;
+    PageEdit out { .panelCount = edit.panelCount };
+
+    // panels: the author's frame on the fresh panel, then the edit of it as pageEditOf makes it (callers, story, origin)
+    if (!edit.panels.empty()) {
+        Page page = fresh;
+        Touched touched;
+        for (const auto& p : edit.panels) {
+            if (p.panel >= page.panels.size() || page.panels[p.panel].bg != p.bg) return std::nullopt;
+            auto& panel = page.panels[p.panel];
+            if (p.reshaped) {
+                panel.rect = p.rect;
+                panel.quad = p.quad;
+                touched.reshaped.insert(p.panel);
+            }
+            if (p.focus || p.zoom) {
+                panel.focus = p.focus.valueOr(panel.focus);
+                panel.zoom = p.zoom.valueOr(panel.zoom);
+                touched.framed.insert(p.panel);
+            }
+        }
+        out.panels = pageEditOf(page, touched, root).panels;
+        if (out.panels.size() != edit.panels.size()) return std::nullopt;
+        // pageEditOf takes the frame of a reframed panel whole: keep what the author did not touch empty as it was
+        for (auto& p : out.panels) {
+            const auto was = std::ranges::find(edit.panels, p.panel, &PanelEdit::panel);
+            p.focus = was->focus;
+            p.zoom = was->zoom;
+        }
+    }
+    for (const auto& sc : edit.screens) {
+        if (sc.panel >= fresh.panels.size() || fresh.panels[sc.panel].screenOrigin.empty()) return std::nullopt;
+        auto moved = sc;
+        moved.origin = fresh.panels[sc.panel].screenOrigin;
+        out.screens.push_back(std::move(moved));
+    }
+    for (const auto& b : edit.bubbles) {
+        const auto box = findBox(fresh, b);
+        if (!box) return std::nullopt;
+        auto moved = b;
+        moved.origin = box->origin;
+        moved.storyAt = box->storyAt;
+        moved.seq = box->seq;
+        out.bubbles.push_back(std::move(moved));
+    }
+    for (const auto& d : edit.deletions) {
+        const auto origin = std::visit(
+            [&]<typename T>(const T& what) -> AString {
+                if constexpr (std::is_same_v<T, Deletion::Box>) {
+                    const auto box = findBox(fresh, what);
+                    return box ? box->origin : AString {};
+                } else {
+                    const auto cue = std::ranges::find_if(fresh.cues, [&](const Cue& c) { return c.id == what.id && c.seq == what.seq; });
+                    return cue == fresh.cues.end() ? AString {} : cue->origin;
+                }
+            },
+            d.what);
+        if (origin.empty()) return std::nullopt;
+        out.deletions.push_back({ .origin = origin, .what = d.what });
+    }
+    return out;
 }
 
 }   // namespace kn::edit

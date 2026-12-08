@@ -12,6 +12,10 @@
 // call of the helper (Panel::callers), or, when nothing there is a literal, a Retouch at that call
 // (`meiChat(...); retouch({ ... });`, `co_await publish(...).retouch({ ... })`). A drag that can't be written anywhere goes
 // to out/edit_pending.txt with its values, never lost.
+//
+// A hot reload (AHotCodeReload) links a rebuilt scene into the running game: its lines are the ones of the source again.
+// SourceGuard::rebase() takes that in, and a drag the guard refused before (the source was ahead of the code) is written
+// again from out/edit_pending.txt by remap(): its items are found on the replayed page by what they are, not by their lines.
 
 #include <AUI/Common/AOptional.h>
 #include <AUI/Common/AString.h>
@@ -20,6 +24,7 @@
 #include <ctime>
 #include <map>
 #include <set>
+#include <variant>
 #include <vector>
 
 #include "kn/Page.h"
@@ -29,6 +34,8 @@ namespace kn::edit {
 
 struct PanelEdit {
     AString origin;   // "story/src/story/01_meeting/01_rain/Bell.cpp:47"
+    size_t panel = 0;   // its index on the page (remap)
+    AString bg;         // its picture: remap checks it is the same panel
     Rect rect;
     Quad quad;   // a polygon panel: `.quad = { { 0, 0 }, ... }`, written only when it is not a rectangle
     AOptional<Point> focus;   // the picture was panned (Alt + drag): `.focus = { x, y }`; empty = leave the call as it is
@@ -51,12 +58,34 @@ struct BubbleEdit {
     AOptional<Point> tailAt;      // the tail points at this place of the panel (panel fractions)
     AOptional<bool> join;         // merged into the previous box of the panel (`.join = true`); empty = leave the call as it is
     AOptional<Point> storyAt;     // `at` as the code gave it (Bubble::storyAt): a computed `.at` is written by it (a ternary)
+    // what the box is, for remap: its panel, its place in the reading order, who says what
+    size_t panel = 0;
+    size_t seq = 0;
+    AString speaker;
+    AString text;
 };
 
 struct ScreenEdit {
     AString origin;   // the first screen() of the panel
+    size_t panel = 0;   // the index of the panel on the page (remap)
     Rect area;        // fractions of the image
     AOptional<Quad> corners;   // set by its corners (fractions of the image): written instead of `area`
+};
+
+/// A text box or a sound call the author commented out (Del), and what it was on the page (remap).
+struct Deletion {
+    struct Box {
+        size_t panel = 0;
+        size_t seq = 0;
+        AString speaker;
+        AString text;
+    };
+    struct Cue {
+        AString id;
+        size_t seq = 0;
+    };
+    AString origin;
+    std::variant<Box, Cue> what;
 };
 
 /// Everything on a page that `--edit` hardcodes: any change turns the whole page into manual positioning.
@@ -64,7 +93,10 @@ struct PageEdit {
     std::vector<PanelEdit> panels;
     std::vector<BubbleEdit> bubbles;
     std::vector<ScreenEdit> screens;
-    std::vector<AString> deletions;   // origins of text boxes and sound calls the author commented out (Del)
+    std::vector<Deletion> deletions;
+    size_t panelCount = 0;   // panels on the page (remap: a page of another shape is not this page)
+
+    [[nodiscard]] bool empty() const { return panels.empty() && bubbles.empty() && screens.empty() && deletions.empty(); }
 };
 
 /// The repository root of this build: derived from the path of this file (Debug builds only).
@@ -116,20 +148,73 @@ struct ApplyReport {
     size_t changed = 0;                // calls whose text changed
     std::vector<AString> warnings;     // what could not be written
     std::vector<AString> pending;      // the drags that could not be written, as appended to out/edit_pending.txt
+    PageEdit refused;                  // the items the guard refused (the source is ahead of the code): written again after a reload
+    AString pendingBlock;              // the header of the block appended to out/edit_pending.txt (removePending); empty = none
 };
+
+/// Where the lines the running code knows (std::source_location) are in a source as it is now.
+class LineMap {
+public:
+    LineMap() = default;   // the same lines
+    explicit LineMap(std::vector<int> to) : mTo(std::move(to)) {}
+
+    /// The line `line` of the running code has now; 0 = it was changed or removed (someone edited that call itself).
+    [[nodiscard]] int at(int line) const {
+        if (mTo.empty()) return line;
+        return line >= 1 && size_t(line) <= mTo.size() ? mTo[size_t(line) - 1] : 0;
+    }
+    [[nodiscard]] bool identity() const noexcept { return mTo.empty(); }
+
+private:
+    std::vector<int> mTo;   // mTo[line - 1]: the line now; empty = the same lines
+};
+
+/// The lines of `from` in `to` (a line diff: the longest common subsequence): a line that is not in `to` unchanged is 0.
+[[nodiscard]] LineMap mapLines(std::string_view from, std::string_view to);
 
 /// The lines `--edit` writes to are the ones the running build recorded (std::source_location): a source changed after the
 /// build (another session, the IDE) has its calls on other lines, and a write lands on the neighbours (2026-12-01: an
 /// agent added a line to 02_world/05_second_week/NikaWatch.cpp under a running editor, and five calls below it got the values of the next
-/// call). A file is written only while it is as the build saw it, or as this editor last wrote it.
+/// call). So the guard keeps the baseline of each source: its text with the lines the running code knows (as compiled,
+/// with what this editor wrote since: a rewrite keeps the lines). A source changed by someone else is written through a
+/// line diff against it (2026-12-08: another session added a scene above the bubbles the author was dragging in
+/// 05_beforeparty/08_hood/Hood.cpp); only a changed line itself, or a source changed before the guard saw it, waits for
+/// the rebuild (F9).
 class SourceGuard {
 public:
     /// `builtAt`: when the running binary was linked; a file modified later is newer than its line numbers.
-    explicit SourceGuard(time_t builtAt) : mBuiltAt(builtAt) {}
+    /// `objects`: source -> its object file, for the sources a hot reload links in again (registerObjects).
+    explicit SourceGuard(time_t builtAt, std::map<APath, APath> objects = registeredObjects());
 
-    /// Why `path` with its current `text` must not be written now; empty if it may.
-    [[nodiscard]] AOptional<AString> refusal(const APath& path, const AString& text) const;
-    void wrote(const APath& path, AString text) { mWritten[path] = std::move(text); }
+    /// Where the lines of the running code are in `path` with its current `text`; the error says why it can't be written.
+    [[nodiscard]] std::variant<LineMap, AString> lines(const APath& path, const AString& text) const;
+    /// `path` was read with the same lines (LineMap::identity): its text is the baseline from now on, if there was none.
+    void seen(const APath& path, const AString& text);
+    /// This editor wrote `text` to `path`, read with `lines`: the baseline takes the lines it changed.
+    void wrote(const APath& path, const AString& text, const LineMap& lines);
+
+    /// A hot reload linked the rebuilt object files in: a source is as new as its object file now, and the baseline of a
+    /// rebuilt one is gone (the code has the lines of the source again).
+    void rebase();
+
+    /// What the guard learns off the UI thread (~250 sources): the sources ahead of the running code, and the baselines
+    /// of the sources it had none of, read while they are still as compiled.
+    struct Probe {
+        std::vector<APath> ahead;   // edited after their object file was linked in, not by this editor: F9 links them in
+        std::map<APath, _<const AString>> baselines;
+        size_t generation = 0;      // a reload since makes its baselines stale: adopt() drops them
+    };
+    [[nodiscard]] Probe probe() const;
+    void adopt(Probe probe);
+    [[nodiscard]] std::vector<APath> ahead() const { return probe().ahead; }
+
+    /// How many reloads it has taken in: a refused drag is worth retrying only after one.
+    [[nodiscard]] size_t generation() const noexcept { return mGeneration; }
+
+    /// The object files of the story (generated by CMakeLists.txt for the hot reload): `sourceDir` is the directory of
+    /// the target, `objects` its `$<TARGET_OBJECTS>` separated by `;`.
+    static void registerObjects(AStringView sourceDir, AStringView objects);
+    [[nodiscard]] static const std::map<APath, APath>& registeredObjects();
 
     /// The frame this editor last wrote for a panel (`key`: its origin and call): the source has it now, not what the
     /// running build computed (Panel::story), so the next drag of it finds its branch by this.
@@ -137,14 +222,46 @@ public:
     void framed(const AString& key, Framing f) { mFramed[key] = f; }
 
 private:
+    /// When the code of `path` running now was compiled.
+    [[nodiscard]] time_t builtAt(const APath& path) const;
+    void takeObjectTimes();
+
     time_t mBuiltAt;
-    std::map<APath, AString> mWritten;   // what this editor last wrote, by file
+    std::map<APath, APath> mObjects;     // source -> object file
+    std::map<APath, time_t> mCompiled;   // source -> when its object file running now was written
+    size_t mGeneration = 0;
+    std::map<APath, _<const AString>> mBaseline;   // the text with the lines the running code knows, by file (shared: probe() copies the guard)
     std::map<AString, Framing> mFramed;
+};
+
+/// How a hot reload build rebuilds the story (CMakeLists.txt): `cmake --build <buildDir> --target <target>`. Its object
+/// files are rewritten, and AHotCodeReload links them into the running game. `--edit`: F9.
+struct StoryBuild {
+    APath cmake;
+    APath buildDir;
+    AString target;
+};
+void registerStoryBuild(StoryBuild build);
+/// Empty outside a hot reload build.
+[[nodiscard]] const AOptional<StoryBuild>& storyBuild();
+
+struct ApplyOptions {
+    bool savePending = true;   // append what is not written to out/edit_pending.txt (a retry has its block there already)
 };
 
 /// Applies the edit to the files under `root` (the repository). Origins are paths relative to it. A file the guard
 /// refuses is left as it is, with a warning. Whatever is not written is appended to `root`/out/edit_pending.txt.
-ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard);
+ApplyReport apply(const APath& root, const PageEdit& edit, SourceGuard& guard, ApplyOptions options = {});
+
+/// Removes a block appended by apply() (ApplyReport::pendingBlock) from `root`/out/edit_pending.txt, once it is written;
+/// the file goes when nothing is left in it.
+void removePending(const APath& root, AStringView block);
+
+/// `edit` (made on a page of an older build) for `fresh`, the same page replayed by the reloaded code: every item gets the
+/// origin, the call stack and the code values it has now. Empty if the page is not the same any more (another number of
+/// panels, another picture, a text box that is not there).
+/// `root`: where the files of the stack frames of Panel::callers are looked up.
+[[nodiscard]] AOptional<PageEdit> remap(const PageEdit& edit, const Page& fresh, const APath& root = repositoryRoot());
 
 
 }   // namespace kn::edit

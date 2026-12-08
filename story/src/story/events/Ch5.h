@@ -243,8 +243,11 @@ using NikaCheck = std::variant<CheckHonest, CheckExact, CheckBluff>;
 
 // 5.9 the end of her call: «приезжай как-нибудь». The first time he is offered the move (the real one is ch7: after the
 // guest trip, «Переехать» and both bosses); the button runs away from the cursor (kn::runaway). He thinks «херовая идея»
-// either way. Nothing later counts it: the ch7 runaway and the bosses are the breaks (2026-12-03, Q2 of the ch7 refactor)
-struct MoveLater {};   // «Посмотрим.»
+// either way. The ch7 runaway and the bosses are the breaks (2026-12-03, Q2 of the ch7 refactor); only her ch11 call
+// remembers which answer he gave (Moment::PAPIK_TOLD_NIKA_LETS_SEE)
+struct MoveLater {   // «Посмотрим.» (ch11 Nika's call quotes it: «только не говори опять «посмотрим»», 05_one_shirt/Nika.cpp)
+    static constexpr Moment moment = Moment::PAPIK_TOLD_NIKA_LETS_SEE;
+};
 struct MoveYes {};     // «А если я перееду к тебе?»
 using NikaMove = std::variant<MoveLater, MoveYes>;
 

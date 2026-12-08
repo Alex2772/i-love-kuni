@@ -274,6 +274,7 @@ enum class Moment {
     NIKA_OFFERED_TO_WHISPER_HER_SIZE_TO_PAPIK,          // edge day, Nika's route: «могу сказать. на ушко.» (EdgeDay.cpp nikaSize; Moscow metro «а кто мне размер на ушко обещал?», MoscowVisit.cpp metroFlirt)
     PAPIK_SAID_HE_HAS_A_HOME_GYM,                       // ch5 «Подкол»: «у меня дома качалка.» (Wedding.cpp gymJab; Gym.cpp wednesdayHome «ту самую домашнюю качалку»)
     PAPIK_TOLD_YARA_HE_IS_A_CODER,                      // ch8 after «Ты правильно сделала»: «я точно не программист.» (Workshop.cpp aboutHim; the edge day «ты ж кодер», EdgeDay.cpp yaraFlea)
+    PAPIK_TOLD_NIKA_LETS_SEE,                           // ch7 «приезжай как-нибудь» — «Посмотрим.» (04_care/Nika.cpp; ch11 her «только не говори опять «посмотрим»», 05_one_shirt/Nika.cpp)
 };
 
 /**

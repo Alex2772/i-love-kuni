@@ -82,8 +82,14 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
     // the tail level to her face on the laptop, not down to the cat (wave s) or the keyboard (full-w5-H p16, both readers)
     co_await nika(Say { .text = "слушай. приезжай на пару дней.", .at = Point { 0.8f, 0.2f }, .tailAt = Point { 0.6125f, 0.1625f } });
     // every line tailed to her face on the laptop (w3 H#4: the last one had no tail and «приезжай» was asked «чья?»)
-    co_await nika(Say { .text = L.notes.has(Note::NIKA_COME) ? "только не говори опять «посмотрим»" : "я серьёзно. я устала писать «как-нибудь».",
-                        .at = Point { 0.7f, 0.7f }, .join = true, .tailAt = Point { 0.7875f, 0.1875f } });
+    // he noted «зовёт приехать» (Note::NIKA_COME): she reminds him of his answer to her «приезжай как-нибудь» in ch7
+    // (02_world/04_care/Nika.cpp): «Посмотрим.» (Moment::PAPIK_TOLD_NIKA_LETS_SEE), or his runaway «А если я перееду к тебе?»
+    const AStringView again = [&] {
+        KN_IF(!L.notes.has(Note::NIKA_COME)) return AStringView("я серьёзно. я устала писать «как-нибудь».");
+        KN_IF(L.moments.has(Moment::PAPIK_TOLD_NIKA_LETS_SEE)) return AStringView("только не говори опять «посмотрим»");
+        return AStringView("ты сам тогда про переезд спрашивал. вот и посмотришь, как тут.");
+    }();
+    co_await nika(Say { .text = again, .at = Point { 0.7f, 0.7f }, .join = true, .tailAt = Point { 0.7875f, 0.1875f } });
     panel({ .rect = { 0, 0.77f, 1, 0.23f }, .bg = img::one_shirt::nika_call_flat_sad_close, .focus = { 0.5247f, 0.387f }, .zoom = 1.3652f });
     co_await nika(Say { .text = "не «как-нибудь». просто приезжай.", .at = Point { 0.8f, 0.5f }, .tailAt = Point { 0.6f, 0.4375f } });
 
@@ -176,5 +182,22 @@ KN_SANDBOX(c7_nika_visit) {
 
 KN_SANDBOX(c7_nika_none) {
     story::Ledger L;
+    co_await story::c7NikaVisit(L);
+}
+
+// he noted «зовёт приехать» and in ch7 answered her «приезжай как-нибудь» with «Посмотрим.»
+KN_SANDBOX(c7_nika_visit_lets_see) {
+    story::Ledger L;
+    L.bonds.papikBondToNika = 6;
+    L.notes.add(story::Note::NIKA_COME);
+    L.apply(story::ch5::MoveLater {});
+    co_await story::c7NikaVisit(L);
+}
+
+// … and with the runaway «А если я перееду к тебе?»
+KN_SANDBOX(c7_nika_visit_move) {
+    story::Ledger L;
+    L.bonds.papikBondToNika = 6;
+    L.notes.add(story::Note::NIKA_COME);
     co_await story::c7NikaVisit(L);
 }

@@ -181,6 +181,7 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
         { .text = "«А если я перееду к тебе?»", .pick = ch5::MoveYes {} },
     }, { .text = "«А если я перееду к тебе?»", .dodges = 2 });
     if (std::holds_alternative<ch5::MoveLater>(move)) {
+        // ch5::MoveLater raised Moment::PAPIK_TOLD_NIKA_LETS_SEE → 05_one_shirt/Nika.cpp: «только не говори опять «посмотрим»»
         co_await papik(Say { .text = "Посмотрим.", .at = Point { 0.6f, 0.125f }, .width = 0.575f, .tailAt = Point { 0.6125f, 0.2875f } });   // on the window over his head, off his face: beside it the short frame made it a letter column (NARROW)
         co_await narrate("Она отключается первой.", Point { 0.5f, 0.92f }, 0.9f);   // wide on the desk edge: the narrow one broke «отключа-ется» and lay on his arm (w31 c p116)   // one line along the bottom: in the short frame (she read his message) the narrow box ran up onto «Посмотрим.» in English and off the bottom; bottom-left on his sleeve, off his hands (w13 c)
         co_return check;

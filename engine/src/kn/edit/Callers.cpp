@@ -6,6 +6,7 @@
 #include <cctype>
 #include <map>
 #include <mutex>
+#include <unordered_map>
 
 #include "kn/Scene.h"
 #include "SourceText.h"
@@ -115,7 +116,14 @@ AString repoPath(AStringView path) {
     return AString(file);
 }
 
-AString originOf(const std::source_location& where) { return repoPath(where.file_name()) + ":" + AString::number(int(where.line())); }
+AString originOf(const std::source_location& where) {
+    // every text box and panel of a playthrough asks: the path of a file is cut once (file_name() is a literal of the
+    // binary, its address names the file)
+    thread_local std::unordered_map<const char*, AString> files;
+    auto [it, fresh] = files.try_emplace(where.file_name());
+    if (fresh) it->second = repoPath(where.file_name()) + ":";
+    return it->second + AString::number(int(where.line()));
+}
 
 void recordCallers(bool on) noexcept { gRecord = on; }
 bool recordingCallers() noexcept { return gRecord; }

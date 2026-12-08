@@ -68,17 +68,18 @@ Scene<> garageMessage(const Ch7Result& ch7) {
 /// She quit: the workshop by day, the shutter up, her first order on the bench; her life after the jump in daylight.
 Scene<> garageDay(const Ch7Result& ch7) {
     page(Transition::FADE);
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::coop_day, .focus = { 0.5f, 0.5f } });
-    co_await irina(Say { .text = "о! живой!", .kind = BubbleKind::SHOUT, .at = Point { 0.84f, 0.15f }, .tailAt = Point { 0.64f, 0.45f } });
-    co_await irina(Say { .text = "заходи. только на бак не дыши.", .at = Point { 0.56f, 0.12f }, .join = true, .width = 0.22f, .tailAt = Point { 0.84f, 0.15f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::tank_day, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0.475f, 0, 0.525f, 0.5f }, .bg = img::hood::coop_day, .focus = { 0.5f, 0.5f } });
+    co_await irina(Say { .text = "о! живой!", .kind = BubbleKind::SHOUT, .at = Point { 0.55f, 0.1587f }, .tailAt = Point { 0.8125f, 0.3375f } });
+    co_await irina(Say { .text = "заходи. только на бак не дыши.", .at = Point { 0.425f, 0.825f }, .join = true, .width = 0.375f, .tailAt = Point { 0.7375f, 0.425f } });
+    panel({ .rect = { 0, 0, 0.475f, 0.5f }, .bg = img::hood::tank_intro, .focus = { 0.3496f, 0.4577f }, .zoom = 1.219f });
+    co_await beat();
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::tank_day, .focus = { 0.5f, 0.45f } });
     sound("airbrush");
-    co_await sfx("пшш", Point { 0.52f, 0.58f });
+    co_await sfx("пшш", Point { 0.45f, 0.2f });
     // the question top right over his head, her answer far lower left: nobody reads it first
     co_await papik(Say { .text = "это чьё?", .at = Point { 0.9f, 0.08f }, .tailAt = Point { 0.83f, 0.25f } });
-    co_await irina(Say { .text = "дяди Коли с соседнего ряда.", .at = Point { 0.17f, 0.66f }, .width = 0.24f, .tailAt = Point { 0.3f, 0.52f } });
-    co_await irina(Say { .text = "мой первый заказ.", .at = Point { 0.14f, 0.92f }, .join = true, .width = 0.22f, .tailAt = Point { 0.17f, 0.66f } });
+    co_await irina(Say { .text = "дяди Коли с соседнего ряда.", .at = Point { 0.175f, 0.6f }, .width = 0.24f, .tailAt = Point { 0.2375f, 0.4125f } });
+    co_await irina(Say { .text = "мой первый заказ.", .at = Point { 0.14f, 0.9f }, .join = true, .width = 0.22f, .tailAt = Point { 0.175f, 0.6f } });
 
     page();
     panel({ .rect = { 0.3f, 0, 0.7f, 0.3f }, .bg = img::hood::tank_close, .focus = { 0.5f, 0.5f } });

@@ -127,7 +127,7 @@ Scene<> garageTalk(Garage garage) {
     const auto lines = [&]() -> Lines {
         switch (garage) {
             case Garage::HERS:
-                return { "гараж мой. с понедельника.", "Валера ключ отдал и сказал: «не спали».", "и как?",
+                return { "гараж мой. с понедельника.", "Валера ключ отдал и сказал: «не сожги только».", "и как?",
                          "страшно. первый заказ — бак от «Ижа». дед принёс.", "сказал: как у него в молодости был. я неделю к нему подойти боюсь." };
             case Garage::THINKING:
                 return { "я Валере так и не позвонила.", "мама каждый вечер: «восстановление — до пятнадцатого».", "а ты?",
@@ -139,50 +139,44 @@ Scene<> garageTalk(Garage garage) {
     // a wide strip: she starts, the time stretches on the bench
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::gym::talk_bench, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = AString(lines.open), .at = Point { 0.55f, 0.25f }, .width = 0.26f, .tailAt = Point { 0.36f, 0.5f } });   // over the window between them, the tail to her on the left
-    co_await yara(Say { .text = AString(lines.more), .at = Point { 0.5f, 0.825f }, .join = true, .width = 0.5f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await yara(Say { .text = AString(lines.more), .at = Point { 0.45f, 0.8f }, .join = true, .width = 0.4f, .tailAt = Point { 0.5375f, 0.2625f } });
     // his short question: a tall narrow panel, his answer-listener; her answer is the wide one left of it
-    panel({ .rect = { 0.64f, 0.38f, 0.36f, 0.62f }, .bg = img::gym::talk_papik, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0.64f, 0.38f, 0.36f, 0.62f }, .bg = img::gym::talk_papik_ask, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = AString(lines.ask), .at = Point { 0.525f, 0.675f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.5375f } });
     panel({ .rect = { 0, 0.38f, 0.64f, 0.62f }, .bg = img::gym::talk_yara, .focus = { 0.4f, 0.45f } });
-    co_await yara(Say { .text = AString(lines.answer), .at = Point { 0.8f, 0.33f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.46f } });
-    co_await yara(Say { .text = AString(lines.answerMore), .at = Point { 0.8f, 0.74f }, .join = true, .width = 0.4f, .tailAt = Point { 0.8f, 0.33f } });
+    co_await yara(Say { .text = AString(lines.answer), .at = Point { 0.8f, 0.275f }, .width = 0.4f, .tailAt = Point { 0.525f, 0.3375f } });
+    co_await yara(Say { .text = AString(lines.answerMore), .at = Point { 0.675f, 0.725f }, .join = true, .width = 0.4f, .tailAt = Point { 0.8f, 0.275f } });
 }
 
-/// ⭐ «рассказать честно»: home, work, and the program he talks to most; she does not laugh. «а сейчас?» — «сейчас — тут».
+/// ⭐ «рассказать честно»: «рутину — заменят», his own program was made not for work but to have someone to talk to;
+/// «с людьми разучился»; she: «со мной вроде получается». Continues the page of «скажи честно — заменят?» (its lower half).
 Scene<> honest() {
-    page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::talk_papik, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "работаю из дома. программист. неделями не выхожу.", .at = Point { 0.84f, 0.15f }, .width = 0.28f, .tailAt = Point { 0.64f, 0.3f } });
-    co_await papik(Say { .text = "а последние месяцы больше всего говорю с программой.", .at = Point { 0.84f, 0.58f }, .join = true, .width = 0.28f, .tailAt = Point { 0.84f, 0.15f } });
-    co_await papik(Say { .text = "сам написал.", .at = Point { 0.6f, 0.86f }, .join = true, .width = 0.18f, .tailAt = Point { 0.84f, 0.58f } });
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::gym::talk_yara, .focus = { 0.4f, 0.45f } });
-    co_await yara(Say { .text = "с нейронкой?", .at = Point { 0.72f, 0.1f }, .width = 0.5f, .tailAt = Point { 0.56f, 0.34f } });
-    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::gym::talk_papik, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "…с ней.", .at = Point { 0.25f, 0.88f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.5f } });   // low, apart: it takes him a moment
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::talk_papik, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "рутину — заменят.", .at = Point { 0.86f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.64f, 0.3f } });
+    co_await papik(Say { .text = "а свою я вообще не для работы сделал.", .at = Point { 0.7f, 0.52f }, .join = true, .width = 0.24f, .tailAt = Point { 0.86f, 0.15f } });
+    co_await papik(Say { .text = "чтоб было с кем поговорить.", .at = Point { 0.5f, 0.82f }, .join = true, .width = 0.24f, .tailAt = Point { 0.7f, 0.52f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::talk_yara_soft, .focus = { 0.5f, 0.45f } });
-    co_await yara(Say { .text = "ну. мой компрессор тоже со мной разговаривает.", .at = Point { 0.82f, 0.15f }, .width = 0.28f, .tailAt = Point { 0.5f, 0.3f } });
-    co_await yara(Say { .text = "матом.", .at = Point { 0.84f, 0.55f }, .join = true, .width = 0.14f, .tailAt = Point { 0.82f, 0.15f } });
-    co_await yara(Say { .text = "а сейчас ты где? тут или там?", .at = Point { 0.16f, 0.72f }, .width = 0.24f, .tailAt = Point { 0.33f, 0.45f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::talk_bench, .focus = { 0.5f, 0.5f } });
-    co_await papik(Say { .text = "сейчас — тут.", .at = Point { 0.86f, 0.12f }, .width = 0.18f, .tailAt = Point { 0.8f, 0.28f } });
-    co_await papik(Say { .text = "жму штангу с девушкой, которая сильнее меня.", .at = Point { 0.52f, 0.45f }, .join = true, .width = 0.26f, .tailAt = Point { 0.86f, 0.12f } });
-    co_await yara(Say { .text = "и тебе нравится.", .at = Point { 0.14f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.26f, 0.45f } });   // not a question
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::gym::talk_yara, .focus = { 0.4f, 0.45f } });
+    co_await yara(Say { .text = "и как? получается?", .at = Point { 0.72f, 0.12f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.34f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::gym::talk_papik_wry, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "с ней — да.", .at = Point { 0.17f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.3f, 0.42f } });
+    co_await papik(Say { .text = "с людьми разучился.", .at = Point { 0.28f, 0.86f }, .join = true, .width = 0.34f, .tailAt = Point { 0.17f, 0.14f } });   // low, apart: it takes him a moment
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::talk_yara_soft, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "ну.", .at = Point { 0.7f, 0.16f }, .width = 0.14f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await yara(Say { .text = "со мной вроде получается.", .at = Point { 0.6f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.7f, 0.16f } });
 }
 
-/// «да ничего интересного»: she hears the door close and does not push.
+/// «давай без работы»: she hears the door close and does not push. Continues the page of «скажи честно — заменят?».
 Scene<> shrug() {
-    page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::talk_papik, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "да ничего интересного.", .at = Point { 0.84f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.64f, 0.3f } });
-    co_await papik(Say { .text = "работа. дом.", .at = Point { 0.84f, 0.55f }, .join = true, .width = 0.18f, .tailAt = Point { 0.84f, 0.15f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::gym::talk_yara_away, .focus = { 0.5f, 0.45f } });
-    co_await yara(Say { .text = "угу. «ничего интересного» в семь утра в качалку не ходит.", .at = Point { 0.82f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.5f, 0.3f } });
-    co_await yara(Say { .text = "ладно. не хочешь — не говори. ещё подход.", .at = Point { 0.16f, 0.75f }, .width = 0.26f, .tailAt = Point { 0.33f, 0.45f } });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::gym::talk_papik_wry, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "давай без работы.", .at = Point { 0.2f, 0.75f }, .width = 0.28f, .tailAt = Point { 0.4f, 0.4875f } });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::gym::talk_yara_away, .focus = { 0.5f, 0.45f } });
+    co_await yara(Say { .text = "угу.", .at = Point { 0.825f, 0.125f }, .width = 0.2f, .tailAt = Point { 0.6875f, 0.2875f } });
+    co_await yara(Say { .text = "ладно. ещё подход.", .at = Point { 0.7676f, 0.85f }, .join = true, .width = 0.3f, .tailAt = Point { 0.6375f, 0.6625f } });
 }
 
-/// Her mum, the law school, what she wants; then «а ты?» and his answer.
+/// Her mum and the law school (the author's text), then she turns to him: «ты ж их делаешь. скажи честно — заменят?»
 Scene<> realTalk(Ledger& L) {
     page();
     // wide strip: she looks away, the family part
@@ -190,26 +184,22 @@ Scene<> realTalk(Ledger& L) {
     co_await yara(Say { .text = "мама юрист. бабушка юрист.", .at = Point { 0.82f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.5f, 0.35f } });
     co_await yara(Say { .text = "я с третьего курса ушла. посреди сессии.", .at = Point { 0.8f, 0.72f }, .join = true, .width = 0.26f, .tailAt = Point { 0.82f, 0.2f } });
     // a small «почему?» on the right, a silent beat of her hands on the left (the pause before the answer)
-    panel({ .rect = { 0.62f, 0.33f, 0.38f, 0.27f }, .bg = img::gym::talk_papik, .focus = { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "почему?", .at = Point { 0.72f, 0.14f }, .width = 0.5f, .tailAt = Point { 0.5f, 0.3f } });
-    panel({ .rect = { 0, 0.33f, 0.62f, 0.27f }, .bg = img::gym::talk_yara_away, .focus = { 0.6f, 0.78f }, .zoom = 2.2f, .ignoreValidationErrors = true });
-    // her answer in a wide strip below
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::gym::talk_yara, .focus = { 0.4f, 0.45f } });
-    co_await yara(Say { .text = "там всё можно переписать. поправка, апелляция.", .at = Point { 0.75f, 0.14f }, .width = 0.4f, .tailAt = Point { 0.56f, 0.34f } });
-    co_await yara(Say { .text = "а краска на металле — легла, значит, легла.", .at = Point { 0.3f, 0.8f }, .join = true, .width = 0.44f, .tailAt = Point { 0.75f, 0.14f } });
+    panel({ .rect = { 0.62f, 0.33f, 0.38f, 0.27f }, .bg = img::gym::talk_papik_ask, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "почему?", .at = Point { 0.3f, 0.8f }, .width = 0.5f, .tailAt = Point { 0.425f, 0.5f } });
+    panel({ .rect = { 0, 0.33f, 0.62f, 0.27f }, .bg = img::gym::talk_yara_away, .focus = { 0.5712f, 0.5515f }, .zoom = 1.8048f, .ignoreValidationErrors = true });
+    // her answer in a wide strip below: narrow boxes, the second under the first with a short tail
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::gym::talk_yara, .focus = { 0.4253f, 0.3598f }, .zoom = 1.8112f });
+    co_await yara(Say { .text = "ИИшки заменят юристов года через два. А маляра - нет.", .at = Point { 0.825f, 0.3347f }, .width = 0.24f, .tailAt = Point { 0.56f, 0.34f } });
+    co_await yara(Say { .text = "там руки нужны.", .at = Point { 0.7f, 0.82f }, .join = true, .width = 0.2f, .tailAt = Point { 0.82f, 0.3f } });
 
+    // she turns to him: the top half of the page, honest()/shrug() continue in its lower half
     page();
-    // her wish: the bench, a wide right panel; his listening face a tall narrow one left of it (the pause)
-    panel({ .rect = { 0.3f, 0, 0.7f, 0.42f }, .bg = img::gym::talk_bench, .focus = { 0.5f, 0.5f } });
-    co_await yara(Say { .text = "хочу, чтоб лет через пять мимо проехал байк. мой.", .at = Point { 0.52f, 0.17f }, .width = 0.36f, .tailAt = Point { 0.36f, 0.4f } });
-    co_await yara(Say { .text = "и никто не знал, что мой. а я знала.", .at = Point { 0.5f, 0.72f }, .join = true, .width = 0.34f, .tailAt = Point { 0.52f, 0.17f } });
-    panel({ .rect = { 0, 0, 0.3f, 0.42f }, .bg = img::gym::talk_papik, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
-    panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::gym::talk_yara_soft, .focus = { 0.5f, 0.45f } });
-    co_await yara(Say { .text = "а ты?", .at = Point { 0.82f, 0.15f }, .tailAt = Point { 0.56f, 0.34f } });
-    co_await yara(Say { .text = "ты вообще чем живёшь?", .at = Point { 0.82f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.82f, 0.15f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::talk_yara_soft, .focus = { 0.3326f, 0.3715f }, .zoom = 1.3458f });
+    co_await yara(Say { .text = "слушай. ты ж их делаешь.", .at = Point { 0.82f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.56f, 0.34f } });
+    co_await yara(Say { .text = "скажи честно — заменят?", .at = Point { 0.82f, 0.5f }, .join = true, .width = 0.22f, .tailAt = Point { 0.82f, 0.15f } });
     const auto talk = co_await choose<ch7::GymTalk>(L, {
         { .text = "рассказать честно", .pick = ch7::GymHonest {} },
-        { .text = "«да ничего интересного»", .pick = ch7::GymShrug {} },
+        { .text = "«давай без работы»", .pick = ch7::GymShrug {} },
     });
     co_await match(talk, [](ch7::GymHonest) { return honest(); }, [](ch7::GymShrug) { return shrug(); });
 }

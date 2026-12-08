@@ -151,11 +151,11 @@ struct GymHalfYear {   // «полгода»: he signs up for her mornings, a st
 };
 struct GymOneOff {};   // «разовое»: a polite guest, a tourist («как знаешь», dry); no bond for a promise not given
 using GymPass = std::variant<GymHalfYear, GymOneOff>;
-// Wednesday, between the sets: her garage, her mum and the law school, then «а ты? ты вообще чем живёшь?»
-struct GymHonest {   // «работаю из дома… больше всего говорю с программой. сам написал»: he says it to somebody alive
-    static constexpr Delta delta { .papikOpenToWorld = +1 };
+// Wednesday, between the sets: her garage, her mum and the law school, then «слушай. ты ж их делаешь. скажи честно — заменят?»
+struct GymHonest {   // «рутину — заменят, а свою я не для работы сделал, чтоб было с кем поговорить»: she opened up (mum, law, AI), he opens up in return
+    static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
 };
-struct GymShrug { static constexpr Delta delta { .papikBondToKuni = +1 }; };   // keeps her to himself: no stranger hears about «the program»   // «да ничего интересного»: she looks away, «ладно. ещё подход»
+struct GymShrug { static constexpr Delta delta { .papikBondToYara = -1 }; };   // «давай без работы»: he shuts the door on her, she answers cold «угу. ладно. ещё подход»
 using GymTalk = std::variant<GymHonest, GymShrug>;
 
 // 7.5 «Яра: гараж» — a call, not a visit (only if he went to the workshop and talked to her: ch4.workshop() and

@@ -105,18 +105,23 @@ Scene<> topic() {
 
 /// The parents call while she paints, and this time she picks up (Kuni's idea, the author's lines, 2026-11-23): Irina
 /// makes her, without turning round, and then lets her off. Hard, but she did it; her next calls she may decline again.
-Scene<> parentsCall() {
-    page();
+/// top > 0: the call continues the page the caller has filled down to `top` (the not-talked road: the wide corner frame
+/// above it, no half-empty page); the two frames share what is left
+Scene<> parentsCall(float top = 0) {
+    if (top == 0) {
+        page();
+    }
+    const float rest = 1 - top;
     // the phone lies on the table in the front of irina_paint_back, Irina at the hood with her back to it
-    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::workshop::irina_paint_back, .focus = { 0.4f, 0.6f } });
+    panel({ .rect = { 0, top, 1, rest * 0.35f }, .bg = img::workshop::irina_paint_back, .focus = { 0.4f, 0.6f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.375f, 0.675f });
     co_await narrate("На столе жужжит телефон Яры. «Родители». Она не берёт.", Point { 0.2f, 0.2438f }, 0.3f);
     // her push, from the hood: the boxes down the booth on the left, she is on the right
-    panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::workshop::irina_paint_back, .focus = { 0.66f, 0.4f }, .zoom = 1.3f });
+    panel({ .rect = { 0, top + rest * 0.35f, 1, rest * 0.65f }, .bg = img::workshop::irina_paint_back, .focus = { 0.66f, 0.4f }, .zoom = 1.3f });
     // her back to the phone is the frame (was «Ирина не оборачивается.», full-w1)
-    co_await irina(Say { .text = "Трубку возьми, а то я им отвечу", .at = Point { 0.25f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.4375f, 0.4125f } });
-    co_await irina(Say { .text = "и скажу, что ты уже открываешь свой бизнес :D", .at = Point { 0.1925f, 0.575f }, .join = true, .width = 0.325f, .tailAt = Point { 0.25f, 0.3f } });
+    co_await irina(Say { .text = "Трубку возьми, а то я им отвечу", .at = Point { 0.25f, top > 0 ? 0.2f : 0.3f }, .width = 0.3f, .tailAt = Point { 0.4375f, top > 0 ? 0.35f : 0.4125f } });
+    co_await irina(Say { .text = "и скажу, что ты уже открываешь свой бизнес :D", .at = Point { top > 0 ? 0.24f : 0.1925f, top > 0 ? 0.74f : 0.575f }, .join = true, .width = top > 0 ? 0.44f : 0.325f, .tailAt = Point { 0.25f, top > 0 ? 0.2f : 0.3f } });
 
     page();
     // she answers: monosyllables with her mother, the phone at her ear (yara_phone)
@@ -183,7 +188,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     // without the talk he is not at her table: the wide frame has Yara alone in her corner and Irina near him (ch4 workshop),
     // not workshop_yara with him leaning over her helmet
     const auto talked = KN_WHY(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = talked ? img::care::workshop_yara : img::workshop::workshop, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, talked ? 0.4f : 0.5f }, .bg = talked ? img::care::workshop_yara : img::workshop::workshop, .focus = { 0.5f, 0.45f } });
     co_await narrate("Суббота. Кружок. Пахнет растворителем.", Point { 0.8308f, 0.175f }, 0.22f);   // a column in English too (w17 c)
     // he never broke the ice with her (no PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA: the phone to Nika, or the
     // clicker lost): no table, no law school, no choice. Her parents' call he sees from Irina's side of the room (the owner,
@@ -191,7 +196,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     // then Irina's break, Yara's joke from her corner
     if (!talked) {
         co_await narrate("Яра в углу, над шлемом. Он к ней не подходит. Сидит у Ирины, в телефоне.", Point { 0.6f, 0.7184f }, 0.3f);
-        co_await parentsCall();
+        co_await parentsCall(0.5f);   // the page below the corner frame is the call's first beats (was ~55% empty)
         co_await irinaBreaks(false);
         co_return std::nullopt;
     }

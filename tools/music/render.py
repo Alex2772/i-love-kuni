@@ -2652,6 +2652,117 @@ def yara():
     return mix
 
 
+# ---- nika_call: «Её гармония в лоу-фае», Nika's calls (she is in Moscow, he is home), the lead-in to nika_meet
+# nika_meet's harmony (A C#m7 Dmaj7#11 E, F#m9 Dmaj9 Bm11 E) as a lo-fi night at 88 bpm, the quarter of nika_meet,
+# half-time feel. night_code is in the sound: its e-piano comping (the 2.5 + 1.5 strum), its kit, its dotted-eighth
+# echo, its vinyl; her lo-fi wobbles (tape wow). Nika's guitar has her own tune. From the second A a soft piano plays
+# nika_meet's waltz figure (bass, up and down the chord in eighths, 6 to a group) across the 4/4: the waltz heard
+# through the laptop speaker before it arrives.
+CH.update({  # nika_meet's chords as e-piano voicings, for play_chords
+    "Aadd9": ([57, 59, 61, 64], 45), "C#m7": ([56, 59, 61, 64], 49), "Dmaj7#11": ([56, 57, 61, 66], 38),
+    "E7": ([56, 59, 62, 64], 40), "F#m9": ([56, 57, 61, 64], 42), "Dmaj9": ([57, 61, 64, 66], 38),
+    "Bm11": ([54, 57, 61, 64], 47),
+})
+NCALL_A = [[(0, "Aadd9")], [(0, "C#m7")], [(0, "Dmaj7#11")], [(0, "Esus"), (2, "E7")]]
+NCALL_B = [[(0, "F#m9")], [(0, "Dmaj9")], [(0, "Bm11")], [(0, "Esus"), (2, "E7")]]
+NCALL_MEL_A = [
+    [(0.5, 76, .5), (1, 78, .5), (2.5, 73, 1.5)],
+    [(0, 71, .5), (0.5, 68, 1.5), (3, 64, .5), (3.5, 68, .5)],
+    [(0, 69, 2.5), (3, 73, .5), (3.5, 75, .5)],
+    [(0, 76, 3)],
+    [(0.5, 76, .5), (1, 78, .5), (2.5, 81, 1.5)],
+    [(0, 80, .5), (0.5, 76, 1.5), (3, 73, 1)],
+    [(0, 75, .5), (0.5, 76, .5), (1, 78, 2), (3, 73, 1)],
+    [(0, 71, 3)],
+]
+NCALL_MEL_B = [
+    [(0, 73, 2), (2, 69, 2)],
+    [(0, 73, 1), (1, 76, 1), (2, 78, 2)],
+    [(0, 74, 2), (2, 73, 1), (3, 71, 1)],
+    [(0, 71, 2), (2, 68, 2)],
+    [(0, 73, 2), (2, 76, 2)],
+    [(0, 78, 1.5), (1.5, 76, .5), (2, 73, 2)],
+    [(0, 74, 1), (1, 76, 1), (2, 78, 1), (3, 80, 1)],
+    [(0, 80, 4)],
+]
+NCALL_OUT = [[(2.5, 76, .5), (3, 73, 1)], [(0, 71, 2.5)], [], [(3, 68, .5), (3.5, 71, .5)]]
+NCALL_WALTZ = {  # nika_meet's piano voicings (low -> high)
+    "Aadd9": [45, 52, 59, 61, 64], "C#m7": [49, 56, 59, 64, 68], "Dmaj7#11": [50, 57, 61, 64, 68],
+    "Esus": [52, 59, 62, 64, 69], "E7": [52, 59, 62, 64, 68], "F#m9": [42, 49, 56, 57, 61],
+    "Dmaj9": [50, 57, 61, 64, 66], "Bm11": [47, 54, 57, 62, 64],
+}
+
+
+def tape_wow(x, depth=0.0011, cycles=9):
+    """Tape wow: circular fractional delay modulated by integer-cycle LFOs (loop-safe)."""
+    x = stereo(x)
+    n = len(x)
+    d = depth * SR * (1 + periodic_lfo(n, cycles)) / 2 + 0.25 * depth * SR * (1 + periodic_lfo(n, cycles * 5, 1.0)) / 2
+    pos = (np.arange(n) - d) % n
+    i0 = np.floor(pos).astype(int)
+    fr = (pos - i0)[:, None]
+    return x[i0] * (1 - fr) + x[(i0 + 1) % n] * fr
+
+
+def nika_call():
+    bpm = 88
+    spb = 60 / bpm
+    rng = np.random.default_rng(5202)
+    form = [("intro", NCALL_A), ("a", NCALL_A * 2), ("a2", NCALL_A * 2), ("b", NCALL_B * 2), ("out", NCALL_A)]
+    prog = [bar for _, p in form for bar in p]
+    st, bar = {}, 0
+    for name, p in form:
+        st[name] = bar
+        bar += len(p)
+    total = bar
+    L = total * 4 * spb
+    keys, band, lead = Timeline(L), Timeline(L), Timeline(L)
+    play_chords(keys, rng, prog, 0, bpm, vel=0.38, pad_gain=0.04)
+    play_chords(band, rng, prog[4:], 4, bpm, vel=0.0, rhythm="block", bass_gain=0.34)
+    for b in range(4, total):
+        t0 = b * 4 * spb   # half time: kick 1 and 2-and, the backbeat on 3 only, night_code's hats
+        band.add(kick(0.55), t0 + human(rng, 0.004))
+        band.add(kick(0.38), t0 + 2.5 * spb + human(rng, 0.004))
+        band.add(brush(0.26, seed=b), t0 + 2 * spb + human(rng, 0.004), 1.0, 0.1)
+        band.add(snare(0.07, seed=b), t0 + 2 * spb + 0.003, 0.5, 0.1)
+        for e in range(8):
+            sw = 0.09 if e % 2 else 0.0
+            band.add(hat(0.05 if e % 2 else 0.08, seed=b * 8 + e), t0 + (e * 0.5 + sw) * spb + human(rng, 0.004),
+                     0.9, -0.3)
+    fig = (0, 1, 2, 3, 4, 3)   # the waltz figure through the wall: 6-eighth groups across the 4/4 (a2 and b)
+    e = 0
+    for b in range(st["a2"], st["out"]):
+        name = prog[b][0][1]
+        for k in range(8):
+            v = NCALL_WALTZ[prog[b][1][1] if len(prog[b]) > 1 and k >= 4 else name]
+            idx = fig[e % 6]
+            vel = (0.42 if idx == 0 else 0.3) * rng.uniform(0.88, 1.0)
+            keys.add(piano(v[idx] + 12, 0.9 * spb, vel), (b * 4 + k * .5) * spb + human(rng, 0.006), 0.2,
+                     -0.35 + 0.12 * idx)
+            e += 1
+    gt = lambda m, d, v: clean_guitar(m, d, v)
+    ep = lambda m, d, v: epiano(m, d, v, bright=1.1)
+    cel = lambda m, d, v: bell(m + 12, min(d, 1.4), v, rel=1.6)
+    place(lead, rng, NCALL_MEL_A, st["a"], bpm, gt, gain=0.6, vel=0.7, pan_pos=0.08)
+    place(lead, rng, NCALL_MEL_A, st["a2"], bpm, gt, gain=0.58, vel=0.7, pan_pos=0.08)
+    place(lead, rng, NCALL_MEL_B, st["b"], bpm, ep, gain=0.5, vel=0.66, pan_pos=0.03)
+    place(lead, rng, NCALL_MEL_B[4:], st["b"] + 4, bpm, cel, gain=0.16, vel=0.6, pan_pos=0.25)
+    place(lead, rng, NCALL_OUT, st["out"], bpm, gt, gain=0.55, vel=0.66, pan_pos=0.08)
+    kb = tape_wow(keys.loop(), 0.0009, 7)
+    lb = lead.loop()
+    lb = lb + 0.45 * delay_echo(lb, spb * 0.75, 0.3, 3)   # night_code's dotted-eighth ping-pong
+    music = circ_filter(kb + circ_filter(band.loop(), "lowpass", 6000, 1) * 0.9 + lb, "highpass", 35, 2)
+    music = reverb(music, reverb_ir(2.4, damp_hz=3500, seed=521), wet=0.28)
+    music = circ_filter(np.tanh(music * 1.6) / 1.6, "lowpass", 9000, 2)
+    n = len(music)   # night_code's vinyl bed with crackles
+    vinyl = circ_filter(colored_noise(n, "pink", seed=522, channels=2, correlation=0.6), "bandpass", (300, 7000), 1)
+    crack = np.zeros((n, 2))
+    pos = rng.integers(0, n, size=int(n / SR * 3))
+    crack[pos, 0] = rng.uniform(-1, 1, len(pos)) * 0.08
+    crack[pos, 1] = crack[pos, 0] * rng.uniform(0.5, 1, len(pos))
+    return music + vinyl * 0.004 + circ_filter(crack, "bandpass", (1000, 6000), 2)
+
+
 def fire_layer(n, seed=91):
     """Fireplace: low roar, soft hiss, dense small crackles, a few louder pops. Loop-safe."""
     rng = np.random.default_rng(seed)
@@ -3177,6 +3288,7 @@ LOOPS = {  # name: (fn, target LUFS)
     "tictactoe": (tictactoe, -17.0),
     "nika_meet": (nika_meet, -17.0),  # 3/4 waltz: piano, celesta (her) + cello (him); Moscow arrival, her epilogue
     "nika_unused": (nika_unused, -17.0),  # E dorian indie groove, chip lead; a kept candidate, not in the story yet
+    "nika_call": (nika_call, -17.0),  # nika_meet's harmony as night_code-style lo-fi; Nika's calls, the lead-in to nika_meet
     "workshop": (workshop, -17.0),  # «Серый грунт»: D mixolydian garage indie, clean guitars; the airbrush workshop
     "yara": (yara, -17.0),  # «Семь утра»: E dorian slow funk, clav riff, airbrush puffs; Yara's theme (gym, the drive)
     "fireplace": (fireplace, -20.0),

@@ -19,9 +19,11 @@
 // only the people's lines and the plot. In the scene he says so (the author's own words): «слушай, мне нравится эффект
 // зловещей долины от твоих реплик… Давай я оставлю твои реплики, как есть? Проработаю только реплики людей.» Her answer
 // is the real Kuni's, asked through kuni_proxy (port 10434 of ~/CLionProjects/kuni), word for word. Don't edit it.
+#include <AUI/Traits/strings.h>
 #include "story/04_crisis/01_crisis/Scenes.h"
 #include "story/03_memory/05_cabinet/Images.h"
 #include "story/03_memory/02_locked/Images.h"
+#include "story/01_meeting/01_rain/Lines.h"
 
 using namespace kn;
 
@@ -100,13 +102,13 @@ Scene<> code(const Ledger& L) {
                              });   // up to her collar: into her apron it read as nobody's (w32 e p3)   // by her, a short tail to her: it pointed at the globe (w17 e)
     }
 
-    // QA.md #8 (author 2026-11-13): in ch1 he didn't know; his «Работает. Проверим.» and «Записал.» were her first hint that
-    // she is a program. Here the hint lands: she says it, and he didn't know he was thinking it.
+    // QA.md #8 (author 2026-11-13): in ch1 he didn't know; his «…Записал.» on the stairs was her first hint that she is a
+    // program. Here the hint lands: she quotes it word for word (one constant, Marble.cpp), and he didn't know he was thinking it.
     page();
     // her half, then his: on one wide frame she was cropped out
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::cabinet::study_macbook_code, .focus = { 0.13f, 0.45f }, .zoom = 2.f });
     co_await narrate("в первый вечер, под дождём, я слышала, как он думает. у меня в доме это слышно.", Point { 0.82f, 0.2307f }, 0.3f);   // a column in the corner: the wide box read as a strip (w13 e)
-    co_await kuni(Say { .text = "«работает. проверим». и потом: «записал».", .at = Point { 0.625f, 0.575f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.4625f },   // under the column, by her face (w13 e)
+    co_await kuni(Say { .text = "«{}»"_format(PAPIK_RECORDED_HER_TAIL), .at = Point { 0.625f, 0.575f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.4625f },   // under the column, by her face (w13 e)
                         });
     co_await kuni(Say { .text = "это ты про меня думал. как про программу. уже тогда.", .at = Point { 0.375f, 0.8332f }, .join = true, .width = 0.4f, .tailAt = Point { 0.625f, 0.6f } });   // one cloud with the line above: two touching outlines and two tails (w17 e)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::cabinet::study_macbook_code, .focus = { 0.52f, 0.3f }, .zoom = 1.7f });

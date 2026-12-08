@@ -3,6 +3,7 @@
 // the player the rule: tail up = pleased, wrapped around = trust. No choice.
 #include "Scenes.h"
 #include "story/01_meeting/01_rain/Images.h"
+#include "story/01_meeting/01_rain/Lines.h"
 
 using namespace kn;
 
@@ -50,7 +51,7 @@ Scene<> ch1Marble() {
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::rain::stairs_catch, .focus = { 0.4356f, 0.2022f }, .zoom = 1.6f });
     co_await kuni(Say { .text = "Нет. Ты горячий~", .at = Point { 0.9f, 0.3f }, .width = 0.17f, .tailAt = Point { 0.74f, 0.45f } });
     // co_await narrate("Он молча ставит её на ступеньку.", Point { 0.2f, 0.2f });
-    co_await papik(Say { .text = "Хвост трубой — довольна. Обвивает — доверяет. Записал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.19f, 0.5f }, .width = 0.29f, .tailAt = Point { 0.45f, 0.45f } });   // left of him; narrow enough that the English one is a column too
+    co_await papik(Say { .text = PAPIK_RECORDED_HER_TAIL, .kind = BubbleKind::THOUGHT, .at = Point { 0.19f, 0.5f }, .width = 0.29f, .tailAt = Point { 0.45f, 0.45f } });   // left of him; narrow enough that the English one is a column too
 }
 
 }   // namespace story

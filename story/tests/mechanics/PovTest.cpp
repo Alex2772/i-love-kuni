@@ -36,6 +36,12 @@ bool isKuniNamespace(const std::string& ns) { return ns.rfind("inv", 0) == 0; }
 /// deed, not an answer, and he answers it «спасибо, Кунь <3» or a dry «спасибо.». Nothing else, ever.
 const std::set<std::string> KUNI_DEEDS_FOR_PAPIK = { "inv2::TeaRight", "inv2::TeaWrong" };
 
+/// Papik's picks the owner let move her self on purpose (2026-12-08, «xxx»): each time he picks another girl over her she
+/// looks for the fault in herself, «любой человек на её месте снизит уверенность в себе, причём довольно сильно». It is the
+/// price of the 3x (her own look at «Утро»), and every one of them is shown by a page of hers (ch7 KUNI_SELF_PRICE in
+/// events/Ch7.h). Nothing else, ever.
+const std::set<std::string> PAPIK_PICKS_THAT_HURT_HER_SELF = { "ch7::GymYes", "ch7::FridayYara", "ch7::OneWayTicket" };
+
 }   // namespace
 
 /// Typed events: `static constexpr Delta delta { ... }` inside `namespace invN` is Kuni's, inside `namespace chN` Papik's.
@@ -60,6 +66,7 @@ TEST(Pov, EventDeltasMoveOnlyTheFieldsOfTheirOwnPov) {
                 EXPECT_FALSE(papikField) << e.path().string() << ":" << i + 1 << ": " << ns << "::" << cur
                                          << " is Kuni's pick but moves papikBondToKuni/papikPerceivesKuniAsDaughter (Papik's fields)";
             } else {
+                if (PAPIK_PICKS_THAT_HURT_HER_SELF.count(ns + "::" + cur)) continue;
                 EXPECT_FALSE(kuniField) << e.path().string() << ":" << i + 1 << ": " << ns << "::" << cur
                                         << " is Papik's pick but moves kunisCharacterDevelopment (Kuni's field): he may only open options for it";
             }

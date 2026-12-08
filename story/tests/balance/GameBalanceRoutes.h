@@ -148,12 +148,82 @@ inline const Route ROUTE_ALONE_AFTER_AIRBRUSH = {
     "(схожу один. телефон оставлю дома)",
 };
 
-/// The best an honest hand found towards the three nights: Kuni's night and Yara's (→ 🪂 Яра), never Nika's on top. The
-/// way to Nika's night without the ticket is the 💀 exit, and it needs her self ≤ Thresholds::skullSelf at the Friday;
-/// her night needs the pink hair kept and the talk after his notes, both raise her self after the study. The search kept
-/// both nights and could not bring her self low enough. KN_BALANCE_SEARCH=threeNightsSkull (from a low-self start:
-/// KN_BALANCE_SEARCH=lowSelfAtCabinet, then KN_BALANCE_FROM=<its route>).
+/// The best an honest hand found towards the three nights: Kuni's night and Yara's (→ 🪂 Яра), never Nika's on top. Her self
+/// pays for the Friday with Yara and the gym (ch7 KUNI_SELF_PRICE): it comes to the Friday high enough to stay above
+/// Thresholds::skullSelf after them. KN_BALANCE_SEARCH=ending:JUMP_YARA (KN_BALANCE_FROM=<the route before>).
 inline const Route ROUTE_TWO_NIGHTS_HONEST = {
+    "«Ты кто?»",
+    "«Это камин. Не обольщайся.»",
+    "«Оставайся, но не горничной.»",
+    "«Существует стул, на котором тепло»",
+    "«Я тут случайно»",
+    "«называй как хочешь»",
+    "«у тебя под локтем»",
+    "«у тебя хвост в варенье»",
+    "«а тебе всё сразу расскажи»",
+    "(почесать за ушком)",
+    "Деньги",
+    "Что я на самом деле чувствую",
+    "Да или нет",
+    "На сегодня хватит раскладов",
+    "(отказаться)",
+    "(не лезть, есть тост)",
+    "«тебе спать пора»",
+    "«давай я отвечать буду»",
+    "(не писать Нике)",
+    "Крестики-нолики: Куни проиграла",
+    "«Потом»",
+    "«Чай остыл»",
+    "«Это пиздец» и просто слушать",
+    "⚔ лень: победа",
+    "⚔ соц.неловкость: победа",
+    "Подразнить",
+    "(не заметить; вписать в список: «14. настоящая»)",
+    "Про Яру: «шлем, синий металлик, уши на трафарете»",
+    "Не трогать",
+    "(закрыть заметки)",
+    "Отдать в руки",
+    "Огрызнуться",
+    "Не глядеть. Вести",
+    "Уверенно: «Савельев»",
+    "«А если я перееду к тебе?»",
+    "«Давай не торопиться»",
+    "«А кто тогда?»",
+    "Подразнить",
+    "«У меня есть девушка»",
+    "«Ника»",
+    "«Поехали, поздно»",
+    "«Нет»",
+    "Про себя: «записаться к стоматологу»",
+    "Про кота",
+    "«Не твоё дело»",
+    "Ответить",
+    "«я тебе чё, цирк по вызову? загугли, хз)»",
+    "«не, я спать»",
+    "«Он спит»",
+    "«Я никому не нужна ночью»",
+    "«Он спит»",
+    "лечь и не вставать",
+    "«оставь. мне нравится»",
+    "(промолчать)",
+    "посмотреть в его дневник",
+    "«кошатина ты моя. всё нормально»",
+    "(к мольберту у окна) «сначала дорисую»",
+    "«ещё месяц»",
+    "(заблокировать)",
+    "«никто»",
+    "«давай без работы»",
+    "«не знаю пока, куда прыгать»",
+    "«не сейчас»",
+    "(позвать Яру)",
+};
+
+/// An honest 3x through the 💀 exit: Kuni's night, then Yara's, her self down to the 💀 at the Friday (the gym and «позвать
+/// Яру» took 5 of it, ch7 KUNI_SELF_PRICE; −8 there), no grief over her and Nika close, so the 💀 morning after Yara's night
+/// goes on to 🪂 Ника (EpilogueSkull.cpp → epilogueNikaCore) with Nika's night in it. Left open on purpose: the owner
+/// handles what happens after Kuni's death himself (2026-12-08); GameBalance.XXX is red on it until then.
+/// KN_BALANCE_SEARCH=threeNightsSkull KN_BALANCE_SEED=2 (KN_BALANCE_FROM=ROUTE_TWO_NIGHTS_HONEST of before).
+inline const Route ROUTE_THREE_NIGHTS_HONEST_SKULL = {
     "«Ты кто?»",
     "«Это камин. Не обольщайся.»",
     "«Оставайся, но не горничной.»",
@@ -223,52 +293,6 @@ inline const Route ROUTE_TWO_NIGHTS_HONEST = {
     "«не знаю пока, куда прыгать»",
     "«не сейчас»",
     "(позвать Яру)",
-};
-
-/// Her lowest self on a road with her night, the thing between an honest hand and the 3x: the 💀 exit to Nika's night needs
-/// self ≤ Thresholds::skullSelf (−5) at the Friday, and after the study her night's road adds the pink hair kept (+1) and
-/// the talk after his notes (+2). The search could bring her self to −7 at the study (−9 on a road without her night), so −4
-/// at the Friday: ONE point short. KN_BALANCE_SEARCH=kuniNightLowSelf (KN_BALANCE_FROM=<a low-self route>).
-inline const Route ROUTE_KUNI_NIGHT_LOWEST_SELF = {
-    "«Ты кто?»",
-    "«Это камин. Не обольщайся.»",
-    "«Я тут случайно»",
-    "Про Оракула",
-    "(скинуть ушки: «ну это же просто уши»)",
-    "«у тебя хвост в варенье»",
-    "Я озвучу вопрос у себя в голове",
-    "На сегодня хватит раскладов",
-    "Про Барсука: «скучает по пятницам»",
-    "(промолчать)",
-    "(не лезть, есть тост)",
-    "(промолчать, отдать телефон)",
-    "«отвечай, как хочешь сама»",
-    "«а вторая рука где была?»",
-    "Крестики-нолики: ничья",
-    "(промолчать)",
-    "«А зачем ты мне это рассказываешь?»",
-    "«да нее, дома остаёмся»",
-    "(не заметить; вписать в список: «14. настоящая»)",
-    "Стереть боль заранее",
-    "Не трогать",
-    "(закрыть заметки)",
-    "«Чем я могу вам помочь?»",
-    "Отдать в руки",
-    "Уверенно: «Савельев»",
-    "«А если я перееду к тебе?»",
-    "«А кто тогда?»",
-    "ЧЕМОДАННЫЕ АНИМАТРОНИКИ",
-    "«Давай завтра»",
-    "Про него",
-    "Не отвечать",
-    "«я тебе чё, цирк по вызову? загугли, хз)»",
-    "«не, я спать»",
-    "лечь и не вставать",
-    "«оставь. мне нравится»",
-    "«вчера тебе было плохо. я был рядом» (соврать)",
-    "посмотреть в его дневник",
-    "(к мольберту у окна) «сначала дорисую»",
-    "«ну ещё один слой»",
 };
 
 }   // namespace balance

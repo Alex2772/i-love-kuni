@@ -119,7 +119,6 @@ bool noWayOut(const Playthrough& p) { return !boughtTicket(p) && !p.has(Moment::
 bool closeAtTheEnd(const Playthrough& p) { return p.ledger.bonds.papikBondToKuni >= Thresholds::pawKuni; }
 bool noDaughterAtTheEnd(const Playthrough& p) { return p.ledger.bonds.papikPerceivesKuniAsDaughter <= Thresholds::pawDaughterMax; }
 bool herselfAtTheEnd(const Playthrough& p) { return p.ledger.bonds.kunisCharacterDevelopment >= Thresholds::pawSelf; }
-bool notThreeNights(const Playthrough& p) { return !story::ch8::threeNightsDecided(p.ledger); }
 
 /// The Yara road up to her call, gate by gate.
 AVector<Gate> yaraCallGates() {
@@ -146,20 +145,20 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     // 1. impossible without cheating. By structure: Yara's night needs her call, and she is met only at the airbrush
     //    workshop; after the airbrush «одиночество» wants ~31+ clicks a second (static_asserts in events/Ch7.h), so an honest
     //    hand never buys the ticket to Nika with Yara on the road. The other road to Nika's night is the 💀 exit (her self
-    //    ≤ Thresholds::skullSelf at the Friday, no grief over her): see ROUTE_TWO_NIGHTS_HONEST in GameBalanceRoutes.h.
+    //    ≤ Thresholds::skullSelf at the Friday, no grief over her), and after Yara's night it is OPEN: ROUTE_THREE_NIGHTS_HONEST_SKULL.
     const auto honest = measure({ .clickerCps = HUMAN_CPS, .outcome = sawThreeNights });
     EXPECT_EQ(honest.percent(), 0.0);
     const auto yaraNights = measure({ .clickerCps = HUMAN_CPS, .outcome = saw(Night::YARA) });
     EXPECT_TRUE(std::ranges::all_of(yaraNights.routes, afterAirbrush)) << "an honest Yara night without the airbrush: the structural argument above no longer holds";
     const auto ticketsAfterAirbrush = measure({ .clickerCps = HUMAN_CPS, .outcome = ticketAfterAirbrush });
     EXPECT_EQ(ticketsAfterAirbrush.count, 0u) << "an honest hand bought the ticket after the airbrush";
-    // the 💀 exit is closed by one point of her self: the lowest the search found on a road with her night is −4 at the
-    // Friday, the exit needs −5. A change that lowers her self there opens an honest 3x: this check says so first
-    const auto lowest = replay(ROUTE_KUNI_NIGHT_LOWEST_SELF, HUMAN_CPS);
-    EXPECT_FALSE(lowest.diverged) << *lowest.diverged;
-    EXPECT_TRUE(lowest.playthrough.saw(Night::KUNI));
-    EXPECT_EQ(lowest.playthrough.ledger.bonds.kunisCharacterDevelopment, Thresholds::skullSelf + 1)
-        << "her self on the lowest night road moved: rerun KN_BALANCE_SEARCH=kuniNightLowSelf and threeNightsSkull";
+    // the 💀 exit after Kuni's and Yara's nights goes on to Nika's: an honest 3x, left to the owner
+    const auto skullExit = replay(ROUTE_THREE_NIGHTS_HONEST_SKULL, HUMAN_CPS);
+    EXPECT_FALSE(skullExit.diverged) << *skullExit.diverged;
+    EXPECT_FALSE(sawThreeNights(skullExit.playthrough))
+        << "RED ON PURPOSE: honest 3x through the 💀 exit after Yara's night (epilogueSkull → epilogueNikaCore); the owner "
+           "handles what happens after Kuni's death himself (2026-12-08). Route: ROUTE_THREE_NIGHTS_HONEST_SKULL, her self "
+        << skullExit.playthrough.ledger.bonds.kunisCharacterDevelopment;
     // the honest search's best: Kuni and Yara, never Nika on top
     const auto best = replay(ROUTE_TWO_NIGHTS_HONEST, HUMAN_CPS);
     EXPECT_FALSE(best.diverged) << *best.diverged;
@@ -191,9 +190,9 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
 
     // 3. the price of the 3x (the owner): to sleep with three girls is immoral, and the player pays for it with her own
     //    look (the short skirt, the top that bares her belly, no bra). No playthrough with all three nights ever sees it at
-    //    «Утро». Today nothing gates it: «Утро» shows the look at her self ≥ confidentLookSelf whatever the nights, and
-    //    her self is set in her interludes, apart from the nights: ROUTE_THREE_NIGHTS comes to «Утро» at exactly 5, and the
-    //    search finds 3x roads from 1 to 10 (KN_BALANCE_SEARCH=threeNightsHighSelf, threeNightsWithoutOwnLook)
+    //    «Утро». Not a hidden gate: the 3x road takes «позвать Яру» (−3) and the one-way ticket (−3), his picks of another
+    //    girl, each shown by her page at the mirror (ch7 KUNI_SELF_PRICE). Her self is at most 10 after her interludes, so at
+    //    most 4 at «Утро» (KN_BALANCE_SEARCH=threeNightsHighSelf KN_BALANCE_CPS=50 climbs to 4)
     // (on the aimed players: the random sample has no 3x to ask)
     const auto ownLookWithThreeNights = measure(aimedPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
     EXPECT_EQ(ownLookWithThreeNights.count, 0u) << "a 3x playthrough saw her own look at «Утро»";
@@ -209,9 +208,10 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     };
     EXPECT_EQ(funnel(gates, HUMAN_CPS).back(), honest.count);
     EXPECT_EQ(funnel(gates, AUTOCLICKER_CPS).back(), cheatShare.count);
-    EXPECT_FALSE(showedHerOwnLook(cheat.playthrough))
-        << "the 3x route saw her own look at «Утро» (her self " << cheat.playthrough.ledger.bonds.kunisCharacterDevelopment
-        << "): RED ON PURPOSE until the owner picks the gate that takes the look from the 3x (at «Утро», at FinalWake or in the epilogue)";
+    EXPECT_FALSE(showedHerOwnLook(cheat.playthrough));
+    // the bound itself: the most her interludes give, less the two picks every ticket 3x road takes (the 💀 3x has her self ≤ −5)
+    constexpr auto threeXPrice = story::ch7::FridayYara::delta.kunisCharacterDevelopment + story::ch7::OneWayTicket::delta.kunisCharacterDevelopment;
+    static_assert(10 + threeXPrice < Thresholds::confidentLookSelf, "the 3x road can reach «Утро» with her own look");
 
     report::section({
         .title = "3x: три ночи за одно прохождение",
@@ -237,18 +237,18 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
             report::route("Маршрут 3x (автокликер)", cheat),
             report::route("Тот же маршрут честной рукой", byHand),
             report::route("Лучшее, что нашёл честный поиск", best),
-            report::note("Честный путь к ночи с Никой без билета — 💀-выход (её «я» ≤ −5 к пятнице, без горя по ней). "
-                         "На дороге с её ночью после кабинета «я» растёт: розовые кончики +1, разговор после заметок +2. "
-                         "Поиск опустил её «я» в кабинете до −7 (без ночи до −9), значит, к пятнице −4: не хватает ОДНОГО очка. "
-                         "Любая правка, которая опустит её «я» на этой дороге, откроет честные 3x — этот тест скажет первым."),
-            report::route("Самое низкое «я» на дороге с ночью Куни", lowest),
+            report::note("Честный путь к ночи с Никой без билета — 💀-выход (её «я» ≤ −5 к пятнице, без горя по ней). После ночи "
+                         "с Ярой он ОТКРЫТ: 💀-утро ведёт в 🪂 Ника, это честные 3x. Что бывает после смерти Куни, автор решает сам "
+                         "(2026-12-08), до тех пор тест красный на маршруте ниже."),
+            report::route("Честные 3x через 💀 (ночь Куни, ночь Яры, 💀, ночь Ники)", skullExit),
             report::shares({ { .label = "свой образ Куни при трёх ночах (нацеленные игроки)", .share = ownLookWithThreeNights, .zero = report::ZeroByDesign {},
                                .who = "нацеленных с тремя ночами" } }),
             report::note("Цена 3x: переспать с тремя девушками аморально, и игрок платит за это её собственным образом "
                          "(короткая юбка, топик с открытым животом, без лифчика). Ни одно прохождение с тремя ночами не видит его "
                          "на «Утре»: у нацеленных игроков с тремя ночами {} из {}, на маршруте 3x её «я» {} при пороге {}. "
-                         "Её «я» ставят её интерлюдии, ночи его не трогают: поиск (KN_BALANCE_SEARCH=threeNightsHighSelf и "
-                         "threeNightsWithoutOwnLook) нашёл дороги 3x с «я» от 1 до 10 (потолок). Пока сторож не выбран, тест красный."_format(
+                         "Цена — её реакции: «позвать Яру» −3 и билет к Нике −3 (и «давай» в качалку −2), каждый раз она у "
+                         "зеркала ищет проблему в себе. После интерлюдий её «я» не выше 10, значит, на «Утре» 3x не выше 4 "
+                         "(поиск KN_BALANCE_SEARCH=threeNightsHighSelf дошёл ровно до 4)."_format(
                              ownLookWithThreeNights.count, ownLookWithThreeNights.of, cheat.playthrough.ledger.bonds.kunisCharacterDevelopment,
                              Thresholds::confidentLookSelf)),
         },
@@ -641,7 +641,6 @@ TEST(GameBalance, KuniRomance) {
     EXPECT_EQ(funnel(pawGates).back(), paw.count) << "the gates are no longer ch8::resolveEnding (events/Ch7.h)";
     const AVector<Gate> lookGates = {
         { "дошёл до «Утра» (гл. 15: не DELta, не 💀, не 💸)", cameToMorning },
-        { "не 3x (ch8::threeNightsDecided: цена трёх ночей)", notThreeNights },
         { "её «я» ≥ {} (confidentLookSelf)"_format(Thresholds::confidentLookSelf), passed(KN_THRESHOLD(confidentLookSelf)) },
     };
     EXPECT_EQ(funnel(lookGates).back(), ownLook.count) << "the gates are no longer «Утро»'s (06_finale/03_morning/Quiet.cpp)";

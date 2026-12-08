@@ -15,6 +15,8 @@ using namespace kn;
 namespace story {
 namespace {
 
+bool warm(const Ledger& L) { return KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm); }
+
 /// He says what he picked to her, she answers on the phone: his face on top, her chain under it, a page.
 Scene<> tellHer(const Ledger& L, AString his, std::vector<AString> warmLines, std::vector<AString> coolLines) {
     const bool w = warm(L);
@@ -44,11 +46,25 @@ Scene<> withKuni(Ledger& L, Ch7Result& r) {
     r.barsuk = co_await c7PartyWithKuni(L, r);
 }
 
+/// ch7::FridayYara (KUNI_SELF_PRICE): he has said it, the call is over, and she is alone with the mirror in her mansion. The
+/// catgirl he wrote himself, the whiskers, the ears, and he calls another girl: so the fault must be hers. Her own thoughts
+/// (kuni_proxy, 2026-12-08), cut to the bubbles. Art to do (spec in the «xxx» proposal): fy_k_mirror, fy_k_mirror_whiskers
+/// (docs/art/06_finale/01_friday.md); phone_irl_kuni_hurt stands in.
+Scene<> kuniMirrorYara() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.4f }, .zoom = 1.3f });
+    co_await kuni(Say { .text = "Усики, ушки… я думала, это мило.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await kuni(Say { .text = "А он всё равно зовёт её.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.8f, 0.14f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.32f }, .zoom = 2.f });
+    co_await kuni(Say { .text = "Может, это не плюс, а минус?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.42f, 0.4f } });
+}
+
 /// FridayYara: he tells Kuni first, then asks Yara; her «давай» only at yara ≥ Thresholds::yaraInvite, else «не могу»
 /// and he goes alone, said.
 Scene<> withYara(Ledger& L, Ch7Result& r) {
     co_await tellHer(L, "я Яру позову. говорю как есть.", { "…Поняла.", "Ну, хоть сказал честно, и на том спасибо.)" },
                      { "Окей.", "Значит, я остаюсь здесь.", "Веселись." });
+    co_await kuniMirrorYara();   // the price of «позвать Яру» (ch7::FridayYara)
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
     const auto comes = KN_WHY(L.bonds.papikBondToYara >= Thresholds::yaraInvite);

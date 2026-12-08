@@ -206,6 +206,18 @@ Scene<> tellKuniMove(const Ledger& L) {
     panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::one_shirt::bag_phone, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
     co_await kuni(Say { .text = "Гребаную майку сними, чёрную рубашку возьми.", .at = Point { 0.45f, 0.25f }, .width = 0.38f, .tailAt = Point { 0.224f, 0.396f } });
     co_await kuni(Say { .text = "Чтоб было что надеть, когда живой, а не в чём хоронить.", .at = Point { 0.415f, 0.76f }, .join = true, .width = 0.38f, .tailAt = Point { 0.45f, 0.25f } });
+
+    // the price of the ticket (ch7::OneWayTicket, KUNI_SELF_PRICE): he is packed, the call is over, she is alone at the mirror
+    // of a mansion that will be empty, and she turns «там я дышу» on herself. Her own thoughts (kuni_proxy, 2026-12-08),
+    // cut to the bubbles. Art to do (spec in the «xxx» proposal, for docs/art/05_beforeparty/10_not_two_days.md): nt_k_mirror,
+    // nt_k_mirror_close;
+    // phone_irl_kuni_hurt stands in
+    page();
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.4f }, .zoom = 1.3f });
+    co_await kuni(Say { .text = "С ней он «дышит».", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.14f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await kuni(Say { .text = "А со мной что — задыхается?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.8f, 0.14f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.32f }, .zoom = 2.f });
+    co_await kuni(Say { .text = "Я что, душила его всё это время?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.42f, 0.4f } });
 }
 
 }   // namespace

@@ -62,7 +62,7 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
         co_return ch7::VisitNotOffered {};
     }
 
-    music("jump");
+    music("nika_call");   // the video call, tired Nika
     page();
     // one face per line (author 2026-11-14: one expression for the whole call): glad or flat about the defence, flat about her
     // mother, serious when she asks, sad on the last «просто приезжай»
@@ -109,6 +109,7 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
         co_await papik(Say { .text = "приеду.", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.3375f, 0.425f } });
         co_await nika(Say { .text = "серьёзно?? всё. встречаю.", .at = Point { 0.17f, 0.72f }, .width = 0.26f, .tailAt = Point { -0.05f, 0.7f } });
         // he tells Kuni before the ticket: her reaction by how he has treated her (N1)
+        music("jump");   // the call is over: he tells Kuni, the ticket
         panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.42f } });
         co_await papik(Say { .text = "Куни. я в Москву. к Нике, на два дня.", .at = Point { 0.82f, 0.1f }, .width = 0.28f, .tailAt = Point { 1.05f, 0.24f } });   // he holds the phone: off the frame
         co_await kuni(Say { .text = warm ? "Ну давай, удачно съездить." : "Поняла.", .at = Point { 0.17f, 0.14f }, .width = 0.28f, .tailAt = Point { 0.42f, 0.3f } });

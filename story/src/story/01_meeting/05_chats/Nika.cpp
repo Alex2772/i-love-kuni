@@ -17,7 +17,7 @@ std::vector<Option<ch3::Nika>> ch3NikaOptions() {
 }
 
 Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
-    music("night_code");
+    music("nika_call");   // the night call in the headset
     // the screen is drawn by the engine, so the laptop must be big in the frame: a wide shot first, then the close-up
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::chats::study_night_call, .focus = { 0.5f, 0.5f } });   // the headset on during the call: readers saw no voice chat («в войсе»)
@@ -43,6 +43,7 @@ Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
     // co_await narrate("Он смеётся. Негромко.", Point { 0.8452f, 0.1566f });
 
     page();
+    music("night_code");   // the call is over: the study at night, the plaid at the door
     panel({ .rect = { 0, 0, 1, 0.2889f }, .bg = img::chats::plaid_door, .focus = { 0.5f, 0.5f } });
     // co_await narrate("В дверях кабинета Куня с пледом. Стоит. Смотрит на его спину.", Point { 0.875f, 0.1639f });
     co_await narrate("Он не видит.", Point { 0.0898f, 0.775f }, 0.15f);

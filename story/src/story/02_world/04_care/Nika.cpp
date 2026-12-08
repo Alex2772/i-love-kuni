@@ -93,6 +93,7 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
     co_await beat();
 
     page();
+    music("nika_call");   // the call: the laptop rings
     // the call: the laptop rings, he picks up with the first words, her opener answers them
     panel({ .rect = { 0, 0, 1, 0.17f }, .bg = img::care::laptop_night_tee, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await sfx("динь", Point { 0.9f, 0.25f });   // over the glowing laptop at the right: the call

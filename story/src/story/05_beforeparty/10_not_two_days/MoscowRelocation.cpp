@@ -211,7 +211,7 @@ Scene<> tellKuniMove(const Ledger& L) {
 }   // namespace
 
 Scene<ch7::Move> c7MoscowRelocation(Ledger& L) {
-    music("jump");
+    music("nika_call");
     // the call right after her «тык» (NotTwoDays.cpp): she asks first, then hears what she has asked
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::nika_call_flat_smile_close, .focus = { 0.5f, 0.3f }, .zoom = 1.f });

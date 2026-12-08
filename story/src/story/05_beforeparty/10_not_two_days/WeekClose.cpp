@@ -95,10 +95,12 @@ Scene<> thursdayRelease() {
 }   // namespace
 
 Scene<> weekClose(Ledger& L, const Ch7Result& ch7) {
-    music("daily");
     const auto moscow = KN_WHY(ch7.visitedNika());
-    if (moscow) co_await wednesdayCall();
-    else if (!std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) co_await wednesdayChat();   // she called, he did not go
+    music(moscow ? "nika_call" : "daily");   // the Wednesday call is hers
+    if (moscow) {
+        co_await wednesdayCall();
+        music("daily");   // the call is over: Thursday
+    } else if (!std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) co_await wednesdayChat();   // she called, he did not go
     KN_IF(gymWithYara(L)) co_await soreThursday();
     co_await thursdayRelease();
 }

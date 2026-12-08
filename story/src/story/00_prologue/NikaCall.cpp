@@ -10,6 +10,7 @@ namespace story {
 
 Scene<> prNikaCall() {
     page(Transition::FADE);   // time passes (w15: следующий вечер)
+    music("nika_call");   // the call: her loop, until he is alone again
     panel({ .rect = { 0.5f, 0, 0.5f, 0.35f }, .bg = img::prologue::call_him, .focus = { 0.5f, 0.45f } });
     co_await narrate("Следующий вечер. Созвон. Восемь.", Point { 0.7176f, 0.775f });
 
@@ -53,6 +54,7 @@ Scene<> prNikaCall() {
     co_await he(Say { .text = "Спи. Я посижу.", .at = Point { 0.3f, 0.08f }, .width = 0.475f, .tailAt = Point { 0.45f, 0.25f } });   // over his head, off his chin
     co_await narrate("«Спокойной». Отключилась.", Point { 0.2647f, 0.889f });
 
+    music("night_code");   // «Отключилась»: back to the night alone
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::prologue::face_wistful_gloom, .focus = { 0.62f, 0.45f }, .zoom = 1.5f });
     co_await he(Say { .text = "Ника классная. Хотел бы я с ней встретиться.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8384f, 0.1451f }, .tailAt = Point { 0.58f, 0.3f } });   // the trail to his near eye: to the head anchor it ran 36% of the panel (layout pass 2)
     co_await he(Say { .text = "Но она далеко. Ехать — страшно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.6f }, .width = 0.25f, .tailAt = Point { 0.3682f, 0.425f } });

@@ -57,6 +57,7 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
     if (ch3.noNika()) co_await forwards(L);
 
     page(Transition::FADE);   // time passes (w14: through the black)
+    music("nika_call");   // the video call
     // her face follows what she says: venting, the sardonic «задроты», then embarrassed (author: one face for the whole call)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::wedding::nika_call_annoyed, .focus = { 0.5f, 0.4f } });
     co_await narrate("Вечер. Видеосвязь с Никой.", Point { 0.8568f, 0.1f });
@@ -82,6 +83,7 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
     // one wide frame: two crops of the same sleeping Nika side by side read as a mirrored double (reader wave w3-C, п. 7)
     // the corridor is a tall frame: in a strip her head was cut off and the light under the door was not in it
     // (reader wave w7-C)
+    music("tender");   // she is asleep, the call is over: the house, the light under the door
     panel({ .rect = { 0.42f, 0.4f, 0.58f, 0.6f }, .bg = img::wedding::nika_asleep, .focus = { 0.48f, 0.55f }, .ignoreValidationErrors = true });
     // co_await narrate("Под конец она засыпает, не выключив камеру. Щека на руке, наушники съехали.", Point { 0.5f, 0.12f }, 0.8f);
     // co_await narrate("Он смотрит минуту.", Point { 0.72f, 0.1f }, 0.45f);   // the top of the right frame, read first: at its bottom it came after the corridor's caption (layout pass 1)

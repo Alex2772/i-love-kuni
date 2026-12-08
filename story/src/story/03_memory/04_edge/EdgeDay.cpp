@@ -241,6 +241,17 @@ Scene<> aloneBirches() {
 
 }   // namespace
 
+/// The street day's music: Yara's and Nika's (the live call) are their own, the others' is the calm one.
+static const char* dayTheme(edge::Route route) {
+    switch (route) {
+        case edge::Route::YARA: return "yara";
+        case edge::Route::NIKA: return "nika_call";
+        case edge::Route::MEI:
+        case edge::Route::ALONE: break;
+    }
+    return "daily";
+}
+
 Scene<> edgeMorning(edge::Route route, bool sister) {
     pov(Pov::PAPIK);
     music("daily");
@@ -294,7 +305,7 @@ Scene<> edgeMorning(edge::Route route, bool sister) {
 
 Scene<> edgeDate1(edge::Route route) {
     pov(Pov::PAPIK);
-    music(route == edge::Route::YARA ? "yara" : "daily");   // Yara's day is hers
+    music(dayTheme(route));   // each girl's day is hers
     page();
     Rect phone { 0, 0.55f, 1, 0.45f };   // the chat with Kuni at 11:20
     auto phoneArt = img::edge::phone_thumb;   // out in the street
@@ -335,7 +346,7 @@ Scene<> edgeDate1(edge::Route route) {
 
 Scene<> edgeDate2(edge::Route route) {
     pov(Pov::PAPIK);
-    music(route == edge::Route::YARA ? "yara" : "daily");
+    music(dayTheme(route));
     switch (route) {
         case edge::Route::NIKA:
             co_await nikaWindow();

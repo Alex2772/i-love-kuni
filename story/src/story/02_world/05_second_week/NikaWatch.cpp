@@ -285,7 +285,7 @@ Scene<> later() {
 }   // namespace
 
 Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
-    music("daily");
+    music("nika_call");   // «смотрим вместе» on a call
     page(Transition::FADE);   // time passes (w14: through the black)
     // all of her, not a head on the screen (wave 3 D: pp. 33–38 were one head): cross-legged on the dorm bed, dinner from
     // the packet. «смотрим одно и то же», not «по очереди» (wave 3 D: below they press play at the same time)
@@ -341,6 +341,7 @@ Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
     co_await nika(Say { .text = "да просто… не знаю", .at = Point { 0.84f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.64f, 0.42f } });
 
     page();
+    music("daily");   // the call goes on behind the door: the corridor is Kuni's
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::second_week::kuni_at_door_night, .focus = { 0.5f, 0.4f } });
     co_await narrate("В коридоре у стены сидит Куня, глаза закрыты. Из кабинета слышен его смех. Тот, который она слышит редко.", Point { 0.2f, 0.625f });
     // his thought in the study, where he is laughing (wave 1 D: on her frame it read as hers)

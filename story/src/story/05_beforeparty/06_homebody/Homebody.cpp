@@ -531,7 +531,9 @@ Scene<> backHome(Ledger& L, bool moscow) {
         co_await beat();
         screen(screens7::messenger("Ника", { sorry, call, { "Ника", "звони. я уже в пижаме." } }));
         co_await beat();
+        music("nika_call");   // the call he asked for himself
         co_await tuesdayCall();
+        music("daily");   // the call is over: the failing tests
     }
 
     page();
@@ -613,11 +615,16 @@ Scene<> goodNight() {
 
 Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7) {
     co_await chapter({ .title = "Глава 12. Домосед" });
-    music("daily");
     const auto ask = whatBarsukAsks(ch7);
     const auto moscow = KN_WHY(ch7.visitedNika());
-    if (moscow) co_await mondayCall();
-    else co_await mondayAlone();
+    if (moscow) {
+        music("nika_call");   // the Monday call
+        co_await mondayCall();
+        music("daily");   // the call is over: Tuesday morning
+    } else {
+        music("daily");
+        co_await mondayAlone();
+    }
 
     co_await tuesdayMorning();
     co_await standup();

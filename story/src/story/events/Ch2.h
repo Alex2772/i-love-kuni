@@ -105,6 +105,12 @@ struct Result {
     [[nodiscard]] bool saidLonely() const { return std::holds_alternative<DareRefuse>(dare); }
 };
 
+
+// 2.2 «Ира»: the photo of his sister at the hood on his phone (recalled in chapter 3: Later.cpp, and in chapter 11)
+struct ShowedSisterAndHood {
+    static constexpr Moment moment = Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD;
+};
+
 }   // namespace ch2
 
 namespace ch3 {
@@ -217,6 +223,17 @@ struct Result {
     [[nodiscard]] bool meiBlocked() const { return std::holds_alternative<MeiSilence>(mei); }
     [[nodiscard]] bool scolded() const { return std::holds_alternative<PubertScold>(pubert); }
     [[nodiscard]] bool excused() const { return std::holds_alternative<PubertExcused>(pubert); }
+};
+
+
+// 3.x «Совет»: the night laughter on one note (recalled in chapter 11: Remember.cpp)
+struct LaughedTogether {
+    static constexpr Moment moment = Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER;
+};
+
+// 3.x «Мука»: her floury palm on his belt (recalled in chapter 4 Mirror.cpp and chapter 11)
+struct FlouryPalm {
+    static constexpr Moment moment = Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK;
 };
 
 }   // namespace ch3

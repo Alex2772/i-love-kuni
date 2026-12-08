@@ -61,7 +61,7 @@ Scene<ch3::Advice> ch3Gallery(Ledger& L) {
     // co_await narrate("Не над ним. С ним. Они смеются на одной ноте.", Point { 0.4836f, 0.175f });
     co_await sfx("ха-ха!", Point { 0.575f, 0.675f });   // the laughter heard, by the fire under them (full-w7-B p. 33)
     // co_await papik(Say { .text = "Первый раз. Над ним она смеётся с первого дня. А вот так нет.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.72f }, .tailAt = Point { 0.71f, 0.3f } });   // under his own laughing face, not hers
-    L.moments.add(Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER);
+    L.apply(ch3::LaughedTogether {});
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::chats::laugh_together_night, .focus = { 0.55f, 0.3f }, .zoom = 2.0f });
     co_await kuni(Say { .text = "…глупо очень, но ладно", .at = Point { 0.35f, 0.225f }, .tailAt = Point { 0.425f, 0.45f } });
 

@@ -24,7 +24,7 @@ Scene<ch1::Name> ch1Name(Ledger& L) {
                                       .sound = { "spoon_clink_1", "spoon_clink_2", "spoon_clink_3", "spoon_clink_4", "spoon_clink_5" },   // never twice alike
                                       .overdo = gesture::Overdo { .at = 30, .achievement = achievements::SUGAR_DISSOLVED } },
                       "размешать чай");
-    L.moments.add(Moment::KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED);
+    L.apply(ch1::TeaTwoSpoonsUnstirred {});
     sound("spoon_done");   // the spoon knocked off on the rim: the author's own (tools/music/rec)
 
     panel({ .rect = { 0, 0, 0.6f, 0.45f }, .bg = img::rain::kuni_name, .focus = { 0.6f, 0.4f } });

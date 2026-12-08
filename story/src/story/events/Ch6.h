@@ -76,6 +76,12 @@ struct Result {
     [[nodiscard]] bool kept(Moment m) const { return !lost.has(m); }   // she still remembers it
 };
 
+
+// 6.x «Ночь»: she came to his door at night (read by ch6Night itself through the bond, and recalled in chapter 11)
+struct KuniCameToDoorAtNight {
+    static constexpr Moment moment = Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT;
+};
+
 }   // namespace ch6
 
 namespace inv5 {

@@ -90,7 +90,7 @@ Scene<> c7FourCouples(Ledger& L) {
                        [&](NameSilent) { return herHands("…даже не бесишься. совсем плохо дело."); });
     }
     // co_await narrate("Ладони вверх. Пустые.", Point { 0.83f, 0.62f }, 0.24f);   // right of her wrist on the dresser, under her line: level with «подержи это» and on the wrist (w17 e)
-    L.moments.add(Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS);
+    L.apply(ch7::KuniAskedToHoldHerEmptyHands {});
     co_await kuni(Say { .text = "подержи это", .at = Point { 0.17f, 0.84f }, .width = 0.225f, .tailAt = Point { 0.28f, 1 } });   // lower-left on the carpet (w17 e)
 
     // baffled, not his thinking face: that one stood on both pages before (Story.NoFrameIsStuckForThreePages)

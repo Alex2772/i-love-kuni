@@ -147,7 +147,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4,
     co_await nameBeat(L);
     co_await selfWarning(L);
     co_await postBeat(L);
-    L.moments.add(Moment::PAPIK_PUBLISHED_KUNIS_CODE);
+    L.apply(ch7::PublishedKunisCode {});
 
     if (ch4.workshop()) {
         // 7.4 Irina: she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and opened up himself

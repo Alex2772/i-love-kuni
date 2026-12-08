@@ -39,7 +39,7 @@ Scene<> ch2Sister(Ledger& L) {
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::list::irina_photo, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "Ира. Старшая.", .at = Point { 0.2f, 0.1f }, .width = 0.225f, .tailAt = Point { -0.05f, 0.2f } });   // he is off the frame: behind the phone
     co_await papik(Say { .text = "Капот этот — мой. Третий месяц крашу.", .at = Point { 0.175f, 0.2649f }, .join = true, .width = 0.275f, .noTail = true });
-    L.moments.add(Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD);
+    L.apply(ch2::ShowedSisterAndHood {});
 
     page();
     // her reaction: the two on the sofa, her lines over the fireplace on her side (sofa_phones is on two pages already);

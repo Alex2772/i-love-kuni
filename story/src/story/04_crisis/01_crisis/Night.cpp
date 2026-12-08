@@ -12,7 +12,7 @@ namespace story {
 
 Scene<> ch6Night(Ledger& L) {
     KN_RECALLS_BOND(L, papikBondToKuni, Thresholds::nightBond, "the night at his door: only at her warmest (nightOpens)");
-    L.moments.add(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT);
+    L.apply(ch6::KuniCameToDoorAtNight {});
     music("tender");
     page(Transition::FADE);   // a few days after the hug
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::crisis::night_door, .focus = { 0.5f, 0.5f } });

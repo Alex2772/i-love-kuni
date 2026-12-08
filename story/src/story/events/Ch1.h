@@ -75,6 +75,12 @@ struct Result {
     [[nodiscard]] bool inUniform() const { return true; }   // she wears the uniform from the morning of ch1 on
 };
 
+
+// 1.1 «Имя»: the tea with two spoons, left unstirred (read in chapter 11: Remember.cpp)
+struct TeaTwoSpoonsUnstirred {
+    static constexpr Moment moment = Moment::KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED;
+};
+
 }   // namespace ch1
 
 namespace inv1 {

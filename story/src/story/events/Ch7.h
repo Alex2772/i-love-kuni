@@ -386,6 +386,17 @@ struct Result {
     }
 };
 
+
+// 7.1 «Четыре пары»: «подержи это», her empty palms up (recalled in chapter 11: Final.cpp)
+struct KuniAskedToHoldHerEmptyHands {
+    static constexpr Moment moment = Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS;
+};
+
+// end of chapter 7's first half: his code of her is public (read in chapter 11: FridayChapter.cpp, Chats.cpp)
+struct PublishedKunisCode {
+    static constexpr Moment moment = Moment::PAPIK_PUBLISHED_KUNIS_CODE;
+};
+
 }   // namespace ch7
 
 namespace ch8 {

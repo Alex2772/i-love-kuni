@@ -345,6 +345,12 @@ struct Result {
     [[nodiscard]] bool yaraRight() const { return saturday && saturday->yara && std::holds_alternative<YaraRight>(*saturday->yara); }
 };
 
+
+// He is out of the house without her: the paint shop circle, the second Saturday and the edge day all raise it (read in the hood / Moscow chapters)
+struct LeftKuniAtHome {
+    static constexpr Moment moment = Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE;
+};
+
 }   // namespace ch5
 
 /// 🌙 «честно» (03_memory/03_race/Race.cpp), Kuni's night (an `inv` namespace: story/tests/mechanics/PovTest.cpp): nitro_dev from the chats asks

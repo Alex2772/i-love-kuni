@@ -175,7 +175,7 @@ Scene<> hoodPrep(const Ch7Result& ch7) {
     co_await irina(Say { .text = "скотч по краю. тяни и прижимай сразу.", .at = Point { 0.84f, 0.14f }, .width = 0.26f, .tailAt = Point { 1.05f, 0.3f } });
     co_await papik(Say { .text = "«потом поправлю» — потом не поправишь.", .at = Point { 0.5f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.5f, -0.05f } });
     // Yara's words from the paint shop (02_world/04_care/YaraShop.cpp); without the talk at the workshop he never went
-    // there with her, and the line is his own (story/tests/SideCastDropTest.cpp)
+    // there with her, and the line is his own (story/tests/story/SideCastDropTest.cpp)
     const bool yaraTaught = ch7.yaraMet();
     co_await irina(Say { .text = yaraTaught ? "…это тебя Яра так учит?" : "…сам дошёл? не верю.", .at = Point { 0.2f, 0.82f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.7f } });
     panel({ .rect = { 0.6f, 0.48f, 0.4f, 0.52f }, .bg = img::hood::hood_evening, .focus = { 0.75f, 0.4f }, .zoom = 2.f });

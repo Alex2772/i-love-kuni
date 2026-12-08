@@ -111,7 +111,7 @@ kn::Scene<> forkHeld() {
     gLedger = {};
     gLedger.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
     gBefore = gLedger;
-    auto loop = co_await story::edgeTaskManager(gLedger, story::edge::Route::NIKA);
+    auto loop = co_await story::edgeTaskManager(gLedger, story::edge::Route::NIKA, story::Ch5Result {});
     if (!std::holds_alternative<story::edge::LoopHeld>(loop)) gErrors.push_back("at the romance threshold the loop must be held");
 }
 
@@ -119,7 +119,7 @@ kn::Scene<> forkIgnored() {
     gLedger = {};
     gLedger.bonds.papikBondToKuni = story::Thresholds::kuniRomance - 1;
     gBefore = gLedger;
-    auto loop = co_await story::edgeTaskManager(gLedger, story::edge::Route::NIKA);
+    auto loop = co_await story::edgeTaskManager(gLedger, story::edge::Route::NIKA, story::Ch5Result {});
     if (!std::holds_alternative<story::edge::LoopIgnored>(loop)) gErrors.push_back("below the threshold the loop must be ignored");
 }
 

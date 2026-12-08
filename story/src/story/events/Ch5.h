@@ -320,6 +320,9 @@ struct Result {
     [[nodiscard]] bool chokerByHim() const { return std::holds_alternative<ChokerByHim>(choker); }
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsKuni>(parents); }
+    /// He opened the room and told her about Vera (DoorTold, or through the door DoorSilent); «не твоё дело» = he told nothing.
+    /// Read by: EdgeEvening (edgeTaskManager), Race (awake).
+    [[nodiscard]] bool toldAboutVera() const { return !std::holds_alternative<DoorNotYours>(door); }
     [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
     [[nodiscard]] bool meiTips() const { return meiAsk && std::holds_alternative<MeiTips>(*meiAsk); }
     [[nodiscard]] bool meiGift() const { return meiAsk.hasValue(); }   // the parcel came right before her question (02_world/05_second_week/MeiGift.cpp)

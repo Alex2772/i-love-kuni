@@ -18,10 +18,10 @@ Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Resu
     co_await edgeDate1(route);            // E.3
     co_await edgeLap2();                  // E.4
     co_await edgeOracle();                // E.5
-    co_await edgeDate2(route);            // E.6
+    co_await edgeDate2(L, route);            // E.6
     co_await edgeLapN(inv3, ch5);         // E.7
     co_await edgeEvening();               // E.8 (+ the interlude of the loop)
-    r.loop = co_await edgeTaskManager(L, route); // E.9–E.10
+    r.loop = co_await edgeTaskManager(L, route, ch5); // E.9–E.10
     co_return r;
 }
 

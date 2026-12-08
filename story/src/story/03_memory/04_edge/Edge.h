@@ -88,9 +88,9 @@ kn::Scene<> edgeLap1();                                                         
 kn::Scene<> edgeDate1(edge::Route route);                                        // E.3 «Свидание, часть 1» (manga)
 kn::Scene<> edgeLap2();                                                          // E.4 round 2 (VN)
 kn::Scene<> edgeOracle();                                                        // E.5 the Oracle (VN)
-kn::Scene<> edgeDate2(edge::Route route);                                        // E.6 «Свидание, часть 2» (manga)
+kn::Scene<> edgeDate2(Ledger& L, edge::Route route);                              // E.6 «Свидание, часть 2» (manga)
 kn::Scene<> edgeLapN(const Inv3Result& inv3, const Ch5Result& ch5);              // E.7 round N: the nursery (VN)
 kn::Scene<> edgeEvening();                                                       // E.8 «Вечер» (manga) + the interlude (VN)
-kn::Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route);              // E.9–E.10 «Диспетчер задач» (manga)
+kn::Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result& ch5);              // E.9–E.10 «Диспетчер задач» (manga)
 
 }   // namespace story

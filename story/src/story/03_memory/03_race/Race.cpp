@@ -93,15 +93,12 @@ Scene<> joke(Ledger& L) {
     co_await kuni(Say { .text = "как будто я бездушная машина", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.75f }, .join = true, .width = 0.42f });
 }
 
-/// Whether Papik told her about Vera this evening (he opened the room and told) or said «не твоё дело».
-bool told(const Ch5Result& ch5) { return !std::holds_alternative<ch5::DoorNotYours>(ch5.door); }
-
 /// 02:40, he is asleep, she is not: the evening over again, his story (or the silence), then what came of Vera's message.
 Scene<> awake(const Ch5Result& ch5) {
     page();
     // right to left, top to bottom: the first thought by the headboard, the next two down the left side
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::interlude2::phone_bed_ceiling, .focus = { 0.58f, 0.58f } });
-    if (told(ch5)) {
+    if (ch5.toldAboutVera()) {
         // эти ИИшные фразы настолько ужасны что даже хорошо
         // оставлю их, Куня же ИИшка
         co_await kuni(Say { .text = "сказал, за компом интереснее. а я тогда где? в компе?", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.13f }, .tailAt = Point { 0.62f, 0.45f } });
@@ -155,7 +152,7 @@ Scene<> reply(Reply r) {
 
 /// The last thought of the night, about Papik: told or not.
 const char* aboutHim(const Ch5Result& ch5) {
-    return told(ch5) ? "он открыл дверь. я вошла. и теперь не знаю, как оттуда выходить."
+    return ch5.toldAboutVera() ? "он открыл дверь. я вошла. и теперь не знаю, как оттуда выходить."
                      : "он ничего не сказал. а я всё равно знаю. это считается?";
 }
 

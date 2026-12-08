@@ -98,6 +98,7 @@ Scene<ch5::Door> ch5Key(Ledger& L) {
     co_await papik(Say { .text = "Комната Веры. Всё как при ней.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.2f }, .width = 0.6f, .tailAt = Point { 0.2f, 0.6f } });
     music("tension");
 
+    // later lines read this choice via Ch5Result::toldAboutVera()
     auto door = co_await choose<ch5::Door>(L, {
         { .text = "Открыть и рассказать про Веру", .pick = ch5::DoorTold {} },
         { .text = "«Не твоё дело»", .pick = ch5::DoorNotYours {} },

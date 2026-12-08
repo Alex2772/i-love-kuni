@@ -75,7 +75,7 @@ story::edge::Route gRoute = story::edge::Route::NIKA;
 kn::Scene<> taskManager() {
     story::Ledger L;
     L.bonds.papikBondToKuni = gBond;
-    co_await story::edgeTaskManager(L, gRoute);
+    co_await story::edgeTaskManager(L, gRoute, story::Ch5Result {});
 }
 
 Seen branch(bool held, story::edge::Route route = story::edge::Route::NIKA) {

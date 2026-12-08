@@ -90,7 +90,7 @@ Scene<> catBack(Rect rect) {
 
 }   // namespace
 
-Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
+Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result& ch5) {
     pov(Pov::PAPIK);
     music("daily");
     page();
@@ -244,9 +244,13 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
         co_await papik(Say { .text = "Ты спрашивала меня про запертую комнату. Помнишь?", .at = Point { 0.82f, 0.16f }, .width = 0.32f, .tailAt = Point { 0.55f, 0.25f } });
         co_await kuni(Say { .text = "какую ещё запертую комнату?", .at = Point { 0.14f, 0.66f }, .width = 0.25f, .tailAt = Point { 0.3f, 0.56f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::edge::hug_tea, .focus = { 0.5f, 0.3f }, .zoom = 2.f });
-        // continuity: after «не твоё дело» at the locked door (ch5::DoorNotYours) he told her nothing about Vera, and that road
-        // reaches here too: the line waits for a branch from the author
-        co_await papik(Say { .text = "Я рассказывал тебе про Веру", .at = Point { 0.83f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
+        // continuity: after «не твоё дело» at the locked door (ch5::DoorNotYours) he told her nothing about Vera
+        if (ch5.toldAboutVera()) {
+            co_await papik(Say { .text = "Я рассказывал тебе про Веру", .at = Point { 0.83f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
+        } else {
+            co_await papik(Say { .text = "Тебе Вера писала.", .at = Point { 0.83f, 0.14f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
+            co_await papik(Say { .text = "Мы вместе сидели в той комнате.", .at = Point { 0.82f, 0.37f }, .join = true, .width = 0.26f, .tailAt = Point { 0.83f, 0.14f } });
+        }
         co_await kuni(Say { .text = "не помню ничего такого.", .at = Point { 0.15f, 0.76f }, .width = 0.25f, .tailAt = Point { 0.3f, 0.68f } });
         // her words first, then his laugh (author): he holds her silently crying, she speaks into his shirt, and only
         // then the laugh, a frame of its own, the biggest one
@@ -297,17 +301,23 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route) {
 KN_SANDBOX(edge_evening) {
     story::Ledger L;
     co_await story::edgeEvening();
-    co_await story::edgeTaskManager(L, story::edge::Route::NIKA);
+    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result {});
 }
 
 KN_SANDBOX(edge_task_held) {
     story::Ledger L;
     L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
-    co_await story::edgeTaskManager(L, story::edge::Route::NIKA);
+    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result {});
+}
+
+KN_SANDBOX(edge_task_held_not_told) {
+    story::Ledger L;
+    L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
+    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result { .door = story::ch5::DoorNotYours {} });
 }
 
 KN_SANDBOX(edge_task_ignored) {
     story::Ledger L;
     L.bonds.papikBondToKuni = 1;
-    co_await story::edgeTaskManager(L, story::edge::Route::NIKA);
+    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result {});
 }

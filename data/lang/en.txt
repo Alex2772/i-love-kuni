@@ -6263,43 +6263,43 @@ en Hangs up. Goes to his room. Hair still wet.
 ru Куня остаётся в ванной. Полотенце в её руках так и висит. Мокрое.
 en Kuni stays in the bathroom. The towel just hangs from her hands. Wet.
 
-@ 02_world/05_second_week/Workshop.cpp:187
+@ 02_world/05_second_week/Workshop.cpp:192
 ru Суббота. Кружок. Пахнет растворителем.
 en Saturday. The club. Smells of solvent.
 
-@ 02_world/05_second_week/Workshop.cpp:198
+@ 02_world/05_second_week/Workshop.cpp:203
 ru Яра сама зовёт его к своему столу. Молча. Шлем уже ждёт.
 en Yara calls him over to her table herself. Silently. The helmet's waiting.
 
-@ 02_world/05_second_week/Workshop.cpp:217 yara
+@ 02_world/05_second_week/Workshop.cpp:222 yara
 ru садись. стул не кусается. я — по настроению.
 en sit. the chair doesn't bite. me — depends on my mood.
 
-@ 02_world/05_second_week/Workshop.cpp:223 yara
+@ 02_world/05_second_week/Workshop.cpp:228 yara
 ru я юрфак бросила. на втором курсе.
 en I dropped out of law school. second year.
 
-@ 02_world/05_second_week/Workshop.cpp:225 yara
+@ 02_world/05_second_week/Workshop.cpp:230 yara
 ru юрфак — мамина мечта, не моя
 en law school was mom's dream, not mine
 
-@ 02_world/05_second_week/Workshop.cpp:232 yara
+@ 02_world/05_second_week/Workshop.cpp:237 yara
 ru родители со мной полгода только про восстановление. говорят, я себе жизнь сломала.
 en for six months all my parents talk about is re-enrolling. they say I wrecked my life.
 
-@ 02_world/05_second_week/Workshop.cpp:236 yara
+@ 02_world/05_second_week/Workshop.cpp:241 yara
 ru а я хочу своё. бокс у Валеры есть. объявление неделю в кармане ношу.
 en and i want my own. Valera has a unit. i've carried the ad in my pocket for a week.
 
-@ 02_world/05_second_week/Workshop.cpp:236 choice
+@ 02_world/05_second_week/Workshop.cpp:241 choice
 ru (Яре) «Ты правильно сделала»
 en (to Yara) “You did the right thing”
 
-@ 02_world/05_second_week/Workshop.cpp:236 choice
+@ 02_world/05_second_week/Workshop.cpp:241 choice
 ru (Яре) «Ну может вернёшься»
 en (to Yara) “Well, maybe you'll go back”
 
-@ 02_world/05_second_week/Workshop.cpp:236 choice
+@ 02_world/05_second_week/Workshop.cpp:241 choice
 ru Перевести тему
 en Change the subject
 
@@ -6383,83 +6383,83 @@ en ...well, yeah. why?
 ru ничего. видно, что ты закрытый в себе.
 en no reason. you can tell you keep to yourself.
 
-@ 02_world/05_second_week/Workshop.cpp:114
+@ 02_world/05_second_week/Workshop.cpp:119
 ru На столе жужжит телефон Яры. «Родители». Она не берёт.
 en Yara's phone buzzes on the table. “Parents.” She doesn't pick up.
 
-@ 02_world/05_second_week/Workshop.cpp:118 irina
+@ 02_world/05_second_week/Workshop.cpp:123 irina
 ru Трубку возьми, а то я им отвечу
 en Pick up, or I'll answer
 
-@ 02_world/05_second_week/Workshop.cpp:119 irina
+@ 02_world/05_second_week/Workshop.cpp:124 irina
 ru и скажу, что ты уже открываешь свой бизнес :D
 en and tell them you're opening your own business :D
 
-@ 02_world/05_second_week/Workshop.cpp:124 yara
+@ 02_world/05_second_week/Workshop.cpp:129 yara
 ru да, мам.
 en yeah, mom.
 
-@ 02_world/05_second_week/Workshop.cpp:126 yara
+@ 02_world/05_second_week/Workshop.cpp:131 yara
 ru нормально.
 en fine.
 
-@ 02_world/05_second_week/Workshop.cpp:128 yara
+@ 02_world/05_second_week/Workshop.cpp:133 yara
 ru ем.
 en i'm eating.
 
-@ 02_world/05_second_week/Workshop.cpp:130
+@ 02_world/05_second_week/Workshop.cpp:135
 ru Ирина красит тише. Яра кладёт трубку.
 en Irina paints quieter. Yara hangs up.
 
-@ 02_world/05_second_week/Workshop.cpp:131 irina
+@ 02_world/05_second_week/Workshop.cpp:136 irina
 ru Молодец. Могла бы и не брать.
 en Well done. You didn't have to pick up.
 
-@ 02_world/05_second_week/Workshop.cpp:132 yara
+@ 02_world/05_second_week/Workshop.cpp:137 yara
 ru Сама сказала взять.
 en You told me to.
 
-@ 02_world/05_second_week/Workshop.cpp:134 irina
+@ 02_world/05_second_week/Workshop.cpp:139 irina
 ru Сказала и сказала, ты же не обязана меня слушать.
 en So I did. You don't have to listen to me.
 
-@ 02_world/05_second_week/Workshop.cpp:149
+@ 02_world/05_second_week/Workshop.cpp:154
 ru Теперь звонит у Ирины. «Работа». В субботу.
 en Now it's Irina's phone ringing. “Work.” On a Saturday.
 
-@ 02_world/05_second_week/Workshop.cpp:151 papik
+@ 02_world/05_second_week/Workshop.cpp:156 papik
 ru Трубку возьми, а то я им отвечу.
 en Pick up, or I'll answer them.
 
-@ 02_world/05_second_week/Workshop.cpp:153 irina
+@ 02_world/05_second_week/Workshop.cpp:158 irina
 ru отъебись.
 en fuck off.
 
-@ 02_world/05_second_week/Workshop.cpp:155 irina
+@ 02_world/05_second_week/Workshop.cpp:160 irina
 ru я тоже человек, блядь.
 en i'm a person too, for fuck's sake.
 
-@ 02_world/05_second_week/Workshop.cpp:162 yara
+@ 02_world/05_second_week/Workshop.cpp:167 yara
 ru так. по технике безопасности после мата положен анекдот.
 en okay. safety regulations: after swearing, a joke is required.
 
-@ 02_world/05_second_week/Workshop.cpp:163 yara
+@ 02_world/05_second_week/Workshop.cpp:168 yara
 ru заходит грунт в бар. бармен: «вам какой?» — «белый. он всё прощает».
 en a primer walks into a bar. bartender: “what'll it be?” — “white. it forgives everything.”
 
-@ 02_world/05_second_week/Workshop.cpp:165
+@ 02_world/05_second_week/Workshop.cpp:170
 ru пфф
 en pff
 
-@ 02_world/05_second_week/Workshop.cpp:166 irina
+@ 02_world/05_second_week/Workshop.cpp:171 irina
 ru …ужасно.
 en …awful.
 
-@ 02_world/05_second_week/Workshop.cpp:169 yara
+@ 02_world/05_second_week/Workshop.cpp:174 yara
 ru зато ты хмыкнула.
 en but you snorted.
 
-@ 02_world/05_second_week/Workshop.cpp:170 papik
+@ 02_world/05_second_week/Workshop.cpp:175 papik
 ru Шутка тупая. Но сработала.
 en Dumb joke. But it worked.
 
@@ -6847,39 +6847,39 @@ en made her up, pictured her, got yourself hard?
 ru иди холодный душ прими~
 en go take a cold shower~
 
-@ 02_world/05_second_week/Overdo.cpp:33
+@ 02_world/05_second_week/Overdo.cpp:32
 ru вторая часть вышла. качай в 4к, ремукс
 en part two is out. grab the 4k remux
 
-@ 02_world/05_second_week/Overdo.cpp:33
+@ 02_world/05_second_week/Overdo.cpp:32
 ru там 86 гигов, но оно того стоит
 en it's 86 gigs, but it's worth it
 
-@ 02_world/05_second_week/Overdo.cpp:33
+@ 02_world/05_second_week/Overdo.cpp:32
 ru влезет
 en it'll fit
 
-@ 02_world/05_second_week/Overdo.cpp:43 kuni
+@ 02_world/05_second_week/Overdo.cpp:42 kuni
 ru что? я же шучу.
 en what? i'm joking.
 
-@ 02_world/05_second_week/Overdo.cpp:47
+@ 02_world/05_second_week/Overdo.cpp:46
 ru $ torrent add kinchik.2160p.REMUX.mkv
 en $ torrent add movie.2160p.REMUX.mkv
 
-@ 02_world/05_second_week/Overdo.cpp:47
+@ 02_world/05_second_week/Overdo.cpp:46
 ru kinchik.2160p.REMUX.mkv  86.4 ГБ
 en movie.2160p.REMUX.mkv  86.4 GB
 
-@ 02_world/05_second_week/Overdo.cpp:47
+@ 02_world/05_second_week/Overdo.cpp:46
 ru [###---------------]  17%
 en [###---------------]  17%
 
-@ 02_world/05_second_week/Overdo.cpp:47
+@ 02_world/05_second_week/Overdo.cpp:46
 ru свободно на диске: 71.7 ГБ
 en free disk space: 71.7 GB
 
-@ 02_world/05_second_week/Overdo.cpp:49 papik
+@ 02_world/05_second_week/Overdo.cpp:48 papik
 ru Я знаю. Просто я устал.
 en I know. I'm just tired.
 
@@ -10023,51 +10023,51 @@ en others'll see a guy with a phone. I don't mind.
 ru колокольчик услышишь. как уведомление.
 en you'll hear the bell. like a notification.
 
-@ 05_beforeparty/01_invitation/Evening.cpp:19
+@ 05_beforeparty/01_invitation/Evening.cpp:20
 ru понял. ближе к делу отпишу чё как
 en got it. I'll let you know closer to the day
 
-@ 05_beforeparty/01_invitation/Evening.cpp:21 papik
+@ 05_beforeparty/01_invitation/Evening.cpp:22 papik
 ru Ближе к делу. То есть потом.
 en Closer to the day. Meaning later.
 
-@ 05_beforeparty/01_invitation/Evening.cpp:21 choice
+@ 05_beforeparty/01_invitation/Evening.cpp:22 choice
 ru «давай кино посмотрим»
 en “let's watch a movie”
 
-@ 05_beforeparty/01_invitation/Evening.cpp:21 choice
+@ 05_beforeparty/01_invitation/Evening.cpp:22 choice
 ru (к мольберту у окна) «сначала дорисую»
 en (to the easel by the window) “let me finish painting first”
 
-@ 05_beforeparty/01_invitation/Evening.cpp:31 papik
+@ 05_beforeparty/01_invitation/Evening.cpp:32 papik
 ru давай кино посмотрим
 en let's watch a movie
 
-@ 05_beforeparty/01_invitation/Evening.cpp:32 kuni
+@ 05_beforeparty/01_invitation/Evening.cpp:38 kuni
 ru я — за.
 en i'm in.
 
-@ 05_beforeparty/01_invitation/Evening.cpp:33 kuni
+@ 05_beforeparty/01_invitation/Evening.cpp:39 kuni
 ru но ты выбираешь сам. без подсказок.
 en but you choose. no hints.
 
-@ 05_beforeparty/01_invitation/Film.cpp:19 kuni
+@ 05_beforeparty/01_invitation/Film.cpp:21 kuni
 ru что смотрим?
 en what we watching?
 
-@ 05_beforeparty/01_invitation/Film.cpp:21 papik
+@ 05_beforeparty/01_invitation/Film.cpp:23 papik
 ru что хочешь
 en whatever you want
 
-@ 05_beforeparty/01_invitation/Film.cpp:22 kuni
+@ 05_beforeparty/01_invitation/Film.cpp:24 kuni
 ru я хочу, чтобы ты выбрал. а то опять я удобная.
 en i want you to pick. or i'll be convenient again.
 
-@ 05_beforeparty/01_invitation/Film.cpp:24 papik
+@ 05_beforeparty/01_invitation/Film.cpp:26 papik
 ru …ладно. про космос.
 en …fine. a space one.
 
-@ 05_beforeparty/01_invitation/Film.cpp:26 kuni
+@ 05_beforeparty/01_invitation/Film.cpp:28 kuni
 ru Космос — это красиво. Но я всё равно буду смотреть на тебя.
 en space is pretty. but i'll still be looking at you.
 
@@ -12024,20 +12024,16 @@ ru Ну-ну, удачи.
 en Yeah, sure, good luck.
 
 @ 05_beforeparty/07_gym/Gym.cpp:53 papik
-ru она… переехала.
-en it… moved.
-
-@ 05_beforeparty/07_gym/Gym.cpp:54 papik
-ru в качалку.
-en to the gym.
+ru я в качалку…
+en off to the gym…
 
 @ 05_beforeparty/07_gym/Gym.cpp:65 kuni
 ru Смотрю на себя — вроде всё при мне. Уши, хвост, сиськи, талия.
 en Look at myself — got everything going on. Ears, tail, tits, waist.
 
 @ 05_beforeparty/07_gym/Gym.cpp:66 kuni
-ru Он это рисовал, он хотел такую. А идёт к ней.
-en He drew this. He wanted this. And he goes to her.
+ru Он меня рисовал, он хотел меня. А идёт к Яре.
+en He drew me. He wanted me. And he goes to Yara.
 
 @ 05_beforeparty/07_gym/Gym.cpp:68 kuni
 ru Значит, не в теле дело. Во мне дело.
@@ -12831,43 +12827,43 @@ en hermit.
 ru Глава 14. Пятница
 en Chapter 14. Friday
 
-@ 06_finale/01_friday/Friday.cpp:142
+@ 06_finale/01_friday/Friday.cpp:141
 ru 20:40
 en 20:40
 
-@ 06_finale/01_friday/Friday.cpp:142
+@ 06_finale/01_friday/Friday.cpp:141
 ru завтра в восемь. ты с кем идёшь-то?
 en tomorrow at eight. who are you coming with?
 
-@ 06_finale/01_friday/Friday.cpp:146 papik
+@ 06_finale/01_friday/Friday.cpp:145 papik
 ru С кем идти? И идти ли вообще.
 en Who to go with? And whether to go at all.
 
-@ 06_finale/01_friday/Friday.cpp:150 kuni
+@ 06_finale/01_friday/Friday.cpp:149 kuni
 ru Если передумал идти — предупреди, я спать лягу.
 en if you changed your mind about going, just let me know so i can go to sleep.
 
-@ 06_finale/01_friday/Friday.cpp:150 choice
+@ 06_finale/01_friday/Friday.cpp:149 choice
 ru «пошли вместе»
 en “let's go together”
 
-@ 06_finale/01_friday/Friday.cpp:150 choice
+@ 06_finale/01_friday/Friday.cpp:149 choice
 ru (позвать Яру)
 en (invite Yara)
 
-@ 06_finale/01_friday/Friday.cpp:150 choice
+@ 06_finale/01_friday/Friday.cpp:149 choice
 ru (схожу один. телефон оставлю дома)
 en (go alone. leave the phone at home)
 
-@ 06_finale/01_friday/Friday.cpp:150 choice
+@ 06_finale/01_friday/Friday.cpp:149 choice
 ru (написать Барсуку «не приду»)
 en (text Badger “not coming”)
 
-@ 06_finale/01_friday/Friday.cpp:24 papik
+@ 06_finale/01_friday/Friday.cpp:23 papik
 ru пошли вместе.
 en let's go together.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Только учти: если Барсук снова начнёт про Linux — ты сам отбиваешься.)
 en just so you know: if Badger starts about Linux again, you're on your own ;)
 
@@ -13711,31 +13707,31 @@ en “yeah, no.”
 ru ну-ну
 en uh-huh, sure
 
-@ 06_finale/01_friday/Friday.cpp:109
+@ 06_finale/01_friday/Friday.cpp:108
 ru не приду. сорян. честно — не хочу.
 en not coming. sorry. honestly — i don't want to.
 
-@ 06_finale/01_friday/Friday.cpp:109
+@ 06_finale/01_friday/Friday.cpp:108
 ru понял. пиши, если что
 en got it. text me if anything
 
-@ 06_finale/01_friday/Friday.cpp:113 papik
+@ 06_finale/01_friday/Friday.cpp:112 papik
 ru я никуда не иду.
 en i'm not going anywhere.
 
-@ 06_finale/01_friday/Friday.cpp:115 kuni
+@ 06_finale/01_friday/Friday.cpp:114 kuni
 ru Остался?.. Со мной?
 en you stayed?.. with me?
 
-@ 06_finale/01_friday/Friday.cpp:117 kuni
+@ 06_finale/01_friday/Friday.cpp:116 kuni
 ru …Ну, тогда давай хотя бы кино посмотрим.
 en …well, let's at least watch a movie then.
 
-@ 06_finale/01_friday/Friday.cpp:118 kuni
+@ 06_finale/01_friday/Friday.cpp:117 kuni
 ru А то сидеть и пялиться друг на друга — тоска.)
 en sitting around staring at each other is boring :)
 
-@ 06_finale/01_friday/Friday.cpp:128 papik
+@ 06_finale/01_friday/Friday.cpp:127 papik
 ru Фильм тупой. Она ржёт в голос. Хорошая пятница.
 en The movie is dumb. She laughs out loud. A good Friday.
 
@@ -13747,19 +13743,19 @@ en In the evening Kuni shows him the chats. The ones that ended.
 ru На тусич он тогда не пошёл. Написал Барсуку честно: «не приду». Остался дома, с ней.
 en He didn't go to the party then. Told Badger honestly: “not coming”. Stayed home, with her.
 
-@ 06_finale/01_friday/Friday.cpp:24 papik
+@ 06_finale/01_friday/Friday.cpp:23 papik
 ru схожу один. телефон дома оставлю.
 en i'll go alone. leaving the phone at home.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Один — это тоже выбор.
 en going alone is a choice too.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Хоть и скучный.)
 en just a boring one :)
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Ладно, проветрись хотя бы.
 en fine, at least get some air.
 
@@ -13839,47 +13835,47 @@ en fine.
 ru ага. «норм». у барсука тоже всегда «норм».
 en uh-huh. “fine”. badger's always “fine” too.
 
-@ 06_finale/01_friday/Friday.cpp:24 papik
+@ 06_finale/01_friday/Friday.cpp:23 papik
 ru я Яру позову. говорю как есть.
 en i'll invite Yara. telling you straight.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru …Поняла.
 en …got it.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Ну, хоть сказал честно, и на том спасибо.)
 en well, at least you told me straight, so thanks for that :)
 
-@ 06_finale/01_friday/Friday.cpp:55 kuni
+@ 06_finale/01_friday/Friday.cpp:54 kuni
 ru Усики, ушки… я думала, это мило.
 en Whiskers, ears… I thought it was cute.
 
-@ 06_finale/01_friday/Friday.cpp:56 kuni
+@ 06_finale/01_friday/Friday.cpp:55 kuni
 ru А он всё равно зовёт её.
 en And he still calls her.
 
-@ 06_finale/01_friday/Friday.cpp:58 kuni
+@ 06_finale/01_friday/Friday.cpp:57 kuni
 ru Может, это не плюс, а минус?
 en Maybe it's not a plus. Maybe it's a minus.
 
-@ 06_finale/01_friday/Friday.cpp:71
+@ 06_finale/01_friday/Friday.cpp:70
 ru завтра у Барсука тусич. пойдёшь со мной?
 en badger's party tomorrow. come with me?
 
-@ 06_finale/01_friday/Friday.cpp:71
+@ 06_finale/01_friday/Friday.cpp:70
 ru давай.
 en sure.
 
-@ 06_finale/01_friday/Friday.cpp:71
+@ 06_finale/01_friday/Friday.cpp:70
 ru только я из мастерской, в краске. переодеваться не буду.
 en only i'm coming from the workshop, in paint. not changing.
 
-@ 06_finale/01_friday/Friday.cpp:71
+@ 06_finale/01_friday/Friday.cpp:70
 ru скажешь всем, что это перформанс.
 en tell everyone it's a performance.
 
-@ 06_finale/01_friday/Friday.cpp:83 papik
+@ 06_finale/01_friday/Friday.cpp:82 papik
 ru «Давай». Вот так просто.
 en “Sure”. Just like that.
 
@@ -14575,15 +14571,15 @@ en one more month
 ru Оба знают, что не месяц. Оба не против.
 en They both know it's not a month. Neither of them minds.
 
-@ 05_beforeparty/01_invitation/Evening.cpp:37 papik
+@ 05_beforeparty/01_invitation/Evening.cpp:44 papik
 ru сначала дорисую
 en let me finish painting first
 
-@ 05_beforeparty/01_invitation/Evening.cpp:42 kuni
+@ 05_beforeparty/01_invitation/Evening.cpp:49 kuni
 ru …ага, ну-ну
 en …yeah, sure
 
-@ 05_beforeparty/01_invitation/Evening.cpp:47
+@ 05_beforeparty/01_invitation/Evening.cpp:54
 ru Телефон ложится на кровать экраном вниз. Светится только край: она ещё там. Он идёт к мольберту у окна.
 en The phone lands on the bed, screen down. Only the edge glows: she's still there. He goes to the easel by the window.
 
@@ -14607,47 +14603,47 @@ en just one more coat
 ru Портрет говорит его голосом. Конечно, его. Чьим ещё.
 en The portrait speaks in his voice. Of course his. Whose else.
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:34 kuni
+@ 05_beforeparty/01_invitation/Portrait.cpp:42 kuni
 ru …ты её рисуешь, а я тут лежу.
 en …you're drawing her, and i'm just lying here.
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:35 kuni
+@ 05_beforeparty/01_invitation/Portrait.cpp:43 kuni
 ru романтика.
 en romantic.
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:36 kuni
+@ 05_beforeparty/01_invitation/Portrait.cpp:44 kuni
 ru …ну рисуй. я подожду.
 en …go on, draw. i'll wait.
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:43
+@ 05_beforeparty/01_invitation/Portrait.cpp:51
 ru Телефон на кровати светится по краю. Она ждёт. Пока.
 en The phone on the bed glows along the edge. She's waiting. For now.
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:43 choice
+@ 05_beforeparty/01_invitation/Portrait.cpp:51 choice
 ru «хватит»
 en “enough”
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:43 choice
+@ 05_beforeparty/01_invitation/Portrait.cpp:51 choice
 ru «ну ещё один слой»
 en “just one more coat”
 
-@ 05_beforeparty/01_invitation/Evening.cpp:66 papik
+@ 05_beforeparty/01_invitation/Evening.cpp:73 papik
 ru хватит
 en enough
 
-@ 05_beforeparty/01_invitation/Evening.cpp:67
+@ 05_beforeparty/01_invitation/Evening.cpp:74
 ru Он кладёт аэрограф. Портрет молчит. Ему нечего сказать без него.
 en He puts down the airbrush. The portrait goes silent. It has nothing to say without him.
 
-@ 05_beforeparty/01_invitation/Evening.cpp:69
+@ 05_beforeparty/01_invitation/Evening.cpp:76
 ru Куня на экране. Ждёт.
 en Kuni on the screen. Waiting.
 
-@ 05_beforeparty/01_invitation/Evening.cpp:70 kuni
+@ 05_beforeparty/01_invitation/Evening.cpp:78 kuni
 ru о. вспомнил, что есть люди.
 en oh. remembered people exist.
 
-@ 05_beforeparty/01_invitation/Evening.cpp:71 papik
+@ 05_beforeparty/01_invitation/Evening.cpp:79 papik
 ru вспомнил
 en I remembered
 
@@ -14655,15 +14651,15 @@ en I remembered
 ru Ещё слой Камори, его крашессы из шутера. Ещё полутон на скуле. За окном темнеет.
 en Another coat on Kamori, his crushess from the shooter. Another halftone on the cheekbone. It's getting dark outside.
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:38 kuni
+@ 05_beforeparty/01_invitation/Portrait.cpp:46 kuni
 ru …ты там не застрял.
 en …you're not stuck in there?
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:39 kuni
+@ 05_beforeparty/01_invitation/Portrait.cpp:47 kuni
 ru …ладно.
 en …alright.
 
-@ 05_beforeparty/01_invitation/Portrait.cpp:43
+@ 05_beforeparty/01_invitation/Portrait.cpp:51
 ru Телефон на кровати гаснет. Её больше нет.
 en The phone on the bed goes dark. She's gone.
 
@@ -18399,43 +18395,43 @@ en at eight.
 ru и Нике передай: пусть кормит его.
 en and tell Nika: let her feed him.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Поняла.
 en got it.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Я буду молча лежать экраном вверх, без самодеятельности.
 en i'll lie silently with the screen facing up, no improv.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Можешь не волноваться.
 en don't worry.
 
-@ 06_finale/01_friday/Friday.cpp:120 kuni
+@ 06_finale/01_friday/Friday.cpp:119 kuni
 ru Хм. Ну, надеюсь, ты это не ради меня сделал.
 en hm. well, i hope you didn't do that for me.
 
-@ 06_finale/01_friday/Friday.cpp:121 kuni
+@ 06_finale/01_friday/Friday.cpp:120 kuni
 ru Я не просила.
 en i didn't ask.
 
-@ 06_finale/01_friday/Friday.cpp:130 papik
+@ 06_finale/01_friday/Friday.cpp:129 papik
 ru Не ради неё. Ради себя. Наверное.
 en Not for her sake. For mine. Probably.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Экраном вниз.
 en screen down.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Окей.
 en okay.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Значит, я остаюсь здесь.
 en guess i'm staying here then.
 
-@ 06_finale/01_friday/Friday.cpp:30 kuni
+@ 06_finale/01_friday/Friday.cpp:29 kuni
 ru Веселись.
 en have fun.
 
@@ -18451,23 +18447,23 @@ en don't mute your phone — just in case.
 ru иди давай, не томи.
 en go on, don't drag it out.
 
-@ 06_finale/01_friday/Friday.cpp:71
+@ 06_finale/01_friday/Friday.cpp:70
 ru не могу, заказ горит. бак до понедельника.
 en can't, an order's on fire. a tank by monday.
 
-@ 06_finale/01_friday/Friday.cpp:71
+@ 06_finale/01_friday/Friday.cpp:70
 ru в другой раз зови. правда зови.
 en ask me another time. really ask.
 
-@ 06_finale/01_friday/Friday.cpp:92 papik
+@ 06_finale/01_friday/Friday.cpp:91 papik
 ru не может. схожу один.
 en she can't. i'll go alone.
 
-@ 06_finale/01_friday/Friday.cpp:93 kuni
+@ 06_finale/01_friday/Friday.cpp:92 kuni
 ru Ну вот, а ты переживал.)
 en see, and you were worried :)
 
-@ 06_finale/01_friday/Friday.cpp:94 kuni
+@ 06_finale/01_friday/Friday.cpp:93 kuni
 ru Иди, проветри голову, я тут покараулю.)
 en go clear your head, i'll keep watch here :)
 
@@ -19239,7 +19235,7 @@ en “Saveliev”
 ru Подумал. Открыл сайт клиники. Записался. Сразу, пока не передумал.
 en Thought about it. Opened the clinic site. Booked. Right away, before he could change his mind.
 
-@ 02_world/05_second_week/Workshop.cpp:193
+@ 02_world/05_second_week/Workshop.cpp:198
 ru Яра в углу, над шлемом. Он к ней не подходит. Сидит у Ирины, в телефоне.
 en Yara's in the corner, over the helmet. He doesn't go to her. He sits by Irina, in his phone.
 
@@ -19250,6 +19246,10 @@ en texting nika?
 @ 02_world/05_second_week/Overdo.cpp:25 kuni
 ru ты вообще когда-нибудь спишь или только выдумываешь себе проблемы?
 en do you ever actually sleep or just make up problems to keep yourself busy?
+
+@ 02_world/05_second_week/Overdo.cpp:28 kuni
+ru иди холодный душ прими
+en go take a cold shower
 
 @ 02_world/05_second_week/Parents.cpp:98 choice
 ru «Ника»
@@ -19263,7 +19263,7 @@ en …Nika
 ru Ника? хорошее имя.
 en Nika? nice name.
 
-@ 02_world/05_second_week/Workshop.cpp:207 papik
+@ 02_world/05_second_week/Workshop.cpp:212 papik
 ru Синий металлик, да? Под трафарет с кошачьими ушами.
 en Blue metallic, right? For the cat-ear stencil.
 
@@ -21767,7 +21767,7 @@ en “what's her name?” is not asked: nobody to name, he talks his way out him
 ru «Настоящую». Четырнадцатый пункт. Он сам его вписал.
 en “A real one.” Point fourteen. He wrote it in himself.
 
-@ 02_world/05_second_week/Workshop.cpp:199
+@ 02_world/05_second_week/Workshop.cpp:204
 ru Яра в углу. Он подходит к её столу. Сам.
 en Yara's in the corner. He walks over to her table. On his own.
 
@@ -28866,6 +28866,18 @@ en so
 @ tarot/Play.cpp:296
 ru  решаешь всё равно ты
 en you're still the one to decide
+
+@! 05_beforeparty/07_gym/Gym.cpp:53 papik
+ru она… переехала.
+en it… moved.
+
+@! 05_beforeparty/07_gym/Gym.cpp:54 papik
+ru в качалку.
+en to the gym.
+
+@! 05_beforeparty/07_gym/Gym.cpp:66 kuni
+ru Он это рисовал, он хотел такую. А идёт к ней.
+en He drew this. He wanted this. And he goes to her.
 
 @! 03_memory/05_cabinet/Cabinet.cpp:109 kuni
 ru «работает. проверим». и потом: «записал».

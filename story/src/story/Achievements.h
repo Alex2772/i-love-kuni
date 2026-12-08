@@ -297,16 +297,6 @@ inline const kn::Achievement CHEATIN {
     .hint = "CPS: 50",
 };
 
-/// 🪂 Ника: all three nights in one playthrough, Kuni's (ch10), Yara's (the Friday) and Nika's, given at the last of them
-/// (99_endings/jump_nika/EpilogueJumpNika.cpp). Only the autoclicker gets here: story/tests/balance/GameBalanceTest.cpp
-/// (ThreeNightsOnlyWithAutoclicker). PLACEHOLDER: the description, the hint and the icon are the author's to write.
-inline const kn::Achievement THREE_NIGHTS {
-    .id = "three_nights",
-    .title = "xxx",   // the author: three girls
-    .description = "TODO(автор): ночь с Куни, с Ярой и с Никой за одно прохождение",
-    .hint = "TODO(автор)",
-};
-
 /// A clicker's foe beaten with the left fist alone: the left mouse button, or the left half of a touchscreen (ClickerView
 /// ignores its own «Используй правую кнопку тоже!» hint). Given by the game window (MachineAchievements::leftHandOnly).
 inline const kn::Achievement LEFT_HAND_ONLY {
@@ -316,6 +306,18 @@ inline const kn::Achievement LEFT_HAND_ONLY {
     .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "игнорируй подсказку в кликере",
 };
+
+/// Rare achivement and hard to get: beat the intentionally overpowered "lonelyness" and have a sex with all romancable characters.
+/// Given at the last of the three nights (99_endings/jump_nika/EpilogueJumpNika.cpp); guard: story/tests/balance/GameBalanceTest.cpp (XXX).
+inline const kn::Achievement XXX {
+    .id = "xxx",
+    .title = "xxx",
+    .description = "Трахните всех девушек, которых можно трахнуть в пределах одного прохождения.",
+    .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .hint = "(скрытое достижение)",
+};
+
+
 
 /// The set of SEVEN_LIVES_LEFT: every ending where Kuni dies (events/KuniDies.cpp).
 kn::MachineAchievements::OpenedEndings sevenLivesLeft();
@@ -338,7 +340,7 @@ inline kn::MachineAchievements machine() {
 inline const auto ALL = std::to_array({
     THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, HIS_TEA, BEAT_E2E4, LOST_TO_E2E4,
     GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
-    SEVEN_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, THREE_NIGHTS, LEFT_HAND_ONLY,
+    SEVEN_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, XXX, LEFT_HAND_ONLY,
 });
 
 }   // namespace story::achievements

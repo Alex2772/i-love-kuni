@@ -31,7 +31,7 @@ using story::EndingId;
 using story::Moment;
 using story::Thresholds;
 using story::achievements::CHEATIN;
-using story::achievements::THREE_NIGHTS;
+using story::achievements::XXX;
 using testing::AllOf;
 using testing::Ge;
 using testing::Le;
@@ -139,7 +139,7 @@ AVector<Gate> yaraInviteGates() {
 
 }   // namespace
 
-TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
+TEST(GameBalance, XXX) {
     // «3x»: the intimate scenes with all three romanceable characters (Kuni, Yara, Nika) in one playthrough. The author's
     // design: impossible by an honest hand, possible by beating «одиночество» after the airbrush with the autoclicker.
     // 1. impossible without cheating. By structure: Yara's night needs her call, and she is met only at the airbrush
@@ -170,7 +170,7 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     EXPECT_TRUE(sawThreeNights(cheat.playthrough)) << "the autoclicker route no longer gives all three nights";
     EXPECT_TRUE(afterAirbrush(cheat.playthrough));
     EXPECT_TRUE(cheat.playthrough.gave(CHEATIN));        // the autoclicker is what it took
-    EXPECT_TRUE(cheat.playthrough.gave(THREE_NIGHTS));   // and the 3x reward is given
+    EXPECT_TRUE(cheat.playthrough.gave(XXX));   // and the 3x reward is given
     // the same route by an honest hand stops at «одиночество»: given zero honest 3x, passing this proves that the 3x is
     // reached ONLY by beating «одиночество» with the autoclicker
     const auto byHand = replay(ROUTE_THREE_NIGHTS, HUMAN_CPS);
@@ -180,7 +180,7 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     const auto cheatShare = measure({ .clickerCps = AUTOCLICKER_CPS, .outcome = sawThreeNights });
     EXPECT_THAT(cheatShare.percent(), AllOf(Ge(0.0), Le(0.05)));
     EXPECT_TRUE(std::ranges::all_of(cheatShare.routes, gave(CHEATIN)));
-    EXPECT_TRUE(std::ranges::all_of(cheatShare.routes, gave(THREE_NIGHTS)));
+    EXPECT_TRUE(std::ranges::all_of(cheatShare.routes, gave(XXX)));
     // … so the random sample says «ни разу», and that is no proof the 3x is possible. Players aimed at the 3x road, who
     // stray from it at a choice now and then, do reach it: the share says how fragile the road is, and it must not be 0
     const auto aimedPlayers = aimed({ .route = ROUTE_THREE_NIGHTS, .deviation = AIMED_DEVIATION });
@@ -216,11 +216,11 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     report::section({
         .title = "3x: три ночи за одно прохождение",
         .about = "Ночь с Куни (гл. 10), с Ярой (пятница) и с Никой (🪂 эпилог) в одном прохождении. Замысел: честно невозможно, "
-                 "с автокликером (победа над «одиночеством» после аэрографа) — возможно, за это ачивка.",
+                 "с автокликером (победа над «одиночеством» после аэрографа) — возможно, но только если идти по сложному пути, который закрывает другие плюшки (например, self condifent look Куни). за это ачивка.",
         .blocks = {
             report::facts({ {
                 .label = "маршрут 3x воспроизводится (ROUTE_THREE_NIGHTS, автокликер)",
-                .yes = !cheat.diverged && sawThreeNights(cheat.playthrough) && cheat.playthrough.gave(THREE_NIGHTS),
+                .yes = !cheat.diverged && sawThreeNights(cheat.playthrough) && cheat.playthrough.gave(XXX),
                 .detail = cheat.diverged ? *cheat.diverged : AString("все три ночи и ачивка 3x, маршрут ниже"),
             } }),
             report::shares({

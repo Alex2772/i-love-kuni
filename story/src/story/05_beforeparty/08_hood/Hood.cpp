@@ -123,7 +123,7 @@ Scene<> garageDay(const Ch7Result& ch7) {
     }
     // the owner, 2026-12-08 (was the thought «А я её в «норм» записал.»: her «норм» is only on the IrinaFine road of ch6,
     // and on this day branch he may have told her «так уйди оттуда» himself)
-    co_await papik(Say { .text = "спасибо, очень интересно", .at = Point { 0.14f, 0.85f }, .width = 0.24f, .tailAt = Point { 0.3f, 1.05f } });
+    co_await papik(Say { .text = "спасибо, очень интересно", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.85f }, .width = 0.24f, .tailAt = Point { 0.3f, 1.05f } });
 
     // dusk by the clock on the bench, then the hood (its frames are the evening ones of both branches)
     page(Transition::FADE);

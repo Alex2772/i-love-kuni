@@ -238,7 +238,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     }
 
     // the last of the three nights: only the autoclicker gets all of them into one playthrough (GameBalanceTest)
-    if (L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT) && L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) achievement(achievements::THREE_NIGHTS);
+    if (L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT) && L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) achievement(achievements::XXX);
     co_await firstNight(ch7, her, KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm));
     co_await selfieForMum(L);
 

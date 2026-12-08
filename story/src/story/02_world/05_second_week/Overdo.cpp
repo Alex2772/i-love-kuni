@@ -25,8 +25,7 @@ Scene<> ch5Overdo(Ledger& L) {
     co_await kuni(Say { .text = flirt ? "сам придумал, сам представил, сам возбудился?" : "ты вообще когда-нибудь спишь или только выдумываешь себе проблемы?", .at = Point { 0.1925f, 0.7f }, .join = true, .width = 0.325f, .tailAt = Point { 0.3125f, 0.225f } });   // wider, so short: at 0.28 the Russian column (a syllable a line) rose over the box and ran down over the seam (layout pass 3); a bit narrower, it read as a strip (w13 c); up into the first one, no tail of its own: in English they stood apart with two tails (w16 c); lower: its first Russian line sat on the joint (w17 c)
 
     panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::second_week::overdo_study, .focus = { 0.58f, 0.22f }, .zoom = 2.f });
-    if (flirt) co_await kuni(Say { .text = "иди холодный душ прими~", .at = Point { 0.575f, 0.175f }, .tailAt = Point { 0.8125f, 0.475f } });   // over her, away from his head
-    else co_await beat();   // she only looks over his shoulder
+    co_await kuni(Say { .text = flirt ? "иди холодный душ прими~" : "иди холодный душ прими", .at = Point { 0.575f, 0.175f }, .tailAt = Point { 0.8125f, 0.475f } });
     // over his shoulder: it is Nika indeed. The seed of the full disk (E.9 `history | grep kinchik`, «это я ей место
     // забил. «влезет»»): read here as a chat, not as a clue (author 2026-12-02)
     panel({ .rect = { 0, 0.4f, 0.5f, 0.3f }, .bg = img::second_week::overdo_laptop, .focus = { 0.55f, 0.5f } });

@@ -15,8 +15,6 @@ using namespace kn;
 namespace story {
 namespace {
 
-bool warm(const Ledger& L) { return KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm); }
-
 /// He says what he picked to her, she answers on the phone: his face on top, her chain under it, a page.
 Scene<> tellHer(const Ledger& L, AString his, std::vector<AString> warmLines, std::vector<AString> coolLines) {
     const bool w = warm(L);

@@ -245,7 +245,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - purpose: «живой?» — «нет.» — «отлично. значит, работал.»
 - time: morning
 
-### bench_pov
+### bench_pov_e1
 Снизу, со скамьи: Яра стоит над ним (по пояс), смотрит вниз с довольной ухмылкой, протягивает бутылку воды; за ней потолочные лампы зала.
 - gen: ref, 1216x832
 - world: irl
@@ -254,6 +254,15 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - purpose: «отлично. значит, работал.» — второй кадр страницы, другой ракурс после bench_dead
 - time: morning
 - yara: 0.50 0.35
+
+### bench_pov
+Быстрая правка (2026-12-08): remove the background and exercise equipment (make it white); keep only the girl, bottle, legs of both persons, barbell. add a manpu near bottle (she suggest him to drink).
+- world: irl
+- purpose: «отлично. значит, работал.» — второй кадр страницы, другой ракурс после bench_dead
+- time: morning
+- yara: 0.50 0.35
+- gen: edit bench_pov_e1
+- prompt: {QUICK_EDIT} remove the background and exercise equipment (make it white); keep only the girl, bottle, legs of both persons, barbell. add a manpu near bottle (she suggest him to drink).
 
 ### reception
 Ресепшен у входа (за камерой `gym.webp`): стойка, скучающая админ, терминал; Яра облокотилась.

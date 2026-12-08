@@ -113,7 +113,8 @@ struct Thresholds {
     static constexpr int kuniRomance = 6;           // edge: E.10 «обсудить» — the loop is held when bond ≥
     static constexpr int edgeNika = 1;              // edge: his good day can be Nika's only from this bond (papikBondToNika ≥); at 0 she is cold (e.g. Barsuk's forward + «а зачем ты мне это рассказываешь?») and the day goes to the next girl (owner 2026-12-06)
     static constexpr int edgeYara = 1;              // edge: … and Yara's only from this bond (papikBondToYara ≥, and he talked to her at the workshop); a cold Yara does not write first either (owner 2026-12-06)
-    static constexpr int loveSlipBond = 6;          // inv5 0.2: «(люблю тебя, кстати)» (papikBondToKuni ≥)
+    static constexpr int loveSlipBond = 6;          // inv5 0.2: «(люблю тебя, кстати)» (papikBondToKuni ≥); ch7 «я сама кого хочешь воспитаю~», ch8 «иди холодный душ прими~»: her flirt with «~»
+    static constexpr int bathOrderBond = 4;         // ch8 «на колени. к ванной.»: she gives him orders (papikBondToKuni ≥: the start 3 and one warm pick); below it she offers
     static constexpr int weWillPutSelf = 1;         // inv5: «так мы положим» (kunisCharacterDevelopment ≥)
     static constexpr int nikaWatch = 1;             // ch5: «ютуб на двоих» (papikBondToNika ≥)
     static constexpr int meiWrites = 1;             // Mei is in his phone (papikBondToMei ≥): MeiSilence clamps the bond to 0 and she is gone (ch6 «не заметил», the edge day)

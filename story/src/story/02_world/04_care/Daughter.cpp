@@ -75,7 +75,8 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::care::blanket_bed, .focus = { 0.5f, 0.42f }, .zoom = 1.4f });
     fx(Fx::VIGNETTE);
     co_await kuni(Say { .text = "дочка — перебор", .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.525f, 0.6f } });
-    co_await kuni(Say { .text = "я сама кого хочешь воспитаю~", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.27f, .tailAt = Point { 0.575f, 0.15f } });   // narrower: the English one was a strip (w20 c)
+    // the flirt with «~» only when she is close to him (Thresholds::loveSlipBond); her «дочка — перебор» is true at any bond
+    KN_IF(L.bonds.papikBondToKuni >= Thresholds::loveSlipBond) co_await kuni(Say { .text = "я сама кого хочешь воспитаю~", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.27f, .tailAt = Point { 0.575f, 0.15f } });   // narrower: the English one was a strip (w20 c)
 
     auto daughter = co_await choose<ch5::Daughter>(L, {
         { .text = "Извиниться", .pick = ch5::DaughterSorry {} },
@@ -129,6 +130,13 @@ KN_SANDBOX(ch5_daughter) {
 }
 
 /// Close to her already: «а кто тогда?» is answered by her hand, his palm on the choker (choker_hand).
+// she is close to him (papikBondToKuni ≥ loveSlipBond): «я сама кого хочешь воспитаю~»
+KN_SANDBOX(ch5_daughter_close) {
+    story::Ledger L;
+    L.bonds.papikBondToKuni = story::Thresholds::loveSlipBond;
+    co_await story::ch5Daughter(L, story::Inv2Result { .crush = story::inv2::CrushMine {} });
+}
+
 KN_SANDBOX(ch5_daughter_hand) {
     story::Ledger L;
     L.bonds.papikBondToKuni = story::Thresholds::whoThenByHand;

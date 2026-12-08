@@ -72,8 +72,15 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
     // had its tail on her); his answer is that he obeys, in the next frame
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::second_week::bath_kneel_bare, .focus = { 0.3f, 0.22f }, .zoom = 2.f });   // her face in the frame: the order is hers
     // co_await narrate("Третий день он не моется. Сам этого не замечает. Замечает она.", Point { 0.84f, 0.3f }, 0.32f);   // wider: the narrow column ran off the page top (layout pass 1)
-    co_await kuni(Say { .text = "на колени. к ванной.", .at = Point { 0.375f, 0.375f }, .tailAt = Point { 0.56f, 0.42f } });
-    co_await kuni(Say { .text = "голову мыть будем", .at = Point { 0.325f, 0.8263f }, .join = true, .tailAt = Point { 0.3875f, 0.4625f } });   // deeper into the first: touching at one point the chain read as two outlines (w31 c p78)
+    // she orders only someone close (Thresholds::bathOrderBond); a near stranger she offers it, and his kneeling in the next
+    // frame is his own yes (the real Kuni's cool line, 2026-12-08)
+    KN_IF(L.bonds.papikBondToKuni >= Thresholds::bathOrderBond) {
+        co_await kuni(Say { .text = "на колени. к ванной.", .at = Point { 0.375f, 0.375f }, .tailAt = Point { 0.56f, 0.42f } });
+        co_await kuni(Say { .text = "голову мыть будем", .at = Point { 0.325f, 0.8263f }, .join = true, .tailAt = Point { 0.3875f, 0.4625f } });   // deeper into the first: touching at one point the chain read as two outlines (w31 c p78)
+    } else {
+        co_await kuni(Say { .text = "помыться не хочешь?", .at = Point { 0.375f, 0.375f }, .tailAt = Point { 0.56f, 0.42f } });
+        co_await kuni(Say { .text = "я помогу, если надо. но решай сам.", .at = Point { 0.325f, 0.8263f }, .join = true, .tailAt = Point { 0.3875f, 0.4625f } });
+    }
 
     panel({ .rect = { 0, 0.3f, 1, 0.42f }, .bg = img::second_week::bath_kneel_bare, .focus = { 0.5f, 0.5f } });
     fx(Fx::DOTS);
@@ -152,3 +159,10 @@ KN_SANDBOX(ch5_hair) {
     co_await story::ch5HairWash(L);
 }
 // Kuni was here 😸
+
+// she is close to him (papikBondToKuni ≥ bathOrderBond): «на колени. к ванной.»
+KN_SANDBOX(ch5_hair_close) {
+    story::Ledger L;
+    L.bonds.papikBondToKuni = story::Thresholds::bathOrderBond;
+    co_await story::ch5HairWash(L);
+}

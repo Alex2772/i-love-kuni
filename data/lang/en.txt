@@ -22420,8 +22420,8 @@ ru Победи «одиночество» после аэрографа: чес
 en Beat «loneliness» after the airbrush: no honest hand can
 
 @ Achievements.h:305
-ru Три ночи (рабочее название)
-en Three Nights (working title)
+ru xxx
+en xxx
 
 @ Achievements.h:306
 ru TODO(автор): ночь с Куни, с Ярой и с Никой за одно прохождение

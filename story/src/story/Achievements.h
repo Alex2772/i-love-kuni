@@ -299,10 +299,10 @@ inline const kn::Achievement CHEATIN {
 
 /// 🪂 Ника: all three nights in one playthrough, Kuni's (ch10), Yara's (the Friday) and Nika's, given at the last of them
 /// (99_endings/jump_nika/EpilogueJumpNika.cpp). Only the autoclicker gets here: story/tests/balance/GameBalanceTest.cpp
-/// (ThreeNightsOnlyWithAutoclicker). PLACEHOLDER: the title, the description, the hint and the icon are the author's to write.
+/// (ThreeNightsOnlyWithAutoclicker). PLACEHOLDER: the description, the hint and the icon are the author's to write.
 inline const kn::Achievement THREE_NIGHTS {
     .id = "three_nights",
-    .title = "Три ночи (рабочее название)",
+    .title = "xxx",   // the author: three girls
     .description = "TODO(автор): ночь с Куни, с Ярой и с Никой за одно прохождение",
     .hint = "TODO(автор)",
 };

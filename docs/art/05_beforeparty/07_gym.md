@@ -287,7 +287,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - purpose: прощание вт: «в четверг в семь»
 - time: morning
 
-### yara_alone
+### yara_alone_e1
 Страница с её стороны: она одна у рамы, становая тяга, взгляд на дверь, куда он ушёл.
 - gen: ref, 1216x832
 - world: irl
@@ -296,6 +296,24 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - purpose: её мысли: «сам пришёл», «дойдёт ли до четверга»
 - shows: она одна; гриф у бёдер; смотрит на вход
 - time: morning
+
+### yara_alone_e2
+Быстрая правка (2026-12-08): remove the person to the right in the reflection
+- world: irl
+- purpose: её мысли: «сам пришёл», «дойдёт ли до четверга»
+- shows: она одна; гриф у бёдер; смотрит на вход
+- time: morning
+- gen: edit yara_alone_e1
+- prompt: {QUICK_EDIT} remove the person to the right in the reflection
+
+### yara_alone
+Быстрая правка (2026-12-08): remove the person to the right
+- world: irl
+- purpose: её мысли: «сам пришёл», «дойдёт ли до четверга»
+- shows: она одна; гриф у бёдер; смотрит на вход
+- time: morning
+- gen: edit yara_alone_e2
+- prompt: {QUICK_EDIT} remove the person to the right
 
 ## Четверг
 
@@ -361,7 +379,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 
 ### talk_yara_away
 Она отворачивается к окну, без улыбки.
-- gen: edit talk_yara
+- gen: closeup talk_yara 0.1167 0 0.5 0.5581
 - world: irl
 - prompt: {EDIT_STYLE} Change only her face: she now looks down and away, lips pressed in a flat line, a little closed off, disappointed. Everything else stays the same. {NOTEXT}
 - purpose: после «ничего интересного»
@@ -375,6 +393,22 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: New panel for the same anime manga, the bench by the window of the first image, {MORNING}. Close-up of {PAPIK_GYM} (second and third images), shoulders up, a towel on his neck, looking down at his hands, then up, a quiet honest unsure face, the window light on one side of his face. {NOTEXT}
 - purpose: его ответ «чем ты живёшь»
 - time: morning
+
+### talk_papik_ask
+Его лицо: любопытный, подался к ней.
+- purpose: его вопросы («и как?», «почему?»)
+- gen: edit talk_papik
+- world: irl
+- time: morning
+- prompt: {EDIT_STYLE} Change only his face and head: his eyebrows are raised high, his eyes wide open and attentive, looking toward the left edge of the frame (at the woman off-frame), his head tilted slightly and leaning a little forward towards the left, his mouth slightly open as if asking a question. Everything else stays exactly the same: the towel, the window light, the bench, his clothes, his hair. {NOTEXT}
+
+### talk_papik_wry
+Его лицо: кривая усмешка, отводит глаза.
+- purpose: «рутину заменят», «с людьми разучился», «давай без работы»
+- gen: edit talk_papik
+- world: irl
+- time: morning
+- prompt: {EDIT_STYLE} Change only his face and head: a crooked rueful half-smile with one corner of the mouth raised, his eyes sliding away to the side and down, eyebrows slightly drawn together, a small exhale through the nose, the look of a man admitting something awkward about himself. Everything else stays exactly the same: the towel, the window light, the bench, his clothes, his hair. {NOTEXT}
 
 ### spot
 Жим лёжа: он на скамье, она страхует над его головой.

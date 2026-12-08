@@ -46,6 +46,8 @@ KN_IMAGE(talk_yara);      // her close, serious, at the window
 KN_IMAGE(talk_yara_soft);    // her half-smile at him
 KN_IMAGE(talk_yara_away);    // she looks away
 KN_IMAGE(talk_papik);     // his close, honest
+KN_IMAGE(talk_papik_ask);    // his close: curious, leaning in, asking
+KN_IMAGE(talk_papik_wry);    // his close: crooked rueful half-smile, eyes aside
 KN_IMAGE(spot);           // the bench press, she spots
 KN_IMAGE(spot_up);        // the bar up, her hands open under it
 KN_IMAGE(stretch);        // her side lunge at the mirror, he at the cooler

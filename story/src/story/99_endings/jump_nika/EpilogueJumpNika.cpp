@@ -186,6 +186,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     co_await sfx("пшшш", Point { 0.19f, 0.62f });   // inside the page (layout pass 2); the train doors by him: the arrival «насовсем» was silent (full-w8-H p42, both readers)
     if (ch7.visitedNika()) {
         // each by its own face: she on the right (read first), he on the left
+        KN_RECALLS(L, Moment::PAPIK_VISITED_NIKA, "«опять ты»: he was at her door in Moscow before");
         co_await nika(Say { .text = "опять ты. ну привет.", .at = Point { 0.86f, 0.22f }, .tailAt = Point { 0.75f, 0.42f } });
         co_await papik(Say { .text = "привет. на этот раз насовсем.", .at = Point { 0.17f, 0.3f }, .tailAt = Point { 0.39f, 0.3f } });
     } else {

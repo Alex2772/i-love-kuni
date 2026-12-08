@@ -18,6 +18,7 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
     // ✋ steam from the bath on the glass: the player wipes it off himself and finds her there (kn::interact)
     fog({ 0.128f, 0.035f, 0.138f, 0.52f });   // the glass inside the frame
     // the steam in the same box as the night: a box of its own lay where «В зеркале за плечом» comes after the wipe
+    KN_RECALLS(L, Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK, "«Ночь после пятерни»: ch4 «Мука»");
     co_await narrate("Ночь после пятерни. Она чистит зубы. Клычки тоже. Зеркало запотело от ванны.", Point { 0.8f, 0.15f }, 0.34f);
     co_await interact(gesture::Wipe { .sound = { "glass_wipe_1", "glass_wipe_2", "glass_wipe_3" } }, "протереть зеркало");
     sound("heartbeat");
@@ -58,5 +59,6 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
 KN_SANDBOX(inv2_mirror) {
     story::Ledger L;
     const auto ch3 = co_await story::sandboxCh3Route(L);
+    L.moments.add(story::Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK);   // ch4 «Мука» before
     co_await story::inv2Mirror(L, ch3);
 }

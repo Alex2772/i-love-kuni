@@ -75,9 +75,14 @@ Scene<> c7YaraNight(const Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::invitation::phone_down, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
     co_await sfx("тык", Point { 0.2f, 0.7f });   // he lays it face down himself
+    KN_RECALLS(L, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, "«кошка на месте. не стёрлась»: the cat on his wrist from the balcony");
     co_await nightThroughHisEyes();
 }
 
 }   // namespace story
 
-KN_SANDBOX(c7_yara_night) { co_await story::c7YaraNight(story::Ledger {}); }
+KN_SANDBOX(c7_yara_night) {
+    story::Ledger L;
+    L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);   // the balcony before
+    co_await story::c7YaraNight(L);
+}

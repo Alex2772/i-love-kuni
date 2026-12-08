@@ -251,6 +251,7 @@ Scene<> hoodBreak(Ledger& L, const Ch7Result& ch7) {
     page();
     panel({ .rect = { 0, 0, 1, 0.46f }, .bg = img::hood::buckets_break, .focus = { 0.3f, 0.45f }, .zoom = 1.5f });
     if (ch7.visitedNika()) {
+        KN_RECALLS(L, Moment::PAPIK_VISITED_NIKA, "«из Москвы в одной рубашке вернулся»: the Moscow trip");
         co_await irina(Say { .text = "Барсук сказал, ты из Москвы в одной рубашке вернулся. и рожа другая.", .at = Point { 0.8f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.36f } });
         co_await papik(Say { .text = "Барсук много говорит.", .at = Point { 0.15f, 0.85f }, .tailAt = Point { 0.35f, 1.05f } });
     } else if (std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) {
@@ -436,6 +437,7 @@ story::Ch4Result workshopDay() { return story::Ch4Result { .airbrush = story::ch
 KN_SANDBOX(hood_quit) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
+    L.moments.add(story::Moment::PAPIK_VISITED_NIKA);   // VisitGo
     co_await story::chapterHood(L, workshopDay(), story::Ch5Result {},
                                 story::Ch7Result { .irinaQuit = true, .hood = story::ch7::Hood { story::ch7::HoodPaint {} },
                                                    .yara = story::ch7::YaraCalled { .garageRented = true }, .visit = story::ch7::VisitGo {} });

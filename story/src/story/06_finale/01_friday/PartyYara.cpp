@@ -140,6 +140,7 @@ Scene<bool> leave(Ledger& L, bool open) {
 }   // namespace
 
 Scene<bool> c7PartyYara(Ledger& L, Ch7Result& r) {
+    KN_RECALLS(L, Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA, "«в кружке. сидел в углу, пришлось забрать»: how they met at the workshop");
     co_await arrive();
     co_await balcony(L);
     bool open = true;
@@ -157,6 +158,7 @@ Scene<bool> c7PartyYara(Ledger& L, Ch7Result& r) {
 KN_SANDBOX(c7_party_yara) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .friday = story::ch7::FridayYara {} };
     co_await story::c7PartyYara(L, r);
 }
@@ -165,6 +167,7 @@ KN_SANDBOX(c7_party_yara) {
 KN_SANDBOX(c7_party_yara_moving) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET, .friday = story::ch7::FridayYara {}, .yaraCame = true };
     co_await story::c7PartyYara(L, r);
 }
@@ -173,6 +176,7 @@ KN_SANDBOX(c7_party_yara_moving) {
 KN_SANDBOX(c7_party_yara_moscow) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
     L.moments.add(story::Moment::PAPIK_VISITED_NIKA);
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .friday = story::ch7::FridayYara {} };
     co_await story::c7PartyYara(L, r);

@@ -14,7 +14,7 @@ Scene<Ch3Result> chapter3(Ledger& L, const Inv1Result& inv1, const Ch2Result& ch
     r.pubert = co_await ch3Pubert(L, inv1);
     if (!r.scolded() && !r.excused()) co_await ch3Jealous(L);   // the first time he is jealous (he scolded or excused her: not that evening)
     r.advice = co_await ch3Gallery(L);
-    co_await ch3Later();   // the sister once more before chapter 6; after the chats, not between the «показать?» choice and them (author 2026-11-23)
+    co_await ch3Later(L);   // the sister once more before chapter 6; after the chats, not between the «показать?» choice and them (author 2026-11-23)
     co_await ch3Records(L);
     r.nika = co_await ch3Nika(L, ch2);
     r.mei = co_await ch3Mei(L, r.nika);
@@ -37,5 +37,6 @@ Scene<Ch2Result> sandboxCh2Route(Ledger& L) {
 KN_SANDBOX(ch3) {
     story::Ledger L;
     const auto ch2 = co_await story::sandboxCh2Route(L);
+    L.moments.add(story::Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD);   // ch2 «Ира»
     co_await story::chapter3(L, story::Inv1Result {}, ch2);
 }

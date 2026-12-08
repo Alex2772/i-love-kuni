@@ -27,6 +27,7 @@ Scene<> irinaPie(const Ledger& L, bool metIrina) {
     // never met her when he stayed home in chapter 5 (02_world/02_workshop/Morning.cpp): only her photo in 01_meeting/03_list/Sister.cpp
     if (metIrina) {
         panel({ .rect = { 0, 0.32f, 1, 0.68f }, .bg = img::crisis::irina_pie, .focus = { 0.5f, 0.5f } });
+        KN_RECALLS(L, Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH, "«ты тогда спросила, кто я такая»: Irina saw her on his phone at the ch6 workshop");
         co_await kuni(Say { .text = "ирина! я тебя помню. ты тогда спросила, кто я такая.", .at = Point { 0.14f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.3125f, 0.35f } });
         co_await kuni(Say { .text = "до сих пор не знаю. но пирог давай.", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.14f, 0.3f } });
     } else {
@@ -182,6 +183,7 @@ KN_SANDBOX(ch6_crisis_alone) {
 KN_SANDBOX(ch6_crisis_irina) {
     story::Ledger L;
     L.bonds.papikOpenToWorld = story::Thresholds::witnessWorld;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // metIrina: the workshop
     co_await story::ch6Crisis(L, story::edge::Route::NIKA);
 }
 

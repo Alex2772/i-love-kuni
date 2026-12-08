@@ -142,6 +142,7 @@ KN_SANDBOX(week_yara) {
     Ledger L;
     L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.moments.add(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.bonds.papikBondToYara = Thresholds::yaraCall;   // YaraCalled
     co_await week(L, Ch7Result { .irinaQuit = true, .hood = ch7::Hood { ch7::HoodPaint {} }, .yara = ch7::YaraCalled { .garageRented = true } }, workshop());
 }
 

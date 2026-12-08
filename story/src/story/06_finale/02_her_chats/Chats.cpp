@@ -86,6 +86,7 @@ Scene<> sisterAndUnread(const Ledger& L) {
     screen(screens7::chat({ "(declare-const kuni Bool)", "(declare-const yuki Bool)", "(assert (= kuni yuki))", "(check-sat)", "sat" }, 6));
     sound("pop");
     // back to his second post (Chapter7.cpp postBeat): «после его поста про Куню» had no setup (w4 new #2)
+    KN_RECALLS(L, Moment::PAPIK_PUBLISHED_KUNIS_CODE, "«После того поста с её кодом»: ch11 his post");
     co_await narrate("После того поста с её кодом люди начали собирать своих кошкодевочек.", Point { 0.84f, 0.29f }, 0.33f);   // right, off the fingers at the phone (w32 e p62)   // lower and wider: the Russian column was cut by the page top (layout pass 1)
     co_await narrate("Юки — одна из первых. Голосовое, 0:07. Потом формула.", Point { 0.17f, 0.32f }, 0.3f);   // on the level of the box right of it, read after it
     // the «sat» is heard, and read on the screen; drawn as an SFX too it read as a sound word that is not one (full-w8-G
@@ -219,7 +220,9 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
 
 KN_SANDBOX(c7_chats) {
     using story::ch7::Chat;
-    co_await story::c7Chats(story::Ledger {}, story::Ch3Result {}, story::Inv2Result {}, story::Ch6Result {},
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_PUBLISHED_KUNIS_CODE);   // ch11 before
+    co_await story::c7Chats(L, story::Ch3Result {}, story::Inv2Result {}, story::Ch6Result {},
                             story::Flags<Chat> { Chat::PUBERT, Chat::DELETER, Chat::SIRENS, Chat::BLUNDER, Chat::GPU,
                                                  Chat::EGE, Chat::CRUSH, Chat::NOWARM, Chat::CHESS });
 }

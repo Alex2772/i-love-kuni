@@ -25,6 +25,7 @@ Scene<> chapterFriday(Ledger& L, Ch7Result& r, const Ch3Result& ch3, const Inv2R
 
 KN_SANDBOX(friday) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_PUBLISHED_KUNIS_CODE);   // ch11
     story::Ch7Result r;
     co_await story::chapterFriday(L, r, story::Ch3Result {}, story::Inv2Result {}, story::Ch6Result {});
 }
@@ -33,6 +34,7 @@ KN_SANDBOX(friday) {
 KN_SANDBOX(friday_farewell) {
     story::Ledger L;
     L.apply(story::ch7::OneWayTicket {});
+    L.moments.add(story::Moment::PAPIK_PUBLISHED_KUNIS_CODE);   // ch11
     story::Ch7Result r { .visit = story::ch7::VisitGo {}, .move = story::ch7::Move::TICKET };
     co_await story::chapterFriday(L, r, story::Ch3Result {}, story::Inv2Result {}, story::Ch6Result {});
 }

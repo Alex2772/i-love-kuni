@@ -11,7 +11,7 @@ namespace sc = story::screens::ch2;
 
 namespace story {
 
-Scene<> ch2Sister() {
+Scene<> ch2Sister(Ledger& L) {
     page(Transition::FADE);   // time passes
     music("tender_fire");   // a quiet evening by the fire after her cheeky `assertive` of the list (01_meeting/03_list/List.cpp); the scene had none (author 2026-11-24)
     // shown, not told (author 2026-11-24: «Вечер. Диван…» and «Звонит «Ира». Он сбрасывает.» were captions): his phone
@@ -39,6 +39,7 @@ Scene<> ch2Sister() {
     panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::list::irina_photo, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "Ира. Старшая.", .at = Point { 0.2f, 0.1f }, .width = 0.225f, .tailAt = Point { -0.05f, 0.2f } });   // he is off the frame: behind the phone
     co_await papik(Say { .text = "Капот этот — мой. Третий месяц крашу.", .at = Point { 0.175f, 0.2649f }, .join = true, .width = 0.275f, .noTail = true });
+    L.moments.add(Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD);
 
     page();
     // her reaction: the two on the sofa, her lines over the fireplace on her side (sofa_phones is on two pages already);
@@ -57,4 +58,7 @@ Scene<> ch2Sister() {
 
 }   // namespace story
 
-KN_SANDBOX(ch2_sister) { co_await story::ch2Sister(); }
+KN_SANDBOX(ch2_sister) {
+    story::Ledger L;
+    co_await story::ch2Sister(L);
+}

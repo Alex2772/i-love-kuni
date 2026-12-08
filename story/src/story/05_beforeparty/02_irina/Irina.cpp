@@ -166,6 +166,7 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::irina::irina_call, .focus = { 0.62f, 0.3f }, .zoom = 1.45f });   // her lines and his slit take the page, his thoughts the next one: ten texts in five frames were a pile (w17 e)
     // two balloons of one chain, one under the other between her face and his window: one tall oval lay over half the
     // frame, and in English the page top cut it (w16 e)
+    KN_RECALLS(L, Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH, "«капот твоего американца третий месяц красим»: he went to the workshop in ch6");
     co_await irina(Say { .text = "капот твоего американца третий месяц красим.", .at = Point { 0.45f, 0.23f }, .width = 0.34f, .tailAt = Point { 0.22f, 0.3f } });   // (w16 e)   // a column (w17 e)
     co_await irina(Say { .text = "там работы на неделю. ты специально тянешь.", .at = Point { 0.425f, 0.725f }, .join = true, .width = 0.34f, .target = "papik", .tailAt = Point { 0.4375f, 0.2375f } });   // (w16 e)   // a column (w17 e)
     // his eyes in a slanted strip: caught, the beat between her line and her confession
@@ -206,10 +207,12 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
 // one branch per sandbox: glued together they read to a reviewer as one call told twice
 KN_SANDBOX(c7_irina) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // AirbrushGo
     co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapStay {} } }, true);
 }
 
 KN_SANDBOX(c7_irina_stay) {
     story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // AirbrushGo
     co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapBack {} } }, false);
 }

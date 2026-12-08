@@ -65,5 +65,6 @@ Scene<Ch3Result> sandboxCh3Route(Ledger& L) {
 KN_SANDBOX(inv2) {
     story::Ledger L;
     const auto ch3 = co_await story::sandboxCh3Route(L);
+    L.moments.add(story::Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK);   // ch4 «Мука»
     co_await story::interlude2(L, ch3);
 }

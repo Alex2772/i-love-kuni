@@ -631,6 +631,7 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     co_await vdnh();
     co_await kuniDay();
     co_await bench();
+    KN_RECALLS_BOND(L, papikBondToNika, Thresholds::nikaVisit, "«ты тёплый. это нечестно»: she asked him to come, a close Nika");
     co_await stationAndTrain();
     co_return co_await homeToKuni(L, meow);
 }
@@ -639,6 +640,7 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
 
 KN_SANDBOX(c7_moscow) {
     story::Ledger L;
+    L.bonds.papikBondToNika = story::Thresholds::nikaVisit;   // she asked him to come
     co_await story::c7MoscowVisit(L);
 }
 // Kuni was here 😸

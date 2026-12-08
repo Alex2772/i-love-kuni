@@ -22,6 +22,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
     music("jump");
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::jump_yara::e_stencil_fade, .focus = { 0.5f, 0.5f } });
     co_await narrate("Месяц спустя. Пятница у Барсука, уже другая.", Point { 0.8f, 0.1f }, 0.3f);
+    KN_RECALLS(L, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, "«почти смылась»: the cat she painted on his wrist at the party");
     co_await yara(Say { .text = "почти смылась.", .at = Point { 0.84f, 0.4f }, .tailAt = Point { 0.95f, 0.6f } });
     co_await yara(Say { .text = "перерисую в субботу. приходи.", .at = Point { 0.82f, 0.8f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.4f } });
     co_await papik(Say { .text = "приду.", .at = Point { 0.15f, 0.86f }, .tailAt = Point { 0.3f, 0.68f } });   // only his hand is drawn: the tail to it
@@ -77,5 +78,6 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
 KN_SANDBOX(ep_jump_yara) {
     story::Ledger L;
     L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
+    L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);   // the balcony
     co_await story::epilogueJumpYara(L, story::Ch7Result { .yaraCame = true, .yaraHome = true });
 }

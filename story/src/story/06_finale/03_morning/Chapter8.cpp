@@ -29,6 +29,7 @@ Scene<Ch8Result> chapter8(Ledger& L, const Ch5Result& ch5, const Inv2Result& inv
 
 KN_SANDBOX(ch8) {
     story::Ledger L;
+    L.moments.add(story::Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS);   // ch11 «Четыре пары»
     co_await story::chapter8(L, story::Ch5Result {}, story::Inv2Result {}, story::Ch6Result {}, story::Ch7Result {},
                              story::Inv5Result {});
 }

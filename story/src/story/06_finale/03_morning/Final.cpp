@@ -63,6 +63,7 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
     co_await sfx("тик-так", Point { 0.84f, 0.68f }, 0.3f);   // right of the dial, on the dark doorway: by the cat it lay on his paws, the subject of the next box (w27 e p71)   // in: at 0.24 it ran off the page left (layout pass 2); the clock heard going, beside the dial
     co_await narrate("Кот подбирает лапы. Сейчас спрыгнет.", Point { 0.2f, 0.85f });   // the next page has him on the floor (wave w1 G#7); here he still sits on the clock (full-w5-G p31)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::morning::m_palms, .focus = { 0.5f, 0.5f } });
+    KN_RECALLS(L, Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS, "«Как тогда: «подержи это»»: ch11 «Четыре пары»");
     co_await narrate("Она берёт его ладони. Как тогда: «подержи это».", Point { 0.89f, 0.1f }, 0.24f);   // to the right edge, off her forearm: the hands are the frame (w27 e p71)   // a ladder right to left, each a step lower: three on one level was a guess (layout pass 1)
     // only their hands: the tail to her right forearm, not up to the edge (it pointed at the clock above, w4 new p30)
     co_await kuni(Say { .text = "тебе пора, наверное", .at = Point { 0.14f, 0.13f }, .tailAt = Point { 0.3f, 0.22f } });   // top left beside her left forearm, level with the box on the right and read after it: between the forearms it lay on their inner edges, the gesture of the frame (w33 e p72)
@@ -168,5 +169,6 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
 
 KN_SANDBOX(c8_final) {
     story::Ledger L;
+    L.moments.add(story::Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS);   // ch11 before
     co_await story::c8Final(L, story::Ch6Result {}, story::Ch7Result {});
 }

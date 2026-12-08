@@ -24,6 +24,7 @@ Ledger warm() {
 
 Scene<> run(Ledger L, Ch4Result ch4 = {}) {
     L.moments.add(Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day: every route
+    if (ch4.workshop()) L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // he beat «лень» on the way there
     co_await finale(L, Ch2Result {}, Ch3Result {}, ch4, Ch5Result {}, Ch6Result {}, Inv2Result {}, Inv5Result {});
 }
 

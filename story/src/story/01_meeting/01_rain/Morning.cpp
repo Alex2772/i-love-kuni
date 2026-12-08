@@ -32,6 +32,7 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
     // co_await narrate("Завтрак: тосты со второй попытки и идеально заваренный чай.", Point { 0.2f, 0.2f });
     co_await papik(Say { .text = "Чай — лучший в моей жизни", .kind = BubbleKind::THOUGHT, .at = Point { 0.325f, 0.175f }, .width = 0.3f, .tailAt = Point { 0.01f, 0.4f } });
     // the second hint after ch1 «Имя»: two spoons, never stirred, the stirring is his own (the author, 2026-11-25)
+    KN_RECALLS(L, Moment::KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED, "«Опять две ложки»: her tea of ch1 «Имя»");
     co_await papik(Say { .text = "Опять две ложки и не размешан. Мешать я люблю сам.", .kind = BubbleKind::THOUGHT, .at = Point { 0.313f, 0.475f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2856f, 0.3f } });
     co_await papik(Say { .text = "Первые тосты — в мусорке. Сковородку не отмыть. Баланс.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.825f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.725f } });   // one thought in two clouds: in one the first line ran out of it   // to the left edge (w5a: an off-frame trail spilled past the page): a trail down read as hers; wide: in the narrow cloud the first line ran out of it, «Ч» was clipped (w2a, item 11)
 
@@ -80,5 +81,6 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
 
 KN_SANDBOX(ch1_morning) {
     story::Ledger L;
+    L.moments.add(story::Moment::KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED);   // ch1 «Имя» before
     co_await story::ch1Morning(L, story::ch1::NamePretty {});
 }

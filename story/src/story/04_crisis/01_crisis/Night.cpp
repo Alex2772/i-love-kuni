@@ -11,6 +11,7 @@ using namespace kn;
 namespace story {
 
 Scene<> ch6Night(Ledger& L) {
+    KN_RECALLS_BOND(L, papikBondToKuni, Thresholds::nightBond, "the night at his door: only at her warmest (nightOpens)");
     L.moments.add(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT);
     music("tender");
     page(Transition::FADE);   // a few days after the hug
@@ -52,5 +53,6 @@ Scene<> ch6Night(Ledger& L) {
 
 KN_SANDBOX(ch6_night) {
     auto L = story::ch6SandboxLedger();
+    L.bonds.papikBondToKuni = std::max(L.bonds.papikBondToKuni, story::Thresholds::nightBond);   // nightOpens
     co_await story::ch6Night(L);
 }

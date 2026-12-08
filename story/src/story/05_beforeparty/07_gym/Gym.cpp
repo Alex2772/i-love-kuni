@@ -57,6 +57,7 @@ Scene<> wednesdayHome() {
 
 /// Wednesday: the gym from the door, the treadmill, the empty bar and her hands on his elbows.
 Scene<> firstSets(const Ledger& L) {
+    KN_RECALLS_BOND(L, papikBondToYara, Thresholds::yaraCall, "«поспорила, что не придёшь… проиграла. приятно»: a warm Yara, she called him about the garage");
     page();   // the turn reveals the place and her
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::gym::gym_wide, .focus = { 0.5f, 0.5f } });
     co_await yara(Say { .text = "о. пришёл.", .at = Point { 0.9f, 0.1f }, .width = 0.16f, .tailAt = Point { 0.8f, 0.33f } });
@@ -257,6 +258,7 @@ Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
     co_await chapter({ .title = "Абонемент" });
     co_await wednesdayHome();
     co_await firstSets(L);
+    KN_RECALLS(L, Moment::PAPIK_SAID_YES_TO_YARAS_GYM, "«блины подавай. как договаривались»: his «давай. буду в семь» on Tuesday night");
     co_await herTerritory();
     // between the sets, on the bench (it was a second morning on Thursday: nobody goes to the gym two days running, the
     // first time least of all, the author 2026-12-08)
@@ -271,6 +273,8 @@ Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
 KN_SANDBOX(gym) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.bonds.papikBondToYara = story::Thresholds::yaraCall;   // YaraCalled
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);   // «давай. буду в семь» on Tuesday
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled {} };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();
@@ -280,6 +284,8 @@ KN_SANDBOX(gym) {
 KN_SANDBOX(gym_garage) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.bonds.papikBondToYara = story::Thresholds::yaraCall;   // YaraCalled
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);   // «давай. буду в семь» on Tuesday
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled { .garageRented = true } };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();
@@ -289,6 +295,8 @@ KN_SANDBOX(gym_garage) {
 KN_SANDBOX(gym_law) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.bonds.papikBondToYara = story::Thresholds::yaraCall;   // YaraCalled
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);   // «давай. буду в семь» on Tuesday
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled { .future = story::ch7::YaraFuture { story::ch7::FutureBack {} } } };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();

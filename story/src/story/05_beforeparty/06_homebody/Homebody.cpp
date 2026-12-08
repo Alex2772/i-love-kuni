@@ -546,6 +546,7 @@ Scene<> backHome(Ledger& L, bool moscow) {
 /// Past the push, the same night (only yaraOffersGym: after her call of chapter 11): Yara keeps the workshop's promise as a
 /// question, «пойдёшь?», and he may say no (ch7::GymOffer; owner, 2026-12-06: an offer, not a fact).
 Scene<> yaraOffer(Ledger& L) {
+    KN_RECALLS(L, Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA, "«помнишь, обещала взять тебя в качалку?»: her «будешь блины подавать» at the ch6 workshop");
     const auto thread = gym::offer();
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5231f, 0.5072f }, .zoom = 1.219f });
@@ -671,5 +672,6 @@ KN_SANDBOX(homebody_yara) {
     story::Ledger L;
     story::Ch7Result ch7;
     ch7.yara = story::ch7::YaraCalled { .garageRented = true };
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
     co_await story::chapterHomebody(L, ch7);
 }

@@ -158,6 +158,7 @@ Scene<> c7Friday(Ledger& L, Ch7Result& r) {
 KN_SANDBOX(c7_friday) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
     story::Ch7Result r { .yara = story::ch7::YaraCalled {} };
     co_await story::c7Friday(L, r);
 }
@@ -175,6 +176,7 @@ KN_SANDBOX(c7_friday_moving_yara) {
     story::Ledger L;
     L.apply(story::ch7::OneWayTicket {});
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET };
     co_await story::c7Friday(L, r);
 }

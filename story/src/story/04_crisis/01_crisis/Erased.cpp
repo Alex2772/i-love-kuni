@@ -104,6 +104,7 @@ Scene<> loopRow(Ledger& L, Ch6Result& r) {
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::crisis::stairs_frown_book, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "…странный был день. как будто его не было.", .at = Point { 0.783f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.64f, 0.44f } });   // to her cheek from the right: at 0.42, 0.4 it ran into her eye (g6e p19, author 2026-11-30)
     if (r.loop != ch6::Loop::HELD) co_return;
+    KN_RECALLS(L, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, "«как держал её на кухне»: he held her after the loop log on the edge day");
     co_await narrate("Он помнит, как держал её на кухне. Как она сказала про рубашку.", Point { 0.80f, 0.64f }, 0.28f);   // higher: in English it ran off the page bottom (layout pass 1)   // right onto the wall, off the diary edge and her hand (w17 e)
     r.loopTold = co_await choose<ch6::LoopTold>(L, {
         // the labels say which one is the truth: «я был рядом» is a lie (reports/choices_audit.md #63)
@@ -154,6 +155,7 @@ KN_SANDBOX(ch6_erased) {
     auto L = story::ch6SandboxLedger();
     story::Ch6Result r;
     r.loop = story::ch6::Loop::HELD;
+    L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);
     co_await story::ch6Erased(L, r);
 }
 

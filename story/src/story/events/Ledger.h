@@ -38,6 +38,7 @@
 #include <magic_enum.hpp>
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cstdint>
 #include <initializer_list>
@@ -164,25 +165,34 @@ struct Strength {
 // ---------------------------------------------------------------------------------------------------------------------
 // Sets of facts
 
-/// A small set of enum values (up to 64), constexpr-friendly.
+/// A small set of enum values, constexpr-friendly: as many 64-bit words as the enum needs (magic_enum sees values up to 127).
 template <typename E>
 class Flags {
 public:
+    /// How many values fit: every value of the enum.
+    static constexpr size_t CAPACITY = std::max<size_t>(1, (magic_enum::enum_count<E>() + 63) / 64) * 64;
+
     constexpr Flags() = default;
     constexpr Flags(std::initializer_list<E> values) {
         for (E e : values) add(e);
     }
-    constexpr void add(E e) noexcept { mBits |= bit(e); }
-    constexpr void remove(E e) noexcept { mBits &= ~bit(e); }
-    [[nodiscard]] constexpr bool has(E e) const noexcept { return (mBits & bit(e)) != 0; }
-    [[nodiscard]] constexpr bool empty() const noexcept { return mBits == 0; }
-    [[nodiscard]] constexpr int count() const noexcept { return std::popcount(mBits); }
+    constexpr void add(E e) noexcept { word(e) |= bit(e); }
+    constexpr void remove(E e) noexcept { word(e) &= ~bit(e); }
+    [[nodiscard]] constexpr bool has(E e) const noexcept { return (mWords[index(e) / 64] & bit(e)) != 0; }
+    [[nodiscard]] constexpr bool empty() const noexcept {
+        return std::ranges::all_of(mWords, [](uint64_t w) { return w == 0; });
+    }
+    [[nodiscard]] constexpr int count() const noexcept {
+        int n = 0;
+        for (const auto w : mWords) n += std::popcount(w);
+        return n;
+    }
 
     /// Calls f(E) for every value in the set, in enum order.
     template <typename F>
     constexpr void forEach(F&& f) const {
-        for (unsigned i = 0; i < 64; ++i) {
-            if (mBits & (uint64_t(1) << i)) f(E(i));
+        for (size_t i = 0; i < CAPACITY; ++i) {
+            if (mWords[i / 64] & (uint64_t(1) << (i % 64))) f(E(i));
         }
     }
     template <typename P>
@@ -195,8 +205,10 @@ public:
     bool operator==(const Flags&) const = default;
 
 private:
-    uint64_t mBits = 0;
-    static constexpr uint64_t bit(E e) noexcept { return uint64_t(1) << unsigned(e); }
+    std::array<uint64_t, CAPACITY / 64> mWords {};
+    static constexpr size_t index(E e) noexcept { return size_t(e); }
+    static constexpr uint64_t bit(E e) noexcept { return uint64_t(1) << (index(e) % 64); }
+    constexpr uint64_t& word(E e) noexcept { return mWords[index(e) / 64]; }
 };
 
 /**
@@ -253,6 +265,11 @@ enum class Moment {
     PAPIK_SAID_YES_TO_YARAS_GYM,                        // ch12 Tuesday night: «давай. буду в семь» to Yara's offer (→ «Абонемент», the Thursday gym)
     // line continuity (the author, 2026-12-08): facts a later line leans on (KN_RECALLS)
     PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE,              // ch7 the paint shop Saturday («Куня дома»), ch8 the circle; on every route the edge day (her «опять уходишь?»)
+    KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED,      // ch1 «Имя»: the tea (his «Опять две ложки и не размешан» the next morning)
+    PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD,          // ch2 «Ира»: the photo, «Капот этот — мой. Третий месяц крашу.» (her «ты и капот этот…» in ch4)
+    KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK,                  // ch4 «Мука»: the hug from behind, the whole palm (II.1 «Ночь после пятерни»)
+    PAPIK_PUBLISHED_KUNIS_CODE,                         // ch11 the post with her code (ch14 her chats: «После того поста с её кодом…»)
+    KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS,           // ch11 «Четыре пары»: «подержи это» (ch15: «Как тогда: «подержи это».»)
 };
 
 /**
@@ -269,6 +286,19 @@ enum class Moment {
 #define KN_RECALLS(ledger, moment, why) AUI_ASSERTX((ledger).moments.has(moment), why)
 #else
 #define KN_RECALLS(ledger, moment, why) ((void) 0)
+#endif
+
+/**
+ * @brief The same for a line whose tone leans on a relationship level (the author, 2026-12-08): warm, intimate, jealous or
+ * cold from Kuni, Nika or Yara states the bond it needs, with a named threshold (`Thresholds`).
+ * ```cpp
+ * KN_RECALLS_BOND(L, papikBondToNika, Thresholds::nikaVisit, "«соскучилась»: she was invited, so she is warm");
+ * ```
+ */
+#if AUI_DEBUG
+#define KN_RECALLS_BOND(ledger, bond, threshold, why) AUI_ASSERTX((ledger).bonds.bond >= (threshold), why)
+#else
+#define KN_RECALLS_BOND(ledger, bond, threshold, why) ((void) 0)
 #endif
 
 /// Papik's notes: «one thing about someone» at the end of chapters 2–5 (docs/MECHANICS.md §5).

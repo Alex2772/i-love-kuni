@@ -14,6 +14,7 @@ TEST(MomentNames, EveryValueHasOne) {
     for (auto m : magic_enum::enum_values<story::Moment>()) {
         EXPECT_FALSE(magic_enum::enum_name(m).empty()) << int(m);
     }
-    // Flags<E> holds 64 bits; magic_enum must see every value of the enum (its default range is [-128, 128])
-    EXPECT_LE(magic_enum::enum_count<story::Moment>(), 64u);
+    // Flags<E> holds every value magic_enum sees; magic_enum must see every value of the enum (its default range is [-128, 128])
+    EXPECT_LE(magic_enum::enum_count<story::Moment>(), story::Flags<story::Moment>::CAPACITY);
+    EXPECT_LT(magic_enum::enum_count<story::Moment>(), 128u) << "past 127 magic_enum stops seeing the values: raise MAGIC_ENUM_RANGE_MAX";
 }

@@ -16,7 +16,7 @@ Scene<Ch2Result> chapter2(Ledger& L, const Ch1Result& ch1, const Inv1Result& inv
     r.jabs = co_await ch2Jabs(L);
     co_await ch2Banter(L);   // her jab, his three answers: the flirt is held by the player (EDITS «Романтическая ветка»)
     r.list = co_await ch2List(L);
-    co_await ch2Sister();   // Irina and her workshop before chapter 6 (author 2026-11-23)
+    co_await ch2Sister(L);   // Irina and her workshop before chapter 6 (author 2026-11-23)
     r.ear = co_await ch2Meow(L, ch1);
     auto [dare, note] = co_await chapterTruthOrDare(L, r.ear);
     r.dare = std::move(dare);

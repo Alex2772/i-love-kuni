@@ -23,6 +23,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     co_await kuni(Say { .text = "просто так", .at = Point { 0.85f, 0.25f }, .width = 0.25f, .tailAt = Point { 0.7f, 0.5125f } });
     // the palm is where the text says, behind him (reader review full-w1-B: in the front shot it was at his groin)
     panel({ .rect = { 0.45f, 0.59f, 0.55f, 0.41f }, .bg = img::chats::flour_hug_back, .focus = { 0.5f, 0.72f }, .zoom = 1.5f });
+    L.moments.add(Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK);
     co_await narrate("Ладонь на поясе. Вторая за боком. Ниже. Ещё ниже.", Point { 0.5f, 0.225f }, 0.475f);   // wider, shorter: the long English box ran down onto «Вся пятерня» (w28b2 p. 92)
     // co_await narrate("Вся пятерня.", Point { 0.175f, 0.85f }, 0.36f);   // up and left: its corner touched the floury fingers (w33b p. 93)   // up on his trousers: lower it lay on the fingertips of the print it talks about (w28b2 p. 92)   // on his trousers left of the palm: on the right it lay on her glove (w26b p. 90)
     // their two lines on the frame of their faces, then «Она не замечает. Он тоже.» as the last beat on his chest: three boxes round

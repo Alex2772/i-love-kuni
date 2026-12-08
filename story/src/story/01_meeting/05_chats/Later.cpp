@@ -12,7 +12,7 @@ namespace sc = story::screens::ch2;
 
 namespace story {
 
-Scene<> ch3Later() {
+Scene<> ch3Later(const Ledger& L) {
     page(Transition::FADE);   // the next morning
     // his phone this time: one message against her dozens of chats
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::phone, .focus = { 0.5194f, 0.363f }, .zoom = 1.4859f });   // the whole screen in the frame: zoomed, its top with Irina's message was cut (w24 b p. 79)
@@ -25,10 +25,15 @@ Scene<> ch3Later() {
     // she reads over his shoulder: her line from behind him, off the frame
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::list::papik_kitchen, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "«потом». угу.", .at = Point { 0.85f, 0.175f }, .width = 0.15f, .tailAt = Point { 1.05f, 0.05f } });
+    KN_RECALLS(L, Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD, "«капот этот третий месяц»: he showed her Irina's photo at his hood in ch2 «Ира»");
     co_await kuni(Say { .text = "ты и капот этот третий месяц красишь, тоже «потом».", .at = Point { 0.775f, 0.65f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8625f, 0.175f } });   // one cloud with the first: the ovals touch
     co_await papik(Say { .text = "Угу.", .at = Point { 0.175f, 0.85f }, .tailAt = Point { 0.3125f, 0.5875f } });   // left and under her cloud: read after it
 }
 
 }   // namespace story
 
-KN_SANDBOX(ch3_later) { co_await story::ch3Later(); }
+KN_SANDBOX(ch3_later) {
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD);   // ch2 «Ира» before
+    co_await story::ch3Later(L);
+}

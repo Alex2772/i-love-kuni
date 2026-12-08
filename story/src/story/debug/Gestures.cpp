@@ -14,6 +14,7 @@ KN_SANDBOX(debug_gestures) {
     co_await story::ch3Nika(L, story::Ch2Result {});
     co_await story::c7FourCouples(L);
     story::Ch7Result r;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // Yara at the party: met at the workshop
     co_await story::c7PartyYara(L, r);
     co_await story::ch5Key(L);
     co_await story::inv1Diary(L, story::Ch1Result {});
@@ -23,6 +24,7 @@ KN_SANDBOX(debug_gestures) {
     co_await story::ch2Meow(L, story::Ch1Result {});
     co_await story::ch1Name(L);
     co_await story::ch1Clock();
+    L.moments.add(story::Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK);   // ch4 «Мука»
     co_await story::inv2Mirror(L, story::Ch3Result { .advice = story::ch3::AdviceOwn {} });
 }
 

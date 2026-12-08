@@ -650,6 +650,7 @@ kn::Scene<> erasedYara() {
     story::Ch6Result r;
     r.loop = story::ch6::Loop::HELD;
     r.route = story::edge::Route::YARA;
+    L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);
     co_await story::ch6Erased(L, r);
 }
 

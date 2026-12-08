@@ -148,7 +148,16 @@ void appendUtf8(std::string& out, uint32_t cp) {
 struct SourceLiteral {
     std::string text;
     size_t line = 0;
+    size_t offset = 0;   // where it starts in the source
 };
+
+/// The literal is the reason of a debug-only continuity assert (KN_RECALLS / KN_RECALLS_BOND, events/Ledger.h): the player
+/// never sees it, it is not a text to translate.
+bool isRecallReason(const std::string& src, size_t offset) {
+    const auto statement = src.find_last_of(";{}", offset);
+    const auto recall = src.rfind("KN_RECALLS", offset);
+    return recall != std::string::npos && (statement == std::string::npos || recall > statement);
+}
 
 /// Every string literal of `src`: comments and character literals skipped, escapes (\n, \", \uXXXX) and raw strings
 /// (`R"~(…)~"`) read as the compiler reads them.
@@ -182,6 +191,7 @@ std::vector<SourceLiteral> sourceLiterals(const std::string& src) {
         const bool raw = src.compare(i, 2, "R\"") == 0 && (i == 0 || !std::isalnum(static_cast<unsigned char>(src[i - 1])));
         if (raw || src[i] == '"') {
             const size_t start = line;
+            const size_t startOffset = i;
             std::string text;
             if (raw) {
                 const auto open = src.find('(', i + 2);
@@ -208,7 +218,7 @@ std::vector<SourceLiteral> sourceLiterals(const std::string& src) {
                 ++i;
             }
             if (joinable && !out.empty()) out.back().text += text;
-            else out.push_back({ std::move(text), start });
+            else out.push_back({ std::move(text), start, startOffset });
             joinable = true;
             continue;
         }
@@ -233,7 +243,7 @@ void addStoryLiterals(Texts& texts, const fs::path& root) {
         const std::string src { std::istreambuf_iterator<char>(in), {} };
         const auto name = fs::relative(f, dir).generic_string();
         for (auto& l : sourceLiterals(src)) {
-            if (hasCyrillic(l.text)) texts.add(AString(std::move(l.text)), AString(name + ":" + std::to_string(l.line)));
+            if (hasCyrillic(l.text) && !isRecallReason(src, l.offset)) texts.add(AString(std::move(l.text)), AString(name + ":" + std::to_string(l.line)));
         }
     }
 }

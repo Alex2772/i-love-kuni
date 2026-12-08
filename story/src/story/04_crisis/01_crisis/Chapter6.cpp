@@ -65,6 +65,7 @@ Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5,
 
 KN_SANDBOX(ch6) {
     auto L = story::ch6SandboxLedger();
+    L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // Loop::HELD
     co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, story::ch6::Loop::HELD);
 }
 

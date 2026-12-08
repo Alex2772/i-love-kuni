@@ -48,6 +48,7 @@ bool gColdNotes = false;
 kn::Scene<> walkChapter6() {
     auto L = story::ch6SandboxLedger();
     if (gColdNotes) L.notes = {};
+    if (gLoop == story::ch6::Loop::HELD) L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // he held her on the edge day
     auto r = co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, gLoop);
     const std::string loop = gLoop == story::ch6::Loop::HELD ? "held:" : gLoop == story::ch6::Loop::IGNORED ? "ignored:" : "none:";
     const std::string notes = gColdNotes ? "cold:" : "kind:";
@@ -119,6 +120,7 @@ TEST(Ch6, NoMemoryGapsBeyondTheRestart) {
     std::set<AString> lines;
     auto entry = []() -> kn::Scene<> {
         auto L = story::ch6SandboxLedger();
+        L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // Loop::HELD
         co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, story::ch6::Loop::HELD);
     };
     kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
@@ -219,6 +221,7 @@ std::vector<std::string> gDoomErrors;   // routes of chapter 6 whose doom() disa
 kn::Scene<> walkChapter6ForDoom() {
     auto L = story::ch6SandboxLedger();
     if (gColdNotes) L.notes = {};
+    L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // Loop::HELD
     const auto r = co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, story::ch6::Loop::HELD);
     const bool dies = r.instrument() || r.delta();
     if (kn::Director::current().doomed() != dies) {

@@ -34,7 +34,7 @@ kn::Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Res
 kn::Scene<ch2::Jabs> ch2Jabs(Ledger& L);                                                       // 2.2
 kn::Scene<Banter> ch2Banter(Ledger& L);                                                        // 2.2б her jab, his three answers
 kn::Scene<ch2::List> ch2List(Ledger& L);                                                       // 2.3
-kn::Scene<> ch2Sister();                                                                        // 2.3б «Ира» rejected: the sister, the workshop
+kn::Scene<> ch2Sister(Ledger& L);                                                                   // 2.3б «Ира» rejected: the sister, the workshop
 kn::Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1);                                  // 2.4
 kn::Scene<> ch2Friday(Ledger& L);                                                              // 2.5
 kn::Scene<ch2::Dare> ch2Dare(Ledger& L);                                                       // 2.6
@@ -43,7 +43,7 @@ kn::Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear);            
 // Scenes of chapter 4 «Чужие чаты» (the ch3 prefix is the old number)
 
 kn::Scene<ch3::Peek> ch3Breakfast(Ledger& L);                                          // 3.1 + ■■■■
-kn::Scene<> ch3Later();                                                                // 3.3б Irina's «суббота», his «потом»
+kn::Scene<> ch3Later(const Ledger& L);                                                          // 3.3б Irina's «суббота», his «потом»
 kn::Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1);              // 3.2
 kn::Scene<Banter> ch3Jealous(Ledger& L);                                               // 3.2б the first jealousy, her jab, his three answers
 kn::Scene<ch3::Advice> ch3Gallery(Ledger& L);                                          // 3.3

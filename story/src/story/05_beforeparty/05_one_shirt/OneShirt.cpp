@@ -16,5 +16,6 @@ Scene<ch7::Meow> chapterOneShirt(Ledger& L) {
 
 KN_SANDBOX(one_shirt) {
     story::Ledger L;
+    L.bonds.papikBondToNika = story::Thresholds::nikaVisit;   // she asked him to come
     co_await story::chapterOneShirt(L);
 }

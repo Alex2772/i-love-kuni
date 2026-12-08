@@ -45,6 +45,7 @@ std::vector<Case> cases() {
     };
     auto yara = [](story::Ledger L) -> kn::Scene<> {
         L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
+        L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);   // the balcony of the party (PartyYara.cpp)
         co_await story::epilogueJumpYara(L, home);
     };
     auto paw = [](const story::Ledger& L) { return story::epiloguePaw(L, ch7); };

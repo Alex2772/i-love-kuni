@@ -21439,10 +21439,6 @@ en Give it back!
 ru почесать за ушком
 en scratch behind her ear
 
-@ 01_meeting/03_list/Meow.cpp:78
-ru «опять»: she purred on his lap in ch1
-en 
-
 @ 01_meeting/04_dare/After.cpp:43
 ru про Куню · 2
 en about Kuni · 2
@@ -21791,10 +21787,6 @@ en you said “get out of there”. so here I am. happy?
 ru ты сказал «я тоже не знаю». и я перестала делать вид.
 en you said “I don't know either”. and I stopped pretending.
 
-@ 05_beforeparty/03_yara_garage/YaraGarage.cpp:30
-ru «помнишь объявление у Валеры?»: he saw her tear off the tab at the paint shop (ch7 Saturday, only after he talked to her)
-en 
-
 @ 05_beforeparty/04_mei/Mei.cpp:342
 ru ой, слушай! ты ж мне с шортом подсказал) давай вместе вложим? я уже вложила, смотри скрин
 en oh, listen! you helped me with that short :) let's invest together? I already did, look at the screenshot
@@ -21810,14 +21802,6 @@ en Leave the bag by the stairs. Tea in ten minutes, since I'm nobody.
 @ 05_beforeparty/05_one_shirt/Nika.cpp:85
 ru только не говори опять «посмотрим»
 en just don't say “we'll see” again
-
-@ 05_beforeparty/07_gym/Gym.cpp:90
-ru «как тогда, у капота»: Yara's «ты не стену красишь» at his hood in the workshop (ch6)
-en 
-
-@ 05_beforeparty/08_hood/Hood.cpp:72
-ru «опять уходишь?»: he has left her home before (the edge day on every route). Else branch the line: «опять уходишь?»/«уходишь?»
-en 
 
 @ 05_beforeparty/08_hood/Hood.cpp:266
 ru я съездил. это был прыжок
@@ -22006,10 +21990,6 @@ en Nika's with him. Took the studio job. Told her mom it's a “normal job”. M
 @ 99_endings/Epilogues.cpp:82
 ru Ника пишет раз в месяц: ушла в студию. Маме сказала, что это «нормальная работа». Мама поверила.
 en Nika writes once a month: took the studio job. Told her mom it's a “normal job”. Mom bought it.
-
-@ 99_endings/Epilogues.cpp:119
-ru «вернулась на юрфак. с родителями снова»: her law school and her parents he heard only at her table (ch8 circle) or on her call (ch11). Else branch the line
-en 
 
 @ 99_endings/Epilogues.cpp:172
 ru blunder выиграл
@@ -22441,15 +22421,15 @@ en Beat «loneliness» after the airbrush: no honest hand can
 
 @ Achievements.h:305
 ru Три ночи (рабочее название)
-en 
+en Three Nights (working title)
 
 @ Achievements.h:306
 ru TODO(автор): ночь с Куни, с Ярой и с Никой за одно прохождение
-en 
+en TODO(author): a night with Kuni, with Yara and with Nika in one playthrough
 
 @ Achievements.h:307
 ru TODO(автор)
-en 
+en TODO(author)
 
 @ Achievements.h:314
 ru Я макодрочер, у меня тачпад!

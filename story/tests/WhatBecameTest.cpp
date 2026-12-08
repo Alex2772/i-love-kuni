@@ -50,8 +50,11 @@ bool has(const std::set<AString>& s, const char* needle) {
 }
 
 /// Yara in his story means he talked to her at the workshop (Chapter7.cpp asks her only then): her fate quotes it (KN_RECALLS).
+/// The same for the facts the Result implies on a real route: the Moscow trip, the cat on his wrist from the party balcony.
 Ledger& metHer(Ledger& L, const Ch7Result& ch7) {
     if (ch7.yaraMet()) L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    if (ch7.visitedNika()) L.moments.add(story::Moment::PAPIK_VISITED_NIKA);
+    if (ch7.yaraHome) L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);
     return L;
 }
 

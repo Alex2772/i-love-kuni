@@ -215,6 +215,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     co_await yara(Say { .text = "родители со мной полгода только про восстановление. говорят, я себе жизнь сломала.", .at = Point { 0.83f, 0.3f }, .width = 0.32f, .tailAt = Point { 0.625f, 0.35f } });
     // what she wants herself, and the tab from the paint shop: without it ch7 «я всё-таки открываюсь» answered a doubt
     // nobody had heard (author 2026-11-20)
+    KN_RECALLS(L, Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA, "«объявление неделю в кармане ношу»: the flyer at the paint shop he saw with her (ch7)");
     co_await yara(Say { .text = "а я хочу своё. бокс у Валеры есть. объявление неделю в кармане ношу.", .at = Point { 0.2f, 0.3f }, .width = 0.36f, .tailAt = Point { 0.4625f, 0.3375f } });
     // what the art shows: her palm on the helmet, not squeezing it (w13 c RU); low left, where the eye leaves the frame
     // her palm on the helmet is drawn; the choice is the wait (was «Яра не убирает ладонь со шлема…», full-w1)

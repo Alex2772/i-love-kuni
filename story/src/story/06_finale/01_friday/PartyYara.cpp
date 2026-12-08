@@ -37,6 +37,7 @@ Scene<> arrive() {
 /// Their own moment on the balcony, hers: a beer each, the marker cat on his wrist.
 Scene<> balcony(Ledger& L) {
     page();
+    music("yara");   // the balcony: the two of them away from the party
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.5f, 0.45f } });
     sound("dishes");
     co_await sfx("пшш", Point { 0.1f, 0.14f });   // her bottle opened: one each, and that is all

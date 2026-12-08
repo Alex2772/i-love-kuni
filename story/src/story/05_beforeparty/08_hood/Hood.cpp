@@ -79,6 +79,7 @@ Scene<> garageLeave(const Ledger& L, const Ch7Result& ch7) {
 /// She quit: the workshop by day, the shutter up, her first order on the bench; her life after the jump in daylight.
 Scene<> garageDay(const Ch7Result& ch7) {
     page(Transition::FADE);
+    music("workshop");   // he arrives at the workshop
     panel({ .rect = { 0.475f, 0, 0.525f, 0.5f }, .bg = img::hood::coop_day, .focus = { 0.5f, 0.5f } });
     co_await irina(Say { .text = "о! живой!", .kind = BubbleKind::SHOUT, .at = Point { 0.55f, 0.1587f }, .tailAt = Point { 0.8125f, 0.3375f } });
     co_await irina(Say { .text = "заходи. только на бак не дыши.", .at = Point { 0.425f, 0.825f }, .join = true, .width = 0.375f, .tailAt = Point { 0.7375f, 0.425f } });
@@ -129,6 +130,7 @@ Scene<> garageDay(const Ch7Result& ch7) {
 /// She stayed: the evening after her work, the office clothes, the shutter's padlock, the coveralls over the blouse, «Работа» off.
 Scene<> garageEvening() {
     page(Transition::FADE);
+    music("workshop");   // he arrives at the workshop
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::hood::coop_evening, .focus = { 0.5f, 0.5f } });
     co_await irina(Say { .text = "не смотри так. я с работы.", .at = Point { 0.36f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.22f, 0.3f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::hood::arrive_evening, .focus = { 0.5f, 0.45f } });

@@ -165,7 +165,7 @@ Scene<> irinaBreaks(bool atHerTable) {
 }   // namespace
 
 Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
-    music("daily");
+    music("workshop");   // the second Saturday: he arrives at the workshop
     page(Transition::FADE);   // time passes (w14: through the black)
     // without the talk he is not at her table: the wide frame has Yara alone in her corner and Irina near him (ch4 workshop),
     // not workshop_yara with him leaning over her helmet
@@ -200,6 +200,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
         co_await yara(Say { .text = "садись. стул не кусается. я — по настроению.", .at = Point { 0.85f, 0.32f }, .width = 0.28f, .tailAt = Point { 0.66f, 0.55f } });   // wider, the tail to her mouth: it went to the helmet (w33 c p99)
     }
 
+    music("yara");   // at her table, one-on-one: her theme (after the arrival boxes: a track plays at least 3 text boxes)
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::workshop::yara_helmet, .focus = { 0.55f, 0.3f }, .zoom = 1.4f });
     // two clouds apart, a staircase right-high to left-low beside her face (wave 3 D: the joined pair touched and read
     // as one broken balloon)

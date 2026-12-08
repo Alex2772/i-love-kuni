@@ -257,6 +257,7 @@ Scene<> membership(Ledger& L) {
 Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
     co_await chapter({ .title = "Абонемент" });
     co_await wednesdayHome();
+    music("yara");   // the gym: her territory, she and he
     co_await firstSets(L);
     KN_RECALLS(L, Moment::PAPIK_SAID_YES_TO_YARAS_GYM, "«блины подавай. как договаривались»: his «давай. буду в семь» on Tuesday night");
     co_await herTerritory();

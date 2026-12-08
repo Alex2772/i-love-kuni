@@ -127,7 +127,7 @@ Scene<ch4::Yara> talk(Ledger& L) {
         });
         minigame(false);
     }
-    music("daily");   // the workshop again
+    music(fight == clicks::Outcome::WON ? "yara" : "workshop");   // won: the first time he talks to her, her theme starts; else the workshop again
 
     page();
     if (fight == clicks::Outcome::WON) {

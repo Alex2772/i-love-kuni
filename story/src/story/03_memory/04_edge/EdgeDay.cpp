@@ -294,7 +294,7 @@ Scene<> edgeMorning(edge::Route route, bool sister) {
 
 Scene<> edgeDate1(edge::Route route) {
     pov(Pov::PAPIK);
-    music("daily");
+    music(route == edge::Route::YARA ? "yara" : "daily");   // Yara's day is hers
     page();
     Rect phone { 0, 0.55f, 1, 0.45f };   // the chat with Kuni at 11:20
     auto phoneArt = img::edge::phone_thumb;   // out in the street
@@ -335,7 +335,7 @@ Scene<> edgeDate1(edge::Route route) {
 
 Scene<> edgeDate2(edge::Route route) {
     pov(Pov::PAPIK);
-    music("daily");
+    music(route == edge::Route::YARA ? "yara" : "daily");
     switch (route) {
         case edge::Route::NIKA:
             co_await nikaWindow();

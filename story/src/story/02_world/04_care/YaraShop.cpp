@@ -125,6 +125,7 @@ Scene<> steady() {
 /// At home: she smells the day on him. Kuni's jealousy, which he does not see; the soup waited or the «прочитано» did.
 /// She does not learn about the sketch (author 2026-11-30: nothing in the day tells her; the bottom row with her guess is cut).
 Scene<> homecoming(const ch5::PaintDay& day) {
+    music("daily");   // home, Kuni's hall
     page(Transition::FADE);   // time passes (w15: из магазина домой, вечером); вечером: the hall is lit by the chandelier, the text says so below
     panel({ .rect = { 0.4f, 0, 0.6f, 1 }, .bg = img::care::kuni_sniff, .focus = { 0.5151f, 0.5321f }, .zoom = 1.3458f });
     // co_await narrate("Вечером Куня встречает его в холле.", Point { 0.5f, 0.06f });
@@ -154,6 +155,7 @@ Scene<> homecoming(const ch5::PaintDay& day) {
 Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     music("daily");
     co_await nightBefore();
+    music("workshop");   // he arrives at the workshop
     page(Transition::FADE);   // time passes (w15: суббота, кружок)
     L.moments.add(Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // «Кружок аэрографии. Куня дома.»
     // днём, в мастерской: homecoming() above is the evening of this day (ArtContinuity reads the file top to bottom)
@@ -185,6 +187,7 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     // the car on a big frame of its own, its lines on the garage wall; his question on his face, her answer by her and the
     // octopus (w16 c: on the bottom strip «бабушкина…» lay on him, «она плывёт» on the fish of the hood)
     page();
+    music("yara");   // the drive to the paint shop, the shop and the bench: just the two of them (Irina waits in her car)
     panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::care::oka_aquarium, .focus = { 0.5f, 0.5f } });
     // co_await narrate("Её машина. Аквариум на колёсах.", Point { 0.3f, 0.15f }, 0.54f);
     co_await yara(Say { .text = "бабушкина. расписала, чтоб не угнали. сигналки нет.", .at = Point { 0.36f, 0.15f }, .width = 0.34f, .tailAt = Point { 0.62f, 0.27f } });   // on the garage wall (w16 c)

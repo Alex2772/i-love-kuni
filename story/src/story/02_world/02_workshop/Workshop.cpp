@@ -28,7 +28,7 @@ Scene<> kick() {
 
 Scene<> ch4Workshop(Ledger& L) {
     // she is in the first frame of the workshop: on Irina's page first she was not there at all (reader wave w6-C)
-    music("daily");
+    music("workshop");   // he arrives at the workshop: its theme (docs/AUDIO.md)
     // why Kuni is here is played the night before (Sister.cpp, «я с тобой»); here only that she came, and that this place
     // is new to her. The jealous cat marks her territory (and that is why on the bumps she ends up on his lap, 4.6).
     page();

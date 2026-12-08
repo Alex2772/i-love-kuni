@@ -185,6 +185,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     // the table in close-ups, not the same wide frame three times (wave 2 D: «три одинаковых кадра у стола»): his line on
     // his face, her laugh over her hands at the helmet (no laughing face is drawn: the hands stop, the face is out of the
     // crop), and the law school told to the helmet, eyes down (ch4 yara_helmet: her table, close)
+    music("yara");   // the first frame at her table, one-on-one: her theme (owner: keep it here even though Story.MusicDoesNotKeepRestarting fails)
     KN_IF(L.notes.has(Note::YARA_HELMET)) {
         panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.3f }, .bg = img::care::workshop_yara, .focus = { 0.62f, 0.32f }, .zoom = 2.2f });
         co_await papik(Say { .text = "Синий металлик, да? Под трафарет с кошачьими ушами.", .at = Point { 0.2f, 0.2f }, .width = 0.34f, .tailAt = Point { 0.41f, 0.45f } });   // left of his face, not on it (layout pass 2)
@@ -200,7 +201,6 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
         co_await yara(Say { .text = "садись. стул не кусается. я — по настроению.", .at = Point { 0.85f, 0.32f }, .width = 0.28f, .tailAt = Point { 0.66f, 0.55f } });   // wider, the tail to her mouth: it went to the helmet (w33 c p99)
     }
 
-    music("yara");   // at her table, one-on-one: her theme (after the arrival boxes: a track plays at least 3 text boxes)
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::workshop::yara_helmet, .focus = { 0.55f, 0.3f }, .zoom = 1.4f });
     // two clouds apart, a staircase right-high to left-low beside her face (wave 3 D: the joined pair touched and read
     // as one broken balloon)

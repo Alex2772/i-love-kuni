@@ -578,7 +578,11 @@ Scene<> yaraOffer(Ledger& L) {
 /// Lights out in her world (owner, 2026-12-06): she opens his door to say good night and finds him in the big double bed
 /// curled round the laptop. Her teasing «с девушкой так лежал», his «пиздуй в свою комнату», and her last word through
 /// the gap. Her lines and her reaction are hers (kuni_proxy, 2026-12-06: the silent smirk, the door, the head back in).
-Scene<> goodNight() {
+/// Her teasing and her «тебя любит~» only when she is warm to him (warm); cool, the same door in her cool words, and
+/// fading (fading: «держите» on «вы» in ch11) only a dry good night (kuni_proxy, 2026-12-08, continuity card 32).
+Scene<> goodNight(const Ledger& L) {
+    const bool fade = fading(L);
+    const bool w = !fade && warm(L);
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::gn_door, .focus = { 0.5f, 0.45f } });
     co_await kuni(Say { .text = "я спать, споки", .at = Point { 0.8f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.52f, 0.42f } });
@@ -595,18 +599,25 @@ Scene<> goodNight() {
 
     page();
     panel({ .rect = { 0.45f, 0, 0.55f, 0.62f }, .bg = img::homebody::gn_door_pose, .focus = { 0.45f, 0.45f } });
-    co_await kuni(Say { .text = "ты бы лучше с девушкой так лежал,", .at = Point { 0.68f, 0.12f }, .width = 0.5f, .tailAt = Point { 0.55f, 0.28f } });
-    co_await kuni(Say { .text = "как со своим ноутом~", .at = Point { 0.17f, 0.15f }, .join = true, .width = 0.28f, .tailAt = Point { 0.68f, 0.12f } });
+    if (w) {
+        co_await kuni(Say { .text = "ты бы лучше с девушкой так лежал,", .at = Point { 0.68f, 0.12f }, .width = 0.5f, .tailAt = Point { 0.55f, 0.28f } });
+        co_await kuni(Say { .text = "как со своим ноутом~", .at = Point { 0.17f, 0.15f }, .join = true, .width = 0.28f, .tailAt = Point { 0.68f, 0.12f } });
+    } else {
+        co_await kuni(Say { .text = fade ? "я пойду. ты устал, наверное. отдыхай." : "не сломай ноут.", .at = Point { 0.6f, 0.12f }, .width = 0.5f, .tailAt = Point { 0.55f, 0.28f } });
+    }
     panel({ .rect = { 0, 0, 0.45f, 0.62f }, .bg = img::homebody::gn_bed_back, .focus = { 0.27f, 0.6f } });
     co_await papik(Say { .text = "ага.", .at = Point { 0.7f, 0.12f }, .tailAt = Point { 0.5f, 0.45f } });
-    co_await papik(Say { .text = "пиздуй в свою комнату, хуйня усатая.", .at = Point { 0.255f, 0.9f }, .width = 0.45f, .tailAt = Point { 0.375f, 0.7f } });
+    if (w) co_await papik(Say { .text = "пиздуй в свою комнату, хуйня усатая.", .at = Point { 0.255f, 0.9f }, .width = 0.45f, .tailAt = Point { 0.375f, 0.7f } });
+    else if (!fade) co_await papik(Say { .text = "иди спи.", .at = Point { 0.255f, 0.9f }, .width = 0.3f, .tailAt = Point { 0.375f, 0.7f } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::homebody::gn_door_smirk, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
     sound("door_close");
     co_await sfx("клац", Point { 0.8f, 0.8f });   // by the door edge, off her
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::gn_door_peek, .focus = { 0.55f, 0.45f } });
-    co_await kuni(Say { .text = "И да — хуйня усатая тебя любит~", .at = Point { 0.55f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.37f, 0.48f } });
+    // the wink and the heart are her warm peek; cool or fading she looks round the door with a plain face (gn_door)
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = w ? img::homebody::gn_door_peek : img::homebody::gn_door, .focus = { 0.55f, 0.45f } });
+    co_await kuni(Say { .text = w ? "И да — хуйня усатая тебя любит~" : fade ? "...спокойной ночи." : "и да — если что, я в соседней комнате. если нет, ну ок.",
+                        .at = Point { 0.55f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.37f, 0.48f } });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::gn_bed_dark, .focus = { 0.35f, 0.6f }, .ignoreValidationErrors = true });
     co_await beat();
 }
@@ -646,7 +657,7 @@ Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7) {
     music("daily");
     co_await backHome(L, moscow);
     KN_IF(yaraOffersGym(ch7)) co_await yaraOffer(L);   // yes → «Абонемент» (Start.cpp: gymWithYara)
-    co_await goodNight();   // lights out in her world, every route
+    co_await goodNight(L);   // lights out in her world, every route
 }
 
 }   // namespace story
@@ -657,7 +668,25 @@ KN_SANDBOX(homebody) {
 }
 
 /// Tuesday night in her world only: «доброй ночи» at his door.
-KN_SANDBOX(homebody_good_night) { co_await story::goodNight(); }
+KN_SANDBOX(homebody_good_night) {
+    story::Ledger L;
+    L.bonds.papikBondToKuni = story::Thresholds::kuniWarm;
+    co_await story::goodNight(L);
+}
+
+/// … she is cool to him (papikBondToKuni < kuniWarm): no flirt, no «люблю»
+KN_SANDBOX(homebody_good_night_cool) {
+    story::Ledger L;
+    L.bonds.papikBondToKuni = story::Thresholds::kuniWarm - 2;
+    co_await story::goodNight(L);
+}
+
+/// … she fades (kunisCharacterDevelopment ≤ serveMaxSelf): a dry good night
+KN_SANDBOX(homebody_good_night_fading) {
+    story::Ledger L;
+    L.bonds.kunisCharacterDevelopment = story::Thresholds::serveMaxSelf;
+    co_await story::goodNight(L);
+}
 
 KN_SANDBOX(homebody_moscow) {
     story::Ledger L;

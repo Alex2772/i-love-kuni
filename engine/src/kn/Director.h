@@ -272,7 +272,7 @@ private:
     uint64_t mEditorHintToken = 0;
     const void* mEditorTogglesOwner = nullptr;
     EditorToggleSource mEditorToggles;
-    [[nodiscard]] std::vector<EditorToggle> activeEditorToggles() const { return mEditorToggles ? mEditorToggles() : std::vector<EditorToggle> {}; }
+    [[nodiscard]] EditorToggles activeEditorToggles() const { return mEditorToggles ? mEditorToggles() : EditorToggles {}; }
     [[nodiscard]] std::vector<EditorHint> activeEditorHints() const;
     Wait mWait = Wait::NONE;
     StepResult mPending;

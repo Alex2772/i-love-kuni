@@ -363,14 +363,24 @@ struct EditorLedgerLink {
 #if AUI_DEBUG
         mOwner = &ledger;
         kn::detail::setEditorToggles(&ledger, [&ledger] {
-            std::vector<kn::EditorToggle> toggles;
-            const auto tick = [&]<typename E>(const Flags<E>& flags) {
-                for (const auto e : magic_enum::enum_values<E>()) toggles.push_back({ AString(magic_enum::enum_name(e)), flags.has(e) });
+            // every fact of the three lists in one order: (name, has it happened)
+            const auto each = [&ledger](const auto& f) {
+                const auto tick = [&]<typename E>(const Flags<E>& flags) {
+                    for (const auto e : magic_enum::enum_values<E>()) f(magic_enum::enum_name(e), flags.has(e));
+                };
+                tick(ledger.moments);
+                tick(ledger.notes);
+                tick(ledger.diary);
             };
-            tick(ledger.moments);
-            tick(ledger.notes);
-            tick(ledger.diary);
-            return toggles;
+            static const kn::EditorToggles::Names names = [&] {
+                auto n = _new<std::vector<AString>>();
+                each([&](std::string_view name, bool) { n->push_back(AString(name)); });
+                return n;
+            }();
+            std::vector<bool> on;
+            on.reserve(names->size());
+            each([&](std::string_view, bool has) { on.push_back(has); });
+            return kn::EditorToggles(names, std::move(on));
         });
 #endif
     }

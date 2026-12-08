@@ -4,10 +4,12 @@
 #include <AUI/Common/AOptional.h>
 #include <AUI/Common/AString.h>
 #include <AUI/Common/AStringView.h>
+#include <AUI/Common/SharedPtr.h>
 #include <AUI/Util/APreprocessor.h>
 
 #include <cstdint>
 #include <functional>
+#include <stdexcept>
 #include <vector>
 
 /**
@@ -39,12 +41,46 @@ inline const AColor NO = 0xff5555_rgb;    // the road is closed, and why
 
 /// A tick of the side panel: a fact of the story (a Moment, a Note…) and whether it has happened by this page.
 struct EditorToggle {
-    AString name;
+    const AString& name;
     bool on = false;
-
-    bool operator==(const EditorToggle&) const = default;
 };
-using EditorToggleSource = std::function<std::vector<EditorToggle>()>;
+
+/// The ticks of one page. Every page of a long route carries them: the names are one list for the whole story, shared by
+/// the pages, and a page keeps only its bits (a copy of hundreds of names per page was a quarter of a playthrough).
+class EditorToggles {
+public:
+    using Names = _<const std::vector<AString>>;
+
+    EditorToggles() = default;
+    EditorToggles(Names names, std::vector<bool> on) : mNames(std::move(names)), mOn(std::move(on)) {
+        if (!mNames || mNames->size() != mOn.size()) throw std::logic_error("EditorToggles: a bit for every name");
+    }
+
+    class Iterator {
+    public:
+        Iterator(const EditorToggles& toggles, size_t index) : mToggles(&toggles), mIndex(index) {}
+        EditorToggle operator*() const { return { (*mToggles->mNames)[mIndex], mToggles->mOn[mIndex] }; }
+        Iterator& operator++() {
+            ++mIndex;
+            return *this;
+        }
+        bool operator==(const Iterator&) const = default;
+
+    private:
+        const EditorToggles* mToggles;
+        size_t mIndex;
+    };
+
+    [[nodiscard]] Iterator begin() const { return { *this, 0 }; }
+    [[nodiscard]] Iterator end() const { return { *this, mOn.size() }; }
+    [[nodiscard]] size_t size() const noexcept { return mOn.size(); }
+    [[nodiscard]] bool empty() const noexcept { return mOn.empty(); }
+
+private:
+    Names mNames;
+    std::vector<bool> mOn;
+};
+using EditorToggleSource = std::function<EditorToggles()>;
 
 namespace detail {
 /// The story tells the editor where its facts live (the Ledger does it itself); the pages built from now on are

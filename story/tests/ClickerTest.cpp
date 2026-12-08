@@ -1,7 +1,8 @@
 // The pace of the clickers (kn::clicker, story::Strength): «лень» at the front door of ch6 is only just beaten under the
 // minute by the author's calm 5 clicks a second (two thumbs on a phone win easily); every win adds to Papik's strength, the base of his click (12 → 14 → 16 → 17;
 // author 2026-11-25), so the fights after it are made bigger for it; and
-// «одиночество», the boss after «переезд», takes ~50 a second at all his strength: a program, not a hand. Played here
+// «одиночество», the boss after «переезд», is the price of the move (author 2026-12-08): a trap no hand beats after the
+// airbrush, an autoclicker does; beatable by hand without the airbrush (ch7::ALONE in events/Ch7.h). Played here
 // click by click with seeded dice, as kn::ui::ClickerView plays it.
 //
 // Reference paces the clickers' difficulty is reckoned against (the author's own record, 2026-11-25): both mouse buttons
@@ -34,7 +35,7 @@ AOptional<float> fight(clicks::Foe foe, float damage, float cps, float limit = c
 
 /// The paces (clicks a second): the author's calm one-finger clicking only just beats «лень» before the clock; an iPhone
 /// with two thumbs does it easily; «соц. неловкость» needs clicking hard. PC = both mouse buttons hard, PHONE = four fingers.
-constexpr float CALM = 5, TWO_FINGERS = 8, HARD = 10, PC = 13, PHONE = 30, PROGRAM = 50;
+constexpr float CALM = 5, TWO_FINGERS = 8, HARD = 10, PC = 13, PHONE = 30;
 
 using story::Strength;
 
@@ -116,70 +117,105 @@ TEST(Clicker, TheMoveIsLikeLaziness) {
     EXPECT_GT(story::ch7::MOVE.hp, story::ch4::LAZINESS.hp);
 }
 
-/// «одиночество» on the home route (no workshop, author 2026-12-03: both bosses on both routes): the same wall made for his
-/// 13 (START + MOSCOW), a program only just, no hand ever; and the workshop's foe would be out of reach there.
-TEST(Clicker, AloneAtHomeTakesAProgramToo) {
-    constexpr int home = Strength::START + Strength::MOSCOW;   // 13
-    EXPECT_EQ(story::ch7::aloneFoe(story::Ledger {}).hp, story::ch7::ALONE_HOME.hp);
-    const auto program = fight(story::ch7::ALONE_HOME, float(home), PROGRAM);
-    ASSERT_TRUE(program) << PROGRAM << " clicks a second should beat «одиночество» at home";
-    EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "and only just";
-    for (float cps : { PC, PHONE }) {
-        EXPECT_FALSE(fight(story::ch7::ALONE_HOME, float(home), cps)) << cps << " clicks a second should lose to «одиночество»";
-    }
-    EXPECT_FALSE(fight(story::ch7::ALONE_HOME, float(home), PROGRAM * 0.9f));
+namespace {
+using namespace story::ch7;
+
+/// A ledger at «одиночество» on the workshop road, with or without Yara's table, at a given Yara bond.
+story::Ledger atAloneAfterWorkshop(int bond, bool talkedToYara = true) {
+    story::Ledger L;
+    L.apply(story::ch4::LazinessBeaten {});
+    if (talkedToYara) L.apply(story::ch4::AwkwardnessBeaten {});
+    L.apply(MoveBeaten {});
+    L.bonds.papikBondToYara = bond;
+    return L;
 }
 
-/// «одиночество» after «переезд» on the workshop route: ~50 clicks a second win, which nobody does by hand
-/// (the «читериш?» achievement): PC and phone hands lose, and so does a hand just short of it. With the least strength of
-/// that way (no Yara) it is only just; with all of it a little easier, never by hand.
-TEST(Clicker, AloneTakesAProgram) {
-    constexpr int least = Strength::START + Strength::LAZINESS + Strength::MOSCOW;   // 15
-    const auto program = fight(story::ch7::ALONE, float(least), PROGRAM);
-    ASSERT_TRUE(program) << PROGRAM << " clicks a second should beat «одиночество»";
-    EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "and only just";
-    for (int strength : { least, AT_ALONE }) {
-        for (float cps : { PC, PHONE }) {
-            EXPECT_FALSE(fight(story::ch7::ALONE, float(strength), cps)) << cps << " clicks a second should lose to «одиночество»";
+/// The same on the home road (no airbrush, so no Yara's table either).
+story::Ledger atAloneHome(int bond) {
+    story::Ledger L;
+    L.apply(MoveBeaten {});
+    L.bonds.papikBondToYara = bond;
+    return L;
+}
+}   // namespace
+
+/// The strengths the design of «одиночество» is made for are the ones the ledger really has at the fight.
+TEST(Clicker, AloneStrengthsAreTheRealOnes) {
+    EXPECT_EQ(atAloneHome(0).strength, ALONE_STRENGTH_HOME);
+    EXPECT_EQ(atAloneAfterWorkshop(0, false).strength, ALONE_STRENGTH_WORKSHOP);
+    EXPECT_EQ(atAloneAfterWorkshop(0).strength, ALONE_STRENGTH_WORKSHOP_YARA);
+    EXPECT_EQ(ALONE_STRENGTH_WORKSHOP_YARA, AT_ALONE);
+}
+
+/// Rule 1 (author 2026-12-08): the airbrush is a trap for the move to Nika. After it no honest hand beats «одиночество»,
+/// at any Yara bond and at all his strength: not 10 clicks a second, not PC with both buttons, not even four fingers on a
+/// phone. The one who wants Nika has to replay the game without the workshop (or cheat).
+TEST(Clicker, AloneIsATrapAfterTheAirbrush) {
+    for (bool talked : { false, true }) {
+        for (int bond = 0; bond <= yaraBondMaxAtAlone; ++bond) {
+            const auto L = atAloneAfterWorkshop(bond, talked);
+            for (float cps : { ALONE_HONEST_CPS, PC, PHONE }) {
+                EXPECT_FALSE(fight(aloneFoe(L), float(L.strength), cps))
+                    << cps << " clicks a second should lose after the airbrush; bond " << bond << " strength " << L.strength;
+            }
         }
     }
-    EXPECT_FALSE(fight(story::ch7::ALONE, float(least), PROGRAM * 0.9f));
-    EXPECT_TRUE(fight(story::ch7::ALONE, float(AT_ALONE), PROGRAM));
 }
 
-/// Yara's bond adds to «одиночество» (author 2026-12-08), linear: nothing at 0, a third more (+35%) at the highest bond any
-/// route brings to the fight (ch7::yaraBondMaxAtAlone, AloneYaraBondTest), the same step per bond point, no more past it.
-/// At the full bonus even the 50-a-second program loses at his full strength, ~58 a second still wins (the «читериш?»
-/// achievement stays reachable). The gym's «полгода» is no flag here any more: only its +1 to the bond.
+/// Rule 2 (author 2026-12-08): without the airbrush the move is honest. At his strength there (13) clicking hard wins
+/// with time to spare, two thumbs are not quite enough; even at the full Yara bonus (a bond the home road hardly ever
+/// brings) 10 a second still win, only just.
+TEST(Clicker, AloneIsBeatableWithoutTheAirbrush) {
+    const auto L = atAloneHome(0);
+    ASSERT_FALSE(L.moments.has(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH));
+    EXPECT_EQ(aloneFoe(L).hp, ALONE_HOME.hp) << "no bond: the plain home foe";
+    const auto hard = fight(aloneFoe(L), float(L.strength), ALONE_HONEST_CPS);
+    ASSERT_TRUE(hard) << ALONE_HONEST_CPS << " clicks a second should beat «одиночество» at home";
+    EXPECT_LE(*hard, clicks::TIME_LIMIT * 0.9f) << "with time to spare";
+    EXPECT_TRUE(fight(aloneFoe(L), float(L.strength), 8.5f)) << "~8–9 a second are enough";
+    EXPECT_FALSE(fight(aloneFoe(L), float(L.strength), 7)) << "but not a walkover";
+    const auto full = atAloneHome(yaraBondMaxAtAlone);
+    EXPECT_TRUE(fight(aloneFoe(full), float(full.strength), ALONE_HONEST_CPS)) << "the full Yara bonus at home: 10 a second only just";
+}
+
+/// Rule 3 (author 2026-12-08): the autoclicker (50 a second) beats «одиночество» on the workshop road at every Yara bond,
+/// the warm ones of the «3x» reward route included, even with the weakest hand of that road (Yara's table skipped), and
+/// with ~10% to spare. Beaten, it gives «читериш?».
+TEST(Clicker, AutoclickerBeatsAloneAtAnyYaraBond) {
+    for (bool talked : { false, true }) {
+        for (int bond = 0; bond <= yaraBondMaxAtAlone; ++bond) {
+            const auto L = atAloneAfterWorkshop(bond, talked);
+            EXPECT_TRUE(fight(aloneFoe(L), float(L.strength), ALONE_CHEAT_CPS))
+                << "the autoclicker should win; bond " << bond << " strength " << L.strength;
+            EXPECT_TRUE(fight(aloneFoe(L), float(L.strength), ALONE_CHEAT_CPS * 0.9f))
+                << "with a margin; bond " << bond << " strength " << L.strength;
+        }
+    }
+    const auto weakest = atAloneAfterWorkshop(0, false);
+    const auto program = fight(aloneFoe(weakest), float(weakest.strength), ALONE_CHEAT_CPS);
+    ASSERT_TRUE(program);
+    EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "not instantly even for a program";
+}
+
+/// Yara's bond adds to «одиночество» (author 2026-12-08), linear: nothing at 0, a quarter more (ALONE_YARA_SHARE) at the
+/// highest bond any route brings to the fight (yaraBondMaxAtAlone, AloneYaraBondTest), the same step per bond point, no
+/// more past it; shown in the fight as it is fought (kn::ClickerHpBonus, the bar grows by it).
 TEST(Clicker, YaraBondMakesAloneStronger) {
-    using namespace story::ch7;
-    const auto withYara = [](int bond) {
-        story::Ledger L;
-        L.apply(story::ch4::LazinessBeaten {});
-        L.apply(story::ch4::AwkwardnessBeaten {});
-        L.apply(MoveBeaten {});
-        L.bonds.papikBondToYara = bond;
-        return L;
-    };
-    EXPECT_EQ(aloneFoe(withYara(0)).hp, ALONE.hp) << "no bond: the plain workshop foe";
-    EXPECT_TRUE(aloneBonuses(withYara(0)).empty()) << "and nothing to show";
-    const auto full = withYara(yaraBondMaxAtAlone);
-    EXPECT_FLOAT_EQ(aloneFoe(full).hp, 67'500) << "ALONE +35% at the ceiling";
-    EXPECT_EQ(aloneFoe(withYara(yaraBondMaxAtAlone + 3)).hp, aloneFoe(full).hp) << "no more past the ceiling";
-    const float step = aloneYaraBonus(withYara(1));
+    EXPECT_EQ(aloneFoe(atAloneAfterWorkshop(0)).hp, ALONE.hp) << "no bond: the plain workshop foe";
+    EXPECT_TRUE(aloneBonuses(atAloneAfterWorkshop(0)).empty()) << "and nothing to show";
+    const auto full = atAloneAfterWorkshop(yaraBondMaxAtAlone);
+    EXPECT_FLOAT_EQ(aloneFoe(full).hp, aloneWithFullBonus(ALONE).hp) << "ALONE + ALONE_YARA_SHARE at the ceiling";
+    EXPECT_GE(aloneYaraBonus(full), ALONE.hp * 0.2f) << "the bonus should be felt on the bar";
+    EXPECT_EQ(aloneFoe(atAloneAfterWorkshop(yaraBondMaxAtAlone + 3)).hp, aloneFoe(full).hp) << "no more past the ceiling";
+    const float step = aloneYaraBonus(atAloneAfterWorkshop(1));
     for (int bond = 1; bond <= yaraBondMaxAtAlone; ++bond) {
-        EXPECT_NEAR(aloneYaraBonus(withYara(bond)), step * float(bond), 1.f) << "linear in the bond, at " << bond;
-        const auto bonuses = aloneBonuses(withYara(bond));
+        EXPECT_NEAR(aloneYaraBonus(atAloneAfterWorkshop(bond)), step * float(bond), 1.f) << "linear in the bond, at " << bond;
+        const auto bonuses = aloneBonuses(atAloneAfterWorkshop(bond));
         ASSERT_EQ(bonuses.size(), 1u);
         EXPECT_EQ(bonuses[0].current, bond);
         EXPECT_EQ(bonuses[0].max, yaraBondMaxAtAlone);
-        EXPECT_EQ(ALONE.hp + bonuses[0].hp, aloneFoe(withYara(bond)).hp) << "what is shown is what is fought";
+        EXPECT_EQ(ALONE.hp + bonuses[0].hp, aloneFoe(atAloneAfterWorkshop(bond)).hp) << "what is shown is what is fought";
     }
-    ASSERT_EQ(full.strength, AT_ALONE) << "Yara's bond needs the workshop and her table: all his strength";
-    EXPECT_FALSE(fight(aloneFoe(full), float(AT_ALONE), PROGRAM));
-    EXPECT_TRUE(fight(aloneFoe(full), float(AT_ALONE), 58)) << "a faster program still wins";
     // the home route (no workshop) scales the same share of its own base
-    story::Ledger home;
-    home.bonds.papikBondToYara = yaraBondMaxAtAlone;
-    EXPECT_FLOAT_EQ(aloneFoe(home).hp, std::round(ALONE_HOME.hp * (1 + ALONE_YARA_SHARE)));
+    EXPECT_FLOAT_EQ(aloneFoe(atAloneHome(yaraBondMaxAtAlone)).hp, aloneWithFullBonus(ALONE_HOME).hp);
 }

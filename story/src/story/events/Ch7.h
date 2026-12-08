@@ -228,17 +228,33 @@ struct MoveStep {};     // «Переехать»
 struct MoveNotNow {};   // «не сейчас»
 using MoveTalk = std::variant<MoveStep, MoveNotNow>;
 inline constexpr kn::clicks::Foe MOVE { .hp = 3900 };          // made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
-/// «одиночество» as strong as the road he comes by (story/tests/ClickerTest.cpp), in two parts (author 2026-12-08):
-/// - the base is a flag: the workshop gave him strength (ALONE, made for 15, the least with it), home did not (ALONE_HOME,
-///   the same wall for 13: START + MOSCOW). Both are overpowered on purpose (Q7): ~50 clicks a second, a program;
-/// - the bonus is linear in his bond to Yara: the more of her he has here, the more there is to hold him. From nothing at
-///   bond 0 to ALONE_YARA_SHARE of the base (+35%: 17'500 on ALONE) at yaraBondMaxAtAlone, the highest bond any route
-///   brings to this fight (story/tests/AloneYaraBondTest.cpp holds it). At his full 17 with the full bonus even the
-///   50-a-second program loses, ~58 a second wins. The fight shows it plainly: the line «бонус к здоровью босса: …» and
-///   the bar growing by it (kn::ClickerHpBonus).
-inline constexpr kn::clicks::Foe ALONE { .hp = 50'000 };
-inline constexpr kn::clicks::Foe ALONE_HOME { .hp = 43'000 };
-inline constexpr float ALONE_YARA_SHARE = 0.35f;
+/// «одиночество», the price of the move to Nika (author 2026-12-08). It weighs the workshop he chose over her:
+/// 1. went to the airbrush (Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH): an honest hand never beats it, at any Yara
+///    bond: a deliberate trap, the one who wants Nika replays the game without the workshop (or cheats);
+/// 2. stayed home: an honest hand beats it at his real strength there (START + MOSCOW);
+/// 3. an autoclicker beats the workshop's at every Yara bond, the warmest (the «3x» reward route) and the weakest hand of
+///    that road (no Yara's table) included: «читериш?».
+/// The base is the road's (ALONE / ALONE_HOME), the bonus is linear in his bond to Yara, the more of her he has here, the
+/// more there is to hold him: from nothing at bond 0 to ALONE_YARA_SHARE of the base at yaraBondMaxAtAlone, the highest
+/// bond any route brings to this fight (story/tests/AloneYaraBondTest.cpp holds it). The fight shows it plainly: the line
+/// «бонус к здоровью босса: …» and the bar growing by it (kn::ClickerHpBonus). The rules are checked below on the mean
+/// (kn::clicks::timeToWin) and click by click in story/tests/ClickerTest.cpp.
+inline constexpr float ALONE_HONEST_CPS = 10;   // a player clicking hard by hand
+inline constexpr float ALONE_CHEAT_CPS = 50;    // an autoclicker
+inline constexpr int ALONE_STRENGTH_HOME = Strength::START + Strength::MOSCOW;                       // 13
+inline constexpr int ALONE_STRENGTH_WORKSHOP = ALONE_STRENGTH_HOME + Strength::LAZINESS;             // 15: Yara's table skipped
+inline constexpr int ALONE_STRENGTH_WORKSHOP_YARA = ALONE_STRENGTH_WORKSHOP + Strength::AWKWARDNESS; // 17: all of it
+inline constexpr kn::clicks::Foe ALONE { .hp = 37'000 };
+inline constexpr kn::clicks::Foe ALONE_HOME { .hp = 7'000 };
+inline constexpr float ALONE_YARA_SHARE = 0.25f;
+inline constexpr kn::clicks::Foe aloneWithFullBonus(kn::clicks::Foe base) { return { .hp = base.hp * (1 + ALONE_YARA_SHARE) }; }
+// 1: the workshop at bond 0 with all his strength still wants ~31 clicks a second: no hand, not even four fingers on a phone
+static_assert(kn::clicks::timeToWin(ALONE, ALONE_STRENGTH_WORKSHOP_YARA, ALONE_HONEST_CPS * 3) > kn::clicks::TIME_LIMIT);
+// 2: home at bond 0 falls to ~8 clicks a second; even at the full bonus 10 a second are (only just) enough
+static_assert(kn::clicks::timeToWin(ALONE_HOME, ALONE_STRENGTH_HOME, ALONE_HONEST_CPS * 0.85f) <= kn::clicks::TIME_LIMIT);
+static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE_HOME), ALONE_STRENGTH_HOME, ALONE_HONEST_CPS) <= kn::clicks::TIME_LIMIT);
+// 3: the full bonus at the weakest workshop hand still falls to 90% of the autoclicker (~45 a second)
+static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE), ALONE_STRENGTH_WORKSHOP, ALONE_CHEAT_CPS * 0.9f) <= kn::clicks::TIME_LIMIT);
 inline constexpr int yaraBondMaxAtAlone = 10;   // = the clamp of the bond: a warm Yara road fills it before the move (AloneYaraBondTest)
 inline constexpr kn::clicks::Foe aloneBase(const Ledger& L) {
     return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) ? ALONE : ALONE_HOME;

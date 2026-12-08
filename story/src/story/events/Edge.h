@@ -19,13 +19,15 @@ namespace edge {
 /// himself (owner 2026-12-06).
 enum class Route { NIKA, YARA, MEI, ALONE };
 
-/// `talkedToYara`: Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA; without it her day is never his.
+/// `yaraSupported`: Ch5Result::yaraRight(), he told her «Ты правильно сделала» at her table in ch8 (which needs the talk,
+/// Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA); without it her day is never his (the owner, 2026-12-08: Yara asks
+/// him out only after that answer, and after it he told her he codes: her «ты ж кодер» on the day).
 /// A cold girl never writes first (owner 2026-12-06): a cold Nika (papikBondToNika < Thresholds::edgeNika) or a cold Yara
 /// (papikBondToYara < Thresholds::edgeYara) is out of reach, and the day goes to the next girl by the same order. Mei
 /// writes to anyone with a bond above 0 (MeiSilence clamps it to 0); when all three are cold, his good day is his alone.
-[[nodiscard]] constexpr Route routeOf(const Bonds& b, bool talkedToYara = true) noexcept {
+[[nodiscard]] constexpr Route routeOf(const Bonds& b, bool yaraSupported = true) noexcept {
     const bool nikaInReach = b.papikBondToNika >= Thresholds::edgeNika;
-    const bool yaraInReach = talkedToYara && b.papikBondToYara >= Thresholds::edgeYara;
+    const bool yaraInReach = yaraSupported && b.papikBondToYara >= Thresholds::edgeYara;
     const bool meiInReach = b.papikBondToMei >= Thresholds::meiWrites;
     if (!nikaInReach && !yaraInReach && !meiInReach) return Route::ALONE;
     if (!nikaInReach) {

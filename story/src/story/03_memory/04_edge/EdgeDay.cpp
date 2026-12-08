@@ -18,8 +18,9 @@ namespace story {
 namespace {
 
 /// E.3 Yara, page 1: the flea market, the heat, the zipper. The reveal waits for the page turn.
-Scene<> yaraFlea() {
+Scene<> yaraFlea(const Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::edge::yara_flea, .focus = { 0.5f, 0.4f } });
+    KN_RECALLS(L, Moment::PAPIK_TOLD_YARA_HE_IS_A_CODER, "«ты ж кодер»: after «Ты правильно сделала» he told her at her table (Workshop.cpp aboutHim); her day needs that answer (Edge.h routeOf)");
     co_await yara(Say { .text = "держи. ты ж кодер, у тебя руки для красоты.", .at = Point { 0.2f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.44f, 0.24f } });
     co_await papik(Say { .text = "…не тяжело", .at = Point { 0.2f, 0.55f }, .width = 0.2f, .tailAt = Point { 0.62f, 0.32f } });
     panel({ .rect = { 0, 0.4f, 1, 0.28f }, .bg = img::edge::yara_hot, .focus = { 0.5f, 0.4f } });
@@ -304,7 +305,7 @@ Scene<> edgeMorning(edge::Route route, bool sister) {
     co_await papik(Say { .text = "о, кайф", .kind = BubbleKind::THOUGHT, .at = Point { 0.81f, 0.62f }, .width = 0.3f, .tailAt = Point { 0.66f, 0.84f } });   // the trail to his hand: at the frame edge its dot hung in the page margin (w20 d)   // bottom left, after the message, a short trail out; to the frame edge, not the page margin (layout pass 3); lower and left, off the wrist of the hand with the phone (w17 d); right of his fingers on the monitors: low left it lay on his palm (w27 d + w28 d p. 42), up left on the phone clock
 }
 
-Scene<> edgeDate1(edge::Route route) {
+Scene<> edgeDate1(const Ledger& L, edge::Route route) {
     pov(Pov::PAPIK);
     music(dayTheme(route));   // each girl's day is hers
     page();
@@ -319,7 +320,7 @@ Scene<> edgeDate1(edge::Route route) {
             phone = { 0, 0.68f, 0.45f, 0.32f };   // under the pole: he checks Kuni's chat
             break;
         case edge::Route::YARA:
-            co_await yaraFlea();
+            co_await yaraFlea(L);
             co_await yaraReveal();
             co_await yaraCall();
             co_await yaraCover();
@@ -421,27 +422,28 @@ Scene<> edgeDate2(Ledger& L, edge::Route route) {
 KN_SANDBOX(edge_day_nika) {
     story::Ledger L;
     co_await story::edgeMorning(story::edge::Route::NIKA, true);
-    co_await story::edgeDate1(story::edge::Route::NIKA);
+    co_await story::edgeDate1(L, story::edge::Route::NIKA);
     co_await story::edgeDate2(L, story::edge::Route::NIKA);
 }
 
 KN_SANDBOX(edge_day_yara) {
     story::Ledger L;
+    L.apply(story::ch5::CoderToldYara {});   // ch8 after «Ты правильно сделала»: «я точно не программист.»
     co_await story::edgeMorning(story::edge::Route::YARA, true);
-    co_await story::edgeDate1(story::edge::Route::YARA);
+    co_await story::edgeDate1(L, story::edge::Route::YARA);
     co_await story::edgeDate2(L, story::edge::Route::YARA);
 }
 
 KN_SANDBOX(edge_day_alone) {
     story::Ledger L;
     co_await story::edgeMorning(story::edge::Route::ALONE, false);
-    co_await story::edgeDate1(story::edge::Route::ALONE);
+    co_await story::edgeDate1(L, story::edge::Route::ALONE);
     co_await story::edgeDate2(L, story::edge::Route::ALONE);
 }
 
 KN_SANDBOX(edge_day_mei) {
     story::Ledger L;
     co_await story::edgeMorning(story::edge::Route::MEI, true);
-    co_await story::edgeDate1(story::edge::Route::MEI);
+    co_await story::edgeDate1(L, story::edge::Route::MEI);
     co_await story::edgeDate2(L, story::edge::Route::MEI);
 }

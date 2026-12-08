@@ -128,6 +128,12 @@ struct YaraReturn {
 struct YaraTopic {};
 using Yara = std::variant<YaraRight, YaraReturn, YaraTopic>;
 
+// 5.7 after YaraRight, «а ты чем живёшь?» — «я точно не программист.» — «ахах, ты выглядишь буквально как компуктерщик!»
+// (Workshop.cpp aboutHim). The edge day quotes it: «держи. ты ж кодер, у тебя руки для красоты.» (EdgeDay.cpp yaraFlea).
+struct CoderToldYara {
+    static constexpr Moment moment = Moment::PAPIK_TOLD_YARA_HE_IS_A_CODER;
+};
+
 // 5.7 🔍 he noted «синий металлик» in ch4 (Note::YARA_HELMET) and guesses the colour: she laughs, short
 struct YaraColour {
     static constexpr Delta delta { .papikBondToYara = +1 };

@@ -85,7 +85,7 @@ kn::Scene<> edgeAlarm();                                                        
 kn::Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5);  // E.0б «Дневник не пишет» (… → VN)
 kn::Scene<> edgeMorning(edge::Route route, bool sister);                                   // E.1 «Хорошее утро» (manga, Papik)
 kn::Scene<> edgeLap1();                                                          // E.2 round 1 (VN)
-kn::Scene<> edgeDate1(edge::Route route);                                        // E.3 «Свидание, часть 1» (manga)
+kn::Scene<> edgeDate1(const Ledger& L, edge::Route route);                      // E.3 «Свидание, часть 1» (manga)
 kn::Scene<> edgeLap2();                                                          // E.4 round 2 (VN)
 kn::Scene<> edgeOracle();                                                        // E.5 the Oracle (VN)
 kn::Scene<> edgeDate2(Ledger& L, edge::Route route);                              // E.6 «Свидание, часть 2» (manga)

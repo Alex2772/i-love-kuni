@@ -8,14 +8,14 @@ namespace story {
 
 Scene<EdgeResult> edgeOfContext(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
     co_await chapter({ .title = "⚠ На краю контекста", .pov = Pov::KUNI, .horror = true });
-    const auto route = edge::routeOf(L.bonds, L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));   // with whom his day goes
+    const auto route = edge::routeOf(L.bonds, ch5.yaraRight());   // with whom his day goes; Yara's only after «Ты правильно сделала»
     EdgeResult r { .route = route };
     co_await edgeAlarm();                 // E.0, manga, night
     co_await edgeDiary(L, inv3, ch5);     // E.0б, the diary stops taking entries → the page slides down into the VN
     co_await edgeMorning(route, ch5.workshop());        // E.1, his good morning
     co_await edgeLap1();                  // E.2
     L.moments.add(Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // his good day is out of the house on every route
-    co_await edgeDate1(route);            // E.3
+    co_await edgeDate1(L, route);         // E.3
     co_await edgeLap2();                  // E.4
     co_await edgeOracle();                // E.5
     co_await edgeDate2(L, route);            // E.6
@@ -52,9 +52,11 @@ KN_SANDBOX(edge_yara_romance) {
     story::Ledger L;
     L.bonds.papikBondToYara = 4;
     L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
-    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // without it the day is never Yara's
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.apply(story::ch5::CoderToldYara {});   // «я точно не программист.» after «Ты правильно сделала»
+    // without «Ты правильно сделала» the day is never Yara's
     co_await story::edgeOfContext(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
-                                  story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
+                                  story::Ch5Result { .choker = story::ch5::ChokerByHim {}, .saturday = story::ch5::Saturday { .yara = story::ch5::YaraRight {} } });
 }
 
 /// All side girls cold (owner 2026-12-06): his good day is his alone; he holds her, and at 23:47 only Barsuk writes.

@@ -31,13 +31,14 @@ Scene<> right() {
 /// After Irina's look she turns it to him (the author's dialogue, 2026-12-07): until now Yara only talked about herself and
 /// read as using him. She saw Kuni with her own eyes in ch6 (02_workshop/Workshop.cpp, workshop_kuni: Yara at her table
 /// while Irina asks Kuni «ты кто вообще такая?»), so «девчонка, с которой ты общаешься» needs no setup on any route.
-Scene<> aboutHim() {
+Scene<> aboutHim(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::care::workshop_yara, .focus = { 0.7f, 0.4f }, .zoom = 1.6f });
     co_await yara(Say { .text = "так. я всё о себе, да о себе.", .at = Point { 0.86f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.72f, 0.4f } });
     co_await yara(Say { .text = "а ты чем живёшь?", .at = Point { 0.8f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.86f, 0.2f } });
     // his dry joke on his own face
     panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::care::workshop_yara, .focus = { 0.56f, 0.32f }, .zoom = 1.8f });
+    L.apply(ch5::CoderToldYara {});   // → EdgeDay.cpp yaraFlea: «держи. ты ж кодер, у тебя руки для красоты.»
     co_await papik(Say { .text = "я точно не программист.", .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.4f } });
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::second_week::yara_eyes, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });
     co_await yara(Say { .text = "ахах, ты выглядишь буквально как компуктерщик!", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.425f, 0.6375f } });   // the tail to her laughing mouth, off her eye
@@ -74,6 +75,18 @@ Scene<> aboutHim() {
     co_await yara(Say { .text = "ничего. видно, что ты закрытый в себе.", .at = Point { 0.75f, 0.3f }, .width = 0.44f, .tailAt = Point { 0.4625f, 0.5375f } });
     panel({ .rect = { 0, 0.62f, 0.45f, 0.38f }, .bg = img::second_week::papik_looks_away, .focus = { 0.64f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();
+}
+
+/// «Ты правильно сделала»: her «…повтори», Irina's look at her brother, and Yara turns it to him (the edge day's walk with
+/// her needs this answer, events/Edge.h routeOf).
+Scene<> supported(Ledger& L) {
+    co_await right();
+    // Irina's look is a reaction to HIS answer, not a setup beat: «а себе ты это сказать можешь?»
+    page();
+    // a silent page: her look says it (was «Ирина смотрит на брата. Ничего не говорит.», full-w1)
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::care::irina_look, .focus = { 0.6021f, 0.5f }, .ignoreValidationErrors = true });   // a closer crop than in YaraShop: not the same still twice
+    co_await beat();
+    co_await aboutHim(L);   // and she turns it to him: the first time she asks about his life
 }
 
 Scene<> goBack() {
@@ -225,6 +238,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     // her palm on the helmet is drawn; the choice is the wait (was «Яра не убирает ладонь со шлема…», full-w1)
     // co_await narrate("Яра не убирает ладонь со шлема. Ждёт ответа. Или нет.", Point { 0.2175f, 0.65f }, 0.375f);   // a column in the bottom-left corner, off the helmet and the jar: wide it lay on both (w34 c p101)   // wide and low, under the helmet: narrow at 0.8 it covered the helmet (w29 c p98)
 
+    // the edge day reads this choice: only after «Ты правильно сделала» Yara asks him out (events/Edge.h routeOf, Edge.cpp)
     auto yaraChoice = co_await choose<ch5::Yara>(L, {
         { .text = "(Яре) «Ты правильно сделала»", .pick = ch5::YaraRight {} },
         { .text = "(Яре) «Ну может вернёшься»", .pick = ch5::YaraReturn {} },
@@ -235,15 +249,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = eyes ? img::second_week::yara_eyes : img::care::workshop_yara,
             .focus = { eyes ? 0.5f : 0.66f, 0.42f }, .zoom = eyes ? 1.f : 1.4f });   // both of them in, Yara sits at 0.76
     co_await match(yaraChoice,
-                   [](ch5::YaraRight) -> Scene<> {
-                       co_await right();
-                       // Irina's look is a reaction to HIS answer, not a setup beat: «а себе ты это сказать можешь?»
-                       page();
-                       // a silent page: her look says it (was «Ирина смотрит на брата. Ничего не говорит.», full-w1)
-                       panel({ .rect = { 0, 0, 1, 1 }, .bg = img::care::irina_look, .focus = { 0.6021f, 0.5f }, .ignoreValidationErrors = true });   // a closer crop than in YaraShop: not the same still twice
-                       co_await beat();
-                       co_await aboutHim();   // and she turns it to him: the first time she asks about his life
-                   },
+                   [&](ch5::YaraRight) { return supported(L); },
                    [](ch5::YaraReturn) { return goBack(); },
                    [](ch5::YaraTopic) { return topic(); });
     co_await parentsCall();

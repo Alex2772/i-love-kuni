@@ -39,6 +39,7 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::kitchen_maid_plead, .focus = { 0.5f, 0.45f }, .zoom = 1.f });   // a close-up: she asks, half-turned, fingertips together
     co_await kuni(Say { .text = "Я хочу остаться горничной. Я же должна как-то…", .at = Point { 0.1711f, 0.775f }, .tailAt = Point { 0.4375f, 0.575f } });
 
+    // the next morning reads this choice: 03_list/Morning.cpp maidRecall «Я правда вчера это разрешил» / «Я же вчера сказал: не горничной»
     auto maid = co_await choose<ch1::Maid>(L, {
         { .text = "«Тебе не надо ничего отрабатывать.»", .pick = ch1::MaidFree {} },
         { .text = "«Ну давай.»", .pick = ch1::MaidOk {} },

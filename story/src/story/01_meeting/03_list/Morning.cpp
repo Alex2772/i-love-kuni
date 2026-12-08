@@ -60,6 +60,14 @@ Scene<> masterAnything() {
     co_await kuni(Say { .text = "я хочу так", .at = Point { 0.311f, 0.27f }, .join = true, .tailAt = Point { 0.45f, 0.4f } });   // lower: the English cloud covered the end of «как хочу» (layout pass 1)
 }
 
+/// His thought at her «мой господин~»: what he answered her «я хочу остаться горничной» last night (ch1.maid, 01_rain/Morning.cpp).
+AStringView maidRecall(const ch1::Maid& maid) {
+    return match(maid,
+                 [](ch1::MaidOk) { return AStringView("Я правда вчера это разрешил"); },
+                 [](ch1::MaidNot) { return AStringView("Я же вчера сказал: не горничной"); },
+                 [](ch1::MaidFree) { return AStringView("Я же сказал, ничего отрабатывать не надо"); });
+}
+
 }   // namespace
 
 Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result& inv1) {
@@ -80,7 +88,7 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::list::blanket, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "…чё", .at = Point { 0.7824f, 0.101f }, .tailAt = Point { 0.5f, 0.3878f } });
     co_await papik(Say { .text = "Горничная. В дверях. С подносом. Книксен.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.22f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.3878f } });
-    co_await papik(Say { .text = "Я правда вчера это разрешил", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.54f }, .join = true, .width = 0.4f, .noTail = true });   // wider and shorter: tall, it reached down beside his answer and that came first (layout pass 2)
+    co_await papik(Say { .text = maidRecall(ch1.maid), .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.54f }, .join = true, .width = 0.4f, .noTail = true });   // wider and shorter: tall, it reached down beside his answer and that came first (layout pass 2)
 
     auto master = co_await pick<ch2::Master>(L, {
         { .text = "«не называй меня господином»", .pick = ch2::MasterStop {} },
@@ -141,4 +149,15 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
 KN_SANDBOX(ch2_morning) {
     story::Ledger L;
     co_await story::ch2Morning(L, story::Ch1Result {}, story::Inv1Result {});
+}
+
+// the same morning after «Ну давай.» / «Оставайся, но не горничной.» last night: his thought on her «мой господин~» (maidRecall)
+KN_SANDBOX(ch2_morning_maid_ok) {
+    story::Ledger L;
+    co_await story::ch2Morning(L, story::Ch1Result { .maid = story::ch1::MaidOk {} }, story::Inv1Result {});
+}
+
+KN_SANDBOX(ch2_morning_maid_not) {
+    story::Ledger L;
+    co_await story::ch2Morning(L, story::Ch1Result { .maid = story::ch1::MaidNot {} }, story::Inv1Result {});
 }

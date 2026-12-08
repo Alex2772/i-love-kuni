@@ -116,6 +116,7 @@ struct Thresholds {
     static constexpr int loveSlipBond = 6;          // inv5 0.2: «(люблю тебя, кстати)» (papikBondToKuni ≥)
     static constexpr int weWillPutSelf = 1;         // inv5: «так мы положим» (kunisCharacterDevelopment ≥)
     static constexpr int nikaWatch = 1;             // ch5: «ютуб на двоих» (papikBondToNika ≥)
+    static constexpr int meiWrites = 1;             // Mei is in his phone (papikBondToMei ≥): MeiSilence clamps the bond to 0 and she is gone (ch6 «не заметил», the edge day)
     // ch5 «Родители», «а как зовут?»: the girl is offered to name only from this bond (what the best road gives by then: Kuni
     // 3 at the start and a few +1/+2 on the way, Nika 5, Mei 4, Yara 3). Yara also needs ch4.workshop().
     static constexpr int parentsKuni = 6;           // papikBondToKuni ≥ (the same as kuniRomance: he says it aloud only when it is true)

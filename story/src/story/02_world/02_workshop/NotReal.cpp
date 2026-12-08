@@ -26,10 +26,16 @@ Scene<> noticed() {
     co_await kuni(Say { .text = "ты правду сказал.", .at = Point { 0.17f, 0.2f }, .tailAt = Point { 0.3338f, 0.229f } });   // up to her mouth, on the window: at her chest it was far from her (w17 c)   // by her face on the window: from the bottom corner the tail ran across the frame (layout pass 2)
 }
 
-Scene<> notNoticed() {
+Scene<> notNoticed(const Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::workshop::cat_mantel, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Он допивает чай. Открывает телефон: Мэй, Ника. Пишет что-то смешное.", Point { 0.8469f, 0.2254f });
+    // Nika is in his phone by now on every road (Barsuk forwards her when he never wrote, NikaCall.cpp); Mei only if he
+    // answered her in ch4 (MeiSilence clamps her bond to 0)
+    KN_IF(L.bonds.papikBondToMei >= Thresholds::meiWrites) {
+        co_await narrate("Он допивает чай. Открывает телефон: Мэй, Ника. Пишет что-то смешное.", Point { 0.8469f, 0.2254f });
+    } else {
+        co_await narrate("Он допивает чай. Открывает телефон: Ника. Пишет что-то смешное.", Point { 0.8469f, 0.2254f });
+    }
     co_await narrate("В заметках, под списком из тринадцати пунктов, он дописывает. Не думая.", Point { 0.15f, 0.75f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::cat_mantel, .focus = { 0.5f, 0.5f }, .zoom = 1.8f });   // close-up: the page was short
     co_await sfx("14. настоящая", Point { 0.4375f, 0.8234f });
@@ -78,7 +84,7 @@ Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
     });
     co_await match(r,
                    [](ch4::NotRealNoticed) { return noticed(); },
-                   [](ch4::NotRealList14) { return notNoticed(); });
+                   [&](ch4::NotRealList14) { return notNoticed(L); });
     co_return r;
 }
 
@@ -86,5 +92,12 @@ Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
 
 KN_SANDBOX(ch4_not_real) {
     story::Ledger L;
+    co_await story::ch4NotReal(L);
+}
+
+// he answered Mei in ch4: she is in his phone next to Nika
+KN_SANDBOX(ch4_not_real_mei) {
+    story::Ledger L;
+    L.bonds.papikBondToMei = 2;
     co_await story::ch4NotReal(L);
 }

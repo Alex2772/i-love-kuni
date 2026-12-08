@@ -26,7 +26,7 @@ enum class Route { NIKA, YARA, MEI, ALONE };
 [[nodiscard]] constexpr Route routeOf(const Bonds& b, bool talkedToYara = true) noexcept {
     const bool nikaInReach = b.papikBondToNika >= Thresholds::edgeNika;
     const bool yaraInReach = talkedToYara && b.papikBondToYara >= Thresholds::edgeYara;
-    const bool meiInReach = b.papikBondToMei > 0;
+    const bool meiInReach = b.papikBondToMei >= Thresholds::meiWrites;
     if (!nikaInReach && !yaraInReach && !meiInReach) return Route::ALONE;
     if (!nikaInReach) {
         return yaraInReach && b.papikBondToYara >= b.papikBondToMei ? Route::YARA : Route::MEI;

@@ -129,10 +129,17 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
     // the fails and the let's play bring them closer there, the bunker eating she only sits through
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::care::nika_dorm, .focus = { 0.5f, 0.45f } });   // her room wide, not the laugh close: nika_call_laugh stood on three pages (RepeatedFrameTest)
-    co_await nika(Say { .text = "го видосы как-нибудь посмотрим", .at = Point { 0.84f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.65f, 0.3f } });   // on the window right of her head
+    // she asks him over only when she is warm to him (Thresholds::nikaWatch, the same gate as «ютуб на двоих»); a cold Nika
+    // only shares her sleeping trick
+    const bool warmNika = KN_WHY(L.bonds.papikBondToNika >= Thresholds::nikaWatch);
+    co_await nika(Say { .text = warmNika ? "го видосы как-нибудь посмотрим" : "не спится — включи видосы. мне помогает.", .at = Point { 0.84f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.65f, 0.3f } });   // on the window right of her head
     panel({ .rect = { 0.55f, 0.45f, 0.45f, 0.55f }, .bg = img::care::laptop_night_tee_lean, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });   // another angle: laptop_night_tee stood on three pages (RepeatedFrameTest)
-    co_await papik(Say { .text = "Го.", .at = Point { 0.86f, 0.14f }, .tailAt = Point { 0.65f, 0.3f } });
-    co_await papik(Say { .text = "Какие?", .at = Point { 0.8075f, 0.6f }, .join = true, .width = 0.325f, .tailAt = Point { 0.86f, 0.14f } });   // over the bookcase left of his head
+    if (warmNika) {
+        co_await papik(Say { .text = "Го.", .at = Point { 0.86f, 0.14f }, .tailAt = Point { 0.65f, 0.3f } });
+        co_await papik(Say { .text = "Какие?", .at = Point { 0.8075f, 0.6f }, .join = true, .width = 0.325f, .tailAt = Point { 0.86f, 0.14f } });   // over the bookcase left of his head
+    } else {
+        co_await papik(Say { .text = "Какие?", .at = Point { 0.8075f, 0.3f }, .width = 0.325f, .tailAt = Point { 0.65f, 0.3f } });
+    }
     panel({ .rect = { 0, 0.45f, 0.55f, 0.55f }, .bg = img::care::nika_call_soft, .focus = { 0.5f, 0.45f } });   // the whole call window: room for her boxes over the shelf and the hoodie
     co_await nika(Say { .text = "ну, я смешнявки люблю и летсплеи.", .at = Point { 0.525f, 0.1377f }, .width = 0.575f, .tailAt = Point { 0.5f, 0.3f } });
     co_await nika(Say { .text = "там, где жрут, я засыпаю", .at = Point { 0.425f, 0.825f }, .join = true, .width = 0.55f, .tailAt = Point { 0.4875f, 0.65f } });   // the chain over her hair: down at the bottom its tail crossed her face
@@ -172,7 +179,8 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
     // her invitation on her, his «Посмотрим» on him (wave 2 D: it stood on her face with its tail to her)
     const float lastY = inv3.readNikaMessage() ? 0.4f : 0.6f;
     panel({ .rect = { 0.45f, lastY, 0.55f, 1 - lastY }, .bg = img::care::nika_call_soft, .focus = { 0.5f, 0.34f }, .zoom = inv3.readNikaMessage() ? 1.f : 1.6f });   // a tall frame on its own page needs no zoom (2026-11-30)   // her face lower: the cloud lay on her fringe (reader review w11 c)
-    co_await nika(Say { .text = "приезжай как-нибудь", .at = Point { 0.27f, 0.12f }, .tailAt = inv3.readNikaMessage() ? Point { 0.4f, 0.3f } : Point { 0.5f, 0.468f } });
+    // the cold one keeps her «как-нибудь» too: her ch11 «я устала писать «как-нибудь»» quotes it (05_one_shirt/Nika.cpp)
+    co_await nika(Say { .text = warmNika ? "приезжай как-нибудь" : "будешь в Москве как-нибудь — пиши. может, отвечу.", .at = Point { 0.27f, 0.12f }, .tailAt = inv3.readNikaMessage() ? Point { 0.4f, 0.3f } : Point { 0.5f, 0.468f } });
     panel({ .rect = { 0, lastY, 0.45f, 1 - lastY }, .bg = img::care::laptop_night_tee, .focus = { 0.58f, 0.4f } });   // both boxes under his head (FaceZoneTest)
     // the first time he is offered the move (the author 2026-11-22): the button runs away from the cursor, he breaks himself
     // to press it; the real move is ch7, after the guest trip («Переехать» runs away again, then both bosses)
@@ -201,6 +209,15 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
 KN_SANDBOX(ch5_nika) {
     story::Ledger L;
     L.notes.add(story::Note::NIKA_SAVELIEV);
+    AOptional<story::ch5::Cover> cover;
+    co_await story::ch5Nika(L, story::Ch4Result {}, story::Inv3Result { .readNika = story::inv3::NikaRead {} }, cover);
+}
+
+// a warm Nika (papikBondToNika ≥ nikaWatch): «го видосы как-нибудь посмотрим», «приезжай как-нибудь»
+KN_SANDBOX(ch5_nika_warm) {
+    story::Ledger L;
+    L.notes.add(story::Note::NIKA_SAVELIEV);
+    L.bonds.papikBondToNika = story::Thresholds::nikaWatch;
     AOptional<story::ch5::Cover> cover;
     co_await story::ch5Nika(L, story::Ch4Result {}, story::Inv3Result { .readNika = story::inv3::NikaRead {} }, cover);
 }

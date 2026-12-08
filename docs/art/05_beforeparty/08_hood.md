@@ -62,6 +62,16 @@
 - avoid: 0.18 0.15 0.22 0.40; 0.62 0.15 0.16 0.45
 - time: day
 
+### tank_intro
+Ушла: первый кадр внутри, рядом с «о! живой!» снаружи — её заказ крупно, пока он ещё в дверях.
+- purpose: что у неё теперь на верстаке: живой заказ, аэрограф в работе, до любых слов
+- needs: tank_day
+- gen: ref, 1216x832
+- world: house
+- refs: tank_day docs/characters/irina/irina-full.png
+- prompt: New panel for the same anime manga. {STYLE} An extreme close-up from the same workshop and DAY light as the first image: the black motorcycle fuel tank lying on a towel on the workbench, a small airbrush in a woman's right hand (burnt-orange coverall sleeve rolled up, orange paint specks on her fingers) spraying a thin fresh orange flame onto it, a soft cloud of paint mist at the nozzle, her left fingertips steadying the tank. Only her hands and the tank in the frame, no face. Short thin manga motion lines at the nozzle. {HANDS} {NOTEXT}
+- time: day
+
 ### tank_close
 - purpose: крупно её руки и бак: заказ настоящий, руки в краске
 - needs: tank_day

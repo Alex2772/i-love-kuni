@@ -16,9 +16,12 @@
 #include <story/events/Ch7.h>
 #include <story/events/Ledger.h>
 
+#include <AUI/Common/AOptional.h>
+#include <AUI/Common/AString.h>
+#include <AUI/Common/AVector.h>
+
 #include <functional>
 #include <span>
-#include <vector>
 
 namespace balance {
 
@@ -33,6 +36,22 @@ enum class Night {
     YARA,   // the Friday: «…поедешь ко мне?» — «поеду» (06_finale/01_friday/YaraNight.cpp)
     NIKA,   // 🪂 Ника: the first night in Moscow (99_endings/jump_nika/EpilogueJumpNika.cpp), the ticket or the 💀 exit
 };
+
+/// A threshold of story::Thresholds as the editor names it under a page («Thresholds::yaraInvite»). Made by KN_THRESHOLD, so
+/// the compiler checks the name against story::Thresholds.
+struct Threshold {
+    AStringView name;
+    int value = 0;
+};
+#define KN_THRESHOLD(field) (::balance::Threshold { .name = #field, .value = ::story::Thresholds::field })
+
+/// The clickers by the name on their screen (`.name` of kn::clicker in the story): the story gives them no other id.
+namespace foe {
+inline constexpr AStringView ALONE = "одиночество";   // 05_beforeparty/10_not_two_days/MoscowRelocation.cpp
+}
+
+/// The chapter card the search measures her self at (Playthrough::bondsAt).
+inline constexpr AStringView CABINET = "кабинет";
 
 /// A threshold check as the editor shows it under a page (KN_IF / KN_WHY on a threshold): which one, on which bond, the
 /// bond right before the check and the verdict.
@@ -54,9 +73,11 @@ struct Fight {
     kn::clicks::Outcome outcome = kn::clicks::Outcome::GAVE_UP;
 
     /// The engine's rule on the mean hit: beaten within his clock at `cps` clicks a second.
-    [[nodiscard]] bool beatableAt(double cps) const { return kn::clicks::timeToWin({ .hp = hp }, damage, float(cps)) <= timeLimit; }
+    [[nodiscard]] constexpr bool beatableAt(double cps) const { return kn::clicks::timeToWin({ .hp = hp }, damage, float(cps)) <= timeLimit; }
     /// The pace that beats him right on the clock.
-    [[nodiscard]] float cpsNeeded() const { return kn::clicks::timeToWin({ .hp = hp }, damage, 1) / timeLimit; }
+    [[nodiscard]] constexpr float cpsNeeded() const { return kn::clicks::timeToWin({ .hp = hp }, damage, 1) / timeLimit; }
+    /// He did not give up and was not knocked down.
+    [[nodiscard]] constexpr bool won() const { return outcome != kn::clicks::Outcome::GAVE_UP; }
 };
 
 /// An option taken: its text (choiceText) and which of how many it was (a saved Route lists only the not-first ones).
@@ -67,6 +88,12 @@ struct Taken {
     bool fight = false;
 };
 
+/// The bonds of the ledger at a chapter card.
+struct ChapterCard {
+    AString title;
+    story::Bonds bonds;
+};
+
 /// One whole playthrough: where it ended and what it met on the way.
 struct Playthrough {
     double clickerCps = HUMAN_CPS;
@@ -74,27 +101,51 @@ struct Playthrough {
     AOptional<story::EndingId> endingId;
     story::Ledger ledger;                 // the story's own ledger (`Ledger L` of story::start()) as the last event left it
     story::Flags<Night> nights;
-    std::vector<AString> achievements;    // kn::Achievement::id, in the order given
-    std::vector<Check> checks;
-    std::vector<Fight> fights;
-    std::vector<Taken> choices;           // at every choice of 2+ options and every fight
-    std::vector<std::pair<AString, story::Bonds>> chapters;   // the bonds of `ledger` at each chapter card, by its title
+    AVector<AString> achievements;        // kn::Achievement::id, in the order given
+    AVector<Check> checks;
+    AVector<Fight> fights;
+    AVector<Taken> choices;               // at every choice of 2+ options and every fight
+    AVector<ChapterCard> chapters;        // in the order met
     AOptional<AString> broken;            // the story threw (a broken invariant, KN_RECALLS): what it said; the play ends there
 
     [[nodiscard]] bool saw(Night night) const { return nights.has(night); }
     [[nodiscard]] bool has(story::Moment moment) const { return ledger.moments.has(moment); }
     [[nodiscard]] bool gave(const kn::Achievement& a) const;
     [[nodiscard]] bool endedIn(story::EndingId id) const { return endingId == id; }
-    [[nodiscard]] const Fight* fight(AStringView name) const;
-    [[nodiscard]] const Check* check(AStringView threshold) const;
-    /// The bonds at the card of the chapter whose title contains `title` («кабинет»), if the playthrough came to it.
+    [[nodiscard]] AOptional<const Fight&> fight(AStringView name) const;
+    [[nodiscard]] AOptional<const Check&> check(AStringView threshold) const;
+    /// The threshold was checked and passed.
+    [[nodiscard]] bool passed(Threshold threshold) const;
+    /// The bonds at the card of the chapter whose title contains `title` (CABINET), if the playthrough came to it.
     [[nodiscard]] AOptional<story::Bonds> bondsAt(AStringView title) const;
     /// The button texts of `choices`, in order.
-    [[nodiscard]] std::vector<AString> choiceTexts() const;
+    [[nodiscard]] AVector<AString> choiceTexts() const;
 };
 
 /// The text of a choice taken, by its id in Playthrough::choices.
 const AString& choiceText(uint32_t id);
+
+/// A question about a playthrough: what `measure` counts, what the search climbs to.
+using Predicate = std::function<bool(const Playthrough&)>;
+
+/// The words predicates are said in: `measure({ .outcome = saw(Night::KUNI), .among = has(Moment::KUNI_KEPT_PINK_HAIR) })`.
+inline Predicate saw(Night night) {
+    return [night](const Playthrough& p) { return p.saw(night); };
+}
+inline Predicate has(story::Moment moment) {
+    return [moment](const Playthrough& p) { return p.has(moment); };
+}
+inline Predicate gave(const kn::Achievement& a) {
+    return [&a](const Playthrough& p) { return p.gave(a); };
+}
+inline Predicate endedIn(story::EndingId id) {
+    return [id](const Playthrough& p) { return p.endedIn(id); };
+}
+inline Predicate passed(Threshold threshold) {
+    return [threshold](const Playthrough& p) { return p.passed(threshold); };
+}
+/// «3x»: all three intimate scenes in one playthrough.
+inline bool sawThreeNights(const Playthrough& p) { return p.saw(Night::KUNI) && p.saw(Night::YARA) && p.saw(Night::NIKA); }
 
 /// A choice as the player sees it: the options (a fight's are its outcomes, «⚔ одиночество: победа»), and how many choices
 /// of the playthrough came before it.
@@ -111,8 +162,9 @@ Playthrough play(double clickerCps, const Chooser& choose);
 
 /// A route saved in a test: the options taken that were not the first one shown, in order (every fight is listed); every
 /// other choice takes its first option. The search prints routes in this format.
-using Route = std::vector<AString>;
+using Route = AVector<AString>;
 struct Replay {
+    Route route;
     Playthrough playthrough;
     AOptional<AString> diverged;   // the route's next option was never offered, or a fight it wins can't be beaten at this pace
 };
@@ -126,10 +178,10 @@ Replay replay(const Route& route, double clickerCps = HUMAN_CPS);
 inline constexpr size_t DEFAULT_N = 20'000;
 struct Sample {
     double clickerCps = HUMAN_CPS;
-    std::vector<Playthrough> playthroughs;   // broken ones included (Playthrough::broken)
-    double seconds = 0;                      // wall time to play them
-    size_t played = 0;                       // played for this pace (the others are the HUMAN_CPS ones, see above)
-    [[nodiscard]] size_t whole() const;      // not broken
+    AVector<Playthrough> playthroughs;   // broken ones included (Playthrough::broken)
+    double seconds = 0;                  // wall time to play them
+    size_t played = 0;                   // played for this pace (the others are the HUMAN_CPS ones, see above)
+    [[nodiscard]] size_t whole() const;  // not broken
 };
 const Sample& sample(double clickerCps = HUMAN_CPS);
 
@@ -138,13 +190,12 @@ struct Share {
     double clickerCps = HUMAN_CPS;
     size_t count = 0;
     size_t of = 0;
-    std::vector<std::reference_wrapper<const Playthrough>> routes;   // the playthroughs counted
+    AVector<std::reference_wrapper<const Playthrough>> routes;   // the playthroughs counted
     [[nodiscard]] double percent() const { return of == 0 ? 0 : 100.0 * double(count) / double(of); }
     [[nodiscard]] double lowPercent() const;
     [[nodiscard]] double highPercent() const;
 };
 
-using Predicate = std::function<bool(const Playthrough&)>;
 struct Measure {
     double clickerCps = HUMAN_CPS;
     Predicate outcome;
@@ -177,5 +228,8 @@ Found search(const Search& args);
 Route routeOf(const Playthrough& p);
 /// A route as C++ lines to paste into GameBalanceRoutes.h.
 AString routeAsCode(const Route& route);
+
+/// An environment variable (KN_BALANCE_N, KN_TEST_THREADS…), if it is set.
+AOptional<AString> env(AStringView name);
 
 }   // namespace balance

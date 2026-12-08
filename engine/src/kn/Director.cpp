@@ -468,10 +468,10 @@ void Director::holdHere(Held held) {
     mWait = Wait::CLICK;
 }
 
-bool Director::holdParkedPage(std::function<void()> finish) {
+bool Director::holdParkedPage(const std::function<void()>& finish) {
     if (!mParked) return false;
     // the page turned with an art-only panel nobody clicked on: that page once more, the new one on the next click
-    Held held { .page = std::move(mPage), .finish = std::move(finish) };
+    Held held { .page = std::move(mPage), .finish = finish };
     mPage = std::move(mParked->page);
     mPageRecorded = mParked->recorded;
     mShownPanels = mParked->shown;
@@ -481,24 +481,24 @@ bool Director::holdParkedPage(std::function<void()> finish) {
     return true;
 }
 
-bool Director::holdArtBeforeChoice(std::function<void()> finish) {
+bool Director::holdArtBeforeChoice(const std::function<void()>& finish) {
     if (mPage.chapterTitle || mPage.isVn() || mPage.panels.empty()) return false;
     // the panel the text would be on (a silent one beside it has none of its own), as Story.ChoicesHaveSetupBeat
     const auto it = std::find_if(mPage.panels.rbegin(), mPage.panels.rend(), [](const Panel& p) { return !p.silent; });
     const auto index = it == mPage.panels.rend() ? mPage.panels.size() - 1 : size_t(mPage.panels.rend() - it) - 1;
     if (!mPage.panels[index].bubbles.empty() || index < mClickedPanels) return false;
-    holdHere({ .finish = std::move(finish) });
+    holdHere({ .finish = finish });
     return true;
 }
 
-bool Director::holdPassedPanel(std::function<void()> finish) {
+bool Director::holdPassedPanel(const std::function<void()>& finish) {
     if (mPage.chapterTitle || mPage.isVn() || mPage.panels.empty()) return false;
     const auto& newest = mPage.panels.back();
     for (size_t i = mShownPanels; i + 1 < mPage.panels.size(); ++i) {
         if (sameRow(mPage.panels[i].rect, newest.rect)) continue;
         // art-only panels side by side are one stop: the camera that frames one shows the others
         while (i + 2 < mPage.panels.size() && sameRow(mPage.panels[i + 1].rect, mPage.panels[i].rect)) ++i;
-        Held held { .finish = std::move(finish) };
+        Held held { .finish = finish };
         std::move(mPage.panels.begin() + long(i) + 1, mPage.panels.end(), std::back_inserter(held.panels));
         mPage.panels.erase(mPage.panels.begin() + long(i) + 1, mPage.panels.end());
         holdHere(std::move(held));
@@ -614,6 +614,7 @@ bool Director::wearing(AStringView suffix) const {
 }
 
 AString Director::worn(AStringView id) const {
+    if (mWorn.empty()) return AString(id);   // nothing worn: every picture is itself
     if (std::ranges::any_of(mWorn, [&](const AString& s) { return id.endsWith(s); })) return AString(id);   // named on purpose
     const auto n = mWorn.size();
     // the subsets of the worn suffixes, fullest first; between two single ones the later worn (mWorn[0], the high bit) wins

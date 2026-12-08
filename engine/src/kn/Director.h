@@ -302,12 +302,13 @@ private:
     /// A panel with no click of its own, on another row than the newest one, would be passed by the landscape camera
     /// (an art-only panel: the author cut its text). Holds the panels after it back and stops on it for one click, as
     /// kn::beat() would; `finish` is the wait the story asked for, done on the next click. False: nothing to hold.
-    bool holdPassedPanel(std::function<void()> finish);
+    bool holdPassedPanel(const std::function<void()>& finish);
     /// The page turned (or a chapter card came) while its newest panels had no click: back to it for one click.
-    bool holdParkedPage(std::function<void()> finish);
+    bool holdParkedPage(const std::function<void()>& finish);
     /// A choice right after a panel with no text that had no click: one click on it before the options cover it.
-    bool holdArtBeforeChoice(std::function<void()> finish);
+    bool holdArtBeforeChoice(const std::function<void()>& finish);
     /// The story waits: an art-only panel it would skip is held first, then `finish` (its own wait) on the next click.
+    /// The hold*() take `finish` by reference and copy it only when they hold: it carries the text box of the click.
     void wait(std::function<void()> finish);
     void recordPageStart();   // the first wait of a page gets its PageRecord
     struct Held {

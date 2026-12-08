@@ -292,7 +292,7 @@ Scene<> parentsLeave(const Ledger& L, const Ch5Result& ch5) {
     // at home, the same night, back in Kuni's mansion: he writes to mum first
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::parents::home_desk, .focus = { 0.45f, 0.5f } });
-    screen(sc::messenger("Мама", { mine("доехал. спасибо за котлеты"), { "Мама", "))) звони" } }));
+    screen(sc::messenger("Мама", { mine("доехал. спасибо за котлеты"), { "Мама", "Ок. Звони." } }));
     screenCorners({ { 0.2796f, 0.2248f }, { 0.4235f, 0.1466f }, { 0.5798f, 0.5986f }, { 0.4276f, 0.6827f } });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.14f, 0.12f });

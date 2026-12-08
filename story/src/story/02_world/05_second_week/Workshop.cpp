@@ -34,36 +34,36 @@ Scene<> right() {
 Scene<> aboutHim() {
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::care::workshop_yara, .focus = { 0.7f, 0.4f }, .zoom = 1.6f });
-    co_await yara(Say { .text = "так. я тебе всё о себе, да о себе.", .at = Point { 0.86f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.72f, 0.4f } });
+    co_await yara(Say { .text = "так. я всё о себе, да о себе.", .at = Point { 0.86f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.72f, 0.4f } });
     co_await yara(Say { .text = "а ты чем живёшь?", .at = Point { 0.8f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.86f, 0.2f } });
     // his dry joke on his own face
     panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::care::workshop_yara, .focus = { 0.56f, 0.32f }, .zoom = 1.8f });
     co_await papik(Say { .text = "я точно не программист.", .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.4f } });
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::second_week::yara_eyes, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });
-    co_await yara(Say { .text = "ахах, ты выглядишь буквально как компуктерщик!", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.52f, 0.74f } });   // the tail to her laughing mouth, off her eye
+    co_await yara(Say { .text = "ахах, ты выглядишь буквально как компуктерщик!", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.425f, 0.6375f } });   // the tail to her laughing mouth, off her eye
     co_await yara(Say { .text = "разве, только, у тебя очков нет", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.2f, 0.2f } });
 
     page();
     // back to the helmet, eyes down: the next question asked in passing
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::workshop::yara_helmet, .focus = { 0.55f, 0.35f }, .zoom = 1.3f });
-    co_await yara(Say { .text = "а что за девчонка, с которой ты общаешься?", .at = Point { 0.85f, 0.25f }, .width = 0.26f, .tailAt = Point { 0.65f, 0.35f } });
+    co_await yara(Say { .text = "а что за девчонка, с которой ты общаешься?", .at = Point { 0.85f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.65f, 0.35f } });
     panel({ .rect = { 0.5f, 0.36f, 0.5f, 0.32f }, .bg = img::care::workshop_yara, .focus = { 0.6f, 0.26f }, .zoom = 2.8f });
-    co_await papik(Say { .text = "ты про Куни?", .at = Point { 0.2f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.4f } });
+    co_await papik(Say { .text = "ты про Куни?", .at = Point { 0.375f, 0.275f }, .width = 0.275f, .tailAt = Point { 0.525f, 0.5125f } });
     panel({ .rect = { 0, 0.36f, 0.5f, 0.32f }, .bg = img::workshop::yara_helmet, .focus = { 0.58f, 0.3f }, .zoom = 2.2f });
-    co_await yara(Say { .text = "хех, да. забавное имя.", .at = Point { 0.25f, 0.25f }, .width = 0.35f, .tailAt = Point { 0.5f, 0.35f } });
+    co_await yara(Say { .text = "хех, да. забавное имя.", .at = Point { 0.925f, 0.325f }, .width = 0.4f, .tailAt = Point { 0.6f, 0.5375f } });
     // his answer on his face, her question and his reply on the two-shot left of it: on one wide two-shot her «руками?»
     // stood right of his line, in its passed zone (he is on the left of the frame, she on the right)
     panel({ .rect = { 0.5f, 0.68f, 0.5f, 0.32f }, .bg = img::care::workshop_yara, .focus = { 0.6f, 0.42f }, .zoom = 1.7f });
-    co_await papik(Say { .text = "это моя ИИшная кошкодевочка. сам сделал.", .at = Point { 0.24f, 0.3f }, .width = 0.48f, .tailAt = Point { 0.5f, 0.3f } });
+    co_await papik(Say { .text = "это моя ИИшная кошкодевочка. сам сделал.", .at = Point { 0.24f, 0.3f }, .width = 0.48f, .tailAt = Point { 0.525f, 0.4f } });
     panel({ .rect = { 0, 0.68f, 0.5f, 0.32f }, .bg = img::care::workshop_yara, .focus = { 0.7f, 0.42f }, .zoom = 1.8f });
     // ...или хуём. то есть дочь
-    co_await yara(Say { .text = "руками? или...", .at = Point { 0.82f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.8f, 0.4f } });
-    co_await papik(Say { .text = "руками. я над ней уже полгода работаю.", .at = Point { 0.26f, 0.7f }, .width = 0.5f, .tailAt = Point { 0.4f, 0.45f } });
+    co_await yara(Say { .text = "руками? или...", .at = Point { 0.82f, 0.15f }, .width = 0.36f, .tailAt = Point { 0.775f, 0.4f } });
+    co_await papik(Say { .text = "руками. я над ней уже полгода работаю.", .at = Point { 0.26f, 0.7f }, .width = 0.5f, .tailAt = Point { 0.35f, 0.4125f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::workshop::yara_asks, .focus = { 0.5f, 0.4f } });
     co_await yara(Say { .text = "у тебя хорошо получилось.", .at = Point { 0.85f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.62f, 0.35f } });
-    co_await yara(Say { .text = "я даже не сразу поняла, что это ИИ.", .at = Point { 0.84f, 0.65f }, .join = true, .width = 0.24f, .tailAt = Point { 0.85f, 0.2f } });
+    co_await yara(Say { .text = "я даже не сразу поняла, что это ИИ.", .at = Point { 0.8f, 0.75f }, .join = true, .width = 0.24f, .tailAt = Point { 0.85f, 0.2f } });
     co_await papik(Say { .text = "спасибо", .at = Point { 0.12f, 0.8f }, .tailAt = Point { -0.05f, 0.9f } });   // he stands left of her table, off the frame
     // her hands go on painting, her face out of the crop: she asks it in passing, between the compliments
     panel({ .rect = { 0, 0.3f, 1, 0.32f }, .bg = img::workshop::yara_helmet, .focus = { 0.42f, 0.62f }, .zoom = 1.8f });
@@ -71,7 +71,7 @@ Scene<> aboutHim() {
     co_await yara(Say { .text = "тебе одиноко?", .at = Point { 0.86f, 0.2f }, .tailAt = Point { 0.85f, -0.05f } });   // from her face above the crop
     co_await papik(Say { .text = "...ну да. а что?", .at = Point { 0.14f, 0.8f }, .width = 0.22f, .tailAt = Point { -0.05f, 0.9f } });   // he is off the frame, left of her table
     panel({ .rect = { 0.45f, 0.62f, 0.55f, 0.38f }, .bg = img::workshop::yara_asks, .focus = { 0.6f, 0.32f }, .zoom = 1.8f });
-    co_await yara(Say { .text = "ничего. видно, что ты закрытый в себе.", .at = Point { 0.26f, 0.22f }, .width = 0.44f, .tailAt = Point { 0.5f, 0.35f } });
+    co_await yara(Say { .text = "ничего. видно, что ты закрытый в себе.", .at = Point { 0.75f, 0.3f }, .width = 0.44f, .tailAt = Point { 0.4625f, 0.5375f } });
     panel({ .rect = { 0, 0.62f, 0.45f, 0.38f }, .bg = img::second_week::papik_looks_away, .focus = { 0.64f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();
 }

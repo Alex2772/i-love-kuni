@@ -142,6 +142,7 @@ KN_SANDBOX(week_nika_called) {
 /// Yara: her garage, the gym on Wednesday (and the sore Thursday), Irina quit (the hood by day).
 KN_SANDBOX(week_yara) {
     Ledger L;
+    L.moments.add(Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM);   // ch5 «Подкол»: every route
     L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.moments.add(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
     L.bonds.papikBondToYara = Thresholds::yaraCall;   // YaraCalled

@@ -138,7 +138,7 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
         co_await papik(Say { .text = "Го.", .at = Point { 0.86f, 0.14f }, .tailAt = Point { 0.65f, 0.3f } });
         co_await papik(Say { .text = "Какие?", .at = Point { 0.8075f, 0.6f }, .join = true, .width = 0.325f, .tailAt = Point { 0.86f, 0.14f } });   // over the bookcase left of his head
     } else {
-        co_await papik(Say { .text = "Какие?", .at = Point { 0.8075f, 0.3f }, .width = 0.325f, .tailAt = Point { 0.65f, 0.3f } });
+        co_await papik(Say { .text = "Какие?", .at = Point { 0.75f, 0.3f }, .width = 0.45f, .tailAt = Point { 0.6f, 0.4f } });   // one line: at 0.325 alone it broke «Ка-кие?»
     }
     panel({ .rect = { 0, 0.45f, 0.55f, 0.55f }, .bg = img::care::nika_call_soft, .focus = { 0.5f, 0.45f } });   // the whole call window: room for her boxes over the shelf and the hoodie
     co_await nika(Say { .text = "ну, я смешнявки люблю и летсплеи.", .at = Point { 0.525f, 0.1377f }, .width = 0.575f, .tailAt = Point { 0.5f, 0.3f } });

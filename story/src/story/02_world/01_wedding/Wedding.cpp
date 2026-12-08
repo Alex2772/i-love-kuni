@@ -65,16 +65,24 @@ AStringView quoteOf(const Ch3Result& ch3, const ch4::Mei& mei) {
                  [](const auto&) { return AStringView("«хочу услышать твой голос»."); });
 }
 
-/// 4.2а «Подкол» (every route into the wedding): after his call or his chat she is at his armchair with empty hands.
-/// The bridge from the warmth in his phone to the wedding's sting (mangaka §7): the jab, his
-/// «замолчи!», she walks off, and the tea of kuni_tray is made on the page, not conjured between two frames.
-Scene<> jab() {
+/// 4.2а «Подкол», its first page (every route of chapter 5, the quiet one too): she is at his armchair with empty hands,
+/// «почему ты выглядишь как качок?» — «у меня дома качалка.» (the Wednesday gym morning quotes it). `phone`: he was
+/// smiling into a call or a chat, and her jab goes on to his avatar (the page ends on his darkening face, «замолчи!» comes
+/// on the turn); on the quiet road nobody wrote to him, the page ends on her smug face.
+Scene<> gymJab(Ledger& L, bool phone) {
     page();   // the turn reveals her: the last frame before it was him with the phone
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::wedding::kuni_jab_lean, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "почему если ты сидишь за компом, ты выглядишь как качок?", .at = Point { 0.8657f, 0.55f }, .width = 0.25f, .tailAt = Point { 0.7125f, 0.375f } });   // on the curtain right of her face
+    L.apply(ch4::HomeGymClaim {});   // → Gym.cpp wednesdayHome: «О, наконец-то решил найти ту самую домашнюю качалку?»
     co_await papik(Say { .text = "у меня дома качалка.", .at = Point { 0.16f, 0.36f }, .width = 0.2f, .tailAt = Point { 0.35f, 0.4f } });   // on the wall over the fireplace, lower and left of her question
     // the pause is a frame: she looks for the gym, he waits
     panel({ .rect = { 0, 0.38f, 1, 0.17f }, .bg = img::wedding::kuni_looks_around, .focus = { 0.6f, 0.28f }, .zoom = 1.5f, .ignoreValidationErrors = true });
+    if (!phone) {
+        // the quiet road: her smug face is the end of it, a full-width close-up
+        panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::wedding::kuni_jab_lean_close, .focus = { 0.5f, 0.5f } });
+        co_await kuni(Say { .text = "что-то я её не видела~", .at = Point { 0.2f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.55f } });
+        co_return;
+    }
     // her smug face (right, read first), then the rest of the jab lands on his face as it darkens: the last frame
     // before the turn. One chain over two frames would cross her face with its tail, so his frame starts a new one
     panel({ .rect = { 0.5f, 0.55f, 0.5f, 0.45f }, .bg = img::wedding::kuni_jab_lean_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });   // close-up: the zoomed piece was a mosaic (ArtDensityTest)
@@ -82,6 +90,12 @@ Scene<> jab() {
     panel({ .rect = { 0, 0.55f, 0.5f, 0.45f }, .bg = img::wedding::kuni_looks_around_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });   // close-up (ArtDensityTest)
     co_await kuni(Say { .text = "а почему ты выглядишь как 30-летний мужик, а общаешься как студент?", .at = Point { 0.7f, 0.3f }, .width = 0.58f, .tailAt = Point { 1.05f, 0.2f } });   // she is right, off the frame
     co_await kuni(Say { .text = "аватарку свою отретушировал? :)))", .at = Point { 0.4f, 0.825f }, .join = true, .width = 0.475f, .tailAt = Point { 0.7f, 0.3f } });
+}
+
+/// 4.2а «Подкол», the rest (after his call or his chat): the bridge from the warmth in his phone to the wedding's sting
+/// (mangaka §7): his «замолчи!», she walks off, and the tea of kuni_tray is made on the page, not conjured between two frames.
+Scene<> jab(Ledger& L) {
+    co_await gymJab(L, true);
 
     page();
     // the blow opens the page: his shout over the fireplace, the anger mark is in the art
@@ -98,9 +112,13 @@ Scene<> jab() {
 }
 
 Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, const ch4::Mei& mei) {
-    if (ch3.meiBlocked() && ch3.noNika()) co_return ch4::OnlyDodge {};   // nobody to smile at in the phone: no jealousy scene
     music("daily");
-    co_await jab();
+    if (ch3.meiBlocked() && ch3.noNika()) {
+        // nobody to smile at in the phone: no jealousy scene, only her first jab (its «у меня дома качалка» comes back at the gym)
+        co_await gymJab(L, false);
+        co_return ch4::OnlyDodge {};
+    }
+    co_await jab(L);
     page();
     // two tall frames: his smile (right, read first), then her at the door (reader wave w7-C, both readers: a lone strip
     // left a third of the page empty)
@@ -166,4 +184,13 @@ KN_SANDBOX(ch4_wedding_no_mei) {
 KN_SANDBOX(ch4_wedding) {
     story::Ledger L;
     co_await story::ch4Wedding(L, story::Ch3Result {}, story::Inv2Result {}, story::ch4::Mei { story::ch4::MeiVideo {} });
+}
+
+// the quiet road: Mei silenced and no Nika, only the first page of «Подкол» (its «у меня дома качалка» comes back at the gym)
+KN_SANDBOX(ch4_wedding_quiet) {
+    story::Ledger L;
+    story::Ch3Result ch3;
+    ch3.mei = story::ch3::MeiSilence {};
+    ch3.nika = story::ch3::NikaNone {};
+    co_await story::ch4Wedding(L, ch3, story::Inv2Result {}, story::ch4::Mei { story::ch4::MeiNotOffered {} });
 }

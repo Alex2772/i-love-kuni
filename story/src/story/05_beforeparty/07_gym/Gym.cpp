@@ -32,7 +32,7 @@ std::vector<kn::Notification> invitation() {
 }
 
 /// Wednesday dawn: the alarm, her chat, the sneakers; Kuni from the shoe shelf pays off «у меня дома качалка».
-Scene<> wednesdayHome() {
+Scene<> wednesdayHome(const Ledger& L) {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::gym::h_alarm, .focus = { 0.5f, 0.5f } });
     sound("buzz");
@@ -46,8 +46,7 @@ Scene<> wednesdayHome() {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::gym::h_shoes, .focus = { 0.42f, 0.66f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::gym::h_kuni, .focus = { 0.62f, 0.45f } });
-    // continuity: «ту самую домашнюю качалку» quotes his «у меня дома качалка» of ch5 «Подкол», which is cut when Mei is blocked
-    // and Nika never called (Wedding.cpp); the gym is open on that road too: the line waits for a branch from the author
+    KN_RECALLS(L, Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM, "«ту самую домашнюю качалку»: his «у меня дома качалка» of ch5 «Подкол» (Wedding.cpp gymJab, every route)");
     co_await kuni(Say { .text = "О, наконец-то решил найти ту самую домашнюю качалку?", .at = Point { 0.52f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.3f } });
     co_await kuni(Say { .text = "Ну-ну, удачи.", .at = Point { 0.5f, 0.84f }, .join = true, .width = 0.2f, .tailAt = Point { 0.52f, 0.3f } });
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::gym::h_door, .focus = { 0.4f, 0.42f }, .zoom = 1.3f });
@@ -256,7 +255,7 @@ Scene<> membership(Ledger& L) {
 
 Scene<> chapterGym(Ledger& L, const Ch7Result& ch7) {
     co_await chapter({ .title = "Абонемент" });
-    co_await wednesdayHome();
+    co_await wednesdayHome(L);
     music("yara");   // the gym: her territory, she and he
     co_await firstSets(L);
     KN_RECALLS(L, Moment::PAPIK_SAID_YES_TO_YARAS_GYM, "«блины подавай. как договаривались»: his «давай. буду в семь» on Tuesday night");
@@ -276,6 +275,7 @@ KN_SANDBOX(gym) {
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.bonds.papikBondToYara = story::Thresholds::yaraCall;   // YaraCalled
     L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);   // «давай. буду в семь» on Tuesday
+    L.moments.add(story::Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM);   // ch5 «Подкол»: «у меня дома качалка.»
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled {} };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();
@@ -287,6 +287,7 @@ KN_SANDBOX(gym_garage) {
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.bonds.papikBondToYara = story::Thresholds::yaraCall;   // YaraCalled
     L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);   // «давай. буду в семь» on Tuesday
+    L.moments.add(story::Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM);   // ch5 «Подкол»: «у меня дома качалка.»
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled { .garageRented = true } };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();
@@ -298,6 +299,7 @@ KN_SANDBOX(gym_law) {
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.bonds.papikBondToYara = story::Thresholds::yaraCall;   // YaraCalled
     L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);   // «давай. буду в семь» on Tuesday
+    L.moments.add(story::Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM);   // ch5 «Подкол»: «у меня дома качалка.»
     const story::Ch7Result ch7 { .yara = story::ch7::YaraCalled { .future = story::ch7::YaraFuture { story::ch7::FutureBack {} } } };
     co_await story::chapterGym(L, ch7);
     co_await story::soreThursday();

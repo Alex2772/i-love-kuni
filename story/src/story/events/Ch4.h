@@ -41,6 +41,11 @@ struct OnlyDodge {   // «чай остыл»
 };
 using OnlyOption = std::variant<OnlyYes, OnlySadly, OnlyNika, OnlyDodge>;
 
+// 4.2а «Подкол»: «у меня дома качалка.» (Wedding.cpp gymJab, every route). The Wednesday gym morning quotes it (Gym.cpp wednesdayHome).
+struct HomeGymClaim {
+    static constexpr Moment moment = Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM;
+};
+
 /// 4.3, not a choice: Ch3Result.nika = none → Barsuk forwards her comment under Izya, she writes first.
 struct BarsukForwards {
     static constexpr Delta delta { .papikBondToNika = +1 };

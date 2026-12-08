@@ -2339,6 +2339,319 @@ def nika_unused():
     return circ_filter(np.tanh(music * 1.3) / 1.3, "lowpass", 11000, 2)
 
 
+# ---- Yara's music: real-world instruments (no harpsichord or flute, those are Kuni's mansion). Shared signature: her
+# joke is always one beat too long («шучу. …не шучу.»), so every phrase of her tune stops dead, waits, then adds one
+# dry note after the stop.
+
+@functools.lru_cache(maxsize=None)
+def _yr_gtr(m, dur, vel, muted):
+    if muted:
+        x = pluck(m, dur, vel, pos=0.2, t60=0.18, rolloff=1.1, hf_damp=0.5, max_hz=2600, rel=0.02)
+    else:
+        x = pluck(m, dur, vel, pos=0.19, rolloff=0.95, hf_damp=0.22, max_hz=7000, rel=0.07,
+                  t60=float(np.clip(2.6 * (261.6 / midi_hz(m)) ** 0.5, 0.8, 4.0)))
+    x = np.tanh(1.6 * x) / 1.6  # a clean amp pushed a little
+    return fade(x, 0.0005, 0.01)
+
+
+def yr_gtr(m, dur, vel=0.7, muted=False):
+    """Clean electric guitar, dry; muted = palm mute."""
+    return _yr_gtr(int(m), round(dur, 3), round(vel * 20) / 20, muted)
+
+
+@functools.lru_cache(maxsize=None)
+def _yr_clav(m, dur, vel):
+    x = pluck(m, dur, vel, pos=0.06, t60=0.35, rolloff=0.7, hf_damp=0.35, max_hz=7000, rel=0.015)
+    return sos_filter(x, "highpass", 180, 2)
+
+
+def yr_clav(m, dur, vel=0.6):
+    """Funky clavinet-ish pluck: very nasal, short."""
+    return _yr_clav(int(m), round(dur, 3), round(vel * 20) / 20)
+
+
+@functools.lru_cache(maxsize=None)
+def _yr_bass(m, dur, vel):
+    return pluck(m, dur, vel, pos=0.24, t60=1.6, rolloff=1.35, hf_damp=0.4, max_hz=2400, rel=0.05)
+
+
+def yr_bass(m, dur, vel=0.7):
+    """Finger bass."""
+    x = _yr_bass(int(m), round(dur, 3), round(vel * 20) / 20)
+    sb = soft_bass(m, dur, vel)
+    out = np.zeros(max(len(x), len(sb)))
+    out[: len(x)] += x
+    out[: len(sb)] += 0.5 * sb
+    return out
+
+
+def yr_rim(vel=0.5, seed=0):
+    n = n_samples(0.08)
+    t = t_axis(n)
+    body = np.sin(TAU * 820 * t) * np.exp(-t / 0.012) + 0.5 * np.sin(TAU * 1730 * t) * np.exp(-t / 0.006)
+    click = sos_filter(noise(n, seed), "bandpass", (2500, 9000), 2) * np.exp(-t / 0.002)
+    return (body + 0.8 * click) * (1 - np.exp(-t / 0.0004)) * vel
+
+
+def yr_spray(vel=0.3, dur=0.14, seed=0):
+    """A short puff of the airbrush: the hiss of air, used as a shaker."""
+    n = n_samples(dur)
+    u = np.linspace(0, 1, n)
+    x = sos_filter(noise(n, seed), "bandpass", (3000, 11000), 2)
+    env = np.clip(u / 0.25, 0, 1) ** 1.5 * np.clip((1 - u) / 0.5, 0, 1)
+    return x * env * vel
+
+
+def yr_spray_swell(dur=1.6, vel=0.25, seed=0):
+    """A long airbrush pass (trigger click, air, release)."""
+    n = n_samples(dur)
+    u = np.linspace(0, 1, n)
+    x = sos_filter(noise(n, seed), "bandpass", (2500, 11000), 2)
+    x *= (0.9 + 0.1 * smooth_random(n, 20, seed=seed + 1, circular=False))
+    env = np.clip(u / 0.08, 0, 1) * np.clip((1 - u) / 0.25, 0, 1)
+    n2 = n_samples(0.04)
+    out = x * env * vel
+    out[:n2] += sos_filter(noise(n2, seed + 2), "highpass", 2000, 2) * np.exp(-t_axis(n2) / 0.004) * vel
+    return out
+
+
+def yr_kick(vel=0.7):
+    n = n_samples(0.3)
+    t = t_axis(n)
+    f = 52 + 110 * np.exp(-t / 0.018)
+    body = np.tanh(1.4 * sine(f, n) * np.exp(-t / 0.1))
+    click = sos_filter(noise(n, 3), "bandpass", (2000, 7000), 2) * np.exp(-t / 0.002)
+    return (body + 0.25 * click) * (1 - np.exp(-t / 0.001)) * vel
+
+
+def yr_plate(vel=0.4):
+    """A weight plate set down on the rack: a dull metallic clank (the gym), rarely."""
+    n = n_samples(0.9)
+    t = t_axis(n)
+    x = sum(a * np.sin(TAU * f * t) * np.exp(-t / d) for f, a, d in
+            ((412, 1.0, 0.25), (1019, 0.6, 0.18), (1687, 0.4, 0.12), (2731, 0.25, 0.07)))
+    x += 0.4 * sos_filter(noise(n, 77), "bandpass", (300, 3000), 2) * np.exp(-t / 0.015)
+    return x * (1 - np.exp(-t / 0.0006)) * vel * 0.5
+
+
+def yr_line(tl, rng, notes, spb, inst, gain, pan_pos=0.0, legato=0.92, late=0.0, t0=0.0):
+    """notes: [(abs beat, midi, beats[, vel])]. late: lay back behind the beat (s)."""
+    for nt in notes:
+        b, m, ln = nt[:3]
+        v = nt[3] if len(nt) > 3 else 0.72
+        tl.add(inst(m, ln * spb * legato, v * rng.uniform(0.9, 1.0)), t0 + b * spb + late + human(rng, 0.005),
+               gain, pan_pos)
+
+
+def yr_bars(bars, start_bar, transpose=0):
+    return [((start_bar + i) * 4 + nt[0], nt[1] + transpose, *nt[2:]) for i, bar in enumerate(bars) for nt in bar]
+
+
+# ---- workshop: «Серый грунт», the airbrush workshop (Yara's place; the author picked it from three Yara candidates)
+# 92 bpm, D mixolydian, garage indie.
+# Dry, close, almost no reverb: grey primer shows everything. Palm-muted clean guitar eighths (the hand that doesn't
+# shake), finger bass, a plain kit with a rimshot on 2 and 4, the tune on a second clean guitar, stops dead, then the
+# extra note. The middle opens up to Bm-G-C-A (the law school she walked out of, said once and not explained).
+
+WSHOP_BPM = 92
+WSHOP_A = ["D", "C", "G", "D"] * 2
+WSHOP_B = ["Bm", "G", "C", "A"] * 2
+WSHOP_ROOT = {"D": 38, "C": 36, "G": 43, "Bm": 47, "A": 45}
+WSHOP_CHORD = {  # guitar voicings (low to high)
+    "D": [50, 57, 62, 66], "C": [48, 55, 60, 64], "G": [43, 50, 55, 59],
+    "Bm": [47, 54, 59, 62], "A": [45, 52, 57, 61],
+}
+WSHOP_MEL_A = [  # 4 bars; each phrase stops dead and then adds one dry note after the stop
+    [(0, 69, .5), (.5, 69, .5), (1, 66, 1)] + [(3.5, 72, .5)],
+    [(0, 72, 1), (1, 67, .5), (1.5, 64, 1.5)],
+    [(0, 67, .5), (.5, 71, .5), (1, 74, 1), (2, 71, 1)],
+    [(0, 69, 2)] + [(3.5, 74, .5)],
+]
+WSHOP_MEL_A2 = [
+    [(0, 69, .5), (.5, 69, .5), (1, 66, 1)] + [(3.5, 72, .5)],
+    [(0, 72, 1), (1, 67, .5), (1.5, 64, 1.5)],
+    [(0, 67, .5), (.5, 71, .5), (1, 74, .5), (1.5, 76, .5), (2, 74, 1)],
+    [(0, 69, 1), (1, 66, 1), (2, 62, 1)] + [(3.5, 62, .5)],
+]
+WSHOP_MEL_B = [
+    [(0, 66, 1), (1, 69, 1), (2, 74, 1.5), (3.5, 73, .5)],
+    [(0, 71, 2), (2, 67, 1), (3, 69, 1)],
+    [(0, 72, 1), (1, 71, .5), (1.5, 67, 1.5), (3, 64, 1)],
+    [(0, 69, 3)],
+    [(0, 66, 1), (1, 69, 1), (2, 74, 1.5), (3.5, 76, .5)],
+    [(0, 78, 1.5), (1.5, 76, .5), (2, 74, 2)],
+    [(0, 76, 1), (1, 72, 1), (2, 67, 2)],
+    [(0, 69, 2), (2, 73, 1.5)] + [(3.5, 74, .5)],
+]
+
+
+def workshop():
+    bpm, spb = WSHOP_BPM, 60 / WSHOP_BPM
+    prog = WSHOP_A[:4] + WSHOP_A + WSHOP_B + WSHOP_A + WSHOP_A[:4]  # intro 4, A 8, B 8, A 8, outro 4 = 32 bars
+    nb = len(prog)
+    L = nb * 4 * spb
+    rng = np.random.default_rng(101)
+    gtr, bass, drums, lead, extra = (Timeline(L) for _ in range(5))
+    sec = lambda b: "intro" if b < 4 else "A1" if b < 12 else "B" if b < 20 else "A2" if b < 28 else "outro"
+    for b, ch in enumerate(prog):
+        t0 = b * 4 * spb
+        s = sec(b)
+        voic = WSHOP_CHORD[ch]
+        # rhythm guitar: palm-muted eighths on the two low strings, the full chord rung on 1 and the "and" of 2
+        for e in range(8):
+            at = t0 + e * .5 * spb + human(rng, 0.004)
+            if e in (0, 3) and s != "intro":
+                for k, m in enumerate(voic):
+                    gtr.add(yr_gtr(m, (1.5 if e == 0 else 1.0) * spb, 0.55), at + k * 0.009, 0.5, -0.45)
+            else:
+                acc = 0.6 if e % 2 == 0 else 0.45
+                for m in voic[:2]:
+                    gtr.add(yr_gtr(m, 0.4 * spb, acc, muted=True), at, 0.65, -0.45)
+        # finger bass: root on 1, the "and" of 2 and 4; a walk-up into the next chord
+        r = WSHOP_ROOT[ch]
+        if s != "intro" or b >= 2:
+            pat = [(0, r, 1.4), (1.5, r, .4), (2, r + 12, .4), (2.5, r, 1.0), (3.5, r + 7 - 12 if r > 40 else r + 7, .4)]
+            for off, m, ln in pat:
+                bass.add(yr_bass(m, ln * spb, 0.7), t0 + off * spb + human(rng, 0.003), 0.43)
+        # drums
+        if s in ("A1", "B", "A2") or (s == "intro" and b >= 2) or s == "outro":
+            full = s in ("A1", "B", "A2")
+            drums.add(yr_kick(0.75), t0, 0.9)
+            drums.add(yr_kick(0.55), t0 + 2.5 * spb, 0.9)
+            if full:
+                drums.add(yr_kick(0.4), t0 + 1.75 * spb, 0.9)
+                drums.add(snare(0.42, seed=b), t0 + 1 * spb + human(rng, 0.003), 0.55, 0.05)
+                drums.add(snare(0.45, seed=b + 50), t0 + 3 * spb + human(rng, 0.003), 0.55, 0.05)
+            else:
+                drums.add(yr_rim(0.5, seed=b), t0 + 1 * spb, 0.5, 0.1)
+                drums.add(yr_rim(0.5, seed=b + 7), t0 + 3 * spb, 0.5, 0.1)
+            for e in range(8):
+                drums.add(hat(0.16 if e % 2 == 0 else 0.1, seed=b * 8 + e), t0 + e * .5 * spb + human(rng, 0.003),
+                          0.6, 0.35)
+    # the tune
+    mel = yr_bars(WSHOP_MEL_A + WSHOP_MEL_A2, 4) + yr_bars(WSHOP_MEL_B, 12) + yr_bars(WSHOP_MEL_A + WSHOP_MEL_A2, 20)
+    yr_line(lead, rng, mel, spb, lambda m, d, v: yr_gtr(m + 12, d, v), 0.7, 0.2, legato=0.9)
+    # second time through A: an octave-down double + a sustained organ-ish bed (pad) to lift it a little
+    yr_line(lead, rng, yr_bars(WSHOP_MEL_A + WSHOP_MEL_A2, 20), spb, lambda m, d, v: yr_gtr(m, d, v * 0.8), 0.22, -0.2)
+    for b in range(12, 20):
+        for m in WSHOP_CHORD[prog[b]][1:]:
+            extra.add(pad(m + 12, 4 * spb, 0.4, attack=0.6, rel=0.8, seed=m), b * 4 * spb, 0.06)
+    # intro: a single airbrush pass; outro: a puff before the loop goes round
+    extra.add(yr_spray_swell(1.8, 0.12, seed=5), 0.3 * spb, 0.18, 0.3)
+    extra.add(yr_spray_swell(1.2, 0.1, seed=9), (nb - 1) * 4 * spb + 1 * spb, 0.15, -0.3)
+    bus = dict(gtr=gtr.loop(), bass=bass.loop(), drums=circ_filter(drums.loop(), "lowpass", 9000, 1) * 0.8,
+               lead=lead.loop(), extra=extra.loop())
+    mix = sum(bus.values())
+    mix = circ_filter(mix, "highpass", 35, 2)
+    mix = reverb(mix, reverb_ir(0.7, damp_hz=4500, seed=11), wet=0.12)  # a small concrete room
+    return mix
+
+
+# ---- yara: «Семь утра», Yara's theme (the gym, the paint-shop drive)
+# 98 bpm, E dorian, slow funk.
+# The gym at 7 am and the spray booth: a tight 16th groove, clav, finger bass with octave pops, the airbrush puffing as
+# the shaker. A pad breathes: 2 bars swell in, 2 out («вниз — вдох, вверх — выдох»). The hook is a short rep-like riff
+# on clav + bass in unison; the tune on a dry e-piano answers it, with the late note after each stop.
+
+YARA_BPM = 98
+YARA_CH = {  # (e-piano voicing, bass root)
+    "Em9": ([55, 59, 62, 66], 40), "A13": ([55, 61, 66, 69], 45),
+    "Cmaj7": ([55, 59, 64, 67], 36), "D6": ([54, 57, 59, 62], 38), "Bm7": ([54, 57, 62, 64], 35 + 12),
+    "Bsus": ([52, 57, 59, 64], 35 + 12),
+}
+YARA_RIFF = [(0, 64, .25), (.75, 67, .25), (1, 69, .25), (1.5, 71, .5), (2.5, 74, .25), (2.75, 71, .25), (3, 69, .25)]
+YARA_MEL_A = [  # over Em9 A13 x2 (4 bars)
+    [(0, 71, 1), (1, 74, .5), (1.5, 76, 1)] + [(3.5, 79, .5)],
+    [(0, 78, .5), (.5, 76, .5), (1, 73, 1.5)],
+    [(0, 71, .5), (.5, 74, .5), (1, 76, .5), (1.5, 74, .5), (2, 71, 1)],
+    [(0, 69, 1), (1, 66, 1)] + [(3.25, 64, .25)],
+]
+YARA_MEL_B = [  # Cmaj7 D6 Bm7 Bsus x2
+    [(0, 71, 1.5), (1.5, 72, .5), (2, 74, 1), (3, 76, 1)],
+    [(0, 78, 2), (2, 76, .5), (2.5, 74, 1)],
+    [(0, 74, 1), (1, 71, 1), (2, 69, 1.5)] + [(3.5, 66, .5)],
+    [(0, 68, 3)],
+    [(0, 71, 1.5), (1.5, 72, .5), (2, 74, 1), (3, 79, 1)],
+    [(0, 78, 1), (1, 76, 1), (2, 74, 1), (3, 76, 1)],
+    [(0, 74, 2), (2, 71, 1.5)] + [(3.75, 83, .25)],
+    [(0, 71, 2)],
+]
+
+
+def yara():
+    bpm, spb = YARA_BPM, 60 / YARA_BPM
+    A = ["Em9", "A13"] * 4
+    B = ["Cmaj7", "D6", "Bm7", "Bsus"] * 2
+    prog = A[:4] + A + B + A + A[:4]
+    nb = len(prog)  # 32 bars
+    L = nb * 4 * spb
+    rng = np.random.default_rng(202)
+    keys, bass, drums, lead, extra = (Timeline(L) for _ in range(5))
+    sec = lambda b: "intro" if b < 4 else "A1" if b < 12 else "B" if b < 20 else "A2" if b < 28 else "outro"
+    for b, ch in enumerate(prog):
+        t0 = b * 4 * spb
+        s = sec(b)
+        voic, r = YARA_CH[ch]
+        # e-piano: short chord stabs on the "e" of 1 and the "and" of 3, ghost on 4e
+        for off, ln, v in ((0.25, 0.5, 0.5), (2.5, 0.75, 0.45), (3.75, 0.25, 0.3)):
+            for k, m in enumerate(voic):
+                keys.add(epiano(m, ln * spb, v, bright=0.7), t0 + off * spb + k * 0.006 + human(rng, 0.004),
+                         0.28, (k - 1.5) * 0.2)
+        # clav: the riff in A sections (shifted to the chord), choppy 16ths in B
+        if s in ("A1", "A2", "intro") and b % 2 == 0 and not (s == "intro" and b < 2):
+            for off, m, ln in YARA_RIFF:
+                keys.add(yr_clav(m, ln * spb, 0.6), t0 + off * spb + human(rng, 0.003), 0.3, -0.35)
+                bass.add(yr_bass(m - 24, ln * spb * 1.1, 0.75), t0 + off * spb + human(rng, 0.003), 0.44)
+        else:
+            if s == "B" or s == "outro" or (s != "intro"):
+                for st in (2, 3, 6, 10, 11, 14):
+                    for m in voic[1:3]:
+                        keys.add(yr_clav(m + 12, 0.2 * spb, 0.5 if st % 4 == 2 else 0.4), t0 + st * .25 * spb, 0.17, -0.35)
+            # bass line: root, octave pop, the 7th, a slide-like approach
+            pat = [(0, r, .75), (.75, r, .25), (1.5, r + 12, .25), (2, r, .5), (2.75, r + 10, .25), (3, r + 7, .5),
+                   (3.5, r + 12, .25)]
+            if s == "intro" and b < 2:
+                pat = [(0, r, 2)]
+            for off, m, ln in pat:
+                bass.add(yr_bass(m, ln * spb, 0.7 if off == 0 else 0.6), t0 + off * spb + human(rng, 0.003), 0.44)
+        # drums: kick, snare on 2 and 4, airbrush puffs on 16ths
+        if not (s == "intro" and b < 2):
+            for st in ((0, 0.8), (1.75, 0.5), (2.5, 0.7)) if b % 2 == 0 else ((0, 0.8), (2.25, 0.5), (2.5, 0.6), (3.75, 0.4)):
+                drums.add(yr_kick(st[1]), t0 + st[0] * spb, 0.9)
+            if s != "intro":
+                drums.add(snare(0.5, seed=b), t0 + spb + human(rng, 0.003), 0.55, 0.05)
+                drums.add(snare(0.52, seed=b + 40), t0 + 3 * spb + human(rng, 0.003), 0.55, 0.05)
+                drums.add(snare(0.14, seed=b + 80), t0 + 2.75 * spb, 0.5, 0.05)  # ghost
+            else:
+                drums.add(yr_rim(0.45, seed=b), t0 + spb, 0.5, 0.1)
+                drums.add(yr_rim(0.45, seed=b + 3), t0 + 3 * spb, 0.5, 0.1)
+        for st in range(16):
+            v = 0.32 if st % 4 == 2 else 0.18 if st % 2 == 0 else 0.11
+            drums.add(yr_spray(v, 0.075, seed=b * 16 + st), t0 + st * .25 * spb + (0.012 if st % 2 else 0), 0.2, 0.4)
+    # a weight plate set down on the rack once per loop, far off
+    extra.add(yr_plate(0.5), (19 * 4 + 3.5) * spb, 0.16, 0.6)
+    # the breathing pad: 4-bar cycles, swell in on 2, out on 2 (integer cycles per loop)
+    padbus = Timeline(L)
+    for b, ch in enumerate(prog):
+        voic, _ = YARA_CH[ch]
+        for m in voic:
+            padbus.add(pad(m + 12, 4 * spb, 0.4, attack=0.3, rel=0.6, seed=m), b * 4 * spb, 1.0)
+    pb = padbus.loop()
+    n = len(pb)
+    breathe = 0.5 - 0.5 * np.cos(TAU * np.arange(n) / n * (nb // 4))
+    pb = circ_filter(pb, "lowpass", 2500, 1) * (0.02 + 0.06 * breathe)[:, None]
+    mel = yr_bars(YARA_MEL_A * 2, 4) + yr_bars(YARA_MEL_B, 12) + yr_bars(YARA_MEL_A * 2, 20)
+    yr_line(lead, rng, mel, spb, lambda m, d, v: epiano(m, d, v, bright=1.15), 0.5, 0.15, legato=0.9)
+    lb = lead.loop()
+    lb = lb + delay_echo(lb, spb * 0.75, 0.25, 2) * 0.3
+    bus = dict(keys=keys.loop(), bass=bass.loop(), drums=circ_filter(drums.loop(), "lowpass", 11000, 1) * 0.8,
+               lead=lb, pad=pb, extra=extra.loop())
+    mix = sum(bus.values())
+    mix = circ_filter(mix, "highpass", 35, 2)
+    mix = reverb(mix, reverb_ir(1.0, damp_hz=5000, seed=12), wet=0.12)
+    return mix
+
+
 def fire_layer(n, seed=91):
     """Fireplace: low roar, soft hiss, dense small crackles, a few louder pops. Loop-safe."""
     rng = np.random.default_rng(seed)
@@ -2864,6 +3177,8 @@ LOOPS = {  # name: (fn, target LUFS)
     "tictactoe": (tictactoe, -17.0),
     "nika_meet": (nika_meet, -17.0),  # 3/4 waltz: piano, celesta (her) + cello (him); Moscow arrival, her epilogue
     "nika_unused": (nika_unused, -17.0),  # E dorian indie groove, chip lead; a kept candidate, not in the story yet
+    "workshop": (workshop, -17.0),  # «Серый грунт»: D mixolydian garage indie, clean guitars; the airbrush workshop
+    "yara": (yara, -17.0),  # «Семь утра»: E dorian slow funk, clav riff, airbrush puffs; Yara's theme (gym, the drive)
     "fireplace": (fireplace, -20.0),
     "car": (car, -20.0),
     "swagger": (lambda: __import__("aggro").swagger(), -15.0),  # the author's hum (hum/aggro.json), half-time trap

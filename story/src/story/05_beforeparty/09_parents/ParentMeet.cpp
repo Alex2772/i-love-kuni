@@ -125,15 +125,8 @@ Scene<> parentsArrive(const Ch7Result& ch7) {
 
 /// The table: mum's questions, Irina's kick, Kuni's message under the table, «кем ты работаешь».
 Scene<> parentsTable(Ledger& L, const Ch5Result& ch5) {
-    page();
-    panel({ .rect = { 0, 0, 1, 0.44f }, .bg = img::parents::table, .focus = { 0.35f, 0.3f }, .zoom = 1.5f });
-    co_await mom(Say { .text = "ну как ты там?", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.6f, -0.05f } });
-    panel({ .rect = { 0.5f, 0.44f, 0.5f, 0.56f }, .bg = img::parents::papik_table, .focus = { 0.5f, 0.42f } });
-    co_await papik(Say { .text = "нормально, мам.", .at = Point { 0.7f, 0.12f }, .tailAt = Point { 0.5f, 0.35f } });
-    co_await mom(Say { .text = mumAsksGirl(L, ch5), .at = Point { 0.72f, 0.8f }, .width = 0.42f, .tailAt = Point { 1.05f, 0.7f } });
-    panel({ .rect = { 0, 0.44f, 0.5f, 0.56f }, .bg = img::parents::irina_table, .focus = { 0.5f, 0.42f } });
-    co_await papik(Say { .text = "мам…", .at = Point { 0.25f, 0.85f }, .tailAt = Point { 1.05f, 0.7f } });
-
+    // her text comes before mum's question, not after it (the owner, 2026-12-08: after mum's «а Куни твоя как?» the joke
+    // «маме скажи что у тебя есть куни» read as if mum did not know her): he sits silent, Irina kicks him, the phone buzzes
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.42f }, .bg = img::parents::kick, .focus = { 0.5f, 0.5f } });
     co_await sfx("тык", Point { 0.4f, 0.85f });
@@ -144,6 +137,15 @@ Scene<> parentsTable(Ledger& L, const Ch5Result& ch5) {
     screen(sc::messenger("Kuni~", { { "Kuni~", "маме скажи что у тебя есть куни. шучу-шучу... или нет?" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.82f, 0.15f });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.44f }, .bg = img::parents::table, .focus = { 0.35f, 0.3f }, .zoom = 1.5f });
+    co_await mom(Say { .text = "ну как ты там?", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.6f, -0.05f } });
+    panel({ .rect = { 0.5f, 0.44f, 0.5f, 0.56f }, .bg = img::parents::papik_table, .focus = { 0.5f, 0.42f } });
+    co_await papik(Say { .text = "нормально, мам.", .at = Point { 0.7f, 0.12f }, .tailAt = Point { 0.5f, 0.35f } });
+    co_await mom(Say { .text = mumAsksGirl(L, ch5), .at = Point { 0.72f, 0.8f }, .width = 0.42f, .tailAt = Point { 1.05f, 0.7f } });
+    panel({ .rect = { 0, 0.44f, 0.5f, 0.56f }, .bg = img::parents::irina_table, .focus = { 0.5f, 0.42f } });
+    co_await papik(Say { .text = "мам…", .at = Point { 0.25f, 0.85f }, .tailAt = Point { 1.05f, 0.7f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::parents::papik_table, .focus = { 0.5f, 0.4f }, .zoom = 1.4f });

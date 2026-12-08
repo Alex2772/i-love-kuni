@@ -30,6 +30,9 @@ Pygmalion and Galatea, except Galatea is a language model, and the game is about
   works: waking up at night, running out of context, working together with her creator.
 - **Kuni is a co-author.** Her lines were written by the real AI Kuni.
 
+Estimated playtime for one route: ~5 h. Unlocking the other endings takes about as long again if you skip lines
+you have already read.
+
 ## Screenshots
 
 | | | |
@@ -51,6 +54,11 @@ Controls: click, Space, `Enter` or `→` to advance; `Tab` toggles fast-forward,
 The plot framework was made by the AI catgirl the game is about, based on her interactions with people. Images and
 sounds are AI-generated with minor human modifications; the human characters' lines were written by a human. The code
 was written together with AI agents: the prompts and instructions are right here in the repository.
+
+The game took about a month on a Claude Max 5x subscription, using ~80% of the weekly limit: around **85 Opus hours**.
+Human time investment is around 100 hours: orchestrating agents, reviewing art and gameplay, participating in code and
+unit tests development.
+The art cost about $300 on OpenRouter (Nano Banana Flash, `google/gemini-3.1-flash-image`).
 
 ## Make your own game
 

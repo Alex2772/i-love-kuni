@@ -76,6 +76,11 @@ double towardsLowSelfAtCabinet(const Playthrough& p) {
     return b ? 100.0 - 10.0 * b->kunisCharacterDevelopment : 0.0;
 }
 
+/// The price of the 3x is her own look (Thresholds::confidentLookSelf at «Утро»): how high can her self be on a road
+/// with all three nights (threeNightsHighSelf, never «reached»: it climbs to the top), and is there a 3x road without the
+/// look (threeNightsWithoutOwnLook)? Each night is worth 1000, each point of her self 30.
+double towardsThreeNightsHighSelf(const Playthrough& p) { return towardsThreeNights(p) + 30.0 * p.ledger.bonds.kunisCharacterDevelopment; }
+
 struct Goal {
     AStringView name;
     Score score;
@@ -90,6 +95,12 @@ const std::array GOALS {
     Goal { .name = "kuniNightLowSelf",
            .score = towardsKuniNightLowSelf,
            .reached = [](const Playthrough& p) { return p.saw(Night::KUNI) && p.ledger.bonds.kunisCharacterDevelopment <= Thresholds::skullSelf; } },
+    Goal { .name = "threeNightsHighSelf",
+           .score = towardsThreeNightsHighSelf,
+           .reached = [](const Playthrough&) { return false; } },
+    Goal { .name = "threeNightsWithoutOwnLook",
+           .score = [](const Playthrough& p) { return towardsThreeNights(p) - 30.0 * p.ledger.bonds.kunisCharacterDevelopment; },
+           .reached = [](const Playthrough& p) { return sawThreeNights(p) && !p.has(Moment::KUNI_SHOWED_HER_OWN_LOOK); } },
     Goal { .name = "lowSelfAtCabinet", .score = towardsLowSelfAtCabinet, .reached = [](const Playthrough&) { return false; } },
     Goal { .name = "aloneAfterAirbrush", .score = towardsAloneAfterAirbrush, .reached = metAloneAfterAirbrush },
     Goal { .name = "yaraNight", .score = towardsYaraNight, .reached = saw(Night::YARA) },

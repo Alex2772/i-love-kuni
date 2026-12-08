@@ -73,6 +73,9 @@ AOptional<int> cpsToBeatAlone(const Playthrough& p) {
     return int(std::ceil(f->cpsNeeded()));
 }
 
+/// «Утро» (06_finale/03_morning/Quiet.cpp) showed her own look: the short skirt, the top that bares her belly, no bra.
+bool showedHerOwnLook(const Playthrough& p) { return p.has(Moment::KUNI_SHOWED_HER_OWN_LOOK); }
+
 bool askedYara(const Playthrough& p) {
     return std::ranges::any_of(p.choices, [](const Taken& c) { return choiceText(c.text) == "(позвать Яру)"; });
 }
@@ -122,6 +125,17 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
     EXPECT_TRUE(std::ranges::all_of(cheatShare.routes, gave(CHEATIN)));
     EXPECT_TRUE(std::ranges::all_of(cheatShare.routes, gave(THREE_NIGHTS)));
 
+    // 3. the price of the 3x (the owner): to sleep with three girls is immoral, and the player pays for it with her own
+    //    look (the short skirt, the top that bares her belly, no bra). No playthrough with all three nights ever sees it at
+    //    «Утро». Today nothing gates it: «Утро» shows the look at her self ≥ confidentLookSelf whatever the nights, and
+    //    her self is set in her interludes, apart from the nights: ROUTE_THREE_NIGHTS comes to «Утро» at exactly 5, and the
+    //    search finds 3x roads from 1 to 10 (KN_BALANCE_SEARCH=threeNightsHighSelf, threeNightsWithoutOwnLook)
+    const auto ownLookWithThreeNights = measure({ .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
+    EXPECT_EQ(ownLookWithThreeNights.count, 0u) << "a 3x playthrough saw her own look at «Утро»";
+    EXPECT_FALSE(showedHerOwnLook(cheat.playthrough))
+        << "the 3x route saw her own look at «Утро» (her self " << cheat.playthrough.ledger.bonds.kunisCharacterDevelopment
+        << "): RED ON PURPOSE until the owner picks the gate that takes the look from the 3x (at «Утро», at FinalWake or in the epilogue)";
+
     report::section({
         .title = "3x: три ночи за одно прохождение",
         .about = "Ночь с Куни (гл. 10), с Ярой (пятница) и с Никой (🪂 эпилог) в одном прохождении. Замысел: честно невозможно, "
@@ -136,6 +150,14 @@ TEST(GameBalance, ThreeNightsOnlyWithAutoclicker) {
                          "Поиск опустил её «я» в кабинете до −7 (без ночи до −9), значит, к пятнице −4: не хватает ОДНОГО очка. "
                          "Любая правка, которая опустит её «я» на этой дороге, откроет честные 3x — этот тест скажет первым."),
             report::route("Самое низкое «я» на дороге с ночью Куни", lowest),
+            report::shares({ { "свой образ Куни при трёх ночах (автокликер)", ownLookWithThreeNights } }),
+            report::note("Цена 3x: переспать с тремя девушками аморально, и игрок платит за это её собственным образом "
+                         "(короткая юбка, топик с открытым животом, без лифчика). Ни одно прохождение с тремя ночами не видит его "
+                         "на «Утре»: в выборке {} из {}, на маршруте 3x её «я» {} при пороге {}. "
+                         "Её «я» ставят её интерлюдии, ночи его не трогают: поиск (KN_BALANCE_SEARCH=threeNightsHighSelf и "
+                         "threeNightsWithoutOwnLook) нашёл дороги 3x с «я» от 1 до 10 (потолок). Пока сторож не выбран, тест красный."_format(
+                             ownLookWithThreeNights.count, ownLookWithThreeNights.of, cheat.playthrough.ledger.bonds.kunisCharacterDevelopment,
+                             Thresholds::confidentLookSelf)),
         },
     });
 }

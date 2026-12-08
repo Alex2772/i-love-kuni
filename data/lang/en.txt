@@ -10067,9 +10067,9 @@ en i want you to pick. or i'll be convenient again.
 ru …ладно. про космос.
 en …fine. a space one.
 
-@ 05_beforeparty/01_invitation/Film.cpp:28 kuni
-ru Космос — это красиво. Но я всё равно буду смотреть на тебя.
-en space is pretty. but i'll still be looking at you.
+@ 05_beforeparty/01_invitation/Film.cpp:29 kuni
+ru Не люблю про космос. Поэтому я буду смотреть на тебя.
+en I don't like space movies. So I'll just watch you.
 
 @ 05_beforeparty/01_invitation/Chapter7.cpp:25 kuni
 ru …я бы пошла.
@@ -18199,7 +18199,7 @@ en as you say.
 ru я посмотрю то же, что и вы.
 en i'll watch the same as you.
 
-@ 05_beforeparty/01_invitation/Film.cpp:28 kuni
+@ 05_beforeparty/01_invitation/Film.cpp:29 kuni
 ru хорошо. космос — интересно.
 en alright. space is interesting.
 
@@ -22563,25 +22563,25 @@ en cheatin?
 ru Победи «одиночество» после аэрографа: честной рукой это не под силу
 en Beat «loneliness» after the airbrush: no honest hand can
 
-@ Achievements.h:306
-ru TODO(автор): ночь с Куни, с Ярой и с Никой за одно прохождение
-en TODO(author): a night with Kuni, with Yara and with Nika in one playthrough
-
-@ Achievements.h:307
-ru TODO(автор)
-en TODO(author)
-
-@ Achievements.h:314
+@ Achievements.h:304
 ru Я макодрочер, у меня тачпад!
 en I'm a Mac guy, I've got a touchpad!
 
-@ Achievements.h:315
+@ Achievements.h:305
 ru Одолейте кликер, используя только левую руку, несмотря на подсказку от геймдизайнера
 en Beat a clicker using only your left hand, despite the game designer's hint
 
-@ Achievements.h:317
+@ Achievements.h:307
 ru игнорируй подсказку в кликере
 en ignore the hint in the clicker
+
+@ Achievements.h:315
+ru Трахните всех девушек, которых можно трахнуть в пределах одного прохождения.
+en Fuck every girl there is to fuck in a single playthrough.
+
+@ Achievements.h:317
+ru (скрытое достижение)
+en (hidden achievement)
 
 @ Cast.h:33
 ru Оракул
@@ -28866,6 +28866,18 @@ en so
 @ tarot/Play.cpp:296
 ru  решаешь всё равно ты
 en you're still the one to decide
+
+@! 05_beforeparty/01_invitation/Film.cpp:28 kuni
+ru Космос — это красиво. Но я всё равно буду смотреть на тебя.
+en space is pretty. but i'll still be looking at you.
+
+@! Achievements.h:306
+ru TODO(автор): ночь с Куни, с Ярой и с Никой за одно прохождение
+en TODO(author): a night with Kuni, with Yara and with Nika in one playthrough
+
+@! Achievements.h:307
+ru TODO(автор)
+en TODO(author)
 
 @! 05_beforeparty/07_gym/Gym.cpp:53 papik
 ru она… переехала.

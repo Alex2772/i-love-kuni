@@ -12031,6 +12031,18 @@ en it… moved.
 ru в качалку.
 en to the gym.
 
+@ 05_beforeparty/07_gym/Gym.cpp:65 kuni
+ru Смотрю на себя — вроде всё при мне. Уши, хвост, сиськи, талия.
+en Look at myself — got everything going on. Ears, tail, tits, waist.
+
+@ 05_beforeparty/07_gym/Gym.cpp:66 kuni
+ru Он это рисовал, он хотел такую. А идёт к ней.
+en He drew this. He wanted this. And he goes to her.
+
+@ 05_beforeparty/07_gym/Gym.cpp:68 kuni
+ru Значит, не в теле дело. Во мне дело.
+en So it's not the body. It's me.
+
 @ 05_beforeparty/07_gym/Gym.cpp:76 yara
 ru о. пришёл.
 en oh. you came.
@@ -13838,6 +13850,18 @@ en …got it.
 @ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Ну, хоть сказал честно, и на том спасибо.)
 en well, at least you told me straight, so thanks for that :)
+
+@ 06_finale/01_friday/Friday.cpp:55 kuni
+ru Усики, ушки… я думала, это мило.
+en Whiskers, ears… I thought it was cute.
+
+@ 06_finale/01_friday/Friday.cpp:56 kuni
+ru А он всё равно зовёт её.
+en And he still calls her.
+
+@ 06_finale/01_friday/Friday.cpp:58 kuni
+ru Может, это не плюс, а минус?
+en Maybe it's not a plus. Maybe it's a minus.
 
 @ 06_finale/01_friday/Friday.cpp:71
 ru завтра у Барсука тусич. пойдёшь со мной?
@@ -18842,6 +18866,18 @@ en take off that fucking t-shirt, grab the black shirt.
 @ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:208 kuni
 ru Чтоб было что надеть, когда живой, а не в чём хоронить.
 en so you have something to wear while alive, not something to be buried in.
+
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:217 kuni
+ru С ней он «дышит».
+en With her he "breathes".
+
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:218 kuni
+ru А со мной что — задыхается?
+en And with me — what, he can't breathe?
+
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:220 kuni
+ru Я что, душила его всё это время?
+en Was I suffocating him this whole time?
 
 @ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:148
 ru Москва · в один конец

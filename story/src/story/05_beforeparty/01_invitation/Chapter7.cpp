@@ -143,7 +143,7 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4,
     // 7.1 four couples and him: the invitation for a Friday two weeks ahead; the evening with the film, or the portrait loop
     // first (three in a row end in pseudoKamori, never back)
     co_await c7FourCouples(L);
-    r.evening = co_await c7Evening(L, ch4);
+    r.evening = co_await c7Evening(L, ch4, ch5);
     co_await nameBeat(L);
     co_await selfWarning(L);
     co_await postBeat(L);

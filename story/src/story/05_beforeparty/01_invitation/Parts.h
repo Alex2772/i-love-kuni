@@ -19,7 +19,7 @@ inline bool toldMumHerName(const Ledger& L) { return L.moments.has(Moment::PAPIK
 
 // Chapter 11 «Прыгнуть ещё раз» … chapter 14 «Пятница» (the calendar: TASK_side_cast_expansion.md)
 kn::Scene<> c7FourCouples(Ledger& L);                                           // 7.1 + the ■■■■ of the chapter
-kn::Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4);             // 7.1 ⭐ the film / 🖼 portrait loop (→ the film after «хватит»)
+kn::Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4, const Ch5Result& ch5);          // 7.1 ⭐ the film / 🖼 portrait loop (→ the film after «хватит»)
 kn::Scene<> c7Portrait(const Ledger& L, int streak);                                             // 🖼 he paints Kamori again
 kn::Scene<> c7Film();                                                          // 7.1 the film at home tonight
 kn::Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit);   // 7.4 Irina's video call (she smokes on her balcony; she doesn't); → the hood said out loud (chapter 13 pays it off)

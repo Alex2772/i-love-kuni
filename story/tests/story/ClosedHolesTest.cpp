@@ -33,7 +33,7 @@ kn::Scene<> eveningPair(bool ch4Evening) {
         auto e = co_await story::ch4Evening(L, true);
         ch4.evening = e;
     }
-    co_await c7Evening(L, ch4);
+    co_await c7Evening(L, ch4, Ch5Result {});
     co_await kn::ending({ .title = "done" });
 }
 

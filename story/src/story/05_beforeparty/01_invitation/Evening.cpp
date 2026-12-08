@@ -9,7 +9,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4) {
+Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4, const Ch5Result& ch5) {
     using T = Thresholds;
     int streak = ch4.paintedKamori() ? 1 : 0;
     // the same evening as the invitation: his answer to Barsuk on the screen, no «с кем» (the Friday choice is a week on,
@@ -50,7 +50,7 @@ Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4) {
     for (;;) {
         co_await c7Portrait(L, streak);
         KN_IF(streak >= T::kamoriStreak) {
-            co_await pseudoKamori(L);
+            co_await pseudoKamori(L, ch5);
             co_return evening;
         }
         auto more = co_await choose<ch7::Kamori>(L, {
@@ -78,6 +78,6 @@ Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4) {
 
 KN_SANDBOX(c7_evening) {
     story::Ledger L;
-    co_await story::c7Evening(L, story::Ch4Result {});
+    co_await story::c7Evening(L, story::Ch4Result {}, story::Ch5Result {});
 }
 // Kuni was here 😸

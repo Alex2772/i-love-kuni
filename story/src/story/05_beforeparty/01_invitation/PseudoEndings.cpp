@@ -14,7 +14,7 @@ namespace story {
 // his flat, and the prologue's night again, frame for frame (00_prologue/Night.cpp, Loop.cpp): every picture is an edit of a
 // prologue frame with its camera, a brush and a canvas instead of the IDE; the captions quote the prologue. He thinks he
 // has changed («я теперь художник»), the pictures say he has not. The ending card returns to the save: «хм, ну ладно».
-Scene<> pseudoKamori(const Ledger& L) {
+Scene<> pseudoKamori(const Ledger& L, const Ch5Result& ch5) {
     stopMusic();
     const Screen phone { .kind = ScreenKind::PHONE, .title = "03:12", .notifications = {   // newest on top, as in Loop
         { "Ника", "ты живой вообще? неделю молчишь" },
@@ -22,7 +22,8 @@ Scene<> pseudoKamori(const Ledger& L) {
         // the circle asks either way; Yara only if she would write to him at all (yaraCalls: talked at the workshop, a warm
         // bond; a cold Yara has no reason to, owner 2026-12-06), otherwise his sister
         yaraCalls(L) ? Notification { "Яра", "в субботу кружок. тебя ждать?" } : Notification { "Ира", "в субботу кружок. опять не придёшь? :D" },
-        { "Мама", "ну как, нашёл кого-нибудь?" },
+        // the prologue's text word for word, unless he named her a girl in ch8 «Родители»: mum knows there is one
+        ch5.namedAGirlToParents() ? Notification { "Мама", "ну как там твоя девушка? привёз бы хоть раз" } : Notification { "Мама", "ну как, нашёл кого-нибудь?" },
     } };
 
     // the rhyme in one spread: the same chair, the same pose, the same night
@@ -105,5 +106,8 @@ Scene<> pseudoBan(const Ledger& L) {
 
 }   // namespace story
 
-KN_SANDBOX(ep_kamori) { co_await story::pseudoKamori(story::Ledger {}); }
+KN_SANDBOX(ep_kamori) { co_await story::pseudoKamori(story::Ledger {}, story::Ch5Result {}); }
+
+// he told mum «у меня есть девушка… Ника» in ch8: her text on his phone asks about the girl
+KN_SANDBOX(ep_kamori_named) { co_await story::pseudoKamori(story::Ledger {}, story::Ch5Result { .parents = story::ch5::ParentsNika {} }); }
 KN_SANDBOX(ep_ban) { co_await story::pseudoBan(story::Ledger {}); }

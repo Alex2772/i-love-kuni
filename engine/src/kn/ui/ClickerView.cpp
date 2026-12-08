@@ -43,6 +43,9 @@ constexpr auto CROUCH = 260ms;         // and stays down on his knees this long
 constexpr auto SETTLE = 700ms;         // then stands, and says his first line after this
 constexpr auto HERO_LINE_READ = 1200ms;   // a line can't be clicked past before this: the fists are still going
 constexpr auto LINE_READ = 450ms;
+constexpr auto BONUS_LINE = 700ms;     // a bonus line comes up, then the bar grows by it
+constexpr auto BONUS_GROW = 1300ms;
+constexpr auto BONUS_HOLD = 1800ms;    // the bar full, the line still up: then the clock starts
 constexpr std::array HIT_SOUNDS = { "clicker_hit_1", "clicker_hit_2", "clicker_hit_3" };
 
 const AColor BACKDROP { 0.13f, 0.12f, 0.14f };     // no picture yet
@@ -53,6 +56,7 @@ const AColor CRIT_INK { 1.f, 0.62f, 0.1f };
 const AColor INTRO_INK { 0.86f, 0.06f, 0.06f };   // the red of the fight's title card
 const AColor CPS_INK { 1.f, 0.82f, 0.2f };
 const AColor STRENGTH_INK { 0.55f, 0.95f, 0.45f };   // his strength in the corner, «+N силы» of a win
+const AColor BONUS_INK { 1.f, 0.55f, 0.85f };        // a bonus to his health (ClickerArgs::hpBonuses) and its part of the bar
 constexpr auto CPS_WINDOW = 2s;   // the clicks a second are counted over the last of these
 
 float secs(std::chrono::steady_clock::duration d) { return std::chrono::duration<float>(d).count(); }
@@ -62,7 +66,7 @@ float ease(float t) { return 1.f - std::pow(1.f - glm::clamp(t, 0.f, 1.f), 3.f);
 }   // namespace
 
 ClickerView::ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio, std::function<void(clicks::Outcome)> onDone)
-    : mArgs(std::move(args)), mFontFile(fontFile), mAudio(std::move(audio)), mOnDone(std::move(onDone)), mFight(mArgs.stats, mArgs.damage) {
+    : mArgs(std::move(args)), mFontFile(fontFile), mAudio(std::move(audio)), mOnDone(std::move(onDone)), mFight(mArgs.totalStats(), mArgs.damage) {
     mFont.font = layout::loadFont(fontFile);
     mFont.fontRendering = FontRendering::ANTIALIASING;
     mFont.align = ATextAlign::LEFT;
@@ -93,6 +97,7 @@ AString ClickerView::phaseName() const {
     switch (mPhase) {
         case Phase::INTRO: return "intro";
         case Phase::FADE_IN: return "fade_in";
+        case Phase::BONUS: return "bonus";
         case Phase::FIGHT: return "fight";
         case Phase::DOWN: return "down";
         case Phase::SWING: return "swing";
@@ -131,7 +136,7 @@ float ClickerView::cps() {
 }
 
 float ClickerView::timeLeft() const {
-    if (mPhase == Phase::INTRO || mPhase == Phase::FADE_IN) return mArgs.timeLimit;
+    if (mPhase < Phase::FIGHT) return mArgs.timeLimit;
     if (mPhase != Phase::FIGHT) return 0;
     return std::max(0.f, mArgs.timeLimit - (mPausedAt ? secs(*mPausedAt - mPhaseStart) : phaseTime()));
 }
@@ -487,21 +492,62 @@ void ClickerView::drawHero(IRenderer& render, const Geometry& g) {
     image(render, punching ? punch : mArgs.hero.image, pos, g.heroSize);
 }
 
+void ClickerView::begin() { setPhase(mArgs.hpBonuses.empty() ? Phase::FIGHT : Phase::BONUS); }
+
+ClickerView::BarHp ClickerView::barHp() const {
+    if (mPhase > Phase::BONUS) return { mFight.hp(), mFight.maxHp() };
+    // the base first; in BONUS each bonus grows in after its line came up
+    const float grown = mPhase == Phase::BONUS ? ease((phaseTime() - secs(BONUS_LINE)) / secs(BONUS_GROW)) : 0.f;
+    float bonus = 0;
+    for (const auto& b : mArgs.hpBonuses) bonus += b.hp;
+    const float hp = std::round(mArgs.stats.hp + bonus * grown);   // whole: the two numbers over the bar agree
+    return { hp, hp };
+}
+
 void ClickerView::drawBar(IRenderer& render, const Geometry& g) {
     const float border = std::max(2.f, g.barSize.y * 0.12f);
-    render.rectangle(ASolidBrush { BAR_BACK }, g.barPos - border, g.barSize + border * 2.f);
-    const float max = mFight.maxHp();
-    const glm::vec2 inner = g.barSize;
-    render.rectangle(ASolidBrush { GHOST }, g.barPos, { inner.x * glm::clamp(mGhost / max, 0.f, 1.f), inner.y });
-    render.rectangle(ASolidBrush { HP_RED }, g.barPos, { inner.x * glm::clamp(mFight.hp() / max, 0.f, 1.f), inner.y });
-    // the shine on its top third
-    render.rectangle(ASolidBrush { AColor(1.f, 1.f, 1.f, 0.14f) }, g.barPos, { inner.x * glm::clamp(mFight.hp() / max, 0.f, 1.f), inner.y * 0.33f });
+    const auto [hp, max] = barHp();
+    // growing by a bonus, the bar grows to the right: its full width is the fight's whole health
+    const float full = mFight.maxHp();
+    const float width = g.barSize.x * glm::clamp(max / full, 0.f, 1.f);
+    render.rectangle(ASolidBrush { BAR_BACK }, g.barPos - border, glm::vec2(width, g.barSize.y) + border * 2.f);
+    const glm::vec2 inner { width, g.barSize.y };
+    if (mPhase == Phase::BONUS) {
+        // the base red, the bonus in its own colour after it
+        const float base = g.barSize.x * glm::clamp(mArgs.stats.hp / full, 0.f, 1.f);
+        render.rectangle(ASolidBrush { HP_RED }, g.barPos, { base, inner.y });
+        render.rectangle(ASolidBrush { BONUS_INK }, g.barPos + glm::vec2(base, 0), { std::max(0.f, width - base), inner.y });
+        render.rectangle(ASolidBrush { AColor(1.f, 1.f, 1.f, 0.14f) }, g.barPos, { width, inner.y * 0.33f });
+    } else {
+        render.rectangle(ASolidBrush { GHOST }, g.barPos, { inner.x * glm::clamp(mGhost / max, 0.f, 1.f), inner.y });
+        render.rectangle(ASolidBrush { HP_RED }, g.barPos, { inner.x * glm::clamp(hp / max, 0.f, 1.f), inner.y });
+        // the shine on its top third
+        render.rectangle(ASolidBrush { AColor(1.f, 1.f, 1.f, 0.14f) }, g.barPos, { inner.x * glm::clamp(hp / max, 0.f, 1.f), inner.y * 0.33f });
+    }
     const float size = inner.y * 0.78f;
-    text(render, g.barPos + glm::vec2(inner.x * 0.5f, (inner.y - size) * 0.35f - inner.y * 0.08f),
-         "{} / {}"_format(int(std::ceil(mFight.hp())), int(max)), size, AColor::WHITE, true, AColor(0, 0, 0, 0.8f));
+    text(render, g.barPos + glm::vec2(g.barSize.x * 0.5f, (inner.y - size) * 0.35f - inner.y * 0.08f),
+         "{} / {}"_format(int(std::ceil(hp)), int(std::lround(max))), size, AColor::WHITE, true, AColor(0, 0, 0, 0.8f));
     // over it: who he is
     const float label = inner.y * 1.05f;
     text(render, g.barPos + glm::vec2(0, -label * 1.45f), mArgs.name, label, AColor::WHITE, false, AColor(0, 0, 0, 0.85f));
+}
+
+void ClickerView::drawBonuses(IRenderer& render) {
+    // under the clock, where the hint comes later: what the bonus is made of, said plainly, then the bar grows by it
+    const float u = std::min(getSize().x, getSize().y);
+    const float t = std::min(1.f, phaseTime() / secs(BONUS_LINE));
+    const float size = u * 0.036f;
+    glm::vec2 at = mGeometry.barPos + glm::vec2(mGeometry.barSize.x * 0.5f, mGeometry.barSize.y * 3.9f);
+    AColor ink = BONUS_INK;
+    ink.a = t;
+    const float pop = size * draw::easeOutBack(t);
+    // two lines, so a phone held upright fits them: what it is, then what it is made of
+    text(render, at, "{}:"_format(tr("бонус к здоровью босса")), pop, ink, true, AColor(0, 0, 0, 0.9f * t));
+    for (const auto& b : mArgs.hpBonuses) {
+        at.y += size * 1.35f;
+        text(render, at, "{} ({}/{}): +{} {}"_format(b.label, b.current, b.max, int(std::lround(b.hp)), tr("ХП")), pop, ink, true,
+             AColor(0, 0, 0, 0.9f * t));
+    }
 }
 
 void ClickerView::drawEffects(IRenderer& render) {
@@ -546,7 +592,8 @@ void ClickerView::drawHud(IRenderer& render) {
          size, STRENGTH_INK, false, AColor(0, 0, 0, 0.85f));
     if (inSequel()) return;
 
-    if (mPhase == Phase::FADE_IN || mPhase == Phase::FIGHT) drawClock(render);
+    if (mPhase == Phase::FADE_IN || mPhase == Phase::BONUS || mPhase == Phase::FIGHT) drawClock(render);
+    if (mPhase == Phase::BONUS) drawBonuses(render);
     if (mPhase != Phase::FIGHT) return;
     if ((mFight.hits() == 0 && phaseTime() < secs(HINT) * 4.f) || phaseTime() < secs(HINT)) {
         // what to do, once: under the clock, blinking softly
@@ -804,7 +851,7 @@ void ClickerView::render(ARenderContext ctx) {
             redraw();
             return;
         }
-        setPhase(Phase::FIGHT);
+        begin();
         mLastTick = Clock::now();
     }
     if (mPhase == Phase::FADE_IN && phaseTime() < fade) {
@@ -814,7 +861,8 @@ void ClickerView::render(ARenderContext ctx) {
         redraw();
         return;
     }
-    if (mPhase == Phase::FADE_IN && phaseTime() >= fade * 2.f) setPhase(Phase::FIGHT);
+    if (mPhase == Phase::FADE_IN && phaseTime() >= fade * 2.f) begin();
+    if (mPhase == Phase::BONUS && phaseTime() >= secs(BONUS_LINE + BONUS_GROW + BONUS_HOLD)) setPhase(Phase::FIGHT);
     if (mPhase == Phase::DOWN && phaseTime() >= secs(DOWN)) setPhase(mArgs.sequel ? Phase::AFTER : Phase::FADE_OUT);
     if (mPhase == Phase::AFTER && phaseTime() >= secs(mArgs.sequel->pause)) {
         // «why do I hear boss music?»: and it comes in with it

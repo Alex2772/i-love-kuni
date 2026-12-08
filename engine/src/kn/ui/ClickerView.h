@@ -69,13 +69,15 @@ public:
     [[nodiscard]] bool beatenLeftHanded() const noexcept { return mFight.down() && !mRightHandUsed; }
     /// Seconds left on the clock of the fight.
     [[nodiscard]] float timeLeft() const;
-    /// "intro", "fade_in", "fight", "down", "swing", "smash", "blackout", "after", "hero_line", "fall", "talk", "choose",
+    /// "intro", "fade_in", "bonus", "fight", "down", "swing", "smash", "blackout", "after", "hero_line", "fall", "talk", "choose",
     /// "fade_out" or "done".
     [[nodiscard]] AString phaseName() const;
 
 private:
     enum class Phase {
-        INTRO, FADE_IN, FIGHT, DOWN, SWING, SMASH, BLACKOUT,
+        INTRO, FADE_IN,
+        BONUS,   // ClickerArgs::hpBonuses grow into the bar, the clock waits
+        FIGHT, DOWN, SWING, SMASH, BLACKOUT,
         AFTER, HERO_LINE, FALL, TALK, CHOOSE,   // the sequel (ClickerArgs::sequel), after DOWN
         FADE_OUT, DONE,
     };
@@ -189,7 +191,16 @@ private:
     /// The intro card (over and title, red in the middle) laid out for the view now and drawn; hidden with `shown` false.
     void placeIntro(ARenderContext ctx, bool shown);
     /// The fight has not ended yet (it may not have begun): the button, the clock and aui-remote can still end it.
-    [[nodiscard]] bool open() const noexcept { return mPhase == Phase::INTRO || mPhase == Phase::FADE_IN || mPhase == Phase::FIGHT; }
+    [[nodiscard]] bool open() const noexcept { return mPhase <= Phase::FIGHT; }
+    /// The fade or the card is over: the bonuses first, if any, then the fight.
+    void begin();
+    /// The bar's hp and max as shown now: in BONUS the bonuses still growing into it.
+    struct BarHp {
+        float hp, max;
+    };
+    [[nodiscard]] BarHp barHp() const;
+    /// The bonus lines under the clock (BONUS).
+    void drawBonuses(IRenderer& render);
     void text(IRenderer& render, glm::vec2 pos, AStringView s, float size, AColor color, bool centred = false,
               AOptional<AColor> outline = std::nullopt);
 };

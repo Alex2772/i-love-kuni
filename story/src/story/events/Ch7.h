@@ -9,6 +9,8 @@
  */
 #include "story/events/Ch6.h"
 
+#include <cmath>
+
 namespace story {
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -144,8 +146,8 @@ using GymOffer = std::variant<GymYes, GymNo>;
 // «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara brought him to HER gym, her
 // mornings; the pass says whether he moves in or stays a guest (owner 2026-12-07)
 struct GymHalfYear {   // «полгода»: he signs up for her mornings, a step towards her and towards staying here; she is glad
-                       // («полгода я тебя пинаю»). Later it stands in the way of the move: «одиночество» is stronger for it
-                       // (aloneFoe) and quotes it (09_not_two_days); Yara's Saturday 10:00 pings him on it
+                       // («полгода я тебя пинаю»). Later «одиночество» quotes it (09_not_two_days) and is stronger by its
+                       // +1 Yara (aloneFoe); Yara's Saturday 10:00 pings him on it
     static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
 };
@@ -226,15 +228,34 @@ struct MoveStep {};     // «Переехать»
 struct MoveNotNow {};   // «не сейчас»
 using MoveTalk = std::variant<MoveStep, MoveNotNow>;
 inline constexpr kn::clicks::Foe MOVE { .hp = 3900 };          // made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
-inline constexpr kn::clicks::Foe ALONE { .hp = 50'000 };       // made for 15 strength (the least with the workshop): nobody without a program, ~50 clicks a second
-inline constexpr kn::clicks::Foe ALONE_HOME { .hp = 43'000 };  // the same wall for 13 (no workshop: START + MOSCOW), overpowered on purpose too (Q7)
-inline constexpr kn::clicks::Foe ALONE_HALF_YEAR { .hp = 67'500 };   // ALONE +35% after «полгода» (GymHalfYear): her mornings paid ahead hold him here; at his 17 even the 50-a-second program loses, ~58 a second wins
-/// «одиночество» as strong as the road he comes by (story/tests/ClickerTest.cpp): the workshop gave him strength, home did
-/// not; six months of Yara's mornings paid ahead (only on the workshop road: her gym needs her call) give it more to hold on to.
-inline kn::clicks::Foe aloneFoe(const Ledger& L) {
-    if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) return ALONE_HALF_YEAR;
+/// «одиночество» as strong as the road he comes by (story/tests/ClickerTest.cpp), in two parts (author 2026-12-08):
+/// - the base is a flag: the workshop gave him strength (ALONE, made for 15, the least with it), home did not (ALONE_HOME,
+///   the same wall for 13: START + MOSCOW). Both are overpowered on purpose (Q7): ~50 clicks a second, a program;
+/// - the bonus is linear in his bond to Yara: the more of her he has here, the more there is to hold him. From nothing at
+///   bond 0 to ALONE_YARA_SHARE of the base (+35%: 17'500 on ALONE) at yaraBondMaxAtAlone, the highest bond any route
+///   brings to this fight (story/tests/AloneYaraBondTest.cpp holds it). At his full 17 with the full bonus even the
+///   50-a-second program loses, ~58 a second wins. The fight shows it plainly: the line «бонус к здоровью босса: …» and
+///   the bar growing by it (kn::ClickerHpBonus).
+inline constexpr kn::clicks::Foe ALONE { .hp = 50'000 };
+inline constexpr kn::clicks::Foe ALONE_HOME { .hp = 43'000 };
+inline constexpr float ALONE_YARA_SHARE = 0.35f;
+inline constexpr int yaraBondMaxAtAlone = 10;   // = the clamp of the bond: a warm Yara road fills it before the move (AloneYaraBondTest)
+inline constexpr kn::clicks::Foe aloneBase(const Ledger& L) {
     return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) ? ALONE : ALONE_HOME;
 }
+/// The HP Yara's bond adds to aloneBase: lerp(0, ALONE_YARA_SHARE × base, bond / yaraBondMaxAtAlone), whole HP.
+inline float aloneYaraBonus(const Ledger& L) {
+    const float t = std::clamp(float(L.bonds.papikBondToYara) / float(yaraBondMaxAtAlone), 0.f, 1.f);
+    return std::round(aloneBase(L).hp * ALONE_YARA_SHARE * t);
+}
+/// The bonus as the fight shows it (ClickerArgs::hpBonuses): none at bond 0.
+inline AVector<kn::ClickerHpBonus> aloneBonuses(const Ledger& L) {
+    const float hp = aloneYaraBonus(L);
+    if (hp <= 0) return {};
+    return { { .label = "привязанность Папика к Яре", .current = L.bonds.papikBondToYara, .max = yaraBondMaxAtAlone, .hp = hp } };
+}
+/// The whole foe: the base and the bonus.
+inline kn::clicks::Foe aloneFoe(const Ledger& L) { return { .hp = aloneBase(L).hp + aloneYaraBonus(L) }; }
 struct MoveBeaten {   // «переезд» down: stronger for it, as after every win
     static constexpr int strength = Strength::MOSCOW;
 };

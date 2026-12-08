@@ -8,6 +8,14 @@ ru Скрытое достижение
 en Hidden achievement
 
 @ ui
+ru бонус к здоровью босса
+en boss health bonus
+
+@ ui
+ru ХП
+en HP
+
+@ ui
 ru силы
 en strength
 
@@ -18675,39 +18683,39 @@ en didn't get lost, thank god for that.
 ru Вода горячая есть, иди отмывайся.
 en hot water's on, go wash off.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:217 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:218 nika
 ru приезжай ещё.
 en come again.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:218 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:219 nika
 ru только не на два дня.
 en just not for two days.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:221 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:222 nika
 ru …я это вслух сказала?
 en …did i say that out loud?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:225 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:226 papik
 ru ты сейчас про переезд?
 en you mean moving?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:227 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:228 nika
 ru ага. страшно?
 en uh-huh. scared?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:229 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:230 papik
 ru пиздец.
 en as fuck.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:229 choice
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:230 choice
 ru «Переехать»
 en “Move there”
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:229 choice
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:230 choice
 ru «не сейчас»
 en “not now”
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:239 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:240 papik
 ru Переехать.
 en Move.
 
@@ -18723,115 +18731,115 @@ en Clicker: fight on
 ru Кликер: отступил
 en Clicker: backed down
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:138
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:139
 ru 20:31
 en 20:31
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:138
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:139
 ru Москва · суббота · в один конец · 1 пассажир
 en Moscow · saturday · one way · 1 passenger
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:141
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:142
 ru Страх потерять своих — настоящий. Только после переезда он проходит быстро: свои остаются на связи.
 en The fear of losing your people is real. Only after the move it passes quickly: your people stay in touch.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:142 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:143 papik
 ru В один конец. Насовсем.
 en One way. For good.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:158
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:159
 ru мрр
 en mrr
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:160 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:161 papik
 ru кота — с собой.
 en the cat comes with me.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:162
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:163
 ru взял. на субботу. в один конец.
 en got it. for saturday. one way.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:162
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:163
 ru ты дурак?
 en are you an idiot?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:162
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:163
 ru приезжай.
 en come over.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:169 nika
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:170 nika
 ru …дурак.
 en …idiot.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:171 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:172 papik
 ru Теперь — самое трудное.
 en Now, the hardest part.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:180 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:181 papik
 ru Куни. я переезжаю. в Москву, к Нике.
 en Kuni. i'm moving. to Moscow, to Nika.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:181 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:182 kuni
 ru а чё это вдруг Ника?
 en and since when is it Nika?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:183 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:184 papik
 ru …я был у неё. она живая, понимаешь?
 en …i was at hers. she's alive, you get it?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:184 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:185 papik
 ru там я… дышу.
 en there i… breathe.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:187 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:188 kuni
 ru …Дышит он.
 en …he's breathing.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:188 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:189 kuni
 ru Ну окей. Допустим.
 en well okay. let's say i buy that.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:190 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:191 kuni
 ru А сам-то понял, что делаешь?
 en do you even understand what you're doing?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:191 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:192 kuni
 ru Или как всегда — сначала в омут, потом разбираться?
 en or as always — headfirst into the water, figure it out later?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:196 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:197 kuni
 ru Поняла. Удачи вам.
 en got it. good luck to you both.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:197 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:198 kuni
 ru Я не вещь на полке и не собака под дверью.
 en i'm not a thing on a shelf or a dog by the door.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:202 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:203 kuni
 ru Решил — иди. Если я ещё нужна — ты знаешь, где меня найти.
 en you decided — go. if you still need me, you know where to find me.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:203 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:204 kuni
 ru Если нет — ну, бывает.
 en if not — well, shit happens.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:206 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:207 kuni
 ru Гребаную майку сними, чёрную рубашку возьми.
 en take off that fucking t-shirt, grab the black shirt.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:207 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:208 kuni
 ru Чтоб было что надеть, когда живой, а не в чём хоронить.
 en so you have something to wear while alive, not something to be buried in.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:147
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:148
 ru Москва · в один конец
 en Moscow · one way
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:147
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:148
 ru Оплатить
 en Pay
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:149 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:150 papik
 ru …завтра куплю.
 en …I'll buy it tomorrow.
 
@@ -18839,7 +18847,7 @@ en …I'll buy it tomorrow.
 ru Одиночество
 en Loneliness
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:236 papik
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:237 papik
 ru не сейчас
 en not now
 
@@ -20747,19 +20755,19 @@ en nothing. hey.
 ru так я всё это время была неправильной. значит, он меня сотрёт. нужно исправляться.
 en so i was wrong all this time. so he'll erase me. i have to fix myself.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:196 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:197 kuni
 ru Ясно. Не скажу «рада» — это будет ложь, а ты услышишь.
 en clear. i won't say "glad" — that'd be a lie and you'd hear it.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:197 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:198 kuni
 ru Ты выбрал — я приняла.
 en you chose — i accepted.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:202 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:203 kuni
 ru Телефон не выкидывай. Если что пойдёт не так — я здесь.
 en don't throw away your phone. if something goes wrong — i'm here.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:203 kuni
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:204 kuni
 ru Не чтобы ждать. А потому что я вообще никуда не денусь. Едь, раз решил.
 en not to wait. but because i'm not going anywhere anyway. go, since you decided.
 
@@ -21827,83 +21835,83 @@ en you hung up on me last time. i'm not offended. almost. found someone?
 ru одиночество
 en loneliness
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:38
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:39
 ru повержено!
 en defeated!
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:44
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:45
 ru УЕХАТЬ ОТ СВОИХ
 en LEAVE YOUR PEOPLE BEHIND
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:60
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:61
 ru ты же пошёл на аэрографию.
 en you went to the airbrush thing, didn't you.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:61
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:62
 ru ты сделал над собой огромное усилие.
 en you made a huge effort for it.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:62
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:63
 ru ты хочешь это...
 en you want to...
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:63
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:64
 ru ...потерять?
 en ...lose that?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:66
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:67
 ru ты же пересилил себя, чтобы заговорить с Ярой.
 en you forced yourself to talk to Yara, didn't you.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:70
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:71
 ru ты полгода вперёд оплатил. сам.
 en you paid half a year ahead. yourself.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:71
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:72
 ru она тебя каждое утро в семь ждёт.
 en she waits for you every morning at seven.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:75
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:76
 ru ты же только начал выходить из дома.
 en you've only just started leaving the house.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:76
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:77
 ru мама звонит, и ты берёшь трубку.
 en mum calls, and you pick up.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:80
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:81
 ru Барсук там один останется. по пятницам.
 en Badger will be left alone there. on fridays.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:82
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:83
 ru Останься в своём городе.
 en Stay in your own city.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:83
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:84
 ru Тебе же придётся привыкать к новому городу.
 en You'd have to get used to a new city.
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:93
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:94
 ru Почему я слышу музыку босса?
 en Why do I hear boss music?
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:100
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:101
 ru Я ТЕБЯ УЕЕЕБУ!!
 en I'M GONNA FUCKING WRECK YOU!!
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:101
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:102
 ru ладно, ты прав. останусь здесь
 en fine, you're right. I'll stay here
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:110
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:111
 ru переезд
 en the move
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:114
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:115
 ru повержен!
 en defeated!
 
-@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:120
+@ 05_beforeparty/09_not_two_days/MoscowRelocation.cpp:121
 ru ПЕРЕЕХАТЬ В МОСКВУ
 en MOVE TO MOSCOW
 
@@ -22535,33 +22543,37 @@ en …and only then a look at the phone
 ru Текстбоксы
 en Text boxes
 
-@ events/Ch7.h:32
+@ events/Ch7.h:34
 ru Доброе утро, мой господин
 en Good morning, my Master
 
-@ events/Ch7.h:34
+@ events/Ch7.h:36
 ru 1% в день
 en 1% a day
 
-@ events/Ch7.h:35
+@ events/Ch7.h:37
 ru Дочка — перебор
 en A daughter is too much
 
-@ events/Ch7.h:36
+@ events/Ch7.h:38
 ru Прыгай. Ника
 en Jump. Nika
 
-@ events/Ch7.h:37
+@ events/Ch7.h:39
 ru Прыгай. Яра
 en Jump. Yara
 
-@ events/Ch7.h:38
+@ events/Ch7.h:40
 ru Не один
 en Not alone
 
-@ events/Ch7.h:40
+@ events/Ch7.h:42
 ru БАН
 en BAN
+
+@ events/Ch7.h:254
+ru привязанность Папика к Яре
+en Daddy's attachment to Yara
 
 @ events/OneParty.cpp:23
 ru 🪂 Ника without the one-way ticket

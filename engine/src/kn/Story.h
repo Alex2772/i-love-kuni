@@ -463,13 +463,24 @@ struct ClickerSequel {
     AString backDown;
 };
 
+/// A named bonus to the foe's health (ClickerArgs::hpBonuses), shown plainly before the fight: the line
+/// «бонус к здоровью босса: <label> (<current>/<max>): +<hp> ХП» and the bar growing by `hp`. The story says what it is made
+/// of (a bond and its ceiling), the engine only shows it and adds `hp` to ClickerArgs::stats.
+struct ClickerHpBonus {
+    AString label;   // «привязанность Папика к Яре»
+    int current = 0;
+    int max = 0;
+    float hp = 0;
+};
+
 struct ClickerArgs {
     Ref<Image> background;   // the whole window behind him, nobody in it
     Ref<Image> foe;          // the foe himself, a cutout over the background: he flinches at each click
     ClickerFigure hero;      // the one who fights, in front at the bottom left, from behind (his canvas cut at the bottom)
     ClickerFigure witness;   // who watches, behind the foe on the right, full height on the floor
     AString name;            // written right over him, meme style («лень»)
-    clicks::Foe stats;
+    clicks::Foe stats;                     // the base; the fight starts with `hpBonuses` added
+    AVector<ClickerHpBonus> hpBonuses;     // each shown and grown into the bar before the clock starts (none: straight to it)
     float damage = 12;       // a click's base = his strength (story::Strength), shown in the corner as «силы: N»; hits spread ±15%, now and then a crit
     AString giveUp = "…а, ну его";   // the button in the middle (ui::mangaButton) that lets him win
     AString beaten = "повержен!";    // over him as he sinks (the story agrees it with his name: «лень» — «повержена!»)
@@ -481,6 +492,13 @@ struct ClickerArgs {
                                             // scored music it comes in on the beat and the card waits for it
     float reward = 0;                       // the strength a win adds to `damage`: «+N силы» flies up as he falls
     AOptional<ClickerSequel> sequel;        // after the win, instead of the fade out
+
+    /// What the fight is against: `stats` with every bonus added.
+    [[nodiscard]] clicks::Foe totalStats() const {
+        clicks::Foe f = stats;
+        for (const auto& b : hpBonuses) f.hp += b.hp;
+        return f;
+    }
 };
 
 /// One line of the credits roll (kn::credits): how it is set.

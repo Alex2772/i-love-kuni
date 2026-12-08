@@ -32,7 +32,8 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
         .foe = img::not_two_days::foe_alone,
         .hero = IRL_PAPIK,
         .name = "одиночество",
-        .stats = ch7::aloneFoe(L),   // stronger after «полгода» at Yara's gym
+        .stats = ch7::aloneBase(L),
+        .hpBonuses = ch7::aloneBonuses(L),   // Yara's bond, shown before the clock starts
         .damage = float(L.strength),
         .giveUp = "…а, ну его",
         .beaten = "повержено!",
@@ -65,7 +66,7 @@ AVector<ClickerLine> aloneTalk(const Ledger& L, bool workshop) {
         if (L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {
             lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
         }
-        // «Абонемент» (05_beforeparty/07_gym): her mornings paid six months ahead, the punch (the foe is stronger for it, aloneFoe)
+        // «Абонемент» (05_beforeparty/07_gym): her mornings paid six months ahead, the punch
         if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) {
             lines << ClickerLine { .text = "ты полгода вперёд оплатил. сам.", .layers = { { .stem = "theme", .level = 1 } } };
             lines << ClickerLine { .text = "она тебя каждое утро в семь ждёт." };
@@ -257,6 +258,17 @@ KN_SANDBOX(c7_nika_move) {
 KN_SANDBOX(c7_nika_move_workshop) {
     story::Ledger L;
     L.bonds.papikBondToNika = 6;
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
+    L.strength = story::Strength::START + story::Strength::LAZINESS + story::Strength::AWKWARDNESS;
+    co_await story::c7MoscowRelocation(L);
+}
+
+// the same with Yara close (papikBondToYara 6 of ch7::yaraBondMaxAtAlone): «одиночество» shows its Yara bonus and grows by it
+KN_SANDBOX(c7_nika_move_yara) {
+    story::Ledger L;
+    L.bonds.papikBondToNika = 6;
+    L.bonds.papikBondToYara = 6;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
     L.strength = story::Strength::START + story::Strength::LAZINESS + story::Strength::AWKWARDNESS;

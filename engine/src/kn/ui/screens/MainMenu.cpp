@@ -357,6 +357,7 @@ void GameWindow::showClicker(const ClickerArgs& args) {
     shownArgs.name = shown(args.name);
     shownArgs.giveUp = shown(args.giveUp);
     shownArgs.beaten = shown(args.beaten);
+    for (auto& bonus : shownArgs.hpBonuses) bonus.label = shown(bonus.label);
     if (shownArgs.intro) {
         shownArgs.intro->over = shown(args.intro->over);
         shownArgs.intro->title = shown(args.intro->title);

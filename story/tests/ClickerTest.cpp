@@ -147,26 +147,39 @@ TEST(Clicker, AloneTakesAProgram) {
     EXPECT_TRUE(fight(story::ch7::ALONE, float(AT_ALONE), PROGRAM));
 }
 
-/// «полгода» at Yara's gym (owner 2026-12-07): her mornings paid ahead hold him here, so «одиночество» is a third stronger
-/// on that road; «разовое» (the guest) meets the plain workshop foe. Even the 50-a-second program loses to it at his full
-/// strength, a faster one still wins (the «читериш?» achievement stays reachable).
-TEST(Clicker, HalfYearGymMakesAloneStronger) {
-    const auto atTheGym = [](auto pass) {
+/// Yara's bond adds to «одиночество» (author 2026-12-08), linear: nothing at 0, a third more (+35%) at the highest bond any
+/// route brings to the fight (ch7::yaraBondMaxAtAlone, AloneYaraBondTest), the same step per bond point, no more past it.
+/// At the full bonus even the 50-a-second program loses at his full strength, ~58 a second still wins (the «читериш?»
+/// achievement stays reachable). The gym's «полгода» is no flag here any more: only its +1 to the bond.
+TEST(Clicker, YaraBondMakesAloneStronger) {
+    using namespace story::ch7;
+    const auto withYara = [](int bond) {
         story::Ledger L;
         L.apply(story::ch4::LazinessBeaten {});
         L.apply(story::ch4::AwkwardnessBeaten {});
-        L.apply(story::ch7::GymYes {});
-        L.apply(pass);
-        L.apply(story::ch7::MoveBeaten {});
+        L.apply(MoveBeaten {});
+        L.bonds.papikBondToYara = bond;
         return L;
     };
-    const auto halfYear = atTheGym(story::ch7::GymHalfYear {});
-    const auto oneOff = atTheGym(story::ch7::GymOneOff {});
-    EXPECT_EQ(story::ch7::aloneFoe(halfYear).hp, story::ch7::ALONE_HALF_YEAR.hp);
-    EXPECT_EQ(story::ch7::aloneFoe(oneOff).hp, story::ch7::ALONE.hp);
-    EXPECT_GE(story::ch7::ALONE_HALF_YEAR.hp, story::ch7::ALONE.hp * 1.3f);
-    EXPECT_LE(story::ch7::ALONE_HALF_YEAR.hp, story::ch7::ALONE.hp * 1.4f);
-    ASSERT_EQ(halfYear.strength, AT_ALONE) << "the gym is only on the workshop road with Yara: all his strength";
-    EXPECT_FALSE(fight(story::ch7::ALONE_HALF_YEAR, float(AT_ALONE), PROGRAM));
-    EXPECT_TRUE(fight(story::ch7::ALONE_HALF_YEAR, float(AT_ALONE), PROGRAM * 1.25f)) << "a faster program still wins";
+    EXPECT_EQ(aloneFoe(withYara(0)).hp, ALONE.hp) << "no bond: the plain workshop foe";
+    EXPECT_TRUE(aloneBonuses(withYara(0)).empty()) << "and nothing to show";
+    const auto full = withYara(yaraBondMaxAtAlone);
+    EXPECT_FLOAT_EQ(aloneFoe(full).hp, 67'500) << "ALONE +35% at the ceiling";
+    EXPECT_EQ(aloneFoe(withYara(yaraBondMaxAtAlone + 3)).hp, aloneFoe(full).hp) << "no more past the ceiling";
+    const float step = aloneYaraBonus(withYara(1));
+    for (int bond = 1; bond <= yaraBondMaxAtAlone; ++bond) {
+        EXPECT_NEAR(aloneYaraBonus(withYara(bond)), step * float(bond), 1.f) << "linear in the bond, at " << bond;
+        const auto bonuses = aloneBonuses(withYara(bond));
+        ASSERT_EQ(bonuses.size(), 1u);
+        EXPECT_EQ(bonuses[0].current, bond);
+        EXPECT_EQ(bonuses[0].max, yaraBondMaxAtAlone);
+        EXPECT_EQ(ALONE.hp + bonuses[0].hp, aloneFoe(withYara(bond)).hp) << "what is shown is what is fought";
+    }
+    ASSERT_EQ(full.strength, AT_ALONE) << "Yara's bond needs the workshop and her table: all his strength";
+    EXPECT_FALSE(fight(aloneFoe(full), float(AT_ALONE), PROGRAM));
+    EXPECT_TRUE(fight(aloneFoe(full), float(AT_ALONE), 58)) << "a faster program still wins";
+    // the home route (no workshop) scales the same share of its own base
+    story::Ledger home;
+    home.bonds.papikBondToYara = yaraBondMaxAtAlone;
+    EXPECT_FLOAT_EQ(aloneFoe(home).hp, std::round(ALONE_HOME.hp * (1 + ALONE_YARA_SHARE)));
 }

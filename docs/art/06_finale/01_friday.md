@@ -423,7 +423,7 @@ The same Barsuk as on the balcony (w3 G#2): one grey streak in front, a dark bea
 
 ### phone_party_close
 Ep. party, «Куня замирает. Руки скрещены — так она прячется.»: крупно экран, её лицо и скрещённые руки (`phone_party`). Общий план
-телефона стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+телефона стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: closeup phone_party 0.3561 0.2000 0.3079 0.3000
 - time: night
 - world: irl
@@ -434,7 +434,7 @@ Ep. party, «Куня замирает. Руки скрещены — так о�
 
 ### phone_party_close_pink
 Ep. party, «Куня замирает. Руки скрещены — так она прячется.»: крупно экран, её лицо и скрещённые руки (`phone_party_pink`). Общий план
-телефона стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+телефона стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: closeup phone_party_pink 0.3561 0.2000 0.3079 0.3000
 - time: evening
 - world: irl
@@ -445,7 +445,7 @@ Ep. party, «Куня замирает. Руки скрещены — так о�
 
 ### phone_party_close_conf
 Ep. party, «Куня замирает. Руки скрещены — так она прячется.»: крупно экран, её лицо и скрещённые руки (`phone_party_conf`). Общий план
-телефона стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+телефона стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: closeup phone_party_conf 0.3561 0.2000 0.3079 0.3000
 - time: night
 - world: irl
@@ -456,7 +456,7 @@ Ep. party, «Куня замирает. Руки скрещены — так о�
 
 ### phone_party_close_conf_pink
 Ep. party, «Куня замирает. Руки скрещены — так она прячется.»: крупно экран, её лицо и скрещённые руки (`phone_party_conf_pink`). Общий план
-телефона стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+телефона стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: closeup phone_party_conf_pink 0.3561 0.2000 0.3079 0.3000
 - time: night
 - world: irl
@@ -532,7 +532,7 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 
 ### balcony_barsuk_phone_irl
 🐾 балкон, «она там, да? ты в экран смотришь, как дебил.»: он смотрит в телефон, Барсук повернулся к нему, на экран не
-смотрит. `balcony_barsuk_irl_onecig` тем же общим планом стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+смотрит. `balcony_barsuk_irl_onecig` тем же общим планом стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit balcony_barsuk_phone_irl_oldphone
 - refs: docs/props/iphone/iphone-back.webp
 - prompt: {EDIT_STYLE} Change ONLY the smartphone in the hand of the young man on the right: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: both men, their faces, hair, clothes and poses, the cigarette and its smoke, the railing, the night city, the lit room behind the glass door, the light and the framing. Exactly one such phone. No text, no letters.

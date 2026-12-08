@@ -102,7 +102,7 @@ POV Куни, ночь после главы 4. Дом спит: свечи по
 
 ### choker_self
 5.1, ветка «Отдать в руки»: «сама», и застёгивает чокер сама, не глядя. Общий план кухни (`kitchen_shirt`) стоял тут
-третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: ref, 1216x832
 - time: morning
 - refs: kitchen_shirt_bell docs/characters/kuni/kuni-shirt.png docs/characters/kuni/kuni-face.png
@@ -628,12 +628,12 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - shows: пустой кабинет утром, рубашки на кресле нет, на комоде только Оракул
 - avoid: 0.30 0.30 0.40 0.40
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### blanket_bed_close
-Крупный план `blanket_bed` для 02_world/04_care/Daughter.cpp:17, 02_world/04_care/Daughter.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `blanket_bed` для 02_world/04_care/Daughter.cpp:17, 02_world/04_care/Daughter.cpp:21: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup blanket_bed 0.0207 0.2158 0.5886 0.6882
 - time: evening
 - avoid: 0.101 0.486 0.255 0.291; 0.610 0.239 0.238 0.761
@@ -642,7 +642,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - prompt: the same as the first image.
 
 ### door_hall_close
-Крупный план `door_hall` для 03_memory/02_locked/Key.cpp:77: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `door_hall` для 03_memory/02_locked/Key.cpp:77: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 03_memory/02_locked/door_hall 0.5182 0.3519 0.4818 0.3961
 - time: day
 - avoid: 0.066 0.000 0.623 1.000
@@ -650,7 +650,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - prompt: the same as the first image.
 
 ### kuni_plaid_door_close_raw
-Крупный план `kuni_plaid_door` (zoom общего плана был мозаикой, story/tests/ArtDensityTest.cpp); основа для `kuni_plaid_door_close`: тут платье без рукавов, не канон.
+Крупный план `kuni_plaid_door` (zoom общего плана был мозаикой, story/tests/art/ArtDensityTest.cpp); основа для `kuni_plaid_door_close`: тут платье без рукавов, не канон.
 - gen: closeup kuni_plaid_door 0.2554 0.1508 0.5090 0.4185
 - time: night
 - prompt: the same as the first image.
@@ -688,14 +688,14 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - kuni: 0.53 0.35
 
 ### oka_behind_close
-Крупный план `oka_behind` для 02_world/04_care/YaraShop.cpp:187: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `oka_behind` для 02_world/04_care/YaraShop.cpp:187: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup oka_behind 0.3936 0.2667 0.2129 0.4667
 - time: day
 - prompt: the same as the first image.
 
 ### paint_shop_fingers
 5.5 «Ерунда», «но рисуешь. пальцы в графите.»: другой ракурс у прилавка, Яра повернулась к нему и смотрит на его пальцы.
-`paint_shop` с тем же кадром стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+`paint_shop` с тем же кадром стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit paint_shop
 - refs: docs/characters/yara/yara-face.png docs/characters/owner/papik-dream-face.png
 - prompt: {EDIT_STYLE} New camera on the same paint shop of the first image, the same two people in the same clothes: a closer side shot along the wooden counter, shelves of spray cans behind them, warm yellow light; the old owner is out of the frame. On the LEFT the man (dark chestnut-brown hair with the undercut, brown eyes, black shirt, canvas bag on his shoulder) looks down and a little away, embarrassed, his right hand half raised in front of his chest: his fingertips and the side of his palm are smudged dark grey with pencil graphite. On the RIGHT Yara (black hair in a messy bun, the grey work jacket) has turned from the counter to him, her elbow still on it, and looks at his graphite-smudged fingers with a sly, curious half smile. Both faces are clearly visible. {NOTEXT}
@@ -704,7 +704,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - yara: 0.68 0.32
 
 ### paint_shop_close
-Крупный план `paint_shop` для 02_world/04_care/YaraShop.cpp:49: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `paint_shop` для 02_world/04_care/YaraShop.cpp:49: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup paint_shop 0.2840 0.1954 0.2322 0.5090
 - time: none
 - avoid: 0.000 0.000 1.000 0.048
@@ -713,7 +713,7 @@ The study the morning after the potion night: the pile is NOT here, it lies at t
 - prompt: the same as the first image.
 
 ### plates_close
-Крупный план `plates` для 02_world/04_care/Burnout.cpp:52: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `plates` для 02_world/04_care/Burnout.cpp:52: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup plates 0.4894 0.7291 0.1841 0.2018
 - time: day
 - avoid: 0.000 0.000 1.000 0.104

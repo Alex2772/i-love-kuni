@@ -92,7 +92,7 @@ IRL: «НЕ НАЗЫВАЙ МЕНЯ ТАК» on his own face (ch7 nameBeat): the
 
 ### papik_face_home_what
 7.1 «подержи это.» — «что?»: он поднимает глаза, не понимает. `papik_face_home` с тем же лицом стоял тут третью страницу
-подряд (story/tests/RepeatedFrameTest.cpp).
+подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit papik_face_home
 - world: house
 - refs: docs/characters/owner/papik-dream-face.png
@@ -437,7 +437,7 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 - time: night
 
 ### phone_hand_home_close
-Крупный план `phone_hand_home` для 05_beforeparty/01_invitation/Chapter7.cpp:96: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_hand_home` для 05_beforeparty/01_invitation/Chapter7.cpp:96: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup phone_hand_home 0.3386 0.2361 0.2312 0.1900
 - time: evening
 - world: house

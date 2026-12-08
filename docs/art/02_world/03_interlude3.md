@@ -357,12 +357,12 @@ Base of `silhouette_back`: the armchair was empty, the shirt she takes «с кр
 - avoid: 0.25 0.15 0.50 0.60
 - papik: 0.50 0.65
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### bedroom_dark_cat_close
-Крупный план `bedroom_dark_cat` для 02_world/03_interlude3/Interlude3.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `bedroom_dark_cat` для 02_world/03_interlude3/Interlude3.cpp:21: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup bedroom_dark_cat 0.0000 0.4524 0.4077 0.3352
 - time: night
 - has: cat
@@ -372,14 +372,14 @@ Base of `silhouette_back`: the armchair was empty, the shirt she takes «с кр
 - prompt: the same as the first image.
 
 ### cable_hand_close
-Крупный план `cable_hand` для 02_world/03_interlude3/Inv3Centimetre.cpp:46: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `cable_hand` для 02_world/03_interlude3/Inv3Centimetre.cpp:46: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup cable_hand 0.4964 0.2758 0.5036 0.4907
 - time: night
 - avoid: 0.000 0.000 0.504 1.000
 - prompt: the same as the first image.
 
 ### phone_air_close
-Крупный план `phone_air` для 02_world/03_interlude3/Interlude3.cpp:23, 04_crisis/01_crisis/Peek.cpp:22: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_air` для 02_world/03_interlude3/Interlude3.cpp:23, 04_crisis/01_crisis/Peek.cpp:22: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup phone_air 0.2539 0.2216 0.5072 0.3471
 - time: night
 - avoid: 0.288 0.082 0.414 0.836
@@ -388,7 +388,7 @@ Base of `silhouette_back`: the armchair was empty, the shirt she takes «с кр
 
 ### kuni_phone_glass
 Крупный план телефона `kuni_phone` для 02_world/03_interlude3/Inv3Alarm.cpp «отвечает только nowarm»: общий план стоял на трёх страницах
-подряд (story/tests/RepeatedFrameTest.cpp).
+подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: closeup kuni_phone 0.2398 0.2000 0.4604 0.4200
 - time: night
 - avoid: 0.22 0.12 0.62 0.72

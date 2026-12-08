@@ -8,7 +8,7 @@
 
 Код сюжета лежит деревом актов и глав в порядке событий: `story/src/story/NN_акт/NN_глава/`, концовки — в
 `99_endings/<slug>/`. Номер папки всегда отражает последовательность: новая или распиленная глава перенумеровывает соседей.
-Правила — `story/src/story/README.md`, проверка — `story/tests/StoryTreeTest.cpp`. Арт (`data/img`, `art/`, `extras/img`) и
+Правила — `story/src/story/README.md`, проверка — `story/tests/story/TreeTest.cpp`. Арт (`data/img`, `art/`, `extras/img`) и
 `docs/art` повторяют то же дерево.
 
 ## Граф
@@ -182,7 +182,7 @@
 
 - Полного перебора `start()` нет: игра давно за пределом любого разумного лимита путей (`StartExhaustive` удалён,
   13 с уходили только на то, чтобы его скипнуть).
-- Общий обход (`story/tests/SharedWalk.h`): `start()` и все песочницы обходятся `exploreCoverage` ОДИН раз со всеми
+- Общий обход (`story/tests/infra/SharedWalk.h`): `start()` и все песочницы обходятся `exploreCoverage` ОДИН раз со всеми
   проверками сразу (порядок панелей и пузырей, видимость, вопросы да/нет, заполнение страниц, музыка …). Новая
   проверка «на каждом клике» регистрируется через `walk::add("Suite.Test", фабрика)`, а не запускает свой обход.
 - `Story.AllBranchesReachAnEnding` / `Endings.StartCoverage` — `walk::NONE` общего обхода: каждый вариант каждого

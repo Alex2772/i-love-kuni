@@ -84,7 +84,7 @@
 
 ### floor_talk_down
 «…ну, я так решил / Она нормальная…» на своей странице (w24 d): `floor_talk` стоял бы третью страницу подряд
-(story/tests/RepeatedFrameTest.cpp) — другой ракурс: ближе, он смотрит в пол.
+(story/tests/layout/RepeatedFrameTest.cpp) — другой ракурс: ближе, он смотрит в пол.
 - gen: edit floor_talk
 - time: night
 - refs: docs/characters/owner/papik-dream-face.png
@@ -94,7 +94,7 @@
 
 ### floor_talk_ask
 «Показать Куне», «Чё отвечать?» (5.3): он поворачивается к ней и протягивает ей телефон. `floor_talk` с тем же кадром на
-его лице стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+его лице стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit floor_talk
 - refs: docs/characters/owner/papik-dream-face.png
 - prompt: {EDIT_STYLE} The first image is the base: keep the room, the candle, the bed, the girl on the right (her face, hair, ears, maid dress, choker with the bell, pose) and the framing exactly as they are. Change only the man on the left: he has turned his head and shoulders towards the girl, looking at her with a lost, helpless, asking face, eyebrows raised, his brown eyes on her; his right hand holds the glowing phone out towards her, screen turned to her, at the height of his chest. Same face, same dark chestnut-brown hair with the undercut, same black shirt, watch and bracelet. {NOTEXT} {IPHONE}
@@ -121,12 +121,12 @@
 - prompt: {EDIT_STYLE} The first image is the base: keep his LEFT hand with the silver steel wristwatch and his black sleeve, the phone, the room and the framing exactly as they are. Change only this: the smartphone is now lying screen down on his open palm, and the small right hand of the catgirl from the second image lies gently over his hand and the phone, covering it. Her hand and her whole arm coming in from the lower right edge are completely bare skin from the fingertips through the wrist and forearm up to the shoulder: no sleeve, no cuff, no frill, no fabric of any kind on her arm. {HANDS} {NOTEXT} {IPHONE}
 - avoid: 0.25 0.25 0.50 0.50
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### floor_talk_close
-Крупный план `floor_talk` для 03_memory/02_locked/Vera.cpp:169: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `floor_talk` для 03_memory/02_locked/Vera.cpp:169: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup floor_talk 0.2702 0.0649 0.1796 0.3500
 - time: night
 - avoid: 0.166 0.100 0.834 0.900

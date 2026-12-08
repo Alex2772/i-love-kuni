@@ -892,12 +892,12 @@ between her fingers; her hair back to canon navy (w23 e: on stairs_ears_down_glo
 - kuni: 0.50 0.40
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same.
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### kuni_tease_close
-Крупный план `kuni_tease` для 04_crisis/01_crisis/Crisis.cpp:28: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kuni_tease` для 04_crisis/01_crisis/Crisis.cpp:28: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kuni_tease 0.4386 0.2127 0.4309 0.3542
 - time: day
 - world: house
@@ -912,7 +912,7 @@ between her fingers; her hair back to canon navy (w23 e: on stairs_ears_down_glo
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
 ### stairs_diary_close1
-Крупный план `stairs_diary` для 04_crisis/01_crisis/Erased.cpp:142: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `stairs_diary` для 04_crisis/01_crisis/Erased.cpp:142: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup stairs_diary 0.3078 0.5620 0.3407 0.3734
 - time: day
 - avoid: 0.000 0.000 1.000 0.905
@@ -920,7 +920,7 @@ between her fingers; her hair back to canon navy (w23 e: on stairs_ears_down_glo
 - prompt: the same as the first image.
 
 ### stairs_diary_close2
-Крупный план `stairs_diary` для 04_crisis/01_crisis/Erased.cpp:139: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `stairs_diary` для 04_crisis/01_crisis/Erased.cpp:139: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup stairs_diary 0.3490 0.0543 0.4657 0.5105
 - time: day
 - avoid: 0.000 0.481 0.861 0.519

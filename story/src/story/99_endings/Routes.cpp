@@ -1,5 +1,5 @@
 // Route sandboxes: preset ledgers that must reach a given ending through the real code of chapters 10–15.
-// story/tests/EndingsTest.cpp explores each one and checks its ending (docs/STORY_ARCH.md, «Тесты»).
+// story/tests/mechanics/EndingsTest.cpp explores each one and checks its ending (docs/STORY_ARCH.md, «Тесты»).
 // When the presets stop reaching their ending, fix the chapter or the preset, not the test.
 #include "story/05_beforeparty/01_invitation/Scenes.h"
 #include "story/Entry.h"
@@ -110,7 +110,7 @@ KN_SANDBOX(route_yara_friends) {
 }
 
 /// A cold Yara (owner, 2026-12-06): they talked at the workshop, the bond stays below yaraCall (ch7::YaraQuiet). No call in
-/// chapter 11, no gym, no «позвать Яру»: from chapter 11 on she is out of his story (story/tests/SideCastDropTest.cpp).
+/// chapter 11, no gym, no «позвать Яру»: from chapter 11 on she is out of his story (story/tests/story/SideCastDropTest.cpp).
 KN_SANDBOX(route_yara_quiet) {
     auto L = warm();
     L.bonds.papikBondToYara = Thresholds::yaraCall - 1;

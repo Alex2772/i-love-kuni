@@ -1,6 +1,6 @@
 // A screen() after the last text box of its page is never on screen: the next page() replaces the page at once
 // (reports/reader-review/full-w1-B.md: inv2 «Шаблон» set «чё надо» on the phone after the last click, both readers
-// asked «нажала ли она?»). Director::unseenScreens() lists such screens, story/tests/PageFillTest.cpp checks the story.
+// asked «нажала ли она?»). Director::unseenScreens() lists such screens, story/tests/layout/PageFillTest.cpp checks the story.
 #include <gtest/gtest.h>
 
 #include "kn/Director.h"

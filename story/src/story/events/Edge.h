@@ -5,7 +5,7 @@
  * @brief Events of «На краю контекста» (docs/chapters/05n-edge.md, formerly interlude IV «Вторая»): ch5/Edge*.cpp.
  * @details A mixed chapter: Kuni's VN parts (the loop) alternate with Papik's manga parts (his good day). Her choices
  * in the loop decide nothing, so nothing of hers is declared here; the only fork is his, in E.9–E.10, and it is not a
- * choice but `papikBondToKuni`. The namespace is `edge`, not `inv…`, so the Papik rules of story/tests/PovTest.cpp apply
+ * choice but `papikBondToKuni`. The namespace is `edge`, not `inv…`, so the Papik rules of story/tests/mechanics/PovTest.cpp apply
  * to the whole chapter: the loop never moves `kunisCharacterDevelopment`.
  */
 #include "story/events/Ch5.h"

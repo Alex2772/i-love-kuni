@@ -456,12 +456,12 @@ Cabinet: after «но играбельный прототип за десять 
 - prompt: {EDIT_STYLE} The same girl, the same warm candle-lit study at night, the same camera and close-up, the same clothes and hair. Change only her pose and expression: she is flustered by a compliment: a deep red blush across her cheeks and nose with little manga blush lines, her eyes looking away down to the side, a small shy wobbly smile with her lips pressed together, both hands pressed together in front of her chest, fingers fidgeting, her cat ears drooping shyly down; a few tiny manga steam puffs above her head. No finger at her lips. Her skin stays fair, her eyes bright blue, her hair deep navy-blue with lighter sky-blue ends. {HANDS} {NOTEXT}
 - kuni: 0.5 0.42
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### study_macbook_code_close
-Крупный план `study_macbook_code` для 03_memory/05_cabinet/Cabinet.cpp:232, 03_memory/05_cabinet/Cabinet.cpp:217: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `study_macbook_code` для 03_memory/05_cabinet/Cabinet.cpp:232, 03_memory/05_cabinet/Cabinet.cpp:217: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup study_macbook_code 0.5923 0.3817 0.4077 0.4767
 - time: night
 - avoid: 0.019 0.000 0.417 0.038

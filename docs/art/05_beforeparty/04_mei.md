@@ -207,7 +207,7 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 ## full-w8-I2
 
 ### kuni_cold_gloom_close
-Крупный план `kuni_cold_gloom` для 05_beforeparty/04_mei/Mei.cpp:84: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kuni_cold_gloom` для 05_beforeparty/04_mei/Mei.cpp:84: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kuni_cold_gloom 0.1500 0.1152 0.7000 0.2694
 - time: none
 - avoid: 0.214 0.000 0.571 0.871
@@ -235,7 +235,7 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 - avoid: 0.00 0.00 0.30 0.30
 
 ### mei_shoulder_close
-Крупный план `mei_shoulder` для 05_beforeparty/04_mei/Mei.cpp:79: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `mei_shoulder` для 05_beforeparty/04_mei/Mei.cpp:79: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup mei_shoulder 0.0617 0.2912 0.4161 0.3421
 - time: night
 - world: house

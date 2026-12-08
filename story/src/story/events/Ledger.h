@@ -54,7 +54,7 @@ namespace story {
 /// Hidden parameters. Start values: docs/chapters/01-rain.md.
 /// **Who may move what (docs/MECHANICS.md §3 «Чьи это поля»).** Chapters 1–8 are Papik's POV, interludes `inv1`–`inv5`
 /// are Kuni's. A player must not be able to «win» one side by playing the other (go in as Kuni and answer «да» to
-/// romance, go in as Papik and decide who she is). `story/tests/PovTest.cpp` checks it on every event.
+/// romance, go in as Papik and decide who she is). `story/tests/mechanics/PovTest.cpp` checks it on every event.
 struct Bonds {
     // Fields in this order (designated initializers). Whose POV may move a field:
     //   Papik's chapters 1–8:  everything except kunisCharacterDevelopment;
@@ -87,7 +87,7 @@ struct Delta {
 /**
  * @brief Every threshold of the game in one place (docs/MECHANICS.md §6–§9, docs/STORY_ARCH.md «Пороги»).
  * @details Chapters gate options with these, `resolveEnding` (events/Ch7.h) picks the ending with these.
- * story/tests/ThresholdsTest.cpp checks that the endings are reachable with the deltas declared on the events.
+ * story/tests/mechanics/ThresholdsTest.cpp checks that the endings are reachable with the deltas declared on the events.
  */
 struct Thresholds {
     // gates inside chapters
@@ -97,7 +97,7 @@ struct Thresholds {
     static constexpr int thanksSelf = 3;            // inv5: «спасибо, дальше я сама» (one less with Diary::ASSISTANT)
     static constexpr int yaraCall = 3;              // ch7: Yara calls about Valera's garage (papikBondToYara ≥; and he went to the workshop and talked to her)
     static constexpr int yaraInvite = 4;            // ch7 Friday: «позвать Яру» — she says yes (papikBondToYara ≥)
-    static constexpr int yaraGoesHome = 8;          // ch7 Friday: «…поедешь ко мне?» — «поеду» (papikBondToYara ≥, after her yes's +1; the author 2026-12-08: 8 from the bond measurement, story/tests/GameBalanceTest.cpp — a Yara fan gets there with a slip or two, «давай» alone is friends)
+    static constexpr int yaraGoesHome = 8;          // ch7 Friday: «…поедешь ко мне?» — «поеду» (papikBondToYara ≥, after her yes's +1; the author 2026-12-08: 8 from the bond measurement, story/tests/balance/GameBalanceTest.cpp — a Yara fan gets there with a slip or two, «давай» alone is friends)
     static constexpr int nikaVisit = 3;             // ch7: «приезжай» — the guest trip is offered (papikBondToNika ≥)
     static constexpr int nikaMoveTalk = 5;          // ch7: back from Moscow, «переезжай» (papikBondToNika ≥, after the visit's +1)
     static constexpr int kuniWarm = 6;              // ch7, the Nika road: her warm cut of a line (the trip, the return, the move) at papikBondToKuni ≥, else the cool one
@@ -152,7 +152,7 @@ struct Thresholds {
  * @details One stock for the whole game. A fight he wins adds to it (`static constexpr int strength = +N;` on the event):
  * «чтобы начать что-то делать, нужны силы», and doing it is where they come from (author 2026-11-25). The player sees it
  * grow in the corner and in the numbers flying off the foe (a hit is the strength ±15%, now and then a crit). Giving up
- * gives nothing. The foes are made for the strength they are met with (story/tests/ClickerTest.cpp).
+ * gives nothing. The foes are made for the strength they are met with (story/tests/mechanics/ClickerTest.cpp).
  */
 struct Strength {
     static constexpr int START = 12;   // «лень» (2500 hp, +20/s) falls to a calm 5 clicks a second only just, ~51 s of the minute
@@ -446,7 +446,7 @@ private:
 
 struct Ledger;
 namespace detail {
-/// Tests only (story/tests/Balance.cpp, AloneYaraBondTest.cpp): told with the ledger after every `apply`. Never read by the game.
+/// Tests only (story/tests/balance/Balance.cpp, AloneYaraBondTest.cpp): told with the ledger after every `apply`. Never read by the game.
 inline void (*ledgerObserver)(const Ledger&) = nullptr;
 }   // namespace detail
 

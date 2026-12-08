@@ -1,0 +1,458 @@
+#include "BalanceReport.h"
+
+#include <AUI/IO/AFileOutputStream.h>
+#include <AUI/IO/APath.h>
+#include <AUI/Traits/strings.h>
+
+#include <gtest/gtest.h>
+
+#include <algorithm>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <mutex>
+#include <ranges>
+#include <set>
+
+namespace balance::report {
+
+namespace {
+
+/// The palette (dataviz reference instance): text inks, the surface, two categorical slots, a neutral for «not passed».
+constexpr AStringView STYLE = R"(
+:root { color-scheme: light; --surface: #ffffff; --page: #f6f6f4; --text: #191919; --muted: #666666; --grid: #e4e4e0;
+        --s1: #257de0; --s2: #f47230; --neutral: #c9c9c4; --bad: #ec4647; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --surface: #191919; --page: #111111; --text: #efefef; --muted: #9c9c9c; --grid: #333333;
+          --s1: #338ced; --s2: #e76624; --neutral: #4a4a47; --bad: #eb6263; }
+}
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 26px; margin: 8px 0 4px; }
+h2 { font-size: 19px; margin: 0 0 2px; }
+h3 { font-size: 15px; margin: 18px 0 6px; }
+section { background: var(--surface); border-radius: 10px; padding: 18px 22px; margin: 18px 0; box-shadow: 0 1px 2px #0002; }
+.test { color: var(--muted); font: 12px ui-monospace, monospace; }
+.about { color: var(--muted); margin: 6px 0 12px; white-space: pre-line; }
+.shares { display: flex; flex-wrap: wrap; gap: 12px; }
+.tile { border: 1px solid var(--grid); border-radius: 8px; padding: 10px 14px; min-width: 220px; flex: 1; }
+.tile .label { color: var(--muted); font-size: 13px; }
+.tile .big { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .ci { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+svg text { fill: var(--text); font: 12px system-ui, sans-serif; }
+svg .muted { fill: var(--muted); }
+svg .grid { stroke: var(--grid); }
+table { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+td, th { border-bottom: 1px solid var(--grid); padding: 3px 10px 3px 0; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin: 6px 0; }
+summary { cursor: pointer; color: var(--s1); }
+ol.choices { columns: 2; column-gap: 28px; font-size: 13px; margin: 6px 0; }
+ol.choices li.fight { font-weight: 600; }
+.verdict-bad { color: var(--bad); font-weight: 600; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 4px 0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+)";
+
+AString number(double v, int digits = 2) { return "{:.{}f}"_format(v, digits); }
+
+/// «12.3 %», «0.042 %» for the rare ones.
+AString percent(double p) {
+    if (p == 0) return "0 %";
+    if (p < 0.1) return number(p, 3) + " %";
+    if (p < 10) return number(p, 2) + " %";
+    return number(p, 1) + " %";
+}
+
+AString paceLabel(double cps) { return "{} кликов/с{}"_format(int(cps), cps > HUMAN_CPS ? " (автокликер)" : ""); }
+
+/// Escaped for HTML text.
+AString escape(AStringView text) {
+    AString out;
+    for (const auto c : AString(text)) {
+        switch (c) {
+            case '<': out += "&lt;"; break;
+            case '>': out += "&gt;"; break;
+            case '&': out += "&amp;"; break;
+            case '"': out += "&quot;"; break;
+            case '\'': out += "&#39;"; break;
+            default: out += c;
+        }
+    }
+    return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Charts
+
+/// A horizontal bar chart: one row per label, one bar per series in it.
+struct Row {
+    AString label;
+    AVector<double> values;   // per series, percent
+};
+Html legendSwatch(size_t series, AStringView label) { return "<span><i style='background:var(--s{})'></i>{}</span>"_format(series + 1, escape(label)); }
+
+Html hbars(const AVector<Row>& rows, const AVector<AString>& series) {
+    constexpr int LABEL = 260, WIDTH = 1'020, BAR = 14, GAP = 2, ROW_GAP = 10;
+    const int perRow = int(series.size()) * (BAR + GAP) - GAP + ROW_GAP;
+    const int height = int(rows.size()) * perRow + 24;
+    double top = 1;
+    for (const auto& r : rows) top = std::max(top, std::ranges::max(r.values));
+    const double scale = (WIDTH - LABEL - 90) / top;
+    Html svg = "<svg viewBox='0 0 {} {}' width='100%' role=img>"_format(WIDTH, height);
+    for (int tick = 0; tick <= 4; ++tick) {
+        const double x = LABEL + scale * top * tick / 4;
+        svg += "<line class=grid x1='{0}' x2='{0}' y1='0' y2='{1}'/><text class=muted x='{0}' y='{2}' text-anchor=middle>{3}</text>"_format(
+            x, height - 16, height - 3, percent(top * tick / 4));
+    }
+    for (size_t r = 0; r < rows.size(); ++r) {
+        const int y = int(r) * perRow;
+        svg += "<text x='{}' y='{}' text-anchor=end>{}</text>"_format(LABEL - 8, y + (perRow - ROW_GAP) / 2 + 4, escape(rows[r].label));
+        for (size_t s = 0; s < rows[r].values.size(); ++s) {
+            const double v = rows[r].values[s];
+            const int by = y + int(s) * (BAR + GAP);
+            const double w = std::max(v > 0 ? 2.0 : 0.0, v * scale);
+            svg += "<rect x='{}' y='{}' width='{}' height='{}' rx='3' fill='var(--s{})'><title>{}: {}</title></rect>"_format(
+                LABEL, by, w, BAR, s + 1, escape(series[s]), percent(v));
+            svg += "<text x='{}' y='{}'>{}</text>"_format(LABEL + w + 6, by + BAR - 3, percent(v));
+        }
+    }
+    svg += "</svg>";
+    if (series.size() < 2) return svg;
+    Html legend = "<div class=legend>";
+    for (size_t s = 0; s < series.size(); ++s) legend += legendSwatch(s, series[s]);
+    return legend + "</div>" + svg;
+}
+
+/// A bar of a vertical histogram: how many playthroughs have the value, how many of them passed.
+struct Bar {
+    size_t count = 0;
+    size_t passed = 0;
+};
+using Bars = std::map<int, Bar>;   // by value
+
+/// What the two shades of a vertical histogram mean.
+struct Legend {
+    AString filled = "прошли проверку";
+    AString empty = "не прошли";
+};
+
+/// A vertical histogram, `marker` a dashed line before its value.
+struct VBars {
+    const Bars& bars;
+    AOptional<int> marker;
+    AString markerLabel;
+    Legend legend = {};
+};
+Html vbars(const VBars& args) {
+    const auto& values = args.bars;
+    const auto& marker = args.marker;
+    if (values.empty()) return note("(ни одно прохождение выборки сюда не дошло)");
+    const int from = marker ? std::min(values.begin()->first, *marker - 1) : values.begin()->first;
+    const int to = marker ? std::max(values.rbegin()->first, *marker) : values.rbegin()->first;
+    size_t top = 1, total = 0;
+    for (const auto& [v, bar] : values) {
+        top = std::max(top, bar.count);
+        total += bar.count;
+    }
+    constexpr int HEIGHT = 170, BOTTOM = 38, LEFT = 8;
+    const int columns = to - from + 1;
+    const int step = std::clamp(900 / columns, 18, 64);
+    const int width = LEFT * 2 + columns * step;
+    const auto heightOf = [&](size_t n) { return double(HEIGHT - 16) * double(n) / double(top); };
+    Html svg = "<svg viewBox='0 0 {} {}' width='{}' role=img>"_format(width, HEIGHT + BOTTOM, std::min(width, 1'060));
+    svg += "<line class=grid x1='0' x2='{}' y1='{}' y2='{}'/>"_format(width, HEIGHT, HEIGHT);
+    for (int v = from; v <= to; ++v) {
+        const int x = LEFT + (v - from) * step;
+        const auto it = values.find(v);
+        const auto [count, passed] = it == values.end() ? Bar {} : it->second;
+        if (count > 0) {
+            const double h = heightOf(count), hp = heightOf(passed);
+            const auto tip = "{}: {} прохожд. ({}), прошли {}"_format(v, count, percent(100.0 * double(count) / double(total)), passed);
+            svg += "<rect x='{}' y='{}' width='{}' height='{}' rx='3' fill='var(--neutral)'><title>{}</title></rect>"_format(x + 2, HEIGHT - h, step - 4, h, tip);
+            if (passed > 0) svg += "<rect x='{}' y='{}' width='{}' height='{}' rx='3' fill='var(--s1)'><title>{}</title></rect>"_format(x + 2, HEIGHT - hp, step - 4, hp, tip);
+            svg += "<text class=muted x='{}' y='{}' text-anchor=middle>{}</text>"_format(x + step / 2, HEIGHT - h - 4, count);
+        }
+        svg += "<text x='{}' y='{}' text-anchor=middle>{}</text>"_format(x + step / 2, HEIGHT + 15, v);
+    }
+    if (marker) {
+        const int x = LEFT + (*marker - from) * step;
+        svg += "<line x1='{0}' x2='{0}' y1='4' y2='{1}' stroke='var(--text)' stroke-dasharray='4 3'/><text x='{2}' y='12'>{3}</text>"_format(
+            x, HEIGHT + 4, x + 4, escape(args.markerLabel));
+    }
+    svg += "<text class=muted x='{}' y='{}' text-anchor=middle>всего {} прохождений</text></svg>"_format(width / 2, HEIGHT + 33, total);
+    return "<div class=legend><span><i style='background:var(--s1)'></i>{}</span><span><i style='background:var(--neutral)'></i>{}</span></div>"_format(
+               escape(args.legend.filled), escape(args.legend.empty)) + svg;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Choices
+
+std::set<uint32_t> textsOf(const Playthrough& p) {
+    std::set<uint32_t> out;
+    for (const auto& c : p.choices) out.insert(c.text);
+    return out;
+}
+
+Html choiceList(const Playthrough& p) {
+    Html list = "<ol class=choices>";
+    for (const auto& c : p.choices) {
+        list += "<li{}>{}</li>"_format(c.fight ? " class=fight" : "", escape(choiceText(c.text)));
+    }
+    return list + "</ol>";
+}
+
+/// A choice that sets the playthroughs of a share apart: how often they took it, how often the whole sample did.
+struct Distinctive {
+    uint32_t text;
+    double here;
+    double everywhere;
+};
+
+/// The options most of the share took and the sample at large mostly did not, the most telling first.
+AVector<Distinctive> distinctive(const Share& s) {
+    const auto& all = sample(s.clickerCps).playthroughs;
+    std::map<uint32_t, size_t> inOutcome, inAll;
+    for (const auto& p : s.routes) {
+        for (const auto t : textsOf(p.get())) ++inOutcome[t];
+    }
+    for (const auto& p : all) {
+        for (const auto t : textsOf(p)) ++inAll[t];
+    }
+    AVector<Distinctive> out;
+    for (const auto& [t, n] : inOutcome) {
+        const double here = double(n) / double(s.routes.size());
+        const double everywhere = double(inAll[t]) / double(all.size());
+        if (here >= 0.6 && here >= 1.5 * everywhere) out.push_back({ t, here, everywhere });
+    }
+    std::ranges::sort(out, std::greater {}, [](const Distinctive& d) { return d.here - d.everywhere; });
+    return out;
+}
+
+Html distinctiveTable(const AVector<Distinctive>& choices) {
+    if (choices.empty()) return note("Ни одна кнопка не выделяет их: доля решает не один выбор, а сумма многих.");
+    constexpr size_t ROWS = 14;
+    Html html = "<table><tr><th>выбор</th><th>у них</th><th>у всех</th></tr>";
+    for (const auto& c : choices | std::views::take(ROWS)) {
+        html += "<tr><td>{}</td><td class=num>{}</td><td class=num>{}</td></tr>"_format(escape(choiceText(c.text)), percent(100 * c.here), percent(100 * c.everywhere));
+    }
+    return html + "</table>";
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The head of the report and the file
+
+/// The endings of the samples side by side (each sample a series: «10 кликов/с», «50 кликов/с»).
+Html endings(const AVector<std::reference_wrapper<const Sample>>& samples) {
+    AVector<AString> series;
+    std::map<AString, AVector<double>> shares;
+    for (size_t s = 0; s < samples.size(); ++s) {
+        const auto& sample = samples[s].get();
+        series.push_back(paceLabel(sample.clickerCps));
+        const double whole = double(sample.whole());
+        for (const auto& p : sample.playthroughs) {
+            if (p.broken) continue;
+            auto& v = shares[p.ending];
+            v.resize(samples.size());
+            v[s] += 100.0 / whole;
+        }
+    }
+    AVector<Row> rows;
+    for (const auto& [ending, v] : shares) rows.push_back({ ending, v });
+    std::ranges::sort(rows, std::greater {}, [](const Row& r) { return r.values.front(); });
+    return hbars(rows, series);
+}
+
+/// Every fight of a sample: how often it is met, beatable, won; the clicks a second it needs.
+Html fights(const Sample& sample) {
+    struct Stats {
+        size_t met = 0, beatable = 0, won = 0;
+        float minCps = std::numeric_limits<float>::max(), maxCps = 0;
+    };
+    std::map<AString, Stats> table;
+    for (const auto& p : sample.playthroughs) {
+        for (const auto& f : p.fights) {
+            auto& s = table[f.name];
+            ++s.met;
+            s.beatable += f.beatable;
+            s.won += f.won();
+            s.minCps = std::min(s.minCps, f.cpsNeeded());
+            s.maxCps = std::max(s.maxCps, f.cpsNeeded());
+        }
+    }
+    const double n = double(sample.playthroughs.size());
+    Html html = "<table><tr><th>бой</th><th>встречен</th><th>одолим при {0}</th><th>выигран</th><th>нужно кликов/с</th></tr>"_format(int(sample.clickerCps));
+    for (const auto& [name, s] : table) {
+        html += "<tr><td>{}</td><td class=num>{} ({})</td><td class=num>{}</td><td class=num>{}</td><td class=num>{} … {}</td></tr>"_format(
+            escape(name), s.met, percent(100.0 * double(s.met) / n), s.beatable, s.won, number(s.minCps, 1), number(s.maxCps, 1));
+    }
+    return html + "</table>";
+}
+
+/// The head of the report: the samples, how long they took, the endings and the broken playthroughs.
+Html summary() {
+    const auto& human = sample(HUMAN_CPS);
+    const auto& cheat = sample(AUTOCLICKER_CPS);
+    Html h = "<section><h2>Выборка</h2><p class=about>Монте-Карло: {} прохождений «равномерно случайного игрока» (на каждом "
+             "выборе любая показанная кнопка равновероятна; сид i у прохождения i, так что выборка одна и та же при каждом запуске). "
+             "Кликеры не играются, а решаются по темпу: {} — честная рука, {} — автокликер. Игроки двух темпов — те же "
+             "люди: при {} заново сыграны только {} прохождений, где бой одолим на одном темпе и нет на другом. "
+             "Доли — среди целых (не сломанных) прохождений, в скобках 95% интервал Уилсона. Сыграно за {} с.</p>"_format(
+                 human.playthroughs.size(), paceLabel(HUMAN_CPS), paceLabel(AUTOCLICKER_CPS), paceLabel(AUTOCLICKER_CPS), cheat.played,
+                 number(human.seconds + cheat.seconds, 1));
+    h += "<h3>Концовки</h3>" + endings({ human, cheat });
+    h += "<h3>Бои</h3>" + fights(human);
+    h += broken(human);
+    return h + "</section>";
+}
+
+/// The sections written so far, by test, in the order the tests ran.
+struct Sections {
+    std::mutex mutex;
+    AVector<std::pair<AString, Html>> list;
+};
+Sections& sections() {
+    static Sections s;
+    return s;
+}
+
+APath repoRoot() {
+    for (auto p = APath::workingDir();; p = p.parent()) {
+        if ((p / "docs").isDirectoryExists() && (p / "story" / "src").isDirectoryExists()) return p;
+        if (p.parent() == p || p.empty()) return APath::workingDir();
+    }
+}
+
+void write() {
+    const auto html = [] {
+        std::unique_lock lock(sections().mutex);
+        Html out = "<!DOCTYPE html><html lang=ru><head><meta charset=utf-8><title>Баланс игры</title><style>" + AString(STYLE) +
+                   "</style></head><body><main><h1>Баланс игры: маршруты в цифрах</h1><p class=test>story/tests/balance/GameBalanceTest.cpp</p>";
+        out += summary();
+        for (const auto& [test, section] : sections().list) out += section;
+        return out + "</main></body></html>\n";
+    }();
+    const auto dir = repoRoot() / "out";
+    dir.makeDirs();
+    AFileOutputStream(dir / "game_balance.html") << html.toStdString();
+}
+
+}   // namespace
+
+void section(Section s) {
+    const auto* test = ::testing::UnitTest::GetInstance()->current_test_info();
+    const AString name = test->name();
+    Html html = "<section id='{0}'><p class=test>TEST({1}, {0})</p><h2>{2}</h2><p class=about>{3}</p>"_format(
+        escape(name), escape(test->test_suite_name()), escape(s.title), escape(s.about));
+    for (auto& b : s.blocks) html += b;
+    html += "</section>";
+    {
+        std::unique_lock lock(sections().mutex);
+        auto& list = sections().list;
+        std::erase_if(list, [&](const auto& section) { return section.first == name; });
+        list.emplace_back(name, std::move(html));
+    }
+    write();
+}
+
+Html shares(AVector<Tile> tiles) {
+    Html html = "<div class=shares>";
+    for (const auto& [label, s] : tiles) {
+        const auto pace = paceLabel(s.clickerCps);
+        const auto mid = percent(s.percent());
+        const auto low = percent(s.lowPercent());
+        const auto high = percent(s.highPercent());
+        std::cout << "[ BALANCE  ] {} · {}: {} [{} … {}], {} of {}\n"_format(label, pace, mid, low, high, s.count, s.of);
+        html += "<div class=tile><div class=label>{} · {}</div><div class=big>{}</div><div class=ci>[{} … {}] · {} из {}</div></div>"_format(
+            escape(label), pace, mid, low, high, s.count, s.of);
+    }
+    return html + "</div>";
+}
+
+Html checkHistogram(const CheckHistogram& args) {
+    const auto& s = sample(args.clickerCps);
+    Bars values;
+    AString bond;
+    for (const auto& p : s.playthroughs) {
+        if (p.broken) continue;
+        const auto c = p.check(args.threshold.name);
+        if (!c) continue;
+        bond = c->bond;
+        auto& bar = values[c->value];
+        ++bar.count;
+        bar.passed += c->pass;
+    }
+    // the threshold is where the passes start: the lowest value with a pass
+    const auto withPass = std::ranges::find_if(values, [](const auto& v) { return v.second.passed > 0; });
+    const auto marker = withPass == values.end() ? AOptional<int>() : AOptional<int>(withPass->first);
+    return "<h3>{}</h3><p class=about>{} перед проверкой «{}» (первая проверка за прохождение), {}</p>"_format(
+               escape(args.title), escape(bond.empty() ? AString("значение") : bond), escape(args.threshold.name), paceLabel(s.clickerCps)) +
+           vbars({ .bars = values, .marker = marker, .markerLabel = marker ? "≥ {} проходит"_format(*marker) : AString() });
+}
+
+Html histogram(const Histogram& args) {
+    Bars values;
+    for (const auto& p : sample(args.clickerCps).playthroughs) {
+        if (p.broken) continue;
+        const auto v = args.value(p);
+        if (!v) continue;
+        auto& bar = values[*v];
+        ++bar.count;
+        if (args.marker && *v >= *args.marker) ++bar.passed;
+    }
+    const auto& m = args.marker;
+    return "<h3>{}</h3><p class=about>{}</p>"_format(escape(args.title), escape(args.subtitle)) +
+           vbars({ .bars = values,
+                   .marker = m,
+                   .markerLabel = args.markerLabel,
+                   .legend = { .filled = m ? "≥ {}"_format(*m) : AString("все"), .empty = m ? "< {}"_format(*m) : AString() } });
+}
+
+Html routes(const Share& s, size_t limit) {
+    if (s.routes.empty()) return note("Ни одного такого прохождения в выборке.");
+    Html html = "<h3>Чем эти прохождения отличаются</h3>" + distinctiveTable(distinctive(s));
+    for (size_t i = 0; i < std::min(limit, s.routes.size()); ++i) {
+        const auto& p = s.routes[i].get();
+        html += "<details><summary>Прохождение {} из {}: {} · {} выборов</summary>{}</details>"_format(i + 1, s.routes.size(), escape(p.ending), p.choices.size(),
+                                                                                                    choiceList(p));
+    }
+    return html;
+}
+
+Html route(AStringView title, const Replay& replay) {
+    static constexpr std::array<std::pair<Night, AStringView>, 3> NIGHT_NAMES { {
+        { Night::KUNI, "Куни" },
+        { Night::YARA, "Яра" },
+        { Night::NIKA, "Ника" },
+    } };
+    const auto& p = replay.playthrough;
+    Html html = "<h3>{}</h3>"_format(escape(title));
+    if (replay.diverged) html += "<p class=verdict-bad>Маршрут не проходится: {}</p>"_format(escape(*replay.diverged));
+    AString nights;
+    for (const auto& [night, name] : NIGHT_NAMES) {
+        if (p.saw(night)) nights += (nights.empty() ? "" : ", ") + AString(name);
+    }
+    html += "<p class=about>{}: концовка {}; ночи: {}; её свой образ в «Утре»: {}; {} сохранённых шагов маршрута, {} выборов всего.</p>"_format(
+        paceLabel(p.clickerCps), escape(p.ending), nights.empty() ? AString("нет") : nights, p.has(story::Moment::KUNI_SHOWED_HER_OWN_LOOK) ? "да" : "нет",
+        replay.route.size(), p.choices.size());
+    return html + "<details><summary>Все выборы маршрута</summary>" + choiceList(p) + "</details>";
+}
+
+Html broken(const Sample& sample) {
+    std::map<AString, AVector<std::reference_wrapper<const Playthrough>>> byWhat;
+    for (const auto& p : sample.playthroughs) {
+        if (p.broken) byWhat[*p.broken].emplace_back(p);
+    }
+    if (byWhat.empty()) return "<h3>Сломанные прохождения</h3>" + note("Нет: ни одно прохождение выборки не сломало инвариант истории.");
+    Html html = "<h3 class=verdict-bad>Сломанные прохождения</h3>";
+    for (const auto& [what, list] : byWhat) {
+        html += "<p><b>{} прохожд.</b>: {}</p>"_format(list.size(), escape(what));
+        html += "<details><summary>Выборы первого из них</summary>{}</details>"_format(choiceList(list.front()));
+    }
+    return html;
+}
+
+Html note(AStringView text) { return "<p class=about>{}</p>"_format(escape(text)); }
+
+}   // namespace balance::report

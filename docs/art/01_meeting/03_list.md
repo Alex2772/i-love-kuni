@@ -52,7 +52,7 @@
 - kuni: 0.52 0.34
 
 ### blanket
-От канона его кровати (`02_world/04_care/door_light` = `docs/locations/mansion/bedroom_bed.webp`): та же двуспальная кровать с балдахином, бордовое покрывало, белые подушки; крупно, но рядом видна пустая вторая подушка — кровать широкая, он в масштабе (story/tests/BedScaleTest.cpp).
+От канона его кровати (`02_world/04_care/door_light` = `docs/locations/mansion/bedroom_bed.webp`): та же двуспальная кровать с балдахином, бордовое покрывало, белые подушки; крупно, но рядом видна пустая вторая подушка — кровать широкая, он в масштабе (story/tests/art/BedScaleTest.cpp).
 - gen: ref, 1216x832
 - time: morning
 - refs: 02_world/04_care/door_light docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png
@@ -411,12 +411,12 @@
 - avoid: 0.22 0.07 0.24 0.40
 - papik: 0.37 0.27
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### ear_scratch_close
-Крупный план `ear_scratch` для 01_meeting/03_list/Meow.cpp:34: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `ear_scratch` для 01_meeting/03_list/Meow.cpp:34: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup ear_scratch 0.4861 0.0374 0.3525 0.3435
 - time: evening
 - avoid: 0.38 0.04 0.45 0.73; 0.50 0.33 0.24 0.35
@@ -432,7 +432,7 @@
 - prompt: the same as the first image.
 
 ### list_upside_close
-Крупный план `list_upside` для 01_meeting/03_list/List.cpp:76: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `list_upside` для 01_meeting/03_list/List.cpp:76: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup list_upside 0.3839 0.2454 0.2322 0.5090
 - time: evening
 - avoid: 0.000 0.000 1.000 0.795

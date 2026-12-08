@@ -342,7 +342,7 @@ void ClickerView::onPointerPressed(const APointerPressedEvent& event) {
 ClickerView::Hand ClickerView::handOf(const APointerPressedEvent& event) {
     // a finger: the half of the window it tapped (four fingers on a phone, two per fist)
     if (event.pointerIndex.isFinger()) return event.position.x < float(getSize().x) * 0.5f ? Hand::LEFT : Hand::RIGHT;
-    // a mouse: its button. Both are clicked hard (the author's ~13 a second, story/tests/ClickerTest.cpp), and the one
+    // a mouse: its button. Both are clicked hard (the author's ~13 a second, story/tests/mechanics/ClickerTest.cpp), and the one
     // who clicks only the left one is told about the right
     if (event.asButton == AInput::RBUTTON) return Hand::RIGHT;
     if (mPhase == Phase::FIGHT && !mPausedAt) ++mLeftButtonHits;

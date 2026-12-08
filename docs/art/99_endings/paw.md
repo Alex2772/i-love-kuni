@@ -108,7 +108,7 @@ The second silent frame of the same beat: what he read reached him.
 ## full-w8-I2
 
 ### e_monitor_morning_close2
-Крупный план `e_monitor_morning` для 99_endings/paw/EpiloguePaw.cpp:99: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `e_monitor_morning` для 99_endings/paw/EpiloguePaw.cpp:99: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 04_crisis/03_delta/e_monitor_morning 0.3104 0.3907 0.5090 0.4185
 - time: morning
 - world: irl

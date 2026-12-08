@@ -110,7 +110,7 @@ struct Request {
  * What the game does when a line appears: the bubble is placed once, after the ones on screen, and never moves again
  * (a bubble jumping under the reader's eyes breaks the reading; the layout is not allowed to "make room" for a new
  * line). If no room is left in reading order, the bubble still lands in the least bad spot and
- * story/tests/BubbleOrderTest.cpp fails: the fix is the story's (fewer lines, another Spot, split the panel).
+ * story/tests/layout/BubbleOrderTest.cpp fails: the fix is the story's (fewer lines, another Spot, split the panel).
  */
 void append(const PanelSpace& panel, std::vector<Placed>& placed, const Request& r);
 

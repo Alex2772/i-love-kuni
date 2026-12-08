@@ -31,7 +31,7 @@
 
 ### key_pocket
 5.2, ветка «не твоё дело», утро: «Он ничего не говорит. Достаёт ключ.» Ключ в ладони (`key`) стоял на трёх страницах подряд
-(утро на кухне, вопрос у двери, это утро; story/tests/RepeatedFrameTest.cpp): здесь он достаёт его из кармана.
+(утро на кухне, вопрос у двери, это утро; story/tests/layout/RepeatedFrameTest.cpp): здесь он достаёт его из кармана.
 - gen: ref, 1216x832
 - time: day
 - refs: key docs/characters/owner/papik-dream-full.png docs/locations/mansion/corridor.webp
@@ -141,7 +141,7 @@
 
 ### two_cups_low
 5.3, последняя полоса «Чашки остаются на тумбочке. Пока.»: тумбочка снизу, с пола, где они сидят. `two_cups_night` стоял
-на этой полосе третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+на этой полосе третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit 03_memory/03_race/two_cups_night
 - time: night
 - prompt: {EDIT_STYLE} New camera: the same nightstand, the same two dusty white cups on their saucers (one with the faint lipstick mark), the same burning candle, now seen from LOW down, from the floor beside the bed where two people sit: we look up at the edge of the nightstand top from below, the two cups stand on its edge against the dark ceiling and the dark curtained window, the candle flame warm behind them. The carved side of the nightstand fills the lower part of the frame. Deep night, warm candle light on the cups, cold blue darkness around. Nobody in the frame. {NOTEXT}
@@ -149,7 +149,7 @@
 
 ### two_cups_taken
 5.3, «Ответить»: «Куня молча забирает обе чашки и уносит мыть.» Её руки берут обе чашки с тумбочки (`two_cups_night` стоял
-тут третью страницу подряд, story/tests/RepeatedFrameTest.cpp).
+тут третью страницу подряд, story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit 03_memory/03_race/two_cups_night
 - time: night
 - refs: docs/characters/kuni/kuni-maid.png
@@ -422,12 +422,12 @@
 - avoid: 0.38 0.10 0.25 0.80
 - papik: 0.50 0.30
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### hand_on_phone_close
-Крупный план `hand_on_phone` для 03_memory/02_locked/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Кусок тот же, что у `phone_close`.
+Крупный план `hand_on_phone` для 03_memory/02_locked/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp). Кусок тот же, что у `phone_close`.
 - gen: closeup 03_memory/03_race/hand_on_phone 0.2425 0.2873 0.7575 0.2915
 - time: none
 - avoid: 0.010 0.000 0.660 1.000

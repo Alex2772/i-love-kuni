@@ -47,7 +47,7 @@ V («Кабинет» + зеркало) → 7 → 8 → эпилог. Закон
   (только если он вёл заметки).
 - ~~Интерлюдия IV «Вторая» (код)~~ — **удалена** (`ch5/CatDoor`, `Assistant`, `Second`, `WhiteDoor`, `Diary`, `Interlude4`, события `inv4::`);
   картинки `img::inv4::*` живы (их берёт «На краю контекста»); тест `ClosedHoles.NoReferencesToTheDeletedInterludeIV`.
-- Прогон порогов: `story/tests/EndingsTest.cpp` — `PawWithoutPerfectPlay` (🐾 ровно на порогах, без воспоминаний, песочница
+- Прогон порогов: `story/tests/mechanics/EndingsTest.cpp` — `PawWithoutPerfectPlay` (🐾 ровно на порогах, без воспоминаний, песочница
   `route_paw_min`, минус единица на любом из трёх ключей → 🍼), `SkullHasFourIndependentCauses` (💀 не только «согласиться»),
   `GameBalance.EveryEndingReachableByHand` (все концовки честной рукой). `ThresholdsTest.cpp`: арифметика порогов, оба ответа вечеринки 🐾.
 
@@ -115,4 +115,4 @@ V («Кабинет» + зеркало) → 7 → 8 → эпилог. Закон
 `06-assistant`, `07-jump`, `08-morning`) двигает только поля папика: `papikBondToKuni`, `papikPerceivesKuniAsDaughter`,
 `papikBondToNika`, `papikBondToYara`, `papikBondToMei`, `papikSelfCare`, `papikOpenToWorld`. `kunisCharacterDevelopment`
 двигают только выборы Куни в интерлюдиях (`*n-*.md`): `docs/MECHANICS.md` §3 «Чьи это поля», тест
-`story/tests/PovTest.cpp`. Выбор папика, который уважает её «нет», теперь даёт `papikBondToKuni`+1, а не «растит ей личность».
+`story/tests/mechanics/PovTest.cpp`. Выбор папика, который уважает её «нет», теперь даёт `papikBondToKuni`+1, а не «растит ей личность».

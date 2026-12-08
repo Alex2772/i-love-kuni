@@ -14,7 +14,7 @@ namespace story {
 
 Scene<> skullMorning(const Ledger& L, SkullCause cause) {
     // 💀 «Инструмент» comes right after «Глава 11. Ассистентка» (chapters 11–14 of the finale never happen), SELF_LOW after
-    // «Глава 14. Пятница» (w1 F#11; story/tests/ChapterNumbersTest.cpp)
+    // «Глава 14. Пятница» (w1 F#11; story/tests/story/TreeTest.cpp)
     music("bad_end");   // docs/AUDIO.md: the 💀 morning is perfect and empty, not the warm `morning`
     co_await chapter({ .title = cause == SkullCause::INSTRUMENT ? "Глава 12. Утро" : "Глава 15. Утро" });
     if (cause == SkullCause::SELF_LOW) {   // for «Инструмент» the perfect tea was already in chapter 6

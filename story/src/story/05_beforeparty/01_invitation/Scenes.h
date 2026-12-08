@@ -3,7 +3,7 @@
 /// Acts `05_beforeparty` and `06_finale`: chapter 11 «Прыгнуть ещё раз» … chapter 15 «Утро», all endings and epilogues
 /// (docs/chapters/09-epilogues.md). The entry of every chapter of the two weeks is here, called in story order by
 /// story::finale (Start.cpp); the calendar: TASK_side_cast_expansion.md «Календарь». Ownership: docs/STORY_ARCH.md.
-/// A chapter only some routes see has a title card with a name and no number (story/tests/ChapterNumbersTest.cpp).
+/// A chapter only some routes see has a title card with a name and no number (story/tests/story/TreeTest.cpp).
 #include "story/events/Ch7.h"
 
 #include <AUI/Common/AVector.h>

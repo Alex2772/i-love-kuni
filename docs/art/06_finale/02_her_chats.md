@@ -215,7 +215,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 ## full-w8-I2
 
 ### phone_hand_home_close
-Крупный план `phone_hand_home` для 06_finale/02_her_chats/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_hand_home` для 06_finale/02_her_chats/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 05_beforeparty/01_invitation/phone_hand_home 0.3695 0.1859 0.5210 0.4283
 - time: evening
 - world: house
@@ -224,7 +224,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 - prompt: the same as the first image.
 
 ### phone_shoulder_home_close
-Крупный план `phone_shoulder_home` для 06_finale/02_her_chats/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_shoulder_home` для 06_finale/02_her_chats/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup phone_shoulder_home 0.3700 0.2451 0.4000 0.3897
 - time: evening
 - world: house
@@ -233,7 +233,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 - prompt: the same as the first image.
 
 ### kuni_chats_flat_close_base
-Крупный план `kuni_chats_flat` для 06_finale/02_her_chats/Chats.cpp:72 (ege на 💀 SELF_LOW, её глаза): zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Волосы в нём ушли в серо-голубой: правка волос — `kuni_chats_flat_close`.
+Крупный план `kuni_chats_flat` для 06_finale/02_her_chats/Chats.cpp:72 (ege на 💀 SELF_LOW, её глаза): zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp). Волосы в нём ушли в серо-голубой: правка волос — `kuni_chats_flat_close`.
 - gen: closeup 05_beforeparty/01_invitation/kuni_chats_flat 0.3000 0.1356 0.4000 0.3288
 - time: evening
 - prompt: the same as the first image.

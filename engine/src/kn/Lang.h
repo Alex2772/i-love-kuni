@@ -10,7 +10,7 @@
  *
  * The key is the Russian text itself, as written in the story; the table is `data/lang/en.txt` (parseLangTable).
  * A text with no translation yet is shown in Russian. The story tests keep the table in sync with the story
- * (story/tests/LangTest.cpp: `KN_LANG_WRITE=1` adds the new texts and marks the ones the story no longer has).
+ * (story/tests/text/LangTest.cpp: `KN_LANG_WRITE=1` adds the new texts and marks the ones the story no longer has).
  */
 
 #include "Page.h"

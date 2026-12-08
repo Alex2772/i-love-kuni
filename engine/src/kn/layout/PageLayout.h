@@ -2,7 +2,7 @@
 // Where every text box of a page is, without a window: the page is laid out in a fixed reference size (REF_WIDTH px
 // wide) with fonts at their reference size, so the result depends only on the page content and the art hints, never
 // on the window size, the landscape zoom or which panel is the newest. The GameView scales it to the screen; the
-// story tests run the very same code on every click of every branch (story/tests/StoryTest.cpp).
+// story tests run the very same code on every click of every branch (story/tests/infra/StoryTest.cpp).
 
 #include <AUI/Common/AString.h>
 
@@ -199,7 +199,7 @@ struct CloudSeam {
 /**
  * Text boxes must not lie on top of each other and must stay inside their panel (SFX letters are art: they may cover
  * anything). Two boxes the author placed by hand (`at`) or merged into one cloud (`join`) may overlap: that is the
- * author's composition, not the engine's accident. Checked by story/tests/BubbleOrderTest.cpp on every click of every branch.
+ * author's composition, not the engine's accident. Checked by story/tests/layout/BubbleOrderTest.cpp on every click of every branch.
  * @return empty if fine, otherwise what is wrong (without the "panel #N" prefix).
  */
 [[nodiscard]] AString bubbleOverlapError(const Panel& panel, const PanelLayout& layout);
@@ -208,7 +208,7 @@ struct CloudSeam {
  * A balloon or a caption lying on the letters of a lettered SFX: empty if none. The letters are turned by SFX_TILT, so
  * a box set under the straight box of the word still covers the low end of it («Куни?» took the foot of «д» and
  * «дзынь… бряк» read «лзынь», ch1/Morning, reader review rr2). Hand-placed boxes too: a word with a letter gone is
- * never the author's composition. Checked by story/tests/BubbleOrderTest.cpp on every click of every branch.
+ * never the author's composition. Checked by story/tests/layout/BubbleOrderTest.cpp on every click of every branch.
  */
 /// `lettered`: the sound is drawn in letters (a picture of the lettering, GameView::onomatopoeiaKey, is not turned).
 [[nodiscard]] AString sfxCoverError(const Panel& panel, const PanelLayout& layout,

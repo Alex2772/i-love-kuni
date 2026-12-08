@@ -231,7 +231,7 @@ KN_SANDBOX(act1_said_hello) { co_await story::act1(story::SaidHello {}); }
   `story::Strength`, docs/MECHANICS.md «Силы»): `.damage = float(L.strength)`; на экране
   в углу «силы: 12» (= `.damage`) и «CPS: 4.5» — его клики в секунду за последние 2 с. Esc — меню поверх, бой на паузе. В `--dump` боя нет, итог — победа (с `.sequel` — `FIGHT_ON`),
   индекс маршрута не тратится. aui-remote: `game.clicker { hits, hand: "left"|"right", giveUp, finish: "won"|"gave_up"|"timeout", advance: true, answer: "fight"|"back" }` отдаёт `{ phase, hp,
-  maxHp, hits, timeLeft }`. Темп: `story/tests/ClickerTest.cpp` (свежим «лень», 3500 хп: спокойные 5 кликов/с одним пальцем — впритык, ~51 с; 4 — не успеть; двумя пальцами на телефоне, 8/с, — ~32 с).
+  maxHp, hits, timeLeft }`. Темп: `story/tests/mechanics/ClickerTest.cpp` (свежим «лень», 3500 хп: спокойные 5 кликов/с одним пальцем — впритык, ~51 с; 4 — не успеть; двумя пальцами на телефоне, 8/с, — ~32 с).
 
 ## Титры
 
@@ -355,7 +355,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
 проверяет `ArtContinuity.ScreenWithTextIsBigEnoughToRead`.
 
 **Пустой экран не бывает.** `screen()` на картинке без `- screen:` ничего не рисует, телефон остаётся пустым.
-Тест `Story.EveryClickShowsSomething` (`story/tests/VisibleTest.cpp`) на каждом клике каждой ветки проверяет: страница
+Тест `Story.EveryClickShowsSomething` (`story/tests/layout/VisibleTest.cpp`) на каждом клике каждой ветки проверяет: страница
 не пуста, у панели есть картинка/слой/текст, файлы картинок существуют, `screen()` лежит на картинке с `screen`-разметкой.
 
 **Чат на телефоне не вылезает за экран.** Много сообщений на маленьком экране — новый `screen()` после реплики или меньше текста; движок сжимает шрифт максимум до 60%.
@@ -483,7 +483,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
    Движок сам сдвигает такой бокс (`keepOffFaces`: до 30% меньшей стороны панели, порядок чтения и чужие боксы не
    трогает) и останавливает хвост и кружки мысли на краю лица (`tailStop`). Что сдвинуть нельзя — правь руками: кроп
    (`focus`/`zoom`) так, чтобы лицо ушло к краю и освободило место, узкий `.width`, деление реплики. Детектор:
-   `story/tests/FaceZoneTest.cpp` (`FACE_TOUCH`, `TAIL_FACE`), долг — `story/tests/debt/face_zone_debt.txt`. Старый `FACE`
+   `story/tests/layout/OwnerTest.cpp` (`FACE_TOUCH`, `TAIL_FACE`), долг — `story/tests/debt/face_zone_debt.txt`. Старый `FACE`
    (голова глубоко внутри бокса) и квадрат в 16% высоты панели пропускали крупные планы: читатели жаловались на лица
    (full-w10, w11: 20 страниц глав 6–7), тест показывал 0, и жалобы снимались как «бокс рядом, не на лице», пока бокс
    лежал на глазах и рту (ch7/Irina, автор 2026-11-21). Жалоба читателя на лицо проверяется по PNG, а не по тесту.
@@ -495,7 +495,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
    телефоне, на экране). Бабл ставь рядом с говорящим, на линии его взгляда, а не через весь кадр.
    Хвост виден всегда: `tailStop` не даёт ему кончиться внутри овала (минимум `MIN_TAIL` за контуром, у края лица
    короткий хвост чуть поворачивает), у цепочки `.join` один хвост, и уходящий в соседнее облако цепочки хвост
-   переезжает на него. Детектор: `Story.TailShowsPastItsBalloon` (`story/tests/FaceZoneTest.cpp`, долг —
+   переезжает на него. Детектор: `Story.TailShowsPastItsBalloon` (`story/tests/layout/OwnerTest.cpp`, долг —
    `story/tests/debt/tail_shows_debt.txt`).
 5. **Перегруз — делить, а не ужимать.** Не уменьшать шрифт, не сжимать баблы и не громоздить их стопкой: разбей
    панель на две (тот же фон, другой кадр `.focus`/`.zoom`), добавь панель или начни `page()`; длинную плашку
@@ -504,7 +504,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
    страницы (детектор: WIDE). Узкий `.width` и больше строк, две плашки по порядку чтения, высокая узкая плашка у края
    панели или отдельная полоса-панель. Реплики Куни не переписывать — только переносить и делить.
 
-Детектор по всей игре: `story/tests/BubbleCrowdTest.cpp` (все ветки `story::start()` и всех песочниц, итоговое
+Детектор по всей игре: `story/tests/layout/BubbleCrowdTest.cpp` (все ветки `story::start()` и всех песочниц, итоговое
 состояние каждой страницы, раскладка — кодом игры). Ловит `OVERLAP` (п. 2, включая ручные `.at`), `FACE` (п. 2),
 `CROWD` (п. 1), `ORDER` (п. 3, включая ручные панели), `UNSURE` (п. 3, только в отчёте).
 - Отчёт: `KN_BUBBLE_REPORT=report.md ./bin/Tests --gtest_filter=Story.BubbleReadabilityReport` — таблица по частям
@@ -580,7 +580,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
 за край панели — только у автоматических: два бабла с `.at` (или влитых через `.join`) могут перекрываться, это решение
 автора. Бабл с `.at` и автоматический бабл проверяются друг против друга.
 
-**Тесты.** `Story.BubblesAppearInMangaOrder` (`story/tests/BubbleOrderTest.cpp`): на каждом клике каждой ветки и
+**Тесты.** `Story.BubblesAppearInMangaOrder` (`story/tests/layout/BubbleOrderTest.cpp`): на каждом клике каждой ветки и
 каждой песочницы раскладывает панель теми же функциями и реальными шрифтами, проверяет порядок, наслоения и выход за
 край панели (`BubbleOverlap.*` в `engine/tests/BubbleOverlapTest.cpp`) и что повторная раскладка даёт те же места. `Story.ArtHintsAreInsideThePicture`: точки головы и `avoid` внутри картинки.
 `ReadingOrder.*`, `BubblePlacer.*` (в т.ч. `PlacementIsDeterministic`, `SpotNeverBreaksTheOrder`) —
@@ -636,7 +636,7 @@ screen({ .kind = ScreenKind::PHONE, .title = "03:12", .notifications = { { "Ма
 
 Картинка в панели не должна показывать то, что случилось позже, и не должна оставлять то, что из сцены уже ушло.
 В доке картинки (`docs/art/<акт>.md`) это помечается `- needs: <картинка>` (требует, чтобы в этой же сцене выше уже
-была показана другая) и `- has: cat` (кот нарисован). Проверка — `story/tests/ArtContinuityTest.cpp`; подробности и
+была показана другая) и `- has: cat` (кот нарисован). Проверка — `story/tests/art/ArtContinuity*Test.cpp`; подробности и
 примеры (`group` в пятнице до карт, кот, который «уходит» и остаётся) — `docs/art/README.md`, «Опыт».
 Смену света (`- time:`) объявляет только видимый текст (строковые литералы, не `//`-комментарии); кадр вне времени сцены (воспоминание «Помнишь?», сепия-флешбек, судьбы эпилога) оборачивается в `.bg = montage(img::…)`, дальний конец созвона в другом часовом поясе — в `farSide(img::…)` (`events/Common.h`): их свет не сверяется.
 

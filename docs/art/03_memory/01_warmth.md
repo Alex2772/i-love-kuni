@@ -98,12 +98,12 @@ POV Куни, ночь после главы 5. Ужас одинаковост�
 - papik: 0.17 0.66
 - shows: край одеяла сам висит в воздухе над плечом
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### cat_sees_close
-Крупный план `cat_sees` для 03_memory/01_warmth/Warmth.cpp:102: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `cat_sees` для 03_memory/01_warmth/Warmth.cpp:102: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 02_world/03_interlude3/cat_sees 0.2473 0.5040 0.2838 0.3111
 - time: night
 - has: cat
@@ -151,12 +151,12 @@ Reader wave w6 D («Тепло»): on 02_world/03_interlude3/door_stack a bright
 - shows: одежда (форма горничной) и чокер сложены у двери, дождливая ночь без луны
 - avoid: 0.33 0.72 0.42 0.20
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### door_stack_rain_close
-Крупный план `door_stack_rain` для 03_memory/01_warmth/Warmth.cpp:67: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `door_stack_rain` для 03_memory/01_warmth/Warmth.cpp:67: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup door_stack_rain 0.1500 0.6653 0.7000 0.2694
 - time: night
 - avoid: 0.257 0.203 0.600 0.742

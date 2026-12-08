@@ -440,12 +440,12 @@
 - frozen: composed by tools/art/tarot_card.py, not by a model
 - screen: 0.11 0.12 0.78 0.77
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### table_close
-Крупный план `table` для tarot/Play.cpp:335: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `table` для tarot/Play.cpp:335: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup table 0.0223 0.0168 0.4628 0.5072
 - time: night
 - avoid: 0.276 0.125 0.432 0.591
@@ -453,7 +453,7 @@
 - prompt: the same as the first image.
 
 ### table_solo_close
-Крупный план `table_solo` для tarot/Play.cpp:43: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `table_solo` для tarot/Play.cpp:43: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup table_solo 0.2850 0.5525 0.3797 0.4162
 - time: night
 - avoid: 0.882 0.000 0.118 0.042; 0.435 0.162 0.565 0.481

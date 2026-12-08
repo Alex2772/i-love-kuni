@@ -403,7 +403,7 @@
 
 ### kitchen_maid_close
 Крупный план `kitchen_maid` для «Она стоит на своём» (ветка «не горничной»): zoom 3.57 общего плана был мозаикой
-(story/tests/ArtDensityTest.cpp).
+(story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kitchen_maid 0.4564 0.3856 0.2865 0.3140
 - time: morning
 - prompt: the lower part of the maid girl's face and her torso (black maid dress with short puffed sleeves and white frill, white frilled apron, choker, long dark navy-blue hair with sky-blue ends), her blue cat tail raised behind her; the kitchen shelves with plates, two candles and a kettle on the counter at the right; a white teapot and a flour bag on the oak island in front of her.
@@ -643,18 +643,18 @@ Base of `clock_cat`: the cat lies on top but its body and tail pass through the 
 - kuni: 0.48 0.30
 - time: night
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### kitchen_maid_worry_close1
-Крупный план `kitchen_maid_worry` для 01_meeting/01_rain/Morning.cpp:52: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kitchen_maid_worry` для 01_meeting/01_rain/Morning.cpp:52: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kitchen_maid_worry 0.2912 0.5423 0.4175 0.4577
 - time: morning
 - prompt: the same as the first image.
 
 ### kitchen_maid_worry_close2
-Крупный план `kitchen_maid_worry` для 01_meeting/01_rain/Morning.cpp:48: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kitchen_maid_worry` для 01_meeting/01_rain/Morning.cpp:48: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kitchen_maid_worry 0.2912 0.0000 0.4175 0.4577
 - time: morning
 - avoid: 0.021 0.218 0.958 0.782
@@ -662,7 +662,7 @@ Base of `clock_cat`: the cat lies on top but its body and tail pass through the 
 - prompt: the same as the first image.
 
 ### shirt_on_close
-Крупный план `shirt_on` для 01_meeting/01_rain/Bell.cpp:36: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `shirt_on` для 01_meeting/01_rain/Bell.cpp:36: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup shirt_on 0.2279 0.1954 0.4644 0.5090
 - time: night
 - avoid: 0.241 0.000 0.689 0.697

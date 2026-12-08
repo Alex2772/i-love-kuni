@@ -73,7 +73,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 
 ### irina_call_ask
 7.4 «я тоже тяну. молча.» / «а эту свою… в телефоне… тоже не докрашиваешь?»: она повернулась и смотрит прямо в камеру.
-`irina_call` тем же кадром стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+`irina_call` тем же кадром стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit irina_call
 - world: irl
 - refs: docs/characters/irina/irina-face.png
@@ -85,7 +85,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 
 ### irina_call_smile
 7.4 «просто так, значит» / «ещё месяц.»: последний кадр звонка, её тихая усталая улыбка, глаза вниз. `irina_call` тем же
-кадром стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+кадром стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit irina_call
 - world: irl
 - refs: docs/characters/irina/irina-face.png
@@ -145,7 +145,7 @@ A stray hand with a pen at the left edge of the call (w3 G#11, H#13: both waves)
 ## full-w8-I2
 
 ### papik_face2_flat_close
-Крупный план `papik_face2_flat` для 05_beforeparty/02_irina/Irina.cpp:115: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `papik_face2_flat` для 05_beforeparty/02_irina/Irina.cpp:115: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup papik_face2_flat 0.2846 0.2029 0.4308 0.3541
 - time: night
 - world: irl

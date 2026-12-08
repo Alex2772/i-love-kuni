@@ -669,7 +669,7 @@ Base of `irina_who`: the frame with a black bow cuff on Kuni's wrist (canon: bar
 - papik: 0.45 0.20
 
 ### irina_kick
-6 «Мастерская», `02_world/02_workshop/Workshop.cpp` `kick`: «так. хватит про меня…» / «ладно. живи как знаешь. но по субботам — сюда.» Свой кадр: `irina_who` под zoom 2 был мозаикой (story/tests/ArtDensityTest.cpp), а справа от неё стоит Куня, на которую ложились её реплики.
+6 «Мастерская», `02_world/02_workshop/Workshop.cpp` `kick`: «так. хватит про меня…» / «ладно. живи как знаешь. но по субботам — сюда.» Свой кадр: `irina_who` под zoom 2 был мозаикой (story/tests/art/ArtDensityTest.cpp), а справа от неё стоит Куня, на которую ложились её реплики.
 - gen: ref, 1216x832
 - time: day
 - refs: docs/locations/workshop/workshop.webp docs/characters/irina/irina-face.png docs/characters/irina/irina-full.png
@@ -710,12 +710,12 @@ Base of `irina_paint_back`: the old frame with a gravity spray gun in her hand, 
 - irina: 0.80 0.30
 - time: day
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### kuni_wet_door_close
-Крупный план `kuni_wet_door` для 02_world/02_workshop/Evening.cpp:31: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kuni_wet_door` для 02_world/02_workshop/Evening.cpp:31: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kuni_wet_door 0.1500 0.1653 0.7000 0.2694
 - time: evening
 - avoid: 0.186 0.000 0.629 0.797

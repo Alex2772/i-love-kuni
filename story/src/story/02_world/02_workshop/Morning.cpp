@@ -1,6 +1,6 @@
 // 5.0 «Утро» (chapter 5 «Мастерская»): a typical Saturday morning, Kuni asks if he is going to the airbrush circle. He goes
 // (the chapter as it was: the workshop, Irina, Yara, the bumps) or stays home, and then the airbrush is gone from the
-// story: no workshop, no paint shop, no Irina's car, no ch7 hood and no Yara at all (story/tests/AirbrushTest.cpp).
+// story: no workshop, no paint shop, no Irina's car, no ch7 hood and no Yara at all (story/tests/story/AirbrushTest.cpp).
 // Kuni's question is the author's; her other lines are the real Kuni's (ask_plot_coauthor_kuni, 2026-11-23), cut to the
 // balloons. Irina's messages are hers: dry, «:D».
 #include "story/02_world/01_wedding/Scenes.h"

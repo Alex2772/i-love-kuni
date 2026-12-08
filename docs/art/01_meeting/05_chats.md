@@ -539,12 +539,12 @@ The buzzing phone of the breakfast in the same pale grey morning daylight as `br
 - kuni: 0.56 0.37
 - time: evening
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### mirror_butt_close
-Крупный план `mirror_butt` для 01_meeting/05_chats/Flour.cpp:51: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `mirror_butt` для 01_meeting/05_chats/Flour.cpp:51: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup mirror_butt 0.4152 0.3997 0.1696 0.4406
 - time: none
 - prompt: the same as the first image.

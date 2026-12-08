@@ -290,7 +290,7 @@ KN_SANDBOX(ep_wake) {
     co_await story::epWhatBecame(story::Ledger {}, story::Ch7Result {});
 }
 
-/// He stayed home in ch5: no Yara, Nika's frame takes the row (story/tests/AirbrushTest.cpp).
+/// He stayed home in ch5: no Yara, Nika's frame takes the row (story/tests/story/AirbrushTest.cpp).
 KN_SANDBOX(ep_what_became_home) {
     co_await story::epWhatBecame(story::Ledger {}, story::Ch7Result { .yara = story::ch7::YaraNeverMet {} });
 }

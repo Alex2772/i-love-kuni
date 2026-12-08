@@ -78,7 +78,7 @@ edit-вариант кадра пролога с той же камерой, т�
 ## full-w8-I2
 
 ### e_yara_evening_close
-Крупный план `e_yara_evening` для 99_endings/jump_yara/EpilogueJumpYara.cpp:84: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `e_yara_evening` для 99_endings/jump_yara/EpilogueJumpYara.cpp:84: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup e_yara_evening 0.2740 0.2431 0.5519 0.4537
 - time: night
 - world: irl

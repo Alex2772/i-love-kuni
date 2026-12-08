@@ -1330,7 +1330,7 @@ E.10а «Enter» крупно (оба читателя: главный жест 
 
 ### monitor_shoulder_hoodie
 E.9 «Он листает вверх, к началу»: монитор у него из-за плеча, в чёрной толстовке этого вечера. Широкий `00_prologue/monitor`
-стоял на трёх страницах подряд (диспетчер задач, лог, история; story/tests/RepeatedFrameTest.cpp).
+стоял на трёх страницах подряд (диспетчер задач, лог, история; story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit 00_prologue/monitor_shoulder
 - world: irl
 - refs: remorse_face
@@ -1418,19 +1418,19 @@ E.8 «Первый раз она понимает, что она в цикле»
 - avoid: 0.40 0.35 0.20 0.45
 - kuni: 0.50 0.55
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### eyes_lines_close
-Крупный план `eyes_lines` для 03_memory/04_edge/EdgeAlarm.cpp:241, 03_memory/04_edge/EdgeAlarm.cpp:236: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `eyes_lines` для 03_memory/04_edge/EdgeAlarm.cpp:241, 03_memory/04_edge/EdgeAlarm.cpp:236: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup eyes_lines 0.3805 0.0644 0.1963 0.5099
 - time: none
 - avoid: 0.000 0.070 1.000 0.930
 - prompt: the same as the first image.
 
 ### kitchen_morning_close_base
-Крупный план `kitchen_morning` для 03_memory/04_edge/EdgeLoop.cpp:132: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kitchen_morning` для 03_memory/04_edge/EdgeLoop.cpp:132: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 На чокере вышла оранжевая подвеска вместо колокольчика: правится в `kitchen_morning_close`.
 - gen: closeup kitchen_morning 0.2454 0.1720 0.5090 0.4960
 - time: morning
@@ -1447,14 +1447,14 @@ E.8 «Первый раз она понимает, что она в цикле»
 - kuni: 0.500 0.298
 
 ### oracle_hot_close
-Крупный план `oracle_hot` для 03_memory/04_edge/EdgeLoop.cpp:192: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `oracle_hot` для 03_memory/04_edge/EdgeLoop.cpp:192: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup oracle_hot 0.4267 0.2926 0.4667 0.4547
 - time: night
 - avoid: 0.000 0.000 0.800 1.000
 - prompt: the same as the first image.
 
 ### remorse_floor_phone_close
-Крупный план `remorse_floor_phone` для 03_memory/04_edge/EdgeEvening.cpp:184: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `remorse_floor_phone` для 03_memory/04_edge/EdgeEvening.cpp:184: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup remorse_floor_phone 0.6248 0.6960 0.3505 0.2882
 - time: night
 - world: irl
@@ -1583,13 +1583,13 @@ E.8 «Первый раз она понимает, что она в цикле»
 - avoid: 0.25 0.05 0.50 0.85
 - kuni: 0.50 0.40
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### diary_night_pen
 Крупный план правой страницы `diary_night` с карандашом для второй попытки в 03_memory/04_edge/EdgeAlarm.cpp: дневник одним кадром
-стоял на четырёх страницах подряд (story/tests/RepeatedFrameTest.cpp).
+стоял на четырёх страницах подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: closeup 03_memory/01_warmth/diary_night 0.3863 0.1400 0.5474 0.6400
 - time: night
 - screen: 0.17 0.20 0.36 0.62

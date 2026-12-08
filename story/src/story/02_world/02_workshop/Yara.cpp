@@ -113,7 +113,7 @@ Scene<ch4::Yara> talk(Ledger& L) {
             .witness = { .image = img::workshop::clicker_kuni },
             .name = "соц.неловкость",
             .stats = ch4::AWKWARDNESS,
-            .damage = float(L.strength),   // harder than «лень»: only clicking hard wins (story/tests/ClickerTest.cpp)
+            .damage = float(L.strength),   // harder than «лень»: only clicking hard wins (story/tests/mechanics/ClickerTest.cpp)
             .giveUp = "…а, ну его",
             .beaten = "повержена!",
             .swing = {

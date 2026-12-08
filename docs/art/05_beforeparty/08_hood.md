@@ -413,7 +413,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - time: evening
 
 ### handprint_close
-Крупный план `handprint` для 05_beforeparty/08_hood/Hood.cpp:358: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `handprint` для 05_beforeparty/08_hood/Hood.cpp:358: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup handprint 0.4654 0.0907 0.5090 0.4185
 - time: evening
 - world: house

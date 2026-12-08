@@ -3,7 +3,7 @@
 // herself (yara ≥ Thresholds::epilogueYara) she only tells him: «гараж мой. страшно пиздец.»; else she asks — «мама
 // говорит, восстановят. на юрфак» — he answers, and she answers him: his word weighs, the decision is hers («решу сама»).
 // Below yaraCall (!yaraCalls, a cold Yara): no page at all, she has no reason to write and he none to write to her (owner,
-// 2026-12-06); from here on she is out of his story (story/tests/SideCastDropTest.cpp). No balcony, no night here: the
+// 2026-12-06); from here on she is out of his story (story/tests/story/SideCastDropTest.cpp). No balcony, no night here: the
 // party is the only place (Friday.cpp).
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"

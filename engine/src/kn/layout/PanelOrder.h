@@ -1,7 +1,7 @@
 #pragma once
 // Order in which the panels of a page appear. Manga reads right to left: a row of panels starts at the right edge.
 // The story adds panels with panel() one by one and each appears when it is added, so the script order must be the
-// reading order. Checked for every page of every branch by story/tests/StoryTest.cpp.
+// reading order. Checked for every page of every branch by story/tests/infra/StoryTest.cpp.
 
 #include <AUI/Common/AString.h>
 

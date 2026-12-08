@@ -75,7 +75,7 @@
 
 ### laptop_night_shoulder
 5.6б «Ника: смотрим вместе»: лента роликов на его ноутбуке из-за его плеча. `laptop_night` сбоку стоял тут на третьей
-странице подряд (две страницы звонка Ники перед этим; story/tests/RepeatedFrameTest.cpp).
+странице подряд (две страницы звонка Ники перед этим; story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit laptop_night
 - refs: docs/characters/owner/papik-dream-full.png
 - prompt: {EDIT_STYLE} New camera: an over-the-shoulder shot from behind and slightly to the left of the same man of the first image, at the same desk in the same dark study at night. In the left foreground, a little out of focus, his shoulder in the black shirt, the back of his head with the dark chestnut-brown hair (undercut on his left side) and the edge of his cheek: he leans back in the chair, relaxed, and the corner of his mouth is lifted in a small easy smile. In the middle and right of the frame the same laptop stands on the desk facing us straight on, its screen a completely blank, plain flat evenly lit grey-blue rectangle, nothing on it, no interface; the same paper coffee cup beside it, the arched window with rain behind it. The cold glow of the screen is the only light. {NOTEXT}
@@ -868,12 +868,12 @@
 - shows: одно горящее окно на третьем этаже
 - avoid: 0.30 0.05 0.40 0.40
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### phone_close
-Крупный план `phone` для 03_memory/02_locked/Vera.cpp:199, 03_memory/02_locked/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Тот же кусок, что у `hand_on_phone_close`: панель на Vera.cpp:225 меняет одну на другую.
+Крупный план `phone` для 03_memory/02_locked/Vera.cpp:199, 03_memory/02_locked/Vera.cpp:225: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp). Тот же кусок, что у `hand_on_phone_close`: панель на Vera.cpp:225 меняет одну на другую.
 - gen: closeup phone 0.2425 0.2873 0.7575 0.2915
 - time: night
 - avoid: 0.300 0.000 0.475 1.000
@@ -881,7 +881,7 @@
 - prompt: the same as the first image.
 
 ### bath_wash_lean_close_base
-Крупный план `bath_wash_lean` для 02_world/05_second_week/HairWash.cpp:78: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp). Кусок шире панели: кусок только с его голым торсом gemini не рисует (IMAGE_PROHIBITED_CONTENT), с её лицом и его головой рисует.
+Крупный план `bath_wash_lean` для 02_world/05_second_week/HairWash.cpp:78: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp). Кусок шире панели: кусок только с его голым торсом gemini не рисует (IMAGE_PROHIBITED_CONTENT), с её лицом и его головой рисует.
 - gen: closeup bath_wash_lean 0.3235 0.1000 0.4450 0.5200
 - time: night
 - prompt: the same as the first image.

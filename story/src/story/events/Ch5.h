@@ -329,7 +329,7 @@ struct Result {
 
 }   // namespace ch5
 
-/// 🌙 «честно» (03_memory/03_race/Race.cpp), Kuni's night (an `inv` namespace: story/tests/PovTest.cpp): nitro_dev from the chats asks
+/// 🌙 «честно» (03_memory/03_race/Race.cpp), Kuni's night (an `inv` namespace: story/tests/mechanics/PovTest.cpp): nitro_dev from the chats asks
 /// her to try his space racing game (kn::race).
 namespace invRace {
 

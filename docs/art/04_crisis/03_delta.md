@@ -412,12 +412,12 @@ in a wood-panelled room right under the green dining room of the same scene, and
 - prompt: {EDIT_STYLE} The same young man in the white tank top with the same gold chain, the same room and the same warm golden morning light. Change only this: he sits on the floor with his back against the side of the bed, his knees pulled up, the empty office chair rolled away beside him; he sobs uncontrollably, his face crumpled, mouth open in a wail, eyes squeezed shut, streams of tears running down his face, his hands hanging limp over his knees. The camera is lower, at his level. No glasses. {HANDS} {NOTEXT}
 - he: 0.5 0.35
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### delta_reflection_close1
-Крупный план `delta_reflection` для 04_crisis/03_delta/Delta.cpp:46, 04_crisis/03_delta/Delta.cpp:48: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_reflection` для 04_crisis/03_delta/Delta.cpp:46, 04_crisis/03_delta/Delta.cpp:48: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup delta_reflection 0.3242 0.4161 0.2894 0.1980 censored
 - time: night
 - prompt: the same as the first image. The black rectangles are censor boxes: in their place she wears a plain simple black bikini (a black bikini top over her chest, black bikini bottoms), drawn naturally in the same style; no black rectangles remain.
@@ -428,7 +428,7 @@ in a wood-panelled room right under the green dining room of the same scene, and
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair (also in the mirror): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
 ### delta_reflection_close2
-Крупный план `delta_reflection` для 04_crisis/03_delta/Delta.cpp:44, 04_crisis/03_delta/Delta.cpp:54: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_reflection` для 04_crisis/03_delta/Delta.cpp:44, 04_crisis/03_delta/Delta.cpp:54: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup delta_reflection 0.3400 0.2445 0.3118 0.1707 censored
 - time: night
 - kuni: 0.513 0.267
@@ -441,7 +441,7 @@ in a wood-panelled room right under the green dining room of the same scene, and
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair (also in the mirror): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same.
 
 ### delta_reflection_languid_close
-Крупный план `delta_reflection_languid` для 04_crisis/03_delta/Delta.cpp:56: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_reflection_languid` для 04_crisis/03_delta/Delta.cpp:56: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup delta_reflection_languid 0.3566 0.2551 0.2905 0.1325
 - time: night
 - kuni: 0.494 0.263
@@ -454,7 +454,7 @@ in a wood-panelled room right under the green dining room of the same scene, and
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair (also in the mirror): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink; her ears stay blue. Everything else stays exactly the same: still exactly two cat ears, nothing new is added at the edges.
 
 ### delta_void_close
-Крупный план `delta_void` для 04_crisis/03_delta/Delta.cpp:187: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `delta_void` для 04_crisis/03_delta/Delta.cpp:187: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup delta_void 0.3276 0.3109 0.3448 0.3780
 - time: day
 - avoid: 0.000 0.000 1.000 0.500
@@ -504,7 +504,7 @@ scene of «rm -rf kuni» (reader review full-w5-F, p27–28).
 ## full-w8-I2
 
 ### e_monitor_morning_close1
-Крупный план `e_monitor_morning` для 04_crisis/03_delta/Delta.cpp:221: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `e_monitor_morning` для 04_crisis/03_delta/Delta.cpp:221: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup e_monitor_morning 0.5199 0.4901 0.4801 0.3947
 - time: morning
 - world: irl

@@ -154,8 +154,8 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4,
         r.irinaQuit = irinaQuits(L);
         r.hood = co_await c7Irina(L, ch4, r.irinaQuit);
     }
-    // 7.5 Yara calls about Valera's garage only if he went to the workshop and talked to her there (story/tests/AirbrushTest.cpp)
-    // and the bond is warm (yaraCalls); a cold Yara is YaraQuiet with no page (story/tests/SideCastDropTest.cpp)
+    // 7.5 Yara calls about Valera's garage only if he went to the workshop and talked to her there (story/tests/story/AirbrushTest.cpp)
+    // and the bond is warm (yaraCalls); a cold Yara is YaraQuiet with no page (story/tests/story/SideCastDropTest.cpp)
     KN_IF(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {
         r.yara = co_await c7YaraGarage(L);
     }

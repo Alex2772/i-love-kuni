@@ -398,12 +398,12 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - avoid: 0.25 0.20 0.50 0.50
 - time: night
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### chairs_gloom_close
-Крупный план `chairs_gloom` для 01_meeting/02_interlude1/Walk.cpp:21: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `chairs_gloom` для 01_meeting/02_interlude1/Walk.cpp:21: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup chairs_gloom 0.5312 0.3996 0.1975 0.3607
 - time: night
 - avoid: 0.000 0.000 0.348 0.833
@@ -411,7 +411,7 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - prompt: the same as the first image.
 
 ### diary_written_close
-Крупный план `diary_written` для 01_meeting/02_interlude1/Diary.cpp:38: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `diary_written` для 01_meeting/02_interlude1/Diary.cpp:38: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup diary_written 0.1971 0.3920 0.5060 0.4160
 - time: night
 - avoid: 0.105 0.000 0.895 1.000
@@ -419,14 +419,14 @@ Her entry on the page, close: on `diary` the handwriting was readable but small 
 - prompt: the same as the first image.
 
 ### lamp_unsat_close
-Крупный план `lamp_unsat` для 03_memory/04_edge/EdgeLoop.cpp:181: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `lamp_unsat` для 03_memory/04_edge/EdgeLoop.cpp:181: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 03_memory/04_edge/lamp_unsat 0.2946 0.3101 0.4308 0.4197
 - time: night
 - avoid: 0.000 0.000 1.000 1.000
 - prompt: the same as the first image.
 
 ### oracle_close_close
-Крупный план `oracle_close` для 01_meeting/02_interlude1/Oracle.cpp:104 (раунд со щелью): zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `oracle_close` для 01_meeting/02_interlude1/Oracle.cpp:104 (раунд со щелью): zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup oracle_close 0.3329 0.3496 0.2742 0.5009
 - time: night
 - avoid: 0.000 0.000 1.000 1.000

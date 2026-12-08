@@ -3,7 +3,7 @@
 // Every moment with a frame of its own comes back here, in story order, the ⭐ choices «against her» too, with her
 // acceptance, not a reproach (EDITS.md «в 8й главе показываются кадры…»): the talked ones take half a page, the rest are
 // album frames, three to a page, her one line each. At the end one frame of what did not happen, struck through.
-// story/tests/RememberTest.cpp checks that every remembered moment with a frame is in it.
+// story/tests/mechanics/RememberTest.cpp checks that every remembered moment with a frame is in it.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/03_memory/05_cabinet/Images.h"

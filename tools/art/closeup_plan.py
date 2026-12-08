@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Close-ups for the panels that blow their art up into pixels (story/tests/ArtDensityTest.cpp).
+"""Close-ups for the panels that blow their art up into pixels (story/tests/art/ArtDensityTest.cpp).
 
 Reads what each offending panel shows of its picture (KN_DENSITY_CROPS=<file> of the test) and plans `gen: closeup`
 pictures: the panels of one picture whose pieces lie close together share one close-up, if it stays dense enough for
@@ -114,7 +114,7 @@ def main():
             layout = layout_lines(src, piece)
             out += [f"### {cid}",
                     f"Крупный план `{name}` для {', '.join(r[0] for r in rows_)}: zoom общего плана был мозаикой "
-                    f"(story/tests/ArtDensityTest.cpp).",
+                    f"(story/tests/art/ArtDensityTest.cpp).",
                     f"- gen: closeup {name} " + " ".join(f"{v:.4f}" for v in piece)]
             out += tag_lines(src) + layout
             out += ["- prompt: the same as the first image.", ""]

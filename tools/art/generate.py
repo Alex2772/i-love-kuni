@@ -128,25 +128,25 @@ def parse_docs(overrides=None):
                 cur["hair"] = val
             elif key == "irina_look":
                 # `irina_look: hidden` = Irina is in the picture, but not her hair or clothes (eyes in a mirror):
-                # no {IRINA} needed (story/tests/IrinaLookTest.cpp); not in spec
+                # no {IRINA} needed (story/tests/art/IrinaLookTest.cpp); not in spec
                 if val != "hidden":
                     sys.exit(f"{where}: irina_look is hidden")
                 cur["irina_look"] = val
             elif key == "bell":
                 # `bell: none` = Kuni's choker in the picture has no bell; a line that rings it may not be shown
-                # over it (story/tests/EdgeTest.cpp TheBellRingsOnlyOverAPictureWithTheBell); not in spec
+                # over it (story/tests/story/EdgeNurseryTest.cpp TheBellRingsOnlyOverAPictureWithTheBell); not in spec
                 if val != "none":
                     sys.exit(f"{where}: bell is none")
                 cur["bell"] = val
             elif key == "phone":
                 # `phone: other` = the phone in the picture is not Kuni's or Papik's; `phone: none` = the prompt names a
                 # phone that is not in the picture. Else a prompt that names a phone needs {IPHONE}
-                # (story/tests/PhoneModelTest.cpp); not in spec
+                # (story/tests/art/PhoneModelTest.cpp); not in spec
                 if val not in ("other", "none"):
                     sys.exit(f"{where}: phone is other|none")
                 cur["phone"] = val
             elif key in ("has", "needs"):
-                # continuity facts read by story/tests/ArtContinuityTest.cpp, never part of the spec:
+                # continuity facts read by story/tests/art/ArtContinuity*Test.cpp, never part of the spec:
                 # `has: cat` = a cat is drawn in it; `needs: deck` = shows what is introduced by ch?/deck
                 cur[key] = val.split()
             elif key == "purpose":
@@ -294,7 +294,7 @@ def parse_gen(cur, val, where):
     elif m := re.match(r"^edit\s+([\w/]+)( cutout)?$", val):
         cur.update(gen="edit", source=m.group(1), cutout=bool(m.group(2)))
     elif m := re.match(r"^closeup\s+([\w/]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)( censored)?$", val):
-        # a close-up of a piece of another picture (story/tests/ArtDensityTest.cpp): the piece x y w h (fractions of
+        # a close-up of a piece of another picture (story/tests/art/ArtDensityTest.cpp): the piece x y w h (fractions of
         # the source) is cut out, scaled up to 1K and redrawn by gemini at full detail, instead of a panel zoomed into
         # the same pixels
         crop = [float(m.group(k)) for k in range(2, 6)]

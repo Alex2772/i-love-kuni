@@ -80,7 +80,7 @@ using YaraOpen = std::variant<YaraTalk, YaraPhone>;
 struct ShyGo {};     // «всё-таки заговорить»: the clicker
 struct ShyBack {};   // «…не. в телефон к Нике»
 using Shy = std::variant<ShyGo, ShyBack>;
-/// Harder than «лень»: a calm hand loses to the clock, clicking hard wins (story/tests/ClickerTest.cpp).
+/// Harder than «лень»: a calm hand loses to the clock, clicking hard wins (story/tests/mechanics/ClickerTest.cpp).
 inline constexpr kn::clicks::Foe AWKWARDNESS { .hp = 5900 };   // made for 14 strength (LAZINESS beaten): a calm hand loses, ~10 clicks a second win
 struct AwkwardnessBeaten {   // he went over and talked to her: and is the stronger for it
     static constexpr int strength = Strength::AWKWARDNESS;
@@ -163,7 +163,7 @@ using Irina30 = std::variant<IrinaToo, IrinaLeave, IrinaFine>;
 /**
  * Chapter 6 «Мастерская» opens on a typical morning: «ну чё, идёшь на аэрографию? тебе собираться пора» (02_world/02_workshop/Morning.cpp).
  * Staying home cuts the airbrush out of the story whole: no workshop, hood, paint shop, Irina's car, Yara never appears
- * again and her ending is locked (story/tests/AirbrushTest.cpp). Irina stays his sister: a message, the pie in ch8.
+ * again and her ending is locked (story/tests/story/AirbrushTest.cpp). Irina stays his sister: a message, the pie in ch8.
  */
 struct AirbrushGo {   // «да, собираемся, выходим»: the trip, and what happened there
     static constexpr Delta delta { .papikOpenToWorld = +1 };
@@ -183,7 +183,7 @@ struct DoubtStay {      // «всё-таки остаюсь дома»: Airbrush
 using Doubt = std::variant<DoubtGo, DoubtStay>;
 
 // 6.0б «Сборы»: «да, собираемся, выходим» said, and at the door «лень» stands in the way (a clicker, 02_world/02_workshop/Morning.cpp)
-inline constexpr kn::clicks::Foe LAZINESS { .hp = 3500 };   // story/tests/ClickerTest.cpp: a calm 5 clicks a second only just, ~51 s
+inline constexpr kn::clicks::Foe LAZINESS { .hp = 3500 };   // story/tests/mechanics/ClickerTest.cpp: a calm 5 clicks a second only just, ~51 s
 struct LazinessBeaten {   // he is out of the door: and the stronger for it (Strength::LAZINESS)
     static constexpr int strength = Strength::LAZINESS;
     static constexpr Moment moment = Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH;

@@ -178,7 +178,7 @@
 - time: day
 
 ### kuni_jab_lean_close
-Крупный план `kuni_jab_lean` для 02_world/01_wedding/Wedding.cpp:80: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kuni_jab_lean` для 02_world/01_wedding/Wedding.cpp:80: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kuni_jab_lean 0.5294 0.0454 0.2612 0.5090
 - time: day
 - avoid: 0.270 0.107 0.613 0.511
@@ -186,7 +186,7 @@
 - prompt: the same as the first image.
 
 ### kuni_looks_around_close
-Крупный план `kuni_looks_around` для 02_world/01_wedding/Wedding.cpp:82: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `kuni_looks_around` для 02_world/01_wedding/Wedding.cpp:82: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup kuni_looks_around 0.4002 0.1067 0.2395 0.4667
 - time: day
 - avoid: 0.000 0.114 0.458 0.600; 0.918 0.000 0.082 0.500
@@ -402,12 +402,12 @@
 - kuni: 0.48 0.26
 - papik: 0.66 0.26
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### phone_close
-Крупный план `phone` для 02_world/01_wedding/Mei.cpp:35, 02_world/01_wedding/Mei.cpp:23: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone` для 02_world/01_wedding/Mei.cpp:35, 02_world/01_wedding/Mei.cpp:23: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 01_meeting/05_chats/phone 0.1828 0.3373 0.6345 0.3256
 - time: day
 - avoid: 0.153 0.000 0.693 1.000
@@ -415,7 +415,7 @@
 - prompt: the same as the first image.
 
 ### phone_night_close
-Крупный план `phone_night` для 02_world/01_wedding/NikaCall.cpp:24: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `phone_night` для 02_world/01_wedding/NikaCall.cpp:24: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup phone_night 0.1828 0.3373 0.6345 0.3256
 - time: night
 - avoid: 0.153 0.000 0.693 1.000

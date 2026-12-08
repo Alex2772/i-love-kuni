@@ -120,7 +120,7 @@ edit-вариант кадра пролога с той же камерой, т�
 
 ### yara_balcony_sandpaper
 7.5 «ну. мне тут до утра. шкурка, грунт, лак. не обязан, если что.»: она откинулась на стуле со шкуркой в руке и смотрит
-через стол на него. `yara_balcony_lamp` тем же кадром стоял тут третью страницу подряд (story/tests/RepeatedFrameTest.cpp).
+через стол на него. `yara_balcony_lamp` тем же кадром стоял тут третью страницу подряд (story/tests/layout/RepeatedFrameTest.cpp).
 - gen: edit yara_balcony_lamp
 - world: irl
 - refs: docs/characters/yara/yara-face.png
@@ -485,7 +485,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 - papik: 0.55 0.35
 
 ### e_empty_wallet_close
-Крупный план `e_empty_wallet` для 99_endings/one_percent/EpilogueOnePercent.cpp:43: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `e_empty_wallet` для 99_endings/one_percent/EpilogueOnePercent.cpp:43: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup e_empty_wallet 0.4041 0.5149 0.2381 0.3480
 - time: night
 - avoid: 0.109 0.015 0.672 0.985

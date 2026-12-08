@@ -1,4 +1,4 @@
-# Pictures with Kuni's or Papik's phone drawn wrong that stay as they are (story/tests/PhoneModelTest.cpp,
+# Pictures with Kuni's or Papik's phone drawn wrong that stay as they are (story/tests/art/PhoneModelTest.cpp,
 # canon docs/props/iphone/README.md). The author's decision of 2026-11-22: only the wrong bodies were redrawn, the
 # notch-instead-of-Dynamic-Island ones stay. Fix: `edit` the picture (see any `*_oldphone` pair in docs/art), delete
 # the line, lower kDebtCeiling in the test. Only shrinks.

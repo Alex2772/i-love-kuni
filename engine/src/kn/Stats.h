@@ -143,7 +143,7 @@ struct Art {
 
 /**
  * @brief A choice of the game as the game itself has it: data/stats/catalog.json, made by a walk of every branch
- * (story/tests/ChoiceCatalogTest.cpp). The board shows only these, with these texts and pictures: the server gives numbers
+ * (story/tests/mechanics/ChoiceCatalogTest.cpp). The board shows only these, with these texts and pictures: the server gives numbers
  * and nothing else (anyone can sign a session with any text in it, the key is in the binary).
  */
 struct CatalogChoice {

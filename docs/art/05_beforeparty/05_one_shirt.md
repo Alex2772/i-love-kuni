@@ -450,7 +450,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - nika: 0.7 0.45
 
 ### bridge_irl2_shirt_close
-Крупный план `bridge_irl2_shirt` для 05_beforeparty/05_one_shirt/MoscowVisit.cpp: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `bridge_irl2_shirt` для 05_beforeparty/05_one_shirt/MoscowVisit.cpp: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup bridge_irl2_shirt 0.0667 0.0581 0.4667 0.3837
 - time: evening
 - world: irl
@@ -458,7 +458,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### nika_call_flat_close
-Крупный план `nika_call_flat` для 05_beforeparty/05_one_shirt/Nika.cpp:41: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat` для 05_beforeparty/05_one_shirt/Nika.cpp:41: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat 0.5402 0.3667 0.1796 0.4667
 - time: night
 - world: irl
@@ -466,7 +466,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image. The call buttons under her stay grey camera, grey microphone and one red hang-up, no green button.
 
 ### nika_call_flat_sad_close
-Крупный план `nika_call_flat_sad` для 05_beforeparty/05_one_shirt/Nika.cpp:52, 05_beforeparty/05_one_shirt/Nika.cpp:86: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat_sad` для 05_beforeparty/05_one_shirt/Nika.cpp:52, 05_beforeparty/05_one_shirt/Nika.cpp:86: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat_sad 0.3967 0.3442 0.4667 0.5116
 - time: night
 - world: irl
@@ -474,7 +474,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### nika_call_flat_serious_close
-Крупный план `nika_call_flat_serious` для 05_beforeparty/05_one_shirt/Nika.cpp:46: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat_serious` для 05_beforeparty/05_one_shirt/Nika.cpp:46: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat_serious 0.3967 0.4081 0.4667 0.3837
 - time: night
 - world: irl
@@ -482,7 +482,7 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - prompt: the same as the first image.
 
 ### nika_call_flat_smile_close
-Крупный план `nika_call_flat_smile` для 05_beforeparty/05_one_shirt/Nika.cpp:97: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `nika_call_flat_smile` для 05_beforeparty/05_one_shirt/Nika.cpp:97: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup nika_call_flat_smile 0.5298 0.3396 0.2004 0.5206
 - time: night
 - world: irl

@@ -19,7 +19,7 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
     if (ch4.workshop()) {
         ch5::Saturday saturday;
         // the paint shop with Yara is only for him who talked to her: «соц. неловкость» lost (or «…не. в телефон к Нике») = no
-        // drive with her, no shop, no «последний штрих» (author 2026-11-26; story/tests/AirbrushTest.cpp)
+        // drive with her, no shop, no «последний штрих» (author 2026-11-26; story/tests/story/AirbrushTest.cpp)
         KN_IF(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
         r.saturday = std::move(saturday);
     }

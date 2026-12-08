@@ -17,7 +17,7 @@
 - `iphone-back.webp` — вырезка задника из `data/img/01_meeting/03_list/phone_bed_close.webp` (эталон). Передавай в `refs`
   правок, где виден задник, и пиши «like the phone in the second image».
 - Текст для промптов — `define IPHONE` в шапке `docs/art/<док>.md`; `{IPHONE}` стоит в промпте каждой картинки, где
-  виден их телефон. Охраняет `story/tests/PhoneModelTest.cpp`, известные неправильные — в
+  виден их телефон. Охраняет `story/tests/art/PhoneModelTest.cpp`, известные неправильные — в
   `story/tests/debt/phone_model_debt.txt` (только чёлка вместо Dynamic Island; не перерисованы по решению автора).
 
 ## Чего на картинках быть не должно

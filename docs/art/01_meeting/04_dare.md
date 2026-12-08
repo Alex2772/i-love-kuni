@@ -362,19 +362,19 @@ The same, his legs back: on the base he stood cut off at the belt, nothing below
 - time: evening
 - prompt: {EDIT_STYLE} Fix the man's body: below his belt his legs are missing. Draw his legs in the same black trousers continuing down from his waist, standing on the patterned rug in front of the chest of drawers, his knees and shins visible down to the bottom edge of the image, slightly apart, a natural standing pose matching his torso. Keep exactly the same: his torso, arms, hands, the card in his hand, the wristwatch, the bracelet, the chest of drawers, the candle, the sofa, the fireplace, the fanned deck on the rug and the camera. {HANDS} No text, no letters, no writing on the cards.
 
-## Крупные планы (story/tests/ArtDensityTest.cpp)
+## Крупные планы (story/tests/art/ArtDensityTest.cpp)
 
 Куски общих планов, перерисованные в 1K `gen: closeup`: панель с большим zoom показывала пиксели.
 
 ### cs_lime_close
-Крупный план `cs_lime` для 01_meeting/04_dare/Friday.cpp:77: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `cs_lime` для 01_meeting/04_dare/Friday.cpp:77: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 01_meeting/03_list/cs_lime 0.5675 0.4660 0.4325 0.5057
 - time: night
 - avoid: 0.000 0.000 0.191 0.463
 - prompt: the same as the first image.
 
 ### group_close
-Крупный план `group` для 01_meeting/04_dare/Dare.cpp:64: zoom общего плана был мозаикой (story/tests/ArtDensityTest.cpp).
+Крупный план `group` для 01_meeting/04_dare/Dare.cpp:64: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup group 0.7412 0.1933 0.1976 0.5133
 - time: evening
 - has: cat

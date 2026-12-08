@@ -71,7 +71,7 @@ inline AOptional<SkullCause> skullBefore8(const Ledger& L) {
 
 /// Yara writes to him after the workshop week (chapter 11 on) only if he talked to her there and the bond is warm enough:
 /// papikBondToYara ≥ Thresholds::yaraCall. A cold Yara (ch7::YaraQuiet) has no reason to write to him, nor he to her
-/// (owner, 2026-12-06): from chapter 11 on she is as absent as if they never met (story/tests/SideCastDropTest.cpp).
+/// (owner, 2026-12-06): from chapter 11 on she is as absent as if they never met (story/tests/story/SideCastDropTest.cpp).
 inline bool yaraCalls(const Ledger& L) {
     return L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA) && L.bonds.papikBondToYara >= Thresholds::yaraCall;
 }
@@ -236,9 +236,9 @@ inline constexpr kn::clicks::Foe MOVE { .hp = 3900 };          // made for 12 st
 ///    that road (no Yara's table) included: «читериш?».
 /// The base is the road's (ALONE / ALONE_HOME), the bonus is linear in his bond to Yara, the more of her he has here, the
 /// more there is to hold him: from nothing at bond 0 to ALONE_YARA_SHARE of the base at yaraBondMaxAtAlone, the highest
-/// bond any route brings to this fight (story/tests/AloneYaraBondTest.cpp holds it). The fight shows it plainly: the line
+/// bond any route brings to this fight (story/tests/mechanics/AloneYaraBondTest.cpp holds it). The fight shows it plainly: the line
 /// «бонус к здоровью босса: …» and the bar growing by it (kn::ClickerHpBonus). The rules are checked below on the mean
-/// (kn::clicks::timeToWin) and click by click in story/tests/ClickerTest.cpp.
+/// (kn::clicks::timeToWin) and click by click in story/tests/mechanics/ClickerTest.cpp.
 inline constexpr float ALONE_HONEST_CPS = 10;   // a player clicking hard by hand
 inline constexpr float ALONE_CHEAT_CPS = 50;    // an autoclicker
 inline constexpr int ALONE_STRENGTH_HOME = Strength::START + Strength::MOSCOW;                       // 13

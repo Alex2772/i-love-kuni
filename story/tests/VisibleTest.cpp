@@ -1,6 +1,5 @@
-// Every click of every branch shows something: no empty page, no white panel with nothing in it, no art that is
-// missing (the game draws a placeholder), no screen() on art that has no `- screen:` box (the engine then draws
-// nothing and the phone stays blank). See docs/STORY_API.md «Экраны».
+// Every click shows something: a panel has its art, a click shows a new thing, the button never comes before the text,
+// a screen clock goes forward. One section per former file.
 #include <gtest/gtest.h>
 
 #include <kn/Director.h>
@@ -10,7 +9,17 @@
 
 #include "SharedWalk.h"
 
+#include <filesystem>
+#include <fstream>
 #include <map>
+#include <regex>
+#include <string>
+
+// ==== section: VisibleTest ====
+// Every click of every branch shows something: no empty page, no white panel with nothing in it, no art that is
+// missing (the game draws a placeholder), no screen() on art that has no `- screen:` box (the engine then draws
+// nothing and the phone stays blank). See docs/STORY_API.md «Экраны».
+namespace visible {
 
 namespace {
 
@@ -173,3 +182,29 @@ TEST(Story, ScreenClockGoesForward) {
 TEST(Story, EveryClickShowsSomething) {
     for (const auto& [entry, r] : walk::reports(VISIBLE)) expectClean(r, walk::what(entry));
 }
+
+}   // namespace visible
+
+// ==== section: PanelsHaveArtTest ====
+// Every panel in the story has a background image: `panel({ .rect = {...} })` alone is an empty white page with speech
+// bubbles (the canon review found one in chapter 7, «Вот. Узнаю.» on a white sheet).
+namespace panels_have_art {
+
+namespace fs = std::filesystem;
+
+TEST(Story, EveryPanelHasABackground) {
+    fs::path root = fs::current_path();
+    while (!fs::is_directory(root / "story" / "src" / "story") && root != root.root_path()) root = root.parent_path();
+    const std::regex bare(R"(panel\(\{\s*\.rect\s*=\s*\{[^}]*\}\s*\}\))");
+    for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src" / "story")) {
+        if (e.path().extension() != ".cpp") continue;
+        std::ifstream f(e.path());
+        size_t n = 0;
+        for (std::string l; std::getline(f, l);) {
+            ++n;
+            EXPECT_FALSE(std::regex_search(l, bare)) << e.path().string() << ":" << n << ": a panel without .bg is a white page: " << l;
+        }
+    }
+}
+
+}   // namespace panels_have_art

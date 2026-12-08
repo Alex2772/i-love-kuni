@@ -12,6 +12,7 @@
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/04_crisis/03_delta/Images.h"
 #include "story/99_endings/jump_nika/Images.h"
+#include "story/Achievements.h"
 
 using namespace kn;
 
@@ -234,6 +235,8 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
         co_await nika(Say { .text = "…ладно. вы мне нравитесь.", .at = Point { 0.8f, 0.36f }, .tailAt = Point { 0.6869f, 0.2072f } });
     }
 
+    // the last of the three nights: only the autoclicker gets all of them into one playthrough (GameBalanceTest)
+    if (L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT) && L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) achievement(achievements::THREE_NIGHTS);
     co_await firstNight(ch7, her, KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm));
     co_await selfieForMum(L);
 

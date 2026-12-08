@@ -297,6 +297,16 @@ inline const kn::Achievement CHEATIN {
     .hint = "CPS: 50",
 };
 
+/// 🪂 Ника: all three nights in one playthrough, Kuni's (ch10), Yara's (the Friday) and Nika's, given at the last of them
+/// (99_endings/jump_nika/EpilogueJumpNika.cpp). Only the autoclicker gets here: story/tests/GameBalanceTest.cpp
+/// (ThreeNightsOnlyWithAutoclicker). PLACEHOLDER: the title, the description, the hint and the icon are the author's to write.
+inline const kn::Achievement THREE_NIGHTS {
+    .id = "three_nights",
+    .title = "Три ночи (рабочее название)",
+    .description = "TODO(автор): ночь с Куни, с Ярой и с Никой за одно прохождение",
+    .hint = "TODO(автор)",
+};
+
 /// A clicker's foe beaten with the left fist alone: the left mouse button, or the left half of a touchscreen (ClickerView
 /// ignores its own «Используй правую кнопку тоже!» hint). Given by the game window (MachineAchievements::leftHandOnly).
 inline const kn::Achievement LEFT_HAND_ONLY {
@@ -328,7 +338,7 @@ inline kn::MachineAchievements machine() {
 inline const auto ALL = std::to_array({
     THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, HIS_TEA, BEAT_E2E4, LOST_TO_E2E4,
     GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
-    SEVEN_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, LEFT_HAND_ONLY,
+    SEVEN_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, THREE_NIGHTS, LEFT_HAND_ONLY,
 });
 
 }   // namespace story::achievements

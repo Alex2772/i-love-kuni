@@ -25,6 +25,7 @@ struct Functional {
 constexpr std::array FUNCTIONAL = {
     Functional { "AerographyTest.cpp", "who is on the panels of a route" },
     Functional { "AirbrushTest.cpp", "which scenes a route shows" },
+    Functional { "Balance.cpp", "which scenes a playthrough met (the nights, the threshold checks behind a scene)" },
     Functional { "BondDistributionReport.cpp", "a report of the bonds at the threshold checks, it fails nothing" },
     Functional { "Ch6Test.cpp", "memory gaps and pauses of chapter 6" },
     Functional { "ChatScreenTest.cpp", "the text of a chat screen" },

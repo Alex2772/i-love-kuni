@@ -17,6 +17,7 @@
 #include "story/01_meeting/01_rain/Images.h"
 #include "story/02_world/05_second_week/Images.h"
 #include "story/99_endings/skull/Images.h"
+#include "story/99_endings/jump_nika/Images.h"
 
 #include <array>
 
@@ -313,7 +314,7 @@ inline const kn::Achievement XXX {
     .id = "xxx",
     .title = "xxx",
     .description = "Трахните всех девушек, которых можно трахнуть в пределах одного прохождения.",
-    .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .icon = { .image = img::jump_nika::xxx_icon, .focus = { 0.5f, 0.45f }, .zoom = 1.1f },   // Yara, Kuni and Nika: faces and bare shoulders
     .hint = "(скрытое достижение)",
 };
 

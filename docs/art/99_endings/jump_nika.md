@@ -491,3 +491,16 @@ in the middle of a morning beat read as another day (w1 I#10).
 - avoid: 0.109 0.015 0.672 0.985
 - screen: 0.1800 0.1440 0.5166 1.0345
 - prompt: the same as the first image. The phone is a modern iPhone 15 Pro: a small black pill-shaped Dynamic Island at the top centre of the screen (NOT a notch), very thin even black bezels, flat dark titanium frame, no logo; the blank screen stays dark. {IPHONE}
+
+## Иконка достижения «xxx»
+
+Автор: «нарисуй Яру, Нику, Куню вместе (только лица, плечи у всех голые, но SFW)». `achievements::XXX` в
+`story/src/story/Achievements.h`; квадрат, чтобы кроп иконки не резал лица.
+
+### xxx_icon
+- gen: ref, 1024x1024
+- world: house
+- refs: docs/characters/kuni/kuni-face.png docs/characters/yara/yara-face.png docs/characters/nika/nika-face.png
+- prompt: {STYLE} A cheerful square anime group portrait of three young women friends side by side, head and shoulders only, heads close together, all smiling warmly at the viewer, like a friendly photo-booth picture. Centre: the catgirl of the first image (long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, NO maid headband), a little in front, a playful wink. Left: Yara of the second image (21, black hair in a messy high bun with loose strands, dark brown calm eyes, faint freckles, a small smudge of blue paint on her cheek, a straight half-smile). Right: Nika of the third image (a messy shoulder-length dark ash-BROWN choppy bob with blunt ragged bangs, NOT green, grey-green eyes, sharp straight eyebrows, a small silver ring in one ear, a shy half-smile). All three wear off-the-shoulder tops whose necklines are below the bottom edge of the picture, so only their faces, necks and shoulders show; the picture is cropped at the collarbones. Wholesome and modest. Soft warm pink-violet background with a soft bokeh glow, warm light on the faces. All three faces fully inside the central part of the square, nothing cut at the top. {NOTEXT}
+- purpose: иконка скрытого достижения «xxx» (все три девушки одного прохождения)
+- time: none

@@ -53,5 +53,6 @@ KN_IMAGE(e_nika_pov_after_dark);     // after, the lamp still off
 KN_IMAGE(e_nika_pov_sleep);          // she sleeps on his forearm, the city in the window
 KN_IMAGE(e_nika_phone_ask);          // 🪂 Ника, ALONG: he asks Kuni before the night (hand + phone, no Kuni drawn)
 KN_IMAGE(e_train_earbud);            // 🪂 Ника, ALONG: the move day, one earbud
+KN_IMAGE(xxx_icon);                  // the «xxx» achievement icon: Yara, Nika and Kuni, faces and bare shoulders (Achievements.h)
 
 }   // namespace story::img::jump_nika

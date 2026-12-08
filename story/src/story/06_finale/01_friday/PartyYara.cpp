@@ -4,8 +4,9 @@
 // On the move route (the one-way ticket) she asks too and gets the truth, then the farewell to Barsuk happens right there
 // (c7Farewell, between the balcony and the door; the owner, 2026-12-06: Yara stays on every route). If he went to Moscow she asks about «та, из Москвы» and he answers it himself (Q4 of the ch7 refactor: a deed instead of
 // the old Clash of two numbers). At the door Barsuk slips him two condoms — «так ты спроси хотя бы» — and he asks
-// «…поедешь ко мне?» or walks her to the taxi; her «поеду» only at yara ≥ Thresholds::yaraGoesHome (→ YaraHome, the night
-// in YaraNight.cpp, 🪂 Яра), else «не сегодня»: friends. Both decide: his question, her answer.
+// «…поедешь ко мне?» or walks her to the taxi; her «поеду» only if he went to her gym (gymWithYara, ch7::GymYes: her
+// mornings before her night, the owner 2026-12-09) and at yara ≥ Thresholds::yaraGoesHome (→ YaraHome, the night in
+// YaraNight.cpp, 🪂 Яра), else «не сегодня»: friends. Both decide: his question, her answer.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/06_finale/01_friday/Images.h"
 
@@ -122,7 +123,9 @@ Scene<bool> leave(Ledger& L, bool open) {
     });
     const bool ask = std::holds_alternative<ch7::YaraAsk>(exit);
     co_await papik(Say { .text = ask ? "…поедешь ко мне?" : "до такси провожу.", .at = Point { 0.88f, 0.1f }, .width = 0.2f, .tailAt = Point { 0.75f, 0.2f } });
-    const auto yes = KN_WHY(ask && open && L.bonds.papikBondToYara >= Thresholds::yaraGoesHome);
+    // gymWithYara ← ch7::GymYes «давай. буду в семь» (05_beforeparty/06_homebody/Homebody.cpp yaraOffer): without her
+    // mornings at the gym the Friday stays friendly, «не сегодня» below
+    const auto yes = KN_WHY(ask && open && gymWithYara(L) && L.bonds.papikBondToYara >= Thresholds::yaraGoesHome);
     if (yes) {
         L.apply(ch7::YaraHome {});
         co_await yara(Say { .text = "поеду.", .at = Point { 0.2f, 0.3f }, .tailAt = Point { 0.34f, 0.48f } });
@@ -160,6 +163,7 @@ KN_SANDBOX(c7_party_yara) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .friday = story::ch7::FridayYara {} };
     co_await story::c7PartyYara(L, r);
 }
@@ -169,6 +173,7 @@ KN_SANDBOX(c7_party_yara_moving) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET, .friday = story::ch7::FridayYara {}, .yaraCame = true };
     co_await story::c7PartyYara(L, r);
 }
@@ -178,6 +183,7 @@ KN_SANDBOX(c7_party_yara_moscow) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
+    L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
     L.moments.add(story::Moment::PAPIK_VISITED_NIKA);
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .friday = story::ch7::FridayYara {} };
     co_await story::c7PartyYara(L, r);

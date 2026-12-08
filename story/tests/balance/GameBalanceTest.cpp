@@ -93,6 +93,7 @@ const auto askedYaraHome = took("«…поедешь ко мне?»");          
 // The gates of the outcomes that need several conditions at once, as the story checks them: the funnels of the report
 
 bool talkedToYara(const Playthrough& p) { return p.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA); }
+bool wentToYarasGym(const Playthrough& p) { return p.has(Moment::PAPIK_SAID_YES_TO_YARAS_GYM); }   // her «поеду» needs it (PartyYara.cpp)
 bool visitedNika(const Playthrough& p) { return p.has(Moment::PAPIK_VISITED_NIKA); }
 bool keptPinkHair(const Playthrough& p) { return p.has(Moment::KUNI_KEPT_PINK_HAIR); }
 bool cameToChapter11(const Playthrough& p) { return bool(p.bondsAt("Прыгнуть ещё раз")); }   // 05_beforeparty/01_invitation/Chapter7.cpp
@@ -190,9 +191,10 @@ TEST(GameBalance, XXX) {
 
     // 3. the price of the 3x (the owner): to sleep with three girls is immoral, and the player pays for it with her own
     //    look (the short skirt, the top that bares her belly, no bra). No playthrough with all three nights ever sees it at
-    //    «Утро». Not a hidden gate: the 3x road takes «позвать Яру» (−3) and the one-way ticket (−3), his picks of another
-    //    girl, each shown by her page at the mirror (ch7 KUNI_SELF_PRICE). Her self is at most 10 after her interludes, so at
-    //    most 4 at «Утро» (KN_BALANCE_SEARCH=threeNightsHighSelf KN_BALANCE_CPS=50 climbs to 4)
+    //    «Утро». Not a hidden gate: the 3x road takes «давай» to Yara's gym (−1: her night needs it, gymWithYara), «позвать
+    //    Яру» (−2) and the one-way ticket (−3), his picks of another girl, each shown by her page at the mirror (ch7
+    //    KUNI_SELF_PRICE). Her self is at most 10 after her interludes, so at most 4 at «Утро»
+    //    (KN_BALANCE_SEARCH=threeNightsHighSelf KN_BALANCE_CPS=50 climbs to 4)
     // (on the aimed players: the random sample has no 3x to ask)
     const auto ownLookWithThreeNights = measure(aimedPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
     EXPECT_EQ(ownLookWithThreeNights.count, 0u) << "a 3x playthrough saw her own look at «Утро»";
@@ -202,6 +204,7 @@ TEST(GameBalance, XXX) {
         { "заговорил с Ярой (PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)", talkedToYara },
         { "ночь с Куни (гл. 10, nightOpens)", saw(Night::KUNI) },
         { "Яра позвонила (yaraCall)", passed(KN_THRESHOLD(yaraCall)) },
+        { "«давай» в её качалку (PAPIK_SAID_YES_TO_YARAS_GYM: без неё нет её «поеду»)", wentToYarasGym },
         { "билет к Нике: «одиночество» побеждено после аэрографа (PAPIK_BOUGHT_ONE_WAY_TICKET)", boughtTicket },
         { "ночь с Ярой (пятница, yaraGoesHome)", saw(Night::YARA) },
         { "ночь с Никой (🪂 эпилог)", saw(Night::NIKA) },
@@ -209,8 +212,9 @@ TEST(GameBalance, XXX) {
     EXPECT_EQ(funnel(gates, HUMAN_CPS).back(), honest.count);
     EXPECT_EQ(funnel(gates, AUTOCLICKER_CPS).back(), cheatShare.count);
     EXPECT_FALSE(showedHerOwnLook(cheat.playthrough));
-    // the bound itself: the most her interludes give, less the two picks every ticket 3x road takes (the 💀 3x has her self ≤ −5)
-    constexpr auto threeXPrice = story::ch7::FridayYara::delta.kunisCharacterDevelopment + story::ch7::OneWayTicket::delta.kunisCharacterDevelopment;
+    // the bound itself: the most her interludes give, less the three picks every ticket 3x road takes (the 💀 3x has her self ≤ −5)
+    constexpr auto threeXPrice = story::ch7::GymYes::delta.kunisCharacterDevelopment + story::ch7::FridayYara::delta.kunisCharacterDevelopment +
+                                 story::ch7::OneWayTicket::delta.kunisCharacterDevelopment;
     static_assert(10 + threeXPrice < Thresholds::confidentLookSelf, "the 3x road can reach «Утро» with her own look");
 
     report::section({
@@ -246,8 +250,8 @@ TEST(GameBalance, XXX) {
             report::note("Цена 3x: переспать с тремя девушками аморально, и игрок платит за это её собственным образом "
                          "(короткая юбка, топик с открытым животом, без лифчика). Ни одно прохождение с тремя ночами не видит его "
                          "на «Утре»: у нацеленных игроков с тремя ночами {} из {}, на маршруте 3x её «я» {} при пороге {}. "
-                         "Цена — её реакции: «позвать Яру» −3 и билет к Нике −3 (и «давай» в качалку −2), каждый раз она у "
-                         "зеркала ищет проблему в себе. После интерлюдий её «я» не выше 10, значит, на «Утре» 3x не выше 4 "
+                         "Цена — её реакции: «давай» в качалку Яры −1 (без качалки нет ночи с Ярой), «позвать Яру» −2 и "
+                         "билет к Нике −3, каждый раз она у зеркала ищет проблему в себе. После интерлюдий её «я» не выше 10, значит, на «Утре» 3x не выше 4 "
                          "(поиск KN_BALANCE_SEARCH=threeNightsHighSelf дошёл ровно до 4)."_format(
                              ownLookWithThreeNights.count, ownLookWithThreeNights.of, cheat.playthrough.ledger.bonds.kunisCharacterDevelopment,
                              Thresholds::confidentLookSelf)),
@@ -472,12 +476,13 @@ TEST(GameBalance, YaraInvite) {
 
 TEST(GameBalance, YaraNight) {
     // the night with Yara: «…поедешь ко мне?» — «поеду» at yara ≥ yaraGoesHome (8: a Yara fan gets there with a slip or two),
-    // and only if he did not say on the balcony that he likes Nika (PartyYara.cpp: `ask && open && bond`)
+    // only after her gym (gymWithYara) and if he did not say on the balcony that he likes Nika (PartyYara.cpp: `ask && open && gym && bond`)
     const auto night = measure({ .outcome = saw(Night::YARA) });
     EXPECT_THAT(night.percent(), AllOf(Ge(0.0), Le(0.05)));   // measured 0.005% (1 of 20000): it takes a whole warm road
     const auto amongCame = measure({ .outcome = saw(Night::YARA), .among = passed(KN_THRESHOLD(yaraInvite)) });
     auto gates = yaraInviteGates();
     gates.push_back({ "на балконе не сказал «она мне нравится» про Нику", std::not_fn(saidHeLikesNika) });
+    gates.push_back({ "«давай» в её качалку во вторник (PAPIK_SAID_YES_TO_YARAS_GYM)", wentToYarasGym });
     gates.push_back({ "«…поедешь ко мне?» у двери", askedYaraHome });
     gates.push_back({ "привязанность к Яре ≥ {} (yaraGoesHome)"_format(Thresholds::yaraGoesHome), passed(KN_THRESHOLD(yaraGoesHome)) });
     EXPECT_EQ(funnel(gates).back(), night.count);
@@ -489,8 +494,8 @@ TEST(GameBalance, YaraNight) {
 
     report::section({
         .title = "Ночь с Ярой",
-        .about = "После пятницы с ней: «…поедешь ко мне?» — «поеду» при привязанности ≥ yaraGoesHome, если на балконе он не сказал, "
-                 "что ему нравится Ника. Это конец длинной дороги — воронка ниже.",
+        .about = "После пятницы с ней: «…поедешь ко мне?» — «поеду» при привязанности ≥ yaraGoesHome, если он ходил с ней в "
+                 "качалку («давай. буду в семь») и на балконе не сказал, что ему нравится Ника. Это конец длинной дороги — воронка ниже.",
         .blocks = {
             report::shares({ { "ночь с Ярой", night }, { "ночь с Ярой (среди тех, к кому она пришла)", amongCame } }),
             report::funnel({ .title = "Воронка: что отсекает ночь с Ярой", .gates = gates, .tile = { "ночь с Ярой", night } }),

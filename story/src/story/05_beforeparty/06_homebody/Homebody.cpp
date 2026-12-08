@@ -556,6 +556,7 @@ Scene<> yaraOffer(Ledger& L) {
     co_await sfx("вжж", Point { 0.74f, 0.12f });   // by the top of the phone, off the screen
     screen(screens7::messenger("Яра", thread));
     co_await papik(Say { .text = "В семь утра. Добровольно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.75f }, .width = 0.24f, .tailAt = Point { 0.25f, 1.05f } });
+    // later lines read GymYes via gymWithYara: «Абонемент», the sore Thursday, Yara's «поеду» on the Friday (PartyYara.cpp leave)
     const auto answer = co_await choose<ch7::GymOffer>(L, {
         { .text = AString("«") + gym::YES + "»", .pick = ch7::GymYes {} },
         { .text = AString("«") + gym::NO + "»", .pick = ch7::GymNo {} },

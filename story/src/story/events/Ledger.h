@@ -264,7 +264,7 @@ enum class Moment {
     PAPIK_SKIPPED_BARSUKS_PARTY,                        // ch7 Friday: «не приду» — no party in this playthrough at all
     PAPIK_AND_YARA_WENT_HOME,                           // ch7 Friday: «…поедешь ко мне?» — «поеду» (→ 🪂 Яра)
     PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP,              // «Абонемент» (05_beforeparty/07_gym): paid six months ahead at Yara's gym («одиночество» quotes it)
-    PAPIK_SAID_YES_TO_YARAS_GYM,                        // ch12 Tuesday night: «давай. буду в семь» to Yara's offer (→ «Абонемент», the Thursday gym)
+    PAPIK_SAID_YES_TO_YARAS_GYM,                        // ch12 Tuesday night: «давай. буду в семь» to Yara's offer (→ «Абонемент», the Thursday gym, Yara's «поеду» on the Friday)
     // line continuity (the author, 2026-12-08): facts a later line leans on (KN_RECALLS)
     PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE,              // ch7 the paint shop Saturday («Куня дома»), ch8 the circle; on every route the edge day (her «опять уходишь?»)
     KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED,      // ch1 «Имя»: the tea (his «Опять две ложки и не размешан» the next morning)

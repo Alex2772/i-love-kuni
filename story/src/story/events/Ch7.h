@@ -77,7 +77,8 @@ inline bool yaraCalls(const Ledger& L) {
 }
 
 /// «Абонемент» (05_beforeparty/07_gym) and the sore Thursday morning: only if he said yes to her offer (ch7::GymYes). Her offer
-/// is a question he may turn down (owner, 2026-12-06: nobody is taken to the gym without being asked).
+/// is a question he may turn down (owner, 2026-12-06: nobody is taken to the gym without being asked). Also a condition of
+/// Yara's «поеду» on the Friday (06_finale/01_friday/PartyYara.cpp leave; the owner, 2026-12-09): her mornings first.
 inline bool gymWithYara(const Ledger& L) { return L.moments.has(Moment::PAPIK_SAID_YES_TO_YARAS_GYM); }
 
 /// 7.4: Irina quits if he gave her a reason (ch4 «к тридцати…» answered honestly or written down; ch5 «Пять минут» sat
@@ -91,11 +92,13 @@ inline bool irinaQuits(const Ledger& L) {
 namespace ch7 {
 
 // KUNI_SELF_PRICE (the owner, 2026-12-08, «xxx»): three of Papik's picks move HER field, the only ones in his chapters
-// (Pov.EventDeltasMoveOnlyTheFieldsOfTheirOwnPov lists them): GymYes −2, FridayYara −3, OneWayTicket −3. Each time he
+// (Pov.EventDeltasMoveOnlyTheFieldsOfTheirOwnPov lists them): GymYes −1, FridayYara −2, OneWayTicket −3. Each time he
 // picks not her, the catgirl with the whiskers, the ears, the figure he wrote himself, and she looks for the fault in
 // herself: «любой человек на её месте снизит уверенность в себе, причём довольно сильно, от близкого человека». Each is
-// shown by a page of hers. The 3x road takes FridayYara and OneWayTicket (−6), so her self at «Утро» is at most 10 − 6 = 4,
-// under Thresholds::confidentLookSelf: the 3x never sees her own look, by the story, without a hidden gate (GameBalance.XXX).
+// shown by a page of hers. The 3x road takes all three (Yara's night needs the gym, gymWithYara), −6, so her self
+// at «Утро» is at most 10 − 6 = 4, under Thresholds::confidentLookSelf: the 3x never sees her own look, by the story,
+// without a hidden gate (GameBalance.XXX). Softened from −2/−3/−3 (the owner, 2026-12-09: «ослабь минусы Куне»): the
+// gym alone barely costs the one who stays Yara's friend and chooses Kuni, the honest Kuni+Yara road pays −3, not −5.
 
 // 7.1 the first evening after the invitation (Barsuk: «тусич у нас в пятницу, через две недели»): nobody asks «с кем» yet.
 // A film with her, or 🖼 «Камори» (closes the kamori_loop hole): the portrait instead of people. After «хватит» it is the
@@ -142,8 +145,10 @@ using BackHome = std::variant<BackHonest, BackSorry>;
 // Tuesday night, chapter 12 (06_homebody, only yaraOffersGym): her chat asks whether he comes to her gym tomorrow at 7
 struct GymYes {   // «давай. буду в семь»: he says yes to the world and to her (author 2026-12-06), the alarm he sets himself,
                   // «Абонемент» and the sore Thursday morning. Kuni sees him off at six to another girl's mornings and looks
-                  // for the fault in herself (KUNI_SELF_PRICE above; her mirror: 07_gym/Gym.cpp kuniMirror)
-    static constexpr Delta delta { .kunisCharacterDevelopment = -2, .papikBondToYara = +1, .papikOpenToWorld = +1 };
+                  // for the fault in herself (KUNI_SELF_PRICE above; her mirror: 07_gym/Gym.cpp kuniMirror).
+                  // Later lines read it via gymWithYara: «Абонемент», the sore Thursday, and Yara's «поеду» on the Friday
+                  // (06_finale/01_friday/PartyYara.cpp leave): her mornings come before her night
+    static constexpr Delta delta { .kunisCharacterDevelopment = -1, .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_SAID_YES_TO_YARAS_GYM;
 };
 struct GymNo {   // «не, качалка — это не моё…»: she takes it lightly («честно — это я ценю»); his mornings stay his and Kuni's
@@ -301,7 +306,7 @@ struct FridayWithKuni {   // «пошли вместе» (the phone in his hand,
 };
 struct FridayYara {     // «позвать Яру» (only after her call, YaraCalled): she answers herself, YaraComes / YaraBusy. He tells
                         // Kuni first, and she hears «not you» (KUNI_SELF_PRICE; her mirror in 06_finale/01_friday/Friday.cpp)
-    static constexpr Delta delta { .kunisCharacterDevelopment = -3 };
+    static constexpr Delta delta { .kunisCharacterDevelopment = -2 };
 };
 struct FridayAlone {    // «схожу один. телефон оставлю дома»
     static constexpr Delta delta { .papikOpenToWorld = +1 };
@@ -319,7 +324,7 @@ struct PartyAttended {   // at the door of any party: the fact events/OneParty.c
     static constexpr bool party = true;
 };
 // the end of the party with Yara: he asks, or walks her to the taxi
-struct YaraAsk {};    // «…поедешь ко мне?» — her «поеду» only at yara ≥ Thresholds::yaraGoesHome, else «не сегодня»: friends
+struct YaraAsk {};    // «…поедешь ко мне?» — her «поеду» only after the gym (gymWithYara) and at yara ≥ Thresholds::yaraGoesHome, else «не сегодня»: friends
 struct YaraWalk {};   // «до такси провожу»
 using YaraExit = std::variant<YaraAsk, YaraWalk>;
 struct YaraHome {   // both said yes (→ the night, 🪂 Яра)

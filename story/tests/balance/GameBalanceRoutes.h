@@ -8,9 +8,9 @@
 
 namespace balance {
 
-/// All three intimate scenes (Kuni, Yara, Nika) with the autoclicker: the workshop with Yara, the guest trip to Nika, both
-/// fears beaten («одиночество» after the airbrush needs ~37 clicks a second), the Friday with Yara and her night, «мне надо
-/// идти» → 🪂 Ника. KN_BALANCE_SEARCH=threeNights KN_BALANCE_CPS=50.
+/// All three intimate scenes (Kuni, Yara, Nika) with the autoclicker: the workshop with Yara, her gym (her night needs it),
+/// the guest trip to Nika, both fears beaten («одиночество» after the airbrush needs ~37 clicks a second), the Friday with
+/// Yara and her night, «мне надо идти» → 🪂 Ника. KN_BALANCE_SEARCH=threeNights KN_BALANCE_CPS=50.
 inline const Route ROUTE_THREE_NIGHTS = {
     "«Это камин. Не обольщайся.»",
     "«Оставайся, но не горничной.»",
@@ -71,7 +71,7 @@ inline const Route ROUTE_THREE_NIGHTS = {
     "(к мольберту у окна) «сначала дорисую»",
     "(заблокировать)",
     "«никто»",
-    "«не, качалка — это не моё. спасибо, что позвала»",
+    "«давай. буду в семь»",
     "«не знаю пока, куда прыгать»",
     "⚔ переезд: победа → «Я ТЕБЯ УЕЕЕБУ!!»",
     "⚔ одиночество: победа",
@@ -219,7 +219,7 @@ inline const Route ROUTE_TWO_NIGHTS_HONEST = {
 };
 
 /// An honest 3x through the 💀 exit: Kuni's night, then Yara's, her self down to the 💀 at the Friday (the gym and «позвать
-/// Яру» took 5 of it, ch7 KUNI_SELF_PRICE; −8 there), no grief over her and Nika close, so the 💀 morning after Yara's night
+/// Яру» took 3 of it, ch7 KUNI_SELF_PRICE; −6 there), no grief over her and Nika close, so the 💀 morning after Yara's night
 /// goes on to 🪂 Ника (EpilogueSkull.cpp → epilogueNikaCore) with Nika's night in it. Left open on purpose: the owner
 /// handles what happens after Kuni's death himself (2026-12-08); GameBalance.XXX is red on it until then.
 /// KN_BALANCE_SEARCH=threeNightsSkull KN_BALANCE_SEED=2 (KN_BALANCE_FROM=ROUTE_TWO_NIGHTS_HONEST of before).

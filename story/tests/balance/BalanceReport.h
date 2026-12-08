@@ -1,9 +1,14 @@
 // out/game_balance.html: what the balance tests (GameBalanceTest.cpp) measured, for the author to read the routes of the
-// game without playing them all. Each test adds a section; the file is written again after every section, so it is whole
-// whichever tests ran. Self-contained: inline CSS and SVG.
+// game without playing them all. Each test writes its section to its own fragment, out/game_balance/<Test>.html, and the
+// page is assembled again from all the fragments on disk: the suite runs in several processes (infra/TestMain.cpp), and a
+// filtered run has only some of the tests, so no process knows every section. Self-contained: inline CSS and SVG.
 #pragma once
 
 #include "Balance.h"
+
+#include <AUI/IO/APath.h>
+
+#include <ctime>
 
 namespace balance::report {
 
@@ -58,5 +63,26 @@ Html broken(const Sample& sample);
 
 /// A paragraph of plain text.
 Html note(AStringView text);
+
+/// The page from its fragments; GameBalance tests go through section(), this is the machinery, open for its own test.
+namespace page {
+
+/// The fragment of the sample at the head of the page, written by every process that wrote a section.
+constexpr AStringView SAMPLE = "_sample";
+
+/// Writes `<dir>/<name>.html` atomically: a temp file, then a rename, so another process reads it whole or not at all.
+void writeFragment(const APath& dir, AStringView name, AStringView html);
+
+/// The page: the sample, then a section per test in `tests`' order from its fragment, «ещё не запускался» without one,
+/// the date of the run on a fragment older than `binaryTime`. Removes the fragments of tests no longer in `tests`.
+struct Page {
+    APath dir;
+    AString suite;
+    AVector<AString> tests;
+    std::time_t binaryTime = 0;
+};
+Html assemble(const Page& page);
+
+}   // namespace page
 
 }   // namespace balance::report

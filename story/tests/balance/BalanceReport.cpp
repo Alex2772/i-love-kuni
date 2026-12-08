@@ -1,12 +1,15 @@
 #include "BalanceReport.h"
 
+#include <AUI/IO/AFileInputStream.h>
 #include <AUI/IO/AFileOutputStream.h>
 #include <AUI/IO/APath.h>
+#include <AUI/Platform/AProcess.h>
 #include <AUI/Traits/strings.h>
 
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <chrono>
 #include <iostream>
 #include <limits>
 #include <map>
@@ -307,16 +310,6 @@ Html summary() {
     return h + "</section>";
 }
 
-/// The sections written so far, by test, in the order the tests ran.
-struct Sections {
-    std::mutex mutex;
-    AVector<std::pair<AString, Html>> list;
-};
-Sections& sections() {
-    static Sections s;
-    return s;
-}
-
 APath repoRoot() {
     for (auto p = APath::workingDir();; p = p.parent()) {
         if ((p / "docs").isDirectoryExists() && (p / "story" / "src").isDirectoryExists()) return p;
@@ -324,36 +317,86 @@ APath repoRoot() {
     }
 }
 
-void write() {
-    const auto html = [] {
-        std::unique_lock lock(sections().mutex);
-        Html out = "<!DOCTYPE html><html lang=ru><head><meta charset=utf-8><title>Баланс игры</title><style>" + AString(STYLE) +
-                   "</style></head><body><main><h1>Баланс игры: маршруты в цифрах</h1><p class=test>story/tests/balance/GameBalanceTest.cpp</p>";
-        out += summary();
-        for (const auto& [test, section] : sections().list) out += section;
-        return out + "</main></body></html>\n";
-    }();
-    const auto dir = repoRoot() / "out";
-    dir.makeDirs();
-    AFileOutputStream(dir / "game_balance.html") << html.toStdString();
+/// The tests that have a section: the running test's neighbours, its suite in its file, in the order they are declared.
+AVector<AString> testsOfThisFile(const ::testing::TestInfo& current) {
+    AVector<AString> out;
+    const auto& unit = *::testing::UnitTest::GetInstance();
+    for (int s = 0; s < unit.total_test_suite_count(); ++s) {
+        const auto& suite = *unit.GetTestSuite(s);
+        if (AStringView(suite.name()) != current.test_suite_name()) continue;
+        for (int t = 0; t < suite.total_test_count(); ++t) {
+            const auto& test = *suite.GetTestInfo(t);
+            if (AStringView(test.file()) == current.file()) out.push_back(test.name());
+        }
+    }
+    return out;
 }
+
+/// Writes a file through a temp file and a rename.
+void writeAtomically(const APath& file, AStringView text) {
+    const auto temp = file.parent() / ".{}.{}.tmp"_format(file.filename(), AProcess::self()->getPid());
+    AFileOutputStream(temp) << AString(text).toStdString();
+    APath::move(temp, file);
+}
+
+AString readFile(const APath& file) { return AString::fromUtf8(AByteBuffer::fromStream(AFileInputStream(file))); }
+
+AString dateOf(std::time_t t) { return "{:%Y-%m-%d %H:%M} UTC"_format(std::chrono::floor<std::chrono::minutes>(std::chrono::system_clock::from_time_t(t))); }
 
 }   // namespace
 
+void page::writeFragment(const APath& dir, AStringView name, AStringView html) {
+    dir.makeDirs();
+    writeAtomically(dir / "{}.html"_format(name), html);
+}
+
+Html page::assemble(const Page& page) {
+    const auto fragment = [&](AStringView name) { return page.dir / "{}.html"_format(name); };
+    for (const auto& file : page.dir.listDir(AFileListFlags::REGULAR_FILES)) {
+        const auto name = file.filenameWithoutExtension();
+        if (file.extension() != "html" || name == SAMPLE || page.tests.contains(name)) continue;
+        file.removeFile();   // a test that is gone
+    }
+    Html out = "<!DOCTYPE html><html lang=ru><head><meta charset=utf-8><title>Баланс игры</title><style>" + AString(STYLE) +
+               "</style></head><body><main><h1>Баланс игры: маршруты в цифрах</h1><p class=test>story/tests/balance/GameBalanceTest.cpp</p>";
+    if (const auto sample = fragment(SAMPLE); sample.isRegularFileExists()) {
+        out += readFile(sample);
+    }
+    for (const auto& test : page.tests) {
+        const auto file = fragment(test);
+        if (!file.isRegularFileExists()) {
+            out += "<section id='{0}'><p class=test>TEST({1}, {0})</p>{2}</section>"_format(escape(test), escape(page.suite), note("ещё не запускался"));
+            continue;
+        }
+        if (const auto time = file.fileModifyTime(); time < page.binaryTime) {
+            out += "<p class=test>из прогона {}, до последней сборки:</p>"_format(dateOf(time));
+        }
+        out += readFile(file);
+    }
+    return out + "</main></body></html>\n";
+}
+
 void section(Section s) {
-    const auto* test = ::testing::UnitTest::GetInstance()->current_test_info();
-    const AString name = test->name();
+    const auto& test = *::testing::UnitTest::GetInstance()->current_test_info();
+    const AString name = test.name();
     Html html = "<section id='{0}'><p class=test>TEST({1}, {0})</p><h2>{2}</h2><p class=about>{3}</p>"_format(
-        escape(name), escape(test->test_suite_name()), escape(s.title), escape(s.about));
+        escape(name), escape(test.test_suite_name()), escape(s.title), escape(s.about));
     for (auto& b : s.blocks) html += b;
     html += "</section>";
-    {
-        std::unique_lock lock(sections().mutex);
-        auto& list = sections().list;
-        std::erase_if(list, [&](const auto& section) { return section.first == name; });
-        list.emplace_back(name, std::move(html));
-    }
-    write();
+
+    static std::mutex mutex;   // the fragments and the page, if tests ever run on threads
+    std::unique_lock lock(mutex);
+    const auto out = repoRoot() / "out";
+    const auto dir = out / "game_balance";
+    page::writeFragment(dir, name, html);
+    static std::once_flag sample;
+    std::call_once(sample, [&] { page::writeFragment(dir, page::SAMPLE, summary()); });
+    writeAtomically(out / "game_balance.html", page::assemble({
+        .dir = dir,
+        .suite = test.test_suite_name(),
+        .tests = testsOfThisFile(test),
+        .binaryTime = AProcess::self()->getPathToExecutable().fileModifyTime(),
+    }));
 }
 
 Html shares(AVector<Tile> tiles) {

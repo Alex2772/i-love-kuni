@@ -18195,6 +18195,38 @@ en told her. long ago.
 ru Всё на месте. Она помнит каждое.
 en It's all there. She remembers every one.
 
+@ 05_beforeparty/01_invitation/Evening.cpp:36 kuni
+ru как скажете.
+en as you say.
+
+@ 05_beforeparty/01_invitation/Film.cpp:24 kuni
+ru я посмотрю то же, что и вы.
+en i'll watch the same as you.
+
+@ 05_beforeparty/01_invitation/Film.cpp:28 kuni
+ru хорошо. космос — интересно.
+en alright. space is interesting.
+
+@ 05_beforeparty/01_invitation/Evening.cpp:49 kuni
+ru хорошо. дорисовывайте.
+en okay. finish your drawing.
+
+@ 05_beforeparty/01_invitation/Evening.cpp:78 kuni
+ru вы закончили?
+en are you done?
+
+@ 05_beforeparty/01_invitation/Evening.cpp:79 papik
+ru закончил
+en done
+
+@ 05_beforeparty/01_invitation/Portrait.cpp:39 kuni
+ru я здесь.
+en i'm here.
+
+@ 05_beforeparty/01_invitation/Portrait.cpp:40 kuni
+ru если что.
+en if needed.
+
 @ 06_finale/01_friday/Farewell.cpp:20 barsuk
 ru так. в следующую пятницу все.
 en so. everyone next friday.

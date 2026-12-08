@@ -26,7 +26,7 @@ inline bool toldMumHerName(const Ledger& L) { return L.moments.has(Moment::PAPIK
 kn::Scene<> c7FourCouples(Ledger& L);                                           // 7.1 + the ■■■■ of the chapter
 kn::Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4, const Ch5Result& ch5);          // 7.1 ⭐ the film / 🖼 portrait loop (→ the film after «хватит»)
 kn::Scene<> c7Portrait(const Ledger& L, int streak);                                             // 🖼 he paints Kamori again
-kn::Scene<> c7Film();                                                          // 7.1 the film at home tonight
+kn::Scene<> c7Film(const Ledger& L);                                           // 7.1 the film at home tonight (fading: on «вы», card 31)
 kn::Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit);   // 7.4 Irina's video call (she smokes on her balcony; she doesn't); → the hood said out loud (chapter 13 pays it off)
 kn::Scene<ch7::YaraLife> c7YaraGarage(Ledger& L);                                  // 7.5 Yara's call about Valera's garage (her airbrush workshop) (workshop + talked to her)
 kn::Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, bool tips = false, bool gift = false);   // tips: ch5 «ты же трейдер» — тикеры; gift: her perfume came in ch5   // 7.6 ⭐ «1% в день»

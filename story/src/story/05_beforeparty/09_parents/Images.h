@@ -16,6 +16,8 @@ KN_IMAGE(podezd);              // Irina at the parents' block with a cake
 KN_IMAGE(irina_look);          // «похудел, по роже видно»
 KN_IMAGE(hall_slippers);       // mum's hands with the slippers
 KN_IMAGE(hall_side_by_side);   // he and Irina side by side: «одно лицо!»
+KN_IMAGE(hall_slizal);         // Irina pokes his shaved temple: «это он у меня слизал!»
+KN_IMAGE(hall_braid);          // mum holds up the braid: «одна с косой, другой без»
 KN_IMAGE(table);               // the kitchen table, the parents' hands at the edges
 KN_IMAGE(papik_table);         // his face at the table
 KN_IMAGE(irina_table);         // her smirk behind the cup

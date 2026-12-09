@@ -124,6 +124,31 @@ Gemini андеркат не переворачивает (два прохода
 - avoid: 0.33 0.12 0.16 0.28; 0.53 0.18 0.16 0.28
 - time: evening
 
+### hall_slizal
+«это он у меня слизал!» / «я первый был»: сестра тычет пальцем ему в бритый висок, он ухмыляется. Свой кадр, чтобы
+три панели подряд не были одним артом (автор, 2026-12-09).
+- purpose: «это он у меня слизал!» / «я первый был»: спор, у кого причёска раньше
+- needs: hall_side_by_side
+- gen: edit hall_side_by_side
+- world: irl
+- refs: docs/characters/irina/irina-face.png
+- prompt: {EDIT_STYLE} A closer shot of the same two people in the same hallway and light: their heads and shoulders fill the frame, the mother's hands are out of the frame. The young woman turned towards the young man, indignant and smug, her index finger pointing at his shaved temple, almost poking it; her braid over her shoulder. He looks down at her sideways with a cocky lopsided grin, chin up. Keep both faces, hairstyles (his shaved side next to her, her shaved temple and braid), clothes and the warm light exactly as in the first image. Exactly two people. {HANDS} {NOTEXT}
+- avoid: 0.10 0.10 0.30 0.50; 0.55 0.10 0.30 0.50
+- time: evening
+
+### hall_braid
+«одна с косой, другой без — вот и вся разница»: реакция на мамину реплику из-за кадра: Ирина закатывает глаза,
+он прыскает; коса у неё через плечо видна. Правка `hall_slizal` (крупный план уже там); мамину руку с косой gemini
+рисует то второй косой, то петлёй, то рукой у горла (три прохода), поэтому руки нет.
+- purpose: «одна с косой, другой без»: мамина реплика из-за кадра, их реакция; коса видна
+- needs: hall_slizal
+- gen: edit hall_slizal
+- world: irl
+- refs: docs/characters/irina/irina-face.png
+- prompt: {EDIT_STYLE} The same close-up, the same two people, hallway and light. Changes only: the young woman's pointing hand is lowered, out of the frame; she rolls her eyes up and to the side, embarrassed, cheeks pink, lips pressed; her one long braid hangs over her shoulder down her chest, clearly visible. The young man snorts with laughter, eyes squeezed shut, a wide grin. Keep both faces, hairstyles, clothes and light exactly as they are. Exactly two people, no other hands. {HANDS} {NOTEXT}
+- avoid: 0.10 0.10 0.30 0.50; 0.55 0.10 0.30 0.50
+- time: evening
+
 ### table_e1
 Опорный кадр ужина: они друг напротив друга, руки родителей входят с краёв.
 - purpose: кухня родителей: стол, он и Ирина; мама (руки с тарелкой) и папа (газета, руки) без лиц

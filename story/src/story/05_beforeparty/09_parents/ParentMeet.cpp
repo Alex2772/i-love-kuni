@@ -142,11 +142,11 @@ Scene<> parentsArrive(const Ch7Result& ch7) {
     co_await dad(Say { .text = "и обкорнались одинаково. висок бритый — как под копирку.", .at = Point { 0.82f, 0.78f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.9f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::parents::hall_side_by_side, .focus = { 0.5f, 0.3f }, .zoom = 1.6f });
-    co_await irina(Say { .text = "это он у меня слизал.", .at = Point { 0.86f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.7f, 0.55f } });
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::parents::hall_slizal, .focus = { 0.5f, 0.4f } });
+    co_await irina(Say { .text = "это он у меня слизал.", .at = Point { 0.93f, 0.3f }, .width = 0.16f, .tailAt = Point { 0.8f, 0.62f } });
     co_await papik(Say { .text = "я первый был.", .at = Point { 0.12f, 0.5f }, .width = 0.18f, .tailAt = Point { 0.28f, 0.55f } });
-    panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::parents::hall_side_by_side, .focus = { 0.45f, 0.3f }, .zoom = 1.2f });
-    co_await mom(Say { .text = "одна с косой, другой без — вот и вся разница.", .at = Point { 0.85f, 0.2f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.35f } });
+    panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::parents::hall_braid, .focus = { 0.5f, 0.6f } });
+    co_await mom(Say { .text = "одна с косой, другой без — вот и вся разница.", .at = Point { 0.885f, 0.4f }, .width = 0.23f, .tailAt = Point { 1.05f, 0.25f } });
     co_await papik(Say { .text = "привет, мам.", .at = Point { 0.25f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
     co_await mom(Say { .text = "ой, какой худой…", .at = Point { 0.2f, 0.82f }, .tailAt = Point { 0.95f, 0.7f } });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::parents::table, .focus = { 0.5f, 0.45f } });

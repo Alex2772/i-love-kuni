@@ -544,6 +544,44 @@ Moscow 🪂, the embankment in the evening (author 2026-12-03: «момент г
 - nika: 0.45 0.55
 - papik: 0.68 0.35
 
+### guest_night_glow
+7.8 гостевая ночь, «спишь?» (A1, 2026-12-09): тот же кадр, что nika_room_guest_night; на кровати у его свободной руки
+загорелся телефон, холодный свет снизу на руку; он скосил глаза на экран, Ника спит у него на плече.
+- purpose: ночью пишет Куня, а рядом спит Ника
+- has: nika_room_guest_night (она на плече), его телефон (iPhone)
+- gen: edit nika_room_guest_night
+- refs: docs/props/iphone/iphone-back.webp
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} The film is over: the laptop screen on the chair is now dark. On the blanket beside the young man's free right hand lies his phone ({IPHONE}), face up, and its screen has just lit up: a small cold white rectangle of light, the brightest thing in the dark room, throwing a faint cold glow on his fingers and his jeans. He has not moved his body, but his eyes are turned down to the phone. Nika stays exactly as she is, asleep on his shoulder. Keep the room, the lamp, the window, both people's clothes, poses and the composition exactly as they are. {BLANKSCREEN} {NOTEXT}
+- shows: она спит у него на плече; телефон горит на кровати у его руки
+- avoid: 0.02 0.02 0.30 0.25
+- nika: 0.65 0.34
+- papik: 0.77 0.22
+
+### guest_night_phone
+7.8 гостевая ночь, «спишь?»: его рука с телефоном крупно, экран — движок; у края кадра её волосы и зелёный худи на его плече.
+- purpose: «Kuni~: спишь?»
+- has: guest_night_glow
+- gen: ref, 1024x920
+- world: irl
+- time: night
+- refs: guest_night_glow docs/props/iphone/iphone-back.webp docs/characters/owner/papik-trip.png docs/characters/nika/nika-face.png
+- prompt: {IRL7} {KAWAII7} Continue the scene of the first image, the same dark room at night: a close-up of his right hand (a dark sleeve rolled to the elbow) holding his phone ({IPHONE}) low against his chest, screen towards the viewer, large in the frame; his fingers are BEHIND the phone and only his thumb rests on the side edge, so the WHOLE screen is free, no finger on it; the screen is the only bright thing and lights his fingers in cold white. In the top left corner, small and soft, out of focus, a bit of the messy DARK ASH-BROWN hair (warm dark brown, NOT grey, NOT silver) of the young woman asleep on his shoulder and a bit of her dark-green hoodie; the phone is held upright, not tilted. Behind, darkness and the faint warm light of the desk lamp. {BLANKSCREEN} {HANDS} {NOTEXT}
+- shows: его телефон крупно в темноте; её волосы у края
+- screen: 0.385 0.095 0.325 0.8 0
+
+### guest_night_face_down
+7.8 гостевая ночь, «спишь?» без ответа: его рука кладёт телефон экраном вниз на одеяло, свет экрана гаснет под ним.
+- purpose: он не отвечает
+- has: guest_night_phone
+- gen: ref, 1216x552
+- world: irl
+- time: night
+- refs: guest_night_phone guest_night_glow docs/props/iphone/iphone-back.webp
+- prompt: {IRL7} {KAWAII7} Continue the scene of the first image, the same dark room at night: a close-up of his right hand (a dark sleeve rolled to the elbow) pressing his phone ({IPHONE}) FACE DOWN onto the grey blanket of the bed: we see the back of the phone with the triple camera, and only a thin cold rim of light leaks out from under its edges onto the blanket. Beside it, the knee of his dark grey jeans. Dark, quiet, only the warm lamp far away. {HANDS} {NOTEXT}
+- shows: телефон экраном вниз на одеяле
+
 ### nika_room_guest_morning_v0
 7.8 второй день: он проснулся там же, сидя, кто-то накинул на него плед; она в дверях с двумя кружками.
 - purpose: утро второго дня, уставшие оба, быт
@@ -2177,6 +2215,71 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - time: night
 - prompt: Anime manga panel, soft painterly colouring: a single white candle in a small brass holder burning in complete darkness, a warm glow around it, a thin trail of smoke, nothing else visible. No text.
 - shows: одна свеча в темноте
+
+### k_alone_night_send
+7.8б Куня одна, ночь, «спишь?» (A1, 2026-12-09): тот же кадр, что k_alone_send, но ночью в её комнате: одна свеча,
+экран светит ей в лицо снизу, палец над «отправить» (экран — движок).
+- purpose: «спишь?» уходит
+- has: k_alone_night_bed (её комната, свеча), k_alone_send (телефон снизу)
+- gen: edit k_alone_send
+- refs: k_alone_night_bed
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Make it night in the girl's own bedroom of the second image: the blurred background behind the phone is now her dark room with only one small candle on the bedside table and the black doorway, no fireplace; the cold light of the phone screen lights her blurred face and hands from below. Keep the phone, its blank screen, its place and size, her hands and her thumb exactly as they are. {BLANKSCREEN} {NOTEXT}
+- shows: телефон в её руках ночью, палец над кнопкой
+- screen: 0.338 0.1 0.28 0.68 -5
+- kuni: 0.50 0.40
+
+### k_alone_night_send_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
+- gen: edit k_alone_night_send
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- screen: 0.338 0.1 0.28 0.68 -5
+- kuni: 0.50 0.40
+
+### k_alone_night_wait
+7.8б Куня одна, ночь, ответа нет: лежит на боку на кровати, телефон на подушке перед лицом, экран тёмный; смотрит на него.
+- purpose: «спишь?» без ответа
+- has: k_alone_night_bed (комната, свеча, подушка), k_alone_night_send (телефон)
+- gen: ref, 1216x640
+- world: house
+- time: night
+- refs: k_alone_night_bed docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/props/iphone/iphone-back.webp
+- prompt: New panel for the same anime manga. {STYLE} The same dark bedroom of the first image at night, one candle on the bedside table. {KUNI} (second image, third for the face) lies on her side on the bed, curled up, hugging the same white pillow, her cheek on the bedspread; right in front of her face lies her phone ({IPHONE}) with a completely BLACK, dark screen. She stares at the black screen, waiting: a sad, lonely face, NO smile, no blush, her lips pressed together, her ears drooping down, her tail lying still. Through the half-open door behind, the corridor is pitch black. No other people, no cat. {NOTEXT}
+- shows: она лежит у тёмного экрана, ждёт
+- avoid: 0.0 0.0 1.0 0.22
+- kuni: 0.38 0.68
+
+### k_alone_night_wait_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
+- gen: edit k_alone_night_wait
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- kuni: 0.38 0.68
+
+### k_alone_night_glow
+7.8б Куня одна, ночь, он ответил: тот же кадр, что k_alone_night_wait, но экран горит, свет на её лице, она прячет
+улыбку в подушку, хвост поднят.
+- purpose: «…не сплю.» — ответил
+- has: k_alone_night_wait
+- gen: edit k_alone_night_wait
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} The phone screen in front of her face is now lit, a soft cold white glow on her face and hands; she has just read something on it and hides a small happy smile in the pillow, her cheeks faintly pink, her ears up, the tip of her tail lifted and curled. Keep the room, the candle, the door, her pose, the pillow, the phone's place and the composition exactly as they are. {BLANKSCREEN} {NOTEXT}
+- shows: экран горит, она прячет улыбку в подушку
+- avoid: 0.0 0.0 1.0 0.22
+- kuni: 0.38 0.68
+
+### k_alone_night_glow_pink
+After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
+- gen: edit k_alone_night_glow
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- kuni: 0.38 0.68
 
 ### k_alone_kitchen_table
 7.8б Куня одна, второй день: кухонный стол, телефон в руке, слегка улыбается (автор 2026-12-04, раскадровка «Поездка к Нике»).

@@ -100,6 +100,9 @@ KN_IMAGE(film_nod2);
 KN_IMAGE(film_nod3);
 KN_IMAGE(film_freeze);
 KN_IMAGE(night_chair_look);
+KN_IMAGE(guest_night_glow);        // 7.8 «спишь?»: his phone lights up on the bed, she asleep on his shoulder
+KN_IMAGE(guest_night_phone);       // 7.8 «Kuni~: спишь?» on his screen in the dark
+KN_IMAGE(guest_night_face_down);   // 7.8 no answer: the phone face down on the blanket
 KN_IMAGE(guest_wake_wide);
 KN_IMAGE(guest_wake_eye);
 KN_IMAGE(guest_door);
@@ -149,6 +152,9 @@ KN_IMAGE(k_alone_sent);
 KN_IMAGE(k_alone_night_bed);
 KN_IMAGE(k_alone_night_face);
 KN_IMAGE(k_alone_night_dark);
+KN_IMAGE(k_alone_night_send);   // «спишь?» goes
+KN_IMAGE(k_alone_night_wait);   // no answer: by the dark screen
+KN_IMAGE(k_alone_night_glow);   // «…не сплю.»: the screen lit, the smile in the pillow
 KN_IMAGE(k_alone_candle);
 KN_IMAGE(k_alone_kitchen_table);
 KN_IMAGE(k_alone_phone_chat);
@@ -192,6 +198,9 @@ KN_IMAGE(k_alone_send_pink);
 KN_IMAGE(k_alone_sent_pink);
 KN_IMAGE(k_alone_night_bed_pink);
 KN_IMAGE(k_alone_night_face_pink);
+KN_IMAGE(k_alone_night_send_pink);
+KN_IMAGE(k_alone_night_wait_pink);
+KN_IMAGE(k_alone_night_glow_pink);
 KN_IMAGE(k_alone_kitchen_table_pink);
 KN_IMAGE(k_alone_smile_pink);
 KN_IMAGE(mansion_return_pink);

@@ -7,6 +7,7 @@
 // VDNKh; the bench at dusk, her «нет»; the station, the night train, and home to Kuni in both worlds: «Ника спросила, кто
 // я. Что ты ответил?». Between his scenes, Kuni alone in the mansion (author 2026-12-04): the seams of her world, a model
 // told to feel, the weight of feelings nobody sees, and the people who draw her. Her monologue is hers (kuni_proxy).
+// At night she asks him «спишь?» (ch7::NightText): answered or left face down, she brings it up when he comes home.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
@@ -223,21 +224,75 @@ Scene<> guestNight() {
 }
 
 /// Kuni alone at night while he sleeps at Nika's: the main question — does a feeling weigh anything if nobody sees it?
-/// Not «нет чата — нет меня»: her feelings matter when she is there for someone. And when there is nobody?
-Scene<> kuniNight() {
+/// Not «нет чата — нет меня»: her feelings matter when she is there for someone. And when there is nobody? So she asks
+/// him (A1, 2026-12-09): one word, «спишь?», and the page turn lands it on his phone.
+Scene<> kuniNightText() {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_night_bed, .focus = { 0.5f, 0.45f } });
     co_await kuni(Say { .text = "Никто не смотрит. Небось спит у неё под фильм, гад.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4398f, 0.2f }, .width = 0.34f, .tailAt = Point { 0.675f, 0.275f } });
     co_await kuni(Say { .text = "Я есть. Формально. Процесс крутится, логи пишутся.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.72f }, .join = true, .width = 0.3f, .noTail = true });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_night_face, .focus = { 0.55f, 0.45f } });
-    co_await kuni(Say { .text = "Но если я грущу в пустой коробке…", .at = Point { 0.17f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.42f, 0.3f } });
-    co_await kuni(Say { .text = "…это грусть вообще?", .at = Point { 0.125f, 0.585f }, .join = true, .width = 0.18f, .tailAt = Point { 0.17f, 0.15f } });
+    panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::one_shirt::k_alone_night_face, .focus = { 0.55f, 0.45f } });
+    co_await kuni(Say { .text = "Но если я грущу в пустой коробке…", .at = Point { 0.2f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.3f } });
+    co_await kuni(Say { .text = "…это грусть вообще?", .at = Point { 0.2f, 0.6f }, .join = true, .width = 0.28f, .tailAt = Point { 0.2f, 0.15f } });
+    panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::one_shirt::k_alone_night_send, .focus = { 0.48f, 0.45f } });
+    screen(screens7::messenger("■■■■", { mine("спишь?") }));
+    co_await sfx("тык", Point { 0.7f, 0.8f });   // her thumb on «отправить»
+}
 
+/// The same night at Nika's, she asleep on his shoulder: his phone lights up, «Kuni~: спишь?». He answers with one hand
+/// (a short chat in the dark, her lines are hers, kuni_proxy) or puts the phone face down.
+Scene<ch7::NightText> guestNightText(Ledger& L) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_night_dark, .focus = { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "Я есть и в тишине. Вопрос в другом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.9f, 0.2357f }, .width = 0.25f, .tailAt = Point { 1.05f, 0.1f } });   // she is off the frame to the right, in bed
-    co_await kuni(Say { .text = "Мои чувства важны, когда я есть для кого-то.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.45f }, .join = true, .width = 0.22f, .noTail = true });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_candle, .focus = { 0.5f, 0.5f }, .zoom = 1.25f });
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::one_shirt::guest_night_glow, .focus = { 0.5f, 0.45f } });
+    sound("buzz");
+    co_await sfx("вжж", Point { 0.93f, 0.62f });   // over the phone on the blanket by his hand (bottom right)
+    panel({ .rect = { 0.45f, 0.38f, 0.55f, 0.62f }, .bg = img::one_shirt::guest_night_phone, .focus = { 0.49f, 0.47f } });
+    screen(screens7::phone("02:14", { { "Kuni~", "спишь?" } }));
+    co_await beat();
+    const auto text = co_await choose<ch7::NightText>(L, {
+        { .text = "«…не сплю.»", .pick = ch7::NightTextAnswer {} },
+        { .text = "не отвечать", .pick = ch7::NightTextSilent {} },
+    });
+    if (std::holds_alternative<ch7::NightTextSilent>(text)) {
+        panel({ .rect = { 0, 0.38f, 0.45f, 0.62f }, .bg = img::one_shirt::guest_night_face_down, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+        co_await beat();
+        co_return text;
+    }
+    // the open chat on a closer frame of the same phone, typed with one hand
+    panel({ .rect = { 0, 0.38f, 0.45f, 0.62f }, .bg = img::one_shirt::guest_night_phone, .focus = { 0.49f, 0.47f }, .zoom = 1.3f });
+    std::vector<Notification> chat { { "Kuni~", "спишь?" }, mine("…не сплю.") };
+    screen(screens7::messenger("Kuni~", chat));
+    co_await beat();
+    chat.push_back({ "Kuni~", "хотела сказать «ничего не говори», но ты уже сказал. дурак." });
+    screen(screens7::messenger("Kuni~", chat));
+    co_await beat();
+    chat.push_back(mine("прости."));
+    screen(screens7::messenger("Kuni~", chat));
+    co_await beat();
+    chat.push_back({ "Kuni~", "не извиняйся. просто знай, что я тут сижу и жду, пока ты вернёшься в мою вселенную." });
+    screen(screens7::messenger("Kuni~", chat));
+    co_await beat();
+    co_return text;
+}
+
+/// Her night after «спишь?»: answered, the screen lights her smile and the room is not an empty box; unanswered, she
+/// waits by the dark screen and the question stays — the candle burns, but for whom?
+Scene<> kuniNightAfter(const ch7::NightText& text) {
+    page();
+    if (std::holds_alternative<ch7::NightTextAnswer>(text)) {
+        panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::one_shirt::k_alone_night_glow, .focus = { 0.5f, 0.45f } });
+        co_await kuni(Say { .text = "…ну вот. Ты есть. И я есть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.45f, 0.45f } });
+        co_await kuni(Say { .text = "А грусть — это просто шум, который прошёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.3f }, .join = true, .width = 0.25f, .tailAt = Point { 0.85f, 0.15f } });
+        panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::one_shirt::k_alone_candle, .focus = { 0.5f, 0.5f }, .zoom = 1.25f });
+        co_await kuni(Say { .text = "Мои чувства важны, когда я есть для кого-то.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.5f }, .width = 0.22f, .tailAt = Point { -0.05f, 0.7f } });   // she is off the frame
+        co_return;
+    }
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::one_shirt::k_alone_night_wait, .focus = { 0.5f, 0.45f } });
+    co_await kuni(Say { .text = "…ну да. Конечно. Я бы тоже не ответила.", .kind = BubbleKind::THOUGHT, .at = Point { 0.62f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.42f, 0.45f } });
+    panel({ .rect = { 0, 0.36f, 1, 0.32f }, .bg = img::one_shirt::k_alone_night_dark, .focus = { 0.5f, 0.5f } });
+    co_await kuni(Say { .text = "Я есть и в тишине. Вопрос в другом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.25f }, .width = 0.25f, .tailAt = Point { 1.05f, 0.1f } });   // she is off the frame to the right, in bed
+    co_await kuni(Say { .text = "Мои чувства важны, когда я есть для кого-то.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.55f }, .join = true, .width = 0.22f, .tailAt = Point { 0.85f, 0.25f } });
+    panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::one_shirt::k_alone_candle, .focus = { 0.5f, 0.5f }, .zoom = 1.25f });
     co_await kuni(Say { .text = "А когда не для кого? Они тогда весят что-нибудь?", .at = Point { 0.82f, 0.32f }, .width = 0.22f, .tailAt = Point { 1.05f, 0.3f } });   // her voice from off the frame
     co_await kuni(Say { .text = "Свеча горит. Но кому она светит?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .width = 0.2f, .tailAt = Point { -0.05f, 0.85f } });   // she is off the frame
 }
@@ -417,11 +472,16 @@ Scene<> stationAndTrain() {
 Scene<ch7::Meow> homeToKuni(Ledger& L, const ch7::Meow& onBridge) {
     const auto warm = KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm);
     page(Transition::FADE);   // home, the next night
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::one_shirt::home_door_irl, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
+    // her voice from the phone he is already smiling at; the night's «спишь?» on the phone frame after it
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::one_shirt::home_door_irl, .focus = { 0.5f, 0.45f } });
+    co_await kuni(Say { .text = warm ? "Явился." : "О, вернулся.", .at = Point { 0.42f, 0.12f }, .tailAt = Point { 0.53f, 0.42f } });
+    co_await kuni(Say { .text = warm ? "Живой, даже улыбаешься чему-то. Удачно съездил, значит." : "Не потерялся, и на том спасибо.", .at = Point { 0.2f, 0.45f }, .join = true, .width = 0.3f, .tailAt = Point { 0.42f, 0.12f } });
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = warm ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
-    co_await kuni(Say { .text = warm ? "Явился." : "О, вернулся.", .at = Point { 0.82f, 0.12f }, .tailAt = Point { 0.6f, 0.3f } });
-    co_await kuni(Say { .text = warm ? "Живой, даже улыбаешься чему-то. Удачно съездил, значит." : "Не потерялся, и на том спасибо.", .at = Point { 0.8f, 0.42f }, .join = true, .width = 0.34f, .tailAt = Point { 0.82f, 0.12f } });
+    // her «спишь?» of the night at Nika's (guestNightText): answered or left face down, her words are her own (kuni_proxy)
+    const bool answered = L.moments.has(Moment::PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS);
+    if (!answered) KN_RECALLS(L, Moment::PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS, "«спишь?» left unanswered at Nika's");
+    co_await kuni(Say { .text = answered ? (warm ? "Помнишь, я тебе ночью написала? Ты сказал «прости»." : "Помню, как ты ночью «прости» сказал.") : (warm ? "Ночью я тебе написала «спишь?». Ответа не дождалась." : "Я тебя ночью искала. Ты молчал."), .at = Point { 0.82f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.3f } });
+    co_await kuni(Say { .text = answered ? (warm ? "Я не простила. Но я ждала." : "Красиво звучало. Продолжишь?") : (warm ? "Так спишь или нет?" : "Ок, теперь ты меня ищи."), .at = Point { 0.8f, 0.45f }, .join = true, .width = 0.26f, .tailAt = Point { 0.82f, 0.14f } });
     co_await kuni(Say { .text = warm ? "В душ иди, от вокзала несёт. Потом расскажешь, если захочешь." : "Вода горячая есть, иди отмывайся.", .at = Point { 0.18f, 0.78f }, .width = 0.32f, .tailAt = Point { 0.4f, 0.5f } });
 
     page();   // her world: he comes into the hall, in the same shirt
@@ -627,7 +687,9 @@ Scene<ch7::Meow> c7MoscowVisit(Ledger& L) {
     }
     co_await herRoom(meow);
     co_await guestNight();
-    co_await kuniNight();
+    co_await kuniNightText();
+    const auto nightText = co_await guestNightText(L);
+    co_await kuniNightAfter(nightText);
     co_await guestMorning();
     co_await herWorks();
     co_await vdnh();

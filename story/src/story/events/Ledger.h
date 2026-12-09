@@ -276,6 +276,8 @@ enum class Moment {
     PAPIK_SAID_HE_HAS_A_HOME_GYM,                       // ch5 «Подкол»: «у меня дома качалка.» (Wedding.cpp gymJab; Gym.cpp wednesdayHome «ту самую домашнюю качалку»)
     PAPIK_TOLD_YARA_HE_IS_A_CODER,                      // ch8 after «Ты правильно сделала»: «я точно не программист.» (Workshop.cpp aboutHim; the edge day «ты ж кодер», EdgeDay.cpp yaraFlea)
     PAPIK_TOLD_NIKA_LETS_SEE,                           // ch7 «приезжай как-нибудь» — «Посмотрим.» (04_care/Nika.cpp; ch11 her «только не говори опять «посмотрим»», 05_one_shirt/Nika.cpp)
+    PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS,           // «Одна рубашка», the night at Nika's: «Kuni~: спишь?» — «…не сплю.» (ch7::NightTextAnswer; homeToKuni recalls it)
+    PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS,            // «Одна рубашка», the night at Nika's: «спишь?» left unanswered, the phone face down (ch7::NightTextSilent; homeToKuni jabs)
 };
 
 /**

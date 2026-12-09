@@ -227,6 +227,16 @@ struct MeowNobody {
 };
 using Meow = std::variant<MeowKuni, MeowNobody>;
 
+// 7.8 the night at Nika's, she asleep on his shoulder: «Kuni~: спишь?» lights up his phone (MoscowVisit.cpp guestNightText).
+// Kuni brings it up when he comes home (homeToKuni).
+struct NightTextAnswer {   // «…не сплю.» — a short chat in the dark
+    static constexpr Moment moment = Moment::PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS;
+};
+struct NightTextSilent {   // the phone face down on the blanket; she waits by the dark screen
+    static constexpr Moment moment = Moment::PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS;
+};
+using NightText = std::variant<NightTextAnswer, NightTextSilent>;
+
 // 7.8 home again, in her mansion: «Ника спросила, кто я. Что ты ответил?» She is as close as she can be and reads him by
 // the small things, so a lie does not pass: the trip ends «горничная» only if he named her both times, on the bridge and
 // to her face (author 2026-12-04); every other pair of answers is «никто», each with her own line.

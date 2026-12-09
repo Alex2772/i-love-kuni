@@ -267,27 +267,17 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.20 0.10 0.20 0.40; 0.50 0.10 0.20 0.40
 - time: evening
 
-### balcony_dad_e1
+### balcony_dad
+Застеклённый балкон ночью, оба на внутренней стороне: камера сзади в глубине балкона, они рядом у подоконника остекления,
+смотрят на дом напротив. Он слева (IRL-образ), папа справа строго со спины. Перерисован с нуля (автор 2026-12-09: в
+прежней правке Папик стоял в открытой створке окна, за перилами).
 - purpose: застеклённый балкон ночью: папа и он у перил, папа без лица (со спины/руки), стакан чая в подстаканнике
 - needs: sink_dishes
 - gen: ref, 1216x832
-- world: house
-- refs: docs/locations/parents/kitchen.webp docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} A narrow old glazed balcony of the same panel-block flat at NIGHT: wooden-framed windows, jars and a folded drying rack, a dim warm light from the kitchen door behind, the lit windows of the panel block opposite and dark blue sky. Seen from behind at a slight angle: on the LEFT {PAPIK} leans his forearms on the rail, looking out; on the RIGHT an older heavy-set man in a worn checkered flannel shirt, seen strictly from BEHIND (only his back, grey short hair at the nape and shoulders, his face NOT visible), holds a glass of tea in an old metal glass holder on the rail with his big hand, an old steel wristwatch and a wedding ring. Quiet. {HANDS} {NOTEXT}
-- avoid: 0.10 0.10 0.30 0.45
-- shows: ночь на балконе (время суток); телефона мамы в кадре нет — папа рассказывает о нём
-- time: night
-- phone: none
-
-### balcony_dad
-Он в IRL-образе (правка `balcony_dad_e1`).
-- needs: sink_dishes
-- gen: edit balcony_dad_e1
 - world: irl
-- refs: docs/characters/owner/papik-irl-out.png docs/characters/owner/papik.png
-- prompt: {EDIT_STYLE} Redraw only the young man on the left as the real-life version of the same man (the second image for his clothes and body, the third image for his face): {PAPIK_OUT}; the black zip hoodie worn open over the white tank top, the hoodie sleeves pushed up to the forearms; his face younger, paler and more tired than in the first image, dark circles under the brown eyes, the same dark chestnut hair with the shaved left side. Keep his place, size and pose (leaning his forearms on the rail, looking out) exactly. Keep the older man seen from behind with the glass of tea, the balcony, the windows and the night light exactly as they are. Exactly one young man. {HANDS} {NOTEXT}
-- purpose: застеклённый балкон ночью: папа и он у перил, папа без лица (со спины/руки), стакан чая в подстаканнике
-- avoid: 0.10 0.10 0.30 0.45
+- refs: docs/characters/owner/papik-irl-out.png docs/characters/owner/papik.png docs/locations/parents/kitchen.webp
+- prompt: New panel for the same anime manga. {STYLE} NIGHT on a narrow old enclosed Soviet balcony of the same panel-block flat (the third image is the same flat's kitchen). Geometry, strictly: the camera stands INSIDE the balcony, at chest height, a step behind the two men, looking straight out through the balcony glazing. In front of the men, across the whole picture, ONE continuous row of old wooden-framed glazed windows, all CLOSED, standing on a waist-high wall with a wide flat painted wooden sill on top. Both men stand on the balcony floor on the SAME (near) side of the sill, side by side, BOTH WITH THEIR BACKS TO THE CAMERA, and look out through the closed glass: below and far away, across a wide dark yard with bare trees and parked cars, a panel block with rows of warm lit windows under a dark blue night sky. A warm yellow light from the open kitchen door behind the camera falls on their backs; the rest is cool blue night. On the narrow side wall on the left: a few glass jars on a shelf and a folded drying rack leaning on the wall. On the LEFT: {PAPIK_OUT}; the black zip hoodie worn open over the white tank top, the hoodie sleeves pushed up to the forearms; he is seen from BEHIND, his back to the camera, leaning forward with BOTH forearms flat on the sill, his head turned to the right towards the older man so his tired pale profile shows (dark circles under the brown eyes, the shaved left side of his head towards the camera is NOT visible, we see the right side of his face). On the RIGHT, close beside him, shoulder to shoulder: an older heavy-set man in a worn checkered flannel shirt, seen strictly from BEHIND (his broad back, grey short hair at the nape, his face NOT visible, not even in profile), standing upright; his left forearm rests on the sill, his right hand on the sill in front of him wraps around a glass of tea in an old ornate metal glass holder (podstakannik), steam rising from the glass; an old steel wristwatch on his right wrist, a wedding ring. Exactly two people. Each man has exactly two hands: the young man's two hands on the sill, the older man's two hands as described. No open window sash, nobody outside the glazing, nobody faces the camera. Quiet, tired, close. {HANDS} {NOTEXT}
+- avoid: 0.32 0.20 0.13 0.18; 0.85 0.60 0.13 0.17
 - shows: ночь на балконе (время суток); телефона мамы в кадре нет — папа рассказывает о нём
 - time: night
 - phone: none

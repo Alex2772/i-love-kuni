@@ -260,19 +260,21 @@ Scene<> parentsDishes() {
 Scene<> parentsBalcony() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.58f }, .bg = img::parents::balcony_dad, .focus = { 0.5f, 0.5f } });
-    co_await dad(Say { .text = "не курю. постоять.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.72f, 0.35f } });
-    co_await dad(Say { .text = "мать вечером телефон в руке держит.", .at = Point { 0.82f, 0.82f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.12f } });
-    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::parents::balcony_dad, .focus = { 0.72f, 0.55f }, .zoom = 1.8f });
-    co_await dad(Say { .text = "не звонит. боится — ты занят.", .at = Point { 0.25f, 0.2f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.3f } });
+    co_await dad(Say { .text = "не курю. постоять.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.74f, 0.3f } });
+    co_await dad(Say { .text = "мать вечером телефон в руке держит.", .at = Point { 0.8f, 0.68f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.12f } });
+    // his hand round the tea glass on the sill
+    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::parents::balcony_dad, .focus = { 0.8f, 0.62f }, .zoom = 1.8f });
+    co_await dad(Say { .text = "не звонит. боится — ты занят.", .at = Point { 0.3f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.42f, -0.05f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::parents::balcony_dad, .focus = { 0.35f, 0.45f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "я правда был занят.", .at = Point { 0.84f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.35f } });
-    co_await dad(Say { .text = "знаю. я тоже был. двадцать лет.", .at = Point { 0.16f, 0.82f }, .width = 0.26f, .tailAt = Point { -0.05f, 0.7f } });
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::parents::balcony_dad, .focus = { 0.5f, 0.55f }, .zoom = 1.3f });
-    co_await dad(Say { .text = "позвони ей. сам. ей это… ну, ты понял.", .at = Point { 0.84f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.75f, 0.35f } });
-    co_await sfx("хлоп", Point { 0.66f, 0.55f });   // his hand on the son's shoulder: at the dad's side, off the son's chest
-    co_await papik(Say { .text = "понял.", .at = Point { 0.16f, 0.82f }, .tailAt = Point { 0.3f, 0.6f } });
+    // his tired profile; dad's back at the right edge
+    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::parents::balcony_dad, .focus = { 0.38f, 0.4f }, .zoom = 1.8f });
+    co_await papik(Say { .text = "я правда был занят.", .at = Point { 0.84f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.68f, 0.32f } });
+    co_await dad(Say { .text = "знаю. я тоже был. двадцать лет.", .at = Point { 0.84f, 0.78f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.55f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::parents::balcony_dad, .focus = { 0.55f, 0.5f }, .zoom = 1.3f });
+    co_await dad(Say { .text = "позвони ей. сам. ей это… ну, ты понял.", .at = Point { 0.84f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.75f, 0.3f } });
+    co_await sfx("хлоп", Point { 0.62f, 0.55f });   // his hand on the son's shoulder: between them, off the son's face
+    co_await papik(Say { .text = "понял.", .at = Point { 0.13f, 0.78f }, .tailAt = Point { 0.19f, 0.56f } });
 }
 
 /// The door: mum's cutlets and «фотку пришли» (the selfie of 🪂 Ника answers it), Irina's «в субботу», his message to mum.

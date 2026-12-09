@@ -33,6 +33,10 @@ TEST(ArtContinuity, OnePageStaysInOneWorld) {
             if (lines[i].find("panel(") == std::string::npos || !std::regex_search(lines[i], m, use)) continue;
             auto a = art.find(m[1].str() + "::" + m[2].str());
             if (a == art.end() || a->second.world.empty()) continue;
+            if (a->second.world == "both") {   // a world tear: the bridge, the next panel may be in either world
+                world.clear();
+                continue;
+            }
             if (!world.empty() && world != a->second.world) {
                 ADD_FAILURE() << e.path().string() << ":" << i + 1 << ": «" << m[2] << "» is drawn in the " << a->second.world
                               << " world, but «" << name << "» (line " << at + 1 << ") on the same page is " << world

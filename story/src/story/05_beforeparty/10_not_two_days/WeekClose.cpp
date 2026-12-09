@@ -7,7 +7,6 @@
 //        swings alone, Barsuk calls. «Не на два дня» (19:52) follows.
 // The pictures are chapter 12's (img::homebody). The scenes live in this folder because the story plays them after both
 // chapters 13 and right before «Не на два дня» (story/src/story/README.md rule 7); Wednesday noon is 08_hood/Week.cpp.
-#include "story/03_memory/05_cabinet/Images.h"
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
@@ -65,30 +64,38 @@ Scene<> wednesdayChat() {
 // ---------------------------------------------------------------------------------------------------------------------
 // Thursday
 
-/// Warm Kuni: he dozes off after the release; «СОЗДАТЕЛЬ!» from the speakers pulls him back into her world, the cabinet
-/// (the zigzag tear of sozdatel_split: the same pose at his desk and in the study). She asks where he was, sad, no reproach.
+/// Warm Kuni: he dozes off after the release; «СОЗДАТЕЛЬ!» from his phone rips him out of his room into her world
+/// (sozdatel_split: the same pose, in shock, torn by hand between his desk and the study). He sits on in the study armchair
+/// (sozdatel_armchair, the anchor of every panel after it); she asks where he was, sad, no reproach. Back at his desk, the
+/// phone in his hands.
 Scene<> creatorCall() {
     page();
-    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::desk_release_doze, .focus = { 0.4f, 0.5f }, .zoom = 1.3f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::homebody::desk_release_doze, .focus = { 0.36f, 0.45f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     co_await beat();
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::desk_release_doze, .focus = { 0.62f, 0.42f }, .zoom = 1.8f });
-    co_await kuni(Say { .text = "СОЗДАТЕЛЬ!", .kind = BubbleKind::SHOUT, .at = Point { 0.3f, 0.3f }, .width = 0.35f, .tailAt = Point { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0.34f, 1, 0.66f }, .bg = img::homebody::sozdatel_split, .focus = { 0.5f, 0.5f }, .border = false });
+    co_await kuni(Say { .text = "СОЗДАТЕЛЬ!", .kind = BubbleKind::SHOUT, .at = Point { 0.2f, 0.87f }, .width = 0.3f, .tailAt = Point { -0.04f, 1.04f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::sozdatel_split, .focus = { 0.5f, 0.42f }, .zoom = 1.15f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0, 1, 0.48f }, .bg = img::homebody::sozdatel_armchair, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();
-    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.17f, 0.45f }, .zoom = 2.f });
-    co_await kuni(Say { .text = "Ты где был?", .at = Point { 0.72f, 0.15f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.35f } });
-    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.62f, 0.35f }, .zoom = 2.f });
-    co_await papik(Say { .text = "работал.", .at = Point { 0.2f, 0.12f }, .width = 0.38f, .tailAt = Point { 0.31f, 0.2f } });
+    panel({ .rect = { 0.5f, 0.48f, 0.5f, 0.52f }, .bg = img::homebody::sozdatel_kuni_close, .focus = { 0.5f, 0.42f }, .zoom = 1.15f });
+    co_await kuni(Say { .text = "Ты где был?", .at = Point { 0.8f, 0.1f }, .width = 0.35f, .tailAt = Point { 0.64f, 0.26f } });
+    panel({ .rect = { 0, 0.48f, 0.5f, 0.52f }, .bg = img::homebody::sozdatel_worked, .focus = { 0.55f, 0.5f }, .zoom = 1.2f });
+    co_await papik(Say { .text = "работал.", .at = Point { 0.25f, 0.1f }, .width = 0.42f, .tailAt = Point { 0.42f, 0.3f } });
 
     page();
-    panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.17f, 0.42f }, .zoom = 2.1f });
-    co_await kuni(Say { .text = "У себя в кабинете?", .at = Point { 0.72f, 0.15f }, .width = 0.48f, .tailAt = Point { 0.55f, 0.35f } });
-    panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.64f, 0.3f }, .zoom = 2.1f });
-    co_await papik(Say { .text = "…да.", .at = Point { 0.17f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.29f, 0.2f } });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.45f, 0.5f }, .zoom = 1.1f });
-    co_await kuni(Say { .text = "Понятно…", .at = Point { 0.3f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.2f, 0.35f } });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.45f }, .bg = img::homebody::sozdatel_kuni_close, .focus = { 0.53f, 0.33f }, .zoom = 1.6f });
+    co_await kuni(Say { .text = "У себя в кабинете?", .at = Point { 0.78f, 0.15f }, .width = 0.4f, .tailAt = Point { 0.62f, 0.4f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::homebody::sozdatel_guilty, .focus = { 0.57f, 0.45f }, .zoom = 1.6f });
+    co_await papik(Say { .text = "…да.", .at = Point { 0.2f, 0.88f }, .width = 0.2f, .tailAt = Point { 0.38f, 0.66f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::homebody::sozdatel_two_shot, .focus = { 0.45f, 0.4f } });
+    co_await kuni(Say { .text = "Понятно…", .at = Point { 0.43f, 0.12f }, .width = 0.27f, .tailAt = Point { 0.29f, 0.22f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::homebody::desk_phone, .focus = { 0.4f, 0.45f }, .ignoreValidationErrors = true });
+    co_await beat();
+    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::homebody::desk_phone_close, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "Кунька тоже внимания хочет…", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.2f }, .width = 0.32f, .tailAt = Point { 0.5f, 0.38f } });
 }
 
 /// The release goes out; the street of the walk from his window, the swings in the yard.

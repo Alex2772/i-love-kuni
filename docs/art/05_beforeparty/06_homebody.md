@@ -87,7 +87,7 @@
 - papik: 0.33 0.43
 
 ### desk_release_doze
-Тёплая Куня (`warm(L)`, `thursdayRelease`): после «иди спи» он задремал в кресле, довольный, глаза закрыты. Немая панель перед её криком «СОЗДАТЕЛЬ!» из колонок; правая половина `sozdatel_split`.
+Тёплая Куня (`warm(L)`, `thursdayRelease`): после «иди спи» он задремал в кресле, довольный, глаза закрыты. Отдельная немая IRL-панель (автор: «с закрытыми глазами пускай будет IRL версия отдельной немой панелью»); крик «СОЗДАТЕЛЬ!» уже на `sozdatel_split`.
 - purpose: тишина после релиза: он доволен и выключился; её крик дальше ломает эту тишину
 - gen: edit desk_release
 - world: irl
@@ -98,7 +98,7 @@
 - papik: 0.33 0.43
 
 ### sozdatel_irl
-Правая половина `sozdatel_split` (art/base): `desk_release_doze`, кадр с ним по центру, чтобы шов прошёл через него самого.
+Основа правой половины `sozdatel_split` (`sozdatel_irl_shock`, art/base): `desk_release_doze`, кадр с ним по центру, чтобы шов прошёл через него самого.
 - gen: closeup desk_release_doze 0.02 0.12 0.62 0.88
 - world: irl
 - time: evening
@@ -113,23 +113,137 @@
 - prompt: {EDIT_STYLE} Keep EXACTLY the camera, the framing, the composition and the man's pose from the first image: he leans far back in a chair at the same place in the frame, both hands behind his head, eyes FULLY closed, a calm satisfied little smile, dozing. His head stays EXACTLY where it is in the first image, in the horizontal middle of the picture, at the same height and the same size; the chair stays in the middle, nothing moves to the left or right. Change the world around him into the mansion study of the second image: dark wood panelling, tall bookshelves with old books, a brass globe, a big dark wooden writing desk where the computer desk was, with a closed silver laptop and a green banker's lamp on it (no monitors, no computer case, no keyboard), a tall arched window with small panes on the left where the flat's window was, the warm golden evening light falling through it, dark parquet floor, a deep carved wooden armchair with dark green leather instead of the gaming chair, a burgundy rug instead of the bed. The man becomes the man of the third and fourth images (the same person, his dream look): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, a black shirt slightly unbuttoned with the sleeves rolled up, a gold chain on his neck, a silver watch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist, black trousers, black sneakers; no headset, no tank top. {HANDS} {NOTEXT}
 
 ### sozdatel_dream
-Левая половина `sozdatel_split` (art/base): `sozdatel_dream_day` ночью. В её мире уже ночь, как на `03_memory/05_cabinet/study_macbook`, где идёт диалог после шва: шов делит и свет (золотой вечер IRL / ночь кабинета).
+Основа левой половины `sozdatel_split` (`sozdatel_dream_shock`, art/base): `sozdatel_dream_day` ночью. В её мире уже ночь, как на `03_memory/05_cabinet/study_macbook`, где идёт диалог после шва: шов делит и свет (золотой вечер IRL / ночь кабинета).
 - gen: edit sozdatel_dream_day
 - refs: 03_memory/05_cabinet/study_macbook
 - world: house
 - time: night
 - prompt: {EDIT_STYLE} Change ONLY the light and the time of day; the man, his pose, his place in the frame, the chair, the desk, the shelves, the window and the camera stay EXACTLY where they are, pixel for pixel. It is NIGHT now, like in the second image: the arched window shows a deep dark-blue night sky with a few stars, no sunbeam and no golden light anywhere; the study is lit only by the warm green banker's lamp on the desk and two small candles on the shelves, warm pools of light in a dark room. {NOTEXT}
 
-### sozdatel_split
-Немая панель после крика: одна композиция, рваная зигзагом полоса посередине. Слева грёзный Папик в кабинете (`sozdatel_dream`), справа IRL Папик в той же позе (`sozdatel_irl`, кадр `desk_release_doze`); шов идёт через него самого: её крик возвращает его в её мир.
-- purpose: два мира одного момента; её крик тянет его из IRL в кабинет особняка
-- gen: split sozdatel_dream sozdatel_irl
+### sozdatel_irl_shock
+Правая половина `sozdatel_split` (art/base): `sozdatel_irl`, но её крик его подбросил: глаза распахнуты, шок (автор: «на панели с разрывом у Папика будет шок с открытыми глазами»).
+- gen: edit sozdatel_irl
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} The same frame, the same camera, the same golden evening light, the same chair and the same pose: leaned back in the blue gaming chair, both hands behind his head, the headset around his neck. Change ONLY his face and head: he has just been jolted awake by a sudden shout, his eyes are now WIDE OPEN in shock, round with small pupils, eyebrows shot up high, his mouth slightly open, his head jerked a little forward off the headrest; one small sweat drop by his temple and a few thin black manga shock lines radiating around his head. Nothing else changes. {HANDS} {NOTEXT}
+
+### sozdatel_dream_shock
+Левая половина `sozdatel_split` (art/base): `sozdatel_dream` с тем же шоком, что `sozdatel_irl_shock`. Часы на ЛЕВОЙ руке.
+- gen: edit sozdatel_dream
+- refs: docs/characters/owner/papik-dream-face.png
 - world: house
 - time: night
-- prompt: (no prompt: tools/art/zigzag_split.py cuts the two pictures by a jagged tear)
-- shows: он откинулся, руки за головой, глаза закрыты
-- avoid: 0.38 0.20 0.26 0.24
-- papik: 0.52 0.30
+- prompt: {EDIT_STYLE} The same frame, the same camera, the same night light, the same armchair and the same pose: leaned back in the green leather armchair, both hands behind his head. Change ONLY his face and head: he has just been jolted awake by a sudden shout, his eyes are now WIDE OPEN in shock, round with small pupils, eyebrows shot up high, his mouth slightly open, his head jerked a little forward; one small sweat drop by his temple and a few thin black manga shock lines radiating around his head. His face, hair and eye colour stay those of the man of the second image (brown eyes, dark chestnut-brown undercut, fringe over the right side of his forehead). His wrists: the wrist on the LEFT side of the picture is his RIGHT wrist: remove the silver watch from it, it wears only a very thin delicate gold chain bracelet; the silver watch is on his other wrist (the arm on the RIGHT side of the picture), even if only partly visible behind his head. Nothing else changes. {HANDS} {NOTEXT}
+
+### sozdatel_split
+Немая панель её крика: одна композиция, порванная рукой посередине. Слева грёзный Папик в кабинете (`sozdatel_dream_shock`), справа IRL Папик в той же позе (`sozdatel_irl_shock`); оба в шоке, глаза открыты. Шов идёт через него самого, рваный и небрежный: так резко она выдернула его из его мира в свой (автор: «линия разрыва… стерильная, ожидал что-то более неаккуратное, небрежное»). Слева внизу её «СОЗДАТЕЛЬ!» из телефона, хвост в угол.
+- purpose: два мира одного момента; её крик из телефона рвёт его IRL и тянет в кабинет особняка
+- gen: split sozdatel_dream_shock sozdatel_irl_shock 0.545 0.36
+- world: both
+- time: night
+- prompt: (no prompt: tools/art/zigzag_split.py rips the two pictures apart, the tear through 0.545 0.36, his face)
+- shows: он откинулся, руки за головой, глаза распахнуты в шоке
+- avoid: 0.36 0.16 0.28 0.26
+- papik: 0.50 0.27
+
+### sozdatel_armchair
+Опорный кадр диалога в её мире: он сидит в том же зелёном кожаном кресле кабинета особняка (грёзный образ), выпрямился, руки на подлокотниках, смотрит почти в камеру, чуть вбок (туда, где в дверях Куня), удивлённый. Все следующие его панели диалога рисуются от этого кадра: он сидит.
+- purpose: после разрыва он уже в её мире; тот же момент, другой мир, та же поза в кресле
+- gen: edit sozdatel_dream_shock
+- refs: docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} The same mansion study at night, the same green leather carved armchair at the same dark wooden desk with the green banker's lamp and the closed silver laptop, the same arched window with the night sky and the moon, the same candles on the shelves. The camera is a little closer and lower, at his eye level, framing him from the knees up in the armchair. He is the same man (the second and third images): he has taken his hands from behind his head and now sits up in the armchair, both forearms on the carved armrests, fingers gripping the ends of the armrests, his body still turned to the camera. He looks almost straight at the viewer but a little to the left of the camera, as if at someone standing in a doorway just beside the viewer, surprised: eyes wide open, eyebrows raised, lips slightly parted, no sweat drop, no shock lines. Black shirt slightly unbuttoned with the sleeves rolled up, gold chain on his neck, a silver watch on his LEFT wrist (the hand on the RIGHT side of the picture), a thin gold bracelet on his RIGHT wrist (the hand on the left side of the picture), black trousers. {HANDS} {NOTEXT}
+- shows: он сидит в кресле, удивлён, смотрит чуть вбок от камеры
+- avoid: 0.47 0.25 0.16 0.20
+- papik: 0.55 0.35
+
+### sozdatel_two_shot
+Общий план того же кабинета: Куня в дверях слева, он справа в том же кресле у стола (от `sozdatel_armchair`), повернулся к ней. Её сторона — кадры для «Ты где был?» и «У себя в кабинете?», целиком — «Понятно…».
+- purpose: кто где: она в дверях, он сидит в кресле; дистанция между ними
+- gen: ref, 1216x832
+- refs: sozdatel_armchair 03_memory/05_cabinet/study_macbook docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png
+- world: house
+- time: night
+- prompt: New panel for the same anime manga. {STYLE} The same mansion study at NIGHT as in the first image, seen wider from the side: on the right the same dark wooden desk with the green banker's lamp and the open silver laptop, the same arched window with the night sky, candles on the bookshelves, dark parquet with the burgundy rug. In the same green leather carved armchair at the desk sits the man of the first and fifth images, exactly as in the first image: both forearms on the armrests, but now his head and shoulders are turned to the left towards the door, eyes wide, caught. On the left, a few steps away from him, an open tall dark wooden door; in the doorway stands {KUNI} (the girl of the second, third and fourth images, exactly ONE girl), one hand on the door frame, her other hand on her hip, her head slightly tilted, ears forward, her tail curled, looking at him with narrowed suspicious eyes and a small knowing pout. Warm candle and lamp light, deep brown shadows. Exactly two people. A silver watch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist. {HANDS} {NOTEXT}
+- shows: она в дверях, он сидит в кресле
+- avoid: 0.18 0.18 0.11 0.17; 0.62 0.27 0.11 0.16
+- kuni: 0.23 0.27
+- papik: 0.675 0.35
+
+### sozdatel_two_shot_pink
+После кабинета inv5 (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit sozdatel_two_shot
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the man, the background.
+- avoid: 0.18 0.18 0.11 0.17; 0.62 0.27 0.11 0.16
+- kuni: 0.23 0.27
+- papik: 0.675 0.35
+
+### sozdatel_kuni_close
+Куня в дверях крупнее: кусок `sozdatel_two_shot` (её сторона), для «Ты где был?» и «У себя в кабинете?».
+- purpose: её вопрос: подозрительный прищур, без упрёка
+- gen: closeup sozdatel_two_shot 0.06 0.04 0.34 0.72
+- world: house
+- time: night
+- prompt: only what is in the first image, nothing new: the same catgirl maid standing in the same open dark wooden doorway of the night study, framed from the knees up, one hand on the door frame, the other on her hip, her head slightly tilted, ears forward, narrowed suspicious eyes and a small knowing pout, a little sad. The same face, the long dark navy-blue hair with sky-blue ends, the white frilled headband, the choker with the small golden bell, the short puffed black sleeves with a white frill, bare forearms, the white frilled apron, the tail. Warm candle light. {HANDS} {NOTEXT}
+- shows: она в дверях, прищур
+- avoid: 0.44 0.26 0.18 0.16
+- kuni: 0.53 0.33
+
+### sozdatel_kuni_close_pink
+После кабинета inv5 (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit sozdatel_kuni_close
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- avoid: 0.44 0.26 0.18 0.16
+- kuni: 0.53 0.33
+
+### sozdatel_worked
+«работал.»: он в том же кресле, крупнее, отводит глаза (от `sozdatel_armchair`).
+- purpose: врёт полуправдой: смотрит мимо неё
+- gen: closeup sozdatel_armchair 0.18 0.05 0.64 0.70
+- world: house
+- time: night
+- prompt: only what is in the first image, nothing new: the same man sitting in the same green leather armchair in the same night study, framed from the chest up, his forearms on the armrests. Change only his face and eyes: he looks AWAY, his eyes slide to the right side of the picture, away from the viewer, a slightly stiff, too-casual face, lips pressed, one eyebrow a little up. Silver watch on his LEFT wrist (right side of the picture) if a wrist is visible. {HANDS} {NOTEXT}
+- shows: он сидит, отводит глаза
+- avoid: 0.46 0.31 0.21 0.25
+- papik: 0.57 0.43
+
+### sozdatel_guilty
+«…да.»: тот же кадр, что `sozdatel_worked` (тот же кусок `sozdatel_armchair`), виноватый взгляд на неё: взгляд влево, к двери, как на опорном кадре.
+- purpose: признался: виноватый взгляд
+- gen: closeup sozdatel_armchair 0.18 0.05 0.64 0.70
+- world: house
+- time: night
+- prompt: only what is in the first image, nothing new: the same man sitting in the same green leather armchair in the same night study, framed from the chest up, his forearms on the armrests. His gaze keeps EXACTLY the direction of the first image (a little to the LEFT of the viewer, towards the door). Change only his expression: his head slightly lowered, he looks up from under his brows, guilty, a small awkward crooked smile, a single small sweat drop by his temple. His eyes stay warm dark BROWN (not blue, not grey). {HANDS} {NOTEXT}
+- shows: он сидит, виноватый взгляд
+- avoid: 0.46 0.31 0.21 0.25
+- papik: 0.57 0.43
+
+### desk_phone
+После «Понятно…», перед «…качели»: IRL, он в том же кресле у стола, сел ровно, телефон в обеих руках, смотрит в экран (edit `desk_release_doze`). Мысль «Кунька тоже внимания хочет…».
+- purpose: обратно в его мир; телефон, из которого она кричала; мягкая мысль о ней
+- gen: edit desk_release_doze
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same room, camera, framing and golden evening light. He no longer leans back: he sits up in the same blue gaming chair, leaning a little forward, holding his phone in both hands in front of his chest and looking down at its screen, a soft tired fond little smile, eyes open; the headset still around his neck. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
+- shows: он сидит в кресле с телефоном в руках
+- avoid: 0.30 0.37 0.12 0.14
+- papik: 0.36 0.42
+
+### desk_phone_close
+Ближе: тот же кадр `desk_phone`, он смотрит в телефон, мягкая усталая улыбка. Мысль «Кунька тоже внимания хочет…» (реакция после сцены: переварить её).
+- purpose: он понял, почему она кричала; тепло к ней
+- gen: closeup desk_phone 0.14 0.14 0.50 0.62
+- world: irl
+- time: evening
+- prompt: only what is in the first image, nothing new: the same young man in the white tank top sitting in the same blue gaming chair in the golden evening light, the headset around his neck, framed from the waist up, holding his phone in both hands in front of his chest and looking down at its screen with a soft, tired, fond little smile, eyes open and warm. The window with the golden light behind him on the left; the monitor on the right stays blank and dark grey exactly as in the first image, no code, no windows on it. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
+- shows: он смотрит в телефон, мягкая улыбка
+- avoid: 0.35 0.36 0.14 0.22
+- papik: 0.42 0.50
 
 ### desk_noodles
 Понедельник вечером (кто не ездил в Москву): лапша из стаканчика за столом, мониторы, за окном темно.

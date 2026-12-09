@@ -14,7 +14,16 @@ KN_IMAGE(desk_bug);
 KN_IMAGE(desk_night);
 KN_IMAGE(desk_release);
 KN_IMAGE(desk_release_doze);   // warm Kuni: he dozes off after the release, eyes closed (before «СОЗДАТЕЛЬ!»)
-KN_IMAGE(sozdatel_split);   // the same pose in two worlds, a zigzag tear between: the cabinet left, his desk right
+KN_IMAGE(sozdatel_split);   // the same pose in two worlds, in shock, ripped apart by hand: the cabinet left, his desk right
+KN_IMAGE(sozdatel_armchair);   // the anchor of «СОЗДАТЕЛЬ!» in her world: seated in the study armchair, surprised
+KN_IMAGE(sozdatel_two_shot);   // the same study wide: Kuni in the doorway, he in the armchair
+KN_IMAGE(sozdatel_two_shot_pink);
+KN_IMAGE(sozdatel_kuni_close);   // Kuni in the doorway, closer: «Ты где был?», «У себя в кабинете?»
+KN_IMAGE(sozdatel_kuni_close_pink);
+KN_IMAGE(sozdatel_worked);   // «работал.»: seated, eyes away
+KN_IMAGE(sozdatel_guilty);   // «…да.»: seated, a guilty glance
+KN_IMAGE(desk_phone);   // back at his desk after «СОЗДАТЕЛЬ!», the phone in his hands
+KN_IMAGE(desk_phone_close);   // closer: «Кунька тоже внимания хочет…»
 KN_IMAGE(desk_noodles);
 KN_IMAGE(desk_doorbell);
 KN_IMAGE(window_street);

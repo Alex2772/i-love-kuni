@@ -13,7 +13,8 @@
 //    Every picture the story uses carries the tag (`none` = no light cue, e.g. the white room), so these checks can't
 //    skip it silently: EveryUsedPictureSaysItsTimeOfDay, debt in story/tests/debt/untimed_art_debt.txt.
 //  - `- world: house|irl`: Kuni's house or the real world; one page never mixes them (a mansion phone shot on a page of
-//    Barsuk's party = «где он вообще?»). A page break is the only way between the worlds.
+//    Barsuk's party = «где он вообще?»). A page break is the only way between the worlds, or `- world: both`: a world
+//    tear (`gen: split`, his room and the mansion in one frame, WeekClose.cpp «СОЗДАТЕЛЬ!») is the bridge itself.
 //  - `<id>_pink`: Kuni's pink hair ends after the inv5 cabinet (Moment::KUNI_KEPT_PINK_HAIR). Every picture of her in the chapters
 //    after the cabinet (docs/art/05_beforeparty/05_one_shirt.md) has the twin unless `- hair: hidden`. The code names only the plain picture: the
 //    engine shows the twin from the cabinet's event on (story/events/KuniLook.cpp, kn::wear), so «в зеркале розовые, через
@@ -78,7 +79,7 @@ inline std::vector<std::string> linesOf(const fs::path& p) {
 struct Art {
     std::string time;   // morning|day|evening|night, empty = not drawn with a time of day (`none` or no tag)
     std::string timeTag;   // the `- time:` word as written, empty = untagged (EveryUsedPictureSaysItsTimeOfDay)
-    std::string world;  // house|irl, empty = not tagged
+    std::string world;  // house|irl|both, empty = not tagged
     bool hairHidden = false;   // `- hair: hidden`
     bool outfitHidden = false; // `- outfit: hidden`
     bool kuni = false;         // has a `- kuni:` anchor (she is in the picture)

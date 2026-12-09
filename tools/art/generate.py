@@ -109,9 +109,10 @@ def parse_docs(overrides=None):
                     sys.exit(f"{where}: time is morning|day|evening|night|none")
                 cur["time"] = val
             elif key == "world":
-                # house (Kuni's world) | irl, read by ArtContinuityTest: one page never mixes them; not in spec
-                if val not in ("house", "irl"):
-                    sys.exit(f"{where}: world is house|irl")
+                # house (Kuni's world) | irl | both (a world tear, `gen: split`: the bridge between them), read by
+                # ArtContinuityTest: one page never mixes house and irl; not in spec
+                if val not in ("house", "irl", "both"):
+                    sys.exit(f"{where}: world is house|irl|both")
                 cur["world"] = val
             elif key == "style":
                 # `style: own` = an IRL picture in a style of its own (a 3D render, a photo on a screen): no {KAWAII7}
@@ -309,10 +310,13 @@ def parse_gen(cur, val, where):
         # `censored`: cut from the black-boxed copy in data/, not the extras/ original (gemini refuses nudity); the prompt
         # says what to draw over the boxes (README «Bikini base, author retouches»)
         cur.update(gen="closeup", source=m.group(1), crop=crop, cutout=False, censored=bool(m.group(6)))
-    elif m := re.match(r"^split\s+([\w/]+)\s+([\w/]+)$", val):
-        # two pictures of one composition in one frame, cut by a jagged zigzag tear (tools/art/zigzag_split.py): the
-        # engine has no zigzag panel border; the left half from the first, the right half from the second
+    elif m := re.match(r"^split\s+([\w/]+)\s+([\w/]+)(?:\s+([\d.]+)\s+([\d.]+))?$", val):
+        # two pictures of one composition in one frame, ripped apart by hand (tools/art/zigzag_split.py): the engine has
+        # no torn panel border; the left half from the first, the right half from the second; `x y` pins the tear to a
+        # point (fractions of the picture), e.g. through the face
         cur.update(gen="split", source=m.group(1), source2=m.group(2), cutout=False)
+        if m.group(3):
+            cur["through"] = [float(m.group(3)), float(m.group(4))]
     elif m := re.match(r"^ref( cutout)?,\s*(\d+)x(\d+)$", val):
         cur.update(gen="ref", cutout=bool(m.group(1)), width=int(m.group(2)), height=int(m.group(3)))
     elif m := re.match(r"^text,\s*(\d+)x(\d+)$", val):
@@ -320,7 +324,7 @@ def parse_gen(cur, val, where):
         cur.update(gen="text", cutout=False, width=int(m.group(1)), height=int(m.group(2)))
     else:
         sys.exit(f"{where}: bad gen {val!r} (want `sdxl[ cutout], WxH, seed N`, `edit <id>[ cutout]` "
-                 f"`closeup <id> x y w h`, `split <left id> <right id>`, `ref[ cutout], WxH` or `text, WxH`)")
+                 f"`closeup <id> x y w h`, `split <left id> <right id>[ x y]`, `ref[ cutout], WxH` or `text, WxH`)")
 
 
 def spec_of(img, images):
@@ -336,6 +340,8 @@ def spec_of(img, images):
     if img["gen"] == "split":
         s["source2"] = img["source2"]
         s["source2_spec"] = spec_of(images[img["source2"]], images)
+        if img.get("through"):
+            s["through"] = img["through"]
     if img.get("refs"):
         # only the ids: a changed reference does not regenerate this image by itself (gemini can't repeat a picture
         # that was picked by hand), `--list` warns about it instead
@@ -476,7 +482,8 @@ def generate(img, images, used, dst=None):
                 if not path_of(half, used).exists():
                     generate(images[half], images, used)
                 halves.append(str(original_of(half, used)))
-            subprocess.run([str(MUSIC_PY), str(ZIGZAG), *halves, str(dst)], check=True)
+            through = ["--through", *map(str, img["through"])] if img.get("through") else []
+            subprocess.run([str(MUSIC_PY), str(ZIGZAG), *halves, str(dst), *through], check=True)
         else:
             # gemini via OpenRouter: the image to edit (if any) goes first, then the references
             inputs = ([img["source"]] if img["gen"] in ("edit", "closeup") else []) + img["refs"]

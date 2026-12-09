@@ -15,7 +15,7 @@
 #include "story/01_meeting/05_chats/Images.h"
 #include "story/05_beforeparty/08_hood/Images.h"
 #include "story/05_beforeparty/09_parents/Images.h"
-#include "story/05_beforeparty/01_invitation/Images.h"   // phone_hand: the night page (parentsNight)
+
 #include <algorithm>
 #include <array>
 
@@ -510,17 +510,17 @@ Scene<> parentsNight(Ledger& L, const Ch5Result& ch5) {
     const auto talk = nightTalk(L, ch5);
     L.apply(ch7::ParentsToldKuni {});
     const auto mineMsg = mine(talk.his);
-    page();   // IRL: his real flat, the phone in his hand (she lives in it), not the mansion
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5045f, 0.3506f }, .zoom = 1.6f });
+    page();   // the same night in the mansion (home_desk, as parentsLeave: the author, 2026-12-08)
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::parents::home_desk, .focus = { 0.42f, 0.38f }, .zoom = 1.6f });
     screen(sc::messenger("Kuni~", { mineMsg }));
-    screenArea({ 0.42f, 0.2014f, 0.172f, 0.5366f });
+    screenCorners({ { 0.2796f, 0.2248f }, { 0.4235f, 0.1466f }, { 0.5798f, 0.5986f }, { 0.4276f, 0.6827f } });
     co_await beat();
     screen(sc::messenger("Kuni~", { mineMsg, { "Kuni~", talk.hers[0] } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.8f, 0.12f });   // right of the phone's top, off the screen
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5045f, 0.5f }, .zoom = 2.2f });   // closer: a later moment
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::parents::home_desk, .focus = { 0.44f, 0.42f }, .zoom = 2.f });   // closer: a later moment
     screen(sc::messenger("Kuni~", { { "Kuni~", talk.hers[1] } }));   // a moment later, closer: only her new message, nothing read twice
-    screenArea({ 0.42f, 0.2014f, 0.172f, 0.5366f });
+    screenCorners({ { 0.2796f, 0.2248f }, { 0.4235f, 0.1466f }, { 0.5798f, 0.5986f }, { 0.4276f, 0.6827f } });
     co_await beat();   // her second message: one «вжжж» a page (Story.NoSfxRepeatsOnAPage)
 }
 

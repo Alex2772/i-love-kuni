@@ -81,6 +81,11 @@ struct Result {
 struct KuniCameToDoorAtNight {
     static constexpr Moment moment = Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT;
 };
+// the same night: she leaves a hickey on his neck. Her world keeps it (dream Papik in chapter 11, FourCouples.cpp
+// papik_face_home*_hickey, switch_tear_hickey); his real neck is clean (flat_neck). Her epilogue argument, docs/STORY.md
+struct KuniLeftHickey {
+    static constexpr Moment moment = Moment::KUNI_LEFT_A_HICKEY_ON_PAPIKS_NECK;
+};
 
 // the days after the hug (Post.cpp): his code of her is public, asked or not (read in chapter 14: FridayChapter.cpp, Chats.cpp)
 struct PublishedKunisCode {

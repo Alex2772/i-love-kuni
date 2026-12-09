@@ -20,7 +20,7 @@ KN_IMAGE(balcony_barsuk);
 KN_IMAGE(ep_party_phone);  // 🐾: the phone in his hand, Barsuk is sceptical, Varya says «oh»
 KN_IMAGE(phone_party_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(phone_balcony_wave_pink);   // KUNI_KEPT_PINK_HAIR twin
-// the corridor mirror after «я Яру позову» (kuniMirrorYara, ch7::FridayYara)
+// the corridor mirror after «я Яру позову» (the cut kuniMirrorYara: unused since 2026-12-09, her «а меня ты спросил…?» instead, Friday.cpp askedHer)
 KN_IMAGE(fy_k_mirror);                // a fingertip on her whiskers: «усики, ушки…»
 KN_IMAGE(fy_k_mirror_pink);           // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(fy_k_mirror_whiskers);       // the reflection close, wet eyes: «может, это минус?»

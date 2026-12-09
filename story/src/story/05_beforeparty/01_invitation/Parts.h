@@ -37,7 +37,7 @@ kn::Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv
 // Chapter 15 «Утро» (docs/chapters/08-morning.md)
 kn::Scene<> c8Quiet(Ledger& L);                                                          // 8.1 the rain has stopped
 kn::Scene<> c8Clock(const Ledger& L);                                                          // 8.2 03:48, 03:49
-kn::Scene<> c8Porch(const Ledger& L);                                                          // 8.3 «тут хорошо» — «тут ты»
+kn::Scene<> c8Porch(const Ledger& L, const Ch7Result& ch7);                                    // 8.3 «тут хорошо» — «тут ты»; «а меня ты спросил?» recalled
 kn::Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6);   // 8.4 flashbacks
 kn::Scene<> c8Name(const Ledger& L, bool serious);                              // 8.5 ■■■■ seriously (or «эй»)
 kn::Scene<> c8WhoAmI(const Ledger& L, const Inv2Result& inv2);                  // 8.6 the answer to ch5 «а кто тогда?»

@@ -13,6 +13,7 @@ namespace story {
 Scene<> ch6Night(Ledger& L) {
     KN_RECALLS_BOND(L, papikBondToKuni, Thresholds::nightBond, "the night at his door: only at her warmest (nightOpens)");
     L.apply(ch6::KuniCameToDoorAtNight {});
+    L.apply(ch6::KuniLeftHickey {});   // the author's night text must show it (the hickey on his neck; chapter 11 draws it, docs/STORY.md)
     music("tender");
     page(Transition::FADE);   // a few days after the hug
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::crisis::night_door, .focus = { 0.5f, 0.5f } });

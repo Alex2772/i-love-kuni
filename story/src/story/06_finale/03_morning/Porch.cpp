@@ -7,7 +7,32 @@ using namespace kn;
 
 namespace story {
 
-Scene<> c8Porch(const Ledger& L) {
+namespace {
+
+/// The Friday he called Yara, she asked «а меня ты спросил…?» (ch7::AskedHer, 06_finale/01_friday/Friday.cpp askedHer):
+/// on the porch, about trust, she names his answer. Her lines: the real Kuni (kuni_proxy, 2026-12-09), cut to the bubbles.
+Scene<> fridayRecalled(bool apologized) {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::morning::m_serious_name, .focus = { 0.5f, 0.4f } });
+    if (apologized) {
+        co_await kuni(Say { .text = "Ты извинился в пятницу.", .at = Point { 0.85f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.66f, 0.32f } });
+        co_await kuni(Say { .text = "Первый раз реально признал, что мог спросить, а не поставить перед фактом.", .at = Point { 0.84f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.85f, 0.15f } });   // under the first, on the gate: across to the left the tail cut her face
+    } else {
+        co_await kuni(Say { .text = "Ты не спросил.", .at = Point { 0.85f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.66f, 0.32f } });
+        co_await kuni(Say { .text = "И до сих пор не понял, почему это было важно.)", .at = Point { 0.84f, 0.6f }, .join = true, .width = 0.24f, .tailAt = Point { 0.85f, 0.15f } });
+    }
+    // the two of them on the steps: her last word, or the pause after hers
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::morning::m_porch_fence, .focus = { 0.45f, 0.5f }, .zoom = 1.3f, .silent = !apologized });
+    if (!apologized) {
+        co_await beat();
+        co_return;
+    }
+    co_await kuni(Say { .text = "Мне этого было достаточно.)", .at = Point { 0.16f, 0.2f }, .width = 0.22f, .tailAt = Point { 0.36f, 0.25f } });
+}
+
+}   // namespace
+
+Scene<> c8Porch(const Ledger& L, const Ch7Result& ch7) {
     music("morning");
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::morning::m_porch_fence, .focus = { 0.5f, 0.5f } });
@@ -30,9 +55,16 @@ Scene<> c8Porch(const Ledger& L) {
 
     panel({ .rect = { 0, 0.72f, 0.45f, 0.28f }, .bg = img::morning::study_nobody_morning, .focus = { 0.75f, 0.5f } });   // by morning light, as the porch; nobody in it: they are on the porch (n_*: «кто в кабинете?»)
     co_await narrate("В окне кабинета горит экран макбука. На нём страница: эта же.", Point { 0.31f, 0.22f }, 0.62f);   // up over the window, its top out of the frame: auto-placed lower its English lay on the laptop it names (w27 e p67)
+    if (ch7.askedHer) co_await fridayRecalled(ch7.apologizedForYara());
 }
 
 }   // namespace story
 
-KN_SANDBOX(c8_porch) { co_await story::c8Porch(story::Ledger {}); }
+KN_SANDBOX(c8_porch) { co_await story::c8Porch(story::Ledger {}, story::Ch7Result {}); }
+
+/// The Friday he called Yara and owned up to not asking her first («Утро» recalls it).
+KN_SANDBOX(c8_porch_friday_sorry) { co_await story::c8Porch(story::Ledger {}, story::Ch7Result { .askedHer = story::ch7::AskedSorry {} }); }
+
+/// The same Friday, «а если б спросил — ты бы запретила?».
+KN_SANDBOX(c8_porch_friday_forbid) { co_await story::c8Porch(story::Ledger {}, story::Ch7Result { .askedHer = story::ch7::AskedForbid {} }); }
 // Kuni was here 😸

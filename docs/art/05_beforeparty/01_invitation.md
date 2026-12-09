@@ -151,6 +151,70 @@ Base of the left half of `switch_tear` (art/base): `phone_hand_home` with the sa
 - avoid: 0.55 0.25 0.25 0.45
 - papik: 0.68 0.38
 
+### papik_face_home_hickey
+7.1 (в доме), only after ch9 «Ночь» (`Moment::KUNI_LEFT_A_HICKEY_ON_PAPIKS_NECK`, raised in 04_crisis/01_crisis/Night.cpp: the night itself is before this chapter, so no `- needs:` here). In her world the hickey she left is on dream Papik's neck; FourCouples.cpp picks every `papik_face_home*` of the chapter opening through `homeFace()`. Silent: nobody names it. IRL his neck is clean (`flat_neck`).
+- purpose: в её мире засос после «Ночи» есть: тот же Папик в особняке, на шее след
+- gen: edit papik_face_home
+- world: house
+- has: hickey
+- prompt: {EDIT_STYLE} Add one small hickey (a love bite) on the side of his neck: a soft reddish-purple oval bruise, about the size of a thumbprint, with slightly blurred edges, on HIS LEFT side of the neck (the viewer's right), below the jaw and above the open collar of the black shirt, clearly visible on the skin. Nothing else changes: keep his face, expression, hair, the black shirt, the gold chain, the warm daylight and the living room exactly. {NOTEXT}
+- avoid: 0.30 0.20 0.40 0.60; 0.39 0.20 0.26 0.49
+- papik: 0.50 0.48
+- time: none
+
+### papik_face_home_what_hickey
+`papik_face_home_what` with the hickey (after the night, as `papik_face_home_hickey`).
+- purpose: «что?» в её мире после «Ночи»: на шее тот же след
+- gen: edit papik_face_home_what
+- world: house
+- has: hickey
+- refs: papik_face_home_hickey
+- prompt: {EDIT_STYLE} Add one small hickey (a love bite) on the side of his neck exactly like on the second image: a soft reddish-purple oval bruise, about the size of a thumbprint, with slightly blurred edges, on HIS LEFT side of the neck (the viewer's right), below the jaw and above the open collar of the black shirt. Nothing else changes: keep his baffled face, hair, the black shirt, the gold chain, the light and the room of the first image exactly. {NOTEXT}
+- avoid: 0.30 0.20 0.40 0.60
+- papik: 0.50 0.40
+- time: none
+
+### papik_face_home_shout_vein_hickey
+`papik_face_home_shout_vein` with the hickey (after the night, as `papik_face_home_hickey`).
+- purpose: «НЕ НАЗЫВАЙ МЕНЯ ТАК» в её мире после «Ночи»: на шее тот же след
+- gen: edit papik_face_home_shout_vein
+- world: house
+- has: hickey
+- refs: papik_face_home_hickey
+- prompt: {EDIT_STYLE} Add one small hickey (a love bite) on the side of his neck exactly like on the second image: a soft reddish-purple oval bruise, about the size of a thumbprint, with slightly blurred edges, on HIS LEFT side of the neck (the viewer's right), below the jaw and above the open collar of the black shirt. Nothing else changes: keep his shouting face, the red anger mark, the tension lines, hair, the black shirt, the gold chain, the light and the room of the first image exactly. {NOTEXT}
+- avoid: 0.30 0.20 0.40 0.60
+- papik: 0.50 0.40
+- time: none
+
+### phone_hand_home_hickey
+Base of the right half of `switch_tear_hickey` (art/base): `phone_hand_home` with the hickey on his neck.
+- gen: edit phone_hand_home
+- world: house
+- refs: papik_face_home_hickey
+- prompt: {EDIT_STYLE} Add one small hickey (a love bite) on the side of his neck, like the one on the second image: a soft reddish-purple oval bruise, about the size of a thumbprint, with slightly blurred edges, on the side of his neck that faces the viewer, below the jaw and above the open collar of the black shirt, clearly visible. Nothing else changes: keep his pose, his face in profile, the hand with the phone, the watch, the black shirt, the chain, the firelight and the living room exactly. {NOTEXT}
+- time: evening
+
+### switch_tear_hickey
+`switch_tear` after ch9 «Ночь» (`Moment::KUNI_LEFT_A_HICKEY_ON_PAPIKS_NECK`): the dream half on the right keeps her hickey on his neck; the real half (left) has no neck in frame, the next panels show it clean (`flat_phone`, `flat_neck`). Silent.
+- purpose: мир Куни отрывается; в её половине на шее засос, в настоящей его нет
+- gen: split switch_irl phone_hand_home_hickey 0.72 0.3
+- world: both
+- has: hickey
+- time: evening
+- prompt: (no prompt: tools/art/zigzag_split.py rips the two pictures apart through his face)
+- avoid: 0.62 0.05 0.30 0.45
+
+### flat_neck
+7.1, after `switch_tear_hickey` and `flat_phone`, only after ch9 «Ночь»: a silent close-up of the IRL Papik's neck in his flat. Clean: nobody left anything there. The reader compares it with the dream half of the tear above.
+- purpose: IRL шея чистая: в её мире засос есть, здесь нет; немой кадр для сравнения
+- gen: closeup flat_phone 0.70 0.27 0.22 0.30
+- world: irl
+- time: night
+- refs: docs/characters/owner/papik.png
+- prompt: The young man ({PAPIK_IRL}) looks down at the phone; his neck and the side of his throat above the white tank top are in the middle of the frame, the skin smooth and clean, no marks, no bruise, no hickey, lit cold blue by the monitor. Only what is in the first image, nothing new. {NOTEXT}
+- avoid: 0.15 0.30 0.45 0.45
+- papik: 0.35 0.55
+
 ### phone_irl_kuni
 IRL: «пока экран горит, она на нём, во весь рост» (FourCouples, Party). Куня нарисована на экране самим артом.
 - gen: ref, 1216x832

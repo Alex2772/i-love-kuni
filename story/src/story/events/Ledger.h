@@ -259,6 +259,7 @@ enum class Moment {
     KUNI_SAT_AT_PAPIKS_DOOR,                            // ch5: «не твоё дело», all night
     PAPIK_HELD_KUNI_AFTER_LOOP_LOG,                     // «Край»: she does not remember the day, he does
     KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT,                  // ch9 «Ночь»: needs flirts, bond, her own decision; ch11 and the 💀 morning remember it
+    KUNI_LEFT_A_HICKEY_ON_PAPIKS_NECK,                  // ch9 «Ночь» (the same night): in her world it is there (ch11 FourCouples.cpp dream Papik), IRL his neck is clean; the epilogue question (docs/STORY.md)
     // ch11: the one Friday and the move (events/OneParty.cpp checks them against the endings)
     PAPIK_BOUGHT_ONE_WAY_TICKET,                        // ch7: both bosses beaten, the ticket to Nika «в один конец» (→ 🪂 Ника; the Friday after it is his farewell)
     PAPIK_SKIPPED_BARSUKS_PARTY,                        // ch7 Friday: «не приду» — no party in this playthrough at all

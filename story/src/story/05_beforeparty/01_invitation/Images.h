@@ -20,6 +20,12 @@ KN_IMAGE(papik_face_home_shout);   // 7.1 in the house: the same shout
 KN_IMAGE(papik_face_home_shout_vein);   // the shout with an anger mark (full-w8-I1 p3)
 KN_IMAGE(switch_tear);       // 7.1 the world switch: the mansion torn off his hand with the phone, his real flat under it
 KN_IMAGE(flat_phone);        // 7.1 the anchor after the switch: the IRL Papik in his one-room flat, the phone in his hand
+// after ch9 «Ночь» (Moment::KUNI_LEFT_A_HICKEY_ON_PAPIKS_NECK): her hickey on dream Papik, his real neck clean
+KN_IMAGE(papik_face_home_hickey);
+KN_IMAGE(papik_face_home_what_hickey);
+KN_IMAGE(papik_face_home_shout_vein_hickey);
+KN_IMAGE(switch_tear_hickey);
+KN_IMAGE(flat_neck);
 KN_IMAGE(phone_irl_kuni);    // IRL: the phone with Kuni on the screen, arms crossed
 KN_IMAGE(phone_irl_kuni_sit);   // IRL: Kuni on the screen hugging her knees, waiting
 KN_IMAGE(phone_down);    // IRL: the phone face down, light from under its edges

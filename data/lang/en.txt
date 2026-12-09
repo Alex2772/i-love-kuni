@@ -13863,17 +13863,45 @@ en …got it.
 ru Ну, хоть сказал честно, и на том спасибо.)
 en well, at least you told me straight, so thanks for that :)
 
-@ 06_finale/01_friday/Friday.cpp:55 kuni
-ru Усики, ушки… я думала, это мило.
-en Whiskers, ears… I thought it was cute.
+@ 06_finale/01_friday/Friday.cpp:65 kuni
+ru А меня ты спросил, прежде чем её звать на вечер?
+en And did you ask me before inviting her for the evening?
 
-@ 06_finale/01_friday/Friday.cpp:56 kuni
-ru А он всё равно зовёт её.
-en And he still calls her.
+@ 06_finale/01_friday/Friday.cpp:65 choice
+ru «нет. хуёво с моей стороны. прости. должен был.»
+en “no. that was shitty of me. sorry. I should have.”
 
-@ 06_finale/01_friday/Friday.cpp:58 kuni
-ru Может, это не плюс, а минус?
-en Maybe it's not a plus. Maybe it's a minus.
+@ 06_finale/01_friday/Friday.cpp:65 choice
+ru «а если б спросил — ты бы запретила?»
+en “and if I'd asked — would you have said no?”
+
+@ 06_finale/01_friday/Friday.cpp:73 papik
+ru нет. хуёво с моей стороны. прости. должен был.
+en no. that was shitty of me. sorry. I should have.
+
+@ 06_finale/01_friday/Friday.cpp:75 kuni
+ru Должен был. Но не сделал.)
+en You should have. But you didn't. :)
+
+@ 06_finale/01_friday/Friday.cpp:76 kuni
+ru Запомни это чувство, ладно? А то привыкнешь, что я всё проглочу.
+en Remember this feeling, okay? Or you'll get used to me swallowing everything.
+
+@ 06_finale/01_friday/Friday.cpp:73 papik
+ru а если б спросил — ты бы запретила?
+en and if I'd asked — would you have said no?
+
+@ 06_finale/01_friday/Friday.cpp:75 kuni
+ru Я бы сказала «окей, только предупреди».
+en I'd have said “okay, just give me a heads-up.”
+
+@ 06_finale/01_friday/Friday.cpp:76 kuni
+ru Но ты решил за меня. Крутой подход.)
+en But you decided for me. Cool approach. :)
+
+@ 06_finale/01_friday/Friday.cpp:59 kuni
+ru Яру. Поняла.
+en Yara. Understood.
 
 @ 06_finale/01_friday/Friday.cpp:71
 ru завтра у Барсука тусич. пойдёшь со мной?
@@ -31427,6 +31455,26 @@ en Me. A role model. For her. Holy fuck.
 @! 06_finale/03_morning/Porch.cpp:26 kuni
 ru изменится что — я проверю. мы ж договорились))
 en something changes — i'll check. we agreed, right :)
+
+@ 06_finale/03_morning/Porch.cpp:18 kuni
+ru Ты извинился в пятницу.
+en You apologized on Friday.
+
+@ 06_finale/03_morning/Porch.cpp:19 kuni
+ru Первый раз реально признал, что мог спросить, а не поставить перед фактом.
+en The first time you really admitted you could have asked me instead of just telling me.
+
+@ 06_finale/03_morning/Porch.cpp:30 kuni
+ru Мне этого было достаточно.)
+en That was enough for me. :)
+
+@ 06_finale/03_morning/Porch.cpp:21 kuni
+ru Ты не спросил.
+en You didn't ask.
+
+@ 06_finale/03_morning/Porch.cpp:22 kuni
+ru И до сих пор не понял, почему это было важно.)
+en And you still don't get why it mattered. :)
 
 @! 06_finale/01_friday/Party.cpp:247
 ru «ну ок». Две буквы и две буквы.

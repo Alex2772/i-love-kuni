@@ -45,17 +45,33 @@ Scene<> withKuni(Ledger& L, Ch7Result& r) {
     r.barsuk = co_await c7PartyWithKuni(L, r);
 }
 
-/// ch7::FridayYara (KUNI_SELF_PRICE): he has said it, the call is over, and she is alone with the mirror in her mansion. The
-/// catgirl he wrote himself, the whiskers, the ears, and he calls another girl: so the fault must be hers. Her own thoughts
-/// (kuni_proxy, 2026-12-08), cut to the bubbles. Art: fy_k_mirror, fy_k_mirror_whiskers (docs/art/06_finale/01_friday.md, the inv1
-/// corridor mirror).
-Scene<> kuniMirrorYara() {
+/// ch7::FridayYara (KUNI_SELF_PRICE): he has said it, and she does not go to the mirror a second time in three days (the
+/// Wednesday one is hers, 07_gym/Gym.cpp kuniMirror): she asks him straight whether he asked her first. His answer is
+/// ch7::AskedHer, «Утро» recalls it (06_finale/03_morning/Porch.cpp). Her lines: the real Kuni (kuni_proxy, 2026-12-09,
+/// her pick «Границы» of three), cut to the bubbles; fading, her own «Яру. Поняла.» and no question.
+Scene<> askedHer(Ledger& L, Ch7Result& r) {
     page();
-    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::friday::fy_k_mirror, .focus = { 0.6f, 0.4f } });
-    co_await kuni(Say { .text = "Усики, ушки… я думала, это мило.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.6f, 0.3f } });
-    co_await kuni(Say { .text = "А он всё равно зовёт её.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.8f, 0.14f } });
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::friday::fy_k_mirror_whiskers, .focus = { 0.6f, 0.5f } });
-    co_await kuni(Say { .text = "Может, это не плюс, а минус?", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.42f, 0.4f } });
+    if (fading(L)) {
+        // 💀 fading she would not ask (her own call, 2026-12-09): she takes it in, «вы» and all, and there is nothing to answer
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.4f }, .zoom = 1.6f });
+        co_await kuni(Say { .text = "Яру. Поняла.", .at = Point { 0.17f, 0.38f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.4f } });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .silent = true });
+        co_await beat();
+        co_return;
+    }
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.4f }, .zoom = 1.6f });
+    co_await kuni(Say { .text = "А меня ты спросил, прежде чем её звать на вечер?", .at = Point { 0.2f, 0.35f }, .width = 0.28f, .tailAt = Point { 0.4f, 0.4f } });
+    const auto asked = co_await choose<ch7::AskedHer>(L, {
+        { .text = "«нет. хуёво с моей стороны. прости. должен был.»", .pick = ch7::AskedSorry {} },
+        { .text = "«а если б спросил — ты бы запретила?»", .pick = ch7::AskedForbid {} },
+    });
+    r.askedHer = asked;
+    const bool sorry = std::holds_alternative<ch7::AskedSorry>(asked);
+    panel({ .rect = { 0, 0.36f, 1, 0.24f }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.38f } });
+    co_await papik(Say { .text = sorry ? "нет. хуёво с моей стороны. прости. должен был." : "а если б спросил — ты бы запретила?", .at = Point { 0.17f, 0.42f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.6f } });
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = sorry ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.45f }, .zoom = 1.6f });
+    co_await kuni(Say { .text = sorry ? "Должен был. Но не сделал.)" : "Я бы сказала «окей, только предупреди».", .at = Point { 0.82f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.3f } });
+    co_await kuni(Say { .text = sorry ? "Запомни это чувство, ладно? А то привыкнешь, что я всё проглочу." : "Но ты решил за меня. Крутой подход.)", .at = Point { 0.8f, 0.64f }, .join = true, .width = 0.34f, .tailAt = Point { 0.82f, 0.17f } });   // under the first on the blurred room: across the phone the chain hid her
 }
 
 /// FridayYara: he tells Kuni first, then asks Yara; her «давай» only at yara ≥ Thresholds::yaraInvite, else «не могу»
@@ -63,7 +79,7 @@ Scene<> kuniMirrorYara() {
 Scene<> withYara(Ledger& L, Ch7Result& r) {
     co_await tellHer(L, "я Яру позову. говорю как есть.", { "…Поняла.", "Ну, хоть сказал честно, и на том спасибо.)" },
                      { "Окей.", "Значит, я остаюсь здесь.", "Веселись." });
-    co_await kuniMirrorYara();   // the price of «позвать Яру» (ch7::FridayYara)
+    co_await askedHer(L, r);   // the price of «позвать Яру» (ch7::FridayYara), said to his face
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
     const auto comes = KN_WHY(L.bonds.papikBondToYara >= Thresholds::yaraInvite);
@@ -173,6 +189,15 @@ KN_SANDBOX(c7_friday) {
     L.bonds.papikBondToYara = story::Thresholds::yaraGoesHome;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
     L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
+    story::Ch7Result r { .yara = story::ch7::YaraCalled {} };
+    co_await story::c7Friday(L, r);
+}
+
+/// «позвать Яру» with a fading Kuni: her «Яру. Поняла.», no question to answer (askedHer).
+KN_SANDBOX(c7_friday_fading) {
+    story::Ledger L;
+    L.bonds.kunisCharacterDevelopment = story::Thresholds::serveMaxSelf;
+    L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
     story::Ch7Result r { .yara = story::ch7::YaraCalled {} };
     co_await story::c7Friday(L, r);
 }

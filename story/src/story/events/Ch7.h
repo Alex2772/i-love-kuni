@@ -315,7 +315,7 @@ struct FridayWithKuni {   // «пошли вместе» (the phone in his hand,
     static constexpr Delta delta { .papikBondToKuni = +2, .papikOpenToWorld = +1 };
 };
 struct FridayYara {     // «позвать Яру» (only after her call, YaraCalled): she answers herself, YaraComes / YaraBusy. He tells
-                        // Kuni first, and she hears «not you» (KUNI_SELF_PRICE; her mirror in 06_finale/01_friday/Friday.cpp)
+                        // Kuni first, and she hears «not you» (KUNI_SELF_PRICE); she asks him straight: AskedHer
     static constexpr Delta delta { .kunisCharacterDevelopment = -2 };
 };
 struct FridayAlone {    // «схожу один. телефон оставлю дома»
@@ -326,6 +326,12 @@ struct FridaySkip {     // «не приду», honestly: no party in this playt
     static constexpr Moment moment = Moment::PAPIK_SKIPPED_BARSUKS_PARTY;
 };
 using Friday = std::variant<FridayWithKuni, FridayYara, FridayAlone, FridaySkip>;
+// FridayYara, right after he has said it: no second mirror (Wednesday's is hers, 07_gym/Gym.cpp kuniMirror), she asks
+// him «а меня ты спросил, прежде чем её звать на вечер?» (the real Kuni, 2026-12-09). «Утро» recalls his answer
+// (06_finale/03_morning/Porch.cpp): Result::apologizedForYara
+struct AskedSorry {};    // «нет. хуёво с моей стороны. прости. должен был.» — «запомни это чувство»
+struct AskedForbid {};   // «а если б спросил — ты бы запретила?» — «ты решил за меня»
+using AskedHer = std::variant<AskedSorry, AskedForbid>;
 struct YaraComes {   // her «давай» (yara ≥ Thresholds::yaraInvite): they come together
     static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
 };
@@ -378,6 +384,7 @@ struct Result {
     AOptional<Meow> meow;         // only on the guest trip
     Move move = Move::NOT_OFFERED;
     AOptional<Friday> friday;     // none iff he invested (💸): the Friday is on every other route, the move route too
+    AOptional<AskedHer> askedHer; // FridayYara: his answer to her «а меня ты спросил…?»
     bool yaraCame = false;        // FridayYara and her yes
     bool yaraHome = false;        // … and both said yes at the end of it (→ 🪂 Яра)
     Barsuk barsuk = Barsuk::NOT_THERE;
@@ -390,6 +397,8 @@ struct Result {
     [[nodiscard]] bool movedToNika() const { return move == Move::TICKET; }
     [[nodiscard]] bool kuniAtParty() const { return friday && std::holds_alternative<FridayWithKuni>(*friday); }
     [[nodiscard]] bool skippedParty() const { return friday && std::holds_alternative<FridaySkip>(*friday); }
+    /// FridayYara: he owned up to not asking her first («прости. должен был.»); «Утро» (Porch.cpp) recalls it either way.
+    [[nodiscard]] bool apologizedForYara() const { return askedHer && std::holds_alternative<AskedSorry>(*askedHer); }
     /// The Friday he went to: with Kuni, alone, with Yara or alone after her «не могу». None if he skipped it.
     [[nodiscard]] bool partyAttended() const { return friday && !skippedParty(); }
     /// Yara's own line in «что стало с ними»: her decision first, then his answer.

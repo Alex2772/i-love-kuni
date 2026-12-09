@@ -14,7 +14,7 @@ Scene<Ch8Result> chapter8(Ledger& L, const Ch5Result& ch5, const Inv2Result& inv
     Ch8Result r;
     co_await c8Quiet(L);
     co_await c8Clock(L);
-    co_await c8Porch(L);
+    co_await c8Porch(L, ch7);
     co_await c8Remember(L, ch5, ch6);
     r.seriousName = L.name.playing() && L.name.style != NameStyle::SILENT && L.name.count >= T::seriousNameCount &&
                     L.bonds.papikBondToKuni >= T::seriousNameKuni;

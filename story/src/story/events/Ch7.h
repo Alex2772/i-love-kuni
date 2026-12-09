@@ -136,9 +136,16 @@ using HoodAnswer = std::variant<HoodJumped, HoodNotYet>;
 struct MumWorkTold { static constexpr Delta delta { .papikOpenToWorld = +1 }; };    // the first time the family hears of her   // «программист. делаю одну программу. она разговаривает» — dad's first «…молодец»
 struct MumWorkLater { static constexpr Delta delta { .papikBondToKuni = +1 }; };   // keeps her to himself (as GymShrug)   // «потом расскажу, мам» — Irina: «опять «потом»»
 using MumWork = std::variant<MumWorkTold, MumWorkLater>;
+// … the same night, at home (ParentMeet.cpp parentsNight): he tells Kuni how it went and whom they asked about (the girl he
+// named in ch8, Ch5Result::girlNamedToMum, or «ни пары»); her line on the Friday recalls it (Friday.cpp c7Friday)
+struct ParentsToldKuni { static constexpr Moment moment = Moment::PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER; };
 // 12 «Домосед», Tuesday 23:06, every route: her «ты где» / «приходи уже» went undelivered while Barsuk walked him; what he
-// answers is the one thing the player decides in that chapter outside Yara's route (her reply is the same line)
-struct BackHonest { static constexpr Delta delta { .papikOpenToWorld = +1 }; };   // «я дома. гуляли с барсуком.»: the walk is his, said plainly
+// answers is the one thing the player decides in that chapter outside Yara's route; her reply and her «споки» at his door
+// that night (Homebody.cpp goodNight) answer it
+struct BackHonest {   // «я дома. гуляли с барсуком.»: the walk is his, said plainly
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
+    static constexpr Moment moment = Moment::PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK;
+};
 struct BackSorry { static constexpr Delta delta { .papikBondToKuni = +1 }; };     // «прости. больше так не пропаду.»: she waited, he says so
 using BackHome = std::variant<BackHonest, BackSorry>;
 

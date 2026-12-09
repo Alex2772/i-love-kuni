@@ -29,7 +29,7 @@ kn::Scene<ch7::Mei> c7Mei(Ledger& L, const Ch3Result& ch3, bool tips = false, bo
 kn::Scene<ch7::Visit> c7NikaVisit(Ledger& L);                                   // 7.7 ⭐⭐ «приезжай»: the guest trip
 kn::Scene<ch7::Meow> c7MoscowVisit(Ledger& L);                                       // 7.8 Moscow, ⭐ «кто это?»
 kn::Scene<ch7::Move> c7MoscowRelocation(Ledger& L);                                     // 7.9 ⭐⭐ «Не на два дня»: «Переехать», both bosses, the one-way ticket
-kn::Scene<> c7Friday(Ledger& L, Ch7Result& r);                                  // 7.11 ⭐⭐ the Friday: with Kuni, Yara, alone or «не приду»; the farewell after the ticket
+kn::Scene<> c7Friday(Ledger& L, Ch7Result& r, const Ch5Result& ch5);           // 7.11 ⭐⭐ the Friday: with Kuni, Yara, alone or «не приду»; the farewell after the ticket
 kn::Scene<> c7Farewell(Ledger& L, const Ch7Result& r);                          // 7.11 the farewell at the party after the one-way ticket (stub)
 kn::Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, const Ch6Result& ch6,
                     Flags<ch7::Chat> chats);                                    // 7.10 💬 how the chats ended

@@ -279,6 +279,8 @@ enum class Moment {
     PAPIK_TOLD_NIKA_LETS_SEE,                           // ch7 «приезжай как-нибудь» — «Посмотрим.» (04_care/Nika.cpp; ch11 her «только не говори опять «посмотрим»», 05_one_shirt/Nika.cpp)
     PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS,           // «Одна рубашка», the night at Nika's: «Kuni~: спишь?» — «…не сплю.» (ch7::NightTextAnswer; homeToKuni recalls it)
     PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS,            // «Одна рубашка», the night at Nika's: «спишь?» left unanswered, the phone face down (ch7::NightTextSilent; homeToKuni jabs)
+    PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK,              // ch12 «Домосед» 23:06: «я дома. гуляли с барсуком.» (ch7::BackHonest); her «споки» at his door that night recalls it (Homebody.cpp goodNight)
+    PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER,           // ch13 «Родители», the night after: whom mum and dad asked about (ch7::ParentsToldKuni, ParentMeet.cpp parentsNight); her Friday line recalls it (Friday.cpp c7Friday)
 };
 
 /**

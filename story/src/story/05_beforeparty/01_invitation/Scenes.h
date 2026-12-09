@@ -54,9 +54,13 @@ kn::Scene<> soreThursday();
 /// Thursday evening: Nika's «приезжай ещё. только не на два дня», both bosses, the ticket for Saturday, he tells Kuni.
 kn::Scene<ch7::Move> chapterNotTwoDays(Ledger& L);
 
+/// The girl his parents asked about at the dinner of «Родители» (09_parents/ParentMeet.cpp): the one he named in ch8 or
+/// Kuni's diary across the memory boundary; none = dad's «ни пары». Read by: her Friday line (Friday.cpp c7Friday).
+AOptional<AStringView> girlParentsAskedAbout(const Ledger& L, const Ch5Result& ch5);
+
 /// «Глава 14. Пятница» (06_finale/01_friday, 02_her_chats), every route that is still in the dream: Barsuk's party (the
 /// farewell after the one-way ticket), then how Kuni's chats ended. Fills `friday`, `barsuk`, `yara*` and `chats` of `r`.
-kn::Scene<> chapterFriday(Ledger& L, Ch7Result& r, const Ch3Result& ch3, const Inv2Result& inv2, const Ch6Result& ch6);
+kn::Scene<> chapterFriday(Ledger& L, Ch7Result& r, const Ch3Result& ch3, const Ch5Result& ch5, const Inv2Result& inv2, const Ch6Result& ch6);
 
 /// «Глава 15. Утро» (06_finale/03_morning), the normal variant 8.1–8.7. Sets `ending` with `ch8::resolveEnding`.
 kn::Scene<Ch8Result> chapter8(Ledger& L, const Ch5Result& ch5, const Inv2Result& inv2, const Ch6Result& ch6,

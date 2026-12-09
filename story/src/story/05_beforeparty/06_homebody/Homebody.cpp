@@ -25,6 +25,8 @@
 #include "story/05_beforeparty/06_homebody/Lead.h"
 #include "story/05_beforeparty/07_gym/Garage.h"
 
+#include <array>
+
 using namespace kn;
 
 namespace story {
@@ -420,11 +422,28 @@ Scene<> walkStop(const Ask& ask) {
     co_await barsuk(Say { .text = "ну-ну.", .at = Point { 0.14f, 0.8f }, .tailAt = Point { 0.3f, 0.62f } });
 }
 
-/// Her world while he is out: the hall, the bottom step, the front door; her messages are delivered and stay unread (his phone is silent in his pocket).
-Scene<> kuniWaits() {
+/// Where she thinks he is, by his week (the same Ask as Barsuk's swings): her own guesses (kuni_proxy, 2026-12-09, her picks),
+/// cut into two thoughts. A fading Kuni guesses nothing: only her old «как собака».
+std::array<AStringView, 2> herGuess(const Ask& ask) {
+    return match(
+        ask, [](AskNika) { return std::array<AStringView, 2> { "Наверное, у неё там ливень,", "а он такси ловит, потому что она сказала «останься»." }; },
+        [](AskNikaCalled) { return std::array<AStringView, 2> { "Сказал «не поеду», а сам сидит и думает о ней.", "Я тут, блядь, сижу, а он там в голове с ней тусит." }; },
+        [](AskYara) { return std::array<AStringView, 2> { "Стоят там в мастерской, он ей про грунтовку рассказывает, а она ресницами хлопает.", "А я здесь сижу, как дура." }; },
+        [](AskHome) { return std::array<AStringView, 2> { "Неделями из дома ни ногой, а сегодня — пропал.", "Совпадение? Да хуй там. Что-то случилось, а он молчит." }; });
+}
+
+/// Her world while he is out: the hall, the bottom step, the front door; her messages are delivered and stay unread (his
+/// phone is silent in his pocket). On the step she guesses where he is, by his week (herGuess).
+Scene<> kuniWaits(const Ledger& L, const Ask& ask) {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::k_hall_stairs, .focus = { 0.5f, 0.5f } });
-    co_await kuni(Say { .text = "Боже, я сижу и жду, как собака.", .kind = BubbleKind::THOUGHT, .at = Point { 0.625f, 0.325f }, .width = 0.22f, .tailAt = Point { 0.8f, 0.4625f } });
+    if (fading(L)) {
+        co_await kuni(Say { .text = "Боже, я сижу и жду, как собака.", .kind = BubbleKind::THOUGHT, .at = Point { 0.625f, 0.325f }, .width = 0.22f, .tailAt = Point { 0.8f, 0.4625f } });
+    } else {
+        const auto guess = herGuess(ask);
+        co_await kuni(Say { .text = guess[0], .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.22f }, .width = 0.3f, .tailAt = Point { 0.8f, 0.4625f } });
+        co_await kuni(Say { .text = guess[1], .kind = BubbleKind::THOUGHT, .at = Point { 0.26f, 0.55f }, .join = true, .width = 0.3f, .tailAt = Point { 0.47f, 0.36f } });   // the trail ends at the edge of the first cloud, not on its words
+    }
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::k_hall_phone, .focus = { 0.5736f, 0.4459f }, .zoom = 1.4859f, .ignoreValidationErrors = true });
     screen(screens7::messenger("■■■■", { mine("ты где") })); screenCorners(Quad { { 0.345f, 0.2852f }, { 0.5414f, 0.2292f }, { 0.6563f, 0.629f }, { 0.4613f, 0.6926f } });
     co_await sfx("тык", Point { 0.8f, 0.8f });
@@ -511,10 +530,16 @@ Scene<> backHome(Ledger& L, bool moscow) {
         { .text = "«я дома. гуляли с барсуком.»", .pick = ch7::BackHonest {} },
         { .text = "«прости. больше так не пропаду.»", .pick = ch7::BackSorry {} },
     });
-    const AString reply = std::holds_alternative<ch7::BackHonest>(back) ? "я дома. гуляли с барсуком." : "прости. больше так не пропаду.";
+    const bool honest = std::holds_alternative<ch7::BackHonest>(back);
+    const AString reply = honest ? "я дома. гуляли с барсуком." : "прости. больше так не пропаду.";
     screen(screens7::messenger("Kuni~", { { "Kuni~", "ты где" }, { "Kuni~", "приходи уже" }, mine(reply) }));
     co_await beat();
-    screen(screens7::messenger("Kuni~", { { "Kuni~", "приходи уже" }, mine(reply), { "Kuni~", "я уж думала, ты там навсегда остался. чай будешь?" } }));
+    // her answer to what he said (kuni_proxy, 2026-12-09, her picks): the walk named, or only the sorry; fading, on «вы»
+    const AString hers = [&]() -> AString {
+        if (fading(L)) return honest ? "хорошо. я уже собиралась ложиться, не буду мешать" : "благодарю. но вы могли бы просто предупредить";
+        return honest ? "барсук — плохое влияние. бегаю за ним)" : "я уж думала, ты там навсегда остался. чай будешь?";
+    }();
+    screen(screens7::messenger("Kuni~", { { "Kuni~", "приходи уже" }, mine(reply), { "Kuni~", hers } }));
     co_await beat();
 
     KN_IF(moscow) {   // her chat, after Kuni's: «завтра в десять вечера?» (mondayCall) and he was out with Barsuk
@@ -584,9 +609,15 @@ Scene<> yaraOffer(Ledger& L) {
 Scene<> goodNight(const Ledger& L) {
     const bool fade = fading(L);
     const bool w = !fade && warm(L);
+    // her good night recalls his 23:06 answer (backHome, ch7::BackHome; kuni_proxy, 2026-12-09, her picks)
+    const bool honest = L.moments.has(Moment::PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK);
+    const AStringView night = [&] {
+        if (fade) return honest ? AStringView("спокойной ночи. надеюсь, завтра Барсук не придёт без предупреждения") : AStringView("спокойной ночи. надеюсь, завтра найдётся время объяснить, где вы были");
+        return honest ? AStringView("споки. только без Барсука в кровати") : AStringView("споки. и да, я запомнила обещание. не подведи");
+    }();
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::gn_door, .focus = { 0.5f, 0.45f } });
-    co_await kuni(Say { .text = "я спать, споки", .at = Point { 0.8f, 0.2f }, .width = 0.25f, .tailAt = Point { 0.52f, 0.42f } });
+    co_await kuni(Say { .text = night, .at = Point { 0.79f, 0.28f }, .width = 0.3f, .tailAt = Point { 0.52f, 0.42f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::gn_door_surprised, .focus = { 0.42f, 0.35f }, .zoom = 1.5f, .ignoreValidationErrors = true });
     co_await beat();
 
@@ -652,7 +683,7 @@ Scene<> chapterHomebody(Ledger& L, const Ch7Result& ch7) {
         [&](AskYara) { return swingsYara(ch7); }, [](AskHome) { return swingsHome(); });
     co_await walkStop(ask);
     music("night_kuni");   // her world while he is out: her own night theme (not the pause-menu loop)
-    co_await kuniWaits();
+    co_await kuniWaits(L, ask);
     music("jump");
     co_await walkHome();
     music("daily");
@@ -711,4 +742,12 @@ KN_SANDBOX(homebody_yara) {
     ch7.yara = story::ch7::YaraCalled { .garageRented = true };
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled
     co_await story::chapterHomebody(L, ch7);
+}
+
+/// … he answered «я дома. гуляли с барсуком.» at 23:06 (ch7::BackHonest): her «споки» recalls Barsuk.
+KN_SANDBOX(homebody_good_night_honest) {
+    story::Ledger L;
+    L.bonds.papikBondToKuni = story::Thresholds::kuniWarm;
+    L.apply(story::ch7::BackHonest {});
+    co_await story::goodNight(L);
 }

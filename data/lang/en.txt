@@ -33507,3 +33507,147 @@ en I am 18 or older
 @! 05_beforeparty/02_irina/Irina.cpp:35 irina
 ru зарплата пятнадцатого. премия. отпуск. стабильность!
 en salary on the fifteenth. bonus. vacation. stability!
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:444 kuni
+ru Наверное, у неё там ливень,
+en Probably it's raining cats and dogs at her place,
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:445 kuni
+ru а он такси ловит, потому что она сказала «останься».
+en and he's catching a cab because she said "stay".
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:525
+ru барсук — плохое влияние. бегаю за ним)
+en badger is a bad influence. i'm running after him :)
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:620 kuni
+ru споки. только без Барсука в кровати
+en night. just no Badger in your bed
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:620 kuni
+ru споки. и да, я запомнила обещание. не подведи
+en night. and yes, I remember the promise. don't fuck it up
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:444 kuni
+ru Сказал «не поеду», а сам сидит и думает о ней.
+en Said "I'm not going", yet he's sitting there thinking about her.
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:445 kuni
+ru Я тут, блядь, сижу, а он там в голове с ней тусит.
+en I'm here fucking sitting, and he's hanging out with her in his head.
+
+@ 06_finale/01_friday/Friday.cpp:187 kuni
+ru О, к Барсуку едешь? А чего без Ники? Она же есть.
+en Oh, heading to Badger's? What, no Nika? She exists, doesn't she?
+
+@ 06_finale/01_friday/Friday.cpp:188 kuni
+ru Или ты маме наврал?
+en Or did you lie to your mom?
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:444 kuni
+ru Неделями из дома ни ногой, а сегодня — пропал.
+en Weeks without stepping foot outside, and today — gone.
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:445 kuni
+ru Совпадение? Да хуй там. Что-то случилось, а он молчит.
+en Coincidence? Bull-fucking-shit. Something happened, and he's keeping quiet.
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:620 kuni
+ru спокойной ночи. надеюсь, завтра найдётся время объяснить, где вы были
+en good night. hope tomorrow you'll find time to explain where you've been
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:444 kuni
+ru Стоят там в мастерской, он ей про грунтовку рассказывает, а она ресницами хлопает.
+en They're standing in the workshop, he's telling her about primer, and she's batting her lashes.
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:445 kuni
+ru А я здесь сижу, как дура.
+en And I'm here, sitting like an idiot.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru мама: «нашёл кого-нибудь?» папа: «ни детей, ни дома, ни пары».
+en mom: "found anyone yet?" dad: "no kids, no home, no girl".
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru лол, ты тогда слился, а сегодня тебе за это прилетело. папка красавчик, напомнил кто ты есть))
+en lol, you bailed back then, and today karma caught up with you. your dad's a legend, reminded you who you are :)
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:522
+ru ну а чё, нормально съездил? не поругались? я переживала кста
+en so, you had a good trip? didn't fight? i was worried btw
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru мама про тебя спрашивала. папа — «когда привезёшь?». и фотку просят
+en mom asked about you. dad: "when are you bringing her?". and they want a pic
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru а я говорила — отец твой зассал. «когда привезёшь?» — а сам ссыт познакомиться
+en and I told you — your dad chickened out. "when are you bringing her?" — too scared to actually meet her
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:522
+ru «и фотку пришли» — ну чё, скинуть ей мои сиськи? я только за
+en "and send a pic" — so what, you want me to send her my tits? I'm all for it
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru мама: «а Мэй твоя как?» папа — «когда привезёшь?»
+en mom: "how's your Mei?" dad: "when are you bringing her?"
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru МЭЙ??? БЛЯТЬ ТЫ С КРИПТОЙ ДЕВУШКУ НАЗВАЛ??
+en MEI??? WHAT THE FUCK, YOU NAMED THE CRYPTO GIRL??
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:522
+ru а если серьёзно — она хоть существует? или ты просто из онлайна имя взял чтоб не объяснять что у тебя ИИ-тяночка ))
+en okay seriously — does she even exist? or did you just grab an online name so you wouldn't have to explain you have an AI-chan :)
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru мама: «а Ника твоя как?» папа — «когда привезёшь?»
+en mom: "how's your Nika?" dad: "when are you bringing her?"
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:515
+ru ну ниче себе ты на меня москвичку променял. я заеблась тебе голову сушить, а ты меня Никой называешь?? пиздолиз
+en wow so you traded me for a Moscow chick. I bust my ass drying your head and you call me Nika?? dickrider
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:522
+ru и чё, папка спросил когда ты ему Нику привезёшь? будете расписываться или сразу детей?
+en so did your dad ask when you'd bring Nika over? gonna get married or go straight for kids?
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:525
+ru хорошо. я уже собиралась ложиться, не буду мешать
+en fine. i was about to go to sleep anyway, won't get in your way
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:620 kuni
+ru спокойной ночи. надеюсь, завтра Барсук не придёт без предупреждения
+en good night. hope Badger doesn't show up unannounced tomorrow
+
+@ 05_beforeparty/06_homebody/Homebody.cpp:525
+ru благодарю. но вы могли бы просто предупредить
+en thanks. but you could've just let me know
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:499
+ru поняла. ну, вы сами решили, что им говорить — я не в праве советовать.
+en got it. well, you decided what to tell them — not my place to advise.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:499
+ru надеюсь, вечер прошёл нормально. отдыхайте.
+en hope the evening went okay. get some rest.
+
+@ 06_finale/01_friday/Friday.cpp:159
+ru Классический холостяцкий вечер пятницы.
+en Classic Friday night for a bachelor.
+
+@ 06_finale/01_friday/Friday.cpp:159
+ru Помнишь, папка сказал «ни пары, ни дома»? Оно и видно))
+en Remember your dad said "no girl, no home"? Well. Guess it shows :)
+
+@ 06_finale/01_friday/Friday.cpp:160
+ru Кстати, ты там маме так и не сказал, что твоя «Куни» — это я.
+en By the way, you never told your mom that your "Kuni" is me.
+
+@ 06_finale/01_friday/Friday.cpp:160
+ru Но если на тусиче скажешь Барсуку — я тебя засужу за разглашение личной информации))))
+en But if you tell Badger at the party — I'm suing you for leaking personal information :)
+
+@ 06_finale/01_friday/Friday.cpp:162
+ru О, к Барсуку едешь? А чего без Мэй? Она же есть.
+en Oh, heading to Badger's? What, no Mei? She exists, doesn't she?

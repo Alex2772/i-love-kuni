@@ -11,6 +11,8 @@
 #include "story/05_beforeparty/02_irina/Images.h"
 #include "story/06_finale/01_friday/Images.h"
 
+#include <array>
+
 using namespace kn;
 
 namespace story {
@@ -148,26 +150,47 @@ Scene<> skip(const Ledger& L) {
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = w ? img::invitation::phone_irl_kuni_sit : img::irina::papik_face2_flat, .focus = { 0.51f, 0.45f }, .zoom = 1.4f, .silent = true });
 }
 
+/// The parents' dinner of chapter 13 as he told her that night (09_parents/ParentMeet.cpp parentsNight,
+/// ch7::ParentsToldKuni), recalled when Barsuk asks «с кем» (kuni_proxy, 2026-12-09, her picks, cut to two bubbles).
+/// None without that night, when she fades (flat, no jabs) or on the farewell eve (another evening altogether).
+AOptional<std::array<AString, 2>> parentsRecall(const Ledger& L, const Ch5Result& ch5, bool moving) {
+    if (!L.moments.has(Moment::PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER) || fading(L) || moving) return std::nullopt;
+    const auto girl = girlParentsAskedAbout(L, ch5);
+    if (!girl) return std::array<AString, 2> { "Классический холостяцкий вечер пятницы.", "Помнишь, папка сказал «ни пары, ни дома»? Оно и видно))" };
+    if (*girl == "Куни") return std::array<AString, 2> { "Кстати, ты там маме так и не сказал, что твоя «Куни» — это я.", "Но если на тусиче скажешь Барсуку — я тебя засужу за разглашение личной информации))))" };
+    // the dinner is the no-workshop road: Ника or Мэй
+    return std::array<AString, 2> { *girl == "Ника" ? "О, к Барсуку едешь? А чего без Ники? Она же есть." : "О, к Барсуку едешь? А чего без Мэй? Она же есть.", "Или ты маме наврал?" };
+}
+
 }   // namespace
 
-Scene<> c7Friday(Ledger& L, Ch7Result& r) {
-    page(Transition::FADE);   // two weeks after the invitation
-    // TODO(content): on the move route (r.movedToNika()) Barsuk's reminder and her line are the eve of his farewell
-    // Barsuk's reminder says the day: no caption over it
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
-    screen(screens7::phone("20:40", { { "Барсук", "завтра в восемь. ты с кем идёшь-то?" } }));
-    sound("buzz");
-    co_await sfx("вжжж", Point { 0.85f, 0.12f });
-    panel({ .rect = { 0, 0.42f, 1, 0.3f }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });   // not the face of the page before (Nika.cpp)
-    co_await papik(Say { .text = "С кем идти? И идти ли вообще.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.45f } });
-    // he is still thinking it over: she says it calmly, no hint, her own plans (the real Kuni's line, kuni_lines X5,
-    // asked 2026-12-03: after her «…я бы пошла.» of the invitation evening)
-    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
-    co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.8f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.45f } });
-    const bool called = std::holds_alternative<ch7::YaraCalled>(r.yara);
+Scene<> c7Friday(Ledger& L, Ch7Result& r, const Ch5Result& ch5) {
     // the farewell: he is leaving on Saturday, so he goes and tells them himself: no «не приду» (Barsuk learns in person).
     // Yara stays on this route (the owner, 2026-12-06): the farewell is then part of her party, before the door (PartyYara.cpp)
     const bool moving = r.movedToNika();
+    const auto recall = parentsRecall(L, ch5, moving);
+    const float face = recall ? 0.34f : 0.42f, her = recall ? 0.6f : 0.72f;   // her recall takes a taller frame of her
+    page(Transition::FADE);   // two weeks after the invitation
+    // TODO(content): on the move route (r.movedToNika()) Barsuk's reminder and her line are the eve of his farewell
+    // Barsuk's reminder says the day: no caption over it
+    panel({ .rect = { 0, 0, 1, face }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
+    screen(screens7::phone("20:40", { { "Барсук", "завтра в восемь. ты с кем идёшь-то?" } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.85f, 0.12f });
+    panel({ .rect = { 0, face, 1, her - face }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });   // not the face of the page before (Nika.cpp)
+    co_await papik(Say { .text = "С кем идти? И идти ли вообще.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.45f } });
+    // he is still thinking it over: she says it calmly, no hint, her own plans (the real Kuni's line, kuni_lines X5,
+    // asked 2026-12-03: after her «…я бы пошла.» of the invitation evening)
+    panel({ .rect = { 0, her, 1, 1 - her }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
+    if (recall) {
+        KN_RECALLS(L, Moment::PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER, "her Friday jab about the parents' dinner: he told her that night (parentsNight)");
+        co_await kuni(Say { .text = (*recall)[0], .at = Point { 0.8f, 0.17f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.4f } });
+        co_await kuni(Say { .text = (*recall)[1], .at = Point { 0.8f, 0.52f }, .join = true, .width = 0.3f, .tailAt = Point { 0.8f, 0.17f } });
+        co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.2f, 0.78f }, .join = true, .width = 0.3f, .tailAt = Point { 0.8f, 0.52f } });
+    } else {
+        co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.8f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.45f } });
+    }
+    const bool called = std::holds_alternative<ch7::YaraCalled>(r.yara);
     const auto friday = co_await choose<ch7::Friday>(L, {
         { .text = "«пошли вместе»", .pick = ch7::FridayWithKuni {} },
         { .text = "(позвать Яру)", .pick = ch7::FridayYara {}, .visible = KN_WHY(called) },
@@ -190,7 +213,7 @@ KN_SANDBOX(c7_friday) {
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
     L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
     story::Ch7Result r { .yara = story::ch7::YaraCalled {} };
-    co_await story::c7Friday(L, r);
+    co_await story::c7Friday(L, r, story::Ch5Result {});
 }
 
 /// «позвать Яру» with a fading Kuni: her «Яру. Поняла.», no question to answer (askedHer).
@@ -199,7 +222,7 @@ KN_SANDBOX(c7_friday_fading) {
     L.bonds.kunisCharacterDevelopment = story::Thresholds::serveMaxSelf;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
     story::Ch7Result r { .yara = story::ch7::YaraCalled {} };
-    co_await story::c7Friday(L, r);
+    co_await story::c7Friday(L, r, story::Ch5Result {});
 }
 
 /// The eve of the farewell: the one-way ticket is bought; Yara is offered (her party holds the farewell), «не приду» is not.
@@ -207,7 +230,7 @@ KN_SANDBOX(c7_friday_moving) {
     story::Ledger L;
     L.apply(story::ch7::OneWayTicket {});
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET };
-    co_await story::c7Friday(L, r);
+    co_await story::c7Friday(L, r, story::Ch5Result {});
 }
 
 /// The same eve with her «давай»: the party holds the farewell, then her night.
@@ -218,14 +241,22 @@ KN_SANDBOX(c7_friday_moving_yara) {
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // YaraCalled: they talked at the workshop
     L.moments.add(story::Moment::PAPIK_SAID_YES_TO_YARAS_GYM);                  // ch7::GymYes: her «поеду» needs it
     story::Ch7Result r { .yara = story::ch7::YaraCalled {}, .move = story::ch7::Move::TICKET };
-    co_await story::c7Friday(L, r);
+    co_await story::c7Friday(L, r, story::Ch5Result {});
 }
 
 /// A cold Yara (YaraQuiet: they talked at the workshop, she never called in chapter 11, no gym): no «позвать Яру».
 KN_SANDBOX(c7_friday_yara_quiet) {
     story::Ledger L;
     story::Ch7Result r { .yara = story::ch7::YaraQuiet {} };
-    co_await story::c7Friday(L, r);
+    co_await story::c7Friday(L, r, story::Ch5Result {});
+}
+
+/// After «Родители» (no workshop), he told her the dinner that night (parentsNight): she recalls dad's «когда привезёшь?».
+KN_SANDBOX(c7_friday_parents_nika) {
+    story::Ledger L;
+    L.apply(story::ch7::ParentsToldKuni {});
+    story::Ch7Result r { .yara = story::ch7::YaraNeverMet {} };
+    co_await story::c7Friday(L, r, story::Ch5Result { .parents = story::ch5::ParentsNika {} });
 }
 
 /// The same evening on a cool road: her cool cuts of F1–F4.
@@ -233,5 +264,5 @@ KN_SANDBOX(c7_friday_cool) {
     story::Ledger L;
     L.bonds.papikBondToKuni = 2;
     story::Ch7Result r { .yara = story::ch7::YaraCalled {} };
-    co_await story::c7Friday(L, r);
+    co_await story::c7Friday(L, r, story::Ch5Result {});
 }

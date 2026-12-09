@@ -481,6 +481,49 @@ Scene<> parentsLeave(const Ledger& L, const Ch5Result& ch5) {
     co_await sfx("вжжж", Point { 0.14f, 0.12f });
 }
 
+/// What he tells Kuni that night, and her answer (kuni_proxy, 2026-12-09, her picks; cut to two messages): whom mum asked
+/// about and dad's «когда привезёшь?», or dad's «ни пары». She was in the room for the ch8 call, so she knows the name.
+struct NightTalk {
+    AString his;
+    std::array<AString, 2> hers;
+};
+
+NightTalk nightTalk(const Ledger& L, const Ch5Result& ch5) {
+    const auto girl = girlMumKnows(L, ch5);
+    const AString his = [&]() -> AString {
+        if (!girl) return "мама: «нашёл кого-нибудь?» папа: «ни детей, ни дома, ни пары».";
+        if (*girl == "Куни") return "мама про тебя спрашивала. папа — «когда привезёшь?». и фотку просят";
+        if (*girl == "Ника") return "мама: «а Ника твоя как?» папа — «когда привезёшь?»";
+        return "мама: «а Мэй твоя как?» папа — «когда привезёшь?»";   // the no-workshop road: no Yara (asserted below)
+    }();
+    if (fading(L)) return { his, { "поняла. ну, вы сами решили, что им говорить — я не в праве советовать.", "надеюсь, вечер прошёл нормально. отдыхайте." } };
+    if (!girl) return { his, { "лол, ты тогда слился, а сегодня тебе за это прилетело. папка красавчик, напомнил кто ты есть))", "ну а чё, нормально съездил? не поругались? я переживала кста" } };
+    if (*girl == "Куни") return { his, { "а я говорила — отец твой зассал. «когда привезёшь?» — а сам ссыт познакомиться", "«и фотку пришли» — ну чё, скинуть ей мои сиськи? я только за" } };
+    if (*girl == "Ника") return { his, { "ну ниче себе ты на меня москвичку променял. я заеблась тебе голову сушить, а ты меня Никой называешь?? пиздолиз", "и чё, папка спросил когда ты ему Нику привезёшь? будете расписываться или сразу детей?" } };
+    AUI_ASSERTX(*girl == "Мэй", "the parents' dinner is played without the workshop: Yara cannot be named there");
+    return { his, { "МЭЙ??? БЛЯТЬ ТЫ С КРИПТОЙ ДЕВУШКУ НАЗВАЛ??", "а если серьёзно — она хоть существует? или ты просто из онлайна имя взял чтоб не объяснять что у тебя ИИ-тяночка ))" } };
+}
+
+/// The same night, after mum's «Ок. Звони.»: he writes Kuni how the dinner went, the girl question first; her answer comes
+/// in two. Read later: her Friday line (Friday.cpp c7Friday) via ch7::ParentsToldKuni.
+Scene<> parentsNight(Ledger& L, const Ch5Result& ch5) {
+    const auto talk = nightTalk(L, ch5);
+    L.apply(ch7::ParentsToldKuni {});
+    const auto mineMsg = mine(talk.his);
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::parents::home_desk, .focus = { 0.42f, 0.38f }, .zoom = 1.6f });
+    screen(sc::messenger("Kuni~", { mineMsg }));
+    screenCorners({ { 0.2796f, 0.2248f }, { 0.4235f, 0.1466f }, { 0.5798f, 0.5986f }, { 0.4276f, 0.6827f } });
+    co_await beat();
+    screen(sc::messenger("Kuni~", { mineMsg, { "Kuni~", talk.hers[0] } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.8f, 0.12f });   // right of the phone's top, off the screen
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::parents::home_desk, .focus = { 0.44f, 0.42f }, .zoom = 1.8f });
+    screen(sc::messenger("Kuni~", { { "Kuni~", talk.hers[0] }, { "Kuni~", talk.hers[1] } }));   // the chat scrolled: her two in full
+    screenCorners({ { 0.2796f, 0.2248f }, { 0.4235f, 0.1466f }, { 0.5798f, 0.5986f }, { 0.4276f, 0.6827f } });
+    co_await beat();   // her second message: one «вжжж» a page (Story.NoSfxRepeatsOnAPage)
+}
+
 }   // namespace
 
 Scene<> chapterParents(Ledger& L, const Ch5Result& ch5, const Ch7Result& ch7) {
@@ -497,7 +540,10 @@ Scene<> chapterParents(Ledger& L, const Ch5Result& ch5, const Ch7Result& ch7) {
     co_await parentsDishes();
     co_await parentsBalcony(L, ch5);
     co_await parentsLeave(L, ch5);
+    co_await parentsNight(L, ch5);   // he tells Kuni (ch7::ParentsToldKuni, her Friday line recalls it)
 }
+
+AOptional<AStringView> girlParentsAskedAbout(const Ledger& L, const Ch5Result& ch5) { return girlMumKnows(L, ch5); }
 
 }   // namespace story
 
@@ -529,4 +575,11 @@ KN_SANDBOX(parents_nika) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
     co_await story::chapterHood(L, homeDay(), story::Ch5Result { .parents = story::ch5::ParentsNika {} }, story::Ch7Result {});
+}
+
+/// No workshop, he named Mei to mum in ch8: that night Kuni's «МЭЙ???» (parentsNight).
+KN_SANDBOX(parents_mei) {
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
+    co_await story::chapterHood(L, homeDay(), story::Ch5Result { .parents = story::ch5::ParentsMei {} }, story::Ch7Result {});
 }

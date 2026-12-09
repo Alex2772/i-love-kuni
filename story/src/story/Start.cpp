@@ -85,7 +85,7 @@ Scene<> finale(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Ch4R
     co_await weekClose(L, ch7);                                       // no card: Wednesday night, Thursday (Yara's 2nd morning, the release)
     // «Не на два дня»: Thursday evening, only back from Moscow: «переезд» and «одиночество», the ticket for Saturday
     KN_IF(ch7.visitedNika() && L.bonds.papikBondToNika >= T::nikaMoveTalk) ch7.move = co_await chapterNotTwoDays(L);
-    co_await chapterFriday(L, ch7, ch3, inv2, ch6);                  // 14 «Пятница»: the one party (the farewell after the ticket), her chats
+    co_await chapterFriday(L, ch7, ch3, ch5, inv2, ch6);               // 14 «Пятница»: the one party (the farewell after the ticket), her chats
     debugLedger("friday", L);
     koshatina();
 

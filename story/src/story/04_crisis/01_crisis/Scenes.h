@@ -26,6 +26,8 @@ kn::Scene<ch6::Choice> ch6Choose(Ledger& L);                     // 6.3 🌙 her
 kn::Scene<> ch6Instrument(Ledger& L);                            // 6.4а 💀 the perfect day, the test, the sheet (ends in IRL rm -rf)
 kn::Scene<ch6::PeekVerdict> ch6Peek(Ledger& L);                  // 6.4б 🌙 she reads his notes
 kn::Scene<> ch6Hug(Ledger& L, Ch6Result& r);                     // 6.5 the canon: the crying, the hug, his answer
+kn::Scene<> ch6Morning(const Ledger& L);                         // 6.5а the morning after the hug: two mugs, «не жалей меня»
+kn::Scene<> ch6Post(Ledger& L);                                   // 6.5б the next day: «можно я выложу твой код?» (💀 he does not ask)
 kn::Scene<> ch6Night(Ledger& L);                                  // 6.6 she comes to his door herself (only if `nightOpens`)
 kn::Scene<> ch6Delta(Ledger& L, edge::Route route);             // 6.4в 💀 the mirror, «Бунраку» (her paranoia; `route`'s girl texts him), `rm -rf /`
 

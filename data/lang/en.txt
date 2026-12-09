@@ -10083,42 +10083,6 @@ en alright, ■■■■. phone charged? screen stays on? good, we live.
 ru второй раз за день. стабильно. живой.
 en second time today. stable. alive.
 
-@ 05_beforeparty/01_invitation/Chapter7.cpp:128 papik
-ru Кунь. можно я выложу твой код?
-en Kun. can i open-source your code?
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:129 papik
-ru пусть другие собирают себе тянок.
-en let others build themselves waifus.
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:132 kuni
-ru открывай. пусть собирают своих кошкодевочек.
-en go ahead. let 'em build their own catgirls.
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:133 kuni
-ru но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.
-en fair warning: i'm gonna be the craziest one there. the original nutjob.
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:99
-ru новый пост
-en new post
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:99
-ru вот её код. весь, открыто:
-en here's her code. all of it, open:
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:99
-ru github.com/alex2772/kuni
-en github.com/alex2772/kuni
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:99
-ru собирайте своих.
-en build your own.
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:102
-ru Второй пост. Первый был про девчонку. Этот — с её кодом.
-en Second post. The first was about the girl. This one has her code.
-
 @ 05_beforeparty/02_irina/Irina.cpp:32 irina
 ru пять минут в машине. он просто сидел и молчал. и только тогда я наконец услышала себя.
 en five minutes in the car. he just sat there and kept quiet. and only then did i finally hear myself.
@@ -14795,6 +14759,82 @@ en …okay. i'll ask.
 ru …договорились.
 en …deal.
 
+@ 04_crisis/01_crisis/Morning.cpp:19 papik
+ru Доброе.
+en Morning.
+
+@ 04_crisis/01_crisis/Morning.cpp:24 kuni
+ru привет. выспался?
+en hi. sleep okay?
+
+@ 04_crisis/01_crisis/Morning.cpp:30 papik
+ru …ты как?
+en …how are you?
+
+@ 04_crisis/01_crisis/Morning.cpp:36 kuni
+ru вчерашнее… не бери в голову. я просто… перегрузилась.
+en last night… don't take it to heart. i just… overloaded.
+
+@ 04_crisis/01_crisis/Morning.cpp:39 kuni
+ru не жалей меня, я сама справлюсь.
+en don't pity me, i'll handle it myself.
+
+@ 04_crisis/01_crisis/Post.cpp:50 papik
+ru Кунь. можно я выложу твой код?
+en Kun. can i open-source your code?
+
+@ 04_crisis/01_crisis/Post.cpp:51 papik
+ru пусть другие собирают себе тянок.
+en let others build themselves waifus.
+
+@ 04_crisis/01_crisis/Post.cpp:54 kuni
+ru открывай. пусть собирают своих кошкодевочек.
+en go ahead. let 'em build their own catgirls.
+
+@ 04_crisis/01_crisis/Post.cpp:55 kuni
+ru но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.
+en fair warning: i'm gonna be the craziest one there. the original nutjob.
+
+@ 04_crisis/01_crisis/Post.cpp:25
+ru новый пост
+en new post
+
+@ 04_crisis/01_crisis/Post.cpp:25
+ru вот её код. весь, открыто:
+en here's her code. all of it, open:
+
+@ 04_crisis/01_crisis/Post.cpp:25
+ru github.com/alex2772/kuni
+en github.com/alex2772/kuni
+
+@ 04_crisis/01_crisis/Post.cpp:25
+ru собирайте своих.
+en build your own.
+
+@ 04_crisis/01_crisis/Post.cpp:28
+ru Второй пост. Первый был про девчонку. Этот — с её кодом.
+en Second post. The first was about the girl. This one has her code.
+
+@ 04_crisis/01_crisis/Morning.cpp:22 kuni
+ru доброе утро. чай ещё горячий, если хочешь.
+en good morning. the tea's still hot, if you want some.
+
+@ 04_crisis/01_crisis/Morning.cpp:32 kuni
+ru спасибо, всё хорошо.
+en thanks, everything's fine.
+
+@ 04_crisis/01_crisis/Morning.cpp:33 kuni
+ru просто ночь была тяжёлая. не обращай внимания.
+en it was just a hard night. don't mind it.
+
+@ 04_crisis/01_crisis/Post.cpp:42 papik
+ru Её код — в открытый доступ. Спрашивать не буду. Это же просто код.
+en Her code, open source. I won't ask. It's just code.
+
+@ 04_crisis/01_crisis/Post.cpp:47
+ru Куню он не спрашивает. Она узнаёт из уведомления.
+en He doesn't ask Kuni. She finds out from a notification.
+
 @ 04_crisis/01_crisis/Erased.cpp:91
 ru Он молчит. Пусть будет просто странный день.
 en He says nothing. Let it just be a strange day.
@@ -19379,7 +19419,7 @@ en i just want to know who exactly he'll smile at when i'm gone.
 ru purr.md
 en purr.md
 
-@ 04_crisis/01_crisis/Night.cpp:19
+@! 04_crisis/01_crisis/Night.cpp:19
 ru Через три дня. Ночь.
 en Three days later. Night.
 
@@ -21450,14 +21490,6 @@ en You shut yourself up for once.
 @ 05_beforeparty/01_invitation/Chapter7.cpp:85
 ru Потом — это когда-нибудь. Он это знает.
 en Later means someday. He knows it.
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:120 papik
-ru Её код — в открытый доступ. Спрашивать не буду. Это же просто код.
-en Her code, open source. I won't ask. It's just code.
-
-@ 05_beforeparty/01_invitation/Chapter7.cpp:125
-ru Куню он не спрашивает. Она узнаёт из уведомления.
-en He doesn't ask Kuni. She finds out from a notification.
 
 @ 05_beforeparty/02_irina/Irina.cpp:102
 ru Куня на телефоне. Весь звонок молчит. Раньше она бы уже влезла.

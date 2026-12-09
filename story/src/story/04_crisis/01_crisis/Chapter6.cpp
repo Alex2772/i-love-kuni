@@ -53,7 +53,11 @@ Scene<Ch6Result> chapter6(Ledger& L, const Ch2Result& ch2, const Ch5Result& ch5,
     }
     r.outcome = ch6::Outcome::HUG;
     co_await ch6Hug(L, r);
-    if (nightOpens(L)) co_await ch6Night(L);   // after the hug, a few days on: she comes herself (the ladder, step 7)
+    // the three days after the hug in her world, before the dream turns into his phone (chapter 11): the morning, the post,
+    // and on the warmest routes the night she comes herself (the ladder, step 7)
+    co_await ch6Morning(L);
+    co_await ch6Post(L);
+    if (nightOpens(L)) co_await ch6Night(L);
     co_return r;
 }
 

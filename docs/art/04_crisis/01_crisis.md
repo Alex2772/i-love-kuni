@@ -935,6 +935,129 @@ between her fingers; her hair back to canon navy (w23 e: on stairs_ears_down_glo
 - kuni: 0.496 0.638
 - prompt: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked. Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same.
 
+## 6.5а Утро после объятия
+
+`Morning.cpp`, every route that reaches the hug: the next morning in the kitchen. The rain has stopped, the sun in the
+east window (`docs/locations/mansion/README.md`: the kitchen window looks east). She is up first, the bell back on her choker
+(at the hug it was off), two mugs. Something settled after «он мог стереть — не стёр», but she is still raw. Panel chain:
+`morning_kitchen` is the place reference of the scene, every next frame takes it (or the frame before) as the first image.
+
+### morning_kitchen_base
+The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat and her pose are right, but she came out in a plain black dress without the choker. The edit below puts the uniform and the bell on.
+- purpose: место и время до первого слова: утро после ночи слёз, дождь кончился, она одна с двумя кружками, колокольчик снова на ней
+- has: cat bell mug
+- gen: ref, 1216x832
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/characters/cat/cat.png
+- prompt: New panel for the same anime manga. {STYLE} The mansion kitchen of the first image with the same camera and layout: the long wooden table in the middle, the small-paned window on the far wall, the black range and the copper hood on the right, the sink under the windows on the left, dried herbs hanging from the beams. Early morning: the rain has stopped, soft golden morning sun pours through the far window across the table, a few raindrops still glitter on the glass; calm, quiet, clean light. At the table sits the catgirl of the second and third images ({KUNI}), alone, on the near-left side of the table, seen in three-quarter view, both hands around a steaming white mug; a second steaming white mug stands across the table from her at the empty place on the right, waiting for someone, a small white teapot between them. Her eyes are a little red and puffy from crying the night before, but her face is calm and soft, tired, ears relaxed, the tail curled on the bench. The golden bell is on her black choker. The Bengal cat of the fourth image lies curled on the sunny sill of the far window, eyes half shut. The table is clear: no flour, no bowls, no bag, only the two mugs and the teapot. {HANDS} {NOTEXT}
+- avoid: 0.25 0.30 0.20 0.30
+- kuni: 0.35 0.45
+
+### morning_kitchen
+- purpose: место и время до первого слова: утро после ночи слёз, дождь кончился, она одна с двумя кружками, колокольчик снова на ней
+- has: cat bell mug
+- gen: edit morning_kitchen_base
+- world: house
+- time: morning
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: {EDIT_STYLE} Keep the kitchen, the morning sun, the cat on the sill, the table with the teapot and the two mugs, her pose, her face and her hair exactly as they are. Change only her clothes and her neck: she now wears EXACTLY the maid uniform of the second image: a black maid dress with SHORT puffed black sleeves ending at the upper arm with a small white frill, bare forearms, no cuffs, a white frilled apron over it, a white frilled maid headband between her cat ears, black stockings; and the black choker with the small golden bell of the third image at her throat, the bell clearly visible and catching the sun. {HANDS} {NOTEXT}
+- avoid: 0.27 0.35 0.14 0.17; 0.46 0.49 0.10 0.09
+- kuni: 0.34 0.43
+
+### morning_kitchen_pink
+- gen: edit morning_kitchen
+- world: house
+- time: morning
+- has: cat bell mug
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail and ears stay blue. Everything else stays exactly the same.
+- avoid: 0.27 0.35 0.14 0.17; 0.46 0.49 0.10 0.09
+- kuni: 0.34 0.43
+
+### morning_papik
+- purpose: он спустился сонный, «Доброе.»: тот же утренний свет кухни
+- gen: ref, 832x1216
+- world: house
+- time: morning
+- refs: morning_kitchen docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- prompt: New panel for the same anime manga, the same mansion kitchen and the same golden morning sun as the first image. The man of the second and third images ({PAPIK}) has just come down and stands in the kitchen doorway, one shoulder against the door frame, sleepy: the hair a little messed up on top, eyes half open, rubbing the back of his neck with one hand, a faint soft look toward someone sitting at the table out of the frame on the left. Medium shot from the waist up, his face lit by the morning sun, the kitchen behind him. {HANDS} {NOTEXT}
+- avoid: 0.50 0.15 0.26 0.22
+- papik: 0.63 0.27
+- has: cat
+
+
+### morning_tea
+- purpose: «привет. выспался?»: она поднимает на него глаза над кружкой, ещё заплаканная, но тише
+- needs: morning_kitchen
+- gen: ref, 832x1216
+- world: house
+- time: morning
+- has: bell mug
+- refs: morning_kitchen docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png
+- prompt: New panel for the same anime manga, the same mansion kitchen and the same golden morning sun as the first image. A medium close-up of the same catgirl ({KUNI}), the girl of the second and third images, sitting at the wooden table, seen from the doorway: she holds the steaming white mug with both hands at her chest and looks up at the viewer over it; her eyes are still slightly red and puffy from last night's crying, but a tiny shy tired smile, ears half up. The golden bell on her black choker catches the sun. The sunny window behind her, softly blurred. Only what is in the first image, nothing new. {HANDS} {NOTEXT}
+- avoid: 0.30 0.24 0.40 0.30; 0.38 0.52 0.25 0.16
+- kuni: 0.50 0.38
+
+### morning_tea_pink
+- gen: edit morning_tea
+- world: house
+- time: morning
+- has: bell mug
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail and ears stay blue. Everything else stays exactly the same.
+- avoid: 0.30 0.24 0.40 0.30; 0.38 0.52 0.25 0.16
+- kuni: 0.50 0.38
+
+### morning_tea_down
+- purpose: «…ты как?» — «нормально. вчерашнее… не бери в голову»: она смотрит в кружку, не на него
+- needs: morning_kitchen
+- gen: edit morning_tea
+- world: house
+- time: morning
+- has: bell mug
+- prompt: {EDIT_STYLE} The same girl, the same mug, the same kitchen and morning sun. Change only her face and shoulders: she looks down into her mug, avoiding the viewer's eyes, one shoulder raised a little in a small shrug, the tiny smile gone, lips pressed together, ears slightly lowered. {HANDS} {NOTEXT}
+- avoid: 0.30 0.24 0.40 0.30; 0.38 0.52 0.25 0.16
+- kuni: 0.50 0.38
+
+### morning_tea_down_pink
+- gen: edit morning_tea_down
+- world: house
+- time: morning
+- has: bell mug
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail and ears stay blue. Everything else stays exactly the same.
+- avoid: 0.30 0.24 0.40 0.30; 0.38 0.52 0.25 0.16
+- kuni: 0.50 0.38
+
+### morning_look
+- purpose: «не жалей меня, я сама справлюсь.»: граница, которую она ставит сама; взгляд прямо на него
+- needs: morning_kitchen
+- gen: edit morning_tea
+- world: house
+- time: morning
+- has: bell mug
+- prompt: {EDIT_STYLE} The same girl, the same mug, the same kitchen and morning sun. Change only her face: she lifts her chin and looks straight at the viewer, firm and steady, brows slightly drawn together, the mouth a small stubborn line, no smile; the eyes still a little puffy but dry, ears up. {HANDS} {NOTEXT}
+- avoid: 0.30 0.24 0.40 0.30; 0.38 0.52 0.25 0.16
+- kuni: 0.50 0.38
+
+### morning_look_pink
+- gen: edit morning_look
+- world: house
+- time: morning
+- has: bell mug
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail and ears stay blue. Everything else stays exactly the same.
+- avoid: 0.30 0.24 0.40 0.30; 0.38 0.52 0.25 0.16
+- kuni: 0.50 0.38
+
+### morning_mug
+- purpose: немой конец утра: вторую кружку она налила до того, как он спустился, и двигает ему
+- needs: morning_kitchen
+- has: mug
+- gen: ref, 1216x832
+- world: house
+- time: morning
+- hair: hidden
+- refs: morning_kitchen docs/characters/owner/papik-dream-full.png
+- prompt: New panel for the same anime manga, the same wooden kitchen table and the same golden morning sun as the first image. A close-up of the tabletop: her small slender hand (bare pale forearm, no sleeve in the frame, short neat nails) slides the second steaming white mug of the first image across the table toward his larger hand coming in from the right edge (a rolled-up black shirt sleeve, a very thin gold chain bracelet on the wrist); their fingers do not touch. Steam curls up in the sunlight, a few crumbs of sun on the wood. Only the two hands and the mug, no faces. {HANDS} {NOTEXT}
+
 ## 6.6 Ночь, когда она пришла сама
 
 Романтическая лестница, ступень 7 (EDITS «Романтическая ветка»): после «Объятия», если она сама решила (розовые кончики, `Moment::KUNI_KEPT_PINK_HAIR`), он ей не «папа» (`papikPerceivesKuniAsDaughter` низкий) и он подъёбывал в ответ. Без эротики в кадре (MECHANICS §7): дверь, её рука на его рубашке, колокольчик, который она снимает сама. Везде розовые кончики волос (`#ff7fb0`), форма с короткими рукавами.

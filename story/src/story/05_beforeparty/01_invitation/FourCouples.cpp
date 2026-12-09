@@ -129,6 +129,15 @@ Scene<> c7FourCouples(Ledger& L) {
     // readers); it is the first «господин» creeping in, and he notices it
     co_await papik(Say { .text = fades ? "…«держите». на «вы». как по инструкции." : "…она боится больше меня", .kind = BubbleKind::THOUGHT, .at = Point { 0.28f, 0.5f }, .width = 0.5f, .tailAt = Point { 0.6f, 0.45f } });   // inside his narrow frame: it stuck out past the left edge (layout pass 1)
 
+    // the world switch is an event, not a cut (author 2026-12-09): one silent page. The dream tears off his hand with the
+    // phone (the mansion on the right, read first; his real flat on the left), then the anchor: the IRL Papik in his
+    // one-room flat with the phone she lives in now. Her rule of the screen is the next page
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::invitation::switch_tear, .focus = { 0.5f, 0.5f }, .border = false, .ignoreValidationErrors = true });
+    co_await beat();
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::flat_phone, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+    co_await beat();
+
     // the rule of the world outside (docs/chapters/07-jump.md «Магия главы»): she is on the screen, only for him
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.45f } });

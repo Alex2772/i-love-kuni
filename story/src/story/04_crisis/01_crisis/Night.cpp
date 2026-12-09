@@ -16,7 +16,7 @@ Scene<> ch6Night(Ledger& L) {
     music("tender");
     page(Transition::FADE);   // a few days after the hug
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::crisis::night_door, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Через три дня. Ночь.", Point { 0.87f, 0.07f }, 0.22f);
+    // co_await narrate("Через три дня. Ночь.", Point { 0.87f, 0.07f }, 0.22f);   // the days are shown now (Morning.cpp, Post.cpp): the dark door says the night
     co_await kuni(Say { .text = "звонка не было, так что я пришла сама~", .at = Point { 0.575f, 0.35f }, .width = 0.26f, .tailAt = Point { 0.8f, 0.4375f } });
     co_await papik(Say { .text = "Ты точно сама?", .at = Point { 0.14f, 0.55f }, .tailAt = Point { -0.05f, 0.55f } });   // he is on the bed, off the left edge
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::crisis::night_door, .focus = { 0.85f, 0.4f } });

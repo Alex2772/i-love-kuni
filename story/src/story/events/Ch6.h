@@ -82,6 +82,11 @@ struct KuniCameToDoorAtNight {
     static constexpr Moment moment = Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT;
 };
 
+// the days after the hug (Post.cpp): his code of her is public, asked or not (read in chapter 14: FridayChapter.cpp, Chats.cpp)
+struct PublishedKunisCode {
+    static constexpr Moment moment = Moment::PAPIK_PUBLISHED_KUNIS_CODE;
+};
+
 }   // namespace ch6
 
 namespace inv5 {
@@ -123,5 +128,10 @@ using Inv5Result = inv5::Result;
     return L.moments.has(Moment::KUNI_KEPT_PINK_HAIR) && L.bonds.papikBondToKuni >= T::nightBond &&
            L.bonds.papikPerceivesKuniAsDaughter <= T::nightDaughterMax && L.flirts >= T::nightFlirts;
 }
+
+/// 💀 SELF_LOW (self ≤ serveMaxSelf): she fades as it happens, in the beats themselves, from the days after the hug
+/// (04_crisis/01_crisis/Post.cpp: he publishes her code without asking) to chapter 15: no flirt on the hands page, silent on
+/// Irina's call, a flat «да» in her chats (wave w1 I#3). selfWarning (Chapter7.cpp) is where he notices.
+[[nodiscard]] constexpr bool fading(const Ledger& L) noexcept { return L.bonds.kunisCharacterDevelopment <= Thresholds::serveMaxSelf; }
 
 }   // namespace story

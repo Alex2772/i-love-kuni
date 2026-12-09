@@ -12,10 +12,6 @@ namespace story {
 inline constexpr kn::Character olya { .id = "olya", .name = "Оля" };
 inline constexpr kn::Character katya { .id = "katya", .name = "Катя" };
 
-/// 💀 SELF_LOW (self ≤ serveMaxSelf): she fades in chapter 8 as it happens, in the beats themselves: no flirt on the
-/// hands page, silent on Irina's call, a flat «да» in her chats (wave w1 I#3). selfWarning (Chapter7.cpp) is where he notices.
-inline bool fading(const Ledger& L) { return L.bonds.kunisCharacterDevelopment <= Thresholds::serveMaxSelf; }
-
 /// Warm to him (papikBondToKuni ≥ kuniWarm): her flirt and her «люблю» are true; below it the same beats in her cool words.
 inline bool warm(const Ledger& L) { return KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm); }
 

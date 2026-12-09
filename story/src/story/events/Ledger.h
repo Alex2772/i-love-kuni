@@ -270,7 +270,7 @@ enum class Moment {
     KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED,      // ch1 «Имя»: the tea (his «Опять две ложки и не размешан» the next morning)
     PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD,          // ch2 «Ира»: the photo, «Капот этот — мой. Третий месяц крашу.» (her «ты и капот этот…» in ch4)
     KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK,                  // ch4 «Мука»: the hug from behind, the whole palm (II.1 «Ночь после пятерни»)
-    PAPIK_PUBLISHED_KUNIS_CODE,                         // ch11 the post with her code (ch14 her chats: «После того поста с её кодом…»)
+    PAPIK_PUBLISHED_KUNIS_CODE,                         // ch10 the post with her code, the days after the hug (ch14 her chats: «После того поста с её кодом…»)
     KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS,           // ch11 «Четыре пары»: «подержи это» (ch15: «Как тогда: «подержи это».»)
     NIKA_OFFERED_TO_WHISPER_HER_SIZE_TO_PAPIK,          // edge day, Nika's route: «могу сказать. на ушко.» (EdgeDay.cpp nikaSize; Moscow metro «а кто мне размер на ушко обещал?», MoscowVisit.cpp metroFlirt)
     PAPIK_SAID_HE_HAS_A_HOME_GYM,                       // ch5 «Подкол»: «у меня дома качалка.» (Wedding.cpp gymJab; Gym.cpp wednesdayHome «ту самую домашнюю качалку»)

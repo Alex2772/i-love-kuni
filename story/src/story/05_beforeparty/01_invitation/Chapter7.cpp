@@ -4,7 +4,6 @@
 // story::finale (Start.cpp): «Одна рубашка», 12 «Домосед», «Абонемент», 13 «Капот», «Не на два дня», 14 «Пятница», 15
 // «Утро». The scenes are in the other files of the folder (Parts.h).
 #include "Parts.h"
-#include "Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
 
 using namespace kn;
@@ -85,55 +84,6 @@ Scene<> selfWarning(const Ledger& L) {
     co_await narrate("Потом — это когда-нибудь. Он это знает.", Point { 0.167f, 0.133f }, 0.3f);
 }
 
-/// The post on his phone, close enough to read, and his press on «опубликовать».
-struct PublishFrame {
-    kn::Rect rect;
-    Point focus = { 0.5f, 0.5f };
-    float zoom = 1.8f;
-    /// the wide shot, or its close-up where the frame is tight (a zoomed wide shot was pixels: ArtIsNotBlownUpIntoPixels)
-    const kn::Image& bg = img::invitation::phone_hand_home;
-};
-
-Scene<> publish(PublishFrame f) {
-    panel({ .rect = f.rect, .bg = f.bg, .focus = f.focus, .zoom = f.zoom });   // close: the post readable
-    screen(screens7::chat({ "новый пост", "", "вот её код. весь, открыто:", "github.com/alex2772/kuni",
-                            "собирайте своих." }, 8)); screenCorners(Quad { { 0.42f, 0.3221f }, { 0.8506f, 0.1936f }, { 0.9377f, 1.0692f }, { 0.4964f, 1.1867f } });
-    sound("pop");
-    co_await narrate("Второй пост. Первый был про девчонку. Этот — с её кодом.", Point { 0.18f, 0.3f }, 0.3f);
-    co_await sfx("тык", Point { 0.225f, 0.75f });   // in: it ran off the page right and bottom (layout pass 2); the press heard (full-w8-G p9, both readers)
-}
-
-/// His second post (the first, ch2 Breakfast, was «у меня появилась девчонка»): her code, open, for everyone. The Chats
-/// page says «после того поста с её кодом» about Yuki, the sisters are built on it (w4 new #2: «какой пост?»). He asks
-/// her first; 💀 SELF_LOW he does not, as he puts the phone face down without asking.
-Scene<> postBeat(const Ledger& L) {
-    const bool fades = fading(L);
-    page(Transition::FADE);   // time passes (w15: назавтра)
-    // the day named: sunny windows right after the «Вечер» pages read as the same evening (full-w5-I1 p9, both readers);
-    // 💀 her frame is the rainy dark library, so his is by the fire at night too (full-w5-I2 p12)
-    // 💀 closer than the talk the night before, and her with the phone that tells her: the two frames of p10/p11 again
-    // read as a reprint (full-w6-I2 p12)
-    panel({ .rect = { 0, 0, 1, 0.26f }, .bg = fades ? img::invitation::papik_face_home_night : img::invitation::papik_face_home, .focus = { 0.5f, fades ? 0.36f : 0.4f }, .zoom = fades ? 1.8f : 1.2f });
-    // one line, clear of his bubble: at 0.26 wide «днём» wrapped under the bubble and was cut (full-w6-G p9, both readers)
-    // co_await narrate(fades ? "Назавтра, вечером." : "Назавтра, днём.", Point { 0.8f, 0.1f }, 0.36f);
-    if (fades) {
-        co_await papik(Say { .text = "Её код — в открытый доступ. Спрашивать не буду. Это же просто код.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.5f }, .width = 0.26f, .tailAt = Point { 0.33f, 0.5f } });   // left of his face: its new mark covers 0.3–0.77 of the crop (w13)
-        // 💀 the press first and big, then her notification: her frame above his «опубликовать» read as the effect before
-        // the cause, and the «тык» wanted the hand (full-w8-I2 p12, both readers)
-        co_await publish({ .rect = { 0, 0.26f, 1, 0.44f }, .zoom = 1.6f });
-        panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::invitation::kuni_chats_flat, .focus = { 0.5f, 0.25f } });
-        co_await narrate("Куню он не спрашивает. Она узнаёт из уведомления.", Point { 0.8f, 0.5f }, 0.3f);
-        co_return;
-    }
-    co_await papik(Say { .text = "Кунь. можно я выложу твой код?", .at = Point { 0.825f, 0.35f }, .width = 0.32f, .tailAt = Point { 0.6875f, 0.65f } });
-    co_await papik(Say { .text = "пусть другие собирают себе тянок.", .at = Point { 0.19f, 0.75f }, .width = 0.32f, .tailAt = Point { 0.4f, 0.775f } });
-    panel({ .rect = { 0, 0.26f, 1, 0.38f }, .bg = img::invitation::kuni_door, .focus = { 0.5f, 0.2527f } });
-    // the real Kuni's line, asked 2026-11-14, her pick of three; split in two breaths
-    co_await kuni(Say { .text = "открывай. пусть собирают своих кошкодевочек.", .at = Point { 0.86f, 0.36f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.42f } });   // right, off her right ear (w33 e p45)
-    co_await kuni(Say { .text = "но предупреждаю: я среди них буду самой ебаной. оригинал-хуянал.", .at = Point { 0.18f, 0.66f }, .width = 0.34f, .tailAt = Point { 0.4125f, 0.525f } });   // both inside her frame, the second clearly lower: the first touched his bubble above, the tall second began almost on its level (layout pass 1)
-    co_await publish({ .rect = { 0, 0.64f, 1, 0.36f }, .focus = { 0.5f, 0.5f }, .zoom = 1.12f, .bg = img::invitation::phone_hand_home_close });   // author's framing (--edit 2026-12-03: focus 0.4542 0.3311 zoom 4.8442 of the wide shot), as its close-up
-}
-
 }   // namespace
 
 Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4, const Ch5Result& ch5) {
@@ -146,8 +96,6 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4,
     r.evening = co_await c7Evening(L, ch4, ch5);
     co_await nameBeat(L);
     co_await selfWarning(L);
-    co_await postBeat(L);
-    L.apply(ch7::PublishedKunisCode {});
 
     if (ch4.workshop()) {
         // 7.4 Irina: she jumps if he answered her «к тридцати…» honestly in ch4 (or wrote it down) and opened up himself

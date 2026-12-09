@@ -122,6 +122,35 @@ IRL: «НЕ НАЗЫВАЙ МЕНЯ ТАК» on his own face (ch7 nameBeat): the
 - papik: 0.50 0.48
 - time: none
 
+### switch_irl
+Base of the left half of `switch_tear` (art/base): `phone_hand_home` with the same camera and pose, but his real life: the IRL Papik in his one-room flat with the same phone. The seam of the tear goes through one composition.
+- gen: edit phone_hand_home
+- refs: phone_hand docs/locations/apartment/apartment.webp docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} Keep EXACTLY the camera, the framing, the composition and the man's pose from the first image: the same man at the same place and size, holding the same phone with the same hand at the same place, his head and face exactly where they are. Change the world around him into his real life, like the second image: an ordinary small modern one-room flat in the evening, like the third image: plain pale walls, a dark window with the lights of the city, the cold bluish glow of a monitor behind, an unmade bed; no fireplace, no mansion, no armchairs, no rug, no candles, no warm firelight. The man becomes the real-life version of himself, the man of the fourth (full figure) and fifth (face) images: {PAPIK_IRL}; no black shirt. The phone screen is blank and glows softly on his face. {HANDS} {NOTEXT} {IPHONE}
+
+### switch_tear
+7.1, the world switch before «Пока экран горит» (FourCouples.cpp, a silent page, author 2026-12-09): the dream tears off. Right, read first: the mansion of the whole chapter so far (`phone_hand_home`); left: the same moment in his real flat (`switch_irl`). The tear goes through his face, like `06_homebody/sozdatel_split`.
+- purpose: мир Куни отрывается: особняк справа, его настоящая однушка слева, тот же человек с тем же телефоном
+- gen: split switch_irl phone_hand_home 0.72 0.3
+- world: both
+- time: evening
+- prompt: (no prompt: tools/art/zigzag_split.py rips the two pictures apart through his face)
+- avoid: 0.62 0.05 0.30 0.45
+
+### flat_phone
+7.1, the anchor after the switch (FourCouples.cpp): where we are now. His one-room flat, the IRL Papik on the edge of his bed, the phone in his hands: she lives there now. Her rule of the screen is the next page (`phone_irl_kuni`).
+- purpose: якорь после смены мира: его однушка, IRL Папик на краю кровати, телефон в руках, где теперь живёт она
+- needs: switch_tear
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: switch_irl docs/locations/apartment/apartment.webp docs/characters/owner/papik-irl-full.png
+- prompt: {IRL7} Wide shot of the small one-room flat of the second image in the evening, the same flat as in the first image: the dark desk with two monitors (one glowing cold blue) and a black computer case on the desk against the wall with hanging cables; the single white plastic window on the left wall with night city lights; the unmade bed by the right wall with a dark blanket. The young man of the first and third images ({PAPIK_IRL}) sits alone on the edge of the bed, elbows on his knees, holding the same smartphone in both hands and looking down at it; its screen faces him, away from the viewer, and lights his face softly. Quiet, ordinary, a little lonely. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.55 0.25 0.25 0.45
+- papik: 0.68 0.38
+
 ### phone_irl_kuni
 IRL: «пока экран горит, она на нём, во весь рост» (FourCouples, Party). Куня нарисована на экране самим артом.
 - gen: ref, 1216x832

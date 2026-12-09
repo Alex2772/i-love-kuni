@@ -102,6 +102,17 @@ KN_IMAGE(kuni_tease_close_pink);   // close-up (ArtDensityTest)
 KN_IMAGE(stairs_diary_close1);   // close-up (ArtDensityTest)
 KN_IMAGE(stairs_diary_close2);   // close-up (ArtDensityTest)
 KN_IMAGE(stairs_diary_close2_pink);   // close-up (ArtDensityTest)
+// 6.5а the morning after the hug (Morning.cpp): the kitchen in the morning sun
+KN_IMAGE(morning_kitchen);        // she alone at the kitchen table, two mugs, the bell back on, the cat on the sill
+KN_IMAGE(morning_kitchen_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(morning_papik);          // he comes down, sleepy, in the kitchen doorway
+KN_IMAGE(morning_tea);            // she looks up from her mug at him, the eyes still a little swollen
+KN_IMAGE(morning_tea_pink);       // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(morning_tea_down);       // she looks down into the mug, a shrug
+KN_IMAGE(morning_tea_down_pink);  // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(morning_look);           // «не жалей меня»: she looks straight at him
+KN_IMAGE(morning_look_pink);      // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(morning_mug);            // her hand slides the second mug across the table to him
 // 6.6 the night she came herself (docs/art/ch6.md): pink ends always (the night needs Moment::KUNI_KEPT_PINK_HAIR)
 KN_IMAGE(night_door);        // she in the doorway of his bedroom, a hand on the frame
 KN_IMAGE(night_hand);        // her hand flat on his black shirt

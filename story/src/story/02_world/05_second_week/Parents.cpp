@@ -88,7 +88,8 @@ Scene<ch5::ParentsName> askName(Ledger& L, const Ch4Result& ch4) {
         options.push_back({ .text = girl.button, .pick = girl.pick, .visible = girl.open });   // who was offered and why: the scopes above say it, on this page and on the answer's
     }
     options.push_back({ .text = "«…никого. Шучу»", .pick = ch5::ParentsNobody {} });
-    // the 🖼 «Камори» night reads this choice: Ch5Result::namedAGirlToParents() (PseudoEndings.cpp, mum's text)
+    // later lines read this choice via Ch5Result::girlNamedToMum(): the 🖼 «Камори» night (PseudoEndings.cpp, mum's text),
+    // «Родители» (09_parents/ParentMeet.cpp: mum's «фотку пришли», dad's «а Ника эта твоя» on the balcony)
     co_return co_await choose<ch5::ParentsName>(L, std::move(options));
 }
 

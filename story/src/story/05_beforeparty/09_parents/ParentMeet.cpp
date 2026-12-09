@@ -16,6 +16,9 @@
 #include "story/05_beforeparty/08_hood/Images.h"
 #include "story/05_beforeparty/09_parents/Images.h"
 
+#include <algorithm>
+#include <array>
+
 using namespace kn;
 
 namespace story {
@@ -38,11 +41,27 @@ AString mumAsksGirl(const Ledger& L, const Ch5Result& ch5) {
                  [](const auto&) -> AString { return "ну что, нашёл кого-нибудь?"; });
 }
 
+/// The girl mum knows by name: the one he named in ch8 (Ch5Result::girlNamedToMum), or Kuni's diary across the memory
+/// boundary. Read by: «фотку пришли» at the door, dad's «а Ника эта твоя» on the balcony.
+AOptional<AStringView> girlMumKnows(const Ledger& L, const Ch5Result& ch5) {
+    if (toldMumHerName(L)) return AStringView("Куни");
+    return ch5.girlNamedToMum();
+}
+
 /// Is there a girl mum can ask a photo of.
-bool mumKnowsAGirl(const Ledger& L, const Ch5Result& ch5) {
-    if (toldMumHerName(L)) return true;
-    return std::holds_alternative<ch5::ParentsNika>(ch5.parents) || std::holds_alternative<ch5::ParentsMei>(ch5.parents) ||
-           std::holds_alternative<ch5::ParentsYara>(ch5.parents);
+bool mumKnowsAGirl(const Ledger& L, const Ch5Result& ch5) { return girlMumKnows(L, ch5).hasValue(); }
+
+/// Dad's question on the balcony about the girl mum told him of (the author's text, 2026-12-09), by her name.
+AStringView dadAsksAboutGirl(AStringView girl) {
+    static constexpr std::array ASKS = {
+        std::pair { AStringView("Куни"), AStringView("а Куни эта твоя — ты её хоть раз к нам привезёшь?") },
+        std::pair { AStringView("Ника"), AStringView("а Ника эта твоя — ты её хоть раз к нам привезёшь?") },
+        std::pair { AStringView("Яра"), AStringView("а Яра эта твоя — ты её хоть раз к нам привезёшь?") },
+        std::pair { AStringView("Мэй"), AStringView("а Мэй эта твоя — ты её хоть раз к нам привезёшь?") },
+    };
+    const auto it = std::ranges::find(ASKS, girl, &std::pair<AStringView, AStringView>::first);
+    AUI_ASSERTX(it != ASKS.end(), "girlNamedToMum gave a name the balcony has no line for");
+    return it->second;
 }
 
 /// Wednesday after the noon at his desk: Irina's order, his «по—», and by day mum's call he picks up (in ch8 it was «мам, я занят. потом»).
@@ -116,9 +135,21 @@ Scene<> parentsArrive(const Ch7Result& ch7) {
     page();
     panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::parents::hall_slippers, .focus = { 0.5f, 0.45f } });
     co_await mom(Say { .text = "проходите, проходите! вот тапочки.", .at = Point { 0.84f, 0.1f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.35f } });
+    // side by side in the hall: the sister and the brother look alike (the author, 2026-12-09); mum and dad are off the
+    // panel on the right, by the door to the kitchen
+    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::parents::hall_side_by_side, .focus = { 0.5f, 0.4f } });
+    co_await mom(Say { .text = "ой, встали рядом — одно лицо!", .at = Point { 0.86f, 0.13f }, .width = 0.22f, .tailAt = Point { 1.05f, 0.3f } });
+    co_await dad(Say { .text = "и обкорнались одинаково. висок бритый — как под копирку.", .at = Point { 0.82f, 0.78f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.9f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::parents::hall_side_by_side, .focus = { 0.5f, 0.3f }, .zoom = 1.6f });
+    co_await irina(Say { .text = "это он у меня слизал.", .at = Point { 0.86f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.7f, 0.55f } });
+    co_await papik(Say { .text = "я первый был.", .at = Point { 0.12f, 0.5f }, .width = 0.18f, .tailAt = Point { 0.28f, 0.55f } });
+    panel({ .rect = { 0, 0.36f, 1, 0.34f }, .bg = img::parents::hall_side_by_side, .focus = { 0.45f, 0.3f }, .zoom = 1.2f });
+    co_await mom(Say { .text = "одна с косой, другой без — вот и вся разница.", .at = Point { 0.85f, 0.2f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.35f } });
     co_await papik(Say { .text = "привет, мам.", .at = Point { 0.25f, 0.12f }, .tailAt = Point { 0.38f, 0.3f } });
     co_await mom(Say { .text = "ой, какой худой…", .at = Point { 0.2f, 0.82f }, .tailAt = Point { 0.95f, 0.7f } });
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::parents::table, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::parents::table, .focus = { 0.5f, 0.45f } });
     co_await mom(Say { .text = "садитесь, остынет!", .at = Point { 0.5f, 0.1f }, .tailAt = Point { 0.2f, -0.05f } });
     co_await sfx("шшш", Point { 0.88f, 0.75f });   // dad's newspaper
 }
@@ -256,25 +287,173 @@ Scene<> parentsDishes() {
     co_await papik(Say { .text = "А я ни разу не пришёл.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.4f, 0.35f } });
 }
 
-/// The balcony with dad: few words, hands on the rail; mum holds the phone in the evenings and does not call.
-Scene<> parentsBalcony() {
+/// The balcony with dad (the author's text, 2026-12-09): grandchildren, fathers and sons, both sides heard. Every frame is a
+/// chain of balcony_dad (docs/art/05_beforeparty/09_parents.md); dad never shows his face, his back carries his bubbles.
+/// On the roads where he named a girl to mum in ch8 (girlMumKnows) dad asks about her by name.
+Scene<> parentsBalcony(const Ledger& L, const Ch5Result& ch5) {
+    const auto girl = girlMumKnows(L, ch5);
+    const auto& wide = img::parents::balcony_dad;
+    const auto& turned = img::parents::balcony_dad_turn;   // from the silent turn on
+    const auto& son = img::parents::balcony_papik;
+    // the frames, so the pages read as one camera and no frame stays up three pages running (Story.NoFrameIsStuckForThreePages):
+    // both in the frame (dad's words on the right, his short answers on the left wall); dad's back close, from two pictures in
+    // turn; him close with the dark glazing to his right, from two pictures in turn
+    const auto both = [](const Image& bg, Rect rect) { panel({ .rect = rect, .bg = bg, .focus = { 0.5f, 0.4f } }); };
+    const auto back = [](const Image& bg, Rect rect, float zoom = 1.6f) { panel({ .rect = rect, .bg = bg, .focus = { 0.7f, 0.55f }, .zoom = zoom }); };
+    const auto backClose = [](const Image& bg, Rect rect, float zoom = 1) { panel({ .rect = rect, .bg = bg, .focus = { 0.45f, 0.4f }, .zoom = zoom }); };
+    const auto him = [&](Rect rect) { panel({ .rect = rect, .bg = turned, .focus = { 0.36f, 0.45f }, .zoom = 1.4f }); };
+    const auto himClose = [](Rect rect, float zoom = 1) { panel({ .rect = rect, .bg = img::parents::balcony_papik_glass, .focus = { 0.5f, 0.28f }, .zoom = zoom }); };
+    const auto& dadBack0 = img::parents::balcony_dad_back0;
+    const auto& dadBack = img::parents::balcony_dad_back;
+
     page(Transition::FADE);
-    panel({ .rect = { 0, 0, 1, 0.58f }, .bg = img::parents::balcony_dad, .focus = { 0.5f, 0.5f } });
-    co_await dad(Say { .text = "не курю. постоять.", .at = Point { 0.84f, 0.12f }, .tailAt = Point { 0.74f, 0.3f } });
-    co_await dad(Say { .text = "мать вечером телефон в руке держит.", .at = Point { 0.8f, 0.68f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.12f } });
-    // his hand round the tea glass on the sill
-    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::parents::balcony_dad, .focus = { 0.8f, 0.62f }, .zoom = 1.8f });
-    co_await dad(Say { .text = "не звонит. боится — ты занят.", .at = Point { 0.3f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.42f, -0.05f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = wide, .focus = { 0.5f, 0.45f } });
+    co_await dad(Say { .text = "не курю. постоять.", .at = Point { 0.86f, 0.13f }, .width = 0.2f, .tailAt = Point { 0.74f, 0.3f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = wide, .focus = { 0.66f, 0.62f }, .zoom = 1.6f });
+    co_await dad(Say { .text = "сынок.", .at = Point { 0.86f, 0.1f }, .width = 0.16f, .tailAt = Point { 0.64f, 0.1f } });
+    co_await dad(Say { .text = "вы с сестрой уже взрослые люди.", .at = Point { 0.78f, 0.34f }, .join = true, .width = 0.26f, .tailAt = Point { 0.86f, 0.1f } });
+    if (girl) {
+        co_await dad(Say { .text = "ни детей, ни своего дома.", .at = Point { 0.58f, 0.48f }, .join = true, .width = 0.24f, .tailAt = Point { 0.78f, 0.34f } });
+        co_await dad(Say { .text = dadAsksAboutGirl(*girl), .at = Point { 0.38f, 0.63f }, .join = true, .width = 0.3f, .tailAt = Point { 0.58f, 0.48f } });
+        co_await dad(Say { .text = "или придумал, чтоб мать отстала?", .at = Point { 0.15f, 0.87f }, .join = true, .width = 0.3f, .tailAt = Point { 0.38f, 0.63f } });
+    } else {
+        co_await dad(Say { .text = "ни детей, ни своего дома, ни пары.", .at = Point { 0.5f, 0.62f }, .join = true, .width = 0.28f, .tailAt = Point { 0.78f, 0.34f } });
+    }
 
     page();
-    // his tired profile; dad's back at the right edge
-    panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::parents::balcony_dad, .focus = { 0.38f, 0.4f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "я правда был занят.", .at = Point { 0.84f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.68f, 0.32f } });
-    co_await dad(Say { .text = "знаю. я тоже был. двадцать лет.", .at = Point { 0.84f, 0.78f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.55f } });
-    panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::parents::balcony_dad, .focus = { 0.55f, 0.5f }, .zoom = 1.3f });
-    co_await dad(Say { .text = "позвони ей. сам. ей это… ну, ты понял.", .at = Point { 0.84f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.75f, 0.3f } });
-    co_await sfx("хлоп", Point { 0.62f, 0.55f });   // his hand on the son's shoulder: between them, off the son's face
-    co_await papik(Say { .text = "понял.", .at = Point { 0.13f, 0.78f }, .tailAt = Point { 0.19f, 0.56f } });
+    // the girl mum told dad about: he has nothing to say to that
+    const float top = girl ? 0.3f : 0;
+    if (girl) panel({ .rect = { 0, 0, 1, top }, .bg = son, .focus = { 0.55f, 0.4f }, .ignoreValidationErrors = true });
+    const float half = (1 - top) / 2;
+    both(wide, { 0, top, 1, half });
+    co_await dad(Say { .text = "работаешь хрен пойми где.", .at = Point { 0.86f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.72f, 0.38f } });
+    co_await dad(Say { .text = "и сидишь у себя дома.", .at = Point { 0.86f, 0.58f }, .join = true, .width = 0.22f, .tailAt = Point { 0.86f, 0.14f } });
+    co_await papik(Say { .text = "пап…", .at = Point { 0.13f, 0.62f }, .tailAt = Point { 0.34f, 0.42f } });
+    backClose(dadBack0, { 0, top + half, 1, half });
+    co_await dad(Say { .text = "мы с твоей матерью знакомы с четырнадцати лет.", .at = Point { 0.64f, 0.2f }, .width = 0.32f, .tailAt = Point { 0.38f, 0.16f } });
+    co_await papik(Say { .text = "послушай…", .at = Point { 0.14f, 0.82f }, .tailAt = Point { -0.05f, 0.6f } });
+
+    page();
+    back(wide, { 0, 0, 1, 0.58f }, 1.5f);
+    co_await dad(Say { .text = "дай договорить.", .at = Point { 0.86f, 0.08f }, .width = 0.22f, .tailAt = Point { 0.64f, 0.08f } });
+    co_await dad(Say { .text = "я на стройке работал. денег не было.", .at = Point { 0.8f, 0.3f }, .join = true, .width = 0.28f, .tailAt = Point { 0.86f, 0.08f } });
+    co_await dad(Say { .text = "в армию ушёл — мать каждую неделю приезжала, носки мне шила.", .at = Point { 0.58f, 0.56f }, .join = true, .width = 0.32f, .tailAt = Point { 0.8f, 0.3f } });
+    co_await dad(Say { .text = "а тебя кто ждать будет?", .at = Point { 0.3f, 0.84f }, .join = true, .width = 0.26f, .tailAt = Point { 0.58f, 0.56f } });
+    panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = son, .focus = { 0.5f, 0.45f }, .zoom = 1.1f });
+    co_await papik(Say { .text = "с армией разберусь. не панацея.", .at = Point { 0.84f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.68f, 0.5f } });
+
+    page();
+    backClose(dadBack0, { 0, 0, 1, 0.45f });
+    co_await dad(Say { .text = "а дальше что?", .at = Point { 0.58f, 0.09f }, .width = 0.2f, .tailAt = Point { 0.38f, 0.14f } });
+    co_await dad(Say { .text = "Ирку мы в двадцать заделали. жили двумя семьями в двушке, еду делили. и ничего.", .at = Point { 0.66f, 0.44f }, .join = true, .width = 0.38f, .tailAt = Point { 0.58f, 0.09f } });
+    co_await dad(Say { .text = "у тебя бабла дохрена. чё ты ждёшь?", .at = Point { 0.26f, 0.8f }, .join = true, .width = 0.3f, .tailAt = Point { 0.66f, 0.44f } });
+    panel({ .rect = { 0, 0.45f, 1, 0.2f }, .bg = wide, .focus = { 0.38f, 0.32f }, .zoom = 1.8f });
+    co_await papik(Say { .text = "я никого не жду.", .at = Point { 0.84f, 0.5f }, .width = 0.22f, .tailAt = Point { 0.6f, 0.45f } });
+    backClose(dadBack0, { 0, 0.65f, 1, 0.35f }, 1.2f);
+    co_await dad(Say { .text = "вот именно!", .kind = BubbleKind::SHOUT, .at = Point { 0.62f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.15f } });
+    co_await dad(Say { .text = "мать твоя переживает каждый день…", .at = Point { 0.6f, 0.54f }, .join = true, .width = 0.3f, .tailAt = Point { 0.62f, 0.18f } });
+    co_await dad(Say { .text = "ни ты, ни Ира почему-то не хотите…", .at = Point { 0.26f, 0.84f }, .join = true, .width = 0.3f, .tailAt = Point { 0.6f, 0.54f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.28f }, .bg = son, .focus = { 0.55f, 0.42f }, .zoom = 1.2f });
+    co_await papik(Say { .text = "мы взрослые люди. деньги бережём.", .at = Point { 0.84f, 0.5f }, .width = 0.26f, .tailAt = Point { 0.66f, 0.55f } });
+    both(wide, { 0, 0.28f, 1, 0.38f });
+    co_await dad(Say { .text = "…на компуктер свой больше тратишь, чем на себя.", .at = Point { 0.86f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.72f, 0.42f } });
+    co_await papik(Say { .text = "на рабочий инструмент денег не жалко. ты сам мне это говорил.", .at = Point { 0.13f, 0.56f }, .width = 0.25f, .tailAt = Point { 0.34f, 0.42f } });
+    back(wide, { 0, 0.66f, 1, 0.34f });
+    co_await dad(Say { .text = "куда вы свои жизни спускаете?", .at = Point { 0.84f, 0.16f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.12f } });
+    co_await dad(Say { .text = girl ? "девочку свою прячешь…" : "девочку себе не ищешь…", .at = Point { 0.58f, 0.5f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.16f } });
+    co_await dad(Say { .text = "ты чё, не мужик, что ли?", .at = Point { 0.26f, 0.8f }, .join = true, .width = 0.26f, .tailAt = Point { 0.58f, 0.5f } });
+
+    // he turns to the glass with his tea: a silent page-top frame, then the softer words
+    page();
+    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = turned, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
+    backClose(dadBack, { 0, 0.56f, 1, 0.44f });
+    co_await dad(Say { .text = "…мы не вечные, сын.", .at = Point { 0.84f, 0.14f }, .width = 0.22f, .tailAt = Point { 0.58f, 0.18f } });
+    co_await dad(Say { .text = "мать внуков подержать хочет. пока руки держат.", .at = Point { 0.38f, 0.74f }, .join = true, .width = 0.32f, .tailAt = Point { 0.84f, 0.14f } });
+
+    page();
+    him({ 0, 0, 1, 0.42f });
+    co_await papik(Say { .text = "пап… я вас понимаю. как родителей.", .at = Point { 0.8f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.58f, 0.26f } });
+    co_await papik(Say { .text = "дело в том, что…", .at = Point { 0.8f, 0.4f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8f, 0.13f } });
+    co_await papik(Say { .text = "я очень трепетно…", .at = Point { 0.78f, 0.62f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8f, 0.4f } });
+    co_await papik(Say { .text = "по-отцовски отношусь к своим проектам.", .at = Point { 0.3f, 0.84f }, .join = true, .width = 0.34f, .tailAt = Point { 0.78f, 0.62f } });
+    // his thought: the engine draws no picture inside a THOUGHT bubble, so the cloud with laughing Kuni is drawn
+    // (balcony_thought_kuni, a cut-out layer, mirrored) and its trail of little bubbles runs down-left to his head
+    panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.32f }, .bg = turned, .focus = { 0.5f, 0.35f }, .zoom = 1.6f, .ignoreValidationErrors = true });
+    layer({ .image = img::parents::balcony_thought_kuni, .pos = { 0.6f, 0.33f }, .h = 0.6f, .flip = true, .center = true });
+    panel({ .rect = { 0, 0.42f, 0.45f, 0.32f }, .bg = son, .focus = { 0.42f, 0.42f } });
+    co_await papik(Say { .text = "и когда они работают не так… как мне нужно…", .at = Point { 0.26f, 0.3f }, .width = 0.46f, .tailAt = Point { 0.6f, 0.5f } });
+    // dad's back: he listens
+    panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = turned, .focus = { 0.7f, 0.55f }, .zoom = 1.4f, .ignoreValidationErrors = true });
+    co_await beat();
+
+    page();
+    himClose({ 0, 0, 1, 0.42f });
+    co_await papik(Say { .text = "…или ещё хуже…", .at = Point { 0.74f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.52f, 0.3f } });
+    co_await papik(Say { .text = "их кто-то ломает ради прикола…", .at = Point { 0.74f, 0.38f }, .join = true, .width = 0.28f, .tailAt = Point { 0.74f, 0.12f } });
+    co_await papik(Say { .text = "мне становится обидно.", .at = Point { 0.72f, 0.66f }, .join = true, .width = 0.26f, .tailAt = Point { 0.74f, 0.38f } });
+    co_await papik(Say { .text = "так же, как вам сейчас.", .at = Point { 0.28f, 0.86f }, .join = true, .width = 0.3f, .tailAt = Point { 0.72f, 0.66f } });
+    backClose(dadBack, { 0, 0.42f, 1, 0.2f }, 1.2f);
+    co_await dad(Say { .text = "если понимаешь, почему ты…", .at = Point { 0.82f, 0.5f }, .width = 0.26f, .tailAt = Point { 0.52f, 0.12f } });
+    himClose({ 0, 0.62f, 1, 0.38f });
+    co_await papik(Say { .text = "…потому что сейчас другое время.", .at = Point { 0.74f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.52f, 0.3f } });
+    co_await papik(Say { .text = "я никого не принижаю, но в ваше время, кроме как мутить, делать было нечего.", .at = Point { 0.7f, 0.52f }, .join = true, .width = 0.38f, .tailAt = Point { 0.74f, 0.13f } });
+    co_await papik(Say { .text = "сейчас — IT, нейронки, путешествия, новые люди…", .at = Point { 0.28f, 0.86f }, .join = true, .width = 0.36f, .tailAt = Point { 0.7f, 0.52f } });
+
+    page();
+    both(turned, { 0, 0, 1, 0.34f });
+    co_await dad(Say { .text = "и что?", .at = Point { 0.88f, 0.16f }, .tailAt = Point { 0.74f, 0.4f } });
+    co_await papik(Say { .text = "есть чем заняться, кроме секса.", .at = Point { 0.13f, 0.34f }, .width = 0.25f, .tailAt = Point { 0.32f, 0.4f } });
+    co_await papik(Say { .text = "ты помнишь Веру?", .at = Point { 0.13f, 0.78f }, .join = true, .width = 0.24f, .tailAt = Point { 0.13f, 0.34f } });
+    back(turned, { 0, 0.34f, 1, 0.26f });
+    co_await dad(Say { .text = "помню. хорошая девчонка.", .at = Point { 0.84f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.12f } });
+    him({ 0, 0.6f, 1, 0.4f });
+    co_await papik(Say { .text = "Вера мне была не так интересна, как то, что может предложить мир.", .at = Point { 0.78f, 0.2f }, .width = 0.36f, .tailAt = Point { 0.58f, 0.26f } });
+    co_await papik(Say { .text = "ей нужно было внимание, которое я не мог дать в достатке.", .at = Point { 0.3f, 0.8f }, .join = true, .width = 0.36f, .tailAt = Point { 0.78f, 0.2f } });
+
+    page();
+    backClose(dadBack, { 0, 0, 1, 0.22f }, 1.2f);
+    co_await dad(Say { .text = "…", .at = Point { 0.8f, 0.5f }, .tailAt = Point { 0.54f, 0.15f } });
+    himClose({ 0, 0.22f, 1, 0.26f }, 1.1f);
+    co_await papik(Say { .text = "…у тебя просто не было выбора.", .at = Point { 0.74f, 0.45f }, .width = 0.32f, .tailAt = Point { 0.52f, 0.38f } });
+    backClose(dadBack, { 0, 0.48f, 1, 0.24f }, 1.6f);
+    co_await dad(Say { .text = "ты что? мы с твоей мамой…", .kind = BubbleKind::SHOUT, .at = Point { 0.78f, 0.5f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.2f } });
+    himClose({ 0, 0.72f, 1, 0.28f }, 1.4f);
+    co_await papik(Say { .text = "я знаю. и я тебе верю.", .at = Point { 0.78f, 0.24f }, .width = 0.28f, .tailAt = Point { 0.56f, 0.4f } });
+    co_await papik(Say { .text = "поверь и мне: у меня выбор есть.", .at = Point { 0.74f, 0.74f }, .join = true, .width = 0.3f, .tailAt = Point { 0.78f, 0.24f } });
+
+    page();
+    back(turned, { 0, 0, 1, 0.26f });
+    co_await dad(Say { .text = "…не верю, сын.", .at = Point { 0.84f, 0.45f }, .width = 0.24f, .tailAt = Point { 0.62f, 0.2f } });
+    him({ 0, 0.26f, 1, 0.4f });
+    co_await papik(Say { .text = "говорю как есть.", .at = Point { 0.8f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.58f, 0.26f } });
+    co_await papik(Say { .text = "если жизнь крутится только вокруг отношений — хорошего из этого не выйдет.", .at = Point { 0.72f, 0.62f }, .join = true, .width = 0.38f, .tailAt = Point { 0.8f, 0.14f } });
+    // «так. остановись.» at the page's end: his «?» is the first frame after the turn
+    back(turned, { 0, 0.66f, 1, 0.34f });
+    co_await dad(Say { .text = "так. остановись.", .at = Point { 0.82f, 0.3f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.15f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::parents::balcony_papik_q, .focus = { 0.55f, 0.33f }, .ignoreValidationErrors = true });
+    backClose(dadBack, { 0, 0.36f, 1, 0.26f }, 1.2f);
+    co_await dad(Say { .text = "выбор у тебя есть, говоришь.", .at = Point { 0.82f, 0.22f }, .width = 0.28f, .tailAt = Point { 0.54f, 0.1f } });
+    co_await dad(Say { .text = "а выбираешь ты всегда одно и то же.", .at = Point { 0.24f, 0.74f }, .join = true, .width = 0.32f, .tailAt = Point { 0.82f, 0.22f } });
+    backClose(dadBack, { 0, 0.62f, 1, 0.38f }, 1.7f);
+    co_await dad(Say { .text = "Вере внимания не хватало.", .at = Point { 0.82f, 0.13f }, .width = 0.26f, .tailAt = Point { 0.56f, 0.08f } });
+    co_await dad(Say { .text = "мать вечером телефон в руке держит — не звонит. боится, ты занят.", .at = Point { 0.6f, 0.5f }, .join = true, .width = 0.36f, .tailAt = Point { 0.82f, 0.13f } });
+    co_await dad(Say { .text = "кому ещё не хватит, сын?", .at = Point { 0.2f, 0.84f }, .join = true, .width = 0.28f, .tailAt = Point { 0.6f, 0.5f } });
+
+    // the peak: no answer, a big silent frame of him on the page turn
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::parents::balcony_papik_lost, .focus = { 0.55f, 0.42f }, .border = false, .ignoreValidationErrors = true });
+    back(turned, { 0, 0.5f, 1, 0.32f }, 1.4f);
+    co_await dad(Say { .text = "матери ты это не объяснишь.", .at = Point { 0.84f, 0.14f }, .width = 0.26f, .tailAt = Point { 0.62f, 0.1f } });
+    co_await dad(Say { .text = "в следующий раз, когда будешь делать ответственный выбор, подумай о будущем. и о нас.", .at = Point { 0.56f, 0.5f }, .join = true, .width = 0.4f, .tailAt = Point { 0.84f, 0.14f } });
+    co_await dad(Say { .text = "и позвони ей. сам.", .at = Point { 0.16f, 0.84f }, .join = true, .width = 0.26f, .tailAt = Point { 0.56f, 0.5f } });
+    panel({ .rect = { 0.5f, 0.82f, 0.5f, 0.18f }, .bg = son, .focus = { 0.6f, 0.42f }, .zoom = 1.3f });
+    co_await papik(Say { .text = "…хорошо.", .at = Point { 0.8f, 0.5f }, .width = 0.32f, .tailAt = Point { 0.64f, 0.55f } });
+    panel({ .rect = { 0, 0.82f, 0.5f, 0.18f }, .bg = dadBack, .focus = { 0.5f, 0.3f }, .zoom = 1.2f });
+    co_await dad(Say { .text = "разговор окончен.", .at = Point { 0.24f, 0.55f }, .width = 0.42f, .tailAt = Point { 0.5f, 0.15f } });
 }
 
 /// The door: mum's cutlets and «фотку пришли» (the selfie of 🪂 Ника answers it), Irina's «в субботу», his message to mum.
@@ -316,7 +495,7 @@ Scene<> chapterParents(Ledger& L, const Ch5Result& ch5, const Ch7Result& ch7) {
     co_await parentsAlbum();
     co_await parentsRoom();
     co_await parentsDishes();
-    co_await parentsBalcony();
+    co_await parentsBalcony(L, ch5);
     co_await parentsLeave(L, ch5);
 }
 
@@ -343,4 +522,11 @@ KN_SANDBOX(parents_kuni) {
     L.moments.add(story::Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI);
     co_await story::chapterHood(L, homeDay(), story::Ch5Result { .parents = story::ch5::ParentsKuni {} },
                                 story::Ch7Result { .visit = story::ch7::VisitGo {} });
+}
+
+/// No workshop, he named Nika to mum in ch8: dad asks about «Ника эта твоя» on the balcony.
+KN_SANDBOX(parents_nika) {
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
+    co_await story::chapterHood(L, homeDay(), story::Ch5Result { .parents = story::ch5::ParentsNika {} }, story::Ch7Result {});
 }

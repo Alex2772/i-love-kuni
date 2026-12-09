@@ -20667,6 +20667,10 @@ en and you?
 ru а меня — «когда замуж». я привыкла.
 en me — “when are you getting married.” i'm used to it.
 
+@ 05_beforeparty/09_parents/ParentMeet.cpp:141 mom
+ru ой, встали рядом — одно лицо!
+en oh, standing side by side — same face!
+
 @ 05_beforeparty/09_parents/ParentMeet.cpp:118 mom
 ru проходите, проходите! вот тапочки.
 en come in, come in! here, slippers.
@@ -20742,6 +20746,22 @@ en …better.
 @ name dad
 ru Папа
 en Dad
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:142 dad
+ru и обкорнались одинаково. висок бритый — как под копирку.
+en same chopped hair too. shaved temple — carbon copy.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:146 irina
+ru это он у меня слизал.
+en he copied me.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:147 papik
+ru я первый был.
+en I was first.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:149 mom
+ru одна с косой, другой без — вот и вся разница.
+en one with a braid, one without — that's the whole difference.
 
 @ 05_beforeparty/09_parents/ParentMeet.cpp:170 dad
 ru сам написал?
@@ -20851,23 +20871,275 @@ en And I never came once.
 ru не курю. постоять.
 en don't smoke. just standing.
 
-@ 05_beforeparty/09_parents/ParentMeet.cpp:264 dad
+@ 05_beforeparty/09_parents/ParentMeet.cpp:308 dad
+ru сынок.
+en son.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:309 dad
+ru вы с сестрой уже взрослые люди.
+en you and your sister are grown-ups now.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:315 dad
+ru ни детей, ни своего дома, ни пары.
+en no kids, no place of your own, no one.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:324 dad
+ru работаешь хрен пойми где.
+en you work god knows where.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:325 dad
+ru и сидишь у себя дома.
+en and sit at home.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:326 papik
+ru пап…
+en dad…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:328 dad
+ru мы с твоей матерью знакомы с четырнадцати лет.
+en your mother and I have known each other since we were fourteen.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:329 papik
+ru послушай…
+en listen…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:333 dad
+ru дай договорить.
+en let me finish.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:334 dad
+ru я на стройке работал. денег не было.
+en I worked construction. no money.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:335 dad
+ru в армию ушёл — мать каждую неделю приезжала, носки мне шила.
+en went into the army — your mother came every week, sewed me socks.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:336 dad
+ru а тебя кто ждать будет?
+en and who's gonna wait for you?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:338 papik
+ru с армией разберусь. не панацея.
+en I'll deal with the army. it's no cure-all.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:342 dad
+ru а дальше что?
+en and then what?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:343 dad
+ru Ирку мы в двадцать заделали. жили двумя семьями в двушке, еду делили. и ничего.
+en we had Ira at twenty. two families in a two-room flat, splitting the food. and we managed.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:344 dad
+ru у тебя бабла дохрена. чё ты ждёшь?
+en you've got cash up the wazoo. what are you waiting for?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:348 dad
+ru вот именно!
+en exactly!
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:349 dad
+ru мать твоя переживает каждый день…
+en your mother worries every day…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:350 dad
+ru ни ты, ни Ира почему-то не хотите…
+en and neither you nor Ira want to, for some reason…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:354 papik
+ru мы взрослые люди. деньги бережём.
+en we're adults. we save money.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:356 dad
+ru …на компуктер свой больше тратишь, чем на себя.
+en …you spend more on that compooter than on yourself.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:357 papik
+ru на рабочий инструмент денег не жалко. ты сам мне это говорил.
+en you don't skimp on your tools. you told me that yourself.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:359 dad
+ru куда вы свои жизни спускаете?
+en what are you flushing your lives down for?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:360 dad
+ru девочку себе не ищешь…
+en not even looking for a girl…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:361 dad
+ru ты чё, не мужик, что ли?
+en what, you're not a man or something?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:367 dad
+ru …мы не вечные, сын.
+en …we won't be around forever, son.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:368 dad
+ru мать внуков подержать хочет. пока руки держат.
+en your mother wants to hold grandkids. while her hands still can.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:372 papik
+ru пап… я вас понимаю. как родителей.
+en dad… I get you. as parents.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:373 papik
+ru дело в том, что…
+en the thing is…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:374 papik
+ru я очень трепетно…
+en I'm very protective…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:375 papik
+ru по-отцовски отношусь к своим проектам.
+en fatherly, even, about my projects.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:381 papik
+ru и когда они работают не так… как мне нужно…
+en and when they don't work… the way I need…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:388 papik
+ru …или ещё хуже…
+en …or even worse…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:389 papik
+ru их кто-то ломает ради прикола…
+en someone breaks them for kicks…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:390 papik
+ru мне становится обидно.
+en it hurts.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:391 papik
+ru так же, как вам сейчас.
+en same as it hurts you now.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:393 dad
+ru если понимаешь, почему ты…
+en if you get it, then why…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:395 papik
+ru …потому что сейчас другое время.
+en …because times are different now.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:396 papik
+ru я никого не принижаю, но в ваше время, кроме как мутить, делать было нечего.
+en no offense to anyone, but back in your day there was nothing to do but hook up.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:397 papik
+ru сейчас — IT, нейронки, путешествия, новые люди…
+en now there's IT, neural nets, travel, new people…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:401 dad
+ru и что?
+en so?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:402 papik
+ru есть чем заняться, кроме секса.
+en there's stuff to do besides sex.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:403 papik
+ru ты помнишь Веру?
+en remember Vera?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:405 dad
+ru помню. хорошая девчонка.
+en I do. good girl.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:407 papik
+ru Вера мне была не так интересна, как то, что может предложить мир.
+en Vera interested me less than what the world has to offer.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:408 papik
+ru ей нужно было внимание, которое я не мог дать в достатке.
+en she needed attention I couldn't give her enough of.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:414 papik
+ru …у тебя просто не было выбора.
+en …you just had no choice.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:416 dad
+ru ты что? мы с твоей мамой…
+en what? your mother and I…
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:418 papik
+ru я знаю. и я тебе верю.
+en I know. and I believe you.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:419 papik
+ru поверь и мне: у меня выбор есть.
+en so believe me too: I have a choice.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:423 dad
+ru …не верю, сын.
+en …I don't, son.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:425 papik
+ru говорю как есть.
+en I'm telling it like it is.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:426 papik
+ru если жизнь крутится только вокруг отношений — хорошего из этого не выйдет.
+en if your life spins only around a relationship — nothing good comes of it.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:429 dad
+ru так. остановись.
+en okay. stop.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:434 dad
+ru выбор у тебя есть, говоришь.
+en you've got a choice, you say.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:435 dad
+ru а выбираешь ты всегда одно и то же.
+en and you always choose the same thing.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:437 dad
+ru Вере внимания не хватало.
+en Vera didn't get enough attention.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:438 dad
+ru мать вечером телефон в руке держит — не звонит. боится, ты занят.
+en your mother holds the phone in the evenings — doesn't call. afraid you're busy.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:439 dad
+ru кому ещё не хватит, сын?
+en who else won't get enough, son?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:445 dad
+ru матери ты это не объяснишь.
+en you won't explain that to your mother.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:446 dad
+ru в следующий раз, когда будешь делать ответственный выбор, подумай о будущем. и о нас.
+en next time you make a big choice, think about the future. and about us.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:447 dad
+ru и позвони ей. сам.
+en and call her. yourself.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:451 dad
+ru разговор окончен.
+en end of talk.
+
+@! 05_beforeparty/09_parents/ParentMeet.cpp:264 dad
 ru мать вечером телефон в руке держит.
 en your mother holds the phone in the evenings.
 
-@ 05_beforeparty/09_parents/ParentMeet.cpp:266 dad
+@! 05_beforeparty/09_parents/ParentMeet.cpp:267 dad
 ru не звонит. боится — ты занят.
 en doesn't call. afraid you're busy.
 
-@ 05_beforeparty/09_parents/ParentMeet.cpp:270 papik
+@! 05_beforeparty/09_parents/ParentMeet.cpp:272 papik
 ru я правда был занят.
 en i really was busy.
 
-@ 05_beforeparty/09_parents/ParentMeet.cpp:271 dad
+@! 05_beforeparty/09_parents/ParentMeet.cpp:273 dad
 ru знаю. я тоже был. двадцать лет.
 en i know. so was i. twenty years.
 
-@ 05_beforeparty/09_parents/ParentMeet.cpp:273 dad
+@! 05_beforeparty/09_parents/ParentMeet.cpp:275 dad
 ru позвони ей. сам. ей это… ну, ты понял.
 en call her. yourself. it means… well, you get it.
 
@@ -20930,6 +21202,22 @@ en and turns out he rides off to Moscow.
 @ 05_beforeparty/09_parents/ParentMeet.cpp:146 mom
 ru а Куни твоя как? имя странное, я до сих пор думаю.
 en and how's your Kuni? strange name, i keep thinking about it.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:311 dad
+ru ни детей, ни своего дома.
+en no kids, no place of your own.
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:312 dad
+ru а Куни эта твоя — ты её хоть раз к нам привезёшь?
+en and this Kuni of yours — ever gonna bring her over?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:313 dad
+ru или придумал, чтоб мать отстала?
+en or did you make her up so your mother'd quit asking?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:360 dad
+ru девочку свою прячешь…
+en hiding your girl…
 
 @ 05_beforeparty/09_parents/ParentMeet.cpp:286 mom
 ru и фотку пришли! хоть посмотрю на неё.
@@ -22031,6 +22319,10 @@ en i left the house today. that's a jump for me
 ru а Ника твоя как? хорошее имя.
 en and how's your Nika? nice name.
 
+@ 05_beforeparty/09_parents/ParentMeet.cpp:312 dad
+ru а Ника эта твоя — ты её хоть раз к нам привезёшь?
+en and this Nika of yours — ever gonna bring her over?
+
 @ 05_beforeparty/09_parents/ParentMeet.cpp:35
 ru а иностранка твоя как? Мэй?
 en and your foreign girl? Mei?
@@ -22042,6 +22334,14 @@ en and how's your Yara?
 @ 05_beforeparty/09_parents/ParentMeet.cpp:37
 ru ты в тот раз трубку бросил. я не обиделась. почти. нашёл кого-нибудь?
 en you hung up on me last time. i'm not offended. almost. found someone?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:59
+ru а Яра эта твоя — ты её хоть раз к нам привезёшь?
+en and this Yara of yours — ever gonna bring her over?
+
+@ 05_beforeparty/09_parents/ParentMeet.cpp:60
+ru а Мэй эта твоя — ты её хоть раз к нам привезёшь?
+en and this Mei of yours — ever gonna bring her over?
 
 @ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:34
 ru одиночество

@@ -329,12 +329,17 @@ struct Result {
     [[nodiscard]] bool chokerByHim() const { return std::holds_alternative<ChokerByHim>(choker); }
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
     [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsKuni>(parents); }
-    /// «у меня есть девушка» → he named one to mum (Kuni, Nika, Yara or Mei; not «…никого. Шучу»). Read by: PseudoEndings
-    /// (pseudoKamori: mum's text on his phone).
-    [[nodiscard]] bool namedAGirlToParents() const {
-        return std::holds_alternative<ParentsKuni>(parents) || std::holds_alternative<ParentsNika>(parents) || std::holds_alternative<ParentsYara>(parents) ||
-               std::holds_alternative<ParentsMei>(parents);
+    /// «у меня есть девушка» → the girl he named to mum (Куни, Ника, Яра or Мэй); none for «мам, я занят», the dropped call
+    /// and «…никого. Шучу». Read by: ParentMeet (mum's «фотку пришли», dad's «а Ника эта твоя» on the balcony).
+    [[nodiscard]] AOptional<AStringView> girlNamedToMum() const {
+        if (std::holds_alternative<ParentsKuni>(parents)) return AStringView("Куни");
+        if (std::holds_alternative<ParentsNika>(parents)) return AStringView("Ника");
+        if (std::holds_alternative<ParentsYara>(parents)) return AStringView("Яра");
+        if (std::holds_alternative<ParentsMei>(parents)) return AStringView("Мэй");
+        return std::nullopt;
     }
+    /// He named a girl to mum (girlNamedToMum). Read by: PseudoEndings (pseudoKamori: mum's text on his phone).
+    [[nodiscard]] bool namedAGirlToParents() const { return girlNamedToMum().hasValue(); }
     /// He opened the room and told her about Vera (DoorTold, or through the door DoorSilent); «не твоё дело» = he told nothing.
     /// Read by: EdgeEvening (edgeTaskManager), Race (awake).
     [[nodiscard]] bool toldAboutVera() const { return !std::holds_alternative<DoorNotYours>(door); }

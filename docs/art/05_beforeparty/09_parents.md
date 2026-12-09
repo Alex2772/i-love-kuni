@@ -98,6 +98,32 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.25 0.10 0.20 0.45; 0.55 0.05 0.18 0.40
 - time: evening
 
+### hall_side_by_side_base
+Основа кадра «одно лицо!»: gemini зеркалит ему причёску (бритый висок справа у него), чинит правка `hall_side_by_side`.
+Сразу после «вот тапочки»: он и Ирина встали рядом в прихожей — мама: «одно лицо!». Брат и сестра похожи: лица,
+бритый ЛЕВЫЙ висок у обоих; у него короткий мужской андеркат, у неё длинная коса через правое плечо.
+- purpose: «ой, встали рядом — одно лицо!» / «висок бритый — как под копирку» / «одна с косой, другой без»: видно, что похожи
+- needs: hall_slippers
+- gen: edit hall_slippers
+- world: irl
+- refs: docs/characters/irina/irina-face.png docs/characters/owner/papik.png docs/characters/owner/papik-irl-out.png
+- prompt: {EDIT_STYLE} The same hallway, the same evening light and the same camera. Change only the people: the young man and the young woman now stand SIDE BY SIDE in the middle of the hallway, shoulder to shoulder, both turned towards the camera and looking slightly to the right (towards their mother at the right edge), their faces next to each other at the same height, both clearly readable: a brother and an older sister who look strikingly alike — the same face shape, the same straight nose and brows, the same brown eyes. Both have their own LEFT temple shaved, so for both of them the shaved buzzed side is on the PICTURE'S RIGHT side of the head (his shaved side faces her, hers faces the mother): he (the third and fourth images) {PAPIK_OUT}, a short men's undercut, the buzzed side on the picture's right of his head, the longer messy fringe falling over the picture's left side of his forehead, the black zip hoodie open over the white tank top, the sleeves pushed up, the silver watch on his LEFT wrist, the thin gold bracelet on his RIGHT wrist, holding the checkered house slippers in one hand, an awkward half-smile; she (the second image) {IRINA}, her coat already hung on the rack, in a light cream blouse and dark trousers, her long hair in one braid over her RIGHT shoulder, a smug wry half-smile, her elbow nudging his arm. At the right edge only the older woman's hands and the knitted cardigan sleeve, clasped together in delight; her head, hair and face are NOT in the frame at all (remove the grey-haired head at the right edge, the dark doorway shows there instead). Exactly two people in the frame plus the mother's hands. {HANDS} {NOTEXT}
+- avoid: 0.30 0.12 0.16 0.30; 0.50 0.10 0.16 0.30
+- time: evening
+
+### hall_side_by_side
+Он и Ирина рядом в прихожей («одно лицо!»): правка `hall_side_by_side_base`, где ему зеркально нарисован андеркат.
+Gemini андеркат не переворачивает (два прохода): правка сделана скиллом openrouter-image моделью `openai/gpt-5.4-image-2` с этим промптом и `papik.png`, ответ 1248x832 обрезан до 1216x832.
+- frozen: hand-made (openrouter openai/gpt-5.4-image-2 edit of hall_side_by_side_base)
+- purpose: «ой, встали рядом — одно лицо!» / «висок бритый — как под копирку» / «одна с косой, другой без»: видно, что похожи
+- needs: hall_slippers
+- gen: edit hall_side_by_side_base
+- world: irl
+- refs: docs/characters/owner/papik.png
+- prompt: {EDIT_STYLE} Change only the young man's hairstyle, mirrored: his shaved buzzed undercut side must be on the PICTURE'S RIGHT side of his head (the side next to the woman, his own left temple), as in the second image; on the picture's LEFT side of his head his hair is long, the messy fringe falls over the picture's left side of his forehead and covers that temple. Keep his face, expression, eyes, clothes, hands, the woman, her braid and her shaved temple, the mother's hands, the hallway and the light exactly as they are. {HANDS} {NOTEXT}
+- avoid: 0.33 0.12 0.16 0.28; 0.53 0.18 0.16 0.28
+- time: evening
+
 ### table_e1
 Опорный кадр ужина: они друг напротив друга, руки родителей входят с краёв.
 - purpose: кухня родителей: стол, он и Ирина; мама (руки с тарелкой) и папа (газета, руки) без лиц
@@ -281,6 +307,102 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - shows: ночь на балконе (время суток); телефона мамы в кадре нет — папа рассказывает о нём
 - time: night
 - phone: none
+
+Разговор на балконе (`parentsBalcony`): все кадры — цепочка от `balcony_dad` (тот же балкон, ночь, тот же свет); папа
+лица не показывает никогда. Его спина — место для баблов.
+
+### balcony_papik
+Он крупно, кусок `balcony_dad`: усталый профиль, смотрит вправо, на отца за кадром.
+- purpose: его лицо на балконе: отцовские слова бьют в него; основа «?» и немого пика
+- needs: balcony_dad
+- gen: closeup balcony_dad 0.14 0.12 0.44 0.62
+- world: irl
+- refs: docs/characters/owner/papik.png docs/characters/owner/papik-irl-out.png
+- prompt: the young man in the open black zip hoodie over a white tank top leans with his forearms on the wide window sill of the night balcony, his head turned to the right, a tired pale profile, brown eyes, dark circles under them, the shaved undercut on the left side of his head, a messy fringe; a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist; the glass jars on the shelf of the left wall, the dark closed glazing behind him. Only what is in the first image, nothing new.
+- time: night
+
+### balcony_dad_back0
+Папина спина крупно, кусок `balcony_dad` (до того, как он отвернулся): место для его баблов, чередуется с кропами `balcony_dad`.
+- purpose: папины длинные реплики лежат на его спине; лица нет
+- needs: balcony_dad
+- gen: closeup balcony_dad 0.42 0.18 0.58 0.82
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png
+- prompt: the broad back of the older man in the worn checkered flannel shirt, seen strictly from behind, his grey short hair at the nape, his face NOT visible; his right hand on the wide window sill wraps around the glass of tea in the old ornate metal glass holder, steam rising, an old steel wristwatch on that wrist; the closed balcony glazing and the night yard with the lit panel block behind it; at the left edge a part of the young man's dark hoodie sleeve and hand on the sill. Only what is in the first image, nothing new.
+- time: night
+- phone: none
+
+### balcony_dad_back
+Папина спина крупно после поворота к окну, кусок `balcony_dad_turn`.
+- purpose: папины реплики после поворота лежат на его спине; лица нет
+- needs: balcony_dad_turn
+- gen: closeup balcony_dad_turn 0.42 0.15 0.58 0.85
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png
+- prompt: the broad back of the older man in the worn checkered flannel shirt, turned to the balcony glazing, seen from behind, his face NOT visible, his head lowered a little; he holds the glass of tea in the ornate metal glass holder up near his mouth with his right hand, steam rising, the steel wristwatch on that wrist, his left hand on the wide window sill; the night yard with parked cars and the lit panel block behind the glass. Only what is in the first image, nothing new.
+- time: night
+- phone: none
+
+### balcony_papik_glass
+Он у остекления после папиного поворота, кусок `balcony_dad_turn`: профиль, справа тёмное стекло и край папиного плеча.
+- purpose: его длинные ответы: справа от лица место для баблов (тёмное стекло)
+- needs: balcony_dad_turn
+- gen: closeup balcony_dad_turn 0.10 0.10 0.56 0.80
+- world: irl
+- refs: docs/characters/owner/papik.png docs/characters/owner/papik-irl-out.png
+- prompt: the young man in the open black zip hoodie over a white tank top leans with both hands on the wide window sill of the night balcony, his head turned to the right towards the older man, a tired pale profile, brown eyes, dark circles, the shaved undercut on the left side of his head; a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist; the jars on the shelf of the left wall, the dark closed glazing to his right, at the right edge a part of the older man's checkered shoulder. Only what is in the first image, nothing new.
+- time: night
+
+### balcony_papik_q
+Манпу «?» над ним (так. остановись.): не понял, куда отец клонит.
+- purpose: «так. остановись.» — он не понимает, к чему отец; манпу нарисован, не fx
+- needs: balcony_papik
+- gen: edit balcony_papik
+- world: irl
+- refs: docs/characters/owner/papik.png
+- prompt: {EDIT_STYLE} Change only this: a big black hand-inked manga question mark symbol floats in the air right above his head, drawn like a mangaka's manpu (thick brush ink, slightly tilted), and his brows lift a little, puzzled, his lips slightly parted: he does not understand what the older man means. His pose, hands, clothes, the sill, the jars, the glazing and the night light stay exactly the same. Exactly one person. No other text, no letters, no speech bubbles, no watermark.
+- time: night
+
+### balcony_papik_lost
+Немой пик после «кому ещё не хватит, сын?»: ответа нет.
+- purpose: пик сцены, крупная немая панель: отец попал, он потерян
+- needs: balcony_papik
+- gen: edit balcony_papik
+- world: irl
+- refs: docs/characters/owner/papik.png
+- prompt: {EDIT_STYLE} Change only his face and the mood around him: he has just been hit by the words and is lost — his eyes wide open and unfocused, staring at nothing past the window, small pupils, his lips slightly parted with no words, his shoulders sunk a little lower on the sill; thin vertical manga gloom hatching lines hang in the dark air behind his head. His pose, hands, watch and bracelet, clothes, the sill, the jars, the glazing and the night light stay exactly the same. Exactly one person. {HANDS} {NOTEXT}
+- time: night
+
+### balcony_dad_turn
+Папа отворачивается к окну со стаканом чая («ты чё, не мужик, что ли?» → «…мы не вечные, сын.»).
+- purpose: немая панель: отец отвернулся к стеклу, поднял стакан чая; лица нет
+- needs: balcony_dad
+- gen: edit balcony_dad
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png
+- prompt: {EDIT_STYLE} Change only the older man on the right: he has turned away from the young man, his whole body now turned further to the right towards the glazing, his left shoulder and broad back towards the young man and the camera, his head lowered a little; he lifts the glass of tea in the metal glass holder in his right hand up to his mouth, the elbow raised, steam rising; his face stays hidden, seen strictly from behind, not even a profile. The young man on the left stays in the same pose and keeps looking at him. Exactly two people, each with exactly two hands: the young man's two hands on the sill, the older man's left hand on the sill and his right hand with the glass. {HANDS} {NOTEXT}
+- avoid: 0.32 0.20 0.13 0.18
+- time: night
+- phone: none
+
+### balcony_thought_kuni
+Его мысль на «по-отцовски отношусь к своим проектам.»: облако мысли с хохочущей Куней, вырезка (альфа) — слой в его
+панели, кружки облака тянутся вправо вниз, к его голове. Движок не умеет картинку внутри THOUGHT-бабла: облако нарисовано.
+- purpose: о каком «проекте» он говорит: смеющаяся Куня в облаке его мысли
+- gen: ref cutout, 1024x832
+- world: irl
+- refs: docs/characters/kuni/kuni-face.png docs/characters/kuni/kuni-maid.png
+- prompt: A single manga THOUGHT BUBBLE drawn in ink, alone on a plain pure white background: one big fluffy cloud-shaped balloon with a bumpy scalloped edge and a clean bold black outline, filling most of the picture, and from its lower-right edge a trail of three small round bubbles with black outlines, each smaller than the last, leading down to the lower-right corner. Inside the cloud, filling it: the catgirl from the references, head and shoulders: long navy-blue hair lighter sky-blue towards the tips, blue cat ears, thin cat whiskers on her cheeks, blue eyes, a black choker with a small gold bell, the black maid dress with short puffy black sleeves with a white frill, a white frilled headband; she is LAUGHING out loud, eyes squeezed shut with joy, mouth wide open with one small fang showing, her ears up; a few small sparkles around her; soft warm colours inside the cloud. Outside the cloud and its three little bubbles everything is pure flat white. Exactly one person. No text, no letters, no logos, no watermark.
+- kuni: 0.45 0.40
+- time: none
+
+### balcony_thought_kuni_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit balcony_thought_kuni cutout
+- world: irl
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her ears keep their blue colour. Everything else stays exactly the same: the cloud, its black outline, the three little bubbles, the pure white background, her laughing face, eyes, clothes.
+- kuni: 0.45 0.40
+- time: none
 
 ### door_container
 - purpose: у двери мамины руки суют ему контейнер с котлетами (лица нет): «звони. и фотку пришли!»

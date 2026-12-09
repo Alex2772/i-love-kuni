@@ -15,6 +15,7 @@ KN_IMAGE(leave_kuni_brides_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(podezd);              // Irina at the parents' block with a cake
 KN_IMAGE(irina_look);          // «похудел, по роже видно»
 KN_IMAGE(hall_slippers);       // mum's hands with the slippers
+KN_IMAGE(hall_side_by_side);   // he and Irina side by side: «одно лицо!»
 KN_IMAGE(table);               // the kitchen table, the parents' hands at the edges
 KN_IMAGE(papik_table);         // his face at the table
 KN_IMAGE(irina_table);         // her smirk behind the cup
@@ -27,6 +28,15 @@ KN_IMAGE(old_room);            // his old room, the model car
 KN_IMAGE(model_close);         // the model's bare grey hood
 KN_IMAGE(sink_dishes);         // the dishes: she washes, he dries
 KN_IMAGE(balcony_dad);         // dad's hands on the balcony rail, tea in a glass
+KN_IMAGE(balcony_papik);       // the balcony talk: his tired profile, close (a piece of balcony_dad)
+KN_IMAGE(balcony_papik_q);     // manpu «?» over him: «так. остановись.»
+KN_IMAGE(balcony_papik_lost);  // the silent peak after «кому ещё не хватит, сын?»
+KN_IMAGE(balcony_dad_turn);    // dad turns to the glass with the tea
+KN_IMAGE(balcony_dad_back0);   // dad's back close, before the turn
+KN_IMAGE(balcony_dad_back);    // dad's back close, turned to the glass
+KN_IMAGE(balcony_papik_glass); // him close after the turn, the dark glazing to his right
+KN_IMAGE(balcony_thought_kuni);        // his thought cloud with laughing Kuni (a cut-out layer)
+KN_IMAGE(balcony_thought_kuni_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(door_container);      // mum's hands with the cutlets
 KN_IMAGE(street_night);        // Irina walks off: «в субботу»
 KN_IMAGE(home_desk);           // at home (back in Kuni's mansion) he writes to mum himself

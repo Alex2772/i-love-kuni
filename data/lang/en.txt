@@ -20776,6 +20776,10 @@ en say something already.
 ru маме скажи что у тебя есть куни. шучу-шучу... или нет?
 en tell ur mom you have a daddy. jk jk... unless?
 
+@ 05_beforeparty/09_parents/ParentMeet.cpp:168
+ru спроси у неё, как она вообще имя представляла. красное? с рогами?
+en ask her what she even pictured with that name. red? with horns?
+
 @ 05_beforeparty/09_parents/ParentMeet.cpp:143 mom
 ru ну как ты там?
 en so how are you?

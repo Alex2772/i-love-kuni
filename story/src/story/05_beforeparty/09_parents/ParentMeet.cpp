@@ -164,8 +164,8 @@ Scene<> parentsTable(Ledger& L, const Ch5Result& ch5) {
     panel({ .rect = { 0, 0, 0.5f, 0.42f }, .bg = img::parents::irina_table, .focus = { 0.5f, 0.42f }, .zoom = 1.4f });
     co_await irina(Say { .text = "скажи уже что-нибудь.", .kind = BubbleKind::WHISPER, .at = Point { 0.3f, 0.82f }, .width = 0.4f, .tailAt = Point { 0.4375f, 0.6f } });
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::parents::phone_lap, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
-    // the real Kuni's line (ask_plot_coauthor_kuni, 2026-12-05, her pick of three): on his phone, under the table
-    screen(sc::messenger("Kuni~", { { "Kuni~", "маме скажи что у тебя есть куни. шучу-шучу... или нет?" } }));
+    // the real Kuni's lines (ask_plot_coauthor_kuni, her picks of three): 2026-12-05 the dare; 2026-12-10, mum knows her name (toldMumHerName, ch5 ParentsKuni) and asks about it next
+    screen(sc::messenger("Kuni~", { { "Kuni~", toldMumHerName(L) ? "спроси у неё, как она вообще имя представляла. красное? с рогами?" : "маме скажи что у тебя есть куни. шучу-шучу... или нет?" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.82f, 0.15f });
 

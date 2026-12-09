@@ -142,7 +142,8 @@ struct ParentsToldKuni { static constexpr Moment moment = Moment::PAPIK_TOLD_KUN
 // 12 «Домосед», Tuesday 23:06, every route: her «ты где» / «приходи уже» went undelivered while Barsuk walked him; what he
 // answers is the one thing the player decides in that chapter outside Yara's route; her reply and her «споки» at his door
 // that night (Homebody.cpp goodNight) answer it
-struct BackHonest {   // «я дома. гуляли с барсуком.»: the walk is his, said plainly
+struct BackHonest {   // «я дома. гуляли с барсуком.»: the walk is his, said plainly; «Утро» remembers it (Remember.cpp)
+    static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK;
 };
@@ -236,10 +237,12 @@ using Meow = std::variant<MeowKuni, MeowNobody>;
 
 // 7.8 the night at Nika's, she asleep on his shoulder: «Kuni~: спишь?» lights up his phone (MoscowVisit.cpp guestNightText).
 // Kuni brings it up when he comes home (homeToKuni).
-struct NightTextAnswer {   // «…не сплю.» — a short chat in the dark
+struct NightTextAnswer {   // «…не сплю.» — a short chat in the dark; «Утро» remembers it (Remember.cpp)
+    static constexpr auto remembers = &kuni;
     static constexpr Moment moment = Moment::PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS;
 };
-struct NightTextSilent {   // the phone face down on the blanket; she waits by the dark screen
+struct NightTextSilent {   // the phone face down on the blanket; she waits by the dark screen; «Утро» remembers it too
+    static constexpr auto remembers = &kuni;
     static constexpr Moment moment = Moment::PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS;
 };
 using NightText = std::variant<NightTextAnswer, NightTextSilent>;

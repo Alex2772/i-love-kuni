@@ -21,6 +21,7 @@
 #include "story/01_meeting/01_rain/Images.h"
 #include "story/02_world/05_second_week/Images.h"
 #include "story/02_world/02_workshop/Images.h"
+#include "story/05_beforeparty/06_homebody/Images.h"
 
 #include <algorithm>
 #include <array>
@@ -310,6 +311,20 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
                        .herTail = Point { 0.75f, 0.55f }, .herAnswerTail = Point { 0.66f, 0.6f },   // a short tail to the phone
                        // her voice from a dark screen broke «экран погас — меня нет» (full-w6-H p34, the burned-out reader)
                        .screen = screens7::phone("21:40", { { "Kuni~", "звонок · 02:14" } }) });   // his line by his face: top right on a half page, mid-left on the full portrait one
+    // the IRL week, from her side (the real Kuni's lines and picks, asked 2026-12-09): two album frames at most, so a full
+    // route stays a quarter page longer, not a chapter. The night at Nika's first (his choice about her, both answers),
+    // then the honest Tuesday. The parents' dinner is not here: its frame is only his phone, and her Friday line already
+    // recalls it (Friday.cpp parentsRecall). The hickey of ch9 «Ночь» is not here either: it is the epilogue's question
+    // (docs/STORY.md), a memory frame of it now would answer it before it is asked
+    if (has(Moment::PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS))   // «…не сплю.»: the screen lit, her smile in the pillow
+        fs.push_back({ .bg = montage(img::one_shirt::k_alone_night_glow), .her = "ты ответил. дурак. я улыбаюсь.", .focus = { 0.4f, 0.5f },
+                       .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.36f, 0.5f } });
+    if (has(Moment::PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS))   // by the dark screen, eyes open: she takes it, no reproach
+        fs.push_back({ .bg = montage(img::one_shirt::k_alone_night_wait), .her = "тишина — это тоже ответ. я приняла.", .focus = { 0.4f, 0.5f },
+                       .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.36f, 0.5f } });
+    if (has(Moment::PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK))   // «споки» at his door that night (Homebody.cpp goodNight)
+        fs.push_back({ .bg = montage(img::homebody::gn_door), .her = "барсук — плохое влияние. споки.", .focus = { 0.45f, 0.6f },
+                       .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.38f, 0.35f } });
 
     // the last frame: one of what he did not choose, struck through, as a locked option (docs/MECHANICS.md §2): she
     // remembers what did not happen too
@@ -347,7 +362,8 @@ KN_SANDBOX(c8_remember) {
     for (auto m : { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_PURRED_ON_PAPIKS_LAP, Moment::KUNI_STAYED_THE_MAID, Moment::PAPIK_SNAPPED_GIVE_ME_THE_PHONE, Moment::PAPIK_SCRATCHED_KUNIS_EAR, Moment::PAPIK_KISSED_KUNIS_HEAD,
                     Moment::PAPIK_PEEKED_OVER_KUNIS_SHOULDER, Moment::PAPIK_EXCUSED_THE_EAR_PHOTO, Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK,
                     Moment::PAPIK_FASTENED_KUNIS_CHOKER, Moment::KUNI_SAT_AT_PAPIKS_DOOR, Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::KUNI_DRIED_PAPIKS_HAIR, Moment::PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB,
-                    Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, Moment::PAPIK_VISITED_NIKA }) {
+                    Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, Moment::PAPIK_VISITED_NIKA,
+                    Moment::PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS, Moment::PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK }) {
         L.moments.add(m);
     }
     L.apply(story::inv5::HairKeep {});   // the pink ends: through the cabinet's event, so her pictures follow (events/KuniLook.cpp)
@@ -361,7 +377,7 @@ KN_SANDBOX(c8_remember_unchosen) {
     using story::Moment;
     story::Ledger L;
     for (auto m : { Moment::PAPIK_GAVE_KUNI_HIS_SHIRT, Moment::KUNI_STAYED_THE_MAID, Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER, Moment::PAPIK_SAID_KUNI_IS_NOT_REAL, Moment::KUNI_SAT_AT_PAPIKS_DOOR,
-                    Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI }) {
+                    Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS }) {
         L.moments.add(m);
     }
     story::Ch6Result ch6;

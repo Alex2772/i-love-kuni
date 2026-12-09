@@ -13475,6 +13475,18 @@ en i'm glad
 ru Она спрашивала по телефону. Она не врёт. Это слышно.
 en She asked over the phone. She's not lying. You can hear it.
 
+@ 06_finale/03_morning/Remember.cpp:136 kuni
+ru ты ответил. дурак. я улыбаюсь.
+en you answered. idiot. i'm smiling.
+
+@ 06_finale/03_morning/Remember.cpp:136 kuni
+ru тишина — это тоже ответ. я приняла.
+en silence is a response too. i've accepted it.
+
+@ 06_finale/03_morning/Remember.cpp:136 kuni
+ru барсук — плохое влияние. споки.
+en barsuk is a bad influence. gnight.
+
 @ 06_finale/03_morning/Remember.cpp:134
 ru Этого не было.
 en This never happened.

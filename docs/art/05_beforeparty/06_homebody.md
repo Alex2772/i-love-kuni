@@ -12,6 +12,8 @@
 - define STYLE: The same anime manga art style as the reference images: clean confident line art, soft painterly colouring, detailed background, cinematic lighting.
 - define PAPIK_IRL: the young man from the reference (real-life version): slim, dark chestnut-brown hair with an undercut (shaved left side) and a fringe swept to the right, brown eyes, dark circles under the eyes, white tank top, grey home sweatpants, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
 - define PAPIK_OUT: the young man from the reference (real-life version, going out; NO glasses): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie worn open over a white tank top, dark grey jeans, black sneakers, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define IRLFACE: he must be recognisably the same man as the IRL references (full figure and face): a young, pale, slightly boyish face with a soft jaw, tired droopy half-lidded DARK BROWN eyes with dark circles under them, straight dark eyebrows, DARK chestnut-brown hair (dark, not reddish, not light brown, not ginger): his LEFT side of the head is shaved short in an undercut, the long top is swept across his forehead to his RIGHT in a messy fringe falling over his right eyebrow (he faces the viewer, so the SHAVED side is on the RIGHT side of the picture and the fringe hangs on the LEFT side of the picture, exactly as on the face reference; do not mirror it); a thin gold chain necklace on his neck over the white tank top, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define DREAMFACE: he must be recognisably the same man as the dream references (full figure and face): a handsome, slightly older and sharper face than a boy, warm tanned skin, an angular jaw and high cheekbones, thick straight dark eyebrows, narrow confident DARK BROWN eyes with a faint knowing smirk in them; dark chestnut-brown hair: his LEFT side of the head shaved short in an undercut, the longer top swept to his RIGHT into a fringe over his right brow (he faces the viewer, so the SHAVED side is on the RIGHT side of the picture and the fringe hangs on the LEFT side of the picture, exactly as on the face reference; do not mirror it); a black shirt slightly unbuttoned with the sleeves rolled up to the elbows, a thin gold chain on his neck, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist, black trousers
 - define BARSUK: Barsuk, exactly the man of the Barsuk reference images: a big broad slightly chubby kind man of about 25, short dark hair with a single grey-white streak at the front like a badger, short full dark beard, cheerful teasing grin with eyes crinkled from laughing; red and black flannel shirt open over a dark t-shirt, dark jeans, brown boots, plain gold wedding ring on his right ring finger
 - define BARSUK_WALK: walking with his chest pushed out and shoulders back, both hands clasped behind his back at the small of his back, chin slightly up, like the master of the street
 - define NIKA7: Nika, exactly the young woman of the Nika reference images: a messy shoulder-length dark ash-brown choppy bob with blunt ragged bangs, grey-green eyes, sharp straight eyebrows, slight shadows under the eyes, a small silver ring in one ear, an oversized faded dark-green hoodie, black over-ear headphones around her neck
@@ -90,19 +92,21 @@
 Тёплая Куня (`warm(L)`, `thursdayRelease`): после «иди спи» он задремал в кресле, довольный, глаза закрыты. Отдельная немая IRL-панель (автор: «с закрытыми глазами пускай будет IRL версия отдельной немой панелью»); крик «СОЗДАТЕЛЬ!» уже на `sozdatel_split`.
 - purpose: тишина после релиза: он доволен и выключился; её крик дальше ломает эту тишину
 - gen: edit desk_release
+- refs: docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
 - world: irl
 - time: evening
-- prompt: {EDIT_STYLE} {KAWAII7} The same moment, the same room, camera, framing, golden evening light and the same pose: leaned far back in the blue chair, both hands behind his head, the headset around his neck. Change only his face: his eyes are now FULLY closed (two soft curved lines), a calm satisfied little smile, his head tilted slightly back against the headrest, completely relaxed, dozing off. Nothing else changes. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} {KAWAII7} The same moment, the same room, camera, framing, golden evening light and the same pose: leaned far back in the blue chair, both hands behind his head, the headset around his neck. The man is the man of the second image (full figure) and the third image (face): {IRLFACE}. Redraw his head, hair and face to match them exactly. Hair sides as seen in the picture: on the LEFT side of the picture his hair is LONG, a thick fringe hangs down over that temple and eyebrow, and there is NO shaved patch on that side at all; the short shaved undercut is only on the RIGHT side of the picture, above his ear on that side. His eyes are now FULLY closed (two soft curved lines), a calm satisfied little smile, his head tilted slightly back against the headrest, completely relaxed, dozing off. The room, the chair and his pose do not change. {HANDS} {NOTEXT}
 - shows: он откинулся, руки за головой, глаза закрыты, довольная улыбка
-- avoid: 0.24 0.36 0.10 0.14
-- papik: 0.33 0.43
+- avoid: 0.29 0.36 0.09 0.13
+- papik: 0.335 0.42
 
 ### sozdatel_irl
 Основа правой половины `sozdatel_split` (`sozdatel_irl_shock`, art/base): `desk_release_doze`, кадр с ним по центру, чтобы шов прошёл через него самого.
 - gen: closeup desk_release_doze 0.02 0.12 0.62 0.88
+- refs: docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
 - world: irl
 - time: evening
-- prompt: only what is in the first image, nothing new: the young man in the white tank top leaned far back in the blue gaming chair, both hands behind his head, the headset around his neck, eyes FULLY closed, a calm satisfied smile; the window with the golden evening light behind him on the left, the edge of the desk with the keyboard and the mug on the right. {HANDS} {NOTEXT}
+- prompt: only what is in the first image, nothing new. {IRLFACE}. The young man in the white tank top leaned far back in the blue gaming chair, both hands behind his head, the headset around his neck, eyes FULLY closed, a calm satisfied smile; the window with the golden evening light behind him on the left, the edge of the desk with the keyboard and the mug on the right. {HANDS} {NOTEXT}
 
 ### sozdatel_dream_day
 Левая половина `sozdatel_split` (art/base): та же композиция и поза, что `sozdatel_irl`, но мир Куни: кабинет особняка, грёзный Папик. Первый шаг: вечерний свет как у IRL-кадра; ночь — следующим edit (`sozdatel_dream`), чтобы поза не уехала.
@@ -110,7 +114,7 @@
 - refs: docs/locations/mansion/study.webp docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
 - world: house
 - time: evening
-- prompt: {EDIT_STYLE} Keep EXACTLY the camera, the framing, the composition and the man's pose from the first image: he leans far back in a chair at the same place in the frame, both hands behind his head, eyes FULLY closed, a calm satisfied little smile, dozing. His head stays EXACTLY where it is in the first image, in the horizontal middle of the picture, at the same height and the same size; the chair stays in the middle, nothing moves to the left or right. Change the world around him into the mansion study of the second image: dark wood panelling, tall bookshelves with old books, a brass globe, a big dark wooden writing desk where the computer desk was, with a closed silver laptop and a green banker's lamp on it (no monitors, no computer case, no keyboard), a tall arched window with small panes on the left where the flat's window was, the warm golden evening light falling through it, dark parquet floor, a deep carved wooden armchair with dark green leather instead of the gaming chair, a burgundy rug instead of the bed. The man becomes the man of the third and fourth images (the same person, his dream look): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, a black shirt slightly unbuttoned with the sleeves rolled up, a gold chain on his neck, a silver watch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist, black trousers, black sneakers; no headset, no tank top. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} Keep EXACTLY the camera, the framing, the composition and the man's pose from the first image: he leans far back in a chair at the same place in the frame, both hands behind his head, eyes FULLY closed, a calm satisfied little smile, dozing. His head stays EXACTLY where it is in the first image, in the horizontal middle of the picture, at the same height and the same size; the chair stays in the middle, nothing moves to the left or right. Change the world around him into the mansion study of the second image: dark wood panelling, tall bookshelves with old books, a brass globe, a big dark wooden writing desk where the computer desk was, with a closed silver laptop and a green banker's lamp on it (no monitors, no computer case, no keyboard), a tall arched window with small panes on the left where the flat's window was, the warm golden evening light falling through it, dark parquet floor, a deep carved wooden armchair with dark green leather instead of the gaming chair, a burgundy rug instead of the bed. The man becomes the man of the third (full figure) and fourth (face) images, his dream look; redraw his head, face and hair to match them exactly: {DREAMFACE}; black sneakers; no headset, no tank top. {HANDS} {NOTEXT}
 
 ### sozdatel_dream
 Основа левой половины `sozdatel_split` (`sozdatel_dream_shock`, art/base): `sozdatel_dream_day` ночью. В её мире уже ночь, как на `03_memory/05_cabinet/study_macbook`, где идёт диалог после шва: шов делит и свет (золотой вечер IRL / ночь кабинета).
@@ -123,17 +127,18 @@
 ### sozdatel_irl_shock
 Правая половина `sozdatel_split` (art/base): `sozdatel_irl`, но её крик его подбросил: глаза распахнуты, шок (автор: «на панели с разрывом у Папика будет шок с открытыми глазами»).
 - gen: edit sozdatel_irl
+- refs: docs/characters/owner/papik.png docs/characters/owner/papik-irl-full.png
 - world: irl
 - time: evening
-- prompt: {EDIT_STYLE} The same frame, the same camera, the same golden evening light, the same chair and the same pose: leaned back in the blue gaming chair, both hands behind his head, the headset around his neck. Change ONLY his face and head: he has just been jolted awake by a sudden shout, his eyes are now WIDE OPEN in shock, round with small pupils, eyebrows shot up high, his mouth slightly open, his head jerked a little forward off the headrest; one small sweat drop by his temple and a few thin black manga shock lines radiating around his head. Nothing else changes. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The same frame, the same camera, the same golden evening light, the same chair and the same pose: leaned back in the blue gaming chair, both hands behind his head, the headset around his neck. He stays the man of the second image (face) and the third image (full figure): {IRLFACE}. Change ONLY his expression: he has just been jolted awake by a sudden shout, his eyes are now WIDE OPEN in shock, round with small pupils, eyebrows shot up high, his mouth slightly open, his head jerked a little forward off the headrest; one small sweat drop by his temple and a few thin black manga shock lines radiating around his head. Nothing else changes. {HANDS} {NOTEXT}
 
 ### sozdatel_dream_shock
 Левая половина `sozdatel_split` (art/base): `sozdatel_dream` с тем же шоком, что `sozdatel_irl_shock`. Часы на ЛЕВОЙ руке.
 - gen: edit sozdatel_dream
-- refs: docs/characters/owner/papik-dream-face.png
+- refs: docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png
 - world: house
 - time: night
-- prompt: {EDIT_STYLE} The same frame, the same camera, the same night light, the same armchair and the same pose: leaned back in the green leather armchair, both hands behind his head. Change ONLY his face and head: he has just been jolted awake by a sudden shout, his eyes are now WIDE OPEN in shock, round with small pupils, eyebrows shot up high, his mouth slightly open, his head jerked a little forward; one small sweat drop by his temple and a few thin black manga shock lines radiating around his head. His face, hair and eye colour stay those of the man of the second image (brown eyes, dark chestnut-brown undercut, fringe over the right side of his forehead). His wrists: the wrist on the LEFT side of the picture is his RIGHT wrist: remove the silver watch from it, it wears only a very thin delicate gold chain bracelet; the silver watch is on his other wrist (the arm on the RIGHT side of the picture), even if only partly visible behind his head. Nothing else changes. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The same frame, the same camera, the same night light, the same armchair and the same pose: leaned back in the green leather armchair, both hands behind his head. Change ONLY his face and head: he has just been jolted awake by a sudden shout, his eyes are now WIDE OPEN in shock, round with small pupils, eyebrows shot up high, his mouth slightly open, his head jerked a little forward; one small sweat drop by his temple and a few thin black manga shock lines radiating around his head. He stays the man of the second (face) and third (full figure) images: {DREAMFACE}. The warm light of the green lamp falls on his face and hair, so his face is clearly lit and readable and his hair is visibly warm chestnut-brown, not black. His wrists: the wrist on the LEFT side of the picture is his RIGHT wrist: remove the silver watch from it, it wears only a very thin delicate gold chain bracelet; the silver watch is on his other wrist (the arm on the RIGHT side of the picture), even if only partly visible behind his head. Nothing else changes. {HANDS} {NOTEXT}
 
 ### sozdatel_split
 Немая панель её крика: одна композиция, порванная рукой посередине. Слева грёзный Папик в кабинете (`sozdatel_dream_shock`), справа IRL Папик в той же позе (`sozdatel_irl_shock`); оба в шоке, глаза открыты. Шов идёт через него самого, рваный и небрежный: так резко она выдернула его из его мира в свой (автор: «линия разрыва… стерильная, ожидал что-то более неаккуратное, небрежное»). Слева внизу её «СОЗДАТЕЛЬ!» из телефона, хвост в угол.
@@ -153,23 +158,23 @@
 - refs: docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
 - world: house
 - time: night
-- prompt: {EDIT_STYLE} The same mansion study at night, the same green leather carved armchair at the same dark wooden desk with the green banker's lamp and the closed silver laptop, the same arched window with the night sky and the moon, the same candles on the shelves. The camera is a little closer and lower, at his eye level, framing him from the knees up in the armchair. He is the same man (the second and third images): he has taken his hands from behind his head and now sits up in the armchair, both forearms on the carved armrests, fingers gripping the ends of the armrests, his body still turned to the camera. He looks almost straight at the viewer but a little to the left of the camera, as if at someone standing in a doorway just beside the viewer, surprised: eyes wide open, eyebrows raised, lips slightly parted, no sweat drop, no shock lines. Black shirt slightly unbuttoned with the sleeves rolled up, gold chain on his neck, a silver watch on his LEFT wrist (the hand on the RIGHT side of the picture), a thin gold bracelet on his RIGHT wrist (the hand on the left side of the picture), black trousers. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The same mansion study at night, the same green leather carved armchair at the same dark wooden desk with the green banker's lamp and the closed silver laptop, the same arched window with the night sky and the moon, the same candles on the shelves. The camera is a little closer and lower, at his eye level, framing him from the knees up in the armchair. He is the same man as the second (full figure) and third (face) images; redraw his face and hair to match them exactly: {DREAMFACE}. He has taken his hands from behind his head and now sits up in the armchair, both forearms on the carved armrests, fingers gripping the ends of the armrests, his body still turned to the camera. He looks almost straight at the viewer but a little to the left of the camera, as if at someone standing in a doorway just beside the viewer, clearly SURPRISED and caught off guard (not calm, not smug): eyes wide open and round, eyebrows raised high, lips parted, his head turned a little to the left side of the picture; no sweat drop, no shock lines. Black shirt slightly unbuttoned with the sleeves rolled up, gold chain on his neck, a silver watch on his LEFT wrist (the hand on the RIGHT side of the picture), a thin gold bracelet on his RIGHT wrist (the hand on the left side of the picture), black trousers. {HANDS} {NOTEXT}
 - shows: он сидит в кресле, удивлён, смотрит чуть вбок от камеры
-- avoid: 0.47 0.25 0.16 0.20
-- papik: 0.55 0.35
+- avoid: 0.45 0.27 0.14 0.21
+- papik: 0.52 0.37
 
 ### sozdatel_two_shot
 Общий план того же кабинета: Куня в дверях слева, он справа в том же кресле у стола (от `sozdatel_armchair`), повернулся к ней. Её сторона — кадры для «Ты где был?» и «У себя в кабинете?», целиком — «Понятно…».
 - purpose: кто где: она в дверях, он сидит в кресле; дистанция между ними
 - gen: ref, 1216x832
-- refs: sozdatel_armchair 03_memory/05_cabinet/study_macbook docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png
+- refs: sozdatel_armchair 03_memory/05_cabinet/study_macbook docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
 - world: house
 - time: night
-- prompt: New panel for the same anime manga. {STYLE} The same mansion study at NIGHT as in the first image, seen wider from the side: on the right the same dark wooden desk with the green banker's lamp and the open silver laptop, the same arched window with the night sky, candles on the bookshelves, dark parquet with the burgundy rug. In the same green leather carved armchair at the desk sits the man of the first and fifth images, exactly as in the first image: both forearms on the armrests, but now his head and shoulders are turned to the left towards the door, eyes wide, caught. On the left, a few steps away from him, an open tall dark wooden door; in the doorway stands {KUNI} (the girl of the second, third and fourth images, exactly ONE girl), one hand on the door frame, her other hand on her hip, her head slightly tilted, ears forward, her tail curled, looking at him with narrowed suspicious eyes and a small knowing pout. Warm candle and lamp light, deep brown shadows. Exactly two people. A silver watch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist. {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} The same mansion study at NIGHT as in the first image, seen wider from the side: on the right the same dark wooden desk with the green banker's lamp and the open silver laptop, the same arched window with the night sky, candles on the bookshelves, dark parquet with the burgundy rug. In the same green leather carved armchair at the desk sits the man of the first, fifth (full figure) and sixth (face) images, {DREAMFACE}, exactly as in the first image: both forearms on the armrests, but now his head and shoulders are turned to the left towards the door, eyes wide, caught. On the left, a few steps away from him and NEARER to the camera, an open tall dark wooden door; in the doorway stands {KUNI}, big in the frame like him: she fills almost the whole height of the picture, her head near the top quarter of the picture at the same height as his head, her legs cut by the bottom edge at the knees, (the girl of the second, third and fourth images, exactly ONE girl), one hand on the door frame, her other hand on her hip, her head slightly tilted, ears forward, her tail curled, looking at him with narrowed suspicious eyes and a small knowing pout. Warm candle and lamp light, deep brown shadows. Exactly two people. A silver watch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist. {HANDS} {NOTEXT}
 - shows: она в дверях, он сидит в кресле
-- avoid: 0.18 0.18 0.11 0.17; 0.62 0.27 0.11 0.16
-- kuni: 0.23 0.27
-- papik: 0.675 0.35
+- avoid: 0.15 0.15 0.11 0.15; 0.63 0.27 0.11 0.15
+- kuni: 0.20 0.22
+- papik: 0.68 0.35
 
 ### sozdatel_two_shot_pink
 После кабинета inv5 (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
@@ -177,9 +182,9 @@
 - world: house
 - time: night
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the man, the background.
-- avoid: 0.18 0.18 0.11 0.17; 0.62 0.27 0.11 0.16
-- kuni: 0.23 0.27
-- papik: 0.675 0.35
+- avoid: 0.15 0.15 0.11 0.15; 0.63 0.27 0.11 0.15
+- kuni: 0.20 0.22
+- papik: 0.68 0.35
 
 ### sozdatel_kuni_close
 Куня в дверях крупнее: кусок `sozdatel_two_shot` (её сторона), для «Ты где был?» и «У себя в кабинете?».
@@ -189,8 +194,8 @@
 - time: night
 - prompt: only what is in the first image, nothing new: the same catgirl maid standing in the same open dark wooden doorway of the night study, framed from the knees up, one hand on the door frame, the other on her hip, her head slightly tilted, ears forward, narrowed suspicious eyes and a small knowing pout, a little sad. The same face, the long dark navy-blue hair with sky-blue ends, the white frilled headband, the choker with the small golden bell, the short puffed black sleeves with a white frill, bare forearms, the white frilled apron, the tail. Warm candle light. {HANDS} {NOTEXT}
 - shows: она в дверях, прищур
-- avoid: 0.44 0.26 0.18 0.16
-- kuni: 0.53 0.33
+- avoid: 0.28 0.28 0.22 0.20
+- kuni: 0.38 0.38
 
 ### sozdatel_kuni_close_pink
 После кабинета inv5 (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
@@ -198,52 +203,56 @@
 - world: house
 - time: night
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
-- avoid: 0.44 0.26 0.18 0.16
-- kuni: 0.53 0.33
+- avoid: 0.28 0.28 0.22 0.20
+- kuni: 0.38 0.38
 
 ### sozdatel_worked
 «работал.»: он в том же кресле, крупнее, отводит глаза (от `sozdatel_armchair`).
 - purpose: врёт полуправдой: смотрит мимо неё
 - gen: closeup sozdatel_armchair 0.18 0.05 0.64 0.70
+- refs: docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png
 - world: house
 - time: night
-- prompt: only what is in the first image, nothing new: the same man sitting in the same green leather armchair in the same night study, framed from the chest up, his forearms on the armrests. Change only his face and eyes: he looks AWAY, his eyes slide to the right side of the picture, away from the viewer, a slightly stiff, too-casual face, lips pressed, one eyebrow a little up. Silver watch on his LEFT wrist (right side of the picture) if a wrist is visible. {HANDS} {NOTEXT}
+- prompt: only what is in the first image, nothing new. {DREAMFACE}. The same man sitting in the same green leather armchair in the same night study, framed from the chest up, his forearms on the armrests. Change only his face and eyes: he looks AWAY from the door and from the viewer: his face is turned in three-quarter view towards the RIGHT edge of the picture (towards the green lamp), his nose pointing right, his eyes looking to the right edge of the picture, NOT to the left and not at the viewer (this is the one change from the first image), a slightly stiff, too-casual face, lips pressed, one eyebrow a little up. Silver watch on his LEFT wrist (right side of the picture) if a wrist is visible. {HANDS} {NOTEXT}
 - shows: он сидит, отводит глаза
-- avoid: 0.46 0.31 0.21 0.25
-- papik: 0.57 0.43
+- avoid: 0.43 0.29 0.20 0.26
+- papik: 0.53 0.43
 
 ### sozdatel_guilty
 «…да.»: тот же кадр, что `sozdatel_worked` (тот же кусок `sozdatel_armchair`), виноватый взгляд на неё: взгляд влево, к двери, как на опорном кадре.
 - purpose: признался: виноватый взгляд
 - gen: closeup sozdatel_armchair 0.18 0.05 0.64 0.70
+- refs: docs/characters/owner/papik-dream-face.png docs/characters/owner/papik-dream-full.png
 - world: house
 - time: night
-- prompt: only what is in the first image, nothing new: the same man sitting in the same green leather armchair in the same night study, framed from the chest up, his forearms on the armrests. His gaze keeps EXACTLY the direction of the first image (a little to the LEFT of the viewer, towards the door). Change only his expression: his head slightly lowered, he looks up from under his brows, guilty, a small awkward crooked smile, a single small sweat drop by his temple. His eyes stay warm dark BROWN (not blue, not grey). {HANDS} {NOTEXT}
+- prompt: only what is in the first image, nothing new. {DREAMFACE}. The same man sitting in the same green leather armchair in the same night study, framed from the chest up, his forearms on the armrests. His gaze keeps EXACTLY the direction of the first image (a little to the LEFT of the viewer, towards the door). Change only his expression: his head slightly lowered, he looks up from under his brows, guilty, a small awkward crooked smile, a single small sweat drop by his temple. His eyes stay warm dark BROWN (not blue, not grey). {HANDS} {NOTEXT}
 - shows: он сидит, виноватый взгляд
-- avoid: 0.46 0.31 0.21 0.25
-- papik: 0.57 0.43
+- avoid: 0.41 0.29 0.20 0.26
+- papik: 0.51 0.42
 
 ### desk_phone
 После «Понятно…», перед «…качели»: IRL, он в том же кресле у стола, сел ровно, телефон в обеих руках, смотрит в экран (edit `desk_release_doze`). Мысль «Кунька тоже внимания хочет…».
 - purpose: обратно в его мир; телефон, из которого она кричала; мягкая мысль о ней
 - gen: edit desk_release_doze
+- refs: docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
 - world: irl
 - time: evening
-- prompt: {EDIT_STYLE} {KAWAII7} The same room, camera, framing and golden evening light. He no longer leans back: he sits up in the same blue gaming chair, leaning a little forward, holding his phone in both hands in front of his chest and looking down at its screen, a soft tired fond little smile, eyes open; the headset still around his neck. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} {KAWAII7} The same room, camera, framing and golden evening light. Keep the camera EXACTLY as far away as in the first image: a wide shot of the whole room, the window, the desk with the monitors and the PC tower and the bed all in frame, he stays SMALL in the frame at the same place and the same size as in the first image; do not zoom in. The same man (the second image full figure, the third image face): {IRLFACE}; slim with thin arms, not muscular. He no longer leans back: he sits up in the same blue gaming chair, leaning a little forward, holding his phone in both hands in front of his chest and looking down at its screen, a soft tired fond little smile, eyes open; the headset still around his neck. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
 - shows: он сидит в кресле с телефоном в руках
-- avoid: 0.30 0.37 0.12 0.14
-- papik: 0.36 0.42
+- avoid: 0.32 0.30 0.12 0.17
+- papik: 0.38 0.40
 
 ### desk_phone_close
 Ближе: тот же кадр `desk_phone`, он смотрит в телефон, мягкая усталая улыбка. Мысль «Кунька тоже внимания хочет…» (реакция после сцены: переварить её).
 - purpose: он понял, почему она кричала; тепло к ней
 - gen: closeup desk_phone 0.14 0.14 0.50 0.62
+- refs: docs/characters/owner/papik.png docs/characters/owner/papik-irl-full.png
 - world: irl
 - time: evening
-- prompt: only what is in the first image, nothing new: the same young man in the white tank top sitting in the same blue gaming chair in the golden evening light, the headset around his neck, framed from the waist up, holding his phone in both hands in front of his chest and looking down at its screen with a soft, tired, fond little smile, eyes open and warm. The window with the golden light behind him on the left; the monitor on the right stays blank and dark grey exactly as in the first image, no code, no windows on it. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
+- prompt: only what is in the first image, nothing new. {IRLFACE}. The same young man in the white tank top sitting in the same blue gaming chair in the golden evening light, the headset around his neck, framed from the waist up, holding his phone in both hands in front of his chest and looking down at its screen with a soft, tired, fond little smile, eyes open and warm. The window with the golden light behind him on the left; the monitor on the right stays blank and dark grey exactly as in the first image, no code, no windows on it. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
 - shows: он смотрит в телефон, мягкая улыбка
-- avoid: 0.35 0.36 0.14 0.22
-- papik: 0.42 0.50
+- avoid: 0.36 0.26 0.24 0.28
+- papik: 0.47 0.42
 
 ### desk_noodles
 Понедельник вечером (кто не ездил в Москву): лапша из стаканчика за столом, мониторы, за окном темно.

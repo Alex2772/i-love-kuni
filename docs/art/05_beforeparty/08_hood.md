@@ -204,11 +204,20 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - gen: ref, 1216x832
 - world: house
 - refs: tank_day docs/characters/irina/irina-face.png docs/characters/owner/papik-dream-full.png
-- prompt: New panel for the same anime manga. {STYLE} The same workshop and DAY light as the first image, the camera a bit closer and lower. {IRINA} in {IRINA_WORK} sits on an upturned blue plastic bucket on the left, a thermos cup of tea in both hands, talking with a crooked half-smile, looking at him. Opposite her on the right on a second upturned bucket sits {PAPIK}, elbows on his knees, listening. Between and behind them the grey primed hood on its stand; the black motorcycle tank with the orange flames stands drying on the workbench behind her. {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} The same workshop and DAY light as the first image, the camera a bit closer and lower. {IRINA} in {IRINA_WORK} sits on an upturned blue plastic bucket on the left, a thermos cup of tea in both hands, talking with a crooked half-smile, looking at him. Opposite her on the right on a second upturned bucket sits {PAPIK}, elbows on his knees, listening. Between and behind them the grey primed hood on its stand; the black motorcycle tank with the orange flames stands drying on the workbench behind her. The outdoor lighting should be evening. {HANDS} {NOTEXT}
 - avoid: 0.08 0.15 0.25 0.40; 0.65 0.15 0.25 0.40
 - time: day
 
-### irina_day_close
+### talk_day_peek_at_hood
+- purpose: немая пауза после «страшно до усрачки.»: она молча смотрит на капот (автор, 2026-12-09)
+- needs: talk_day
+- gen: edit talk_day
+- world: house
+- prompt: The same panel as the first image, same people, same light, same framing, only one change: the woman on the left on the bucket turns her head and looks silently at the grey primed hood on its stand between them, thoughtful, no smile, the thermos cup still in both hands. The man on the right stays as he is. {IRINA} {NOTEXT}
+- shows: она смотрит на капот, не на него
+- time: day
+
+### irina_day_close_e1
 - purpose: её лицо крупно, когда она говорит про страх
 - needs: talk_day
 - gen: closeup talk_day 0.03 0.08 0.42 0.58
@@ -216,6 +225,16 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: Close-up of the woman on the left of the first image, only what is in it, nothing new: her face and shoulders, the thermos cup in her hands, a serious look under the crooked smile, mouth open as she speaks. {IRINA} {NOTEXT}
 - shows: её лицо крупно, глаза открыты; «глаза открыла» — про утро понедельника, не про кадр
 - time: day
+
+### irina_day_close
+Быстрая правка (2026-12-09): windows only: make evening
+- purpose: её лицо крупно, когда она говорит про страх
+- needs: talk_day
+- world: house
+- shows: её лицо крупно, глаза открыты; «глаза открыла» — про утро понедельника, не про кадр
+- time: day
+- gen: edit irina_day_close_e1
+- prompt: {QUICK_EDIT} windows only: make evening
 
 ### arrive_evening
 Не ушла: она отпирает рольставню, офисное, усталая.

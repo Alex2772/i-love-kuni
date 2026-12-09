@@ -90,36 +90,39 @@ Scene<> garageDay(const Ch7Result& ch7) {
     co_await sfx("пшш", Point { 0.45f, 0.2f });
     // the question top right over his head, her answer far lower left: nobody reads it first
     co_await papik(Say { .text = "это чьё?", .at = Point { 0.9f, 0.08f }, .tailAt = Point { 0.83f, 0.25f } });
-    co_await irina(Say { .text = "дяди Коли с соседнего ряда.", .at = Point { 0.175f, 0.6f }, .width = 0.24f, .tailAt = Point { 0.2375f, 0.4125f } });
-    co_await irina(Say { .text = "мой первый заказ.", .at = Point { 0.14f, 0.9f }, .join = true, .width = 0.22f, .tailAt = Point { 0.175f, 0.6f } });
+    co_await irina(Say { .text = "дяди Коли с соседнего ряда.", .at = Point { 0.3121f, 0.775f }, .width = 0.24f, .tailAt = Point { 0.2625f, 0.4625f } });
+    co_await irina(Say { .text = "мой первый заказ.", .at = Point { 0.1132f, 0.9f }, .join = true, .width = 0.22f, .tailAt = Point { 0.2375f, 0.7875f } });
 
     page();
     panel({ .rect = { 0.3f, 0, 0.7f, 0.3f }, .bg = img::hood::tank_close, .focus = { 0.5f, 0.5f } });
-    co_await irina(Say { .text = "он мне за него деньги даст. живые. за краску.", .at = Point { 0.8f, 0.2f }, .width = 0.32f, .tailAt = Point { 0.5f, 0.4f } });
+    co_await irina(Say { .text = "он мне за него деньги даст. живые…", .at = Point { 0.75f, 0.475f }, .width = 0.32f, .tailAt = Point { 0.8875f, 0.075f } });
+    co_await irina(Say { .text = "…только за краску", .at = Point { 0.375f, 0.8f }, .join = true, .width = 0.32f, .tailAt = Point { 0.7875f, 0.5125f } });
     // the tank again, silent: the lightness of a first order
     panel({ .rect = { 0, 0, 0.3f, 0.3f }, .bg = img::hood::tank_day, .focus = { 0.22f, 0.6f }, .zoom = 2.2f, .ignoreValidationErrors = true });
     // his question one row lower than her words, the answer lower still
     panel({ .rect = { 0, 0.3f, 1, 0.3f }, .bg = img::hood::tank_day, .focus = { 0.6f, 0.42f }, .zoom = 1.5f });
-    co_await papik(Say { .text = "а работа?", .at = Point { 0.3f, 0.22f }, .tailAt = Point { 0.66f, 0.55f } });
+    co_await papik(Say { .text = "а работа?", .at = Point { 0.475f, 0.5f }, .width = 0.225f, .tailAt = Point { 0.65f, 0.4375f } });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::hood::talk_day, .focus = { 0.5f, 0.45f } });
-    co_await irina(Say { .text = "нету. у меня теперь каждый день суббота.", .at = Point { 0.5f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.43f, 0.3f } });
+    co_await irina(Say { .text = "нету. у меня теперь каждый день суббота.", .at = Point { 0.5f, 0.14f }, .width = 0.3f, .tailAt = Point { 0.35f, 0.3f } });
 
     // «и как?» — «страшно до усрачки.», then her hands and the hood say the rest of the silence
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::irina_day_close, .focus = { 0.62f, 0.4f }, .zoom = 1.3f });
     co_await papik(Say { .text = "и как?", .at = Point { 0.88f, 0.1f }, .tailAt = Point { 1.05f, 0.2f } });
-    co_await irina(Say { .text = "страшно до усрачки.", .at = Point { 0.78f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.6f, 0.45f } });
-    panel({ .rect = { 0.6f, 0.5f, 0.4f, 0.5f }, .bg = img::hood::talk_day, .focus = { 0.56f, 0.62f }, .zoom = 1.8f, .ignoreValidationErrors = true });
-    panel({ .rect = { 0, 0.5f, 0.6f, 0.5f }, .bg = img::hood::talk_day, .focus = { 0.38f, 0.72f }, .zoom = 2.4f, .ignoreValidationErrors = true });
+    co_await irina(Say { .text = "страшно до усрачки.", .at = Point { 0.8528f, 0.4f }, .width = 0.24f, .tailAt = Point { 0.675f, 0.5125f } });
+    // the author, 2026-12-09: a small silent beat first, she looks at the hood (not at him), then her hands
+    panel({ .rect = { 0.6f, 0.5f, 0.4f, 0.18f }, .bg = img::hood::talk_day_peek_at_hood, .focus = { 0.36f, 0.27f }, .zoom = 2.6f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0.6f, 0.68f, 0.4f, 0.32f }, .bg = img::hood::talk_day, .focus = { 0.5508f, 0.6019f }, .zoom = 1.4767f, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.5f, 0.6f, 0.5f }, .bg = img::hood::talk_day, .focus = { 0.2686f, 0.3017f }, .zoom = 1.7833f, .ignoreValidationErrors = true });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::hood::talk_day, .focus = { 0.5f, 0.45f } });
-    co_await irina(Say { .text = "ипотека никуда не делась.", .at = Point { 0.55f, 0.14f }, .width = 0.24f, .tailAt = Point { 0.38f, 0.34f } });
-    co_await irina(Say { .text = "в понедельник в семь глаза открыла, по будильнику. лежу и не знаю, куда себя деть.", .at = Point { 0.6f, 0.62f }, .join = true, .width = 0.34f, .tailAt = Point { 0.55f, 0.14f } });
+    co_await irina(Say { .text = "ипотека никуда не делась.", .at = Point { 0.5268f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.38f, 0.34f } });
+    co_await irina(Say { .text = "в понедельник в семь глаза открыла, по будильнику. лежу и не знаю, куда себя деть.", .at = Point { 0.475f, 0.6998f }, .join = true, .width = 0.34f, .tailAt = Point { 0.55f, 0.14f } });
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::hood::talk_day, .focus = { 0.3f, 0.4f }, .zoom = 1.6f });
-    co_await irina(Say { .text = "а к обеду покрасила бак. и не заметила, как стемнело.", .at = Point { 0.78f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.4f } });
+    co_await irina(Say { .text = "а к обеду покрасила бак. и не заметила, как стемнело.", .at = Point { 0.82f, 0.175f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.4f } });
     if (ch7.yaraOpened()) {
-        co_await irina(Say { .text = "Яра, кстати, гараж у Валеры взяла. две дуры без начальства.", .at = Point { 0.75f, 0.75f }, .join = true, .width = 0.3f, .tailAt = Point { 0.75f, 0.15f } });
+        co_await irina(Say { .text = "Яра, кстати, гараж у Валеры взяла. две дуры без начальства.", .at = Point { 0.75f, 0.75f }, .join = true, .width = 0.3f, .tailAt = Point { 0.8375f, 0.15f } });
     }
     // the owner, 2026-12-08 (was the thought «А я её в «норм» записал.»: her «норм» is only on the IrinaFine road of ch6,
     // and on this day branch he may have told her «так уйди оттуда» himself)

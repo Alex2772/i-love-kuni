@@ -25,6 +25,7 @@ KN_IMAGE(tank_day);            // her first order: a motorcycle tank on the benc
 KN_IMAGE(tank_intro);          // her hands, the flames on the tank, close up
 KN_IMAGE(tank_close);          // her hands, the flames on the tank
 KN_IMAGE(talk_day);            // on the buckets by day: her life after the jump
+KN_IMAGE(talk_day_peek_at_hood); // she looks at the hood after «страшно до усрачки.»
 KN_IMAGE(irina_day_close);     // her face, the fear and the lightness
 KN_IMAGE(coop_evening);        // she stayed: the same in the evening, she comes from work
 KN_IMAGE(arrive_evening);      // the padlock, the office bag

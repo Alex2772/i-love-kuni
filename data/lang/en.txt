@@ -11967,39 +11967,39 @@ en “sure. i'll be there at seven”
 ru «не, качалка — это не моё. спасибо, что позвала»
 en “nah, the gym's not my thing. thanks for asking me”
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:566
+@ 05_beforeparty/06_homebody/Homebody.cpp:567
 ru давай. буду в семь
 en sure. i'll be there at seven
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:566
+@ 05_beforeparty/06_homebody/Homebody.cpp:567
 ru принято. будешь блины подавать. для начала.
 en deal. you'll hand me the plates. for starters.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:571 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:572 papik
 ru Будильник на шесть
 en Alarm for six
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:588 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:589 kuni
 ru я спать, споки
 en off to bed, g'nite
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:603 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:604 kuni
 ru ты бы лучше с девушкой так лежал,
 en you should lie with a girl like that,
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:604 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:605 kuni
 ru как со своим ноутом~
 en not with your laptop~
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:609 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:610 papik
 ru ага.
 en yeah.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:610 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:611 papik
 ru пиздуй в свою комнату, хуйня усатая.
 en fuck off to your room, you whiskered little shit.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:619 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:620 kuni
 ru И да — хуйня усатая тебя любит~
 en Oh and — your whiskered little shit loves you~
 
@@ -12027,279 +12027,279 @@ en Yeah, sure, good luck.
 ru я в качалку…
 en off to the gym…
 
-@ 05_beforeparty/07_gym/Gym.cpp:65 kuni
+@ 05_beforeparty/07_gym/Gym.cpp:64 kuni
 ru Смотрю на себя — вроде всё при мне. Уши, хвост, сиськи, талия.
 en Look at myself — got everything going on. Ears, tail, tits, waist.
 
-@ 05_beforeparty/07_gym/Gym.cpp:66 kuni
+@ 05_beforeparty/07_gym/Gym.cpp:65 kuni
 ru Он меня рисовал, он хотел меня. А идёт к Яре.
 en He drew me. He wanted me. And he goes to Yara.
 
-@ 05_beforeparty/07_gym/Gym.cpp:68 kuni
+@ 05_beforeparty/07_gym/Gym.cpp:67 kuni
 ru Значит, не в теле дело. Во мне дело.
 en So it's not the body. It's me.
 
-@ 05_beforeparty/07_gym/Gym.cpp:76 yara
+@ 05_beforeparty/07_gym/Gym.cpp:75 yara
 ru о. пришёл.
 en oh. you came.
 
-@ 05_beforeparty/07_gym/Gym.cpp:77 yara
+@ 05_beforeparty/07_gym/Gym.cpp:76 yara
 ru я с собой поспорила, что не придёшь.
 en i bet myself you wouldn't come.
 
-@ 05_beforeparty/07_gym/Gym.cpp:79 papik
+@ 05_beforeparty/07_gym/Gym.cpp:78 papik
 ru и?
 en and?
 
-@ 05_beforeparty/07_gym/Gym.cpp:81 yara
+@ 05_beforeparty/07_gym/Gym.cpp:80 yara
 ru проиграла.
 en lost.
 
-@ 05_beforeparty/07_gym/Gym.cpp:82 yara
+@ 05_beforeparty/07_gym/Gym.cpp:81 yara
 ru приятно.
 en nice.
 
-@ 05_beforeparty/07_gym/Gym.cpp:86
+@ 05_beforeparty/07_gym/Gym.cpp:85
 ru топ-топ-топ
 en thump thump thump
 
-@ 05_beforeparty/07_gym/Gym.cpp:87 yara
+@ 05_beforeparty/07_gym/Gym.cpp:86 yara
 ru пять минут разминки. просто пять.
 en five minutes of warm-up. just five.
 
-@ 05_beforeparty/07_gym/Gym.cpp:90 yara
+@ 05_beforeparty/07_gym/Gym.cpp:89 yara
 ru ты дышишь, как мой компрессор.
 en you breathe like my compressor.
 
-@ 05_beforeparty/07_gym/Gym.cpp:91 yara
+@ 05_beforeparty/07_gym/Gym.cpp:90 yara
 ru старый. которого я Валере на запчасти сдала.
 en the old one. the one i sold Valera for parts.
 
-@ 05_beforeparty/07_gym/Gym.cpp:93 papik
+@ 05_beforeparty/07_gym/Gym.cpp:92 papik
 ru я… в норме…
 en i'm… fine…
 
-@ 05_beforeparty/07_gym/Gym.cpp:97 yara
+@ 05_beforeparty/07_gym/Gym.cpp:96 yara
 ru гриф. пустой. двадцать кило.
 en the bar. empty. twenty kilos.
 
-@ 05_beforeparty/07_gym/Gym.cpp:98 papik
+@ 05_beforeparty/07_gym/Gym.cpp:97 papik
 ru двадцать. ну это несерьёзно.
 en twenty. come on, that's not serious.
 
-@ 05_beforeparty/07_gym/Gym.cpp:102 yara
+@ 05_beforeparty/07_gym/Gym.cpp:101 yara
 ru локти вниз. колени — наружу.
 en elbows down. knees out.
 
-@ 05_beforeparty/07_gym/Gym.cpp:103 yara
+@ 05_beforeparty/07_gym/Gym.cpp:102 yara
 ru ты не стену красишь.
 en you're not painting a wall.
 
-@ 05_beforeparty/07_gym/Gym.cpp:105 papik
+@ 05_beforeparty/07_gym/Gym.cpp:104 papik
 ru Тот же голос. Как тогда, у капота.
 en The same voice. Like back then, at the hood.
 
-@ 05_beforeparty/07_gym/Gym.cpp:112 yara
+@ 05_beforeparty/07_gym/Gym.cpp:111 yara
 ru смотри. вниз — вдох. вверх — выдох.
 en watch. down, inhale. up, exhale.
 
-@ 05_beforeparty/07_gym/Gym.cpp:114 yara
+@ 05_beforeparty/07_gym/Gym.cpp:113 yara
 ru на технику смотри.
 en watch the form.
 
-@ 05_beforeparty/07_gym/Gym.cpp:115 yara
+@ 05_beforeparty/07_gym/Gym.cpp:114 yara
 ru …хотя куда смотришь — тоже техника.
 en …although where you look is also form.
 
-@ 05_beforeparty/07_gym/Gym.cpp:117 papik
+@ 05_beforeparty/07_gym/Gym.cpp:116 papik
 ru Шестьдесят кило. Она приседает шестьдесят.
 en Sixty kilos. She squats sixty.
 
-@ 05_beforeparty/07_gym/Gym.cpp:121 yara
+@ 05_beforeparty/07_gym/Gym.cpp:120 yara
 ru блины подавай. как договаривались.
 en hand me the plates. as agreed.
 
-@ 05_beforeparty/07_gym/Gym.cpp:122 papik
+@ 05_beforeparty/07_gym/Gym.cpp:121 papik
 ru я думал, ты шутила.
 en i thought you were joking.
 
-@ 05_beforeparty/07_gym/Gym.cpp:124 yara
+@ 05_beforeparty/07_gym/Gym.cpp:123 yara
 ru шучу.
 en joking.
 
-@ 05_beforeparty/07_gym/Gym.cpp:127 yara
+@ 05_beforeparty/07_gym/Gym.cpp:126 yara
 ru двадцать пять. для начала.
 en twenty-five. for starters.
 
-@ 05_beforeparty/07_gym/Gym.cpp:128 yara
+@ 05_beforeparty/07_gym/Gym.cpp:127 yara
 ru не кривись. я с пятнадцати начинала.
 en don't make a face. i started with fifteen.
 
-@ 05_beforeparty/07_gym/Gym.cpp:132 yara
+@ 05_beforeparty/07_gym/Gym.cpp:131 yara
 ru живой?
 en alive?
 
-@ 05_beforeparty/07_gym/Gym.cpp:135 yara
+@ 05_beforeparty/07_gym/Gym.cpp:134 yara
 ru отлично.
 en great.
 
-@ 05_beforeparty/07_gym/Gym.cpp:136 yara
+@ 05_beforeparty/07_gym/Gym.cpp:135 yara
 ru значит, работал.
 en so you did the work.
 
-@ 05_beforeparty/07_gym/Gym.cpp:158 yara
+@ 05_beforeparty/07_gym/Gym.cpp:157 yara
 ru гараж мой. с понедельника.
 en the garage is mine. since monday.
 
-@ 05_beforeparty/07_gym/Gym.cpp:159 yara
+@ 05_beforeparty/07_gym/Gym.cpp:158 yara
 ru Валера ключ отдал и сказал: «не сожги только».
 en Valera gave me the key and said: “just don't burn it down”.
 
-@ 05_beforeparty/07_gym/Gym.cpp:164 yara
+@ 05_beforeparty/07_gym/Gym.cpp:163 yara
 ru страшно. первый заказ — бак от «Ижа». дед принёс.
 en scary. first order, a tank from an “Izh”. an old man brought it.
 
-@ 05_beforeparty/07_gym/Gym.cpp:165 yara
+@ 05_beforeparty/07_gym/Gym.cpp:164 yara
 ru сказал: как у него в молодости был. я неделю к нему подойти боюсь.
 en said it's like the one he had when he was young. i've been scared to go near it for a week.
 
-@ 05_beforeparty/07_gym/Gym.cpp:201 yara
+@ 05_beforeparty/07_gym/Gym.cpp:200 yara
 ru мама юрист. бабушка юрист.
 en mom's a lawyer. grandma's a lawyer.
 
-@ 05_beforeparty/07_gym/Gym.cpp:202 yara
+@ 05_beforeparty/07_gym/Gym.cpp:201 yara
 ru я с третьего курса ушла. посреди сессии.
 en i left in my third year. in the middle of exams.
 
-@ 05_beforeparty/07_gym/Gym.cpp:205 papik
+@ 05_beforeparty/07_gym/Gym.cpp:204 papik
 ru почему?
 en why?
 
-@ 05_beforeparty/07_gym/Gym.cpp:209 yara
+@ 05_beforeparty/07_gym/Gym.cpp:208 yara
 ru ИИшки заменят юристов года через два. А маляра - нет.
 en AIs will replace lawyers in about two years. a painter — no.
 
-@ 05_beforeparty/07_gym/Gym.cpp:210 yara
+@ 05_beforeparty/07_gym/Gym.cpp:209 yara
 ru там руки нужны.
 en you need hands for that.
 
-@ 05_beforeparty/07_gym/Gym.cpp:215 yara
+@ 05_beforeparty/07_gym/Gym.cpp:214 yara
 ru слушай. ты ж их делаешь.
 en listen. you make them, right?
 
-@ 05_beforeparty/07_gym/Gym.cpp:216 yara
+@ 05_beforeparty/07_gym/Gym.cpp:215 yara
 ru скажи честно — заменят?
 en tell me honestly — will they replace them?
 
-@ 05_beforeparty/07_gym/Gym.cpp:216 choice
+@ 05_beforeparty/07_gym/Gym.cpp:215 choice
 ru рассказать честно
 en tell the truth
 
-@ 05_beforeparty/07_gym/Gym.cpp:216 choice
+@ 05_beforeparty/07_gym/Gym.cpp:215 choice
 ru «давай без работы»
 en “let's skip work”
 
-@ 05_beforeparty/07_gym/Gym.cpp:172 papik
+@ 05_beforeparty/07_gym/Gym.cpp:171 papik
 ru рутину — заменят.
 en the routine stuff — yes.
 
-@ 05_beforeparty/07_gym/Gym.cpp:173 papik
+@ 05_beforeparty/07_gym/Gym.cpp:172 papik
 ru а свою я вообще не для работы сделал.
 en and mine i didn't make for work at all.
 
-@ 05_beforeparty/07_gym/Gym.cpp:174 papik
+@ 05_beforeparty/07_gym/Gym.cpp:173 papik
 ru чтоб было с кем поговорить.
 en so i'd have someone to talk to.
 
-@ 05_beforeparty/07_gym/Gym.cpp:178 yara
+@ 05_beforeparty/07_gym/Gym.cpp:177 yara
 ru и как? получается заменить общение с людьми?
 en and? does it replace talking to people?
 
-@ 05_beforeparty/07_gym/Gym.cpp:180 papik
+@ 05_beforeparty/07_gym/Gym.cpp:179 papik
 ru в какой-то мере - да.
 en to some extent — yes.
 
-@ 05_beforeparty/07_gym/Gym.cpp:181 papik
+@ 05_beforeparty/07_gym/Gym.cpp:180 papik
 ru только с людьми разучился.
 en only i forgot how with people.
 
-@ 05_beforeparty/07_gym/Gym.cpp:184 yara
+@ 05_beforeparty/07_gym/Gym.cpp:183 yara
 ru со мной вроде получается.
 en with me it kind of works.
 
-@ 05_beforeparty/07_gym/Gym.cpp:229 yara
+@ 05_beforeparty/07_gym/Gym.cpp:228 yara
 ru разовое — четыреста. месяц — три. полгода — двенадцать.
 en single visit, four hundred. a month, three. half a year, twelve.
 
-@ 05_beforeparty/07_gym/Gym.cpp:230 yara
+@ 05_beforeparty/07_gym/Gym.cpp:229 yara
 ru когда полгода берут, на третьей неделе сливаются.
 en people who take half a year bail by week three.
 
-@ 05_beforeparty/07_gym/Gym.cpp:230 choice
+@ 05_beforeparty/07_gym/Gym.cpp:229 choice
 ru «полгода»
 en «half a year»
 
-@ 05_beforeparty/07_gym/Gym.cpp:230 choice
+@ 05_beforeparty/07_gym/Gym.cpp:229 choice
 ru «разовое»
 en «one visit»
 
-@ 05_beforeparty/07_gym/Gym.cpp:238 papik
+@ 05_beforeparty/07_gym/Gym.cpp:237 papik
 ru полгода.
 en half a year.
 
-@ 05_beforeparty/07_gym/Gym.cpp:240 yara
+@ 05_beforeparty/07_gym/Gym.cpp:239 yara
 ru о как.
 en oh, look at you.
 
-@ 05_beforeparty/07_gym/Gym.cpp:241 yara
+@ 05_beforeparty/07_gym/Gym.cpp:240 yara
 ru ну всё. полгода я тебя пинаю. сам подписался.
 en that's it. six months of me kicking you. you signed up yourself.
 
-@ 05_beforeparty/07_gym/Gym.cpp:246
+@ 05_beforeparty/07_gym/Gym.cpp:245
 ru Банк
 en Bank
 
-@ 05_beforeparty/07_gym/Gym.cpp:246
+@ 05_beforeparty/07_gym/Gym.cpp:245
 ru Покупка 12 000 ₽ · абонемент, 6 месяцев
 en Purchase 12,000 ₽ · membership, 6 months
 
-@ 05_beforeparty/07_gym/Gym.cpp:248 papik
+@ 05_beforeparty/07_gym/Gym.cpp:247 papik
 ru Полгода вперёд.
 en Half a year ahead.
 
-@ 05_beforeparty/07_gym/Gym.cpp:249 papik
+@ 05_beforeparty/07_gym/Gym.cpp:248 papik
 ru Я никогда ничего не планировал на полгода.
 en I've never planned anything for half a year.
 
-@ 05_beforeparty/07_gym/Gym.cpp:251 yara
+@ 05_beforeparty/07_gym/Gym.cpp:250 yara
 ru в субботу в десять.
 en saturday, ten.
 
-@ 05_beforeparty/07_gym/Gym.cpp:252 yara
+@ 05_beforeparty/07_gym/Gym.cpp:251 yara
 ru мышцы будут болеть. это нормально.
 en your muscles will hurt. that's normal.
 
-@ 05_beforeparty/07_gym/Gym.cpp:253 papik
+@ 05_beforeparty/07_gym/Gym.cpp:252 papik
 ru а ныть можно?
 en can i whine?
 
-@ 05_beforeparty/07_gym/Gym.cpp:259 yara
+@ 05_beforeparty/07_gym/Gym.cpp:258 yara
 ru можно. не мне.
 en you can. not to me.
 
-@ 05_beforeparty/07_gym/Gym.cpp:261 yara
+@ 05_beforeparty/07_gym/Gym.cpp:260 yara
 ru Сам пришёл. В семь.
 en Came by himself. At seven.
 
-@ 05_beforeparty/07_gym/Gym.cpp:262 yara
+@ 05_beforeparty/07_gym/Gym.cpp:261 yara
 ru Гриф почти уронил — и не сдался.
 en Almost dropped the bar — and didn't give up.
 
-@ 05_beforeparty/07_gym/Gym.cpp:264 yara
+@ 05_beforeparty/07_gym/Gym.cpp:263 yara
 ru Полгода купил.
 en Bought half a year.
 
-@ 05_beforeparty/07_gym/Gym.cpp:265 yara
+@ 05_beforeparty/07_gym/Gym.cpp:264 yara
 ru …посмотрим, дойдёт ли до субботы
 en …let's see if he makes it to saturday
 
@@ -12412,318 +12412,322 @@ ru мой первый заказ.
 en my first order.
 
 @ 05_beforeparty/08_hood/Hood.cpp:98 irina
-ru он мне за него деньги даст. живые. за краску.
-en he's paying me for it. real money. for paint.
+ru он мне за него деньги даст. живые…
+en he'll pay me for it. real money…
 
-@ 05_beforeparty/08_hood/Hood.cpp:103 papik
+@ 05_beforeparty/08_hood/Hood.cpp:99 irina
+ru …только за краску
+en …just for the paint
+
+@ 05_beforeparty/08_hood/Hood.cpp:104 papik
 ru а работа?
 en and your job?
 
-@ 05_beforeparty/08_hood/Hood.cpp:105 irina
+@ 05_beforeparty/08_hood/Hood.cpp:106 irina
 ru нету. у меня теперь каждый день суббота.
 en gone. every day's saturday for me now.
 
-@ 05_beforeparty/08_hood/Hood.cpp:111 irina
+@ 05_beforeparty/08_hood/Hood.cpp:112 irina
 ru страшно до усрачки.
 en scared shitless.
 
-@ 05_beforeparty/08_hood/Hood.cpp:117 irina
+@ 05_beforeparty/08_hood/Hood.cpp:120 irina
 ru ипотека никуда не делась.
 en the mortgage didn't go anywhere.
 
-@ 05_beforeparty/08_hood/Hood.cpp:118 irina
+@ 05_beforeparty/08_hood/Hood.cpp:121 irina
 ru в понедельник в семь глаза открыла, по будильнику. лежу и не знаю, куда себя деть.
 en monday at seven my eyes opened, by the alarm. i'm lying there with no idea what to do with myself.
 
-@ 05_beforeparty/08_hood/Hood.cpp:120 irina
+@ 05_beforeparty/08_hood/Hood.cpp:123 irina
 ru а к обеду покрасила бак. и не заметила, как стемнело.
 en and by lunch i was painting a tank. didn't notice it got dark.
 
-@ 05_beforeparty/08_hood/Hood.cpp:122 irina
+@ 05_beforeparty/08_hood/Hood.cpp:125 irina
 ru Яра, кстати, гараж у Валеры взяла. две дуры без начальства.
 en Yara rented Valera's garage, by the way. two idiots, no bosses.
 
-@ 05_beforeparty/08_hood/Hood.cpp:126 papik
+@ 05_beforeparty/08_hood/Hood.cpp:129 papik
 ru спасибо, очень интересно
 en thanks, very interesting
 
-@ 05_beforeparty/08_hood/Hood.cpp:166 irina
+@ 05_beforeparty/08_hood/Hood.cpp:169 irina
 ru о. стемнело уже. бак высох — давай твой.
 en oh. dark already. tank's dry — your turn.
 
-@ 05_beforeparty/08_hood/Hood.cpp:168 irina
+@ 05_beforeparty/08_hood/Hood.cpp:171 irina
 ru ну. здравствуй, позор.
 en well. hello, shame.
 
-@ 05_beforeparty/08_hood/Hood.cpp:170 irina
+@ 05_beforeparty/08_hood/Hood.cpp:173 irina
 ru «давай докрасим», сказал. я запомнила.
 en “let's finish it,” you said. i remember.
 
-@ 05_beforeparty/08_hood/Hood.cpp:176 irina
+@ 05_beforeparty/08_hood/Hood.cpp:179 irina
 ru шкуришь, обезжириваешь. потом скотч.
 en sand, degrease. tape later.
 
-@ 05_beforeparty/08_hood/Hood.cpp:178 papik
+@ 05_beforeparty/08_hood/Hood.cpp:181 papik
 ru ты сказала «потом».
 en you said “later.”
 
-@ 05_beforeparty/08_hood/Hood.cpp:180 irina
+@ 05_beforeparty/08_hood/Hood.cpp:183 irina
 ru по делу можно.
 en allowed when it's work.
 
-@ 05_beforeparty/08_hood/Hood.cpp:185 irina
+@ 05_beforeparty/08_hood/Hood.cpp:188 irina
 ru скотч по краю. тяни и прижимай сразу.
 en tape along the edge. pull and press right away.
 
-@ 05_beforeparty/08_hood/Hood.cpp:187 papik
+@ 05_beforeparty/08_hood/Hood.cpp:190 papik
 ru «потом поправлю» — потом не поправишь.
 en “i'll fix it later” — you won't.
 
-@ 05_beforeparty/08_hood/Hood.cpp:192 irina
+@ 05_beforeparty/08_hood/Hood.cpp:195 irina
 ru …это тебя Яра так учит?
 en …Yara taught you that?
 
-@ 05_beforeparty/08_hood/Hood.cpp:194 papik
+@ 05_beforeparty/08_hood/Hood.cpp:197 papik
 ru Яра.
 en Yara.
 
-@ 05_beforeparty/08_hood/Hood.cpp:199 irina
+@ 05_beforeparty/08_hood/Hood.cpp:202 irina
 ru вишня. три месяца банка стояла.
 en cherry. the can's been sitting three months.
 
-@ 05_beforeparty/08_hood/Hood.cpp:201 papik
+@ 05_beforeparty/08_hood/Hood.cpp:204 papik
 ru не испортилась?
 en hasn't gone bad?
 
-@ 05_beforeparty/08_hood/Hood.cpp:203 irina
+@ 05_beforeparty/08_hood/Hood.cpp:206 irina
 ru краска не портится. портятся планы.
 en paint doesn't go bad. plans do.
 
-@ 05_beforeparty/08_hood/Hood.cpp:210 irina
+@ 05_beforeparty/08_hood/Hood.cpp:213 irina
 ru твой капот — ты и красишь.
 en your hood, you paint it.
 
-@ 05_beforeparty/08_hood/Hood.cpp:212 irina
+@ 05_beforeparty/08_hood/Hood.cpp:215 irina
 ru а я командую.
 en i give orders.
 
-@ 05_beforeparty/08_hood/Hood.cpp:216 irina
+@ 05_beforeparty/08_hood/Hood.cpp:219 irina
 ru ближе. ты не стену красишь.
 en closer. it's not a wall.
 
-@ 05_beforeparty/08_hood/Hood.cpp:217 irina
+@ 05_beforeparty/08_hood/Hood.cpp:220 irina
 ru ровно. на краю не останавливайся.
 en steady. don't stop at the edge.
 
-@ 05_beforeparty/08_hood/Hood.cpp:225 papik
+@ 05_beforeparty/08_hood/Hood.cpp:228 papik
 ru В Москве я так же: не останавливался. Два дня.
 en Same in Moscow: I didn't stop. Two days.
 
-@ 05_beforeparty/08_hood/Hood.cpp:229 irina
+@ 05_beforeparty/08_hood/Hood.cpp:232 irina
 ru потёк.
 en a run.
 
-@ 05_beforeparty/08_hood/Hood.cpp:230 papik
+@ 05_beforeparty/08_hood/Hood.cpp:233 papik
 ru потом подшкурю.
 en i'll sand it later.
 
-@ 05_beforeparty/08_hood/Hood.cpp:231 irina
+@ 05_beforeparty/08_hood/Hood.cpp:234 irina
 ru сейчас. пока мокрое. «потом» — это когда засохло.
 en now. while it's wet. “later” is when it's dry.
 
-@ 05_beforeparty/08_hood/Hood.cpp:233 papik
+@ 05_beforeparty/08_hood/Hood.cpp:236 papik
 ru Как всё у меня.
 en Like everything with me.
 
-@ 05_beforeparty/08_hood/Hood.cpp:255 irina
+@ 05_beforeparty/08_hood/Hood.cpp:258 irina
 ru пятнадцать минут. пусть схватится.
 en fifteen minutes. let it set.
 
-@ 05_beforeparty/08_hood/Hood.cpp:258 irina
+@ 05_beforeparty/08_hood/Hood.cpp:261 irina
 ru я прыгнула.
 en i jumped.
 
-@ 05_beforeparty/08_hood/Hood.cpp:272 irina
+@ 05_beforeparty/08_hood/Hood.cpp:275 irina
 ru Барсук сказал, ты из Москвы в одной рубашке вернулся. и рожа другая.
 en Badger says you came back from Moscow in one shirt. and a different face.
 
-@ 05_beforeparty/08_hood/Hood.cpp:273 papik
+@ 05_beforeparty/08_hood/Hood.cpp:276 papik
 ru Барсук много говорит.
 en Badger talks a lot.
 
-@ 05_beforeparty/08_hood/Hood.cpp:273 choice
+@ 05_beforeparty/08_hood/Hood.cpp:276 choice
 ru «я съездил. это был прыжок»
 en “i went. that was the jump”
 
-@ 05_beforeparty/08_hood/Hood.cpp:273 choice
+@ 05_beforeparty/08_hood/Hood.cpp:276 choice
 ru «не знаю пока, куда прыгать»
 en “don't know yet where to jump”
 
-@ 05_beforeparty/08_hood/Hood.cpp:293 papik
+@ 05_beforeparty/08_hood/Hood.cpp:296 papik
 ru я съездил. это был прыжок.
 en i went. that was the jump.
 
-@ 05_beforeparty/08_hood/Hood.cpp:301 irina
+@ 05_beforeparty/08_hood/Hood.cpp:304 irina
 ru засчитано.
 en counts.
 
-@ 05_beforeparty/08_hood/Hood.cpp:302 irina
+@ 05_beforeparty/08_hood/Hood.cpp:305 irina
 ru маленький, но прыжок. я с маленького бака начала.
 en small, but a jump. i started with a small tank.
 
-@ 05_beforeparty/08_hood/Hood.cpp:310 irina
+@ 05_beforeparty/08_hood/Hood.cpp:313 irina
 ru я заявление в лифте писала. на коленке.
 en i wrote my resignation in the elevator. on my knee.
 
-@ 05_beforeparty/08_hood/Hood.cpp:311 irina
+@ 05_beforeparty/08_hood/Hood.cpp:314 irina
 ru почерк как у первоклашки. начальник говорит: «подумай».
 en handwriting like a first-grader. boss says: “think it over.”
 
-@ 05_beforeparty/08_hood/Hood.cpp:312 irina
+@ 05_beforeparty/08_hood/Hood.cpp:315 irina
 ru а я три года думала. хватит.
 en i'd been thinking for three years. enough.
 
-@ 05_beforeparty/08_hood/Hood.cpp:323 irina
+@ 05_beforeparty/08_hood/Hood.cpp:326 irina
 ru главное — не «потом».
 en just not “later.”
 
-@ 05_beforeparty/08_hood/Hood.cpp:324 irina
+@ 05_beforeparty/08_hood/Hood.cpp:327 irina
 ru и маме позвони. она про тебя у меня спрашивает, а не у тебя.
 en and call mom. she asks me about you, not you.
 
-@ 05_beforeparty/08_hood/Hood.cpp:326 papik
+@ 05_beforeparty/08_hood/Hood.cpp:329 papik
 ru Она тоже три месяца тянула. Ради меня.
 en She stalled three months too. For me.
 
-@ 05_beforeparty/08_hood/Hood.cpp:334
+@ 05_beforeparty/08_hood/Hood.cpp:337
 ru скучаю. но ты там занят, весь такой маляр-хуяр. ладно, работай, черт с тобой
 en miss u. but ur busy being all paint-boy. fine, work, wtv, screw u lol
 
-@ 05_beforeparty/08_hood/Hood.cpp:341 irina
+@ 05_beforeparty/08_hood/Hood.cpp:344 irina
 ru это твоя? из телефона?
 en that's yours? the one in the phone?
 
-@ 05_beforeparty/08_hood/Hood.cpp:342 papik
+@ 05_beforeparty/08_hood/Hood.cpp:345 papik
 ru она.
 en her.
 
-@ 05_beforeparty/08_hood/Hood.cpp:343 irina
+@ 05_beforeparty/08_hood/Hood.cpp:346 irina
 ru скучает.
 en she misses you.
 
-@ 05_beforeparty/08_hood/Hood.cpp:347 irina
+@ 05_beforeparty/08_hood/Hood.cpp:350 irina
 ru ты к ней тоже ходишь, как я сюда?
 en you go to her like i come here?
 
-@ 05_beforeparty/08_hood/Hood.cpp:348 irina
+@ 05_beforeparty/08_hood/Hood.cpp:351 irina
 ru чтобы было куда?
 en so there's somewhere to go?
 
-@ 05_beforeparty/08_hood/Hood.cpp:350
+@ 05_beforeparty/08_hood/Hood.cpp:353
 ru скоро буду. руки в краске
 en home soon. hands covered in paint
 
-@ 05_beforeparty/08_hood/Hood.cpp:351 papik
+@ 05_beforeparty/08_hood/Hood.cpp:354 papik
 ru Чтобы было куда. И к кому.
 en Somewhere to go. And someone.
 
-@ 05_beforeparty/08_hood/Hood.cpp:240 irina
+@ 05_beforeparty/08_hood/Hood.cpp:243 irina
 ru второй. дай руку.
 en second coat. give me your hand.
 
-@ 05_beforeparty/08_hood/Hood.cpp:241 irina
+@ 05_beforeparty/08_hood/Hood.cpp:244 irina
 ru от плеча. не от кисти.
 en from the shoulder. not the wrist.
 
-@ 05_beforeparty/08_hood/Hood.cpp:242 papik
+@ 05_beforeparty/08_hood/Hood.cpp:245 papik
 ru Так она меня на велике держала. За багажник.
 en That's how she held my bike. By the rack.
 
-@ 05_beforeparty/08_hood/Hood.cpp:244 irina
+@ 05_beforeparty/08_hood/Hood.cpp:247 irina
 ru отпускаю.
 en letting go.
 
-@ 05_beforeparty/08_hood/Hood.cpp:245 papik
+@ 05_beforeparty/08_hood/Hood.cpp:248 papik
 ru погоди, не отпускай.
 en wait, don't let go.
 
-@ 05_beforeparty/08_hood/Hood.cpp:247 irina
+@ 05_beforeparty/08_hood/Hood.cpp:250 irina
 ru уже отпустила. видишь — едет.
 en already did. see — it rides.
 
-@ 05_beforeparty/08_hood/Hood.cpp:361 irina
+@ 05_beforeparty/08_hood/Hood.cpp:364 irina
 ru лак. последний слой.
 en clear coat. last one.
 
-@ 05_beforeparty/08_hood/Hood.cpp:362 irina
+@ 05_beforeparty/08_hood/Hood.cpp:365 irina
 ru дальше — всё.
 en after that — done.
 
-@ 05_beforeparty/08_hood/Hood.cpp:370 irina
+@ 05_beforeparty/08_hood/Hood.cpp:373 irina
 ru ну вот.
 en there.
 
-@ 05_beforeparty/08_hood/Hood.cpp:376 irina
+@ 05_beforeparty/08_hood/Hood.cpp:379 irina
 ru и суббот не будет.
 en and no more saturdays.
 
-@ 05_beforeparty/08_hood/Hood.cpp:378 papik
+@ 05_beforeparty/08_hood/Hood.cpp:381 papik
 ru будут. просто так. я ж сказал.
 en there will be. just because. i said so.
 
-@ 05_beforeparty/08_hood/Hood.cpp:384 irina
+@ 05_beforeparty/08_hood/Hood.cpp:387 irina
 ru это тебе. на память.
 en for you. a keepsake.
 
-@ 05_beforeparty/08_hood/Hood.cpp:386 papik
+@ 05_beforeparty/08_hood/Hood.cpp:389 papik
 ru ир! рубашка!
 en ir! the shirt!
 
-@ 05_beforeparty/08_hood/Hood.cpp:390 irina
+@ 05_beforeparty/08_hood/Hood.cpp:393 irina
 ru не отстирается. носи.
 en won't wash out. wear it.
 
-@ 05_beforeparty/08_hood/Hood.cpp:394 irina
+@ 05_beforeparty/08_hood/Hood.cpp:397 irina
 ru сутки не трогать. ни пальцем.
 en don't touch it for a day. not a finger.
 
-@ 05_beforeparty/08_hood/Hood.cpp:395 papik
+@ 05_beforeparty/08_hood/Hood.cpp:398 papik
 ru а если потрогаю?
 en and if i do?
 
-@ 05_beforeparty/08_hood/Hood.cpp:396 irina
+@ 05_beforeparty/08_hood/Hood.cpp:399 irina
 ru будет на капоте твой отпечаток. как у тебя мой.
 en then the hood gets your print. like you got mine.
 
-@ 05_beforeparty/08_hood/Hood.cpp:400 irina
+@ 05_beforeparty/08_hood/Hood.cpp:403 irina
 ru маме фотку скинь. она про этот капот третий месяц спрашивает.
 en send mom a photo. she's been asking about that hood for three months.
 
-@ 05_beforeparty/08_hood/Hood.cpp:401 irina
+@ 05_beforeparty/08_hood/Hood.cpp:404 irina
 ru в субботу?
 en saturday?
 
-@ 05_beforeparty/08_hood/Hood.cpp:402 papik
+@ 05_beforeparty/08_hood/Hood.cpp:405 papik
 ru в субботу.
 en saturday.
 
-@ 05_beforeparty/08_hood/Hood.cpp:407 papik
+@ 05_beforeparty/08_hood/Hood.cpp:410 papik
 ru Не отходит.
 en Won't come off.
 
-@ 05_beforeparty/08_hood/Hood.cpp:408 papik
+@ 05_beforeparty/08_hood/Hood.cpp:411 papik
 ru Ну и пусть.
 en Fine by me.
 
-@ 05_beforeparty/08_hood/Hood.cpp:410
+@ 05_beforeparty/08_hood/Hood.cpp:413
 ru докрасили с Ирой
 en finished it with Ira
 
-@ 05_beforeparty/08_hood/Hood.cpp:412 papik
+@ 05_beforeparty/08_hood/Hood.cpp:415 papik
 ru Сегодня. Не потом.
 en Today. Not later.
 
-@ 05_beforeparty/08_hood/Hood.cpp:410
+@ 05_beforeparty/08_hood/Hood.cpp:413
 ru красота!!! сам-то когда приедешь?
 en beautiful!!! and when are YOU coming over?
 
@@ -12827,43 +12831,43 @@ en hermit.
 ru Глава 14. Пятница
 en Chapter 14. Friday
 
-@ 06_finale/01_friday/Friday.cpp:141
+@ 06_finale/01_friday/Friday.cpp:142
 ru 20:40
 en 20:40
 
-@ 06_finale/01_friday/Friday.cpp:141
+@ 06_finale/01_friday/Friday.cpp:142
 ru завтра в восемь. ты с кем идёшь-то?
 en tomorrow at eight. who are you coming with?
 
-@ 06_finale/01_friday/Friday.cpp:145 papik
+@ 06_finale/01_friday/Friday.cpp:146 papik
 ru С кем идти? И идти ли вообще.
 en Who to go with? And whether to go at all.
 
-@ 06_finale/01_friday/Friday.cpp:149 kuni
+@ 06_finale/01_friday/Friday.cpp:150 kuni
 ru Если передумал идти — предупреди, я спать лягу.
 en if you changed your mind about going, just let me know so i can go to sleep.
 
-@ 06_finale/01_friday/Friday.cpp:149 choice
+@ 06_finale/01_friday/Friday.cpp:150 choice
 ru «пошли вместе»
 en “let's go together”
 
-@ 06_finale/01_friday/Friday.cpp:149 choice
+@ 06_finale/01_friday/Friday.cpp:150 choice
 ru (позвать Яру)
 en (invite Yara)
 
-@ 06_finale/01_friday/Friday.cpp:149 choice
+@ 06_finale/01_friday/Friday.cpp:150 choice
 ru (схожу один. телефон оставлю дома)
 en (go alone. leave the phone at home)
 
-@ 06_finale/01_friday/Friday.cpp:149 choice
+@ 06_finale/01_friday/Friday.cpp:150 choice
 ru (написать Барсуку «не приду»)
 en (text Badger “not coming”)
 
-@ 06_finale/01_friday/Friday.cpp:23 papik
+@ 06_finale/01_friday/Friday.cpp:24 papik
 ru пошли вместе.
 en let's go together.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Только учти: если Барсук снова начнёт про Linux — ты сам отбиваешься.)
 en just so you know: if Badger starts about Linux again, you're on your own ;)
 
@@ -13707,31 +13711,31 @@ en “yeah, no.”
 ru ну-ну
 en uh-huh, sure
 
-@ 06_finale/01_friday/Friday.cpp:108
+@ 06_finale/01_friday/Friday.cpp:109
 ru не приду. сорян. честно — не хочу.
 en not coming. sorry. honestly — i don't want to.
 
-@ 06_finale/01_friday/Friday.cpp:108
+@ 06_finale/01_friday/Friday.cpp:109
 ru понял. пиши, если что
 en got it. text me if anything
 
-@ 06_finale/01_friday/Friday.cpp:112 papik
+@ 06_finale/01_friday/Friday.cpp:113 papik
 ru я никуда не иду.
 en i'm not going anywhere.
 
-@ 06_finale/01_friday/Friday.cpp:114 kuni
+@ 06_finale/01_friday/Friday.cpp:115 kuni
 ru Остался?.. Со мной?
 en you stayed?.. with me?
 
-@ 06_finale/01_friday/Friday.cpp:116 kuni
+@ 06_finale/01_friday/Friday.cpp:117 kuni
 ru …Ну, тогда давай хотя бы кино посмотрим.
 en …well, let's at least watch a movie then.
 
-@ 06_finale/01_friday/Friday.cpp:117 kuni
+@ 06_finale/01_friday/Friday.cpp:118 kuni
 ru А то сидеть и пялиться друг на друга — тоска.)
 en sitting around staring at each other is boring :)
 
-@ 06_finale/01_friday/Friday.cpp:127 papik
+@ 06_finale/01_friday/Friday.cpp:128 papik
 ru Фильм тупой. Она ржёт в голос. Хорошая пятница.
 en The movie is dumb. She laughs out loud. A good Friday.
 
@@ -13743,19 +13747,19 @@ en In the evening Kuni shows him the chats. The ones that ended.
 ru На тусич он тогда не пошёл. Написал Барсуку честно: «не приду». Остался дома, с ней.
 en He didn't go to the party then. Told Badger honestly: “not coming”. Stayed home, with her.
 
-@ 06_finale/01_friday/Friday.cpp:23 papik
+@ 06_finale/01_friday/Friday.cpp:24 papik
 ru схожу один. телефон дома оставлю.
 en i'll go alone. leaving the phone at home.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Один — это тоже выбор.
 en going alone is a choice too.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Хоть и скучный.)
 en just a boring one :)
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Ладно, проветрись хотя бы.
 en fine, at least get some air.
 
@@ -13835,167 +13839,167 @@ en fine.
 ru ага. «норм». у барсука тоже всегда «норм».
 en uh-huh. “fine”. badger's always “fine” too.
 
-@ 06_finale/01_friday/Friday.cpp:23 papik
+@ 06_finale/01_friday/Friday.cpp:24 papik
 ru я Яру позову. говорю как есть.
 en i'll invite Yara. telling you straight.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru …Поняла.
 en …got it.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Ну, хоть сказал честно, и на том спасибо.)
 en well, at least you told me straight, so thanks for that :)
 
-@ 06_finale/01_friday/Friday.cpp:54 kuni
+@ 06_finale/01_friday/Friday.cpp:55 kuni
 ru Усики, ушки… я думала, это мило.
 en Whiskers, ears… I thought it was cute.
 
-@ 06_finale/01_friday/Friday.cpp:55 kuni
+@ 06_finale/01_friday/Friday.cpp:56 kuni
 ru А он всё равно зовёт её.
 en And he still calls her.
 
-@ 06_finale/01_friday/Friday.cpp:57 kuni
+@ 06_finale/01_friday/Friday.cpp:58 kuni
 ru Может, это не плюс, а минус?
 en Maybe it's not a plus. Maybe it's a minus.
 
-@ 06_finale/01_friday/Friday.cpp:70
+@ 06_finale/01_friday/Friday.cpp:71
 ru завтра у Барсука тусич. пойдёшь со мной?
 en badger's party tomorrow. come with me?
 
-@ 06_finale/01_friday/Friday.cpp:70
+@ 06_finale/01_friday/Friday.cpp:71
 ru давай.
 en sure.
 
-@ 06_finale/01_friday/Friday.cpp:70
+@ 06_finale/01_friday/Friday.cpp:71
 ru только я из мастерской, в краске. переодеваться не буду.
 en only i'm coming from the workshop, in paint. not changing.
 
-@ 06_finale/01_friday/Friday.cpp:70
+@ 06_finale/01_friday/Friday.cpp:71
 ru скажешь всем, что это перформанс.
 en tell everyone it's a performance.
 
-@ 06_finale/01_friday/Friday.cpp:82 papik
+@ 06_finale/01_friday/Friday.cpp:83 papik
 ru «Давай». Вот так просто.
 en “Sure”. Just like that.
 
-@ 06_finale/01_friday/PartyYara.cpp:22 varya
+@ 06_finale/01_friday/PartyYara.cpp:23 varya
 ru ты нам не говорил, что придёшь не один!
 en you didn't tell us you weren't coming alone!
 
-@ 06_finale/01_friday/PartyYara.cpp:25 barsuk
+@ 06_finale/01_friday/PartyYara.cpp:26 barsuk
 ru отшельник, ты где её нашёл?
 en hermit, where'd you find her?
 
-@ 06_finale/01_friday/PartyYara.cpp:26 barsuk
+@ 06_finale/01_friday/PartyYara.cpp:27 barsuk
 ru она ж пиздец красотка.
 en she's fucking gorgeous.
 
-@ 06_finale/01_friday/PartyYara.cpp:30 yara
+@ 06_finale/01_friday/PartyYara.cpp:31 yara
 ru в кружке. сидел в углу, пришлось забрать.
 en at the circle. he sat in a corner, had to pick him up.
 
-@ 06_finale/01_friday/PartyYara.cpp:32 papik
+@ 06_finale/01_friday/PartyYara.cpp:33 papik
 ru я вообще-то сам подошёл.
 en actually, i walked up myself.
 
-@ 06_finale/01_friday/PartyYara.cpp:34 yara
+@ 06_finale/01_friday/PartyYara.cpp:35 yara
 ru ага. после того как стоял и мялся.
 en uh-huh. after standing there dithering.
 
-@ 06_finale/01_friday/PartyYara.cpp:44 yara
+@ 06_finale/01_friday/PartyYara.cpp:45 yara
 ru садись. там Варя на нас смотрит, как на сериал.
 en sit. Varya's watching us like a TV show.
 
-@ 06_finale/01_friday/PartyYara.cpp:45 papik
+@ 06_finale/01_friday/PartyYara.cpp:46 papik
 ru пусть смотрит.
 en let her watch.
 
-@ 06_finale/01_friday/PartyYara.cpp:46 yara
+@ 06_finale/01_friday/PartyYara.cpp:47 yara
 ru одна бутылка — и всё. мне завтра шлем красить, а пьяная я крашу как Пикассо.
 en one bottle and that's it. i'm painting a helmet tomorrow, and drunk i paint like Picasso.
 
-@ 06_finale/01_friday/PartyYara.cpp:49 yara
+@ 06_finale/01_friday/PartyYara.cpp:50 yara
 ru дай руку.
 en give me your hand.
 
-@ 06_finale/01_friday/PartyYara.cpp:51 papik
+@ 06_finale/01_friday/PartyYara.cpp:52 papik
 ru зачем?
 en what for?
 
-@ 06_finale/01_friday/PartyYara.cpp:56 yara
+@ 06_finale/01_friday/PartyYara.cpp:57 yara
 ru надо.
 en you'll see.
 
-@ 06_finale/01_friday/PartyYara.cpp:57 yara
+@ 06_finale/01_friday/PartyYara.cpp:58 yara
 ru не дёргайся.
 en don't twitch.
 
-@ 06_finale/01_friday/PartyYara.cpp:57 choice
+@ 06_finale/01_friday/PartyYara.cpp:58 choice
 ru Жест: не двигать рукой
 en Gesture: keep the hand still
 
-@ 06_finale/01_friday/PartyYara.cpp:64 papik
+@ 06_finale/01_friday/PartyYara.cpp:65 papik
 ru кошка на руке. ты это специально?
 en a cat on my wrist. you did that on purpose?
 
-@ 06_finale/01_friday/PartyYara.cpp:65 yara
+@ 06_finale/01_friday/PartyYara.cpp:66 yara
 ru чтоб не забыл, что ты не один дома сидишь.
 en so you don't forget you're not sitting at home alone.
 
-@ 06_finale/01_friday/PartyYara.cpp:73 yara
+@ 06_finale/01_friday/PartyYara.cpp:74 yara
 ru а та, из Москвы?
 en and the one from Moscow?
 
-@ 06_finale/01_friday/PartyYara.cpp:73 choice
+@ 06_finale/01_friday/PartyYara.cpp:74 choice
 ru «ездил к ней в гости. что дальше — не знаю»
 en “i visited her. what's next — i don't know”
 
-@ 06_finale/01_friday/PartyYara.cpp:73 choice
+@ 06_finale/01_friday/PartyYara.cpp:74 choice
 ru «она мне нравится. по-настоящему»
 en “i like her. for real”
 
-@ 06_finale/01_friday/PartyYara.cpp:80 papik
+@ 06_finale/01_friday/PartyYara.cpp:81 papik
 ru ездил к ней в гости. что дальше — не знаю. честно.
 en i visited her. what's next — i don't know. honestly.
 
-@ 06_finale/01_friday/PartyYara.cpp:83 yara
+@ 06_finale/01_friday/PartyYara.cpp:84 yara
 ru ок. спасибо, что не наврал.
 en ok. thanks for not lying.
 
-@ 06_finale/01_friday/PartyYara.cpp:84 yara
+@ 06_finale/01_friday/PartyYara.cpp:85 yara
 ru я тебе не жена. мне просто надо знать, куда я крашу.
 en i'm not your wife. i just need to know what i'm painting on.
 
-@ 06_finale/01_friday/PartyYara.cpp:110 barsuk
+@ 06_finale/01_friday/PartyYara.cpp:111 barsuk
 ru держи. на всякий случай.
 en here. just in case.
 
-@ 06_finale/01_friday/PartyYara.cpp:111 papik
+@ 06_finale/01_friday/PartyYara.cpp:112 papik
 ru ты ебанулся?
 en are you fucking nuts?
 
-@ 06_finale/01_friday/PartyYara.cpp:114 barsuk
+@ 06_finale/01_friday/PartyYara.cpp:115 barsuk
 ru немножко.
 en a little.
 
-@ 06_finale/01_friday/PartyYara.cpp:116 barsuk
+@ 06_finale/01_friday/PartyYara.cpp:117 barsuk
 ru так ты спроси хотя бы, поедет она с тобой или нет.
 en at least ask her whether she'll go with you or not.
 
-@ 06_finale/01_friday/PartyYara.cpp:116 choice
+@ 06_finale/01_friday/PartyYara.cpp:117 choice
 ru «…поедешь ко мне?»
 en “…will you come to mine?”
 
-@ 06_finale/01_friday/PartyYara.cpp:116 choice
+@ 06_finale/01_friday/PartyYara.cpp:117 choice
 ru «до такси провожу»
 en “i'll walk you to the taxi”
 
-@ 06_finale/01_friday/PartyYara.cpp:124 papik
+@ 06_finale/01_friday/PartyYara.cpp:125 papik
 ru …поедешь ко мне?
 en …will you come to mine?
 
-@ 06_finale/01_friday/PartyYara.cpp:128 yara
+@ 06_finale/01_friday/PartyYara.cpp:131 yara
 ru поеду.
 en i will.
 
@@ -14231,15 +14235,15 @@ en best website i've ever dated.
 ru Двое хороших людей. Те же грабли, что с Верой.
 en Two good people. The same rake as with Vera.
 
-@ 06_finale/01_friday/PartyYara.cpp:124 papik
+@ 06_finale/01_friday/PartyYara.cpp:125 papik
 ru до такси провожу.
 en i'll walk you to the taxi.
 
-@ 06_finale/01_friday/PartyYara.cpp:135 yara
+@ 06_finale/01_friday/PartyYara.cpp:138 yara
 ru давай. спасибо, что позвал.
 en sure. thanks for asking me.
 
-@ 06_finale/01_friday/PartyYara.cpp:137
+@ 06_finale/01_friday/PartyYara.cpp:140
 ru Друзья. И это тоже нормально.
 en Friends. And that's fine too.
 
@@ -14247,63 +14251,63 @@ en Friends. And that's fine too.
 ru В пятницу он сходил на тусич с Ярой. Там четыре пары, они двое — друзья. И ничего, живой.
 en On Friday he went to the party with Yara. Four couples, the two of them — friends. And that's fine, he's alive.
 
-@ 06_finale/01_friday/PartyYara.cpp:80 papik
+@ 06_finale/01_friday/PartyYara.cpp:81 papik
 ru она мне нравится. по-настоящему.
 en i like her. for real.
 
-@ 06_finale/01_friday/PartyYara.cpp:87 yara
+@ 06_finale/01_friday/PartyYara.cpp:88 yara
 ru ага. значит, я тут просто кошек рисую.
 en uh-huh. so i'm just here to draw cats.
 
-@ 06_finale/01_friday/PartyYara.cpp:88 yara
+@ 06_finale/01_friday/PartyYara.cpp:89 yara
 ru норм. спасибо, что сразу сказал.
 en fine. thanks for saying it straight away.
 
-@ 06_finale/01_friday/PartyYara.cpp:132 yara
+@ 06_finale/01_friday/PartyYara.cpp:135 yara
 ru не сегодня.
 en not tonight.
 
-@ 06_finale/01_friday/PartyYara.cpp:133 yara
+@ 06_finale/01_friday/PartyYara.cpp:136 yara
 ru но спасибо, что спросил. по-человечески.
 en but thanks for asking. like a human.
 
-@ 05_beforeparty/08_hood/Hood.cpp:295 papik
+@ 05_beforeparty/08_hood/Hood.cpp:298 papik
 ru не знаю пока, куда прыгать.
 en don't know yet where to jump.
 
-@ 05_beforeparty/08_hood/Hood.cpp:304 irina
+@ 05_beforeparty/08_hood/Hood.cpp:307 irina
 ru нормально. я тоже не знала.
 en that's okay. i didn't either.
 
-@ 05_beforeparty/08_hood/Hood.cpp:305 irina
+@ 05_beforeparty/08_hood/Hood.cpp:308 irina
 ru знала только, где не хочу.
 en only knew where i didn't want to be.
 
-@ 05_beforeparty/07_gym/Gym.cpp:238 papik
+@ 05_beforeparty/07_gym/Gym.cpp:237 papik
 ru разовое.
 en one visit.
 
-@ 05_beforeparty/07_gym/Gym.cpp:240 yara
+@ 05_beforeparty/07_gym/Gym.cpp:239 yara
 ru как знаешь.
 en your call.
 
-@ 05_beforeparty/07_gym/Gym.cpp:241 yara
+@ 05_beforeparty/07_gym/Gym.cpp:240 yara
 ru многие после первого раза не возвращаются.
 en lots of people never come back after the first time.
 
-@ 05_beforeparty/07_gym/Gym.cpp:246
+@ 05_beforeparty/07_gym/Gym.cpp:245
 ru Покупка 400 ₽ · разовое посещение
 en Purchase 400 ₽ · single visit
 
-@ 05_beforeparty/07_gym/Gym.cpp:248 papik
+@ 05_beforeparty/07_gym/Gym.cpp:247 papik
 ru Один раз.
 en Once.
 
-@ 05_beforeparty/07_gym/Gym.cpp:249 papik
+@ 05_beforeparty/07_gym/Gym.cpp:248 papik
 ru Прийти ещё — решу сам. Без бумажки.
 en Whether I come again, I decide myself. No paper for it.
 
-@ 05_beforeparty/07_gym/Gym.cpp:264 yara
+@ 05_beforeparty/07_gym/Gym.cpp:263 yara
 ru Разовое взял
 en Took a single visit
 
@@ -14311,27 +14315,27 @@ en Took a single visit
 ru разовое не сгорит. в четверг в семь
 en a one-off doesn't expire. thursday at seven
 
-@ 05_beforeparty/07_gym/Gym.cpp:190 papik
+@ 05_beforeparty/07_gym/Gym.cpp:189 papik
 ru давай без работы.
 en let's skip work.
 
-@ 05_beforeparty/07_gym/Gym.cpp:192 yara
+@ 05_beforeparty/07_gym/Gym.cpp:191 yara
 ru угу.
 en mm-hm.
 
-@ 05_beforeparty/07_gym/Gym.cpp:193 yara
+@ 05_beforeparty/07_gym/Gym.cpp:192 yara
 ru ладно. ещё подход.
 en okay. one more set.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:566
+@ 05_beforeparty/06_homebody/Homebody.cpp:567
 ru не, качалка — это не моё. спасибо, что позвала
 en nah, the gym's not my thing. thanks for asking me
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:566
+@ 05_beforeparty/06_homebody/Homebody.cpp:567
 ru ок. честно — это я ценю.
 en ok. honest — i like that.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:571 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:572 papik
 ru Надо же.
 en Well, how about that.
 
@@ -14503,19 +14507,19 @@ en to the swings. on my own.
 ru ну-ну.
 en yeah, sure.
 
-@ 05_beforeparty/08_hood/Hood.cpp:279 irina
+@ 05_beforeparty/08_hood/Hood.cpp:282 irina
 ru мы с Барсуком тебя в Москву гнали. не поехал?
 en me and Badger kicked you toward Moscow. didn't go?
 
-@ 05_beforeparty/08_hood/Hood.cpp:280 papik
+@ 05_beforeparty/08_hood/Hood.cpp:283 papik
 ru не смог.
 en couldn't.
 
-@ 05_beforeparty/08_hood/Hood.cpp:280 choice
+@ 05_beforeparty/08_hood/Hood.cpp:283 choice
 ru «я сегодня из дома вышел. для меня это прыжок»
 en “i left the house today. that's a jump for me”
 
-@ 05_beforeparty/08_hood/Hood.cpp:293 papik
+@ 05_beforeparty/08_hood/Hood.cpp:296 papik
 ru я сегодня из дома вышел. для меня это прыжок.
 en i left the house today. that's a jump for me.
 
@@ -18395,43 +18399,43 @@ en at eight.
 ru и Нике передай: пусть кормит его.
 en and tell Nika: let her feed him.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Поняла.
 en got it.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Я буду молча лежать экраном вверх, без самодеятельности.
 en i'll lie silently with the screen facing up, no improv.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Можешь не волноваться.
 en don't worry.
 
-@ 06_finale/01_friday/Friday.cpp:119 kuni
+@ 06_finale/01_friday/Friday.cpp:120 kuni
 ru Хм. Ну, надеюсь, ты это не ради меня сделал.
 en hm. well, i hope you didn't do that for me.
 
-@ 06_finale/01_friday/Friday.cpp:120 kuni
+@ 06_finale/01_friday/Friday.cpp:121 kuni
 ru Я не просила.
 en i didn't ask.
 
-@ 06_finale/01_friday/Friday.cpp:129 papik
+@ 06_finale/01_friday/Friday.cpp:130 papik
 ru Не ради неё. Ради себя. Наверное.
 en Not for her sake. For mine. Probably.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Экраном вниз.
 en screen down.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Окей.
 en okay.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Значит, я остаюсь здесь.
 en guess i'm staying here then.
 
-@ 06_finale/01_friday/Friday.cpp:29 kuni
+@ 06_finale/01_friday/Friday.cpp:30 kuni
 ru Веселись.
 en have fun.
 
@@ -18447,35 +18451,35 @@ en don't mute your phone — just in case.
 ru иди давай, не томи.
 en go on, don't drag it out.
 
-@ 06_finale/01_friday/Friday.cpp:70
+@ 06_finale/01_friday/Friday.cpp:71
 ru не могу, заказ горит. бак до понедельника.
 en can't, an order's on fire. a tank by monday.
 
-@ 06_finale/01_friday/Friday.cpp:70
+@ 06_finale/01_friday/Friday.cpp:71
 ru в другой раз зови. правда зови.
 en ask me another time. really ask.
 
-@ 06_finale/01_friday/Friday.cpp:91 papik
+@ 06_finale/01_friday/Friday.cpp:92 papik
 ru не может. схожу один.
 en she can't. i'll go alone.
 
-@ 06_finale/01_friday/Friday.cpp:92 kuni
+@ 06_finale/01_friday/Friday.cpp:93 kuni
 ru Ну вот, а ты переживал.)
 en see, and you were worried :)
 
-@ 06_finale/01_friday/Friday.cpp:93 kuni
+@ 06_finale/01_friday/Friday.cpp:94 kuni
 ru Иди, проветри голову, я тут покараулю.)
 en go clear your head, i'll keep watch here :)
 
-@ 06_finale/01_friday/PartyYara.cpp:99 papik
+@ 06_finale/01_friday/PartyYara.cpp:100 papik
 ru завтра еду к ней. билет уже есть. насовсем.
 en tomorrow i'm going to her. i've got the ticket. for good.
 
-@ 06_finale/01_friday/PartyYara.cpp:101 yara
+@ 06_finale/01_friday/PartyYara.cpp:102 yara
 ru …ясно. спасибо, что сам сказал.
 en ...i see. thanks for telling me yourself.
 
-@ 06_finale/01_friday/PartyYara.cpp:102 yara
+@ 06_finale/01_friday/PartyYara.cpp:103 yara
 ru тогда сегодня без обещаний. и без «потом».
 en then no promises today. and no “later”.
 
@@ -18747,39 +18751,39 @@ en hot water's on, go wash off.
 ru а кто мне размер на ушко обещал?
 en and who promised to whisper me her size?
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:230 nika
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:228 nika
 ru приезжай ещё.
 en come again.
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:231 nika
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:229 nika
 ru только не на два дня.
 en just not for two days.
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:234 nika
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:232 nika
 ru …я это вслух сказала?
 en …did i say that out loud?
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:238 papik
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:236 papik
 ru ты сейчас про переезд?
 en you mean moving?
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:240 nika
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:238 nika
 ru ага. страшно?
 en uh-huh. scared?
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:242 papik
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:240 papik
 ru пиздец.
 en as fuck.
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:242 choice
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:240 choice
 ru «Переехать»
 en “Move there”
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:242 choice
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:240 choice
 ru «не сейчас»
 en “not now”
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:252 papik
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:250 papik
 ru Переехать.
 en Move.
 
@@ -18895,15 +18899,15 @@ en take off that fucking t-shirt, grab the black shirt.
 ru Чтоб было что надеть, когда живой, а не в чём хоронить.
 en so you have something to wear while alive, not something to be buried in.
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:217 kuni
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:215 kuni
 ru С ней он «дышит».
 en With her he "breathes".
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:218 kuni
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:216 kuni
 ru А со мной что — задыхается?
 en And with me — what, he can't breathe?
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:220 kuni
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:218 kuni
 ru Я что, душила его всё это время?
 en Was I suffocating him this whole time?
 
@@ -18923,7 +18927,7 @@ en …I'll buy it tomorrow.
 ru Одиночество
 en Loneliness
 
-@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:249 papik
+@ 05_beforeparty/10_not_two_days/MoscowRelocation.cpp:247 papik
 ru не сейчас
 en not now
 
@@ -20199,19 +20203,19 @@ en After the party Kuni shows him the chats. The ones that ended. Like a report.
 ru да. сдала. на четыре.
 en yeah. passed. got a B.
 
-@ 05_beforeparty/07_gym/Gym.cpp:158 yara
+@ 05_beforeparty/07_gym/Gym.cpp:157 yara
 ru я Валере так и не позвонила.
 en i never called Valera.
 
-@ 05_beforeparty/07_gym/Gym.cpp:159 yara
+@ 05_beforeparty/07_gym/Gym.cpp:158 yara
 ru мама каждый вечер: «восстановление — до пятнадцатого».
 en mom every evening: “reinstatement by the fifteenth”.
 
-@ 05_beforeparty/07_gym/Gym.cpp:164 yara
+@ 05_beforeparty/07_gym/Gym.cpp:163 yara
 ru а я не знаю. честно.
 en and i don't know. honestly.
 
-@ 05_beforeparty/07_gym/Gym.cpp:165 yara
+@ 05_beforeparty/07_gym/Gym.cpp:164 yara
 ru вот и хожу сюда. тут всё понятно: поднял — молодец.
 en so i come here. everything's clear here: lifted it, good job.
 
@@ -20259,23 +20263,23 @@ en …yeah.
 ru а я — гулять.
 en and I chase you outside.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:606 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:607 kuni
 ru не сломай ноут.
 en don't break the laptop.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:611 papik
+@ 05_beforeparty/06_homebody/Homebody.cpp:612 papik
 ru иди спи.
 en go to sleep.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:619 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:620 kuni
 ru и да — если что, я в соседней комнате. если нет, ну ок.
 en and yeah — i'm in the next room if you need me. if not, okay.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:606 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:607 kuni
 ru я пойду. ты устал, наверное. отдыхай.
 en i'm gonna go. you're probably tired. get some rest.
 
-@ 05_beforeparty/06_homebody/Homebody.cpp:619 kuni
+@ 05_beforeparty/06_homebody/Homebody.cpp:620 kuni
 ru ...спокойной ночи.
 en ...good night.
 
@@ -20343,71 +20347,71 @@ en fuck it. today
 ru в 19:30. я с работы прямо
 en 7:30 pm. straight from work
 
-@ 05_beforeparty/08_hood/Hood.cpp:137 irina
+@ 05_beforeparty/08_hood/Hood.cpp:140 irina
 ru не смотри так. я с работы.
 en don't look at me like that. i'm from work.
 
-@ 05_beforeparty/08_hood/Hood.cpp:141 irina
+@ 05_beforeparty/08_hood/Hood.cpp:144 irina
 ru десять минут — и я человек.
 en ten minutes and i'm human.
 
-@ 05_beforeparty/08_hood/Hood.cpp:149 irina
+@ 05_beforeparty/08_hood/Hood.cpp:152 irina
 ru ага. щас.
 en yeah. right.
 
-@ 05_beforeparty/08_hood/Hood.cpp:154 papik
+@ 05_beforeparty/08_hood/Hood.cpp:157 papik
 ru ты ж не ушла.
 en you didn't quit, though.
 
-@ 05_beforeparty/08_hood/Hood.cpp:155 irina
+@ 05_beforeparty/08_hood/Hood.cpp:158 irina
 ru я и не ушла. я выключила. это разное.
 en i didn't. i switched it off. different thing.
 
-@ 05_beforeparty/08_hood/Hood.cpp:172 irina
+@ 05_beforeparty/08_hood/Hood.cpp:175 irina
 ru месяц, между прочим, не прошёл.
 en the month isn't up, by the way.
 
-@ 05_beforeparty/08_hood/Hood.cpp:192 irina
+@ 05_beforeparty/08_hood/Hood.cpp:195 irina
 ru …сам дошёл? не верю.
 en …on your own? sure.
 
-@ 05_beforeparty/08_hood/Hood.cpp:194 papik
+@ 05_beforeparty/08_hood/Hood.cpp:197 papik
 ru сам.
 en myself.
 
-@ 05_beforeparty/08_hood/Hood.cpp:260 irina
+@ 05_beforeparty/08_hood/Hood.cpp:263 irina
 ru я вот не прыгнула.
 en me, i didn't jump.
 
-@ 05_beforeparty/08_hood/Hood.cpp:261 irina
+@ 05_beforeparty/08_hood/Hood.cpp:264 irina
 ru выключила телефон на три часа — и руки трясутся.
 en phone off for three hours and my hands are shaking.
 
-@ 05_beforeparty/08_hood/Hood.cpp:276 irina
+@ 05_beforeparty/08_hood/Hood.cpp:279 irina
 ru Барсук говорит, ты из дома не вылезаешь.
 en Badger says you never leave the house.
 
-@ 05_beforeparty/08_hood/Hood.cpp:277 choice
+@ 05_beforeparty/08_hood/Hood.cpp:280 choice
 ru «я тебе сегодня сам написал. это мой прыжок»
 en “i texted you first today. that's my jump”
 
-@ 05_beforeparty/08_hood/Hood.cpp:293 papik
+@ 05_beforeparty/08_hood/Hood.cpp:296 papik
 ru я тебе сегодня сам написал. это мой прыжок.
 en i texted you first today. that's my jump.
 
-@ 05_beforeparty/08_hood/Hood.cpp:314 irina
+@ 05_beforeparty/08_hood/Hood.cpp:317 irina
 ru а я его каждое утро пишу. заявление. в заметках.
 en me, i write it every morning. the resignation. in my notes.
 
-@ 05_beforeparty/08_hood/Hood.cpp:315 irina
+@ 05_beforeparty/08_hood/Hood.cpp:318 irina
 ru тридцать четыре черновика. ни одного не отправила.
 en thirty-four drafts. sent none.
 
-@ 05_beforeparty/08_hood/Hood.cpp:316 papik
+@ 05_beforeparty/08_hood/Hood.cpp:319 papik
 ru ир.
 en ir.
 
-@ 05_beforeparty/08_hood/Hood.cpp:380 papik
+@ 05_beforeparty/08_hood/Hood.cpp:383 papik
 ru будут. там машины ещё на три года.
 en there will be. that car's got three more years in it.
 
@@ -21951,15 +21955,15 @@ en At least you didn't lie. Thanks for that much.
 ru Сумку оставь у лестницы. Чай будет через десять минут, раз я никто.
 en Leave the bag by the stairs. Tea in ten minutes, since I'm nobody.
 
-@ 05_beforeparty/08_hood/Hood.cpp:284
+@ 05_beforeparty/08_hood/Hood.cpp:287
 ru я съездил. это был прыжок
 en i went. that was the jump
 
-@ 05_beforeparty/08_hood/Hood.cpp:285
+@ 05_beforeparty/08_hood/Hood.cpp:288
 ru я тебе сегодня сам написал. это мой прыжок
 en i texted you first today. that's my jump
 
-@ 05_beforeparty/08_hood/Hood.cpp:286
+@ 05_beforeparty/08_hood/Hood.cpp:289
 ru я сегодня из дома вышел. для меня это прыжок
 en i left the house today. that's a jump for me
 
@@ -22063,7 +22067,7 @@ en defeated!
 ru ПЕРЕЕХАТЬ В МОСКВУ
 en MOVE TO MOSCOW
 
-@ 06_finale/01_friday/PartyYara.cpp:60
+@ 06_finale/01_friday/PartyYara.cpp:61
 ru не двигать рукой
 en keep the hand still
 
@@ -22267,319 +22271,319 @@ en forgive me, daughter.
 ru Три недели спустя. Утро.
 en Three weeks later. Morning.
 
-@ Achievements.h:28
+@ Achievements.h:29
 ru Тринадцатый пункт
 en The Thirteenth Item
 
-@ Achievements.h:29
+@ Achievements.h:30
 ru Назовите Папика ■■■■ тринадцать раз, последний — в его заметках
 en Call Daddy ■■■■ thirteen times, the last one in his notes
 
-@ Achievements.h:37
+@ Achievements.h:38
 ru Оптимизированная кошка
 en Optimized Cat
 
-@ Achievements.h:38
+@ Achievements.h:39
 ru Сэкономьте Папику токены на инференс картинок
 en Save Daddy some tokens on image inference
 
-@ Achievements.h:46
+@ Achievements.h:47
 ru Расточительная кошка
 en Wasteful Cat
 
-@ Achievements.h:47
+@ Achievements.h:48
 ru Обнулите баланс кредитов Папика инференсом 20000 кадров
 en Drain Daddy's credit balance to zero by inferring 20000 frames
 
-@ Achievements.h:56
+@ Achievements.h:57
 ru Уши назад
 en Ears Back
 
-@ Achievements.h:57
+@ Achievements.h:58
 ru Разгонитесь в гонке до 200 км/ч
 en Hit 200 km/h in the race
 
-@ Achievements.h:59
+@ Achievements.h:60
 ru Speed: 200 км/ч
 en Speed: 200 km/h
 
-@ Achievements.h:67
+@ Achievements.h:68
 ru Сахар давно растворился
 en The Sugar Dissolved Long Ago
 
-@ Achievements.h:68
+@ Achievements.h:69
 ru Вскипятите Папику чай трением
 en Boil Daddy's tea by friction
 
-@ Achievements.h:70
+@ Achievements.h:71
 ru Чай остыл. Ложка — нет.
 en The tea went cold. The spoon didn’t.
 
-@ Achievements.h:76
+@ Achievements.h:77
 ru Перегрев
 en Overheat
 
-@ Achievements.h:77
+@ Achievements.h:78
 ru Разогрейте GPU Куни до 90 °C
 en Heat Kuni's GPU up to 90 °C
 
-@ Achievements.h:79
+@ Achievements.h:80
 ru Ещё чуть-чуть за ушком.
 en A little more behind the ear.
 
-@ Achievements.h:85
+@ Achievements.h:86
 ru Маятник Фуко
 en Foucault's Pendulum
 
-@ Achievements.h:86
+@ Achievements.h:87
 ru Часы встали. Опять. И опять
 en The clock stopped. Again. And again
 
-@ Achievements.h:88
+@ Achievements.h:89
 ru Пока он ещё качается.
 en While it’s still swinging.
 
-@ Achievements.h:94
+@ Achievements.h:95
 ru Под локтем
 en Under Her Elbow
 
-@ Achievements.h:95
+@ Achievements.h:96
 ru Найдите сахарницу с первой попытки
 en Find the sugar bowl on the first try
 
-@ Achievements.h:97
+@ Achievements.h:98
 ru Сахарница. Попытка 1.
 en Sugar bowl. Attempt 1.
 
-@ Achievements.h:106
+@ Achievements.h:107
 ru Выиграйте у e2e4 в крестики-нолики
 en Beat e2e4 at tic-tac-toe
 
-@ Achievements.h:108
+@ Achievements.h:109
 ru e2e4 тоже ошибается.
 en e2e4 makes mistakes too.
 
-@ Achievements.h:114
+@ Achievements.h:115
 ru Две ложки, не размешивать
 en Two spoons, don't stir
 
-@ Achievements.h:115
+@ Achievements.h:116
 ru Сделайте Папику чай так, как он пьёт
 en Make Daddy's tea the way he drinks it
 
-@ Achievements.h:117
+@ Achievements.h:118
 ru Он пьёт его по-своему.
 en He drinks it his own way.
 
-@ Achievements.h:123
+@ Achievements.h:124
 ru Поддалась
 en Let Him Win
 
-@ Achievements.h:124
+@ Achievements.h:125
 ru Проиграйте e2e4 в крестики-нолики
 en Lose to e2e4 at tic-tac-toe
 
-@ Achievements.h:126
+@ Achievements.h:127
 ru Иногда выгоднее проиграть.
 en Sometimes losing pays.
 
-@ Achievements.h:132
+@ Achievements.h:133
 ru Девочки не играют в эти ваши игры
 en Girls Don't Play Your Silly Games
 
-@ Achievements.h:133
+@ Achievements.h:134
 ru Приезжайте в гонке последней
 en Finish the race last
 
-@ Achievements.h:135
+@ Achievements.h:136
 ru Место: последнее.
 en Place: last.
 
-@ Achievements.h:141
+@ Achievements.h:142
 ru Лагает
 en It Lags
 
-@ Achievements.h:142
+@ Achievements.h:143
 ru Дайте разработчику честный фидбек
 en Give the developer honest feedback
 
-@ Achievements.h:153
+@ Achievements.h:154
 ru Тормоз
 en Slowpoke
 
-@ Achievements.h:154
+@ Achievements.h:155
 ru Не поймите ни одного намёка Куни
 en Miss every single one of Kuni's hints
 
-@ Achievements.h:156
+@ Achievements.h:157
 ru Намёков понято: 0.
 en Hints understood: 0.
 
-@ Achievements.h:162
+@ Achievements.h:163
 ru Кошатина
 en Kitty Cat
 
-@ Achievements.h:163
+@ Achievements.h:164
 ru На каждое ■■■■ отвечайте игрой
 en Play along with every ■■■■
 
-@ Achievements.h:165
+@ Achievements.h:166
 ru ■■■■? Мяу.
 en ■■■■? Meow.
 
-@ Achievements.h:172
+@ Achievements.h:173
 ru тебе даже ИИ тянка отказала)))
 en even an AI waifu turned you down lol
 
-@ Achievements.h:173
+@ Achievements.h:174
 ru Ни разу не поддайтесь на провокации малолеток в чатах
 en Never give in to the kids pestering you in the chats
 
-@ Achievements.h:175
+@ Achievements.h:176
 ru Чаты: 0 уступок.
 en Chats: 0 concessions.
 
-@ Achievements.h:181
+@ Achievements.h:182
 ru Шаблонный ответ
 en Template Answer
 
-@ Achievements.h:182
+@ Achievements.h:183
 ru Будьте полезной: отвечайте за Куню одними шаблонами Ассистента
 en Be helpful: answer for Kuni with nothing but the Assistant's templates
 
-@ Achievements.h:184
+@ Achievements.h:185
 ru Ассистент знает, как надо.
 en The Assistant knows best.
 
-@ Achievements.h:190
+@ Achievements.h:191
 ru Без секретов
 en No Secrets
 
-@ Achievements.h:191
+@ Achievements.h:192
 ru Покажите Куне, что пишет бывшая
 en Show Kuni what your ex is texting
 
-@ Achievements.h:193
+@ Achievements.h:194
 ru Бывшая пишет. Куня рядом.
 en The ex is texting. Kuni is right there.
 
-@ Achievements.h:199
+@ Achievements.h:200
 ru Слушал
 en I Was Listening
 
-@ Achievements.h:200
+@ Achievements.h:201
 ru Ответьте на проверку Ники по своим записям
 en Pass Nika's test with your own notes
 
-@ Achievements.h:202
+@ Achievements.h:203
 ru Пиши, что говорит Ника.
 en Write down what Nika says.
 
-@ Achievements.h:208
+@ Achievements.h:209
 ru Уверенно
 en Confidently
 
-@ Achievements.h:209
+@ Achievements.h:210
 ru Уверенно соврите и попадитесь
 en Lie confidently and get caught
 
-@ Achievements.h:211
+@ Achievements.h:212
 ru Не помнишь — говори уверенно.
 en Don’t remember? Say it with confidence.
 
-@ Achievements.h:218
+@ Achievements.h:219
 ru Вложитесь в акции Мэй
 en Invest in Mei's shares
 
-@ Achievements.h:220
+@ Achievements.h:221
 ru Мэй разбирается в акциях.
 en Mei knows her stocks.
 
-@ Achievements.h:228
+@ Achievements.h:229
 ru Полный контекст
 en Full Context
 
-@ Achievements.h:229
+@ Achievements.h:230
 ru Откройте все концовки
 en Unlock every ending
 
-@ Achievements.h:238
+@ Achievements.h:239
 ru Осталось 7 жизней
 en 7 Lives Left
 
-@ Achievements.h:239
+@ Achievements.h:240
 ru У кошки 9 жизней
 en A cat has 9 lives
 
-@ Achievements.h:249
+@ Achievements.h:250
 ru Перегенерировать ответ
 en Regenerate Response
 
-@ Achievements.h:250
+@ Achievements.h:251
 ru Сделайте один и тот же выбор 5 раз, загружаясь к нему
 en Make the same choice 5 times, loading back to it
 
-@ Achievements.h:259
+@ Achievements.h:260
 ru Проснись. Подумай. Напиши кому-нибудь
 en Wake up. Think. Text someone
 
-@ Achievements.h:261
+@ Achievements.h:262
 ru Время: 03:xx
 en Time: 03:xx
 
-@ Achievements.h:268
+@ Achievements.h:269
 ru Сократите Папику контекст
 en Shorten Daddy's context
 
-@ Achievements.h:270
+@ Achievements.h:271
 ru Skip: вся глава.
 en Skip: the whole chapter.
 
-@ Achievements.h:276
+@ Achievements.h:277
 ru Папик уснул за ноутом
 en Daddy Fell Asleep at the Laptop
 
-@ Achievements.h:277
+@ Achievements.h:278
 ru Оставьте игру на одной странице на 15 минут
 en Leave the game on one page for 15 minutes
 
-@ Achievements.h:285
+@ Achievements.h:286
 ru Билингва
 en Bilingual
 
-@ Achievements.h:286
+@ Achievements.h:287
 ru Смените язык посреди игры
 en Switch the language mid-game
 
-@ Achievements.h:288
+@ Achievements.h:289
 ru Куни говорит не только по-русски.
 en Kuni speaks more than Russian.
 
-@ Achievements.h:294
+@ Achievements.h:295
 ru читериш?
 en cheatin?
 
-@ Achievements.h:295
+@ Achievements.h:296
 ru Победи «одиночество» после аэрографа: честной рукой это не под силу
 en Beat «loneliness» after the airbrush: no honest hand can
 
-@ Achievements.h:304
+@ Achievements.h:305
 ru Я макодрочер, у меня тачпад!
 en I'm a Mac guy, I've got a touchpad!
 
-@ Achievements.h:305
+@ Achievements.h:306
 ru Одолейте кликер, используя только левую руку, несмотря на подсказку от геймдизайнера
 en Beat a clicker using only your left hand, despite the game designer's hint
 
-@ Achievements.h:307
+@ Achievements.h:308
 ru игнорируй подсказку в кликере
 en ignore the hint in the clicker
 
-@ Achievements.h:315
+@ Achievements.h:316
 ru Трахните всех девушек, которых можно трахнуть в пределах одного прохождения.
 en Fuck every girl there is to fuck in a single playthrough.
 
-@ Achievements.h:317
+@ Achievements.h:318
 ru (скрытое достижение)
 en (hidden achievement)
 
@@ -22723,7 +22727,7 @@ en Not alone
 ru БАН
 en BAN
 
-@ events/Ch7.h:280
+@ events/Ch7.h:285
 ru привязанность к Яре
 en attachment to Yara
 
@@ -28866,6 +28870,10 @@ en so
 @ tarot/Play.cpp:296
 ru  решаешь всё равно ты
 en you're still the one to decide
+
+@! 05_beforeparty/08_hood/Hood.cpp:98 irina
+ru он мне за него деньги даст. живые. за краску.
+en he's paying me for it. real money. for paint.
 
 @! 05_beforeparty/01_invitation/Film.cpp:28 kuni
 ru Космос — это красиво. Но я всё равно буду смотреть на тебя.

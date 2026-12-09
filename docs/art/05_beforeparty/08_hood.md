@@ -32,6 +32,7 @@
 - define IRL7: New panel for the same anime manga, in the same cold digital anime style as the prologue reference images (clean line art, cool desaturated real-world palette, ordinary modern Russian flat, no candles, no mansion).
 - define PAPIK_OUT: the young man from the reference (real-life version, going out; NO glasses): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie over a white tank top, dark grey jeans, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
 - define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
+- define KSHIRT: she wears only his oversized men's black button-up shirt, far too big, buttoned up, sleeves hanging past her hands, hem at mid-thigh, bare legs, barefoot, modest; no maid dress, no apron, no headband
 
 ## Дома: собирается (ср, мир Куни)
 
@@ -478,6 +479,77 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - refs: docs/locations/mansion/bathroom.webp docs/characters/owner/papik-dream-full.png
 - prompt: New panel for the same anime manga. {STYLE} Close-up at NIGHT in the same old-fashioned bathroom of the mansion as in the first image (marble, brass tap), candle-warm light, seen from his eyes: his two male hands (black shirt sleeves rolled up, the silver watch on his LEFT wrist, the thin gold bracelet on his RIGHT wrist), palms DOWN, rubbing each other under the running brass tap over a white basin, irregular dried smudges and specks of dark-cherry car paint on his knuckles and fingertips and a dark line of paint in the creases at the nail edges (unpainted short male nails, NOT nail polish, NOT a manicure), the water running pinkish-red into the drain, a cake of soap. {HANDS} {NOTEXT}
 - time: night
+
+### sink_kuni_door
+Та же ночь, та же ванная: Куня заглядывает в дверь, пока он отмывает руки. Ночь, она для себя — в его рубашке
+(`docs/characters/kuni/README.md`, «Одежда по сценам»).
+- purpose: «ну чё, смывается?» — она заглядывает к нему в ванную ночью (автор, 2026-12-09)
+- needs: sink_hands
+- gen: ref, 1216x832
+- world: house
+- time: night
+- refs: docs/locations/mansion/bathroom.webp sink_hands docs/characters/kuni/kuni-shirt.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} NIGHT in the same old-fashioned marble bathroom of the mansion as in the first image, candle-warm light from the brass wall sconces, the window dark. Seen from where he stands at the basin (the basin, the mirror and the tap are BEHIND the camera and NOT in the frame): a closer medium shot of the bathroom doorway only, the tall panelled door swung open, the dark corridor behind it, a strip of marble wall with one brass candle sconce on the left. The petite catgirl of the third image (fourth for the face): long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; {KSHIRT}; she leans her shoulder on the door frame and peeks in, holding the frame with one hand, her head tilted, her cat ears up and turned forward, a small curious teasing smile with the little fang, looking at the viewer (at him by the basin). Her tail curls around the door frame. She is close and large: from the knees up, filling the right two thirds of the frame height, her face in the upper part of the frame; the left third is the quiet marble wall with the sconce. Exactly one person, no man in the frame. {HANDS} {NOTEXT}
+- shows: Куня в его рубашке заглядывает в ванную, ночь
+- kuni: 0.81 0.25
+
+### sink_kuni_door_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit sink_kuni_door
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the bathroom, the light.
+- kuni: 0.81 0.25
+
+### sink_shirt
+Он у раковины боком, мокрые руки в краске, оттягивает рубашку и показывает ей отпечаток Иры.
+- purpose: «прикинь, Ира на рубашке мне след оставила!»
+- needs: sink_kuni_door
+- gen: ref, 1216x832
+- world: house
+- time: night
+- refs: sink_hands docs/locations/mansion/bathroom.webp docs/characters/owner/papik-dream-full.png handprint
+- prompt: New panel for the same anime manga. {STYLE} The same marble bathroom of the mansion at NIGHT as in the first two images, candle-warm light, the brass tap still running into the white basin in the LEFT foreground, the gilded mirror on the wall behind it. There is exactly ONE basin in the room, only that one; behind him plain marble wall. {PAPIK} (third image), medium shot from the waist up, stands at the basin, his body and his head turned to the RIGHT of the frame, looking at the open bathroom door at the right edge (where she stands, out of the frame); with his wet left hand (the silver watch on the LEFT wrist, paint specks on the knuckles) he pulls the black shirt away from his chest to show the big glossy dark-cherry handprint on it (the same handprint as in the fourth image), grinning half indignant, half proud, eyebrows up, telling her about it. Water drips from his fingers. Exactly one person, nobody else in the frame. {HANDS} {NOTEXT}
+- shows: вишнёвый отпечаток на его рубашке; он рассказывает ей
+- papik: 0.68 0.18
+
+### sink_kuni_smile
+- purpose: «ну и славно. такие вещи не отстирываются.» — её тёплая реакция, крупнее
+- needs: sink_shirt
+- gen: edit sink_kuni_door
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} The same girl in the same doorway, the same shirt and light; only her face and head change: she rests her temple on the door frame, her eyes softly half closed, a warm gentle smile, a light blush, her ears relaxed. Nothing else changes. {HANDS} {NOTEXT}
+- shows: Куня тепло улыбается, прислонившись виском к косяку
+- kuni: 0.82 0.20
+
+### sink_kuni_smile_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit sink_kuni_smile
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the bathroom, the light.
+- kuni: 0.82 0.20
+
+### sink_kuni_flat
+💀 угасает (`fading(L)`): на смене и ночью — в форме, стоит прямо, руки сложены, вежливое пустое лицо.
+- purpose: «чем могу помочь?» / «отстирается. утром скажите — закажу новую.» — сервис вместо тепла (от Куни, 2026-12-09)
+- needs: sink_hands
+- gen: ref, 1216x832
+- world: house
+- time: night
+- refs: sink_kuni_door docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} The same marble bathroom at NIGHT, the same half-open door on the RIGHT and the same camera and candle light as in the first image. {KUNI} (second image for the uniform, third for the face) stands upright in the doorway, NOT leaning, her hands folded in front of the white apron, like a servant waiting for an order; a polite, empty, flat face, no smile, her cat ears lowered to the sides, her tail hanging straight down. She looks at the viewer. Only her, from the knees up, in the right half of the frame; the left half is the quiet bathroom wall with the brass sconce. Exactly one person, no man in the frame. {HANDS} {NOTEXT}
+- shows: Куня в форме в дверях, руки сложены, пустое лицо
+- kuni: 0.83 0.25
+
+### sink_kuni_flat_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit sink_kuni_flat
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the bathroom, the light.
+- kuni: 0.83 0.25
 
 ### home_desk_e1
 Основа: гостиная особняка ночью; от неё `phone_night` (здесь); тот же кадр — `09_parents/home_desk`.

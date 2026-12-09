@@ -12719,6 +12719,26 @@ en Won't come off.
 ru Ну и пусть.
 en Fine by me.
 
+@ 05_beforeparty/08_hood/Hood.cpp:417 kuni
+ru ну чё, смывается?
+en so, does it wash off?
+
+@ 05_beforeparty/08_hood/Hood.cpp:418 papik
+ru отстирываю руки.
+en washing my hands.
+
+@ 05_beforeparty/08_hood/Hood.cpp:422 papik
+ru прикинь, Ира на рубашке мне след оставила!
+en can you believe it, Ira left a mark on my shirt!
+
+@ 05_beforeparty/08_hood/Hood.cpp:424 kuni
+ru ну и славно.
+en good.
+
+@ 05_beforeparty/08_hood/Hood.cpp:425 kuni
+ru такие вещи не отстирываются.
+en some things aren't meant to wash off.
+
 @ 05_beforeparty/08_hood/Hood.cpp:413
 ru докрасили с Ирой
 en finished it with Ira
@@ -20414,6 +20434,18 @@ en ir.
 @ 05_beforeparty/08_hood/Hood.cpp:383 papik
 ru будут. там машины ещё на три года.
 en there will be. that car's got three more years in it.
+
+@ 05_beforeparty/08_hood/Hood.cpp:417 kuni
+ru чем могу помочь?
+en how may I help?
+
+@ 05_beforeparty/08_hood/Hood.cpp:424 kuni
+ru отстирается.
+en it'll wash out.
+
+@ 05_beforeparty/08_hood/Hood.cpp:425 kuni
+ru утром скажите — закажу новую.
+en tell me in the morning — I'll order a new one.
 
 @ 01_meeting/06_interlude2/Interlude2.cpp:55
 ru Ранее. Куня спросила, что отвечать deleter'у на «умри».

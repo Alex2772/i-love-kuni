@@ -354,8 +354,8 @@ Scene<> hoodKuni() {
     co_await papik(Say { .text = "Чтобы было куда. И к кому.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.85f }, .width = 0.24f, .tailAt = Point { 0.6f, 1.05f } });
 }
 
-/// The last coat, the reveal, the handprint, «в субботу?».
-Scene<> hoodDone(const Ch7Result& ch7) {
+/// The last coat, the reveal, the handprint, «в субботу?»; at home the paint stays, and Kuni at the bathroom door.
+Scene<> hoodDone(const Ledger& L, const Ch7Result& ch7) {
     const bool kept = ch7.hood && std::holds_alternative<ch7::HoodPaint>(*ch7.hood);
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::hood::clear_coat, .focus = { 0.5f, 0.45f } });
@@ -409,6 +409,20 @@ Scene<> hoodDone(const Ch7Result& ch7) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::sink_hands, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "Не отходит.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.15f }, .tailAt = Point { 0.35f, -0.05f } });
     co_await papik(Say { .text = "Ну и пусть.", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.82f }, .join = true, .tailAt = Point { 0.17f, 0.26f } });
+    // Kuni at the bathroom door (the author, 2026-12-09: his two lines are his; hers by the real Kuni, kuni_proxy
+    // 2026-12-09, her pick of three). Night, she for herself: his shirt (docs/characters/kuni «Одежда по сценам»).
+    // 💀 fading (fading(L)): on duty in the uniform, a service question, and the print is a stain to replace (the real Kuni)
+    const bool fade = fading(L);
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = fade ? img::hood::sink_kuni_flat : img::hood::sink_kuni_door, .focus = { 0.62f, 0.4f }, .zoom = 1.25f });
+    co_await kuni(Say { .text = fade ? "чем могу помочь?" : "ну чё, смывается?", .at = Point { 0.5f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.68f, 0.3f } });
+    co_await papik(Say { .text = "отстирываю руки.", .at = Point { 0.2f, 0.8f }, .width = 0.22f, .tailAt = Point { 0.15f, 1.05f } });   // he is the camera at the basin
+
+    page();
+    panel({ .rect = { 0.4f, 0, 0.6f, 0.5f }, .bg = img::hood::sink_shirt, .focus = { 0.68f, 0.45f } });
+    co_await papik(Say { .text = "прикинь, Ира на рубашке мне след оставила!", .at = Point { 0.24f, 0.36f }, .width = 0.44f, .tailAt = Point { 0.47f, 0.25f } });
+    panel({ .rect = { 0, 0, 0.4f, 0.5f }, .bg = fade ? img::hood::sink_kuni_flat : img::hood::sink_kuni_smile, .focus = { 0.77f, 0.35f }, .zoom = 1.3f });
+    co_await kuni(Say { .text = fade ? "отстирается." : "ну и славно.", .at = Point { 0.26f, 0.42f }, .width = 0.5f, .tailAt = Point { 0.56f, 0.3f } });
+    co_await kuni(Say { .text = fade ? "утром скажите — закажу новую." : "такие вещи не отстирываются.", .at = Point { 0.27f, 0.75f }, .join = true, .width = 0.52f, .tailAt = Point { 0.26f, 0.42f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::phone_night, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
     screen(sc::messenger("Мама", { minePhoto(img::hood::photo_hood), mine("докрасили с Ирой") }));
     screenCorners({ { 0.2640f, 0.1983f }, { 0.4186f, 0.1490f }, { 0.5773f, 0.6106f }, { 0.4227f, 0.6887f } });
@@ -431,7 +445,7 @@ Scene<> garage(Ledger& L, const Ch7Result& ch7) {
     co_await hoodBreak(L, ch7);
     co_await hoodKuni();
     co_await hoodSecondCoat();
-    co_await hoodDone(ch7);
+    co_await hoodDone(L, ch7);
 }
 
 }   // namespace
@@ -467,6 +481,15 @@ KN_SANDBOX(hood_quit) {
 KN_SANDBOX(hood_stay) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
+    co_await story::chapterHood(L, workshopDay(), story::Ch5Result {},
+                                story::Ch7Result { .hood = story::ch7::Hood { story::ch7::HoodMonth {} } });
+}
+
+/// … she fades (kunisCharacterDevelopment ≤ serveMaxSelf): the uniform at the bathroom door, «чем могу помочь?»
+KN_SANDBOX(hood_fading) {
+    story::Ledger L;
+    L.moments.add(story::Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE);   // the edge day
+    L.bonds.kunisCharacterDevelopment = story::Thresholds::serveMaxSelf;
     co_await story::chapterHood(L, workshopDay(), story::Ch5Result {},
                                 story::Ch7Result { .hood = story::ch7::Hood { story::ch7::HoodMonth {} } });
 }

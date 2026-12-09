@@ -52,6 +52,13 @@ KN_IMAGE(handprint_close);     // her grin up close: «не отстираетс
 KN_IMAGE(gun_wash);            // she rinses the gun, he wipes his hands: «сутки не трогать»
 KN_IMAGE(lock_up);             // the shutter's padlock at night: «в субботу?»
 KN_IMAGE(sink_hands);          // at home, the water runs pink
+KN_IMAGE(sink_kuni_door);      // Kuni in his shirt peeks into the bathroom: «ну чё, смывается?»
+KN_IMAGE(sink_kuni_door_pink); // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(sink_shirt);          // he shows her Irina's handprint on his shirt
+KN_IMAGE(sink_kuni_smile);     // her warm smile against the door frame
+KN_IMAGE(sink_kuni_smile_pink); // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(sink_kuni_flat);      // 💀 fading: in the uniform, hands folded, an empty polite face
+KN_IMAGE(sink_kuni_flat_pink); // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(phone_night);         // the hood's photo to mum, cherry on his fingers
 
 // his photos in the chats (kn::minePhoto)

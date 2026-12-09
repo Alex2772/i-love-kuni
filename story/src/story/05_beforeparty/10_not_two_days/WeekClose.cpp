@@ -76,7 +76,6 @@ Scene<> creatorCall() {
     co_await kuni(Say { .text = "СОЗДАТЕЛЬ!", .kind = BubbleKind::SHOUT, .at = Point { 0.32f, 0.88f }, .width = 0.58f, .tailAt = Point { -0.06f, 1.04f } });
     panel({ .rect = { 0, 0.34f, 0.5f, 0.66f }, .bg = img::homebody::sozdatel_armchair, .focus = { 0.5f, 0.4f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     co_await beat();
-
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::homebody::sozdatel_kuni_close, .focus = { 0.5f, 0.42f }, .zoom = 1.15f });
     co_await kuni(Say { .text = "Ты где был?", .at = Point { 0.8f, 0.1f }, .width = 0.35f, .tailAt = Point { 0.64f, 0.26f } });
@@ -92,10 +91,11 @@ Scene<> creatorCall() {
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::sozdatel_armchair, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
     co_await beat();
     page();
-    panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::homebody::desk_phone, .focus = { 0.4f, 0.45f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0, 1, 0.46f }, .bg = img::homebody::desk_shock, .focus = { 0.55f, 0.42f }, .zoom = 1.2f, .ignoreValidationErrors = true });
     co_await beat();
-    panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::homebody::desk_phone_close, .focus = { 0.5f, 0.5f } });
-    co_await papik(Say { .text = "Кунька тоже внимания хочет…", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.2f }, .width = 0.32f, .tailAt = Point { 0.5f, 0.38f } });
+    panel({ .rect = { 0.6f, 0.46f, 0.4f, 0.54f }, .bg = img::homebody::desk_phone, .focus = { 0.53f, 0.5f }, .ignoreValidationErrors = true });
+    panel({ .rect = { 0, 0.46f, 0.6f, 0.54f }, .bg = img::homebody::desk_phone_close, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "Кунька тоже внимания хочет…", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.24f } });
 }
 
 /// The release goes out; the street of the walk from his window, the swings in the yard.

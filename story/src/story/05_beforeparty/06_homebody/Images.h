@@ -22,6 +22,7 @@ KN_IMAGE(sozdatel_kuni_close);   // Kuni in the doorway, closer: «Ты где �
 KN_IMAGE(sozdatel_kuni_close_pink);
 KN_IMAGE(sozdatel_worked);   // «работал.»: seated, eyes away
 KN_IMAGE(sozdatel_guilty);   // «…да.»: seated, a guilty glance
+KN_IMAGE(desk_shock);   // back in his chair, the same shock as in the armchair
 KN_IMAGE(desk_phone);   // back at his desk after «СОЗДАТЕЛЬ!», the phone in his hands
 KN_IMAGE(desk_phone_close);   // closer: «Кунька тоже внимания хочет…»
 KN_IMAGE(desk_noodles);

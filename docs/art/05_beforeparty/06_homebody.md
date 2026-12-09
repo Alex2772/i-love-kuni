@@ -258,29 +258,41 @@
 - avoid: 0.41 0.29 0.20 0.26
 - papik: 0.51 0.42
 
+### desk_shock
+После немой паузы в кресле (`sozdatel_armchair`) — обратно в IRL: тот же ошарашенный он, та же поза и тот же поворот головы, но в его комнате, в синем игровом кресле (автор: «IRL папик сидит в таком же ахуе, как и его грёзная версия, а то переход слишком сильный»). Edit от самого `sozdatel_armchair` (поза, ракурс и стороны причёски оттуда; от `desk_release_doze`/`sozdatel_irl` gemini дважды зеркалила андеркат). Опорный кадр последней IRL-страницы: `desk_phone` рисуется от него.
+- purpose: мост между мирами: та же поза, тот же шок, другой мир; он ещё не понял, что это было
+- gen: edit sozdatel_armchair
+- refs: sozdatel_irl docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} Keep EXACTLY the camera, the framing, the composition, the man's pose, the head angle and the face expression from the first image: he sits up in a chair, both forearms on the armrests, fingers gripping the armrest ends, legs forward, his face turned a little to the left side of the picture, looking a little to the left of the viewer, completely STUNNED: eyes wide open and round, eyebrows raised HIGH (not frowning, not angry), lips parted, frozen. His head stays at the same place and the same size. Change the world around him into the ordinary modern flat room of the second image: the same window with the golden evening city on the left, plain warm beige walls, cables down the wall, a light wooden computer desk with a monitor (the monitor is switched off: {BLANKSCREEN}), a keyboard and a mug on the right where the old desk was, a light wooden laminate floor, the golden evening sunlight falling through the window. No bookshelves, no candles, no globe, no green lamp, no laptop, no arched window, no rug. The carved armchair becomes the blue gaming office chair of the second image with black armrests and a five-star base on wheels. The man becomes the man of the third (full figure) and fourth (face) images, his real-life look: {IRLFACE}; slim with thin arms, not muscular; white tank top, grey home sweatpants, bare feet, the black headset around his neck; NO black shirt, no trousers, no shoes, no earring. Keep the hair sides EXACTLY as in the first image: the short shaved undercut on the RIGHT side of the picture above the ear there, the long fringe on the LEFT side of the picture. {HANDS} {NOTEXT}
+- shows: он сидит в игровом кресле, ошарашен, смотрит чуть вбок от камеры
+- avoid: 0.47 0.25 0.13 0.19
+- papik: 0.53 0.33
+
 ### desk_phone
-После «Понятно…», перед «…качели»: IRL, он в том же кресле у стола, сел ровно, телефон в обеих руках, смотрит в экран (edit `desk_release_doze`). Мысль «Кунька тоже внимания хочет…».
+После `desk_shock`, перед «…качели»: IRL, он в том же кресле у стола, отпустил подлокотники, сел ровно, телефон в обеих руках, смотрит в экран (edit `desk_shock`: тот же кадр). Мысль «Кунька тоже внимания хочет…» — на `desk_phone_close`.
 - purpose: обратно в его мир; телефон, из которого она кричала; мягкая мысль о ней
-- gen: edit desk_release_doze
+- gen: edit desk_shock
 - refs: docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
 - world: irl
 - time: evening
-- prompt: {EDIT_STYLE} {KAWAII7} The same room, camera, framing and golden evening light. Keep the camera EXACTLY as far away as in the first image: a wide shot of the whole room, the window, the desk with the monitors and the PC tower and the bed all in frame, he stays SMALL in the frame at the same place and the same size as in the first image; do not zoom in. The same man (the second image full figure, the third image face): {IRLFACE}; slim with thin arms, not muscular. He no longer leans back: he sits up in the same blue gaming chair, leaning a little forward, holding his phone in both hands in front of his chest and looking down at its screen, a soft tired fond little smile, eyes open; the headset still around his neck. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} {KAWAII7} The same room, the same camera and framing, the same golden evening light, the same blue gaming chair at the same place. The same man (the second image full figure, the third image face): {IRLFACE}; slim with thin arms, not muscular. A few seconds later: he has let go of the armrests and sits upright in the chair, leaning a little forward, his elbows close to his body, holding his phone in both hands in front of his chest and looking down at its screen, a soft tired fond little smile, eyes open and calm now; the headset still around his neck. His legs stay EXACTLY as in the first image (a natural seated pose, both legs correct, the bare foot on the floor); no twisted or stretched leg. Hair sides exactly as in the first image, do NOT mirror them: the short shaved undercut on the RIGHT side of the picture above the ear there, the long fringe on the LEFT side of the picture. The monitor stays switched off. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
 - shows: он сидит в кресле с телефоном в руках
-- avoid: 0.32 0.30 0.12 0.17
-- papik: 0.38 0.40
+- avoid: 0.46 0.20 0.15 0.19
+- papik: 0.53 0.30
 
 ### desk_phone_close
 Ближе: тот же кадр `desk_phone`, он смотрит в телефон, мягкая усталая улыбка. Мысль «Кунька тоже внимания хочет…» (реакция после сцены: переварить её).
 - purpose: он понял, почему она кричала; тепло к ней
-- gen: closeup desk_phone 0.14 0.14 0.50 0.62
+- gen: closeup desk_phone 0.30 0.15 0.44 0.53
 - refs: docs/characters/owner/papik.png docs/characters/owner/papik-irl-full.png
 - world: irl
 - time: evening
-- prompt: only what is in the first image, nothing new. {IRLFACE}. The same young man in the white tank top sitting in the same blue gaming chair in the golden evening light, the headset around his neck, framed from the waist up, holding his phone in both hands in front of his chest and looking down at its screen with a soft, tired, fond little smile, eyes open and warm. The window with the golden light behind him on the left; the monitor on the right stays blank and dark grey exactly as in the first image, no code, no windows on it. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
+- prompt: only what is in the first image, nothing new. {IRLFACE}. The same young man in the white tank top sitting in the same blue gaming chair in the golden evening light, the headset around his neck, framed from the waist up, holding his phone in both hands in front of his chest and looking down at its screen with a soft, tired, fond little smile, eyes open and warm. The window with the golden light behind him on the left; the monitor on the right stays blank and dark grey exactly as in the first image, no code, no windows on it. Hair sides exactly as in the first image, do NOT mirror them: on the LEFT side of the picture his hair is LONG, the thick fringe hangs down over that temple and eyebrow, and there is NO shaved patch on that side at all; the short shaved undercut is only on the RIGHT side of the picture, above his ear on that side. The gold bracelet on the wrist on the left side of the picture, the silver watch on the wrist on the right side of the picture. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
 - shows: он смотрит в телефон, мягкая улыбка
-- avoid: 0.36 0.26 0.24 0.28
-- papik: 0.47 0.42
+- avoid: 0.37 0.14 0.30 0.29
+- papik: 0.52 0.28
 
 ### desk_noodles
 Понедельник вечером (кто не ездил в Москву): лапша из стаканчика за столом, мониторы, за окном темно.

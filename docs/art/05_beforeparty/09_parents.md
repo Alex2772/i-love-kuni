@@ -59,7 +59,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.55 0.15 0.20 0.45; 0.15 0.20 0.18 0.45
 - time: evening
 
-### podezd
+### podezd_e2
 Он в IRL-образе (правка `podezd_e1`): худи нараспашку, белая майка, джинсы.
 - purpose: новое место (дом родителей) с первого кадра; Ирина вживую — в офисном, с коробкой торта
 - gen: edit podezd_e1
@@ -68,6 +68,15 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: {EDIT_STYLE} Redraw only the young man on the left as the real-life version of the same man (the second image for his clothes and body, the third image for his face): {PAPIK_OUT}; the black zip hoodie worn open over the white tank top, black sneakers; his face younger, paler and more tired than in the first image, dark circles under the brown eyes, the same dark chestnut hair with the shaved left side. Keep his place, size, pose (walking up with his hands in his pockets) and direction exactly. Keep Irina, the cake box, the porch, the building, the leaves and the evening light exactly as they are. Exactly one young man. {HANDS} {NOTEXT}
 - avoid: 0.55 0.15 0.20 0.45; 0.15 0.20 0.18 0.45
 - time: evening
+
+### podezd
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: новое место (дом родителей) с первого кадра; Ирина вживую — в офисном, с коробкой торта
+- world: irl
+- avoid: 0.55 0.15 0.20 0.45; 0.15 0.20 0.18 0.45
+- time: evening
+- gen: edit podezd_e2
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### irina_look
 - purpose: её лицо: «ну чё, живой? похудел, по роже видно»
@@ -171,13 +180,22 @@ Gemini андеркат не переворачивает (два прохода
 - avoid: 0.10 0.25 0.22 0.40; 0.62 0.25 0.22 0.40
 - time: evening
 
-### papik_table
+### papik_table_e1
 - purpose: его лицо за столом: мамины вопросы бьют в него
 - needs: table
 - gen: closeup table 0.05 0.20 0.40 0.55
 - world: irl
 - prompt: Close-up of the young man of the first image, only what is in it, nothing new: his face and shoulders in the warm lamp light, a fork in his hand, a strained awkward smile, a small drop of sweat at his temple. The real-life version of him: {PAPIK_OUT}; the black zip hoodie worn open over the white tank top, the sleeves pushed up; pale tired face with dark circles under the eyes, exactly as in the first image. {NOTEXT}
 - time: evening
+
+### papik_table
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: его лицо за столом: мамины вопросы бьют в него
+- needs: table
+- world: irl
+- time: evening
+- gen: edit papik_table_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### irina_table
 - purpose: её лицо за столом: смешок старшей сестры
@@ -267,7 +285,7 @@ Gemini андеркат не переворачивает (два прохода
 - avoid: 0.55 0.15 0.20 0.45; 0.10 0.10 0.20 0.45
 - time: evening
 
-### old_room
+### old_room_e2
 Он в IRL-образе (правка `old_room_e1`).
 - needs: table
 - gen: edit old_room_e1
@@ -277,6 +295,16 @@ Gemini андеркат не переворачивает (два прохода
 - purpose: его старая комната у родителей: всё как было, на полке модель американца 60-х с некрашеным капотом
 - avoid: 0.55 0.15 0.20 0.45; 0.10 0.10 0.20 0.45
 - time: evening
+
+### old_room
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- needs: table
+- world: irl
+- purpose: его старая комната у родителей: всё как было, на полке модель американца 60-х с некрашеным капотом
+- avoid: 0.55 0.15 0.20 0.45; 0.10 0.10 0.20 0.45
+- time: evening
+- gen: edit old_room_e2
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### model_close_e1
 - purpose: крупно модель в его руках: кузов покрашен, капот — голый серый пластик, «потом» с детства
@@ -307,7 +335,7 @@ Gemini андеркат не переворачивает (два прохода
 - avoid: 0.20 0.10 0.20 0.40; 0.50 0.10 0.20 0.40
 - time: evening
 
-### sink_dishes
+### sink_dishes_e2
 Он в IRL-образе (правка `sink_dishes_e1`).
 - needs: table
 - gen: edit sink_dishes_e1
@@ -318,7 +346,17 @@ Gemini андеркат не переворачивает (два прохода
 - avoid: 0.20 0.10 0.20 0.40; 0.50 0.10 0.20 0.40
 - time: evening
 
-### balcony_dad
+### sink_dishes
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- needs: table
+- world: irl
+- purpose: после ужина они моют посуду вдвоём: она моет, он вытирает — разговор сестры
+- avoid: 0.20 0.10 0.20 0.40; 0.50 0.10 0.20 0.40
+- time: evening
+- gen: edit sink_dishes_e2
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+
+### balcony_dad_e1
 Застеклённый балкон ночью, оба на внутренней стороне: камера сзади в глубине балкона, они рядом у подоконника остекления,
 смотрят на дом напротив. Он слева (IRL-образ), папа справа строго со спины. Перерисован с нуля (автор 2026-12-09: в
 прежней правке Папик стоял в открытой створке окна, за перилами).
@@ -336,7 +374,19 @@ Gemini андеркат не переворачивает (два прохода
 Разговор на балконе (`parentsBalcony`): все кадры — цепочка от `balcony_dad` (тот же балкон, ночь, тот же свет); папа
 лица не показывает никогда. Его спина — место для баблов.
 
-### balcony_papik
+### balcony_dad
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: застеклённый балкон ночью: папа и он у перил, папа без лица (со спины/руки), стакан чая в подстаканнике
+- needs: sink_dishes
+- world: irl
+- avoid: 0.32 0.20 0.13 0.18; 0.85 0.60 0.13 0.17
+- shows: ночь на балконе (время суток); телефона мамы в кадре нет — папа рассказывает о нём
+- time: night
+- phone: none
+- gen: edit balcony_dad_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+
+### balcony_papik_e1
 Он крупно, кусок `balcony_dad`: усталый профиль, смотрит вправо, на отца за кадром.
 - purpose: его лицо на балконе: отцовские слова бьют в него; основа «?» и немого пика
 - needs: balcony_dad
@@ -345,6 +395,15 @@ Gemini андеркат не переворачивает (два прохода
 - refs: docs/characters/owner/papik.png docs/characters/owner/papik-irl-out.png
 - prompt: the young man in the open black zip hoodie over a white tank top leans with his forearms on the wide window sill of the night balcony, his head turned to the right, a tired pale profile, brown eyes, dark circles under them, the shaved undercut on the left side of his head, a messy fringe; a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist; the glass jars on the shelf of the left wall, the dark closed glazing behind him. Only what is in the first image, nothing new.
 - time: night
+
+### balcony_papik
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: его лицо на балконе: отцовские слова бьют в него; основа «?» и немого пика
+- needs: balcony_dad
+- world: irl
+- time: night
+- gen: edit balcony_papik_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### balcony_dad_back0
 Папина спина крупно, кусок `balcony_dad` (до того, как он отвернулся): место для его баблов, чередуется с кропами `balcony_dad`.
@@ -368,7 +427,7 @@ Gemini андеркат не переворачивает (два прохода
 - time: night
 - phone: none
 
-### balcony_papik_glass
+### balcony_papik_glass_e1
 Он у остекления после папиного поворота, кусок `balcony_dad_turn`: профиль, справа тёмное стекло и край папиного плеча.
 - purpose: его длинные ответы: справа от лица место для баблов (тёмное стекло)
 - needs: balcony_dad_turn
@@ -378,7 +437,16 @@ Gemini андеркат не переворачивает (два прохода
 - prompt: the young man in the open black zip hoodie over a white tank top leans with both hands on the wide window sill of the night balcony, his head turned to the right towards the older man, a tired pale profile, brown eyes, dark circles, the shaved undercut on the left side of his head; a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist; the jars on the shelf of the left wall, the dark closed glazing to his right, at the right edge a part of the older man's checkered shoulder. Only what is in the first image, nothing new.
 - time: night
 
-### balcony_papik_q
+### balcony_papik_glass
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: его длинные ответы: справа от лица место для баблов (тёмное стекло)
+- needs: balcony_dad_turn
+- world: irl
+- time: night
+- gen: edit balcony_papik_glass_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+
+### balcony_papik_q_e1
 Манпу «?» над ним (так. остановись.): не понял, куда отец клонит.
 - purpose: «так. остановись.» — он не понимает, к чему отец; манпу нарисован, не fx
 - needs: balcony_papik
@@ -388,7 +456,16 @@ Gemini андеркат не переворачивает (два прохода
 - prompt: {EDIT_STYLE} Change only this: a big black hand-inked manga question mark symbol floats in the air right above his head, drawn like a mangaka's manpu (thick brush ink, slightly tilted), and his brows lift a little, puzzled, his lips slightly parted: he does not understand what the older man means. His pose, hands, clothes, the sill, the jars, the glazing and the night light stay exactly the same. Exactly one person. No other text, no letters, no speech bubbles, no watermark.
 - time: night
 
-### balcony_papik_lost
+### balcony_papik_q
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: «так. остановись.» — он не понимает, к чему отец; манпу нарисован, не fx
+- needs: balcony_papik
+- world: irl
+- time: night
+- gen: edit balcony_papik_q_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+
+### balcony_papik_lost_e1
 Немой пик после «кому ещё не хватит, сын?»: ответа нет.
 - purpose: пик сцены, крупная немая панель: отец попал, он потерян
 - needs: balcony_papik
@@ -398,7 +475,16 @@ Gemini андеркат не переворачивает (два прохода
 - prompt: {EDIT_STYLE} Change only his face and the mood around him: he has just been hit by the words and is lost — his eyes wide open and unfocused, staring at nothing past the window, small pupils, his lips slightly parted with no words, his shoulders sunk a little lower on the sill; thin vertical manga gloom hatching lines hang in the dark air behind his head. His pose, hands, watch and bracelet, clothes, the sill, the jars, the glazing and the night light stay exactly the same. Exactly one person. {HANDS} {NOTEXT}
 - time: night
 
-### balcony_dad_turn
+### balcony_papik_lost
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: пик сцены, крупная немая панель: отец попал, он потерян
+- needs: balcony_papik
+- world: irl
+- time: night
+- gen: edit balcony_papik_lost_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+
+### balcony_dad_turn_e1
 Папа отворачивается к окну со стаканом чая («ты чё, не мужик, что ли?» → «…мы не вечные, сын.»).
 - purpose: немая панель: отец отвернулся к стеклу, поднял стакан чая; лица нет
 - needs: balcony_dad
@@ -409,6 +495,17 @@ Gemini андеркат не переворачивает (два прохода
 - avoid: 0.32 0.20 0.13 0.18
 - time: night
 - phone: none
+
+### balcony_dad_turn
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: немая панель: отец отвернулся к стеклу, поднял стакан чая; лица нет
+- needs: balcony_dad
+- world: irl
+- avoid: 0.32 0.20 0.13 0.18
+- time: night
+- phone: none
+- gen: edit balcony_dad_turn_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### balcony_thought_kuni
 Его мысль на «по-отцовски отношусь к своим проектам.»: облако мысли с хохочущей Куней, вырезка (альфа) — слой в его
@@ -429,7 +526,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - kuni: 0.45 0.40
 - time: none
 
-### door_container
+### door_container_e1
 - purpose: у двери мамины руки суют ему контейнер с котлетами (лица нет): «звони. и фотку пришли!»
 - needs: hall_slippers
 - gen: edit hall_slippers
@@ -437,13 +534,31 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: {EDIT_STYLE} Change only this: the older woman's hands at the right edge now hold out a plastic food container with cutlets inside instead of the slippers, and he has his shoes on, taking it with both hands, a small embarrassed smile; Irina behind him is putting her grey coat on. The mother's face stays out of the frame. Everything else stays the same. {HANDS} {NOTEXT}
 - time: evening
 
-### street_night
+### door_container
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: у двери мамины руки суют ему контейнер с котлетами (лица нет): «звони. и фотку пришли!»
+- needs: hall_slippers
+- world: irl
+- time: evening
+- gen: edit door_container_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+
+### street_night_e1
 - purpose: у подъезда ночью: Ирина уходит к остановке, «в субботу в гараже. и не «потом»»
 - needs: podezd
 - gen: edit podezd
 - world: irl
 - prompt: {EDIT_STYLE} Change only this: it is later, NIGHT, the sky black-blue, fewer lit windows, the porch lamp on. Irina, now without the cake box, a grey coat buttoned, walks away to the right looking back over her shoulder with a crooked smile and a two-finger salute; he (the only man in the picture, exactly ONE of him, standing where he stood before) holds a plastic food container with cutlets, watching her go; nobody at the door. {HANDS} {NOTEXT}
 - time: night
+
+### street_night
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- purpose: у подъезда ночью: Ирина уходит к остановке, «в субботу в гараже. и не «потом»»
+- needs: podezd
+- world: irl
+- time: night
+- gen: edit street_night_e1
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### home_desk
 Дома ночью он снова в мире Куни (автор 2026-12-08: после встречи с роднёй он возвращается к Куне): гостиная особняка, тот же кадр,

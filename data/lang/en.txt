@@ -33521,12 +33521,12 @@ ru зарплата пятнадцатого. премия. отпуск. ста
 en salary on the fifteenth. bonus. vacation. stability!
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:444 kuni
-ru Наверное, у неё там ливень,
-en Probably it's raining cats and dogs at her place,
+ru С Никой сидит, да? Опять она ему мозг выносит…
+en Hanging out with Nika, huh? She's probably already giving him a headache…
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:445 kuni
-ru а он такси ловит, потому что она сказала «останься».
-en and he's catching a cab because she said "stay".
+ru Тишина в чате, зато ей он весь вечер строчит, ясно.
+en Dead silence in the chat, but he blows up her DMs all evening. Got it.
 
 @ 05_beforeparty/06_homebody/Homebody.cpp:525
 ru барсук — плохое влияние. бегаю за ним)

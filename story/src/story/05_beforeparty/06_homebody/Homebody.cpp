@@ -426,7 +426,7 @@ Scene<> walkStop(const Ask& ask) {
 /// cut into two thoughts. A fading Kuni guesses nothing: only her old «как собака».
 std::array<AStringView, 2> herGuess(const Ask& ask) {
     return match(
-        ask, [](AskNika) { return std::array<AStringView, 2> { "Наверное, у неё там ливень,", "а он такси ловит, потому что она сказала «останься»." }; },
+        ask, [](AskNika) { return std::array<AStringView, 2> { "С Никой сидит, да? Опять она ему мозг выносит…", "Тишина в чате, зато ей он весь вечер строчит, ясно." }; },
         [](AskNikaCalled) { return std::array<AStringView, 2> { "Сказал «не поеду», а сам сидит и думает о ней.", "Я тут, блядь, сижу, а он там в голове с ней тусит." }; },
         [](AskYara) { return std::array<AStringView, 2> { "Стоят там в мастерской, он ей про грунтовку рассказывает, а она ресницами хлопает.", "А я здесь сижу, как дура." }; },
         [](AskHome) { return std::array<AStringView, 2> { "Неделями из дома ни ногой, а сегодня — пропал.", "Совпадение? Да хуй там. Что-то случилось, а он молчит." }; });

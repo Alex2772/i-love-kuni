@@ -32,6 +32,7 @@ KN_IMAGE(coveralls_evening);   // the coveralls over the blouse, «Работа�
 KN_IMAGE(phone_off);           // her thumb switches the work phone off
 KN_IMAGE(hood_evening);        // the hood in primer, both at it (the painting, shared)
 KN_IMAGE(hood_sanding);        // his hands scuff the primer
+KN_IMAGE(hood_irina_point);    // she at the hood, pointing: her lines of the sanding and the tape
 KN_IMAGE(hood_masking);        // the tape along the edge
 KN_IMAGE(paint_pour);          // the cherry paint into the gun
 KN_IMAGE(spraying);            // he sprays, she commands

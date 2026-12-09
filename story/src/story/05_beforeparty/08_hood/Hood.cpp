@@ -155,39 +155,52 @@ Scene<> garageEvening() {
     co_await irina(Say { .text = "я и не ушла. я выключила. это разное.", .at = Point { 0.25f, 0.75f }, .width = 0.4f, .tailAt = Point { 0.45f, 0.45f } });
 }
 
-/// The hood itself, the evening of both branches: sanding, tape, the paint.
+/// The hood itself, the evening of both branches: sanding, tape, the paint. Three pages, every line on a panel with its
+/// speaker (the author, 2026-12-09: on the hands-only `hood_sanding` «ніхуя непонятно, кто говорит», the next page
+/// «перегружена»): her lines on `hood_irina_point` / her crops, his on his crops or past the edge toward him.
 Scene<> hoodPrep(const Ch7Result& ch7) {
     const bool kept = ch7.hood && std::holds_alternative<ch7::HoodPaint>(*ch7.hood);
     page();
-    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::hood::hood_evening, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::hood_evening, .focus = { 0.5f, 0.45f } });
     if (ch7.irinaQuit) {
-        co_await irina(Say { .text = "о. стемнело уже. бак высох — давай твой.", .at = Point { 0.84f, 0.1f }, .width = 0.26f, .tailAt = Point { 0.25f, 0.25f } });
+        co_await irina(Say { .text = "о. стемнело уже. бак высох — давай твой.", .at = Point { 0.675f, 0.175f }, .width = 0.26f, .tailAt = Point { 0.375f, 0.4125f } });
     }
-    co_await irina(Say { .text = "ну. здравствуй, позор.", .at = Point { 0.5f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.27f, 0.3f } });
+    co_await irina(Say { .text = "ну. здравствуй, позор.", .at = Point { 0.45f, 0.275f }, .join = true, .width = 0.2f, .tailAt = Point { 0.3625f, 0.425f } });
     if (kept) {
-        co_await irina(Say { .text = "«давай докрасим», сказал. я запомнила.", .at = Point { 0.13f, 0.85f }, .width = 0.24f, .tailAt = Point { 0.25f, 0.55f } });
+        co_await irina(Say { .text = "«давай докрасим», сказал. я запомнила.", .at = Point { 0.15f, 0.85f }, .width = 0.24f, .tailAt = Point { 0.25f, 0.55f } });
     } else {
         co_await irina(Say { .text = "месяц, между прочим, не прошёл.", .at = Point { 0.13f, 0.85f }, .width = 0.24f, .tailAt = Point { 0.25f, 0.55f } });
     }
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::hood::hood_sanding, .focus = { 0.5f, 0.5f } });
-    co_await irina(Say { .text = "шкуришь, обезжириваешь. потом скотч.", .at = Point { 0.84f, 0.15f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.4f } });   // to her pointing arm on the left: to the right edge it was his (r10 yara reader, 2026-12-07)
-    co_await papik(Say { .text = "ты сказала «потом».", .at = Point { 0.6f, 0.5f }, .tailAt = Point { 0.64f, 0.3f } });   // up into his black shirt, not out of the bottom
-    co_await irina(Say { .text = "по делу можно.", .at = Point { 0.14f, 0.84f }, .tailAt = Point { -0.05f, 0.7f } });
+    // she at the hood, pointing: the order; his hands sand; her face for the answer
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::hood::hood_irina_point, .focus = { 0.5f, 0.5f } });
+    co_await irina(Say { .text = "шкуришь, обезжириваешь. потом скотч.", .at = Point { 0.78f, 0.12f }, .width = 0.4f, .tailAt = Point { 0.57f, 0.29f } });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.25f }, .bg = img::hood::hood_sanding, .focus = { 0.6f, 0.45f }, .zoom = 1.1f });
+    co_await papik(Say { .text = "ты сказала «потом».", .at = Point { 0.7f, 0.2f }, .width = 0.46f, .tailAt = Point { 0.8f, -0.05f } });   // past the top edge to his head
+    panel({ .rect = { 0, 0.75f, 0.5f, 0.25f }, .bg = img::hood::hood_irina_point, .focus = { 0.4f, 0.3f }, .zoom = 2.5f });
+    co_await irina(Say { .text = "по делу можно.", .at = Point { 0.22f, 0.6f }, .width = 0.38f, .tailAt = Point { 0.5f, 0.75f } });
 
+    // the tape: her order, his hands with Yara's words, her doubt, his answer
     page();
-    panel({ .rect = { 0, 0, 1, 0.48f }, .bg = img::hood::hood_masking, .focus = { 0.5f, 0.5f } });
-    co_await irina(Say { .text = "скотч по краю. тяни и прижимай сразу.", .at = Point { 0.84f, 0.14f }, .width = 0.26f, .tailAt = Point { 1.05f, 0.3f } });
-    co_await papik(Say { .text = "«потом поправлю» — потом не поправишь.", .at = Point { 0.5f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.5f, -0.05f } });
+    panel({ .rect = { 0.45f, 0, 0.55f, 0.4f }, .bg = img::hood::hood_irina_point, .focus = { 0.55f, 0.42f }, .zoom = 1.4f });
+    co_await irina(Say { .text = "скотч по краю. тяни и прижимай сразу.", .at = Point { 0.78f, 0.14f }, .width = 0.36f, .tailAt = Point { 0.55f, 0.3f } });
+    panel({ .rect = { 0, 0, 0.45f, 0.4f }, .bg = img::hood::hood_masking, .focus = { 0.62f, 0.45f }, .zoom = 1.3f });
+    co_await papik(Say { .text = "«потом поправлю» — потом не поправишь.", .at = Point { 0.45f, 0.14f }, .width = 0.42f, .tailAt = Point { 0.75f, -0.05f } });   // past the top edge: his arms come from there
     // Yara's words from the paint shop (02_world/04_care/YaraShop.cpp); without the talk at the workshop he never went
     // there with her, and the line is his own (story/tests/story/SideCastDropTest.cpp)
     const bool yaraTaught = ch7.yaraMet();
-    co_await irina(Say { .text = yaraTaught ? "…это тебя Яра так учит?" : "…сам дошёл? не верю.", .at = Point { 0.2f, 0.82f }, .width = 0.3f, .tailAt = Point { -0.05f, 0.7f } });
-    panel({ .rect = { 0.6f, 0.48f, 0.4f, 0.52f }, .bg = img::hood::hood_evening, .focus = { 0.75f, 0.4f }, .zoom = 2.f });
-    co_await papik(Say { .text = yaraTaught ? "Яра." : "сам.", .at = Point { 0.3f, 0.12f }, .tailAt = Point { 0.55f, 0.28f } });
-    panel({ .rect = { 0, 0.48f, 0.6f, 0.52f }, .bg = img::hood::paint_pour, .focus = { 0.58f, 0.45f }, .zoom = 1.2f });
-    co_await irina(Say { .text = "вишня. три месяца банка стояла.", .at = Point { 0.25f, 0.12f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.25f } });
-    co_await papik(Say { .text = "не испортилась?", .at = Point { 0.21f, 0.48f }, .width = 0.26f, .tailAt = Point { -0.05f, 0.6f } });
-    co_await irina(Say { .text = "краска не портится. портятся планы.", .at = Point { 0.2f, 0.85f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.55f } });
+    panel({ .rect = { 0.5f, 0.4f, 0.5f, 0.6f }, .bg = img::hood::hood_evening, .focus = { 0.37f, 0.5f }, .zoom = 2.f });
+    co_await irina(Say { .text = yaraTaught ? "…это тебя Яра так учит?" : "…сам дошёл? не верю.", .at = Point { 0.72f, 0.1f }, .width = 0.44f, .tailAt = Point { 0.5f, 0.24f } });
+    panel({ .rect = { 0, 0.4f, 0.5f, 0.6f }, .bg = img::hood::hood_evening, .focus = { 0.76f, 0.45f }, .zoom = 2.f });
+    co_await papik(Say { .text = yaraTaught ? "Яра." : "сам.", .at = Point { 0.15f, 0.3f }, .tailAt = Point { 0.33f, 0.3f } });
+
+    // the paint: her tin, his question from his crop, her answer close
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::hood::paint_pour, .focus = { 0.5f, 0.5f } });
+    co_await irina(Say { .text = "вишня. три месяца банка стояла.", .at = Point { 0.89f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.73f, 0.3f } });
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::hood::hood_evening, .focus = { 0.75f, 0.4f }, .zoom = 2.05f });
+    co_await papik(Say { .text = "не испортилась?", .at = Point { 0.76f, 0.15f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.33f } });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::hood::paint_pour, .focus = { 0.66f, 0.33f }, .zoom = 2.f });
+    co_await irina(Say { .text = "краска не портится. портятся планы.", .at = Point { 0.2f, 0.84f }, .width = 0.36f, .tailAt = Point { 0.38f, 0.55f } });
 }
 
 /// The first coat: his hands, her commands («ближе к металлу» was Yara's in chapter 6; now it is the sister's).

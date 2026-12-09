@@ -273,6 +273,17 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: New panel for the same anime manga. {STYLE} Close shot from the first image in the same evening lamp light: the grey primed hood surface fills the lower half, his two hands (black shirt sleeves rolled to the elbows, the silver watch on his LEFT wrist, the thin gold bracelet on his RIGHT wrist) rub it with a grey abrasive pad, fine grey dust in the air; from the left her hand in a burnt-orange rolled-up sleeve points with one finger at a spot on the hood. {HANDS} {NOTEXT}
 - time: evening
 
+### hood_irina_point
+Её реплики у капота (шкурка, скотч, «по делу можно»): она в кадре, а не только палец с края `hood_sanding` (автор, 2026-12-09: «ніхуя непонятно, кто говорит»).
+- purpose: она командует подготовкой: стоит у капота и пальцем показывает место; на этой панели говорит она
+- needs: hood_evening
+- gen: ref, 832x1216
+- world: house
+- refs: hood_evening docs/characters/irina/irina-full.png docs/characters/irina/irina-face.png
+- prompt: New panel for the same anime manga. {STYLE} The same workshop, the same evening light as the first image (the narrow windows under the ceiling dark blue, the fluorescent tubes and the warm work lamp), a closer vertical shot: {IRINA} in {IRINA_WORK} stands at the LEFT end of the long grey primed car hood on its metal paint stand, seen from the knees up, her body turned three-quarters towards the viewer, her left hand on her hip, her right arm stretched out, pointing with one index finger down at a spot on the grey hood surface at the right edge of the frame; the cleanly shaved short buzzed LEFT side of her head (above her left ear, on the viewer's right side of her head, the scalp visible, a crisp edge) is clearly visible, all her long hair swept over to her right side into the braid hanging over her right shoulder; her head turned to the viewer (to him, standing where the camera is), her face almost frontal exactly as in the face reference, so the shaved temple is on the viewer's right of her face just like in the face reference; she looks at the viewer, eyebrows slightly raised, a dry bossy half-smile, mouth slightly open as if giving an instruction. Fine grey sanding dust in the lamp light over the hood. Behind her the plastic curtain of the paint corner and the workbench on the left, softly out of focus. Plenty of plain wall and dark ceiling above her head. Only her in the frame, nobody else. {HANDS} {NOTEXT}
+- avoid: 0.33 0.20 0.21 0.20
+- time: evening
+
 ### hood_masking
 - purpose: малярный скотч по кромке: «потом поправлю — потом не поправишь» (слова Яры), он прижимает скотч пальцем
 - needs: hood_sanding

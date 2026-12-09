@@ -38,6 +38,8 @@ EXTRAS_DIR = ROOT / "extras" / "img"   # originals of the censored pictures (too
 SPEC_DIR = ROOT / "art" / "spec"   # specs (prompts) of the game images: kept out of data/, which ships
 SDXL = Path.home() / ".claude" / "skills" / "sdxl" / "generate.py"
 OPENROUTER = Path.home() / ".claude" / "skills" / "openrouter-image" / "generate.py"
+ZIGZAG = ROOT / "tools" / "art" / "zigzag_split.py"   # `gen: split`: the zigzag tear between two pictures
+MUSIC_PY = ROOT / "tools" / "music" / ".venv" / "bin" / "python"   # the venv with numpy (merge_frame.py, zigzag_split.py)
 SDXL_NEGATIVE = "(text:2), (signature:2), raw photo"   # the default of the sdxl skill; `- negative:` adds to it
 # `gen: closeup`: what gemini is told before the picture's own prompt (what is in the piece)
 CLOSEUP = ("The first image is a small piece of a larger picture of the same anime manga, scaled up, so it is blurry and "
@@ -79,6 +81,8 @@ def parse_docs(overrides=None):
                 parse_gen(cur, val, where)
                 if cur.get("source"):
                     cur["source"] = qualify(cur["source"], md)
+                if cur.get("source2"):
+                    cur["source2"] = qualify(cur["source2"], md)
             elif key == "prompt":
                 cur["prompt"] = val
             elif key == "negative":
@@ -189,10 +193,12 @@ def parse_docs(overrides=None):
         img["prompt"] = re.sub(r"\{(\w+)\}", lambda m: defs.get(m.group(1), m.group(0)), img["prompt"])
         if re.search(r"\{\w+\}", img["prompt"]):
             sys.exit(f"{img['doc']}: undefined placeholder in prompt of {img['id']}")
-        if img["gen"] in ("edit", "closeup") and img["source"] not in images:
+        if img["gen"] in ("edit", "closeup", "split") and img["source"] not in images:
             sys.exit(f"{img['doc']}: {img['id']} edits unknown image {img['source']}")
+        if img["gen"] == "split" and img["source2"] not in images:
+            sys.exit(f"{img['doc']}: {img['id']} splits with unknown image {img['source2']}")
         img.setdefault("refs", [])
-        if img["gen"] in ("sdxl", "text") and img["refs"]:
+        if img["gen"] in ("sdxl", "text", "split") and img["refs"]:
             sys.exit(f"{img['doc']}: {img['id']}: `refs` work with `edit` and `ref` only")
         if img["gen"] == "ref" and not img["refs"]:
             sys.exit(f"{img['doc']}: {img['id']}: `gen: ref` needs `- refs: <id> ...`")
@@ -303,6 +309,10 @@ def parse_gen(cur, val, where):
         # `censored`: cut from the black-boxed copy in data/, not the extras/ original (gemini refuses nudity); the prompt
         # says what to draw over the boxes (README «Bikini base, author retouches»)
         cur.update(gen="closeup", source=m.group(1), crop=crop, cutout=False, censored=bool(m.group(6)))
+    elif m := re.match(r"^split\s+([\w/]+)\s+([\w/]+)$", val):
+        # two pictures of one composition in one frame, cut by a jagged zigzag tear (tools/art/zigzag_split.py): the
+        # engine has no zigzag panel border; the left half from the first, the right half from the second
+        cur.update(gen="split", source=m.group(1), source2=m.group(2), cutout=False)
     elif m := re.match(r"^ref( cutout)?,\s*(\d+)x(\d+)$", val):
         cur.update(gen="ref", cutout=bool(m.group(1)), width=int(m.group(2)), height=int(m.group(3)))
     elif m := re.match(r"^text,\s*(\d+)x(\d+)$", val):
@@ -310,7 +320,7 @@ def parse_gen(cur, val, where):
         cur.update(gen="text", cutout=False, width=int(m.group(1)), height=int(m.group(2)))
     else:
         sys.exit(f"{where}: bad gen {val!r} (want `sdxl[ cutout], WxH, seed N`, `edit <id>[ cutout]` "
-                 f"`closeup <id> x y w h`, `ref[ cutout], WxH` or `text, WxH`)")
+                 f"`closeup <id> x y w h`, `split <left id> <right id>`, `ref[ cutout], WxH` or `text, WxH`)")
 
 
 def spec_of(img, images):
@@ -321,8 +331,11 @@ def spec_of(img, images):
         s["censored"] = True
     if img.get("negative"):   # only when set: images without it keep their spec (not stale)
         s["negative"] = img["negative"]
-    if img["gen"] in ("edit", "closeup"):   # an edit is stale when its source changed
+    if img["gen"] in ("edit", "closeup", "split"):   # an edit is stale when its source changed
         s["source_spec"] = spec_of(images[img["source"]], images)
+    if img["gen"] == "split":
+        s["source2"] = img["source2"]
+        s["source2_spec"] = spec_of(images[img["source2"]], images)
     if img.get("refs"):
         # only the ids: a changed reference does not regenerate this image by itself (gemini can't repeat a picture
         # that was picked by hand), `--list` warns about it instead
@@ -457,6 +470,13 @@ def generate(img, images, used, dst=None):
             if res.returncode != 0 or not m:
                 raise RuntimeError(f"sdxl failed for {img['id']}:\n{res.stderr or res.stdout}")
             to_webp(m.group(1), dst, img["cutout"])
+        elif img["gen"] == "split":
+            halves = []
+            for half in (img["source"], img["source2"]):
+                if not path_of(half, used).exists():
+                    generate(images[half], images, used)
+                halves.append(str(original_of(half, used)))
+            subprocess.run([str(MUSIC_PY), str(ZIGZAG), *halves, str(dst)], check=True)
         else:
             # gemini via OpenRouter: the image to edit (if any) goes first, then the references
             inputs = ([img["source"]] if img["gen"] in ("edit", "closeup") else []) + img["refs"]
@@ -683,7 +703,7 @@ def try_path(img_id):
 
 def entry_json(img, images, used):
     raw = img["raw"]
-    refs = img["refs"] if img["gen"] not in ("edit", "closeup") else [img["source"], *img["refs"]]
+    refs = {"edit": [img.get("source")], "closeup": [img.get("source")], "split": [img.get("source"), img.get("source2")]}.get(img["gen"], []) + img["refs"]
     return {
         "id": img["id"],
         "doc": img["doc"],
@@ -761,7 +781,8 @@ def main():
     undocumented = sorted(i for i in used - images.keys() if not i.startswith("03_memory/04_edge/kuni_twin_"))   # made by tools/art/twin.py
     if undocumented:
         sys.exit("KN_IMAGE without a description in docs/art: " + ", ".join(undocumented))
-    sources = {i["source"] for i in images.values() if i["gen"] in ("edit", "closeup")}
+    sources = {i["source"] for i in images.values() if i["gen"] in ("edit", "closeup", "split")}
+    sources |= {i["source2"] for i in images.values() if i["gen"] == "split"}
     sources |= {r for i in images.values() for r in i["refs"]}
     for orphan in sorted(images.keys() - used - sources):
         print(f"warning: {orphan} is neither used by the game nor a source of an edit", file=sys.stderr)

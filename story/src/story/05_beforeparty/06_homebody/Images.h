@@ -13,6 +13,8 @@ KN_IMAGE(desk_day_talk);
 KN_IMAGE(desk_bug);
 KN_IMAGE(desk_night);
 KN_IMAGE(desk_release);
+KN_IMAGE(desk_release_doze);   // warm Kuni: he dozes off after the release, eyes closed (before «СОЗДАТЕЛЬ!»)
+KN_IMAGE(sozdatel_split);   // the same pose in two worlds, a zigzag tear between: the cabinet left, his desk right
 KN_IMAGE(desk_noodles);
 KN_IMAGE(desk_doorbell);
 KN_IMAGE(window_street);

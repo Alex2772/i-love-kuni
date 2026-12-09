@@ -12751,35 +12751,35 @@ en Today. Not later.
 ru красота!!! сам-то когда приедешь?
 en beautiful!!! and when are YOU coming over?
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:29 nika
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:31 nika
 ru вчера в одиннадцать позвонил. как дед.
 en called me at eleven yesterday. like a grandpa.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:30 papik
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:32 papik
 ru зато позвонил.
 en but I called.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:32 nika
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:34 nika
 ru ну да.
 en yeah, sure.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:33 nika
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:35 nika
 ru а то ты бы корни пустил.
 en or you'd have grown roots.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:37 nika
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:39 nika
 ru у нас снег обещают.
 en they say it'll snow here.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:38 nika
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:40 nika
 ru первый. я в окно смотрю, как дура.
 en the first one. I'm staring out the window like an idiot.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:46 nika
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:48 nika
 ru …что?
 en …what?
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:50 nika
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:52 nika
 ru завтра не динамь.
 en don't stand me up tomorrow.
 
@@ -12795,55 +12795,79 @@ en …where are my legs.
 ru Кеды. Когда они стали так далеко?
 en Sneakers. When did they get so far away?
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:70
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:98
 ru $ deploy prod
 en $ deploy prod
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:70
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:98
 ru migration_42 … ok
 en migration_42 … ok
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:70
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:98
 ru 17:58 deploy … ok
 en 17:58 deploy … ok
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:71 lead
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:99 lead
 ru так. ушло?
 en okay. is it out?
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:72 papik
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:100 papik
 ru ушло.
 en it's out.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:74 lead
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:102 lead
 ru без пожаров. спасибо, мужики.
 en no fires. thanks, guys.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:75 lead
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:103 lead
 ru и ты. иди спи.
 en and you. go to sleep.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:79 papik
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:75 kuni
+ru СОЗДАТЕЛЬ!
+en CREATOR!
+
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:81 kuni
+ru Ты где был?
+en Where have you been?
+
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:83 papik
+ru работал.
+en working.
+
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:87 kuni
+ru У себя в кабинете?
+en In your study?
+
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:89 papik
+ru …да.
+en …yeah.
+
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:91 kuni
+ru Понятно…
+en I see…
+
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:108 papik
 ru …качели.
 en …the swings.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:86 barsuk
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:115 barsuk
 ru ты где?
 en where are you?
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:87 papik
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:116 papik
 ru на качелях.
 en at the swings.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:88 barsuk
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:117 barsuk
 ru один?
 en alone?
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:91 barsuk
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:120 barsuk
 ru о. вылез.
 en oh. crawled out.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:92 barsuk
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:121 barsuk
 ru отшельник.
 en hermit.
 
@@ -14543,23 +14567,23 @@ en “i left the house today. that's a jump for me”
 ru я сегодня из дома вышел. для меня это прыжок.
 en i left the house today. that's a jump for me.
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:59
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:61
 ru чё делаешь
 en what are you doing
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:59
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:61
 ru работаю
 en working
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:59
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:61
 ru как всегда
 en as always
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:59
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:61
 ru у нас снег обещают. первый
 en they say it'll snow here. the first one
 
-@ 05_beforeparty/10_not_two_days/WeekClose.cpp:60 papik
+@ 05_beforeparty/10_not_two_days/WeekClose.cpp:62 papik
 ru у нас тоже.
 en here too.
 

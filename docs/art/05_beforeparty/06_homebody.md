@@ -86,6 +86,51 @@
 - avoid: 0.24 0.36 0.10 0.14
 - papik: 0.33 0.43
 
+### desk_release_doze
+Тёплая Куня (`warm(L)`, `thursdayRelease`): после «иди спи» он задремал в кресле, довольный, глаза закрыты. Немая панель перед её криком «СОЗДАТЕЛЬ!» из колонок; правая половина `sozdatel_split`.
+- purpose: тишина после релиза: он доволен и выключился; её крик дальше ломает эту тишину
+- gen: edit desk_release
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same moment, the same room, camera, framing, golden evening light and the same pose: leaned far back in the blue chair, both hands behind his head, the headset around his neck. Change only his face: his eyes are now FULLY closed (two soft curved lines), a calm satisfied little smile, his head tilted slightly back against the headrest, completely relaxed, dozing off. Nothing else changes. {HANDS} {NOTEXT}
+- shows: он откинулся, руки за головой, глаза закрыты, довольная улыбка
+- avoid: 0.24 0.36 0.10 0.14
+- papik: 0.33 0.43
+
+### sozdatel_irl
+Правая половина `sozdatel_split` (art/base): `desk_release_doze`, кадр с ним по центру, чтобы шов прошёл через него самого.
+- gen: closeup desk_release_doze 0.02 0.12 0.62 0.88
+- world: irl
+- time: evening
+- prompt: only what is in the first image, nothing new: the young man in the white tank top leaned far back in the blue gaming chair, both hands behind his head, the headset around his neck, eyes FULLY closed, a calm satisfied smile; the window with the golden evening light behind him on the left, the edge of the desk with the keyboard and the mug on the right. {HANDS} {NOTEXT}
+
+### sozdatel_dream_day
+Левая половина `sozdatel_split` (art/base): та же композиция и поза, что `sozdatel_irl`, но мир Куни: кабинет особняка, грёзный Папик. Первый шаг: вечерний свет как у IRL-кадра; ночь — следующим edit (`sozdatel_dream`), чтобы поза не уехала.
+- gen: edit sozdatel_irl
+- refs: docs/locations/mansion/study.webp docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png
+- world: house
+- time: evening
+- prompt: {EDIT_STYLE} Keep EXACTLY the camera, the framing, the composition and the man's pose from the first image: he leans far back in a chair at the same place in the frame, both hands behind his head, eyes FULLY closed, a calm satisfied little smile, dozing. His head stays EXACTLY where it is in the first image, in the horizontal middle of the picture, at the same height and the same size; the chair stays in the middle, nothing moves to the left or right. Change the world around him into the mansion study of the second image: dark wood panelling, tall bookshelves with old books, a brass globe, a big dark wooden writing desk where the computer desk was, with a closed silver laptop and a green banker's lamp on it (no monitors, no computer case, no keyboard), a tall arched window with small panes on the left where the flat's window was, the warm golden evening light falling through it, dark parquet floor, a deep carved wooden armchair with dark green leather instead of the gaming chair, a burgundy rug instead of the bed. The man becomes the man of the third and fourth images (the same person, his dream look): dark chestnut-brown hair with an undercut, the shaved side on his left, the longer top swept into a fringe over the right side of his forehead, a black shirt slightly unbuttoned with the sleeves rolled up, a gold chain on his neck, a silver watch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist, black trousers, black sneakers; no headset, no tank top. {HANDS} {NOTEXT}
+
+### sozdatel_dream
+Левая половина `sozdatel_split` (art/base): `sozdatel_dream_day` ночью. В её мире уже ночь, как на `03_memory/05_cabinet/study_macbook`, где идёт диалог после шва: шов делит и свет (золотой вечер IRL / ночь кабинета).
+- gen: edit sozdatel_dream_day
+- refs: 03_memory/05_cabinet/study_macbook
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change ONLY the light and the time of day; the man, his pose, his place in the frame, the chair, the desk, the shelves, the window and the camera stay EXACTLY where they are, pixel for pixel. It is NIGHT now, like in the second image: the arched window shows a deep dark-blue night sky with a few stars, no sunbeam and no golden light anywhere; the study is lit only by the warm green banker's lamp on the desk and two small candles on the shelves, warm pools of light in a dark room. {NOTEXT}
+
+### sozdatel_split
+Немая панель после крика: одна композиция, рваная зигзагом полоса посередине. Слева грёзный Папик в кабинете (`sozdatel_dream`), справа IRL Папик в той же позе (`sozdatel_irl`, кадр `desk_release_doze`); шов идёт через него самого: её крик возвращает его в её мир.
+- purpose: два мира одного момента; её крик тянет его из IRL в кабинет особняка
+- gen: split sozdatel_dream sozdatel_irl
+- world: house
+- time: night
+- prompt: (no prompt: tools/art/zigzag_split.py cuts the two pictures by a jagged tear)
+- shows: он откинулся, руки за головой, глаза закрыты
+- avoid: 0.38 0.20 0.26 0.24
+- papik: 0.52 0.30
+
 ### desk_noodles
 Понедельник вечером (кто не ездил в Москву): лапша из стаканчика за столом, мониторы, за окном темно.
 - purpose: домосед: весь мир — этот стол

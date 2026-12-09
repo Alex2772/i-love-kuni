@@ -3,9 +3,11 @@
 //   ср ночь (`weekClose`) — Nika on video, and now there are two mugs (never said: the frame lets the reader see), or her
 //        chat about the snow if she called and he did not go
 //   чт (`weekClose`) — the sore legs after the gym (SoreThursday.cpp); the release goes out at 17:58; the street of
-//        the walk from his window; he goes to the swings alone, Barsuk calls. «Не на два дня» (19:52) follows.
+//        the walk from his window (warm Kuni first calls «СОЗДАТЕЛЬ!» and pulls him into the cabinet); he goes to the
+//        swings alone, Barsuk calls. «Не на два дня» (19:52) follows.
 // The pictures are chapter 12's (img::homebody). The scenes live in this folder because the story plays them after both
 // chapters 13 and right before «Не на два дня» (story/src/story/README.md rule 7); Wednesday noon is 08_hood/Week.cpp.
+#include "story/03_memory/05_cabinet/Images.h"
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
@@ -63,8 +65,34 @@ Scene<> wednesdayChat() {
 // ---------------------------------------------------------------------------------------------------------------------
 // Thursday
 
+/// Warm Kuni: he dozes off after the release; «СОЗДАТЕЛЬ!» from the speakers pulls him back into her world, the cabinet
+/// (the zigzag tear of sozdatel_split: the same pose at his desk and in the study). She asks where he was, sad, no reproach.
+Scene<> creatorCall() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::desk_release_doze, .focus = { 0.4f, 0.5f }, .zoom = 1.3f, .ignoreValidationErrors = true });
+    co_await beat();
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::desk_release_doze, .focus = { 0.62f, 0.42f }, .zoom = 1.8f });
+    co_await kuni(Say { .text = "СОЗДАТЕЛЬ!", .kind = BubbleKind::SHOUT, .at = Point { 0.3f, 0.3f }, .width = 0.35f, .tailAt = Point { 0.5f, 0.5f } });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::sozdatel_split, .focus = { 0.5f, 0.42f }, .zoom = 1.15f, .ignoreValidationErrors = true });
+    co_await beat();
+    panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.17f, 0.45f }, .zoom = 2.f });
+    co_await kuni(Say { .text = "Ты где был?", .at = Point { 0.72f, 0.15f }, .width = 0.4f, .tailAt = Point { 0.5f, 0.35f } });
+    panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.62f, 0.35f }, .zoom = 2.f });
+    co_await papik(Say { .text = "работал.", .at = Point { 0.2f, 0.12f }, .width = 0.38f, .tailAt = Point { 0.31f, 0.2f } });
+
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.17f, 0.42f }, .zoom = 2.1f });
+    co_await kuni(Say { .text = "У себя в кабинете?", .at = Point { 0.72f, 0.15f }, .width = 0.48f, .tailAt = Point { 0.55f, 0.35f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.64f, 0.3f }, .zoom = 2.1f });
+    co_await papik(Say { .text = "…да.", .at = Point { 0.17f, 0.12f }, .width = 0.2f, .tailAt = Point { 0.29f, 0.2f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::cabinet::study_macbook, .focus = { 0.45f, 0.5f }, .zoom = 1.1f });
+    co_await kuni(Say { .text = "Понятно…", .at = Point { 0.3f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.2f, 0.35f } });
+}
+
 /// The release goes out; the street of the walk from his window, the swings in the yard.
-Scene<> thursdayRelease() {
+Scene<> thursdayRelease(const Ledger& L) {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::desk_deploy, .focus = { 0.5f, 0.5f } });
     screen(screens7::chat({ "$ deploy prod", "migration_42 … ok", "17:58 deploy … ok" }, 6));
@@ -73,6 +101,7 @@ Scene<> thursdayRelease() {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::homebody::desk_release, .focus = { 0.45f, 0.45f }, .zoom = 1.2f });
     co_await lead(Say { .text = "без пожаров. спасибо, мужики.", .at = Point { 0.85f, 0.15f }, .width = 0.24f, .tailAt = Point { 1.05f, 0.3f } });
     co_await lead(Say { .text = "и ты. иди спи.", .at = Point { 0.85f, 0.5f }, .join = true, .width = 0.2f, .tailAt = Point { 0.85f, 0.15f } });
+    if (warm(L)) co_await creatorCall();
 
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::homebody::window_street, .focus = { 0.5f, 0.5f } });
@@ -102,7 +131,7 @@ Scene<> weekClose(Ledger& L, const Ch7Result& ch7) {
         music("daily");   // the call is over: Thursday
     } else if (!std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) co_await wednesdayChat();   // she called, he did not go
     KN_IF(gymWithYara(L)) co_await soreThursday();
-    co_await thursdayRelease();
+    co_await thursdayRelease(L);
 }
 
 }   // namespace story
@@ -151,3 +180,16 @@ KN_SANDBOX(week_yara) {
 
 /// Nobody: the courier, «из дома когда выходил?», the parents.
 KN_SANDBOX(week_home) { co_await week(Ledger {}, Ch7Result {}, home()); }
+
+/// Thursday alone, Kuni warm: the release, he dozes off, «СОЗДАТЕЛЬ!» pulls him into the cabinet.
+KN_SANDBOX(thursday_warm) {
+    Ledger L;
+    L.bonds.papikBondToKuni = Thresholds::kuniWarm;
+    co_await weekClose(L, Ch7Result {});
+}
+
+/// The same Thursday, Kuni not warm: the release goes straight to the window.
+KN_SANDBOX(thursday_cool) {
+    Ledger L;
+    co_await weekClose(L, Ch7Result {});
+}

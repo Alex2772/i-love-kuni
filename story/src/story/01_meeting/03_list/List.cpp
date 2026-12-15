@@ -4,7 +4,7 @@
 #include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
@@ -60,7 +60,7 @@ Scene<> listTease() {
 
 }   // namespace
 
-Scene<ch2::List> ch2List(Ledger& L) {
+Scene<meeting::list::List> ch2List(Ledger& L) {
     music("assertive");   // her cheeky one (tools/music/aggro.py), from «В руках его телефон. Опять.» to the end of the list; ch2Sister stops it before «Вечер. Диван…» (author 2026-11-23)
     page(Transition::FADE);   // time passes (w15: вечер после утренней кухни)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::list_upside, .focus = { 0.5f, 0.45f } });
@@ -119,14 +119,14 @@ Scene<ch2::List> ch2List(Ledger& L) {
     // trails off the frame to him on the right
     // co_await papik(Say { .text = "Пункт ноль не записывают. Он и так понятен: настоящая.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.74f }, .width = 0.7f, .tailAt = Point { 0.9f, 1.05f } });   // wide and higher: the narrow cloud ran off the page; its dots go off the bottom: to the right they ran into «фетиш?» of the next frame (full-w5-B p. 8)
 
-    auto list = co_await pick<ch2::List>(L, {
-        { .text = "«да хуйня это всё. защита»", .pick = ch2::ListAdmitted {} },
-        { .text = "«отдай телефон»", .pick = ch2::ListSnap {} },
-        { .text = "«а тебе всё сразу расскажи»", .pick = ch2::ListScore9 {} },
+    auto list = co_await pick<meeting::list::List>(L, {
+        { .text = "«да хуйня это всё. защита»", .pick = meeting::list::ListAdmitted {} },
+        { .text = "«отдай телефон»", .pick = meeting::list::ListSnap {} },
+        { .text = "«а тебе всё сразу расскажи»", .pick = meeting::list::ListScore9 {} },
     });
 
     page();
-    if (std::holds_alternative<ch2::ListAdmitted>(list)) {
+    if (std::holds_alternative<meeting::list::ListAdmitted>(list)) {
         // he is off the frame on the right: his tails go out of the right edge, hers to her (reader review full-w3-B #13)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::list_upside, .focus = { 0.4f, 0.45f }, .zoom = 1.3f });
         co_await papik(Say { .text = "да хуйня это всё", .at = Point { 0.875f, 0.4f }, .width = 0.2f, .tailAt = Point { 1.05f, 0.7f } });   // off her eye (layout pass 1)
@@ -140,7 +140,7 @@ Scene<ch2::List> ch2List(Ledger& L) {
         co_await kuni(Say { .text = "…и от Изи?", .at = Point { 0.5f, 0.12f }, .tailAt = Point { 0.5f, 0.38f } });
         co_await papik(Say { .text = "особенно от Изи", .at = Point { 0.25f, 0.875f }, .tailAt = Point { 0.7f, 1.05f } });   // he is off the frame, below
         co_await listTease();
-    } else if (std::holds_alternative<ch2::ListSnap>(list)) {
+    } else if (std::holds_alternative<meeting::list::ListSnap>(list)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::list_gives, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
         co_await papik(Say { .text = "отдай телефон.", .at = Point { 0.8116f, 0.1386f }, .tailAt = Point { 1.05f, 0.7f } });   // off the frame on the right
         co_await narrate("Она отдаёт сразу. Слишком быстро.", Point { 0.1643f, 0.725f });

@@ -59,7 +59,7 @@ Scene<> chatPanel(const Phone& phone, Slot s, std::vector<AString> lines, bool h
     }();
     // the phone close: on the small phone in her hands (kuni_chats) the lines wrapped into «delete-r» (h3, both readers)
     panel({ .rect = rect, .bg = phone.art, .focus = phone.focus, .zoom = phone.zoom });
-    screen(screens7::chat(std::move(lines), 10));   // 6 rows cut the first message mid-line (wave o: «про кошку»», «очень но ладно?»)
+    screen(screens::invitation::chat(std::move(lines), 10));   // 6 rows cut the first message mid-line (wave o: «про кошку»», «очень но ладно?»)
     sound("pop");
     const bool faceBeside = her && s.face != FaceAt::BELOW;
     if (!commented && !faceBeside) co_await beat();
@@ -83,7 +83,7 @@ Scene<> sisterAndUnread(const Ledger& L) {
     page();
     // the phone close, her hands: Yuki's avatar and the 0:07 voice bubble are drawn, the formula is the engine's
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::her_chats::yuki_voice, .focus = { 0.5f, 0.5f } });   // the rows a little lower: the unread strip at the bottom gets room for a column (w17 e)
-    screen(screens7::chat({ "(declare-const kuni Bool)", "(declare-const yuki Bool)", "(assert (= kuni yuki))", "(check-sat)", "sat" }, 6));
+    screen(screens::invitation::chat({ "(declare-const kuni Bool)", "(declare-const yuki Bool)", "(assert (= kuni yuki))", "(check-sat)", "sat" }, 6));
     sound("pop");
     // back to his second post (04_crisis/01_crisis/Post.cpp, the days after the hug): «после его поста про Куню» had no setup (w4 new #2)
     KN_RECALLS(L, Moment::PAPIK_PUBLISHED_KUNIS_CODE, "«После того поста с её кодом»: ch10 his post, the days after the hug");
@@ -114,8 +114,9 @@ Scene<> sisterAndUnread(const Ledger& L) {
 
 }   // namespace
 
-Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, const Ch6Result&, Flags<ch7::Chat> chats) {
-    using Chat = ch7::Chat;
+Scene<> c7Chats(const Ledger& L, const meeting::chats::Result& ch3, const meeting::interlude2::Result& inv2, const crisis::crisis::Result&,
+                Flags<finale_act::her_chats::Chat> chats) {
+    using Chat = finale_act::her_chats::Chat;
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
     const bool fades = fading(L);   // 💀 SELF_LOW: she reports them like a service bot (wave w1 I#3)
@@ -132,22 +133,22 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
     // as one more evening before the 03:48 of the same night; only «не приду» leaves him an evening at home
     const AString when = L.moments.has(Moment::PAPIK_SKIPPED_BARSUKS_PARTY) ? "Вечером" : "После тусича";
     co_await narrate(when + (fades ? " Куня показывает ему чаты. Те, что закончились. Как отчёт."
-                                   : " Куня показывает ему чаты. Те, что закончились."));
-    co_await chatPanel(IN_HIS_HAND, { 0.3f, 0.35f }, { "pubert", "", ch3.scolded() ? "(запрос на переписку)" : "pubert: извини за тогда. мне 18, я дебил", ch3.scolded() ? "" : "я: ок" }, chats.has(Chat::PUBERT));
+                                   : " Куня показывает ему чаты. Те, что закончились."), Point { 0.8469f, 0.3344f });
+    co_await chatPanel(IN_HIS_HAND, { 0.3f, 0.35f }, { "pubert", "", ch3.scolded() ? "(запрос на переписку)" : "pubert: извини за тогда. мне 18, я дебил", ch3.scolded() ? "" : "я: ок" }, chats.has(Chat::PUBERT)).retouch({ .focus = Point { 0.3108f, 0.4946f } });
     if (chats.has(Chat::PUBERT)) {
         herFace({ 0.3f, 0.35f }, face(img::her_chats::kuni_chats), 1.2f);   // 1.2 (w12 e: at 1.4 «ок» still sat on her chin); her face smaller in the strip: at 2.2 the lines above and under it lay on her chin and mouth (full-w11 e, worst page of both readers)
         // above and under her face on the narrow strip, not on her eyes and mouth
-        co_await kuni(Say { .text = "мальчик вырос. аж на абзац))", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.13f }, .width = 0.95f, .tailAt = Point { 0.5f, 0.3f } });   // wide, up off her eyes (w16 e)
+        co_await kuni(Say { .text = "мальчик вырос. аж на абзац))", .kind = BubbleKind::THOUGHT, .at = Point { 0.975f, 0.125f }, .width = 0.95f, .tailAt = Point { 0.5f, 0.3f } });   // wide, up off her eyes (w16 e)
         if (ch3.scolded()) co_await narrate("Он давно в блоке. Сообщение висит в «запросах». Она его не открывает.", Point { 0.5f, 0.82f });
         else co_await kuni(Say { .text = "«ок». больше не надо. хватит.", .at = Point { 0.5f, 0.87f },   // up: it hung onto «ждала» in the row below (layout pass 1)
                                 .tailAt = Point { 0.5f, 0.544f } });
     }
     co_await chatPanel(HER_HANDS, { 0.65f, 0.35f }, { "deleter", "", "deleter: привет" }, chats.has(Chat::DELETER), chats.has(Chat::DELETER));
     if (chats.has(Chat::DELETER)) {
-        co_await narrate("«привет». Не удалил. Первый раз.");
+        co_await narrate("«привет». Не удалил. Первый раз.", Point { 0.7903f, 0.162f });
         herFace({ 0.65f, 0.35f }, face(img::her_chats::kuni_chats), 1.25f);   // 1.25 (w12 e, both readers: at 1.6 «ждала» lay on her fringe)   // smaller (full-w11 e, as above); «просто спокойно»: not the teary face
         // her words verbatim, in two breaths above and under her face: one long box on the narrow strip lay over it (FaceZoneTest)
-        co_await kuni(Say { .text = "ждала. дождалась))", .at = Point { 0.5f, 0.19f }, .width = 0.9f,   // lower, under the caption across the gutter (w16 e)   // two lines, inside its frame: three hung up into the gutter, read before «привет» (w13 e)   // off the row above (layout pass 1)
+        co_await kuni(Say { .text = "ждала. дождалась))", .at = Point { 0.925f, 0.1534f }, .width = 0.9f,   // lower, under the caption across the gutter (w16 e)   // two lines, inside its frame: three hung up into the gutter, read before «привет» (w13 e)   // off the row above (layout pass 1)
                              .tailAt = Point { 0.5f, 0.3f } });
         co_await kuni(Say { .text = "странно: не рада. просто спокойно.", .at = Point { 0.5f, 0.9f }, .tailAt = Point { 0.5f, 0.552f } });
     }
@@ -219,10 +220,10 @@ Scene<> c7Chats(const Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, c
 }   // namespace story
 
 KN_SANDBOX(c7_chats) {
-    using story::ch7::Chat;
+    using story::finale_act::her_chats::Chat;
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_PUBLISHED_KUNIS_CODE);   // ch10, the days after the hug
-    co_await story::c7Chats(L, story::Ch3Result {}, story::Inv2Result {}, story::Ch6Result {},
+    co_await story::c7Chats(L, story::meeting::chats::Result {}, story::meeting::interlude2::Result {}, story::crisis::crisis::Result {},
                             story::Flags<Chat> { Chat::PUBERT, Chat::DELETER, Chat::SIRENS, Chat::BLUNDER, Chat::GPU,
                                                  Chat::EGE, Chat::CRUSH, Chat::NOWARM, Chat::CHESS });
 }

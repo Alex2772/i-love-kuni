@@ -3,7 +3,7 @@
 // them (docs/STORY_API.md «Экраны»). Chat nicknames are archetypes, never real ones.
 #include <kn/Story.h>
 
-namespace story::screens::ch4 {
+namespace story::screens::wedding {
 
 inline kn::Screen chat(AString time, std::vector<kn::Notification> messages) {
     return { .kind = kn::ScreenKind::PHONE, .title = std::move(time), .notifications = std::move(messages) };
@@ -16,5 +16,5 @@ inline kn::Screen note(AString heading, std::vector<AString> body) {
     return { .kind = kn::ScreenKind::EDITOR, .title = "заметки", .lines = std::move(lines), .rows = 9 };
 }
 
-}   // namespace story::screens::ch4
+}   // namespace story::screens::wedding
 // Kuni was here 😸

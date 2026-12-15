@@ -12,12 +12,12 @@ constexpr AStringView CONF = "_conf";   // the same frame in her own look (06_fi
 }   // namespace
 
 // «оставь» / «в следующий раз спроси»: the ends stay pink for the rest of the story
-KN_ON(inv5::HairKeep) { kn::wear(PINK); }
-KN_ON(inv5::HairAskFirst) { kn::wear(PINK); }
+KN_ON(memory::cabinet::HairKeep) { kn::wear(PINK); }
+KN_ON(memory::cabinet::HairAskFirst) { kn::wear(PINK); }
 
-// «Утро» 8.1 at high self: her own clothes from here on, and her cheeky `swagger` (tools/music/aggro.py, on the author's
-// hum) where «Утро» and the epilogue's «Выход в IRL» play their calm tracks
-KN_ON(ch8::OwnLook) {
+// «Утро» 8.1 on the road to 🐾: her own clothes from here on, and her cheeky `swagger` (tools/music/aggro.py, on the
+// author's hum) where «Утро» and the epilogue's «Выход в IRL» play their calm tracks
+KN_ON(finale_act::morning::OwnLook) {
     kn::wear(CONF);
     kn::retheme({ .from = "morning", .to = "swagger" });
     kn::retheme({ .from = "night_code", .to = "swagger" });
@@ -29,7 +29,7 @@ KN_ON(EndingReached) {
         kn::invariantBroken("KUNI_KEPT_PINK_HAIR in the ledger and the pink pictures disagree: set it with its event");
     }
     if (L.moments.has(Moment::KUNI_SHOWED_HER_OWN_LOOK) != kn::wearing(CONF)) {
-        kn::invariantBroken("KUNI_SHOWED_HER_OWN_LOOK in the ledger and her own look disagree: set it with ch8::OwnLook");
+        kn::invariantBroken("KUNI_SHOWED_HER_OWN_LOOK in the ledger and her own look disagree: set it with finale_act::morning::OwnLook");
     }
 }
 

@@ -241,7 +241,7 @@ VnArgs nursery(Nursery n = {}) {
 void memory(const Image& picture, Point at) { layer({ .image = picture, .pos = at, .h = 0.19f, .center = true }); }
 
 /// The collage: the pages that were there, on both sides of her, below her face.
-void memories(const Inv3Result& inv3, const Ch5Result& ch5) {
+void memories(const world::interlude3::Result& inv3, const world::care::Result& ch5) {
     memory(img::rain::shirt_cover, { 0.17f, 0.42f });
     memory(img::interlude3::kuni_phone, { 0.83f, 0.4f });
     if (inv3.touched()) memory(img::interlude3::two_hands, { 0.17f, 0.62f });
@@ -273,7 +273,7 @@ Scene<> chorus() {
 // Reader review w1 E/F (2026-11-13): 25 pages of one frame, a phrase a page; both readers almost quit. The fever dream
 // stays monotonous on purpose, but in half the clicks: the lines are merged, the heat grows from frame to frame (zoom,
 // the sitters, the scared face), the diary is a collage over the beds and the empty face is a close-up.
-Scene<> edgeLapN(const Inv3Result& inv3, const Ch5Result& ch5) {
+Scene<> edgeLapN(const world::interlude3::Result& inv3, const world::care::Result& ch5) {
     pov(Pov::KUNI);
     music("night_kuni_rev");
     // the splash of the round breaks out of the VN: a full-bleed page, the rows of beds, she is small among them (reader
@@ -367,8 +367,8 @@ Scene<> edgeLapN(const Inv3Result& inv3, const Ch5Result& ch5) {
 KN_SANDBOX(edge_lap1) { co_await story::edgeLap1(); }
 KN_SANDBOX(edge_lap2) { co_await story::edgeLap2(); }
 KN_SANDBOX(edge_oracle) { co_await story::edgeOracle(); }
-KN_SANDBOX(edge_lap_n) { co_await story::edgeLapN(story::Inv3Result {}, story::Ch5Result {}); }
+KN_SANDBOX(edge_lap_n) { co_await story::edgeLapN(story::world::interlude3::Result {}, story::world::care::Result {}); }
 KN_SANDBOX(edge_lap_n_clasp) {
-    co_await story::edgeLapN(story::Inv3Result { .freeze = story::inv3::FreezeTouch {} },
-                             story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
+    co_await story::edgeLapN(story::world::interlude3::Result { .freeze = story::world::interlude3::FreezeTouch {} },
+                             story::world::care::Result { .choker = story::world::care::ChokerByHim {} });
 }

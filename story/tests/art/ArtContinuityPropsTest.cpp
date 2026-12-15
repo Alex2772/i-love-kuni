@@ -59,7 +59,7 @@ TEST(ArtContinuity, BellStaysOnAfterTheChokerIsFastened) {
         }
         return false;
     };
-    const std::regex fastened(R"(choose<ch5::Choker>)");
+    const std::regex fastened(R"(choose<world::care::Choker>)");
     const std::regex use(R"(img::(\w+)::(\w+))");
     size_t scenes = 0;
     for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src")) {

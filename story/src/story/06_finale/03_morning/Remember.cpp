@@ -1,5 +1,5 @@
 // 8.4 «Помнишь?»: a montage of what they carry. Only what happened is shown; she forgets none of it (docs/STORY.md
-// «Провалов памяти нет»: the «а это было?» branch for erased moments went with Ch6Result::lost). The panels are faded (Tone::MONO).
+// «Провалов памяти нет»: the «а это было?» branch for erased moments went with story::crisis::crisis::Result::lost). The panels are faded (Tone::MONO).
 // Every moment with a frame of its own comes back here, in story order, the ⭐ choices «against her» too, with her
 // acceptance, not a reproach (EDITS.md «в 8й главе показываются кадры…»): the talked ones take half a page, the rest are
 // album frames, three to a page, her one line each. At the end one frame of what did not happen, struck through.
@@ -173,7 +173,7 @@ Scene<> play(const Flash& f, Slot s, bool first, const AString& intro) {
 
 }   // namespace
 
-Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) {
+Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis::crisis::Result& ch6) {
     music("tender");
     auto has = [&](Moment m) { return L.moments.has(m); };
 
@@ -267,20 +267,20 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
     // the night of the hug (6.5): every road to the porch went through it; his answer comes back as it was (author
     // 2026-12-03), the real Kuni's lines (asked 2026-12-03)
     if (ch6.hug) std::visit(kn::Overloaded {
-                   [&](ch6::HugHold) {   // his hand on her back: he said nothing
+                   [&](crisis::crisis::HugHold) {   // his hand on her back: he said nothing
                        fs.push_back({ .bg = montage(img::crisis::hug_hand_back), .her = "ты просто стоял и держал. ни слова. а это было громче любых обещаний.",
                                       .his = "я и сейчас тут.",
                                       // her back to us: her tail to her head; his face is out of the frame: his tail to his hand on her back
                                       .herAt = Point { 0.82f, 0.32f }, .hisAt = Point { 0.17f, 0.45f }, .hisTail = Point { 0.38f, 0.66f }, .herTail = Point { 0.55f, 0.22f } });
                    },
-                   [&](ch6::HugLiked) {   // her face up to him: «а если соврёшь?»
+                   [&](crisis::crisis::HugLiked) {   // her face up to him: «а если соврёшь?»
                        fs.push_back({ .bg = montage(img::crisis::cry_face), .her = "ты сказал «спроси» — и я поверила.", .his = "не совру. проверяй.",
                                       .herAnswer = "хотя до сих пор не верю, что ты не соврёшь.",
                                       // he is the camera: his line left, the tail off the left edge (off the bottom it hid under her answer), not into her face
                                       .hisAt = Point { 0.19f, 0.42f }, .herAnswerAt = Point { 0.17f, 0.82f }, .hisTail = Point { -0.05f, 0.5f },
                                       .herAnswerTail = Point { 0.42f, 0.66f } });
                    },
-                   [&](ch6::HugJoke) {   // his face: «останешься собой»
+                   [&](crisis::crisis::HugJoke) {   // his face: «останешься собой»
                        fs.push_back({ .bg = montage(img::crisis::hug_his_face), .her = "я заставила тебя сказать это. «останешься собой». детский сад, но без этого я бы не уснула.",
                                       .his = "иногда детский сад — это и есть взрослость.",
                                       // his face fills the middle: his line low left by his mouth, hers right, the tail down to her head at the bottom
@@ -310,7 +310,7 @@ Scene<> c8Remember(const Ledger& L, const Ch5Result& ch5, const Ch6Result& ch6) 
                        .herAnswerAt = Point { 0.26f, 0.64f },   // down left of his line, the tail to the phone: right of it, it went back up the page (w34 e)
                        .herTail = Point { 0.75f, 0.55f }, .herAnswerTail = Point { 0.66f, 0.6f },   // a short tail to the phone
                        // her voice from a dark screen broke «экран погас — меня нет» (full-w6-H p34, the burned-out reader)
-                       .screen = screens7::phone("21:40", { { "Kuni~", "звонок · 02:14" } }) });   // his line by his face: top right on a half page, mid-left on the full portrait one
+                       .screen = screens::invitation::phone("21:40", { { "Kuni~", "звонок · 02:14" } }) });   // his line by his face: top right on a half page, mid-left on the full portrait one
     // the IRL week, from her side (the real Kuni's lines and picks, asked 2026-12-09): two album frames at most, so a full
     // route stays a quarter page longer, not a chapter. The night at Nika's first (his choice about her, both answers),
     // then the honest Tuesday. The parents' dinner is not here: its frame is only his phone, and her Friday line already
@@ -366,10 +366,10 @@ KN_SANDBOX(c8_remember) {
                     Moment::PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS, Moment::PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK }) {
         L.moments.add(m);
     }
-    L.apply(story::inv5::HairKeep {});   // the pink ends: through the cabinet's event, so her pictures follow (events/KuniLook.cpp)
-    story::Ch6Result ch6;
-    ch6.hug = story::ch6::HugLiked {};   // each hug answer has its own frame: the joke in c8_remember_unchosen
-    co_await story::c8Remember(L, story::Ch5Result {}, ch6);
+    L.apply(story::memory::cabinet::HairKeep {});   // the pink ends: through the cabinet's event, so her pictures follow (events/KuniLook.cpp)
+    story::crisis::crisis::Result ch6;
+    ch6.hug = story::crisis::crisis::HugLiked {};   // each hug answer has its own frame: the joke in c8_remember_unchosen
+    co_await story::c8Remember(L, story::world::care::Result {}, ch6);
 }
 
 /// A shorter playthrough: the album frames among the talked ones and the kiss he did not choose, struck through.
@@ -380,7 +380,7 @@ KN_SANDBOX(c8_remember_unchosen) {
                     Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE, Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI, Moment::PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS }) {
         L.moments.add(m);
     }
-    story::Ch6Result ch6;
-    ch6.hug = story::ch6::HugJoke {};   // the joke's frame here, «нравишься» in c8_remember, the main story holds her
-    co_await story::c8Remember(L, story::Ch5Result {}, ch6);
+    story::crisis::crisis::Result ch6;
+    ch6.hug = story::crisis::crisis::HugJoke {};   // the joke's frame here, «нравишься» in c8_remember, the main story holds her
+    co_await story::c8Remember(L, story::world::care::Result {}, ch6);
 }

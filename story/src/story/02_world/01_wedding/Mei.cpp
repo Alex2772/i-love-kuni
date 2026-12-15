@@ -8,7 +8,7 @@
 #include "story/02_world/01_wedding/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
@@ -126,8 +126,8 @@ Scene<> video() {
 
 }   // namespace
 
-Scene<ch4::Mei> ch4Mei(Ledger& L, const Ch3Result& ch3) {
-    if (ch3.meiBlocked()) co_return ch4::MeiNotOffered {};
+Scene<world::wedding::Mei> ch4Mei(Ledger& L, const meeting::chats::Result& ch3) {
+    if (ch3.meiBlocked()) co_return world::wedding::MeiNotOffered {};
     music("daily");
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::phone, .focus = { 0.5f, 0.4f } });   // the clock at the top of the screen in the frame (w6-C: cut by the border)
@@ -141,16 +141,16 @@ Scene<ch4::Mei> ch4Mei(Ledger& L, const Ch3Result& ch3) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::wedding::mei_writes_first_gold, .focus = { 0.6f, 0.4f } });   // the old-gold armchair of the next pages, not a burgundy sofa (w19 c, author)   // him on the sofa, not his call face: that one is on both pages of the call (Story.NoFrameIsStuckForThreePages); not a blank phone close-up
     co_await narrate("Мэй пишет первой. Опять.");
 
-    auto mei = co_await pick<ch4::Mei>(L, {
-        { .text = "Позвонить с камерой", .pick = ch4::MeiVideo {} },
-        { .text = "Позвонить голосом", .pick = ch4::MeiVoice {} },
-        { .text = "«Потом»", .pick = ch4::MeiLater {} },
+    auto mei = co_await pick<world::wedding::Mei>(L, {
+        { .text = "Позвонить с камерой", .pick = world::wedding::MeiVideo {} },
+        { .text = "Позвонить голосом", .pick = world::wedding::MeiVoice {} },
+        { .text = "«Потом»", .pick = world::wedding::MeiLater {} },
     });
     co_await match(mei,
-                   [](ch4::MeiVideo) { return video(); },
-                   [](ch4::MeiVoice) { return voiceOnly(); },
-                   [](ch4::MeiLater) { return later(); },
-                   [](ch4::MeiNotOffered) -> Scene<> { co_return; });
+                   [](world::wedding::MeiVideo) { return video(); },
+                   [](world::wedding::MeiVoice) { return voiceOnly(); },
+                   [](world::wedding::MeiLater) { return later(); },
+                   [](world::wedding::MeiNotOffered) -> Scene<> { co_return; });
     co_return mei;
 }
 
@@ -158,7 +158,7 @@ Scene<ch4::Mei> ch4Mei(Ledger& L, const Ch3Result& ch3) {
 
 KN_SANDBOX(ch4_mei) {
     story::Ledger L;
-    co_await story::ch4Mei(L, story::Ch3Result {});
+    co_await story::ch4Mei(L, story::meeting::chats::Result {});
 }
 
 // Kuni was here 😸

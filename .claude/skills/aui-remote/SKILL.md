@@ -112,6 +112,19 @@ aui-remote cli stop <pid>
 Launch the game with `env KN_SAVE_DIR=<scratch folder>` before `aui-remote cli launch`: without it the run reads and
 writes the player's real save.txt (autosave, slots).
 
+Launch it silent, every time, whatever the arguments (`aui-remote cli launch`, `--dump`, `--play`,
+`tools/review/dump.sh`, a script of your own): the author asked for this on 2026-12-14, a game an agent started at full
+volume startles him every night. Two settings, both before the first sound:
+
+```bash
+PULSE_SERVER=unix:$XDG_RUNTIME_DIR/kn-silent/nowhere   # Linux: a socket that is nowhere, the game never reaches pipewire-pulse
+```
+
+and `music_volume 0`, `sound_volume 0` in the scratch `save.txt` (a fresh `KN_SAVE_DIR` plays at full volume; every
+sound of the game, the race included, goes through these two). Prove it after the launch: `pactl list clients` must
+not list this pid, and the log must say `Failed to connect to pulseaudio`, not `Finally initialized pulseaudio`. Never
+stop pipewire or pipewire-pulse themselves: the author's own programs play through them.
+
 The application is in `build/bin` (`.exe` on Windows, an `.app` bundle on macOS). `launch` passes a key to the application, so no pairing is needed. For an instance the user started themselves, run
 `aui-remote cli pair <pid>` and ask them for the 6-digit code shown in the window, then
 `aui-remote cli pair <pid> --code <code>`. Never guess a code.
@@ -181,4 +194,6 @@ Rendering and loading depend on the order of asynchronous work, so a single run 
 - Native dialogs are drawn by the OS: you can't see or click them. Don't click buttons that open a browser or a file
   picker in an environment the user can see.
 - `stop` what you launched and shut down the headless environment you started, if any.
+- Launch the game silent (section 5): `PULSE_SERVER` to a socket that is nowhere, both volumes at 0 in the scratch
+  save. A run that can be heard is a mistake even if it found nothing wrong.
 - Keep `aui::dev_extras` out of release builds.

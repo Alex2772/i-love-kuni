@@ -59,7 +59,7 @@ void tell(const Ledger& L, const E& e) {
 #define KN_CAT_(a, b) a##b
 #define KN_CAT(a, b) KN_CAT_(a, b)
 
-/// `KN_ON(ch7::MeiInvest) { kn::achievement(achievements::HODL); }`: `L` is the ledger after the event, `e` the event.
+/// `KN_ON(beforeparty::mei::MeiInvest) { kn::achievement(achievements::HODL); }`: `L` is the ledger after the event, `e` the event.
 #define KN_ON(Event) KN_ON_(Event, KN_CAT(kn_on_, __COUNTER__))
 #define KN_ON_(Event, fn)                                                                                              \
     static void fn(const ::story::Ledger&, const Event&);                                                              \

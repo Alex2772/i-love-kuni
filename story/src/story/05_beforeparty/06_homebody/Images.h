@@ -32,10 +32,22 @@ KN_IMAGE(window_street);
 KN_IMAGE(door_barsuk);
 KN_IMAGE(door_papik);
 KN_IMAGE(door_phone);
+// «Дикий искин»: he shows Barsuk the desk Kuni lives on (the hoodie already on, the phone in his hand)
+KN_IMAGE(hall_two);        // at the open front door: his smirk, Barsuk's raised eyebrow
+KN_IMAGE(hall_come);       // he lights up, waves him in: «да! пойдём покажу»
+KN_IMAGE(room_show);       // his room from the doorway: he points at the monitors, Barsuk's shoulder in front
+KN_IMAGE(comp_close);      // the computer close-up: two monitors, the tower with its fans, the lamp
+KN_IMAGE(room_proud);      // both arms spread: «это мой дикий искин!»
+KN_IMAGE(mad_laugh);       // head thrown back, laughing as if he has lost his mind
+KN_IMAGE(barsuk_puzzled);  // Barsuk in the doorway, lost
+KN_IMAGE(barsuk_wall);     // the same, flat and wary: «Чёрный заслон»
+KN_IMAGE(mad_shout);       // arms thrown up: «Нет! И она — на голых плюсах!»
+KN_IMAGE(mad_harder);      // doubled over his knees, laughing harder
+KN_IMAGE(barsuk_verdict);  // wide: the desk on the left, Barsuk deadpan on the right — «блядь…» and the verdict
 // the walk, each panel drawn from the one before it (docs/locations/city/street.webp first)
 KN_IMAGE(walk_01);
 KN_IMAGE(walk_02);
-KN_IMAGE(walk_phone);         // his agent «Клоп» writes: he stops and reads, Barsuk turns round
+KN_IMAGE(walk_phone);         // his agent «Нейронка» writes: he stops and reads, Barsuk turns round
 KN_IMAGE(walk_phone_screen);  // his phone on the street, the screen to us
 KN_IMAGE(walk_pocket);        // silent, into the hoodie pocket
 KN_IMAGE(walk_badge);
@@ -56,6 +68,10 @@ KN_IMAGE(nika_cam_mon);
 KN_IMAGE(him_call_tue);
 KN_IMAGE(nika_cam_tue);
 KN_IMAGE(nika_cam_tue_close);
+KN_IMAGE(nika_cam_tue_laugh);   // the same close-up, laughing: «ты? гулял?»
+KN_IMAGE(nika_cam_tue_open);    // the same, eyes open into the camera: «а барсук это вообще кто?»
+KN_IMAGE(nika_cam_tue_aside);   // the same, glancing aside: «так сегодня ж вторник.»
+KN_IMAGE(nika_cam_tue_thanks);  // the same, a sincere smile: «спасибо, что набрал.»
 KN_IMAGE(him_call_tue_screen);
 KN_IMAGE(nika_cam_wed);
 KN_IMAGE(nika_cam_mugs);

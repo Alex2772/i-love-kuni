@@ -7,7 +7,7 @@
 #include "story/02_world/01_wedding/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
@@ -17,8 +17,8 @@ namespace {
 constexpr Rect PHONE_SCREEN { 0.34f, 0.15f, 0.38f, 0.54f };
 
 /// The bottom row: his answer on his hand (right), her answer on the phone screen (left).
-Scene<> answer(const ch5::MeiChat& mei) {
-    const bool missed = std::holds_alternative<ch5::MeiMissed>(mei);
+Scene<> answer(const world::care::MeiChat& mei) {
+    const bool missed = std::holds_alternative<world::care::MeiMissed>(mei);
     if (missed) {
         // his answer is a message on the glass, not a voice: he types it; close on the screen to read it
         panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::wedding::phone_night, .focus = { 0.5481f, 0.4598f }, .zoom = 1.7675f });
@@ -49,7 +49,7 @@ Scene<> answer(const ch5::MeiChat& mei) {
 
 }   // namespace
 
-Scene<ch5::MeiChat> ch5Mei(Ledger& L) {
+Scene<world::care::MeiChat> ch5Mei(Ledger& L) {
     music("daily");
     page(Transition::FADE);   // time passes (w15: другая ночь, голосовое Мэй)
     // who she is first, in one line (four women by now), then her messages, then his thought about them: the tall phone
@@ -68,9 +68,9 @@ Scene<ch5::MeiChat> ch5Mei(Ledger& L) {
     co_await sfx("вжжж", Point { 0.3f, 0.88f });   // on his sleeve under the phone: at the top-left corner it was cut by the page edge in both languages (layout pass 3)
     // her face down the whole left column: no thought of his over it, the choice reads straight off her messages
     panel({ .rect = { 0, 0, 0.45f, 0.6f }, .bg = img::care::mei_profile_night, .focus = { 0.53f, 0.45f }, .zoom = 1.4f, .ignoreValidationErrors = true });
-    auto mei = co_await choose<ch5::MeiChat>(L, {
-        { .text = "«И я скучаю»", .pick = ch5::MeiMissed {} },
-        { .text = "«Давай не торопиться»", .pick = ch5::MeiSlow {} },
+    auto mei = co_await choose<world::care::MeiChat>(L, {
+        { .text = "«И я скучаю»", .pick = world::care::MeiMissed {} },
+        { .text = "«Давай не торопиться»", .pick = world::care::MeiSlow {} },
     });
     co_await answer(mei);
     co_return mei;

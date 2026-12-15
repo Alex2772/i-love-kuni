@@ -154,11 +154,11 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - gen: ref, 1216x832
 - world: house
 - refs: 02_world/04_care/oka_aquarium docs/locations/workshop/workshop.webp docs/characters/owner/papik-dream-full.png docs/characters/irina/irina-full.png
-- prompt: New panel for the same anime manga. {STYLE} A grey late-autumn DAY. The place outside is exactly the exterior of the first image (keep the same building, the same big raised sectional door, the wet grey concrete yard, the chain-link fence, the parked cars far in the background, the overcast sky), but with NO painted car and no car in front of the door: only the empty wet concrete yard. Mirror the composition: the building with its big raised sectional door fills the RIGHT half of the frame, the open yard the LEFT half. Inside the door opening, exactly the airbrush workshop of the second image (the workbench, the grey hood on its paint stand, cold fluorescent light). EXACTLY TWO people in total and Irina appears ONCE only: in the door opening stands a woman ({IRINA}; {IRINA_WORK}) with an airbrush in one hand, waving at him with the other, smiling. Seen from behind him, in the left foreground, OUTSIDE on the wet yard, back to the camera, medium shot: {PAPIK} (the man of the third image), walking towards her across the yard. He is not inside the building. {HANDS} {NOTEXT}
+- prompt: New panel for the same anime manga. {STYLE} A grey late-autumn DAY. The place outside is exactly the exterior of the first image (keep the same building, the same big raised sectional door, the wet grey concrete yard, the chain-link fence, the parked cars far in the background, the overcast sky), but with NO painted car and no car in front of the door: only the empty wet concrete yard. Mirror the composition: the building with its big raised sectional door fills the LEFT half of the frame, the open yard the RIGHT half. Inside the door opening, exactly the airbrush workshop of the second image (the workbench, the grey hood on its paint stand, cold fluorescent light). EXACTLY TWO people in total and Irina appears ONCE only: in the door opening stands a woman ({IRINA}; {IRINA_WORK}) with an airbrush in one hand, waving at him with the other, smiling. Seen from behind him, in the left foreground, OUTSIDE on the wet yard, back to the camera, medium shot: {PAPIK} (the man of the third image), walking towards her across the yard. He is not inside the building. {HANDS} {NOTEXT}
 - avoid: 0.62 0.25 0.16 0.50; 0.20 0.35 0.15 0.50
 - time: day
 
-### coop_evening
+### coop_evening_e1
 Не ушла: вечер, фонарь, Ирина идёт с работы, в офисном, с ключами; рольставня опущена.
 - purpose: то же место вечером, после её работы; она в офисном — сразу видно, что она не ушла
 - gen: edit coop_day
@@ -167,6 +167,24 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: {EDIT_STYLE} Change it to a late-autumn EVENING: dark blue sky, a single street lamp on a pole by the building with warm light, the big sectional door of the workshop building is now CLOSED and padlocked with a heavy padlock at its bottom edge. Keep the building, the yard, the chain-link fence and the parked cars exactly as in the first image (the oka_aquarium exterior), no painted car, no brick boxes. He ({PAPIK}) now stands by the closed door, waiting, facing the camera. From the far side of the yard walks the woman of the second image ({IRINA}), now in {IRINA_OFFICE}, a bunch of keys raised in her hand, tired, mouth open as she calls out to him. Keep the place, the camera and the style. {HANDS} {NOTEXT}
 - avoid: 0.55 0.25 0.15 0.50; 0.30 0.35 0.12 0.45
 - time: evening
+
+### coop_evening_e2
+Быстрая правка (2026-12-09): make the garage door closed. the interior of the building should not be visible. garage door consists of thin horizontal segments. make the lock smaller. the garage door is locked with the lock in the bottom.
+- purpose: то же место вечером, после её работы; она в офисном — сразу видно, что она не ушла
+- world: house
+- avoid: 0.55 0.25 0.15 0.50; 0.30 0.35 0.12 0.45
+- time: evening
+- gen: edit coop_evening_e1
+- prompt: {QUICK_EDIT} make the garage door closed. the interior of the building should not be visible. garage door consists of thin horizontal segments. make the lock smaller. the garage door is locked with the lock in the bottom.
+
+### coop_evening
+Быстрая правка (2026-12-09): rotate the man to the left by 180 degrees. his watch should appear on the left arm, and the golden chain on the right arm. his back should be visible.
+- purpose: то же место вечером, после её работы; она в офисном — сразу видно, что она не ушла
+- world: house
+- avoid: 0.55 0.25 0.15 0.50; 0.30 0.35 0.12 0.45
+- time: evening
+- gen: edit coop_evening_e2
+- prompt: {QUICK_EDIT} rotate the man to the left by 180 degrees. his watch should appear on the left arm, and the golden chain on the right arm. his back should be visible.
 
 ### tank_day
 Ушла: внутри днём, она аэрографит бак мотоцикла (её первый заказ), он у стойки с капотом.
@@ -209,14 +227,24 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.08 0.15 0.25 0.40; 0.65 0.15 0.25 0.40
 - time: day
 
-### talk_day_peek_at_hood
+### talk_day_peek_at_hood_e1
 - purpose: немая пауза после «страшно до усрачки.»: она молча смотрит на капот (автор, 2026-12-09)
 - needs: talk_day
 - gen: edit talk_day
 - world: house
-- prompt: The same panel as the first image, same people, same light, same framing, only one change: the woman on the left on the bucket turns her head and looks silently at the grey primed hood on its stand between them, thoughtful, no smile, the thermos cup still in both hands. The man on the right stays as he is. {IRINA} {NOTEXT}
+- prompt: The same panel as the first image, same people, same light, same framing, only one change: the woman on the left on the bucket turns her head and looks silently at the grey primed hood on its stand between them, thoughtful, mouth closed, slight smile, the thermos cup still in both hands. The man on the right stays as he is. {IRINA} {NOTEXT}
 - shows: она смотрит на капот, не на него
 - time: day
+
+### talk_day_peek_at_hood
+Быстрая правка (2026-12-09): change the eyesight of the woman directly at the hood in the background. slightly turn her head toward hood at the background.
+- purpose: немая пауза после «страшно до усрачки.»: она молча смотрит на капот (автор, 2026-12-09)
+- needs: talk_day
+- world: house
+- shows: она смотрит на капот, не на него
+- time: day
+- gen: edit talk_day_peek_at_hood_e1
+- prompt: {QUICK_EDIT} change the eyesight of the woman directly at the hood in the background. slightly turn her head toward hood at the background.
 
 ### irina_day_close_e1
 - purpose: её лицо крупно, когда она говорит про страх
@@ -323,7 +351,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.45 0.05 0.35 0.45
 - time: evening
 
-### spraying
+### spraying_e1
 - purpose: он красит сам, она командует сбоку («ближе. ты не стену красишь»): облачко вишнёвой краски, первый слой
 - needs: paint_pour
 - gen: ref, 1216x832
@@ -333,7 +361,27 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.12 0.10 0.22 0.40; 0.60 0.10 0.22 0.40
 - time: evening
 
-### run_close
+### spraying_e2
+Быстрая правка (2026-12-09): change ONLY the outdoor lighting to night
+- purpose: он красит сам, она командует сбоку («ближе. ты не стену красишь»): облачко вишнёвой краски, первый слой
+- needs: paint_pour
+- world: house
+- avoid: 0.12 0.10 0.22 0.40; 0.60 0.10 0.22 0.40
+- time: evening
+- gen: edit spraying_e1
+- prompt: {QUICK_EDIT} change ONLY the outdoor lighting to night
+
+### spraying
+Быстрая правка (2026-12-09): change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+- purpose: он красит сам, она командует сбоку («ближе. ты не стену красишь»): облачко вишнёвой краски, первый слой
+- needs: paint_pour
+- world: house
+- avoid: 0.12 0.10 0.22 0.40; 0.60 0.10 0.22 0.40
+- time: evening
+- gen: edit spraying_e2
+- prompt: {QUICK_EDIT} change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+
+### run_close_e1
 - purpose: потёк краски на кромке капота: его «потом» застывает прямо на металле
 - needs: spraying
 - gen: ref, 1216x832
@@ -342,6 +390,16 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: New panel for the same anime manga. {STYLE} Extreme close-up of the edge of the car hood from the first image in the same evening lamp light: the fresh glossy dark-cherry metallic paint, and on the edge a single thick run of wet paint sagging down in a fat teardrop drip; the grey primer still visible on the unpainted right part far behind, out of focus. A thin black manga focus line or two point at the drip. {NOTEXT}
 - shows: мокрый свежий потёк на кромке, блестит
 - time: evening
+
+### run_close
+Быстрая правка (2026-12-09): change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+- purpose: потёк краски на кромке капота: его «потом» застывает прямо на металле
+- needs: spraying
+- world: house
+- shows: мокрый свежий потёк на кромке, блестит
+- time: evening
+- gen: edit run_close_e1
+- prompt: {QUICK_EDIT} change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
 
 ### run_fix
 - purpose: он снимает потёк кончиком кисти, пока мокро: «сейчас», не «потом»
@@ -352,7 +410,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - prompt: {EDIT_STYLE} Change only this: the fat drip is now being lifted off the edge by the tip of a thin artist's brush held in a young man's right hand (a black rolled shirt sleeve at the edge of the frame, a thin delicate gold chain bracelet on his RIGHT wrist, dark-cherry paint on his fingertips); where the brush has passed the edge is smooth again. Keep the hood, the light and the camera. {HANDS} {NOTEXT}
 - time: evening
 
-### buckets_break
+### buckets_break_e1
 - purpose: перерыв между слоями: оба на вёдрах, термос; здесь «я прыгнула, а ты?»
 - needs: spraying
 - gen: ref, 1216x832
@@ -362,6 +420,17 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.08 0.20 0.28 0.42; 0.55 0.20 0.28 0.42
 - shows: оба на вёдрах; он в чёрной рубашке (одежда та, что «из Москвы в одной рубашке»); капот вишнёвый; вечер (время суток) — «каждое утро» про её утро, не про кадр
 - time: evening
+
+### buckets_break
+Быстрая правка (2026-12-09): change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+- purpose: перерыв между слоями: оба на вёдрах, термос; здесь «я прыгнула, а ты?»
+- needs: spraying
+- world: house
+- avoid: 0.08 0.20 0.28 0.42; 0.55 0.20 0.28 0.42
+- shows: оба на вёдрах; он в чёрной рубашке (одежда та, что «из Москвы в одной рубашке»); капот вишнёвый; вечер (время суток) — «каждое утро» про её утро, не про кадр
+- time: evening
+- gen: edit buckets_break_e1
+- prompt: {QUICK_EDIT} change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
 
 ### irina_break_close
 - purpose: её лицо крупно в перерыве: вопрос, на который ему отвечать
@@ -403,7 +472,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - shows: телефон в его руках в краске, экран к читателю; Ирина заглядывает через плечо
 - time: evening
 
-### guide_hands
+### guide_hands_e1
 - purpose: второй слой: её рука поверх его руки на краскопульте, как когда-то за багажник велика
 - needs: spraying
 - gen: ref, 1216x832
@@ -413,15 +482,26 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.30 0.05 0.25 0.40; 0.55 0.05 0.25 0.40
 - time: evening
 
+### guide_hands
+Быстрая правка (2026-12-09): change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+- purpose: второй слой: её рука поверх его руки на краскопульте, как когда-то за багажник велика
+- needs: spraying
+- world: house
+- avoid: 0.30 0.05 0.25 0.40; 0.55 0.05 0.25 0.40
+- time: evening
+- gen: edit guide_hands_e1
+- prompt: {QUICK_EDIT} change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+
 ### clear_coat
 - purpose: последний слой (лак): капот блестит, отражает лампу
 - needs: spraying
 - gen: edit spraying
 - world: house
+- refs: docs/characters/irina/irina-face.png
 - prompt: {EDIT_STYLE} Change only this: the whole hood is now deep glossy dark-cherry metallic, a mirror-like wet clear-coat shine with the white reflection of the lamp on it; he sprays a thin clear mist of lacquer (no colour); she stands at his shoulder with her arms crossed now, silent, watching. Everything else stays the same. {NOTEXT}
 - time: evening
 
-### reveal
+### reveal_e1
 Пик главы: оба молча смотрят на ровный блестящий капот. Без слов.
 - purpose: «докрасили»: капот — зеркало, в нём отражаются оба; немая большая панель
 - needs: clear_coat
@@ -432,7 +512,17 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.22 0.05 0.22 0.40; 0.55 0.05 0.22 0.40
 - time: evening
 
-### handprint
+### reveal
+Быстрая правка (2026-12-09): change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+- purpose: «докрасили»: капот — зеркало, в нём отражаются оба; немая большая панель
+- needs: clear_coat
+- world: house
+- avoid: 0.22 0.05 0.22 0.40; 0.55 0.05 0.22 0.40
+- time: evening
+- gen: edit reveal_e1
+- prompt: {QUICK_EDIT} change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+
+### handprint_e1
 - purpose: её ладонь в краске шлёпает ему по плечу: вишнёвый отпечаток на чёрной рубашке — «на память», вместо слов
 - needs: reveal
 - gen: ref, 1216x832
@@ -442,6 +532,17 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.10 0.08 0.22 0.42; 0.58 0.08 0.22 0.42
 - shows: вишнёвый отпечаток ладони на его чёрной рубашке (одежда); она смеётся, он возмущён
 - time: evening
+
+### handprint
+Быстрая правка (2026-12-09): change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
+- purpose: её ладонь в краске шлёпает ему по плечу: вишнёвый отпечаток на чёрной рубашке — «на память», вместо слов
+- needs: reveal
+- world: house
+- avoid: 0.10 0.08 0.22 0.42; 0.58 0.08 0.22 0.42
+- shows: вишнёвый отпечаток ладони на его чёрной рубашке (одежда); она смеётся, он возмущён
+- time: evening
+- gen: edit handprint_e1
+- prompt: {QUICK_EDIT} change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
 
 ### handprint_close
 Крупный план `handprint` для 05_beforeparty/08_hood/Hood.cpp:358: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).

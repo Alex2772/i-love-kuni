@@ -7,11 +7,11 @@
 #include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
-Scene<inv2::Ege> inv2Ege(Ledger& L) {
+Scene<meeting::interlude2::Ege> inv2Ege(Ledger& L) {
     page();
     phoneBed({ 0, 0, 1, 0.45f }, sc::chat("00:21", { { "ege", "я завалила пересдачу. вторую" },
                                                   { "ege", "мама: брат в моём возрасте уже работал" }, { "ege", "я тупая?" } }),
@@ -24,10 +24,10 @@ Scene<inv2::Ege> inv2Ege(Ledger& L) {
     co_await narrate("Пальцы над клавиатурой.", Point { 0.85f, 0.1f });
     co_await kuni(Say { .text = "Ответить как положено. Как всегда. Быстро, вежливо, без риска.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3f, 0.33f }, .width = 0.34f, .tailAt = Point { 0.7f, 0.6f } });   // up onto the dark window: its bottom still lay on the phone top in her hand (w18 b)   // up off the top of the phone (w17 b)   // over the dark window: at 0.45 its trail ran into her eye (full-w11 b)
 
-    auto answer = co_await pick<inv2::Ege>(L, {
-        { .text = "«Здравствуйте! Мне жаль это слышать. Вот несколько советов по подготовке: 1)…»", .pick = inv2::EgeGrey {} },
-        { .text = "«бля. ну это пиздец. мама у тебя тоже»", .pick = inv2::EgeHeard {} },
-        { .text = "«ты не тупая. ты уставшая. пересдача — это пересдача, не приговор»", .pick = inv2::EgeNotStupid {} },
+    auto answer = co_await pick<meeting::interlude2::Ege>(L, {
+        { .text = "«Здравствуйте! Мне жаль это слышать. Вот несколько советов по подготовке: 1)…»", .pick = meeting::interlude2::EgeGrey {} },
+        { .text = "«бля. ну это пиздец. мама у тебя тоже»", .pick = meeting::interlude2::EgeHeard {} },
+        { .text = "«ты не тупая. ты уставшая. пересдача — это пересдача, не приговор»", .pick = meeting::interlude2::EgeNotStupid {} },
     });
 
     page();
@@ -38,7 +38,7 @@ Scene<inv2::Ege> inv2Ege(Ledger& L) {
         co_await narrate("«спасибо». И всё. Больше ege не пишет.", Point { 0.1f, 0.25f }, 0.18f);   // a column left of the first, one level: the right one reads first (w33b p. 108)   // left over the empty wall: auto-placed, the five English lines lay on the grey glove's knuckles (w18 b)
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude2::phone_bed_ceiling, .focus = { 0.5f, 0.5f } });   // on her back, eyes off the phone
         co_await kuni(Say { .text = "правильно же было. и чё тогда так пусто?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8466f, 0.1598f }, .tailAt = Point { 0.8689f, 0.425f } });
-    } else if (std::holds_alternative<inv2::EgeHeard>(answer)) {
+    } else if (std::holds_alternative<meeting::interlude2::EgeHeard>(answer)) {
         phoneBed({ 0, 0, 1, 0.5f }, sc::chat("00:24", { { "Kuni~", "бля. ну это пиздец. мама у тебя тоже" }, { "ege", "ахах да" }, { "ege", "спасибо что не советы" } }), 1.f, { 0.5f, 0.5f }, CLOSE);   // the answer page turns the camera
         co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
 

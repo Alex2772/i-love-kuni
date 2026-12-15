@@ -587,8 +587,8 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - gen: ref, 1216x832
 - world: irl
 - time: evening
-- refs: alone_drink_irl2 docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-out.png docs/characters/varya/varya-face.png docs/characters/barsuk/barsuk-full.png
-- prompt: New panel for the same anime manga, the same art style and the same warm living room of a friends' apartment party at night as the first image: string lights (fairy lights) under the ceiling, a sofa, pizza boxes and bottles on the low table, a big window with city lights. On the RIGHT, just inside the doorway, two people walk in TOGETHER side by side: the real-life young man of the third image ({PAPIK_OUT}), his hands in the pockets of his hoodie, NO phone in his hands, a shy embarrassed half-smile; and close beside him, a half step ahead, Yara, the girl of the second image: black hair in a messy high bun, freckles, a relaxed cocky grin, paint-stained charcoal-grey work coveralls with the top half pulled down and the sleeves tied around her waist over a black t-shirt, blue and red paint on her hands, black work boots. In the middle of the room Varya (fourth image: long wavy honey-blonde hair, round thin gold-rimmed glasses, a cream knitted cardigan) has jumped up from the sofa, eyes wide, mouth open in delighted surprise, pointing at the two of them; beside her Barsuk (fifth image: a bearded man with a grey streak in his dark hair, a red-and-black plaid flannel shirt open over a dark grey t-shirt) leans back on the sofa with raised eyebrows and a big knowing grin. Two more young people on the sofa in the background. Exactly these people, each with two hands. {HANDS} {NOTEXT}
+- refs: alone_drink_irl2 docs/characters/yara/yara-party.png docs/characters/owner/papik-irl-out.png docs/characters/varya/varya-face.png docs/characters/barsuk/barsuk-full.png
+- prompt: New panel for the same anime manga, the same art style and the same warm living room of a friends' apartment party at night as the first image: string lights (fairy lights) under the ceiling, a sofa, pizza boxes and bottles on the low table, a big window with city lights. On the RIGHT, just inside the doorway, two people walk in TOGETHER side by side: the real-life young man of the third image ({PAPIK_OUT}), his hands in the pockets of his hoodie, NO phone in his hands, a shy embarrassed half-smile; and close beside him, a half step ahead, Yara, the girl of the second image: black hair in a messy high bun, freckles, a relaxed cocky grin, a light grey zip hoodie worn over a black top, black cargo pants, blue and red paint on her hands, white sneakers. In the middle of the room Varya (fourth image: long wavy honey-blonde hair, round thin gold-rimmed glasses, a cream knitted cardigan) has jumped up from the sofa, eyes wide, mouth open in delighted surprise, pointing at the two of them; beside her Barsuk (fifth image: a bearded man with a grey streak in his dark hair, a red-and-black plaid flannel shirt open over a dark grey t-shirt) leans back on the sofa with raised eyebrows and a big knowing grin. Two more young people on the sofa in the background. Exactly these people, each with two hands. {HANDS} {NOTEXT}
 - shows: они вдвоём в дверях; Варя вскочила и показывает на них; Барсук ухмыляется
 - phone: none
 - avoid: 0.71 0.11 0.12 0.17; 0.82 0.11 0.12 0.17; 0.38 0.21 0.12 0.17; 0.08 0.17 0.12 0.17
@@ -603,16 +603,16 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - gen: ref, 1216x832
 - world: irl
 - time: night
-- refs: balcony_varya_irl docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-out.png
-- prompt: New panel for the same anime manga, the same art style and the same small apartment balcony at night as the first image: the metal rail, the city lights below, warm light and string lights from the room through the open balcony door behind. Yara, the girl of the second image (black hair in a messy high bun, freckles, paint-stained charcoal-grey work coveralls with the top half pulled down and the sleeves tied around her waist over a black t-shirt, paint on her hands), sits sideways on a low wooden stool by the rail with a bottle of beer, leaning towards him, laughing with her nose wrinkled, the other hand pulling at the sleeve of his hoodie to make him sit down next to her. The real-life young man of the third image ({PAPIK_OUT}) stands by the rail with a bottle of beer, looking down at her, a surprised warm smile, a light blush. Only these two people. {HANDS} {NOTEXT}
+- refs: balcony_barsuk_irl_onecig docs/characters/yara/yara-party.png docs/characters/owner/papik-irl-out.png
+- prompt: New panel for the same anime manga, the same art style and the same small apartment balcony at night as the first image: the metal rail, the city lights below, warm light and string lights from the room through the open balcony door behind. Yara, the girl of the second image (black hair in a messy high bun, freckles, a light grey zip hoodie worn over a black top, black cargo pants and white sneakers, paint on her hands), stands inside the narrow balcony by the rail with a bottle of beer, leaning towards him, laughing with her nose wrinkled, the other hand pulling at the sleeve of his hoodie to draw him closer. The real-life young man of the third image ({PAPIK_OUT}) stands by the rail with a bottle of beer, looking down at her, a surprised warm smile, a light blush. Only these two people. {HANDS} {NOTEXT}
 - shows: балкон ночью; она тянет его за рукав сесть рядом; по бутылке пива
 - avoid: 0.25 0.17 0.12 0.17; 0.76 0.04 0.12 0.17
 - yara: 0.38 0.36
 - papik: 0.64 0.20
 
 ### py_balcony_ask
-7.11 Яра, если он ездил к Нике: «а та, из Москвы?» — тот же кадр, она серьёзна, он рядом.
-- purpose: честный вопрос; она смотрит прямо, не ревнует
+7.11 Яра смотрит на него, серьёзна, он рядом — кадр его мысли о Нике на балконе (`nikaInHisHead`, только когда Ника ждёт ответа).
+- purpose: он не говорит ей ни слова; она смотрит прямо, не ревнует
 - gen: edit py_balcony
 - world: irl
 - time: night
@@ -628,7 +628,7 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - gen: ref, 1216x832
 - world: irl
 - time: night
-- refs: py_balcony docs/characters/yara/yara-face.png
+- refs: py_balcony docs/characters/yara/yara-party.png
 - prompt: New panel for the same anime manga, the same art style and the same night balcony light as the first image. Close-up: Yara (second image: black hair in a messy high bun, freckles, paint on her fingers) holds a young man's RIGHT forearm palm up on her knee with one hand (the sleeve of his black hoodie pushed up to the elbow, a thin gold bracelet on that wrist) and with the other hand has just lifted a thick black paint marker from his skin, its cap held between her teeth; on the inside of his wrist a small simple black line drawing of a sitting cat, fresh and shiny. Her face close above it, pleased, a crooked grin around the cap. Only his forearm and hand are visible from him. Behind: the dark city lights out of focus and warm light from a balcony door. Exactly two of her hands and one of his. {HANDS} {NOTEXT}
 - shows: она держит его руку на колене; маркер; кошка на запястье готова
 - avoid: 0.37 0.07 0.12 0.17
@@ -663,14 +663,14 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - gen: ref, 1216x832
 - world: irl
 - time: night
-- refs: py_condoms docs/characters/yara/yara-full.png docs/characters/owner/papik-irl-out.png
-- prompt: New panel for the same anime manga, the same art style and the same narrow hallway of the first image at night: coats on hooks, boots on the floor, warm light. Yara, the girl of the second image (black hair in a messy high bun, freckles, paint-stained charcoal-grey work coveralls with the top half pulled down and the sleeves tied around her waist over a black t-shirt), sits on a small shoe bench lacing up her black work boot and looks up at him with a calm, slightly amused, attentive look. The real-life young man of the third image ({PAPIK_OUT}) stands in front of her by the door, already in his hoodie, one hand rubbing the back of his neck, the other hand in his pocket, nervous. Exactly two people, each with two hands. {HANDS} {NOTEXT}
+- refs: py_condoms docs/characters/yara/yara-party.png docs/characters/owner/papik-irl-out.png
+- prompt: New panel for the same anime manga, the same art style and the same narrow hallway of the first image at night: coats on hooks, boots on the floor, warm light. Yara, the girl of the second image (black hair in a messy high bun, freckles, a light grey zip hoodie worn over a black top, black cargo pants and white sneakers), sits on a small shoe bench lacing up her white sneaker and looks up at him with a calm, slightly amused, attentive look. The real-life young man of the third image ({PAPIK_OUT}) stands in front of her by the door, already in his hoodie, one hand rubbing the back of his neck, the other hand in his pocket, nervous. Exactly two people, each with two hands. {HANDS} {NOTEXT}
 - shows: она шнурует ботинок и смотрит на него снизу; он мнётся у двери
 - avoid: 0.32 0.48 0.12 0.17; 0.66 0.12 0.12 0.17
 - yara: 0.38 0.34
 - papik: 0.65 0.19
 
-### yn_door
+### yn_door_e1
 7.11 ночь: его квартира, темно; она первой тянет его к себе за худи, дверь ещё не закрыта.
 - purpose: её желание, её инициатива; взаимно
 - gen: ref, 1216x832
@@ -682,6 +682,30 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - avoid: 0.65 0.21 0.12 0.17; 0.70 0.13 0.12 0.17
 - yara: 0.42 0.25
 - papik: 0.48 0.19
+
+### yn_door_e2
+Быстрая правка (2026-12-14): replace the background, bed, window and room with plain wall
+- purpose: её желание, её инициатива; взаимно
+- world: irl
+- time: night
+- shows: она тянет его к себе за худи; дверь приоткрыта; темно
+- avoid: 0.65 0.21 0.12 0.17; 0.70 0.13 0.12 0.17
+- yara: 0.42 0.25
+- papik: 0.48 0.19
+- gen: edit yn_door_e1
+- prompt: {QUICK_EDIT} replace the background, bed, window and room with plain wall
+
+### yn_door
+Быстрая правка (2026-12-14): in place of red mark, there's should a wall. no window, no room.
+- purpose: её желание, её инициатива; взаимно
+- world: irl
+- time: night
+- shows: она тянет его к себе за худи; дверь приоткрыта; темно
+- avoid: 0.65 0.21 0.12 0.17; 0.70 0.13 0.12 0.17
+- yara: 0.42 0.25
+- papik: 0.48 0.19
+- gen: edit yn_door_e2
+- prompt: {QUICK_EDIT} in place of red mark, there's should a wall. no window, no room.
 
 ### yn_pov_close
 7.11 ночь его глазами (автор 2026-12-03: длиннее, от первого лица, мужика в кадре нет; одеты — автор ретуширует). Её ухмылка близко, пальцы в краске тянут вниз молнию его худи: «по технике безопасности положен анекдот».
@@ -903,7 +927,7 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 ## Пятница: зеркало коридора (её мир, после «я Яру позову»)
 
 **Не используется с 2026-12-09** (второе зеркало за три дня было повтором `07_gym` kuniMirror; вместо него её прямой вопрос «а меня ты спросил…?», Friday.cpp `askedHer`). Картинки оставлены автору.
-Цена «позвать Яру» (ch7::FridayYara, бывший `kuniMirrorYara` в Friday.cpp): он сказал, звонок кончился, Куня одна у зеркала
+Цена «позвать Яру» (finale_act::friday::FridayYara, бывший `kuniMirrorYara` в Friday.cpp): он сказал, звонок кончился, Куня одна у зеркала
 коридора (`01_meeting/02_interlude1/mirror_late`). Её мысли: «Усики, ушки… я думала, это мило» → «Может, это не плюс,
 а минус?». Ночь, как у звонка перед ней (`papik_face2`, `phone_irl_kuni`), свет одного бра. Одета по канону, SFW.
 
@@ -913,7 +937,7 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - world: house
 - refs: 01_meeting/02_interlude1/mirror_late docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
 - prompt: {STYLE} The same upper corridor and the same tall gilded mirror on the right wall as the first image, late evening: the warm low light of one lit wall sconce by the mirror, the window at the end dark blue night. {KUNI} (as in the second image, third for the face; black maid dress with SHORT PUFFED BLACK SLEEVES with a white frill, bare forearms, no cuffs, white frilled apron, maid headband, black stockings, barefoot) stands close to the mirror, facing it, three-quarter view from behind her shoulder so that her reflected face is clearly visible; the fingertips of her right hand touch the thin cat whiskers on her cheek, her left hand holds the tip of one cat ear. In the reflection her face: a tired, questioning look, as if seeing the whiskers for the first time and not liking them. Her tail curls tight around her leg. Nobody else, no cat. {HANDS} {NOTEXT}
-- purpose: цена «позвать Яру» (ch7::FridayYara): «Усики, ушки… я думала, это мило»
+- purpose: цена «позвать Яру» (finale_act::friday::FridayYara): «Усики, ушки… я думала, это мило»
 - time: night
 
 ### fy_k_mirror_pink

@@ -6,12 +6,12 @@ using namespace kn;
 
 namespace story {
 
-Scene<Ch1Result> chapter1(Ledger& L) {
+Scene<meeting::rain::Result> chapter1(Ledger& L) {
     music("rain");   // the prologue ends in the rain: the fans already became it
     co_await chapter({ .title = "Глава 1. Мокрая киска", .subtitle = "конец XVIII века. или нет" });
     co_await ch1Dining();
 
-    Ch1Result r;
+    meeting::rain::Result r;
     r.approach = co_await ch1Bell(L);
     co_await ch1Marble();
     r.lap = co_await ch1Fireplace(L);

@@ -8,7 +8,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
+Scene<> inv2Mirror(Ledger& L, const meeting::chats::Result& ch3) {
     (void)L;
     music("night_kuni");
     page(Transition::FADE);   // time passes (w14: through the black)
@@ -40,9 +40,9 @@ Scene<> inv2Mirror(Ledger& L, const Ch3Result& ch3) {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude2::bathroom_mirror, .focus = { 0.4f, 0.5f }, .zoom = 1.3f });
-    if (std::holds_alternative<ch3::AdviceFuckOff>(ch3.advice)) {
+    if (std::holds_alternative<meeting::chats::AdviceFuckOff>(ch3.advice)) {
         co_await kuni(Say { .text = "…иди нахуй?", .at = Point { 0.7388f, 0.101f }, .tailAt = Point { 0.526f, 0.2083f } });
-    } else if (std::holds_alternative<ch3::AdviceOwn>(ch3.advice)) {
+    } else if (std::holds_alternative<meeting::chats::AdviceOwn>(ch3.advice)) {
         co_await kuni(Say { .text = "не хочу.", .at = Point { 0.725f, 0.125f }, .tailAt = Point { 0.575f, 0.2125f } });
     } else {
         co_await narrate("Куня молчит. Щётка ходит по зубам. Слишком усердно.");

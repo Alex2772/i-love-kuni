@@ -9,7 +9,7 @@ namespace story {
 
 namespace {
 
-/// The Friday he called Yara, she asked «а меня ты спросил…?» (ch7::AskedHer, 06_finale/01_friday/Friday.cpp askedHer):
+/// The Friday he called Yara, she asked «а меня ты спросил…?» (finale_act::friday::AskedHer, 06_finale/01_friday/Friday.cpp askedHer):
 /// on the porch, about trust, she names his answer. Her lines: the real Kuni (kuni_proxy, 2026-12-09), cut to the bubbles.
 Scene<> fridayRecalled(bool apologized) {
     page();
@@ -32,7 +32,7 @@ Scene<> fridayRecalled(bool apologized) {
 
 }   // namespace
 
-Scene<> c8Porch(const Ledger& L, const Ch7Result& ch7) {
+Scene<> c8Porch(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     music("morning");
     page();
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::morning::m_porch_fence, .focus = { 0.5f, 0.5f } });
@@ -60,11 +60,11 @@ Scene<> c8Porch(const Ledger& L, const Ch7Result& ch7) {
 
 }   // namespace story
 
-KN_SANDBOX(c8_porch) { co_await story::c8Porch(story::Ledger {}, story::Ch7Result {}); }
+KN_SANDBOX(c8_porch) { co_await story::c8Porch(story::Ledger {}, story::beforeparty::invitation::Result {}); }
 
 /// The Friday he called Yara and owned up to not asking her first («Утро» recalls it).
-KN_SANDBOX(c8_porch_friday_sorry) { co_await story::c8Porch(story::Ledger {}, story::Ch7Result { .askedHer = story::ch7::AskedSorry {} }); }
+KN_SANDBOX(c8_porch_friday_sorry) { co_await story::c8Porch(story::Ledger {}, story::beforeparty::invitation::Result { .askedHer = story::finale_act::friday::AskedSorry {} }); }
 
 /// The same Friday, «а если б спросил — ты бы запретила?».
-KN_SANDBOX(c8_porch_friday_forbid) { co_await story::c8Porch(story::Ledger {}, story::Ch7Result { .askedHer = story::ch7::AskedForbid {} }); }
+KN_SANDBOX(c8_porch_friday_forbid) { co_await story::c8Porch(story::Ledger {}, story::beforeparty::invitation::Result { .askedHer = story::finale_act::friday::AskedForbid {} }); }
 // Kuni was here 😸

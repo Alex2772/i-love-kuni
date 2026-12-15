@@ -2,12 +2,10 @@
 #include "kn/ui/Widgets.h"
 #include "kn/Lang.h"
 
-#include <AUI/Common/ATimer.h>
 #include <AUI/Util/UIBuildingHelpers.h>
 #include <AUI/View/ALabel.h>
 #include <AUI/View/AScrollArea.h>
 #include <AUI/View/AText.h>
-#include <AUI/View/AForEachUI.h>
 
 using namespace declarative;
 using namespace ass;
@@ -54,43 +52,14 @@ std::vector<HistoryCard> historyCards(const std::vector<PageRecord>& pages) {
     return cards;
 }
 
-/// Scrolls down a screen a frame until `card` comes up, then puts it on top. A card below the top is the current page
-/// after a jump back: the pages ahead of it come first. The lazy list makes the cards it scrolls past and takes a screen
-/// at a time (its scroll surface is the cards made so far): one jump to a card far below would be cut short.
-void scrollToCard(const _<AScrollArea>& scroll, _<_weak<AView>> card, size_t screens) {
-    using namespace std::chrono_literals;
-    constexpr int STILL_TICKS = 60;   // a second: a frame of a busy machine may take longer than a tick
-    auto timer = _new<ATimer>(16ms);
-    // the slot keeps the timer: it ends with the scroll area (the history closed) or when the card is on top
-    AObject::connect(timer->fired, scroll, [scroll = scroll.get(), card = std::move(card), timer, screens, previous = AOptional<int> {}, still = 0]() mutable {
-        const auto below = [&]() -> AOptional<int> {
-            auto c = card->lock();
-            if (!c || !c->getParent()) return std::nullopt;   // not made yet: further down
-            return c->getPositionInWindow().y - scroll->getPositionInWindow().y;
-        }();
-        // on top, or as high as the end of the list lets it go: the scroll has not moved it for STILL_TICKS
-        still = below && below == std::exchange(previous, below) ? still + 1 : 0;
-        const bool done = below && (*below == 0 || still >= STILL_TICKS);
-        if (!done && screens-- > 0) {
-            scroll->scroll(0, std::min(below.valueOr(scroll->getHeight()), scroll->getHeight()));
-            return;
-        }
-        timer->stop();
-        AObject::disconnect();
-    });
-    timer->start();
-}
 }   // namespace
 
 void GameWindow::showHistory() {
     mState = "history";
-    // a long route has hundreds of pages with thousands of lines: the cards are made as they scroll into view
-    // (AUI_DECLARATIVE_FOR), all of them at once froze the game for seconds near the end of the story
+    // kept by the cards: a card looks its position up on the click, it keeps no copy of its own
     const auto pages = _new<const std::vector<PageRecord>>(history());
-    const auto cards = _new<const std::vector<HistoryCard>>(historyCards(*pages));
+    const auto cards = historyCards(*pages);
     const size_t current = currentPage();
-    const auto currentCard = _new<_weak<AView>>();   // made by the list when it gets to it
-    const auto markCurrent = [currentCard](const _<AView>& card) { *currentCard = std::weak_ptr<AView>(card); };
     // Kuni's pages (and a minigame the player plays for her): the night-blue textured card with a paw in the corner
     // (SPLIT_2X2)
     const auto kuniCard = [this](const AString& head, const std::vector<AString>& lines) {
@@ -112,7 +81,7 @@ void GameWindow::showHistory() {
         };
     };
 
-    const auto makeCard = [this, pages, current, markCurrent, kuniCard](const HistoryCard& at) -> _<AView> {
+    const auto makeCard = [this, pages, current, kuniCard](const HistoryCard& at) -> _<AView> {
         const auto& all = *pages;
         const size_t lo = at.lo;
         const size_t i = at.hi;
@@ -131,7 +100,6 @@ void GameWindow::showHistory() {
                 // the player plays for her (the tic-tac-toe): one card of her interludes, signed with her name
                 auto card = kuniCard(head, { name + " (" + tr("Куни") + ")" });
                 connect(card->clicked, this, rollback);
-                if (here) markCurrent(card);
                 return card;
             }
             if (all[lo].minigameBy == kn::MinigameBy::PAPIK) {
@@ -151,12 +119,10 @@ void GameWindow::showHistory() {
                     on_state::Activated { BackgroundSolid { ahead ? AColor(0.6f, 0.6f, 0.62f) : ui::PAPER_PRESSED } },
                 };
                 connect(card->clicked, this, rollback);
-                if (here) markCurrent(card);
                 return card;
             }
             auto card = ui::win95Card(head, name + " (" + tr("Игрок") + ")", here);
             connect(card->clicked, this, rollback);
-            if (here) markCurrent(card);
             return card AUI_OVERRIDE_STYLE { Padding { 8_dp, 12_dp }, Margin { 4_dp, 0 }, Expanding { 1, 0 } };
         }
         const bool future = i > current;
@@ -172,7 +138,6 @@ void GameWindow::showHistory() {
             for (const auto& line : page.lines) lines.push_back(shown(lineText(line)));
             auto card = kuniCard(head, lines);
             connect(card->clicked, this, rollback);
-            if (i == current) markCurrent(card);
             return card;
         }
         _<AViewContainer> card = Vertical {
@@ -196,14 +161,21 @@ void GameWindow::showHistory() {
             on_state::Activated { BackgroundSolid { future ? AColor(0.6f, 0.6f, 0.62f) : ui::PAPER_PRESSED } },
         };
         connect(card->clicked, this, rollback);
-        if (i == current) markCurrent(card);
         return card;
     };
 
-    auto scroll = AScrollArea::Builder()
-                      .withContents(AUI_DECLARATIVE_FOR_EX(card, *cards, AVerticalLayout, cards, makeCard) { return makeCard(card); })
-                      .withExpanding()
-                      .build();
+    // newest first: the page the player is on is near the top, the story so far reads downwards. Every card is made
+    // here, at once. A lazy list (AUI_DECLARATIVE_FOR) made them as they scrolled into view, and the scroll waited for
+    // it: 40 wheel steps moved it 13 cards instead of 74, and after a jump back it crawled a screen a frame to the page
+    _<AViewContainer> list = Vertical {};
+    _<AView> currentCard;
+    for (const auto& at : cards) {
+        _<AView> card = makeCard(at);
+        if (at.lo <= current && current <= at.hi) currentCard = card;
+        list->addView(std::move(card));
+    }
+
+    auto scroll = AScrollArea::Builder().withContents(list).withExpanding().build();
     setOverlay(ui::screen(mFont, tr("История"),
                           Vertical {
                               Label { tr("Нажмите на страницу, чтобы вернуться к ней") } AUI_OVERRIDE_STYLE {
@@ -212,8 +184,10 @@ void GameWindow::showHistory() {
                               scroll,
                           },
                           [this] { back(); }, { .fullscreen = true }));
-    // the current page is the top card unless the player jumped back: then the pages ahead of it come first
-    if (!cards->empty() && cards->front().lo > current) scrollToCard(scroll, currentCard, cards->size());
+    if (currentCard) {
+        // after the layout is done
+        getThread()->enqueue([scroll, currentCard] { scroll->scrollTo(currentCard, false); });
+    }
 }
 
 }   // namespace kn

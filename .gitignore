@@ -13,7 +13,8 @@ tools/**/__pycache__/
 out/
 .claude/settings.local.json
 build-web/
-test.*
+/test.txt
+/test.zip
 reports/
 /build*
 deploy.sh
@@ -21,6 +22,14 @@ deploy.sh
 # local leftovers
 rpid
 *-autosave.kra
+
+# Local page dumps and HTML previews
+/*_after/
+/*_after_en/
+/*_review.html
+/bedroom_gallery.html
+/ch6Night.html
+
 # real photos/frames given as art refs (rights not ours): never in git, never in a pack (extras/ goes to extras.zip)
 art/refs-local/
 art/try/

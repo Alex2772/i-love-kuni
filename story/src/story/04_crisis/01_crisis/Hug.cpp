@@ -11,7 +11,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
+Scene<> ch6Hug(Ledger& L, crisis::crisis::Result& r) {
     // she wears nothing under the invisibility (nudity = openness); drawn in a bikini the author retouches, no blanket on her
     // (author 2026-11-14), the wide he_up camera: he sits on the edge of the double bed, she stands between his knees, her face
     // in his chest; the hair ends follow the cabinet choice (Moment::KUNI_KEPT_PINK_HAIR)
@@ -81,17 +81,17 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
     co_await kuni(Say { .text = "не обещай. ты не умеешь.", .at = Point { 0.1784f, 0.6354f }, .tailAt = Point { 0.35f, 0.575f } });
     co_await kuni(Say { .text = "просто скажи правду. мне правда страшно.", .at = Point { 0.162f, 0.875f }, .join = true, .width = 0.225f, .tailAt = Point { 0.1875f, 0.5875f } });   // one breath with the line above: its own tail ended on her face (FaceZoneTest)
 
-    auto hug = co_await choose<ch6::Hug>(L, {
-        { .text = "(держать её и молчать)", .pick = ch6::HugHold {} },
-        { .text = "«ты мне нравишься такой. и я не буду трогать код без спроса»", .pick = ch6::HugLiked {} },
-        { .text = "«кошатина ты моя. всё нормально»", .pick = ch6::HugJoke {} },
+    auto hug = co_await choose<crisis::crisis::Hug>(L, {
+        { .text = "(держать её и молчать)", .pick = crisis::crisis::HugHold {} },
+        { .text = "«ты мне нравишься такой. и я не буду трогать код без спроса»", .pick = crisis::crisis::HugLiked {} },
+        { .text = "«кошатина ты моя. всё нормально»", .pick = crisis::crisis::HugJoke {} },
     });
     r.hug = hug;
     // each answer runs over two-three pages (author 2026-12-03: one line and her fear was over), then the shared end. Her
     // lines are the real Kuni's (kuni_proxy, 2026-12-03)
     page();
     panel({ .rect = { 0, 0, 1, 0.8f }, .bg = hugArt, .focus = { 0.447f, 0.5f } });
-    if (std::holds_alternative<ch6::HugHold>(hug)) {
+    if (std::holds_alternative<crisis::crisis::HugHold>(hug)) {
         // whose «ты правда тут» was not clear between two heads (full-w5-E2, Point { 0.2098f, 0.525f }, 0.225f): the box says she speaks
         // the box over her line, read before it: under the cloud the «Она — ему в футболку:» came after what it introduces (layout pass 1)
         co_await narrate("Он не отвечает. Просто держит её, пока плач не стихнет. Она — ему в футболку:", Point { 0.17f, 0.3f }, 0.3f);
@@ -106,7 +106,7 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
         panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = sob, .focus = { 0.45f, 0.45f }, .zoom = 1.2f });
         co_await kuni(Say { .text = "я сама не знаю, сколько мне нужно.", .kind = BubbleKind::WHISPER, .at = Point { 0.7f, 0.15f }, .width = 0.55f, .tailAt = Point { 0.55f, 0.4f } });
         co_await kuni(Say { .text = "но не отпускай.", .kind = BubbleKind::WHISPER, .at = Point { 0.3f, 0.85f }, .join = true, .width = 0.55f, .tailAt = Point { 0.7f, 0.15f } });
-    } else if (std::holds_alternative<ch6::HugLiked>(hug)) {
+    } else if (std::holds_alternative<crisis::crisis::HugLiked>(hug)) {
         co_await papik(Say { .text = "Ты мне нравишься такой, какая есть. Даже когда подъёбываешь не вовремя.", .at = Point { 0.85f, 0.1637f }, .width = 0.3f, .tailAt = Point { 0.6602f, 0.266f } });   // his lines on his side (he stands right of her, author 2026-11-15), her answer on hers
         // layout pass 2: on his side under his first line: from the left its tail ended at her head
         co_await papik(Say { .text = "Если что-то поменяю — скажу. А ты проверяй. Мы же договорились.", .at = Point { 0.25f, 0.2f }, .join = true, .width = 0.3f, .tailAt = Point { 0.85f, 0.15f } });
@@ -175,6 +175,6 @@ Scene<> ch6Hug(Ledger& L, Ch6Result& r) {
 
 KN_SANDBOX(ch6_hug) {
     auto L = story::ch6SandboxLedger();
-    story::Ch6Result r;
+    story::crisis::crisis::Result r;
     co_await story::ch6Hug(L, r);
 }

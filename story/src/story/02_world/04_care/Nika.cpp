@@ -1,5 +1,5 @@
 // 5.9 «Ника: проверка» 🔍: «как зовут моего научрука?» — the exact answer only with the ch4 note. If Kuni read Nika's
-// message in «Невидимка» (Inv3Result.readNikaMessage): «ты в ту ночь прочитал и не ответил» — he covers her or not.
+// message in «Невидимка» (story::world::interlude3::Result.readNikaMessage): «ты в ту ночь прочитал и не ответил» — he covers her or not.
 // Ends with the canon «приезжай как-нибудь» — «посмотрим».
 #include "Scenes.h"
 #include "story/Achievements.h"
@@ -79,7 +79,8 @@ Scene<> notMe() {
 
 }   // namespace
 
-Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result& inv3, AOptional<ch5::Cover>& cover) {
+Scene<world::care::NikaCheck> ch5Nika(Ledger& L, const world::wedding::Result& ch4, const world::interlude3::Result& inv3,
+                                      AOptional<world::care::Cover>& cover) {
     music("daily");
     // «Не спится» as its own page (author 2026-11-30: one panel with the sketch was shoved in, the night was crumpled):
     // long strips, the night drags: he tries to sleep, tries again, gives up with his eyes open. The sketch is not here:
@@ -109,21 +110,21 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
     // without the note the right name hides among look-alikes, all said «уверенно» (players: «невозможно выбрать
     // правильный вариант» when only «Сергеев» was offered); with the note it stands bare, written down
     const auto noted = KN_WHY(L.notes.has(Note::NIKA_SAVELIEV));
-    auto check = co_await choose<ch5::NikaCheck>(L, {
-        { .text = "«Савельев»", .pick = ch5::CheckExact {}, .visible = noted },
-        { .text = "«Не помню, прости»", .pick = ch5::CheckHonest {} },
-        { .text = "Уверенно: «Сергеев»", .pick = ch5::CheckBluff { .name = "Сергеев" } },
-        { .text = "Уверенно: «Соловьёв»", .pick = ch5::CheckBluff { .name = "Соловьёв" } },
-        { .text = "Уверенно: «Савельев»", .pick = ch5::CheckExact {}, .visible = !noted },
-        { .text = "Уверенно: «Селиванов»", .pick = ch5::CheckBluff { .name = "Селиванов" } },
+    auto check = co_await choose<world::care::NikaCheck>(L, {
+        { .text = "«Савельев»", .pick = world::care::CheckExact {}, .visible = noted },
+        { .text = "«Не помню, прости»", .pick = world::care::CheckHonest {} },
+        { .text = "Уверенно: «Сергеев»", .pick = world::care::CheckBluff { .name = "Сергеев" } },
+        { .text = "Уверенно: «Соловьёв»", .pick = world::care::CheckBluff { .name = "Соловьёв" } },
+        { .text = "Уверенно: «Савельев»", .pick = world::care::CheckExact {}, .visible = !noted },
+        { .text = "Уверенно: «Селиванов»", .pick = world::care::CheckBluff { .name = "Селиванов" } },
     });
 
-    if (std::holds_alternative<ch5::CheckExact>(check) && noted) achievement(achievements::LISTENED);
-    if (std::holds_alternative<ch5::CheckBluff>(check)) achievement(achievements::CONFIDENT);   // she corrects him right away
+    if (std::holds_alternative<world::care::CheckExact>(check) && noted) achievement(achievements::LISTENED);
+    if (std::holds_alternative<world::care::CheckBluff>(check)) achievement(achievements::CONFIDENT);   // she corrects him right away
     co_await match(check,
-                   [](ch5::CheckExact) { return exact(); },
-                   [](ch5::CheckHonest) { return honest(); },
-                   [](const ch5::CheckBluff& b) { return bluff(b.name); });
+                   [](world::care::CheckExact) { return exact(); },
+                   [](world::care::CheckHonest) { return honest(); },
+                   [](const world::care::CheckBluff& b) { return bluff(b.name); });
 
     // the seed of «ютуб на двоих» (chapter 8, NikaWatch): her taste said a week ahead, on every route (author 2026-11-30):
     // the fails and the let's play bring them closer there, the bunker eating she only sits through
@@ -156,13 +157,13 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
         panel({ .rect = { 0, 0.3f, 1, 0.34f }, .bg = img::care::kuni_plaid_door_close, .focus = { 0.5f, 0.45f } });
         fx(Fx::FOCUS);
         // co_await narrate("Куня в дверях с пледом в руках. Замерла.", Point { 0.85f, 0.4f }, 0.28f);   // the art says it (author 2026-11-30)
-        auto c = co_await choose<ch5::Cover>(L, {
-            { .text = "«Да, извини. Уснул»", .pick = ch5::CoverHer {} },
-            { .text = "«Это не я»", .pick = ch5::CoverNotMe {} },
+        auto c = co_await choose<world::care::Cover>(L, {
+            { .text = "«Да, извини. Уснул»", .pick = world::care::CoverHer {} },
+            { .text = "«Это не я»", .pick = world::care::CoverNotMe {} },
         });
-        co_await match(c, [](ch5::CoverHer) { return coverHer(); }, [](ch5::CoverNotMe) { return notMe(); });
+        co_await match(c, [](world::care::CoverHer) { return coverHer(); }, [](world::care::CoverNotMe) { return notMe(); });
         page();   // the page turn after his answer: what it did to her
-        if (std::holds_alternative<ch5::CoverHer>(c)) {
+        if (std::holds_alternative<world::care::CoverHer>(c)) {
             // her relief drawn, not told (author 2026-11-30): two fingers hold the bell still, a silent exhale
             panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::care::kuni_plaid_exhale, .focus = { 0.53f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
             // co_await narrate("Куня выдыхает. Беззвучно. Колокольчик — тоже.", Point { 0.42f, 0.74f }, 0.72f);
@@ -184,12 +185,12 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
     panel({ .rect = { 0, lastY, 0.45f, 1 - lastY }, .bg = img::care::laptop_night_tee, .focus = { 0.58f, 0.4f } });   // both boxes under his head (FaceZoneTest)
     // the first time he is offered the move (the author 2026-11-22): the button runs away from the cursor, he breaks himself
     // to press it; the real move is ch7, after the guest trip («Переехать» runs away again, then both bosses)
-    auto move = co_await chooseRunaway<ch5::NikaMove>(L, {
-        { .text = "«Посмотрим.»", .pick = ch5::MoveLater {} },
-        { .text = "«А если я перееду к тебе?»", .pick = ch5::MoveYes {} },
+    auto move = co_await chooseRunaway<world::care::NikaMove>(L, {
+        { .text = "«Посмотрим.»", .pick = world::care::MoveLater {} },
+        { .text = "«А если я перееду к тебе?»", .pick = world::care::MoveYes {} },
     }, { .text = "«А если я перееду к тебе?»", .dodges = 2 });
-    if (std::holds_alternative<ch5::MoveLater>(move)) {
-        // ch5::MoveLater raised Moment::PAPIK_TOLD_NIKA_LETS_SEE → 05_one_shirt/Nika.cpp: «только не говори опять «посмотрим»»
+    if (std::holds_alternative<world::care::MoveLater>(move)) {
+        // world::care::MoveLater raised Moment::PAPIK_TOLD_NIKA_LETS_SEE → 05_one_shirt/Nika.cpp: «только не говори опять «посмотрим»»
         co_await papik(Say { .text = "Посмотрим.", .at = Point { 0.6f, 0.125f }, .width = 0.575f, .tailAt = Point { 0.6125f, 0.2875f } });   // on the window over his head, off his face: beside it the short frame made it a letter column (NARROW)
         co_await narrate("Она отключается первой.", Point { 0.5f, 0.92f }, 0.9f);   // wide on the desk edge: the narrow one broke «отключа-ется» and lay on his arm (w31 c p116)   // one line along the bottom: in the short frame (she read his message) the narrow box ran up onto «Посмотрим.» in English and off the bottom; bottom-left on his sleeve, off his hands (w13 c)
         co_return check;
@@ -209,8 +210,9 @@ Scene<ch5::NikaCheck> ch5Nika(Ledger& L, const Ch4Result& ch4, const Inv3Result&
 KN_SANDBOX(ch5_nika) {
     story::Ledger L;
     L.notes.add(story::Note::NIKA_SAVELIEV);
-    AOptional<story::ch5::Cover> cover;
-    co_await story::ch5Nika(L, story::Ch4Result {}, story::Inv3Result { .readNika = story::inv3::NikaRead {} }, cover);
+    AOptional<story::world::care::Cover> cover;
+    co_await story::ch5Nika(L, story::world::wedding::Result {},
+                            story::world::interlude3::Result { .readNika = story::world::interlude3::NikaRead {} }, cover);
 }
 
 // a warm Nika (papikBondToNika ≥ nikaWatch): «го видосы как-нибудь посмотрим», «приезжай как-нибудь»
@@ -218,6 +220,7 @@ KN_SANDBOX(ch5_nika_warm) {
     story::Ledger L;
     L.notes.add(story::Note::NIKA_SAVELIEV);
     L.bonds.papikBondToNika = story::Thresholds::nikaWatch;
-    AOptional<story::ch5::Cover> cover;
-    co_await story::ch5Nika(L, story::Ch4Result {}, story::Inv3Result { .readNika = story::inv3::NikaRead {} }, cover);
+    AOptional<story::world::care::Cover> cover;
+    co_await story::ch5Nika(L, story::world::wedding::Result {},
+                            story::world::interlude3::Result { .readNika = story::world::interlude3::NikaRead {} }, cover);
 }

@@ -124,8 +124,8 @@ KN_SANDBOX(act1_said_hello) { co_await story::act1(story::SaidHello {}); }
 - **Кто слушает.** `KN_ON(Тип) { … }` в любом `.cpp`, регистрация статическая, как у `KN_SANDBOX`. Внутри `L` — ledger
   после события, `e` — само событие. Всё про одну вещь — в одном файле `events/` (`events/KuniDies.cpp`: какие концовки
   её убивают, кровавое меню, ачивка, проверка; `events/KuniLook.cpp`: розовые кончики и её свой образ).
-- **Облик Куни.** Сцена называет только обычную картинку (`.bg = img::ch7::easel`) и обычный трек. С события кабинета
-  (`inv5::HairKeep`, `HairAskFirst`) и «Утра» (`ch8::OwnLook`) движок сам показывает двойника (`kn::wear`:
+- **Облик Куни.** Сцена называет только обычную картинку (`.bg = img::one_shirt::easel`) и обычный трек. С события кабинета
+  (`memory::cabinet::HairKeep`, `HairAskFirst`) и «Утра» (`finale_act::morning::OwnLook`) движок сам показывает двойника (`kn::wear`:
   `<id>_conf_pink`, `<id>_conf`, `<id>_pink`, `<id>` — первый, что есть в docs/art) и играет `swagger` вместо `morning` /
   `night_code` (`kn::retheme`). Двойник по имени — только в кабинете (`ArtContinuity.ScenesNameNoTwin`); момент мимо
   события ловит проверка на концовке.
@@ -252,7 +252,7 @@ KN_SANDBOX(act1_said_hello) { co_await story::act1(story::SaidHello {}); }
 запотевшее зеркало. Идеи и места по главам — `docs/MECHANICS.md` §11.
 
 ```cpp
-panel({ .rect = { 0.6f, 0, 0.4f, 0.45f }, .bg = img::ch1::tea_stir });
+panel({ .rect = { 0.6f, 0, 0.4f, 0.45f }, .bg = img::rain::tea_stir });
 co_await papik.think("Положила две ложки, но не размешала. Пусть так и будет.");   // подводка: что делать
 co_await interact(gesture::Stir { .zone = { 0.3f, 0.41f, 0.36f, 0.18f }, .turns = 3 }, "размешать чай");
 ```
@@ -284,10 +284,10 @@ co_await interact(gesture::Stir { .zone = { 0.3f, 0.41f, 0.36f, 0.18f }, .turns 
   кнопки под страницей (страница под ними живая), `ChoiceStyle::prompt` — надпись над ними. Сейв и обходы тестов видят
   обычный выбор из всех реплик; `--dump` идёт по нему как по любому (`Director.AGestureCanBeOneOptionOfAChoice`):
   ```cpp
-  co_await choice<ch2::Jab1>({
-      { .text = "«чё-то память девичья, ты в курсе?»", .pick = ch2::Jab1::MEMORY },
-      { .text = "«у тебя под локтем»", .pick = ch2::Jab1::ELBOW, .gesture = gesture::Find { .zone = { 0.55f, 0.57f, 0.065f, 0.1f } } },
-      { .text = "«ты кошка. тебе нельзя на стол»", .pick = ch2::Jab1::TABLE },
+  co_await choice<meeting::list::Jab1>({
+      { .text = "«чё-то память девичья, ты в курсе?»", .pick = meeting::list::Jab1::MEMORY },
+      { .text = "«у тебя под локтем»", .pick = meeting::list::Jab1::ELBOW, .gesture = gesture::Find { .zone = { 0.55f, 0.57f, 0.065f, 0.1f } } },
+      { .text = "«ты кошка. тебе нельзя на стол»", .pick = meeting::list::Jab1::TABLE },
   }, { .prompt = "Найдите сахарницу, либо выберите альтернативную реплику" });
   ```
 - Для сюжета это **выбор из одного варианта** с текстом `«Жест: <what>»` (никогда не показывается, это защита

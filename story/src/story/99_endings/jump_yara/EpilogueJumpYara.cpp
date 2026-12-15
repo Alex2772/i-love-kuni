@@ -13,7 +13,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
+Scene<> epilogueJumpYara(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
     co_await epWake(L);
 
@@ -28,7 +28,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
     co_await papik(Say { .text = "приду.", .at = Point { 0.15f, 0.86f }, .tailAt = Point { 0.3f, 0.68f } });   // only his hand is drawn: the tail to it
     // the Saturday: her text, his answer from the keyboard
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
-    screen(screens7::messenger("Яра", { { "Яра", "ты где? маркер сохнет" }, mine("сайт тебе доверстаю. в следующую субботу, ок?"), { "Яра", "ок." } }));
+    screen(screens::invitation::messenger("Яра", { { "Яра", "ты где? маркер сохнет" }, mine("сайт тебе доверстаю. в следующую субботу, ок?"), { "Яра", "ок." } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
 
@@ -37,7 +37,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
     page();
     panel({ .rect = { 0, 0, 1, 0.7f }, .bg = img::jump_yara::e_yara_site, .focus = { 0.5f, 0.5f } });
     // the list in its <ul> (w3 H#12); the line number says «три ночи» (full-w5-H p64: five lines read as an evening's work)
-    screen(screens7::chat({ "index.html:1184", "", "<h1>Яра</h1>", "<ul class=\"works\">", "<li>шлемы", "<li>мотоциклы", "<li>аэрография", "</ul>" }, 8));
+    screen(screens::invitation::chat({ "index.html:1184", "", "<h1>Яра</h1>", "<ul class=\"works\">", "<li>шлемы", "<li>мотоциклы", "<li>аэрография", "</ul>" }, 8));
     // placed by hand: the auto thought sat by Yara and its dots ran over «шлемы» on the screen (w1 H#7)
     co_await narrate("Три ночи подряд он верстает ей сайт мастерской. Ебашит как лошадь.", Point { 0.8f, 0.1f }, 0.34f);
     co_await sfx("тук-тук", Point { 0.74f, 0.8f });   // in from the page edge (layout pass 3)   // the keys at night (full-w7-H p64)
@@ -55,7 +55,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
     // «в телефоне» read as «with someone» (w1 H#6): he scrolls nothing, the rhyme of Vera is that he is with nobody
     // co_await narrate("Вечер дома. Он за столом, листает ленту — ни с кем. Яра рядом красит шлем одна. Две чашки давно остыли.");
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::jump_yara::e_yara_evening_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1199f });
-    screen(screens7::chat({ "Kuni~", "", "kuni> мяу" }, 4));
+    screen(screens::invitation::chat({ "Kuni~", "", "kuni> мяу" }, 4));
     // layout pass 3: by hand, off his face on the right and off the screen: the auto box sat on his face
     co_await narrate("На мониторе «мяу». Он не отвечает. Не видит.", Point { 0.62f, 0.16f }, 0.36f);   // over the screen, under the seam
 
@@ -77,7 +77,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const Ch7Result& ch7) {
 // the 🪂 route's ledger: the party with her and the night after it (events/OneParty.cpp checks both at the end)
 KN_SANDBOX(ep_jump_yara) {
     story::Ledger L;
-    L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
+    L.apply(story::finale_act::friday::PartyAttended {}, story::finale_act::friday::YaraHome {});
     L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);   // the balcony
-    co_await story::epilogueJumpYara(L, story::Ch7Result { .yaraCame = true, .yaraHome = true });
+    co_await story::epilogueJumpYara(L, story::beforeparty::invitation::Result { .yaraCame = true, .yaraHome = true });
 }

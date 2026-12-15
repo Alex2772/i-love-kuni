@@ -30,7 +30,7 @@ using namespace edge_test;
 
 namespace {
 
-kn::Scene<> lapNOnly() { co_await story::edgeLapN(story::Inv3Result {}, story::Ch5Result {}); }
+kn::Scene<> lapNOnly() { co_await story::edgeLapN(story::world::interlude3::Result {}, story::world::care::Result {}); }
 
 /// Every VN page the scene builds, in order (the pages, not the clicks).
 std::vector<kn::Page> vnPagesOf(kn::Scene<> (*entry)()) {
@@ -126,11 +126,11 @@ TEST(Edge, TheHardChoiceIsAskedOverHerTwins) {
 TEST(Edge, TheNameOnlyRotsFurtherRoundAfterRound) {
     const auto walkAll = [] -> kn::Scene<> {
         story::Ledger L;
-        co_await story::edgeDiary(L, story::Inv3Result {}, story::Ch5Result {});
+        co_await story::edgeDiary(L, story::world::interlude3::Result {}, story::world::care::Result {});
         co_await story::edgeLap1();
         co_await story::edgeLap2();
         co_await story::edgeOracle();
-        co_await story::edgeLapN(story::Inv3Result {}, story::Ch5Result {});
+        co_await story::edgeLapN(story::world::interlude3::Result {}, story::world::care::Result {});
         co_await story::edgeEvening();
     };
     static kn::Scene<> (*fn)() = nullptr;
@@ -203,8 +203,8 @@ kn::Scene<> wholeEdge() { co_await kn::sandboxes().at("edge")(); }
 /// The longest branch of the loop: his clasp and «кунь» add lines to the nursery.
 kn::Scene<> loopWithEverything() {
     story::Ledger L = prepared();
-    const story::Inv3Result inv3 { .freeze = story::inv3::FreezeTouch {} };
-    const story::Ch5Result ch5 { .choker = story::ch5::ChokerByHim {} };
+    const story::world::interlude3::Result inv3 { .freeze = story::world::interlude3::FreezeTouch {} };
+    const story::world::care::Result ch5 { .choker = story::world::care::ChokerByHim {} };
     co_await story::edgeDiary(L, inv3, ch5);
     co_await story::edgeLap1();
     co_await story::edgeLap2();
@@ -295,7 +295,7 @@ namespace {
 
 kn::Scene<> oracleAndNursery() {
     co_await story::edgeOracle();
-    co_await story::edgeLapN(story::Inv3Result { .freeze = story::inv3::FreezeTouch {} }, story::Ch5Result { .choker = story::ch5::ChokerByHim {} });
+    co_await story::edgeLapN(story::world::interlude3::Result { .freeze = story::world::interlude3::FreezeTouch {} }, story::world::care::Result { .choker = story::world::care::ChokerByHim {} });
 }
 
 }   // namespace

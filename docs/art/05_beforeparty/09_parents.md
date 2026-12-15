@@ -1,7 +1,7 @@
 # Арт: 05_beforeparty/09_parents
 
 Картинки: `data/img/05_beforeparty/09_parents/`, сцены: `story/src/story/05_beforeparty/09_parents/`, список id: `story/src/story/05_beforeparty/09_parents/Images.h`.
-Формат — `docs/art/README.md`. Глава «Глава 13. Родители» — ветка без мастерской вместо «Капота» (`05_beforeparty/08_hood`).
+Формат — `docs/art/README.md`. Глава «Глава 13. Отцы и дети» — ветка без мастерской вместо «Капота» (`05_beforeparty/08_hood`).
 
 **Реальный мир** (автор 2026-12-08): ужин у родителей (`docs/locations/parents`), Папик в IRL-образе `{PAPIK_OUT}`
 (`docs/characters/owner/papik-irl-out.png`, лицо — `papik.png`): чёрное худи на молнии нараспашку поверх белой майки,
@@ -22,6 +22,8 @@
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
 - define IPHONE: the phone is an iPhone 15 Pro: flat titanium frame, a small Dynamic Island pill at the top of the screen (not a notch), thin even bezels, no home button; back: a square camera bump with exactly three lenses in a triangle; no Apple logo visible
 - define BLANKSCREEN: the screen is completely blank, plain flat dark grey-blue, with no text, no icons and no reflections of text
+- define KUNI: the petite catgirl from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
+- define KSHIRT: she wears only his oversized men's black button-up shirt, far too big, buttoned up, sleeves hanging past her hands, hem at mid-thigh, bare legs, barefoot, modest; no maid dress, no apron, no headband
 
 ## Дома: собирается к родителям (мир Куни)
 
@@ -96,7 +98,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - avoid: 0.25 0.10 0.20 0.45; 0.55 0.05 0.18 0.40
 - time: evening
 
-### hall_slippers
+### hall_slippers_e2
 Он в IRL-образе (правка `hall_slippers_e1`).
 - needs: podezd
 - gen: edit hall_slippers_e1
@@ -106,6 +108,26 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - purpose: прихожая родителей: мамины руки протягивают ему тапочки (мама без лица); Ирина уже снимает пальто
 - avoid: 0.25 0.10 0.20 0.45; 0.55 0.05 0.18 0.40
 - time: evening
+
+### hall_slippers_e3
+Быстрая правка (2026-12-09): the door at the center should be closed, and the sky should be not visible.
+- needs: podezd
+- world: irl
+- purpose: прихожая родителей: мамины руки протягивают ему тапочки (мама без лица); Ирина уже снимает пальто
+- avoid: 0.25 0.10 0.20 0.45; 0.55 0.05 0.18 0.40
+- time: evening
+- gen: edit hall_slippers_e2
+- prompt: {QUICK_EDIT} the door at the center should be closed, and the sky should be not visible.
+
+### hall_slippers
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- needs: podezd
+- world: irl
+- purpose: прихожая родителей: мамины руки протягивают ему тапочки (мама без лица); Ирина уже снимает пальто
+- avoid: 0.25 0.10 0.20 0.45; 0.55 0.05 0.18 0.40
+- time: evening
+- gen: edit hall_slippers_e3
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### hall_side_by_side_base
 Основа кадра «одно лицо!»: gemini зеркалит ему причёску (бритый висок справа у него), чинит правка `hall_side_by_side`.
@@ -169,7 +191,7 @@ Gemini андеркат не переворачивает (два прохода
 - avoid: 0.10 0.25 0.22 0.40; 0.62 0.25 0.22 0.40
 - time: evening
 
-### table
+### table_e2
 Он в IRL-образе (правка `table_e1`).
 - needs: hall_slippers
 - gen: edit table_e1
@@ -179,6 +201,26 @@ Gemini андеркат не переворачивает (два прохода
 - purpose: кухня родителей: стол, он и Ирина; мама (руки с тарелкой) и папа (газета, руки) без лиц
 - avoid: 0.10 0.25 0.22 0.40; 0.62 0.25 0.22 0.40
 - time: evening
+
+### table_e3
+Быстрая правка (2026-12-09): remove the arms out of nowhere on the TOP ONLY. keep other people as is.
+- needs: hall_slippers
+- world: irl
+- purpose: кухня родителей: стол, он и Ирина; мама (руки с тарелкой) и папа (газета, руки) без лиц
+- avoid: 0.10 0.25 0.22 0.40; 0.62 0.25 0.22 0.40
+- time: evening
+- gen: edit table_e2
+- prompt: {QUICK_EDIT} remove the arms out of nowhere on the TOP ONLY. keep other people as is.
+
+### table
+Быстрая правка (2026-12-10): remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
+- needs: hall_slippers
+- world: irl
+- purpose: кухня родителей: стол, он и Ирина; мама (руки с тарелкой) и папа (газета, руки) без лиц
+- avoid: 0.10 0.25 0.22 0.40; 0.62 0.25 0.22 0.40
+- time: evening
+- gen: edit table_e3
+- prompt: {QUICK_EDIT} remove the dark circles and eye bags under the young man's eyes: clean, even skin under his eyes, the same face otherwise. Keep everything else exactly as it is.
 
 ### papik_table_e1
 - purpose: его лицо за столом: мамины вопросы бьют в него
@@ -243,9 +285,20 @@ Gemini андеркат не переворачивает (два прохода
 - world: irl
 - refs: docs/characters/owner/papik-irl-out.png
 - prompt: {EDIT_STYLE} Change only his clothes: the sleeve on his arm is now a black zip-hoodie sleeve pushed up to the forearm (not a shirt sleeve), and his lap and legs are in dark grey denim jeans instead of black trousers. This hand holding the phone is his RIGHT hand: replace the silver watch on its wrist with a very thin delicate gold chain bracelet (no watch on this wrist). Keep the hand, the phone with its lit blank screen, the vibration lines, the oilcloth edge and the light exactly as they are. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
-- purpose: под столом в его руке жужжит телефон: Kuni~
+- purpose: под столом в его руке жужжит телефон: Kuni~; в чате над её сообщением видна его «🎙 запись голосового…» — посев ночного раскрытия (`parentsNightReveal`)
 - screen: 0.40 0.25 0.20 0.55
 - screen: 0.408 0.175 0.176 0.494 -9.5
+- time: evening
+
+### phone_lap_notify
+Крупно телефон у него на коленях (кусок `phone_lap`): после маминого «а Куни/Ника твоя как?» он снова жужжит, на
+экране блокировки уведомление «Kuni~ · Новое сообщение» (его пишет движок).
+- purpose: второе сообщение Куни под столом посреди маминого вопроса: манпу вибрации, экран загорелся — «Только не сейчас.»
+- needs: phone_lap
+- gen: closeup phone_lap 0.30 0.10 0.40 0.70
+- world: irl
+- prompt: Close-up of the phone in his RIGHT hand of the first image, only what is in it, nothing new: the phone held low on his lap over dark grey jeans, his fingers around its frame, the thin gold chain bracelet on the wrist, the edge of the cherry-pattern oilcloth at the top. The phone is buzzing hard: bold black manga vibration lines (short double arcs) on both sides of the phone, a few small shake strokes at its corners, the phone drawn very slightly blurred as if trembling. The screen is lit, completely blank, flat dark grey-blue. {IPHONE} {BLANKSCREEN} {HANDS} {NOTEXT}
+- screen: 0.265 0.087 0.452 0.78 -7.5
 - time: evening
 
 ### dad_hands
@@ -571,3 +624,195 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - screen: 0.40 0.30 0.20 0.55
 - screen: 0.280 0.147 0.300 0.536
 - time: night
+
+## Дома ночью: он рассказывает Куне (мир Куни)
+
+Та же ночь, после маминых «Ок. Звони.» (`ParentMeet.cpp`, `parentsNight`): он дома, в её мире, — значит, она здесь, в кадре,
+а не чат на экране (`docs/STORY.md` «Особняк»: папик пишет — в особняке он рядом; экран телефона с «Kuni~» — там, где его
+нет дома: стол у родителей, гараж, Москва). Он — камера, как на `home_desk`: его реплика хвостом за нижний край панели.
+Ночь, она для себя — в его рубашке (`docs/characters/kuni/README.md`, «Одежда по сценам»); 💀 угасает — в форме, как
+`08_hood/sink_kuni_flat`. Основа всех кадров — `night_kuni`: та же гостиная и тот же свет, что на `home_desk`.
+
+Следующая страница (`parentsNightReveal`, автор 2026-12-11): «откуда ты знаешь?» — её ответы рассказывают ужин так,
+будто она слышала его, а он сказал одну строчку. Она отвечает (слова настоящей Куни): он весь ужин наговаривал ей
+голосовое под столом (`phone_lap`, чат на коленях показывает запись вживую — посев), и она прослушала его целиком;
+доказательство — отправленное «🎙 голосовое, 30:12» в чате на `01_meeting/05_chats/phone` (вставка без слов). Лица
+`night_*` здесь второй раз, крупным кадром (`zoom` 1.4, её голова в центре кадра) — тот же розовый близнец у движка.
+
+### night_kuni_e1
+Куня в гостиной ночью, в его рубашке: стоит на ковре в нескольких шагах от него и ждёт рассказа об ужине — уши к нему,
+лёгкая улыбка, руки спрятаны в длинных рукавах.
+- purpose: он дома, в её мире: она пришла и ждёт, что он расскажет (его реплика — с нижнего края, он камера)
+- needs: home_desk
+- gen: ref, 1216x832
+- world: house
+- time: night
+- refs: home_desk docs/locations/mansion/living.webp docs/characters/kuni/kuni-shirt.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} NIGHT in the living room of the mansion, the same room as in the second image (the white marble fireplace with the tall mirror in a gilded frame above it on the LEFT wall, the old golden velvet sofa on the Persian rug facing it, three tall windows with heavy dark red curtains on the far wall, a dark-wood chest of drawers with a lit candelabra on the RIGHT), and the same warm light as in the first image: a low fire in the fireplace and candles, the windows dark blue with the night. The catgirl of the third and fourth reference images (long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail), dressed for the night exactly as in the third reference image: an oversized black men button-up shirt, buttoned up, the sleeves too long for her arms, the hem at mid-thigh. A medium shot from the waist up: she stands in the centre of the room, turned to the viewer with a small friendly closed-mouth smile, her head tilted a little to one side, her cat ears up, her hands tucked into the long sleeves in front of her, the fireplace glowing on the left behind her, the dark windows behind her shoulders. Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: Куня в его рубашке стоит в гостиной и ждёт, ночь
+
+### night_kuni
+Быстрая правка (2026-12-11): her black shirt is buttoned up to the collar, exactly as in the shirt reference of the project: the collar is closed at the throat right under the black choker, no open neckline and no bare chest, the same buttons; her face, hair, ears, hands, pose, the living room and the light stay exactly as they are.
+- purpose: он дома, в её мире: она пришла и ждёт, что он расскажет (его реплика — с нижнего края, он камера)
+- needs: home_desk
+- world: house
+- time: night
+- shows: Куня в его рубашке стоит в гостиной и ждёт, ночь
+- avoid: 0.435 0.18 0.11 0.21
+- kuni: 0.485 0.295
+- gen: edit night_kuni_e1
+- prompt: {QUICK_EDIT} her black shirt is buttoned up to the collar, exactly as in the shirt reference of the project: the collar is closed at the throat right under the black choker, no open neckline and no bare chest, the same buttons; her face, hair, ears, hands, pose, the living room and the light stay exactly as they are.
+
+### night_kuni_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit night_kuni
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of her long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the living room, the light.
+
+### night_kuni_grin
+Куня хохочет над его рассказом: глаза сощурены от смеха, широкая улыбка с клыком, рукав у рта.
+- purpose: её первый ответ на маршрутах без названной девушки и с «Куни»: «лол, ты тогда слился…», «а я говорила — отец твой зассал»
+- needs: home_desk
+- gen: edit night_kuni
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only her face, ears and tail: she bursts out laughing at what he said — her eyes squeezed shut with mirth, a wide open grin showing the small fang, a light blush, one sleeve-covered hand raised to her mouth, her cat ears up and happy, her tail lifted in a curl. The same shirt, the same room, the same light and camera. Exactly one person. {HANDS} {NOTEXT}
+- shows: Куня смеётся, рот открыт
+- avoid: 0.42 0.18 0.11 0.24
+- kuni: 0.473 0.294
+### night_kuni_grin_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit night_kuni_grin
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of her long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the living room, the light.
+### night_kuni_yell
+Куня кричит на него, обиженная: подалась вперёд, рот открыт, уши прижаты, палец из рукава указывает на него; манпу-жилка.
+- purpose: её первый ответ, когда маме названа другая: «ну ниче себе ты на меня москвичку променял…» (Ника), «МЭЙ??? БЛЯТЬ…» (Мэй)
+- needs: home_desk
+- gen: edit night_kuni
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only her: she yells at him, hurt and jealous — leaning forward towards the viewer, her mouth wide OPEN in a shout, her brows knotted, her eyes glaring, her cat ears flattened back, her tail lashed to the side; one arm thrust out towards the viewer with a finger poking out of the long sleeve and pointing at him; a small red manga anger-vein mark (cross-shaped popping vein symbol) floats by her temple. The same shirt, the same room, the same light and camera. Exactly one person. {HANDS} {NOTEXT}
+- shows: Куня кричит, рот открыт, уши прижаты, жилка
+- avoid: 0.41 0.19 0.11 0.21; 0.52 0.18 0.04 0.06; 0.60 0.41 0.10 0.16
+- kuni: 0.470 0.307
+### night_kuni_yell_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit night_kuni_yell
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of her long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the living room, the light.
+### night_kuni_smirk
+Куня отвечает сладким ядом: руки скрещены под рукавами, прищур, натянутая улыбка.
+- purpose: её второй ответ, когда маме названа другая: «…будете расписываться или сразу детей?» (Ника), «а если серьёзно — она хоть существует?…» (Мэй); «скинуть ей мои сиськи?» (Куни)
+- needs: home_desk
+- gen: edit night_kuni
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only her face, ears and pose: her arms crossed under the long sleeves, her weight on one leg, she gives him a slow sweet-poison smile with narrowed half-closed eyes, one brow arched, one ear twitching sideways, her tail raised in a hook. The same shirt, the same room, the same light and camera. Exactly one person. {HANDS} {NOTEXT}
+- shows: Куня ухмыляется, прищур
+- avoid: 0.415 0.19 0.11 0.20; 0.45 0.41 0.09 0.10
+- kuni: 0.469 0.288
+### night_kuni_smirk_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit night_kuni_smirk
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of her long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the living room, the light.
+### night_kuni_flat
+💀 угасает (`fading(L)`): на смене и ночью — в форме, стоит прямо, руки сложены, вежливое пустое лицо.
+- purpose: «поняла. ну, вы сами решили, что им говорить…» / «надеюсь, вечер прошёл нормально. отдыхайте.» — сервис вместо тепла
+- needs: home_desk
+- gen: ref, 1216x832
+- world: house
+- time: night
+- refs: night_kuni docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
+- prompt: New panel for the same anime manga. {STYLE} The same living room at NIGHT, the same camera, framing and the same warm fire and candle light as in the first image. {KUNI} (second image for the uniform, third for the face) stands upright in the middle of the room facing the viewer, NOT leaning, a medium shot from the waist up, her hands folded in front of the white apron, like a servant waiting for an order; a polite, empty, flat face, no smile, her cat ears lowered to the sides, her tail hanging straight down. She looks at the viewer. Exactly one person, no man in the frame. {HANDS} {NOTEXT}
+- shows: Куня в форме, руки сложены, пустое лицо
+- avoid: 0.445 0.18 0.11 0.20; 0.39 0.42 0.08 0.10
+- kuni: 0.502 0.288
+### night_kuni_flat_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit night_kuni_flat
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of her long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the living room, the light.
+### night_kuni_flat_close
+💀 угасает: её пустое лицо крупно — второй ответ, «отдыхайте.»
+- purpose: её второй ответ на службе: вежливое пустое лицо крупно, «надеюсь, вечер прошёл нормально. отдыхайте.»
+- needs: night_kuni_flat
+- gen: closeup night_kuni_flat 0.33 0.04 0.40 0.46
+- world: house
+- time: night
+- prompt: Close-up of the same moment as the first image, only what is in it, nothing new: the catgirl maid's face and shoulders, her hands folded in front of the white apron at the bottom of the frame, a polite empty face, no smile, her cat ears lowered to the sides, the same warm fire and candle light. {HANDS} {NOTEXT}
+- shows: её пустое лицо крупно
+- avoid: 0.32 0.28 0.33 0.42
+- kuni: 0.485 0.52
+
+### night_kuni_flat_close_pink
+After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
+- gen: edit night_kuni_flat_close
+- world: house
+- time: night
+- prompt: {EDIT_STYLE} Change only the ENDS of her long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her tail and ears keep their blue colour. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the living room, the light.
+
+### balcony_papik_talk
+Он говорит, умоляюще: рот открыт («пап…», «послушай…»).
+- purpose: его реплики-просьбы: видно, что он говорит
+- needs: balcony_dad
+- gen: edit balcony_papik
+- world: irl
+- refs: docs/characters/owner/papik.png
+- shows: открытый рот
+- prompt: {EDIT_STYLE} Change only his face: he is speaking to the older man: his mouth is OPEN mid-word, lips parted so the teeth show a little, his brows pulled up and together in the middle, pleading and uneasy, his eyes on the older man. His pose, hands, watch and bracelet, clothes, the sill, the jars, the glazing and the night light stay exactly the same. No dark circles under his eyes. Exactly one person. No text, no letters, no speech bubbles, no watermark.
+- time: night
+
+### balcony_papik_edge
+Он говорит, обороняясь: рот открыт («я никого не жду», «деньги бережём»).
+- purpose: его оборонительные реплики: рот открыт, челюсть напряжена
+- needs: balcony_dad
+- gen: edit balcony_papik
+- world: irl
+- refs: docs/characters/owner/papik.png
+- shows: открытый рот
+- prompt: {EDIT_STYLE} Change only his face: he is speaking back, defensive: his mouth is OPEN mid-sentence, the lower teeth showing, the jaw tense, one brow lowered, a tired stubborn look at the older man. His pose, hands, watch and bracelet, clothes, the sill, the jars, the glazing and the night light stay exactly the same. No dark circles under his eyes. Exactly one person. No text, no letters, no speech bubbles, no watermark.
+- time: night
+
+### balcony_glass_talk
+После поворота отца: он объясняет, рот открыт («дело в том, что…»).
+- purpose: его длинная речь: рот открыт, серьёзный взгляд
+- needs: balcony_dad_turn
+- gen: edit balcony_papik_glass
+- world: irl
+- refs: docs/characters/owner/papik.png
+- shows: открытый рот
+- prompt: {EDIT_STYLE} Change only his face: he is explaining something to the older man: his mouth is OPEN mid-sentence, lips parted, the teeth showing a little, his brows raised earnestly, his eyes on the older man. His pose, hands, watch and bracelet, clothes, the sill, the jars, the glazing and the night light stay exactly the same. No dark circles under his eyes. Exactly one person. No text, no letters, no speech bubbles, no watermark.
+- time: night
+
+### balcony_glass_firm
+После поворота отца: спокойно и твёрдо, рот открыт («я знаю. и я тебе верю»).
+- purpose: его твёрдые реплики: рот открыт, взгляд прямой
+- needs: balcony_dad_turn
+- gen: edit balcony_papik_glass
+- world: irl
+- refs: docs/characters/owner/papik.png
+- shows: открытый рот
+- prompt: {EDIT_STYLE} Change only his face: he is speaking calmly and firmly: his mouth is OPEN, lips parted around a word, his brows level, his eyes steady on the older man, a quiet serious look. His pose, hands, watch and bracelet, clothes, the sill, the jars, the glazing and the night light stay exactly the same. No dark circles under his eyes. Exactly one person. No text, no letters, no speech bubbles, no watermark.
+- time: night
+
+### balcony_dad_turn_son
+Папа оборачивается к сыну после «…у тебя просто не было выбора.» — окрик «ты что? мы с твоей мамой…»: та же камера, что
+`balcony_dad_back` (спина крупно), корпус и голова рывком влево, к Папику за кадром: затылок и правое ухо, лицо
+по-прежнему не видно. Левая рука сорвалась с подоконника в кулак, стакан опущен, пар тянется дугой, за головой и плечом —
+линии поворота (выбор автора из трёх проб, 2026-12-11). Модель рвётся либо не поворачивать голову (смотрит на стекло),
+либо показывать её в три четверти — годный кадр выбран из проб.
+- purpose: окрик отца: он рывком повернулся к сыну — корпус и затылок развёрнуты влево, кулак; лица нет
+- needs: balcony_dad_turn
+- gen: edit balcony_dad_back
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png
+- prompt: {EDIT_STYLE} Change only the older man, nothing else. He has just whipped round towards the young man, who stands off the frame to the LEFT: his broad shoulders are twisted to the left, his right shoulder swung towards the camera and his left shoulder turned away; his head is snapped hard to the left, the chin towards his left shoulder, so that the back of his head and his right ear face the camera: the short grey hair, the nape, the neck tendons taut. He is still seen strictly from BEHIND: his face stays hidden, turned away from the camera — no eye, no nose, no mouth, not even in profile. His right hand has come down from his mouth and holds the glass of tea in the ornate metal glass holder low out to his right side, the steam trailing behind it in a long curved arc; his left hand has lifted off the sill, half clenched into a fist. Two or three thin black manga motion arcs behind his head and right shoulder: the trail of the sharp turn. Keep the balcony glazing, the night yard with the lit panel block, the wide sill, the light and the young man's hand at the left edge exactly as they are. Exactly one older man, with exactly two hands: the right one with the glass, the left one in a fist. {HANDS} {NOTEXT}
+- time: night
+- phone: none

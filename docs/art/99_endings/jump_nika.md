@@ -492,6 +492,154 @@ in the middle of a morning beat read as another day (w1 I#10).
 - screen: 0.1800 0.1440 0.5166 1.0345
 - prompt: the same as the first image. The phone is a modern iPhone 15 Pro: a small black pill-shaped Dynamic Island at the top centre of the screen (NOT a notch), very thin even black bezels, flat dark titanium frame, no logo; the blank screen stays dark. {IPHONE}
 
+## Эпилог 🪂 Ника: первая ночь насовсем — заново (автор 2026-12-14)
+
+Порядок: селфи маме → она встаёт: «я иду в душ, ты пока ложись» → «а ты перед моим приездом в душ не сходила?» →
+«завали хлебало!» → он лежит на её кровати с телефоном (Барсук, Ирина, телефон экраном вниз) → вода стихла, из-за
+двери «выключи свет» → «зачем?» → «выруби свет, придурок!» → пожал плечами, встал, щёлк, лёг → в кромешной тьме она над
+ним, опираясь на руки слева и справа. Дальше — текст и ретушь автора: кадры до силуэта — SFW-базы для его ретуши.
+Комната та же, что выше (узкая кровать вдоль стены под окном, столик с ноутбуком), дверь и выключатель у неё — как в
+`05_beforeparty/05_one_shirt/guest_door`. Шторы задёрнуты: без света в комнате не видно ничего, прятать нечего.
+Кадры прежней ночи (`e_nika_room_pull`, `e_nika_phone_ask`, `e_nika_pov_close` … `e_nika_pov_lamp`) с 2026-12-14 не
+показываются и ждут ретуши автора.
+
+### e_nika_shower_go
+Эпилог 🪂 Ника: она встаёт из-за кухонного стола с полотенцем на плече — «я иду в душ, ты пока ложись» (его глаза).
+- purpose: она уходит мыться, его отправляет на кровать
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: nika_kitchen_moscow docs/characters/nika/nika-face.png
+- prompt: {IRL7} {POV} The same small rented Moscow kitchen at night as in the first image (the lamp over the table, the kettle, two mugs, the cold city lights in the window). Nika is the girl of the second image (messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear, a faded oversized dark-green hoodie, black headphones around her neck): she has just got up from the table and stands at its far side, seen from the eye level of the seated viewer, a folded plain light-grey towel over one shoulder, one hand still on the table edge; she looks down at the viewer, tired and calm, a small crooked half-smile, saying something ordinary. The viewer's black smartphone lies on the table face up in the lower right ({IPHONE}). Exactly one person in the picture. {HANDS} {NOTEXT}
+- shows: она стоит с полотенцем на плече, смотрит на него вниз, усталая полуулыбка
+- avoid: 0.40 0.08 0.20 0.32
+- nika: 0.50 0.27
+
+### e_nika_shower_glare
+Эпилог 🪂 Ника: «завали хлебало!» — её лицо крупно, она кричит на него.
+- purpose: её резкий ответ; после него она уходит
+- gen: edit e_tell_nika
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} Change only her face: she turns her head towards the viewer and snaps at him, brows knitted low, eyes narrowed in a sharp annoyed glare, mouth wide open mid-shout. Keep exactly as they are: her hair, the hoodie, the headphones, her hand, the kitchen, the window, the lamp, the light, the composition. {HANDS} {NOTEXT}
+- shows: кричит на него, злой взгляд, рот открыт
+- avoid: 0.12 0.12 0.28 0.80; 0.28 0.28 0.12 0.21
+- nika: 0.34 0.41
+
+### e_nika_bed_wait_e1
+База (не в игре): он лежит на её узкой кровати с телефоном в правой руке, стены бежевые — до быстрой правки.
+- purpose: где он и что делает, пока она в душе
+- gen: edit 05_beforeparty/05_one_shirt/nika_room_flop
+- world: irl
+- time: night
+- refs: docs/characters/owner/papik-irl-full.png
+- prompt: {EDIT_STYLE} Keep the room, the camera and the bed exactly as in the first image: it is a NARROW SINGLE bed, one person wide, and it must not become wider. Change only who lies on it and the light: the girl is gone; the young man of the second image ({PAPIK_IRL}: an open black zip hoodie over the white tank top, grey sweatpants, barefoot, a thin gold chain necklace, a silver wristwatch on his LEFT wrist) lies on his back on this narrow bed in her place and in her pose, stretched along it, his shoulders barely fitting between its edges, his head on the pillow, holding a black smartphone up above his face in one hand and looking at its glowing screen with a small tired smile, his other hand on his stomach; the ceiling light is on as well as the desk lamp, so the whole room is evenly lit. The laptop is gone from the bed. Exactly one person in the picture, exactly two hands. {HANDS} {NOTEXT} {IPHONE}
+- shows: он лежит на спине на кровати, телефон в руке над лицом, свет включён, Ники нет
+- papik: 0.50 0.35
+
+### e_nika_bed_wait
+Эпилог 🪂 Ника: он лежит на её узкой кровати с телефоном над лицом, свет горит, за стеной душ.
+Быстрая правка (2026-12-14): телефон в левой руке (часы, как во всех крупных планах с телефоном), стены серо-голубые
+- purpose: где он и что делает, пока она в душе
+- world: irl
+- time: night
+- shows: он лежит на спине на кровати, телефон в левой руке над лицом, свет включён, Ники нет
+- avoid: 0.63 0.12 0.24 0.30
+- papik: 0.75 0.27
+- gen: edit e_nika_bed_wait_e1
+- prompt: {QUICK_EDIT} Put the smartphone into his OTHER hand: now his LEFT hand (the wrist with the silver wristwatch) holds the phone up above his face, and his RIGHT hand (the wrist with the thin gold bracelet) rests on his stomach. Change only the walls as well: plain cool grey-blue wallpaper, not beige, not tan. Everything else exactly the same.
+
+### e_nika_bed_phone
+Эпилог 🪂 Ника: его рука с телефоном над лицом, он лежит — чаты с Барсуком и Ириной, слово Куне.
+- purpose: экран для переписки; камера — его глаза, он лежит
+- gen: edit 05_beforeparty/01_invitation/phone_hand
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} Change only the out-of-focus background behind the hand and the phone: now it is what someone lying on a bed in a small rented Moscow room sees looking up at the phone: plain grey-blue wallpaper and the ceiling, the warm glow of a ceiling lamp at the top edge, the top of a window with closed curtains at the left, all blurred. Keep exactly as they are: the black smartphone, its blank dark screen, its place and size, the hand holding it, the wristwatch, the light on the hand, the composition. {NOTEXT} {IPHONE}
+- avoid: 0.41 0.15 0.20 0.62
+- screen: 0.42 0.17 0.172 0.568
+- shows: его рука держит телефон экраном к нему
+
+### e_nika_door_peek_e1
+База (не в игре): то же, что e_nika_door_peek, до быстрой правки — стены бежевые.
+- purpose: причина: она вернулась из душа и требует темноту
+- gen: edit 05_beforeparty/05_one_shirt/guest_door
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} Keep the camera, the composition, the wooden door, the light switch beside it, the small sofa and the bed in the foreground exactly. Change the light to night: the room is evenly lit by a warm ceiling lamp; the hallway behind the door is dark. The walls stay plain grey-blue as in the first image, NOT green, NOT teal. The door is now open a hand's width, and Nika (second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, a small silver ring in her ear) peers into the room from behind the edge of the door: only her head, her neck and one hand on the door edge are visible, the door hides the rest of her; her hair is wet and darker after the shower; she looks into the room, straight at the bed, with a flat impatient face. {HANDS} {NOTEXT}
+- shows: дверь приоткрыта, из-за края двери голова Ники, мокрые волосы, выключатель у двери
+- nika: 0.56 0.40
+
+### e_nika_door_peek
+Эпилог 🪂 Ника: вода стихла, дверь приоткрыта — из-за косяка выглядывает голова Ники: «выключи свет».
+Быстрая правка (2026-12-14): стены серо-голубые, как в комнате из других кадров
+- purpose: причина: она вернулась из душа и требует темноту
+- world: irl
+- time: night
+- shows: дверь приоткрыта, из-за косяка голова Ники, мокрые волосы, выключатель у двери
+- avoid: 0.43 0.17 0.13 0.28
+- nika: 0.49 0.33
+- gen: edit e_nika_door_peek_e1
+- prompt: {QUICK_EDIT} Change only the colour of the walls: plain cool grey-blue (the same grey-blue wallpaper as in the original reference picture), not beige, not tan, not green. Everything else exactly the same.
+
+### e_nika_bed_shrug
+Эпилог 🪂 Ника: «выруби свет, придурок!» — он пожимает плечами и садится.
+- purpose: его реакция: не спорит
+- gen: edit e_nika_bed_wait
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} Keep the room, the bed, the desk, the lamp, the window and the light exactly. Change only the man: he has sat up on the edge of the bed, his legs over the side, the smartphone lying on the blanket, both shoulders raised in a shrug, both hands open with the palms up, a puzzled half-smile, looking towards the door. Exactly one person in the picture, exactly two hands. {HANDS} {NOTEXT}
+- shows: он сел на край кровати, пожимает плечами, ладони вверх, телефон лежит экраном вниз
+- avoid: 0.62 0.09 0.17 0.26
+- papik: 0.70 0.19
+
+### e_nika_door_closed
+Эпилог 🪂 Ника: вода стихла — он смотрит на закрытую дверь, свет горит.
+- purpose: тишина перед тем, как дверь откроется
+- gen: edit e_nika_door_peek
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} Keep the camera, the composition, the door, the light switch beside it, the small sofa, the bed and the light exactly. Change only one thing: Nika is no longer there and the door is pulled to, closed. No person in the picture. {NOTEXT}
+- shows: закрытая дверь, свет горит, выключатель у двери
+
+### e_nika_switch_off
+Эпилог 🪂 Ника: его рука на выключателе у двери — «щёлк».
+- purpose: свет гаснет
+- gen: edit e_nika_door_closed
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} Keep the camera, the door and the light switch beside it exactly. The viewer's right hand (a thin gold chain bracelet on its wrist, the sleeve of a black zip hoodie) enters from the bottom right corner and its index finger presses the light switch beside the door; short manga motion lines at the fingertip. No other person in the picture. {HANDS} {NOTEXT}
+- shows: его рука жмёт выключатель, дверь закрыта
+
+### e_nika_dark_room
+Эпилог 🪂 Ника: тот же вид с кровати на дверь после «щёлк» — кромешная тьма, шторы задёрнуты.
+- purpose: темнота: дальше только звуки
+- gen: edit e_nika_switch_off
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} The same room, the same camera, the light switched OFF: almost total darkness, the curtains drawn, no light source at all. The hand is gone. Only the faintest dark blue-grey shapes of the door and the wall can be guessed, everything else is black. No highlights, no glowing edges, no light under the door. {NOTEXT}
+- shows: темно, дверь, ничего не видно
+
+### e_nika_dark_loom_lit
+База (не в игре): она нависает над ним, опираясь на руки слева и справа от его головы, при свете — для ретуши автора.
+- gen: ref, 1216x832
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {IRL7} {POV} The viewer lies on his back on a narrow bed in a small rented Moscow room and looks straight up from the pillow. Nika (second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, a small silver ring in her ear, her hair damp after a shower) leans over him from the side of the bed, looking down into the camera from very close, calm and sure, a small crooked half-smile: both her arms are straight, both her hands flat on the mattress, one to the left and one to the right of the viewer's head, in the lower corners of the frame. She wears a plain oversized dark T-shirt with short sleeves and shorts (fully dressed, modest). A warm desk lamp lights the scene from the left. Exactly one person in the picture, exactly two hands. {HANDS} {NOTEXT}
+- nika: 0.50 0.35
+
+### e_nika_dark_loom
+Эпилог 🪂 Ника: в кромешной тьме она над ним — виден только силуэт и две руки по бокам от его головы.
+- purpose: он понял, что она нависает: один силуэт в чёрном
+- gen: edit e_nika_dark_loom_lit
+- world: irl
+- time: night
+- prompt: {EDIT_STYLE} Keep the composition exactly: the same girl, the same pose, her two hands in the same places. Turn every light off and draw the curtains: the room is in almost total darkness, no light source, no window light. She is now a SILHOUETTE ONLY: her head, her hair, her shoulders, her arms and her two hands are the deepest black, with no face, no eyes and no clothes drawn; the ceiling and the wall behind her are just one shade lighter than she is, very dark blue-grey, so nothing else can be seen of the room. Almost the whole picture is black. {NOTEXT}
+- shows: силуэт Ники над ним, её руки слева и справа, кромешная тьма
+- nika: 0.48 0.08
+
 ## Иконка достижения «xxx»
 
 Автор: «нарисуй Яру, Нику, Куню вместе (только лица, плечи у всех голые, но SFW)». `achievements::XXX` в

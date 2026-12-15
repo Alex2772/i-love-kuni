@@ -45,4 +45,9 @@ Scene<> theEnd(const Ledger& L, EndingId id, KuniAfter kuni) {
 
 }   // namespace story
 
-KN_SANDBOX(credits) { co_await story::theEnd(story::Ledger {}, story::EndingId::PAW, story::KuniAfter::LIVES); }
+/// 🐾 is reached only after the Friday he took her to (events/OneParty.cpp): the roll is shown on that ledger.
+KN_SANDBOX(credits) {
+    story::Ledger L;
+    L.apply(story::finale_act::friday::FridayWithKuni {}, story::finale_act::friday::PartyAttended {});
+    co_await story::theEnd(L, story::EndingId::PAW, story::KuniAfter::LIVES);
+}

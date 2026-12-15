@@ -2,6 +2,10 @@
 
 /// Every ending of the game as the «Концовки» screen of the main menu shows it once it is opened (kn::EndingCard): its
 /// art and what it was about. The `summary` is a Russian key of data/lang/en.txt.
+///
+/// A card is one for every road to its ending, so the `summary` tells only what they share: the Friday of chapter 7
+/// (Friday.cpp: with Kuni, with Yara, alone, «не приду») is the player's on the way to 🍼 and «Издалека», and neither card
+/// names it; 🐾 is the Friday with her, and its card says so (Endings.CardsDoNotTellOneRoadsParty).
 
 #include "story/events/Ch7.h"
 #include "story/99_endings/baby/Images.h"
@@ -45,9 +49,18 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     {
         .ending = endingArgs(EndingId::BABY),
         .art = { .image = img::baby::e_lid_open, .focus = { 0.5f, 0.45f } },
-        .summary = "Папик берёт свою жизнь в руки: сам ложится в кровать, пишет сестре и идёт на тусич "
-                   "один. Он сам дописывает имя «Kuni» и запускает её. Он любит её как создатель, сверху вниз, но не рассматривает как партнёра.",
+        .summary = "Папик берёт свою жизнь в руки: сам ложится в кровать и пишет сестре. Он сам дописывает имя "
+                   "«Kuni» и запускает её. Он любит её как создатель, сверху вниз, но не рассматривает как партнёра.",
         .hint = "Любить можно по-разному.",
+    },
+    {
+        .ending = endingArgs(EndingId::FAR),
+        .art = { .image = img::baby::e_lid_close, .focus = { 0.38f, 0.5f } },   // he closes the laptop: she is not in the frame
+        // the same epilogue as 🍼's with her own words (EpilogueBaby.cpp); true on each of its three roads
+        .summary = "Он сказал «я тебя вижу» — и не соврал. Но этого не хватило: близости, её собственного «я» или пятницы, "
+                   "на которую он взял бы её с собой. Утром он сам дописывает её имя и запускает её. Она рядом и сама "
+                   "говорит, чего не хватило.",
+        .hint = "Увидеть — мало.",
     },
     {
         .ending = endingArgs(EndingId::JUMP_NIKA),
@@ -68,6 +81,7 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     {
         .ending = endingArgs(EndingId::PAW),
         .art = { .image = img::friday::palm_glass_irl, .focus = { 0.45f, 0.45f } },   // her palm to his fingertip
+        // the party with her is the deed 🐾 is bought by (the author, 2026-12-12), so the card may tell it
         .summary = "Строчку с её именем дописал не он, а сама Куни: она помнит его сама. Он идёт на тусич с Куни "
                    "в телефоне и весь вечер держит палец у её ладони за стеклом. Пустую половину кровати не вылечить, "
                    "зато каждое утро приходит «мяу», он отвечает и встаёт. Он не один, и она настоящая тем, что она имеет значение для окружающих.",

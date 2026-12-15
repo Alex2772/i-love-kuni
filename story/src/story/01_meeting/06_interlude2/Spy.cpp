@@ -6,7 +6,7 @@
 #include "story/01_meeting/06_interlude2/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
@@ -60,7 +60,7 @@ Scene<> makeTea(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::interlude2::tea_sugar_bowl, .focus = { 0.5f, 0.5f } });
     co_await beat();
-    inv2::Cup cup;
+    meeting::interlude2::Cup cup;
     // each spoon a narrow panel of its own, right to left across the second row: quick, like the hand
     static constexpr std::array SPOON_CHOICES = { "(насыпать сахар)", "(насыпать вторую ложку сахара)", "(насыпать третью ложку сахара)" };
     static constexpr std::array SPOON_SOUNDS = { "sugar_pour_1", "sugar_pour_2", "sugar_pour_3" };
@@ -105,14 +105,14 @@ Scene<> makeTea(Ledger& L) {
     // co_await narrate("Под локоть. Не глядя в экран.", Point { 0.85f, 0.1f }, 0.3f);
     const auto tea = cup.tea();
     co_await match(tea,
-        [&](inv2::TeaRight) -> Scene<> {
+        [&](meeting::interlude2::TeaRight) -> Scene<> {
             co_await papik(Say { .text = "спасибо, Кунь <3", .at = Point { 0.75f, 0.4f }, .width = 0.28f, .tailAt = Point { 1.05f, 0.7f } });   // he is off the frame on the right: his arm comes in from there
             L.apply(tea);
             achievement(achievements::HIS_TEA);
             panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::interlude2::hall_tail, .focus = { 0.6f, 0.45f }, .zoom = 1.3f });
             co_await narrate("Она не отвечает. Но уши, в темноте коридора, тёплые.", Point { 0.2f, 0.5f }, 0.35f);
         },
-        [&](inv2::TeaWrong) -> Scene<> {
+        [&](meeting::interlude2::TeaWrong) -> Scene<> {
             co_await papik(Say { .text = "спасибо.", .at = Point { 0.78f, 0.4f }, .width = 0.18f, .tailAt = Point { 1.05f, 0.7f } });
             L.apply(tea);
             panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::interlude2::hall_tail_gloom, .focus = { 0.6f, 0.5f }, .zoom = 1.4f, .ignoreValidationErrors = true });
@@ -122,7 +122,7 @@ Scene<> makeTea(Ledger& L) {
 
 }   // namespace
 
-Scene<inv2::Spy> inv2Spy(Ledger& L, const Ch3Result& ch3) {
+Scene<meeting::interlude2::Spy> inv2Spy(Ledger& L, const meeting::chats::Result& ch3) {
     music("night_kuni");
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::interlude2::hall_tail, .focus = { 0.5f, 0.5f } });
@@ -132,7 +132,7 @@ Scene<inv2::Spy> inv2Spy(Ledger& L, const Ch3Result& ch3) {
         co_await kuni(Say { .text = "Не смеётся. Просто смотрит. Один.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.55f }, .tailAt = Point { 0.7347f, 0.4f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude2::hall_tail_gloom, .focus = { 0.5f, 0.7f }, .zoom = 1.8f });
         // co_await narrate("Она стоит в коридоре. Хвост вниз. Но не входит.");
-        inv2::Spy s = inv2::SpyNotThere {};
+        meeting::interlude2::Spy s = meeting::interlude2::SpyNotThere {};
         L.apply(s);
         co_return s;
     }
@@ -140,14 +140,14 @@ Scene<inv2::Spy> inv2Spy(Ledger& L, const Ch3Result& ch3) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude2::hall_tail_gloom, .focus = { 0.5f, 0.7f }, .zoom = 1.8f });   // gloom over her on «Хвост вниз» (full-w8 leftovers)
     co_await kuni(Say { .text = "Со мной ржал громче. А с ней — иначе.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.5f }, .tailAt = Point { 0.725f, 0.275f } });   // left: the English cloud lay on the gloom scribbles at her leg (w17 b)   // by her at the right edge, under the caption
 
-    auto spy = co_await pick<inv2::Spy>(L, {
-        { .text = "(постучать) «Господину что-нибудь нужно?»", .pick = inv2::SpyGrey {} },
-        { .text = "(подойти и подсмотреть через плечо)", .pick = inv2::SpySaw {} },
-        { .text = "(пойти на кухню, поставить чайник)", .pick = inv2::SpyTea {} },
+    auto spy = co_await pick<meeting::interlude2::Spy>(L, {
+        { .text = "(постучать) «Господину что-нибудь нужно?»", .pick = meeting::interlude2::SpyGrey {} },
+        { .text = "(подойти и подсмотреть через плечо)", .pick = meeting::interlude2::SpySaw {} },
+        { .text = "(пойти на кухню, поставить чайник)", .pick = meeting::interlude2::SpyTea {} },
     });
 
     page();
-    if (std::holds_alternative<inv2::SpySaw>(spy)) {
+    if (std::holds_alternative<meeting::interlude2::SpySaw>(spy)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::interlude2::over_shoulder, .focus = { 0.5f, 0.5f } });
         screen(sc::chat("02:14", { { "nika_msk", "ахаха ты дебил" }, { "Вы", "сама такая" } }));
         // co_await narrate("Через его плечо. Она тихая, он не замечает.", Point { 0.8699f, 0.146f });
@@ -156,7 +156,7 @@ Scene<inv2::Spy> inv2Spy(Ledger& L, const Ch3Result& ch3) {
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude2::hall_tail, .focus = { 0.5f, 0.7f }, .zoom = 1.5f });
         co_await kuni(Say { .text = "Он так со мной разговаривает. То есть… так же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.175f }, .tailAt = Point { 0.8f, 0.1375f } });
         co_await narrate("Она уходит. Босиком по мрамору, неслышно. Он не оборачивается.", Point { 0.175f, 0.6892f });   // its top under the thought's: on the border it sat higher and was read first (layout pass 1)
-    } else if (std::holds_alternative<inv2::SpyTea>(spy)) {
+    } else if (std::holds_alternative<meeting::interlude2::SpyTea>(spy)) {
         co_await makeTea(L);
     } else {
         co_await knock();
@@ -168,5 +168,5 @@ Scene<inv2::Spy> inv2Spy(Ledger& L, const Ch3Result& ch3) {
 
 KN_SANDBOX(inv2_spy) {
     story::Ledger L;
-    co_await story::inv2Spy(L, story::Ch3Result { .nika = story::ch3::NikaStarted {} });
+    co_await story::inv2Spy(L, story::meeting::chats::Result { .nika = story::meeting::chats::NikaStarted {} });
 }

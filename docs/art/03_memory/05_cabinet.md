@@ -117,7 +117,7 @@ A day mirror, now only the base of mirror_strand_day (art/base): the Cabinet is 
 
 ### morning_tilde
 - gen: ref, 1216x832
-- refs: docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png docs/locations/mansion/bedroom.webp
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/owner/papik-dream-full.png docs/locations/mansion/bedroom_bed.webp
 - prompt: New panel for the same anime manga. {STYLE} Warm sunny morning in the bedroom from the third image. {KUNI} (the girl from the first image) leans over {PAPIK} (the man from the second image) sleeping on his back in bed, her face close to his, a wicked small fang grin, one finger poking his cheek, her tail waving. He is only just opening one eye. {HANDS} {NOTEXT}
 - avoid: 0.25 0.20 0.50 0.60
 - kuni: 0.50 0.35

@@ -52,7 +52,7 @@ Scene<> whoThen(bool byHand) {
 
 }   // namespace
 
-Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
+Scene<world::care::Daughter> ch5Daughter(Ledger& L, const meeting::interlude2::Result& inv2) {
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::care::blanket_bed, .focus = { 0.5f, 0.45f } });
@@ -78,25 +78,25 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
     // the flirt with «~» only when she is close to him (Thresholds::loveSlipBond); her «дочка — перебор» is true at any bond
     KN_IF(L.bonds.papikBondToKuni >= Thresholds::loveSlipBond) co_await kuni(Say { .text = "я сама кого хочешь воспитаю~", .at = Point { 0.16f, 0.7f }, .join = true, .width = 0.27f, .tailAt = Point { 0.575f, 0.15f } });   // narrower: the English one was a strip (w20 c)
 
-    auto daughter = co_await choose<ch5::Daughter>(L, {
-        { .text = "Извиниться", .pick = ch5::DaughterSorry {} },
-        { .text = "Настоять", .pick = ch5::DaughterInsist {} },
-        { .text = "«А кто тогда?»", .pick = ch5::DaughterWhoThen {} },
+    auto daughter = co_await choose<world::care::Daughter>(L, {
+        { .text = "Извиниться", .pick = world::care::DaughterSorry {} },
+        { .text = "Настоять", .pick = world::care::DaughterInsist {} },
+        { .text = "«А кто тогда?»", .pick = world::care::DaughterWhoThen {} },
     });
 
     page();
     co_await match(daughter,
-                   [](ch5::DaughterSorry) { return sorry(); },
-                   [](ch5::DaughterInsist) { return insist(); },
-                   [byHand = L.bonds.papikBondToKuni >= Thresholds::whoThenByHand](ch5::DaughterWhoThen) { return whoThen(byHand); });
+                   [](world::care::DaughterSorry) { return sorry(); },
+                   [](world::care::DaughterInsist) { return insist(); },
+                   [byHand = L.bonds.papikBondToKuni >= Thresholds::whoThenByHand](world::care::DaughterWhoThen) { return whoThen(byHand); });
 
     // «Извиниться»: she is gone, the strip of light from the door and him in bed looking at it; otherwise she is at the door
-    const bool sorry = std::holds_alternative<ch5::DaughterSorry>(daughter);
-    const auto byHand = KN_WHY(std::holds_alternative<ch5::DaughterWhoThen>(daughter) && L.bonds.papikBondToKuni >= Thresholds::whoThenByHand);   // her hand on the choker took the strip above (whoThen)
+    const bool sorry = std::holds_alternative<world::care::DaughterSorry>(daughter);
+    const auto byHand = KN_WHY(std::holds_alternative<world::care::DaughterWhoThen>(daughter) && L.bonds.papikBondToKuni >= Thresholds::whoThenByHand);   // her hand on the choker took the strip above (whoThen)
     const float top = byHand ? 0.72f : 0.45f;
     // door_light: the open door is at the left edge, the crop keeps it in (wave 2 D: «дверь открытой» without a door)
     panel({ .rect = { 0, top, 1, 1 - top }, .bg = sorry ? img::care::door_light : img::care::bedroom_door_bed, .focus = { sorry ? 0.42f : 0.5f, 0.55f } });
-    if (std::holds_alternative<ch5::DaughterInsist>(daughter)) {
+    if (std::holds_alternative<world::care::DaughterInsist>(daughter)) {
         // a staircase down to the left (layout pass 1: three boxes on one level overlapped in English, «Хуже.» stood the
         // highest and was read first)
         // co_await narrate("Уходит. Дверью не хлопает.", Point { 0.86f, 0.1f });
@@ -126,7 +126,7 @@ Scene<ch5::Daughter> ch5Daughter(Ledger& L, const Inv2Result& inv2) {
 
 KN_SANDBOX(ch5_daughter) {
     story::Ledger L;
-    co_await story::ch5Daughter(L, story::Inv2Result { .crush = story::inv2::CrushMine {} });
+    co_await story::ch5Daughter(L, story::meeting::interlude2::Result { .crush = story::meeting::interlude2::CrushMine {} });
 }
 
 /// Close to her already: «а кто тогда?» is answered by her hand, his palm on the choker (choker_hand).
@@ -134,11 +134,11 @@ KN_SANDBOX(ch5_daughter) {
 KN_SANDBOX(ch5_daughter_close) {
     story::Ledger L;
     L.bonds.papikBondToKuni = story::Thresholds::loveSlipBond;
-    co_await story::ch5Daughter(L, story::Inv2Result { .crush = story::inv2::CrushMine {} });
+    co_await story::ch5Daughter(L, story::meeting::interlude2::Result { .crush = story::meeting::interlude2::CrushMine {} });
 }
 
 KN_SANDBOX(ch5_daughter_hand) {
     story::Ledger L;
     L.bonds.papikBondToKuni = story::Thresholds::whoThenByHand;
-    co_await story::ch5Daughter(L, story::Inv2Result { .crush = story::inv2::CrushMine {} });
+    co_await story::ch5Daughter(L, story::meeting::interlude2::Result { .crush = story::meeting::interlude2::CrushMine {} });
 }

@@ -78,19 +78,19 @@ Scene<> irinaPie(const Ledger& L, bool metIrina) {
 
 /// Her jab names the one he was with yesterday (Erased.cpp `confessed`): «москвичка» on the Yara and Mei routes was a girl
 /// nobody went out with (full-w7-E2, full-w7-F). The real Kuni's lines (ask_plot_coauthor_kuni, 2026-11-15).
-AString jab(edge::Route route) {
+AString jab(memory::edge::Route route) {
     switch (route) {
-        case edge::Route::NIKA: return "ну как, москвичка тебя ещё не бросила? или ты ей надоел раньше?";
-        case edge::Route::YARA: return "накатал с Ярой вчера лишних километров? смотри, мотор не перегрей.";
-        case edge::Route::MEI: return "экран не треснул от вчерашнего видео-свидания?";   // her line cut to the balloon: the rest ran over «я шучу~»
-        case edge::Route::ALONE: return "ну чё, воронам в парке анекдоты травил?";   // he walked alone (ask_plot_coauthor_kuni 2026-12-06, her first sentence)
+        case memory::edge::Route::NIKA: return "ну как, москвичка тебя ещё не бросила? или ты ей надоел раньше?";
+        case memory::edge::Route::YARA: return "накатал с Ярой вчера лишних километров? смотри, мотор не перегрей.";
+        case memory::edge::Route::MEI: return "экран не треснул от вчерашнего видео-свидания?";   // her line cut to the balloon: the rest ran over «я шучу~»
+        case memory::edge::Route::ALONE: return "ну чё, воронам в парке анекдоты травил?";   // he walked alone (ask_plot_coauthor_kuni 2026-12-06, her first sentence)
     }
     return {};
 }
 
 }   // namespace
 
-Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
+Scene<> ch6Crisis(Ledger& L, memory::edge::Route route, bool metIrina) {
     // her loud, teasing self on frames of her own (reader review w3 E #16: «заведённая» over her asleep on the floor of
     // 03_memory/02_locked/kuni_at_door); the hair ends follow the cabinet (Moment::KUNI_KEPT_PINK_HAIR)
     music("tender");
@@ -161,22 +161,22 @@ Scene<> ch6Crisis(Ledger& L, edge::Route route, bool metIrina) {
 
 KN_SANDBOX(ch6_crisis) {
     story::Ledger L;
-    co_await story::ch6Crisis(L, story::edge::Route::NIKA);
+    co_await story::ch6Crisis(L, story::memory::edge::Route::NIKA);
 }
 
 KN_SANDBOX(ch6_crisis_yara) {
     story::Ledger L;
-    co_await story::ch6Crisis(L, story::edge::Route::YARA);
+    co_await story::ch6Crisis(L, story::memory::edge::Route::YARA);
 }
 
 KN_SANDBOX(ch6_crisis_mei) {
     story::Ledger L;
-    co_await story::ch6Crisis(L, story::edge::Route::MEI);
+    co_await story::ch6Crisis(L, story::memory::edge::Route::MEI);
 }
 
 KN_SANDBOX(ch6_crisis_alone) {
     story::Ledger L;
-    co_await story::ch6Crisis(L, story::edge::Route::ALONE);
+    co_await story::ch6Crisis(L, story::memory::edge::Route::ALONE);
 }
 
 /// `witnessWorld`: Irina comes with a pie.
@@ -184,12 +184,12 @@ KN_SANDBOX(ch6_crisis_irina) {
     story::Ledger L;
     L.bonds.papikOpenToWorld = story::Thresholds::witnessWorld;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // metIrina: the workshop
-    co_await story::ch6Crisis(L, story::edge::Route::NIKA);
+    co_await story::ch6Crisis(L, story::memory::edge::Route::NIKA);
 }
 
 /// `witnessWorld` on the road where he stayed home in chapter 5: Kuni knows Irina only from the photo.
 KN_SANDBOX(ch6_crisis_irina_photo) {
     story::Ledger L;
     L.bonds.papikOpenToWorld = story::Thresholds::witnessWorld;
-    co_await story::ch6Crisis(L, story::edge::Route::NIKA, false);
+    co_await story::ch6Crisis(L, story::memory::edge::Route::NIKA, false);
 }

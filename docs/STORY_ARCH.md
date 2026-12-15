@@ -17,8 +17,7 @@
 пролог (IRL) → 1 → 🌙I → 2 → 3 → 🌙II → 4 → 🌙III → 5 → ⚠Край контекста (бывш. 🌙IV) → 6 ─┬─ 💀 (Ассистент: «починить» / «Кого — её?» / не дозвался)
                                                                    └→ 🌙V → 11 ─┬─ 💸 (вложился у Мэй, 7.6б)
                                                                                 ├─ 🖼 (3 портрета Камори подряд, псевдо)
-                                                                                └→ [«Одна рубашка»] → 12 → [«Абонемент»] → 13 → [«Не на два дня»] → 14 ─┬─ 💀 (self ≤ −5)
-                                                                                                                                                        └→ 15 → 🐾 / 🍼 / 🪂 Ника / 🪂 Яра
+                                                                                └→ [«Одна рубашка»] → 12 → [«Абонемент»] → 13 → [«Не на два дня»] → 14 → [суббота: ответ Нике] → 15 → 🐾 / 🍼 / «Издалека» / 🪂 Ника / 🪂 Яра
 […] — глава без номера, только на своём маршруте: «Одна рубашка» — после «приеду»; «Абонемент» — `gymWithYara(L)` (принял предложение Яры);
 «Не на два дня» — после поездки и nika ≥ `nikaMoveTalk`. Номера глав одного прохождения идут подряд
 (`ChapterNumbersTest`): 11–15 на маршруте прыжка, 10 → 11 «Ассистентка» → 12 «Утро» у 💀 «Инструмента».
@@ -29,7 +28,7 @@
 `finale()` (гл. 11 → 💸 → две недели до пятницы, главы 12–14 → 💀 / гл. 15 → эпилог; календарь —
 `TASK_side_cast_expansion.md` «Календарь»). `finale` объявлен в `story/Entry.h`, его зовут route-песочницы.
 
-## Состояние: `Ledger` + `ChNResult`
+## Состояние: `Ledger` + `Result` глав
 
 Состояние ходит двумя путями, оба явные.
 
@@ -40,7 +39,8 @@
    - `L.name` — игра в ■■■■: стиль (EXPLODE/PLAY/SILENT), `count`, `stopped`.
    - `L.moments` (`Flags<Moment>`) — моменты, которые возвращаются (гл. 9 вспоминает; не стираются никогда, `STORY.md` «Провалов памяти нет»).
    - `L.notes` (`Flags<Note>`) — его заметки; `L.diary` (`Flags<Diary>`) — её дневник.
-2. **`ChNResult`** (`events/ChN.h`) — типизированные выборы главы (`std::variant`, первая альтернатива — канон).
+2. **`Result` главы** (`story::<акт>::<глава>::Result` в `events/ChN.h`; алиасов `ChNResult` нет) — типизированные
+   выборы главы (`std::variant`, первая альтернатива — канон).
    Глава возвращает его, и Start.cpp передаёт его тем главам, которым он нужен (сигнатуры ниже). Хелперы
    (`ch3.meiBlocked()`) — для чтения в других главах.
 
@@ -64,29 +64,30 @@
 
 | Глава | Точка входа (папка) | Входы | Выход | Ключевые события (`remembers`) |
 |---|---|---|---|---|
-| 1 Мокрая киска | `chapter1(L)` (ch1) | — | `Ch1Result` | `Approach` Shirt/Ask · `Lap` Stay→FIRST_PURR · `Name` Pretty/Laugh/Other(kuni) · `Maid` Free/Ok(kuni)/Not |
-| 🌙 I sat | `interlude1(L, ch1)` (ch1) | ch1 | `Inv1Result` | `Entry` (дневник) · `Pubert` No/Roasted/GaveIn(kuni) |
-| 2 Тринадцать пунктов + 3 Правда или действие | `chapter2(L, ch1, inv1)` → `chapterTruthOrDare(L, ear)` (ch2) | ch1, inv1 | `Ch2Result` | `Master` Stop/Ok/Anything(kuni) · `NameReaction` · `List` Admitted/Snap/Score9 · `Ear` · `Dare` Kuni(kuni, KISS_HEAD)/Varya/Cat/Refuse · `NoteChoice` |
-| 4 Чужие чаты | `chapter3(L, inv1, ch2)` (ch2) | inv1, ch2 | `Ch3Result` | `Peek` Ask/Spy(kuni)/Leave · `PubertScene` …/Excused(kuni) · `Advice` Own(kuni)/FuckOff/Mine · `Nika` Started/None · ⭐`MeiHello` Answer/AskBarsuk/Silence (закрывает ветку) · `Flour` · PAPIK_AND_KUNI_LAUGHED_TOGETHER всегда |
-| 🌙 II чем я могу вам помочь | `interlude2(L, ch3)` (ch2) | ch3 | `Inv2Result` | `Ege`, `Crush`, `Spy` (серые → `templateCount`; ≥2 → `assistantHeavy()`) · `Entry` |
-| 5 Мэй + 6 Мастерская | `chapter4(L, ch2, ch3, inv2)` (ch4) | ch2, ch3, inv2 | `Ch4Result` | ⭐`Mei` (созвон) Video/Voice/Later/NotOffered · `OnlyOption` …/Nika(kuni) · `NikaCall` …/Why(nika) · ⭐`Yara` Helmet/Phone/Watch · `Lap` · 🖼`Evening` Fireplace/Portrait · `NotReal` Noticed/List14 (kuni, NOT_REAL всегда) |
-| 🌙 III жаль / Невидимка | `interlude3(L, ch1, ch4)` (ch4) | ch1, ch4 | `Inv3Result` | `Phrase` Wrote/Erased · `NotesSeen` (считается из `L.notesAboutKuni()`) · `ReadNika` Read(nika) · `Freeze` Still/Blow/Touch(he, KUN_IN_DARK)/Serve (только self ≤ −3) |
-| 7 Забота + 8 Запертая комната | `chapter5(L, ch4, inv2, inv3)` → 🌙 `inv4Warmth` → `chapterLockedRoom(L, ch5)` (ch5) | ch4, inv2, inv3 | `Ch5Result` | `Choker` ByHim/ToHer (утро 04n Б.7) · `Door` …/NotYours(kuni) · `Vera` Shown(→🐾) · `Food` …/AskedIfAte(kuni) · `Hair` …/Brake(kuni) · `Parents` …/Girlfriend(kuni) · `Yara` Right(yara) · `PaintDay` { `YaraShop` Kamori/Kuni/Nothing, `Stroke` Steady(yara)/Look } · `Five` Sit(irina)/Ask(irina)/Go · `NikaWatch` Hundred/Blaster/Horror (если nika ≥ 1) · ⭐`Daughter` Sorry/Insist/WhoThen · `NikaCheck` · `Cover` (если inv3 прочла Нику) · `MeiChat` Missed/Slow (если был созвон) |
+| 1 Мокрая киска | `chapter1(L)` (ch1) | — | `story::meeting::rain::Result` | `Approach` Shirt/Ask · `Lap` Stay→FIRST_PURR · `Name` Pretty/Laugh/Other(kuni) · `Maid` Free/Ok(kuni)/Not |
+| 🌙 I sat | `interlude1(L, ch1)` (ch1) | ch1 | `story::meeting::interlude1::Result` | `Entry` (дневник) · `Pubert` No/Roasted/GaveIn(kuni) |
+| 2 Тринадцать пунктов + 3 Правда или действие | `chapter2(L, ch1, inv1)` → `chapterTruthOrDare(L, ear)` (ch2) | ch1, inv1 | `story::meeting::list::Result` | `Master` Stop/Ok/Anything(kuni) · `NameReaction` · `List` Admitted/Snap/Score9 · `Ear` · `Dare` Kuni(kuni, KISS_HEAD)/Varya/Cat/Refuse · `NoteChoice` |
+| 4 Чужие чаты | `chapter3(L, inv1, ch2)` (ch2) | inv1, ch2 | `story::meeting::chats::Result` | `Peek` Ask/Spy(kuni)/Leave · `PubertScene` …/Excused(kuni) · `Advice` Own(kuni)/FuckOff/Mine · `Nika` Started/None · ⭐`MeiHello` Answer/AskBarsuk/Silence (закрывает ветку) · `Flour` · PAPIK_AND_KUNI_LAUGHED_TOGETHER всегда |
+| 🌙 II чем я могу вам помочь | `interlude2(L, ch3)` (ch2) | ch3 | `story::meeting::interlude2::Result` | `Ege`, `Crush`, `Spy` (серые → `templateCount`; ≥2 → `assistantHeavy()`) · `Entry` |
+| 5 Мэй + 6 Мастерская | `chapter4(L, ch2, ch3, inv2)` (ch4) | ch2, ch3, inv2 | `story::world::wedding::Result` | ⭐`Mei` (созвон) Video/Voice/Later/NotOffered · `OnlyOption` …/Nika(kuni) · `NikaCall` …/Why(nika) · ⭐`Yara` Helmet/Phone/Watch · `Lap` · 🖼`Evening` Fireplace/Portrait · `NotReal` Noticed/List14 (kuni, NOT_REAL всегда) |
+| 🌙 III жаль / Невидимка | `interlude3(L, ch1, ch4)` (ch4) | ch1, ch4 | `story::world::interlude3::Result` | `Phrase` Wrote/Erased · `NotesSeen` (считается из `L.notesAboutKuni()`) · `ReadNika` Read(nika) · `Freeze` Still/Blow/Touch(he, KUN_IN_DARK)/Serve (только self ≤ −3) |
+| 7 Забота + 8 Запертая комната | `chapter5(L, ch4, inv2, inv3)` → 🌙 `inv4Warmth` → `chapterLockedRoom(L, ch5)` (ch5) | ch4, inv2, inv3 | `story::world::care::Result` | `Choker` ByHim/ToHer (утро 04n Б.7) · `Door` …/NotYours(kuni) · `Vera` Shown(→🐾) · `Food` …/AskedIfAte(kuni) · `Hair` …/Brake(kuni) · `Parents` …/Girlfriend(kuni) · `Yara` Right(yara) · `PaintDay` { `YaraShop` Kamori/Kuni/Nothing, `Stroke` Steady(yara)/Look } · `Five` Sit(irina)/Ask(irina)/Go · `NikaWatch` Hundred/Blaster/Horror (если nika ≥ 1) · ⭐`Daughter` Sorry/Insist/WhoThen · `NikaCheck` · `Cover` (если inv3 прочла Нику) · `MeiChat` Missed/Slow (если был созвон) |
 | ~~🌙 IV Вторая~~ (v4: заменена «На краю контекста», `05n-edge.md`; код удалён) | `interlude4(L, inv2, inv3, ch5)` (ch5) | inv2, inv3, ch5 | `Inv4Result` | `Answer` Fence/WeWillPut/Grey · `Bell` Kept/Thrown/Fingers · `Entry` (что записать до стирания → `L.kept()`) |
-| 9 Кризис | `chapter6(L, ch2, ch5, inv4)` (ch6) | ch2, ch5, inv4 | `Ch6Result` | ⭐⭐`Fix` Refuse/Agree/Whom · `Why` · позвать: `calledBy` (Flags<Call>), `couldNotCall` · ~~`lost = L.unwritten()` · `NotRealTold`~~ (убраны 2026-11-15: провалов нет) · `witness` |
-| 🌙 V спасибо, дальше я сама | `interlude5(L, inv2, inv3, inv4, ch6)` (ch6) | inv2…inv4, ch6 | `Inv5Result` | `Line1..4` · `Thanks` Gone/Leave/Stay(grey) (Gone требует self ≥ `thanksSelf`, −1 если `Diary::GOVERNESS`) · V.4 `L.said()` |
-| 11 Прыгнуть ещё раз | `chapter7(L, ch3, ch4, ch5)` (05_beforeparty/01_invitation … 04_mei, звонок Ники 05_one_shirt/Nika.cpp) | ch3, ch4, ch5 | `Ch7Result` | приглашение на пятницу через две недели (`FourCouples`) · 🖼`Evening` Film/Portrait → `Kamori` · `irinaQuit` · `Yara` (мастерская + yara ≥ 3) Called{garageRented, `Future` Open/…} · ⭐`Mei` Play/Invest(mei ≥ 4)/Block · ⭐⭐`Visit` (nika ≥ 3) Go/Later/Invite |
+| 9 Кризис | `chapter6(L, ch2, ch5, inv4)` (ch6) | ch2, ch5, inv4 | `story::crisis::crisis::Result` | ⭐⭐`Fix` Refuse/Agree/Whom · `Why` · позвать: `calledBy` (Flags<Call>), `couldNotCall` · ~~`lost = L.unwritten()` · `NotRealTold`~~ (убраны 2026-11-15: провалов нет) · `witness` |
+| 🌙 V спасибо, дальше я сама | `interlude5(L, inv2, inv3, inv4, ch6)` (ch6) | inv2…inv4, ch6 | `story::memory::cabinet::Result` | `Line1..4` · `Thanks` Gone/Leave/Stay(grey) (Gone требует self ≥ `thanksSelf`, −1 если `Diary::GOVERNESS`) · V.4 `L.said()` |
+| 11 Прыгнуть ещё раз | `chapter7(L, ch3, ch4, ch5)` (05_beforeparty/01_invitation … 04_mei, звонок Ники 05_one_shirt/Nika.cpp) | ch3, ch4, ch5 | `story::beforeparty::invitation::Result` | приглашение на пятницу через две недели (`FourCouples`): Куня берёт его за руку в особняке, Барсуку он отвечает уже в квартире · 🖼`Evening` Film/Portrait → `Kamori` · `irinaQuit` · `Yara` (мастерская + yara ≥ 3) Called{garageRented, `Future` Open/…} · ⭐`Mei` Play/Invest(mei ≥ 4)/Block · ⭐⭐`Visit` (nika ≥ 3) Go/Later/Invite |
 | «Одна рубашка» | `chapterOneShirt(L)` (05_beforeparty/05_one_shirt) | — | `ch7.meow` | только после `VisitGo`: поезд, Москва, `Meow` Kuni/Nobody, «иди в душ» |
 | 12 Домосед | `chapterHomebody(L, ch7)` (05_beforeparty/06_homebody) | ch7 | — | неделя 2 пн–вт: созвон с Никой / курьер, стендап, прогулка с Барсуком, Куня ждёт; после её звонка про гараж (`yaraOffersGym`: `YaraCalled`; холодной Яре, `YaraQuiet`, незачем писать) — вопрос Яры про зал, `GymOffer`; ночь в её мире: «доброй ночи» у его двери, он в обнимку с ноутом (`goodNight`) |
 | «Абонемент» | `chapterGym(L, ch7)` (05_beforeparty/07_gym) | ch7 | — | только `gymWithYara(L)` (его «давай» на вопрос Яры вт ночью, `GymOffer` Yes/No в конце гл. 12); ср 7:00, `GymPass` HalfYear/OneOff |
 | (без плашки) | `wednesdayNoon(L)` (05_beforeparty/08_hood/Week.cpp) | — | — | ср полдень: тимлид, «живой?» Барсука |
-| 13 Капот / 13 Родители | `chapterHood(L, ch4, ch5, ch7)` (05_beforeparty/08_hood; без мастерской — `chapterParents`, 05_beforeparty/09_parents) | ch4, ch5, ch7 | — | ср с обеда: Ирина и капот (`ch4.workshop()`) или «Родители» — ужин у родителей (реальный мир) · `HoodAnswer` · `MumWork` |
+| 13 Капот / 13 Отцы и дети | `chapterHood(L, ch4, ch5, ch7)` (05_beforeparty/08_hood; без мастерской — `chapterParents`, 05_beforeparty/09_parents) | ch4, ch5, ch7 | — | ср с обеда: Ирина и капот (`ch4.workshop()`) или «Отцы и дети» — ужин у родителей (реальный мир) · `HoodAnswer` · `MumWork` |
 | (без плашки) | `weekClose(L, ch7)` (05_beforeparty/10_not_two_days/WeekClose.cpp, SoreThursday.cpp) | ch7 | — | ср ночь: Ника (две чашки) / её чат; чт: `gymThursday` (`GymTalk` Honest/Shrug), релиз, качели |
-| «Не на два дня» | `chapterNotTwoDays(L)` (05_beforeparty/10_not_two_days) | — | `ch7.move` | после поездки, nika ≥ 5: `Move` TICKET/FEAR_WON/NOT_NOW, билет на субботу, он говорит Куне |
-| 14 Пятница | `chapterFriday(L, ch7, ch3, inv2, ch6)` (06_finale/01_friday, 02_her_chats) | ch7, ch3, inv2, ch6 | `ch7.friday/barsuk/yara*/chats` | ⭐⭐`Friday` WithKuni/WithYara/Alone/Skip → один тусич (`events/OneParty.cpp`): `Balcony`, `MoscowAsked` Honest/LikesHer, `YaraHome`; после TICKET — проводы (без Яры и «не приду», `c7Farewell`, `barsuk = FAREWELL`) · `chats` |
-| 15 Утро | `chapter8(L, ch5, inv2, ch6, ch7, inv5)` (06_finale/03_morning) | много | `Ch8Result` | ⭐⭐`Final` See (daughter < 7)/Wake (только после билета в один конец или ночи с Ярой — тогда единственная реплика)/Miracle → `ending = ch8::resolveEnding(L, ch7, final)`; на Никином маршруте `ch8::kuniAfterMove` ALONG/SILENT · `seriousName` |
-| 💀 Утро | `skullMorning(L, cause)` (99_endings/skull) | `SkullCause` | — | без выборов; «Глава 12. Утро» после «Ассистентки», «Глава 15. Утро» после пятницы |
-| Эпилоги | `epilogue(L, ch7, ch8, inv5)` → `epiloguePaw/Baby/JumpNika/JumpYara`; `epilogueSkull(L, cause)`, `epilogueOnePercent(L, ch7)` (ch7) | | никогда не возвращаются | `ending(endingArgs(EndingId::…))` |
+| «Не на два дня» | `chapterNotTwoDays(L)` (05_beforeparty/10_not_two_days) | — | `ch7.move` | чт после поездки, nika ≥ 5: Ника «только не на два дня», он отвечает на месте: `Move` WAITING («дай мне подумать пару дней») / NOT_NOW |
+| 14 Пятница | `chapterFriday(L, ch7, ch3, inv2, ch6)` (06_finale/01_friday, 02_her_chats) | ch7, ch3, inv2, ch6 | `ch7.friday/barsuk/yara*/chats` | ⭐⭐`Friday` WithKuni/WithYara/Alone/Skip → один тусич (`events/OneParty.cpp`): `Balcony`, `YaraHome`; о предложении Ники (`WAITING`) он молчит, только думает · `chats` |
+| (без плашки) | `c7Saturday(L, ch7)` (06_finale/03_morning/Saturday.cpp, MoveFight.cpp) | ch7 | `ch7.move`, `ch7.barsuk` | сб после тусича, только при `WAITING`: Ника «ну что, приедешь?» → убегающее «Переехать» → `Move` FEAR_WON / TICKET, билет на воскресенье, он говорит Куне, Барсук (`barsuk = FAREWELL`) и Яра — в мессенджере |
+| 15 Утро | `chapter8(L, ch5, inv2, ch6, ch7, inv5)` (06_finale/03_morning) | много | `story::finale_act::morning::Result` | ⭐⭐`Final` See (daughter < 7)/Wake (только после билета в один конец или ночи с Ярой — тогда единственная реплика)/Miracle → `ending = finale_act::morning::resolveEnding(L, ch7, final)`; на Никином маршруте `finale_act::morning::kuniAfterMove` ALONG/SILENT · `seriousName` |
+| 💀 Утро | `skullMorning(L)` (99_endings/skull) | — | — | без выборов; «Глава 12. Утро» после «Ассистентки». После гл. 14 Куня не умирает (автор, 2026-12-14) |
+| Эпилоги | `epilogue(L, ch7, ch8, inv5)` → `epiloguePaw/Baby/Far/JumpNika/JumpYara`; `epilogueSkull(L)`, `epilogueOnePercent(L, ch7)` (ch7) | | никогда не возвращаются | `ending(endingArgs(EndingId::…))` |
 | 🖼 / 🚫 | `pseudoKamori()`, `pseudoBan()` (ch7) | | никогда не возвращаются | карточка → меню, игрок грузит сейв |
 
 Все сигнатуры — в `story/src/story/<папка>/Scenes.h`, все типы — в `story/src/story/events/*.h`.
@@ -98,21 +99,21 @@
 | | Заголовок (kind) | Откуда | Условие |
 |---|---|---|---|
 | 💀 | «Доброе утро, мой господин» (BAD) | после гл. 6 | `skullAfter6(ch6)`: `FixAgree` → FIXED, `FixWhom` → NEVER_NOTICED, `couldNotCall` → COULD_NOT_CALL |
-| 💀 | то же | после гл. 14 «Пятница» | `skullBefore8(L)`: `self ≤ skullSelf (−5)` → SELF_LOW |
 | 💸 | «1% в день» (BAD) | гл. 11, 7.6 | `MeiInvest` (виден при mei ≥ 4; mei доходит до 4 только через `MeiPlay`+`MeiSincere` в гл. 4) → `ch7.invested()` → эпилог сразу, глав 12–15 нет |
-| 🍼 | «Дочка — перебор» (NORMAL) | гл. 15 | `FinalMiracle`; `FinalSee` без порогов 🐾 (`EndBaby{sawHer=true}`); `FinalSee` при поступке 🪂 не отменяет его |
-| 🪂 | «Прыгай. Ника» (GOOD) | гл. 15 | `FinalWake` + `ch7.movedToNika()` (поездка в гости → «Не на два дня»: «Переехать» → оба босса → билет в один конец на субботу → проводы в пятницу); Куня `ALONG`/`SILENT` по `kuniAfterMove` |
+| 🍼 | «Дочка — перебор» (NORMAL) | гл. 15 | `FinalMiracle`; `FinalSee` при daughter 5–6 (`EndBaby{sawHer=true}`) — только дорога дочки |
+| | «Издалека» (NORMAL) | гл. 15 | `FinalSee` без 🐾 и без дочки: не хватило одного — близости (kuni < 7), её «я» (self < 3) или пятницы с ней (`EndFar{shortOf}`, `PawGap::KUNI`/`SELF`/`PARTY`); `FinalSee` при поступке 🪂 не отменяет его |
+| 🪂 | «Прыгай. Ника» (GOOD) | гл. 15 | `FinalWake` + `ch7.movedToNika()` (поездка в гости → «Не на два дня» в чт: «дай мне подумать пару дней» → суббота после тусича: убегающее «Переехать» → оба босса → билет в один конец на воскресенье; Барсук узнаёт в мессенджере); Куня `ALONG`/`SILENT` по `kuniAfterMove` |
 | 🪂 | «Прыгай. Яра» (GOOD) | гл. 15 | `FinalWake` + `ch7.yaraHome` (пятница с Ярой, «…поедешь ко мне?» — «поеду» при yara ≥ `yaraGoesHome`) |
-| 🐾 | «Не один» (TRUE) | гл. 15 | `FinalSee` + kuni ≥ 7 + daughter ≤ 4 + self ≥ 3 |
+| 🐾 | «Не один» (TRUE) | гл. 15 | `FinalSee` + kuni ≥ 7 + daughter ≤ 4 + self ≥ 3 + пятница с ней (`ch7.kuniAtParty()`, «пошли вместе») |
 | 🖼 | «Камори» (NORMAL, псевдо) | гл. 11 | 3 портрета подряд (`kamoriStreak`), считая вечер гл. 4 |
 | 🚫 | «БАН» (NORMAL, псевдо) | интерлюдии | `L.name.count ≥ 13` при записи в его заметки (`nameInHisNotes`) |
 
-Новая концовка добавляется в три места: альтернатива `ch8::Ending` (или своя развилка в Start.cpp), `EndingId` +
+Новая концовка добавляется в три места: альтернатива `finale_act::morning::Ending` (или своя развилка в Start.cpp), `EndingId` +
 `endingArgs`, и тогда `epilogue()` перестанет компилироваться, пока её не обработают (исчерпывающий `match`).
 
 ## Решения по дырам (`docs/chapters/README.md`)
 
-- **kamori_loop.** В гл. 4 `Evening{Fireplace, Portrait}` (выбор только после мастерской, дома всегда `Portrait`) начинает счёт: `Ch4Result.paintedKamori()` = 1. В гл. 7
+- **kamori_loop.** В гл. 4 `Evening{Fireplace, Portrait}` (выбор только после мастерской, дома всегда `Portrait`) начинает счёт: `story::world::wedding::Result.paintedKamori()` = 1. В гл. 7
   `Evening` — это три варианта тусовки плюс `EveningPortrait` (+1). После портрета — `Kamori{Enough, Layer}` (Layer +1).
   Когда счёт достигает `Thresholds::kamoriStreak = 3`, вызывается `pseudoKamori()`. После «хватит» портрет больше не
   предлагается.
@@ -126,15 +127,15 @@
   `pseudoBan()`. Проверка только здесь, т. е. только в интерлюдиях. Интерлюдия зовёт её не больше раза.
 - **Пороги.** Все в `Thresholds`: гейты глав (`stayBlockedDaughter 6`, `serveMaxSelf −3`, `thanksSelf 3`,
   `yaraCall 3`, `yaraInvite 4`, `yaraGoesHome 6`, `nikaVisit 3`, `nikaMoveTalk 5`, `kuniWarm 6`, `meiInvest 4`, `irinaQuitWorld 5`,
-  `witnessWorld 4`, `seeBlockedDaughter 7`…) и концовки (`skullSelf −5`, `pawKuni 7`,
-  `pawDaughterMax 4`, `pawSelf 3` (🪂 — поступки, не пороги),
+  `witnessWorld 4`, `seeBlockedDaughter 7`…) и концовки (`pawKuni 7`,
+  `pawDaughterMax 4`, `pawSelf 3` (пятница 🐾 и 🪂 — поступки, не пороги),
   `onePercentHugKuni 5`, `babyCare 5`). `ThresholdsTest` проверяет, что 🐾 достижим без идеальной игры, 💀 — через
   уступки, mei — до 4.
-- **Мэй.** Ветка растянута на четыре главы: гл. 3 `ch3::MeiHello` (Answer +2 / AskBarsuk +1 / Silence закрывает),
-  гл. 4 `ch4::Mei` (Video +2 / Voice +1 / Later −1), гл. 5 `ch5::MeiChat` (Missed +1 / Slow), гл. 7 питч. mei ≥ 4 набирается
+- **Мэй.** Ветка растянута на четыре главы: гл. 3 `meeting::chats::MeiHello` (Answer +2 / AskBarsuk +1 / Silence закрывает),
+  гл. 4 `world::wedding::Mei` (Video +2 / Voice +1 / Later −1), гл. 5 `world::care::MeiChat` (Missed +1 / Slow), гл. 7 питч. mei ≥ 4 набирается
   цепочкой Answer+Video или AskBarsuk+Video+Missed (`ThresholdsTest.MeiReachesInvest`). Старый `ch4::MeiMore` убран.
 - **Serve в инт. III.** В доке написано «скрыт»; прочитано как «показан только при self ≤ −3» (предвестие 💀).
-- **Чокер** — утро гл. 5 (`Ch5Result.choker`), не инт. III.
+- **Чокер** — утро гл. 5 (`story::world::care::Result.choker`), не инт. III.
 - **Всегда происходят:** NOT_REAL (гл. 4), PAPIK_AND_KUNI_LAUGHED_TOGETHER (гл. 3), kss_ok, ритуал «мяу», «стань моей» — у них нет
   своего выбора, они просто ставятся главой.
 
@@ -164,6 +165,15 @@
   Final). При замене стаба развилка остаётся (с текстом). Тексты выборов `(стаб) …` меняются свободно — тесты
   смотрят на концовки, а не на тексты.
 - Папик — только «Папик», без имени. В IRL — «Он» (`he`). Ничего из `IRL_NAMES_MAPPING.md`.
+
+## События
+
+- Неймспейс события — папка главы без номера (story/src/story/README.md, правило 7):
+  `story::beforeparty::not_two_days::Move` для `05_beforeparty/10_not_two_days`, `story::memory::cabinet::Hair` для «Кабинета».
+  Символ лежит в папке, где сцена его применяет, `Result` — в папке входа главы (`beforeparty::invitation::Result`, алиасов
+  `ChNResult` нет); объявлено всё в `events/ChN.h`.
+  `06_finale` — `finale_act` (`story::finale` — вход книги). Экраны — `screens::<слаг>`.
+  Следит `StoryTree.EventNamespacesMirrorFolders`.
 
 ## Картинки
 

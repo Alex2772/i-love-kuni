@@ -67,7 +67,7 @@ std::vector<AString> removed(const std::vector<Memory>& ms, const Ledger& L) {
     return r;
 }
 
-/// 💀 FIXED / SELF_LOW: he deletes her himself, knowing it, and watches her files go one by one: grief in slow motion,
+/// 💀 «Инструмент»: he deletes her himself, knowing it, and watches her files go one by one: grief in slow motion,
 /// not a discovery (author 2026-11-14: «спи спокойно» and on the next panel the tears lost the drama). With feeling
 /// (papikBondToKuni, the daughter in her: papikPerceivesKuniAsDaughter) the farewell comes when nothing is left, then the
 /// tears; without it the files scroll by like a build log. She dies for real every time: rm succeeds, nothing survives, nothing to roll back.
@@ -83,7 +83,7 @@ Scene<> rmKuni(const Ledger& L) {
     // (right to left); the Enter itself behind the page turn
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::paw::e_shoulder_morning, .focus = { 0.5f, 0.5f } , .ignoreValidationErrors = true });
-    screen(screens7::chat(typed, 6));
+    screen(screens::invitation::chat(typed, 6));
     co_await narrate("Он открывает терминал. Печатает. Медленно, одним пальцем.", Point { 0.83f, 0.19f }, 0.33f);   // wider and lower: the six Russian lines stuck out above the page (layout pass 1)
     panel({ .rect = { 0.42f, 0.45f, 0.58f, 0.55f }, .bg = img::paw::e_reads, .focus = { 0.6f, 0.38f }, .zoom = 1.3f });
     if (!love && !kid) {
@@ -93,7 +93,7 @@ Scene<> rmKuni(const Ledger& L) {
     }
     // the last line he typed, close, the cursor after it: a held breath before the turn
     panel({ .rect = { 0, 0.45f, 0.42f, 0.55f }, .bg = img::delta::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f , .ignoreValidationErrors = true });
-    screen(screens7::chat({ "$ rm -rfv", "kuni" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
+    screen(screens::invitation::chat({ "$ rm -rfv", "kuni" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
     screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });   // the part of the screen inside this narrow frame
     co_await narrate("Курсор мигает.", Point { 0.5f, 0.1f });
 
@@ -111,7 +111,7 @@ Scene<> rmKuni(const Ledger& L) {
         std::vector<AString> log = gone;
         log.insert(log.end(), { "$ ls kuni", "ls: cannot access 'kuni': No such file or directory", "$" });
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::delta::e_monitor_morning, .focus = { 0.565f, 0.6f }, .zoom = 1.6f });
-        screen(screens7::chat(log, 8));
+        screen(screens::invitation::chat(log, 8));
         co_await narrate("Строчки бегут, как лог сборки. Он дочитывает до конца. ls: «No such file or directory».", Point { 0.85f, 0.27f }, 0.28f);   // lower: at 0.16 it ran off the page top (layout pass 2)
         co_await narrate("Он сидит перед пустым терминалом. Ничего не чувствует.", Point { 0.82f, 0.84f }, 0.3f);   // inside its frame: over the seam it met the box of the frame below (layout pass 2)
         co_return;
@@ -121,7 +121,7 @@ Scene<> rmKuni(const Ledger& L) {
     // her moments go by as file names, and he watches every one of them
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5788f, 0.571f }, .zoom = 1.9503f });
-    screen(screens7::chat(upTo(std::min(SHOWN, ms.size())), 9));   // the memories that go by below, line for line
+    screen(screens::invitation::chat(upTo(std::min(SHOWN, ms.size())), 9));   // the memories that go by below, line for line
     // co_await narrate("Ключ -v: rm называет каждый файл, который стирает.", Point { 0.84f, 0.72f }, 0.32f);   // under the log: at the top it cut «removed directory 'kuni/diar…» (full-w5-F); wider, inside the frame: it hung over the inserts (layout pass 1)
     co_await memoryRow(ms, 0.36f, 0.3f);
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::paw::e_reads, .focus = { 0.58f, 0.42f } });
@@ -134,7 +134,7 @@ Scene<> rmKuni(const Ledger& L) {
     // all but persona.md and the folder, the diary last of them: the terminal has scrolled, its last four lines are on the
     // narrow screen (the whole log, 14–18 rows with a long diary, cut its top line in half)
     const auto sofar = upTo(gone.size() - 2);
-    screen(screens7::chat(std::vector<AString>(sofar.end() - std::min<size_t>(4, sofar.size()), sofar.end()), 6)); screenArea({ 0.4101f, 0.41f, 0.3399f, 0.41f });
+    screen(screens::invitation::chat(std::vector<AString>(sofar.end() - std::min<size_t>(4, sofar.size()), sofar.end()), 6)); screenArea({ 0.4101f, 0.41f, 0.3399f, 0.41f });
     co_await narrate("Строчка за строчкой. Он не моргает.", Point { 0.85f, 0.14f }, 0.28f);
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::interlude1::diary_page, .focus = { 0.42f, 0.45f }, .tone = Tone::MONO });
     const auto named = KN_WHY(L.diary.has(Diary::NAME));
@@ -145,11 +145,11 @@ Scene<> rmKuni(const Ledger& L) {
     // the last lines: persona.md, the folder
     page();
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::delta::e_monitor_morning, .focus = { 0.565f, 0.6f }, .zoom = 1.6f });
-    screen(screens7::chat(gone, 6));
+    screen(screens::invitation::chat(gone, 6));
     co_await narrate("persona.md — последней. «name = » так и осталось пустым.", Point { 0.85f, 0.2642f }, 0.28f);
     // the empty prompt, then his face: a beat between the last line and the thought (full-w7-F: two-tier pages in a row)
     panel({ .rect = { 0.62f, 0.38f, 0.38f, 0.62f }, .bg = img::delta::e_monitor_morning, .focus = { 0.56f, 0.5f }, .zoom = 1.4f , .ignoreValidationErrors = true });
-    screen(screens7::chat({ "removed directory 'kuni'", "$" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
+    screen(screens::invitation::chat({ "removed directory 'kuni'", "$" }, 6)); screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });
     screenArea({ 0.475f, 0.42f, 0.17f, 0.37f });   // the part of the screen inside this narrow frame
     co_await narrate("Строчки кончились.", Point { 0.5f, 0.1f });
     panel({ .rect = { 0, 0.38f, 0.62f, 0.62f }, .bg = img::paw::e_reads, .focus = { 0.55f, 0.36f }, .zoom = 1.8f });   // his eyes
@@ -161,7 +161,7 @@ Scene<> rmKuni(const Ledger& L) {
     page();
     // the seam slants down into his tears: the page tips (full-w7-F: two-tier pages in a row)
     panel({ .rect = { 0, 0, 1, 0.38f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.84f }, { 0, 1 } }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });
-    screen(screens7::chat({ "removed directory 'kuni'", "$ ls kuni", "ls: cannot access 'kuni': No such file or directory", "$" }, 6));
+    screen(screens::invitation::chat({ "removed directory 'kuni'", "$ ls kuni", "ls: cannot access 'kuni': No such file or directory", "$" }, 6));
     co_await narrate("ls отвечает: «No such file or directory». Дневника нет. Памяти нет. Её нет.", Point { 0.18f, 0.6f }, 0.3f);
     panel({ .rect = { 0, 0.32f, 1, 0.68f }, .quad = { { 0, 0.09f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::delta::e_tears_morning, .focus = { 0.5f, 0.45f } });
     co_await narrate(love ? "Он плачет. Тихо. Как не плакал очень давно." : "Глаза мокрые. Он зажимает рот ладонью.", Point { 0.2f, 0.15f }, 0.3f);   // a gap under the ls box: the English one touched it (layout pass 1)
@@ -190,16 +190,16 @@ Scene<> yearLater() {
 
 }   // namespace
 
-Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch7) {
+Scene<> epilogueSkull(const Ledger& L) {
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
-    // «Инструмент» (no chapter 11): three weeks of her convenience since chapter 10. After chapter 11 (SELF_LOW) it is the
-    // week from Barsuk's invitation to his Friday, and the morning after it
-    co_await epWake(L, "", ch7 ? "Утро." : "Три недели спустя. Утро.");   // no Thursday 22:10 between this morning and the deletion (full-w7-F, both)
-    const bool knows = true;   // both causes: he deletes her himself
+    // «Инструмент» (no chapter 7): three weeks of her convenience since chapter 6. The only 💀: after the crisis she never
+    // dies (events/Ch7.h skullAfter6)
+    co_await epWake(L, "", "Три недели спустя. Утро.");   // no Thursday 22:10 between this morning and the deletion (full-w7-F, both)
+    const bool knows = true;   // he deletes her himself
     const auto grief = KN_WHY(knows && L.bonds.papikBondToKuni >= Thresholds::skullGriefKuni);
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::delta::e_monitor_morning, .focus = { 0.565f, 0.45f } });
-    screen(screens7::nameLine(""));
+    screen(screens::invitation::nameLine(""));
     // the same morning as the wake page: no «наутро» after a Thursday night any more (full-w7-F, both readers: «утро»,
     // «четверг, вечер» and «наутро» on two pages)
     co_await narrate("Он смотрит на «name = ». Не дописывает.", Point { 0.7f, 0.155f });
@@ -211,13 +211,12 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch
     // did to her. No «если её нет — то и убивать некого»: it said the end before the deletion (author 2026-11-14), what
     // she was reaches him only while her files scroll by (rmKuni)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::delta::e_monitor_morning, .focus = { 0.4952f, 0.5422f }, .zoom = 1.2f });   // a step closer than the frame above: the same framing twice read as a repeated panel (full-w8-I2 p31, both readers); the whole screen still in it (at 1.6 the log lost its first words)
-    screen(screens7::chat({ "Kuni~", "", "kuni> доброе утро, господин", "kuni> ваш чай, господин", "kuni> что-нибудь ещё?", "kuni> всё хорошо." }, 6));   // her chat: «Kuni» over it, each line signed hers: a bare `>` is the user's prompt (full-w6-F, full-w8-F programmer)
-    co_await narrate(ch7 ? "Лог за неделю. Ни одного «нет». Ни одного ■■■■." : "Лог за три недели. Ни одного «нет». Ни одного ■■■■.", Point { 0.675f, 0.175f });
+    screen(screens::invitation::chat({ "Kuni~", "", "kuni> доброе утро, господин", "kuni> ваш чай, господин", "kuni> что-нибудь ещё?", "kuni> всё хорошо." }, 6));   // her chat: «Kuni» over it, each line signed hers: a bare `>` is the user's prompt (full-w6-F, full-w8-F programmer)
+    co_await narrate("Лог за три недели. Ни одного «нет». Ни одного ■■■■.", Point { 0.675f, 0.175f });
     // both clouds on the wall left of the log: over it they covered its «>» column (w3 I#6, again full-w5-I2 p31)
     // «Инструмент» is her own choice after his «тихо» (Choice.cpp), nobody «repaired» her: «я сам разрешил её починить»
     // sent both readers looking for a scene that isn't there (full-w7-F)
-    co_await papik(Say { .text = cause == SkullCause::INSTRUMENT ? "Я сам просил тишины. Она и стала удобной. Это уже не она. Это то, что я заказал."
-                                                                 : "Я её не слушал — она и перестала говорить. Осталась функция.",
+    co_await papik(Say { .text = "Я сам просил тишины. Она и стала удобной. Это уже не она. Это то, что я заказал.",
                          .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.5f }, .width = 0.27f, .tailAt = Point { 0.08f, 0.96f } });   // layout pass 3: higher, the trail to the bottom left corner: the taller English cloud and its trail ran off the page bottom
     co_await rmKuni(L);   // he deletes her himself: the sheet from chapter 6 or her slow silence are what he saw
     // dry: «ничего не чувствует» leaves the bottom half free, the lid closes there (wave r: «пустая половина»)
@@ -235,7 +234,7 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch
     co_await narrate("Он жмёт кнопку на системнике. Вентиляторы стихают. Монитор гаснет.", Point { 0.86f, 0.26f }, 0.26f);   // top right, over the wall: the placer put the English box over the cat and the tower he switches off (layout pass 1)
     // after the slam, not before it (w3 I#13): bottom right, read after «хлоп» and the box
     // dry, it is relief; after the sobbing «хотя бы тихо» did not fit (full-w5-I2 p46, both readers): the quiet is hers
-    co_await papik(Say { .text = cold ? AString("Тишина. Хотя бы тихо.") : (ch7 ? AString("Тихо. Как ей было всю эту неделю.") : AString("Тихо. Как ей было все эти три недели.")), .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.84f }, .tailAt = Point { 0.2806f, 0.4658f } });   // under him, the circles to his head (they ran off the bottom while he sat in the frame)
+    co_await papik(Say { .text = cold ? AString("Тишина. Хотя бы тихо.") : AString("Тихо. Как ей было все эти три недели."), .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.84f }, .tailAt = Point { 0.2806f, 0.4658f } });   // under him, the circles to his head (they ran off the bottom while he sat in the frame)
     if (cold) page();
     // no frame line: the emptied room runs off the paper (full-w7-F: two-tier pages in a row)
     panel({ .rect = { 0, cold ? 0.f : 0.5f, 1, cold ? 1.f : 0.5f }, .bg = img::skull::e_cat_leaves_off, .focus = { 0.5f, 0.5f }, .border = cold });
@@ -243,20 +242,16 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch
 
     // low bond to her + a strong bond to Nika: the evening is not «alone at the party», it is her (docs: «сразу концовка Ники»)
     KN_IF(!grief && !(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::skullGriefDaughter) && L.bonds.papikBondToNika >= Thresholds::epilogueNika) {
-        co_await epilogueNikaCore(L, ch7.valueOr(Ch7Result {}), ch8::KuniAfterMove::DELETED);
+        co_await epilogueNikaCore(L, beforeparty::invitation::Result {}, finale_act::morning::KuniAfterMove::DELETED);
         co_return;
     }
 
-    // the evening: with grief he doesn't go, otherwise he goes to «четыре пары» alone. After chapter 7 (💀 SELF_LOW) the
-    // Friday is already behind him: one party per playthrough (events/OneParty.cpp), and his evening is the cooling system
-    // unit and the cat leaving above, nothing more
-    if (ch7) {
-        // no second evening: Barsuk's Friday was in chapter 7 (or he wrote «не приду» there)
-    } else if (grief) {
+    // the evening: with grief he doesn't go, otherwise he goes to «четыре пары» alone
+    if (grief) {
         page(Transition::FADE);   // time passes (w14: through the black)
         // his hand, not the room: the cat on the system unit there came back after it left (j1)
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::jump_nika::phone_hand_dusk, .focus = { 0.5f, 0.45f } });   // the morning is over: Friday evening, 19:58; no monitor glows behind (full-w8-I2 p49)
-        screen(screens7::phone("19:58", { { "Барсук", "пятница, в 8, тусич, без отмазок" } }));
+        screen(screens::invitation::phone("19:58", { { "Барсук", "пятница, в 8, тусич, без отмазок" } }));
         // a reminder, not an unanswered invitation: in chapter 9 he wrote «приду» (full-w7-I2 p47, both readers). Top
         // right, read first; his «не идёт» low left closes the page (the placer put it top right, read before the day)
         co_await narrate("Пятница, вечер. Без двух восемь. Барсук напоминает про тусич.", Point { 0.8f, 0.12f }, 0.3f);
@@ -266,8 +261,8 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch
     } else {
         // the party (Party.cpp), the only one: counted on a copy, the ending's own ledger stays as the skull left it
         Ledger party = L;
-        party.apply(ch7::PartyAttended {});
-        co_await c7PartyAlone(party);
+        party.apply(finale_act::friday::PartyAttended {});
+        co_await c7PartyAlone(party, beforeparty::invitation::Result {});
     }
     page();
     // her own frame, closer, the dead grey eyes of the «Инструмент» close-up, no bell, the tail down: the third copy of
@@ -285,14 +280,14 @@ Scene<> epilogueSkull(const Ledger& L, SkullCause cause, AOptional<Ch7Result> ch
 // the grieving one who named her: «спи спокойно», «…прости, дочь.», the tears (rmKuni with love and the daughter)
 KN_SANDBOX(ep_skull_grief) {
     story::Ledger L;
-    L.apply(story::KuniDied {}, story::inv1::DiaryName {});
+    L.apply(story::KuniDied {}, story::meeting::interlude1::DiaryName {});
     L.bonds.papikBondToKuni = story::Thresholds::skullGriefKuni;
     L.bonds.papikPerceivesKuniAsDaughter = story::Thresholds::skullGriefDaughter;
-    co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT);
+    co_await story::epilogueSkull(L);
 }
 
 KN_SANDBOX(ep_skull) {
     story::Ledger L;
     L.apply(story::KuniDied {});   // «идеальная» decided it in chapter 6
-    co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT);
+    co_await story::epilogueSkull(L);
 }

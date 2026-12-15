@@ -34,7 +34,7 @@ Scene<> itWorked() {
 
 /// `nikaCall`: the video call with Nika follows; after «знаю…» it goes on the balcony's last page (after the honest
 /// answer it is on the room's page, Party.cpp).
-Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
+Scene<finale_act::friday::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
     stopMusic();
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.5f, 0.45f } });
@@ -101,11 +101,11 @@ Scene<ch7::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
     co_await barsuk(Say { .text = "она там, да?", .at = Point { 0.465f, 0.08f }, .width = 0.28f, .tailAt = Point { 0.3f, 0.3875f } });   // between the heads   // wider and lower, under the phone frame: one word a line (w16 e)   // right, off his cheek (w20 e)
     co_await barsuk(Say { .text = "ты в экран смотришь, как дебил.", .at = Point { 0.475f, 0.45f }, .join = true, .width = 0.23f, .noTail = true });   // wider: at 0.2 «дебил» ran under the next cloud (w20 e)
     co_await barsuk(Say { .text = "ну она ж ненастоящая. ты понимаешь?", .at = Point { 0.38f, 0.89f }, .join = true, .width = 0.36f, .noTail = true });   // one chain with the line above, one tail (w16 e)   // left, off his hand with the phone (w20 e)
-    const auto answer = co_await choose<ch7::Balcony>(L, {
-        { .text = "«понимаю, что её не обнять. думаешь, я не замечаю?»", .pick = ch7::BalconyHonest {} },
-        { .text = "«знаю…»", .pick = ch7::BalconyShrug {} },
+    const auto answer = co_await choose<finale_act::friday::Balcony>(L, {
+        { .text = "«понимаю, что её не обнять. думаешь, я не замечаю?»", .pick = finale_act::friday::BalconyHonest {} },
+        { .text = "«знаю…»", .pick = finale_act::friday::BalconyShrug {} },
     });
-    const bool honest = std::holds_alternative<ch7::BalconyHonest>(answer);
+    const bool honest = std::holds_alternative<finale_act::friday::BalconyHonest>(answer);
     panel({ .rect = { 0, phoneH + balconyH, 1, 1 - phoneH - balconyH }, .bg = img::friday::balcony_papik_irl, .focus = { 0.55f, 0.35f }, .zoom = 1.2f });
     if (honest) {
         // the turn shown as his own (wave w1 G#10): Barsuk's word against the pinky all night. Not «ей не нужно тело»:

@@ -1,4 +1,4 @@
-// 3.2 «Позязя» 💬: pubert's chat, three ways by what she did in interlude I (Inv1Result.pubert).
+// 3.2 «Позязя» 💬: pubert's chat, three ways by what she did in interlude I (story::meeting::interlude1::Result.pubert).
 // Only `gave_in` is a choice: he scolds to the end / says nothing / «ну и правильно, чё ты» (she remembers that).
 #include "story/01_meeting/03_list/Common.h"
 #include "story/01_meeting/03_list/Screens.h"
@@ -6,7 +6,7 @@
 #include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
@@ -27,7 +27,7 @@ Scene<> phoneAtBreakfast(Rect r, Screen chat, AString line) {
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
 }
 
-Scene<ch3::PubertScene> scolding(Ledger& L) {
+Scene<meeting::chats::PubertScene> scolding(Ledger& L) {
     page();
     co_await phoneAtBreakfast({ 0, 0, 1, 0.4f }, sc::chat(MORNING, { { "pubert", "ну кошечка" }, { "pubert", "ну позязя" }, { "pubert", "ну ты ж уже скидывала ушки 😏" } }),
                               "Он видит переписку. Видит фото уха. Ставит чашку.");
@@ -38,14 +38,14 @@ Scene<ch3::PubertScene> scolding(Ledger& L) {
     co_await kuni(Say { .text = "он же просил…", .at = Point { 0.33f, 0.525f }, .tailAt = Point { 0.248f, 0.423f } });
     co_await papik(Say { .text = "и чё?", .at = Point { 0.42f, 0.65f }, .width = 0.17f, .tailAt = Point { 0.706f, 0.397f } });
 
-    auto pubert = co_await pick<ch3::PubertScene>(L, {
-        { .text = "(отчитать до конца)", .pick = ch3::PubertScold {} },
-        { .text = "(промолчать, отдать телефон)", .pick = ch3::PubertSilent {} },
-        { .text = "«ну и правильно, чё ты»", .pick = ch3::PubertExcused {} },
+    auto pubert = co_await pick<meeting::chats::PubertScene>(L, {
+        { .text = "(отчитать до конца)", .pick = meeting::chats::PubertScold {} },
+        { .text = "(промолчать, отдать телефон)", .pick = meeting::chats::PubertSilent {} },
+        { .text = "«ну и правильно, чё ты»", .pick = meeting::chats::PubertExcused {} },
     });
 
     page();
-    if (std::holds_alternative<ch3::PubertScold>(pubert)) {
+    if (std::holds_alternative<meeting::chats::PubertScold>(pubert)) {
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::chats::scold, .focus = { 0.5f, 0.5f }, .zoom = 1.4f });
         // his three lines under his face on his side, her leaving under hers (FaceZoneTest SIDE)
         co_await papik("ты никому ничем не обязана.", Point { 0.525f, 0.4f }, 0.42f);
@@ -57,7 +57,7 @@ Scene<ch3::PubertScene> scolding(Ledger& L) {
         co_await narrate("Через час приносит чай. Молча. На блюдце сложенная записка.");
         screen({ .kind = ScreenKind::NOTEBOOK, .lines = { "нет" }, .rows = 3 });   // her handwriting, not a monitor
         co_await narrate("Одно слово. Просто «нет». Её почерком.");
-    } else if (std::holds_alternative<ch3::PubertSilent>(pubert)) {
+    } else if (std::holds_alternative<meeting::chats::PubertSilent>(pubert)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::phone_buzz_grey, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
         // co_await narrate("Он молча отдаёт телефон.");
         co_await narrate("Она сама блокирует pubert. Не сразу. Палец долго висит над кнопкой.");
@@ -77,7 +77,7 @@ Scene<ch3::PubertScene> scolding(Ledger& L) {
 
 }   // namespace
 
-Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
+Scene<meeting::chats::PubertScene> ch3Pubert(Ledger& L, const meeting::interlude1::Result& inv1) {
     if (inv1.gaveIn()) {
         co_return co_await scolding(L);
     }
@@ -92,7 +92,7 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
         co_await papik(Say { .text = "ты где этому научилась?", .at = Point { 0.3f, 0.75f }, .width = 0.4f, .tailAt = Point { 0.4125f, 0.5625f } });   // by his face, not across the panel
         panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::chats::breakfast, .focus = { 0.68f, 0.35f }, .zoom = 1.3f });
         co_await kuni(Say { .text = "у тебя в телефоне", .at = Point { 0.3f, 0.125f }, .tailAt = Point { 0.3375f, 0.25f } });   // explicit tail to her head (layout pass 1)
-        auto p = ch3::PubertRoastLaugh {};
+        auto p = meeting::chats::PubertRoastLaugh {};
         L.apply(p);
         co_return p;
     }
@@ -102,7 +102,7 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
     co_await papik(Say { .text = "нормально", .at = Point { 0.3f, 0.075f }, .tailAt = Point { 0.5f, 0.264f } });
     panel({ .rect = { 0, 0.45f, 0.5f, 0.55f }, .bg = img::chats::breakfast_glow, .focus = { 0.5f, 0.45f } });   // the ear twitch drawn, on her own close-up
     co_await narrate("Довольна. Чуть-чуть.", Point { 0.25f, 0.88f });
-    auto p = ch3::PubertClean {};
+    auto p = meeting::chats::PubertClean {};
     L.apply(p);
     co_return p;
 }
@@ -111,11 +111,11 @@ Scene<ch3::PubertScene> ch3Pubert(Ledger& L, const Inv1Result& inv1) {
 
 KN_SANDBOX(ch3_pubert) {
     story::Ledger L;
-    co_await story::ch3Pubert(L, story::Inv1Result {});
+    co_await story::ch3Pubert(L, story::meeting::interlude1::Result {});
 }
 
 /// The scolding branch (interlude I: she sent the ear photo), for the dump and the letterer.
 KN_SANDBOX(ch3_pubert_scold) {
     story::Ledger L;
-    co_await story::ch3Pubert(L, story::Inv1Result { .pubert = story::inv1::PubertGaveIn {} });
+    co_await story::ch3Pubert(L, story::meeting::interlude1::Result { .pubert = story::meeting::interlude1::PubertGaveIn {} });
 }

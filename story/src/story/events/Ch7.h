@@ -21,6 +21,7 @@ enum class EndingId {
     DELTA,         // 💀 «DELta» — she deleted herself
     ONE_PERCENT,   // 💸 «1% в день» — cuts the dream after ch7
     BABY,          // 🍼 «Дочка — перебор»
+    FAR,           // «Издалека» — «я тебя вижу» that fell short: closeness, her own self, or the Friday with her
     JUMP_NIKA,     // 🪂 «Прыгай» (Ника)
     JUMP_YARA,     // 🪂 «Прыгай» (Яра)
     PAW,           // 🐾 «Не один» — the true one
@@ -35,6 +36,7 @@ inline kn::EndingArgs endingArgs(EndingId id) {
         case EndingId::DELTA: return { .kind = kn::EndingKind::BAD, .title = "DELta" };
         case EndingId::ONE_PERCENT: return { .kind = kn::EndingKind::BAD, .title = "1% в день" };
         case EndingId::BABY: return { .kind = kn::EndingKind::NORMAL, .title = "Дочка — перебор" };
+        case EndingId::FAR: return { .kind = kn::EndingKind::NORMAL, .title = "Издалека" };
         case EndingId::JUMP_NIKA: return { .kind = kn::EndingKind::GOOD, .title = "Прыгай. Ника" };
         case EndingId::JUMP_YARA: return { .kind = kn::EndingKind::GOOD, .title = "Прыгай. Яра" };
         case EndingId::PAW: return { .kind = kn::EndingKind::TRUE_END, .title = "Не один" };
@@ -51,32 +53,20 @@ struct EndingReached {
     bool kuniDeleted = false;   // he deleted her on the way (the 💀 exit to 🪂 Ника: KuniAfter::DELETED), her death though the ending is not one
 };
 
-/// Why the story ended in 💀 (no dream: IRL, docs/chapters/09-epilogues.md). DELta has its own ending.
-enum class SkullCause {
-    INSTRUMENT,   // ch6: she made herself convenient (her own choice, or she read his notes and decided she was wrong)
-    SELF_LOW,     // self ≤ Thresholds::skullSelf before ch8: she became convenient anyway
-};
-
 /// After chapter 6: 💀 «Инструмент» right away (chapter 7 is skipped)? DELta ends inside chapter 6.
-inline AOptional<SkullCause> skullAfter6(const Ch6Result& ch6) {
-    if (ch6.instrument()) return SkullCause::INSTRUMENT;
-    return std::nullopt;
-}
-
-/// Before chapter 8: 💀 because she's become convenient anyway?
-inline AOptional<SkullCause> skullBefore8(const Ledger& L) {
-    if (L.bonds.kunisCharacterDevelopment <= Thresholds::skullSelf) return SkullCause::SELF_LOW;
-    return std::nullopt;
-}
+/// The crisis is the only place she dies (owner, 2026-12-14): after it she never does, however low her self is — a faded
+/// Kuni lives on to the normal endings (story/tests/mechanics/EndingsTest.cpp: route_faded, and `KuniDied {` is applied in
+/// the crisis folder alone).
+inline bool skullAfter6(const crisis::crisis::Result& ch6) { return ch6.instrument(); }
 
 /// Yara writes to him after the workshop week (chapter 11 on) only if he talked to her there and the bond is warm enough:
-/// papikBondToYara ≥ Thresholds::yaraCall. A cold Yara (ch7::YaraQuiet) has no reason to write to him, nor he to her
+/// papikBondToYara ≥ Thresholds::yaraCall. A cold Yara (beforeparty::yara_garage::YaraQuiet) has no reason to write to him, nor he to her
 /// (owner, 2026-12-06): from chapter 11 on she is as absent as if they never met (story/tests/story/SideCastDropTest.cpp).
 inline bool yaraCalls(const Ledger& L) {
     return L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA) && L.bonds.papikBondToYara >= Thresholds::yaraCall;
 }
 
-/// «Абонемент» (05_beforeparty/07_gym) and the sore Thursday morning: only if he said yes to her offer (ch7::GymYes). Her offer
+/// «Абонемент» (05_beforeparty/07_gym) and the sore Thursday morning: only if he said yes to her offer (beforeparty::homebody::GymYes). Her offer
 /// is a question he may turn down (owner, 2026-12-06: nobody is taken to the gym without being asked). Also a condition of
 /// Yara's «поеду» on the Friday (06_finale/01_friday/PartyYara.cpp leave; the owner, 2026-12-09): her mornings first.
 inline bool gymWithYara(const Ledger& L) { return L.moments.has(Moment::PAPIK_SAID_YES_TO_YARAS_GYM); }
@@ -89,16 +79,17 @@ inline bool irinaQuits(const Ledger& L) {
     return reason && L.bonds.papikOpenToWorld >= Thresholds::irinaQuitWorld;
 }
 
-namespace ch7 {
-
 // KUNI_SELF_PRICE (the owner, 2026-12-08, «xxx»): three of Papik's picks move HER field, the only ones in his chapters
 // (Pov.EventDeltasMoveOnlyTheFieldsOfTheirOwnPov lists them): GymYes −1, FridayYara −2, OneWayTicket −3. Each time he
 // picks not her, the catgirl with the whiskers, the ears, the figure he wrote himself, and she looks for the fault in
 // herself: «любой человек на её месте снизит уверенность в себе, причём довольно сильно, от близкого человека». Each is
-// shown by a page of hers. The 3x road takes all three (Yara's night needs the gym, gymWithYara), −6, so her self
-// at «Утро» is at most 10 − 6 = 4, under Thresholds::confidentLookSelf: the 3x never sees her own look, by the story,
-// without a hidden gate (GameBalance.XXX). Softened from −2/−3/−3 (the owner, 2026-12-09: «ослабь минусы Куне»): the
+// shown by a page of hers. The 3x road takes all three (Yara's night needs the gym, gymWithYara), −6. It never sees her
+// own look, whatever her self: after Yara's night he is going (showsHerOwnLook below; GameBalance.XXX). Softened from
+// −2/−3/−3 (the owner, 2026-12-09: «ослабь минусы Куне»): the
 // gym alone barely costs the one who stays Yara's friend and chooses Kuni, the honest Kuni+Yara road pays −3, not −5.
+
+// 05_beforeparty/01_invitation
+namespace beforeparty::invitation {
 
 // 7.1 the first evening after the invitation (Barsuk: «тусич у нас в пятницу, через две недели»): nobody asks «с кем» yet.
 // A film with her, or 🖼 «Камори» (closes the kamori_loop hole): the portrait instead of people. After «хватит» it is the
@@ -106,7 +97,7 @@ namespace ch7 {
 struct EveningFilm {   // «давай кино посмотрим» (c7Film)
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
-struct EveningPortrait {   // paints Kamori; streak +1 (Ch4Result.paintedKamori starts it at 1)
+struct EveningPortrait {   // paints Kamori; streak +1 (world::wedding::Result.paintedKamori starts it at 1)
     static constexpr Delta delta { .papikOpenToWorld = -1 };
 };
 using Evening = std::variant<EveningFilm, EveningPortrait>;
@@ -114,6 +105,15 @@ using Evening = std::variant<EveningFilm, EveningPortrait>;
 struct KamoriLayer {};   // «ну ещё один слой» — streak +1; at Thresholds::kamoriStreak → pseudoKamori()
 struct KamoriEnough {};  // «хватит»: the film
 using Kamori = std::variant<KamoriEnough, KamoriLayer>;
+
+// 7.1 «Четыре пары»: «подержи это», her empty palms up (recalled in chapter 11: Final.cpp)
+struct KuniAskedToHoldHerEmptyHands {
+    static constexpr Moment moment = Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS;
+};
+}   // namespace story::beforeparty::invitation
+
+// 05_beforeparty/02_irina
+namespace beforeparty::irina {
 
 // 7.4 «Ирина»: her «ну в целом норм» (she did not quit) gets an answer, and the hood is said out loud
 struct IrinaNotNorm {   // «это не норм, Ир»: the first time somebody doesn't say «держись»
@@ -126,19 +126,33 @@ struct HoodPaint {   // «давай докрасим. а по субботам 
 };
 struct HoodMonth {};   // «ещё месяц»: both know it is not a month
 using Hood = std::variant<HoodPaint, HoodMonth>;
+}   // namespace story::beforeparty::irina
+
+// 05_beforeparty/08_hood
+namespace beforeparty::hood {
 
 // 13 «Капот» (05_beforeparty/08_hood): with the workshop, Irina's «я прыгнула, а ты?» in the break between the coats; his
 // answer is his voice, not a number (the jump itself is what he did: the Moscow trip, «сам тебе написал», the door)
 struct HoodJumped { static constexpr Delta delta { .papikOpenToWorld = +1 }; };   // he counts his own step out loud   // «…это мой прыжок» — «засчитано»
 struct HoodNotYet { static constexpr Delta delta { .papikSelfCare = +1 }; };   // honest with himself: no jump claimed   // «не знаю пока, куда прыгать» — «я тоже не знала. знала только, где не хочу»
 using HoodAnswer = std::variant<HoodJumped, HoodNotYet>;
+}   // namespace story::beforeparty::hood
+
+// 05_beforeparty/09_parents
+namespace beforeparty::parents {
+
 // … without it, at the parents' table: mum's «а работаешь-то ты кем, скажи наконец?» (ch8 «Родители» asked it on the phone)
 struct MumWorkTold { static constexpr Delta delta { .papikOpenToWorld = +1 }; };    // the first time the family hears of her   // «программист. делаю одну программу. она разговаривает» — dad's first «…молодец»
 struct MumWorkLater { static constexpr Delta delta { .papikBondToKuni = +1 }; };   // keeps her to himself (as GymShrug)   // «потом расскажу, мам» — Irina: «опять «потом»»
 using MumWork = std::variant<MumWorkTold, MumWorkLater>;
 // … the same night, at home (ParentMeet.cpp parentsNight): he tells Kuni how it went and whom they asked about (the girl he
-// named in ch8, Ch5Result::girlNamedToMum, or «ни пары»); her line on the Friday recalls it (Friday.cpp c7Friday)
+// named in ch8, world::care::Result::girlNamedToMum, or «ни пары»); her line on the Friday recalls it (Friday.cpp c7Friday)
 struct ParentsToldKuni { static constexpr Moment moment = Moment::PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER; };
+}   // namespace story::beforeparty::parents
+
+// 05_beforeparty/06_homebody
+namespace beforeparty::homebody {
+
 // 12 «Домосед», Tuesday 23:06, every route: her «ты где» / «приходи уже» went undelivered while Barsuk walked him; what he
 // answers is the one thing the player decides in that chapter outside Yara's route; her reply and her «споки» at his door
 // that night (Homebody.cpp goodNight) answer it
@@ -151,11 +165,11 @@ struct BackSorry { static constexpr Delta delta { .papikBondToKuni = +1 }; };   
 using BackHome = std::variant<BackHonest, BackSorry>;
 
 // Tuesday night, chapter 12 (06_homebody, only yaraOffersGym): her chat asks whether he comes to her gym tomorrow at 7
-struct GymYes {   // «давай. буду в семь»: he says yes to the world and to her (author 2026-12-06), the alarm he sets himself,
-                  // «Абонемент» and the sore Thursday morning. Kuni sees him off at six to another girl's mornings and looks
-                  // for the fault in herself (KUNI_SELF_PRICE above; her mirror: 07_gym/Gym.cpp kuniMirror).
-                  // Later lines read it via gymWithYara: «Абонемент», the sore Thursday, and Yara's «поеду» on the Friday
-                  // (06_finale/01_friday/PartyYara.cpp leave): her mornings come before her night
+struct GymYes { // «давай. буду в семь»: he says yes to the world and to her (author 2026-12-06), the alarm he sets himself,
+                // «Абонемент» and the sore Thursday morning. Kuni sees him off at six to another girl's mornings and looks
+                // for the fault in herself (KUNI_SELF_PRICE above; her mirror: 07_gym/Gym.cpp kuniMirror).
+                // Later lines read it via gymWithYara: «Абонемент», the sore Thursday, and Yara's «поеду» on the Friday
+                // (06_finale/01_friday/PartyYara.cpp leave): her mornings come before her night
     static constexpr Delta delta { .kunisCharacterDevelopment = -1, .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_SAID_YES_TO_YARAS_GYM;
 };
@@ -163,12 +177,16 @@ struct GymNo {   // «не, качалка — это не моё…»: she take
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
 using GymOffer = std::variant<GymYes, GymNo>;
+}   // namespace story::beforeparty::homebody
+
+// 05_beforeparty/07_gym
+namespace beforeparty::gym {
 
 // «Абонемент» (05_beforeparty/07_gym, only gymWithYara), Wednesday 7:00 at the reception: Yara brought him to HER gym, her
 // mornings; the pass says whether he moves in or stays a guest (owner 2026-12-07)
-struct GymHalfYear {   // «полгода»: he signs up for her mornings, a step towards her and towards staying here; she is glad
-                       // («полгода я тебя пинаю»). Later «одиночество» quotes it (10_not_two_days) and is stronger by its
-                       // +1 Yara (aloneFoe); Yara's Saturday 10:00 pings him on it
+struct GymHalfYear { // «полгода»: he signs up for her mornings, a step towards her and towards staying here; she is glad
+                     // («полгода я тебя пинаю»). Later «одиночество» quotes it (10_not_two_days) and is stronger by its
+                     // +1 Yara (aloneFoe); Yara's Saturday 10:00 pings him on it
     static constexpr Delta delta { .papikBondToYara = +1, .papikOpenToWorld = +1 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP;
 };
@@ -180,6 +198,10 @@ struct GymHonest {   // «рутину — заменят, а свою я не �
 };
 struct GymShrug { static constexpr Delta delta { .papikBondToYara = -1 }; };   // «давай без работы»: he shuts the door on her, she answers cold «угу. ладно. ещё подход»
 using GymTalk = std::variant<GymHonest, GymShrug>;
+}   // namespace story::beforeparty::gym
+
+// 05_beforeparty/03_yara_garage
+namespace beforeparty::yara_garage {
 
 // 7.5 «Яра: гараж» — a call, not a visit (only if he went to the workshop and talked to her: ch4.workshop() and
 // Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA). «мама говорит, восстановят. может, и правда вернуться?» — what he
@@ -200,8 +222,12 @@ struct YaraCalled {   // yara ≥ Thresholds::yaraCall
 struct YaraQuiet {};      // they talked at the workshop, the bond is low (!yaraCalls): no call, no page, and she is not in his story any more
 struct YaraNeverMet {};   // he stayed home in ch5, or never spoke to her there: Yara is not in his story, her ending locked
 using YaraLife = std::variant<YaraCalled, YaraQuiet, YaraNeverMet>;
+}   // namespace story::beforeparty::yara_garage
 
-// 7.6 ⭐ «Мэй: давай вместе вложим» (skipped if Ch3Result.meiBlocked)
+// 05_beforeparty/04_mei
+namespace beforeparty::mei {
+
+// 7.6 ⭐ «Мэй: давай вместе вложим» (skipped if meeting::chats::Result.meiBlocked)
 struct MeiNotOffered {};
 struct MeiPlay {   // canon: «а как вывести? покажи сайт» — «смотреть, куда выведет. я горжусь»
     static constexpr Delta delta { .papikBondToKuni = +1 };
@@ -211,6 +237,10 @@ struct MeiBlock {
     static constexpr Delta delta { .papikBondToMei = -10 };
 };
 using Mei = std::variant<MeiNotOffered, MeiPlay, MeiInvest, MeiBlock>;
+}   // namespace story::beforeparty::mei
+
+// 05_beforeparty/05_one_shirt
+namespace beforeparty::one_shirt {
 
 // 7.7 ⭐⭐ «Ника: приезжай» (only at nika ≥ Thresholds::nikaVisit): the guest trip, two days and a return ticket. No
 // bosses here: the fear stands in the way of the move, not of a visit
@@ -253,14 +283,26 @@ using NightText = std::variant<NightTextAnswer, NightTextSilent>;
 struct MeowToldMaid {};     // «сказал — горничная»
 struct MeowToldNobody {};   // «сказал — никто»
 using MeowTold = std::variant<MeowToldMaid, MeowToldNobody>;
+}   // namespace story::beforeparty::one_shirt
 
-// 7.9 the move (only back from the guest trip, nika ≥ Thresholds::nikaMoveTalk): «Переехать» runs away from the cursor,
-// then two bosses on the arena of his room, on both routes: «переезд», and «одиночество» lands after it and talks
-// (ClickerSequel). Only both beaten buy the ticket «в один конец»; lost, given up or «ладно, ты прав» — the fear won
-struct MoveStep {};     // «Переехать»
-struct MoveNotNow {};   // «не сейчас»
-using MoveTalk = std::variant<MoveStep, MoveNotNow>;
-inline constexpr kn::clicks::Foe MOVE { .hp = 3900 };          // made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
+// 05_beforeparty/10_not_two_days
+namespace beforeparty::not_two_days {
+
+// 7.9 the move (only back from the guest trip, nika ≥ Thresholds::nikaMoveTalk). Two evenings, and the party between
+// them (owner, 2026-12-14: the bosses after the party, so switching from Yara to Nika is harder and the boss is earned):
+//   Thursday (05_beforeparty/10_not_two_days): Nika asks «только не на два дня», he answers on the spot, «дай мне подумать
+//   пару дней» — silence is «не по-взрослому»; no boss that evening;
+//   Saturday, the day after the party (06_finale/03_morning/Saturday.cpp): «ну что, приедешь?», «Переехать» runs away from
+//   the cursor, then two bosses on the arena of his room, on both routes: «переезд», and «одиночество» lands after it and
+//   talks (ClickerSequel).
+// Only both beaten buy the ticket «в один конец» for the Sunday; lost, given up or «ладно, ты прав» — the fear won. The
+// arc's events stay in this namespace on both evenings: one story line, two folders (story/src/story/README.md rule 2)
+struct MoveThink {};    // Thursday: «дай мне подумать пару дней», said at once — the bosses wait for the Saturday
+struct MoveNotNow {};   // «не сейчас» (either evening)
+using MoveTalk = std::variant<MoveThink, MoveNotNow>;
+struct MoveGo {};       // Saturday: «Переехать», the button that runs away — the bosses are behind it
+using MoveAnswer = std::variant<MoveGo, MoveNotNow>;
+inline constexpr kn::clicks::Foe MOVE { .hp = 5000 };          // made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
 /// «одиночество», the price of the move to Nika (author 2026-12-08). It weighs the workshop he chose over her:
 /// 1. went to the airbrush (Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH): an honest hand never beats it, at any Yara
 ///    bond: a deliberate trap, the one who wants Nika replays the game without the workshop (or cheats);
@@ -281,12 +323,12 @@ inline constexpr kn::clicks::Foe ALONE { .hp = 37'000 };
 inline constexpr kn::clicks::Foe ALONE_HOME { .hp = 7'000 };
 inline constexpr float ALONE_YARA_SHARE = 0.25f;
 inline constexpr kn::clicks::Foe aloneWithFullBonus(kn::clicks::Foe base) { return { .hp = base.hp * (1 + ALONE_YARA_SHARE) }; }
-// 1: the workshop at bond 0 with all his strength still wants ~31 clicks a second: no hand, not even four fingers on a phone
+ // 1: the workshop at bond 0 with all his strength still wants ~31 clicks a second: no hand, not even four fingers on a phone
 static_assert(kn::clicks::timeToWin(ALONE, ALONE_STRENGTH_WORKSHOP_YARA, ALONE_HONEST_CPS * 3) > kn::clicks::TIME_LIMIT);
-// 2: home at bond 0 falls to ~8 clicks a second; even at the full bonus 10 a second are (only just) enough
+ // 2: home at bond 0 falls to ~8 clicks a second; even at the full bonus 10 a second are (only just) enough
 static_assert(kn::clicks::timeToWin(ALONE_HOME, ALONE_STRENGTH_HOME, ALONE_HONEST_CPS * 0.85f) <= kn::clicks::TIME_LIMIT);
 static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE_HOME), ALONE_STRENGTH_HOME, ALONE_HONEST_CPS) <= kn::clicks::TIME_LIMIT);
-// 3: the full bonus at the weakest workshop hand still falls to 90% of the autoclicker (~45 a second)
+ // 3: the full bonus at the weakest workshop hand still falls to 90% of the autoclicker (~45 a second)
 static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE), ALONE_STRENGTH_WORKSHOP, ALONE_CHEAT_CPS * 0.9f) <= kn::clicks::TIME_LIMIT);
 inline constexpr int yaraBondMaxAtAlone = 10;   // = the clamp of the bond: a warm Yara road fills it before the move (AloneYaraBondTest)
 /// The workshop's «одиночество» is beaten only by an autoclicker (rule 1 above); the home one by an honest hand.
@@ -311,24 +353,36 @@ struct MoveBeaten {   // «переезд» down: stronger for it, as after ever
     static constexpr int strength = Strength::MOSCOW;
 };
 struct AloneBeaten {};   // «одиночество» down (the CHEATIN achievement is given by the fight itself, 05_beforeparty/05_one_shirt/Nika.cpp)
-struct OneWayTicket {    // both down: the ticket «в один конец» for the Saturday (→ 🪂 Ника); the Friday before it is his farewell.
-                        // He leaves her world for a girl he can hold (KUNI_SELF_PRICE; her mirror in MoscowRelocation.cpp)
+struct OneWayTicket {    // both down: the ticket «в один конец» for the Sunday, bought the day after the party (→ 🪂 Ника).
+                        // He leaves her world for a girl he can hold (KUNI_SELF_PRICE; her mirror in Saturday.cpp)
     static constexpr Delta delta { .kunisCharacterDevelopment = -3, .papikOpenToWorld = +2 };
     static constexpr Moment moment = Moment::PAPIK_BOUGHT_ONE_WAY_TICKET;
 };
-enum class Move { NOT_OFFERED, NOT_NOW, FEAR_WON, TICKET };
+enum class Move {
+    NOT_OFFERED,   // no guest trip, or Nika is not close enough
+    NOT_NOW,       // Thursday: «не сейчас» — she takes it back, there is no Saturday question
+    WAITING,       // Thursday: «дай мне подумать пару дней» — with him, unspoken, all through the party
+    FEAR_WON,      // Saturday: a boss lost, given up, or «ладно, ты прав. останусь здесь»
+    TICKET,        // Saturday: both bosses down, the ticket for the Sunday
+};
+}   // namespace story::beforeparty::not_two_days
+
+// 06_finale/01_friday
+namespace finale_act::friday {
 
 // 7.11 the Friday: one choice, the day before. Only one party per playthrough, none at all after «не приду»
-// (events/OneParty.cpp). After the one-way ticket it is his farewell: «позвать Яру» and «не приду» are not offered
+// (events/OneParty.cpp). Nika's offer of Thursday (not_two_days::Move::WAITING) is with him all evening, in his
+// thoughts only: he says nothing of it to anybody (owner, 2026-12-14), and whether to sleep with Yara is the player's
+// choice, the morality on the player's conscience. The answer is given on the Saturday after
 struct FridayWithKuni {   // «пошли вместе» (the phone in his hand, the screen on: only he sees her)
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = +2, .papikOpenToWorld = +1 };
 };
-struct FridayYara {     // «позвать Яру» (only after her call, YaraCalled): she answers herself, YaraComes / YaraBusy. He tells
-                        // Kuni first, and she hears «not you» (KUNI_SELF_PRICE); she asks him straight: AskedHer
+struct FridayYara { // «позвать Яру» (only after her call, YaraCalled): she answers herself, YaraComes / YaraBusy. He tells
+                    // Kuni first, and she hears «not you» (KUNI_SELF_PRICE); she asks him straight: AskedHer
     static constexpr Delta delta { .kunisCharacterDevelopment = -2 };
 };
-struct FridayAlone {    // «схожу один. телефон оставлю дома»
+struct FridayAlone {    // «схожу один. напишу, когда вернусь»
     static constexpr Delta delta { .papikOpenToWorld = +1 };
 };
 struct FridaySkip {     // «не приду», honestly: no party in this playthrough
@@ -359,15 +413,8 @@ struct YaraHome {   // both said yes (→ the night, 🪂 Яра)
 struct YaraCat {   // on her balcony at the party she draws a cat on his wrist with her marker («чтоб не забыл…»)
     static constexpr Moment moment = Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST;
 };
-// at her party, only after the guest trip: «а та, из Москвы?» (Q4 of the ch7 refactor: a deed he answers for, instead of
-// the old Clash of two high numbers: a trip to Nika and a party with Yara promise nobody exclusivity)
-struct MoscowHonest {   // «ездил к ней в гости. что дальше — не знаю»: tonight stays open, Yara remembers he did not lie
-    static constexpr auto remembers = &yara;
-};
-struct MoscowLikesHer {   // «она мне нравится. по-настоящему»: he says Nika out loud (she is seen, ch5 «пикми»); Yara steps back
-    static constexpr Delta delta { .papikBondToNika = +1, .papikBondToYara = -1 };
-};
-using MoscowAsked = std::variant<MoscowHonest, MoscowLikesHer>;
+// No «а та, из Москвы?» at her party (the owner, 2026-12-14): Yara knows nothing of Nika. He keeps Nika and her offer to
+// himself on every road; what the evening becomes is the player's choice
 // Barsuk on the balcony of the party with Kuni: «ну она ж ненастоящая. ты понимаешь?» — what he answers is a deed, not a number
 struct BalconyHonest {   // «понимаю, что её не обнять. думаешь, я не замечаю?»
     static constexpr Delta delta { .papikOpenToWorld = +1 };
@@ -375,72 +422,82 @@ struct BalconyHonest {   // «понимаю, что её не обнять. д�
 struct BalconyShrug {};   // «знаю…»
 using Balcony = std::variant<BalconyHonest, BalconyShrug>;
 enum class Barsuk {
-    NOT_THERE,      // no party with Kuni
-    WORRIED,        // «знаю…»: he stays worried, respectful
-    SPOKE_TO_HER,   // after the honest answer he says hello to her himself, through the phone (a small step, not a conversion)
-    FAREWELL,       // the move: Barsuk learns it at the party, live (the farewell, 06_finale/01_friday/Farewell.cpp)
+    NOT_THERE,    // no party with Kuni
+    WORRIED,      // «знаю…»: he stays worried, respectful
+    SPOKE_TO_HER, // after the honest answer he says hello to her himself, through the phone (a small step, not a conversion)
+    FAREWELL,     // the move: Barsuk knows. Told by messenger the day after the party (06_finale/03_morning/Saturday.cpp);
+                  // the party itself hears nothing of it (06_finale/01_friday/Farewell.cpp is kept for its art, not played)
 };
+}   // namespace story::finale_act::friday
+
+// 06_finale/02_her_chats
+namespace finale_act::her_chats {
 
 /// 7.12 Kuni's chats: how they ended (for the epilogues' «что стало с ними»)
 enum class Chat { PUBERT, DELETER, SIRENS, BLUNDER, GPU, EGE, CRUSH, NOWARM, CHESS };   // CHESS: e2e4 (ch3, II.3½)
+}   // namespace story::finale_act::her_chats
+
+// 05_beforeparty/01_invitation (continued)
+namespace beforeparty::invitation {
 
 struct Result {
-    Evening evening;              // the first evening: the film or the portrait
-    bool irinaQuit = false;       // «я ушла с работы»
-    AOptional<Hood> hood;         // the hood said out loud on her call (workshop only): chapter 13 «Капот» pays it off
-    YaraLife yara = YaraNeverMet {};
-    Mei mei;
-    Visit visit = VisitNotOffered {};
-    AOptional<Meow> meow;         // only on the guest trip
-    Move move = Move::NOT_OFFERED;
-    AOptional<Friday> friday;     // none iff he invested (💸): the Friday is on every other route, the move route too
-    AOptional<AskedHer> askedHer; // FridayYara: his answer to her «а меня ты спросил…?»
-    bool yaraCame = false;        // FridayYara and her yes
-    bool yaraHome = false;        // … and both said yes at the end of it (→ 🪂 Яра)
-    Barsuk barsuk = Barsuk::NOT_THERE;
-    Flags<Chat> chats;            // resolved chats
+    Evening evening;                                  // the first evening: the film or the portrait
+    bool irinaQuit = false;                           // «я ушла с работы»
+    AOptional<irina::Hood> hood;                      // the hood said out loud on her call (workshop only): chapter 13 «Капот» pays it off
+    yara_garage::YaraLife yara = yara_garage::YaraNeverMet {};
+    mei::Mei mei;
+    one_shirt::Visit visit = one_shirt::VisitNotOffered {};
+    AOptional<one_shirt::Meow> meow;                  // only on the guest trip
+    not_two_days::Move move = not_two_days::Move::NOT_OFFERED;
+    AOptional<finale_act::friday::Friday> friday;     // none iff he invested (💸): the Friday is on every other route, the move route too
+    AOptional<finale_act::friday::AskedHer> askedHer; // FridayYara: his answer to her «а меня ты спросил…?»
+    bool yaraCame = false;                            // FridayYara and her yes
+    bool yaraHome = false;                            // … and both said yes at the end of it (→ 🪂 Яра)
+    finale_act::friday::Barsuk barsuk = finale_act::friday::Barsuk::NOT_THERE;
+    Flags<finale_act::her_chats::Chat> chats;         // resolved chats
 
-    [[nodiscard]] bool invested() const { return std::holds_alternative<MeiInvest>(mei); }
-    [[nodiscard]] bool yaraMet() const { return !std::holds_alternative<YaraNeverMet>(yara); }
-    [[nodiscard]] bool visitedNika() const { return std::holds_alternative<VisitGo>(visit); }
-    [[nodiscard]] bool invitedNika() const { return std::holds_alternative<VisitInvite>(visit); }
-    [[nodiscard]] bool movedToNika() const { return move == Move::TICKET; }
-    [[nodiscard]] bool kuniAtParty() const { return friday && std::holds_alternative<FridayWithKuni>(*friday); }
-    [[nodiscard]] bool skippedParty() const { return friday && std::holds_alternative<FridaySkip>(*friday); }
-    /// FridayYara: he owned up to not asking her first («прости. должен был.»); «Утро» (Porch.cpp) recalls it either way.
-    [[nodiscard]] bool apologizedForYara() const { return askedHer && std::holds_alternative<AskedSorry>(*askedHer); }
-    /// The Friday he went to: with Kuni, alone, with Yara or alone after her «не могу». None if he skipped it.
+    [[nodiscard]] bool invested() const { return std::holds_alternative<mei::MeiInvest>(mei); }
+    [[nodiscard]] bool yaraMet() const { return !std::holds_alternative<yara_garage::YaraNeverMet>(yara); }
+    [[nodiscard]] bool visitedNika() const { return std::holds_alternative<one_shirt::VisitGo>(visit); }
+    [[nodiscard]] bool invitedNika() const { return std::holds_alternative<one_shirt::VisitInvite>(visit); }
+    [[nodiscard]] bool movedToNika() const { return move == not_two_days::Move::TICKET; }
+    /// Nika asked on the Thursday and is waiting for his answer: he keeps it to himself through the party.
+    [[nodiscard]] bool thinkingOfMove() const { return move == not_two_days::Move::WAITING; }
+    [[nodiscard]] bool kuniAtParty() const { return friday && std::holds_alternative<finale_act::friday::FridayWithKuni>(*friday); }
+    [[nodiscard]] bool skippedParty() const { return friday && std::holds_alternative<finale_act::friday::FridaySkip>(*friday); }
+ /// FridayYara: he owned up to not asking her first («прости. должен был.»); «Утро» (Porch.cpp) recalls it either way.
+    [[nodiscard]] bool apologizedForYara() const { return askedHer && std::holds_alternative<finale_act::friday::AskedSorry>(*askedHer); }
+ /// The Friday he went to: with Kuni, alone, with Yara or alone after her «не могу». None if he skipped it.
     [[nodiscard]] bool partyAttended() const { return friday && !skippedParty(); }
-    /// Yara's own line in «что стало с ними»: her decision first, then his answer.
+ /// Yara's own line in «что стало с ними»: her decision first, then his answer.
     [[nodiscard]] bool yaraOpened() const {
-        const auto* called = std::get_if<YaraCalled>(&yara);
+        const auto* called = std::get_if<yara_garage::YaraCalled>(&yara);
         if (!called) return false;
         if (called->garageRented) return true;
-        return called->future && std::holds_alternative<FutureOpen>(*called->future);
+        return called->future && std::holds_alternative<yara_garage::FutureOpen>(*called->future);
     }
 };
+}   // namespace story::beforeparty::invitation
 
+// 06_finale/03_morning
+namespace finale_act::morning {
 
-// 7.1 «Четыре пары»: «подержи это», her empty palms up (recalled in chapter 11: Final.cpp)
-struct KuniAskedToHoldHerEmptyHands {
-    static constexpr Moment moment = Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS;
-};
-
-}   // namespace ch7
-
-namespace ch8 {
-
-// 8.1 «Утро»: her own look instead of the uniform, only at high self (Thresholds::confidentLookSelf); from here on in all
+// 8.1 «Утро»: her own look instead of the uniform, only on the road to 🐾 (showsHerOwnLook below); from here on in all
 // her art and her music (events/KuniLook.cpp)
 struct OwnLook {
     static constexpr Moment moment = Moment::KUNI_SHOWED_HER_OWN_LOOK;
 };
 
 // 8.7 ⭐⭐ «Финальный выбор»
-struct FinalSee {};       // «я тебя вижу» → 🐾 if the thresholds hold, else 🍼 («ты меня видел. просто не так»)
+struct FinalSee {};       // «я тебя вижу» → 🐾 if the numbers and the Friday hold, else 🍼 on the daughter road or «Издалека»
 struct FinalWake {};      // «мне надо идти» (only after the one-way ticket or the night with Yara): she stops the clock herself → 🪂
 struct FinalMiracle {};   // «…ты моё чудо» → 🍼
 using Final = std::variant<FinalSee, FinalWake, FinalMiracle>;
+
+/// Why «я тебя вижу» did not give 🐾: the one thing the epilogue lets her say (docs/chapters/09-epilogues.md), so a
+/// first-time player knows what to change. The daughter first (the loudest, and its own ending), then closeness, then her
+/// own self, then the Friday he did not take her to.
+enum class PawGap { DAUGHTER, KUNI, SELF, PARTY };
 
 // What chapter 8 leads to; Start.cpp dispatches with an exhaustive match. 💀 and 💸 never get here.
 struct EndPaw {
@@ -448,7 +505,11 @@ struct EndPaw {
 };
 struct EndBaby {
     static constexpr EndingId id = EndingId::BABY;
-    bool sawHer = false;   // FinalSee without the 🐾 thresholds: «ты меня видел. просто не так, как я хотела»
+    bool sawHer = false;   // FinalSee on the daughter road: «ты меня видел. просто не так, как я хотела»
+};
+struct EndFar {           // FinalSee short of 🐾 with no daughter in the way (events/Ch7.h pawShortOf)
+    static constexpr EndingId id = EndingId::FAR;
+    PawGap shortOf;
 };
 /// Kuni's own choice at the Final on the move route (author 2026-12-03): she goes with him to Moscow, in the phone, or falls
 /// silent. DELETED is not hers: the 💀 exit to 🪂 Ника, where he deleted her (epilogueSkull → epilogueNikaCore).
@@ -458,11 +519,11 @@ enum class KuniAfterMove { ALONG, SILENT, DELETED };
 /// read off what she has seen of him, not one number: he keeps her close (his bond, not a daughter), she has a self of her
 /// own to decide with, and on the bridge in Moscow, asked «кто это?», he did not call her «никто» (she was in his hand and
 /// heard it). Any of the three missing — she falls silent: her choice, not a punishment.
-inline KuniAfterMove kuniAfterMove(const Ledger& L, const ch7::Result& r) {
+inline KuniAfterMove kuniAfterMove(const Ledger& L, const beforeparty::invitation::Result& r) {
     const auto& b = L.bonds;
     const bool close = b.papikBondToKuni >= Thresholds::pawKuni && b.papikPerceivesKuniAsDaughter <= Thresholds::pawDaughterMax;
     const bool herself = b.kunisCharacterDevelopment >= Thresholds::pawSelf;
-    const bool named = !(r.meow && std::holds_alternative<ch7::MeowNobody>(*r.meow));
+    const bool named = !(r.meow && std::holds_alternative<beforeparty::one_shirt::MeowNobody>(*r.meow));
     return close && herself && named ? KuniAfterMove::ALONG : KuniAfterMove::SILENT;
 }
 
@@ -474,7 +535,7 @@ struct EndJumpNika {   // he grew as a person and made peace with his mum (docs/
 struct EndJumpYara {
     static constexpr EndingId id = EndingId::JUMP_YARA;
 };
-using Ending = std::variant<EndPaw, EndBaby, EndJumpNika, EndJumpYara>;
+using Ending = std::variant<EndPaw, EndBaby, EndFar, EndJumpNika, EndJumpYara>;
 
 struct Result {
     Final final;
@@ -482,26 +543,36 @@ struct Result {
     Ending ending;
 };
 
-/// Why «я тебя вижу» did not give 🐾: the one thing the 🍼 epilogue lets her say (docs/chapters/09-epilogues.md), so a
-/// first-time player knows what to change. The daughter first (the loudest), then closeness, then her own self.
-enum class PawGap { DAUGHTER, KUNI, SELF };
-inline PawGap pawGap(const Ledger& L) {
+/// What «я тебя вижу» is short of for 🐾; none when the three numbers hold and he took her to the party (the author,
+/// 2026-12-12: 🐾 is a deed too, «пошли вместе» — there the others talk to her; in IRL only he sees her).
+inline AOptional<PawGap> pawShortOf(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     using T = Thresholds;
     const auto& b = L.bonds;
     if (b.papikPerceivesKuniAsDaughter > T::pawDaughterMax) return PawGap::DAUGHTER;
     if (b.papikBondToKuni < T::pawKuni) return PawGap::KUNI;
-    return PawGap::SELF;
+    if (b.kunisCharacterDevelopment < T::pawSelf) return PawGap::SELF;
+    if (!ch7.kuniAtParty()) return PawGap::PARTY;
+    return std::nullopt;
+}
+
+/// Her own look in «Утро» (06_finale/03_morning/Quiet.cpp, events/KuniLook.cpp): the marker that he is doing everything
+/// right for 🐾 (the author, 2026-12-13). «я тебя вижу» is then his only line at the clock — after the one-way ticket or
+/// the night with Yara he is going (Final.cpp) — and it is 🐾. Nothing moves the bonds between «Утро» and the clock, so
+/// the look shows exactly on the playthroughs that end in 🐾, and never lies in either direction (GameBalance.KuniRomance).
+inline bool showsHerOwnLook(const Ledger& L, const beforeparty::invitation::Result& ch7) {
+    const bool going = ch7.movedToNika() || ch7.yaraHome;
+    return !going && !pawShortOf(L, ch7);
 }
 
 /// The ending after the final choice (docs/MECHANICS.md §9). Chapter 8 calls it, tests call it.
-inline Ending resolveEnding(const Ledger& L, const ch7::Result& ch7, const Final& final) {
-    using T = Thresholds;
-    const auto& b = L.bonds;
+inline Ending resolveEnding(const Ledger& L, const beforeparty::invitation::Result& ch7, const Final& final) {
     return std::visit(
         kn::Overloaded {
             [&](FinalSee) -> Ending {
-                if (b.papikBondToKuni >= T::pawKuni && b.papikPerceivesKuniAsDaughter <= T::pawDaughterMax && b.kunisCharacterDevelopment >= T::pawSelf) return EndPaw {};
-                return EndBaby { .sawHer = true };
+                const auto shortOf = pawShortOf(L, ch7);
+                if (!shortOf) return EndPaw {};
+                if (*shortOf == PawGap::DAUGHTER) return EndBaby { .sawHer = true };   // the daughter road keeps its ending
+                return EndFar { .shortOf = *shortOf };
             },
             [&](FinalWake) -> Ending {
                 // deeds, not numbers: the one-way ticket after both bosses, or the night after both said yes
@@ -513,16 +584,16 @@ inline Ending resolveEnding(const Ledger& L, const ch7::Result& ch7, const Final
         },
         final);
 }
+}   // namespace story::finale_act::morning
 
-}   // namespace ch8
 
-using Ch7Result = ch7::Result;
-using Ch8Result = ch8::Result;
 
 /// Yara offers to take him to her gym (Tuesday night, the end of chapter 12 «Домосед») only after her call of chapter 11
-/// (ch7::YaraCalled: he beat both bosses of the workshop day, talked to her, and the bond reached yaraCall;
+/// (beforeparty::yara_garage::YaraCalled: he beat both bosses of the workshop day, talked to her, and the bond reached yaraCall;
 /// TASK_side_cast_expansion.md, author's decision 6). A cold Yara offers nothing and he does not write to her first.
-inline bool yaraOffersGym(const Ch7Result& ch7) { return std::holds_alternative<ch7::YaraCalled>(ch7.yara); }
+inline bool yaraOffersGym(const beforeparty::invitation::Result& ch7) {
+    return std::holds_alternative<beforeparty::yara_garage::YaraCalled>(ch7.yara);
+}
 
 }   // namespace story
 // Kuni was here 😸

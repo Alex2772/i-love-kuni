@@ -149,7 +149,7 @@ Scene<> nikaSize(Ledger& L) {
     panel({ .rect = { 0, 0.34f, 0.5f, 0.33f }, .bg = img::edge::papik_size, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "я и размера-то не знаю!", .kind = BubbleKind::SHOUT, .at = Point { 0.375f, 0.875f }, .width = 0.62f, .tailAt = Point { 0.45f, 0.5f } });
     panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::edge::nika_secret, .focus = { 0.5f, 0.45f } });
-    L.apply(edge::NikaSizeOffer {});   // → MoscowVisit.cpp metroFlirt: «а кто мне размер на ушко обещал?»
+    L.apply(memory::edge::NikaSizeOffer {});   // → MoscowVisit.cpp metroFlirt: «а кто мне размер на ушко обещал?»
     co_await nika(Say { .text = "могу сказать.", .at = Point { 0.175f, 0.525f }, .width = 0.22f, .tailAt = Point { 0.3875f, 0.45f } });
     co_await nika(Say { .text = "на ушко.", .kind = BubbleKind::WHISPER, .at = Point { 0.175f, 0.875f }, .join = true, .tailAt = Point { 0.175f, 0.4375f } });
 }
@@ -244,17 +244,17 @@ Scene<> aloneBirches() {
 }   // namespace
 
 /// The street day's music: Yara's and Nika's (the live call) are their own, the others' is the calm one.
-static const char* dayTheme(edge::Route route) {
+static const char* dayTheme(memory::edge::Route route) {
     switch (route) {
-        case edge::Route::YARA: return "yara";
-        case edge::Route::NIKA: return "nika_call";
-        case edge::Route::MEI:
-        case edge::Route::ALONE: break;
+        case memory::edge::Route::YARA: return "yara";
+        case memory::edge::Route::NIKA: return "nika_call";
+        case memory::edge::Route::MEI:
+        case memory::edge::Route::ALONE: break;
     }
     return "daily";
 }
 
-Scene<> edgeMorning(edge::Route route, bool sister) {
+Scene<> edgeMorning(memory::edge::Route route, bool sister) {
     pov(Pov::PAPIK);
     music("daily");
     page(Transition::FADE);   // time passes (w14: through the black)
@@ -284,20 +284,20 @@ Scene<> edgeMorning(edge::Route route, bool sister) {
     }
     panel({ .rect = girl, .bg = img::edge::phone_bed, .focus = { 0.46f, 0.42f }, .zoom = 1.9f });   // close on the glass: at 1.2 her two messages were too small to read (w24 d)
     switch (route) {
-        case edge::Route::NIKA:
+        case memory::edge::Route::NIKA:
             screen(sc::phone("08:52", { { "nika", "ты сегодня свободен?" }, { "nika", "покажи мне свой город. я ни разу не была" } }));
             co_await narrate("Ника пишет первой.", Point { 0.8782f, 0.0932f });
             break;
-        case edge::Route::YARA:
+        case memory::edge::Route::YARA:
             // changed "поехали на барахолку за шлемами. донесёшь" to "го погуляем". "донесёшь" too abusive/might have been interpreted as a red flag/friendzone-ish move
             screen(sc::phone("08:52", { { "Яра", "го погуляем" } }));
             co_await narrate("Яра пишет первой. Она никогда никого не зовёт.", Point { 0.8699f, 0.1725f });
             break;
-        case edge::Route::MEI:
+        case memory::edge::Route::MEI:
             screen(sc::phone("08:52", { { "Мэй", "голосовое · 0:07" } }));
             co_await narrate("Мэй присылает голосовое. По-русски, с её мягким «р»: «у меня для тебя сюрприз)».", Point { 0.8496f, 0.2254f });
             break;
-        case edge::Route::ALONE:
+        case memory::edge::Route::ALONE:
             // nobody writes first: only the weather, and that is reason enough («о, кайф» below)
             screen(sc::phone("08:52", { { "Погода", "весь день +17 и солнце" } }));
             break;
@@ -305,7 +305,7 @@ Scene<> edgeMorning(edge::Route route, bool sister) {
     co_await papik(Say { .text = "о, кайф", .kind = BubbleKind::THOUGHT, .at = Point { 0.81f, 0.62f }, .width = 0.3f, .tailAt = Point { 0.66f, 0.84f } });   // the trail to his hand: at the frame edge its dot hung in the page margin (w20 d)   // bottom left, after the message, a short trail out; to the frame edge, not the page margin (layout pass 3); lower and left, off the wrist of the hand with the phone (w17 d); right of his fingers on the monitors: low left it lay on his palm (w27 d + w28 d p. 42), up left on the phone clock
 }
 
-Scene<> edgeDate1(const Ledger& L, edge::Route route) {
+Scene<> edgeDate1(const Ledger& L, memory::edge::Route route) {
     pov(Pov::PAPIK);
     music(dayTheme(route));   // each girl's day is hers
     page();
@@ -314,19 +314,19 @@ Scene<> edgeDate1(const Ledger& L, edge::Route route) {
     Rect glass { 0.405f, 0.2329f, 0.161f, 0.3291f };   // the screen on phoneArt
     Point thought { 0.2f, 0.84f };   // «занята, наверное»: under the chat, off «прочитано 08:40»
     switch (route) {
-        case edge::Route::NIKA:
+        case memory::edge::Route::NIKA:
             co_await nikaHot();
             co_await nikaLamp();
             phone = { 0, 0.68f, 0.45f, 0.32f };   // under the pole: he checks Kuni's chat
             break;
-        case edge::Route::YARA:
+        case memory::edge::Route::YARA:
             co_await yaraFlea(L);
             co_await yaraReveal();
             co_await yaraCall();
             co_await yaraCover();
             phone = { 0, 0.5f, 1, 0.5f };   // under her laugh: he looks at the phone after the call
             break;
-        case edge::Route::MEI:
+        case memory::edge::Route::MEI:
             co_await meiGift();
             co_await meiSmell();
             phone = { 0, 0.7f, 1, 0.3f };   // under her «ты покраснел»: he checks Kuni's chat
@@ -334,7 +334,7 @@ Scene<> edgeDate1(const Ledger& L, edge::Route route) {
             glass = { 0.3148f, 0.2591f, 0.161f, 0.3842f };
             thought = { 0.1f, 0.6f };   // left of the phone
             break;
-        case edge::Route::ALONE:
+        case memory::edge::Route::ALONE:
             co_await aloneOut();
             phone = { 0, 0.7f, 1, 0.3f };   // under the coffee: he checks Kuni's chat
             break;
@@ -346,59 +346,59 @@ Scene<> edgeDate1(const Ledger& L, edge::Route route) {
     co_await papik(Say { .text = "занята, наверное", .kind = BubbleKind::THOUGHT, .at = thought, .width = 0.18f, .tailAt = Point { thought.x + 0.05f, 0.97f } });   // the trail to his hand: at the frame edge its dot hung in the page margin (w20 d)   // to the frame edge: at 1.05 the dots hung under the page (layout pass 3)
 }
 
-Scene<> edgeDate2(Ledger& L, edge::Route route) {
+Scene<> edgeDate2(Ledger& L, memory::edge::Route route) {
     pov(Pov::PAPIK);
     music(dayTheme(route));
     switch (route) {
-        case edge::Route::NIKA:
+        case memory::edge::Route::NIKA:
             co_await nikaWindow();
             co_await nikaSize(L);
             co_await nikaFrozen();
             break;
-        case edge::Route::YARA:
+        case memory::edge::Route::YARA:
             co_await yaraNapkins();
             co_await yaraGarage();
             break;
-        case edge::Route::MEI:
+        case memory::edge::Route::MEI:
             co_await meiStare();
             co_await meiWish();
             break;
-        case edge::Route::ALONE:
+        case memory::edge::Route::ALONE:
             co_await aloneBirches();
             break;
     }
     page();
     const auto street = [&] {
         switch (route) {
-            case edge::Route::NIKA: return img::edge::date_nika_street;
-            case edge::Route::YARA: return img::edge::walk_home_yara;
-            case edge::Route::MEI: return img::edge::date_mei_arrivals;
-            case edge::Route::ALONE: return img::edge::alone_bench;
+            case memory::edge::Route::NIKA: return img::edge::date_nika_street;
+            case memory::edge::Route::YARA: return img::edge::walk_home_yara;
+            case memory::edge::Route::MEI: return img::edge::date_mei_arrivals;
+            case memory::edge::Route::ALONE: return img::edge::alone_bench;
         }
         return img::edge::date_nika_street;
     }();
     // the happiest frame of his story, then the message, then Kuni's chat: typed, erased
     // Mei's and Yara's days have no caption over the street: the message on the next panel says it, so the frame is
     // lower (author 2026-12-01)
-    const bool captioned = route == edge::Route::NIKA;
+    const bool captioned = route == memory::edge::Route::NIKA;
     const float top = captioned ? 0.4f : 0.3f;
     const float row = (1 - top) / 2;
     panel({ .rect = { 0, 0, 1, top }, .bg = street, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = !captioned });
     switch (route) {
-        case edge::Route::NIKA: co_await narrate("Ника кладёт трубку первой: у неё пара. Пишет следом.", Point { 0.85f, 0.3f }); break;
+        case memory::edge::Route::NIKA: co_await narrate("Ника кладёт трубку первой: у неё пара. Пишет следом.", Point { 0.85f, 0.3f }); break;
         // between the two of them, off his face: in the corner it covered it (layout pass 1)
         // layout pass 2: top left over the blocks, above her waving hand: in the middle it sat on the art's face mark
-        case edge::Route::YARA: break;   // the garage page said it all: the street alone
-        case edge::Route::MEI: break;   // «Мэй пишет, что прилетит…» repeated her message below (author 2026-12-01)
-        case edge::Route::ALONE: break;   // his smile at his own photo says it
+        case memory::edge::Route::YARA: break;   // the garage page said it all: the street alone
+        case memory::edge::Route::MEI: break;   // «Мэй пишет, что прилетит…» repeated her message below (author 2026-12-01)
+        case memory::edge::Route::ALONE: break;   // his smile at his own photo says it
     }
     // closer, on the top of the screen where her message is: at 1.8 it was too small to read (reader review full-w5-E)
     panel({ .rect = { 0.5f, top, 0.5f, row }, .bg = img::edge::phone_street, .focus = { 0.49f, 0.33f }, .zoom = 3.4f });   // 3.4: at 2.5 still too small (w24 d)
     switch (route) {
-        case edge::Route::NIKA: screen(sc::phone("15:05", { { "nika", "спасибо за прогулку. я как будто правда там была" } })); break;
-        case edge::Route::YARA: screen(sc::phone("15:05", { { "Яра", "руки у тебя не для красоты" } })); break;
-        case edge::Route::MEI: screen(sc::phone("15:05", { { "Мэй", "в следующем месяце прилечу к тебе. если с одной штукой всё получится)" } })); break;
-        case edge::Route::ALONE: screen(sc::phone("15:05", sc::kuniChat())); break;   // nobody wrote: he opens hers to share the day
+        case memory::edge::Route::NIKA: screen(sc::phone("15:05", { { "nika", "спасибо за прогулку. я как будто правда там была" } })); break;
+        case memory::edge::Route::YARA: screen(sc::phone("15:05", { { "Яра", "руки у тебя не для красоты" } })); break;
+        case memory::edge::Route::MEI: screen(sc::phone("15:05", { { "Мэй", "в следующем месяце прилечу к тебе. если с одной штукой всё получится)" } })); break;
+        case memory::edge::Route::ALONE: screen(sc::phone("15:05", sc::kuniChat())); break;   // nobody wrote: he opens hers to share the day
     }
     // the draft is in the input line at the bottom of the screen: the close-up is on it
     panel({ .rect = { 0, top, 0.5f, row }, .bg = img::edge::phone_street, .focus = { 0.4744f, 0.6554f }, .zoom = 3.2689f * 0.3f / row });
@@ -408,7 +408,7 @@ Scene<> edgeDate2(Ledger& L, edge::Route route) {
     // The monitor on the right was read before the erase (reader review w1 F), so the gesture fell apart
     panel({ .rect = { 0.5f, top + row, 0.5f, row }, .bg = img::edge::phone_street, .focus = { captioned ? 0.5964f : 0.57f, 0.4973f }, .zoom = 1.9926f });   // the phone further left: the clouds on the right hid his «доброе» and «прочитано 08:40» (w34 d)
     screen(sc::draft("15:09", "⌫")); screenArea({ 0.4138f, 0.2177f, 0.151f, 0.485f });
-    const bool alone = route == edge::Route::ALONE;
+    const bool alone = route == memory::edge::Route::ALONE;
     co_await papik(Say { .text = alone ? "с утра молчит. не буду дёргать." : "неудобно как-то. про другую.", .kind = BubbleKind::THOUGHT, .at = Point { 0.77f, 0.28f }, .width = 0.42f, .tailAt = Point { 0.9f, 0.55f } });   // layout pass 1: at 0.15 it ran over the seam; the trail down to his fingers on the right, inside the frame: on its edge the dot hung in the page margin (w20 d)
     co_await papik(Say { .text = "вечером расскажу", .kind = BubbleKind::THOUGHT, .at = Point { 0.7f, 0.8f }, .join = true, .width = 0.42f, .noTail = true });   // one chain with the cloud above, one trail: in English the two touched like a misjoin (w17 d)
     panel({ .rect = { 0, top + row, 0.5f, row }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
@@ -421,29 +421,29 @@ Scene<> edgeDate2(Ledger& L, edge::Route route) {
 
 KN_SANDBOX(edge_day_nika) {
     story::Ledger L;
-    co_await story::edgeMorning(story::edge::Route::NIKA, true);
-    co_await story::edgeDate1(L, story::edge::Route::NIKA);
-    co_await story::edgeDate2(L, story::edge::Route::NIKA);
+    co_await story::edgeMorning(story::memory::edge::Route::NIKA, true);
+    co_await story::edgeDate1(L, story::memory::edge::Route::NIKA);
+    co_await story::edgeDate2(L, story::memory::edge::Route::NIKA);
 }
 
 KN_SANDBOX(edge_day_yara) {
     story::Ledger L;
-    L.apply(story::ch5::CoderToldYara {});   // ch8 after «Ты правильно сделала»: «я точно не программист.»
-    co_await story::edgeMorning(story::edge::Route::YARA, true);
-    co_await story::edgeDate1(L, story::edge::Route::YARA);
-    co_await story::edgeDate2(L, story::edge::Route::YARA);
+    L.apply(story::world::second_week::CoderToldYara {});   // ch8 after «Ты правильно сделала»: «я точно не программист.»
+    co_await story::edgeMorning(story::memory::edge::Route::YARA, true);
+    co_await story::edgeDate1(L, story::memory::edge::Route::YARA);
+    co_await story::edgeDate2(L, story::memory::edge::Route::YARA);
 }
 
 KN_SANDBOX(edge_day_alone) {
     story::Ledger L;
-    co_await story::edgeMorning(story::edge::Route::ALONE, false);
-    co_await story::edgeDate1(L, story::edge::Route::ALONE);
-    co_await story::edgeDate2(L, story::edge::Route::ALONE);
+    co_await story::edgeMorning(story::memory::edge::Route::ALONE, false);
+    co_await story::edgeDate1(L, story::memory::edge::Route::ALONE);
+    co_await story::edgeDate2(L, story::memory::edge::Route::ALONE);
 }
 
 KN_SANDBOX(edge_day_mei) {
     story::Ledger L;
-    co_await story::edgeMorning(story::edge::Route::MEI, true);
-    co_await story::edgeDate1(L, story::edge::Route::MEI);
-    co_await story::edgeDate2(L, story::edge::Route::MEI);
+    co_await story::edgeMorning(story::memory::edge::Route::MEI, true);
+    co_await story::edgeDate1(L, story::memory::edge::Route::MEI);
+    co_await story::edgeDate2(L, story::memory::edge::Route::MEI);
 }

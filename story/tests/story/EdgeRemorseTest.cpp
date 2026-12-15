@@ -70,15 +70,15 @@ Seen seenIn(kn::Scene<> (*entry)()) {
 }
 
 int gBond = 0;
-story::edge::Route gRoute = story::edge::Route::NIKA;
+story::memory::edge::Route gRoute = story::memory::edge::Route::NIKA;
 
 kn::Scene<> taskManager() {
     story::Ledger L;
     L.bonds.papikBondToKuni = gBond;
-    co_await story::edgeTaskManager(L, gRoute, story::Ch5Result {});
+    co_await story::edgeTaskManager(L, gRoute, story::world::care::Result {});
 }
 
-Seen branch(bool held, story::edge::Route route = story::edge::Route::NIKA) {
+Seen branch(bool held, story::memory::edge::Route route = story::memory::edge::Route::NIKA) {
     gBond = held ? story::Thresholds::kuniRomance : story::Thresholds::kuniRomance - 1;
     gRoute = route;
     return seenIn(&taskManager);
@@ -111,7 +111,7 @@ TEST(Edge, BothBranchesRestartLikeHerFirstLaunchAndWriteTheFix) {
 /// The branches part: the high one hugs her and turns his good day face down on the floor (the girl of his route writes);
 /// the low one fixes the code and nothing more: no hug, no word to her, «ну, починил же».
 TEST(Edge, TheHighBranchTurnsHisDayFaceDownAndTheLowOneOnlyFixes) {
-    using story::edge::Route;
+    using story::memory::edge::Route;
     for (const auto& [route, from] : { std::pair { Route::NIKA, "nika: " }, std::pair { Route::YARA, "Яра: " }, std::pair { Route::MEI, "Мэй: " },
                                        std::pair { Route::ALONE, "Барсук: " } }) {
         const auto s = branch(true, route);
@@ -133,8 +133,8 @@ namespace {
 /// mirror, up to her command at his laptop.
 kn::Scene<> aloneRoad() {
     story::Ledger L;
-    const auto edge = co_await story::edgeOfContext(L, story::Inv3Result {}, story::Ch5Result {});
-    EXPECT_EQ(edge.route, story::edge::Route::ALONE);
+    const auto edge = co_await story::edgeOfContext(L, story::world::interlude3::Result {}, story::world::care::Result {});
+    EXPECT_EQ(edge.route, story::memory::edge::Route::ALONE);
     co_await story::ch6Crisis(L, edge.route);
     co_await story::ch6Delta(L, edge.route);
 }
@@ -173,9 +173,9 @@ TEST(Edge, TheAloneRoadNamesNoGirl) {
 }
 
 /// The disk: the movie takes exactly what was free, the diary gets 0 Б, `rm` gives the movie's size back. Every screen
-/// takes the numbers from `edge::disk` (it was «свободно 11.2 ГБ … Влезло» and «86G» after rm).
+/// takes the numbers from `story::memory::edge::disk` (it was «свободно 11.2 ГБ … Влезло» and «86G» after rm).
 TEST(Edge, TheDiskNumbersAddUp) {
-    namespace disk = story::edge::disk;
+    namespace disk = story::memory::edge::disk;
     const double movie = numberAfter(disk::MOVIE, "REMUX.mkv");
     const double freeAtSeed = numberAfter(disk::FREE_AT_SEED, "диске:");
     EXPECT_NEAR(movie * (1 - numberAfter(disk::PROGRESS_AT_SEED, "]") / 100), freeAtSeed, 0.1) << "the rest of the movie is exactly what is free";
@@ -183,9 +183,9 @@ TEST(Edge, TheDiskNumbersAddUp) {
     for (const auto& e : fs::directory_iterator(repoRoot() / "story/src/story/03_memory/04_edge")) {
         if (e.path().filename().string().rfind("Edge", 0) != 0 || e.path().extension() != ".cpp") continue;
         const auto src = slurp(e.path());
-        EXPECT_EQ(src.find("свободно на диске"), std::string::npos) << e.path().filename() << ": take it from edge::disk";
+        EXPECT_EQ(src.find("свободно на диске"), std::string::npos) << e.path().filename() << ": take it from story::memory::edge::disk";
         EXPECT_EQ(src.find("доставлено"), std::string::npos)
-            << e.path().filename() << ": she read his «доброе» at 08:40 (her log says so): «прочитано», edge::READ_AT_0840";
+            << e.path().filename() << ": she read his «доброе» at 08:40 (her log says so): «прочитано», story::memory::edge::READ_AT_0840";
     }
 }
 
@@ -201,7 +201,7 @@ kn::Scene<> theEve() {
 /// Every screen that names the movie names the same file, letter for letter: `rm ~/Videos/кинчик…` in Cyrillic would not
 /// delete `kinchik…` (reader review full-w8-E, both readers; full-w5-E had it between `torrent add` and `du`).
 TEST(Edge, TheMovieFileHasOneNameOnEveryScreen) {
-    const std::string file = story::edge::disk::FILE;
+    const std::string file = story::memory::edge::disk::FILE;
     size_t named = 0;
     for (const auto& s : { seenIn(&theEve), branch(true), branch(false) }) {
         for (const auto& line : s.screens) {
@@ -218,9 +218,9 @@ namespace {
 
 kn::Scene<> erasedYara() {
     auto L = story::ch6SandboxLedger();
-    story::Ch6Result r;
-    r.loop = story::ch6::Loop::HELD;
-    r.route = story::edge::Route::YARA;
+    story::crisis::crisis::Result r;
+    r.loop = story::crisis::crisis::Loop::HELD;
+    r.route = story::memory::edge::Route::YARA;
     L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);
     co_await story::ch6Erased(L, r);
 }

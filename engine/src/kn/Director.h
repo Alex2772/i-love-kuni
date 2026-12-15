@@ -317,6 +317,7 @@ private:
         Page page;
         bool recorded = false;
         size_t shown = 0;
+        std::vector<AOptional<Screen>> shownScreens;
     };
     AOptional<Parked> mParked;
     bool parkUnshownPage();

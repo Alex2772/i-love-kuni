@@ -7,7 +7,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
+Scene<meeting::rain::Maid> ch1Morning(Ledger& L, const meeting::rain::Name& name) {
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::rain::morning_shirt, .focus = { 0.45f, 0.5f } });
     music("daily");
@@ -22,7 +22,7 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
     // he is off the panel in the doorway: the tail to the left edge says whose line it is (reader review w1a, item 7)
     co_await papik(Say { .text = "Нашла форму, значит", .at = Point { 0.225f, 0.175f }, .width = 0.2f, .tailAt = Point { 0.0125f, 0.1875f } });   // a column: in English it lay as a strip twice the Russian width (w16 a)   // no surprise: the house has maid clothes, so he takes it as a matter of course
     co_await kuni(Say { .text = "В шкафу. Они всегда тут висели.", .at = Point { 0.215f, 0.5f }, .width = 0.22f, .tailAt = Point { 0.4375f, 0.4f } });
-    if (std::holds_alternative<ch1::NameOther>(name)) {
+    if (std::holds_alternative<meeting::rain::NameOther>(name)) {
         co_await papik(Say { .text = "Кнопка. Кнопка бы так не сказала.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2466f, 0.8126f }, .tailAt = Point { -0.05f, 0.8f } });   // from the doorway, off the left edge, as his line above
     }
 
@@ -40,15 +40,15 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
     co_await kuni(Say { .text = "Я хочу остаться горничной. Я же должна как-то…", .at = Point { 0.1711f, 0.775f }, .tailAt = Point { 0.4375f, 0.575f } });
 
     // the next morning reads this choice: 03_list/Morning.cpp maidRecall «Я правда вчера это разрешил» / «Я же вчера сказал: не горничной»
-    auto maid = co_await choose<ch1::Maid>(L, {
-        { .text = "«Тебе не надо ничего отрабатывать.»", .pick = ch1::MaidFree {} },
-        { .text = "«Ну давай.»", .pick = ch1::MaidOk {} },
-        { .text = "«Оставайся, но не горничной.»", .pick = ch1::MaidNot {} },
+    auto maid = co_await choose<meeting::rain::Maid>(L, {
+        { .text = "«Тебе не надо ничего отрабатывать.»", .pick = meeting::rain::MaidFree {} },
+        { .text = "«Ну давай.»", .pick = meeting::rain::MaidOk {} },
+        { .text = "«Оставайся, но не горничной.»", .pick = meeting::rain::MaidNot {} },
     });
 
     page();
     co_await match(maid,
-        [](ch1::MaidFree) -> Scene<> {
+        [](meeting::rain::MaidFree) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::rain::kitchen_maid_worry_close2, .focus = { 0.5000f, 0.4552f }, .zoom = 1.0983f });   // her face: the page differs from the previous one
             co_await papik(Say { .text = "Тебе не надо ничего отрабатывать", .at = Point { 0.8412f, 0.1334f }, .tailAt = Point { 1.05f, 0.13f } });   // off the frame: the tail leaves by the nearest edge
             co_await kuni(Say { .text = "Я знаю", .at = Point { 0.25f, 0.5642f }, .tailAt = Point { 0.38f, 0.72f } });   // beside her face, not under the ceiling
@@ -56,7 +56,7 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::kitchen_maid_worry_close1, .focus = { 0.5000f, 0.5194f }, .zoom = 1.0983f });   // her hands on the edge of the table: the whole kitchen again was the face panel repeated (w5a)
             co_await narrate("Завтрак стынет. Она так и не садится.", Point { 0.2f, 0.15f });   // up off the toasts (w22 a); the art has no hands on the table (w6a)
         },
-        [](ch1::MaidOk) -> Scene<> {
+        [](meeting::rain::MaidOk) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::rain::kitchen_maid, .focus = { 0.5f, 0.25f } });
             // his voice from off the frame (the art draws only her): the tail past the right border (OffFrameVoiceTest), in
             // the first corner: the box below it, not right of it
@@ -66,7 +66,7 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
             sound("shimmer");
             co_await narrate("В зеркале холла на миг мелькает серое платье. Он не оборачивается.", Point { 0.8579f, 0.2046f });
         },
-        [](ch1::MaidNot) -> Scene<> {
+        [](meeting::rain::MaidNot) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::rain::kitchen_maid, .focus = { 0.5f, 0.25f } });
             co_await papik(Say { .text = "Оставайся. Но не горничной.", .at = Point { 0.8395f, 0.107f }, .tailAt = Point { 1.05f, 0.107f } });   // off the frame, as above
             fx(Fx::FOCUS);
@@ -83,5 +83,5 @@ Scene<ch1::Maid> ch1Morning(Ledger& L, const ch1::Name& name) {
 KN_SANDBOX(ch1_morning) {
     story::Ledger L;
     L.moments.add(story::Moment::KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED);   // ch1 «Имя» before
-    co_await story::ch1Morning(L, story::ch1::NamePretty {});
+    co_await story::ch1Morning(L, story::meeting::rain::NamePretty {});
 }

@@ -33,7 +33,7 @@ std::vector<AString> oldPages(const Ledger& L) {
 
 /// What she tries to write: the moments of chapters 1–5 that are not in the diary yet; with none left, three last
 /// thoughts. Any of them: none will stay.
-std::vector<std::pair<AString, AString>> candidates(const Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
+std::vector<std::pair<AString, AString>> candidates(const Ledger& L, const world::interlude3::Result& inv3, const world::care::Result& ch5) {
     std::vector<std::pair<AString, AString>> r;   // button, line in the diary
     const auto add = [&](Moment m, AStringView button, AStringView line) {
         if (L.moments.has(m) && !L.kept(m)) r.emplace_back(AString(button), AString(line));
@@ -68,7 +68,7 @@ AString inkGoing(const AString& line, size_t keep) {
 /// Which picture of the open diary a frame shows.
 enum class DiaryArt {
     SPREAD,   // warmth::diary_night: the whole spread on her lap
-    PEN,      // edge::diary_night_pen: the right page and the pencil close
+    PEN,      // memory::edge::diary_night_pen: the right page and the pencil close
 };
 
 /// The editor on diary_night_pen: the right page left of and under the pencil, the hand stays in sight.
@@ -165,7 +165,7 @@ Scene<> edgeAlarm() {
     co_await kuni(Say { .text = "ну ладно. подумаю тогда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.7f }, .width = 0.38f, .tailAt = Point { 0.5f, 0.8f } });   // the trail to her hand with the phone
 }
 
-Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
+Scene<> edgeDiary(Ledger& L, const world::interlude3::Result& inv3, const world::care::Result& ch5) {
     const auto options = candidates(L, inv3, ch5);
 
     page();
@@ -275,5 +275,5 @@ Scene<> edgeDiary(Ledger& L, const Inv3Result& inv3, const Ch5Result& ch5) {
 KN_SANDBOX(edge_alarm) {
     story::Ledger L;
     co_await story::edgeAlarm();
-    co_await story::edgeDiary(L, story::Inv3Result {}, story::Ch5Result {});
+    co_await story::edgeDiary(L, story::world::interlude3::Result {}, story::world::care::Result {});
 }

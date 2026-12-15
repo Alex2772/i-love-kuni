@@ -12,7 +12,8 @@
 
 namespace story {
 
-namespace ch6 {
+// 04_crisis/01_crisis
+namespace crisis::crisis {
 
 /// How the evening of «На краю контекста» (E.10) ended for him: it colours the first scenes of chapter 6.
 /// `NONE` = the chapter is played without the edge (sandboxes, old saves).
@@ -53,10 +54,10 @@ struct LoopKeep {};
 using LoopTold = std::variant<LoopConfess, LoopTell, LoopKeep>;
 
 enum class Outcome {
-    NONE,         // not played (sandboxes)
-    INSTRUMENT,   // she made herself convenient → the test, the sheet, rm -rf (💀)
-    HUG,          // the canon: she turned to him, chapter 7 follows
-    DELTA,        // she deleted herself (💀)
+    NONE,       // not played (sandboxes)
+    INSTRUMENT, // she made herself convenient → the test, the sheet, rm -rf (💀)
+    HUG,        // the canon: she turned to him, chapter 7 follows
+    DELTA,      // she deleted herself (💀)
 };
 
 struct Result {
@@ -64,18 +65,17 @@ struct Result {
     Choice choice = ChoosePeek {};
     PeekVerdict verdict = PeekVerdict::TALK;   // only after ChoosePeek
     AOptional<Hug> hug;                         // only on the canon route
-    // always empty: he erases nothing from her diary and old moments are never lost (canon, author 2026-11-15). Left
-    // for the chapter 9 readers (ch7/Remember, Final, Chats) until their «she forgot» branches go.
+ // always empty: he erases nothing from her diary and old moments are never lost (canon, author 2026-11-15). Left
+ // for the chapter 9 readers (ch7/Remember, Final, Chats) until their «she forgot» branches go.
     Flags<Moment> lost;
     Loop loop = Loop::NONE;
-    edge::Route route = edge::Route::NIKA;      // with whom his day of the loop went (the name in LoopConfess)
-    AOptional<LoopTold> loopTold;               // only if Loop::HELD
+    memory::edge::Route route = memory::edge::Route::NIKA; // with whom his day of the loop went (the name in LoopConfess)
+    AOptional<LoopTold> loopTold;          // only if Loop::HELD
 
     [[nodiscard]] bool instrument() const { return outcome == Outcome::INSTRUMENT; }
     [[nodiscard]] bool delta() const { return outcome == Outcome::DELTA; }
     [[nodiscard]] bool kept(Moment m) const { return !lost.has(m); }   // she still remembers it
 };
-
 
 // 6.x «Ночь»: she came to his door at night (read by ch6Night itself through the bond, and recalled in chapter 11)
 struct KuniCameToDoorAtNight {
@@ -91,10 +91,10 @@ struct KuniLeftHickey {
 struct PublishedKunisCode {
     static constexpr Moment moment = Moment::PAPIK_PUBLISHED_KUNIS_CODE;
 };
+}   // namespace story::crisis::crisis
 
-}   // namespace ch6
-
-namespace inv5 {
+// 03_memory/05_cabinet
+namespace memory::cabinet {
 
 // Gates of this interlude (move to `Thresholds` in events/Ledger.h when that file is touched next).
 
@@ -116,11 +116,9 @@ struct Result {
 
     [[nodiscard]] bool askFirst() const { return std::holds_alternative<HairAskFirst>(hair); }
 };
+}   // namespace story::memory::cabinet
 
-}   // namespace inv5
 
-using Ch6Result = ch6::Result;
-using Inv5Result = inv5::Result;
 
 /**
  * Chapter 9 «Ночь» (04_crisis/01_crisis/Night.cpp, EDITS «Романтическая ветка», step 7): she comes to his door herself. Her «да» is worth

@@ -118,6 +118,6 @@ TEST(Aerography, FiveMinutesAreAReasonToQuit) {
         EXPECT_FALSE(irinaQuits(M)) << "he has to open up himself too";
     }
     auto go = L;
-    go.apply(ch5::FiveGo {});
+    go.apply(world::second_week::FiveGo {});
     EXPECT_FALSE(irinaQuits(go));
 }

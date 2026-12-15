@@ -7,7 +7,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop) {
+Scene<world::workshop::Evening> ch4Evening(Ledger& L, bool workshop) {
     music("tender_fire");
     page(Transition::FADE);   // time passes (w14: through the black)
     // the warm evening is the fire itself: the recap of the day the reader just read is gone (full-w1 p54)
@@ -19,16 +19,16 @@ Scene<ch4::Evening> ch4Evening(Ledger& L, bool workshop) {
     co_await narrate("А в студии ждёт холст. Камори, его краш из шутера. Краска ещё не высохла.", Point { 0.28f, 0.28f }, 0.54f);   // a column top left, off the canvas, not a strip over it (w13 c)
 
     // the fireplace is a choice only after the workshop: a day at home ends at the easel either way (author 2026-11-24)
-    ch4::Evening evening = ch4::EveningPortrait {};
+    world::workshop::Evening evening = world::workshop::EveningPortrait {};
     if (workshop) {
-        evening = co_await choose<ch4::Evening>(L, {
-            { .text = "К камину", .pick = ch4::EveningFireplace {} },
-            { .text = "Дописывать портрет", .pick = ch4::EveningPortrait {} },
+        evening = co_await choose<world::workshop::Evening>(L, {
+            { .text = "К камину", .pick = world::workshop::EveningFireplace {} },
+            { .text = "Дописывать портрет", .pick = world::workshop::EveningPortrait {} },
         });
     } else {
-        L.apply(ch4::EveningPortrait {});
+        L.apply(world::workshop::EveningPortrait {});
     }
-    if (std::holds_alternative<ch4::EveningPortrait>(evening)) {
+    if (std::holds_alternative<world::workshop::EveningPortrait>(evening)) {
         // 4.6б rebuilt from scratch (author 2026-11-30: the canvas, a «кисть» for an airbrush, a pencil sketch and Kuni
         // did not add up). One line of cause and effect over two pages: he airbrushes Kamori for two hours; tired, he
         // reaches for the shut pocket sketchbook; at the page turn he roughs out Kuni in it (only a draft here: he

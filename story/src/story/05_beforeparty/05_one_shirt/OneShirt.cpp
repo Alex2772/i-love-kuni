@@ -7,7 +7,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch7::Meow> chapterOneShirt(Ledger& L) {
+Scene<beforeparty::one_shirt::Meow> chapterOneShirt(Ledger& L) {
     co_await chapter({ .title = "Одна рубашка" });
     co_return co_await c7MoscowVisit(L);
 }

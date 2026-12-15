@@ -38,7 +38,7 @@ Scene<> aboutHim(Ledger& L) {
     co_await yara(Say { .text = "а ты чем живёшь?", .at = Point { 0.8f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.86f, 0.2f } });
     // his dry joke on his own face
     panel({ .rect = { 0, 0.36f, 1, 0.3f }, .bg = img::care::workshop_yara, .focus = { 0.56f, 0.32f }, .zoom = 1.8f });
-    L.apply(ch5::CoderToldYara {});   // → EdgeDay.cpp yaraFlea: «держи. ты ж кодер, у тебя руки для красоты.»
+    L.apply(world::second_week::CoderToldYara {});   // → EdgeDay.cpp yaraFlea: «держи. ты ж кодер, у тебя руки для красоты.»
     co_await papik(Say { .text = "я точно не программист.", .at = Point { 0.2f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.4f } });
     panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::second_week::yara_eyes, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });
     co_await yara(Say { .text = "ахах, ты выглядишь буквально как компуктерщик!", .at = Point { 0.2f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.425f, 0.6375f } });   // the tail to her laughing mouth, off her eye
@@ -182,7 +182,7 @@ Scene<> irinaBreaks(bool atHerTable) {
 
 }   // namespace
 
-Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
+Scene<AOptional<world::second_week::Yara>> ch5Workshop(Ledger& L, const world::wedding::Result& ch4) {
     music("workshop");   // the second Saturday: he arrives at the workshop
     page(Transition::FADE);   // time passes (w14: through the black)
     // without the talk he is not at her table: the wide frame has Yara alone in her corner and Irina near him (ch4 workshop),
@@ -215,7 +215,7 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
         // a laugh through the nose (wave 7 D: «хм» is not a laugh)
         co_await sfx("пфф", Point { 0.3f, 0.18f });
         // co_await narrate("Она смеётся. Коротко, в нос. Как будто сама не ожидала.", Point { 0.5f, 0.8f }, 0.9f);
-        L.apply(ch5::YaraColour {});
+        L.apply(world::second_week::YaraColour {});
     } else {
         panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::care::workshop_yara, .focus = { 0.78f, 0.45f }, .zoom = 1.8f });   // a bit higher: his head in the frame, so the art's avoid rect over both of them is not taken for her face (w33 c p99)
         // she greets him with a joke a beat too much (the test reader: Yara jokes a lot, sometimes cringe)
@@ -244,19 +244,19 @@ Scene<AOptional<ch5::Yara>> ch5Workshop(Ledger& L, const Ch4Result& ch4) {
     // co_await narrate("Яра не убирает ладонь со шлема. Ждёт ответа. Или нет.", Point { 0.2175f, 0.65f }, 0.375f);   // a column in the bottom-left corner, off the helmet and the jar: wide it lay on both (w34 c p101)   // wide and low, under the helmet: narrow at 0.8 it covered the helmet (w29 c p98)
 
     // the edge day reads this choice: only after «Ты правильно сделала» Yara asks him out (events/Edge.h routeOf, Edge.cpp)
-    auto yaraChoice = co_await choose<ch5::Yara>(L, {
-        { .text = "(Яре) «Ты правильно сделала»", .pick = ch5::YaraRight {} },
-        { .text = "(Яре) «Ну может вернёшься»", .pick = ch5::YaraReturn {} },
-        { .text = "Перевести тему", .pick = ch5::YaraTopic {} },
+    auto yaraChoice = co_await choose<world::second_week::Yara>(L, {
+        { .text = "(Яре) «Ты правильно сделала»", .pick = world::second_week::YaraRight {} },
+        { .text = "(Яре) «Ну может вернёшься»", .pick = world::second_week::YaraReturn {} },
+        { .text = "Перевести тему", .pick = world::second_week::YaraTopic {} },
     });
 
-    const bool eyes = std::holds_alternative<ch5::YaraRight>(yaraChoice);
+    const bool eyes = std::holds_alternative<world::second_week::YaraRight>(yaraChoice);
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = eyes ? img::second_week::yara_eyes : img::care::workshop_yara,
             .focus = { eyes ? 0.5f : 0.66f, 0.42f }, .zoom = eyes ? 1.f : 1.4f });   // both of them in, Yara sits at 0.76
     co_await match(yaraChoice,
-                   [&](ch5::YaraRight) { return supported(L); },
-                   [](ch5::YaraReturn) { return goBack(); },
-                   [](ch5::YaraTopic) { return topic(); });
+                   [&](world::second_week::YaraRight) { return supported(L); },
+                   [](world::second_week::YaraReturn) { return goBack(); },
+                   [](world::second_week::YaraTopic) { return topic(); });
     co_await parentsCall();
     co_await irinaBreaks(true);
     co_return yaraChoice;
@@ -268,11 +268,11 @@ KN_SANDBOX(ch5_workshop) {
     story::Ledger L;
     L.notes.add(story::Note::YARA_HELMET);
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // the table, law school and the parents' call: without it the sandbox showed only the corner
-    co_await story::ch5Workshop(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } });
+    co_await story::ch5Workshop(L, story::world::wedding::Result { .airbrush = story::world::workshop::AirbrushGo { .yara = story::world::workshop::YaraHelmet {} } });
 }
 
 // he never talked to Yara: the corner, her parents' call seen from Irina's side, Irina's break
 KN_SANDBOX(ch5_workshop_alone) {
     story::Ledger L;
-    co_await story::ch5Workshop(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } });
+    co_await story::ch5Workshop(L, story::world::wedding::Result { .airbrush = story::world::workshop::AirbrushGo { .yara = story::world::workshop::YaraHelmet {} } });
 }

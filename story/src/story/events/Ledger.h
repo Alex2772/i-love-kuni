@@ -5,7 +5,7 @@
  * @brief What the game carries between chapters (docs/STORY_ARCH.md, «Сквозное состояние»).
  * @details
  * Two kinds of state flow through the story:
- * - **Results** (`Ch1Result`, `Inv1Result`, …, `events/<Folder>.h`): what the player chose in a chapter, as typed
+ * - **Results** (`story::<act>::<chapter>::Result` in `events/ChN.h`): what the player chose in a chapter, as typed
  *   events. A scene that depends on a choice takes the Result as an argument.
  * - **Ledger**: the few things that accumulate across the whole game and are checked by thresholds far away:
  *   hidden bonds (`papikBondToKuni`, `kunisCharacterDevelopment`, … from docs/MECHANICS.md §3), the forbidden-name game, Papik's notes, Kuni's diary
@@ -18,7 +18,7 @@
  *     static constexpr Delta delta { .papikBondToKuni = +1 };      // bonds
  *     static constexpr Moment moment = Moment::PAPIK_GAVE_KUNI_HIS_SHIRT;   // a moment that can be recalled / erased
  * };
- * auto a = co_await choose<ch1::Approach>(L, { ... });   // = kn::choice + L.apply(a)
+ * auto a = co_await choose<meeting::rain::Approach>(L, { ... });   // = kn::choice + L.apply(a)
  * ```
  * Supported static members: `delta`, `moment`, `note`, `diary`, `flirt` (he played back: counts for the night), `nameStyle` (a reaction to ■■■■, counts one use),
  * `names` (she used ■■■■ that many times), `grey` (the Assistant's template answer), `breaks` (a Habit), `strength` (the
@@ -52,14 +52,14 @@ namespace story {
 // Bonds (docs/MECHANICS.md §3)
 
 /// Hidden parameters. Start values: docs/chapters/01-rain.md.
-/// **Who may move what (docs/MECHANICS.md §3 «Чьи это поля»).** Chapters 1–8 are Papik's POV, interludes `inv1`–`inv5`
-/// are Kuni's. A player must not be able to «win» one side by playing the other (go in as Kuni and answer «да» to
+/// **Who may move what (docs/MECHANICS.md §3 «Чьи это поля»).** His chapters are Papik's POV, the interludes are
+/// Kuni's. A player must not be able to «win» one side by playing the other (go in as Kuni and answer «да» to
 /// romance, go in as Papik and decide who she is). `story/tests/mechanics/PovTest.cpp` checks it on every event.
 struct Bonds {
     // Fields in this order (designated initializers). Whose POV may move a field:
     //   Papik's chapters 1–8:  everything except kunisCharacterDevelopment;
     //   Kuni's interludes inv1–inv5: only kunisCharacterDevelopment (Papik only opens options for it, never moves it).
-    //   the one exception: the tea of II.5 (inv2::TeaRight/TeaWrong) moves papikBondToKuni (the author, 2026-11-25).
+    //   the one exception: the tea of II.5 (meeting::interlude2::TeaRight/TeaWrong) moves papikBondToKuni (the author, 2026-11-25).
     int papikBondToKuni = 3;                    // 0..10   how close Papik is to Kuni: earned only by Papik. [Papik]
     int papikPerceivesKuniAsDaughter = 2;       // 0..10   he sees a daughter in her. [Papik]
     int kunisCharacterDevelopment = 0;          // -10..10 Kuni is her own (+) or convenient (−). [KUNI ONLY]
@@ -136,15 +136,13 @@ struct Thresholds {
     static constexpr int nightDaughterMax = 3;
     static constexpr int kamoriStreak = 3;          // ch4 evening + ch7: three portraits in a row → 🖼 «Камори»
     // endings (checked top-down, docs/MECHANICS.md §9)
-    static constexpr int skullSelf = -5;            // 💀 without the Assistant: self ≤ this before ch8
     static constexpr int skullGriefKuni = 6;        // 💀 epilogue (rm -rf kuni): papikBondToKuni ≥ → «спи спокойно, моя крашесса», tears
     static constexpr int skullGriefDaughter = 5;    // 💀 epilogue: papikPerceivesKuniAsDaughter ≥ → «прости, дочь»
     static constexpr int pawKuni = 7;               // 🐾
     static constexpr int pawDaughterMax = 4;
     static constexpr int pawSelf = 3;
-    static constexpr int confidentLookSelf = 5;   // «Утро» 8.1: her own look instead of the uniform (kunisCharacterDevelopment ≥)
     // 🪂 have no numbers here: they are deeds (the one-way ticket after both bosses, the night with Yara after both said
-    // yes), resolveEnding (events/Ch7.h) reads them from ch7::Result
+    // yes), resolveEnding (events/Ch7.h) reads them from beforeparty::invitation::Result
     static constexpr int onePercentHugKuni = 5;     // 💸: she hugs him (papikBondToKuni ≥) or is gone
     static constexpr int babyCare = 5;              // 🍼 / 🪂: the good morning (care ≥)
 };
@@ -239,14 +237,14 @@ enum class Moment {
     KUNI_DRIED_PAPIKS_HAIR,                             // ch5: «не дёргайся» mirrored
     PAPIK_ASKED_KUNI_IF_TIRED_OVER_BATHTUB,             // ch5: «ты не устала?» — the brake
     PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI,           // ch5: «у меня есть девушка… Куни» (ParentsKuni; the other names do not set it)
-    YARA_PAINTED_CAT_ON_PAPIKS_WRIST,                   // ch7 Friday, her party: the marker cat on his wrist (ch7::YaraCat)
+    YARA_PAINTED_CAT_ON_PAPIKS_WRIST,                   // ch7 Friday, her party: the marker cat on his wrist (finale_act::friday::YaraCat)
     PAPIK_VISITED_NIKA,                                 // ch7: «приеду» — the guest trip to Moscow (two days, a return ticket)
     PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH,           // ch6 (the clicker): «лень» down, out of the door to the workshop
     PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA,          // ch6 (the clicker): «соц. неловкость» down (ch7 «одиночество» quotes it)
     PAPIK_TOLD_IRINA_HE_DOESNT_KNOW_EITHER,             // ch4: to «к тридцати…» he said «я тоже не знаю» (ch7 Irina quotes it)
     PAPIK_TOLD_IRINA_TO_QUIT,                           // ch4: «так уйди оттуда»
     KUNI_KEPT_PINK_HAIR,                                // inv5: the pink hair ends stayed (not «верни как было»); the art of ch6+ follows it
-    KUNI_SHOWED_HER_OWN_LOOK,                           // «Утро» 8.1: at high kunisCharacterDevelopment; from here on in all her art
+    KUNI_SHOWED_HER_OWN_LOOK,                           // «Утро» 8.1: on the road to 🐾 (events/Ch7.h showsHerOwnLook); from here on in all her art
     PAPIK_SAT_FIVE_MINUTES_WITH_IRINA,                  // ch5 «Пять минут»: in silence (ch7 Irina quotes it)
     PAPIK_ASKED_IRINA_TO_SAY_IT_TO_HERSELF,             // ch5 «Пять минут»: «а себе ты это сказать можешь?»
     KUNI_PRAISED_NITRO_RACE,                            // 🌙 «честно»: «классная, но сыровата» (the epilogue: he made it)
@@ -277,10 +275,10 @@ enum class Moment {
     PAPIK_SAID_HE_HAS_A_HOME_GYM,                       // ch5 «Подкол»: «у меня дома качалка.» (Wedding.cpp gymJab; Gym.cpp wednesdayHome «ту самую домашнюю качалку»)
     PAPIK_TOLD_YARA_HE_IS_A_CODER,                      // ch8 after «Ты правильно сделала»: «я точно не программист.» (Workshop.cpp aboutHim; the edge day «ты ж кодер», EdgeDay.cpp yaraFlea)
     PAPIK_TOLD_NIKA_LETS_SEE,                           // ch7 «приезжай как-нибудь» — «Посмотрим.» (04_care/Nika.cpp; ch11 her «только не говори опять «посмотрим»», 05_one_shirt/Nika.cpp)
-    PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS,           // «Одна рубашка», the night at Nika's: «Kuni~: спишь?» — «…не сплю.» (ch7::NightTextAnswer; homeToKuni recalls it)
-    PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS,            // «Одна рубашка», the night at Nika's: «спишь?» left unanswered, the phone face down (ch7::NightTextSilent; homeToKuni jabs)
-    PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK,              // ch12 «Домосед» 23:06: «я дома. гуляли с барсуком.» (ch7::BackHonest); her «споки» at his door that night recalls it (Homebody.cpp goodNight)
-    PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER,           // ch13 «Родители», the night after: whom mum and dad asked about (ch7::ParentsToldKuni, ParentMeet.cpp parentsNight); her Friday line recalls it (Friday.cpp c7Friday)
+    PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS,           // «Одна рубашка», the night at Nika's: «Kuni~: спишь?» — «…не сплю.» (beforeparty::one_shirt::NightTextAnswer; homeToKuni recalls it)
+    PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS,            // «Одна рубашка», the night at Nika's: «спишь?» left unanswered, the phone face down (beforeparty::one_shirt::NightTextSilent; homeToKuni jabs)
+    PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK,              // ch12 «Домосед» 23:06: «я дома. гуляли с барсуком.» (beforeparty::homebody::BackHonest); her «споки» at his door that night recalls it (Homebody.cpp goodNight)
+    PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER,           // ch13 «Отцы и дети», the night after: whom mum and dad asked about (beforeparty::parents::ParentsToldKuni, ParentMeet.cpp parentsNight); her Friday line recalls it (Friday.cpp c7Friday)
 };
 
 /**
@@ -585,9 +583,9 @@ struct [[nodiscard]] Choose : kn::ChoiceAwaiter<V> {
 /**
  * @brief Like `kn::choice`, and applies the picked event to the ledger.
  * ```cpp
- * auto lap = co_await choose<ch1::Lap>(L, {
- *     { .text = "«эм. давай ты на диван»", .pick = ch1::LapBack {} },
- *     { .text = "(сушить дальше)", .pick = ch1::LapStay {} },
+ * auto lap = co_await choose<meeting::rain::Lap>(L, {
+ *     { .text = "«эм. давай ты на диван»", .pick = meeting::rain::LapBack {} },
+ *     { .text = "(сушить дальше)", .pick = meeting::rain::LapStay {} },
  * });
  * ```
  */

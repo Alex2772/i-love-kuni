@@ -100,10 +100,10 @@ Scene<> ch4Workshop(Ledger& L) {
     panel({ .rect = { 0, 0.55f, 0.55f, 0.45f }, .bg = img::workshop::irina_paint_back, .focus = { 0.3f, 0.5f }, .zoom = 1.6f });
     co_await sfx("пшшш", Point { 0.7f, 0.55f });
     co_await narrate("Он не знает, что сказать. Но надо.", Point { 0.275f, 0.8613f }, 0.5f);
-    auto answer = co_await choose<ch4::Irina30>(L, {
-        { .text = "«я тоже не знаю»", .pick = ch4::IrinaToo {} },
-        { .text = "«так уйди оттуда»", .pick = ch4::IrinaLeave {} },
-        { .text = "«да нормально всё будет»", .pick = ch4::IrinaFine {} },
+    auto answer = co_await choose<world::workshop::Irina30>(L, {
+        { .text = "«я тоже не знаю»", .pick = world::workshop::IrinaToo {} },
+        { .text = "«так уйди оттуда»", .pick = world::workshop::IrinaLeave {} },
+        { .text = "«да нормально всё будет»", .pick = world::workshop::IrinaFine {} },
     });
     // the answer on his own face (right, read first), her reply on her back (left): his line on her frame with the tail
     // off the border read as hers (reader wave w7-C, both readers)
@@ -114,7 +114,7 @@ Scene<> ch4Workshop(Ledger& L) {
     const auto after = [] { panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::workshop::irina_paint_back, .focus = { 0.85f, 0.3f }, .zoom = 1.2f }); };   // her head right, the lines left of it (FaceZoneTest)
     co_await match(
         answer,
-        [&](ch4::IrinaToo) -> Scene<> {
+        [&](world::workshop::IrinaToo) -> Scene<> {
             reply();
             co_await papik(Say { .text = "я тоже не знаю", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.57f, 0.35f } });
             // the airbrush stops: no spray on this frame (w13 c RU p16)
@@ -122,7 +122,7 @@ Scene<> ch4Workshop(Ledger& L) {
             // co_await narrate("Аэрограф замолкает. Она не оборачивается.", Point { 0.84f, 0.15f }, 0.26f);   // a column, not a strip; right edge past her line below (w16 c EN)
             co_await irina(Say { .text = "…ну хоть честно. первый раз за год.", .at = Point { 0.2f, 0.675f }, .width = 0.26f, .tailAt = Point { 0.375f, 0.475f } });   // on the hood over the airbrush, the tail to her mask (w27 p22: low, it pointed at her hand)   // a column under her arm, not a strip (w13 c)
         },
-        [&](ch4::IrinaLeave) -> Scene<> {
+        [&](world::workshop::IrinaLeave) -> Scene<> {
             // three frames: he (right), she, his answer to himself on his own face again (Story.ThoughtHasItsThinker)
             panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::workshop::papik_hood, .focus = { 0.4f, 0.4f }, .zoom = 1.3f });
             co_await papik(Say { .text = "так уйди оттуда", .at = Point { 0.8f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.58f, 0.4f } });   // right of his face
@@ -132,7 +132,7 @@ Scene<> ch4Workshop(Ledger& L) {
             panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::workshop::papik_hood, .focus = { 0.42f, 0.38f }, .zoom = 1.7f });
             co_await papik(Say { .text = "Нет. Я только приходил.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.35f } });
         },
-        [&](ch4::IrinaFine) -> Scene<> {
+        [&](world::workshop::IrinaFine) -> Scene<> {
             reply();
             co_await papik(Say { .text = "да нормально всё будет", .at = Point { 0.8f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.57f, 0.35f } });
             after();

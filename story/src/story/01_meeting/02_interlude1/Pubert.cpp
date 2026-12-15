@@ -26,7 +26,7 @@ Screen chat(std::vector<Notification> msgs, Chat c = {}) {
 
 }   // namespace
 
-Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
+Scene<meeting::interlude1::Pubert> inv1Pubert(Ledger& L) {
     page(Transition::FADE);   // time passes (w15: под утро, часы спустя)
     // her face on «Откуда у меня телефон?» (full-w8 leftovers), not the study with her cut off at the edge
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::interlude1::phone_huh, .focus = { 0.46f, 0.5576f }, .zoom = 1.219f });   // her face a step left: the English cloud chain covered her second eye (w16 a)
@@ -66,10 +66,10 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
     co_await sfx("вжжж", Point { 0.8f, 0.3f });   // right, off the message text (w16 a)   // in and down: the big English «bzzz» ran off the page right and over the frame above (layout pass 3)
     // co_await narrate("Телефон снова дёргается в руке. Тот, кто пишет, всё ещё ждёт ответа.", Point { 0.175f, 0.3f });
 
-    auto pubert = co_await choose<inv1::Pubert>(L, {
-        { .text = "«нет.»", .pick = inv1::PubertNo {} },
-        { .text = "«хаха, пубертат, иди у мамки своей сиську проси»", .pick = inv1::PubertRoasted {} },
-        { .text = "(скинуть ушки: «ну это же просто уши»)", .pick = inv1::PubertGaveIn {} },
+    auto pubert = co_await choose<meeting::interlude1::Pubert>(L, {
+        { .text = "«нет.»", .pick = meeting::interlude1::PubertNo {} },
+        { .text = "«хаха, пубертат, иди у мамки своей сиську проси»", .pick = meeting::interlude1::PubertRoasted {} },
+        { .text = "(скинуть ушки: «ну это же просто уши»)", .pick = meeting::interlude1::PubertGaveIn {} },
     });
 
     page();
@@ -77,7 +77,7 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::interlude1::phone_hold, .focus = { 0.5f, 0.35f }, .zoom = 1.5f });
     sound("keys");
     co_await match(pubert,
-        [](inv1::PubertNo) -> Scene<> {
+        [](meeting::interlude1::PubertNo) -> Scene<> {
             screen(chat({ { "Kuni~", "нет." }, { "pubert", "ну позязя" } }, { .time = "05:13" }));
             co_await narrate("Через минуту опять.", Point { 0.85f, 0.12f });   // the screen says what: no third «ну позязя» in the text
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude1::phone_no, .focus = { 0.5f, 0.5f } });   // her face, not only her hands
@@ -85,13 +85,13 @@ Scene<inv1::Pubert> inv1Pubert(Ledger& L) {
             co_await narrate("Она не блокирует. Просто выходит из чата.", Point { 0.16f, 0.6f }, 0.24f);   // a step left: the English box touched her eye (w20 a)   // under «Я сказала нет.»: in the top corner it was read first (layout pass 3)
             co_await sfx("пик", Point { 0.8f, 0.92f });   // the chat closes under her hands (w8a p69)
         },
-        [](inv1::PubertRoasted) -> Scene<> {
+        [](meeting::interlude1::PubertRoasted) -> Scene<> {
             screen(chat({ { "Kuni~", "хаха, пубертат, иди у мамки своей сиську проси" } }, { .time = "05:13" })); screenArea({ 0.3939f, 0.1458f, 0.2154f, 0.6627f });
             co_await kuni(Say { .text = "Стоп. Это я сейчас сказала?", .kind = BubbleKind::THOUGHT, .at = Point { 0.1422f, 0.8595f }, .tailAt = Point { 0.2f, 0.3625f } });   // her face is above the phone, off the top
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude1::phone_hold, .focus = { 0.4935f, 0.5269f }, .zoom = 1.8f });
             co_await narrate("Она сама пугается, что так умеет. И хихикает в кулак.", Point { 0.2f, 0.2f });
         },
-        [](inv1::PubertGaveIn) -> Scene<> {
+        [](meeting::interlude1::PubertGaveIn) -> Scene<> {
             screen(chat({ photo("Kuni~", img::interlude1::photo_ear), { "pubert", "а теперь…" } }, { .time = "05:13" }));
             sound("pop");
             // co_await narrate("Одно ухо, крупно. Больше ничего.", Point { 0.8452f, 0.1196f });

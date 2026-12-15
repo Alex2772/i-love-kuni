@@ -9,7 +9,8 @@
 
 namespace story {
 
-namespace ch5 {
+// 02_world/04_care
+namespace world::care {
 
 // 5.1 the choker left at the Oracle after «Невидимка» (docs/chapters/04n-invisible.md Б.7)
 struct ChokerByHim {   // his fingers at her neck, the bell rings (→ ch6: no bell on the Second, he knows the sound)
@@ -19,6 +20,110 @@ struct ChokerToHer {   // «сама»
     static constexpr Delta delta { .papikPerceivesKuniAsDaughter = -1 };
 };
 using Choker = std::variant<ChokerByHim, ChokerToHer>;
+
+// 5.4 «Суп» (then, if care ≥ 4, he books the dentist himself: care +1 by hand)
+struct FoodAte {
+    static constexpr Delta delta { .papikSelfCare = +2 };
+};
+struct FoodSnap {
+    static constexpr Delta delta { .papikBondToKuni = -1, .papikSelfCare = +1 };
+};
+struct FoodAskedIfAte {   // «а сама-то ела?» — one bowl, two spoons
+    static constexpr auto remembers = &kuni;
+    static constexpr Delta delta { .papikBondToKuni = +2, .papikPerceivesKuniAsDaughter = -1, .papikSelfCare = +1 };
+    static constexpr Moment moment = Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE;
+};
+using Food = std::variant<FoodAte, FoodSnap, FoodAskedIfAte>;
+
+// 5.4 / 5.10 he books the dentist himself (care ≥ 4 after the soup, or the note «записаться к стоматологу»)
+struct DentistBooked {
+    static constexpr Delta delta { .papikSelfCare = +1 };
+};
+
+// 5.6б «Краска» (one Saturday: the paint shop, then the hood): they both run out of paint and drive to the shop in her old
+// car. At the till she asks what he draws, and he shows her. No romance: two people who like the same things.
+struct ShopKamori {   // the portrait of Kamori: «о. снайперка. мне с ней шлем три раза заказывали»
+    static constexpr Delta delta { .papikBondToYara = +2, .papikOpenToWorld = +1 };
+};
+struct ShopKuni {   // a sketch of Kuni with ears and a tail: she sees how he draws motion
+    static constexpr Delta delta { .papikBondToYara = +1 };
+};
+struct ShopNothing {};   // «да так, ерунда»: she doesn't push
+using YaraShop = std::variant<ShopKamori, ShopKuni, ShopNothing>;
+
+// 5.6б «Нет цены»: back at the hood «последний штрих — твой», and the phone buzzes in his pocket (Kuni: «ты где? суп
+// стынет»). Paint on metal has no Ctrl+Z; in her world everything rolls back. Grey primer shows everything.
+struct StrokeLook {   // he glances: the line goes into a wave, «перекрасить можно. сделать, что не было — нет»
+    static constexpr Delta delta { .papikBondToYara = -1 };
+};
+struct StrokeSteady {   // he doesn't: the line is straight, «кто там?» — «…дома ждут» — «кот?» — «почти»
+    static constexpr auto remembers = &yara;
+    static constexpr Delta delta { .papikBondToYara = +2 };
+};
+using Stroke = std::variant<StrokeSteady, StrokeLook>;
+
+/// The paint Saturday: what he showed her at the till and how the line went.
+struct PaintDay {
+    YaraShop shop;
+    Stroke stroke;
+};
+
+// 5.8 «Дочь»: «ты мне как дочь» — «дочка — перебор, я сама кого хочешь воспитаю»
+struct DaughterSorry {};
+struct DaughterInsist {
+    static constexpr Delta delta { .papikBondToKuni = -1, .papikPerceivesKuniAsDaughter = +2 };
+};
+struct DaughterWhoThen {   // «а кто тогда?» — the most honest question; answered in ch6 (call) and ch8
+    static constexpr Delta delta { .papikBondToKuni = +1, .papikPerceivesKuniAsDaughter = -2 };
+};
+using Daughter = std::variant<DaughterSorry, DaughterInsist, DaughterWhoThen>;
+
+// 5.9 «Ника: проверка» 🔍 (exact answer only with Note::NIKA_SAVELIEV)
+struct CheckExact {   // «Савельев»
+    static constexpr Delta delta { .papikBondToNika = +2 };
+};
+struct CheckHonest {};   // «не помню, прости»
+struct CheckBluff {      // «Уверенно: Сергеев» and the other look-alikes of «Савельев»
+    static constexpr Delta delta { .papikBondToNika = -1 };
+    AStringView name;
+};
+using NikaCheck = std::variant<CheckHonest, CheckExact, CheckBluff>;
+
+// 5.9 the end of her call: «приезжай как-нибудь». The first time he is offered the move (the real one is ch7: after the
+// guest trip, «Переехать» and both bosses); the button runs away from the cursor (kn::runaway). He thinks «херовая идея»
+// either way. The ch7 runaway and the bosses are the breaks (2026-12-03, Q2 of the ch7 refactor); only her ch11 call
+// remembers which answer he gave (Moment::PAPIK_TOLD_NIKA_LETS_SEE)
+struct MoveLater {   // «Посмотрим.» (ch11 Nika's call quotes it: «только не говори опять «посмотрим»», 05_one_shirt/Nika.cpp)
+    static constexpr Moment moment = Moment::PAPIK_TOLD_NIKA_LETS_SEE;
+};
+struct MoveYes {};     // «А если я перееду к тебе?»
+using NikaMove = std::variant<MoveLater, MoveYes>;
+
+// 5.9 if world::interlude3::Result.readNikaMessage: «ты в ту ночь прочитал и не ответил»
+struct CoverNotMe {};   // «это не я» — «а кто, кот?»
+struct CoverHer {       // «да, извини, уснул» — Kuni knows he covered her
+    static constexpr Delta delta { .papikBondToKuni = +1 };
+};
+using Cover = std::variant<CoverHer, CoverNotMe>;
+
+// 5.9б «Мэй: голосовое» — only if world::wedding::Result.meiCalled. A late voice message in Russian (42 s); she remembers his cat, his sister
+// and what he said on the call. Nobody asks for anything: that is the point.
+struct MeiMissed {   // «и я скучаю. правда»
+    static constexpr Delta delta { .papikBondToMei = +1, .papikOpenToWorld = +1 };
+};
+struct MeiSlow {   // «давай не торопиться» — she answers «конечно. я никуда не спешу»
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
+};
+using MeiChat = std::variant<MeiMissed, MeiSlow>;
+
+// He is out of the house without her: the paint shop circle, the second Saturday and the edge day all raise it (read in the hood / Moscow chapters)
+struct LeftKuniAtHome {
+    static constexpr Moment moment = Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE;
+};
+}   // namespace story::world::care
+
+// 03_memory/02_locked
+namespace memory::locked {
 
 // 5.2 «Дверь»
 struct DoorTold {   // open and tell (vera_told)
@@ -45,25 +150,10 @@ struct VeraShown {   // «ответь, что ты не один» — «а т�
     static constexpr Delta delta { .papikBondToKuni = +2 };
 };
 using Vera = std::variant<VeraShown, VeraReplied, VeraIgnored>;
+}   // namespace story::memory::locked
 
-// 5.4 «Суп» (then, if care ≥ 4, he books the dentist himself: care +1 by hand)
-struct FoodAte {
-    static constexpr Delta delta { .papikSelfCare = +2 };
-};
-struct FoodSnap {
-    static constexpr Delta delta { .papikBondToKuni = -1, .papikSelfCare = +1 };
-};
-struct FoodAskedIfAte {   // «а сама-то ела?» — one bowl, two spoons
-    static constexpr auto remembers = &kuni;
-    static constexpr Delta delta { .papikBondToKuni = +2, .papikPerceivesKuniAsDaughter = -1, .papikSelfCare = +1 };
-    static constexpr Moment moment = Moment::PAPIK_ASKED_KUNI_IF_SHE_ATE;
-};
-using Food = std::variant<FoodAte, FoodSnap, FoodAskedIfAte>;
-
-// 5.4 / 5.10 he books the dentist himself (care ≥ 4 after the soup, or the note «записаться к стоматологу»)
-struct DentistBooked {
-    static constexpr Delta delta { .papikSelfCare = +1 };
-};
+// 02_world/05_second_week
+namespace world::second_week {
 
 // 5.5 «Ванная» — отступить / подразнить / остаться / тормоз (stay blocked at daughter ≥ 6)
 struct HairStay {   // she dries his hair: «не дёргайся» — «сам не дёргайся»
@@ -139,34 +229,6 @@ struct YaraColour {
     static constexpr Delta delta { .papikBondToYara = +1 };
 };
 
-// 5.6б «Краска» (one Saturday: the paint shop, then the hood): they both run out of paint and drive to the shop in her old
-// car. At the till she asks what he draws, and he shows her. No romance: two people who like the same things.
-struct ShopKamori {   // the portrait of Kamori: «о. снайперка. мне с ней шлем три раза заказывали»
-    static constexpr Delta delta { .papikBondToYara = +2, .papikOpenToWorld = +1 };
-};
-struct ShopKuni {   // a sketch of Kuni with ears and a tail: she sees how he draws motion
-    static constexpr Delta delta { .papikBondToYara = +1 };
-};
-struct ShopNothing {};   // «да так, ерунда»: she doesn't push
-using YaraShop = std::variant<ShopKamori, ShopKuni, ShopNothing>;
-
-// 5.6б «Нет цены»: back at the hood «последний штрих — твой», and the phone buzzes in his pocket (Kuni: «ты где? суп
-// стынет»). Paint on metal has no Ctrl+Z; in her world everything rolls back. Grey primer shows everything.
-struct StrokeLook {   // he glances: the line goes into a wave, «перекрасить можно. сделать, что не было — нет»
-    static constexpr Delta delta { .papikBondToYara = -1 };
-};
-struct StrokeSteady {   // he doesn't: the line is straight, «кто там?» — «…дома ждут» — «кот?» — «почти»
-    static constexpr auto remembers = &yara;
-    static constexpr Delta delta { .papikBondToYara = +2 };
-};
-using Stroke = std::variant<StrokeSteady, StrokeLook>;
-
-/// The paint Saturday: what he showed her at the till and how the line went.
-struct PaintDay {
-    YaraShop shop;
-    Stroke stroke;
-};
-
 // 5.7б «Пять минут»: after the circle Irina sits at the wheel and does not turn the key. «эти пять минут — мои».
 // What he does with her five minutes is one of the reasons she quits in ch7 (chapter7: irinaQuit).
 struct FiveSit {   // sits through them in silence: «спасибо, что не спросил»
@@ -182,14 +244,6 @@ struct FiveGo {   // «поехали, поздно»: she turns the key, the mi
     static constexpr Delta delta { .papikOpenToWorld = -1 };
 };
 using Five = std::variant<FiveSit, FiveAsk, FiveGo>;
-
-/// The airbrush Saturday of chapter 6: the paint shop, Yara's «юрфак», Irina's five minutes. Only if he went to the
-/// workshop in chapter 5 (Ch4Result.workshop): staying home cut the airbrush out of the story.
-struct Saturday {
-    PaintDay paint;
-    AOptional<Yara> yara;   // none if he never talked to her (no PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)
-    Five five;
-};
 
 // 5.8б «Ника: ютуб на двоих»: a screen-share evening, three videos with veiled Russian youtubers, no romance. Then she
 // shows him her diploma (a 3D model of an abandoned dorm) because there is nobody else to show it to.
@@ -220,44 +274,6 @@ struct PickMeNo {    // «Нет»
 };
 using PickMe = std::variant<PickMeYes, PickMeNo>;
 
-// 5.8 «Дочь»: «ты мне как дочь» — «дочка — перебор, я сама кого хочешь воспитаю»
-struct DaughterSorry {};
-struct DaughterInsist {
-    static constexpr Delta delta { .papikBondToKuni = -1, .papikPerceivesKuniAsDaughter = +2 };
-};
-struct DaughterWhoThen {   // «а кто тогда?» — the most honest question; answered in ch6 (call) and ch8
-    static constexpr Delta delta { .papikBondToKuni = +1, .papikPerceivesKuniAsDaughter = -2 };
-};
-using Daughter = std::variant<DaughterSorry, DaughterInsist, DaughterWhoThen>;
-
-// 5.9 «Ника: проверка» 🔍 (exact answer only with Note::NIKA_SAVELIEV)
-struct CheckExact {   // «Савельев»
-    static constexpr Delta delta { .papikBondToNika = +2 };
-};
-struct CheckHonest {};   // «не помню, прости»
-struct CheckBluff {      // «Уверенно: Сергеев» and the other look-alikes of «Савельев»
-    static constexpr Delta delta { .papikBondToNika = -1 };
-    AStringView name;
-};
-using NikaCheck = std::variant<CheckHonest, CheckExact, CheckBluff>;
-
-// 5.9 the end of her call: «приезжай как-нибудь». The first time he is offered the move (the real one is ch7: after the
-// guest trip, «Переехать» and both bosses); the button runs away from the cursor (kn::runaway). He thinks «херовая идея»
-// either way. The ch7 runaway and the bosses are the breaks (2026-12-03, Q2 of the ch7 refactor); only her ch11 call
-// remembers which answer he gave (Moment::PAPIK_TOLD_NIKA_LETS_SEE)
-struct MoveLater {   // «Посмотрим.» (ch11 Nika's call quotes it: «только не говори опять «посмотрим»», 05_one_shirt/Nika.cpp)
-    static constexpr Moment moment = Moment::PAPIK_TOLD_NIKA_LETS_SEE;
-};
-struct MoveYes {};     // «А если я перееду к тебе?»
-using NikaMove = std::variant<MoveLater, MoveYes>;
-
-// 5.9 if Inv3Result.readNikaMessage: «ты в ту ночь прочитал и не ответил»
-struct CoverNotMe {};   // «это не я» — «а кто, кот?»
-struct CoverHer {       // «да, извини, уснул» — Kuni knows he covered her
-    static constexpr Delta delta { .papikBondToKuni = +1 };
-};
-using Cover = std::variant<CoverHer, CoverNotMe>;
-
 // 5.10 «Заметка» 📝
 struct NoteKuniAte {   // only after FoodAskedIfAte
     static constexpr Note note = Note::KUNI_ATE;
@@ -276,17 +292,7 @@ struct NoteDentist {   // +1 care if he hasn't booked it yet (by hand)
 };
 using NoteChoice = std::variant<NoteKuniHair, NoteKuniAte, NoteYara, NoteNika, NoteDentist>;
 
-// 5.9б «Мэй: голосовое» — only if Ch4Result.meiCalled. A late voice message in Russian (42 s); she remembers his cat, his sister
-// and what he said on the call. Nobody asks for anything: that is the point.
-struct MeiMissed {   // «и я скучаю. правда»
-    static constexpr Delta delta { .papikBondToMei = +1, .papikOpenToWorld = +1 };
-};
-struct MeiSlow {   // «давай не торопиться» — she answers «конечно. я никуда не спешу»
-    static constexpr Delta delta { .papikOpenToWorld = +1 };
-};
-using MeiChat = std::variant<MeiMissed, MeiSlow>;
-
-// 5.11б «Мэй: ты же трейдер» (chapter 8, only if Ch4Result.meiCalled): her office has gone mad over crypto, and she asks
+// 5.11б «Мэй: ты же трейдер» (chapter 8, only if world::wedding::Result.meiCalled): her office has gone mad over crypto, and she asks
 // him, who trades shitcoins (ch2/ch3 seeds, the ch4 call), for advice. The seed of ch7 «давай вместе вложим»: the answer
 // she likes is the expert's one, and she flatters it (author 2026-12-01: «лесть его компетентности»).
 struct MeiTips {   // his trader's advice («ставь шорт сейчас…») — «ты лучший) я бы без тебя потерялась»
@@ -294,6 +300,10 @@ struct MeiTips {   // his trader's advice («ставь шорт сейчас…
 };
 struct MeiCasino {};   // «Не лезь. Это казино» — «ой, какой серьёзный) ладно, не полезу. без тебя точно нет»
 using MeiAsk = std::variant<MeiTips, MeiCasino>;
+}   // namespace story::world::second_week
+
+// 03_memory/01_warmth
+namespace memory::warmth {
 
 // «тепло» (interlude after the new chapter 5): the last diary entry before «На краю контекста». She chooses what to
 // write, as in every diary scene; every entry is about the heat she has no answer for, so it is the same Diary::WARMTH (the
@@ -308,59 +318,65 @@ struct WarmthCat {   // «кот смотрел сквозь невидимос�
     static constexpr Diary diary = Diary::WARMTH;
 };
 using WarmthWritten = std::variant<WarmthItself, WarmthHim, WarmthCat>;
+}   // namespace story::memory::warmth
+
+// 02_world/04_care (continued)
+namespace world::care {
+
+/// The airbrush Saturday of chapter 6: the paint shop, Yara's «юрфак», Irina's five minutes. Only if he went to the
+/// workshop in chapter 5 (world::wedding::Result.workshop): staying home cut the airbrush out of the story.
+struct Saturday {
+    PaintDay paint;
+    AOptional<second_week::Yara> yara;   // none if he never talked to her (no PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)
+    second_week::Five five;
+};
 
 struct Result {
     Choker choker;
-    Door door;
-    Vera vera;
+    memory::locked::Door door;
+    memory::locked::Vera vera;
     Food food;
-    Hair hair;
-    Parents parents;
+    second_week::Hair hair;
+    second_week::Parents parents;
     Daughter daughter;
     NikaCheck nikaCheck;
-    AOptional<Cover> cover;   // only if Inv3Result.readNikaMessage
-    AOptional<MeiChat> mei;   // only if Ch4Result.meiCalled
-    AOptional<MeiAsk> meiAsk;   // only if Ch4Result.meiCalled (chapter 8)
-    AOptional<Saturday> saturday;   // only if Ch4Result.workshop
-    AOptional<NikaWatch> watch;   // only if papikBondToNika ≥ 1
-    NoteChoice note;
+    AOptional<Cover> cover; // only if world::interlude3::Result.readNikaMessage
+    AOptional<MeiChat> mei; // only if world::wedding::Result.meiCalled
+    AOptional<second_week::MeiAsk> meiAsk;   // only if world::wedding::Result.meiCalled (chapter 8)
+    AOptional<Saturday> saturday;   // only if world::wedding::Result.workshop
+    AOptional<second_week::NikaWatch> watch;   // only if papikBondToNika ≥ 1
+    second_week::NoteChoice note;
     bool dentist = false;   // he booked the dentist (5.4 at care ≥ 4, or after the note)
 
     [[nodiscard]] bool chokerByHim() const { return std::holds_alternative<ChokerByHim>(choker); }
     [[nodiscard]] bool whoThen() const { return std::holds_alternative<DaughterWhoThen>(daughter); }
-    [[nodiscard]] bool toldParents() const { return std::holds_alternative<ParentsKuni>(parents); }
-    /// «у меня есть девушка» → the girl he named to mum (Куни, Ника, Яра or Мэй); none for «мам, я занят», the dropped call
-    /// and «…никого. Шучу». Read by: ParentMeet (mum's «фотку пришли», dad's «а Ника эта твоя» on the balcony).
+    [[nodiscard]] bool toldParents() const { return std::holds_alternative<second_week::ParentsKuni>(parents); }
+ /// «у меня есть девушка» → the girl he named to mum (Куни, Ника, Яра or Мэй); none for «мам, я занят», the dropped call
+ /// and «…никого. Шучу». Read by: ParentMeet (mum's «фотку пришли», dad's «а Ника эта твоя» on the balcony).
     [[nodiscard]] AOptional<AStringView> girlNamedToMum() const {
-        if (std::holds_alternative<ParentsKuni>(parents)) return AStringView("Куни");
-        if (std::holds_alternative<ParentsNika>(parents)) return AStringView("Ника");
-        if (std::holds_alternative<ParentsYara>(parents)) return AStringView("Яра");
-        if (std::holds_alternative<ParentsMei>(parents)) return AStringView("Мэй");
+        if (std::holds_alternative<second_week::ParentsKuni>(parents)) return AStringView("Куни");
+        if (std::holds_alternative<second_week::ParentsNika>(parents)) return AStringView("Ника");
+        if (std::holds_alternative<second_week::ParentsYara>(parents)) return AStringView("Яра");
+        if (std::holds_alternative<second_week::ParentsMei>(parents)) return AStringView("Мэй");
         return std::nullopt;
     }
-    /// He named a girl to mum (girlNamedToMum). Read by: PseudoEndings (pseudoKamori: mum's text on his phone).
+ /// He named a girl to mum (girlNamedToMum). Read by: PseudoEndings (pseudoKamori: mum's text on his phone).
     [[nodiscard]] bool namedAGirlToParents() const { return girlNamedToMum().hasValue(); }
-    /// He opened the room and told her about Vera (DoorTold, or through the door DoorSilent); «не твоё дело» = he told nothing.
-    /// Read by: EdgeEvening (edgeTaskManager), Race (awake).
-    [[nodiscard]] bool toldAboutVera() const { return !std::holds_alternative<DoorNotYours>(door); }
-    [[nodiscard]] bool veraShown() const { return std::holds_alternative<VeraShown>(vera); }
-    [[nodiscard]] bool meiTips() const { return meiAsk && std::holds_alternative<MeiTips>(*meiAsk); }
+ /// He opened the room and told her about Vera (DoorTold, or through the door DoorSilent); «не твоё дело» = he told nothing.
+ /// Read by: EdgeEvening (edgeTaskManager), Race (awake).
+    [[nodiscard]] bool toldAboutVera() const { return !std::holds_alternative<memory::locked::DoorNotYours>(door); }
+    [[nodiscard]] bool veraShown() const { return std::holds_alternative<memory::locked::VeraShown>(vera); }
+    [[nodiscard]] bool meiTips() const { return meiAsk && std::holds_alternative<second_week::MeiTips>(*meiAsk); }
     [[nodiscard]] bool meiGift() const { return meiAsk.hasValue(); }   // the parcel came right before her question (02_world/05_second_week/MeiGift.cpp)
-    [[nodiscard]] bool workshop() const { return saturday.hasValue(); }   // Ch4Result.workshop: he went in ch5
-    [[nodiscard]] bool yaraRight() const { return saturday && saturday->yara && std::holds_alternative<YaraRight>(*saturday->yara); }
+    [[nodiscard]] bool workshop() const { return saturday.hasValue(); }   // world::wedding::Result.workshop: he went in ch5
+    [[nodiscard]] bool yaraRight() const { return saturday && saturday->yara && std::holds_alternative<second_week::YaraRight>(*saturday->yara); }
 };
+}   // namespace story::world::care
 
-
-// He is out of the house without her: the paint shop circle, the second Saturday and the edge day all raise it (read in the hood / Moscow chapters)
-struct LeftKuniAtHome {
-    static constexpr Moment moment = Moment::PAPIK_LEFT_KUNI_AT_HOME_AT_LEAST_ONCE;
-};
-
-}   // namespace ch5
-
-/// 🌙 «честно» (03_memory/03_race/Race.cpp), Kuni's night (an `inv` namespace: story/tests/mechanics/PovTest.cpp): nitro_dev from the chats asks
+/// 🌙 «честно» (03_memory/03_race/Race.cpp), Kuni's night (her chapter: story/tests/mechanics/PovTest.cpp names the interludes hers): nitro_dev from the chats asks
 /// her to try his space racing game (kn::race).
-namespace invRace {
+// 03_memory/03_race
+namespace memory::race {
 
 // before nitro_dev: a kid from the chats wants a joke since 01:08
 struct JokeTold {};      // the cat joke
@@ -393,9 +409,8 @@ struct Laggy {   // «игра лагает» (only if it did: under kn::kart::L
     static constexpr Moment moment = Moment::KUNI_TRASHED_NITRO_RACE;
 };
 using Feedback = std::variant<Praised, Awesome, Trashed, Laggy>;
+}   // namespace story::memory::race
 
-}   // namespace invRace
 
-using Ch5Result = ch5::Result;
 
 }   // namespace story

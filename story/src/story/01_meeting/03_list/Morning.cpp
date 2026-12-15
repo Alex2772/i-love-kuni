@@ -61,16 +61,16 @@ Scene<> masterAnything() {
 }
 
 /// His thought at her «мой господин~»: what he answered her «я хочу остаться горничной» last night (ch1.maid, 01_rain/Morning.cpp).
-AStringView maidRecall(const ch1::Maid& maid) {
+AStringView maidRecall(const meeting::rain::Maid& maid) {
     return match(maid,
-                 [](ch1::MaidOk) { return AStringView("Я правда вчера это разрешил"); },
-                 [](ch1::MaidNot) { return AStringView("Я же вчера сказал: не горничной"); },
-                 [](ch1::MaidFree) { return AStringView("Я же сказал, ничего отрабатывать не надо"); });
+                 [](meeting::rain::MaidOk) { return AStringView("Я правда вчера это разрешил"); },
+                 [](meeting::rain::MaidNot) { return AStringView("Я же вчера сказал: не горничной"); },
+                 [](meeting::rain::MaidFree) { return AStringView("Я же сказал, ничего отрабатывать не надо"); });
 }
 
 }   // namespace
 
-Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result& inv1) {
+Scene<meeting::list::Master> ch2Morning(Ledger& L, const meeting::rain::Result& ch1, const meeting::interlude1::Result& inv1) {
     music("daily");
     page(Transition::FADE);   // time passes (w14: through the black)
     // his eyes first: he starts the morning as every morning, on his exchange, red (the seed of Mei's platform, author
@@ -90,14 +90,14 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
     co_await papik(Say { .text = "Горничная. В дверях. С подносом. Книксен.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.22f }, .width = 0.36f, .tailAt = Point { 0.5f, 0.3878f } });
     co_await papik(Say { .text = maidRecall(ch1.maid), .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.54f }, .join = true, .width = 0.4f, .noTail = true });   // wider and shorter: tall, it reached down beside his answer and that came first (layout pass 2)
 
-    auto master = co_await pick<ch2::Master>(L, {
-        { .text = "«не называй меня господином»", .pick = ch2::MasterStop {} },
-        { .text = "«ну… можно»", .pick = ch2::MasterOk {} },
-        { .text = "«называй как хочешь»", .pick = ch2::MasterAnything {} },
+    auto master = co_await pick<meeting::list::Master>(L, {
+        { .text = "«не называй меня господином»", .pick = meeting::list::MasterStop {} },
+        { .text = "«ну… можно»", .pick = meeting::list::MasterOk {} },
+        { .text = "«называй как хочешь»", .pick = meeting::list::MasterAnything {} },
     });
-    if (std::holds_alternative<ch2::MasterStop>(master)) co_await masterStop();
-    if (std::holds_alternative<ch2::MasterOk>(master)) co_await masterOk();
-    if (std::holds_alternative<ch2::MasterAnything>(master)) co_await masterAnything();
+    if (std::holds_alternative<meeting::list::MasterStop>(master)) co_await masterStop();
+    if (std::holds_alternative<meeting::list::MasterOk>(master)) co_await masterOk();
+    if (std::holds_alternative<meeting::list::MasterAnything>(master)) co_await masterAnything();
 
     // the first reaction to ■■■■: it sets the style of their game for the whole story
     auto reaction = co_await nameReaction(L);
@@ -148,16 +148,16 @@ Scene<ch2::Master> ch2Morning(Ledger& L, const Ch1Result& ch1, const Inv1Result&
 
 KN_SANDBOX(ch2_morning) {
     story::Ledger L;
-    co_await story::ch2Morning(L, story::Ch1Result {}, story::Inv1Result {});
+    co_await story::ch2Morning(L, story::meeting::rain::Result {}, story::meeting::interlude1::Result {});
 }
 
 // the same morning after «Ну давай.» / «Оставайся, но не горничной.» last night: his thought on her «мой господин~» (maidRecall)
 KN_SANDBOX(ch2_morning_maid_ok) {
     story::Ledger L;
-    co_await story::ch2Morning(L, story::Ch1Result { .maid = story::ch1::MaidOk {} }, story::Inv1Result {});
+    co_await story::ch2Morning(L, story::meeting::rain::Result { .maid = story::meeting::rain::MaidOk {} }, story::meeting::interlude1::Result {});
 }
 
 KN_SANDBOX(ch2_morning_maid_not) {
     story::Ledger L;
-    co_await story::ch2Morning(L, story::Ch1Result { .maid = story::ch1::MaidNot {} }, story::Inv1Result {});
+    co_await story::ch2Morning(L, story::meeting::rain::Result { .maid = story::meeting::rain::MaidNot {} }, story::meeting::interlude1::Result {});
 }

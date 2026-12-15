@@ -36,8 +36,17 @@ GAME_DIR = ROOT / "data" / "img"
 BASE_DIR = ROOT / "art" / "base"
 EXTRAS_DIR = ROOT / "extras" / "img"   # originals of the censored pictures (tools/art/split_extras.py)
 SPEC_DIR = ROOT / "art" / "spec"   # specs (prompts) of the game images: kept out of data/, which ships
-SDXL = Path.home() / ".claude" / "skills" / "sdxl" / "generate.py"
-OPENROUTER = Path.home() / ".claude" / "skills" / "openrouter-image" / "generate.py"
+SKILL_DIRS = [Path.home() / ".zcode" / "skills", Path.home() / ".claude" / "skills"]   # ZCode, Claude Code
+
+
+def skill(name):
+    """`generate.py` of a user-level skill (sdxl, openrouter-image): from the first skills folder that has it."""
+    found = [d / name / "generate.py" for d in SKILL_DIRS if (d / name / "generate.py").is_file()]
+    return found[0] if found else SKILL_DIRS[-1] / name / "generate.py"
+
+
+SDXL = skill("sdxl")
+OPENROUTER = skill("openrouter-image")
 ZIGZAG = ROOT / "tools" / "art" / "zigzag_split.py"   # `gen: split`: the zigzag tear between two pictures
 MUSIC_PY = ROOT / "tools" / "music" / ".venv" / "bin" / "python"   # the venv with numpy (merge_frame.py, zigzag_split.py)
 SDXL_NEGATIVE = "(text:2), (signature:2), raw photo"   # the default of the sdxl skill; `- negative:` adds to it

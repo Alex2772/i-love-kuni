@@ -27,8 +27,8 @@ namespace balance {
 
 /// Clicks a second: a human clicking hard by hand, and the autoclicker cheat («читериш?», achievements::CHEATIN). The same
 /// paces «одиночество» is tuned for (events/Ch7.h, ALONE_HONEST_CPS / ALONE_CHEAT_CPS).
-inline constexpr double HUMAN_CPS = story::ch7::ALONE_HONEST_CPS;
-inline constexpr double AUTOCLICKER_CPS = story::ch7::ALONE_CHEAT_CPS;
+inline constexpr double HUMAN_CPS = story::beforeparty::not_two_days::ALONE_HONEST_CPS;
+inline constexpr double AUTOCLICKER_CPS = story::beforeparty::not_two_days::ALONE_CHEAT_CPS;
 
 /// The intimate scenes of the romanceable girls, as the player sees them (a panel of the scene on a page).
 enum class Night {
@@ -52,6 +52,8 @@ inline constexpr AStringView ALONE = "одиночество";   // 05_beforepar
 
 /// The chapter card the search measures her self at (Playthrough::bondsAt).
 inline constexpr AStringView CABINET = "кабинет";
+/// The card of chapter 15 «Утро» (06_finale/03_morning/Chapter8.cpp); the 💀 morning has the same one (99_endings/skull/SkullMorning.cpp).
+inline constexpr AStringView MORNING = "Глава 15. Утро";
 
 /// A threshold check as the editor shows it under a page (KN_IF / KN_WHY on a threshold): which one, on which bond, the
 /// bond right before the check and the verdict.

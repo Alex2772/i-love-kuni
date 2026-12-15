@@ -65,7 +65,7 @@ Scene<> serve() {
 
 }   // namespace
 
-Scene<inv3::Freeze> inv3Centimetre(Ledger& L) {
+Scene<world::interlude3::Freeze> inv3Centimetre(Ledger& L) {
     music("tension");
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::interlude3::he_wakes, .focus = { 0.5f, 0.5f } });
@@ -98,17 +98,17 @@ Scene<inv3::Freeze> inv3Centimetre(Ledger& L) {
     // wave w3-C, п. 4: the cloud on his close-up read as his; Story.ThoughtIsNotOnSomeoneElsesFace)
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::interlude3::drop, .focus = { 0.25f, 0.55f }, .zoom = 2.0f });
     co_await kuni(Say { .text = "секунда. что делать?", .kind = BubbleKind::THOUGHT, .at = Point { 0.26f, 0.3f }, .tailAt = Point { 0.68f, 0.78f } });
-    auto freeze = co_await choose<inv3::Freeze>(L, {
-        { .text = "Отпустить провод", .pick = inv3::FreezeStill {} },
-        { .text = "Подразнить: дунуть ему в ухо", .pick = inv3::FreezeBlow {} },
-        { .text = "Остаться: коснуться пальцем его руки", .pick = inv3::FreezeTouch {} },
-        { .text = "«Чем я могу вам помочь?»", .pick = inv3::FreezeServe {}, .visible = L.bonds.kunisCharacterDevelopment <= Thresholds::serveMaxSelf },
+    auto freeze = co_await choose<world::interlude3::Freeze>(L, {
+        { .text = "Отпустить провод", .pick = world::interlude3::FreezeStill {} },
+        { .text = "Подразнить: дунуть ему в ухо", .pick = world::interlude3::FreezeBlow {} },
+        { .text = "Остаться: коснуться пальцем его руки", .pick = world::interlude3::FreezeTouch {} },
+        { .text = "«Чем я могу вам помочь?»", .pick = world::interlude3::FreezeServe {}, .visible = L.bonds.kunisCharacterDevelopment <= Thresholds::serveMaxSelf },
     });
     co_await match(freeze,
-                   [](inv3::FreezeStill) { return still(); },
-                   [](inv3::FreezeBlow) { return blow(); },
-                   [](inv3::FreezeTouch) { return touch(); },
-                   [](inv3::FreezeServe) { return serve(); });
+                   [](world::interlude3::FreezeStill) { return still(); },
+                   [](world::interlude3::FreezeBlow) { return blow(); },
+                   [](world::interlude3::FreezeTouch) { return touch(); },
+                   [](world::interlude3::FreezeServe) { return serve(); });
     co_return freeze;
 }
 

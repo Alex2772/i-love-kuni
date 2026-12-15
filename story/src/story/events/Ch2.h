@@ -10,7 +10,8 @@
 
 namespace story {
 
-namespace ch2 {
+// 01_meeting/03_list
+namespace meeting::list {
 
 // 2.1 «Господин»
 struct MasterStop {};   // «не называй меня господином» → she finds ■■■■
@@ -60,6 +61,15 @@ struct EarScratch {
 };
 using Ear = std::variant<EarScratch, EarTease, EarBack>;
 
+// 2.2 «Ира»: the photo of his sister at the hood on his phone (recalled in chapter 3: Later.cpp, and in chapter 11)
+struct ShowedSisterAndHood {
+    static constexpr Moment moment = Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD;
+};
+}   // namespace story::meeting::list
+
+// 01_meeting/04_dare
+namespace meeting::dare {
+
 // 2.6 «Поцелуй любого» (the truth-or-dare deck). Kuni's proposal with Varya's ring always follows.
 struct DareKuni {   // a kiss on the top of her head
     static constexpr bool flirt = true;
@@ -90,30 +100,28 @@ struct NoteBarsuk {
     static constexpr Note note = Note::BARSUK_FRIDAYS;
 };
 using NoteChoice = std::variant<NoteTea, NotePurr, NoteVarya, NoteBarsuk>;
+}   // namespace story::meeting::dare
+
+// 01_meeting/03_list (continued)
+namespace meeting::list {
 
 struct Result {
     Master master;
     Jabs jabs;
     List list;
     Ear ear;
-    Dare dare;
-    NoteChoice note;
+    dare::Dare dare;
+    dare::NoteChoice note;
 
     [[nodiscard]] bool listAdmitted() const { return std::holds_alternative<ListAdmitted>(list); }
     [[nodiscard]] bool listScore9() const { return std::holds_alternative<ListScore9>(list); }
-    [[nodiscard]] bool kissedKuni() const { return std::holds_alternative<DareKuni>(dare); }
-    [[nodiscard]] bool saidLonely() const { return std::holds_alternative<DareRefuse>(dare); }
+    [[nodiscard]] bool kissedKuni() const { return std::holds_alternative<dare::DareKuni>(dare); }
+    [[nodiscard]] bool saidLonely() const { return std::holds_alternative<dare::DareRefuse>(dare); }
 };
+}   // namespace story::meeting::list
 
-
-// 2.2 «Ира»: the photo of his sister at the hood on his phone (recalled in chapter 3: Later.cpp, and in chapter 11)
-struct ShowedSisterAndHood {
-    static constexpr Moment moment = Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD;
-};
-
-}   // namespace ch2
-
-namespace ch3 {
+// 01_meeting/05_chats
+namespace meeting::chats {
 
 // 3.1 «Через плечо»
 struct PeekAsk {
@@ -129,7 +137,7 @@ struct PeekLeave {
 };
 using Peek = std::variant<PeekAsk, PeekSpy, PeekLeave>;
 
-// 3.2 «Позязя»: branches by Inv1Result.pubert. Only `gave_in` is a choice (scold / silent / excused).
+// 3.2 «Позязя»: branches by meeting::interlude1::Result.pubert. Only `gave_in` is a choice (scold / silent / excused).
 struct PubertClean {   // she said «нет»: «нормально»
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
@@ -225,7 +233,6 @@ struct Result {
     [[nodiscard]] bool excused() const { return std::holds_alternative<PubertExcused>(pubert); }
 };
 
-
 // 3.x «Совет»: the night laughter on one note (recalled in chapter 11: Remember.cpp)
 struct LaughedTogether {
     static constexpr Moment moment = Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER;
@@ -235,12 +242,12 @@ struct LaughedTogether {
 struct FlouryPalm {
     static constexpr Moment moment = Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK;
 };
+}   // namespace story::meeting::chats
 
-}   // namespace ch3
+// 01_meeting/06_interlude2
+namespace meeting::interlude2 {
 
-namespace inv2 {
-
-// II.1 the mirror: her answer to the Assistant follows Ch3Result.advice, no choice.
+// II.1 the mirror: her answer to the Assistant follows meeting::chats::Result.advice, no choice.
 // Grey alternatives are the Assistant's templates: shown first, `grey = true`, counted in templateCount.
 
 // II.2 `ege`
@@ -276,7 +283,7 @@ struct TicTacToeWon {   // more games won than lost (kn::ttt::Outcome::KUNI_WON)
 inline constexpr unsigned TIC_TAC_TOE_GAMES = 3;
 
 // II.5 «Подсмотреть» (only if he writes with Nika)
-struct SpyNotThere {};   // Ch3Result.nika = none: he watches Izya, no choice
+struct SpyNotThere {};   // meeting::chats::Result.nika = none: he watches Izya, no choice
 struct SpySaw {          // «ахаха ты дебил» — «сама такая» (→ ch4 «у вас с Никой уже свадьба»)
     static constexpr Delta delta { .kunisCharacterDevelopment = -1 };
 };
@@ -339,11 +346,8 @@ struct Result {
     [[nodiscard]] bool sawNikaChat() const { return std::holds_alternative<SpySaw>(spy); }
     [[nodiscard]] bool assistantHeavy() const { return templateCount >= Thresholds::assistantHeavy; }
 };
+}   // namespace story::meeting::interlude2
 
-}   // namespace inv2
 
-using Ch2Result = ch2::Result;
-using Ch3Result = ch3::Result;
-using Inv2Result = inv2::Result;
 
 }   // namespace story

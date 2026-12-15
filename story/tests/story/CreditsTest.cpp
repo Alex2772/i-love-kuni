@@ -25,9 +25,8 @@ bool from(const kn::Bubble& b, std::string_view file) { return std::string_view(
 const std::set<AString>& realEndings() {
     static const std::set<AString> titles = [] {
         std::set<AString> t;
-        for (auto id : { story::EndingId::SKULL, story::EndingId::DELTA, story::EndingId::ONE_PERCENT, story::EndingId::BABY,
-                         story::EndingId::JUMP_NIKA, story::EndingId::JUMP_YARA, story::EndingId::PAW, story::EndingId::KAMORI,
-                         story::EndingId::BAN }) {
+        for (auto id : { story::EndingId::SKULL, story::EndingId::DELTA, story::EndingId::ONE_PERCENT, story::EndingId::BABY, story::EndingId::FAR,
+                         story::EndingId::JUMP_NIKA, story::EndingId::JUMP_YARA, story::EndingId::PAW, story::EndingId::KAMORI, story::EndingId::BAN }) {
             if (auto e = story::endingArgs(id); !e.pseudo) t.insert(e.title);
         }
         return t;

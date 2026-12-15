@@ -6,11 +6,11 @@
 #include "story/02_world/02_workshop/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
-Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen& seen) {
+Scene<world::interlude3::ReadNika> inv3Notes(Ledger& L, const world::wedding::Result& ch4, world::interlude3::NotesSeen& seen) {
     page();
     panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::interlude3::carpet_steps, .focus = { 0.5f, 0.6f } });
     // «подвох второй» goes on from «подвох первый» of the page before: it is read first, top right (w27 p47)
@@ -28,15 +28,15 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     if (about >= Thresholds::notesKind) {
         lines = { "не любит, когда её называют кисой (врёт)", "чай: две ложки, НЕ размешивать" };
         if (L.moments.has(Moment::KUNI_PURRED_ON_PAPIKS_LAP)) lines.push_back("мурчит, когда сушишь волосы");
-        seen = inv3::NotesKind {};
+        seen = world::interlude3::NotesKind {};
     } else if (about == 1) {
         // the note of the day he stayed home has no car (02_world/02_workshop/Note.cpp)
         lines = { L.notes.has(Note::KUNI_HOME_DAY) ? "целый день дома, и ей не скучно" : "спит у меня на коленях в машине" };
-        seen = inv3::NotesOne {};
+        seen = world::interlude3::NotesOne {};
     } else {
         lines = { "Ника: научрук Савельев. ненавидит" };
         if (ch4.workshop()) lines.push_back("Яра: шлем, синий металлик");   // he never met her at home
-        seen = inv3::NotesNone {};
+        seen = world::interlude3::NotesNone {};
     }
     if (ch4.list14()) lines.push_back("14. настоящая");
     // the note he wrote tonight, as he wrote it (Note.cpp: the same heading, the same line; reader wave w5-C: p26
@@ -44,8 +44,8 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     screen(sc::note("про Куню · 4", lines));
     co_await narrate("Его заметки. Она читает медленно. Как письмо.", Point { 0.8441f, 0.0721f });
     L.apply(seen);
-    if (std::holds_alternative<inv3::NotesOne>(seen)) co_await narrate("Одна строчка. Она перечитывает её пять раз.", Point { 0.57f, 0.11f }, 0.23f);   // narrower: the English one was a strip (w20 c)   // a column left of «Его заметки», not a strip (w13 c)
-    else if (std::holds_alternative<inv3::NotesNone>(seen)) co_await narrate("О ней ничего. Ни слова.");
+    if (std::holds_alternative<world::interlude3::NotesOne>(seen)) co_await narrate("Одна строчка. Она перечитывает её пять раз.", Point { 0.57f, 0.11f }, 0.23f);   // narrower: the English one was a strip (w20 c)   // a column left of «Его заметки», not a strip (w13 c)
+    else if (std::holds_alternative<world::interlude3::NotesNone>(seen)) co_await narrate("О ней ничего. Ни слова.");
     // else co_await narrate("Он записывал, как она пьёт чай. Пока она не видела.", Point { 0.5591f, 0.1f });   // its top level with «Его заметки», not above it: it was read first (layout pass 1); a bit lower: the 6-line English box crossed the frame top (layout pass 2)
     if (ch4.list14()) {
         co_await narrate("И в самом низу, поверх списка из тринадцати пунктов, дописано от руки: «14. настоящая».", Point { 0.265f, 0.14f });   // the third on the top row, leftmost (layout pass 1)
@@ -60,11 +60,11 @@ Scene<inv3::ReadNika> inv3Notes(Ledger& L, const Ch4Result& ch4, inv3::NotesSeen
     // the close-up on the message under her finger (on the window it showed no phone at all)
     panel({ .rect = { 0, 0.35f, 1, 0.65f }, .bg = img::interlude3::phone_air, .focus = { 0.5193f, 0.3207f }, .zoom = 3.5995f, .ignoreValidationErrors = true });   // the zoom: checked by the author (2026-11-30)
     screen(Screen { .kind = ScreenKind::PHONE, .title = "03:31", .notifications = { { "nika", "спишь? я тоже нет" } } });
-    auto read = co_await choose<inv3::ReadNika>(L, {
-        { .text = "Прочитать", .pick = inv3::NikaRead {} },
-        { .text = "Не трогать", .pick = inv3::NikaLeave {} },
+    auto read = co_await choose<world::interlude3::ReadNika>(L, {
+        { .text = "Прочитать", .pick = world::interlude3::NikaRead {} },
+        { .text = "Не трогать", .pick = world::interlude3::NikaLeave {} },
     });
-    if (std::holds_alternative<inv3::NikaRead>(read)) {
+    if (std::holds_alternative<world::interlude3::NikaRead>(read)) {
         // «прочитано» is shown on the screen, not only told (reader wave w7-C: both frames showed the same unread message)
         screen(Screen { .kind = ScreenKind::PHONE, .title = "03:31", .notifications = { { "nika", "спишь? я тоже нет" }, { "", "прочитано" } } });
         co_await sfx("тык", Point { 0.55f, 0.8873f });   // her invisible finger is heard (reader wave w8-C)   // higher: its feet were cut by the page bottom (layout pass 3)
@@ -95,12 +95,12 @@ KN_SANDBOX(inv3_notes) {
     story::Ledger L;
     L.notes.add(story::Note::KUNI_TEA);
     L.notes.add(story::Note::KUNI_CAR_LAP);
-    story::inv3::NotesSeen seen;
-    co_await story::inv3Notes(L, story::Ch4Result { .notReal = story::ch4::NotRealList14 {} }, seen);
+    story::world::interlude3::NotesSeen seen;
+    co_await story::inv3Notes(L, story::world::wedding::Result { .notReal = story::world::workshop::NotRealList14 {} }, seen);
 }
 
 KN_SANDBOX(inv3_notes_none) {
     story::Ledger L;
-    story::inv3::NotesSeen seen;
-    co_await story::inv3Notes(L, story::Ch4Result {}, seen);
+    story::world::interlude3::NotesSeen seen;
+    co_await story::inv3Notes(L, story::world::wedding::Result {}, seen);
 }

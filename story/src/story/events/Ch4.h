@@ -9,7 +9,8 @@
 
 namespace story {
 
-namespace ch4 {
+// 02_world/01_wedding
+namespace world::wedding {
 
 // 4.1 «Созвон с Мэй»: she insists on a call («хочу услышать твой голос»). Nothing about her is false-looking: warm,
 // attentive, remembers what he said. She is the «best IRL option», so the call is a gift, not a threat.
@@ -22,7 +23,7 @@ struct MeiVoice {   // «давай без камеры» — she doesn't mind, 
 struct MeiLater {   // «потом» — she sulks a little, kindly
     static constexpr Delta delta { .papikBondToMei = -1 };
 };
-struct MeiNotOffered {};   // Ch3Result.meiBlocked: no call
+struct MeiNotOffered {};   // meeting::chats::Result.meiBlocked: no call
 using Mei = std::variant<MeiVideo, MeiVoice, MeiLater, MeiNotOffered>;
 
 // 4.2 «Единственный вариант»
@@ -32,7 +33,7 @@ struct OnlyYes {  // «да.(canon)
 struct OnlySadly {   // «да. (к сожалению)»
     static constexpr Delta delta { .papikBondToKuni = +1 };
 };
-struct OnlyNika {   // «нет, ещё есть Ника» (only if Ch3Result.nika ≠ none)
+struct OnlyNika {   // «нет, ещё есть Ника» (only if meeting::chats::Result.nika ≠ none)
     static constexpr auto remembers = &kuni;
     static constexpr Delta delta { .papikBondToKuni = -1 };
 };
@@ -46,12 +47,12 @@ struct HomeGymClaim {
     static constexpr Moment moment = Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM;
 };
 
-/// 4.3, not a choice: Ch3Result.nika = none → Barsuk forwards her comment under Izya, she writes first.
+/// 4.3, not a choice: meeting::chats::Result.nika = none → Barsuk forwards her comment under Izya, she writes first.
 struct BarsukForwards {
     static constexpr Delta delta { .papikBondToNika = +1 };
 };
 
-// 4.3 «Ника жалуется» (if Ch3Result.nika = none, Barsuk forwards her comment first and nika starts at 1)
+// 4.3 «Ника жалуется» (if meeting::chats::Result.nika = none, Barsuk forwards her comment first and nika starts at 1)
 struct NikaHeard {   // «это пиздец» and just listen
     static constexpr Delta delta { .papikBondToNika = +2 };
 };
@@ -61,8 +62,12 @@ struct NikaWhy {   // «а зачем ты мне это рассказывае�
     static constexpr Delta delta { .papikBondToNika = -1 };
 };
 using NikaCall = std::variant<NikaHeard, NikaAdvice, NikaWhy>;
+}   // namespace story::world::wedding
 
-/// 4.5, not a choice: Ch2Result.listAdmitted → he runs Yara through the 13 points, she fails, «…и чё».
+// 02_world/02_workshop
+namespace world::workshop {
+
+/// 4.5, not a choice: meeting::list::Result.listAdmitted → he runs Yara through the 13 points, she fails, «…и чё».
 struct ListFails {
     static constexpr Delta delta { .papikBondToYara = +1 };
 };
@@ -196,37 +201,41 @@ struct LazinessBeaten {   // he is out of the door: and the stronger for it (Str
 struct LazinessWon {      // «…а, ну его»: AirbrushStay after all, and worse than saying so at breakfast (−1 in all with the +1)
     static constexpr Delta delta { .papikOpenToWorld = -2 };
 };
+}   // namespace story::world::workshop
+
+// 02_world/01_wedding (continued)
+namespace world::wedding {
 
 struct Result {
     Mei mei;
     OnlyOption onlyOption;
     NikaCall nikaCall;
-    Airbrush airbrush;
-    Evening evening;
-    NotReal notReal;
-    NoteChoice note;
+    workshop::Airbrush airbrush;
+    workshop::Evening evening;
+    workshop::NotReal notReal;
+    workshop::NoteChoice note;
 
     [[nodiscard]] bool meiCalled() const { return !std::holds_alternative<MeiNotOffered>(mei); }
     [[nodiscard]] bool meiSawFace() const { return std::holds_alternative<MeiVideo>(mei); }
     [[nodiscard]] bool nikaHeard() const { return std::holds_alternative<NikaHeard>(nikaCall); }
     /// He went to the workshop: Irina's circle, the hood and Yara exist on this route.
-    [[nodiscard]] bool workshop() const { return std::holds_alternative<AirbrushGo>(airbrush); }
-    [[nodiscard]] bool yaraHelmet() const { return went([](const AirbrushGo& go) { return std::holds_alternative<YaraHelmet>(go.yara); }); }
-    [[nodiscard]] bool irinaSawLap() const { return went([](const AirbrushGo& go) { return std::holds_alternative<LapStay>(go.lap); }); }
-    [[nodiscard]] bool paintedKamori() const { return std::holds_alternative<EveningPortrait>(evening); }
-    [[nodiscard]] bool list14() const { return std::holds_alternative<NotRealList14>(notReal); }
+    [[nodiscard]] bool workshop() const { return std::holds_alternative<workshop::AirbrushGo>(airbrush); }
+    [[nodiscard]] bool yaraHelmet() const { return went([](const workshop::AirbrushGo& go) { return std::holds_alternative<workshop::YaraHelmet>(go.yara); }); }
+    [[nodiscard]] bool irinaSawLap() const { return went([](const workshop::AirbrushGo& go) { return std::holds_alternative<workshop::LapStay>(go.lap); }); }
+    [[nodiscard]] bool paintedKamori() const { return std::holds_alternative<workshop::EveningPortrait>(evening); }
+    [[nodiscard]] bool list14() const { return std::holds_alternative<workshop::NotRealList14>(notReal); }
 
 private:
     template <typename F>
     [[nodiscard]] bool went(F&& f) const {
-        const auto* go = std::get_if<AirbrushGo>(&airbrush);
+        const auto* go = std::get_if<workshop::AirbrushGo>(&airbrush);
         return go && f(*go);
     }
 };
+}   // namespace story::world::wedding
 
-}   // namespace ch4
-
-namespace inv3 {
+// 02_world/03_interlude3
+namespace world::interlude3 {
 
 // А. «Оракул»: write «жаль не настоящая» into the diary or not
 struct PhraseWrote {
@@ -246,7 +255,7 @@ struct NotesNone {   // «у Ники есть научрук. у Яры ест�
     static constexpr Delta delta { .kunisCharacterDevelopment = -1 };
 };
 using NotesSeen = std::variant<NotesKind, NotesOne, NotesNone>;
-// …if Ch4Result.list14 she also reads «14. настоящая»: kuni −1 (apply by hand).
+// …if world::wedding::Result.list14 she also reads «14. настоящая»: kuni −1 (apply by hand).
 
 // Б.4 Nika's unread «спишь? я тоже нет»
 struct NikaLeave {};
@@ -275,17 +284,15 @@ struct Result {
     NotesSeen notesSeen;
     ReadNika readNika;
     Freeze freeze;
-    // The choker («застегнуть ей самому / отдать в руки») is the morning of chapter 5: Ch5Result.choker.
+    // The choker («застегнуть ей самому / отдать в руки») is the morning of chapter 5: world::care::Result.choker.
 
     [[nodiscard]] bool wrotePhrase() const { return std::holds_alternative<PhraseWrote>(phrase); }
     [[nodiscard]] bool readNikaMessage() const { return std::holds_alternative<NikaRead>(readNika); }
     [[nodiscard]] bool touched() const { return std::holds_alternative<FreezeTouch>(freeze); }
     [[nodiscard]] bool served() const { return std::holds_alternative<FreezeServe>(freeze); }
 };
+}   // namespace story::world::interlude3
 
-}   // namespace inv3
 
-using Ch4Result = ch4::Result;
-using Inv3Result = inv3::Result;
 
 }   // namespace story

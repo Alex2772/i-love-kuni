@@ -25,7 +25,7 @@ constexpr Rect HOZYAINU { 0.475f, 0.528f, 0.04f, 0.05f };   // (the English «th
 
 }   // namespace
 
-Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
+Scene<meeting::interlude1::Entry> inv1Diary(Ledger& L, const meeting::rain::Result& ch1) {
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.6f }, .bg = img::interlude1::diary, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     music("night_kuni");
@@ -50,17 +50,17 @@ Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::interlude1::diary, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });
     co_await narrate("Одну вещь. Какую?", Point { 0.1218f, 0.0932f });
 
-    auto diary = co_await choose<inv1::Entry>(L, {
-        { .text = "Про имя", .pick = inv1::DiaryName {} },
-        { .text = "Про него", .pick = inv1::DiaryHim {} },
-        { .text = "Про Оракула", .pick = inv1::DiaryOracle {} },
+    auto diary = co_await choose<meeting::interlude1::Entry>(L, {
+        { .text = "Про имя", .pick = meeting::interlude1::DiaryName {} },
+        { .text = "Про него", .pick = meeting::interlude1::DiaryHim {} },
+        { .text = "Про Оракула", .pick = meeting::interlude1::DiaryOracle {} },
     });
 
     sound("page");
     // the page itself, close: her entry has to be read, and on the zoomed desk it was small (QA w3/w4 №3)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude1::diary_page, .focus = { 0.42f, 0.45f } });
     co_await match(diary,
-        [&](inv1::DiaryName) -> Scene<> {
+        [&](meeting::interlude1::DiaryName) -> Scene<> {
             if (ch1.proposedOtherName()) {
                 screen(entry({ "меня зовут Куни.", "я сама так решила.", "он хотел Кнопку. ха." }));
             } else {
@@ -68,15 +68,15 @@ Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
             }
             co_return;
         },
-        [&](inv1::DiaryHim) -> Scene<> {
-            if (std::holds_alternative<ch1::ApproachShirt>(ch1.approach)) {
+        [&](meeting::interlude1::DiaryHim) -> Scene<> {
+            if (std::holds_alternative<meeting::rain::ApproachShirt>(ch1.approach)) {
                 screen(entry({ "он вышел под дождь без зонта.", "он отдал рубашку.", "он странный." }));
             } else {
                 screen(entry({ "он вышел под дождь без зонта.", "он странный." }));
             }
             co_return;
         },
-        [&](inv1::DiaryOracle) -> Scene<> {
+        [&](meeting::interlude1::DiaryOracle) -> Scene<> {
             screen(entry({ "sat.", "мне понравилось.", "никто не видел." }));
             co_return;
         });
@@ -88,5 +88,5 @@ Scene<inv1::Entry> inv1Diary(Ledger& L, const Ch1Result& ch1) {
 
 KN_SANDBOX(inv1_diary) {
     story::Ledger L;
-    co_await story::inv1Diary(L, story::Ch1Result {});
+    co_await story::inv1Diary(L, story::meeting::rain::Result {});
 }

@@ -1,5 +1,5 @@
 // 5.1 «Утро после невидимки» (04n Б.7): his shirt is gone, the uniform and the choker on the study chest by the window, Kuni in his
-// shirt in the kitchen. What she says depends on the night (Inv3Result.freeze). ⭐ the choker; the ■■■■ beat.
+// shirt in the kitchen. What she says depends on the night (story::world::interlude3::Result.freeze). ⭐ the choker; the ■■■■ beat.
 #include "Scenes.h"
 #include "story/02_world/04_care/Images.h"
 #include "story/01_meeting/05_chats/Images.h"
@@ -59,17 +59,17 @@ Scene<> nightServe() {
 }
 
 /// The night of «Невидимка» leaks into the breakfast talk.
-Scene<> afterTheNight(const inv3::Freeze& freeze) {
+Scene<> afterTheNight(const world::interlude3::Freeze& freeze) {
     return match(freeze,
-                 [](inv3::FreezeStill) { return nightStill(); },
-                 [](inv3::FreezeBlow) { return nightBlow(); },
-                 [](inv3::FreezeTouch) { return nightTouch(); },
-                 [](inv3::FreezeServe) { return nightServe(); });
+                 [](world::interlude3::FreezeStill) { return nightStill(); },
+                 [](world::interlude3::FreezeBlow) { return nightBlow(); },
+                 [](world::interlude3::FreezeTouch) { return nightTouch(); },
+                 [](world::interlude3::FreezeServe) { return nightServe(); });
 }
 
 }   // namespace
 
-Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
+Scene<world::care::Choker> ch5Morning(Ledger& L, const world::interlude3::Result& inv3) {
     music("daily");
     page(Transition::FADE);   // time passes (w14: through the black)
     // the pile lies where she undressed, at the study door (inv3 Potion), not inside: the study is empty (author 2026-11-15)
@@ -110,7 +110,7 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
 
     page();
     // «Кот на подоконнике… поворачивает голову»: the cat is the punchline, so he is in the frame
-    const bool cat = std::holds_alternative<inv3::FreezeBlow>(inv3.freeze);
+    const bool cat = std::holds_alternative<world::interlude3::FreezeBlow>(inv3.freeze);
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = cat ? img::care::kitchen_shirt_cat : img::care::kitchen_shirt, .focus = { 0.55f, 0.42f },
             .zoom = cat ? 1.3f : 1.7f });
     co_await afterTheNight(inv3.freeze);
@@ -121,13 +121,13 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
     co_await narrate("Он достаёт из кармана её чокер.", Point { 0.83f, 0.72f }, 0.27f);   // a column, not a strip (w17 c)
     co_await kuni(Say { .text = "…это моё", .at = Point { 0.15f, 0.775f }, .width = 0.175f, .tailAt = Point { 0.25f, 0.5125f } });
 
-    auto choker = co_await choose<ch5::Choker>(L, {
-        { .text = "Застегнуть ей самому", .pick = ch5::ChokerByHim {} },
-        { .text = "Отдать в руки", .pick = ch5::ChokerToHer {} },
+    auto choker = co_await choose<world::care::Choker>(L, {
+        { .text = "Застегнуть ей самому", .pick = world::care::ChokerByHim {} },
+        { .text = "Отдать в руки", .pick = world::care::ChokerToHer {} },
     });
 
     page();
-    if (std::holds_alternative<ch5::ChokerByHim>(choker)) {
+    if (std::holds_alternative<world::care::ChokerByHim>(choker)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::care::choker_neck, .focus = { 0.5f, 0.5f } });
         music("tender");
         co_await papik(Say { .text = "Волосы подними", .at = Point { 0.825f, 0.15f }, .tailAt = Point { 0.95f, 0.2625f } });
@@ -184,10 +184,10 @@ Scene<ch5::Choker> ch5Morning(Ledger& L, const Inv3Result& inv3) {
 
 KN_SANDBOX(ch5_morning) {
     story::Ledger L;
-    co_await story::ch5Morning(L, story::Inv3Result { .freeze = story::inv3::FreezeTouch {} });
+    co_await story::ch5Morning(L, story::world::interlude3::Result { .freeze = story::world::interlude3::FreezeTouch {} });
 }
 
 KN_SANDBOX(ch5_morning_serve) {
     story::Ledger L;
-    co_await story::ch5Morning(L, story::Inv3Result { .freeze = story::inv3::FreezeServe {} });
+    co_await story::ch5Morning(L, story::world::interlude3::Result { .freeze = story::world::interlude3::FreezeServe {} });
 }

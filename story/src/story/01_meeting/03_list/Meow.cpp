@@ -8,7 +8,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
+Scene<meeting::list::Ear> ch2Meow(Ledger& L, const meeting::rain::Result& ch1) {
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0.4f, 0, 0.6f, 0.34f }, .bg = img::list::cs_corner, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });
@@ -37,21 +37,21 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
     co_await narrate("Тёплое. Чуть дрожит, когда на экране кто-то кричит.", Point { 0.85f, 0.267f }, 0.25f);
     co_await papik(Say { .text = "…так. И чё мне с этим делать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.55f }, .width = 0.225f, .tailAt = Point { 0.42f, 0.42f } });   // on the empty wall left of him: at the bottom right it lay on his shoulder (w18 b)
 
-    auto ear = co_await pick<ch2::Ear>(L, {
-        { .text = "(убрать руку на подлокотник)", .pick = ch2::EarBack {} },
-        { .text = "(щёлкнуть по уху)", .pick = ch2::EarTease {} },
-        { .text = "(почесать за ушком)", .pick = ch2::EarScratch {} },
+    auto ear = co_await pick<meeting::list::Ear>(L, {
+        { .text = "(убрать руку на подлокотник)", .pick = meeting::list::EarBack {} },
+        { .text = "(щёлкнуть по уху)", .pick = meeting::list::EarTease {} },
+        { .text = "(почесать за ушком)", .pick = meeting::list::EarScratch {} },
     });
 
     page();
-    if (std::holds_alternative<ch2::EarBack>(ear)) {
+    if (std::holds_alternative<meeting::list::EarBack>(ear)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::ear_turned, .focus = { 0.5f, 0.4f }, .zoom = 1.4f, .ignoreValidationErrors = true });
         // co_await narrate("Он убирает руку на подлокотник.");
         // co_await narrate("Ухо поворачивается следом. Как локатор.");
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::list::ear_turned, .focus = { 0.4f, 0.5f }, .zoom = 1.6f });
         co_await kuni(Say { .text = "…", .at = Point { 0.6f, 0.35f }, .tailAt = Point { 0.66f, 0.55f } });   // above her, off his face
         co_await narrate("Так и досматривает фильм. Ухом к нему.", Point { 0.18f, 0.42f });
-    } else if (std::holds_alternative<ch2::EarTease>(ear)) {
+    } else if (std::holds_alternative<meeting::list::EarTease>(ear)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::ear_flick, .focus = { 0.55f, 0.43f }, .zoom = 1.8f });   // lower than ear_scratch: her open mouth in the frame
         co_await sfx("щёлк", Point { 0.5f, 0.3f });
         co_await kuni(Say { .text = "ай!", .at = Point { 0.15f, 0.875f }, .tailAt = Point { 0.35f, 0.8125f } });   // low by her, off his face
@@ -91,6 +91,6 @@ Scene<ch2::Ear> ch2Meow(Ledger& L, const Ch1Result& ch1) {
 
 KN_SANDBOX(ch2_meow) {
     story::Ledger L;
-    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);   // Ch1Result {}: LapStay, the first purr
-    co_await story::ch2Meow(L, story::Ch1Result {});
+    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);   // story::meeting::rain::Result {}: LapStay, the first purr
+    co_await story::ch2Meow(L, story::meeting::rain::Result {});
 }

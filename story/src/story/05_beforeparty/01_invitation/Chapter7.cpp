@@ -86,9 +86,10 @@ Scene<> selfWarning(const Ledger& L) {
 
 }   // namespace
 
-Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4, const Ch5Result& ch5) {
+Scene<beforeparty::invitation::Result> chapter7(Ledger& L, const meeting::chats::Result& ch3, const world::wedding::Result& ch4,
+                                                const world::care::Result& ch5) {
     co_await chapter({ .title = "Глава 11. Прыгнуть ещё раз" });
-    Ch7Result r;
+    beforeparty::invitation::Result r;
 
     // 7.1 four couples and him: the invitation for a Friday two weeks ahead; the evening with the film, or the portrait loop
     // first (three in a row end in pseudoKamori, never back)
@@ -123,6 +124,6 @@ Scene<Ch7Result> chapter7(Ledger& L, const Ch3Result& ch3, const Ch4Result& ch4,
 
 KN_SANDBOX(ch7) {
     story::Ledger L;
-    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // Ch4Result {}: AirbrushGo
-    co_await story::chapter7(L, story::Ch3Result {}, story::Ch4Result {}, story::Ch5Result {});
+    L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // story::world::wedding::Result {}: AirbrushGo
+    co_await story::chapter7(L, story::meeting::chats::Result {}, story::world::wedding::Result {}, story::world::care::Result {});
 }

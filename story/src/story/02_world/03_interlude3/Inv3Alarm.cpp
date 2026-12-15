@@ -28,7 +28,7 @@ Screen alarm() {
 
 }   // namespace
 
-Scene<inv3::Phrase> inv3Alarm(Ledger& L) {
+Scene<world::interlude3::Phrase> inv3Alarm(Ledger& L) {
     music("night_kuni");
     // three pages of the same phone in her hands: the halves differ in height, the bigger frame on the beat of the page
     // (w8 leftovers: four equal two-strip pages in a row read as one still)
@@ -58,13 +58,13 @@ Scene<inv3::Phrase> inv3Alarm(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude3::kuni_phone, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });   // the tab «дневник · черновик» inside the low strip: the draft on the screen asks the choice
     screen(diary({ PHRASE }, true));
 
-    auto phrase = co_await choose<inv3::Phrase>(L, {
-        { .text = "Записать: «жаль не настоящая»", .pick = inv3::PhraseWrote {} },
-        { .text = "Стереть боль заранее", .pick = inv3::PhraseErased {} },
+    auto phrase = co_await choose<world::interlude3::Phrase>(L, {
+        { .text = "Записать: «жаль не настоящая»", .pick = world::interlude3::PhraseWrote {} },
+        { .text = "Стереть боль заранее", .pick = world::interlude3::PhraseErased {} },
     });
     sound("page");
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::interlude3::kuni_phone, .focus = { 0.43f, 0.41f }, .zoom = 1.8f });   // the tab «дневник» whole (it read «евник»)
-    if (std::holds_alternative<inv3::PhraseWrote>(phrase)) {
+    if (std::holds_alternative<world::interlude3::PhraseWrote>(phrase)) {
         screen(diary({ "он сказал: «жаль не настоящая»." }));
         co_await narrate("Записала. Что не записано, того не было.", Point { 0.16f, 0.12f });
     } else {

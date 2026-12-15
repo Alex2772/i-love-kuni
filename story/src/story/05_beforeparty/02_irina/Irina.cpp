@@ -46,7 +46,7 @@ Scene<> irinaDecides(Ledger& L) {
 
 }   // namespace
 
-Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
+Scene<beforeparty::irina::Hood> c7Irina(Ledger& L, const world::wedding::Result& ch4, bool quit) {
     music("daily");
     if (quit) co_await irinaDecides(L);   // the night before, shown; then the call, the next evening
     page(Transition::FADE);   // time passes (w14: through the black)
@@ -85,7 +85,7 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         // his question on his own face, read first on the right; her answer on hers (w3 I#5: over her head the tail of
         // «ну что, ушла?» pointed at Irina)
         panel({ .rect = { 0.6f, topH, 0.4f, midH }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f } });   // the line under his chin (FaceZoneTest)
-        // «ушла?» only if he told her to quit in ch6 («так уйди оттуда», ch4::IrinaLeave); otherwise he never spoke of it
+        // «ушла?» only if he told her to quit in ch6 («так уйди оттуда», world::workshop::IrinaLeave); otherwise he never spoke of it
         co_await papik(Say { .text = L.moments.has(Moment::PAPIK_TOLD_IRINA_TO_QUIT) ? "ну что, ушла?" : "как работа?", .at = Point { 0.62f, 0.9f }, .width = 0.7f, .tailAt = Point { 0.82f, 0.7f } });   // under his chin on the neck, off the fingers at it (w26 e)   // a little up, still under his chin: her answer on the left stood above it and was read first (w17 e)   // the question «я не ушла» answers (wave o)
         panel({ .rect = { 0, topH, 0.6f, midH }, .bg = img::irina::irina_call, .focus = { 0.3f, 0.38f }, .zoom = 2.f });
         // one joined chain under her face, the tail on the first only, to her mouth: two balloons with two tails overlapped
@@ -135,11 +135,11 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
         co_await papik(Say { .text = "Говорит «норм», когда не норм", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.5f }, .width = 0.28f, .tailAt = Point { 0.3168f, 0.7052f } });
         panel({ .rect = { 0, 0.26f, 1, 0.38f }, .bg = img::irina::irina_call, .focus = { 0.6f, 0.45f } });
         co_await narrate("Ирина ждёт. Сигарета в пальцах.", Point { 0.6f, 0.367f }, 0.26f);   // the setup of the choice on the call
-        auto norm = co_await choose<ch7::IrinaNorm>(L, {
-            { .text = "«это не норм, Ир»", .pick = ch7::IrinaNotNorm {} },
-            { .text = "(промолчать)", .pick = ch7::IrinaQuiet {} },
+        auto norm = co_await choose<beforeparty::irina::IrinaNorm>(L, {
+            { .text = "«это не норм, Ир»", .pick = beforeparty::irina::IrinaNotNorm {} },
+            { .text = "(промолчать)", .pick = beforeparty::irina::IrinaQuiet {} },
         });
-        const bool answered = std::holds_alternative<ch7::IrinaNotNorm>(norm);
+        const bool answered = std::holds_alternative<beforeparty::irina::IrinaNotNorm>(norm);
         if (answered) {
             co_await papik(Say { .text = "это не норм, Ир.", .at = Point { 0.667f, 0.65f }, .tailAt = Point { 0.82f, 0.4f } });   // the tail up to him in the inset (w32 e p48)   // up, and her silence lower: level they read in either order (w17 e)   // from his self-view, not from her
             co_await narrate("Она долго молчит. Пепел растёт, она не затягивается.", Point { 0.25f, 0.93f });   // (w17 e)
@@ -184,11 +184,11 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
     co_await papik(Say { .text = "persona.md. Сорок версий. Стираю и пишу заново.", .kind = BubbleKind::THOUGHT, .at = Point { 0.82f, 0.18f }, .width = 0.3f, .tailAt = Point { 0.6264f, 0.224f } });   // her question lands on the prologue; narrower: it ran off the page right (layout pass 2)
     co_await papik(Say { .text = "Докрасим — и повода ходить не будет", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.28f }, .width = 0.28f, .tailAt = Point { 0.38f, 0.25f } });   // up left on the window: low right it lay on his fingers at the chin (w20 e)
    // (w17 e)   // (layout pass 3: lower, off the first cloud) whose fear (i1); in from the page edge (layout pass 2)
-    auto hood = co_await choose<ch7::Hood>(L, {
-        { .text = "«давай докрасим. а по субботам — просто так»", .pick = ch7::HoodPaint {} },
-        { .text = "«ещё месяц»", .pick = ch7::HoodMonth {} },
+    auto hood = co_await choose<beforeparty::irina::Hood>(L, {
+        { .text = "«давай докрасим. а по субботам — просто так»", .pick = beforeparty::irina::HoodPaint {} },
+        { .text = "«ещё месяц»", .pick = beforeparty::irina::HoodMonth {} },
     });
-    if (std::holds_alternative<ch7::HoodPaint>(hood)) {
+    if (std::holds_alternative<beforeparty::irina::HoodPaint>(hood)) {
         // clearly under his fear, said aloud after it (full-w5-I2 p15: level with the cloud, read in either order)
         co_await papik(Say { .text = "давай докрасим. а по субботам — просто так.", .at = Point { 0.16f, 0.8f }, .width = 0.3f, .tailAt = Point { 0.2759f, 0.6314f } });   // the tail up to his jaw over the knuckles: aimed right it pointed at the hand at his chin (w28 e p51)   // (w17 e)   // lower and wider: its top level with the cloud «Докрасим…» it answers, it read first (w16 e)
         panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::irina::irina_call_smile, .focus = { 0.36f, 0.35f }, .zoom = 2.f });   // her first smile of the call, not the third page of its frame
@@ -209,19 +209,19 @@ Scene<ch7::Hood> c7Irina(Ledger& L, const Ch4Result& ch4, bool quit) {
 KN_SANDBOX(c7_irina) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // AirbrushGo
-    co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapStay {} } }, true);
+    co_await story::c7Irina(L, story::world::wedding::Result { .airbrush = story::world::workshop::AirbrushGo { .lap = story::world::workshop::LapStay {} } }, true);
 }
 
 KN_SANDBOX(c7_irina_stay) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // AirbrushGo
-    co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapBack {} } }, false);
+    co_await story::c7Irina(L, story::world::wedding::Result { .airbrush = story::world::workshop::AirbrushGo { .lap = story::world::workshop::LapBack {} } }, false);
 }
 
 // she stayed, but he had told her «так уйди оттуда» in ch6: his «ну что, ушла?»
 KN_SANDBOX(c7_irina_stay_told) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);   // AirbrushGo
-    L.apply(story::ch4::IrinaLeave {});
-    co_await story::c7Irina(L, story::Ch4Result { .airbrush = story::ch4::AirbrushGo { .lap = story::ch4::LapBack {} } }, false);
+    L.apply(story::world::workshop::IrinaLeave {});
+    co_await story::c7Irina(L, story::world::wedding::Result { .airbrush = story::world::workshop::AirbrushGo { .lap = story::world::workshop::LapBack {} } }, false);
 }

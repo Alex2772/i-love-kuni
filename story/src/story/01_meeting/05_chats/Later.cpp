@@ -8,7 +8,7 @@
 #include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 

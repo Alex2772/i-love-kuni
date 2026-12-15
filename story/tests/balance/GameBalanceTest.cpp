@@ -42,7 +42,7 @@ namespace {
 constexpr double AIMED_DEVIATION = 0.05;
 
 /// Every bond to Yara «одиночество» may meet: its HP grows with it up to the clamp.
-constexpr auto EVERY_YARA_BOND = std::views::iota(0, story::ch7::yaraBondMaxAtAlone + 1);
+constexpr auto EVERY_YARA_BOND = std::views::iota(0, story::beforeparty::not_two_days::yaraBondMaxAtAlone + 1);
 
 /// «одиночество» (05_beforeparty/10_not_two_days/MoscowRelocation.cpp) as a ledger meets it: after the airbrush or at
 /// home, at a Yara bond.
@@ -54,7 +54,7 @@ kn::clicks::Foe alone(AloneAt args) {
     story::Ledger L;
     if (args.afterAirbrush) L.moments.add(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
     L.bonds.papikBondToYara = args.yaraBond;
-    return story::ch7::aloneFoe(L);
+    return story::beforeparty::not_two_days::aloneFoe(L);
 }
 
 bool afterAirbrush(const Playthrough& p) { return p.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH); }
@@ -76,7 +76,8 @@ AOptional<int> cpsToBeatAlone(const Playthrough& p) {
     return int(std::ceil(f->cpsNeeded()));
 }
 
-/// «Утро» (06_finale/03_morning/Quiet.cpp) showed her own look: the short skirt, the top that bares her belly, no bra.
+/// «Утро» (06_finale/03_morning/Quiet.cpp) showed her own look: the short skirt, the top that bares her belly, no bra. The
+/// marker of the road to 🐾 (events/Ch7.h showsHerOwnLook): exactly the playthroughs that end in 🐾.
 bool showedHerOwnLook(const Playthrough& p) { return p.has(Moment::KUNI_SHOWED_HER_OWN_LOOK); }
 
 /// The option with this text was taken somewhere in the playthrough.
@@ -86,7 +87,6 @@ Predicate took(AStringView text) {
     };
 }
 const auto askedYara = took("(позвать Яру)");                                   // 06_finale/01_friday/Friday.cpp
-const auto saidHeLikesNika = took("«она мне нравится. по-настоящему»");         // PartyYara.cpp moscow(): Yara steps back
 const auto askedYaraHome = took("«…поедешь ко мне?»");                           // PartyYara.cpp leave()
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -108,18 +108,28 @@ AOptional<int> flirtsAtNightDoor(const Playthrough& p) {
     return p.atNightDoor->flirts;
 }
 
-// «переезд» and «одиночество» (05_beforeparty/10_not_two_days/MoscowRelocation.cpp): the ticket is «в бой» after the first
-// and a win of the second
+// «переезд» and «одиночество» (06_finale/03_morning/MoveFight.cpp, the Saturday after the party): the ticket is «в бой»
+// after the first and a win of the second
 bool beatMove(const Playthrough& p) { return p.fight("переезд") && p.fight("переезд")->won(); }
 bool foughtOnAfterMove(const Playthrough& p) { return p.fight("переезд")->outcome == kn::clicks::Outcome::FIGHT_ON; }
 bool beatAlone(const Playthrough& p) { return metAlone(p) && wonAlone(p); }
 
-// ch8::resolveEnding (events/Ch7.h) for «я тебя вижу» → 🐾, on the ledger as the playthrough ended
-bool cameToMorning(const Playthrough& p) { return bool(p.check("confidentLookSelf")); }   // «Утро» (Quiet.cpp) checks her look first
+// finale_act::morning::resolveEnding (events/Ch7.h) for «я тебя вижу» → 🐾, on the ledger as the playthrough ended
+/// Came to chapter 15 «Утро»: its card was met, and it was not the 💀 morning behind the same card (99_endings/skull/SkullMorning.cpp).
+bool cameToMorning(const Playthrough& p) {
+    const bool card = std::ranges::any_of(p.chapters, [](const ChapterCard& c) { return c.title.contains(MORNING); });
+    return card && !p.endedIn(EndingId::SKULL);
+}
 bool noWayOut(const Playthrough& p) { return !boughtTicket(p) && !p.has(Moment::PAPIK_AND_YARA_WENT_HOME); }   // else «мне надо идти» only (Final.cpp)
 bool closeAtTheEnd(const Playthrough& p) { return p.ledger.bonds.papikBondToKuni >= Thresholds::pawKuni; }
 bool noDaughterAtTheEnd(const Playthrough& p) { return p.ledger.bonds.papikPerceivesKuniAsDaughter <= Thresholds::pawDaughterMax; }
 bool herselfAtTheEnd(const Playthrough& p) { return p.ledger.bonds.kunisCharacterDevelopment >= Thresholds::pawSelf; }
+/// The Friday he took her to, his deed of 🐾 (the author, 2026-12-12): beforeparty::invitation::Result::kuniAtParty(), which
+/// the ledger does not carry, so the playthrough's own choice says it (Friday.cpp, the option text)
+bool partyWithKuni(const Playthrough& p) {
+    const auto texts = p.choiceTexts();
+    return std::ranges::find(texts, "«пошли вместе»") != texts.end();
+}
 
 /// The Yara road up to her call, gate by gate.
 AVector<Gate> yaraCallGates() {
@@ -145,21 +155,14 @@ TEST(GameBalance, XXX) {
     // design: impossible by an honest hand, possible by beating «одиночество» after the airbrush with the autoclicker.
     // 1. impossible without cheating. By structure: Yara's night needs her call, and she is met only at the airbrush
     //    workshop; after the airbrush «одиночество» wants ~31+ clicks a second (static_asserts in events/Ch7.h), so an honest
-    //    hand never buys the ticket to Nika with Yara on the road. The other road to Nika's night is the 💀 exit (her self
-    //    ≤ Thresholds::skullSelf at the Friday, no grief over her), and after Yara's night it is OPEN: ROUTE_THREE_NIGHTS_HONEST_SKULL.
+    //    hand never buys the ticket to Nika with Yara on the road. The 💀 exit to Nika's night (her self at the floor after the
+    //    Friday) is gone (owner, 2026-12-14: after the crisis she never dies), so this is the only road.
     const auto honest = measure({ .clickerCps = HUMAN_CPS, .outcome = sawThreeNights });
     EXPECT_EQ(honest.percent(), 0.0);
     const auto yaraNights = measure({ .clickerCps = HUMAN_CPS, .outcome = saw(Night::YARA) });
     EXPECT_TRUE(std::ranges::all_of(yaraNights.routes, afterAirbrush)) << "an honest Yara night without the airbrush: the structural argument above no longer holds";
     const auto ticketsAfterAirbrush = measure({ .clickerCps = HUMAN_CPS, .outcome = ticketAfterAirbrush });
     EXPECT_EQ(ticketsAfterAirbrush.count, 0u) << "an honest hand bought the ticket after the airbrush";
-    // the 💀 exit after Kuni's and Yara's nights goes on to Nika's: an honest 3x, left to the owner
-    const auto skullExit = replay(ROUTE_THREE_NIGHTS_HONEST_SKULL, HUMAN_CPS);
-    EXPECT_FALSE(skullExit.diverged) << *skullExit.diverged;
-    EXPECT_FALSE(sawThreeNights(skullExit.playthrough))
-        << "RED ON PURPOSE: honest 3x through the 💀 exit after Yara's night (epilogueSkull → epilogueNikaCore); the owner "
-           "handles what happens after Kuni's death himself (2026-12-08). Route: ROUTE_THREE_NIGHTS_HONEST_SKULL, her self "
-        << skullExit.playthrough.ledger.bonds.kunisCharacterDevelopment;
     // the honest search's best: Kuni and Yara, never Nika on top
     const auto best = replay(ROUTE_TWO_NIGHTS_HONEST, HUMAN_CPS);
     EXPECT_FALSE(best.diverged) << *best.diverged;
@@ -191,10 +194,11 @@ TEST(GameBalance, XXX) {
 
     // 3. the price of the 3x (the owner): to sleep with three girls is immoral, and the player pays for it with her own
     //    look (the short skirt, the top that bares her belly, no bra). No playthrough with all three nights ever sees it at
-    //    «Утро». Not a hidden gate: the 3x road takes «давай» to Yara's gym (−1: her night needs it, gymWithYara), «позвать
-    //    Яру» (−2) and the one-way ticket (−3), his picks of another girl, each shown by her page at the mirror (ch7
-    //    KUNI_SELF_PRICE). Her self is at most 10 after her interludes, so at most 4 at «Утро»
-    //    (KN_BALANCE_SEARCH=threeNightsHighSelf KN_BALANCE_CPS=50 climbs to 4)
+    //    «Утро». Not a hidden gate, the rule itself (events/Ch7.h showsHerOwnLook, 2026-12-13): her own look is the marker
+    //    of the road to 🐾, and the 3x is not on it — the night with Yara or the one-way ticket, and he is going. Her self
+    //    pays too: the 3x road takes «давай» to Yara's gym (−1: her night needs it, gymWithYara), «позвать Яру» (−2) and the
+    //    ticket (−3), his picks of another girl, each shown by her page at the mirror (ch7 KUNI_SELF_PRICE), so her self is
+    //    at most 4 at «Утро» (KN_BALANCE_SEARCH=threeNightsHighSelf KN_BALANCE_CPS=50 climbs to 4)
     // (on the aimed players: the random sample has no 3x to ask)
     const auto ownLookWithThreeNights = measure(aimedPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
     EXPECT_EQ(ownLookWithThreeNights.count, 0u) << "a 3x playthrough saw her own look at «Утро»";
@@ -205,17 +209,15 @@ TEST(GameBalance, XXX) {
         { "ночь с Куни (гл. 10, nightOpens)", saw(Night::KUNI) },
         { "Яра позвонила (yaraCall)", passed(KN_THRESHOLD(yaraCall)) },
         { "«давай» в её качалку (PAPIK_SAID_YES_TO_YARAS_GYM: без неё нет её «поеду»)", wentToYarasGym },
-        { "билет к Нике: «одиночество» побеждено после аэрографа (PAPIK_BOUGHT_ONE_WAY_TICKET)", boughtTicket },
         { "ночь с Ярой (пятница, yaraGoesHome)", saw(Night::YARA) },
+        { "билет к Нике: «одиночество» побеждено после аэрографа, суббота после тусича (PAPIK_BOUGHT_ONE_WAY_TICKET)", boughtTicket },
         { "ночь с Никой (🪂 эпилог)", saw(Night::NIKA) },
     };
     EXPECT_EQ(funnel(gates, HUMAN_CPS).back(), honest.count);
     EXPECT_EQ(funnel(gates, AUTOCLICKER_CPS).back(), cheatShare.count);
+    // whatever her self on the 3x road: the ticket is bought, he is going, and the look is the marker of the road to 🐾
+    // (events/Ch7.h showsHerOwnLook; the rule itself is Thresholds.OwnLookIsThePawRoad)
     EXPECT_FALSE(showedHerOwnLook(cheat.playthrough));
-    // the bound itself: the most her interludes give, less the three picks every ticket 3x road takes (the 💀 3x has her self ≤ −5)
-    constexpr auto threeXPrice = story::ch7::GymYes::delta.kunisCharacterDevelopment + story::ch7::FridayYara::delta.kunisCharacterDevelopment +
-                                 story::ch7::OneWayTicket::delta.kunisCharacterDevelopment;
-    static_assert(10 + threeXPrice < Thresholds::confidentLookSelf, "the 3x road can reach «Утро» with her own look");
 
     report::section({
         .title = "3x: три ночи за одно прохождение",
@@ -241,20 +243,16 @@ TEST(GameBalance, XXX) {
             report::route("Маршрут 3x (автокликер)", cheat),
             report::route("Тот же маршрут честной рукой", byHand),
             report::route("Лучшее, что нашёл честный поиск", best),
-            report::note("Честный путь к ночи с Никой без билета — 💀-выход (её «я» ≤ −5 к пятнице, без горя по ней). После ночи "
-                         "с Ярой он ОТКРЫТ: 💀-утро ведёт в 🪂 Ника, это честные 3x. Что бывает после смерти Куни, автор решает сам "
-                         "(2026-12-08), до тех пор тест красный на маршруте ниже."),
-            report::route("Честные 3x через 💀 (ночь Куни, ночь Яры, 💀, ночь Ники)", skullExit),
             report::shares({ { .label = "свой образ Куни при трёх ночах (нацеленные игроки)", .share = ownLookWithThreeNights, .zero = report::ZeroByDesign {},
                                .who = "нацеленных с тремя ночами" } }),
             report::note("Цена 3x: переспать с тремя девушками аморально, и игрок платит за это её собственным образом "
                          "(короткая юбка, топик с открытым животом, без лифчика). Ни одно прохождение с тремя ночами не видит его "
-                         "на «Утре»: у нацеленных игроков с тремя ночами {} из {}, на маршруте 3x её «я» {} при пороге {}. "
-                         "Цена — её реакции: «давай» в качалку Яры −1 (без качалки нет ночи с Ярой), «позвать Яру» −2 и "
-                         "билет к Нике −3, каждый раз она у зеркала ищет проблему в себе. После интерлюдий её «я» не выше 10, значит, на «Утре» 3x не выше 4 "
-                         "(поиск KN_BALANCE_SEARCH=threeNightsHighSelf дошёл ровно до 4)."_format(
-                             ownLookWithThreeNights.count, ownLookWithThreeNights.of, cheat.playthrough.ledger.bonds.kunisCharacterDevelopment,
-                             Thresholds::confidentLookSelf)),
+                         "на «Утре»: у нацеленных игроков с тремя ночами {} из {}; на маршруте 3x её «я» {}. С 13.12.2026 её образ — "
+                         "маркер дороги к 🐾 «Не один» (числа и пятница «пошли вместе»), а 3x — не она: ночь с Ярой или билет к Нике, "
+                         "и он уезжает. Цена — её реакции: «давай» в качалку Яры −1 (без качалки нет ночи с Ярой), «позвать Яру» −2 и "
+                         "билет к Нике −3, каждый раз она у зеркала ищет проблему в себе; после интерлюдий её «я» не выше 10, на "
+                         "«Утре» 3x не выше 4 (поиск KN_BALANCE_SEARCH=threeNightsHighSelf дошёл ровно до 4)."_format(
+                             ownLookWithThreeNights.count, ownLookWithThreeNights.of, cheat.playthrough.ledger.bonds.kunisCharacterDevelopment)),
         },
     });
 }
@@ -265,7 +263,7 @@ TEST(GameBalance, AloneUnbeatableByHandAfterAirbrush) {
     // 1. by calculation: at every Yara bond the strongest hand of the workshop road (17) at 10 clicks a second does not beat
     //    it within its clock
     for (const int yara : EVERY_YARA_BOND) {
-        EXPECT_GT(kn::clicks::timeToWin(alone({ .afterAirbrush = true, .yaraBond = yara }), story::ch7::ALONE_STRENGTH_WORKSHOP_YARA, HUMAN_CPS),
+        EXPECT_GT(kn::clicks::timeToWin(alone({ .afterAirbrush = true, .yaraBond = yara }), story::beforeparty::not_two_days::ALONE_STRENGTH_WORKSHOP_YARA, HUMAN_CPS),
                   kn::clicks::TIME_LIMIT)
             << "Yara bond " << yara;
     }
@@ -308,7 +306,7 @@ TEST(GameBalance, AloneUnbeatableByHandAfterAirbrush) {
 TEST(GameBalance, AloneBeatableByHandAtHome) {
     // without the workshop «одиночество» is beaten by an honest hand at his real strength there (events/Ch7.h, rule 2)
     for (const int yara : EVERY_YARA_BOND) {
-        EXPECT_LE(kn::clicks::timeToWin(alone({ .afterAirbrush = false, .yaraBond = yara }), story::ch7::ALONE_STRENGTH_HOME, HUMAN_CPS), kn::clicks::TIME_LIMIT)
+        EXPECT_LE(kn::clicks::timeToWin(alone({ .afterAirbrush = false, .yaraBond = yara }), story::beforeparty::not_two_days::ALONE_STRENGTH_HOME, HUMAN_CPS), kn::clicks::TIME_LIMIT)
             << "Yara bond " << yara;
     }
     // in the sample: every home «одиночество» was beatable at 10 clicks a second, and some players bought the ticket
@@ -331,7 +329,7 @@ TEST(GameBalance, AloneBeatableByHandAtHome) {
 TEST(GameBalance, AloneBeatableByAutoclickerAtAnyYaraBond) {
     // the autoclicker beats the workshop's «одиночество» at every Yara bond, the weakest workshop hand included (rule 3)
     for (const int yara : EVERY_YARA_BOND) {
-        EXPECT_LE(kn::clicks::timeToWin(alone({ .afterAirbrush = true, .yaraBond = yara }), story::ch7::ALONE_STRENGTH_WORKSHOP, AUTOCLICKER_CPS), kn::clicks::TIME_LIMIT)
+        EXPECT_LE(kn::clicks::timeToWin(alone({ .afterAirbrush = true, .yaraBond = yara }), story::beforeparty::not_two_days::ALONE_STRENGTH_WORKSHOP, AUTOCLICKER_CPS), kn::clicks::TIME_LIMIT)
             << "Yara bond " << yara;
     }
     // on whole routes: the same fight beatable at 50 a second, at a cold Yara and at the warmest one
@@ -481,7 +479,6 @@ TEST(GameBalance, YaraNight) {
     EXPECT_THAT(night.percent(), AllOf(Ge(0.0), Le(0.05)));   // measured 0.005% (1 of 20000): it takes a whole warm road
     const auto amongCame = measure({ .outcome = saw(Night::YARA), .among = passed(KN_THRESHOLD(yaraInvite)) });
     auto gates = yaraInviteGates();
-    gates.push_back({ "на балконе не сказал «она мне нравится» про Нику", std::not_fn(saidHeLikesNika) });
     gates.push_back({ "«давай» в её качалку во вторник (PAPIK_SAID_YES_TO_YARAS_GYM)", wentToYarasGym });
     gates.push_back({ "«…поедешь ко мне?» у двери", askedYaraHome });
     gates.push_back({ "привязанность к Яре ≥ {} (yaraGoesHome)"_format(Thresholds::yaraGoesHome), passed(KN_THRESHOLD(yaraGoesHome)) });
@@ -594,13 +591,13 @@ TEST(GameBalance, EarlyBadEndings) {
             report::shares({ { "«Доброе утро»", skull }, { "«DELta»", delta }, { "её свой образ", ownLook } }),
             report::histogram({
                 .title = "Её «я» к концу прохождения",
-                .subtitle = "kunisCharacterDevelopment, все целые прохождения; линия — только одно условие своего образа, "
-                            "серые справа не дошли до «Утра» (воронка в «Роман с Куни»)",
+                .subtitle = "kunisCharacterDevelopment, все целые прохождения; линия — её «я» хватает для 🐾 (pawSelf), одно из "
+                            "условий её собственного образа, серые справа не дошли до «Утра» (воронка в «Роман с Куни»)",
                 .tile = { "её свой образ", ownLook },
                 .legend = { .yes = "свой образ был", .no = "не было" },
                 .value = [](const Playthrough& p) -> AOptional<int> { return p.ledger.bonds.kunisCharacterDevelopment; },
-                .marker = Thresholds::confidentLookSelf,
-                .markerLabel = "confidentLookSelf: свой образ",
+                .marker = Thresholds::pawSelf,
+                .markerLabel = "pawSelf: её «я» для 🐾",
             }),
             report::routes(delta, 1),
         },
@@ -629,41 +626,42 @@ TEST(GameBalance, EveryEndingReachableByHand) {
 }
 
 TEST(GameBalance, KuniRomance) {
-    // the true ending 🐾 «Не один» and her own look («Утро», self ≥ confidentLookSelf): the reward of the warm road with Kuni
+    // the true ending 🐾 «Не один», and her own look in «Утро»: the marker of the road to it (events/Ch7.h showsHerOwnLook)
     const auto paw = measure({ .outcome = endedIn(EndingId::PAW) });
-    EXPECT_THAT(paw.percent(), AllOf(Ge(6.0), Le(8.5)));   // measured 7.2%
+    // 7.2 % before the Friday was its deed too (2026-12-13): with the three numbers there, a random player picks «пошли вместе»
+    // out of the Friday's options in a third of the playthroughs (the last line of the funnel below)
+    EXPECT_THAT(paw.percent(), AllOf(Ge(1.8), Le(3.0)));   // measured 2.4 % (475 of 20000)
+    const auto far = measure({ .outcome = endedIn(EndingId::FAR) });   // «Издалека»: «я тебя вижу» short of 🐾 with no daughter in the way
+    EXPECT_THAT(far.percent(), AllOf(Ge(4.0), Le(6.5)));   // measured 5.3 % (1054 of 20000)
+    // her own look is the marker that he is doing everything right for 🐾 (the author, 2026-12-13): it shows exactly on the
+    // playthroughs that end there. It was a threshold of her own (self ≥ 5), seen by 11.6 % and kept by a fifth of them
     const auto ownLook = measure({ .outcome = showedHerOwnLook });
-    EXPECT_THAT(ownLook.percent(), AllOf(Ge(10.0), Le(13.0)));   // measured 11.6%
+    EXPECT_EQ(ownLook.count, paw.count) << "her own look was shown where the ending is not 🐾, or 🐾 came without it";
     const auto pawAfterNight = measure({ .outcome = endedIn(EndingId::PAW), .among = saw(Night::KUNI) });
-    // ch8::resolveEnding for «я тебя вижу», and «Утро»'s KN_WHY for the look, gate by gate
+    // finale_act::morning::resolveEnding for «я тебя вижу», gate by gate; with the last gate passed «я тебя вижу» is his only
+    // line at the clock, so the same gates are the gates of her own look
     const AVector<Gate> pawGates = {
         { "дошёл до «Утра» (гл. 15: не DELta, не 💀, не 💸)", cameToMorning },
         { "без билета к Нике и ночи с Ярой (иначе только «мне надо идти»)", noWayOut },
         { "связь с Куни ≥ {} (pawKuni)"_format(Thresholds::pawKuni), closeAtTheEnd },
         { "«дочка» ≤ {} (pawDaughterMax; так и «я тебя вижу» не зачёркнуто)"_format(Thresholds::pawDaughterMax), noDaughterAtTheEnd },
         { "её «я» ≥ {} (pawSelf)"_format(Thresholds::pawSelf), herselfAtTheEnd },
+        { "пятница «пошли вместе» (взял её с собой)", partyWithKuni },
     };
-    EXPECT_EQ(funnel(pawGates).back(), paw.count) << "the gates are no longer ch8::resolveEnding (events/Ch7.h)";
-    const AVector<Gate> lookGates = {
-        { "дошёл до «Утра» (гл. 15: не DELta, не 💀, не 💸)", cameToMorning },
-        { "её «я» ≥ {} (confidentLookSelf)"_format(Thresholds::confidentLookSelf), passed(KN_THRESHOLD(confidentLookSelf)) },
-    };
-    EXPECT_EQ(funnel(lookGates).back(), ownLook.count) << "the gates are no longer «Утро»'s (06_finale/03_morning/Quiet.cpp)";
+    const auto toPaw = funnel(pawGates);
+    EXPECT_EQ(toPaw.back(), paw.count) << "the gates are no longer finale_act::morning::resolveEnding (events/Ch7.h)";
 
     report::section({
         .title = "Роман с Куни",
-        .about = "🐾 «Не один» и её собственный образ в «Утре». Оба — несколько условий сразу, воронки ниже.",
+        .about = "🐾 «Не один» и её собственный образ в «Утре». Образ — визуальный маркер дороги к 🐾: с 13.12.2026 он "
+                 "показывается ровно тем прохождениям, что кончаются 🐾. Условия — в воронке ниже; кому не хватило пятницы "
+                 "«пошли вместе» (или связи, или её «я») — «Издалека».",
         .blocks = {
-            report::shares({ { "🐾 «Не один»", paw }, { "её свой образ", ownLook }, { "🐾 после ночи с ней", pawAfterNight } }),
-            report::funnel({ .title = "Воронка до 🐾", .gates = pawGates, .tile = { "🐾 «Не один»", paw } }),
-            report::funnel({ .title = "Воронка до её своего образа", .gates = lookGates, .tile = { "её свой образ", ownLook } }),
-            report::checkHistogram({
-                .threshold = KN_THRESHOLD(confidentLookSelf),
-                .title = "Её «я» в «Утре»",
-                .tile = { "её свой образ", ownLook },
-                .legend = { .yes = "свой образ был", .no = "не было" },
-                .missing = "не дошли до «Утра» (DELta, 💀, 💸 раньше)",
-            }),
+            report::shares({ { "🐾 «Не один»", paw }, { "«Издалека»", far }, { "её свой образ", ownLook }, { "🐾 после ночи с ней", pawAfterNight } }),
+            report::funnel({ .title = "Воронка до 🐾 — и до её собственного образа", .gates = pawGates, .tile = { "🐾 «Не один»", paw } }),
+            report::note("Её собственный образ (и музыка `swagger`) показывается в «Утре» ровно на тех прохождениях, где "
+                         "пройдены все строки воронки: {} из {} и там и там. Раньше это был отдельный порог её «я», его видели "
+                         "11.6 % игроков — и лишь около пятой части из них доходила до 🐾."_format(paw.count, paw.of)),
             report::routes(paw, 1),
         },
     });

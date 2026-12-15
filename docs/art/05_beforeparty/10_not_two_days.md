@@ -58,17 +58,18 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::K
 движок (`screen()` + `screenArea()` в сценарии).
 
 ### papik_bed_phone_draw
-7.7 Nika «ладно, я поняла»: the page repeated the Yara page (7.5) frame by frame, phone_hand + papik_face2_flat (full-w5-G p13/p16, both readers: «копипаста»). He reads her last message in bed in the dark. The first drawing put a watch on each wrist: the base of papik_bed_phone_irl.
+7.7 Nika «ладно, я поняла»: the page repeated the Yara page (7.5) frame by frame, phone_hand + papik_face2_flat (full-w5-G p13/p16, both readers: «копипаста»). He reads her last message in bed in the dark. The first drawing put a watch on each wrist: the base of papik_bed_phone_irl. **Redrawn 2026-12-14** (author: «чтобы окна не было», «слева рука задвоилась» — the old chain kept three arms): the bed and the room are taken from `docs/locations/apartment/bed.webp`, behind the pillow only the dark headboard and a plain wall, exactly two arms; the one watch, the iPhone 15 Pro and the chestnut hair of the old edits (`papik_bed_phone_watch` and the one after it) are in the prompt from the start. The first try is the picture (author: «нормально получилось с первого раза»); the same file is `papik_bed_phone_irl` in the game.
 - gen: ref, 1216x832
 - world: irl
-- refs: 05_beforeparty/02_irina/papik_face2_flat docs/characters/owner/papik-irl-out.png
-- prompt: {IRL7} Late night in his small dark flat, seen from above the bed: {PAPIK_IRL} (first and second images, the white tank top, a thin gold chain, no glasses) lies on his back on a crumpled bed, his head on the pillow, and holds his smartphone up above his face in both hands; we see the back of the phone, the cold blue screen glow lights his tired flat face from above, his thumb hovers over the screen and does not type. A heavy blank look, no smile. The room is dark, only city lights through the window. {HANDS} {NOTEXT} {IPHONE}
-- avoid: 0.02 0.02 0.40 0.30
-- papik: 0.50 0.55
+- refs: 05_beforeparty/02_irina/papik_face2_flat docs/characters/owner/papik-irl-out.png docs/locations/apartment/bed.webp docs/props/iphone/iphone-back.webp
+- prompt: {IRL7} Late at night in his small flat. The camera is above the head of the bed, looking down along his body towards his feet: {PAPIK_IRL} (first and second images; NO hoodie, the white tank top with bare arms, no glasses) lies on his back, seen from above: the top of his head on the pillow at the top of the picture, his face in the centre looking straight up at the phone, his shoulders and chest at the bottom of the picture, foreshortened. The bed is the bed of the third image (take ONLY the bed and the room from it, nobody from it): the same plain grey pillow under his head, the same crumpled grey-blue duvet, the same dark headboard and the same plain dark wall behind. He holds his smartphone up above his face in ONE hand, its back towards us, like the phone in the fourth image; the cold blue-white glow of its screen spills around the phone and lights his tired flat face from above. A heavy blank look, no smile. EXACTLY TWO ARMS, one on each side of the picture, and no other arm, elbow or hand anywhere: on the LEFT side of the picture exactly ONE arm, his right arm, rises from the bottom-left corner up to the phone, ONE thin gold bracelet on that wrist and NO watch, its hand grips the near edge of the phone; on the RIGHT side of the picture his left arm is bent and rests on the pillow beside his head, exactly ONE silver wristwatch on that wrist and NO bracelet, its relaxed hand loosely holds a fold of the duvet. The room is dark and quiet, lit like the third image (soft cold blue-grey darkness), and by the phone on his face: behind the pillow there is only the dark headboard and the plain dark wall. NO window, no curtains, no city lights, no cat, no second phone. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.40 0.21 0.22 0.42; 0.28 0.09 0.26 0.32
+- papik: 0.50 0.50
 - time: night
 
 ### papik_bed_phone_watch
-papik_bed_phone_draw with one watch: he wears the silver watch on his left wrist only. It drew a third arm: the base of papik_bed_phone_irl.
+papik_bed_phone_draw with one watch: he wears the silver watch on his left wrist only. It drew a third arm: the base of papik_bed_phone_irl. The drawing before the redraw of 2026-12-14, kept as history: nothing is made from it now.
+- frozen: the drawing before the redraw of 2026-12-14, kept as history (its source papik_bed_phone_draw is a new picture now)
 - gen: edit papik_bed_phone_draw
 - world: irl
 - prompt: {EDIT_STYLE} Change only his RIGHT wrist (the hand holding the phone, on the left side of the picture): REMOVE the silver wristwatch from it, there is only the thin gold bracelet on that wrist now, bare skin where the watch was. The silver watch on his other wrist (the right side of the picture) stays. Everything else stays exactly the same: his face, the phone, the bed, the pillow, the tank top, the chain, the dark room, the cold screen light. {HANDS} {NOTEXT} {IPHONE}
@@ -77,13 +78,14 @@ papik_bed_phone_draw with one watch: he wears the silver watch on his left wrist
 - time: night
 
 ### papik_bed_phone_irl
-papik_bed_phone_watch had three arms: a second left arm with a second gold bracelet lay along the pillow behind the hand holding the phone (reader review full-w6-G p16).
-- gen: edit papik_bed_phone_watch
+papik_bed_phone_watch had three arms: a second left arm with a second gold bracelet lay along the pillow behind the hand holding the phone (reader review full-w6-G p16). **Redrawn 2026-12-14** (author: «чтобы окна не было», «слева рука задвоилась»; the old edit from papik_bed_phone_watch never removed the arm, and the author's own retry of it in the redraw window drew it again): this is `papik_bed_phone_draw` after its redraw, its first try, put here as is — no window behind the pillow, two arms.
+- frozen: the author's pick of the papik_bed_phone_draw redraw (2026-12-14): the same file as the base, put in the game as is
+- gen: ref, 1216x832
 - world: irl
-- refs: docs/props/iphone/iphone-back.webp docs/characters/owner/papik-irl-full.png
-- prompt: {EDIT_STYLE} Remove one arm only: the extra bare arm that comes in from the left edge of the picture and lies bent along the pillow and the duvet behind the hand holding the phone, with its own thin gold bracelet at the wrist, must be gone completely; paint the grey pillow and the crumpled duvet there instead. He has exactly two arms: his right arm comes up from the bottom left of the picture and holds the phone above his face (one thin gold bracelet on that wrist), his left arm on the right side of the picture with the silver wristwatch rests by the pillow. ALSO two fixes. (1) The smartphone he holds up above his face: redraw it as a modern iPhone 15 Pro ({IPHONE}); its back faces us: a flat dark titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image (readers saw a one-lens phone); the same size, place and angle. (2) His hair is dark chestnut brown (the third image), not jet black: warm dark brown with lighter brown strands catching the screen glow. Everything else stays exactly the same: his face, both hands, the bed, the pillow, the tank top, the chain, the dark room, the cold screen light. {HANDS} {NOTEXT} {IPHONE}
-- avoid: 0.02 0.02 0.40 0.30
-- papik: 0.50 0.55
+- refs: 05_beforeparty/02_irina/papik_face2_flat docs/characters/owner/papik-irl-out.png docs/locations/apartment/bed.webp docs/props/iphone/iphone-back.webp
+- prompt: {IRL7} Late at night in his small flat. The camera is above the head of the bed, looking down along his body towards his feet: {PAPIK_IRL} (first and second images; NO hoodie, the white tank top with bare arms, no glasses) lies on his back, seen from above: the top of his head on the pillow at the top of the picture, his face in the centre looking straight up at the phone, his shoulders and chest at the bottom of the picture, foreshortened. The bed is the bed of the third image (take ONLY the bed and the room from it, nobody from it): the same plain grey pillow under his head, the same crumpled grey-blue duvet, the same dark headboard and the same plain dark wall behind. He holds his smartphone up above his face in ONE hand, its back towards us, like the phone in the fourth image; the cold blue-white glow of its screen spills around the phone and lights his tired flat face from above. A heavy blank look, no smile. EXACTLY TWO ARMS, one on each side of the picture, and no other arm, elbow or hand anywhere: on the LEFT side of the picture exactly ONE arm, his right arm, rises from the bottom-left corner up to the phone, ONE thin gold bracelet on that wrist and NO watch, its hand grips the near edge of the phone; on the RIGHT side of the picture his left arm is bent and rests on the pillow beside his head, exactly ONE silver wristwatch on that wrist and NO bracelet, its relaxed hand loosely holds a fold of the duvet. The room is dark and quiet, lit like the third image (soft cold blue-grey darkness), and by the phone on his face: behind the pillow there is only the dark headboard and the plain dark wall. NO window, no curtains, no city lights, no cat, no second phone. {HANDS} {NOTEXT} {IPHONE}
+- avoid: 0.40 0.21 0.22 0.42; 0.28 0.09 0.26 0.32
+- papik: 0.50 0.50
 - time: night
 
 ## 7.7 the clickers of the move: «переезд» и «одиночество»
@@ -244,7 +246,7 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 Крупнее: она с телефоном у уха и две кружки на столе, её в руке и его напротив. Про кружки ни слова — кадр наводит, читатель понимает сам.
 - purpose: вторая кружка; конец разговора с мамой
 - phone: other
-- gen: closeup nika_kitchen_mum 0.22 0.42 0.48 0.30
+- gen: closeup nika_kitchen_mum 0.3305 0.6021 0.48 0.3
 - world: irl
 - prompt: only what is in the first image, nothing new: two mugs on a small kitchen table, the green mug with a chipped handle and the blue mug, the kettle behind, night window light.
 - time: night
@@ -272,6 +274,17 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - nika: 0.27 0.36
 - time: night
 
+### nika_kitchen_never
+После «не сейчас» Ника опускает взгляд, сутулится и прячет рот в рукаве. На щеках ещё румянец.
+- purpose: смущение остаётся, пока до неё доходит отказ
+- phone: other
+- gen: edit nika_kitchen_said
+- world: irl
+- refs: docs/characters/nika/nika-face.png
+- prompt: Edit the first image as the next manga panel, matching its exact camera, blue night lighting and cel shading. Nika is alone in the same kitchen. She has just heard a quiet rejection. She lowers her eyes and slightly hunches, with a hurt expression and inner brows gently raised. Retain the blush and keep her hoodie sleeve near her lips. Keep identity, headphones, laptop, empty stool, and space in upper right. No tears, no text.
+- nika: 0.27 0.38
+- time: night
+
 ### nika_kitchen_reply
 Её сторона после его «взял»: она в той же кухне читает сообщение, телефон в обеих руках у лица, улыбается во весь рот,
 глаза блестят, колени подтянуты на табуретку.
@@ -284,7 +297,7 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - nika: 0.27 0.38
 - time: night
 
-### bed_sit_cat
+### bed_sit_cat_e1
 После билета (реакция): он сел на край кровати в тёмной комнате, телефон светится в руках на коленях, кот запрыгнул
 рядом и смотрит на него. Та же кровать и окно, что на `papik_bed_phone_irl`.
 - purpose: билет куплен; осознаёт; кот — что он оставляет и что заберёт
@@ -295,6 +308,16 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - has: cat
 - papik: 0.50 0.22
 - time: night
+
+### bed_sit_cat
+Быстрая правка (2026-12-11): remove the window and шторы on background. adjust lighting accordingly. remove the pillow to the right.
+- purpose: билет куплен; осознаёт; кот — что он оставляет и что заберёт
+- world: irl
+- has: cat
+- papik: 0.50 0.22
+- time: night
+- gen: edit bed_sit_cat_e1
+- prompt: {QUICK_EDIT} remove the window and шторы on background. adjust lighting accordingly. remove the pillow to the right.
 
 ### cat_look
 Кот смотрит на него снизу: «кота — с собой».
@@ -307,7 +330,7 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 
 ## После билета: зеркало коридора (её мир)
 
-Цена билета «в один конец» (ch7::OneWayTicket, конец `tellKuniMove` в MoscowRelocation.cpp): он собран, звонок кончился,
+Цена билета «в один конец» (beforeparty::not_two_days::OneWayTicket, конец `tellKuniMove` в MoscowRelocation.cpp): он собран, звонок кончился,
 Куня одна у зеркала коридора (`01_meeting/02_interlude1/mirror_late`) в особняке, который скоро опустеет. Её мысли:
 «С ней он «дышит». А со мной что — задыхается?» → «Я что, душила его всё это время?» (рука на собственном чокере).
 Одета по канону, SFW.
@@ -321,7 +344,7 @@ papik_bed_phone_watch had three arms: a second left arm with a second gold brace
 - world: house
 - refs: 01_meeting/02_interlude1/mirror_late docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
 - prompt: {STYLE} The same upper corridor and the same tall gilded mirror on the right wall as the first image at night, moonlight from the window at the end, the corridor behind her long, empty and darker than before. {KUNI} (as in the second image, third for the face; black maid dress with SHORT PUFFED BLACK SLEEVES with a white frill, bare forearms, no cuffs, white frilled apron, maid headband, black stockings, barefoot) stands in front of the mirror hugging her own elbows, shoulders up, seen over her shoulder so that her reflected face is clearly visible; in the reflection her eyes are lowered, her cat ears flat, her tail hanging straight down. Behind her in the mirror the empty corridor. Nobody else, no cat. {HANDS} {NOTEXT}
-- purpose: цена билета (ch7::OneWayTicket): «С ней он «дышит». А со мной что — задыхается?»
+- purpose: цена билета (beforeparty::not_two_days::OneWayTicket): «С ней он «дышит». А со мной что — задыхается?»
 - time: night
 
 ### nt_k_mirror_pink

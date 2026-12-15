@@ -1,8 +1,14 @@
-// Whose fields a pick may move (docs/MECHANICS.md §3 «Чьи это поля»). Chapters 1–8 are Papik's POV, interludes
-// inv1–inv5 are Kuni's. Nobody may win the romance from the wrong side: a pick of Kuni never moves papikBondToKuni or
+// Whose fields a pick may move (docs/MECHANICS.md §3 «Чьи это поля»). His chapters are Papik's POV, the interludes are
+// Kuni's. Nobody may win the romance from the wrong side: a pick of Kuni never moves papikBondToKuni or
 // daughter, a pick of Papik never moves self. Reads the sources as text, so every event is covered, walked or not.
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <array>
+#include <algorithm>
+#include <array>
+#include <algorithm>
+#include <array>
 #include <filesystem>
 #include <fstream>
 #include <regex>
@@ -30,24 +36,31 @@ std::vector<std::string> linesOf(const fs::path& p) {
     return r;
 }
 
-bool isKuniNamespace(const std::string& ns) { return ns.rfind("inv", 0) == 0; }
+/// The interludes are her chapters (docs/MECHANICS.md §1). A namespace of events/ChN.h is `act::chapter`, the folder of
+/// its events without the numbers (story/src/story/README.md «Неймспейс = папка»).
+bool isKuniNamespace(const std::string& ns) {
+    static constexpr std::array KUNIS_CHAPTERS = { "interlude1", "interlude2", "interlude3", "race", "cabinet" };
+    const auto chapter = ns.substr(ns.rfind("::") + 2);
+    return std::ranges::find(KUNIS_CHAPTERS, chapter) != KUNIS_CHAPTERS.end();
+}
 
 /// Kuni's events the author let move Papik's field on purpose (2026-11-25): the tea she makes for him in II.5 is a
 /// deed, not an answer, and he answers it «спасибо, Кунь <3» or a dry «спасибо.». Nothing else, ever.
-const std::set<std::string> KUNI_DEEDS_FOR_PAPIK = { "inv2::TeaRight", "inv2::TeaWrong" };
+const std::set<std::string> KUNI_DEEDS_FOR_PAPIK = { "meeting::interlude2::TeaRight", "meeting::interlude2::TeaWrong" };
 
 /// Papik's picks the owner let move her self on purpose (2026-12-08, «xxx»): each time he picks another girl over her she
 /// looks for the fault in herself, «любой человек на её месте снизит уверенность в себе, причём довольно сильно». It is the
-/// price of the 3x (her own look at «Утро»), and every one of them is shown by a page of hers (ch7 KUNI_SELF_PRICE in
+/// price of the 3x (her own look at «Утро»), and every one of them is shown by a page of hers (KUNI_SELF_PRICE, above the chapters of `beforeparty` in
 /// events/Ch7.h). Nothing else, ever.
-const std::set<std::string> PAPIK_PICKS_THAT_HURT_HER_SELF = { "ch7::GymYes", "ch7::FridayYara", "ch7::OneWayTicket" };
+const std::set<std::string> PAPIK_PICKS_THAT_HURT_HER_SELF = { "beforeparty::homebody::GymYes", "finale_act::friday::FridayYara", "beforeparty::not_two_days::OneWayTicket" };
 
 }   // namespace
 
-/// Typed events: `static constexpr Delta delta { ... }` inside `namespace invN` is Kuni's, inside `namespace chN` Papik's.
+/// Typed events: `static constexpr Delta delta { ... }` inside a chapter of the interludes (`meeting::interlude2`) is
+/// Kuni's, inside any other `act::chapter` Papik's.
 TEST(Pov, EventDeltasMoveOnlyTheFieldsOfTheirOwnPov) {
     const auto root = repoRoot();
-    const std::regex nsRe(R"(^namespace (\w+) \{)");
+    const std::regex nsRe(R"(^namespace ((?:\w+::)*\w+) \{)");
     const std::regex structRe(R"(^struct (\w+))");
     for (const auto& e : fs::directory_iterator(root / "story" / "src" / "story" / "events")) {
         if (e.path().extension() != ".h") continue;
@@ -55,7 +68,7 @@ TEST(Pov, EventDeltasMoveOnlyTheFieldsOfTheirOwnPov) {
         const auto lines = linesOf(e.path());
         for (size_t i = 0; i < lines.size(); ++i) {
             std::smatch m;
-            if (std::regex_search(lines[i], m, nsRe) && m[1] != "story") ns = m[1];
+            if (std::regex_search(lines[i], m, nsRe) && m[1].str().rfind("story", 0) != 0) ns = m[1];
             if (std::regex_search(lines[i], m, structRe)) cur = m[1];
             if (ns.empty() || lines[i].find("Delta delta") == std::string::npos) continue;
             const bool kuni = isKuniNamespace(ns);

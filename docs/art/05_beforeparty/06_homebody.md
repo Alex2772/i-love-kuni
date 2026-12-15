@@ -12,6 +12,7 @@
 - define STYLE: The same anime manga art style as the reference images: clean confident line art, soft painterly colouring, detailed background, cinematic lighting.
 - define PAPIK_IRL: the young man from the reference (real-life version): slim, dark chestnut-brown hair with an undercut (shaved left side) and a fringe swept to the right, brown eyes, dark circles under the eyes, white tank top, grey home sweatpants, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
 - define PAPIK_OUT: the young man from the reference (real-life version, going out; NO glasses): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie worn open over a white tank top, dark grey jeans, black sneakers, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
+- define PAPIK_HOODIE: the young man from the reference (real-life version, at home, dressed to go out half way): slim, younger and more tired than a model, pale skin, dark chestnut-brown hair with an undercut (shaved left side) and a messy fringe swept to the right, brown eyes, dark circles under the eyes, a black zip hoodie worn open over a white tank top, grey home sweatpants, barefoot, a thin gold chain necklace without pendant, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
 - define IRLFACE: he must be recognisably the same man as the IRL references (full figure and face): a young, pale, slightly boyish face with a soft jaw, tired droopy half-lidded DARK BROWN eyes with dark circles under them, straight dark eyebrows, DARK chestnut-brown hair (dark, not reddish, not light brown, not ginger): his LEFT side of the head is shaved short in an undercut, the long top is swept across his forehead to his RIGHT in a messy fringe falling over his right eyebrow (he faces the viewer, so the SHAVED side is on the RIGHT side of the picture and the fringe hangs on the LEFT side of the picture, exactly as on the face reference; do not mirror it); a thin gold chain necklace on his neck over the white tank top, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist
 - define DREAMFACE: he must be recognisably the same man as the dream references (full figure and face): a handsome, slightly older and sharper face than a boy, warm tanned skin, an angular jaw and high cheekbones, thick straight dark eyebrows, narrow confident DARK BROWN eyes with a faint knowing smirk in them; dark chestnut-brown hair: his LEFT side of the head shaved short in an undercut, the longer top swept to his RIGHT into a fringe over his right brow (he faces the viewer, so the SHAVED side is on the RIGHT side of the picture and the fringe hangs on the LEFT side of the picture, exactly as on the face reference; do not mirror it); a black shirt slightly unbuttoned with the sleeves rolled up to the elbows, a thin gold chain on his neck, a silver wristwatch on his LEFT wrist, a thin gold bracelet on his RIGHT wrist, black trousers
 - define BARSUK: Barsuk, exactly the man of the Barsuk reference images: a big broad slightly chubby kind man of about 25, short dark hair with a single grey-white streak at the front like a badger, short full dark beard, cheerful teasing grin with eyes crinkled from laughing; red and black flannel shirt open over a dark t-shirt, dark jeans, brown boots, plain gold wedding ring on his right ring finger
@@ -289,7 +290,7 @@
 - refs: docs/characters/owner/papik.png docs/characters/owner/papik-irl-full.png
 - world: irl
 - time: evening
-- prompt: only what is in the first image, nothing new. {IRLFACE}. The same young man in the white tank top sitting in the same blue gaming chair in the golden evening light, the headset around his neck, framed from the waist up, holding his phone in both hands in front of his chest and looking down at its screen with a soft, tired, fond little smile, eyes open and warm. The window with the golden light behind him on the left; the monitor on the right stays blank and dark grey exactly as in the first image, no code, no windows on it. Hair sides exactly as in the first image, do NOT mirror them: on the LEFT side of the picture his hair is LONG, the thick fringe hangs down over that temple and eyebrow, and there is NO shaved patch on that side at all; the short shaved undercut is only on the RIGHT side of the picture, above his ear on that side. The gold bracelet on the wrist on the left side of the picture, the silver watch on the wrist on the right side of the picture. {IPHONE}; the screen faces him, we see the back of the phone. {HANDS} {NOTEXT}
+- prompt: same but open mouth
 - shows: он смотрит в телефон, мягкая улыбка
 - avoid: 0.37 0.14 0.30 0.29
 - papik: 0.52 0.28
@@ -366,6 +367,226 @@
 - phone: other
 - screen: 0.386 0.207 0.23 0.54
 
+## «Дикий искин» (вт вечер, прихожая → комната)
+
+После `door_phone` (худи уже на нём): «а куда же я без Куни пойду?» — он ведёт Барсука к комнате и показывает стол, на
+котором живёт Куня; смеётся как псих, Барсук выдаёт «блядь…» (owner, 2026-12-13). Цепочка от `home_phone_on`: каждая
+панель от предыдущей. Один и тот же человек — `{PAPIK_HOODIE}`.
+
+### hall_two
+Прихожая: он с телефоном в худи, смущённо-гордая ухмылка; слева открытая входная дверь, в ней Барсук, бровь поднята.
+- purpose: «а куда же я без Куни пойду?» — «а эта ваша… Куни с нами в одной комнате?»
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: door_barsuk docs/characters/barsuk/barsuk-face.png docs/characters/barsuk/barsuk-walk.png docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} The same small hallway as in the first image, the same ceiling light, wallpaper and floor, in the evening. On the left {PAPIK_HOODIE} (first image for the clothes and the hair, fourth for the face) stands where he stands in the first image, his phone ({IPHONE}) held at his chest, turned half towards the viewer with an embarrassed, proud smirk. On the right the front door stands wide open, as in the second image, and in the doorway, on the dim stairwell landing, stands {BARSUK} a laptop bag on a strap over his shoulder, one eyebrow raised, a slow teasing half-smile, looking at him. Exactly two people. No cat. {HANDS} {NOTEXT}
+- shows: он с телефоном, ухмылка; Барсук в открытой входной двери, бровь поднята
+- avoid: 0.70 0.16 0.11 0.23; 0.25 0.16 0.105 0.17
+- papik: 0.75 0.285
+- barsuk: 0.305 0.245
+
+### hall_come
+Он просиял, уже поворачивается к двери комнаты, манит: «пойдём покажу».
+- purpose: «да! пойдём покажу» — ведёт Барсука в комнату
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: hall_two docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} A closer shot in the same lit hallway as the first image. Camera looks toward the person to the left. door frame, black hall of his flat. Opened door at the right half. a moment later. {PAPIK_HOODIE} (first image for the clothes and the hair, second for the face) alone in the frame, on the left half of the picture, from the waist up, turned towards the viewer and already stepping back towards the open door right behind him at the left edge of the picture. His face has lit up: a wide delighted grin, bright eyes; his right arm is stretched out towards the viewer, palm up, «come with me». His left hand holds his phone ({IPHONE}) at his hip. On the left of the picture only the lit wallpaper of the hallway and the front door standing open onto the dim stairwell landing, as in the first image. Only him in the frame. {HANDS} {NOTEXT}
+- shows: он просиял, манит рукой, дверь комнаты с синим светом мониторов
+- avoid: 0.58 0.03 0.20 0.30
+- papik: 0.675 0.235
+
+### room_show_e1
+Его комната с порога: он стоит у стола, рукой показывает на мониторы; на переднем плане слева плечо и затылок Барсука.
+- purpose: «видишь комп стоит?» — стол, на котором живёт Куня
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: desk_doorbell home_phone_on docs/characters/barsuk/barsuk-back.png docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} The same small room, the same evening light and the same camera as in the first image: the window on the left wall with the dark blue evening sky and lit windows across, the dark desk with two monitors and the black PC tower with blue fans against the far wall, the desk lamp on, the bed on the right. The gaming chair stands empty, pushed aside. In the middle of the room, to the right of the chair, stands {PAPIK_HOODIE} (second image for the clothes and the hair, fourth for the face), seen from the knees up, turned three-quarters towards the viewer with a proud grin, his arm stretched out towards the monitors behind him. In the left foreground, close to the viewer and cut by the frame, the broad shoulder and the back of the head of {BARSUK} (third image), who has stopped in the doorway. Exactly two people. On the monitors: {BLANKSCREEN}. No cat. {HANDS} {NOTEXT}
+- shows: он стоит у стола и показывает на мониторы; Барсук на переднем плане со спины; пустое кресло
+- avoid: 0.02 0.06 0.25 0.41; 0.52 0.245 0.09 0.10
+- barsuk: 0.16 0.33
+- papik: 0.56 0.30
+
+### room_show
+Быстрая правка (2026-12-14): rotate the left person 180 deg, so his back is visible instead.
+- purpose: «видишь комп стоит?» — стол, на котором живёт Куня
+- world: irl
+- time: evening
+- shows: он стоит у стола и показывает на мониторы; Барсук на переднем плане со спины; пустое кресло
+- avoid: 0.02 0.06 0.25 0.41; 0.52 0.245 0.09 0.10
+- barsuk: 0.16 0.33
+- papik: 0.56 0.30
+- gen: edit room_show_e1
+- prompt: {QUICK_EDIT} rotate the left person 180 deg, so his back is visible instead.
+
+### comp_close
+Крупно его стол, никого в кадре: два монитора, системник с синими вентиляторами, лампа (экраны пустые — текст на них рисует движок).
+- purpose: стол, на котором живёт Куня: «вижу.»; позже на мониторе — список его проектов
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: room_show desk_doorbell
+- prompt: {IRL7} {KAWAII7} A close-up of the desk in the room of the first and the second image, in the same evening light, a step closer than there: nobody in the frame. The dark desk against the plain dark wall; on it the black keyboard and the mouse, a plain mug, the black PC tower with three round blue fans, the lit desk lamp and the two monitors — the big one on the right turned a little towards the viewer, the smaller one to the left of the tower; both screens: {BLANKSCREEN}. At the left edge the back of the empty blue gaming chair. No people, no cat. {HANDS} {NOTEXT}
+- shows: два монитора, системник с вентиляторами, лампа, пустое кресло
+- screen: 0.715 0.16 0.21 0.58
+
+### room_proud_e1
+Он один перед столом, обе руки в стороны — презентует мониторы и системник, подбородок вверх, гордый до безумия.
+- purpose: «это мой дикий искин!»
+- gen: ref, 912x1216
+- world: irl
+- time: evening
+- refs: room_show hall_come docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} A closer shot in the same room and evening light as the first image. {PAPIK_HOODIE} (second image for the clothes and the hair, third for the face) alone in the frame, from the knees up, standing between the viewer and his desk, turned three-quarters towards the viewer, both arms spread wide and open to present the two monitors and the black PC tower with blue fans behind him, his chin up, an immense proud grin, eyebrows raised. On the monitors: {BLANKSCREEN}. Exactly one person. No cat. {HANDS} {NOTEXT}
+- shows: обе руки в стороны, показывает на мониторы и системник, гордый до безумия
+
+### room_proud
+Быстрая правка (2026-12-13): In the window on the left: the dark blue evening sky with a few lit windows of the buildings across, instead of the blue day sky and the clouds (it is evening). On his wrists only: the thin gold bracelet goes to the wrist of the raised hand (far from the viewer) and the silver steel wristwatch to the wrist of the lower hand (near the viewer), swapped.
+- purpose: «это мой дикий искин!»
+- world: irl
+- time: evening
+- shows: обе руки в стороны, показывает на мониторы и системник, гордый до безумия
+- avoid: 0.17 0.045 0.32 0.27
+- papik: 0.33 0.235
+- gen: edit room_proud_e1
+- prompt: {QUICK_EDIT} In the window on the left: the dark blue evening sky with a few lit windows of the buildings across, instead of the blue day sky and the clouds (it is evening). On his wrists only: the thin gold bracelet goes to the wrist of the raised hand (far from the viewer) and the silver steel wristwatch to the wrist of the lower hand (near the viewer), swapped.
+
+### mad_laugh_e1
+Крупно: он запрокинул голову и хохочет так, будто у него поехала крыша; глаза зажмурены, рот до ушей.
+- purpose: смех безумного создателя после «это мой дикий искин!»
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: room_proud 00_prologue/papik_laugh docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} A close-up, from the chest up, of {PAPIK_HOODIE} (first image for the clothes, the room and its evening light; third for the face): he has thrown his head back and is laughing out loud as if he has lost his mind — eyes squeezed shut, mouth wide open, one hand on his belly; the cold blue glow of a monitor lights his face from below. Behind him only the dark wall of the room above the desk. As wild a laugh as in the second image, but WITHOUT the headset and in the hoodie. Exactly one person. {HANDS} {NOTEXT}
+- shows: запрокинутая голова, зажмуренные глаза, открытый рот, рука на животе
+
+### mad_laugh
+Быстрая правка (2026-12-13): On the wrist of the hand on his belly only: erase the thin gold bracelet, so that this wrist has just the silver steel wristwatch. Nothing else changes.
+- purpose: смех безумного создателя после «это мой дикий искин!»
+- world: irl
+- time: evening
+- shows: запрокинутая голова, зажмуренные глаза, открытый рот, рука на животе
+- avoid: 0.33 0.01 0.34 0.49
+- papik: 0.50 0.30
+- gen: edit mad_laugh_e1
+- prompt: {QUICK_EDIT} On the wrist of the hand on his belly only: erase the thin gold bracelet, so that this wrist has just the silver steel wristwatch. Nothing else changes.
+
+### barsuk_puzzled_e1
+Барсук в дверях комнаты, крупно: голова набок, брови вверх, рот приоткрыт — озадачен.
+- purpose: «Барсук смотрит озадаченно» — прямая реакция на смех
+- gen: ref, 912x1216
+- world: irl
+- time: evening
+- refs: room_show docs/characters/barsuk/barsuk-face.png docs/characters/barsuk/barsuk-walk.png
+- prompt: {IRL7} {KAWAII7} A medium close-up, from the chest up, of {BARSUK} (second image for the face and the beard, third for the figure), standing in the evening in the doorway of the room of the first image; behind him the lit hallway wallpaper. He looks puzzled: his head tilted a little, eyebrows raised high, forehead wrinkled, eyes wide, mouth slightly open, not smiling; his arms hang loose at his sides. Exactly one person. {HANDS} {NOTEXT}
+- shows: голова набок, брови вверх, рот приоткрыт
+- avoid: 0.35 0.09 0.22 0.29
+- barsuk: 0.455 0.27
+
+### barsuk_puzzled
+Быстрая правка (2026-12-14): remove hallway, window, bed, table on the background. keep the person only.
+- purpose: «Барсук смотрит озадаченно» — прямая реакция на смех
+- world: irl
+- time: evening
+- shows: голова набок, брови вверх, рот приоткрыт
+- avoid: 0.35 0.09 0.22 0.29
+- barsuk: 0.455 0.27
+- gen: edit barsuk_puzzled_e1
+- prompt: {QUICK_EDIT} remove hallway, window, bed, table on the background. keep the person only.
+
+### barsuk_wall
+Тот же кадр: лицо стало плоским и настороженным, руки скрещены, говорит всерьёз.
+- purpose: «надеюсь, ты хотя бы поставил Чёрный заслон.»
+- gen: edit barsuk_puzzled
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same man, the same place and light. His face is flat and wary now: eyebrows drawn low, eyes narrowed, looking straight ahead, his mouth open as he says something serious; his arms are crossed over his chest, his plain gold wedding ring on his right ring finger and no ring on his left hand. Exactly one person. {HANDS} {NOTEXT}
+- shows: нахмурен, глаза прищурены, руки скрещены, рот открыт
+- avoid: 0.35 0.09 0.22 0.29
+- barsuk: 0.455 0.27
+
+### mad_shout_e1
+Тот же смех, но руки взлетели в стороны: кричит от восторга.
+- purpose: «Нет! И она — на голых плюсах! Ахахах!»
+- gen: edit mad_laugh
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same man, the same room and light, from the chest up. He is shouting through his laughter with joy: his head thrown back, mouth wide open, both arms thrown up and out to the sides, fingers spread, a triumphant mad grin. Exactly one person. {HANDS} {NOTEXT}
+- shows: голова запрокинута, рот открыт, обе руки вскинуты
+
+### mad_shout
+Быстрая правка (2026-12-13): In his open mouth only: ordinary flat-topped human teeth, the upper canines are NOT long and pointed like vampire fangs. On his wrists only: the raised hand on the LEFT side of the picture wears the thin gold bracelet instead of the watch, and the raised hand on the RIGHT side of the picture wears the silver steel wristwatch (swapped). Nothing else changes.
+- purpose: «Нет! И она — на голых плюсах! Ахахах!»
+- world: irl
+- time: evening
+- shows: голова запрокинута, рот открыт, обе руки вскинуты
+- avoid: 0.36 0.035 0.29 0.47
+- papik: 0.50 0.31
+- gen: edit mad_shout_e1
+- prompt: {QUICK_EDIT} In his open mouth only: ordinary flat-topped human teeth, the upper canines are NOT long and pointed like vampire fangs. On his wrists only: the raised hand on the LEFT side of the picture wears the thin gold bracelet instead of the watch, and the raised hand on the RIGHT side of the picture wears the silver steel wristwatch (swapped). Nothing else changes.
+
+### mad_harder_e1
+Он согнулся от смеха, руки на коленях, трясётся; рядом край стола с монитором и лампа.
+- purpose: «смеётся ещё сильнее» — самоназванная гениальность создателя
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: room_show mad_laugh docs/characters/owner/papik.png
+- prompt: {IRL7} {KAWAII7} The same small room as in the first image, in the same evening light: the dark desk against the far wall with its two monitors, the black PC tower with three blue fans and the lit desk lamp, the window on the left wall with the dark blue evening sky; the blue gaming chair stands pushed aside. {PAPIK_HOODIE} (second image for the face and the laugh, the first for the clothes) stands in the middle of the room beside the desk, from the knees up, turned three-quarters towards the viewer, laughing even harder than in the second image: he has doubled forward, both hands on his knees, his whole body shaking with laughter, eyes shut, mouth wide open with ordinary flat human teeth, tears at the corners of his eyes. Behind him exactly the desk, the monitors, the tower and the lamp of the first image, unchanged. On the monitors: {BLANKSCREEN}. Exactly one person. No cat. {HANDS} {NOTEXT}
+- shows: согнулся, руки на коленях, трясётся от смеха
+- avoid: 0.54 0.24 0.10 0.21
+- papik: 0.59 0.345
+
+### mad_harder
+Быстрая правка (2026-12-14): remove the chair
+- purpose: «смеётся ещё сильнее» — самоназванная гениальность создателя
+- world: irl
+- time: evening
+- shows: согнулся, руки на коленях, трясётся от смеха
+- avoid: 0.54 0.24 0.10 0.21
+- papik: 0.59 0.345
+- gen: edit mad_harder_e1
+- prompt: {QUICK_EDIT} remove the chair
+
+### barsuk_done
+Крупно Барсук: лицо каменное, глаза в никуда, трёт переносицу. В игре не используется — образ выражения для `barsuk_verdict`.
+- purpose: образ выражения для `barsuk_verdict` (вспомогательная, art/base)
+- gen: edit barsuk_puzzled
+- world: irl
+- time: evening
+- prompt: {EDIT_STYLE} {KAWAII7} The same man, the same place and light. His face is deadpan now: a flat mouth, half-lidded tired eyes looking at nothing; his right hand, with the plain gold wedding ring on its ring finger, is raised to his face and rubs the bridge of his nose. Exactly one person. {HANDS} {NOTEXT}
+- shows: каменное лицо, полуприкрытые глаза, рука трёт переносицу
+- avoid: 0.35 0.09 0.22 0.29
+- barsuk: 0.455 0.27
+
+### barsuk_verdict_e1
+Широко: слева его стол с мониторами и пустое кресло, справа у дверей Барсук — каменное лицо, трёт переносицу.
+- purpose: «блядь…» и приговор: длинным репликам нужно место слева от лица
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: room_show barsuk_done docs/characters/barsuk/barsuk-face.png
+- prompt: {IRL7} {KAWAII7} The same small room as in the first image, in the same evening light: on the LEFT the window, the empty blue gaming chair pushed aside, the dark desk with its two monitors ({BLANKSCREEN}), the black PC tower with three blue fans and the lit desk lamp. On the RIGHT, seen from the front, {BARSUK} (second image for the deadpan face and the hand at his nose, third for the features) stands in the doorway of the room, from the thighs up, turned three-quarters towards the viewer: a deadpan, tired face — a flat mouth, half-lidded eyes looking at nothing — and his right hand, with a plain gold wedding ring on its ring finger, rubbing the bridge of his nose. Nobody else in the frame. Exactly one person. No cat. {HANDS} {NOTEXT}
+- shows: слева стол с мониторами и пустое кресло, справа Барсук с каменным лицом, рука у переносицы
+- avoid: 0.61 0.085 0.16 0.30
+- barsuk: 0.69 0.26
+
+### barsuk_verdict
+Быстрая правка (2026-12-14): remove doorway, window, chair, bed, table, lamp, monitor, pc. keep the person only and background wall only.
+- purpose: «блядь…» и приговор: длинным репликам нужно место слева от лица
+- world: irl
+- time: evening
+- shows: слева стол с мониторами и пустое кресло, справа Барсук с каменным лицом, рука у переносицы
+- avoid: 0.61 0.085 0.16 0.30
+- barsuk: 0.69 0.26
+- gen: edit barsuk_verdict_e1
+- prompt: {QUICK_EDIT} remove doorway, window, chair, bed, table, lamp, monitor, pc. keep the person only and background wall only.
+
 ## Прогулка (вт вечер, цепочка от street.webp)
 
 ### walk_01
@@ -394,7 +615,7 @@
 
 ### walk_phone
 Телефон дёрнулся в руке: он встал посреди тротуара и читает, Барсук на шаг впереди обернулся к нему.
-- purpose: работа догнала его на прогулке (пишет его агент «Клоп»), он надиктовывает ответ, Барсук это видит
+- purpose: работа догнала его на прогулке (пишет его агент «Нейронка»), он надиктовывает ответ, Барсук это видит
 - gen: edit walk_02
 - world: irl
 - time: evening
@@ -406,7 +627,7 @@
 - papik: 0.59 0.32
 
 ### walk_phone_screen
-Крупно: его рука с телефоном на вечерней улице, экран к нам (уведомления «Клоп», чат с надиктованным ответом, потом «без звука» — текст рисует движок).
+Крупно: его рука с телефоном на вечерней улице, экран к нам (уведомления «Нейронка», чат с надиктованным ответом, потом «без звука» — текст рисует движок).
 - purpose: что пишет: тесты упали, агент ждёт подтверждения; потом он ставит без звука
 - gen: ref, 1024x920
 - world: irl
@@ -583,7 +804,7 @@
 (`99_endings/jump_nika/nika_kitchen_moscow`). Кружки — те же: её зелёная с отбитой ручкой и синяя, его. В понедельник
 на столе одна её; в среду рядом стоит вторая. Слов про кружки нет: кадр наводит сам.
 
-### him_call_mon
+### him_call_mon_e1
 Понедельник ночью, после душа: мокрые волосы, полотенце на шее, на ноутбуке Ника.
 - purpose: «доехал?» — первый вечер дома
 - gen: edit 05_beforeparty/05_one_shirt/nika_call_flat
@@ -594,6 +815,19 @@
 - avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
 - papik: 0.18 0.27
 - nika: 0.59 0.56
+
+### him_call_mon
+Быстрая правка (2026-12-12): экран ноутбука показывает её камеру (nika_cam_mon): худи, наушники на шее, тёмная кухня, окно с огнями, лампа, чайник, зелёная кружка — не светлая тёплая кухня с черноволосой Никой
+- purpose: «доехал?» — первый вечер дома
+- world: irl
+- time: night
+- shows: на экране её камера: тёмная кухня с окном и огнями
+- avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
+- papik: 0.18 0.27
+- nika: 0.59 0.56
+- gen: edit him_call_mon_e1
+- refs: nika_cam_mon
+- prompt: {QUICK_EDIT} what the laptop screen shows. The second image is the young woman's webcam, the picture he sees in this video call: put exactly that picture on the laptop screen, scaled down to fit inside the screen's bezel with the screen's slight perspective and its faint glass reflection. On the screen: the same young woman as in the second image, with dark ashy olive-brown hair (NOT black), in her oversized faded dark-green hoodie with black over-ear headphones resting around her neck, her chin resting on her fist, sitting at her table in a DARK kitchen at night: behind her the dark blue night window with blurred colourful city lights, the hanging lamp above her head, the kettle on the windowsill to the right, the green mug on the table in front of her. The room on the screen is dark and blue like the second image, NOT a bright warm kitchen: no white or cream cabinets in bright light, no lit stove, no black hair, no call buttons or dots. Everything else in the first image stays exactly as it is: the young man, his wet brown hair and the white towel on his neck, the desk, the keyboard, the mouse, the PC tower with its blue fans, the monitors, the window with the night city, the room and its light. No text, no letters.
 
 ### nika_cam_mon
 Её вебкамера в понедельник: кухня ночью, она за столом в худи, подбородок на кулаке, ухмылка; рядом ОДНА кружка (зелёная, отбитая ручка).
@@ -607,7 +841,7 @@
 - avoid: 0.38 0.08 0.24 0.35; 0.60 0.72 0.13 0.18
 - nika: 0.49 0.27
 
-### him_call_tue
+### him_call_tue_e1
 Вторник, ~23:10, после прогулки с Барсуком и пропущенного звонка: тот же стол и ноутбук с Никой, волосы сухие, он в чёрной худи на молнии поверх белой футболки, в которой пришёл.
 - purpose: он сам позвал её созвониться после «извини»; пара слов перед сном
 - gen: edit him_call_mon
@@ -620,9 +854,22 @@
 - papik: 0.18 0.27
 - nika: 0.59 0.56
 
+### him_call_tue
+Быстрая правка (2026-12-12): экран ноутбука показывает её камеру (nika_cam_tue): серо-голубая пижама, пепельно-русые волосы, тёмное окно с огнями, лампа, чайник, зелёная кружка — не светлая кухня с бело-розовой пижамой и красной точкой
+- purpose: он сам позвал её созвониться после «извини»; пара слов перед сном
+- world: irl
+- time: night
+- shows: он в худи, сухие волосы, на экране её камера: сонная Ника в тёмной кухне с окном и огнями
+- avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
+- papik: 0.18 0.27
+- nika: 0.59 0.56
+- gen: edit him_call_tue_e1
+- refs: nika_cam_tue
+- prompt: {QUICK_EDIT} what the laptop screen shows. The second image is the young woman's webcam, the picture he sees in this video call: put exactly that picture on the laptop screen, scaled down to fit inside the screen's bezel with the screen's slight perspective and its faint glass reflection. On the screen: the same young woman as in the second image, with dark ashy olive-brown hair (NOT black), in the pale grey-blue pajama top, her cheek resting on her fist, sitting at her table in a DARK kitchen at night: behind her the dark blue night window with blurred colourful city lights, the hanging lamp above her head, the kettle on the windowsill to the right, the green mug on the table in front of her. The room on the screen is dark and blue like the second image, NOT a bright warm kitchen: no white or cream cabinets, no lit stove, no pink or white nightshirt, no red mark on her chest, no black hair. Everything else in the first image stays exactly as it is: the young man, his dry brown hair, the black hoodie, the desk, the keyboard, the mouse, the PC tower with its blue fans, the monitors, the window with the night city, the room and its light. No text, no letters.
+
 ### nika_cam_tue
 Её вебкамера во вторник ночью, после его «давай созвонимся»: та же кухня, та же лампа, она сонная, в пижаме, на столе всё ещё ОДНА зелёная кружка.
-- purpose: «ты? гулял?» — короткий созвон перед сном, она рада и сонная
+- purpose: «передай ему спасибо.» — короткий созвон перед сном, она рада и сонная; единственный общий план её кухни в звонке (одна кружка). Остальные её реплики — крупно, на nika_cam_tue_close и его edit-вариантах
 - gen: edit nika_cam_mon
 - world: irl
 - time: night
@@ -634,7 +881,7 @@
 
 ### nika_cam_tue_close
 Крупно она же во вторник ночью: щека на ладони, сонная улыбка, пижама.
-- purpose: «ценный кадр. передай ему спасибо.», «спасибо, что набрал.» — конец созвона ближе к её лицу (третья страница созвона, другой кадр)
+- purpose: «ценный кадр.» — конец созвона ближе к её лицу (третья страница созвона, другой кадр); источник edit-вариантов nika_cam_tue_laugh/open/aside/thanks
 - gen: closeup nika_cam_tue 0.22 0.0 0.56 0.62
 - world: irl
 - time: night
@@ -644,7 +891,55 @@
 - avoid: 0.30 0.10 0.40 0.55
 - nika: 0.50 0.35
 
-### him_call_tue_screen
+### nika_cam_tue_laugh
+Она же крупно, смеётся: глаза закрыты дугой, открытая улыбка, румянец. Пижама, та же рука у щеки.
+- purpose: «ты? гулял?» — она не верит, что он вышел из дома, и смеётся (каждой её реплике звонка — своё выражение, автор 2026-12-12: «раскидай их по игре»)
+- gen: edit nika_cam_tue_close
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same young woman in the same frame: the pale grey-blue pajama top with buttons, her cheek still resting on her palm, the hanging lamp, the night window with blurred city lights, the kettle on the right. Change ONLY her face, the expression: the irony and the sly look are gone. Her eyes are CLOSED in a soft happy curve (a shy, pleased smile with closed eyes), a warm open smile with a hint of teeth; a clear warm blush over her cheeks and the bridge of her nose, as if she is a little embarrassed by her own words; her head resting a bit more into her palm. Her hair EXACTLY the same dark ashy olive-brown colour as in the first image (dark, cool, greyish, NOT lighter, NOT golden or warm brown), the same messy shoulder-length bob with the same blunt ragged bangs falling over her forehead. Same pose, same hand and fingers, same clothes, same background, same night light. Nothing new in the frame. Only her in the frame. {HANDS} {NOTEXT}
+- shows: Ника смеётся, глаза закрыты, пижама
+- avoid: 0.24 0.12 0.52 0.74
+- nika: 0.50 0.62
+
+### nika_cam_tue_open
+Она же крупно, глаза открыты, тёплая улыбка в камеру; чёлка разошлась, лоб открылся, прядь убрана за ухо.
+- purpose: «а барсук это вообще кто?» — ей любопытно, она смотрит прямо на него
+- gen: edit nika_cam_tue_close
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same young woman in the same frame: the pale grey-blue pajama top with buttons, her cheek still resting on her palm, the hanging lamp, the night window with blurred city lights, the kettle on the right. Change ONLY her face, the expression: the irony and the sly look are gone. Her grey-green eyes are OPEN, soft and warm, looking straight into the camera; a sincere, gentle, a little shy smile, her lips slightly parted (she is quietly saying thank you); a faint warm blush on her cheeks; her eyebrows soft and relaxed, no tension. Her hair EXACTLY the same dark ashy olive-brown colour as in the first image (dark, cool, greyish, NOT lighter, NOT golden or warm brown), the same messy shoulder-length bob with blunt ragged bangs. Same pose, same hand and fingers, same clothes, same background, same night light. Nothing new in the frame. Only her in the frame. {HANDS} {NOTEXT}
+- shows: Ника смотрит в камеру, глаза открыты, улыбается, пижама
+- avoid: 0.24 0.12 0.52 0.74
+- nika: 0.50 0.62
+
+### nika_cam_tue_aside
+Она же крупно, смущённо смотрит вбок и вниз, тихая улыбка.
+- purpose: «так сегодня ж вторник.» — она соображает, что он пошёл гулять сам, и прячет взгляд
+- gen: edit nika_cam_tue_close
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same young woman in the same frame: the pale grey-blue pajama top with buttons, her cheek still resting on her palm, the hanging lamp, the night window with blurred city lights, the kettle on the right. Change ONLY her face, the expression: the irony and the sly look are gone. Her grey-green eyes are half-open but soft and kind, glancing a little aside and down toward her left (the viewer's right), as if embarrassed by her own words; her lips slightly parted in a small sincere smile (she is quietly saying thank you); a faint warm blush on her cheeks; her eyebrows soft, a little raised. Her hair EXACTLY the same dark ashy olive-brown colour as in the first image (dark, cool, greyish, NOT lighter, NOT golden or warm brown), the same messy shoulder-length bob with the same blunt ragged bangs falling over her forehead. Same pose, same hand and fingers, same clothes, same background, same night light. Nothing new in the frame. Only her in the frame. {HANDS} {NOTEXT}
+- shows: Ника смотрит вбок, улыбается, пижама
+- avoid: 0.24 0.12 0.52 0.74
+- nika: 0.50 0.62
+
+### nika_cam_tue_thanks
+Она же крупно, глаза открыты, искренняя улыбка в камеру; чёлка и цвет волос как на nika_cam_tue_close.
+- purpose: «спасибо, что набрал.» — на одну реплику без ухмылки, прямо ему в глаза
+- gen: edit nika_cam_tue_close
+- world: irl
+- time: night
+- refs: docs/characters/nika/nika-face.png
+- prompt: {EDIT_STYLE} {KAWAII7} The same young woman in the same frame: the pale grey-blue pajama top with buttons, her cheek still resting on her palm, the hanging lamp, the night window with blurred city lights, the kettle on the right. Change ONLY her eyes, eyebrows and mouth, the expression: the irony and the sly look are gone. Her grey-green eyes are OPEN, soft and warm, looking straight into the camera; a sincere, gentle, a little shy closed-mouth smile; a faint warm blush on her cheeks; her eyebrows soft and relaxed, no tension. Keep her hair EXACTLY as in the first image, unchanged: the same dark ashy olive-brown colour (dark, cool, greyish, NOT lighter, NOT golden or warm brown), the same blunt ragged bangs that fall straight down over her forehead to her eyebrows and between her eyes exactly as in the first image, NO parted fringe, NO forehead showing, no strand tucked or moved; the same messy shoulder-length bob. Same pose, same hand and fingers, same clothes, same background, same night light. Nothing new in the frame. Only her in the frame. {HANDS} {NOTEXT}
+- shows: Ника смотрит в камеру, улыбается, пижама
+- avoid: 0.24 0.12 0.52 0.74
+- nika: 0.50 0.62
+
+### him_call_tue_screen_e1
 Крупно его ноутбук во вторник ночью: на экране сонная Ника в пижаме машет рукой «пока».
 - purpose: «всё, мне пора, уже рубит. сладких снов.» — она прощается с экрана
 - gen: closeup him_call_tue 0.44 0.36 0.36 0.42
@@ -655,6 +950,18 @@
 - shows: Ника на экране ноутбука машет «пока», пижама
 - avoid: 0.30 0.10 0.40 0.60
 - nika: 0.50 0.35
+
+### him_call_tue_screen
+Быстрая правка (2026-12-12): за ней на экране её ночная кухня с тёмно-синим окном и огнями (nika_cam_tue), не светлая тёплая кухня; пижама серо-голубая
+- purpose: «всё, мне пора, уже рубит. сладких снов.» — она прощается с экрана
+- world: irl
+- time: night
+- shows: Ника на экране ноутбука машет «пока», пижама; за ней тёмная кухня с окном и огнями
+- avoid: 0.30 0.10 0.40 0.60
+- nika: 0.50 0.35
+- gen: edit him_call_tue_screen_e1
+- refs: nika_cam_tue
+- prompt: {QUICK_EDIT} the video call picture on the laptop screen, so that it is the same webcam as the second image. Keep the young woman on the screen in exactly the same pose, waving goodbye with the same hand, the same face and sleepy kind look; but she and everything behind her on the screen are as in the second image: the same pale grey-blue pajama top with buttons, the same dark ashy olive-brown hair; behind her the same DARK kitchen at night as in the second image: the dark blue night window with blurred colourful city lights behind her head, the hanging lamp above her, the kettle on the windowsill to the right, the rest of the kitchen dark and blue. NOT a bright warm kitchen: no cream or white cabinets in bright light, no lit stove, no daylight. The laptop, the desk, the PC tower with its fan, the big pale monitor behind and his hand on the keyboard stay exactly as they are. No text, no letters.
 
 ### nika_cam_wed
 Среда: тот же кадр её камеры, но на столе ДВЕ кружки — зелёная и синяя (как на кухне «Не на два дня»); она улыбается и смотрит в сторону.
@@ -674,9 +981,9 @@
 - gen: closeup nika_cam_wed 0.60 0.55 0.40 0.45
 - world: irl
 - time: night
-- prompt: only what is in the first image, nothing new: the green mug with the chipped handle and the blue mug standing side by side on the small kitchen table at night, the blurred city lights of the window behind, the edge of her green hoodie sleeve at the left. BOTH mugs whole in the frame, bottoms on the table visible.
+- prompt: only what is in the first image, nothing new: the green mug with the chipped handle and the blue mug standing side by side on the small kitchen table at night, the blurred city lights of the window behind, the edge of her green hoodie sleeve at the left. BOTH mugs whole in the frame, bottoms on the table visible. add manga manpu stripes to accent both cups.
 
-### him_call_wed
+### him_call_wed_e1
 Среда: он у ноутбука, волосы сухие, улыбается в экран.
 - purpose: он её слушает
 - gen: edit him_call_mon
@@ -686,6 +993,18 @@
 - avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
 - papik: 0.18 0.27
 - nika: 0.59 0.56
+
+### him_call_wed
+Быстрая правка (2026-12-12): экран ноутбука показывает её камеру (nika_cam_mon): худи, наушники, тёмная кухня, окно с огнями, лампа, чайник, кружка
+- purpose: он её слушает
+- world: irl
+- time: night
+- avoid: 0.08 0.12 0.22 0.30; 0.52 0.45 0.15 0.22
+- papik: 0.18 0.27
+- nika: 0.59 0.56
+- gen: edit him_call_wed_e1
+- refs: nika_cam_mon
+- prompt: {QUICK_EDIT} what the laptop screen shows. The second image is the young woman's webcam, the picture he sees in this video call: put exactly that picture on the laptop screen, scaled down to fit inside the screen's bezel with the screen's slight perspective and its faint glass reflection. On the screen: the same young woman as in the second image, with dark ashy olive-brown hair (NOT black), in her oversized faded dark-green hoodie with black over-ear headphones resting around her neck, her chin resting on her fist, sitting at her table in a DARK kitchen at night: behind her the dark blue night window with blurred colourful city lights, the hanging lamp above her head, the kettle on the windowsill to the right, the green mug on the table in front of her. The room on the screen is dark and blue like the second image, NOT a bright warm kitchen: no white or cream cabinets in bright light, no lit stove, no black hair, no call buttons or dots. Everything else in the first image stays exactly as it is: the young man, his dry brown hair, the dark t-shirt, the mousepad and the mouse, the desk, the keyboard, the PC tower with its blue fans, the monitors, the window with the night city, the room and its light. No text, no letters.
 
 ## Её мир, пока он гуляет (вт вечер)
 
@@ -757,18 +1076,30 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 
 ## Добавлено: утро, курьер, ларёк, качели одному
 
-### bed_morning
+### bed_morning_e1
 Вторник утром: он спит лицом в подушку, рука свесилась, телефон на полу светится (стендап через три минуты).
 - purpose: утро домоседа: до стендапа три минуты, а он в кровати
 - has: телефон экраном вверх на полу у кровати (текст рисует движок)
 - gen: ref, 1216x832
 - world: irl
 - time: day
-- refs: desk_day docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
-- prompt: {IRL7} {KAWAII7} The same small room as in the first image, grey early morning daylight through the window, the desk with the dark monitors in the background. In the bed in the foreground lies {PAPIK_IRL} (second image, third for the face), face down in the pillow, the blanket half off, one arm hanging off the bed towards the floor, asleep, his hair a mess. On the floor under his hand lies his phone ({IPHONE}) lying flat, screen up, buzzing: the screen is brightly lit and lights the floor boards and his hanging fingers around it with a cold glow, the screen itself plain bright white-blue with no text. The phone is clearly visible and the brightest spot of the picture. No cat, nobody else. {HANDS} {NOTEXT}
+- refs: docs/locations/apartment/bed.webp docs/characters/owner/papik-irl-full.png docs/characters/owner/papik.png
+- prompt: In the bed in the foreground lies {PAPIK_IRL} (second image, third for the face), face down in the pillow, the blanket half off, one arm hanging off the bed towards the floor, asleep, his hair a mess. On the floor under his hand lies his phone ({IPHONE}) lying flat, screen up, buzzing: the screen is brightly lit and lights the floor boards and his hanging fingers around it with a cold glow, the screen itself plain bright white-blue with no text. The phone is clearly visible and the brightest spot of the picture. No cat, no window. Morning. nobody else. {HANDS} {NOTEXT}. Background: plain wall, first picture. No clouds.
 - shows: он спит, телефон светится на полу
 - papik: 0.43 0.44
 - avoid: 0.52 0.24 0.16 0.18; 0.58 0.84 0.14 0.12
+
+### bed_morning
+Быстрая правка (2026-12-11): 1. fix the pillow. 2. remove the camera block (phone is facing upwards). add iPhone 15 dynamic island instead.
+- purpose: утро домоседа: до стендапа три минуты, а он в кровати
+- has: телефон экраном вверх на полу у кровати (текст рисует движок)
+- world: irl
+- time: day
+- shows: он спит, телефон светится на полу
+- papik: 0.43 0.44
+- avoid: 0.52 0.24 0.16 0.18; 0.58 0.84 0.14 0.12
+- gen: edit bed_morning_e1
+- prompt: {QUICK_EDIT} 1. fix the pillow. 2. remove the camera block (phone is facing upwards). add iPhone 15 dynamic island instead.
 
 ### door_courier
 Понедельник вечером (без Москвы): курьер в дверях с пакетом, он в домашнем; единственный человек за день.
@@ -858,7 +1189,7 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - avoid: 0.41 0.15 0.20 0.62
 - screen: 0.428 0.195 0.167 0.53
 
-### yard_back
+### yard_back_e1
 Те же качели со спины: два силуэта под фонарём, окна пятиэтажек.
 - purpose: разговор на качелях продолжается, пауза
 - gen: ref, 1216x832
@@ -871,6 +1202,32 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - barsuk: 0.34 0.33
 - papik: 0.66 0.45
 - avoid: 0.27 0.25 0.14 0.18; 0.61 0.38 0.10 0.14
+
+### yard_back_e2
+Быстрая правка (2026-12-11): remove sandbox, children's slide, and the building at the center. keep buildings to the left and right.
+- purpose: разговор на качелях продолжается, пауза
+- world: irl
+- time: night
+- shows: оба на качелях со спины
+- phone: none
+- barsuk: 0.34 0.33
+- papik: 0.66 0.45
+- avoid: 0.27 0.25 0.14 0.18; 0.61 0.38 0.10 0.14
+- gen: edit yard_back_e1
+- prompt: {QUICK_EDIT} remove sandbox, children's slide, and the building at the center. keep buildings to the left and right.
+
+### yard_back
+Быстрая правка (2026-12-11): swap persons.
+- purpose: разговор на качелях продолжается, пауза
+- world: irl
+- time: night
+- shows: оба на качелях со спины
+- phone: none
+- barsuk: 0.34 0.33
+- papik: 0.66 0.45
+- avoid: 0.27 0.25 0.14 0.18; 0.61 0.38 0.10 0.14
+- gen: edit yard_back_e2
+- prompt: {QUICK_EDIT} swap persons.
 
 ### yard_alone
 Четверг, после релиза: он один на тех же качелях на закате, соседние качели пустые.

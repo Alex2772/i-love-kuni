@@ -350,7 +350,7 @@ Scene<> askFirst() {
 
 }   // namespace
 
-Scene<inv5::Hair> interlude5Cabinet(Ledger& L, bool keepMusic) {
+Scene<memory::cabinet::Hair> interlude5Cabinet(Ledger& L, bool keepMusic) {
     if (!keepMusic) music("night_kuni");
     co_await chapter({ .title = "🌙 кабинет", .subtitle = "кабинет", .pov = Pov::KUNI });
     co_await opening(L);
@@ -360,18 +360,18 @@ Scene<inv5::Hair> interlude5Cabinet(Ledger& L, bool keepMusic) {
     co_await proof(L);
     co_await question();
 
-    auto hair = co_await choose<inv5::Hair>(L, {
-        { .text = "«верни как было»", .pick = inv5::HairRevert {} },
-        { .text = "«оставь. мне нравится»", .pick = inv5::HairKeep {} },
-        { .text = "«в следующий раз спроси меня»", .pick = inv5::HairAskFirst {} },
+    auto hair = co_await choose<memory::cabinet::Hair>(L, {
+        { .text = "«верни как было»", .pick = memory::cabinet::HairRevert {} },
+        { .text = "«оставь. мне нравится»", .pick = memory::cabinet::HairKeep {} },
+        { .text = "«в следующий раз спроси меня»", .pick = memory::cabinet::HairAskFirst {} },
     });
     page();
     // her ask on the pink ends and a tense face, her blue ends only after «он возвращает» (full-w8-E2, both readers: the
     // blue ends and a smile on «верни как было» showed the result before the ask); kept: her delight in the mirror
-    co_await match(hair, [](inv5::HairRevert) { return reverted(); }, [](inv5::HairKeep) { return kept(); },
-                   [](inv5::HairAskFirst) { return askFirst(); });
+    co_await match(hair, [](memory::cabinet::HairRevert) { return reverted(); }, [](memory::cabinet::HairKeep) { return kept(); },
+                   [](memory::cabinet::HairAskFirst) { return askFirst(); });
     // docs/chapters/06n-myself.md: if he kept notes, a line appears there
-    if (std::holds_alternative<inv5::HairAskFirst>(hair) && !L.notes.empty()) L.notes.add(Note::ASK_HER);
+    if (std::holds_alternative<memory::cabinet::HairAskFirst>(hair) && !L.notes.empty()) L.notes.add(Note::ASK_HER);
     co_return hair;
 }
 

@@ -1,5 +1,5 @@
 // The dump (tools/review/dump.sh) plays chapter 2, chapter 3 and interlude II as separate sandboxes. A later sandbox
-// used to start from a default result (`Ch2Result {}` = DareKuni, `Ch3Result {}` = AdviceFuckOff), so on the Varya route
+// used to start from a default result (`story::meeting::list::Result {}` = DareKuni, `story::meeting::chats::Result {}` = AdviceFuckOff), so on the Varya route
 // the reader saw «куда он её целовал» (reader review full-w2-B #12). Now it asks the earlier route's choices first, in
 // the same menus (story/src/story/01_meeting/03_list/Scenes.h, sandboxCh2Route / sandboxCh3Route): these tests hold that.
 #include <gtest/gtest.h>

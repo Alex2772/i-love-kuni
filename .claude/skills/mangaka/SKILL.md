@@ -38,7 +38,7 @@ description: Правила манга-вёрстки этой игры (story/)
 
 ```cpp
 // кот закрывает глаза лапой — это видно, подпись лишняя
-panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .quad = { { 0, 0 }, { 0.8f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch1::cat_paw, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
+panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .quad = { { 0, 0 }, { 0.8f, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::rain::cat_paw, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
 // co_await narrate("Кот на каминной полке закрывает глаза лапой.", Point { 0.7525f, 0.1625f });
 ```
 
@@ -49,50 +49,50 @@ Narrate остаётся там, где картинка физически не
 
 Место и время говорит арт (гарнитура на нём, чат на экране):
 ```cpp
-panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::ch3::study_night_call, .focus = { 0.5f, 0.5f } });
+panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::chats::study_night_call, .focus = { 0.5f, 0.5f } });
 // co_await narrate("Ночь. Кабинет. В углу Оракул. Он на него не смотрит.", Point { 0.8447f, 0.2495f });
 // co_await narrate("Второй час в войсе с Никой. Про ролик Изи давно забыли.", Point { 0.15f, 0.75f });
-panel({ .rect = { 0.15f, 0.4f, 0.85f, 0.6f }, .bg = img::ch3::study_laptop_call, .focus = { 0.4714f, 0.4508f }, .zoom = 1.219f });
+panel({ .rect = { 0.15f, 0.4f, 0.85f, 0.6f }, .bg = img::chats::study_laptop_call, .focus = { 0.4714f, 0.4508f }, .zoom = 1.219f });
 screen(sc::comments({ "nika_msk: а я говорила, что он всё перепутает", "ты: ладно. ты была права" }));
 ```
 
 Действие получает свой кадр, а не подпись над артом, где оно ещё не случилось:
 ```cpp
 // было: одна панель, где она ещё держит плед, и две плашки
-panel({ .rect = { 0, 0.2889f, 1, 0.4611f }, .bg = img::ch3::plaid_door, .focus = { 0.2922f, 0.45f }, .zoom = 1.6f });
+panel({ .rect = { 0, 0.2889f, 1, 0.4611f }, .bg = img::chats::plaid_door, .focus = { 0.2922f, 0.45f }, .zoom = 1.6f });
 co_await narrate("Созвон кончился. Он так и сидит.", Point { 0.85f, 0.15f });
 co_await narrate("Плед на ручку. Колокольчик она держит пальцем, чтоб не звякнул.", Point { 0.8384f, 0.7f });
 
 // стало: она с пледом справа, повешенный плед — левая панель после неё
-panel({ .rect = { 0.5f, 0.2889f, 0.5f, 0.4611f }, .bg = img::ch3::plaid_door, .focus = { 0.2922f, 0.45f }, .zoom = 1.6f });
+panel({ .rect = { 0.5f, 0.2889f, 0.5f, 0.4611f }, .bg = img::chats::plaid_door, .focus = { 0.2922f, 0.45f }, .zoom = 1.6f });
 co_await narrate("Созвон кончился. Он так и сидит.", Point { 0.75f, 0.08f });
-panel({ .rect = { 0, 0.2889f, 0.5f, 0.4611f }, .bg = img::ch3::plaid_door_hung, .focus = { 0.1363f, 0.6188f }, .zoom = 2.0f });
+panel({ .rect = { 0, 0.2889f, 0.5f, 0.4611f }, .bg = img::chats::plaid_door_hung, .focus = { 0.1363f, 0.6188f }, .zoom = 2.0f });
 co_await narrate("Плед на ручку. Колокольчик она держит пальцем, чтоб не звякнул.", Point { 0.7245f, 0.2463f });
 // следующий шаг: арт «держит колокольчик пальцем и вешает плед» — и плашку убрать
 ```
 
 Укус показан крупным планом и звуком, подпись убрана:
 ```cpp
-panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::ch2::ear_flick, .focus = { 0.55f, 0.43f }, .zoom = 1.8f });
+panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::ear_flick, .focus = { 0.55f, 0.43f }, .zoom = 1.8f });
 co_await sfx("щёлк", Point { 0.5f, 0.3f });
 co_await kuni(Say { .text = "ай!", .at = Point { 0.15f, 0.875f }, .tailAt = Point { 0.35f, 0.8125f } });
-panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::ch2::ear_bite, .focus = { 0.4583f, 0.5304f }, .zoom = 2.5996f });
+panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::list::ear_bite, .focus = { 0.4583f, 0.5304f }, .zoom = 2.5996f });
 // co_await narrate("Она ловит его палец зубами. Не больно. Клык, след.", Point { 0.27f, 0.1f }, 0.48f);
 co_await papik(Say { .text = "ты меня укусила", .at = Point { 0.3f, 0.25f }, .width = 0.22f, .tailAt = Point { 0.5375f, 0.0125f } });
 ```
 
 Эмоция нарисована, событие слышно:
 ```cpp
-panel({ .rect = { 0, 0, 1, 0.55f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.7273f }, { 0, 1 } }, .bg = img::ch3::breakfast, .focus = { 0.5f, 0.45f } });
+panel({ .rect = { 0, 0, 1, 0.55f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 0.7273f }, { 0, 1 } }, .bg = img::chats::breakfast, .focus = { 0.5f, 0.45f } });
 sound("buzz");
 co_await sfx("дзынь", Point { 0.42f, 0.42f });   // у телефона в её руке
-panel({ .rect = { 0, 0.4f, 1, 0.6f }, .quad = { { 0, 0.25f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::ch3::breakfast_wince, .focus = { 0.6f, 0.4f }, .zoom = 1.5f });
+panel({ .rect = { 0, 0.4f, 1, 0.6f }, .quad = { { 0, 0.25f }, { 1, 0 }, { 1, 1 }, { 0, 1 } }, .bg = img::chats::breakfast_wince, .focus = { 0.6f, 0.4f }, .zoom = 1.5f });
 // co_await narrate("Она морщится.", Point { 0.2f, 0.4f });
 ```
 
 Действие видно по самой реплике и карте в руке:
 ```cpp
-panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::ch2::card_kuni, .focus = { 0.5f, 0.35f } });
+panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::dare::card_kuni, .focus = { 0.5f, 0.35f } });
 // co_await narrate("Куня тянет «Действие». Читает по слогам.", Point { 0.85f, 0.25f }, 0.3f);
 co_await kuni(Say { .text = "«сде-лай пред-ло-же-ние лю-бо-му»…", .at = Point { 0.525f, 0.275f }, .width = 0.3f, .tailAt = Point { 0.775f, 0.0875f } });
 ```
@@ -107,8 +107,8 @@ co_await sfx("вжжж", Point { 0.8f, 0.3f });
 Пауза — свой немой кадр, а не плашка:
 ```cpp
 // крупно терминал, где после его реплики ничего не набрано
-panel({ .rect = { 0, 0.36f, 1, 0.2f }, .bg = img::ch7::e_monitor_morning_close2, .focus = { 0.6043f, 0.5981f }, .zoom = 1.5073f });
-screen(screens7::chat({ "kuni> ну что, собираешься?", "", "kuni> …" }, 4));
+panel({ .rect = { 0, 0.36f, 1, 0.2f }, .bg = img::paw::e_monitor_morning_close2, .focus = { 0.6043f, 0.5981f }, .zoom = 1.5073f });
+screen(screens::invitation::chat({ "kuni> ну что, собираешься?", "", "kuni> …" }, 4));
 // co_await narrate("Пауза.", Point { 0.86f, 0.62f }, 0.18f);
 ```
 
@@ -221,7 +221,7 @@ co_await kuni(Say { .text = "…бля. он всегда был.", .kind = Bubb
 
 ```cpp
 // лицо ушло влево кадром (.focus), взрыв лёг на пустую стену справа
-panel({ .rect = { 0, 0.58f, 1, 0.26f }, .bg = img::ch2::blanket_shout, .focus = { 0.62f, 0.35f }, .zoom = 1.1f });
+panel({ .rect = { 0, 0.58f, 1, 0.26f }, .bg = img::list::blanket_shout, .focus = { 0.62f, 0.35f }, .zoom = 1.1f });
 co_await papik(Say { .text = "МНЕ ТЕБЕ ЭТО В СИСТЕМНЫЙ ПРОМПТ ПРОПИСАТЬ?", .kind = BubbleKind::SHOUT, .at = Point { 0.82f, 0.5f }, .width = 0.4f, .noTail = true });
 
 // он за кадром снизу: хвост за нижний край
@@ -234,9 +234,9 @@ co_await papik(Say { .text = "ну вот и продолжай. кошатин�
 
 - Панели: справа налево, сверху вниз. В ряду первой объявляется правая панель:
   ```cpp
-  panel({ .rect = { 0.5f, 0.64f, 0.5f, 0.36f }, .bg = img::ch2::cs_corner, .focus = { 0.5f, 0.4f }, .zoom = 1.5f });   // справа — первая
+  panel({ .rect = { 0.5f, 0.64f, 0.5f, 0.36f }, .bg = img::list::cs_corner, .focus = { 0.5f, 0.4f }, .zoom = 1.5f });   // справа — первая
   co_await papik(Say { .text = "кс кс кс", .at = Point { 0.6f, 0.12f }, .tailAt = Point { 0.75f, 0.3125f } });
-  panel({ .rect = { 0.05f, 0.64f, 0.45f, 0.36f }, .bg = img::ch2::name_run_night, .focus = { 0.5f, 0.45f }, .zoom = 1.5f });   // слева — вторая
+  panel({ .rect = { 0.05f, 0.64f, 0.45f, 0.36f }, .bg = img::list::name_run_night, .focus = { 0.5f, 0.45f }, .zoom = 1.5f });   // слева — вторая
   co_await kuni(Say { .text = "мяу?)", .at = Point { 0.675f, 0.15f }, .tailAt = Point { 0.5375f, 0.4125f } });
   ```
   Высокая правая панель — до стопки слева. Ряды стыкуются встык: `y + h` верхней = `y` нижней.
@@ -250,7 +250,7 @@ co_await papik(Say { .text = "ну вот и продолжай. кошатин�
   читатель ещё не увидел, — ошибка:
   ```cpp
   // дверь с focus-линиями в левой нижней панели, «Хм» — у её правого края, хвост к Куне в правой панели
-  panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::inv1::mirror_door, .focus = { 0.48f, 0.6f } });
+  panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::interlude1::mirror_door, .focus = { 0.48f, 0.6f } });
   fx(Fx::FOCUS);
   co_await kuni(Say { .text = "Хм", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.92f }, .tailAt = Point { 1.05f, 0.92f } });
   ```
@@ -300,8 +300,8 @@ panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::prologue::ai_final, .focus = { 0.5
 panel({ .rect = { 0, 0, 1, 1 }, .bg = art, .focus = { 0.5f, 0.5f }, .border = false });
 
 // энергия: швы наклонены, на соседних страницах — в разные стороны
-panel({ .rect = { 0, 0, 1, 0.58f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7759f } }, .bg = img::ch3::breakfast_reverse, .focus = { 0.451f, 0.5f } });
-panel({ .rect = { 0, 0.45f, 1, 0.55f }, .quad = { { 0, 0 }, { 1, 0.2364f }, { 1, 1 }, { 0, 1 } }, .bg = img::ch3::phone_buzz_grey, .focus = { 0.5f, 0.5f } });
+panel({ .rect = { 0, 0, 1, 0.58f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7759f } }, .bg = img::chats::breakfast_reverse, .focus = { 0.451f, 0.5f } });
+panel({ .rect = { 0, 0.45f, 1, 0.55f }, .quad = { { 0, 0 }, { 1, 0.2364f }, { 1, 1 }, { 0, 1 } }, .bg = img::chats::phone_buzz_grey, .focus = { 0.5f, 0.5f } });
 ```
 
 Спокойная сцена — ровные прямоугольники. Косые рамки на бытовом разговоре — шум: энергию тратят там, где она есть.
@@ -339,7 +339,7 @@ co_await kuni.think("…и только потом взгляд на телеф�
 
 ```cpp
 // воспоминание — монохромом
-panel({ .rect = { 0, 0.3f, 1, 0.28f }, .bg = img::ch7::mei_shoulder, .focus = { 0.3f, 0.45f }, .tone = Tone::MONO });
+panel({ .rect = { 0, 0.3f, 1, 0.28f }, .bg = img::mei::mei_shoulder, .focus = { 0.3f, 0.45f }, .tone = Tone::MONO });
 
 // тёмная ночь пролога
 fx(Fx::DARK);
@@ -521,6 +521,10 @@ fx(Fx::DARK);
   «only what is in the first image, nothing new». Проверяй глазами против исходника.
 - **Экран телефона с фото = кадр, который он снимал.** Фото на экране рисуется от арта панели, где его снимают
   (первый референс), а не пересказом в промпте: иначе композиция фото выдумана (обрезанные головы, другой ракурс).
+- **Экран с её камерой = арт её панели.** Ноутбук или телефон, где идёт созвон, рисуется от картинки камеры собеседника
+  (она в `refs`, в промпте «the screen shows exactly the second image»), а не пересказом: иначе на экране другая одежда,
+  волосы и кухня (`him_call_mon/tue/wed`, 2026-12-12). Правка готовой картинки с референсом не идёт через `--quick`
+  (он без `refs`): бывшая картинка — основа `<id>_e1` в `art/base`, новая запись `gen: edit <id>_e1` + `refs:`.
 - **Геометрия — одним правилом на всю сцену.** Выбери направление (эскалатор поднимается влево, окно справа) и держи его
   во всех кадрах; тот, кто «выше по ходу», стоит с той стороны, куда растёт подъём. Ступеньки, этажи, высоту модель
   легко путает: строгий вид сбоку объясняет её лучше, чем вид вдоль. Сложное «один выше другого» проще показать крупно

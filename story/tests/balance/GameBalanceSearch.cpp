@@ -42,15 +42,6 @@ double towardsThreeNights(const Playthrough& p) {
     return towardsKuniNight(p) + yara + nika;
 }
 
-/// The 💀 exit to 🪂 Ника (Start.cpp skullBefore8 → EpilogueSkull.cpp → epilogueNikaCore): Kuni convenient by the Friday,
-/// no grief over her and Nika close. How far the end ledger is from it.
-double towardsSkullNika(const Playthrough& p) {
-    using T = Thresholds;
-    const auto& b = p.ledger.bonds;
-    return -40.0 * std::max(0, b.kunisCharacterDevelopment - T::skullSelf) - 40.0 * std::max(0, b.papikBondToKuni - (T::skullGriefKuni - 1)) -
-           40.0 * std::max(0, T::epilogueNika - b.papikBondToNika) - 40.0 * std::max(0, b.papikPerceivesKuniAsDaughter - (T::skullGriefDaughter - 1));
-}
-
 bool metAloneAfterAirbrush(const Playthrough& p) { return p.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) && p.fight(foe::ALONE); }
 
 double towardsAloneAfterAirbrush(const Playthrough& p) {
@@ -63,22 +54,15 @@ double towardsYaraNight(const Playthrough& p) {
            100.0 * p.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA) + 20.0 * p.ledger.bonds.papikBondToYara;
 }
 
-/// The 💀 exit needs her self ≤ skullSelf at the Friday: how low can it be at the study on a road with her night? (after
-/// the study only the pink hair (+1/+2) and the talk after his notes (+2) move it, both on that road)
-double towardsKuniNightLowSelf(const Playthrough& p) {
-    const auto cabinet = p.bondsAt(CABINET);
-    return towardsKuniNight(p) - 30.0 * (cabinet ? cabinet->kunisCharacterDevelopment : 10);
-}
-
 /// Her self as she comes into the study (🌙 кабинет): the lowest any road brings.
 double towardsLowSelfAtCabinet(const Playthrough& p) {
     const auto b = p.bondsAt(CABINET);
     return b ? 100.0 - 10.0 * b->kunisCharacterDevelopment : 0.0;
 }
 
-/// The price of the 3x is her own look (Thresholds::confidentLookSelf at «Утро»): how high can her self be on a road
-/// with all three nights (threeNightsHighSelf, never «reached»: it climbs to the top), and is there a 3x road without the
-/// look (threeNightsWithoutOwnLook)? Each night is worth 1000, each point of her self 30.
+/// The price of the 3x is her own look (the marker of the road to 🐾, events/Ch7.h showsHerOwnLook): how high can her self
+/// be on a road with all three nights (threeNightsHighSelf, never «reached»: it climbs to the top), and is there a 3x road
+/// without the look (threeNightsWithoutOwnLook)? Each night is worth 1000, each point of her self 30.
 double towardsThreeNightsHighSelf(const Playthrough& p) { return towardsThreeNights(p) + 30.0 * p.ledger.bonds.kunisCharacterDevelopment; }
 
 struct Goal {
@@ -89,12 +73,6 @@ struct Goal {
 
 const std::array GOALS {
     Goal { .name = "threeNights", .score = towardsThreeNights, .reached = sawThreeNights },
-    Goal { .name = "threeNightsSkull",
-           .score = [](const Playthrough& p) { return towardsThreeNights(p) + (p.saw(Night::NIKA) ? 0 : towardsSkullNika(p)); },
-           .reached = sawThreeNights },
-    Goal { .name = "kuniNightLowSelf",
-           .score = towardsKuniNightLowSelf,
-           .reached = [](const Playthrough& p) { return p.saw(Night::KUNI) && p.ledger.bonds.kunisCharacterDevelopment <= Thresholds::skullSelf; } },
     Goal { .name = "threeNightsHighSelf",
            .score = towardsThreeNightsHighSelf,
            .reached = [](const Playthrough&) { return false; } },

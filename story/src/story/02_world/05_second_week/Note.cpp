@@ -18,45 +18,45 @@ Screen notes(AString heading, AString line) {
 
 }   // namespace
 
-Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, bool workshop) {
-    const bool askedIfAte = std::holds_alternative<ch5::FoodAskedIfAte>(food);
+Scene<world::second_week::NoteChoice> ch5Note(Ledger& L, const world::care::Food& food, bool& dentist, bool workshop) {
+    const bool askedIfAte = std::holds_alternative<world::care::FoodAskedIfAte>(food);
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::second_week::phone, .focus = { 0.5f, 0.46f }, .ignoreValidationErrors = true });
     screen(notes("про кого-нибудь", ""));
     // co_await narrate("Ночью он открывает заметки. Одна строчка. Про кого-нибудь.", Point { 0.17f, 0.1725f }, 0.28f);   // left, on the wallpaper: it lay on his thumb (w31 c p119)
 
-    auto note = co_await choose<ch5::NoteChoice>(L, {
-        { .text = "Про Куню: «спросил, ела ли она»", .pick = ch5::NoteKuniAte {}, .visible = askedIfAte },
-        { .text = "Про Куню: «моет голову лучше всех»", .pick = ch5::NoteKuniHair {}, .visible = !askedIfAte },
-        { .text = "Про Яру: «бросила юрфак»", .pick = ch5::NoteYara {}, .visible = workshop },   // he never met her at home
-        { .text = "Про Нику: «зовёт приехать»", .pick = ch5::NoteNika {} },
-        { .text = "Про себя: «записаться к стоматологу»", .pick = ch5::NoteDentist {} },
+    auto note = co_await choose<world::second_week::NoteChoice>(L, {
+        { .text = "Про Куню: «спросил, ела ли она»", .pick = world::second_week::NoteKuniAte {}, .visible = askedIfAte },
+        { .text = "Про Куню: «моет голову лучше всех»", .pick = world::second_week::NoteKuniHair {}, .visible = !askedIfAte },
+        { .text = "Про Яру: «бросила юрфак»", .pick = world::second_week::NoteYara {}, .visible = workshop },   // he never met her at home
+        { .text = "Про Нику: «зовёт приехать»", .pick = world::second_week::NoteNika {} },
+        { .text = "Про себя: «записаться к стоматологу»", .pick = world::second_week::NoteDentist {} },
     });
 
     const AString line = match(
         note,
-        [](ch5::NoteKuniAte) -> AString { return "спросил, ела ли она. она не знает, надо ли ей"; },
-        [](ch5::NoteKuniHair) -> AString { return "моет голову лучше всех"; },
-        [](ch5::NoteYara) -> AString { return "Яра бросила юрфак. правильно сделала"; },
-        [](ch5::NoteNika) -> AString { return "Ника зовёт приехать"; },
-        [](ch5::NoteDentist) -> AString { return "записаться к стоматологу"; });
+        [](world::second_week::NoteKuniAte) -> AString { return "спросил, ела ли она. она не знает, надо ли ей"; },
+        [](world::second_week::NoteKuniHair) -> AString { return "моет голову лучше всех"; },
+        [](world::second_week::NoteYara) -> AString { return "Яра бросила юрфак. правильно сделала"; },
+        [](world::second_week::NoteNika) -> AString { return "Ника зовёт приехать"; },
+        [](world::second_week::NoteDentist) -> AString { return "записаться к стоматологу"; });
     // no-break spaces: on the narrow glass «про» and «Куню · 5» fell on two rows (full-w8-D p. 42, as 01_meeting/04_dare/After.cpp)
     const AString heading = match(
         note,
-        [](ch5::NoteKuniAte) -> AString { return "про\u00A0Куню\u00A0·\u00A05"; },
-        [](ch5::NoteKuniHair) -> AString { return "про\u00A0Куню\u00A0·\u00A05"; },
-        [](ch5::NoteYara) -> AString { return "про\u00A0Яру"; },
-        [](ch5::NoteNika) -> AString { return "про\u00A0Нику"; },
-        [](ch5::NoteDentist) -> AString { return "про\u00A0себя"; });
+        [](world::second_week::NoteKuniAte) -> AString { return "про\u00A0Куню\u00A0·\u00A05"; },
+        [](world::second_week::NoteKuniHair) -> AString { return "про\u00A0Куню\u00A0·\u00A05"; },
+        [](world::second_week::NoteYara) -> AString { return "про\u00A0Яру"; },
+        [](world::second_week::NoteNika) -> AString { return "про\u00A0Нику"; },
+        [](world::second_week::NoteDentist) -> AString { return "про\u00A0себя"; });
     screen(notes(heading, line));
     sound("keys");
 
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::care::bedroom_door_bed, .focus = { 0.5f, 0.5f }, .zoom = 1.2f });   // he is in bed with the phone, at night: the bed is not empty
-    if (std::holds_alternative<ch5::NoteDentist>(note) && !dentist) {
+    if (std::holds_alternative<world::second_week::NoteDentist>(note) && !dentist) {
         co_await narrate("Подумал. Открыл сайт клиники. Записался. Сразу, пока не передумал.", Point { 0.8595f, 0.1989f });
-        L.apply(ch5::DentistBooked {});
+        L.apply(world::care::DentistBooked {});
         dentist = true;
-    } else if (std::holds_alternative<ch5::NoteDentist>(note)) {
+    } else if (std::holds_alternative<world::second_week::NoteDentist>(note)) {
         co_await narrate("Уже записан, вообще-то. Записал на всякий случай ещё раз.", Point { 0.8513f, 0.1725f });
     } else {
         sound("bell_collar");   // her bell somewhere in the house: the sound says it, no caption
@@ -70,6 +70,6 @@ Scene<ch5::NoteChoice> ch5Note(Ledger& L, const ch5::Food& food, bool& dentist, 
 KN_SANDBOX(ch5_note) {
     story::Ledger L;
     bool dentist = false;
-    co_await story::ch5Note(L, story::ch5::FoodAskedIfAte {}, dentist, true);
+    co_await story::ch5Note(L, story::world::care::FoodAskedIfAte {}, dentist, true);
 }
 // Kuni was here 😸

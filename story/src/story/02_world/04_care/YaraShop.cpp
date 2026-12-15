@@ -124,7 +124,7 @@ Scene<> steady() {
 
 /// At home: she smells the day on him. Kuni's jealousy, which he does not see; the soup waited or the «прочитано» did.
 /// She does not learn about the sketch (author 2026-11-30: nothing in the day tells her; the bottom row with her guess is cut).
-Scene<> homecoming(const ch5::PaintDay& day) {
+Scene<> homecoming(const world::care::PaintDay& day) {
     music("daily");   // home, Kuni's hall
     page(Transition::FADE);   // time passes (w15: из магазина домой, вечером); вечером: the hall is lit by the chandelier, the text says so below
     panel({ .rect = { 0.4f, 0, 0.6f, 1 }, .bg = img::care::kuni_sniff, .focus = { 0.5151f, 0.5321f }, .zoom = 1.3458f });
@@ -133,7 +133,7 @@ Scene<> homecoming(const ch5::PaintDay& day) {
     // the joined cloud clearly under the first: at 0.65 its text was written over the first one's (layout pass 1)
     co_await kuni(Say { .text = "растворитель, шаурма. бля, колоритный ты у меня.", .at = Point { 0.225f, 0.475f }, .width = 0.45f, .tailAt = Point { 0.5375f, 0.4f } });   // off her cheek (w12 f)
     co_await kuni(Say { .text = "и чужая краска. синяя.", .at = Point { 0.175f, 0.75f }, .join = true, .width = 0.36f, .tailAt = Point { 0.2125f, 0.4625f } });   // up into the first one: a hair apart in Russian they read as two balloons (w16 c)
-    if (std::holds_alternative<ch5::StrokeLook>(day.stroke)) {
+    if (std::holds_alternative<world::care::StrokeLook>(day.stroke)) {
         // his lie between them: «не ври мне» answered nothing he said (reader review w10 c, both readers). One frame per
         // line: three clouds of two speakers in one frame stood touching and read as one speech (w34 c p99); his lie on his
         // face, her answer on hers
@@ -152,12 +152,12 @@ Scene<> homecoming(const ch5::PaintDay& day) {
 
 }   // namespace
 
-Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
+Scene<world::care::PaintDay> ch5YaraShop(Ledger& L) {
     music("daily");
     co_await nightBefore();
     music("workshop");   // he arrives at the workshop
     page(Transition::FADE);   // time passes (w15: суббота, кружок)
-    L.apply(ch5::LeftKuniAtHome {});   // «Кружок аэрографии. Куня дома.»
+    L.apply(world::care::LeftKuniAtHome {});   // «Кружок аэрографии. Куня дома.»
     // днём, в мастерской: homecoming() above is the evening of this day (ArtContinuity reads the file top to bottom)
     // two rows on this page, the car on a page of its own: three rows were a crowd, the car's lines lay on him and on the
     // painted fish (w16 c)
@@ -249,14 +249,14 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     fx(Fx::FOCUS);
     co_await papik(Say { .text = "Показать? Я его никому не показывал.", .kind = BubbleKind::THOUGHT, .at = Point { 0.62f, 0.9f }, .width = 0.3f, .tailAt = Point { 0.93f, 0.7f } });   // his own hands on the notebook; low on the dark table under the sketchbook, off the drawn girl (w37 c: at the top right it touched her head)
 
-    ch5::PaintDay day;
-    day.shop = co_await choose<ch5::YaraShop>(L, {
-        { .text = "Показать портрет Камори", .pick = ch5::ShopKamori {} },
-        { .text = "Показать набросок Куни", .pick = ch5::ShopKuni {} },
-        { .text = "«Да так, ерунда»", .pick = ch5::ShopNothing {} },
+    world::care::PaintDay day;
+    day.shop = co_await choose<world::care::YaraShop>(L, {
+        { .text = "Показать портрет Камори", .pick = world::care::ShopKamori {} },
+        { .text = "Показать набросок Куни", .pick = world::care::ShopKuni {} },
+        { .text = "«Да так, ерунда»", .pick = world::care::ShopNothing {} },
     });
-    co_await match(day.shop, [](ch5::ShopKamori) { return showKamori(); }, [](ch5::ShopKuni) { return showKuni(); },
-                   [](ch5::ShopNothing) { return nothing(); });
+    co_await match(day.shop, [](world::care::ShopKamori) { return showKamori(); }, [](world::care::ShopKuni) { return showKuni(); },
+                   [](world::care::ShopNothing) { return nothing(); });
 
     // back at the hood with the grey primer they bought: the shop's «серый всё показывает» is about to come true
     page();
@@ -284,11 +284,11 @@ Scene<ch5::PaintDay> ch5YaraShop(Ledger& L) {
     sound("buzz");
     co_await sfx("вжжж", Point { 0.86f, 0.34f });   // at the frame edge by his shoulder, where his pocket is, off the airbrush: on the airbrush close-up it read as the airbrush (w20 c reader)
     co_await papik(Say { .text = "Глянуть? Одна секунда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8466f, 0.107f }, .tailAt = Point { 1.05f, 0.2f } });   // his arm with the airbrush from the upper right
-    day.stroke = co_await choose<ch5::Stroke>(L, {
-        { .text = "Глянуть на телефон", .pick = ch5::StrokeLook {} },
-        { .text = "Не глядеть. Вести", .pick = ch5::StrokeSteady {} },
+    day.stroke = co_await choose<world::care::Stroke>(L, {
+        { .text = "Глянуть на телефон", .pick = world::care::StrokeLook {} },
+        { .text = "Не глядеть. Вести", .pick = world::care::StrokeSteady {} },
     });
-    co_await match(day.stroke, [](ch5::StrokeLook) { return glance(); }, [](ch5::StrokeSteady) { return steady(); });
+    co_await match(day.stroke, [](world::care::StrokeLook) { return glance(); }, [](world::care::StrokeSteady) { return steady(); });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::care::bench_thermos, .focus = { 0.5f, 0.5f } });

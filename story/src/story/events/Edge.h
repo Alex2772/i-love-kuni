@@ -5,21 +5,22 @@
  * @brief Events of «На краю контекста» (docs/chapters/05n-edge.md, formerly interlude IV «Вторая»): ch5/Edge*.cpp.
  * @details A mixed chapter: Kuni's VN parts (the loop) alternate with Papik's manga parts (his good day). Her choices
  * in the loop decide nothing, so nothing of hers is declared here; the only fork is his, in E.9–E.10, and it is not a
- * choice but `papikBondToKuni`. The namespace is `edge`, not `inv…`, so the Papik rules of story/tests/mechanics/PovTest.cpp apply
- * to the whole chapter: the loop never moves `kunisCharacterDevelopment`.
+ * choice but `papikBondToKuni`. Its namespace is `memory::edge` (03_memory/04_edge), not one of her interludes, so the
+ * Papik rules of story/tests/mechanics/PovTest.cpp apply to the whole chapter: the loop never moves
+ * `kunisCharacterDevelopment`.
  */
 #include "story/events/Ch5.h"
 
 namespace story {
 
-namespace edge {
+namespace memory::edge {
 
 /// With whom his day goes: the strongest of the three bonds (a tie goes to Nika, then Yara). Mei wins only by being
 /// strictly ahead of both: she is the trap, not the default. ALONE: nobody writes first, and for once he goes out by
 /// himself (owner 2026-12-06).
 enum class Route { NIKA, YARA, MEI, ALONE };
 
-/// `yaraSupported`: Ch5Result::yaraRight(), he told her «Ты правильно сделала» at her table in ch8 (which needs the talk,
+/// `yaraSupported`: world::care::Result::yaraRight(), he told her «Ты правильно сделала» at her table in ch8 (which needs the talk,
 /// Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA); without it her day is never his (the owner, 2026-12-08: Yara asks
 /// him out only after that answer, and after it he told her he codes: her «ты ж кодер» on the day).
 /// A cold girl never writes first (owner 2026-12-06): a cold Nika (papikBondToNika < Thresholds::edgeNika) or a cold Yara
@@ -64,8 +65,9 @@ struct Result {
     [[nodiscard]] bool ignored() const { return std::holds_alternative<LoopIgnored>(loop); }
 };
 
-}   // namespace edge
+}   // namespace story::memory::edge
 
-using EdgeResult = edge::Result;
+// The old flat name: Delta.cpp (which the author keeps as it is) still opens this chapter as `edge`. Nobody else uses it.
+namespace edge = memory::edge;
 
 }   // namespace story

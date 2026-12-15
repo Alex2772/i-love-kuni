@@ -1,4 +1,4 @@
-// story::ch7::yaraBondMaxAtAlone, the ceiling of the boss «одиночество»'s Yara bonus (events/Ch7.h, aloneFoe): the highest
+// story::beforeparty::not_two_days::yaraBondMaxAtAlone, the ceiling of the boss «одиночество»'s Yara bonus (events/Ch7.h, aloneFoe): the highest
 // papikBondToYara a playthrough of story::start() can bring to that fight. The bonus is linear in the bond up to it, so the
 // constant must be the real maximum: a higher bond would get no more, a lower ceiling would never be shown full.
 //
@@ -158,8 +158,8 @@ struct Observer {
 TEST(Alone, YaraBondNeverAboveTheCeiling) {
     story::Ledger L;
     L.add({ .papikBondToYara = 1'000 });
-    EXPECT_LE(story::ch7::yaraBondMaxAtAlone, L.bonds.papikBondToYara) << "the ceiling is above what the bond can ever be";
-    EXPECT_GT(story::ch7::yaraBondMaxAtAlone, 0);
+    EXPECT_LE(story::beforeparty::not_two_days::yaraBondMaxAtAlone, L.bonds.papikBondToYara) << "the ceiling is above what the bond can ever be";
+    EXPECT_GT(story::beforeparty::not_two_days::yaraBondMaxAtAlone, 0);
 }
 
 TEST(Alone, YaraBondCeilingIsReached) {
@@ -174,9 +174,9 @@ TEST(Alone, YaraBondCeilingIsReached) {
     });
     EXPECT_EQ(next, ROUTE.size()) << "ROUTE's option «" << (next < ROUTE.size() ? ROUTE[next] : AString()) << "» was never offered";
     ASSERT_TRUE(run.yara) << "ROUTE no longer reaches «одиночество»: KN_ALONE_SEARCH=<runs> finds a new one";
-    EXPECT_EQ(*run.yara, story::ch7::yaraBondMaxAtAlone)
-        << "ROUTE brings papikBondToYara " << *run.yara << " to «одиночество», the ceiling is " << story::ch7::yaraBondMaxAtAlone
-        << ": set story::ch7::yaraBondMaxAtAlone (events/Ch7.h) to the real maximum (KN_ALONE_SEARCH=<runs>)";
+    EXPECT_EQ(*run.yara, story::beforeparty::not_two_days::yaraBondMaxAtAlone)
+        << "ROUTE brings papikBondToYara " << *run.yara << " to «одиночество», the ceiling is " << story::beforeparty::not_two_days::yaraBondMaxAtAlone
+        << ": set story::beforeparty::not_two_days::yaraBondMaxAtAlone (events/Ch7.h) to the real maximum (KN_ALONE_SEARCH=<runs>)";
 }
 
 /// The search for the maximum: random players, then fans of the bond at the fight (an option is worth the best playthrough

@@ -9,7 +9,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
+Scene<meeting::chats::Flour> ch3Flour(Ledger& L, const meeting::list::Result& ch2) {
     music("daily");
     page(Transition::FADE);   // time passes (w15: другой день)
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::chats::flour_kitchen, .focus = { 0.5f, 0.45f } });
@@ -23,7 +23,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     co_await kuni(Say { .text = "просто так", .at = Point { 0.85f, 0.25f }, .width = 0.25f, .tailAt = Point { 0.7f, 0.5125f } });
     // the palm is where the text says, behind him (reader review full-w1-B: in the front shot it was at his groin)
     panel({ .rect = { 0.45f, 0.59f, 0.55f, 0.41f }, .bg = img::chats::flour_hug_back, .focus = { 0.5f, 0.72f }, .zoom = 1.5f });
-    L.apply(ch3::FlouryPalm {});
+    L.apply(meeting::chats::FlouryPalm {});
     co_await narrate("Ладонь на поясе. Вторая за боком. Ниже. Ещё ниже.", Point { 0.5f, 0.225f }, 0.475f);   // wider, shorter: the long English box ran down onto «Вся пятерня» (w28b2 p. 92)
     // co_await narrate("Вся пятерня.", Point { 0.175f, 0.85f }, 0.36f);   // up and left: its corner touched the floury fingers (w33b p. 93)   // up on his trousers: lower it lay on the fingertips of the print it talks about (w28b2 p. 92)   // on his trousers left of the palm: on the right it lay on her glove (w26b p. 90)
     // their two lines on the frame of their faces, then «Она не замечает. Он тоже.» as the last beat on his chest: three boxes round
@@ -65,14 +65,14 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
     if (blocked) {
         co_await papik.think("Спросить про вторую руку? Да ну. Я до сих пор вижу в ней ребёнка. …иди спать, киса.");
     }
-    auto flour = co_await pick<ch3::Flour>(L, {
-        { .text = "«…иди стирай»", .pick = ch3::FlourBack {} },
-        { .text = "(взять щепоть муки, поставить ей точку на нос)", .pick = ch3::FlourTease {} },
-        { .text = "«а вторая рука где была?»", .pick = ch3::FlourStay {}, .visible = !blocked, .crossedOut = true },   // blocked: struck through, the road he closed (docs/MECHANICS.md §2)
+    auto flour = co_await pick<meeting::chats::Flour>(L, {
+        { .text = "«…иди стирай»", .pick = meeting::chats::FlourBack {} },
+        { .text = "(взять щепоть муки, поставить ей точку на нос)", .pick = meeting::chats::FlourTease {} },
+        { .text = "«а вторая рука где была?»", .pick = meeting::chats::FlourStay {}, .visible = !blocked, .crossedOut = true },   // blocked: struck through, the road he closed (docs/MECHANICS.md §2)
     });
 
     page();
-    if (std::holds_alternative<ch3::FlourBack>(flour)) {
+    if (std::holds_alternative<meeting::chats::FlourBack>(flour)) {
         // two tall columns, not the two strips of the page before (full-w8 leftovers)
         panel({ .rect = { 0.45f, 0, 0.55f, 1 }, .bg = img::chats::mirror_butt, .focus = { 0.5f, 0.5f } });
         co_await papik(Say { .text = "…иди стирай", .at = Point { 0.5f, 0.06f }, .tailAt = Point { 0.5f, 0.2f } });   // over his head in the mirror
@@ -80,7 +80,7 @@ Scene<ch3::Flour> ch3Flour(Ledger& L, const Ch2Result& ch2) {
         panel({ .rect = { 0, 0, 0.45f, 1 }, .bg = img::chats::flour_kitchen, .focus = { 0.57f, 0.5f } });
         co_await kuni(Say { .text = "так это ты будешь стирать", .at = Point { 0.5f, 0.12f }, .width = 0.7f, .tailAt = Point { 0.55f, 0.3f } });
         co_await narrate("Он идёт стирать.", Point { 0.5f, 0.92f });
-    } else if (std::holds_alternative<ch3::FlourTease>(flour)) {
+    } else if (std::holds_alternative<meeting::chats::FlourTease>(flour)) {
         // the dot and the palm before the war: the first panel was already the war (reader review full-w2-B #3)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::flour_dot, .focus = { 0.5f, 0.45f } });
         // co_await narrate("Он берёт щепоть муки и ставит ей точку на нос.", Point { 0.8579f, 0.146f });

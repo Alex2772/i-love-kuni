@@ -74,7 +74,7 @@ std::map<std::string, story::Moment> momentsByName() {
 }
 
 kn::Scene<> runRemember(story::Ledger L) {   // by value: lives in the coroutine frame
-    co_await story::c8Remember(L, story::Ch5Result {}, story::Ch6Result {});
+    co_await story::c8Remember(L, story::world::care::Result {}, story::crisis::crisis::Result {});
     // the story reads on after the montage: a last frame alone on its page (a whole-page picture, its lines all at
     // once) is clicked through on the way, as in the game
     kn::page();
@@ -112,7 +112,7 @@ TEST(Remember, EveryRememberedMomentHasItsOwnFrame) {
     const auto names = momentsByName();
     const auto remembered = rememberedMoments();
     ASSERT_FALSE(remembered.empty());
-    // the frames that come with no moment at all (the choker and «маме сказал» are also read from Ch5Result) are nobody's own
+    // the frames that come with no moment at all (the choker and «маме сказал» are also read from story::world::care::Result) are nobody's own
     const auto base = seen({}).frames;
     std::map<std::string, std::set<AString>> framesOf;
     for (const auto& [name, m] : names) {

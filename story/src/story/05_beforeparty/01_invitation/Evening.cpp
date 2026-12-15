@@ -9,7 +9,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4, const Ch5Result& ch5) {
+Scene<beforeparty::invitation::Evening> c7Evening(Ledger& L, const world::wedding::Result& ch4, const world::care::Result& ch5) {
     using T = Thresholds;
     int streak = ch4.paintedKamori() ? 1 : 0;
     const bool fade = fading(L);
@@ -17,16 +17,16 @@ Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4, const Ch5Result& 
     // Friday.cpp), then her on the phone waiting and the evening's one choice
     page();
     panel({ .rect = { 0, 0, 1, 0.375f }, .bg = img::invitation::phone_hand, .focus = { 0.487f, 0.3658f }, .zoom = 2.15f });
-    screen(screens7::phone("19:40", { { "Барсук", "го на тусич у нас в пятницу" }, {.text = "через две недели"}, {.text = "приходи отшельник" }, mine("понял. ближе к делу отпишу чё как") })); screenArea({ 0.428f, 0.1965f, 0.167f, 0.3661f });
+    screen(screens::invitation::phone("19:40", { { "Барсук", "го на тусич у нас в пятницу" }, {.text = "через две недели"}, {.text = "приходи отшельник" }, mine("понял. ближе к делу отпишу чё как") })); screenArea({ 0.428f, 0.1965f, 0.167f, 0.3661f });
     sound("enter");
     co_await papik(Say { .text = "Ближе к делу. То есть потом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.5f }, .width = 0.26f, .tailAt = Point { 0.2f, 1.05f } });   // left of the phone, the trail down to him holding it
     panel({ .rect = { 0, 0.375f, 1, 0.625f }, .bg = img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.45f }, .zoom = 1.2f });
     co_await beat();   // she sits on the screen and waits: the picture says it (no «Она ждёт.» box)
-    const auto evening = co_await choose<ch7::Evening>(L, {
-        { .text = "«давай кино посмотрим»", .pick = ch7::EveningFilm {} },
-        { .text = "(к мольберту у окна) «сначала дорисую»", .pick = ch7::EveningPortrait {} },
+    const auto evening = co_await choose<beforeparty::invitation::Evening>(L, {
+        { .text = "«давай кино посмотрим»", .pick = beforeparty::invitation::EveningFilm {} },
+        { .text = "(к мольберту у окна) «сначала дорисую»", .pick = beforeparty::invitation::EveningPortrait {} },
     });
-    if (std::holds_alternative<ch7::EveningFilm>(evening)) {
+    if (std::holds_alternative<beforeparty::invitation::EveningFilm>(evening)) {
         // said here, on her page (PickedQuoteIsSaid), right of the phone; her answer under it, left (the real Kuni's
         // lines, kuni_lines K4a, asked 2026-12-03). The tails: his down to his hand off the frame, hers into the screen
         co_await papik(Say { .text = "давай кино посмотрим", .at = Point { 0.84f, 0.45f }, .width = 0.24f, .tailAt = Point { 0.8f, 1.05f } });
@@ -60,11 +60,11 @@ Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4, const Ch5Result& 
             co_await pseudoKamori(L, ch5);
             co_return evening;
         }
-        auto more = co_await choose<ch7::Kamori>(L, {
-            { .text = "«хватит»", .pick = ch7::KamoriEnough {} },
-            { .text = "«ну ещё один слой»", .pick = ch7::KamoriLayer {} },
+        auto more = co_await choose<beforeparty::invitation::Kamori>(L, {
+            { .text = "«хватит»", .pick = beforeparty::invitation::KamoriEnough {} },
+            { .text = "«ну ещё один слой»", .pick = beforeparty::invitation::KamoriLayer {} },
         });
-        if (std::holds_alternative<ch7::KamoriEnough>(more)) break;
+        if (std::holds_alternative<beforeparty::invitation::KamoriEnough>(more)) break;
         ++streak;
     }
     // «хватит»: the brush goes into the jar, and the film after all (no menu: Q1 of the ch7 refactor)
@@ -86,13 +86,13 @@ Scene<ch7::Evening> c7Evening(Ledger& L, const Ch4Result& ch4, const Ch5Result& 
 
 KN_SANDBOX(c7_evening) {
     story::Ledger L;
-    co_await story::c7Evening(L, story::Ch4Result {}, story::Ch5Result {});
+    co_await story::c7Evening(L, story::world::wedding::Result {}, story::world::care::Result {});
 }
 
 /// … she fades (kunisCharacterDevelopment ≤ serveMaxSelf): «вы» all evening (continuity card 31)
 KN_SANDBOX(c7_evening_fading) {
     story::Ledger L;
     L.bonds.kunisCharacterDevelopment = story::Thresholds::serveMaxSelf;
-    co_await story::c7Evening(L, story::Ch4Result {}, story::Ch5Result {});
+    co_await story::c7Evening(L, story::world::wedding::Result {}, story::world::care::Result {});
 }
 // Kuni was here 😸

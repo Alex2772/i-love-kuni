@@ -5,18 +5,18 @@
 #include "story/01_meeting/05_chats/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
-std::vector<Option<ch3::Nika>> ch3NikaOptions() {
+std::vector<Option<meeting::chats::Nika>> ch3NikaOptions() {
     return {
-        { .text = "(позвать Нику на созвон ещё раз)", .pick = ch3::NikaStarted {} },
-        { .text = "(не писать Нике)", .pick = ch3::NikaNone {} },
+        { .text = "(позвать Нику на созвон ещё раз)", .pick = meeting::chats::NikaStarted {} },
+        { .text = "(не писать Нике)", .pick = meeting::chats::NikaNone {} },
     };
 }
 
-Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
+Scene<meeting::chats::Nika> ch3Nika(Ledger& L, const meeting::list::Result& ch2) {
     music("nika_call");   // the night call in the headset
     // the screen is drawn by the engine, so the laptop must be big in the frame: a wide shot first, then the close-up
     page(Transition::FADE);   // time passes (w14: through the black)
@@ -59,11 +59,11 @@ Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
     // itself (full-w8-B p. 42)
     co_await papik(Say { .text = "Ника. Что с Никой?", .kind = BubbleKind::THOUGHT, .at = Point { 0.42f, 0.45f }, .tailAt = Point { 0.66f, 0.62f } });   // left of him: on the right it sat on his head
 
-    auto nika = co_await pick<ch3::Nika>(L, ch3NikaOptions());
+    auto nika = co_await pick<meeting::chats::Nika>(L, ch3NikaOptions());
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::study_laptop, .focus = { 0.5677f, 0.5898f }, .zoom = 1.219f });
-    if (std::holds_alternative<ch3::NikaStarted>(nika)) {
+    if (std::holds_alternative<meeting::chats::NikaStarted>(nika)) {
         // the boxes quote what the screen shows, his question too (reader review full-w3-B #15)
         co_await papik(Say { .text = "«Выбираю я». Конечно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.675f }, .width = 0.2f, .tailAt = Point { 0.8875f, 0.425f } });   // on his back, under his head: it lay on his ear and cheek (full-w6-B p. 42)
         // the chat stays on his laptop: plaid_door has no screen to draw it on
@@ -92,5 +92,5 @@ Scene<ch3::Nika> ch3Nika(Ledger& L, const Ch2Result& ch2) {
 
 KN_SANDBOX(ch3_nika) {
     story::Ledger L;
-    co_await story::ch3Nika(L, story::Ch2Result {});
+    co_await story::ch3Nika(L, story::meeting::list::Result {});
 }

@@ -48,19 +48,21 @@ Scene<> start() {
     const auto ch6 = co_await chapter6(L, ch2, ch5, edge);
 
     debugLedger("ch6", L);
-    // 💀 «Инструмент»: chapter 7 never happens. DELta ends inside chapter 6 (the ending card is shown there)
+    // 💀 «Инструмент»: chapter 7 never happens. DELta ends inside chapter 6 (the ending card is shown there). This is the
+    // only place she dies: after the crisis she lives on to the normal endings (events/Ch7.h skullAfter6)
     if (ch6.delta()) co_return;
-    if (auto cause = skullAfter6(ch6)) {
-        co_await skullMorning(L, *cause);
-        co_await epilogueSkull(L, *cause);
+    if (skullAfter6(ch6)) {
+        co_await skullMorning(L);
+        co_await epilogueSkull(L);
         co_return;
     }
 
-    co_await finale(L, ch2, ch3, ch4, ch5, ch6, inv2, inv5::Result { .hair = hair });
+    co_await finale(L, ch2, ch3, ch4, ch5, ch6, inv2, memory::cabinet::Result { .hair = hair });
 }
 
-Scene<> finale(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Ch4Result& ch4, const Ch5Result& ch5,
-               const Ch6Result& ch6, const Inv2Result& inv2, const Inv5Result& inv5) {
+Scene<> finale(Ledger& L, const meeting::list::Result& ch2, const meeting::chats::Result& ch3, const world::wedding::Result& ch4,
+               const world::care::Result& ch5, const crisis::crisis::Result& ch6, const meeting::interlude2::Result& inv2,
+               const memory::cabinet::Result& inv5) {
     using T = Thresholds;
     // after the last ■■■■ reactions of the route (chapter 11 on 💸, the Friday on the rest)
     const auto koshatina = [&] {
@@ -83,20 +85,14 @@ Scene<> finale(Ledger& L, const Ch2Result& ch2, const Ch3Result& ch3, const Ch4R
     co_await wednesdayNoon(L);                                        // Wednesday noon, no card: the lead, Barsuk's «живой?»
     co_await chapterHood(L, ch4, ch5, ch7);                          // 13 «Капот»: Wednesday from midday, Irina or the parents
     co_await weekClose(L, ch7);                                       // no card: Wednesday night, Thursday (Yara's 2nd morning, the release)
-    // «Не на два дня»: Thursday evening, only back from Moscow: «переезд» and «одиночество», the ticket for Saturday
+    // «Не на два дня»: Thursday evening, only back from Moscow: Nika's «только не на два дня» and his answer on the spot
     KN_IF(ch7.visitedNika() && L.bonds.papikBondToNika >= T::nikaMoveTalk) ch7.move = co_await chapterNotTwoDays(L);
-    co_await chapterFriday(L, ch7, ch3, ch5, inv2, ch6);               // 14 «Пятница»: the one party (the farewell after the ticket), her chats
+    co_await chapterFriday(L, ch7, ch3, ch5, inv2, ch6);               // 14 «Пятница»: the one party (of the move he says nothing), her chats
     debugLedger("friday", L);
+    // the Saturday after the party, no card: «ну что, приедешь?», both bosses, the ticket for Sunday (only where he asked for two days)
+    KN_IF(ch7.thinkingOfMove()) ch7.move = co_await c7Saturday(L, ch7);
     koshatina();
-
-    // 💀 without the Assistant: he made her convenient himself
-    if (auto cause = skullBefore8(L)) {
-        L.apply(KuniDied {});
-        co_await skullMorning(L, *cause);                            // «Глава 15. Утро», the 💀 one
-        co_await epilogueSkull(L, *cause, ch7);
-        co_return;
-    }
-
+    // She does not die here, whatever her self is: only the crisis kills her (events/Ch7.h skullAfter6)
     const auto ch8 = co_await chapter8(L, ch5, inv2, ch6, ch7, inv5);   // 15 «Утро»
     debugLedger("ch8", L);
     co_await epilogue(L, ch7, ch8, inv5);   // 🐾 / 🍼 / 🪂 Ника / 🪂 Яра

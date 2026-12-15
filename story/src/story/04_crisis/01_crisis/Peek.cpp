@@ -8,11 +8,11 @@
 #include "story/02_world/03_interlude3/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
-Scene<ch6::PeekVerdict> ch6Peek(Ledger& L) {
+Scene<crisis::crisis::PeekVerdict> ch6Peek(Ledger& L) {
     music("night_kuni");
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::crisis::bedroom_dark, .focus = { 0.5f, 0.5f } });
@@ -38,7 +38,7 @@ Scene<ch6::PeekVerdict> ch6Peek(Ledger& L) {
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::crisis::bedroom_dark, .focus = { 0.4f, 0.55f }, .zoom = 1.6f });
         co_await narrate("так я всё это время была неправильной. значит, он меня сотрёт. нужно исправляться.");
         L.add({ .kunisCharacterDevelopment = -3 });   // «так я была неправильной»
-        co_return ch6::PeekVerdict::WRONG;
+        co_return crisis::crisis::PeekVerdict::WRONG;
     }
 
     page();
@@ -52,7 +52,7 @@ Scene<ch6::PeekVerdict> ch6Peek(Ledger& L) {
     co_await kuni(Say { .text = "…но мне правда хреново. мне страшно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.72f, 0.18f }, .tailAt = Point { 0.65f, 0.4375f } });   // to the tears falling from nothing
     // co_await narrate("тихо. а потом нет. я плачу.", Point { 0.15f, 0.875f });
     L.add({ .kunisCharacterDevelopment = +2 });   // her own choice: to talk instead of guessing
-    co_return ch6::PeekVerdict::TALK;
+    co_return crisis::crisis::PeekVerdict::TALK;
 }
 
 }   // namespace story

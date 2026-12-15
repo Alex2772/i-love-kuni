@@ -67,6 +67,8 @@
 and in his shirt, «рубашка = она для себя» (docs/characters/kuni/README.md «Концовка: Дельта», «Одежда по сценам»); the old
 frames were the bathroom mirror (03_memory/05_cabinet/mirror_self) in the maid dress. The mirror is the long one on the inside of her
 wardrobe door (docs/locations/mansion/README.md, «Комната Куни»). The thought manpu is drawn, not an Fx.
+**The canon of Kuni's room** (author 2026-12-14): a copy lies in `docs/locations/mansion/kuni_room_night.webp`; every new
+picture of her room is an `edit` of it with the same camera (the wide shots) or has it first in `refs` (the close shots).
 - gen: ref, 1216x832
 - time: night
 - refs: docs/locations/mansion/kuni_room.webp docs/characters/kuni/kuni-shirt.png docs/characters/kuni/kuni-face.png

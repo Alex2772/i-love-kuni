@@ -1,3 +1,5 @@
+// NOT PLAYED since 2026-12-14 (owner): the move is decided after the party now, the bosses and the ticket are the Saturday's
+// (06_finale/03_morning/Saturday.cpp), and Barsuk learns of it by messenger there. Kept for its art and its two sandboxes.
 // The farewell at Barsuk's Friday (TASK_side_cast_expansion.md, author's decision 3): after the one-way ticket
 // (Move::TICKET, «Не на два дня») this party is his last with his friends, and he says it himself. The party ends,
 // Barsuk counts next Friday on his fingers (his fear: everyone leaves and the Fridays end, docs/characters/barsuk); on the
@@ -147,7 +149,7 @@ Scene<> theHug() {
 
 }   // namespace
 
-Scene<> c7Farewell([[maybe_unused]] Ledger& L, const Ch7Result& r) {
+Scene<> c7Farewell([[maybe_unused]] Ledger& L, const beforeparty::invitation::Result& r) {
     const bool kuniWasHere = KN_WHY(r.kuniAtParty());
     stopMusic();
     co_await partyEnds();
@@ -163,11 +165,11 @@ Scene<> c7Farewell([[maybe_unused]] Ledger& L, const Ch7Result& r) {
 /// With Kuni in his pocket: Barsuk's «на сиськи не променял», her line about the charger.
 KN_SANDBOX(c7_farewell) {
     story::Ledger L;
-    co_await story::c7Farewell(L, story::Ch7Result { .move = story::ch7::Move::TICKET, .friday = story::ch7::FridayWithKuni {} });
+    co_await story::c7Farewell(L, story::beforeparty::invitation::Result { .move = story::beforeparty::not_two_days::Move::TICKET, .friday = story::finale_act::friday::FridayWithKuni {} });
 }
 
 /// Alone, the phone at home: no Kuni at the farewell.
 KN_SANDBOX(c7_farewell_alone) {
     story::Ledger L;
-    co_await story::c7Farewell(L, story::Ch7Result { .move = story::ch7::Move::TICKET, .friday = story::ch7::FridayAlone {} });
+    co_await story::c7Farewell(L, story::beforeparty::invitation::Result { .move = story::beforeparty::not_two_days::Move::TICKET, .friday = story::finale_act::friday::FridayAlone {} });
 }

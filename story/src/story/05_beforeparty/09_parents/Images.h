@@ -23,6 +23,7 @@ KN_IMAGE(papik_table);         // his face at the table
 KN_IMAGE(irina_table);         // her smirk behind the cup
 KN_IMAGE(kick);                // under the table: her shoe, his foot in mum's slipper
 KN_IMAGE(phone_lap);           // Kuni~ buzzes under the table
+KN_IMAGE(phone_lap_notify);    // close: buzzes again, the lock screen «Kuni~ · Новое сообщение»
 KN_IMAGE(dad_hands);           // dad lowers the newspaper
 KN_IMAGE(irina_surprised);     // «…серьёзно?»
 KN_IMAGE(album_hands);         // mum's hands with the album: the boy and the model
@@ -36,11 +37,30 @@ KN_IMAGE(balcony_papik_lost);  // the silent peak after «кому ещё не �
 KN_IMAGE(balcony_dad_turn);    // dad turns to the glass with the tea
 KN_IMAGE(balcony_dad_back0);   // dad's back close, before the turn
 KN_IMAGE(balcony_dad_back);    // dad's back close, turned to the glass
+KN_IMAGE(balcony_dad_turn_son); // dad's back close, whipped round to his son («ты что?»)
 KN_IMAGE(balcony_papik_glass); // him close after the turn, the dark glazing to his right
+KN_IMAGE(balcony_papik_talk);  // him speaking, mouth open, pleading («пап…», «послушай…»)
+KN_IMAGE(balcony_papik_edge);  // him speaking, mouth open, defensive («я никого не жду», «деньги бережём»)
+KN_IMAGE(balcony_glass_talk);  // after the turn: explaining, mouth open, earnest
+KN_IMAGE(balcony_glass_firm);  // after the turn: calm and firm, mouth open («я знаю. и я тебе верю»)
 KN_IMAGE(balcony_thought_kuni);        // his thought cloud with laughing Kuni (a cut-out layer)
 KN_IMAGE(balcony_thought_kuni_pink);   // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(door_container);      // mum's hands with the cutlets
 KN_IMAGE(street_night);        // Irina walks off: «в субботу»
 KN_IMAGE(home_desk);           // at home (back in Kuni's mansion) he writes to mum himself
+
+// the same night: he is home in her world, so she is in the frame, not a chat on the phone (each frame has its KUNI_KEPT_PINK_HAIR twin)
+KN_IMAGE(night_kuni);          // she waits for him to tell her how the dinner went
+KN_IMAGE(night_kuni_pink);     // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(night_kuni_grin);     // she laughs at his story
+KN_IMAGE(night_kuni_grin_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(night_kuni_yell);     // another girl was named to mum: she yells, hurt
+KN_IMAGE(night_kuni_yell_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(night_kuni_smirk);    // sweet poison
+KN_IMAGE(night_kuni_smirk_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(night_kuni_flat);     // fading (fading(L)): on duty in the uniform, an empty face
+KN_IMAGE(night_kuni_flat_pink);   // KUNI_KEPT_PINK_HAIR twin
+KN_IMAGE(night_kuni_flat_close);   // fading: the empty face close
+KN_IMAGE(night_kuni_flat_close_pink);   // KUNI_KEPT_PINK_HAIR twin
 
 }   // namespace story::img::parents

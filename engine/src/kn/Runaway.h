@@ -7,7 +7,7 @@
  * once the button lets itself be caught. Not a field of kn::Option (Story.h): the story names the buttons right
  * before the choice they belong to.
  * ```cpp
- * auto m = co_await chooseRunaway<ch7::MoveTalk>(L, { { .text = "«Переехать»", .pick = ch7::MoveStep {} }, … },
+ * auto m = co_await chooseRunaway<beforeparty::not_two_days::MoveTalk>(L, { { .text = "«Переехать»", .pick = beforeparty::not_two_days::MoveStep {} }, … },
  *                                                 { .text = "«Переехать»", .dodges = 3 });
  * ```
  */

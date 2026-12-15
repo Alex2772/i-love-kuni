@@ -44,7 +44,7 @@ Scene<> askedIfAte() {
 
 }   // namespace
 
-Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
+Scene<world::care::Food> ch5Burnout(Ledger& L, bool& dentist) {
     music("tension");
     page(Transition::FADE);   // time passes (w15: дни слипаются)
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::care::laptop_day, .focus = { 0.5f, 0.45f } });
@@ -94,19 +94,19 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
     // co_await narrate("Потом она приносит суп. Встаёт рядом, руки скрещены.", Point { 0.905f, 0.3f }, 0.18f);   // a column top right, off her crossed arms (w16 c)
     // co_await narrate("Смотрит.", Point { 0.1059f, 0.5f });
 
-    auto food = co_await choose<ch5::Food>(L, {
-        { .text = "Принять", .pick = ch5::FoodAte {} },
-        { .text = "Огрызнуться", .pick = ch5::FoodSnap {} },
-        { .text = "«А сама-то ела?»", .pick = ch5::FoodAskedIfAte {} },
+    auto food = co_await choose<world::care::Food>(L, {
+        { .text = "Принять", .pick = world::care::FoodAte {} },
+        { .text = "Огрызнуться", .pick = world::care::FoodSnap {} },
+        { .text = "«А сама-то ела?»", .pick = world::care::FoodAskedIfAte {} },
     });
 
-    if (std::holds_alternative<ch5::FoodAte>(food)) {   // the other two answers lay out their own two frames
+    if (std::holds_alternative<world::care::FoodAte>(food)) {   // the other two answers lay out their own two frames
         panel({ .rect = { 0, 0.4155f, 1, 0.3845f }, .bg = img::care::soup_eat, .focus = { 0.5f, 0.3f } });   // the spoon in his hand: «Он ест» (wave 6 D)   // shorter: her answer got its own frame below (w20 c)
     }
     co_await match(food,
-                   [](ch5::FoodAte) { return ate(); },
-                   [](ch5::FoodSnap) { return snapped(); },
-                   [](ch5::FoodAskedIfAte) { return askedIfAte(); });
+                   [](world::care::FoodAte) { return ate(); },
+                   [](world::care::FoodSnap) { return snapped(); },
+                   [](world::care::FoodAskedIfAte) { return askedIfAte(); });
 
     KN_IF(L.bonds.papikSelfCare >= Thresholds::dentistCare) {
         page();
@@ -123,7 +123,7 @@ Scene<ch5::Food> ch5Burnout(Ledger& L, bool& dentist) {
         // co_await narrate("Без комментариев.", Point { 0.6365f, 0.1365f });
         panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = img::care::laptop_day, .focus = { 0.5f, 0.5f } });
         co_await narrate("Сегодня он сам закроет ноут вовремя. Впервые за две недели.", Point { 0.8524f, 0.1039f });
-        L.apply(ch5::DentistBooked {});
+        L.apply(world::care::DentistBooked {});
         dentist = true;
     }
     co_return food;

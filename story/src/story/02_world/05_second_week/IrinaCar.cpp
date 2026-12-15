@@ -38,7 +38,7 @@ Scene<> go() {
 
 }   // namespace
 
-Scene<ch5::Five> ch5IrinaCar(Ledger& L) {
+Scene<world::second_week::Five> ch5IrinaCar(Ledger& L) {
     music("daily");
     page();
     // the middle row taller (layout pass 1: in 0.3 of the page her two clouds ran off the frame at the top and the bottom)
@@ -73,14 +73,14 @@ Scene<ch5::Five> ch5IrinaCar(Ledger& L) {
     // his thought sets up the choice on a strip of rain; the answer gets the big frame below, no beat squeezed
     panel({ .rect = { 0, 0.46f, 1, 0.14f }, .bg = img::second_week::irina_car_wait, .focus = { 0.25f, 0.35f }, .zoom = 2.f });
     co_await papik(Say { .text = "Она не меня спрашивает", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.5f }, .tailAt = Point { 0.25f, 1.05f } });   // from the passenger seat, the camera
-    auto five = co_await choose<ch5::Five>(L, {
-        { .text = "Сидеть молча", .pick = ch5::FiveSit {} },
-        { .text = "«А себе ты это сказать можешь?»", .pick = ch5::FiveAsk {} },
-        { .text = "«Поехали, поздно»", .pick = ch5::FiveGo {} },
+    auto five = co_await choose<world::second_week::Five>(L, {
+        { .text = "Сидеть молча", .pick = world::second_week::FiveSit {} },
+        { .text = "«А себе ты это сказать можешь?»", .pick = world::second_week::FiveAsk {} },
+        { .text = "«Поехали, поздно»", .pick = world::second_week::FiveGo {} },
     });
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::second_week::irina_car_wait, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });   // the boxes touching: checked by the author (2026-11-30)
-    co_await match(five, [](ch5::FiveSit) { return sit(); }, [](ch5::FiveAsk) { return ask(); },
-                   [](ch5::FiveGo) { return go(); });
+    co_await match(five, [](world::second_week::FiveSit) { return sit(); }, [](world::second_week::FiveAsk) { return ask(); },
+                   [](world::second_week::FiveGo) { return go(); });
     co_return five;
 }
 

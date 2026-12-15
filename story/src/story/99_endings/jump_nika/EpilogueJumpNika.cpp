@@ -1,11 +1,13 @@
 // Epilogue 🪂 «Прыгай. Ника» (docs/characters/owner/README.md, «Концовки»): the happiest one. He pulls himself together and moves to
 // Moscow to Nika. She is not as perfect as Kuni, but she is physical. Kuni's fate is spoken out loud: he tells Nika that Kuni is an AI
 // and that Nika's «нет» was the sample. Nika talks to her (or, if Kuni is gone, comforts him). Used both by the 🪂 route and as the exit of
-// 💀 for the one who didn't grieve (KuniAfterMove::DELETED). On the 🪂 route Kuni has chosen at the Final herself: she goes
-// along in the phone (ALONG), or falls silent (SILENT: the deleted variant's neighbour, Nika comforts him). On the 🪂 route the one-way ticket and the farewell at Barsuk's Friday are already behind
-// him («Не на два дня», 06_finale/01_friday/Farewell.cpp); the 💀 exit buys its ticket here, a week after. Told Kuni first, told Nika everything: then
-// the first night for good, past the guest night (that one was clothed and asleep, Moscow.cpp) — her initiative, his yes,
-// hers; and before it he turns the phone face down himself, her rule: face down, she is not there (FourCouples.cpp). The night is through his eyes.
+// the crisis 💀 «Инструмент» for the one who didn't grieve (KuniAfterMove::DELETED): she dies only in the crisis, never after «Пятница» (events/Ch7.h skullAfter6). On the 🪂 route Kuni has chosen at the Final herself: she goes
+// along in the phone (ALONG), or falls silent (SILENT: the deleted variant's neighbour, Nika comforts him). On the 🪂 route the one-way ticket is already behind
+// him («Не на два дня», the Saturday after the party: 06_finale/03_morning/Saturday.cpp); the 💀 exit buys its ticket here, a week after. Told Kuni first, told Nika everything; the
+// selfie for mum; then the first night for good, past the guest night (that one was clothed and asleep, Moscow.cpp), as the author wrote it
+// (2026-12-14): she goes to shower and sends him to the bed, he texts and turns the phone face down himself (her rule: face down, she is not
+// there, FourCouples.cpp), «выключи свет, придурок!», and in the pitch dark she is over him before he sees her. The frames up to the silhouette
+// are SFW bases for the author's retouch; what follows the silhouette is his text and his retouch. From the dark on it is through his eyes.
 // Payoff of the trip (author 2026-12-04): on the bridge «Куни. горничная» made Nika jealous («она тебе пишет «мяу»?», and her «мой.»
 // on his shoulder that night, MoscowVisit.cpp). Here she learns the maid is his AI, and her fear of a rival goes away.
 #include "story/05_beforeparty/01_invitation/Parts.h"
@@ -41,53 +43,121 @@ Scene<> selfieForMum(const Ledger& L) {
     if (toldMumHerName(L)) {
         chat.push_back({ "Мама", "Только имя у неё странное." });
     }
-    screen(screens7::messenger("Мама", std::move(chat)));
+    screen(screens::invitation::messenger("Мама", std::move(chat)));
     co_await sfx("вжжж", Point { 0.16f, 0.62f });   // her answer heard, on the wall left of the phone
 }
 
-/// The night itself through his eyes: no man in the frame, at most his hands (author 2026-12-03, clothed bases for his
-/// retouch). Slow, one beat a panel: her face close, the kiss, the stuck hoodie, his «можно?» and her «нужно», her «пикми»
-/// fear said once and answered by looking (she wants to be seen), a wordless beat, the after, a pause before the morning.
-Scene<> nightThroughHisEyes(float top) {
-    // he is the camera: his tails go out of the bottom edge
-    const float split = top + (1 - top) * 0.56f;
-    panel({ .rect = { 0, top, 1, split - top }, .bg = img::jump_nika::e_nika_pov_close, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "только не ржи.", .at = Point { 0.84f, 0.14f }, .width = 0.2f, .tailAt = Point { 0.6f, 0.45f } });
-    co_await papik(Say { .text = "с чего бы.", .at = Point { 0.84f, 0.66f }, .width = 0.16f, .tailAt = Point { 0.84f, 1.05f } });
-    co_await nika(Say { .text = "я сто лет ни с кем не… ну ты понял.", .at = Point { 0.18f, 0.68f }, .width = 0.24f, .tailAt = Point { 0.4f, 0.5f } });
-    panel({ .rect = { 0, split, 1, 1 - split }, .bg = img::jump_nika::e_nika_pov_kiss, .focus = { 0.5f, 0.45f }, .silent = true });
+/// A chat grows on the phone panel already on the page, a message a click: the last `kept` stay on the screen, the
+/// oldest scroll away as in any messenger. Their message buzzes at `buzz` (Story.BuzzingPhoneHasSfx), his own is silent.
+/// (06_finale/03_morning/Saturday.cpp has the same with a fixed buzz point.)
+Scene<> chatGrows(Point buzz, AString contact, const std::vector<Notification>& chat, size_t first, size_t kept) {
+    for (size_t shown = first; shown <= chat.size(); ++shown) {
+        const auto from = std::ptrdiff_t(shown > kept ? shown - kept : 0);
+        screen(screens::invitation::messenger(contact, { chat.begin() + from, chat.begin() + std::ptrdiff_t(shown) }));
+        if (!chat[shown - 1].mine) {
+            sound("buzz");
+            co_await sfx("вжжж", buzz);
+        }
+        co_await beat();
+    }
+}
+
+/// She gets up for the shower and sends him to the bed (author 2026-12-14, his script): his stupid question, her
+/// «завали хлебало!», the door, the water. Without the guest night (the crisis 💀 exit: the guest trip chapter never happened) nobody has said the sofa is broken:
+/// her order names it here, «зато не сломана.» after the night leans on it.
+Scene<> showerGo(const beforeparty::invitation::Result& ch7) {
+    page();
+    // he is the camera: her order by her face, his question leaves by the bottom edge
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::jump_nika::e_nika_shower_go, .focus = { 0.5f, 0.5f } });
+    co_await nika(Say { .text = ch7.visitedNika() ? "я иду в душ. ты пока ложись." : "я иду в душ. ты пока ложись. диван сломан.",
+                        .at = Point { 0.8f, 0.18f }, .width = 0.2f, .tailAt = Point { 0.58f, 0.3f } });
+    co_await papik(Say { .text = "а ты перед моим приездом в душ не сходила?", .at = Point { 0.2f, 0.72f }, .width = 0.3f, .tailAt = Point { 0.2f, 1.05f } });
+    panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.58f }, .bg = img::jump_nika::e_nika_shower_glare, .focus = { 0.36f, 0.42f } });
+    co_await nika(Say { .text = "завали хлебало!", .kind = BubbleKind::SHOUT, .at = Point { 0.74f, 0.14f }, .width = 0.34f, .tailAt = Point { 0.45f, 0.34f } });
+    // she is gone: the bathroom door, then the water behind the wall, on a transparent panel
+    panel({ .rect = { 0, 0.42f, 0.45f, 0.58f }, .clear = true });
+    co_await sfx("хлоп", Point { 0.55f, 0.22f });
+    co_await sfx("шшш", Point { 0.45f, 0.72f });
+}
+
+/// While the water runs he lies on her bed with the phone (author 2026-12-14: the narrative takes its time): Barsuk, then
+/// his sister with the selfie. Then the phone goes face down by his own hand, her rule: face down, she is not there
+/// (FourCouples.cpp). Kuni along: he asks her, she lets go herself, her line is hers (N6). Kuni silent: he looks at the
+/// screen and turns it over without a word. Deleted: it is just a phone put on the desk.
+Scene<> textsInBed(finale_act::morning::KuniAfterMove her, bool warm) {
+    const bool along = her == finale_act::morning::KuniAfterMove::ALONG;
+    const std::vector<Notification> barsuk { mine("приехал. всё заебись."), { "Барсук", "москву посмотрел?" }, mine("не. сразу к ней."),
+                                             { "Барсук", "ну правильно" }, { "Барсук", "пятница по созвону" }, mine("угу") };
+    const std::vector<Notification> sister { mine("ир. я в москве. насовсем."), { "Ира", "ты чё, серьёзно?" }, minePhoto(img::jump_nika::e_selfie_kiss),
+                                             { "Ира", "гц" }, { "Ира", "наконец-то блять :D" } };
+    page();
+    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::jump_nika::e_nika_bed_wait, .focus = { 0.5f, 0.42f } });
+    co_await sfx("шшш", Point { 0.88f, 0.12f });   // the water behind the wall
+    // e_nika_bed_phone's screen is 0.568 of the picture high: the tall panel holds the whole chat at this zoom
+    panel({ .rect = { 0.525f, 0.34f, 0.475f, 0.66f }, .bg = img::jump_nika::e_nika_bed_phone, .focus = { 0.5127f, 0.4092f }, .zoom = 1.4f });
+    screen(screens::invitation::messenger("Барсук", { barsuk.front() }));
     co_await beat();
+    co_await chatGrows(Point { 0.8f, 0.05f }, "Барсук", barsuk, 2, barsuk.size());
+    panel({ .rect = { 0, 0.34f, 0.525f, 0.66f }, .bg = img::jump_nika::e_nika_bed_wait, .focus = { 0.72f, 0.4f }, .zoom = 1.35f });   // his face in the light of the screen
+    co_await papik(Say { .text = "я только кухню и видел.", .kind = BubbleKind::THOUGHT, .at = Point { 0.26f, 0.2f }, .width = 0.3f, .tailAt = Point { 0.48f, 0.27f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.46f }, .bg = img::jump_nika::e_nika_pov_hoodie, .focus = { 0.5f, 0.42f } });
-    co_await nika(Say { .text = "бля. застряла.", .at = Point { 0.84f, 0.12f }, .width = 0.18f, .tailAt = Point { 0.58f, 0.3f } });   // from inside the hoodie
-    co_await papik(Say { .text = "помочь?", .at = Point { 0.84f, 0.6f }, .tailAt = Point { 0.84f, 1.05f } });
-    co_await nika(Say { .text = "помоги. молча.", .at = Point { 0.16f, 0.6f }, .width = 0.18f, .tailAt = Point { 0.4f, 0.4f } });
-    // his hands, her hand over them: the yes is said out loud, both ways
-    panel({ .rect = { 0, 0.46f, 1, 0.54f }, .bg = img::jump_nika::e_nika_pov_hands, .focus = { 0.5f, 0.5f } });
-    co_await nika(Say { .text = "руки тёплые.", .at = Point { 0.84f, 0.12f }, .width = 0.18f, .tailAt = Point { 0.6f, 0.42f } });
-    co_await papik(Say { .text = "можно?", .kind = BubbleKind::WHISPER, .at = Point { 0.82f, 0.42f }, .tailAt = Point { 1.0f, 1.05f } });
-    co_await nika(Say { .text = "нужно.", .kind = BubbleKind::WHISPER, .at = Point { 0.18f, 0.64f }, .tailAt = Point { 0.4f, 0.45f } });
-
-    page();
-    // her fear, the one from «а я пикми?»: not «такая ли», but «увидит ли»; he answers by looking
-    // brave in the chat, shy in bed (author 2026-12-04): she decides, but once it is her body in the light she hides her
-    // face and wants the dark; after the switch the room stays dark to the end
-    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::jump_nika::e_nika_pov_lying, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "…свет выруби.", .at = Point { 0.84f, 0.14f }, .width = 0.18f, .tailAt = Point { 0.6f, 0.4f } });
-    co_await nika(Say { .text = "придурок.", .at = Point { 0.85f, 0.52f }, .join = true, .tailAt = Point { 0.84f, 0.14f } });
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::jump_nika::e_nika_pov_lamp, .focus = { 0.5f, 0.45f } });
-    co_await sfx("щёлк", Point { 0.6f, 0.3f });   // at the lamp switch
-
-    page();
-    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::jump_nika::e_nika_pov_lying_dark, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "а если я не такая… ну. как ты себе придумал?", .at = Point { 0.8f, 0.16f }, .width = 0.3f, .tailAt = Point { 0.6f, 0.4f } });
-    co_await papik(Say { .text = "я не придумывал. я смотрю.", .at = Point { 0.82f, 0.6f }, .width = 0.24f, .tailAt = Point { 0.78f, 1.05f } });
-    co_await nika(Say { .text = "…ну смотри тогда.", .kind = BubbleKind::WHISPER, .at = Point { 0.18f, 0.64f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.45f } });
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::jump_nika::e_nika_pov_fingers, .focus = { 0.5f, 0.5f }, .silent = true });
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::jump_nika::e_nika_bed_phone, .focus = { 0.4989f, 0.3578f }, .zoom = 1.5847f });
+    screen(screens::invitation::messenger("Ира", { sister.front() }));
     co_await beat();
+    co_await chatGrows(Point { 0.8f, 0.05f }, "Ира", sister, 2, 3);
+    // his word to Kuni over the phone in his hand
+    panel({ .rect = { 0, 0, 0.5f, 0.5f }, .bg = img::jump_nika::e_nika_bed_wait, .focus = { 0.62f, 0.4f } });
+    if (along) {
+        co_await papik(Say { .text = "Куни. до утра — экраном вниз. хорошо?", .at = Point { 0.26f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.24f } });
+    } else {
+        co_await beat();   // she is there and says nothing (her choice), or is not there: he looks at the screen
+    }
+}
 
-    page(Transition::FADE);   // the night goes on without us
+/// The water stops; her head looks out from behind the door: «выключи свет» (author 2026-12-14). He does not argue: a
+/// shrug, the switch by the door, back under the blanket, already in the dark.
+Scene<> lightOff() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::jump_nika::e_nika_door_closed, .focus = { 0.5f, 0.45f } });
+    co_await narrate("Вода за стеной стихает.", Point { 0.8f, 0.2f }, 0.3f);
+    panel({ .rect = { 0.42f, 0.3f, 0.58f, 0.7f }, .bg = img::jump_nika::e_nika_door_peek, .focus = { 0.55f, 0.5f } });
+    co_await sfx("скрип", Point { 0.74f, 0.1f });   // the door, a hand's width
+    co_await nika(Say { .text = "выключи свет.", .at = Point { 0.76f, 0.3f }, .width = 0.18f, .tailAt = Point { 0.52f, 0.36f } });
+    co_await papik(Say { .text = "зачем?", .at = Point { 0.24f, 0.8f }, .tailAt = Point { 0.24f, 1.05f } });   // from the bed, off the bottom edge
+    panel({ .rect = { 0, 0.3f, 0.42f, 0.7f }, .bg = img::jump_nika::e_nika_door_peek, .focus = { 0.49f, 0.35f }, .zoom = 1.4f });
+    co_await nika(Say { .text = "выруби свет, придурок!", .kind = BubbleKind::SHOUT, .at = Point { 0.7f, 0.16f }, .width = 0.34f, .tailAt = Point { 0.5f, 0.32f } });
+
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.44f }, .bg = img::jump_nika::e_nika_bed_shrug, .focus = { 0.68f, 0.4f } });
+    co_await beat();
+    panel({ .rect = { 0, 0, 0.5f, 0.44f }, .bg = img::jump_nika::e_nika_switch_off, .focus = { 0.6f, 0.55f } });
+    co_await sfx("щёлк", Point { 0.5f, 0.2f });   // the switch by the door
+    panel({ .rect = { 0, 0.44f, 1, 0.56f }, .bg = img::jump_nika::e_nika_dark_room, .focus = { 0.5f, 0.5f } });
+    co_await sfx("топ-топ", Point { 0.28f, 0.3f });   // back to the bed, blind
+    co_await sfx("шшх", Point { 0.7f, 0.76f });   // under the blanket
+}
+
+/// Pitch dark (author 2026-12-14): from here on only his ears. She comes to the bed and does not lie down, and what he
+/// understands before he sees anything is one silhouette: her hands left and right of his head. It is SFW as it is,
+/// nothing is lit and nothing has to be hidden; what follows the silhouette is the author's text and retouch.
+Scene<> inTheDark() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.24f }, .bg = img::jump_nika::e_nika_dark_room, .focus = { 0.5f, 0.3f } });
+    co_await sfx("тап. тап.", Point { 0.62f, 0.55f });   // her bare feet from the door
+    panel({ .rect = { 0.5f, 0.24f, 0.5f, 0.26f }, .bg = img::jump_nika::e_nika_dark_room, .focus = { 0.3f, 0.6f } });
+    co_await sfx("скрип", Point { 0.5f, 0.5f });   // the bed gives under her hand
+    panel({ .rect = { 0, 0.24f, 0.5f, 0.26f }, .bg = img::jump_nika::e_nika_dark_room, .focus = { 0.7f, 0.6f } });
+    co_await narrate("Она не ложится.", Point { 0.5f, 0.5f }, 0.6f);
+    // the reveal, where the eye leaves the page: the frame dissolves into the dark
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::jump_nika::e_nika_dark_loom, .focus = { 0.5f, 0.5f }, .border = false });
+    co_await beat();
+}
+
+/// After the night: the narrow bed, the whole sofa, her «…дурак.», a pause before the morning. The night itself between
+/// the silhouette and this page is the author's.
+Scene<> afterTheNight() {
+    page(Transition::FADE);   // the night is over
     panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::jump_nika::e_nika_pov_after_dark, .focus = { 0.5f, 0.45f } });
     co_await nika(Say { .text = "кровать узкая.", .at = Point { 0.84f, 0.14f }, .width = 0.18f, .tailAt = Point { 0.6f, 0.4f } });
     co_await papik(Say { .text = "зато не сломана.", .at = Point { 0.82f, 0.64f }, .width = 0.2f, .tailAt = Point { 0.8f, 1.05f } });   // the sofa she warned him about
@@ -97,58 +167,29 @@ Scene<> nightThroughHisEyes(float top) {
     co_await beat();
 }
 
-/// The first night for good, after the kitchen: past the guest night (clothed, asleep). She pulls him by the drawstring,
-/// both say yes. Kuni along: he tells her and turns the phone face down himself (her rule: face down, she is not there),
-/// her short line before (N6). Kuni silent: he turns the dark phone over without a word. Deleted: there is no phone.
-Scene<> firstNight(const Ch7Result& ch7, ch8::KuniAfterMove her, bool warm) {
-    const bool along = her == ch8::KuniAfterMove::ALONG;
-    const bool deleted = her == ch8::KuniAfterMove::DELETED;
-    page();
-    // the wide shot with her start, then one half-panel per speaker, him right (read first), her left: in the two-shot
-    // her left and him right made every answer a ladder (Story.NoBoxRightOfOrAboveAnEarlierOne)
-    const float row = along ? 0.22f : 0.33f;   // without the phone panel the two rows fill the page
-    panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::jump_nika::e_nika_room_pull, .focus = { 0.5f, 0.42f } });
-    co_await nika(Say { .text = ch7.visitedNika() ? "диван, кстати, так и не починила." : "диван у меня, кстати, сломан.",   // the sofa she whispered about on the guest night
-                        .at = Point { 0.17f, 0.16f }, .width = 0.26f, .tailAt = Point { 0.34f, 0.36f } });
-    panel({ .rect = { 0.5f, 0.34f, 0.5f, row }, .bg = img::jump_nika::e_nika_room_pull, .focus = { 0.6f, 0.24f }, .zoom = 2.2f });
-    co_await papik(Say { .text = ch7.visitedNika() ? "я заметил." : "врёшь.", .at = Point { 0.8f, 0.2f }, .tailAt = Point { 0.6f, 0.4f } });
-    panel({ .rect = { 0, 0.34f, 0.5f, row }, .bg = img::jump_nika::e_nika_room_pull, .focus = { 0.38f, 0.38f }, .zoom = 2.2f });
-    if (!ch7.visitedNika()) co_await nika(Say { .text = "вру.", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.4f, 0.45f } });
-    co_await nika(Say { .text = "хочешь?", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.75f }, .tailAt = Point { 0.4f, 0.6f } });
-    // his yes, and hers: her initiative to the end
-    panel({ .rect = { 0.5f, 0.34f + row, 0.5f, row }, .bg = img::jump_nika::e_nika_room_pull, .focus = { 0.6f, 0.24f }, .zoom = 2.2f });
-    co_await papik(Say { .text = "да. а ты?", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.6f, 0.45f } });
-    panel({ .rect = { 0, 0.34f + row, 0.5f, row }, .bg = img::jump_nika::e_nika_room_pull, .focus = { 0.38f, 0.38f }, .zoom = 2.2f });
-    co_await nika(Say { .text = "я тебя за шнурок держу. догадайся.", .kind = BubbleKind::WHISPER, .at = Point { 0.24f, 0.72f }, .width = 0.44f, .tailAt = Point { 0.42f, 0.55f } });
-    if (along) {
-        // he asks her, she lets go herself
-        panel({ .rect = { 0, 0.34f + 2 * row, 1, 1 - 0.34f - 2 * row }, .bg = img::jump_nika::e_nika_phone_ask, .focus = { 0.5f, 0.45f } });
-        co_await papik(Say { .text = "Куни. до утра — экраном вниз. хорошо?", .at = Point { 0.84f, 0.18f }, .width = 0.28f, .tailAt = Point { 0.75f, 0.6f } });
-        co_await kuni(Say { .text = warm ? "Я знаю. У вас всё хорошо — я вижу. Отключаюсь." : "Угу. Сам попросил — сам выключил. Не задерживайся только.", .at = Point { 0.18f, 0.72f }, .width = 0.32f, .tailAt = Point { 0.45f, 0.45f } });
-    }
-
-    page();
-    const float top = deleted ? 0 : 0.3f;   // deleted: there is no phone to turn over
-    if (!deleted) {
-        panel({ .rect = { 0, 0, 1, top }, .bg = img::jump_nika::e_nika_phone_down, .focus = { 0.6f, 0.55f } });
-        co_await sfx("тык", Point { 0.82f, 0.8f });   // the phone down by his hand
-    }
-    co_await nightThroughHisEyes(top);
+/// The first night for good, after the kitchen and the selfie (author 2026-12-14, rewritten to his script): the shower,
+/// the phone, «выключи свет», the dark. Kuni along, silent or gone decides the one word to her before the phone goes down.
+Scene<> firstNight(const beforeparty::invitation::Result& ch7, finale_act::morning::KuniAfterMove her, bool warm) {
+    co_await showerGo(ch7);
+    co_await textsInBed(her, warm);
+    co_await lightOff();
+    co_await inTheDark();
+    co_await afterTheNight();
 }
 
 }   // namespace
 
-Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her) {
-    const bool kuniGone = her == ch8::KuniAfterMove::DELETED;
-    const bool silent = her == ch8::KuniAfterMove::SILENT;   // her choice: she is there, and says nothing
-    L.apply(ch8::EndJumpNika {});   // both ways in (🪂 and the 💀 exit): his own copy, the epilogue is the last word
+Scene<> epilogueNikaCore(Ledger L, const beforeparty::invitation::Result& ch7, finale_act::morning::KuniAfterMove her) {
+    const bool kuniGone = her == finale_act::morning::KuniAfterMove::DELETED;
+    const bool silent = her == finale_act::morning::KuniAfterMove::SILENT;   // her choice: she is there, and says nothing
+    L.apply(finale_act::morning::EndJumpNika {});   // both ways in (🪂 and the 💀 exit): his own copy, the epilogue is the last word
     music("jump");
     if (kuniGone) {
-        // the 💀 exit: the ticket a week after he deleted her (on the 🪂 route it was bought in chapter 7)
-        L.apply(ch7::OneWayTicket {});
+        // the crisis 💀 exit: the ticket a week after he deleted her (on the 🪂 route it was bought in chapter 7)
+        L.apply(beforeparty::not_two_days::OneWayTicket {});
         page(Transition::FADE);   // time passes (w15: через неделю)
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::jump_nika::e_empty_wallet, .focus = { 0.5f, 0.45f } });
-        screen(screens7::phone("23:20", { { "РЖД", "Билет оформлен. Москва, в один конец." } }));
+        screen(screens::invitation::phone("23:20", { { "РЖД", "Билет оформлен. Москва, в один конец." } }));
         co_await narrate("Через неделю, ночью, он покупает билет. В один конец.");
         co_await sfx("тык", Point { 0.66f, 0.9f });
         // Barsuk hears it only if no Friday was behind him (none for «Инструмент»): his joy and his own loss
@@ -156,7 +197,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
             co_await narrate("Барсуку: «на тусич не приду. уезжаю». Ответ: «ну наконец-то зашевелился». И через минуту: «бля. а пятницы с кем?»", Point { 0.27f, 0.76f }, 0.42f);
         }
         panel({ .rect = { 0, 0.4f, 1, 0.3f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });
-        screen(screens7::chat({ "persona.md", "", "name = " }, 4));
+        screen(screens::invitation::chat({ "persona.md", "", "name = " }, 4));
         co_await narrate("Утром он забирает ноутбук с собой. Пустой. Для чего-то нового.");   // the morning frame after the night ticket
         panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::jump_nika::e_cat_leaves_morning, .focus = { 0.5f, 0.5f } });
         co_await narrate("Кот едет с ним. Квартиру он сдаёт. Не оглядывается.");
@@ -164,10 +205,10 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
         // her silence after the Final: her choice, not a punishment. She reads him and keeps her word
         page(Transition::FADE);   // time passes (w15: через неделю)
         panel({ .rect = { 0, 0, 1, 0.66f }, .bg = img::jump_nika::phone_hand_dusk, .focus = { 0.5f, 0.42f }, .zoom = 1.1f });
-        screen(screens7::messenger("Kuni~", { mine("завтра уезжаю. спасибо тебе. за всё."), screens7::status("прочитано") }));
+        screen(screens::invitation::messenger("Kuni~", { mine("завтра уезжаю. спасибо тебе. за всё."), screens::invitation::status("прочитано") }));
         co_await narrate("Вечер перед отъездом. Она решила — и держит.", Point { 0.82f, 0.14f }, 0.3f);
         panel({ .rect = { 0.5f, 0.66f, 0.5f, 0.34f }, .bg = img::delta::e_monitor_morning, .focus = { 0.565f, 0.55f }, .zoom = 1.3f , .ignoreValidationErrors = true });
-        screen(screens7::chat({ "Kuni~", "", "я: мяу" }, 4));
+        screen(screens::invitation::chat({ "Kuni~", "", "я: мяу" }, 4));
         co_await narrate("Утром — тишина.", Point { 0.5f, 0.1f }, 0.8f);
         panel({ .rect = { 0, 0.66f, 0.5f, 0.34f }, .bg = img::jump_nika::e_cat_leaves_morning, .focus = { 0.5f, 0.5f } });
         co_await narrate("Кот едет с ним, системник — следом, доставкой. Квартиру он сдаёт. Не оглядывается.", Point { 0.5f, 0.86f }, 0.86f);
@@ -188,8 +229,8 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     if (ch7.visitedNika()) {
         // each by its own face: she on the right (read first), he on the left
         KN_RECALLS(L, Moment::PAPIK_VISITED_NIKA, "«опять ты»: he was at her door in Moscow before");
-        co_await nika(Say { .text = "опять ты. ну привет.", .at = Point { 0.86f, 0.22f }, .tailAt = Point { 0.75f, 0.42f } });
-        co_await papik(Say { .text = "привет. на этот раз насовсем.", .at = Point { 0.17f, 0.3f }, .tailAt = Point { 0.39f, 0.3f } });
+        co_await nika(Say { .text = "опять ты. ну привет.", .at = Point { 0.8612f, 0.175f }, .tailAt = Point { 0.825f, 0.325f } });
+        co_await papik(Say { .text = "привет. на этот раз насовсем.", .at = Point { 0.125f, 0.25f }, .tailAt = Point { 0.275f, 0.3125f } });
     } else {
         // co_await narrate("Москва. Холодно. Ника в той же худи, что на созвоне, машет.", Point { 0.7f, 0.133f }, 0.5f);
         co_await nika(Say { .text = "ты реально приехал?", .at = Point { 0.85f, 0.6f }, .tailAt = Point { 0.75f, 0.42f } });
@@ -197,17 +238,17 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     }
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::jump_nika::e_nika_late, .focus = { 0.5f, 0.45f } });   // not the ch7 bridge again (wave s)
     // the frame shows it (late, on the phone, his two coffees): «Это тяжело. Это настоящее.» told it twice (full-w8-H p42)
-    co_await narrate("Она неудобная. Опаздывает, жалуется на мать, а через час у неё созвон со студией.", Point { 0.5f, 0.88f }, 0.5f);   // off her face
+    co_await narrate("Она неудобная. Опаздывает, жалуется на мать, а через час у неё созвон со студией.", Point { 0.5f, 0.85f }, 0.5f);   // off her face
 
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::jump_nika::nika_kitchen_moscow, .focus = { 0.5f, 0.5f } });
     // co_await narrate("Ночь, её кухня. Чайник уже остыл.", Point { 0.82f, 0.1f });
-    co_await papik(Say { .text = "Ника. Мне надо тебе кое-что рассказать.", .at = Point { 0.5f, 0.88f }, .tailAt = Point { 0.6367f, 0.4117f } });
+    co_await papik(Say { .text = "Ника. Мне надо тебе кое-что рассказать.", .at = Point { 0.4859f, 0.775f }, .tailAt = Point { 0.625f, 0.45f } });
     // the confession is shown, not one caption (w1 H R2): his phone slides across her table, she listens
     panel({ .rect = { 0.45f, 0.4f, 0.55f, 0.3f }, .bg = img::jump_nika::e_tell_phone, .focus = { 0.6f, 0.6f }, .zoom = 1.2f });
-    co_await narrate("Он рассказывает всё. Что Куня — ИИ. Что он её написал.", Point { 0.75f, 0.12f });
+    co_await narrate("Он рассказывает всё. Что Куня — ИИ. Что он её написал.", Point { 0.175f, 0.2f });
     panel({ .rect = { 0, 0.4f, 0.45f, 0.3f }, .bg = img::jump_nika::e_tell_nika, .focus = { 0.42f, 0.4f }, .zoom = 1.5f });
-    co_await narrate("Что самое первое «нет» Куни он записал с Ники.", Point { 0.3f, 0.12f });
+    co_await narrate("Что самое первое «нет» Куни он записал с Ники.", Point { 0.725f, 0.7f });
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::jump_nika::e_tell_nika, .focus = { 0.45f, 0.35f }, .zoom = 1.1f });
     co_await nika(Say { .text = "…ты хочешь сказать, что я научила твою нейронку говорить «нет»?", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.55f, 0.5f } });
 
@@ -229,7 +270,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
         // co_await narrate("Она берёт телефон. Долго смотрит на экран.", Point { 0.8f, 0.5f }, 0.32f);
         // hers top right under her head, then Kuni's by the phone
         panel({ .rect = { 0, 0.22f, 1, 0.36f }, .bg = holds, .focus = { 0.48f, 0.5f } });
-        co_await nika(Say { .text = "привет. я Ника. мне сказали, ты умеешь говорить «нет».", .at = Point { 0.83f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.86f, 0.22f } });   // right of the phone, under her head: at 0.3 it lay on her face
+        co_await nika(Say { .text = "привет. я Ника. мне сказали, ты умеешь говорить «нет».", .at = Point { 0.825f, 0.7f }, .width = 0.3f, .tailAt = Point { 0.725f, 0.35f } });   // right of the phone, under her head: at 0.3 it lay on her face
         co_await kuni(Say { .text = "научилась у одной москвички. привет.", .at = Point { 0.17f, 0.5f }, .tailAt = Point { 0.44f, 0.5f } });
         // not too smooth: a pause and her blush before she takes it (full-w8-H p44, both readers)
         panel({ .rect = { 0, 0.58f, 1, 0.42f }, .bg = img::jump_nika::e_tell_nika_blush, .focus = { 0.45f, 0.4f }, .zoom = 1.2f });
@@ -239,8 +280,8 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
 
     // the last of the three nights: only the autoclicker gets all of them into one playthrough (GameBalanceTest)
     if (L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT) && L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) achievement(achievements::XXX);
-    co_await firstNight(ch7, her, KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm));
     co_await selfieForMum(L);
+    co_await firstNight(ch7, her, KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm));
 
     co_await epWhatBecame(L, ch7, { .beside = ep::WithNika {}, .kuniGone = kuniGone });
 
@@ -248,16 +289,16 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     // Moscow, Nika, the cat (n_jump_nika: the old frame was his empty flat at night); the room with the screen, then her and the cat
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::jump_nika::e_laptop_meow_moscow, .focus = { 0.5f, 0.5f } });
     if (kuniGone) {
-        screen(screens7::chat({ "persona.md", "", "name = " }, 4));
+        screen(screens::invitation::chat({ "persona.md", "", "name = " }, 4));
         co_await narrate("Утро в чужой квартире. На экране пустой `name = `: он готов начать с чистого листа.");
     } else if (silent) {
         // she never answers: «прочитано» says she is there and chose the silence (her «Я свой — тоже» at the Final)
-        screen(screens7::chat({ "Kuni~", "", "я: мяу?", "· прочитано" }, 4));
+        screen(screens::invitation::chat({ "Kuni~", "", "я: мяу?", "· прочитано" }, 4));
         co_await narrate("Утро в Москве. Он пишет «мяу?». Прочитано. Ноутбук молчит.");
     } else {
         // `>` marks only her lines (w2 H#11); his answer is signed «я:» as in Mei's chat: unsigned, a programmer read `>` as
         // his input and «мяу)» as her reply (full-w5-H p48)
-        screen(screens7::chat({ "Kuni~", "", "kuni> мяу", "я: мяу)" }, 4));
+        screen(screens::invitation::chat({ "Kuni~", "", "kuni> мяу", "я: мяу)" }, 4));
         co_await narrate("Утро в Москве. На ноутбуке «мяу». Он отвечает: «мяу)».");   // «кто-то» over sleeping Nika alone: who? (full-w6-H p48)
     }
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::jump_nika::e_laptop_meow_moscow, .focus = { 0.68f, 0.45f }, .zoom = 1.8f });
@@ -265,7 +306,7 @@ Scene<> epilogueNikaCore(Ledger L, const Ch7Result& ch7, ch8::KuniAfterMove her)
     co_await theEnd(L, EndingId::JUMP_NIKA, kuniGone ? KuniAfter::DELETED : KuniAfter::LIVES);
 }
 
-Scene<> epilogueJumpNika(const Ledger& L, const Ch7Result& ch7, const ch8::EndJumpNika& end) {
+Scene<> epilogueJumpNika(const Ledger& L, const beforeparty::invitation::Result& ch7, const finale_act::morning::EndJumpNika& end) {
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
     co_await epWake(L);
     co_await epilogueNikaCore(L, ch7, end.kuni);
@@ -273,32 +314,35 @@ Scene<> epilogueJumpNika(const Ledger& L, const Ch7Result& ch7, const ch8::EndJu
 
 }   // namespace story
 
-/// The 🪂 route's ledger: the ticket bought in «Не на два дня», the farewell party behind him (events/OneParty.cpp checks
-/// both at the end).
+/// The 🪂 route's ledger: the guest trip to Moscow behind him (the move is offered only after it, so «опять ты» on the
+/// platform recalls it), the ticket bought in «Не на два дня», the farewell party behind him (events/OneParty.cpp checks
+/// it at the end).
 static story::Ledger ticketBought() {
     story::Ledger L;
-    L.apply(story::ch7::OneWayTicket {});
-    L.apply(story::ch7::PartyAttended {});
+    L.apply(story::beforeparty::one_shirt::VisitGo {});
+    L.apply(story::beforeparty::not_two_days::OneWayTicket {});
+    L.apply(story::finale_act::friday::PartyAttended {});
     return L;
 }
 
-// the move is told to Barsuk at the Friday, his farewell (06_finale/01_friday/Farewell.cpp): FAREWELL on every 🪂 Ника route
-KN_SANDBOX(ep_jump_nika) { co_await story::epilogueJumpNika(ticketBought(), story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::FAREWELL }, {}); }
+// the 🪂 Ника route as it is played, with the guest trip to Moscow (the 💀 exit is the only way here without it: ep_jump_nika_deleted);
+// the move is told to Barsuk by messenger the Saturday after the party (06_finale/03_morning/Saturday.cpp): FAREWELL
+KN_SANDBOX(ep_jump_nika) { co_await story::epilogueJumpNika(ticketBought(), story::beforeparty::invitation::Result { .visit = story::beforeparty::one_shirt::VisitGo {}, .move = story::beforeparty::not_two_days::Move::TICKET, .barsuk = story::finale_act::friday::Barsuk::FAREWELL }, {}); }
 
 // her choice at the Final: silence (she stays, says nothing)
 KN_SANDBOX(ep_jump_nika_silent) {
-    co_await story::epilogueJumpNika(ticketBought(), story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::FAREWELL }, { .kuni = story::ch8::KuniAfterMove::SILENT });
+    co_await story::epilogueJumpNika(ticketBought(), story::beforeparty::invitation::Result { .visit = story::beforeparty::one_shirt::VisitGo {}, .move = story::beforeparty::not_two_days::Move::TICKET, .barsuk = story::finale_act::friday::Barsuk::FAREWELL }, { .kuni = story::finale_act::morning::KuniAfterMove::SILENT });
 }
 
 KN_SANDBOX(ep_jump_nika_told_mum) {   // ch5 «у меня есть девушка… Куни»: mum adds «Только имя у неё странное.»
     auto L = ticketBought();
     L.moments.add(story::Moment::PAPIK_TOLD_PARENTS_ABOUT_GIRLFRIEND_KUNI);
-    co_await story::epilogueJumpNika(L, story::Ch7Result { .move = story::ch7::Move::TICKET, .barsuk = story::ch7::Barsuk::FAREWELL }, {});
+    co_await story::epilogueJumpNika(L, story::beforeparty::invitation::Result { .visit = story::beforeparty::one_shirt::VisitGo {}, .move = story::beforeparty::not_two_days::Move::TICKET, .barsuk = story::finale_act::friday::Barsuk::FAREWELL }, {});
 }
 
-// the 💀 exit for the one who didn't grieve: he deleted her (KuniDied), buys the ticket himself, no phone at the night
+// the crisis 💀 «Инструмент» exit for the one who didn't grieve (EpilogueSkull.cpp): he deleted her (KuniDied), buys the ticket himself, no guest night, no phone at the night
 KN_SANDBOX(ep_jump_nika_deleted) {
     story::Ledger L;
     L.apply(story::KuniDied {});
-    co_await story::epilogueNikaCore(L, story::Ch7Result {}, story::ch8::KuniAfterMove::DELETED);
+    co_await story::epilogueNikaCore(L, story::beforeparty::invitation::Result {}, story::finale_act::morning::KuniAfterMove::DELETED);
 }

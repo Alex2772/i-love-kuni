@@ -1,12 +1,12 @@
 // 4.3 «Созвон с Никой»: she complains, he decides what kind of listener he is. ⭐ Ch4NikaCall.
-// If Ch3Result.nika = none, he vanished after the prologue and she writes first herself (they already know each other).
+// If story::meeting::chats::Result.nika = none, he vanished after the prologue and she writes first herself (they already know each other).
 #include "Scenes.h"
 #include "story/01_meeting/03_list/Common.h"
 #include "Screens.h"
 #include "story/02_world/01_wedding/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
@@ -18,7 +18,7 @@ Scene<> forwards(Ledger& L) {
     screen(sc::chat("19:02", { { "Барсук", "ты Нике не писал? она спрашивала, куда ты делся" } }));
     sound("buzz");
     co_await narrate("Он ей больше не писал. Не со зла. Просто не знал, как второй раз.", Point { 0.2f, 0.825f });
-    L.apply(ch4::BarsukForwards {});
+    L.apply(world::wedding::BarsukForwards {});
     screen(sc::chat("19:20", { { "nika", "эй. ты пропал. живой?" }, { "nika", "созвонимся? мне надо выговориться" } }));
     sound("buzz");
     panel({ .rect = { 0, 0.8f, 1, 0.2f }, .bg = img::wedding::phone_night_close, .focus = { 0.4905f, 0.5f }, .ignoreValidationErrors = true });   // close-up: the page was short
@@ -52,7 +52,7 @@ Scene<> why() {
 
 }   // namespace
 
-Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
+Scene<world::wedding::NikaCall> ch4NikaCall(Ledger& L, const meeting::chats::Result& ch3) {
     music("tender");
     if (ch3.noNika()) co_await forwards(L);
 
@@ -69,16 +69,16 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::wedding::nika_call_sheepish, .focus = { 0.5f, 0.4f }, .zoom = 1.2f });
     co_await nika(Say { .text = "…извини. я чё-то вывалила.", .at = Point { 0.3f, 0.1f }, .tailAt = Point { 0.44f, 0.24f } });
 
-    auto call = co_await pick<ch4::NikaCall>(L, {
-        { .text = "Дать совет", .pick = ch4::NikaAdvice {} },
-        { .text = "«Это пиздец» и просто слушать", .pick = ch4::NikaHeard {} },
-        { .text = "«А зачем ты мне это рассказываешь?»", .pick = ch4::NikaWhy {} },
+    auto call = co_await pick<world::wedding::NikaCall>(L, {
+        { .text = "Дать совет", .pick = world::wedding::NikaAdvice {} },
+        { .text = "«Это пиздец» и просто слушать", .pick = world::wedding::NikaHeard {} },
+        { .text = "«А зачем ты мне это рассказываешь?»", .pick = world::wedding::NikaWhy {} },
     });
     page();
     co_await match(call,
-                   [](ch4::NikaAdvice) { return advice(); },
-                   [](ch4::NikaHeard) { return heard(); },
-                   [](ch4::NikaWhy) { return why(); });
+                   [](world::wedding::NikaAdvice) { return advice(); },
+                   [](world::wedding::NikaHeard) { return heard(); },
+                   [](world::wedding::NikaWhy) { return why(); });
 
     // one wide frame: two crops of the same sleeping Nika side by side read as a mirrored double (reader wave w3-C, п. 7)
     // the corridor is a tall frame: in a strip her head was cut off and the light under the door was not in it
@@ -99,10 +99,10 @@ Scene<ch4::NikaCall> ch4NikaCall(Ledger& L, const Ch3Result& ch3) {
 
 KN_SANDBOX(ch4_nika) {
     story::Ledger L;
-    co_await story::ch4NikaCall(L, story::Ch3Result {});
+    co_await story::ch4NikaCall(L, story::meeting::chats::Result {});
 }
 
 KN_SANDBOX(ch4_nika_none) {
     story::Ledger L;
-    co_await story::ch4NikaCall(L, story::Ch3Result { .nika = story::ch3::NikaNone {} });
+    co_await story::ch4NikaCall(L, story::meeting::chats::Result { .nika = story::meeting::chats::NikaNone {} });
 }

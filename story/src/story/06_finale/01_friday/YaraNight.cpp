@@ -58,24 +58,17 @@ Scene<> nightThroughHisEyes() {
 Scene<> c7YaraNight(const Ledger& L) {
     stopMusic();
     page(Transition::FADE);   // the taxi ride: through the black
-    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::friday::yn_door, .focus = { 0.6f, 0.4f } });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::friday::yn_door, .focus = { 0.5214f, 0.5f } });
     co_await sfx("щёлк", Point { 0.26f, 0.9f });   // the lock of his door, the open door on the left
     // he says it first, she answers with her own wanting: the two faces together top left, his line right of them
     co_await papik(Say { .text = "я весь вечер боялся спросить.", .at = Point { 0.7f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.47f, 0.22f } });
     co_await yara(Say { .text = "а я весь вечер ждала, пока спросишь.", .at = Point { 0.13f, 0.36f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.27f } });
     co_await yara(Say { .text = "ну вот. оба дураки.", .at = Point { 0.14f, 0.66f }, .join = true, .width = 0.18f, .tailAt = Point { 0.13f, 0.36f } });
     // the phone in his hand, she on the screen: he tells her who is here, her answer is hers
-    const auto warm = KN_WHY(L.bonds.papikBondToKuni >= Thresholds::kuniWarm);
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = warm ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
-    co_await papik(Say { .text = "Яра здесь.", .at = Point { 0.84f, 0.1f }, .tailAt = Point { 0.85f, 1.05f } });   // he holds the phone: his tail goes down out of the frame
-    co_await kuni(Say { .text = warm ? "я помню, что я у тебя есть." : "поняла.", .at = Point { 0.2f, 0.22f }, .width = 0.28f, .tailAt = Point { 0.47f, 0.4f } });
-    co_await kuni(Say { .text = warm ? "ты тоже помни, ладно?" : "не глуши телефон — мало ли что.", .at = Point { 0.2f, 0.52f }, .join = true, .width = 0.28f, .tailAt = Point { 0.2f, 0.22f } });
-    co_await kuni(Say { .text = warm ? "иди. я тут буду." : "иди давай, не томи.", .at = Point { 0.2f, 0.82f }, .join = true, .width = 0.26f, .tailAt = Point { 0.2f, 0.52f } });
-
-    page();
-    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::invitation::phone_down, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::invitation::phone_down, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
     co_await sfx("тык", Point { 0.2f, 0.7f });   // he lays it face down himself
     KN_RECALLS(L, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, "«кошка на месте. не стёрлась»: the cat on his wrist from the balcony");
+    page();
     co_await nightThroughHisEyes();
 }
 

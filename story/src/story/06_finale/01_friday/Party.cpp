@@ -50,9 +50,30 @@ Scene<> varyaTalksToHer() {
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::friday::ep_party_phone_irl, .focus = { 0.13f, 0.55f }, .zoom = 2.f, .silent = true });
 }
 
+/// Nika is waiting for the answer he asked two days for (not_two_days::Move::WAITING), and he says nothing of it: a page of
+/// his own, his thought alone (owner, 2026-12-14: the party hears nothing of the move, what the evening becomes is the
+/// player's). With Kuni in his hand, or alone among the couples.
+Scene<> nikaInHisHead(bool withKuni) {
+    page();
+    if (withKuni) {
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::ep_party_phone_irl, .focus = { 0.7f, 0.35f }, .zoom = 1.8f });
+    } else {
+        panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::alone_drink_irl2, .focus = { 0.5f, 0.45f } });
+    }
+    co_await papik(Say { .text = "Ника ждёт ответа. Сказал — два дня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.5f, 0.35f } });
+    // what is here against it: all of his own, and Kuni in his hand
+    if (withKuni) {
+        panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::friday::phone_party, .focus = { 0.51f, 0.45f }, .zoom = 1.3f });
+        co_await papik(Say { .text = "А тут — все свои. И Куни в руке.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.78f }, .width = 0.3f, .tailAt = Point { 0.2f, 1.05f } });   // he holds the phone: his tail goes down out of the frame
+        co_return;
+    }
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::friday::alone_drink_irl3_gloom, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "А тут — все свои.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.62f }, .width = 0.3f, .tailAt = Point { 0.46f, 0.45f } });
+}
+
 }   // namespace
 
-Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
+Scene<finale_act::friday::Barsuk> c7PartyWithKuni(Ledger& L, const beforeparty::invitation::Result& ch7) {
     music("jump");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::friday::party_enter_irl, .focus = { 0.5f, 0.45f } });
@@ -170,8 +191,9 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     // the balcony, the room held five clouds in half a page (BubbleCrowdTest)
     // the room only after the honest answer: then Barsuk says hello to her himself (Q5 of the ch7 refactor); after «знаю…»
     // the call with Nika, if any, goes under the balcony. Which it is is known only on the balcony: the room is its own page
+    KN_IF(ch7.thinkingOfMove()) co_await nikaInHisHead(true);   // before the balcony: what he does not say all evening
     const auto balcony = co_await c7Balcony(L, ch7.invitedNika());
-    const auto room = KN_WHY(std::holds_alternative<ch7::BalconyHonest>(balcony));
+    const auto room = KN_WHY(std::holds_alternative<finale_act::friday::BalconyHonest>(balcony));
     float y = 0.5f;
     if (room) {
         page();
@@ -182,20 +204,20 @@ Scene<ch7::Barsuk> c7PartyWithKuni(Ledger& L, const Ch7Result& ch7) {
     }
     if (ch7.invitedNika()) {
         panel({ .rect = { 0, y, 1, 1.f - y }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.42f } });
-        screen(screens7::chat({ "Ника", "", "[ машет ]" }, 5));   // «виде-» broke on the small screen
+        screen(screens::invitation::chat({ "Ника", "", "[ машет ]" }, 5));   // «виде-» broke on the small screen
         // co_await narrate("Ника выходит на видео, как друг.");
         // TODO(автор): континюити — Ника называет Куни «той самой горничной», а «горничную» она слышала только на московском
-        //  мосту («Куни. горничная», MoscowVisit.cpp, ветка ch7::VisitGo). Здесь ветка ch7.invitedNika() (VisitInvite, «приезжай
+        //  мосту («Куни. горничная», MoscowVisit.cpp, ветка beforeparty::one_shirt::VisitGo). Здесь ветка ch7.invitedNika() (VisitInvite, «приезжай
         //  ты») — Москвы и моста на ней не было ни разу, и в чатах гл. 4/7 «горничная» Нике тоже не звучит. Реплика ошибочна
         //  при каждом показе. Варианты из отчёта: «так. а это кто?» → «это Куни.», или дать Нике услышать колокольчик на
         //  звонке гл. 11 («а кто у тебя там звякает?» — «горничная.»). Решить и убрать этот TODO.
         co_await nika(Say { .text = "это та самая горничная?", .at = Point { 0.267f, 0.18f }, .tailAt = Point { 0.51f, 0.56f } });   // from the video on his phone
         co_await papik(Say { .text = "это Куни.", .at = Point { 0.25f, 0.76f }, .tailAt = Point { 0.25f, 1.05f } });   // he holds the phone from below the frame: low, so the tail off the bottom is short
     }
-    co_return room ? ch7::Barsuk::SPOKE_TO_HER : ch7::Barsuk::WORRIED;
+    co_return room ? finale_act::friday::Barsuk::SPOKE_TO_HER : finale_act::friday::Barsuk::WORRIED;
 }
 
-Scene<> c7PartyAlone(const Ledger& L) {
+Scene<> c7PartyAlone(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     music("daily");
     page(Transition::FADE);   // time passes (w14: through the black)
     // the couples counted in the wide shot, the talk on him: six clouds on one picture were a pile (BubbleCrowdTest)
@@ -214,6 +236,7 @@ Scene<> c7PartyAlone(const Ledger& L) {
     co_await papik(Say { .text = "сам", .at = Point { 0.817f, 0.3f }, .tailAt = Point { 0.595f, 0.33f } });
     co_await katya(Say { .text = "аа. ну, сам — тоже вариант.", .at = Point { 0.8f, 0.867f }, .tailAt = Point { 1.05f, 0.6f } });
     co_await papik(Say { .text = "Скучно. Как всегда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.883f }, .tailAt = Point { 0.46f, 0.48f } });
+    KN_IF(ch7.thinkingOfMove()) co_await nikaInHisHead(false);   // what he does not say all evening
 
     page();
     stopMusic();
@@ -245,7 +268,12 @@ KN_SANDBOX(c7_party_kuni) {
     L.notes.add(story::Note::VARYA_NAME);
     L.notes.add(story::Note::BARSUK_FRIDAYS);
     L.diary.add(story::Diary::NAME);
-    co_await story::c7PartyWithKuni(L, story::Ch7Result { .visit = story::ch7::VisitInvite {} });
+    co_await story::c7PartyWithKuni(L, story::beforeparty::invitation::Result { .visit = story::beforeparty::one_shirt::VisitInvite {} });
 }
 
-KN_SANDBOX(c7_party_alone) { co_await story::c7PartyAlone(story::Ledger {}); }
+KN_SANDBOX(c7_party_alone) { co_await story::c7PartyAlone(story::Ledger {}, story::beforeparty::invitation::Result {}); }
+
+/// The same alone, with Nika's offer unanswered: his thought of it, nothing said.
+KN_SANDBOX(c7_party_alone_thinking) {
+    co_await story::c7PartyAlone(story::Ledger {}, story::beforeparty::invitation::Result { .move = story::beforeparty::not_two_days::Move::WAITING });
+}

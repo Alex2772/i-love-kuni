@@ -11,7 +11,7 @@
 #include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
@@ -56,14 +56,14 @@ Scene<ttt::Outcome> inv2Chess(Ledger& L) {
         .opponent = "e2e4",
         .player = "Куни-чан",
         .playerAvatar = img::interlude2::ttt_kuni_avatar,
-        .games = inv2::TIC_TAC_TOE_GAMES,
+        .games = meeting::interlude2::TIC_TAC_TOE_GAMES,
     });
     minigame(false);
 
     switch (outcome) {
         case ttt::Outcome::KUNI_WON:
             achievement(achievements::BEAT_E2E4);
-            L.apply(inv2::TicTacToeWon {});
+            L.apply(meeting::interlude2::TicTacToeWon {});
             co_await after({ .his = "ты меня сделала. реванш в шахматы?", .hers = "очко в мою пользу) реванш не дам, иди учи матчасть)", .panel = img::interlude2::pillow_laugh,
                              .focus = { 0.5f, 0.5f }, .thought = "ура, я великий стратег. внесу в резюме.",
                              .thoughtAt = { 0.38f, 0.17f }, .thoughtTail = { 0.36f, 0.38f } });   // on the wall over her head: far right it hung by nobody (w17 b)

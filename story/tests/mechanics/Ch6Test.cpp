@@ -42,19 +42,19 @@ std::vector<fs::path> ch6Sources() {
 }
 
 std::set<std::string> gSeen;   // outcomes of the chapters walked by the test below (the walk is single-threaded)
-story::ch6::Loop gLoop = story::ch6::Loop::NONE;
+story::crisis::crisis::Loop gLoop = story::crisis::crisis::Loop::NONE;
 bool gColdNotes = false;
 
 kn::Scene<> walkChapter6() {
     auto L = story::ch6SandboxLedger();
     if (gColdNotes) L.notes = {};
-    if (gLoop == story::ch6::Loop::HELD) L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // he held her on the edge day
-    auto r = co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, gLoop);
-    const std::string loop = gLoop == story::ch6::Loop::HELD ? "held:" : gLoop == story::ch6::Loop::IGNORED ? "ignored:" : "none:";
+    if (gLoop == story::crisis::crisis::Loop::HELD) L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // he held her on the edge day
+    auto r = co_await story::chapter6(L, story::meeting::list::Result {}, story::world::care::Result {}, gLoop);
+    const std::string loop = gLoop == story::crisis::crisis::Loop::HELD ? "held:" : gLoop == story::crisis::crisis::Loop::IGNORED ? "ignored:" : "none:";
     const std::string notes = gColdNotes ? "cold:" : "kind:";
     if (r.instrument()) gSeen.insert(loop + notes + "instrument");
     if (r.delta()) gSeen.insert(loop + notes + "delta");
-    if (r.outcome == story::ch6::Outcome::HUG) gSeen.insert(loop + notes + "hug");
+    if (r.outcome == story::crisis::crisis::Outcome::HUG) gSeen.insert(loop + notes + "hug");
 }
 
 }   // namespace
@@ -94,7 +94,7 @@ TEST(Ch6, DoesNotReadTheRemovedInterludeIV) {
 TEST(Ch6, EveryOutcomeIsReachable) {
     for (bool cold : { false, true }) {
         gColdNotes = cold;
-        for (auto loop : { story::ch6::Loop::NONE, story::ch6::Loop::HELD, story::ch6::Loop::IGNORED }) {
+        for (auto loop : { story::crisis::crisis::Loop::NONE, story::crisis::crisis::Loop::HELD, story::crisis::crisis::Loop::IGNORED }) {
             gLoop = loop;
             auto r = kn::exploreCoverage([] { return walkChapter6(); });
             for (const auto& e : r.errors) ADD_FAILURE() << e;
@@ -121,7 +121,7 @@ TEST(Ch6, NoMemoryGapsBeyondTheRestart) {
     auto entry = []() -> kn::Scene<> {
         auto L = story::ch6SandboxLedger();
         L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // Loop::HELD
-        co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, story::ch6::Loop::HELD);
+        co_await story::chapter6(L, story::meeting::list::Result {}, story::world::care::Result {}, story::crisis::crisis::Loop::HELD);
     };
     kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
         for (const auto& p : d.page().panels) {
@@ -143,10 +143,10 @@ TEST(Ch6, NoMemoryGapsBeyondTheRestart) {
 
 namespace {
 
-std::set<AString> crisisLines(story::edge::Route route) {
+std::set<AString> crisisLines(story::memory::edge::Route route) {
     std::set<AString> out;
     auto entry = [route]() -> kn::Scene<> {
-        return [](story::edge::Route r) -> kn::Scene<> {
+        return [](story::memory::edge::Route r) -> kn::Scene<> {
             story::Ledger L;
             co_await story::ch6Crisis(L, r);
         }(route);
@@ -170,14 +170,14 @@ bool mentions(const std::set<AString>& lines, const char* needle) {
 /// Her jealous jab names the girl of the route (full-w7-E2, full-w7-F): «москвичка» is Nika; on the Yara and Mei routes
 /// nobody from Moscow was there.
 TEST(Ch6, CrisisJabNamesTheRoutesGirl) {
-    EXPECT_TRUE(mentions(crisisLines(story::edge::Route::NIKA), "москвичка"));
-    const auto yara = crisisLines(story::edge::Route::YARA);
+    EXPECT_TRUE(mentions(crisisLines(story::memory::edge::Route::NIKA), "москвичка"));
+    const auto yara = crisisLines(story::memory::edge::Route::YARA);
     EXPECT_FALSE(mentions(yara, "москвич"));
     EXPECT_TRUE(mentions(yara, "Ярой"));
-    const auto mei = crisisLines(story::edge::Route::MEI);
+    const auto mei = crisisLines(story::memory::edge::Route::MEI);
     EXPECT_FALSE(mentions(mei, "москвич"));
     EXPECT_TRUE(mentions(mei, "видео"));
-    const auto alone = crisisLines(story::edge::Route::ALONE);   // his day was his alone (owner 2026-12-06)
+    const auto alone = crisisLines(story::memory::edge::Route::ALONE);   // his day was his alone (owner 2026-12-06)
     for (const char* girl : { "москвич", "Ярой", "видео-свидания" }) EXPECT_FALSE(mentions(alone, girl)) << girl;
 }
 
@@ -186,7 +186,7 @@ namespace {
 kn::Scene<> deltaCold() {
     auto L = story::ch6SandboxLedger();
     L.bonds.papikBondToKuni = 0;   // «опять линукс переустанавливать», not «нет-нет-нет»
-    co_await story::ch6Delta(L, story::edge::Route::NIKA);
+    co_await story::ch6Delta(L, story::memory::edge::Route::NIKA);
 }
 
 }   // namespace
@@ -222,7 +222,7 @@ kn::Scene<> walkChapter6ForDoom() {
     auto L = story::ch6SandboxLedger();
     if (gColdNotes) L.notes = {};
     L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);   // Loop::HELD
-    const auto r = co_await story::chapter6(L, story::Ch2Result {}, story::Ch5Result {}, story::ch6::Loop::HELD);
+    const auto r = co_await story::chapter6(L, story::meeting::list::Result {}, story::world::care::Result {}, story::crisis::crisis::Loop::HELD);
     const bool dies = r.instrument() || r.delta();
     if (kn::Director::current().doomed() != dies) {
         gDoomErrors.push_back((gColdNotes ? "cold notes, " : "kind notes, ") + std::string(dies ? "a 💀 route is not doomed" : "the hug is doomed"));

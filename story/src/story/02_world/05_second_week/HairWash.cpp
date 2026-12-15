@@ -65,7 +65,7 @@ Scene<> brake() {
 
 }   // namespace
 
-Scene<ch5::Hair> ch5HairWash(Ledger& L) {
+Scene<world::second_week::Hair> ch5HairWash(Ledger& L) {
     music("tender");
     page(Transition::FADE);   // time passes (w15: третий день)
     // she alone with the jug: the order comes before he is on his knees (wave 2 D: he knelt before «на колени», his «Чё?»
@@ -115,26 +115,26 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
     // by his foamy head, lower than her question: read after it
     if (!stayAllowed) co_await papik(Say { .text = "…иди спать, киса. Это ж ребёнок. Почти.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.6f }, .width = 0.28f, .tailAt = Point { 0.76f, 0.7f } });
 
-    auto hair = co_await choose<ch5::Hair>(L, {
-        { .text = "Отступить", .pick = ch5::HairBack {} },
-        { .text = "Подразнить", .pick = ch5::HairTease {} },
-        { .text = "Остаться", .pick = ch5::HairStay {}, .visible = stayAllowed, .crossedOut = true },   // blocked: struck through (docs/MECHANICS.md §2)
-        { .text = "«Ты не устала? Давай я сам, тебе ж тяжело»", .pick = ch5::HairBrake {} },
+    auto hair = co_await choose<world::second_week::Hair>(L, {
+        { .text = "Отступить", .pick = world::second_week::HairBack {} },
+        { .text = "Подразнить", .pick = world::second_week::HairTease {} },
+        { .text = "Остаться", .pick = world::second_week::HairStay {}, .visible = stayAllowed, .crossedOut = true },   // blocked: struck through (docs/MECHANICS.md §2)
+        { .text = "«Ты не устала? Давай я сам, тебе ж тяжело»", .pick = world::second_week::HairBrake {} },
     });
     // backed off in every scene on the edge before, and now this
-    if (std::holds_alternative<ch5::HairBrake>(hair) && !L.broken.has(Habit::DENSE)) achievement(achievements::DENSE);
+    if (std::holds_alternative<world::second_week::HairBrake>(hair) && !L.broken.has(Habit::DENSE)) achievement(achievements::DENSE);
 
     page();
     // «она моет дольше» on her hands in his hair; the other answers have her step back from him (bath_kneel)
-    const bool stays = std::holds_alternative<ch5::HairStay>(hair);
+    const bool stays = std::holds_alternative<world::second_week::HairStay>(hair);
     // «тормоз»: her fingers are still in his hair when he says «давай я сам» (they stop on this frame); the jug comes after
-    const bool brakes = std::holds_alternative<ch5::HairBrake>(hair);
+    const bool brakes = std::holds_alternative<world::second_week::HairBrake>(hair);
     panel({ .rect = { 0, 0, 1, brakes ? BRAKE_TOP : stays ? 0.34f : 0.5f }, .bg = stays || brakes ? img::second_week::bath_wash_lean : img::second_week::bath_kneel_bare, .focus = { 0.5f, 0.45f }, .zoom = stays ? 1.f : 1.2f });
     co_await match(hair,
-                   [](ch5::HairStay) { return stay(); },
-                   [](ch5::HairTease) { return tease(); },
-                   [](ch5::HairBack) { return stepBack(); },
-                   [](ch5::HairBrake) { return brake(); });
+                   [](world::second_week::HairStay) { return stay(); },
+                   [](world::second_week::HairTease) { return tease(); },
+                   [](world::second_week::HairBack) { return stepBack(); },
+                   [](world::second_week::HairBrake) { return brake(); });
 
     if (stays) {
         panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::second_week::towel_reverse_bare, .focus = { 0.5f, 0.45f } });   // three rows: wash, much later, the towel
@@ -144,9 +144,9 @@ Scene<ch5::Hair> ch5HairWash(Ledger& L) {
         // passed zone
         co_await kuni(Say { .text = "не дёргайся", .at = Point { 0.5f, 0.1f }, .width = 0.225f, .tailAt = Point { 0.4392f, 0.2577f } });
         co_await papik(Say { .text = "Сам не дёргайся", .at = Point { 0.5f, 0.63f }, .tailAt = Point { 0.558f, 0.484f } });
-    } else if (!std::holds_alternative<ch5::HairTease>(hair)) {   // tease: towelFrame() shows the towel on his head itself   // the narrow frame of him with the towel: wide and low on the floor, off his bare back (w31 c p81)
+    } else if (!std::holds_alternative<world::second_week::HairTease>(hair)) {   // tease: towelFrame() shows the towel on his head itself   // the narrow frame of him with the towel: wide and low on the floor, off his bare back (w31 c p81)
         // the towel on his head and the water on his back are drawn (towel_head_bare): a click to look, no caption
-        if (std::holds_alternative<ch5::HairBrake>(hair)) co_await narrate("Он сам сушит голову. Неловко, полотенце всё время сползает.", Point { 0.5f, 0.87f }, 0.9f);
+        if (std::holds_alternative<world::second_week::HairBrake>(hair)) co_await narrate("Он сам сушит голову. Неловко, полотенце всё время сползает.", Point { 0.5f, 0.87f }, 0.9f);
         else co_await beat();
     }
     co_return hair;

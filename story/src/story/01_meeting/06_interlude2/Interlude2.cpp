@@ -9,9 +9,9 @@ using namespace kn;
 
 namespace story {
 
-Scene<Inv2Result> interlude2(Ledger& L, const Ch3Result& ch3) {
+Scene<meeting::interlude2::Result> interlude2(Ledger& L, const meeting::chats::Result& ch3) {
     co_await chapter({ .title = "🌙 II. чем я могу вам помочь", .pov = Pov::KUNI });
-    Inv2Result r;
+    meeting::interlude2::Result r;
     co_await inv2Mirror(L, ch3);
     r.ege = co_await inv2Ege(L);
     r.crush = co_await inv2Crush(L);
@@ -21,10 +21,10 @@ Scene<Inv2Result> interlude2(Ledger& L, const Ch3Result& ch3) {
     r.spy = co_await inv2Spy(L, ch3);
     r.templateCount += int(isGrey(r.spy)) + int(r.templateAuto);
     // the grey answer on every chat that offered one (no spying on him: no choice there)
-    if (isGrey(r.ege) && isGrey(r.crush) && (isGrey(r.spy) || std::holds_alternative<inv2::SpyNotThere>(r.spy))) {
+    if (isGrey(r.ege) && isGrey(r.crush) && (isGrey(r.spy) || std::holds_alternative<meeting::interlude2::SpyNotThere>(r.spy))) {
         achievement(achievements::TEMPLATE_ANSWER);
     }
-    r.diary = co_await inv2Diary(L, r.saidMine(), std::holds_alternative<inv2::EgeNotStupid>(r.ege));
+    r.diary = co_await inv2Diary(L, r.saidMine(), std::holds_alternative<meeting::interlude2::EgeNotStupid>(r.ege));
     if (r.assistantHeavy()) remember(assistant);   // the only place where the Assistant remembers
     co_return r;
 }
@@ -48,15 +48,15 @@ Scene<V> replay(Ledger& L, std::vector<Option<V>> options) {
 }   // namespace
 
 /// The sandbox replays the two menus of chapter 3 on a page of their own, each under its question (Story.ChoicesHaveSetupBeat).
-Scene<Ch3Result> sandboxCh3Route(Ledger& L) {
-    Ch3Result r;
+Scene<meeting::chats::Result> sandboxCh3Route(Ledger& L) {
+    meeting::chats::Result r;
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::sofa_phones, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
     co_await narrate("Ранее. Куня спросила, что отвечать deleter'у на «умри».", Point { 0.17f, 0.2f }, 0.26f);   // a column, not a strip (w22 b, reader 02 p. 77)   // over the fireplace wall, off his head
-    r.advice = co_await replay<ch3::Advice>(L, ch3AdviceOptions());
+    r.advice = co_await replay<meeting::chats::Advice>(L, ch3AdviceOptions());
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::chats::study_night, .focus = { 0.45f, 0.45f }, .zoom = 1.6f });
     co_await narrate("А ночью он думал про Нику. Звать ещё раз?", Point { 0.17f, 0.17f }, 0.28f);   // over the bookshelf, a column on the wall top-left (w17 b)
-    r.nika = co_await choose<ch3::Nika>(L, ch3NikaOptions());
+    r.nika = co_await choose<meeting::chats::Nika>(L, ch3NikaOptions());
     co_return r;
 }
 

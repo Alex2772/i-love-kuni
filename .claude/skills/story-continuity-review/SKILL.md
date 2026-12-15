@@ -17,7 +17,7 @@ description: Sweep the story for lines that lean on a past fact (an event, a cho
 
 | Что решает факт | Как держать | Пример |
 |---|---|---|
-| выбор игрока | метод на `ChNResult` **рядом с выбором** + коммент у `choose<>` «later lines read this via …» | `Ch5Result::toldAboutVera()` = !DoorNotYours |
+| выбор игрока | метод на `Result` главы **рядом с выбором** + коммент у `choose<>` «later lines read this via …» | `story::world::care::Result::toldAboutVera()` = !DoorNotYours |
 | реплика/бит в сцене (не выбор) | `Moment` с именем **ровно этого факта**, объявлен на событии (`static constexpr Moment moment`), `L.apply` прямо на реплике, коммент `→ <файл> <функция>: «реплика»` | `NIKA_OFFERED_TO_WHISPER_HER_SIZE_TO_PAPIK` на её «могу сказать. на ушко.» |
 | тон по связи | общий хелпер (`warm(L)`, `fading(L)`) или `Thresholds::…`, не сравнение руками | goodNight в Homebody |
 | цитата раньше сказанного | `static constexpr` строка, используется в обоих местах, во второй — в «» | Cabinet ← гл. 1 |

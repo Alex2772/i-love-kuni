@@ -6,7 +6,7 @@
 #include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
@@ -39,7 +39,7 @@ Scene<> silence() {
 }
 
 /// «Пункты». Not a choice: he just catches himself counting, and the player sees how well she fits.
-Scene<> counting(const ch3::Nika& nika) {
+Scene<> counting(const meeting::chats::Nika& nika) {
     page(Transition::FADE);   // time passes (w14: through the black)
     // two full-width frames under one slanted gutter: the slanted left edges left two empty white triangles (w18 b, both readers)
     panel({ .rect = { 0, 0, 1, 0.6f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7f } }, .bg = img::chats::study_laptop, .focus = { 0.5f, 0.5f } });
@@ -53,7 +53,7 @@ Scene<> counting(const ch3::Nika& nika) {
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::chats::study_night, .focus = { 0.55f, 0.5f } });
     co_await narrate("Не из его города. Остальное сходится. Двенадцать из тринадцати.", Point { 0.78f, 0.12f }, 0.34f);   // top right, over the window wall
-    if (!std::holds_alternative<ch3::NikaNone>(nika)) {
+    if (!std::holds_alternative<meeting::chats::NikaNone>(nika)) {
         co_await papik(Say { .text = "У Ники — девять. Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.4f }, .width = 0.38f, .tailAt = Point { 0.4875f, 0.5f } });   // under the caption and left of its right edge, the circles to him at the desk
     } else {
         co_await papik(Say { .text = "Это ничего не значит. Это просто арифметика.", .kind = BubbleKind::THOUGHT, .at = Point { 0.27f, 0.4f }, .width = 0.38f, .tailAt = Point { 0.58f, 0.56f } });
@@ -62,7 +62,7 @@ Scene<> counting(const ch3::Nika& nika) {
 
 }   // namespace
 
-Scene<ch3::MeiHello> ch3Mei(Ledger& L, const ch3::Nika& nika) {
+Scene<meeting::chats::MeiHello> ch3Mei(Ledger& L, const meeting::chats::Nika& nika) {
     music("daily");
     page(Transition::FADE);   // time passes (w15: 19:12, вечер после ночного созвона)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::chats::mei_profile_evening, .focus = { 0.4941f, 0.4664f }, .zoom = 1.1041f });
@@ -75,14 +75,14 @@ Scene<ch3::MeiHello> ch3Mei(Ledger& L, const ch3::Nika& nika) {
     // co_await narrate("Пишет по-русски. Чуть странно строит фразы. Это почему-то располагает.", Point { 0.1432f, 0.2254f });
     // co_await papik(Say { .text = "Ответить? Нет. Да. Нет. Кто так пишет, «не смогла себя удержать»?", .kind = BubbleKind::THOUGHT, .at = Point { 0.1923f, 0.6436f }, .tailAt = Point { 0.1923f, 1.05f } });   // his own look: he is the camera, off the bottom
 
-    auto hello = co_await pick<ch3::MeiHello>(L, {
-        { .text = "«Привет) не за что извиняться»", .pick = ch3::MeiAnswer {} },
-        { .text = "(не отвечать)", .pick = ch3::MeiSilence {} },
+    auto hello = co_await pick<meeting::chats::MeiHello>(L, {
+        { .text = "«Привет) не за что извиняться»", .pick = meeting::chats::MeiAnswer {} },
+        { .text = "(не отвечать)", .pick = meeting::chats::MeiSilence {} },
     });
     co_await match(hello,
-                   [](ch3::MeiAnswer) { return answered(); },
-                   [](ch3::MeiSilence) { return silence(); });
-    if (!std::holds_alternative<ch3::MeiSilence>(hello)) co_await counting(nika);
+                   [](meeting::chats::MeiAnswer) { return answered(); },
+                   [](meeting::chats::MeiSilence) { return silence(); });
+    if (!std::holds_alternative<meeting::chats::MeiSilence>(hello)) co_await counting(nika);
     co_return hello;
 }
 
@@ -90,6 +90,6 @@ Scene<ch3::MeiHello> ch3Mei(Ledger& L, const ch3::Nika& nika) {
 
 KN_SANDBOX(ch3_mei) {
     story::Ledger L;
-    co_await story::ch3Mei(L, story::ch3::Nika { story::ch3::NikaStarted {} });
+    co_await story::ch3Mei(L, story::meeting::chats::Nika { story::meeting::chats::NikaStarted {} });
 }
 // Kuni was here 😸

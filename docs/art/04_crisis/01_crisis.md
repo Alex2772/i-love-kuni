@@ -1058,11 +1058,154 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 - refs: morning_kitchen docs/characters/owner/papik-dream-full.png
 - prompt: New panel for the same anime manga, the same wooden kitchen table and the same golden morning sun as the first image. A close-up of the tabletop: her small slender hand (bare pale forearm, no sleeve in the frame, short neat nails) slides the second steaming white mug of the first image across the table toward his larger hand coming in from the right edge (a rolled-up black shirt sleeve, a very thin gold chain bracelet on the wrist); their fingers do not touch. Steam curls up in the sunlight, a few crumbs of sun on the wood. Only the two hands and the mug, no faces. {HANDS} {NOTEXT}
 
+## 6.5в Ночь перед его дверью: ей не спится
+
+`Sleepless.cpp` (автор 2026-12-14): перед «Ночью, когда она пришла сама» — та же ночь глазами Куни. Она лежит у себя в
+комнате в его чёрной рубашке и не может уснуть, замечает, что внизу мокро и покалывает (читатель должен понять сам,
+какое это состояние: в тексте только ощущения, без названия), и решает встать и идти к нему. Комната и кровать — от
+**канону комнаты `04_crisis/03_delta/delta_room`** (автор 2026-12-14; копия —
+`docs/locations/mansion/kuni_room_night.webp`, план в `docs/locations/mansion/README.md`): оба общих плана — прямые
+правки него той же камерой, крупные планы — от него с теми же вещами; коридор — от `night_door_shut`. Кадры от
+`pillow_laugh` и `phone_bed` (другая кровать, коричневое дерево) автор отклонил за ошибки в пространстве. Везде розовые кончики (`#ff7fb0`), с чокером и колокольчиком: эта ночь бывает только при
+`Moment::KUNI_KEPT_PINK_HAIR`, отдельного двойника не нужно. Мысли — настоящей Куни (ask_plot_coauthor_kuni, 2026-12-14,
+её вариант А). Эротики в кадре нет (MECHANICS §7): тело говорит само, камера целомудренная.
+
+### night_awake
+6.5в, первая панель: общий план её комнаты — канон `04_crisis/03_delta/delta_room` (автор 2026-12-14: закрепить его как канон
+комнаты Куни, копия — `docs/locations/mansion/kuni_room_night.webp`), та же камера от двери. Она лежит в своей кровати в его
+рубашке с открытыми глазами — «не спится». Шкаф закрыт: с открытой дверцей (как в `delta_room`) она закрывает кровать.
+Первый дубль был построен от `01_meeting/06_interlude2/pillow_laugh` (другая кровать, коричневое дерево) — отклонён автором
+за ошибки в пространстве.
+- purpose: место, время и состояние до первого слова: её комната, ночь, она одна в кровати и не спит
+- gen: edit 04_crisis/03_delta/delta_room
+- time: night
+- world: house
+- refs: docs/characters/kuni/kuni-face.png night_neck
+- shows: общий план её комнаты с той же камеры; она лежит на спине в его чёрной рубашке, глаза открыты в потолок; свеча горит
+- avoid: 0.585 0.52 0.10 0.16; 0.49 0.56 0.06 0.10
+- kuni: 0.655 0.575
+- prompt: {EDIT_STYLE} The first image is the base: keep the whole room exactly as it is: the same camera by the door, the two tall windows at the back with their cream curtains, the small desk at the left, the light-wood bedside table with the lit candle between the windows, the narrow bed with its dark iron frame and ball finials, white pillow, white sheet and pale blue blanket, the tall light-wood wardrobe at the right, the dark blue night in the windows and the warm candlelight. Change only this: the wardrobe door is CLOSED, no mirror and no dresses visible; the standing girl is gone, and there is no thought cloud. In the bed lies the same petite catgirl as in the third image (an oversized black men's button-up shirt buttoned up to the collar right under her black choker with the small golden bell, the sleeves past her wrists; long dark navy-blue hair with BRIGHT PINK ends #ff7fb0, only the last third of the strands; blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the long blue cat tail), her face exactly as in the second image, small in the bed and in the room: she lies on her back under the pale blue blanket up to her chest, her head on the white pillow at the head of the bed under the right window, her hair spread on the pillow, her face turned up, her eyes open and staring at the ceiling: sleepless, tired, a small flat frown, mouth closed; her ears lie flat and still, her tail rests on the blanket; her hands rest on the blanket over her chest. SCALE: the bed keeps exactly its size and place, exactly its narrow width; she is small in it and takes no more than its width, exactly as the camera and the bed are. Exactly one person. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_eyes
+6.5в, крупнее: её лицо на белой подушке, глаза открыты — «не спится». Та же комната с восточного бока кровати (с той же оси,
+что общий план, поднятые колени закрыли бы лицо), всё по канону `delta_room`: тёмная железная рама с шарами, белое бельё,
+бледно-голубое одеяло, тумбочка со свечой у изголовья слева, бледно-голубые полосатые обои с белым фризом.
+- purpose: бессонница крупным планом: глаза открыты и смотрят в потолок, пауза перед первой мыслью
+- needs: night_awake
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: night_awake docs/characters/kuni/kuni-face.png night_neck
+- phone: none
+- shows: её лицо крупно на белой подушке, глаза открыты; железное изголовье
+- avoid: 0.20 0.32 0.28 0.32; 0.0 0.50 0.08 0.22
+- kuni: 0.35 0.46
+- prompt: New panel for the same anime manga. {STYLE} The same small bedroom at night as in the first image, the same furniture and the same warm candlelight, seen from the EAST side of the bed: the camera stands close to the bed at the height of the pillow and looks straight across the bed at the west wall, so the head of the bed is at the LEFT of the picture, under the window with its cream curtains, with the small light-wood bedside table and its lit candle just left of the head of the bed, and the bed runs to the right; behind the bed the pale blue-grey striped wallpaper with its white wainscot. In the left half of the picture lies the same petite catgirl as in the third image (an oversized black men's button-up shirt buttoned up to the collar right under her black choker with the small golden bell, the sleeves past her wrists; long dark navy-blue hair with BRIGHT PINK ends #ff7fb0, only the last third of the strands; blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the long blue cat tail), her face exactly as in the second image, on her back: her head on the white pillow, the dark iron headboard with its ball finials behind her head, her long hair spread on the pillow, her face turned up, her eyes WIDE OPEN and staring at the ceiling: sleepless, tired, a small flat frown, mouth closed, no blush, no sweat drop; her ears lie flat and still. The pale blue blanket covers her from the waist down, her tail lies still on it, her hands rest on the blanket over her chest. No phone, no screen glow, no motion lines. Exactly one person. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_belly
+6.5в: «внизу мокро. и покалывает.» — её ладонь низко на животе поверх рубашки, колени приподняты под одеялом; над низом живота
+короткие штрихи покалывания (манпа в арте, не `fx()`). Тот же бок кровати, что `night_eyes`, камера ближе к поясу; бельё и
+рама по канону `delta_room`.
+- purpose: стимул: с телом что-то не то — рука сама легла на живот, и там покалывает; она смотрит на руку
+- needs: night_eyes
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: night_eyes docs/characters/kuni/kuni-face.png
+- phone: none
+- shows: её рука низко на животе поверх рубашки; штрихи покалывания; она смотрит на руку
+- avoid: 0.10 0.18 0.30 0.46; 0.58 0.46 0.24 0.28
+- kuni: 0.30 0.46
+- prompt: New panel for the same anime manga. {STYLE} The same small bedroom at night as in the first image, from the same side of the bed and with the same warm candlelight, the camera a little closer and a little further along the bed towards her waist: the head of the bed with the white pillow and the dark iron headboard is still at the left, the pale blue-grey striped wallpaper with its white wainscot is behind the bed. In the bed lies the same petite catgirl as in the third image (an oversized black men's button-up shirt buttoned up to the collar right under her black choker with the small golden bell, the sleeves past her wrists; long dark navy-blue hair with BRIGHT PINK ends #ff7fb0, only the last third of the strands; blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the long blue cat tail), her face exactly as in the second image, on her back: her head on the white pillow at the left, her knees raised under the pale blue blanket so that it tents over her legs at the right. Her right hand has come out from under the blanket and presses flat, low on her belly, over the black shirt. Right above her hand, over the shirt, a few tiny thin black manga strokes are drawn: short light tickle marks, like small static sparks, the feeling of a faint tingling. She has lifted her head a little and looks down at her own hand, puzzled and annoyed: brows drawn together, lips parted, no blush; her ears turn forward. The tip of her tail shows above the blanket at the right and flicks once, with two short manga motion lines. No phone, no screen glow. Exactly one person. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_resolve
+6.5в, крупно: «он не спит небось. пойду.» — она больше не смотрит на руки: взгляд вправо, к двери за кадром, лёгкий румянец.
+Тот же бок кровати, что `night_belly`, ближе: лицо в левой половине кадра на белой подушке, справа свободная стена —
+ туда встают мысли. Первый дубль был квадратным куском `night_belly` (лицо на весь кадр, баблам некуда).
+- purpose: решение на лице: взгляд ушёл с рук к двери, румянец — она встала мыслью раньше, чем телом
+- needs: night_belly
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: night_belly docs/characters/kuni/kuni-face.png
+- shows: её лицо крупно в левой половине; взгляд вправо; румянец; справа пустая стена
+- avoid: 0.09 0.15 0.36 0.52
+- kuni: 0.33 0.50
+- prompt: New panel for the same anime manga. {STYLE} Night, the same dim warm candlelight, the same bedroom and the same side of the bed as in the first image. A close-up of the same catgirl: she lies on her back, framed from the shoulders up, her head on the white pillow in the LEFT half of the picture, the dark iron headboard and the cream curtain just behind it at the left edge; she wears the same oversized black men's button-up shirt buttoned up under her black choker with the small golden bell, the sleeves past her wrists; her long dark navy-blue hair has BRIGHT PINK ends #ff7fb0 and lies spread on the pillow; her face exactly as in the second image. She no longer looks at her hands: her eyes have moved to the RIGHT of the picture, wide awake, towards the door off frame there; a faint warm blush on her cheeks; her lips pressed together, the frown gone, her brows a little lifted: she has decided. The right half of the picture, above the pale blue blanket at its bottom edge, is the free pale blue-grey striped wallpaper with its white wainscot, empty. Exactly one person. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_wet
+6.5в: «внизу мокро.» — крупно её пальцы в свете свечи: блестят, между пальцами тянется прозрачная нитка. Что выделения обильные
+и прозрачные, говорит кадр, а не текст.
+- purpose: она проверила рукой и видит: мокро, прозрачно, много — читатель понимает сам, слова в игре нет
+- needs: night_belly
+- gen: ref, 1216x832
+- time: night
+- world: house
+- hair: hidden
+- refs: night_belly docs/characters/kuni/kuni-face.png
+- shows: её пальцы блестят, между пальцами прозрачная нитка; рукав его чёрной рубашки
+- avoid: 0.20 0.19 0.32 0.60; 0.72 0.0 0.28 0.30
+- kuni: 0.88 0.10
+- prompt: New panel for the same anime manga. {STYLE} Night, the same dim warm candlelight and the same bedroom as in the first image, softly out of focus: the pale blue-grey striped wallpaper of the wall behind the bed. A close-up of the same catgirl's small right hand held up in the candlelight in front of her: the long loose black sleeve of her oversized black shirt has slid down to her elbow, the cuff hanging loose; her slender fingers are spread a little and glisten, wet and glossy, coated with something clear and glassy, thick, like the clear white of a raw egg; a thin clear thread of it stretches between her index finger and her thumb. She looks at her own fingers, puzzled and a little alarmed: only the lower half of her face is in the frame at the top right edge, out of focus, her lips parted, a faint blush. Nothing else in the frame but the hand, the sleeve, that bit of her face and the dim warm background. Exactly one hand. {HANDS} {NOTEXT}
+
+### night_sit_up
+6.5в: «пойду.» — она сидит на краю кровати, босые ноги на полу, слушает: голова к двери. Тот же канон `delta_room`, та же камера,
+шкаф закрыт. Первый дубль был правкой `01_meeting/03_list/phone_bed` (коричневая комната с дверью слева) — отклонён автором.
+- purpose: решение показано действием: она встала, первый шаг дороги к его двери
+- gen: edit 04_crisis/03_delta/delta_room
+- time: night
+- world: house
+- refs: docs/characters/kuni/kuni-face.png night_neck
+- shows: она сидит на краю своей кровати, босые ноги на полу, голова к двери; той же камерой, что общий план
+- avoid: 0.635 0.325 0.13 0.26; 0.55 0.60 0.12 0.34; 0.49 0.56 0.06 0.10
+- kuni: 0.665 0.44
+- prompt: {EDIT_STYLE} The first image is the base: keep the whole room exactly as it is: the same camera by the door, the two tall windows at the back with their cream curtains, the small desk at the left, the light-wood bedside table with the lit candle between the windows, the narrow bed with its dark iron frame and ball finials, white pillow, white sheet and pale blue blanket, the tall light-wood wardrobe at the right, the dark blue night in the windows and the warm candlelight. Change only this: the wardrobe door is CLOSED, no mirror and no dresses visible; the standing girl is gone, and there is no thought cloud. The same petite catgirl as in the third image (an oversized black men's button-up shirt buttoned up to the collar right under her black choker with the small golden bell, the sleeves past her wrists; long dark navy-blue hair with BRIGHT PINK ends #ff7fb0, only the last third of the strands; blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the long blue cat tail), her face exactly as in the second image now sits awake on the near long side of her bed, close to its foot: the pale blue blanket pushed aside and the white sheet rumpled behind her; she sits sideways to the viewer, her legs down on the near side of the bed, her bare feet on the parquet, her knees together, her hands on her knees, her head turned towards the door by the camera, listening, a serious face, lips closed; her long blue tail hangs down behind her legs. SCALE: the bed keeps exactly its size and place; she is a petite girl to scale with the bed, the table and the room. Exactly one person. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_corridor
+6.5в, последняя панель: она идёт по тёмному коридору к его двери, под ней полоска света; кот сидит спиной и не оборачивается.
+Его дверь — ближняя слева (план коридора в `docs/locations/mansion/README.md`), её комната в дальнем конце: она идёт на нас.
+Первый дубль был «от нас», вглубь коридора — мимо двери. Правка `night_door_shut` (эта же дверь закрывается в конце ночи).
+- purpose: причина в кадре: у него под дверью свет — «он не спит небось»; она идёт на этот свет
+- gen: edit night_door_shut
+- time: night
+- world: house
+- has: cat
+- refs: night_door
+- shows: она идёт по коридору к двери, под которой полоска света; кот сидит спиной
+- avoid: 0.52 0.36 0.14 0.40; 0.36 0.58 0.24 0.26
+- kuni: 0.58 0.42
+- cat: 0.50 0.75
+- cat: 0.50 0.75
+- prompt: {EDIT_STYLE} Keep the dark corridor at night, its doors, the long carpet runner, the cold moonlight, the thin line of warm light under the second door on the left and the Bengal cat sitting on the carpet with its back to us exactly as they are. Add exactly one person: the petite catgirl of the second image, seen from the FRONT, small in the frame, on the carpet runner in the middle of the corridor a step behind the cat, walking towards the viewer; both her arms hang relaxed at her sides, her hands hidden in the long sleeves; her head is turned to her right, in profile towards that lit door on the left of the picture, and her eyes are on that door. She is exactly as in the second image: the same oversized black men's button-up shirt that reaches the middle of her thighs, bare legs, barefoot, long dark navy-blue hair with BRIGHT PINK ends, blue cat ears, her long blue tail behind her; her face as in the second image, serious, lips closed. The cat does not turn around. Nobody else in the picture. {HANDS} {NOTEXT}
+
 ## 6.6 Ночь, когда она пришла сама
 
-Романтическая лестница, ступень 7 (EDITS «Романтическая ветка»): после «Объятия», если она сама решила (розовые кончики, `Moment::KUNI_KEPT_PINK_HAIR`), он ей не «папа» (`papikPerceivesKuniAsDaughter` низкий) и он подъёбывал в ответ. Без эротики в кадре (MECHANICS §7): дверь, её рука на его рубашке, колокольчик, который она снимает сама. Везде розовые кончики волос (`#ff7fb0`), форма с короткими рукавами.
+Романтическая лестница, ступень 7 (EDITS «Романтическая ветка»): после «Объятия», если она сама решила (розовые кончики, `Moment::KUNI_KEPT_PINK_HAIR`), он ей не «папа» (`papikPerceivesKuniAsDaughter` низкий) и он подъёбывал в ответ.
 
-### night_door
+Автор 2026-12-14: сцена расширяется. Почти всё — от первого лица Папика: он сидит на кровати с ноутом, она приходит в
+ночном — его чёрная рубашка (`docs/characters/kuni/README.md`, «Одежда по сценам»: ночью — рубашка), хвост выходит
+из-под подола, попа прикрыта рубашкой. В его кадрах от человека видна только правая рука с золотым браслетом. Эта часть
+(до «мурчит») цензурна, отдельной логики цензуры не нужно; эротики в кадре по-прежнему нет (MECHANICS §7), явное
+продолжение пишет автор. Везде розовые кончики волос (`#ff7fb0`), с чокером и колокольчиком.
+
+Первые кадры ночи (`night_door`, `night_hand`, `night_bell`) были нарисованы в форме горничной; переодеты в рубашку
+правками ниже, прежние файлы — `*_maid` в `art/base/04_crisis/01_crisis/`.
+
+### night_laptop
+6.6 «Ночь», первая панель: ночь, он один на кровати с ноутом и работает, пока она не пришла (автор 2026-12-14). Та же
+камера, что `bedroom_dark` (канон кровати), он в своей чёрной рубашке — на ней лежит её ладонь двумя страницами позже.
+- purpose: место и время до первого слова и кто где: его спальня, ночь, он один на кровати с ноутом
+- gen: edit bedroom_dark
+- time: night
+- world: house
+- refs: crisis_night docs/characters/owner/papik-dream-full.png docs/characters/owner/papik-dream-face.png night_door_maid
+- shows: он сидит на кровати с ноутбуком, ночь, один
+- avoid: 0.125 0.40 0.11 0.16
+- papik: 0.175 0.49
+- prompt: {EDIT_STYLE} Keep the bedroom, the four-poster DOUBLE bed, the two dark rainy windows, the leather armchair, the writing desk, the camera and the deep blue night exactly as they are. Change only the man, the laptop and one lamp. The man no longer sleeps: he sits up in bed against the headboard, turned three-quarters to the viewer, an open laptop on his knees over the burgundy blanket, his hands on its keyboard, his eyes on the screen, tired and focused. He is exactly the man of the third and fourth images: the same face, dark chestnut-brown hair with the undercut, brown eyes, a black button-up shirt with the top two buttons open and the sleeves rolled to the elbows, a thin plain gold chain at his neck. The laptop is exactly the one in the second image (a plain silver-grey notebook), its screen completely blank, plain flat pale grey-blue; its cold glow lights his face and hands. On the writing desk under the right window stands the same small lit table lamp as in the fifth image, a low warm light. The door stays closed; exactly one person in the picture. SCALE: the bed stays the wide DOUBLE bed of the base image, exactly its size and place; the man keeps exactly his size in it. {HANDS} {NOTEXT}
+
+### night_door_maid
+The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress. At night she is in his shirt (`docs/characters/kuni/README.md`), so the frame is re-dressed below; this is its base.
 - gen: ref, 1216x832
 - time: night
 - world: house
@@ -1072,7 +1215,175 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 - avoid: 0.80 0.30 0.12 0.18
 - kuni: 0.86 0.40
 
-### night_hand
+### night_door
+6.6, от первого лица: он на кровати, она стоит в дверях его спальни в его чёрной рубашке. Переодета из формы (2026-12-14), основа — `night_door_maid`.
+- purpose: она пришла: его спальня с кровати, ночь, она в дверях в его рубашке, хвост из-под подола
+- gen: edit night_door_maid
+- time: night
+- world: house
+- refs: docs/characters/kuni/kuni-shirt.png
+- shows: она ночью стоит в дверях в его чёрной рубашке; хвост выходит из-под подола; рука на косяке
+- avoid: 0.80 0.29 0.10 0.20
+- kuni: 0.847 0.40
+- prompt: {EDIT_STYLE} Change ONLY the girl's clothes, shoes and tail. She is dressed for the night exactly as in the second reference image: an oversized black men's button-up shirt, buttoned up to the collar right under her black choker, far too big for her, the sleeves past her wrists, the hem down to her mid-thigh; no apron, no headband, no maid dress, no stockings; barefoot. Her long blue cat tail comes out from under the hem at the back and curves up behind her. Keep everything else exactly: her pose with one hand on the door frame, her face, her blue eyes looking into the room, her long navy-blue hair with the bright pink ends, her cat ears, the black choker with the small golden bell, the bedroom, the open door, the corridor light and the lamp. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_door_close_e1
+6.6, от первого лица, ближе: она в дверях по пояс, в его рубашке — «чеши давай» / «Бля, Куня, я работаю.»
+- purpose: её просьба: она стоит в его дверях в его рубашке и смотрит на него; его ответ — с нижнего края, он камера
+- needs: night_door
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: night_door docs/characters/kuni/kuni-face.png
+- shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
+- avoid: 0.50 0.08 0.30 0.34
+- kuni: 0.65 0.26
+- prompt: New panel for the same anime manga. {STYLE} Night in the dark bedroom of the first image, seen from the bed: a medium shot of its open door. The same room, the same low warm table lamp and the same warm corridor light behind the open door. In the open doorway stands the same catgirl as in the first image (long dark navy-blue hair with bright pink ends #ff7fb0, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the black choker with the small golden bell, the long blue cat tail), framed from the knees up, turned to the viewer, one shoulder against the door frame, her hands tucked into the long sleeves in front of her, her head tilted a little, a small playful expectant smile with the tip of her small fang, ears up, her tail curled up behind her. She wears the same oversized black men's button-up shirt as in the first image, buttoned up to the collar right under the choker, the sleeves past her wrists, the hem down to her mid-thigh. Her face exactly as in the second image, in the right half of the picture and free. Exactly one person in the picture. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_door_close
+Быстрая правка (2026-12-14): the open door leaf has exactly ONE brass handle; remove the second, smaller brass handle to the left of it, leaving only the plain white panelled door leaf there
+- purpose: её просьба: она стоит в его дверях в его рубашке и смотрит на него; его ответ — с нижнего края, он камера
+- needs: night_door
+- time: night
+- world: house
+- shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
+- avoid: 0.71 0.10 0.16 0.35
+- kuni: 0.79 0.30
+- gen: edit night_door_close_e1
+- prompt: {QUICK_EDIT} the open door leaf has exactly ONE brass handle; remove the second, smaller brass handle to the left of it, leaving only the plain white panelled door leaf there
+
+### night_door_beg
+6.6, от первого лица, вплотную: она подошла ближе и стоит перед ним — «я серьёзно. работа подождёт» / «Ладно.»
+- purpose: она не уходит: спокойная, в упор; его сдача — ниже и левее
+- needs: night_door_close
+- gen: closeup night_door_close 0.56 0.10 0.44 0.37
+- time: night
+- world: house
+- shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
+- avoid: 0.26 0.05 0.38 0.70
+- kuni: 0.49 0.56
+- prompt: In this piece: the same catgirl in the same doorway, the same warm corridor light and the same dark room. She has come a step closer and looks straight at the viewer, calm and sure, her lips slightly parted as she speaks, a faint blush, her ears a little to the sides; her hands stay tucked in the long sleeves of her black shirt in front of her. Only what is in the first image, nothing new. {HANDS} {NOTEXT}
+
+### night_climb
+6.6, от первого лица: «ладно.» — она залезает к нему на кровать.
+- purpose: она уже на его кровати и идёт к нему на четвереньках; за ней открыта дверь
+- needs: night_door
+- gen: ref, 832x1216
+- time: night
+- world: house
+- refs: night_door docs/locations/mansion/bedroom_bed.webp docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
+- shows: Куня на его кровати на четвереньках, смотрит на него
+- avoid: 0.33 0.15 0.31 0.24
+- kuni: 0.48 0.28
+- prompt: New panel for the same anime manga. {STYLE} Night, the same dark bedroom and the same low warm table lamp as in the first image. Seen from the head of the big four-poster double bed of the second image, from the eyes of someone sitting up in it: the mattress with its white sheet and the burgundy blanket fills the lower half of the picture. On the bed, a short way from the viewer, the same catgirl as in the first image (long dark navy-blue hair with bright pink ends #ff7fb0, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the black choker with the small golden bell, the long blue cat tail) is on all fours on the mattress and comes closer to the viewer, both hands on the sheet, her face turned up to the viewer, ears forward, a small happy smile. She wears the same oversized black men's button-up shirt as in the first image, buttoned up to the collar right under the choker, the sleeves past her wrists, the hem down to her mid-thigh; her long blue tail comes out from under the hem and is raised behind her. Her face exactly as in the third image. At the top of the picture, behind her, the open door of the room with the warm corridor light. Exactly one person in the picture, seen from the front. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_neck
+6.6, от первого лица: она села вплотную и подставляет шею.
+- purpose: она сама подставила шею и ждёт: голова набок, подбородок поднят, глаза полузакрыты
+- needs: night_climb
+- gen: ref, 832x1216
+- time: night
+- world: house
+- refs: night_climb docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
+- shows: Куня на его кровати, голова набок, шея подставлена
+- avoid: 0.42 0.06 0.45 0.34
+- kuni: 0.57 0.27
+- prompt: New panel for the same anime manga. {STYLE} Night, the same dark bedroom and the same warm light as in the first image, softly out of focus. Seen from the eyes of someone sitting on the bed: the same catgirl as in the first image (long dark navy-blue hair with bright pink ends #ff7fb0, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the black choker with the small golden bell, the long blue cat tail) is on the bed right in front of the viewer, close, framed from the waist up, turned to the viewer. She offers her neck to the viewer: her head tilted far to the side, towards her right shoulder, her chin lifted, so the left side of her neck under her jaw is bared towards the viewer, her long hair falling away from that side of her neck; her eyes half closed, waiting, a tiny content smile, a faint blush, her ears relaxed to the sides. She wears the same oversized black men's button-up shirt as in the first image, buttoned up to the collar right under the choker, the sleeves past her wrists; her hands rest in her lap in the long sleeves. Her face exactly as in the second image. Exactly one person in the picture, seen from the front. Nothing suggestive. {HANDS} {NOTEXT}
+
+### night_scratch
+6.6, от первого лица: его правая рука с золотым браслетом чешет её под подбородком. Автор 2026-12-14: рука пальцами вверх, как чешут кошку под подбородком, и меньше — первая рука была слишком крупной. Первая формулировка («a man's right hand … scratching the side of her neck») была отклонена фильтром gemini (`IMAGE_SAFETY`).
+- purpose: он согласился: снизу в кадр входит его правая рука пальцами вверх и чешет её под подбородком, она тянется к руке
+- needs: night_neck
+- gen: edit night_neck
+- time: night
+- world: house
+- refs: docs/characters/owner/papik-dream-full.png docs/locations/mansion/bedroom_bed_pov.webp
+- shows: его рука чешет её под подбородком; золотой браслет на правой руке
+- avoid: 0.42 0.05 0.45 0.35
+- kuni: 0.57 0.27
+- papik: 0.55 0.58
+- prompt: {EDIT_STYLE} Keep the catgirl, her pose, the bed and the light exactly as they are. Add ONLY one adult person's right hand reaching in from the BOTTOM edge of the picture to pet her: a small slender hand with the fingers pointing UP, the back of the hand towards the viewer, the thumb on the left side of the hand; the fingertips give a light, gentle cat-scratch under her chin, the way an owner pets a cat's chin. A narrow wrist with a very thin delicate gold chain bracelet, and a slim forearm in the rolled-up black sleeve of a button-up shirt going down to the bottom edge. SCALE: the hand is small next to her, its palm about as wide as her chin, the forearm no thicker than her own wrist. A wholesome, innocent, tender scene of a person petting a catgirl: she is fully dressed in her loose black shirt and happy. Change only her eyes: half closed with contentment, her head leaning a little into the hand. Exactly one added hand. {HANDS} {NOTEXT}
+
+### night_push
+6.6, от первого лица: Куня отталкивает Папика на подушку; немая панель.
+- purpose: показать ладонь Куни, которой она мягко толкает зрителя назад, и движение руки
+- needs: night_scratch
+- gen: ref, 1024x1024
+- time: night
+- world: house
+- refs: night_scratch docs/locations/mansion/bedroom_ceiling_pov.webp
+- shows: Куня ладонью толкает зрителя у основания шеи или плеча; короткие линии движения; рука Папика с тонким золотым цепочным браслетом
+- prompt: The next first-person panel after `night_scratch`. Keep the same adult catgirl Kuni, her face, hair, ears, choker, loose black shirt, the burgundy canopy and the vertical bed posts. Tight crop above the pillows: show only her face, shoulders, upper torso and the pushing hands; no pillow, bed surface, legs, knees or lower bodies. Kuni leans toward the viewer and presses her palm at the viewer's shoulder/base of the neck, gently pushing him backward. The hand and contact point are the focus. Add two or three short clean black manga motion strokes trailing just behind her forearm and palm to show the push. At the lower right edge show only a small portion of Papik's right forearm and wrist with the same thin delicate gold chain bracelet as in the first reference; no full Papik body and no hand petting her. The second reference fixes the exact upward bedroom POV: burgundy drapery overhead, straight bed posts at the sides, same nighttime room. Warm, playful and tender, fully clothed; no choking, no injury. No text, no watermark.
+
+### night_purr
+6.6, от первого лица: она мурчит под рукой. Автор 2026-12-14: рука пальцами вверх под подбородком и меньше.
+- purpose: она прикрывает глаза и мурчит, усы прижаты назад от почесывания (линии движения): беззащитное милое существо
+- needs: night_scratch
+- gen: ref, 832x1216
+- time: night
+- world: house
+- refs: night_scratch docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
+- shows: Куня с закрытыми глазами; его рука чешет её под подбородком; усы прижаты назад
+- avoid: 0.26 0.09 0.68 0.37
+- kuni: 0.55 0.30
+- papik: 0.55 0.58
+- prompt: New panel for the same anime manga. {STYLE} Night, the same warm light as in the first image, the dark bedroom softly out of focus. A close-up of the same catgirl as in the first image, framed from the chest up, in the same pose, with the same one adult person's small right hand petting her (fingers pointing up under her chin, the back of the hand towards the viewer, a very thin delicate gold chain bracelet on the narrow wrist, a slim forearm in a rolled black shirt sleeve): the fingertips give a light, gentle cat-scratch under her chin, the way an owner pets a cat's chin. The hand is small next to her, its palm about as wide as her chin. A wholesome, innocent, tender scene: she is fully dressed in her loose black shirt. Her face: eyes softly closed in bliss, a small happy smile with the tip of her small fang, a warm blush, her ears flat and relaxed to the sides, her head leaning into the hand. Her thin cat whiskers are swept back flat towards her cheeks, and two short thin black manga motion lines trail from each whisker, as if they were brushed back by the petting; a few small curved black manga strokes by her chin along the fingers. Her face exactly as in the second image. Exactly one person and exactly one other hand in the picture. {HANDS} {NOTEXT}
+
+### night_purr_close
+6.6, от первого лица, её лицо крупно: она мурчит. Кусок `night_purr` (ArtDensityTest), перерисованный резким.
+- purpose: она прикрывает глаза и мурчит, усы прижаты назад от почесывания (линии движения): беззащитное милое существо
+- needs: night_purr
+- gen: closeup night_purr 0.24 0.08 0.71 0.43
+- time: night
+- world: house
+- refs: docs/locations/mansion/bedroom_bed_pov.webp
+- shows: Куня с закрытыми глазами; его рука чешет её под подбородком; усы прижаты назад
+- avoid: 0.20 0.33 0.52 0.62
+- kuni: 0.47 0.66
+- papik: 0.40 0.96
+- prompt: In this piece: the same blissful face, the eyes closed, the ears flat and relaxed, the same fingertips under her chin. Her thin cat whiskers are swept back flat towards her cheeks, with two short thin black manga motion lines trailing from each whisker, as if brushed back by the petting; a few small curved black manga strokes by her chin along the fingers. Only what is in the first image, nothing new. {NOTEXT}
+
+### night_look_away
+6.6, от первого лица: её взгляд с предыдущей панели меняется — веки тяжёлые, глаза приоткрыты, она смотрит в сторону, рот приоткрыт. Без слов. Автор 2026-12-14: две немые панели вместо страницы с ладонью и колокольчиком; вторая правка того дня: «два кадра почти не отличаются» — взгляд уведён конкретно в сторону, кадр «в камеру» оставлен.
+- purpose: она открыла глаза после мурчания: томная, смотрит в сторону, рот приоткрыт; без слов
+- needs: night_purr_close
+- gen: edit night_purr_close
+- prompt: 1girl, solo, (half-closed eyes:1.35), (narrowed eyes:1.1), (languid expression:1.2), (looking away:1.4), (looking to the side:1.4), (parted lips:1.3), blush, blue eyes, (cat whiskers:1.2), small fang, dark blue hair, long bangs, anime coloring, soft shading, line art, close-up, face
+- negative: (closed eyes:1.3), ^_^, (smile:0.8), (open mouth:1.2), (looking at viewer:1.5), (eye contact:1.4), (looking down:1.3), 3d, photorealistic, blurry
+- time: night
+- world: house
+- shows: Куни с приоткрытыми глазами; рот приоткрыт
+- avoid: 0.20 0.28 0.52 0.66
+- kuni: 0.47 0.62
+- papik: 0.44 0.98
+
+### night_look_him
+6.6, от первого лица: всё то же самое, только она смотрит ровно в камеру — на него. Автор 2026-12-14: «смотрит прямо в глаза очень хорошо» — оставлен, когда первый кадр перерисовали.
+- purpose: тот же кадр, её глаза теперь смотрят прямо на него; без слов
+- needs: night_look_away
+- gen: edit night_purr_close
+- prompt: 1girl, solo, (half-closed eyes:1.4), (languid expression:1.2), (looking at viewer:1.4), (parted lips:1.3), blush, blue eyes, (cat whiskers:1.2), small fang, dark blue hair, long bangs, anime coloring, soft shading, line art, close-up, face
+- negative: (closed eyes:1.3), ^_^, (smile:0.8), (open mouth:1.2), (looking away:1.4), (wide-eyed:1.2), 3d, photorealistic, blurry
+- time: night
+- world: house
+- shows: Куни смотрит в камеру; рот приоткрыт
+- avoid: 0.20 0.28 0.52 0.66
+- kuni: 0.47 0.62
+- papik: 0.44 0.98
+
+### night_waterfall
+6.6, безмятежный немой перебивочный кадр после её взглядов: живописный водопад.
+- purpose: на свободной нижней половине страницы — спокойный аниме-пейзаж с водопадом
+- gen: ref, 1216x832
+- time: night
+- world: house
+- refs: tarot/ill_empress
+- shows: водопад, скалы, зелень и тихий водоём
+- frozen: выбран автором из четырёх вариантов OpenRouter Gemini (2026-12-15); солнечный свет в этом вставном пейзаже намеренно не означает смену времени сцены
+- prompt: A standalone anime manga landscape panel. Use the first reference only for its soft painterly landscape treatment and the small waterfall motif; do not include its character, tarot card, border, symbols or composition. A serene, kawaii, hand-painted Japanese animation feeling: a graceful waterfall pours over lush emerald cliffs into a clear turquoise pool, mossy rocks, ferns and tiny flowers, delicate sunlit mist, warm gentle light, calm dreamlike atmosphere. Pure scenery, no people, no animals, no text, no logo, no frame, no watermark.
+
+### night_hand_maid
+The first draw of `night_hand` (2026-12-05): her forearm out of the maid dress's puffed sleeve. At night she is in his shirt, so the frame is re-dressed below; this is its base.
 - gen: ref, 1216x832
 - time: night
 - world: house
@@ -1082,7 +1393,19 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 - avoid: 0.30 0.30 0.40 0.40
 - papik: 0.50 0.15
 
-### night_bell
+### night_hand
+6.6: её ладонь на его чёрной рубашке. Переодета (2026-12-14): рукав формы стал длинным рукавом её рубашки, основа — `night_hand_maid`.
+- gen: edit night_hand_maid
+- time: night
+- world: house
+- refs: docs/characters/kuni/kuni-shirt.png
+- shows: её ладонь на его чёрной рубашке; лиц нет
+- avoid: 0.30 0.30 0.40 0.40
+- papik: 0.50 0.15
+- prompt: {EDIT_STYLE} Change ONLY the girl's sleeve: where the black puffed sleeve with the white frill was, there is now the long loose black sleeve of an oversized men's black button-up shirt, too long for her arm, the cuff hanging loose past her wrist and half covering the back of her hand, exactly the sleeve of the second reference image. Her fingers stay exactly as they are on the shirt. Everything else stays exactly the same. {HANDS} {NOTEXT}
+
+### night_bell_maid
+The first draw of `night_bell` (2026-12-05): she unclasps the choker in the maid uniform. At night she is in his shirt, so the frame is re-dressed below; this is its base.
 - gen: ref, 1216x832
 - time: night
 - world: house
@@ -1091,6 +1414,17 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 - shows: она сама расстёгивает свой чокер, колокольчик в её пальцах
 - avoid: 0.40 0.20 0.30 0.45
 - kuni: 0.50 0.35
+
+### night_bell
+6.6: она сама расстёгивает свой чокер. Переодета (2026-12-14), основа — `night_bell_maid`.
+- gen: edit night_bell_maid
+- time: night
+- world: house
+- refs: docs/characters/kuni/kuni-shirt.png
+- shows: она сама расстёгивает свой чокер, колокольчик в её пальцах
+- avoid: 0.40 0.20 0.30 0.45
+- kuni: 0.50 0.35
+- prompt: {EDIT_STYLE} Change ONLY the girl's clothes and headband: instead of the maid uniform she is dressed for the night exactly as in the second reference image: an oversized black men's button-up shirt, buttoned up to the collar right under her black choker, far too big for her, the sleeves past her wrists and hanging loose around her raised arms; no apron, no bow, and no white headband between her ears. Both her hands stay at her neck exactly as they are, unclasping the choker, the small golden bell in her fingers. Her face, her long hair with the bright pink ends, her ears, the bedroom and the lamp stay exactly the same. {HANDS} {NOTEXT}
 
 ### night_door_shut
 - gen: ref, 1216x832

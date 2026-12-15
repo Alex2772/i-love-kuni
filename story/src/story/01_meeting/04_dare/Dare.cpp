@@ -10,7 +10,7 @@ namespace story {
 namespace {
 
 /// Round 3: Kuni's dare «сделай предложение любому». His answer is not a choice, it follows his dare.
-Scene<> proposal(const ch2::Dare& dare) {
+Scene<> proposal(const meeting::dare::Dare& dare) {
     page();
     // her hand with the card: the deck still life was the frame of the two pages before
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::dare::card_kuni, .focus = { 0.5f, 0.35f } });   // higher: the card lower, the fire over it free for her lines (w28b2 p. 40)
@@ -44,15 +44,15 @@ Scene<> proposal(const ch2::Dare& dare) {
     // in this taller crop his head is at (0.12, 0.42), hers at (0.56, 0.38): tails to the heads
     constexpr Point HIS_HEAD { 0.12f, 0.42f };
     constexpr Point HER_HEAD { 0.56f, 0.38f };
-    if (std::holds_alternative<ch2::DareKuni>(dare)) {
+    if (std::holds_alternative<meeting::dare::DareKuni>(dare)) {
         co_await papik(Say { .text = "…давай сначала доедим пиццу", .at = Point { 0.3f, 0.1f }, .width = 0.42f, .tailAt = HIS_HEAD });
         co_await kuni(Say { .text = "это не «нет»", .at = Point { 0.4f, 0.27f }, .width = 0.24f, .tailAt = HER_HEAD });
         co_await papik(Say { .text = "это «давай доедим пиццу»", .at = Point { 0.3f, 0.7f }, .tailAt = HIS_HEAD });
-    } else if (std::holds_alternative<ch2::DareVarya>(dare)) {
+    } else if (std::holds_alternative<meeting::dare::DareVarya>(dare)) {
         // each line on its speaker's side: he is on the left, she on the right
         co_await papik(Say { .text = "ты чё. это ж Варино.", .at = Point { 0.32f, 0.11f }, .width = 0.3f, .tailAt = HIS_HEAD });   // a column, not a strip (w22 b, reader 02 p. 36)
         co_await kuni(Say { .text = "я знаю. я ж не дура. я на время.", .at = Point { 0.32f, 0.36f }, .width = 0.26f, .tailAt = HER_HEAD });   // under his and not right of his right edge: it stuck out past it, a staircase (w29b p. 42)   // apart from his: the two clouds overlapped (w17 b)
-    } else if (std::holds_alternative<ch2::DareRefuse>(dare)) {
+    } else if (std::holds_alternative<meeting::dare::DareRefuse>(dare)) {
         // co_await narrate("Он молчит. Долго.", Point { 0.733f, 0.083f });
         co_await kuni(Say { .text = "…шучу~", .at = Point { 0.5f, 0.1f }, .tailAt = HER_HEAD });   // on her side: he is on the left (FaceZoneTest SIDE)
         co_await kuni(Say { .text = "наверное.", .at = Point { 0.5f, 0.19f }, .join = true, .noTail = true });   // one breath with «…шучу~»: two tails from one mouth (layout pass 1)
@@ -70,18 +70,18 @@ Scene<> proposal(const ch2::Dare& dare) {
 
 }   // namespace
 
-Scene<> ch2DareProposal(const ch2::Dare& dare) { return proposal(dare); }
+Scene<> ch2DareProposal(const meeting::dare::Dare& dare) { return proposal(dare); }
 
-std::vector<Option<ch2::Dare>> ch2DareOptions() {
+std::vector<Option<meeting::dare::Dare>> ch2DareOptions() {
     return {
-        { .text = "Варю. В щёку", .pick = ch2::DareVarya {} },
-        { .text = "Куню. В макушку", .pick = ch2::DareKuni {} },
-        { .text = "Кота", .pick = ch2::DareCat {} },
-        { .text = "(отказаться)", .pick = ch2::DareRefuse {} },
+        { .text = "Варю. В щёку", .pick = meeting::dare::DareVarya {} },
+        { .text = "Куню. В макушку", .pick = meeting::dare::DareKuni {} },
+        { .text = "Кота", .pick = meeting::dare::DareCat {} },
+        { .text = "(отказаться)", .pick = meeting::dare::DareRefuse {} },
     };
 }
 
-Scene<ch2::Dare> ch2Dare(Ledger& L) {
+Scene<meeting::dare::Dare> ch2Dare(Ledger& L) {
     music("daily");
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::dare::deck, .focus = { 0.5f, 0.5f } });
@@ -139,10 +139,10 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
     co_await varya(Say { .text = "«поцелуй любого в этой комнате». о-о-о.", .at = Point { 0.82f, 0.12f }, .width = 0.28f, .tailAt = Point { 0.7625f, 0.3625f } });   // a column over her own head (w22 b, reader 02 p. 32)
     co_await barsuk(Say { .text = "меня не надо. я женат.", .at = Point { 0.4606f, 0.12f }, .width = 0.26f, .tailAt = Point { 0.425f, 0.2875f } });   // over his own head, left of and under hers (w22 b)
 
-    auto dare = co_await pick<ch2::Dare>(L, ch2DareOptions());
+    auto dare = co_await pick<meeting::dare::Dare>(L, ch2DareOptions());
 
     page();
-    if (std::holds_alternative<ch2::DareKuni>(dare)) {
+    if (std::holds_alternative<meeting::dare::DareKuni>(dare)) {
         music("tender");
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::dare::kiss_head, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
         // co_await narrate("Он чмокает её в макушку. Между ушами.", Point { 0.8617f, 0.1919f });
@@ -155,7 +155,7 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
         panel({ .rect = { 0, 0.75f, 1, 0.25f }, .bg = img::dare::group, .focus = { 0.6f, 0.4f }, .zoom = 1.5f });
         co_await barsuk(Say { .text = "о-о-о", .at = Point { 0.5f, 0.1f }, .tailAt = Point { 0.5625f, 0.3125f } });   // above his own head, not Varya's (FaceZoneTest SIDE)
         co_await kuni(Say { .text = "…ок", .kind = BubbleKind::WHISPER, .at = Point { 0.27f, 0.15f }, .tailAt = Point { 0.3f, 0.375f } });
-    } else if (std::holds_alternative<ch2::DareVarya>(dare)) {
+    } else if (std::holds_alternative<meeting::dare::DareVarya>(dare)) {
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::dare::kiss_close, .focus = { 0.5f, 0.5f } });
         co_await narrate("В щёку. Быстро, как в детском саду.", Point { 0.89f, 0.1f }, 0.2f);   // top right, read first: «дуэль» answers the kiss (both readers of ch2_bubbles p. 20)
         co_await barsuk(Say { .text = "ну всё. дуэль. на рассвете. на пиццерезах.", .at = Point { 0.175f, 0.525f }, .width = 0.3f, .tailAt = Point { 0.6375f, 0.25f } });   // left of his head, over papik: after the caption
@@ -163,7 +163,7 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
         co_await narrate("Одна карта медленно съезжает к краю.", Point { 0.825f, 0 }, 0.325f);   // a wide strip on the gutter over Kuni, off his head, read first: its right edge lets his line stand on his chest (w27 b)   // a column on the top edge, not a strip (w22 b, reader 02 p. 33)   // on the top edge, over nobody's face: read first; left, over Kuni's ears and the card: on the right the three English lines lay on Barsuk's brow (layout pass 1)
         co_await barsuk(Say { .text = "Кунь, ты чего притихла? иди к нам, тут теплее.", .at = Point { 0.575f, 0.6f }, .width = 0.24f, .tailAt = Point { 0.5875f, 0.2625f } });   // on his chest under his beard, under the card caption: low on the rug its tail stopped at his hand and it lay on the sliding card (w27 b p. 38)
         co_await kuni(Say { .text = "всё нормально. мне и тут норм.", .at = Point { 0.13f, 0.8f }, .width = 0.22f, .tailAt = Point { 0.2625f, 0.3875f } });
-    } else if (std::holds_alternative<ch2::DareCat>(dare)) {
+    } else if (std::holds_alternative<meeting::dare::DareCat>(dare)) {
         panel({ .rect = { 0, 0, 1, 0.4343f }, .bg = img::dare::group, .focus = { 0.5f, 0.25f }, .zoom = 1.8f });
         co_await narrate("Он снимает кота с полки и целует в лоб.", Point { 0.8409f, 0.15f });
         co_await narrate("Кот терпит.", Point { 0.5621f, 0.0667f });
@@ -191,7 +191,7 @@ Scene<ch2::Dare> ch2Dare(Ledger& L) {
 
     co_await proposal(dare);
 
-    if (std::holds_alternative<ch2::DareRefuse>(dare)) {
+    if (std::holds_alternative<meeting::dare::DareRefuse>(dare)) {
         page();
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::dare::deck, .focus = { 0.5f, 0.5f }, .zoom = 1.6f });
         co_await narrate("Потом, когда все уже собирают коробки, Куня берёт из колоды «Правду».");
@@ -210,4 +210,4 @@ KN_SANDBOX(ch2_dare) {
 }
 
 // just the proposal page (merged balloons): quick to look at
-KN_SANDBOX(ch2_dare_proposal) { co_await story::ch2DareProposal(story::ch2::DareKuni {}); }
+KN_SANDBOX(ch2_dare_proposal) { co_await story::ch2DareProposal(story::meeting::dare::DareKuni {}); }

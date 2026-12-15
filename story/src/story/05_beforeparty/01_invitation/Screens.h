@@ -3,7 +3,7 @@
 // the art (`- screen:` in docs/art), so the text lives here, next to the dialogue, and is translated with it.
 #include <kn/Story.h>
 
-namespace story::screens7 {
+namespace story::screens::invitation {
 
 /// A phone lock screen with messages, newest last.
 inline kn::Screen phone(AString time, std::vector<kn::Notification> n) {
@@ -53,4 +53,4 @@ inline kn::Screen run(std::vector<AString> lines) {
     return { .kind = kn::ScreenKind::TERMINAL, .lines = std::move(lines), .rows = 9 };
 }
 
-}   // namespace story::screens7
+}   // namespace story::screens::invitation

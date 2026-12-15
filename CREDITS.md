@@ -4,14 +4,13 @@ Alex2772
 
 Kuni (настоящая)
 
-прогулка с Барсуком придумана реальным прототипом папика на прогулке с реальным прототипом Барсука. надиктовано с телефона.
-
 ## Third-party assets
 
 - Шрифт «Геройка» (Heroika): Namikus (Namik Mardakhaev), https://t.me/namikusmard, SIL Open Font License 1.1 (data/fonts/Heroika-LICENSE.txt)
 - Шрифт Adwaita Mono: © The Inter Project Authors, Renzhi Li, Jamie Gravendeel, Florian Müllner, SIL Open Font License 1.1 (data/fonts/AdwaitaMono-LICENSE.txt)
 - web/fonts: Noto Sans, Noto Sans Symbols, Noto Sans Symbols 2, Noto Emoji (© Google, SIL Open Font License 1.1, web/fonts/OFL.txt): the fallback fonts of the web build.
 
+прогулка с Барсуком придумана реальным прототипом Папика на прогулке с реальным прототипом Барсука. надиктовано нейронке с телефона.
 
 ## Спасибо подписчикам на Boosty
 ### 8й уровень поддержки

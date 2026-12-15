@@ -6,11 +6,11 @@
 #include "story/01_meeting/03_list/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
-Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
+Scene<meeting::chats::Peek> ch3Breakfast(Ledger& L) {
     music("daily");
     page();
     // the buzzing phone and his two thoughts on a page of their own, her «потом» and the name beat on the next: in one
@@ -75,14 +75,14 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
     // co_await narrate("Пост разлетелся. Ей начали писать.", Point { 0.85f, 0.425f }, 0.24f);   // under her arm: at 0.4 it lay on her forearm over the phone (w31 b p. 69)
     co_await kuni(Say { .text = "…ты рассказал про меня. всем.", .at = Point { 0.72f, 0.85f }, .tailAt = Point { 1.05f, 0.85f } });   // lower, under the caption (w31 b p. 69); by her hand: she is off the right edge
 
-    auto peek = co_await pick<ch3::Peek>(L, {
-        { .text = "«покажи, что они пишут»", .pick = ch3::PeekAsk {} },
-        { .text = "(заглянуть через плечо)", .pick = ch3::PeekSpy {} },
-        { .text = "(не лезть, есть тост)", .pick = ch3::PeekLeave {} },
+    auto peek = co_await pick<meeting::chats::Peek>(L, {
+        { .text = "«покажи, что они пишут»", .pick = meeting::chats::PeekAsk {} },
+        { .text = "(заглянуть через плечо)", .pick = meeting::chats::PeekSpy {} },
+        { .text = "(не лезть, есть тост)", .pick = meeting::chats::PeekLeave {} },
     });
 
     page();
-    if (std::holds_alternative<ch3::PeekAsk>(peek)) {
+    if (std::holds_alternative<meeting::chats::PeekAsk>(peek)) {
         // his request on his own side of the island, her promise on her back there; then her frame: «покажи» on her
         // frame had a tail off the top and read as nobody's (full-w8-B p. 31, both readers). The promise before «читай»:
         // her line by Kuni, ask_plot_coauthor_kuni 2026-11-14
@@ -93,7 +93,7 @@ Scene<ch3::Peek> ch3Breakfast(Ledger& L) {
         panel({ .rect = { 0.4f, 0.5f, 0.6f, 0.5f }, .bg = img::chats::breakfast, .focus = { 0.62f, 0.45f }, .zoom = 1.4f });
         co_await kuni(Say { .text = "всё. читай.", .at = Point { 0.3f, 0.15f }, .tailAt = Point { 0.45f, 0.2375f } });
         panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::list::papik_kitchen, .focus = { 0.5f, 0.4f } });
-    } else if (std::holds_alternative<ch3::PeekSpy>(peek)) {
+    } else if (std::holds_alternative<meeting::chats::PeekSpy>(peek)) {
         panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::chats::breakfast, .focus = { 0.6f, 0.4f }, .zoom = 1.6f });
         co_await narrate("Он тянет шею. Как бы случайно. Как бы за солью.", Point { 0.8606f, 0.25f });
         panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::chats::spoon, .focus = { 0.5f, 0.5f } });

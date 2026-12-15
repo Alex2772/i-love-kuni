@@ -1,6 +1,6 @@
-// 7.1 «Четыре пары и он»: Barsuk's invitation (for the Friday a week ahead, the only party: Friday.cpp; nobody asks «с кем» yet), «вероятность положительного исхода — 0%», «в этот раз ты прыгаешь не
-// один», «подержи это» (only hands on camera), the phone rule: she is seen only while the screen is on. The ■■■■ of
-// the chapter is here.
+// 7.1 «Четыре пары и он»: Barsuk's invitation (for the Friday a week ahead, the only party: Friday.cpp; nobody asks «с кем» yet), «вероятность положительного исхода — 0%», «подержи это»
+// (only hands on camera), the phone rule: she is seen only while the screen is on. The ■■■■ of the chapter is here.
+// Kuni helps him face the invitation. He replies to Barsuk after the switch to his flat (Evening.cpp).
 #include "Parts.h"
 #include "Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
@@ -8,6 +8,18 @@
 using namespace kn;
 
 namespace story {
+
+namespace {
+
+
+/// Her answer over the palms she holds out (the real Kuni, 2026-12-14), two breaths: the first right of her right hand,
+/// the second under it, then «подержи это» lower left (mangaka §4: right to left, top to bottom).
+Scene<> herAnswer(AString first, AString second) {
+    co_await kuni(Say { .text = std::move(first), .at = Point { 0.865f, 0.26f }, .width = 0.24f, .tailAt = Point { 1, 0.3f } });
+    co_await kuni(Say { .text = std::move(second), .at = Point { 0.84f, 0.74f }, .join = true, .width = 0.26f, .tailAt = Point { 0.865f, 0.26f } });
+}
+
+}   // namespace
 
 Scene<> c7FourCouples(Ledger& L) {
     // after ch9 «Ночь» her hickey stays on him in her world, silent; his real neck is clean (flat_neck under the switch)
@@ -18,9 +30,8 @@ Scene<> c7FourCouples(Ledger& L) {
     const auto& faceShout = marked(img::invitation::papik_face_home_shout_vein, img::invitation::papik_face_home_shout_vein_hickey);
     music("daily");
     page(Transition::FADE);   // time passes (w14: through the black)
-    // one invitation, its date said in the caption and readable on the phone: the speaking club of this Saturday under it
-    // read as the same event (w3 G#7, H#5, I#1: 6/6 readers); the club is his past now, in his thought
-    const auto invite = screens7::phone("19:12", { { "Барсук", "го на тусич у нас в пятницу" }, {.text = "через две недели"}, {.text = "приходи отшельник" } });   // evening: at 14:12 the room was dark with the fire lit (reader review w10 e)
+    // one invitation, its date said in the caption and readable on the phone
+    const auto invite = screens::invitation::phone("19:12", { { "Барсук", "го на тусич у нас в пятницу" }, {.text = "через две недели"}, {.text = "приходи отшельник" } });   // evening: at 14:12 the room was dark with the fire lit (reader review w10 e)
     sound("buzz");
     co_await sfx("бзз", Point { 0.825f, 0.075f });
     // co_await narrate("Четверг. Барсук пишет первым — редкость.", Point { 0.2f, 0.16f }, 0.3f);   // no «Дождь»: the living room is sunny on all three pages (full-w5-G p2, both readers)
@@ -28,7 +39,7 @@ Scene<> c7FourCouples(Ledger& L) {
     // the phone close, right, read first: the message itself
     // taller and closer: the screen fills the frame so the message reads (w23 e, author: the text was too small)
     panel({ .rect = { 0.5f, 0, 0.5f, 0.7f }, .bg = img::invitation::phone_hand_home, .focus = { 0.492f, 0.41f }, .zoom = 2.3f });
-    screen(invite); screenArea({ 0.4356f, 0.2916f, 0.1128f, 0.3166f });
+    screen(invite); screenCorners(Quad { { 0.433f, 0.2903f }, { 0.5346f, 0.2721f }, { 0.5614f, 0.5437f }, { 0.4631f, 0.5666f } });
     // co_await narrate("Тусич. Пятница, через две недели.", Point { 0.81f, 0.3f }, 0.32f);   // upper right over the wall, phone and fingers free (w36 e p34)   // on the empty bottom of the screen, under the message: at 0.84 it lay on his fingers, at 0.64 on the message (w34 e p34)   // on the empty bottom of the screen, under the message (w23 e)   // down-right of the phone: it cut the line ends of the message (w17 e)   // a column right of the phone, under its message: the strip lay over it (w13 e)   // on top: at the bottom it lay on his thought below
 
     panel({ .rect = { 0, 0, 0.5f, 0.7f }, .bg = face, .focus = { 0.7f, 0.4f } });   // his face left, the room right for his thought (FaceZoneTest)
@@ -46,9 +57,13 @@ Scene<> c7FourCouples(Ledger& L) {
     const auto naming = KN_WHY(L.name.playing());
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::invitation::kuni_door, .focus = { 0.5f, 0.3f } });   // her face in the frame: at 0.4 only her apron was (her lines had no one to come from)
     sound("bell_collar");
-    // «это он и есть» answers his «прыгнуть ещё раз»: on top, then the rest below it (j1: read alone, it hung)
-    co_await kuni(Say { .text = "ну да. «прыгнуть ещё раз». это он и есть.", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.625f, 0.4125f } });
-    co_await kuni(Say { .text = "но в этот раз ты прыгаешь не один", .at = Point { 0.175f, 0.575f }, .tailAt = Point { 0.35f, 0.4875f } });
+    // her first line from the door (the real Kuni, 2026-12-14): the jab on top, the rest of it under it in two breaths; then
+    // he notices her. As the author laid this strip: the left ones are a chain of their own, tailed to her — chained to the
+    // jab, the tail ran across her face
+    co_await kuni(Say { .text = "Ну и?", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.625f, 0.4125f } });
+    co_await kuni(Say { .text = "Долго ты собираешься стоять", .at = Point { 0.175f, 0.32f }, .width = 0.28f, .tailAt = Point { 0.35f, 0.4875f } });
+    co_await kuni(Say { .text = "и ментально дрочить на одну и ту же мысль?", .at = Point { 0.175f, 0.78f }, .join = true, .width = 0.28f,
+                    .tailAt = Point { 0.175f, 0.32f } });
 
     const float rowH = naming ? 0.62f : 0.36f;
     panel({ .rect = { 0.625f, 0.38f, 0.375f, rowH }, .bg = face, .focus = { naming ? 0.45f : 0.3f, 0.4f } });   // his face right, his line by it (FaceZoneTest)
@@ -62,14 +77,42 @@ Scene<> c7FourCouples(Ledger& L) {
     // the question on her, his answer on his own face under it: the spiky shout on her close-up read as hers (wave w1
     // G#5, H#3). Her comeback opens the next page, over the hands she holds out
     const auto& door = img::invitation::kuni_door;
+
+    // she talks him into it (the real Kuni, 2026-12-14): what is in the way is the crowd, and the last time it ended badly.
+    // Nothing is named: he would not tell it (the owner cut the speaking club on purpose). His lines are short and plain.
+    // The crops differ from the page before and from each other: one frame on three pages reads as stuck (RepeatedFrameTest)
+    page();
+    panel({ .rect = { 0, 0, 1, 0.38f }, .bg = door, .focus = { 0.5f, 0.27f }, .zoom = 1.4f });
+    co_await kuni(Say { .text = "Или уже напиши ему, а то Барсук тебя в списке контактов", .at = Point { 0.8f, 0.3f }, .width = 0.34f,
+                    .tailAt = Point { 0.675f, 0.486f } });   // the tail points: the same spots of her face as on the page before, in this crop
+    co_await kuni(Say { .text = "раньше похоронит, чем ты решишься.", .at = Point { 0.16f, 0.62f }, .width = 0.3f, .tailAt = Point { 0.29f, 0.59f } });
+    panel({ .rect = { 0.625f, 0.38f, 0.375f, 0.62f }, .bg = faceWhat, .focus = { 0.45f, 0.4f } });   // his face right, his line by it
+    co_await papik(Say { .text = "там же куча народу.", .at = Point { 0.33f, 0.8367f }, .width = 0.55f, .tailAt = Point { 0.4875f, 0.65f } });
+    panel({ .rect = { 0, 0.38f, 0.55f, 0.62f }, .bg = door, .focus = { 0.6f, 0.35f }, .zoom = 1.8f });   // her face, her arms under it for the chain
+    co_await kuni(Say { .text = "Да чего ты боишься-то? Что они укусят?", .at = Point { 0.975f, 0.325f }, .width = 0.46f, .tailAt = Point { 0.675f, 0.35f } });
+    co_await kuni(Say { .text = "Ну укусят — я тебе хоть заживлять буду)", .at = Point { 0.275f, 0.8186f }, .join = true, .width = 0.42f, .tailAt = Point { 0.425f, 0.575f } });
+
+    // his real reason, said only now; she does not dig: he survived it once
+    page();
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = face, .focus = { 0.5f, 0.45f } });
+    co_await papik(Say { .text = "…в прошлый раз хреново кончилось.", .at = Point { 0.19f, 0.7f }, .width = 0.34f, .tailAt = Point { 0.4f, 0.6625f } });
+    panel({ .rect = { 0, 0.3f, 1, 0.7f }, .bg = door, .focus = { 0.5f, 0.38f } });   // her to the crossed arms: the wall right of her head holds both lines
+    co_await kuni(Say { .text = "Ты уже разок пережил, что как-то хреново кончилось.", .at = Point { 0.855f, 0.2f }, .width = 0.28f });
+    co_await kuni(Say { .text = "Переживёшь и ещё раз.", .at = Point { 0.85f, 0.5f }, .join = true, .width = 0.26f, .tailAt = Point { 0.855f, 0.2f } });
+
+    // her last word, then the pause and the question (the real Kuni, 2026-12-14): with the name game, a flirt, and the
+    // pause is the distance between the name and the question
+    page();
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = door, .focus = { 0.5f, 0.25f } });
+    co_await kuni(Say { .text = "Второй раз точно не будет так же — или я ничего не понимаю в вероятностях.", .at = Point { 0.78f, 0.2f }, .width = 0.34f,
+                    .tailAt = Point { 0.625f, 0.45f } });
     AOptional<NameReaction> name;
     if (naming) {
-        page();
-        panel({ .rect = { 0, 0, 1, 0.42f }, .bg = door, .focus = { 0.5f, 0.25f } });
-        co_await kuni(Say { .text = fading(L) ? "ну так что, ■■■■. прыгаем?" : "ну так что, ■■■■~ прыгаем?", .at = Point { 0.8f, 0.4f }, .tailAt = Point { 0.625f, 0.5125f } });   // no flirt when she fades
+        co_await kuni(Say { .text = fading(L) ? "■■■■." : "■■■■~", .at = Point { 0.17f, 0.25f }, .join = true, .width = 0.2f,   // no flirt when she fades
+                        .tailAt = Point { 0.78f, 0.2f } });
         name = co_await choose<NameReaction>(L, {
             { .text = "«НЕ НАЗЫВАЙ МЕНЯ ТАК»", .pick = NameExplode {} },
-            { .text = "«прыгаем, кошатина»", .pick = NamePlay {} },
+            { .text = "«пишу, кошатина»", .pick = NamePlay {} },
             { .text = "(промолчать)", .pick = NameSilent {} },
         });
         const bool shout = std::holds_alternative<NameExplode>(*name);
@@ -77,26 +120,29 @@ Scene<> c7FourCouples(Ledger& L) {
         panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = shout ? faceShout : faceWhat, .focus = { 0.56f, 0.42f }, .zoom = 1.2f });   // his face a step left: the burst on the right lay on his ear and cheek (w28 e p36)   // _what, not his plain face: that one stood on three pages running (w23 e)
         co_await match(*name,
                        [&](NameExplode) { return papik(Say { .text = "НЕ НАЗЫВАЙ МЕНЯ ТАК", .kind = BubbleKind::SHOUT, .at = Point { 0.86f, 0.6f }, .width = 0.27f, .tailAt = Point { 0.6f, 0.675f } }); },   // right of his face, the tail to his mouth (w23 e); lower and narrower, off the anger vein (w26 e)
-                       [&](NamePlay) { return papik(Say { .text = "прыгаем, кошатина", .at = Point { 0.84f, 0.28f }, .tailAt = Point { 0.7f, 0.3875f } }); },
+                       [&](NamePlay) { return papik(Say { .text = "пишу, кошатина", .at = Point { 0.84f, 0.28f }, .tailAt = Point { 0.7f, 0.3875f } }); },
                        [&](NameSilent) { return narrate("Он молчит.", Point { 0.84f, 0.28f }); });
     } else {
         panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = door, .focus = { 0.5f, 0.32f }, .zoom = 1.4f });
-        co_await kuni("ну так что. прыгаем?");
+        co_await kuni("Ну?");
     }
+    co_await kuni(Say { .text = "Так пиши?)", .at = Point { 0.18f, 0.78f }, .join = true, .width = 0.2f, .tailAt = Point { naming ? 0.17f : 0.78f, naming ? 0.25f : 0.2f } });
 
     page();
     music("jump");
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::invitation::palms, .focus = { 0.5f, 0.5f } });
     // her own palms, seen through her eyes: her tails go down to her, off the frame
-    const auto herHands = [&](AString text) { return kuni(Say { .text = std::move(text), .at = Point { 0.865f, 0.25f }, .width = 0.24f, .tailAt = Point { 1, 0.3f } }); };   // right of her right hand: on it it covered the fingertips (w34 e p38)   // layout pass 3: lower and a fixed width: the longer lines ran off the page top; the tail to the frame edge, not the page margin
-    if (name) {
-        co_await match(*name,
-                       [&](NameExplode) { return herHands("о. живой. значит, прыгнет."); },
-                       [&](NamePlay) { return herHands("кошатина прыгает выше тебя, учти"); },
-                       [&](NameSilent) { return herHands("…даже не бесишься. совсем плохо дело."); });
+    // her answer over the palms she holds out: herAnswer (two breaths)   // right of her right hand: on it it covered the fingertips (w34 e p38)   // layout pass 3: lower and a fixed width: the longer lines ran off the page top; the tail to the frame edge, not the page margin
+    // her answer to how he took the name (the real Kuni, 2026-12-14); without the name game he only kept silent
+    if (name && std::holds_alternative<NameExplode>(*name)) {
+        co_await herAnswer("Фух, а то я уж думала, ты сломался.", "Живой, злой — норм.");
+    } else if (name && std::holds_alternative<NamePlay>(*name)) {
+        co_await herAnswer("О, даже огрызается.", "Ну раз шутишь — значит не страшно. Тогда нажимай)");
+    } else {
+        co_await herAnswer("Молчишь — значит согласен.", "Всё, я записала тебя, отмена не принимается)");
     }
     // co_await narrate("Ладони вверх. Пустые.", Point { 0.83f, 0.62f }, 0.24f);   // right of her wrist on the dresser, under her line: level with «подержи это» and on the wrist (w17 e)
-    L.apply(ch7::KuniAskedToHoldHerEmptyHands {});
+    L.apply(beforeparty::invitation::KuniAskedToHoldHerEmptyHands {});
     co_await kuni(Say { .text = "подержи это", .at = Point { 0.17f, 0.84f }, .width = 0.225f, .tailAt = Point { 0.28f, 1 } });   // lower-left on the carpet (w17 e)
 
     // baffled, not his thinking face: that one stood on both pages before (Story.NoFrameIsStuckForThreePages)
@@ -189,6 +235,6 @@ KN_SANDBOX(c7_four_couples) {
 // after ch9 «Ночь»: the hickey on dream Papik, the clean IRL neck under the switch
 KN_SANDBOX(c7_four_couples_hickey) {
     story::Ledger L;
-    L.apply(story::ch6::KuniLeftHickey {});
+    L.apply(story::crisis::crisis::KuniLeftHickey {});
     co_await story::c7FourCouples(L);
 }

@@ -10,7 +10,8 @@
 
 namespace story {
 
-namespace ch1 {
+// 01_meeting/01_rain
+namespace meeting::rain {
 
 // 1.2 «Как подойти»
 struct ApproachShirt {   // take off the shirt and put it on her, silently (canon)
@@ -75,15 +76,14 @@ struct Result {
     [[nodiscard]] bool inUniform() const { return true; }   // she wears the uniform from the morning of ch1 on
 };
 
-
 // 1.1 «Имя»: the tea with two spoons, left unstirred (read in chapter 11: Remember.cpp)
 struct TeaTwoSpoonsUnstirred {
     static constexpr Moment moment = Moment::KUNI_MADE_PAPIK_TEA_WITH_TWO_SPOONS_UNSTIRRED;
 };
+}   // namespace story::meeting::rain
 
-}   // namespace ch1
-
-namespace inv1 {
+// 01_meeting/02_interlude1
+namespace meeting::interlude1 {
 
 // I.3 «Первая запись» 📝
 struct DiaryName {   // «меня зовут Куни. я сама так решила» (+ «он хотел Кнопку. ха»)
@@ -121,11 +121,9 @@ struct Result {
     [[nodiscard]] bool gaveIn() const { return std::holds_alternative<PubertGaveIn>(pubert); }
     [[nodiscard]] bool roasted() const { return std::holds_alternative<PubertRoasted>(pubert); }
 };
+}   // namespace story::meeting::interlude1
 
-}   // namespace inv1
 
-using Ch1Result = ch1::Result;
-using Inv1Result = inv1::Result;
 
 }   // namespace story
 // Kuni was here 😸

@@ -63,7 +63,7 @@ KN_IMAGE(ep_party_phone_irl_blush);    // «так он стесняется»: 
 // 7.11 the Friday with Yara (WP3): her party, the balcony, the cat on his wrist, the night at his place
 KN_IMAGE(py_arrive);        // they come in together, Varya jumps up, Barsuk grins
 KN_IMAGE(py_balcony);       // «пошли подышим»: she pulls him down beside her, a beer each
-KN_IMAGE(py_balcony_ask);   // «а та, из Москвы?»: she looks at him, serious
+KN_IMAGE(py_balcony_ask);   // she looks at him, serious: the frame of his thought about Nika's answer (nikaInHisHead)
 KN_IMAGE(py_wrist_half);    // the marker on his wrist, half a cat (kn::interact, gesture::Hold)
 KN_IMAGE(py_wrist);         // … the cat done
 KN_IMAGE(py_condoms);       // Barsuk presses two foil squares into his palm

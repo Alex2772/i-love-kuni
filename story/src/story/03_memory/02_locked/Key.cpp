@@ -77,7 +77,7 @@ Scene<> openFromThreshold(bool told) {
 
 }   // namespace
 
-Scene<ch5::Door> ch5Key(Ledger& L) {
+Scene<memory::locked::Door> ch5Key(Ledger& L) {
     // the mekuri-goma: the key on the table is his answer (author 2026-12-01: it was a caption over the key)
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::locked::key_table, .focus = { 0.5f, 0.5f } });
@@ -98,16 +98,16 @@ Scene<ch5::Door> ch5Key(Ledger& L) {
     co_await papik(Say { .text = "Комната Веры. Всё как при ней.", .kind = BubbleKind::THOUGHT, .at = Point { 0.4f, 0.2f }, .width = 0.6f, .tailAt = Point { 0.2f, 0.6f } });
     music("tension");
 
-    // later lines read this choice via Ch5Result::toldAboutVera()
-    auto door = co_await choose<ch5::Door>(L, {
-        { .text = "Открыть и рассказать про Веру", .pick = ch5::DoorTold {} },
-        { .text = "«Не твоё дело»", .pick = ch5::DoorNotYours {} },
-        { .text = "Открыть молча, ничего не объясняя", .pick = ch5::DoorSilent {} },
+    // later lines read this choice via world::care::Result::toldAboutVera()
+    auto door = co_await choose<memory::locked::Door>(L, {
+        { .text = "Открыть и рассказать про Веру", .pick = memory::locked::DoorTold {} },
+        { .text = "«Не твоё дело»", .pick = memory::locked::DoorNotYours {} },
+        { .text = "Открыть молча, ничего не объясняя", .pick = memory::locked::DoorSilent {} },
     });
 
-    if (std::holds_alternative<ch5::DoorNotYours>(door)) co_await notYourBusiness();
-    if (std::holds_alternative<ch5::DoorSilent>(door)) co_await openAndStepAway();
-    else co_await openFromThreshold(std::holds_alternative<ch5::DoorTold>(door));
+    if (std::holds_alternative<memory::locked::DoorNotYours>(door)) co_await notYourBusiness();
+    if (std::holds_alternative<memory::locked::DoorSilent>(door)) co_await openAndStepAway();
+    else co_await openFromThreshold(std::holds_alternative<memory::locked::DoorTold>(door));
     co_return door;
 }
 

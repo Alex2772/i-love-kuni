@@ -7,7 +7,7 @@
 #include "story/02_world/05_second_week/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
@@ -27,7 +27,7 @@ const std::vector<Notification> QUESTION = {
 
 }   // namespace
 
-Scene<ch5::MeiAsk> ch5MeiAsk(Ledger& L) {
+Scene<world::second_week::MeiAsk> ch5MeiAsk(Ledger& L) {
     music("daily");
     page(Transition::FADE);   // another day, by day in the living room
     // the tall phone on the right is read first, her photo on the left after it: the question, then whom it is from
@@ -40,11 +40,11 @@ Scene<ch5::MeiAsk> ch5MeiAsk(Ledger& L) {
     // a question like the weather: the reader hears what he does not (the tail off the right, to his hand with the phone)
     co_await papik(Say { .text = "Она запомнила, в чём я разбираюсь. Теперь просит совета.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.86f }, .width = 0.7f, .tailAt = Point { 0.9125f, 0.9625f } });
 
-    auto ask = co_await choose<ch5::MeiAsk>(L, {
-        { .text = "(дать совет)", .pick = ch5::MeiTips {} },
-        { .text = "«Не лезь. Это казино»", .pick = ch5::MeiCasino {} },
+    auto ask = co_await choose<world::second_week::MeiAsk>(L, {
+        { .text = "(дать совет)", .pick = world::second_week::MeiTips {} },
+        { .text = "«Не лезь. Это казино»", .pick = world::second_week::MeiCasino {} },
     });
-    const bool tips = std::holds_alternative<ch5::MeiTips>(ask);
+    const bool tips = std::holds_alternative<world::second_week::MeiTips>(ask);
     // his advice the way he types it, fast, typos and all (author 2026-12-01: keep them, and in English too)
     const auto mine = [](const char* text) { return Notification { .from = "→ Мэй", .text = text, .mine = true }; };
 

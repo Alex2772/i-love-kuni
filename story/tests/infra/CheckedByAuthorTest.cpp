@@ -37,6 +37,7 @@ constexpr std::array FUNCTIONAL = {
     Functional { "EpilogueWakeTest", "the epilogue's time jump" },
     Functional { "MangaLanguageReport", "a report, it fails nothing" },
     Functional { "NameHimTest", "what her phone shows" },
+    Functional { "OwnLookTest", "whether «Утро» shows her own look" },
     Functional { "PawHintTest", "which hints a route shows" },
     Functional { "PhoneBuzzTest", "a buzzing phone has its sound word" },
     Functional { "PhoneTimeTest", "the clock on the phone goes forward" },

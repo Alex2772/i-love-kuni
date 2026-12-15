@@ -8,10 +8,10 @@ using namespace kn;
 
 namespace story {
 
-Scene<Inv3Result> interlude3(Ledger& L, const Ch1Result& ch1, const Ch4Result& ch4) {
+Scene<world::interlude3::Result> interlude3(Ledger& L, const meeting::rain::Result& ch1, const world::wedding::Result& ch4) {
     (void)ch1;
     co_await chapter({ .title = "🌙 III. жаль", .pov = Pov::KUNI });
-    Inv3Result r;
+    world::interlude3::Result r;
     r.phrase = co_await inv3Alarm(L);
     co_await inv3Potion();
     r.readNika = co_await inv3Notes(L, ch4, r.notesSeen);
@@ -39,7 +39,7 @@ KN_SANDBOX(inv3) {
     story::Ledger L;
     L.notes.add(story::Note::KUNI_CAR_LAP);
     L.said(4);
-    co_await story::interlude3(L, story::Ch1Result {}, story::Ch4Result {});
+    co_await story::interlude3(L, story::meeting::rain::Result {}, story::world::wedding::Result {});
 }
 
 /// He stayed home in chapter 5 (02_world/02_workshop/Morning.cpp): no car, no Yara in his notes.
@@ -47,5 +47,6 @@ KN_SANDBOX(inv3_home) {
     story::Ledger L;
     L.notes.add(story::Note::KUNI_HOME_DAY);
     L.said(4);
-    co_await story::interlude3(L, story::Ch1Result {}, story::Ch4Result { .airbrush = story::ch4::AirbrushStay {} });
+    co_await story::interlude3(L, story::meeting::rain::Result {},
+                               story::world::wedding::Result { .airbrush = story::world::workshop::AirbrushStay {} });
 }

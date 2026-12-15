@@ -4,67 +4,67 @@
 # «good» answer (a test of character, a trap told in the scene, a joke). Otherwise give the worse option a value of its own.
 # State of 2026-11-23: all of these were there when the test came. «debt» = named «dominated» by reports/choices_audit.md
 # (#29, #42, #43, #48, #62): the author decides whether to even them out (§4 there) or keep them.
-ch1::Name: NameLaugh < NamePretty
-ch1::Name: NameLaugh < NameOther
-ch1::Name: NameOther < NamePretty
-inv1::Pubert: PubertNo < PubertRoasted
-ch4::OnlyOption: OnlySadly < OnlyYes   # debt (audit)
-ch4::OnlyOption: OnlyNika < OnlyYes
-ch4::OnlyOption: OnlyNika < OnlySadly
-ch4::OnlyOption: OnlyDodge < OnlyYes
-ch4::OnlyOption: OnlyDodge < OnlySadly
-ch4::NikaCall: NikaAdvice < NikaHeard
-ch4::NikaCall: NikaWhy < NikaHeard
-ch4::NikaCall: NikaWhy < NikaAdvice
-ch4::Evening: EveningPortrait < EveningFireplace
-ch4::NotReal: NotRealList14 < NotRealNoticed
-ch4::Airbrush: AirbrushStay < AirbrushGo
-ch4::Doubt: DoubtStay < DoubtGo   # like Airbrush: home cuts the workshop, Irina's circle and Yara out (author 2026-11-25)
-inv3::Freeze: FreezeStill < FreezeBlow
-inv3::Freeze: FreezeServe < FreezeStill
-inv3::Freeze: FreezeServe < FreezeBlow
+meeting::rain::Name: NameLaugh < NamePretty
+meeting::rain::Name: NameLaugh < NameOther
+meeting::rain::Name: NameOther < NamePretty
+meeting::interlude1::Pubert: PubertNo < PubertRoasted
+world::wedding::OnlyOption: OnlySadly < OnlyYes   # debt (audit)
+world::wedding::OnlyOption: OnlyNika < OnlyYes
+world::wedding::OnlyOption: OnlyNika < OnlySadly
+world::wedding::OnlyOption: OnlyDodge < OnlyYes
+world::wedding::OnlyOption: OnlyDodge < OnlySadly
+world::wedding::NikaCall: NikaAdvice < NikaHeard
+world::wedding::NikaCall: NikaWhy < NikaHeard
+world::wedding::NikaCall: NikaWhy < NikaAdvice
+world::workshop::Evening: EveningPortrait < EveningFireplace
+world::workshop::NotReal: NotRealList14 < NotRealNoticed
+world::workshop::Airbrush: AirbrushStay < AirbrushGo
+world::workshop::Doubt: DoubtStay < DoubtGo   # like Airbrush: home cuts the workshop, Irina's circle and Yara out (author 2026-11-25)
+world::interlude3::Freeze: FreezeStill < FreezeBlow
+world::interlude3::Freeze: FreezeServe < FreezeStill
+world::interlude3::Freeze: FreezeServe < FreezeBlow
 # the ch7 refactor (TASK_game_ending_refactor.md, WP1 2026-12-03): the roads differ after each pick, the values are the plan's
-ch7::Evening: EveningPortrait < EveningFilm   # the portrait loop is the Kamori trap, told in the scene (as ch4::Evening)
-ch7::Visit: VisitLater < VisitInvite   # «посмотрим» is her «ладно, я поняла» road (as the old MoscowLater < MoscowInvite)
-ch7::Friday: FridayYara < FridayWithKuni   # who he goes with is the choice: her «давай» (YaraComes) carries Yara's value
-ch7::Friday: FridayYara < FridayAlone
-ch7::Friday: FridayAlone < FridayWithKuni   # «пошли вместе» is the Kuni road; alone is the 🍼 road, both told
-ch7::Balcony: BalconyShrug < BalconyHonest   # honesty with Barsuk is the test; «знаю…» keeps him worried (Q5)
-ch7::IrinaNorm: IrinaQuiet < IrinaNotNorm
-ch7::Hood: HoodMonth < HoodPaint
-ch7::YaraFuture: FutureBack < FutureOpen
-ch7::Mei: MeiInvest < MeiPlay
-ch7::Meow: MeowNobody < MeowKuni
-ch2::Master: MasterStop < MasterAnything
-ch2::Dare: DareVarya < DareRefuse
-ch2::Dare: DareCat < DareRefuse
-ch3::PubertScene: PubertScold < PubertSilent
-inv2::Spy: SpySaw < SpyTea
-ch6::Hug: HugJoke < HugHold   # debt (audit)
-ch6::Hug: HugJoke < HugLiked   # debt (audit)
-ch6::Hug: HugHold < HugLiked   # the author 2026-12-03: holding her +1, his words +2; the three are told apart in 8.4 «Помнишь?»
-inv5::Hair: HairKeep < HairAskFirst
-ch5::Vera: VeraIgnored < VeraShown   # debt (audit)
-ch5::Food: FoodSnap < FoodAte   # debt (audit)
-ch5::Yara: YaraReturn < YaraRight
-ch5::Yara: YaraReturn < YaraTopic
-ch5::Yara: YaraTopic < YaraRight
-ch5::YaraShop: ShopKuni < ShopKamori
-ch5::YaraShop: ShopNothing < ShopKamori
-ch5::YaraShop: ShopNothing < ShopKuni
-ch5::Stroke: StrokeLook < StrokeSteady   # debt (audit)
-ch5::NikaDiploma: DiplomaLater < DiplomaLook
-ch5::NikaCheck: CheckHonest < CheckExact
-ch5::NikaCheck: CheckBluff < CheckHonest
-ch5::NikaCheck: CheckBluff < CheckExact
-ch5::Cover: CoverNotMe < CoverHer
-ch5::ParentsAnswer: ParentsJoke < ParentsGirlfriend
-ch5::ParentsAnswer: ParentsDrop < ParentsGirlfriend
+beforeparty::invitation::Evening: EveningPortrait < EveningFilm   # the portrait loop is the Kamori trap, told in the scene (as world::workshop::Evening)
+beforeparty::one_shirt::Visit: VisitLater < VisitInvite   # «посмотрим» is her «ладно, я поняла» road (as the old MoscowLater < MoscowInvite)
+finale_act::friday::Friday: FridayYara < FridayWithKuni   # who he goes with is the choice: her «давай» (YaraComes) carries Yara's value
+finale_act::friday::Friday: FridayYara < FridayAlone
+finale_act::friday::Friday: FridayAlone < FridayWithKuni   # «пошли вместе» is the Kuni road; alone is the 🍼 road, both told
+finale_act::friday::Balcony: BalconyShrug < BalconyHonest   # honesty with Barsuk is the test; «знаю…» keeps him worried (Q5)
+beforeparty::irina::IrinaNorm: IrinaQuiet < IrinaNotNorm
+beforeparty::irina::Hood: HoodMonth < HoodPaint
+beforeparty::yara_garage::YaraFuture: FutureBack < FutureOpen
+beforeparty::mei::Mei: MeiInvest < MeiPlay
+beforeparty::one_shirt::Meow: MeowNobody < MeowKuni
+meeting::list::Master: MasterStop < MasterAnything
+meeting::dare::Dare: DareVarya < DareRefuse
+meeting::dare::Dare: DareCat < DareRefuse
+meeting::chats::PubertScene: PubertScold < PubertSilent
+meeting::interlude2::Spy: SpySaw < SpyTea
+crisis::crisis::Hug: HugJoke < HugHold   # debt (audit)
+crisis::crisis::Hug: HugJoke < HugLiked   # debt (audit)
+crisis::crisis::Hug: HugHold < HugLiked   # the author 2026-12-03: holding her +1, his words +2; the three are told apart in 8.4 «Помнишь?»
+memory::cabinet::Hair: HairKeep < HairAskFirst
+memory::locked::Vera: VeraIgnored < VeraShown   # debt (audit)
+world::care::Food: FoodSnap < FoodAte   # debt (audit)
+world::second_week::Yara: YaraReturn < YaraRight
+world::second_week::Yara: YaraReturn < YaraTopic
+world::second_week::Yara: YaraTopic < YaraRight
+world::care::YaraShop: ShopKuni < ShopKamori
+world::care::YaraShop: ShopNothing < ShopKamori
+world::care::YaraShop: ShopNothing < ShopKuni
+world::care::Stroke: StrokeLook < StrokeSteady   # debt (audit)
+world::second_week::NikaDiploma: DiplomaLater < DiplomaLook
+world::care::NikaCheck: CheckHonest < CheckExact
+world::care::NikaCheck: CheckBluff < CheckHonest
+world::care::NikaCheck: CheckBluff < CheckExact
+world::care::Cover: CoverNotMe < CoverHer
+world::second_week::ParentsAnswer: ParentsJoke < ParentsGirlfriend
+world::second_week::ParentsAnswer: ParentsDrop < ParentsGirlfriend
 # ch5 «ютуб на двоих»: the bunker is the miss, she sits through it unimpressed; the fails and the animatronics they share (the author, 2026-11-30)
-ch5::NikaWatch: WatchBlaster < WatchHundred
-ch5::NikaWatch: WatchBlaster < WatchHorror
+world::second_week::NikaWatch: WatchBlaster < WatchHundred
+world::second_week::NikaWatch: WatchBlaster < WatchHorror
 # «да, ты пикми» is the wrong answer on purpose (author 2026-11-30: Да −1, Нет +1)
-ch5::PickMe: PickMeYes < PickMeNo
+world::second_week::PickMe: PickMeYes < PickMeNo
 # gym «давай без работы» is the cold answer on purpose (the author, 2026-12-08: honest +1 Yara +1 open, shrug −1 Yara), and not a wrong one: less
-# Yara bond is a weaker «одиночество» (its HP bonus is linear in the bond, ch7::aloneFoe), the shrug's value for the one who wants to move
-ch7::GymTalk: GymShrug < GymHonest
+# Yara bond is a weaker «одиночество» (its HP bonus is linear in the bond, beforeparty::not_two_days::aloneFoe), the shrug's value for the one who wants to move
+beforeparty::gym::GymTalk: GymShrug < GymHonest

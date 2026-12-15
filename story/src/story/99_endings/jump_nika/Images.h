@@ -52,6 +52,18 @@ KN_IMAGE(e_nika_pov_lying_dark);     // she lies there in the dark
 KN_IMAGE(e_nika_pov_after_dark);     // after, the lamp still off
 KN_IMAGE(e_nika_pov_sleep);          // she sleeps on his forearm, the city in the window
 KN_IMAGE(e_nika_phone_ask);          // 🪂 Ника, ALONG: he asks Kuni before the night (hand + phone, no Kuni drawn)
+// 🪂 Ника, the first night for good as rewritten (author 2026-12-14): she goes to shower, he texts in her bed, «выключи свет», the dark.
+// SFW bases up to the silhouette; the rest of the night is the author's text and retouch.
+KN_IMAGE(e_nika_shower_go);          // she stands up from the kitchen table, a towel over her shoulder: «я иду в душ, ты пока ложись»
+KN_IMAGE(e_nika_shower_glare);       // «завали хлебало!»
+KN_IMAGE(e_nika_bed_wait);           // he lies on her narrow bed with the phone, the light on
+KN_IMAGE(e_nika_bed_phone);          // his hand with the phone above him: the chats, the word to Kuni
+KN_IMAGE(e_nika_door_peek);          // her head from behind the door: «выключи свет»
+KN_IMAGE(e_nika_door_closed);        // the same door, shut and lit: the water has stopped, he looks at it
+KN_IMAGE(e_nika_bed_shrug);          // he sits up on the bed and shrugs
+KN_IMAGE(e_nika_switch_off);         // his hand on the light switch by the door
+KN_IMAGE(e_nika_dark_room);          // the same view of the door, the light off: pitch dark
+KN_IMAGE(e_nika_dark_loom);          // pitch dark: her silhouette over him, her hands left and right of his head
 KN_IMAGE(e_train_earbud);            // 🪂 Ника, ALONG: the move day, one earbud
 KN_IMAGE(xxx_icon);                  // the «xxx» achievement icon: Yara, Nika and Kuni, faces and bare shoulders (Achievements.h)
 

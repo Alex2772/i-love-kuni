@@ -7,7 +7,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<> inv1Dawn(const inv1::Pubert& pubert) {
+Scene<> inv1Dawn(const meeting::interlude1::Pubert& pubert) {
     page();
     // he alone: she sits down only in the next panel (w2a, item 13; floor_sleep `- needs: floor_sleep_empty`)
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::interlude1::floor_sleep_empty, .focus = { 0.55f, 0.35f } });
@@ -16,7 +16,7 @@ Scene<> inv1Dawn(const inv1::Pubert& pubert) {
 
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::interlude1::floor_sleep, .focus = { 0.45f, 0.6f }, .zoom = 1.8f });
     fx(Fx::VIGNETTE);
-    if (std::holds_alternative<inv1::PubertGaveIn>(pubert)) {
+    if (std::holds_alternative<meeting::interlude1::PubertGaveIn>(pubert)) {
         co_await kuni(Say { .text = "Он никому не отвечает. А мне — десятки. И от этого не лучше.", .kind = BubbleKind::THOUGHT, .at = Point { 0.87f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.86f, 0.42f } });   // up and right onto the curtains, off the phone on his chest (w22 a); in her panel, as below
     } else {
         co_await kuni(Say { .text = "Он никому не отвечает. Мне, наверное, тоже лучше никому.", .kind = BubbleKind::THOUGHT, .at = Point { 0.87f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.86f, 0.42f } });   // up and right onto the curtains, off the phone on his chest (w22 a); in her own panel over her head, the trail down to her: in his panel with the trail off the edge it was read as nobody's (w20 a)
@@ -28,4 +28,4 @@ Scene<> inv1Dawn(const inv1::Pubert& pubert) {
 
 }   // namespace story
 
-KN_SANDBOX(inv1_dawn) { co_await story::inv1Dawn(story::inv1::PubertNo {}); }
+KN_SANDBOX(inv1_dawn) { co_await story::inv1Dawn(story::meeting::interlude1::PubertNo {}); }

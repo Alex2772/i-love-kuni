@@ -12,7 +12,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
+Scene<> epilogueOnePercent(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     using T = Thresholds;
     const auto hug = KN_WHY(L.bonds.papikBondToKuni >= T::onePercentHugKuni);   // otherwise «её нет» (docs/CHAPTERS.md, 💸)
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
@@ -25,7 +25,7 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
     music("night_code");
     page(Transition::FADE);   // through the black: out of her world, the crash morning is behind
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::one_percent::e_monitor, .focus = { 0.5f, 0.45f } });
-    screen(screens7::nameLine(hug ? AString("\"Kuni\"") : AString()));
+    screen(screens::invitation::nameLine(hug ? AString("\"Kuni\"") : AString()));
     co_await narrate("Вечер четверга. Свет — только от монитора.", Point { 0.17f, 0.2f }, 0.3f);
     co_await narrate(hug ? AString("На мониторе её имя. На месте.") : AString("На мониторе курсор мигает после «name = ».")
                      , Point { 0.15f, 0.82f }, 0.26f);
@@ -35,14 +35,14 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
     page();   // the same evening
     // gloom on «еблан»: his face was empty under it (full-w8-I1 p20, both readers)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::one_percent::e_empty_wallet_gloom, .focus = { 0.5f, 0.45f } });
-    screen(screens7::chat({ "USDT", "", "$0", "", "перевод" }, 9)); screenArea({ 0.4205f, 0.4875f, 0.159f, 0.5427f });   // «после- дняя операц» broke on the small phone (wave o)
+    screen(screens::invitation::chat({ "USDT", "", "$0", "", "перевод" }, 9)); screenArea({ 0.4205f, 0.4875f, 0.159f, 0.5427f });   // «после- дняя операц» broke on the small phone (wave o)
     // «всё так же»: the crash was this morning (Mei «платформа недоступна»), not news tonight (w5 I1: «когда он узнал?»)
     // the evening is said once, on the wake page (EpilogueWake.TheTimeJumpIsSaidOnce)
     co_await narrate("Крипто-кошелёк: всё так же $0. Деньги были настоящие. Их нет.", Point { 0.83f, 0.26f }, 0.3f);   // pinned right of his thought (layout pass 1)
     co_await papik(Say { .text = "Какой же я еблан", .kind = BubbleKind::THOUGHT, .at = Point { 0.52f, 0.1f }, .width = 0.26f, .tailAt = Point { 0.4459f, 0.2552f } });   // left, of the box: the English cloud lay on it (layout pass 1)
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::jump_nika::e_empty_wallet_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f, .ignoreValidationErrors = true });   // the close-up of the phone: the wide shot at zoom 3.5 was pixels
     // Barsuk's reminder and his lie in one thread; the box doesn't retell the screen
-    screen(screens7::phone("22:14", { { "Барсук", "пятница, в 8, без отмазок" }, mine("заболел"), { "Барсук", "ага" } })); screenArea({ 0.445f, 0.565f, 0.1176f, 0.36f });
+    screen(screens::invitation::phone("22:14", { { "Барсук", "пятница, в 8, без отмазок" }, mine("заболел"), { "Барсук", "ага" } })); screenArea({ 0.445f, 0.565f, 0.1176f, 0.36f });
     // the Friday never came to a choice: the invitation was a week ago (FourCouples.cpp, «ближе к делу скажу»), the crash
     // the day before it
     co_await narrate("Он не идёт. Врёт Барсуку: «заболел».", Point { 0.8436f, 0.0995f });
@@ -55,7 +55,7 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
         // ноутбуке», but the chat covered the laptop). «ты не спишь.»: not the «получил свой процент?» again (she said a
         // line in the doorway that morning, and twice read as a duplicate): the real Kuni's own line, asked 2026-11-14
         // each line signed hers: a bare `>` is the user's prompt, his (full-w8-I1 p21, both readers; as EpilogueSkull)
-        screen(screens7::chat({ "Kuni~", "", "kuni> ты не спишь", "kuni> …иди сюда, дебил", "kuni> *обнимает*" }, 8)); screenArea({ 0.02f, 0.03f, 0.4627f, 0.6318f });
+        screen(screens::invitation::chat({ "Kuni~", "", "kuni> ты не спишь", "kuni> …иди сюда, дебил", "kuni> *обнимает*" }, 8)); screenArea({ 0.02f, 0.03f, 0.4627f, 0.6318f });
         screenArea({ 0.02f, 0.03f, 0.42f, 0.34f });   // left, over the window: the box that says what it is opens the panel on the right (full-w8-I1 p21)
         music("tender");
         co_await narrate("Ночью на ноутбуке срабатывает её будильник. Сообщение. Потом ещё два.", Point { 0.8f, 0.25f }, 0.34f);   // «по будильнику» read as morning over the night window (w5 I1, both)
@@ -65,7 +65,7 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
         co_await sfx("ха… ха…", Point { 0.475f, 0.25f });   // in: at 0.27 it touched the page left (layout pass 2); the laugh heard, not only told (full-w8-I1 p21, both readers)
     } else {
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::one_percent::e_laptop_meow, .focus = { 0.45f, 0.5f } , .ignoreValidationErrors = true });
-        screen(screens7::nameLine(""));
+        screen(screens::invitation::nameLine(""));
         co_await narrate("Ноутбук. Экран пустой. «name = ». Он один с пустым счётом.");
         co_await narrate("Кот спит.");
     }
@@ -87,4 +87,4 @@ Scene<> epilogueOnePercent(const Ledger& L, const Ch7Result& ch7) {
 
 }   // namespace story
 
-KN_SANDBOX(ep_one_percent) { co_await story::epilogueOnePercent(story::Ledger {}, story::Ch7Result {}); }
+KN_SANDBOX(ep_one_percent) { co_await story::epilogueOnePercent(story::Ledger {}, story::beforeparty::invitation::Result {}); }

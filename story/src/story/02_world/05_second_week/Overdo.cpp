@@ -41,9 +41,9 @@ Scene<> ch5Overdo(Ledger& L) {
     panel({ .rect = { 0.4f, 0.7f, 0.6f, 0.3f }, .bg = img::second_week::overdo_study_frozen, .focus = { 0.66f, 0.35f }, .zoom = 1.8f });
     co_await kuni(Say { .text = "что? я же шучу.", .at = Point { 0.86f, 0.15f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.33f } });
     // he has switched the chat away: the torrent under it, silent (the seed of the full disk; its numbers add up with
-    // E.9 in edge::disk, EdgeTest.TheDiskNumbersAddUp)
+    // E.9 in memory::edge::disk, EdgeTest.TheDiskNumbersAddUp)
     panel({ .rect = { 0, 0.7f, 0.4f, 0.3f }, .bg = img::second_week::overdo_laptop, .focus = { 0.4774f, 0.4694f }, .zoom = 1.1041f });
-    screen(screens::edge::terminal({ "$ torrent add " + AString(edge::disk::FILE), edge::disk::MOVIE, edge::disk::PROGRESS_AT_SEED, edge::disk::FREE_AT_SEED }, 13)); screenArea({ 0.36f, 0.24f, 0.36f, 0.6f });   // the rows on top, his line under them on the black
+    screen(screens::edge::terminal({ "$ torrent add " + AString(memory::edge::disk::FILE), memory::edge::disk::MOVIE, memory::edge::disk::PROGRESS_AT_SEED, memory::edge::disk::FREE_AT_SEED }, 13)); screenArea({ 0.36f, 0.24f, 0.36f, 0.6f });   // the rows on top, his line under them on the black
     screenArea({ 0.36f, 0.24f, 0.36f, 0.6f });
     co_await papik(Say { .text = "Я знаю. Просто я устал.", .at = Point { 0.375f, 0.8f }, .width = 0.6f, .tailAt = Point { 0.12f, 0.6f } });   // to his own head, not across to her
     // co_await narrate("Она ждёт, что он огрызнётся. Он не огрызается. Это страшнее.", Point { 0.475f, 0.75f }, 0.5f);

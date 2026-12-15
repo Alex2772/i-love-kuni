@@ -471,7 +471,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 
 ## Вторник: зеркало коридора (её мир, после его ухода)
 
-Цена его «давай. буду в семь» (ch7::GymYes, `kuniMirror` в Gym.cpp): дверь за ним закрылась, Куня одна у зеркала
+Цена его «давай. буду в семь» (beforeparty::homebody::GymYes, `kuniMirror` в Gym.cpp): дверь за ним закрылась, Куня одна у зеркала
 коридора (то же зеркало, что `01_meeting/02_interlude1/mirror_late`), ищет, что с ней не так. Её мысли: «Уши, хвост,
 сиськи, талия» → «Во мне дело». Одета по канону (форма горничной), SFW.
 
@@ -481,7 +481,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 - world: house
 - refs: 01_meeting/02_interlude1/mirror_late docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png
 - prompt: {STYLE} The same upper corridor and the same tall gilded mirror on the right wall as the first image, but early morning: pale cold daylight from the window at the end, no moonlight, the wall sconces off. {KUNI} (second image, third for the face; black maid dress with SHORT PUFFED BLACK SLEEVES with a white frill, bare forearms, no cuffs, white frilled apron, maid headband, black stockings, barefoot) stands in front of the mirror in profile, exactly where the girl stands in the first image (the same camera: the long corridor, her full figure in the middle, the mirror on the right wall with her reflection facing her). EXACTLY ONE girl in the corridor plus her one reflection in the mirror: no second girl in the foreground, no duplicate. With both hands she pinches her own waist over the apron, studying her reflection critically; her cat ears are lowered a little, her tail hangs still. In the mirror her face: lips pressed, eyes searching her own body. Nobody else, no cat. {HANDS} {NOTEXT}
-- purpose: цена его «давай. буду в семь» (ch7::GymYes): он ушёл в чужие утра, она ищет проблему в своём теле («Уши, хвост, сиськи, талия»)
+- purpose: цена его «давай. буду в семь» (beforeparty::homebody::GymYes): он ушёл в чужие утра, она ищет проблему в своём теле («Уши, хвост, сиськи, талия»)
 - needs: h_door
 - time: morning
 

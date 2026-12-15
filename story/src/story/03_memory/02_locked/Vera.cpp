@@ -192,13 +192,13 @@ Scene<> shown(float top, float h) {
 
 }   // namespace
 
-Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
+Scene<memory::locked::Vera> ch5VeraRoom(Ledger& L, const memory::locked::Door& door) {
     co_await theRoom();
     co_await match(door,
-                   [](ch5::DoorTold) { return hisStory(false); },
-                   [](ch5::DoorNotYours) { return noStory(); },
-                   [](ch5::DoorSilent) { return hisStory(true); });
-    if (!std::holds_alternative<ch5::DoorNotYours>(door)) co_await whyCups();
+                   [](memory::locked::DoorTold) { return hisStory(false); },
+                   [](memory::locked::DoorNotYours) { return noStory(); },
+                   [](memory::locked::DoorSilent) { return hisStory(true); });
+    if (!std::holds_alternative<memory::locked::DoorNotYours>(door)) co_await whyCups();
 
     // the quiet, then the buzz breaks it: the phone, his shock under it
     page();
@@ -211,18 +211,18 @@ Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
     panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::locked::floor_talk_sweat_day, .focus = { 0.36f, 0.25f }, .zoom = 1.3f });
     co_await papik(Say { .text = "…ну охуеть теперь", .kind = BubbleKind::THOUGHT, .at = Point { 0.14f, 0.3f }, .tailAt = Point { 0.3f, 0.3f } });
 
-    auto vera = co_await choose<ch5::Vera>(L, {
-        { .text = "Показать Куне", .pick = ch5::VeraShown {} },
-        { .text = "Ответить", .pick = ch5::VeraReplied {} },
-        { .text = "Не отвечать", .pick = ch5::VeraIgnored {} },
+    auto vera = co_await choose<memory::locked::Vera>(L, {
+        { .text = "Показать Куне", .pick = memory::locked::VeraShown {} },
+        { .text = "Ответить", .pick = memory::locked::VeraReplied {} },
+        { .text = "Не отвечать", .pick = memory::locked::VeraIgnored {} },
     });
 
     page();
-    if (std::holds_alternative<ch5::VeraShown>(vera)) achievement(achievements::NO_SECRETS);
+    if (std::holds_alternative<memory::locked::VeraShown>(vera)) achievement(achievements::NO_SECRETS);
     float cupsTop = 0.62f;
-    if (std::holds_alternative<ch5::VeraShown>(vera)) {
+    if (std::holds_alternative<memory::locked::VeraShown>(vera)) {
         co_await shown(0, 0.62f);   // their faces, the phone is in the frame above
-    } else if (std::holds_alternative<ch5::VeraReplied>(vera)) {
+    } else if (std::holds_alternative<memory::locked::VeraReplied>(vera)) {
         panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::locked::phone_close_day, .focus = { 0.5267f, 0.5218f }, .zoom = 1.1256f });
         screen(VERA_MSG); screenArea({ 0.329f, -0.1314f, 0.3994f, 1.306f });
         co_await replied();
@@ -233,7 +233,7 @@ Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
     }
 
     // the cups from the floor where they sit, or in her hands
-    const bool cupsTaken = std::holds_alternative<ch5::VeraReplied>(vera);
+    const bool cupsTaken = std::holds_alternative<memory::locked::VeraReplied>(vera);
     panel({ .rect = { 0, cupsTop, 1, 1 - cupsTop }, .bg = cupsTaken ? img::locked::two_cups_taken_day : img::locked::two_cups_low_day, .focus = { 0.5f, 0.4f } });
     if (cupsTaken) {
         sound("dishes");
@@ -248,15 +248,15 @@ Scene<ch5::Vera> ch5VeraRoom(Ledger& L, const ch5::Door& door) {
 
 KN_SANDBOX(ch5_vera) {
     story::Ledger L;
-    co_await story::ch5VeraRoom(L, story::ch5::DoorTold {});
+    co_await story::ch5VeraRoom(L, story::memory::locked::DoorTold {});
 }
 
 KN_SANDBOX(ch5_vera_not_yours) {
     story::Ledger L;
-    co_await story::ch5VeraRoom(L, story::ch5::DoorNotYours {});
+    co_await story::ch5VeraRoom(L, story::memory::locked::DoorNotYours {});
 }
 
 KN_SANDBOX(ch5_vera_silent) {
     story::Ledger L;
-    co_await story::ch5VeraRoom(L, story::ch5::DoorSilent {});
+    co_await story::ch5VeraRoom(L, story::memory::locked::DoorSilent {});
 }

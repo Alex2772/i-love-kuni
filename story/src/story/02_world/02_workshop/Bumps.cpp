@@ -55,7 +55,7 @@ Scene<> tooMuch() {
 
 }   // namespace
 
-Scene<ch4::Lap> ch4Bumps(Ledger& L) {
+Scene<world::workshop::Lap> ch4Bumps(Ledger& L) {
     music("car");
     page(Transition::FADE);   // time passes (w15: обратно, после кружка)
     // the rects are literals in each branch (no `purr ? a : b`): the editor hardcodes only literals
@@ -93,16 +93,16 @@ Scene<ch4::Lap> ch4Bumps(Ledger& L) {
     }
 
     const auto blocked = KN_WHY(L.bonds.papikPerceivesKuniAsDaughter >= Thresholds::stayBlockedDaughter);
-    auto lap = co_await pick<ch4::Lap>(L, {
-        { .text = "Отступить", .pick = ch4::LapBack {} },
-        { .text = "Подразнить", .pick = ch4::LapTease {} },
-        { .text = "Остаться", .pick = ch4::LapStay {}, .visible = !blocked, .crossedOut = true },   // blocked: struck through (docs/MECHANICS.md §2)
+    auto lap = co_await pick<world::workshop::Lap>(L, {
+        { .text = "Отступить", .pick = world::workshop::LapBack {} },
+        { .text = "Подразнить", .pick = world::workshop::LapTease {} },
+        { .text = "Остаться", .pick = world::workshop::LapStay {}, .visible = !blocked, .crossedOut = true },   // blocked: struck through (docs/MECHANICS.md §2)
     });
     page();
     co_await match(lap,
-                   [&](ch4::LapBack) { return blocked ? tooMuch() : back(); },
-                   [](ch4::LapTease) { return tease(); },
-                   [](ch4::LapStay) { return stay(); });
+                   [&](world::workshop::LapBack) { return blocked ? tooMuch() : back(); },
+                   [](world::workshop::LapTease) { return tease(); },
+                   [](world::workshop::LapStay) { return stay(); });
     co_return lap;
 }
 

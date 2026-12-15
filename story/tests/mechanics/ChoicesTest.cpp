@@ -56,7 +56,7 @@ std::string trim(std::string s) {
     return b == std::string::npos ? std::string {} : s.substr(b, e - b + 1);
 }
 
-/// A scene tells the picked event `ch3::NoteGpu` from its siblings (a `match` lambda taking it, `holds_alternative`,
+/// A scene tells the picked event `meeting::chats::NoteGpu` from its siblings (a `match` lambda taking it, `holds_alternative`,
 /// `get_if`): what it writes has a consequence in the script itself, as the text of the note the player just wrote.
 bool scenePicksApart(const std::string& qualified) {
     static const auto sources = [] {
@@ -72,7 +72,7 @@ bool scenePicksApart(const std::string& qualified) {
     return std::regex_search(sources, taken);
 }
 
-/// "ch1::Shirt" -> "Shirt"
+/// "meeting::rain::Shirt" -> "Shirt"
 std::string unqualified(const std::string& s) {
     const auto cut = s.rfind("::");
     return trim(cut == std::string::npos ? s : s.substr(cut + 2));
@@ -150,7 +150,7 @@ void readMembers(const std::string& line, Effect& e) {
 }
 
 Events readEvents() {
-    static const std::regex nsRe(R"(^namespace (\w+) \{)");
+    static const std::regex nsRe(R"(^namespace ((?:\w+::)*\w+) \{)");
     static const std::regex structRe(R"(^struct (\w+)\s*(?::[^{]*)?\{(.*)$)");
     static const std::regex variantRe(R"(^using (\w+) = std::variant<(.*)$)");
     Events r;
@@ -212,7 +212,7 @@ bool dominates(const Effect& better, const Effect& worse) {
 }
 
 /// The event types that are options somewhere (`.pick = X {}` in story/src): a variant also holds states that are no
-/// option (ch4::MeiNotOffered).
+/// option (world::wedding::MeiNotOffered).
 std::set<std::string> pickedEvents() {
     static const std::regex pickRe(R"(\.pick\s*=\s*([\w:]+))");
     std::set<std::string> r;
@@ -238,7 +238,7 @@ TEST(Choices, EventsAreParsed) {
     const auto ev = readEvents();
     EXPECT_GT(ev.events.size(), 100u);
     EXPECT_GT(ev.variants.size(), 50u);
-    const auto* shirt = ev.find("ch5", "HairStay");
+    const auto* shirt = ev.find("world::second_week", "HairStay");
     ASSERT_NE(shirt, nullptr);
     EXPECT_EQ(shirt->effect.delta.at("papikBondToKuni"), 2);
     EXPECT_TRUE(shirt->effect.facts.contains("Moment:KUNI_DRIED_PAPIKS_HAIR"));
@@ -282,10 +282,10 @@ TEST(Choices, EveryFactWrittenIsRead) {
     static const std::regex factRe(R"(\b(Moment|Note|Diary)::(\w+))");
     static const std::regex enumRe(R"(^enum class (Moment|Note|Diary)\b)");
     static const std::regex writeRe(R"((\b(moment|note|diary)\s*=\s*(Moment|Note|Diary)::|\.add\(\s*(Moment|Note|Diary)::))");
-    static const std::regex nsRe(R"(^namespace (\w+) \{)");
+    static const std::regex nsRe(R"(^namespace ((?:\w+::)*\w+) \{)");
     static const std::regex structRe(R"(^struct (\w+))");
     std::set<std::string> written, read;
-    std::map<std::string, std::set<std::string>> writers;   // fact -> the events «ch3::NoteGpu» that write it ("" for a scene)
+    std::map<std::string, std::set<std::string>> writers;   // fact -> the events «meeting::chats::NoteGpu» that write it ("" for a scene)
     for (const auto& e : fs::recursive_directory_iterator(root / "story" / "src")) {
         const auto ext = e.path().extension();
         if (ext != ".cpp" && ext != ".h") continue;
@@ -294,7 +294,7 @@ TEST(Choices, EveryFactWrittenIsRead) {
         bool aboutKuni = false;   // inside isAboutKuni (a counter, not a reader)
         bool enumBody = false;    // inside `enum class Moment|Note|Diary` (the declaration)
         const bool events = e.path().parent_path().filename() == "events";
-        std::string ns, event;    // of events/ChN.h: «ch3», «NoteGpu»
+        std::string ns, event;    // of events/ChN.h: «meeting::chats», «NoteGpu»
         for (const auto& raw : lines) {
             if (std::smatch m; events && std::regex_search(raw, m, nsRe)) ns = m[1];
             if (std::smatch m; events && std::regex_search(raw, m, structRe)) event = m[1];
@@ -330,12 +330,12 @@ TEST(Choices, EveryFactWrittenIsRead) {
 
 /// «… это запомнит.» on every third choice is noise. Per chapter (a namespace of events/ChN.h and the scenes of story/src/story/chN):
 /// a choice counts once if any of its options rings it, an event outside a choice counts once, a direct `remember(…)`
-/// counts once. Chapters over MAX_TOASTS: toast_debt.txt (`ch5 9`).
+/// counts once. Chapters over MAX_TOASTS: toast_debt.txt (`world::second_week 5`).
 TEST(Choices, FewRememberToastsPerChapter) {
     const auto ev = readEvents();
-    std::map<std::string, int> count;   // "ch5" -> toasts
-    // events/Ch2.h holds three game chapters (namespaces ch2, ch3 and the interlude inv2), events/Ch4.h two: a chapter
-    // is a namespace, not a file, or one file's toasts pile up over chapters that are far apart
+    std::map<std::string, int> count;   // "world::second_week" -> toasts
+    // events/Ch2.h holds three game chapters (meeting::list, meeting::chats and the interlude meeting::interlude2),
+    // events/Ch4.h two: a chapter is a namespace, not a file, or one file's toasts pile up over chapters that are far apart
     static const std::regex rememberRe(R"(\bremember\()");
     std::set<std::string> inVariant;
     for (const auto& v : ev.variants) {

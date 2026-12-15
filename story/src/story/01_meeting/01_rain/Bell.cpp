@@ -39,7 +39,7 @@ Scene<> shirtOn() {
 
 }   // namespace
 
-Scene<ch1::Approach> ch1Bell(Ledger& L) {
+Scene<meeting::rain::Approach> ch1Bell(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::prologue::dining, .focus = { 0.5f, 0.45f }, .zoom = 2.f });   // indoors: the rain is the sound, no rain strokes over the room (w6a)
     co_await sfx("шшшшшш", Point { 0.6f, 0.25f });   // in a bit: the long rotated word ran off the page top and right (layout pass 3)
@@ -78,14 +78,14 @@ Scene<ch1::Approach> ch1Bell(Ledger& L) {
     co_await papik(Say { .text = "Так. Так. Так.", .kind = BubbleKind::THOUGHT, .at = Point { 0.64f, 0.3f }, .width = 0.5f, .tailAt = Point { 0.4f, 0.2f } });   // right of his head over the gate, inside the panel: «Не боится» next door stays readable
     co_await papik(Say { .text = "Либо это пранк, либо я окончательно ебанулся.", .kind = BubbleKind::THOUGHT, .at = Point { 0.5f, 0.8f }, .join = true, .width = 0.66f, .noTail = true });   // across his legs, a column, not a strip over the panel
 
-    auto approach = co_await choose<ch1::Approach>(L, {
-        { .text = "(снять рубашку и укрыть девушку... молча)", .pick = ch1::ApproachShirt {} },
-        { .text = "«Ты кто?»", .pick = ch1::ApproachAsk {} },
+    auto approach = co_await choose<meeting::rain::Approach>(L, {
+        { .text = "(снять рубашку и укрыть девушку... молча)", .pick = meeting::rain::ApproachShirt {} },
+        { .text = "«Ты кто?»", .pick = meeting::rain::ApproachAsk {} },
     });
 
     co_await match(approach,
-        [&](ch1::ApproachShirt) { return shirtOn(); },
-        [](ch1::ApproachAsk) -> Scene<> {
+        [&](meeting::rain::ApproachShirt) { return shirtOn(); },
+        [](meeting::rain::ApproachAsk) -> Scene<> {
             page();
             panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::rain::kuni_look, .focus = { 0.5f, 0.46f } });
             // his voice from off the frame (the art draws only her): the tail past the right border (OffFrameVoiceTest), in

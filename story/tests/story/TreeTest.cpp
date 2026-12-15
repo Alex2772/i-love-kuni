@@ -7,18 +7,20 @@
 #include "infra/SharedWalk.h"
 
 #include <filesystem>
+#include <fstream>
 #include <map>
 #include <memory>
 #include <regex>
 #include <set>
 #include <string>
+#include <string_view>
 
 // ==== section: StoryTreeTest ====
 // The folders of story/src/story are the story in the order the player meets it (story/src/story/README.md): acts
 // `NN_slug`, chapters inside an act `NN_slug`, numbered in story order with no gaps; `99_endings` holds the leaves of the
 // graph and may branch off anywhere. A new or split chapter renumbers its neighbours, never breaks the order. Checked
 // here twice: by the names on disk, and by walking story::start(): a page from a folder with a smaller number never
-// comes after a page from a larger one.
+// comes after a page from a larger one; and the namespaces of the events are the folders.
 namespace story_tree {
 
 namespace {
@@ -92,6 +94,13 @@ std::string folderOf(const kn::PageRecord& page) {
     return r;
 }
 
+/// `01_meeting/02_interlude1` -> `meeting::interlude1`: the namespace the events of that chapter live in
+/// (story/src/story/README.md «Неймспейс события = папка»). `06_finale` is `finale_act`: `finale` is the entry of Entry.h.
+std::string eventNamespace(std::string_view act, std::string_view chapter) {
+    const auto actSlug = act == "06_finale" ? std::string_view { "finale_act" } : act.substr(3);
+    return std::string(actSlug) + "::" + std::string(chapter.substr(3));
+}
+
 struct Order {
     std::shared_ptr<std::set<std::string>> found = std::make_shared<std::set<std::string>>();
 
@@ -124,7 +133,7 @@ const size_t kWalk = walk::add("StoryTree.PagesComeInFolderOrder", [] { return k
 TEST(StoryTree, FoldersAreNumberedInARow) {
     const auto story = storyDir();
     std::map<std::string, fs::path> slugs;
-    checkRow(story, 0, true, nullptr);   // acts: their slugs are not namespaces, a chapter may share one (04_crisis/01_crisis)
+    checkRow(story, 0, true, nullptr);   // acts: not checked for uniqueness, a chapter may share their slug (04_crisis/01_crisis)
     slugs.emplace("prologue", story / "00_prologue");
     for (const auto& e : fs::directory_iterator(story)) {
         const auto name = e.path().filename().string();
@@ -150,6 +159,40 @@ TEST(StoryTree, PagesComeInFolderOrder) {
     for (const auto& back : *order().found) {
         ADD_FAILURE() << back << ": the story goes back to a folder with a smaller number. The numbers are the order of "
                          "events (story/src/story/README.md): move the scene or renumber the folders";
+    }
+}
+
+/// Every namespace the event headers open is a folder of the tree, and none is named by the chapter's old number
+/// (`ch7`, `inv2`, 2026-12-11). Delta.cpp, which the author keeps as it is, reaches its old names through
+/// story/delta_shims, images/Inv5.h and events/Edge.h. And no alias stands in for a chapter's Result (`ChNResult`, the
+/// author 2026-12-11): the type is named where it is used.
+TEST(StoryTree, EventNamespacesMirrorFolders) {
+    const auto story = storyDir();
+    std::set<std::string> folders;
+    for (const auto& a : fs::directory_iterator(story)) {
+        const auto act = a.path().filename().string();
+        std::smatch am;
+        if (!a.is_directory() || !std::regex_match(act, am, NUMBERED) || am[1] == "99") continue;
+        for (const auto& c : fs::directory_iterator(a.path())) {
+            const auto chapter = c.path().filename().string();
+            if (c.is_directory() && std::regex_match(chapter, NUMBERED)) folders.insert(eventNamespace(act, chapter));
+        }
+    }
+    const std::regex opened(R"(^namespace ((?:\w+::)*\w+) \{)"), numbered(R"(^namespace (ch\d+|inv\d+|invRace|screens7)\b)"),
+                 aliased(R"(^\s*using\s+\w+\s*=\s*\w+(::\w+)*::Result\s*;)");
+    for (const auto& h : fs::directory_iterator(story / "events")) {
+        if (h.path().extension() != ".h") continue;
+        std::ifstream in(h.path());
+        for (std::string l; std::getline(in, l);) {
+            EXPECT_FALSE(std::regex_search(l, numbered)) << h.path() << ": a namespace named by the chapter's old number: " << l;
+            EXPECT_FALSE(std::regex_search(l, aliased)) << h.path() << ": an alias for a chapter's Result: name it `act::chapter::Result`";
+            std::smatch m;
+            if (!std::regex_search(l, m, opened)) continue;
+            const auto ns = m[1].str();
+            if (ns.find("::") == std::string::npos || ns.starts_with("story")) continue;   // story itself, story::tarot, …
+            EXPECT_TRUE(folders.contains(ns)) << h.path() << ": «" << ns << "» is no folder of the tree: an event lives in "
+                                                 << "the namespace of its chapter (story/src/story/README.md)";
+        }
     }
 }
 

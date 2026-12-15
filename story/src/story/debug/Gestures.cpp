@@ -11,21 +11,21 @@
 
 KN_SANDBOX(debug_gestures) {
     story::Ledger L;
-    co_await story::ch3Nika(L, story::Ch2Result {});
+    co_await story::ch3Nika(L, story::meeting::list::Result {});
     co_await story::c7FourCouples(L);
-    story::Ch7Result r;
+    story::beforeparty::invitation::Result r;
     L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);   // Yara at the party: met at the workshop
     co_await story::c7PartyYara(L, r);
     co_await story::ch5Key(L);
-    co_await story::inv1Diary(L, story::Ch1Result {});
+    co_await story::inv1Diary(L, story::meeting::rain::Result {});
     co_await story::inv1Oracle();
     co_await story::ch2Jabs(L);
-    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);   // Ch1Result {}: LapStay, the first purr
-    co_await story::ch2Meow(L, story::Ch1Result {});
+    L.moments.add(story::Moment::KUNI_PURRED_ON_PAPIKS_LAP);   // story::meeting::rain::Result {}: LapStay, the first purr
+    co_await story::ch2Meow(L, story::meeting::rain::Result {});
     co_await story::ch1Name(L);
     co_await story::ch1Clock();
     L.moments.add(story::Moment::KUNI_PUT_HER_FLOURY_PALM_ON_PAPIK);   // ch4 «Мука»
-    co_await story::inv2Mirror(L, story::Ch3Result { .advice = story::ch3::AdviceOwn {} });
+    co_await story::inv2Mirror(L, story::meeting::chats::Result { .advice = story::meeting::chats::AdviceOwn {} });
 }
 
 /// Every minigame in a row: tic-tac-toe of II.3½, then all the gestures above (the race is inv4_race).

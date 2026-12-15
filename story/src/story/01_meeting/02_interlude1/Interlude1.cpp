@@ -6,12 +6,12 @@ using namespace kn;
 
 namespace story {
 
-Scene<Inv1Result> interlude1(Ledger& L, const Ch1Result& ch1) {
+Scene<meeting::interlude1::Result> interlude1(Ledger& L, const meeting::rain::Result& ch1) {
     music("night_kuni");
     co_await chapter({ .title = "🌙 I. sat", .subtitle = "пока он спит", .pov = Pov::KUNI });
     co_await inv1Walk();
     co_await inv1Oracle();
-    Inv1Result r;
+    meeting::interlude1::Result r;
     r.diary = co_await inv1Diary(L, ch1);
     r.pubert = co_await inv1Pubert(L);
     co_await inv1Dawn(r.pubert);
@@ -22,5 +22,5 @@ Scene<Inv1Result> interlude1(Ledger& L, const Ch1Result& ch1) {
 
 KN_SANDBOX(inv1) {
     story::Ledger L;
-    co_await story::interlude1(L, story::Ch1Result {});
+    co_await story::interlude1(L, story::meeting::rain::Result {});
 }

@@ -7,9 +7,9 @@ using namespace kn;
 
 namespace story {
 
-Scene<Ch3Result> chapter3(Ledger& L, const Inv1Result& inv1, const Ch2Result& ch2) {
+Scene<meeting::chats::Result> chapter3(Ledger& L, const meeting::interlude1::Result& inv1, const meeting::list::Result& ch2) {
     co_await chapter({ .title = "Глава 4. Чужие чаты" });
-    Ch3Result r;
+    meeting::chats::Result r;
     r.peek = co_await ch3Breakfast(L);
     r.pubert = co_await ch3Pubert(L, inv1);
     if (!r.scolded() && !r.excused()) co_await ch3Jealous(L);   // the first time he is jealous (he scolded or excused her: not that evening)
@@ -25,11 +25,11 @@ Scene<Ch3Result> chapter3(Ledger& L, const Inv1Result& inv1, const Ch2Result& ch
 }
 
 /// The sandbox replays the dare's menu on a page of its own, with the dare read out, so the menu is set up (Story.ChoicesHaveSetupBeat).
-Scene<Ch2Result> sandboxCh2Route(Ledger& L) {
+Scene<meeting::list::Result> sandboxCh2Route(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::dare::deck, .focus = { 0.5f, 0.5f }, .zoom = 1.5f });
     co_await narrate("Ранее. Пятница, гости у него дома, «правда или действие». Его очередь. «Действие»: «поцелуй любого в этой комнате».", Point { 0.18f, 0.17f }, 0.3f);   // a column top-left, not a strip (w17 b)
-    co_return Ch2Result { .dare = co_await choose<ch2::Dare>(L, ch2DareOptions()) };
+    co_return meeting::list::Result { .dare = co_await choose<meeting::dare::Dare>(L, ch2DareOptions()) };
 }
 
 }   // namespace story
@@ -38,5 +38,5 @@ KN_SANDBOX(ch3) {
     story::Ledger L;
     const auto ch2 = co_await story::sandboxCh2Route(L);
     L.moments.add(story::Moment::PAPIK_SHOWED_KUNI_HIS_SISTER_AND_THE_HOOD);   // ch2 «Ира»
-    co_await story::chapter3(L, story::Inv1Result {}, ch2);
+    co_await story::chapter3(L, story::meeting::interlude1::Result {}, ch2);
 }

@@ -2,7 +2,7 @@
 // minute by the author's calm 5 clicks a second (two thumbs on a phone win easily); every win adds to Papik's strength, the base of his click (12 → 14 → 16 → 17;
 // author 2026-11-25), so the fights after it are made bigger for it; and
 // «одиночество», the boss after «переезд», is the price of the move (author 2026-12-08): a trap no hand beats after the
-// airbrush, an autoclicker does; beatable by hand without the airbrush (ch7::ALONE in events/Ch7.h). Played here
+// airbrush, an autoclicker does; beatable by hand without the airbrush (beforeparty::not_two_days::ALONE in events/Ch7.h). Played here
 // click by click with seeded dice, as kn::ui::ClickerView plays it.
 //
 // Reference paces the clickers' difficulty is reckoned against (the author's own record, 2026-11-25): both mouse buttons
@@ -51,35 +51,35 @@ constexpr int AT_ALONE = AT_MOVE + Strength::MOSCOW;
 /// Fresh, a calm hand (5 a second) beats «лень» only just, under a minute; slower loses to the clock; two thumbs win easily.
 TEST(Clicker, LazinessIsOnlyJustBeatenByACalmHand) {
     const float damage = float(AT_LAZINESS);
-    const auto mean = clicks::timeToWin(story::ch4::LAZINESS, damage, CALM);
+    const auto mean = clicks::timeToWin(story::world::workshop::LAZINESS, damage, CALM);
     EXPECT_GE(mean, clicks::TIME_LIMIT * 0.75f) << "a calm hand should only just make it";
     EXPECT_LE(mean, clicks::TIME_LIMIT * 0.95f) << "a calm hand should still make it";
-    const auto played = fight(story::ch4::LAZINESS, damage, CALM);   // the formula and the click-by-click fight agree
+    const auto played = fight(story::world::workshop::LAZINESS, damage, CALM);   // the formula and the click-by-click fight agree
     ASSERT_TRUE(played) << CALM << " clicks a second should beat «лень» before the clock runs out";
     EXPECT_NEAR(*played, mean, 4.f);
-    EXPECT_FALSE(fight(story::ch4::LAZINESS, damage, CALM - 1)) << "slower than calm should lose to the clock";
-    const auto thumbs = fight(story::ch4::LAZINESS, damage, TWO_FINGERS);
+    EXPECT_FALSE(fight(story::world::workshop::LAZINESS, damage, CALM - 1)) << "slower than calm should lose to the clock";
+    const auto thumbs = fight(story::world::workshop::LAZINESS, damage, TWO_FINGERS);
     ASSERT_TRUE(thumbs);
     EXPECT_LE(*thumbs, clicks::TIME_LIMIT * 0.55f) << "two thumbs should beat him in about half the time";
 }
 
 /// Too slow a click runs out the clock: only the button or the clock ends the fight then.
 TEST(Clicker, ALazyClickLosesToTheClock) {
-    EXPECT_GT(clicks::timeToWin(story::ch4::LAZINESS, float(AT_LAZINESS), 1), clicks::TIME_LIMIT);
-    EXPECT_FALSE(fight(story::ch4::LAZINESS, float(AT_LAZINESS), 1));
+    EXPECT_GT(clicks::timeToWin(story::world::workshop::LAZINESS, float(AT_LAZINESS), 1), clicks::TIME_LIMIT);
+    EXPECT_FALSE(fight(story::world::workshop::LAZINESS, float(AT_LAZINESS), 1));
 }
 
 /// A win adds to the strength, which is the base of a click (the corner of the fight, «+N силы»): 12 → 14 → 16 → 17.
 TEST(Clicker, WinsGiveStrength) {
     story::Ledger L;
     EXPECT_EQ(L.strength, Strength::START);
-    L.apply(story::ch4::LazinessBeaten {});
+    L.apply(story::world::workshop::LazinessBeaten {});
     EXPECT_EQ(L.strength, AT_AWKWARDNESS);
     EXPECT_TRUE(L.moments.has(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH));
-    L.apply(story::ch4::AwkwardnessBeaten {});
+    L.apply(story::world::workshop::AwkwardnessBeaten {});
     EXPECT_EQ(L.strength, AT_MOVE);
     EXPECT_TRUE(L.moments.has(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));
-    L.apply(story::ch7::MoveBeaten {});
+    L.apply(story::beforeparty::not_two_days::MoveBeaten {});
     EXPECT_EQ(L.strength, AT_ALONE);
     for (int k : { Strength::LAZINESS, Strength::AWKWARDNESS, Strength::MOSCOW }) {
         EXPECT_GE(k, 1) << "a win should be seen";
@@ -91,11 +91,11 @@ TEST(Clicker, WinsGiveStrength) {
 /// thumbs) gets him to Yara's table, with the strength «лень» gave.
 TEST(Clicker, AwkwardnessNeedsAHardHand) {
     const float damage = float(AT_AWKWARDNESS);
-    EXPECT_FALSE(fight(story::ch4::AWKWARDNESS, damage, CALM)) << "calm clicking should not beat the clock";
-    const auto thumbs = fight(story::ch4::AWKWARDNESS, damage, TWO_FINGERS);
+    EXPECT_FALSE(fight(story::world::workshop::AWKWARDNESS, damage, CALM)) << "calm clicking should not beat the clock";
+    const auto thumbs = fight(story::world::workshop::AWKWARDNESS, damage, TWO_FINGERS);
     ASSERT_TRUE(thumbs) << TWO_FINGERS << " clicks a second should get him there";
     EXPECT_GE(*thumbs, clicks::TIME_LIMIT * 0.6f) << "two thumbs should only just make it";
-    const auto hard = fight(story::ch4::AWKWARDNESS, damage, HARD);
+    const auto hard = fight(story::world::workshop::AWKWARDNESS, damage, HARD);
     ASSERT_TRUE(hard);
     EXPECT_LE(*hard, clicks::TIME_LIMIT * 0.75f) << "hard clicking should win with a margin";
 }
@@ -103,28 +103,28 @@ TEST(Clicker, AwkwardnessNeedsAHardHand) {
 /// «переезд» is one boss for both ways, a little more hp than «лень»: a calm hand only just without the workshop, and the
 /// strength of the workshop (14, with Yara 16) makes it easier, but not a walkover.
 TEST(Clicker, TheMoveIsLikeLaziness) {
-    const auto calm = fight(story::ch7::MOVE, float(AT_MOVE_NO_WORKSHOP), CALM);
+    const auto calm = fight(story::beforeparty::not_two_days::MOVE, float(AT_MOVE_NO_WORKSHOP), CALM);
     ASSERT_TRUE(calm) << "a calm hand should beat «переезд»";
     EXPECT_GE(*calm, clicks::TIME_LIMIT * 0.75f) << "only just";
-    EXPECT_FALSE(fight(story::ch7::MOVE, float(AT_MOVE_NO_WORKSHOP), CALM - 1));
+    EXPECT_FALSE(fight(story::beforeparty::not_two_days::MOVE, float(AT_MOVE_NO_WORKSHOP), CALM - 1));
     constexpr int least = Strength::START + Strength::LAZINESS;   // the workshop, without Yara
     for (int strength : { least, AT_MOVE }) {
-        const auto stronger = fight(story::ch7::MOVE, float(strength), CALM);
+        const auto stronger = fight(story::beforeparty::not_two_days::MOVE, float(strength), CALM);
         ASSERT_TRUE(stronger) << "a calm hand should beat «переезд» at " << strength;
         EXPECT_LT(*stronger, *calm) << "the strength should be felt";
         EXPECT_GE(*stronger, clicks::TIME_LIMIT * 0.55f) << "but not a walkover";
     }
-    EXPECT_GT(story::ch7::MOVE.hp, story::ch4::LAZINESS.hp);
+    EXPECT_GT(story::beforeparty::not_two_days::MOVE.hp, story::world::workshop::LAZINESS.hp);
 }
 
 namespace {
-using namespace story::ch7;
+using namespace story::beforeparty::not_two_days;
 
 /// A ledger at «одиночество» on the workshop road, with or without Yara's table, at a given Yara bond.
 story::Ledger atAloneAfterWorkshop(int bond, bool talkedToYara = true) {
     story::Ledger L;
-    L.apply(story::ch4::LazinessBeaten {});
-    if (talkedToYara) L.apply(story::ch4::AwkwardnessBeaten {});
+    L.apply(story::world::workshop::LazinessBeaten {});
+    if (talkedToYara) L.apply(story::world::workshop::AwkwardnessBeaten {});
     L.apply(MoveBeaten {});
     L.bonds.papikBondToYara = bond;
     return L;

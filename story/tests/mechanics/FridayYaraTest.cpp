@@ -15,18 +15,19 @@ bool offers(const kn::Director& d, AStringView prefix) {
     return std::ranges::any_of(d.options(), [&](const AString& o) { return o.startsWith(prefix); });
 }
 
-/// The eve of the Friday on the move route with Yara's call: the choice has «(позвать Яру)» and no «не приду».
+/// The eve of the Friday with Nika's offer unanswered and Yara's call: the choice has «(позвать Яру)» — and «не приду» too,
+/// the party is before the decision (owner, 2026-12-14), not his farewell.
 AString moveRouteCheck(const kn::Director& d) {
     if (d.wait() != kn::Wait::CHOICE || !offers(d, "«пошли вместе»")) return {};
     if (!offers(d, "(позвать Яру)")) return "the Friday choice on the move route does not offer «(позвать Яру)»";
-    if (offers(d, "(написать Барсуку")) return "the Friday choice on the move route offers «не приду»: Barsuk must learn in person";
+    if (!offers(d, "(написать Барсуку")) return "the Friday choice on the move route does not offer «не приду»: the party is not his farewell any more";
     return {};
 }
 
 }   // namespace
 
 const size_t MOVE_YARA = walk::add("FridayYara.OfferedOnTheMoveRoute", [] { return kn::ExploreCheck(&moveRouteCheck); },
-                                   [](const AString& entry) { return entry == "c7_friday_moving" || entry == "c7_friday_moving_yara"; });
+                                   [](const AString& entry) { return entry == "c7_friday_thinking" || entry == "c7_friday_thinking_yara"; });
 
 TEST(FridayYara, OfferedOnTheMoveRoute) {
     const auto& reports = walk::reports(MOVE_YARA);

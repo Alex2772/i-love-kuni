@@ -11,14 +11,14 @@ namespace story {
 namespace {
 
 /// Her thoughts here: she is invisible, the trail leaves the frame (never to him or the cat).
-Scene<> thought(const Inv3Result& r, bool workshop) {
+Scene<> thought(const world::interlude3::Result& r, bool workshop) {
     if (r.touched()) {
         co_await kuni(Say { .text = "он сказал «кунь». не «киса». не «горничная».", .kind = BubbleKind::THOUGHT, .at = Point { 0.3346f, 0.175f }, .tailAt = Point { 0.625f, 0.275f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
-    } else if (std::holds_alternative<inv3::NotesNone>(r.notesSeen)) {
+    } else if (std::holds_alternative<world::interlude3::NotesNone>(r.notesSeen)) {
         // no Yara on the day he stayed home (02_world/02_workshop/Morning.cpp): the real Kuni's line for that road (2026-11-23), cut
         co_await kuni(Say { .text = workshop ? "у Ники научрук, у Яры шлем, а мне — провод. бля, весело живём"
                                              : "у Ники научрук, а мне — провод. я буквально строка кода, которую он забыл записать.", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.12f }, .tailAt = Point { 0.72f, -0.05f } });
-    } else if (std::holds_alternative<inv3::NotesKind>(r.notesSeen)) {
+    } else if (std::holds_alternative<world::interlude3::NotesKind>(r.notesSeen)) {
         co_await kuni(Say { .text = "он записывал, как я пью чай. пока я не видела.", .kind = BubbleKind::THOUGHT, .at = Point { 0.833f, 0.15f }, .tailAt = Point { 0.85f, -0.05f } });   // off the frame like the others: into it, it read as his (ThoughtOwner, w13)
     } else {
         co_await kuni(Say { .text = "одна строчка. может, и этого достаточно.", .kind = BubbleKind::THOUGHT, .at = Point { 0.833f, 0.15f }, .tailAt = Point { 0.72f, -0.05f } });
@@ -43,7 +43,7 @@ Scene<> shirt() {
 
 }   // namespace
 
-Scene<> inv3Shirt(const Inv3Result& r, bool workshop) {
+Scene<> inv3Shirt(const world::interlude3::Result& r, bool workshop) {
     music("night_kuni");
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::interlude3::bedroom_dark_cat, .focus = { 0.5f, 0.5f } });
@@ -66,10 +66,10 @@ Scene<> inv3Shirt(const Inv3Result& r, bool workshop) {
 
 KN_SANDBOX(inv3_shirt) {
     story::Ledger L;
-    co_await story::inv3Shirt(story::Inv3Result { .freeze = story::inv3::FreezeStill {} }, true);
+    co_await story::inv3Shirt(story::world::interlude3::Result { .freeze = story::world::interlude3::FreezeStill {} }, true);
 }
 
 KN_SANDBOX(inv3_manifest) {
     story::Ledger L;
-    co_await story::inv3Shirt(story::Inv3Result { .freeze = story::inv3::FreezeTouch {} }, true);
+    co_await story::inv3Shirt(story::world::interlude3::Result { .freeze = story::world::interlude3::FreezeTouch {} }, true);
 }

@@ -119,12 +119,15 @@ TEST(ArtContinuity, ScreenWithTextIsBigEnoughToRead) {
 
 // docs/characters/kuni/README.md «Одежда по сценам»: in chapter 6 (v4: Kuni after the restart, polished) she wears the
 // uniform all day, never his shirt (one more clue for `suspicion`); a picture of chapter 6 with the shirt on her would
-// give the «convenient Kuni» away for free. The one exception is 💀 DELta's night in her own room at the mirror
-// (`delta_room`, `delta_unbutton` … `delta_hide`): alone, for herself, «рубашка = она для себя» (author 2026-11-14).
+// give the «convenient Kuni» away for free. Two exceptions are her own nights, «рубашка = она для себя»: 💀 DELta's night
+// in her own room at the mirror (`delta_room`, `delta_unbutton` … `delta_hide`, author 2026-11-14) and 6.6 «Ночь», days
+// after the Second: she comes to his bedroom in his shirt (`night_door` … `night_bell`, author 2026-12-14), with the
+// sleepless hour before it in her own room (6.5в `night_awake` … `night_corridor`, Sleepless.cpp).
 TEST(ArtContinuity, Ch6KuniNeverWearsTheShirt) {
     const auto root = repoRoot();
     const std::regex shirtOnHer(R"(KSHIRT|kuni-shirt|oversized (black )?(men's )?(black )?(button-up )?shirt)", std::regex::icase);
-    const std::regex deltaNight(R"(^### delta_(room|mirror|unbutton|shirt_off|glance|reflection|look|hide)\w*$)");
+    const std::regex herOwnNight(
+        R"(^### (delta_(room|mirror|unbutton|shirt_off|glance|reflection|look|hide)|night_(door|hand|bell|climb|neck|scratch|purr|awake|eyes|belly|wet|resolve|sit_up|corridor))\w*$)");
     int docs = 0;
     for (const auto& md : artdocs::docs(root)) {
         if (!artdocs::folderOf(root, md).starts_with("04_crisis/")) continue;
@@ -132,7 +135,7 @@ TEST(ArtContinuity, Ch6KuniNeverWearsTheShirt) {
         const auto lines = linesOf(md);
         bool alone = true;   // the head of the doc: notes taken over from other docs (inv3: the shirt night)
         for (size_t i = 0; i < lines.size(); ++i) {
-            if (lines[i].starts_with("### ")) alone = std::regex_search(lines[i], deltaNight);
+            if (lines[i].starts_with("### ")) alone = std::regex_search(lines[i], herOwnNight);
             if (alone) continue;
             EXPECT_FALSE(std::regex_search(lines[i], shirtOnHer))
                 << md.string() << ":" << i + 1 << ": in chapter 6 she never wears the shirt, only the uniform (docs/characters/kuni/README.md «Одежда по сценам»)";

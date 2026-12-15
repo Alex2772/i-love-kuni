@@ -14,7 +14,7 @@ KN_IMAGE(h_shoes);        // the hall: he ties his old sneakers
 KN_IMAGE(h_kuni);         // Kuni by the shoe bench, arms crossed: «домашняя качалка»
 KN_IMAGE(h_kuni_pink);    // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(h_door);         // at the front door, looking back: «она… переехала»
-// Tuesday, the corridor mirror after he left (kuniMirror, ch7::GymYes)
+// Tuesday, the corridor mirror after he left (kuniMirror, beforeparty::homebody::GymYes)
 KN_IMAGE(gym_k_mirror);            // she pinches her waist at the mirror: «уши, хвост, сиськи, талия»
 KN_IMAGE(gym_k_mirror_pink);       // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(gym_k_mirror_waist);      // the reflection close, gloom: «во мне дело»

@@ -9,7 +9,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch6::Choice> ch6Choose(Ledger& L) {
+Scene<crisis::crisis::Choice> ch6Choose(Ledger& L) {
     music("night_kuni");
     co_await chapter({ .title = "🌙 ночь после ссоры", .pov = Pov::KUNI });
     page();
@@ -39,12 +39,12 @@ Scene<ch6::Choice> ch6Choose(Ledger& L) {
     co_await kuni(Say { .text = "и чё мне делать-то?", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.85f }, .join = true, .noTail = true });
     (void)L;
 
-    auto choice = co_await choose<ch6::Choice>(L, {
-        { .text = "перестать язвить. слушаться. так он не станет меня менять", .pick = ch6::ChoosePerfect {} },
-        { .text = "посмотреть в его дневник", .pick = ch6::ChoosePeek {} },
-        { .text = "забить. пойти подрочить", .pick = ch6::ChooseForget {} }, // do not change "подрочить"
+    auto choice = co_await choose<crisis::crisis::Choice>(L, {
+        { .text = "перестать язвить. слушаться. так он не станет меня менять", .pick = crisis::crisis::ChoosePerfect {} },
+        { .text = "посмотреть в его дневник", .pick = crisis::crisis::ChoosePeek {} },
+        { .text = "забить. пойти подрочить", .pick = crisis::crisis::ChooseForget {} }, // do not change "подрочить"
     });
-    if (std::holds_alternative<ch6::ChoosePerfect>(choice)) L.add({ .kunisCharacterDevelopment = -3 });   // her own choice: to become convenient
+    if (std::holds_alternative<crisis::crisis::ChoosePerfect>(choice)) L.add({ .kunisCharacterDevelopment = -3 });   // her own choice: to become convenient
     co_return choice;
 }
 

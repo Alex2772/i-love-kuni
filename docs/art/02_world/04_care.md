@@ -417,7 +417,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 
 ### blanket
 - gen: ref, 1216x832
-- refs: docs/locations/mansion/bedroom.webp docs/characters/owner/papik-dream-full.png docs/characters/kuni/kuni-maid.png
+- refs: docs/locations/mansion/bedroom_bed.webp docs/characters/owner/papik-dream-full.png docs/characters/kuni/kuni-maid.png
 - prompt: New panel for the same anime manga. {STYLE} LATE EVENING: behind the windows it is already dark, deep blue dusk with rain streaks and not a trace of daylight, the room is lit only by warm candles and a small bedside lamp. The camera, the framing and the layout are exactly those of the bedroom in the first image (same camera position from the door looking north-west): the four-poster bed with the burgundy canopy on the left with its head to the west wall, the two tall windows with dark red curtains at the back, the leather armchair, the framed landscape on the right wall; do not move or mirror anything. {PAPIK} (second image) lies in the bed under the burgundy cover in a plain dark grey t-shirt, drowsy, one eye half open, his head on the pillow. {KUNI} (third image) stands at the side of the bed in the foreground leaning over him, tucking the blanket under his shoulder with both hands and straightening the pillow, a glass of water on the nightstand, motherly and careful. Chaste. {HANDS} {NOTEXT}
 - time: evening
 - avoid: 0.05 0.35 0.55 0.60
@@ -426,8 +426,8 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 
 ### bedroom_door
 - gen: ref, 1216x832
-- refs: docs/locations/mansion/bedroom.webp docs/characters/kuni/kuni-maid.png
-- prompt: New panel for the same anime manga. {STYLE} Night in the bedroom, exactly the camera and layout of the first image (from the door looking north-west, the four-poster bed on the left, two windows with dark red curtains at the back, the framed landscape on the right), the windows dark blue night with rain, only a bedside candle: the door on the south wall (at the left foreground edge, the one the camera stands at) is left ajar, a strip of warm corridor light falling across the floor, the small silhouette of the catgirl maid from the second image just leaving, the tip of her blue tail disappearing behind the door. Quiet. {NOTEXT}
+- refs: docs/locations/mansion/bedroom_bed_reverse.webp docs/characters/kuni/kuni-maid.png
+- prompt: New panel for the same anime manga. {STYLE} Night in the bedroom, use the reverse camera and doorway layout of the first image: from inside the room toward the open door, with the catgirl maid from the second image just leaving, seen small from behind, the tip of her blue tail disappearing behind the door; the bed is empty. Keep the four-poster bed, dark walnut posts, burgundy canopy, olive-green damask wallpaper and white paneled wainscoting as in the reference. The east wall has the gilded landscape; no window behind it. North-wall windows may show dark rainy night if visible from this angle. A small bedside candle and quiet corridor spill. Do not mirror the room or add openings. {NOTEXT}
 - avoid: 0.00 0.30 0.20 0.60
 - time: night
 
@@ -483,7 +483,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 ### bedroom_door_bed
 Автор: на `bedroom_door` кровать пустая, а она уходит от него. Здесь он спит в кровати под одеялом, как на `blanket_bed`.
 - gen: edit door_light
-- refs: docs/characters/kuni/kuni-maid.png
+- refs: docs/locations/mansion/bedroom_bed_reverse.webp docs/characters/kuni/kuni-maid.png
 - prompt: {EDIT_STYLE} The first image is the base (the canon of his bed): keep the bedroom, the four-poster DOUBLE bed, the man in it, the half-open white door at the left edge with the wedge of warm corridor light, the camera and the framing exactly as they are. Change only this: the man now lies asleep, his head sunk on the pillow, eyes closed, one arm on top of the blanket. In the gap of the half-open door, small and backlit by the warm corridor light, the catgirl maid of the second image (black maid dress, white apron, cat ears, long blue hair and tail) is leaving the room, seen from behind, one hand on the door edge. SCALE: the bed stays the wide DOUBLE bed of the first image, exactly its size and place; the man keeps exactly his size and place in it (he takes less than half of the bed's width, his head on the pillow at the headboard, his feet well before the foot posts). {NOTEXT}
 - shows: он спит в кровати; она уходит в дверь
 - avoid: 0.00 0.40 0.12 0.55; 0.13 0.55 0.14 0.18
@@ -497,7 +497,7 @@ Reader wave w6 D: «Он ест. Медленно.» stood over soup_stare, wher
 - refs: blanket docs/characters/owner/papik-dream-face.png
 - prompt: {EDIT_STYLE} The first image is the base: keep the dark bedroom, the four-poster bed, the windows with the dark red curtains, the camera and the framing exactly as they are. Change only this: the catgirl at the door on the left is gone. The white door at the left edge stands clearly half open, and through the gap a bright, clearly visible, sharp-edged wedge of warm yellow corridor light falls into the dark room: across the dark floor and the rug, reaching the foot of the bed and climbing onto the dark red blanket. The light is the brightest thing in the picture: a long golden trapezoid on the floor starting at the door gap, like a spotlight beam, unmistakable at a glance. The rest of the room stays dark blue night, the candle by the bed is out. In the bed, under the dark red blanket, lies the young man of the second image (grey t-shirt, dark chestnut-brown hair, the face of the third image), propped on his pillow, awake, looking at the strip of light and the empty doorway. {NOTEXT}
 - shows: полоса света из двери; он смотрит на неё; её нет
-- frozen: the canon of his bed (author 2026-11-14: a double bed, Papik to scale), copied to docs/locations/mansion/bedroom_bed.webp; every «he lies in bed» picture is an edit of it
+- frozen: the double-bed canon in docs/locations/mansion/bedroom_bed.webp (Papik to scale); use it for the bed and the reverse reference for the doorway camera
 - time: night
 - avoid: 0.00 0.30 0.20 0.60
 - papik: 0.22 0.60

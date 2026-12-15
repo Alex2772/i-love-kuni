@@ -10,14 +10,15 @@ using namespace kn;
 
 namespace story {
 
-Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv2, const Inv3Result& inv3) {
+Scene<world::care::Result> chapter5(Ledger& L, const world::wedding::Result& ch4, const meeting::interlude2::Result& inv2,
+                                    const world::interlude3::Result& inv3) {
     co_await chapter({ .title = "Глава 7. Забота", .subtitle = "дом, где всё как будто нормально" });
-    Ch5Result r;
+    world::care::Result r;
     r.choker = co_await ch5Morning(L, inv3);
     r.food = co_await ch5Burnout(L, r.dentist);
     // the first Saturday, only if he went to the workshop in chapter 6 (staying home cut it out of the story)
     if (ch4.workshop()) {
-        ch5::Saturday saturday;
+        world::care::Saturday saturday;
         // the paint shop with Yara is only for him who talked to her: «соц. неловкость» lost (or «…не. в телефон к Нике») = no
         // drive with her, no shop, no «последний штрих» (author 2026-11-26; story/tests/story/AirbrushTest.cpp)
         KN_IF(L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) saturday.paint = co_await ch5YaraShop(L);   // the paint shop and «последний штрих — твой»
@@ -31,14 +32,14 @@ Scene<Ch5Result> chapter5(Ledger& L, const Ch4Result& ch4, const Inv2Result& inv
     co_return r;
 }
 
-Scene<> chapterSecondWeek(Ledger& L, const Ch4Result& ch4, Ch5Result& r) {
+Scene<> chapterSecondWeek(Ledger& L, const world::wedding::Result& ch4, world::care::Result& r) {
     co_await chapter({ .title = "Глава 8. Новая глава", .subtitle = "и без интерлюдий?" });
     r.hair = co_await ch5HairWash(L);
     // Mom asks about a girl after the first week with them: the girls she may be offered are the ones he spent it with
     r.parents = co_await ch5Parents(L, ch4, r.hair);
     // the second Saturday: the circle a week after the paint shop («язычок неделю в кармане ношу»), Irina's five minutes
     if (r.saturday) {
-        L.apply(ch5::LeftKuniAtHome {});   // the circle without her
+        L.apply(world::care::LeftKuniAtHome {});   // the circle without her
         r.saturday->yara = co_await ch5Workshop(L, ch4);
         r.saturday->five = co_await ch5IrinaCar(L);
         co_await irinaNightDraft();   // that night at her kitchen: the first resignation, erased (common/IrinaNights.cpp)
@@ -54,7 +55,7 @@ Scene<> chapterSecondWeek(Ledger& L, const Ch4Result& ch4, Ch5Result& r) {
     r.note = co_await ch5Note(L, r.food, r.dentist, ch4.workshop() && L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA));   // «бросила юрфак» he heard only at her table
 }
 
-Scene<> chapterLockedRoom(Ledger& L, Ch5Result& ch5) {
+Scene<> chapterLockedRoom(Ledger& L, world::care::Result& ch5) {
     co_await chapter({ .title = "Глава 9. Запертая комната", .subtitle = "прошлое не волшебное" });
     co_await ch5LockedMorning();
     ch5.door = co_await ch5Key(L);
@@ -65,28 +66,29 @@ Scene<> chapterLockedRoom(Ledger& L, Ch5Result& ch5) {
 
 KN_SANDBOX(ch6_locked_room) {
     story::Ledger L;
-    story::Ch5Result r;
+    story::world::care::Result r;
     co_await story::chapterLockedRoom(L, r);
 }
 
 /// «Запертая комната» and the night after it, 🌙 «честно», on the choices made in the room (the reader review route).
 KN_SANDBOX(ch6_locked_room_night) {
     story::Ledger L;
-    story::Ch5Result r;
+    story::world::care::Result r;
     co_await story::chapterLockedRoom(L, r);
     co_await story::inv4Race(L, r);
 }
 
 KN_SANDBOX(ch5) {
     story::Ledger L;
-    co_await story::chapter5(L, story::Ch4Result {}, story::Inv2Result {}, story::Inv3Result {});
+    co_await story::chapter5(L, story::world::wedding::Result {}, story::meeting::interlude2::Result {}, story::world::interlude3::Result {});
 }
 
 /// Chapter 8 «Новая глава» after chapter 7 on the same ledger (the week-2 scenes read what week 1 left).
 KN_SANDBOX(ch5_week2) {
     story::Ledger L;
-    auto r = co_await story::chapter5(L, story::Ch4Result {}, story::Inv2Result {}, story::Inv3Result {});
-    co_await story::chapterSecondWeek(L, story::Ch4Result {}, r);
+    auto r = co_await story::chapter5(L, story::world::wedding::Result {}, story::meeting::interlude2::Result {},
+                                      story::world::interlude3::Result {});
+    co_await story::chapterSecondWeek(L, story::world::wedding::Result {}, r);
 }
 
 /// Both weeks on the reader-review route (author 2026-11-30): the workshop with the talk to Yara (the paint shop on the first
@@ -98,8 +100,8 @@ KN_SANDBOX(ch5_two_weeks) {
     L.bonds.papikBondToYara = 2;
     L.bonds.papikBondToMei = 2;
     L.bonds.papikBondToKuni = 4;
-    const story::Ch4Result ch4 { .airbrush = story::ch4::AirbrushGo { .yara = story::ch4::YaraHelmet {} } };
-    auto r = co_await story::chapter5(L, ch4, story::Inv2Result {}, story::Inv3Result {});
+    const story::world::wedding::Result ch4 { .airbrush = story::world::workshop::AirbrushGo { .yara = story::world::workshop::YaraHelmet {} } };
+    auto r = co_await story::chapter5(L, ch4, story::meeting::interlude2::Result {}, story::world::interlude3::Result {});
     co_await story::chapterSecondWeek(L, ch4, r);
 }
 
@@ -109,7 +111,7 @@ KN_SANDBOX(ch5_notes) {
     L.notes.add(story::Note::NIKA_SAVELIEV);
     L.notes.add(story::Note::YARA_HELMET);
     L.bonds.papikSelfCare = 4;
-    auto r = co_await story::chapter5(L, story::Ch4Result {}, story::Inv2Result { .crush = story::inv2::CrushMine {} },
-                                      story::Inv3Result { .readNika = story::inv3::NikaRead {}, .freeze = story::inv3::FreezeBlow {} });
-    co_await story::chapterSecondWeek(L, story::Ch4Result {}, r);
+    auto r = co_await story::chapter5(L, story::world::wedding::Result {}, story::meeting::interlude2::Result { .crush = story::meeting::interlude2::CrushMine {} },
+                                      story::world::interlude3::Result { .readNika = story::world::interlude3::NikaRead {}, .freeze = story::world::interlude3::FreezeBlow {} });
+    co_await story::chapterSecondWeek(L, story::world::wedding::Result {}, r);
 }

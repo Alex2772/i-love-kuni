@@ -5,11 +5,11 @@
 #include "story/01_meeting/04_dare/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
-Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear) {
+Scene<meeting::dare::NoteChoice> ch2After(Ledger& L, const meeting::list::Ear& ear) {
     music("tender");
     page(Transition::FADE);   // time passes (w15: гости ушли, вечеринка кончилась)
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::dare::dishes_tail, .focus = { 0.5f, 0.45f } });
@@ -43,20 +43,20 @@ Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear) {
     screen(sc::note("про Куню\u00A0·\u00A02", {}));   // the glass of data/img/01_meeting/04_dare/phone_his.json: a wider area lay over his fingers (full-w3-B #9)
     // co_await narrate("Одна строчка. Про кого-нибудь. Что не записано, то забывается. Он пока не знает, насколько.", Point { 0.1856f, 0.2518f });
 
-    auto note = co_await pick<ch2::NoteChoice>(L, {
-        { .text = "Про Куню: «чай: две ложки, не размешивать»", .pick = ch2::NoteTea {} },
-        { .text = "Про Куню: «мурчит, когда чешешь за ухом»", .pick = ch2::NotePurr {},
-          .visible = std::holds_alternative<ch2::EarScratch>(ear) },
-        { .text = "Про Варю: «спросила её имя первой»", .pick = ch2::NoteVarya {} },
-        { .text = "Про Барсука: «скучает по пятницам»", .pick = ch2::NoteBarsuk {} },
+    auto note = co_await pick<meeting::dare::NoteChoice>(L, {
+        { .text = "Про Куню: «чай: две ложки, не размешивать»", .pick = meeting::dare::NoteTea {} },
+        { .text = "Про Куню: «мурчит, когда чешешь за ухом»", .pick = meeting::dare::NotePurr {},
+          .visible = std::holds_alternative<meeting::list::EarScratch>(ear) },
+        { .text = "Про Варю: «спросила её имя первой»", .pick = meeting::dare::NoteVarya {} },
+        { .text = "Про Барсука: «скучает по пятницам»", .pick = meeting::dare::NoteBarsuk {} },
     });
 
     const AString line = match(
         note,
-        [](ch2::NoteTea) -> AString { return "чай: две ложки, НЕ размешивать. так она мне делает. так и надо"; },   // whose tea it is: his, the way she makes it (full-w7-B pp. 24/61, both readers)
-        [](ch2::NotePurr) -> AString { return "мурчит, когда чешешь за ухом"; },
-        [](ch2::NoteVarya) -> AString { return "Варя спросила её имя первой"; },
-        [](ch2::NoteBarsuk) -> AString { return "Барсук скучает по пятницам (карта не даёт врать)"; });
+        [](meeting::dare::NoteTea) -> AString { return "чай: две ложки, НЕ размешивать. так она мне делает. так и надо"; },   // whose tea it is: his, the way she makes it (full-w7-B pp. 24/61, both readers)
+        [](meeting::dare::NotePurr) -> AString { return "мурчит, когда чешешь за ухом"; },
+        [](meeting::dare::NoteVarya) -> AString { return "Варя спросила её имя первой"; },
+        [](meeting::dare::NoteBarsuk) -> AString { return "Барсук скучает по пятницам (карта не даёт врать)"; });
     sound("keys");   // the first frame keeps the blank note: written on both, «Записал.» added nothing (full-w6-B p. 24)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::dare::phone_his, .focus = { 0.5f, 0.45f }, .zoom = 1.5f });
     screen(sc::note("про Куню\u00A0·\u00A02", { line }));   // «Записал.» on the written note, not on a blank grey phone
@@ -75,5 +75,5 @@ Scene<ch2::NoteChoice> ch2After(Ledger& L, const ch2::Ear& ear) {
 
 KN_SANDBOX(ch2_after) {
     story::Ledger L;
-    co_await story::ch2After(L, story::ch2::EarScratch {});
+    co_await story::ch2After(L, story::meeting::list::EarScratch {});
 }

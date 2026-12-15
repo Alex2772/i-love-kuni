@@ -43,7 +43,7 @@ Scene<> notNoticed(const Ledger& L) {
 
 }   // namespace
 
-Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
+Scene<world::workshop::NotReal> ch4NotReal(Ledger& L) {
     // the almost-kiss (EDITS «Романтическая ветка», step 4): she on the rug with the towel, he leans in, and then the phrase breaks out.
     // So it is not a drunk stupidity but the brake he puts on himself, and it hurts twice as much
     page();
@@ -78,13 +78,13 @@ Scene<ch4::NotReal> ch4NotReal(Ledger& L) {
     co_await kuni(Say { .text = "…ага", .at = Point { 0.85f, 0.85f }, .tailAt = Point { 0.6625f, 0.6f } });
     // co_await narrate("Улыбается. Уходит спать. Рано.", Point { 0.3f, 0.8f }, 0.56f);   // under her chin (w12 c EN)
 
-    auto r = co_await pick<ch4::NotReal>(L, {
-        { .text = "Заметить, что сказал", .pick = ch4::NotRealNoticed {} },
-        { .text = "(не заметить; вписать в список: «14. настоящая»)", .pick = ch4::NotRealList14 {} },   // what he does, not «(не заметить)» alone (reports/choices_audit.md #35)
+    auto r = co_await pick<world::workshop::NotReal>(L, {
+        { .text = "Заметить, что сказал", .pick = world::workshop::NotRealNoticed {} },
+        { .text = "(не заметить; вписать в список: «14. настоящая»)", .pick = world::workshop::NotRealList14 {} },   // what he does, not «(не заметить)» alone (reports/choices_audit.md #35)
     });
     co_await match(r,
-                   [](ch4::NotRealNoticed) { return noticed(); },
-                   [&](ch4::NotRealList14) { return notNoticed(L); });
+                   [](world::workshop::NotRealNoticed) { return noticed(); },
+                   [&](world::workshop::NotRealList14) { return notNoticed(L); });
     co_return r;
 }
 

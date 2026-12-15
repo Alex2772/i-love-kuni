@@ -33,7 +33,7 @@ Scene<> publish(PublishFrame f) {
 
 Scene<> ch6Post(Ledger& L) {
     const bool fades = fading(L);
-    L.apply(ch6::PublishedKunisCode {});
+    L.apply(crisis::crisis::PublishedKunisCode {});
     page(Transition::FADE);   // the next day: the sunny living room after the morning kitchen (💀 the same day, at night)
     // 💀 her frame is the rainy dark library, so his is by the fire at night too (full-w5-I2 p12); closer, and her with
     // the phone that tells her (full-w6-I2 p12)

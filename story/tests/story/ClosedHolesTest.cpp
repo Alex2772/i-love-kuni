@@ -28,12 +28,12 @@ fs::path root() {
 /// Chapter 4's evening, then chapter 7's: the same pair `start()` plays, without everything between.
 kn::Scene<> eveningPair(bool ch4Evening) {
     Ledger L;
-    Ch4Result ch4;
+    world::wedding::Result ch4;
     if (ch4Evening) {
         auto e = co_await story::ch4Evening(L, true);
         ch4.evening = e;
     }
-    co_await c7Evening(L, ch4, Ch5Result {});
+    co_await c7Evening(L, ch4, world::care::Result {});
     co_await kn::ending({ .title = "done" });
 }
 
@@ -147,9 +147,9 @@ TEST(ClosedHoles, ChaptersThreeAndFourHaveANameReaction) {
 TEST(Story, KuniQuotesMeiWordForWord) {
     std::ifstream f(root() / "story/src/story/02_world/01_wedding/Mei.cpp");
     const std::string mei((std::istreambuf_iterator<char>(f)), {});
-    const Ch3Result ch3;
+    const meeting::chats::Result ch3;
     ASSERT_FALSE(ch3.meiBlocked());
-    for (const ch4::Mei route : { ch4::Mei { ch4::MeiVideo {} }, ch4::Mei { ch4::MeiVoice {} }, ch4::Mei { ch4::MeiLater {} } }) {
+    for (const world::wedding::Mei route : { world::wedding::Mei { world::wedding::MeiVideo {} }, world::wedding::Mei { world::wedding::MeiVoice {} }, world::wedding::Mei { world::wedding::MeiLater {} } }) {
         std::string q = AString(quoteOf(ch3, route)).toStdString();
         const auto open = q.find("«"), close = q.rfind("»");
         ASSERT_NE(open, std::string::npos);

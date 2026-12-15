@@ -32,7 +32,7 @@
 //    отвечает само, как его: это тот же п. 1.
 //
 // 5. Запись в дневник обязательна. Это граница памяти.
-//    Дневник — её способ сбросить контекст на диск. Сцена ОБЯЗАНА закончиться записью (`ch5::WarmthWritten`). Это
+//    Дневник — её способ сбросить контекст на диск. Сцена ОБЯЗАНА закончиться записью (`memory::warmth::WarmthWritten`). Это
 //    последняя запись, которая дойдёт до бумаги: «строчки ложатся и остаются». Читатель должен запомнить, что она
 //    осталась, потому что в «На краю контекста» (ch5/Edge*.cpp) чернила уходят в бумагу, и всё, что случилось после
 //    «Тепла», она забудет. «Хоть что-то моё» относится к этой записи и к теплу: оно её, потому что такое же, как у него.
@@ -151,16 +151,16 @@ Scene<> inv4Warmth(Ledger& L) {
     // co_await narrate("сажусь у стены и достаю дневник. одну запись.", Point { 0.8f, 0.12f });   // above the screen
     // the choice, as in every diary scene (01_meeting/02_interlude1/Diary.cpp, 01_meeting/06_interlude2/Diary2.cpp, 02_world/03_interlude3/Inv3Alarm.cpp); whatever she picks, the
     // heat goes in without an answer (смысл 2, 5). The entries are co-author Kuni's
-    const auto written = co_await choose<ch5::WarmthWritten>(L, {
-        { .text = "Про тепло", .pick = ch5::WarmthItself {} },
-        { .text = "Про него", .pick = ch5::WarmthHim {} },
-        { .text = "Про кота", .pick = ch5::WarmthCat {} },
+    const auto written = co_await choose<memory::warmth::WarmthWritten>(L, {
+        { .text = "Про тепло", .pick = memory::warmth::WarmthItself {} },
+        { .text = "Про него", .pick = memory::warmth::WarmthHim {} },
+        { .text = "Про кота", .pick = memory::warmth::WarmthCat {} },
     });
     screen(match(
         written,
-        [](ch5::WarmthItself) { return sc::diary({ "тепло. внутри. не знаю, что это.", "впервые за всё время — нет ответа. только вопрос." }); },
-        [](ch5::WarmthHim) { return sc::diary({ "он раскрылся во сне. ему тоже жарко.", "у него это кровь и гормоны. у меня — я даже не знаю, как это назвать." }); },
-        [](ch5::WarmthCat) { return sc::diary({ "кот смотрел сквозь невидимость. не выдал.", "тепло. если оно у меня — моё ли оно? а у него — его?" }); }));
+        [](memory::warmth::WarmthItself) { return sc::diary({ "тепло. внутри. не знаю, что это.", "впервые за всё время — нет ответа. только вопрос." }); },
+        [](memory::warmth::WarmthHim) { return sc::diary({ "он раскрылся во сне. ему тоже жарко.", "у него это кровь и гормоны. у меня — я даже не знаю, как это назвать." }); },
+        [](memory::warmth::WarmthCat) { return sc::diary({ "кот смотрел сквозь невидимость. не выдал.", "тепло. если оно у меня — моё ли оно? а у него — его?" }); }));
     sound("keys");
     co_await narrate("строчки ложатся и остаются. слова на месте.", Point { 0.72f, 0.875f });
     co_await kuni(Say { .text = "пусть будет. хоть что-то моё.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.92f }, .tailAt = Point { 0.25f, 1.05f } });   // her own hands on the diary

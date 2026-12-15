@@ -4,7 +4,7 @@
 // Chats are Kuni's archetypes (docs/CAST.md), never real nicknames.
 #include <kn/Story.h>
 
-namespace story::screens::ch2 {
+namespace story::screens::list {
 
 /// His notes: the list of 13. `upTo` — how many items are visible, `at` — the item under her finger (0-based).
 inline kn::Screen list13(size_t upTo = 13, int at = -1) {
@@ -60,4 +60,4 @@ inline kn::Screen comments(std::vector<AString> lines, int rows = 12) {
     return { .kind = kn::ScreenKind::EDITOR, .title = "комментарии", .lines = std::move(all), .rows = rows };
 }
 
-}   // namespace story::screens::ch2
+}   // namespace story::screens::list

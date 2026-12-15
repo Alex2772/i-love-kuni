@@ -7,7 +7,7 @@ using namespace kn;
 
 namespace story {
 
-Scene<ch1::Lap> ch1Fireplace(Ledger& L) {
+Scene<meeting::rain::Lap> ch1Fireplace(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::rain::towel, .focus = { 0.55f, 0.45f } });
     music("tender_fire");
@@ -46,15 +46,15 @@ Scene<ch1::Lap> ch1Fireplace(Ledger& L) {
     // co_await narrate("Кот на каминной полке закрывает глаза лапой.", Point { 0.7525f, 0.1625f });
     co_await beat();   // a click on the cat before the options cover it
 
-    auto lap = co_await choose<ch1::Lap>(L, {
-        { .text = "«Эм. Давай ты сядешь.»", .pick = ch1::LapBack {} },
-        { .text = "«Это камин. Не обольщайся.»", .pick = ch1::LapTease {} },
-        { .text = "(молча сушить дальше)", .pick = ch1::LapStay {} },
+    auto lap = co_await choose<meeting::rain::Lap>(L, {
+        { .text = "«Эм. Давай ты сядешь.»", .pick = meeting::rain::LapBack {} },
+        { .text = "«Это камин. Не обольщайся.»", .pick = meeting::rain::LapTease {} },
+        { .text = "(молча сушить дальше)", .pick = meeting::rain::LapStay {} },
     });
 
     page();
     co_await match(lap,
-        [](ch1::LapBack) -> Scene<> {
+        [](meeting::rain::LapBack) -> Scene<> {
             // a closer look than the first lap panel (it repeated the previous page): her head on his knees
             panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::rain::lap_em, .focus = { 0.64f, 0.45f }, .zoom = 1.7f });   // both heads: his line is here; his awkward «Эм.» face with a big sweat drop (full-w8 leftovers)
             co_await papik(Say { .text = "Эм. Давай ты сядешь.", .at = Point { 0.3f, 0.12f }, .width = 0.24f, .tailAt = Point { 0.576f, 0.228f } });   // a column, not a strip (w20 a)
@@ -64,7 +64,7 @@ Scene<ch1::Lap> ch1Fireplace(Ledger& L) {
             co_await kuni(Say { .text = "Как скажешь~", .at = Point { 0.3f, 0.2f }, .tailAt = Point { 0.3837f, 0.461f } });
             co_await narrate("Она не спорит. Так тоже тепло.", Point { 0.16f, 0.85f }, 0.3f);   // left: the English box lay on her knees (w20 a)
         },
-        [](ch1::LapTease) -> Scene<> {
+        [](meeting::rain::LapTease) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::rain::lap, .focus = { 0.45f, 0.5f } });
             co_await papik(Say { .text = "Это камин. Не обольщайся.", .at = Point { 0.425f, 0.1174f }, .tailAt = Point { 0.675f, 0.2625f } });
             co_await kuni(Say { .text = "И не обольщалась. А вот ты вроде как да.", .at = Point { 0.275f, 0.5f }, .tailAt = Point { 0.525f, 0.55f } });
@@ -73,7 +73,7 @@ Scene<ch1::Lap> ch1Fireplace(Ledger& L) {
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::face_red, .focus = { 0.5f, 0.45f }, .zoom = 1.4f });
             co_await papik(Say { .text = "Ноль. Ноль-ноль. Ходов.", .kind = BubbleKind::THOUGHT, .at = Point { 0.12f, 0.7f }, .width = 0.2f, .tailAt = Point { 0.5f, 0.5f } });   // left of his chin, a column: its trail, visible now, ended on his face (w17 a)
         },
-        [](ch1::LapStay) -> Scene<> {
+        [](meeting::rain::LapStay) -> Scene<> {
             panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::rain::lap, .focus = { 0.45f, 0.5f } });
             co_await narrate("Он ничего не говорит. Просто продолжает сушить волосы. Осторожно, прядь за прядью.", Point { 0.1649f, 0.2782f });
             panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::rain::purr, .focus = { 0.48f, 0.45f } });

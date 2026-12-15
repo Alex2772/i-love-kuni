@@ -23,7 +23,7 @@
 
 // ==== section: PhoneClockTest ====
 // The clock on a drawn phone agrees with the light of the picture it is drawn on (w3 H#10: «08:40» on the phone over the
-// night frame of the page before). A `screens7::phone("HH:MM", …)` belongs to the last panel picture above it; when that
+// night frame of the page before). A `screens::invitation::phone("HH:MM", …)` belongs to the last panel picture above it; when that
 // picture has `- time:` in docs/art, a clock between 06:00 and 17:59 needs a light one (morning/day), a clock between
 // 21:00 and 04:59 a dark one (evening/night). The twilight hours in between may be either. Reads the sources as text,
 // so every branch is covered.

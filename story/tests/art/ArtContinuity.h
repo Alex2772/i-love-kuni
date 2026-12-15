@@ -19,7 +19,7 @@
 //    after the cabinet (docs/art/05_beforeparty/05_one_shirt.md) has the twin unless `- hair: hidden`. The code names only the plain picture: the
 //    engine shows the twin from the cabinet's event on (story/events/KuniLook.cpp, kn::wear), so «в зеркале розовые, через
 //    страницу опять голубые» can't come back.
-//  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::KUNI_SHOWED_HER_OWN_LOOK, only at high self). Every picture of her
+//  - `<id>_conf`: her own look from «Утро» 8.1 on (Moment::KUNI_SHOWED_HER_OWN_LOOK, only on the road to 🐾). Every picture of her
 //    in the scenes after the reveal has the twin unless `- outfit: hidden`; shown the same way (`<id>_conf_pink` with both).
 //  - `- screen:` of a picture that `screen()` draws on is big enough to read the text (area >= 1.2% of the picture).
 //  - a caption that names a thing in the frame («кот на подоконнике», «с пледом», «полотенце на голове», «Куня стоит

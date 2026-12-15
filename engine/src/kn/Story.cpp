@@ -264,6 +264,8 @@ Interaction interactionHere(Gesture gesture, size_t option) {
 }
 }   // namespace detail
 
+// KAWAI!! KAWAI KAWAI
+
 InteractAwaiter interact(Gesture gesture, AStringView what, AString prompt) {
     // what was rubbed, pulled or held stays so: its last frame is the panel's art from now on
     const auto* frames = match(

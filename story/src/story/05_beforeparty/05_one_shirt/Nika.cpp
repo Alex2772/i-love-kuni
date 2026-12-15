@@ -26,7 +26,7 @@ Scene<> talkedInto(const Ledger& L) {
     float y = h;
     const float chat = sister ? 0.36f : 0.46f;
     panel({ .rect = { 0.525f, y, 0.475f, chat }, .bg = img::invitation::phone_hand, .focus = { 0.5127f, 0.4092f }, .zoom = sister ? 1.4018f : 1.3f });
-    screen(screens7::messenger("Барсук", { mine("ника зовёт в москву. на пару дней"), { "Барсук", "бля, да развейся" }, { "Барсук", "погуляй с девчонкой. москву хоть увидишь" },
+    screen(screens::invitation::messenger("Барсук", { mine("ника зовёт в москву. на пару дней"), { "Барсук", "бля, да развейся" }, { "Барсук", "погуляй с девчонкой. москву хоть увидишь" },
                                           mine("а если херня выйдет?"), { "Барсук", "ну и вернёшься. билет же туда-обратно" } }));
     sound("buzz");
     co_await sfx("вжж", Point { 0.7246f, 0.075f });
@@ -34,7 +34,7 @@ Scene<> talkedInto(const Ledger& L) {
     if (sister) {
         panel({ .rect = { 0, y, 0.525f, 0.3f }, .bg = img::invitation::phone_hand, .focus = { 0.5085f, 0.4128f }, .zoom = 1.4859f });
         // typo is intentional.
-        screen(screens7::messenger("Ирина", { { "Ирина", "дружбан твой распиздел мне. почему бы и нет? :D" }, { "Ирина", "позвонишь оттуда" }, { "Ирина", "не ссы нтчего с тобой не случится" } }));
+        screen(screens::invitation::messenger("Ирина", { { "Ирина", "дружбан твой распиздел мне. почему бы и нет? :D" }, { "Ирина", "позвонишь оттуда" }, { "Ирина", "не ссы нтчего с тобой не случится" } }));
         y += 0.3f;
     }
     panel({ .rect = { 0, y, 1, 1 - y }, .bg = img::one_shirt::nika_call_flat_serious_close, .focus = { 0.5f, 0.36f }, .zoom = 1.12f });
@@ -44,14 +44,14 @@ Scene<> talkedInto(const Ledger& L) {
 
 }   // namespace
 
-Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
+Scene<beforeparty::one_shirt::Visit> c7NikaVisit(Ledger& L) {
     using T = Thresholds;
     KN_IF(L.bonds.papikBondToNika < T::nikaVisit) {
         page();
         // not the Yara page again (full-w5-G p13/p16, both readers: the same two frames): the phone close, then him in bed.
         // After midnight: Mei's «я ж говорил» came at 23:40, 22:15 here ran the clock backwards
         panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.51f, 0.42f }, .zoom = 1.6f });
-        screen(screens7::phone("00:20", { { "Ника", "ладно, я поняла" } }));
+        screen(screens::invitation::phone("00:20", { { "Ника", "ладно, я поняла" } }));
         sound("buzz");
         co_await sfx("вжжж", Point { 0.85f, 0.12f });   // the notification heard (full-w7-G p16)
         co_await narrate("Она устала ждать, что он позовёт. Больше не пишет.");   // her name: after Mei «она» read as Mei (i1)
@@ -59,7 +59,7 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
         panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::one_shirt::papik_bed_phone_irl_gloom, .focus = { 0.5f, 0.45f } });   // no smile under it (w3 H#8); gloom on him (full-w7-G p16)
         co_await narrate("Он набирает «позвони». Стирает. «Как защита?» Стирает.", Point { 0.8f, 0.1f }, 0.3f);
         co_await papik(Say { .text = "Защиту она и без меня сдаст", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.84f }, .tailAt = Point { 0.4363f, 0.63f } });
-        co_return ch7::VisitNotOffered {};
+        co_return beforeparty::one_shirt::VisitNotOffered {};
     }
 
     music("nika_call");   // the video call, tired Nika
@@ -101,14 +101,14 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
     } else {
         co_await talkedInto(L).retouch({ .panel = 1, .rect = Rect { 0.525f, 0.22f, 0.475f, 0.78f }, .focus = Point { 0.5171f, 0.4181f }, .zoom = 1.2f }).retouch({ .panel = 2, .rect = Rect { 0, 0.22f, 0.525f, 0.78f }, .focus = Point { 0.5008f, 0.4333f }, .zoom = 1.1f });
     }
-    const auto m = co_await choose<ch7::Visit>(L, {
-        { .text = "«приеду»", .pick = ch7::VisitGo {} },
-        { .text = "«посмотрим»", .pick = ch7::VisitLater {} },
-        { .text = "«приезжай ты»", .pick = ch7::VisitInvite {} },
+    const auto m = co_await choose<beforeparty::one_shirt::Visit>(L, {
+        { .text = "«приеду»", .pick = beforeparty::one_shirt::VisitGo {} },
+        { .text = "«посмотрим»", .pick = beforeparty::one_shirt::VisitLater {} },
+        { .text = "«приезжай ты»", .pick = beforeparty::one_shirt::VisitInvite {} },
     });
 
     page();
-    if (std::holds_alternative<ch7::VisitGo>(m)) {
+    if (std::holds_alternative<beforeparty::one_shirt::VisitGo>(m)) {
         const auto warm = KN_WHY(L.bonds.papikBondToKuni >= T::kuniWarm);
         // his answer said on the call, on his own face; her joy from the laptop
         panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::invitation::papik_face2, .focus = { 0.6f, 0.4f }, .zoom = 1.2f });
@@ -125,7 +125,7 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
         page();
         // her own initiative: the packing list in the chat (X4)
         panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::invitation::phone_hand, .focus = { 0.51f, 0.42f }, .zoom = 1.5f });
-        screen(screens7::messenger("Kuni~", { { "Kuni~", "[ ] паспорт/деньги (а то уедешь без штанов)" }, { "Kuni~", "[ ] зарядка на телефон (на меня хватит?)" } }));
+        screen(screens::invitation::messenger("Kuni~", { { "Kuni~", "[ ] паспорт/деньги (а то уедешь без штанов)" }, { "Kuni~", "[ ] зарядка на телефон (на меня хватит?)" } }));
         sound("buzz");
         co_await sfx("вжж", Point { 0.825f, 0.15f });
         co_await kuni(Say { .text = "Смотри и не спорь.", .at = Point { 0.2f, 0.675f }, .width = 0.2f, .tailAt = Point { 0.35f, 0.4625f } });
@@ -133,7 +133,7 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
         // the ticket itself on the screen: ticket_phone has her on it and no ticket (wave w1 H#9). After midnight: Mei's
         // «я ж говорил» came at 23:40, 22:31 here ran the clock backwards (full-w6-H p15→p17, both)
         panel({ .rect = { 0, 0.3f, 1, 0.24f }, .bg = img::invitation::phone_hand, .focus = { 0.4987f, 0.3311f }, .zoom = 1.8284f });
-        screen(screens7::phone("00:12", { { "Билет оплачен", "Москва · сегодня 21:40 · туда-обратно" } })); screenArea({ 0.4271f, 0.1908f, 0.167f, 0.53f });
+        screen(screens::invitation::phone("00:12", { { "Билет оплачен", "Москва · сегодня 21:40 · туда-обратно" } })); screenArea({ 0.4271f, 0.1908f, 0.167f, 0.53f });
         co_await narrate("Покупает сразу, пока не передумал. Она видит.", Point { 0.84f, 0.24f }, 0.28f);   // the ticket on the same screen as her
         co_await sfx("тык", Point { 0.175f, 0.85f });   // in: it ran off the page left (layout pass 2); the finger on the button, the sound the readers missed (full-w6-H)
         co_await sfx("дзынь", Point { 0.82f, 0.84f });   // paid; «динь» is Kuni's bell only
@@ -146,7 +146,7 @@ Scene<ch7::Visit> c7NikaVisit(Ledger& L) {
         // the guest packing: the shirt for the first impression (N2); «когда живой» waits for the move (tellKuniMove)
         panel({ .rect = { 0, 0.8f, 1, 0.2f }, .bg = img::one_shirt::bag_phone, .focus = { 0.5f, 0.45f }, .zoom = 1.2f });
         co_await kuni(Say { .text = "Чёрную рубашку возьми — первое впечатление, всё такое.", .at = Point { 0.78f, 0.3f }, .width = 0.38f, .tailAt = Point { 0.5f, 0.3625f } });
-    } else if (std::holds_alternative<ch7::VisitLater>(m)) {
+    } else if (std::holds_alternative<beforeparty::one_shirt::VisitLater>(m)) {
         // her sad face for «ну да» (the whole page was one flat frame)
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::nika_call_flat_sad, .focus = { 0.4f, 0.45f } });
         co_await papik(Say { .text = "посмотрим.", .at = Point { 0.717f, 0.25f }, .tailAt = Point { 0.3742f, 0.309f } });
@@ -190,7 +190,7 @@ KN_SANDBOX(c7_nika_visit_lets_see) {
     story::Ledger L;
     L.bonds.papikBondToNika = 6;
     L.notes.add(story::Note::NIKA_COME);
-    L.apply(story::ch5::MoveLater {});
+    L.apply(story::world::care::MoveLater {});
     co_await story::c7NikaVisit(L);
 }
 

@@ -6,7 +6,7 @@
 #include "story/00_prologue/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 

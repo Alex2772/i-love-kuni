@@ -7,11 +7,11 @@ using namespace kn;
 
 namespace story {
 
-Scene<> ch1Night(const ch1::Lap& lap) {
+Scene<> ch1Night(const meeting::rain::Lap& lap) {
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::rain::armchair, .focus = { 0.5f, 0.45f } });
     music("tender");
-    if (std::holds_alternative<ch1::LapStay>(lap)) {
+    if (std::holds_alternative<meeting::rain::LapStay>(lap)) {
         co_await narrate("Она засыпает на его коленях. Он ещё долго боится пошевелиться.", Point { 0.19f, 0.19f }, 0.36f);   // wider, so the three boxes of the column no longer overlap (layout pass 1, 2)
         co_await narrate("Потом всё-таки перекладывает её в кресло. Она не просыпается.", Point { 0.19f, 0.585f }, 0.36f);   // lower: it touched the caption above (layout pass 2)
     } else {
@@ -36,5 +36,5 @@ Scene<> ch1Night(const ch1::Lap& lap) {
 
 }   // namespace story
 
-KN_SANDBOX(ch1_night) { co_await story::ch1Night(story::ch1::LapStay {}); }
+KN_SANDBOX(ch1_night) { co_await story::ch1Night(story::meeting::rain::LapStay {}); }
 // Kuni was here 😸

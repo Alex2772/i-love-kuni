@@ -12,11 +12,11 @@
 
 using namespace kn;
 using namespace std::chrono_literals;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
-Scene<ch4::Airbrush> ch4Morning(Ledger& L) {
+Scene<world::workshop::Airbrush> ch4Morning(Ledger& L) {
     music("daily");
     page(Transition::FADE);   // the next morning
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::chats::breakfast, .focus = { 0.6f, 0.45f } });
@@ -25,13 +25,13 @@ Scene<ch4::Airbrush> ch4Morning(Ledger& L) {
     panel({ .rect = { 0, 0.38f, 1, 0.3f }, .bg = img::list::papik_kitchen, .focus = { 0.5f, 0.35f } });
     co_await narrate("Вчера он сам сказал «завтра».", Point { 0.83f, 0.3f }, 0.28f);
 
-    auto airbrush = co_await pick<ch4::Airbrush>(L, {
+    auto airbrush = co_await pick<world::workshop::Airbrush>(L, {
         // the biggest fork of the game, said on the buttons: home cuts the workshop, Yara and her ending out (reports/choices_audit.md #27)
-        { .text = "«да, собираемся, выходим»", .pick = ch4::AirbrushGo {}, },
-        { .text = "«да нее, дома остаёмся»", .pick = ch4::AirbrushStay {}, },
+        { .text = "«да, собираемся, выходим»", .pick = world::workshop::AirbrushGo {}, },
+        { .text = "«да нее, дома остаёмся»", .pick = world::workshop::AirbrushStay {}, },
     });
     // his pick said out loud, in his frame, left of and under the caption
-    const bool go = std::holds_alternative<ch4::AirbrushGo>(airbrush);
+    const bool go = std::holds_alternative<world::workshop::AirbrushGo>(airbrush);
     co_await papik(Say { .text = go ? "Да, собираемся, выходим." : "Да нее, дома остаёмся.", .at = Point { 0.18f, 0.6f }, .width = 0.26f, .tailAt = Point { 0.42f, 0.38f } });
 
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::chats::breakfast, .focus = { 0.64f, 0.35f }, .zoom = 1.8f });
@@ -40,7 +40,7 @@ Scene<ch4::Airbrush> ch4Morning(Ledger& L) {
         co_return airbrush;
     }
     co_await kuni(Say { .text = "о, чудо! шевели булками, а то Ира опять напишет, что ты всё просрёшь", .at = Point { 0.2f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.35f } });
-    if (std::holds_alternative<ch4::DoubtStay>(co_await ch4Doubt(L))) co_return ch4::AirbrushStay {};   // he gave in: a day at home
+    if (std::holds_alternative<world::workshop::DoubtStay>(co_await ch4Doubt(L))) co_return world::workshop::AirbrushStay {};   // he gave in: a day at home
     co_return co_await ch4Door(L);
 }
 
@@ -48,7 +48,7 @@ Scene<ch4::Airbrush> ch4Morning(Ledger& L) {
 /// him out of it. The page was drawn whole, as one picture (art/base/02_world/02_workshop/doubt_page, author 2026-11-25), and is cut into
 /// its four panels on the same grid: sits with a sock (top), his face (right), tips over backwards (left), lies flat
 /// (bottom). What «лень» says is his own thought (a cloud, no tail: it has no mouth); his answers to it are whispered.
-Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
+Scene<world::workshop::Doubt> ch4Doubt(Ledger& L) {
     music("doubt");   // his doubt: low, measured, no tune; only while «лень» wakes up, the next page is the morning again
     // «лень» wakes up: the page is one picture with its own frames (horror ink, «лень» a black mass with eyes), the
     // author's layout: the boxes only, no panel grid of ours
@@ -82,11 +82,11 @@ Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
     co_await laziness(Say { .text = "вот. умничка.", .kind = BubbleKind::THOUGHT, .at = Point { 0.475f, 0.2f }, .width = 0.14f, .noTail = true });
     co_await papik(Say { .text = "Ира ж сожрёт. И Куня ржать будет.", .kind = BubbleKind::WHISPER, .at = Point { 0.175f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.3875f, 0.5625f } });
 
-    auto doubt = co_await pick<ch4::Doubt>(L, {
-        { .text = "всё-таки еду", .pick = ch4::DoubtGo {} },
-        { .text = "всё-таки остаюсь дома", .pick = ch4::DoubtStay {} },
+    auto doubt = co_await pick<world::workshop::Doubt>(L, {
+        { .text = "всё-таки еду", .pick = world::workshop::DoubtGo {} },
+        { .text = "всё-таки остаюсь дома", .pick = world::workshop::DoubtStay {} },
     });
-    if (std::holds_alternative<ch4::DoubtStay>(doubt)) {
+    if (std::holds_alternative<world::workshop::DoubtStay>(doubt)) {
         // he gave in: still flat on the bed he gives «лень» its answer, then goes down to the hall and tells Kuni, who
         // waits at the front door (she can't know it otherwise), and she takes it with a stony face
         page();
@@ -103,11 +103,11 @@ Scene<ch4::Doubt> ch4Doubt(Ledger& L) {
 
 /// 6.0б «Сборы»: «да, собираемся, выходим» said, and at the front door he wants to stay home more than anything. Not
 /// told in pictures: played. «лень» stands between him and the door (a clicker, kn::clicker), and the player either
-/// beats him down within a minute, and is the stronger for it (ch4::LazinessBeaten, story::Strength, shown in the fight),
-/// or presses «…а, ну его» (or is too slow: he swings, smash, black) and the day is at home after all (ch4::LazinessWon,
+/// beats him down within a minute, and is the stronger for it (world::workshop::LazinessBeaten, story::Strength, shown in the fight),
+/// or presses «…а, ну его» (or is too slow: he swings, smash, black) and the day is at home after all (world::workshop::LazinessWon,
 /// AirbrushStay). Author 2026-11-24.
 /// Kuni's lines are the real Kuni's (ask_plot_coauthor_kuni, 2026-11-24).
-Scene<ch4::Airbrush> ch4Door(Ledger& L) {
+Scene<world::workshop::Airbrush> ch4Door(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::workshop::clicker_hall, .focus = { 0.4f, 0.5f } });
     co_await narrate("Прихожая. Кроссовки уже на нём.", Point { 0.85f, 0.1292f }, 0.275f);
@@ -127,7 +127,7 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
         .hero = { .image = img::workshop::clicker_papik, .hitLeft = img::workshop::clicker_papik_punch_left, .hitRight = img::workshop::clicker_papik_punch_right },
         .witness = { .image = img::workshop::clicker_kuni },
         .name = "лень",
-        .stats = ch4::LAZINESS,
+        .stats = world::workshop::LAZINESS,
         .damage = float(L.strength),
         .giveUp = "…а, ну его",
         .beaten = "повержена!",
@@ -147,21 +147,21 @@ Scene<ch4::Airbrush> ch4Door(Ledger& L) {
 
     page();
     if (fight == clicks::Outcome::WON) {
-        L.apply(ch4::LazinessBeaten {});
+        L.apply(world::workshop::LazinessBeaten {});
         // the hall again, as before the fight: the middle of it is empty now, and he goes to the door
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::workshop::clicker_hall, .focus = { 0.4f, 0.5f }, .ignoreValidationErrors = true });   // he walks to the door: the art shows it
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::hall_door_kuni, .focus = { 0.6f, 0.4f } });
         co_await kuni(Say { .text = "молодец. я в тебя верила.", .at = Point { 0.25f, 0.2f }, .width = 0.26f, .tailAt = Point { 0.4605f, 0.3052f } });
         co_await kuni(Say { .text = "не заставляй меня сомневаться в тебе.", .at = Point { 0.2f, 0.6f }, .join = true, .width = 0.26f, .tailAt = Point { 0.25f, 0.15f } });
-        co_return ch4::AirbrushGo {};
+        co_return world::workshop::AirbrushGo {};
     }
-    L.apply(ch4::LazinessWon {});
+    L.apply(world::workshop::LazinessWon {});
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::workshop::clicker_hall, .focus = { 0.4f, 0.5f } });
     co_await papik(Say { .text = "Не. Не сегодня.", .at = Point { 0.4f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.25f, 0.375f } });
     co_await narrate("Он снимает кроссовки.", Point { 0.3f, 0.9f }, 0.28f);   // over his back, under his words
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::hall_door_kuni_stone, .focus = { 0.6f, 0.4f } });
     co_await kuni(Say { .text = "пизда рулю.", .at = Point { 0.375f, 0.3f }, .width = 0.2f, .tailAt = Point { 0.4469f, 0.4218f } });
-    co_return ch4::AirbrushStay {};
+    co_return world::workshop::AirbrushStay {};
 }
 
 /// AirbrushStay: the Saturday at home, in the order of its light: his coffee and her comments in the morning kitchen,
@@ -202,7 +202,7 @@ Scene<> ch4HomeDay() {
 
 KN_SANDBOX(ch4_morning) {
     story::Ledger L;
-    if (std::holds_alternative<story::ch4::AirbrushStay>(co_await story::ch4Morning(L))) co_await story::ch4HomeDay();
+    if (std::holds_alternative<story::world::workshop::AirbrushStay>(co_await story::ch4Morning(L))) co_await story::ch4HomeDay();
 }
 
 /// The bedroom page alone: «лень» talks him out of the trip.
@@ -214,7 +214,7 @@ KN_SANDBOX(ch4_doubt) {
 /// The front door and the clicker «лень» alone, at full strength.
 KN_SANDBOX(ch4_door) {
     story::Ledger L;
-    if (std::holds_alternative<story::ch4::AirbrushStay>(co_await story::ch4Door(L))) co_await story::ch4HomeDay();
+    if (std::holds_alternative<story::world::workshop::AirbrushStay>(co_await story::ch4Door(L))) co_await story::ch4HomeDay();
 }
 
 /// The day at home without the morning's choice (AirbrushStay).

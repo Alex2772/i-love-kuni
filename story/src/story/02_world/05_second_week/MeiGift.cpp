@@ -1,4 +1,4 @@
-// 5.11а «Посылка от Мэй» (chapter 8, only if Ch4Result.meiCalled): a parcel «от Мэй», her favourite perfume. She gives
+// 5.11а «Посылка от Мэй» (chapter 8, only if story::world::wedding::Result.meiCalled): a parcel «от Мэй», her favourite perfume. She gives
 // before she asks, as a real scam does (author 2026-12-01: she must invest in the victim first, a small man's gift, not a
 // plush bear). The thing stays in the house: Mei stops being a notification, and the bottle is still on the shelf in ch7
 // after «пользователь не найден». Kuni smells it from the door: jealous, she says nothing about Mei (the real Kuni's own
@@ -10,7 +10,7 @@
 #include "story/02_world/05_second_week/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 

@@ -23,6 +23,7 @@ constexpr bool kuniDies(EndingId id) {
             return true;
         case EndingId::ONE_PERCENT:
         case EndingId::BABY:
+        case EndingId::FAR:
         case EndingId::JUMP_NIKA:
         case EndingId::JUMP_YARA:
         case EndingId::PAW:

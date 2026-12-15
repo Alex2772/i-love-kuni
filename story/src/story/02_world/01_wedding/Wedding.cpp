@@ -57,11 +57,11 @@ Scene<> dodge() {
 
 }   // namespace
 
-AStringView quoteOf(const Ch3Result& ch3, const ch4::Mei& mei) {
+AStringView quoteOf(const meeting::chats::Result& ch3, const world::wedding::Mei& mei) {
     if (ch3.meiBlocked()) return "«спокойной ночи)». со скобочкой.";
     return match(mei,
-                 [](ch4::MeiVideo) { return AStringView("«ой. ты настоящий»."); },
-                 [](ch4::MeiVoice) { return AStringView("«ты смеёшься как человек»."); },
+                 [](world::wedding::MeiVideo) { return AStringView("«ой. ты настоящий»."); },
+                 [](world::wedding::MeiVoice) { return AStringView("«ты смеёшься как человек»."); },
                  [](const auto&) { return AStringView("«хочу услышать твой голос»."); });
 }
 
@@ -73,7 +73,7 @@ Scene<> gymJab(Ledger& L, bool phone) {
     page();   // the turn reveals her: the last frame before it was him with the phone
     panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::wedding::kuni_jab_lean, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "почему если ты сидишь за компом, ты выглядишь как качок?", .at = Point { 0.8657f, 0.55f }, .width = 0.25f, .tailAt = Point { 0.7125f, 0.375f } });   // on the curtain right of her face
-    L.apply(ch4::HomeGymClaim {});   // → Gym.cpp wednesdayHome: «О, наконец-то решил найти ту самую домашнюю качалку?»
+    L.apply(world::wedding::HomeGymClaim {});   // → Gym.cpp wednesdayHome: «О, наконец-то решил найти ту самую домашнюю качалку?»
     co_await papik(Say { .text = "у меня дома качалка.", .at = Point { 0.16f, 0.36f }, .width = 0.2f, .tailAt = Point { 0.35f, 0.4f } });   // on the wall over the fireplace, lower and left of her question
     // the pause is a frame: she looks for the gym, he waits
     panel({ .rect = { 0, 0.38f, 1, 0.17f }, .bg = img::wedding::kuni_looks_around, .focus = { 0.6f, 0.28f }, .zoom = 1.5f, .ignoreValidationErrors = true });
@@ -111,12 +111,13 @@ Scene<> jab(Ledger& L) {
     sound("tea_pour");
 }
 
-Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Result& inv2, const ch4::Mei& mei) {
+Scene<world::wedding::OnlyOption> ch4Wedding(Ledger& L, const meeting::chats::Result& ch3, const meeting::interlude2::Result& inv2,
+                                             const world::wedding::Mei& mei) {
     music("daily");
     if (ch3.meiBlocked() && ch3.noNika()) {
         // nobody to smile at in the phone: no jealousy scene, only her first jab (its «у меня дома качалка» comes back at the gym)
         co_await gymJab(L, false);
-        co_return ch4::OnlyDodge {};
+        co_return world::wedding::OnlyDodge {};
     }
     co_await jab(L);
     page();
@@ -134,7 +135,7 @@ Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Res
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::wedding::kuni_reads, .focus = { 0.5f, 0.45f } });
     // he is on the right, so he speaks first (reading order); she answers from the left
-    const bool called = std::holds_alternative<ch4::MeiVideo>(mei) || std::holds_alternative<ch4::MeiVoice>(mei);   // no call = she was not offered, or he put it off («потом»): only a correspondence
+    const bool called = std::holds_alternative<world::wedding::MeiVideo>(mei) || std::holds_alternative<world::wedding::MeiVoice>(mei);   // no call = she was not offered, or he put it off («потом»): only a correspondence
     co_await papik(Say { .text = called ? "Это Мэй. Из Сингапура." : ch3.meiBlocked() ? "Это Ника. Просто переписка." : "Это… просто переписка.",
                          .at = Point { 0.9f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.7f, 0.45f } });
     co_await kuni(Say { .text = inv2.sawNikaChat() && !ch3.meiBlocked() ? "я думала, у вас с Никой уже свадьба. а это кто, вторая жена?"
@@ -145,8 +146,8 @@ Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Res
     // she quotes word for word what Mei said or wrote on this route (Story.KuniQuotesMeiWordForWord);
     // without Mei (silenced in ch3) the chat on his phone is Nika's: she quotes Nika, not Singapore
     co_await kuni(Say { .text = AString(quoteOf(ch3, mei)) + " ага.", .at = Point { 0.17f, 0.2f }, .width = 0.28f, .tailAt = Point { 0.38f, 0.6f } });   // on the fireplace left of her
-    co_await nameBeat(L, std::holds_alternative<ch4::MeiVideo>(mei) ? "■■■■, ты у нас теперь «настоящий». поздравляю."
-                         : std::holds_alternative<ch4::MeiVoice>(mei) ? "■■■■, ты у нас теперь смеёшься «как человек». поздравляю."
+    co_await nameBeat(L, std::holds_alternative<world::wedding::MeiVideo>(mei) ? "■■■■, ты у нас теперь «настоящий». поздравляю."
+                         : std::holds_alternative<world::wedding::MeiVoice>(mei) ? "■■■■, ты у нас теперь смеёшься «как человек». поздравляю."
                                                                       : "■■■■, твой голос теперь хотят «услышать». поздравляю.",
                       { .her = Point { 0.17f, 0.72f }, .reply = Point { 0.72f, 0.3f }, .answer = Point { 0.3f, 0.16f },
                         .replyTail = Point { 0.42f, 0.55f }, .herWidth = 0.28f, .replyWidth = 0.5f, .answerWidth = 0.5f,
@@ -157,18 +158,18 @@ Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Res
                         .answerFace = PanelArgs { .rect = { 0, 0.63f, 0.45f, 0.37f }, .bg = img::wedding::kuni_reads_vein, .focus = { 0.36f, 0.3f }, .zoom = 1.7f } });
     co_await kuni(Say { .text = "значит, я у тебя единственная из твоего города?", .at = Point { 0.32f, 0.8f }, .join = true, .width = 0.6f, .tailAt = Point { 0.3f, 0.16f } });
 
-    auto only = co_await pick<ch4::OnlyOption>(L, {
-        { .text = "«Да.»", .pick = ch4::OnlyYes {} },
-        { .text = "«Да. …к сожалению.»", .pick = ch4::OnlySadly {} },
-        { .text = "«Нет, ещё есть Ника»", .pick = ch4::OnlyNika {}, .visible = !ch3.noNika() },
-        { .text = "«Чай остыл»", .pick = ch4::OnlyDodge {} },
+    auto only = co_await pick<world::wedding::OnlyOption>(L, {
+        { .text = "«Да.»", .pick = world::wedding::OnlyYes {} },
+        { .text = "«Да. …к сожалению.»", .pick = world::wedding::OnlySadly {} },
+        { .text = "«Нет, ещё есть Ника»", .pick = world::wedding::OnlyNika {}, .visible = !ch3.noNika() },
+        { .text = "«Чай остыл»", .pick = world::wedding::OnlyDodge {} },
     });
     page();
     co_await match(only,
-                   [](ch4::OnlyYes) { return yes(); },
-                   [&](ch4::OnlySadly) { return sadly(ch3.meiBlocked()); },
-                   [](ch4::OnlyNika) { return nikaToo(); },
-                   [](ch4::OnlyDodge) { return dodge(); });
+                   [](world::wedding::OnlyYes) { return yes(); },
+                   [&](world::wedding::OnlySadly) { return sadly(ch3.meiBlocked()); },
+                   [](world::wedding::OnlyNika) { return nikaToo(); },
+                   [](world::wedding::OnlyDodge) { return dodge(); });
     co_return only;
 }
 
@@ -176,21 +177,22 @@ Scene<ch4::OnlyOption> ch4Wedding(Ledger& L, const Ch3Result& ch3, const Inv2Res
 
 KN_SANDBOX(ch4_wedding_no_mei) {
     story::Ledger L;
-    story::Ch3Result ch3;
-    ch3.mei = story::ch3::MeiSilence {};
-    co_await story::ch4Wedding(L, ch3, story::Inv2Result {}, story::ch4::Mei { story::ch4::MeiNotOffered {} });
+    story::meeting::chats::Result ch3;
+    ch3.mei = story::meeting::chats::MeiSilence {};
+    co_await story::ch4Wedding(L, ch3, story::meeting::interlude2::Result {}, story::world::wedding::Mei { story::world::wedding::MeiNotOffered {} });
 }
 
 KN_SANDBOX(ch4_wedding) {
     story::Ledger L;
-    co_await story::ch4Wedding(L, story::Ch3Result {}, story::Inv2Result {}, story::ch4::Mei { story::ch4::MeiVideo {} });
+    co_await story::ch4Wedding(L, story::meeting::chats::Result {}, story::meeting::interlude2::Result {},
+                               story::world::wedding::Mei { story::world::wedding::MeiVideo {} });
 }
 
 // the quiet road: Mei silenced and no Nika, only the first page of «Подкол» (its «у меня дома качалка» comes back at the gym)
 KN_SANDBOX(ch4_wedding_quiet) {
     story::Ledger L;
-    story::Ch3Result ch3;
-    ch3.mei = story::ch3::MeiSilence {};
-    ch3.nika = story::ch3::NikaNone {};
-    co_await story::ch4Wedding(L, ch3, story::Inv2Result {}, story::ch4::Mei { story::ch4::MeiNotOffered {} });
+    story::meeting::chats::Result ch3;
+    ch3.mei = story::meeting::chats::MeiSilence {};
+    ch3.nika = story::meeting::chats::NikaNone {};
+    co_await story::ch4Wedding(L, ch3, story::meeting::interlude2::Result {}, story::world::wedding::Mei { story::world::wedding::MeiNotOffered {} });
 }

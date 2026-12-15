@@ -284,7 +284,7 @@ Scene<> later() {
 
 }   // namespace
 
-Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
+Scene<world::second_week::NikaWatch> ch5NikaWatch(Ledger& L) {
     music("nika_call");   // «смотрим вместе» on a call
     page(Transition::FADE);   // time passes (w14: through the black)
     // all of her, not a head on the screen (wave 3 D: pp. 33–38 were one head): cross-legged on the dorm bed, dinner from
@@ -300,16 +300,16 @@ Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
     screenArea({ 0.341f, 0.148f, 0.452f, 0.723f });   // the part of the screen the panel shows: its right edge is cropped with the art
     co_await papik(Say { .text = "нужно предложить ей мой любимый канал", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.8f }, .width = 0.26f, .tailAt = Point { 0.1625f, 0.55f } });   // by his head, left of the screen, the dots to it
 
-    auto watch = co_await choose<ch5::NikaWatch>(L, {
+    auto watch = co_await choose<world::second_week::NikaWatch>(L, {
         // the videos, as written on the screen above, not the channels; no «»: he clicks, he does not say it
-        { .text = "ТОП ФЕЙЛОВ НЕДЕЛИ (мужик с ведром)", .pick = ch5::WatchHundred {} },
-        { .text = "ем еду из бункера", .pick = ch5::WatchBlaster {} },
-        { .text = "ЧЕМОДАННЫЕ АНИМАТРОНИКИ", .pick = ch5::WatchHorror {} },
+        { .text = "ТОП ФЕЙЛОВ НЕДЕЛИ (мужик с ведром)", .pick = world::second_week::WatchHundred {} },
+        { .text = "ем еду из бункера", .pick = world::second_week::WatchBlaster {} },
+        { .text = "ЧЕМОДАННЫЕ АНИМАТРОНИКИ", .pick = world::second_week::WatchHorror {} },
     });
     page();
     // her face follows the video: unimpressed by Vanya, teasing him over the scream; «+100400» is four pages of its own
-    co_await match(watch, [](ch5::WatchHundred) { return hundred(); }, [](ch5::WatchBlaster) { return blaster(); },
-                   [](ch5::WatchHorror) { return horror(); });
+    co_await match(watch, [](world::second_week::WatchHundred) { return hundred(); }, [](world::second_week::WatchBlaster) { return blaster(); },
+                   [](world::second_week::WatchHorror) { return horror(); });
 
     page();
     panel({ .rect = { 0.45f, 0, 0.55f, 0.4f }, .bg = img::second_week::laptop_night, .focus = { 0.4f, 0.45f }, .zoom = 1.4f });
@@ -318,24 +318,24 @@ Scene<ch5::NikaWatch> ch5NikaWatch(Ledger& L) {
     // the dorm frame: her face up top, the long request over her knees, not over her mouth (wave 3 D)
     panel({ .rect = { 0, 0, 0.45f, 0.4f }, .bg = img::care::nika_dorm, .focus = { 0.57f, 0.4f } });
     co_await nika(Say { .text = "слушай. у меня просьба. я диплом тащу уже полгода, а показать некому. хочешь?", .at = Point { 0.5f, 0.72f }, .width = 0.9f, .tailAt = Point { 0.5375f, 0.425f } });
-    auto diploma = co_await choose<ch5::NikaDiploma>(L, {
-        { .text = "«Покажи»", .pick = ch5::DiplomaLook {} },
-        { .text = "«Давай завтра»", .pick = ch5::DiplomaLater {} },
+    auto diploma = co_await choose<world::second_week::NikaDiploma>(L, {
+        { .text = "«Покажи»", .pick = world::second_week::DiplomaLook {} },
+        { .text = "«Давай завтра»", .pick = world::second_week::DiplomaLater {} },
     });
     hisFrame();
-    co_await match(diploma, [](ch5::DiplomaLook) { return look(); }, [](ch5::DiplomaLater) { return later(); });
+    co_await match(diploma, [](world::second_week::DiplomaLook) { return look(); }, [](world::second_week::DiplomaLater) { return later(); });
 
     // «а я пикми?» (author 2026-11-30): two buttons and he says the word; his question either way; her answer is the hair
     // she twirls, not a caption
     page();
     panel({ .rect = { 0, 0, 1, 0.48f }, .bg = img::care::nika_call, .focus = { 0.5f, 0.45f } });
     co_await nika(Say { .text = "слушай, а я пикми?", .at = Point { 0.85f, 0.18f }, .width = 0.24f, .tailAt = Point { 0.64f, 0.4f } });
-    const auto pickMe = co_await choose<ch5::PickMe>(L, {
-        { .text = "«Да»", .pick = ch5::PickMeYes {} },
-        { .text = "«Нет»", .pick = ch5::PickMeNo {} },
+    const auto pickMe = co_await choose<world::second_week::PickMe>(L, {
+        { .text = "«Да»", .pick = world::second_week::PickMeYes {} },
+        { .text = "«Нет»", .pick = world::second_week::PickMeNo {} },
     });
     // his voice from his side of the call: off the left edge, under her question
-    co_await papik(Say { .text = std::holds_alternative<ch5::PickMeYes>(pickMe) ? "Да." : "Нет.", .at = Point { 0.14f, 0.5f }, .tailAt = Point { -0.05f, 0.5f } });
+    co_await papik(Say { .text = std::holds_alternative<world::second_week::PickMeYes>(pickMe) ? "Да." : "Нет.", .at = Point { 0.14f, 0.5f }, .tailAt = Point { -0.05f, 0.5f } });
     co_await papik(Say { .text = "А почему ты спрашиваешь?", .at = Point { 0.17f, 0.8f }, .join = true, .width = 0.32f, .tailAt = Point { 0.14f, 0.5f } });
     panel({ .rect = { 0, 0.48f, 1, 0.52f }, .bg = img::second_week::nika_call_twirl, .focus = { 0.5f, 0.45f } });
     co_await nika(Say { .text = "да просто… не знаю", .at = Point { 0.84f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.64f, 0.42f } });

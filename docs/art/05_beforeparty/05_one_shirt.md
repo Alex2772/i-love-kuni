@@ -287,19 +287,19 @@ After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::K
 ## full-w7-G
 
 ### papik_bed_phone_irl_gloom_oldphone
-Прежняя `papik_bed_phone_irl_gloom` (файл в `art/base/05_beforeparty/05_one_shirt/`): телефон не по канону (одна круглая камера в углу (7/8/SE)); база правки телефона (автор, 2026-11-22).
+Прежняя `papik_bed_phone_irl_gloom` (файл в `art/base/05_beforeparty/05_one_shirt/`): телефон не по канону (одна круглая камера в углу (7/8/SE)); база правки телефона (автор, 2026-11-22). С 2026-12-14 мрачный кадр правится от перерисованного `papik_bed_phone_irl`: эта старая картинка — история, ничего не делается из неё.
 - gen: edit 05_beforeparty/10_not_two_days/papik_bed_phone_irl
 - prompt: {EDIT_STYLE} Add a manga gloom effect on the young man lying in bed ONLY: dense dark vertical hatching lines hanging down from the top over his forehead and eyes, a faint dark scribbled cloud of hatching above his head. Keep exactly as they are: his face and tired eyes, his hair, exactly two arms, the phone in his hand, the bracelet and the watch, the pillow, the blanket, the night light, the composition. {HANDS} {NOTEXT} {IPHONE}
 - frozen: the old picture with the wrong phone body, kept as the base of the phone edit (author 2026-11-22)
 
 ### papik_bed_phone_irl_gloom
-Nika: «ладно, я поняла» — he types and erases; readers wanted the gloom on him (reader review full-w7-G p16).
-- gen: edit papik_bed_phone_irl_gloom_oldphone
+Nika: «ладно, я поняла» — he types and erases; readers wanted the gloom on him (reader review full-w7-G p16). Remade 2026-12-14 from the redrawn `05_beforeparty/10_not_two_days/papik_bed_phone_irl` (no window, two arms): the gloom hatching on him only; the phone is the iPhone 15 Pro of that picture, nothing left to fix.
+- gen: edit 05_beforeparty/10_not_two_days/papik_bed_phone_irl
 - refs: docs/props/iphone/iphone-back.webp
-- prompt: {EDIT_STYLE} Change ONLY the smartphone he holds up above his face: redraw it as a modern iPhone 15 Pro ({IPHONE}). Its back faces us: a flat titanium back with a square camera bump in its upper corner holding exactly THREE round lenses in a triangle and a small flash, no logo, like the phone in the second image. The same size, the same place, the same angle and the same colour as the old phone. Keep EVERYTHING else exactly as it is: his face, the gloom lines, his hair, tank top, chain, bracelet, watch and hands, the pillow, the bed, the dark room, the light and the framing. Exactly one such phone. No text, no letters.
+- prompt: {EDIT_STYLE} Add a manga gloom effect on the young man lying in bed ONLY: dense dark vertical hatching lines hanging down from the top over his forehead and eyes, a faint dark scribbled cloud of hatching above his head. Keep exactly as they are: his face and tired eyes, his hair, exactly two arms, the phone in his hand (the iPhone 15 Pro back of the second image stays as it is), the bracelet and the watch, the pillow, the blanket, the dark headboard and the plain wall with no window, the night light, the composition. {HANDS} {NOTEXT} {IPHONE}
 - world: irl
-- avoid: 0.02 0.02 0.40 0.30
-- papik: 0.50 0.55
+- avoid: 0.40 0.21 0.22 0.42; 0.28 0.09 0.26 0.32
+- papik: 0.50 0.50
 - time: night
 
 ## full-w8-I2

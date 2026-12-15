@@ -5,7 +5,7 @@
 //   no Friday, no Irina's «это тебя Яра так учит?» (08_hood/Hood.cpp), no fate in the epilogue.
 // - Nika: after her «ладно, я поняла» (05_beforeparty/05_one_shirt/Nika.cpp, no «приезжай») she does not write or speak
 //   again; what became of her he learns from her stories (99_endings/Epilogues.cpp).
-// - A cold Yara (owner, 2026-12-06): they talked at the workshop, but papikBondToYara < Thresholds::yaraCall (ch7::YaraQuiet,
+// - A cold Yara (owner, 2026-12-06): they talked at the workshop, but papikBondToYara < Thresholds::yaraCall (beforeparty::yara_garage::YaraQuiet,
 //   !yaraCalls). She has no reason to write to him and he none to write to her: no garage call in chapter 11, no gym offer,
 //   no Friday «позвать Яру», no Remember. From chapter 11 on she neither speaks nor writes; she may be named only in the
 //   neutral mentions of QUIET_MENTIONS (deeds that did happen: the paint shop lesson of chapter 7, his talk to her).
@@ -82,7 +82,7 @@ kn::ExploreCheck yaraGone() {
     };
 }
 
-/// The roads of a cold Yara (ch7::YaraQuiet: talked at the workshop, the bond below yaraCall), from chapter 11 on.
+/// The roads of a cold Yara (beforeparty::yara_garage::YaraQuiet: talked at the workshop, the bond below yaraCall), from chapter 11 on.
 constexpr std::array COLD_YARA_ROADS = { "route_yara_quiet", "route_jump_nika_workshop", "c7_friday_yara_quiet" };
 
 bool coldYaraRoad(const AString& entry) {

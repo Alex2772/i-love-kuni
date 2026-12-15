@@ -5,6 +5,8 @@
 #include <kn/Director.h>
 #include <kn/Registry.h>
 #include <story/05_beforeparty/01_invitation/Scenes.h>
+#include <story/06_finale/03_morning/Images.h>
+#include <story/05_beforeparty/01_invitation/Parts.h>
 #include <story/Entry.h>
 
 #include "infra/SharedWalk.h"
@@ -16,20 +18,20 @@
 
 // ==== section: SkullEpilogueTest ====
 // 💀 epilogue «rm -rf kuni» (docs/chapters/09-epilogues.md): the reader must see WHY it ended and what he felt. Every variant is
-// reachable and prints its own marker; for the causes where he doesn't know she is gone there is no rm -rf at all.
+// reachable and prints its own marker. One cause, the crisis: after it she never dies (Endings.KuniDiesOnlyInTheCrisis).
 namespace skull_epilogue {
 
 namespace {
 
 /// Everything the reader gets to see during the epilogue: bubbles and the lines on the screens.
-kn::Scene<> runSkull(story::Ledger L, story::SkullCause cause) {   // by value: lives in the coroutine frame
+kn::Scene<> runSkull(story::Ledger L) {   // by value: lives in the coroutine frame
     L.apply(story::KuniDied {});   // decided before the epilogue, as on the way to it (events/KuniDies.cpp)
-    co_await story::epilogueSkull(L, cause);
+    co_await story::epilogueSkull(L);
 }
 
-std::set<AString> seen(const story::Ledger& L, story::SkullCause cause) {
+std::set<AString> seen(const story::Ledger& L) {
     std::set<AString> out;
-    auto entry = [L, cause]() -> kn::Scene<> { return runSkull(L, cause); };
+    auto entry = [L]() -> kn::Scene<> { return runSkull(L); };
     kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
         for (const auto& p : d.page().panels) {
             for (const auto& b : p.bubbles) out.insert(b.text);
@@ -61,14 +63,12 @@ story::Ledger ledger(int kuni, int daughter) {
 }   // namespace
 
 TEST(SkullEpilogue, LoveAndDaughterSayBoth) {
-    for (auto cause : { story::SkullCause::INSTRUMENT, story::SkullCause::SELF_LOW }) {
-        auto s = seen(ledger(story::Thresholds::skullGriefKuni, story::Thresholds::skullGriefDaughter), cause);
-        EXPECT_TRUE(has(s, "rm -rfv kuni"));
-        EXPECT_TRUE(has(s, "спи спокойно, моя крашесса"));
-        EXPECT_TRUE(has(s, "прости, дочь"));
-        EXPECT_TRUE(has(s, "No such file or directory")) << "she dies for real, nothing survives";
-        EXPECT_TRUE(has(s, "рыдает")) << "high love: he sobs";
-    }
+    auto s = seen(ledger(story::Thresholds::skullGriefKuni, story::Thresholds::skullGriefDaughter));
+    EXPECT_TRUE(has(s, "rm -rfv kuni"));
+    EXPECT_TRUE(has(s, "спи спокойно, моя крашесса"));
+    EXPECT_TRUE(has(s, "прости, дочь"));
+    EXPECT_TRUE(has(s, "No such file or directory")) << "she dies for real, nothing survives";
+    EXPECT_TRUE(has(s, "рыдает")) << "high love: he sobs";
 }
 
 /// He watches her go (author 2026-11-14: «спи спокойно» and on the next panel the tears, the drama was lost): rm -v names
@@ -77,7 +77,7 @@ TEST(SkullEpilogue, HeWatchesHerFilesGo) {
     for (int kuni : { 0, story::Thresholds::skullGriefKuni }) {
         auto L = ledger(kuni, 0);
         L.diary.add(story::Diary::NAME);
-        auto s = seen(L, story::SkullCause::INSTRUMENT);
+        auto s = seen(L);
         EXPECT_TRUE(has(s, "removed 'kuni/memory/meow.md'"));
         EXPECT_TRUE(has(s, "removed 'kuni/persona.md'"));
         EXPECT_FALSE(has(s, "убивать некого")) << "the conclusion before the deletion took the drama away";
@@ -90,7 +90,7 @@ TEST(SkullEpilogue, HeWatchesHerFilesGo) {
 TEST(SkullEpilogue, FarewellComesWhenNothingIsLeft) {
     std::vector<AString> order;
     auto L = ledger(story::Thresholds::skullGriefKuni, story::Thresholds::skullGriefDaughter);
-    auto entry = [L]() -> kn::Scene<> { return runSkull(L, story::SkullCause::INSTRUMENT); };
+    auto entry = [L]() -> kn::Scene<> { return runSkull(L); };
     kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
         for (const auto& p : d.page().panels) {
             for (const auto& b : p.bubbles) order.push_back(b.text);
@@ -108,13 +108,13 @@ TEST(SkullEpilogue, FarewellComesWhenNothingIsLeft) {
 }
 
 TEST(SkullEpilogue, OnlyLove) {
-    auto s = seen(ledger(story::Thresholds::skullGriefKuni, 0), story::SkullCause::INSTRUMENT);
+    auto s = seen(ledger(story::Thresholds::skullGriefKuni, 0));
     EXPECT_TRUE(has(s, "спи спокойно, моя крашесса"));
     EXPECT_FALSE(has(s, "прости, дочь"));
 }
 
 TEST(SkullEpilogue, OnlyDaughter) {
-    auto s = seen(ledger(0, story::Thresholds::skullGriefDaughter), story::SkullCause::SELF_LOW);
+    auto s = seen(ledger(0, story::Thresholds::skullGriefDaughter));
     EXPECT_TRUE(has(s, "прости, дочь"));
     EXPECT_FALSE(has(s, "крашесса"));
     EXPECT_FALSE(has(s, "рыдает"));
@@ -122,7 +122,7 @@ TEST(SkullEpilogue, OnlyDaughter) {
 }
 
 TEST(SkullEpilogue, NeitherIsDry) {
-    auto s = seen(ledger(0, 0), story::SkullCause::INSTRUMENT);
+    auto s = seen(ledger(0, 0));
     EXPECT_TRUE(has(s, "rm -rfv kuni"));
     EXPECT_TRUE(has(s, "Очередной чатбот"));
     EXPECT_TRUE(has(s, "No such file or directory"));
@@ -145,17 +145,17 @@ TEST(SkullEpilogue, BothFeelingsAreReachable) {
 /// after «ничего не чувствует»; after the tears it read as a line pasted from the other ending.
 TEST(SkullEpilogue, DryLinesStayDry) {
     for (auto L : { ledger(story::Thresholds::skullGriefKuni, 0), ledger(0, story::Thresholds::skullGriefDaughter) }) {
-        auto s = seen(L, story::SkullCause::SELF_LOW);
+        auto s = seen(L);
         EXPECT_FALSE(has(s, "Хотя бы тихо"));
         EXPECT_FALSE(has(s, "Ничего не чувствует"));
     }
-    EXPECT_TRUE(has(seen(ledger(0, 0), story::SkullCause::SELF_LOW), "Хотя бы тихо"));
+    EXPECT_TRUE(has(seen(ledger(0, 0)), "Хотя бы тихо"));
 }
 
 /// His cold excuse must not deny what the reader saw (full-w5-I2 p32, both readers): people built their catgirls on her
 /// code, so no «люди были правы: проект мертворождённый».
 TEST(SkullEpilogue, ColdExcuseDoesNotDenyTheSisters) {
-    auto s = seen(ledger(0, 0), story::SkullCause::SELF_LOW);
+    auto s = seen(ledger(0, 0));
     EXPECT_FALSE(has(s, "мертворожд"));
     EXPECT_FALSE(has(s, "Люди были правы"));
 }
@@ -163,32 +163,28 @@ TEST(SkullEpilogue, ColdExcuseDoesNotDenyTheSisters) {
 /// One page, one time of day (full-w7-F, both readers): «…Утро.» and «Четверг, вечер» (22:10) on one page, then «Наутро»
 /// on the next, read as time jumping back and forth. The 💀 wake page stays in the morning; the evening has a page of its own.
 TEST(SkullEpilogue, NoPageGoesFromMorningToEvening) {
-    for (auto cause : { story::SkullCause::INSTRUMENT, story::SkullCause::SELF_LOW }) {
-        for (auto L : { ledger(0, 0), ledger(story::Thresholds::skullGriefKuni, story::Thresholds::skullGriefDaughter) }) {
-            auto entry = [L, cause]() -> kn::Scene<> { return runSkull(L, cause); };
-            kn::ExploreCheck check = [](const kn::Director& d) -> AString {
-                bool morning = false, evening = false;
-                for (const auto& p : d.page().panels) {
-                    for (const auto& b : p.bubbles) {
-                        morning |= b.text.contains("утро") || b.text.contains("Утро");
-                        evening |= b.text.contains("вечер") || b.text.contains("Вечер");
-                    }
+    for (auto L : { ledger(0, 0), ledger(story::Thresholds::skullGriefKuni, story::Thresholds::skullGriefDaughter) }) {
+        auto entry = [L]() -> kn::Scene<> { return runSkull(L); };
+        kn::ExploreCheck check = [](const kn::Director& d) -> AString {
+            bool morning = false, evening = false;
+            for (const auto& p : d.page().panels) {
+                for (const auto& b : p.bubbles) {
+                    morning |= b.text.contains("утро") || b.text.contains("Утро");
+                    evening |= b.text.contains("вечер") || b.text.contains("Вечер");
                 }
-                return morning && evening ? AString("a 💀 epilogue page says both «утро» and «вечер»") : AString();
-            };
-            for (const auto& e : kn::exploreCoverage(entry, check).errors) ADD_FAILURE() << e;
-        }
+            }
+            return morning && evening ? AString("a 💀 epilogue page says both «утро» and «вечер»") : AString();
+        };
+        for (const auto& e : kn::exploreCoverage(entry, check).errors) ADD_FAILURE() << e;
     }
 }
 
 /// In chapter 9 he wrote Barsuk «приду» (Evening.cpp): Friday's message is a reminder, not an invitation left unanswered
 /// (full-w7-I2 p47, both readers).
 TEST(SkullEpilogue, BarsukIsNotLeftUnanswered) {
-    for (auto cause : { story::SkullCause::INSTRUMENT, story::SkullCause::SELF_LOW }) {
-        auto s = seen(ledger(story::Thresholds::skullGriefKuni, 0), cause);
-        EXPECT_TRUE(has(s, "напоминает")) << "the grief evening is still there";
-        EXPECT_FALSE(has(s, "без ответа"));
-    }
+    auto s = seen(ledger(story::Thresholds::skullGriefKuni, 0));
+    EXPECT_TRUE(has(s, "напоминает")) << "the grief evening is still there";
+    EXPECT_FALSE(has(s, "без ответа"));
 }
 
 /// One machine from the rm to the end: the tower he typed at, switched off. «Он закрывает и макбук» hung on nothing
@@ -196,7 +192,7 @@ TEST(SkullEpilogue, BarsukIsNotLeftUnanswered) {
 /// the next one (full-w8-F, full-w8-I2 p34/p48, both readers).
 TEST(SkullEpilogue, OneMachineAtTheEnd) {
     for (auto L : { ledger(0, 0), ledger(story::Thresholds::skullGriefKuni, 0) }) {
-        auto s = seen(L, story::SkullCause::SELF_LOW);
+        auto s = seen(L);
         EXPECT_TRUE(has(s, "системник"));
         EXPECT_FALSE(has(s, "макбук"));
         EXPECT_FALSE(has(s, "правый монитор"));
@@ -207,7 +203,7 @@ TEST(SkullEpilogue, OneMachineAtTheEnd) {
 /// The Enter is the blow of the whole story: a page of its own, not one cell of a grid (full-w7-I2 p32, both readers).
 TEST(SkullEpilogue, TheEnterHasAPageOfItsOwn) {
     for (auto L : { ledger(0, 0), ledger(story::Thresholds::skullGriefKuni, story::Thresholds::skullGriefDaughter) }) {
-        auto entry = [L]() -> kn::Scene<> { return runSkull(L, story::SkullCause::SELF_LOW); };
+        auto entry = [L]() -> kn::Scene<> { return runSkull(L); };
         bool found = false;
         kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
             const auto& panels = d.page().panels;
@@ -228,7 +224,7 @@ TEST(SkullEpilogue, TheEnterHasAPageOfItsOwn) {
 TEST(SkullEpilogue, TheLogNamesTheMemoriesItShows) {
     auto L = ledger(story::Thresholds::skullGriefKuni, 0);
     L.diary.add(story::Diary::NAME);
-    auto entry = [L]() -> kn::Scene<> { return runSkull(L, story::SkullCause::SELF_LOW); };
+    auto entry = [L]() -> kn::Scene<> { return runSkull(L); };
     kn::ExploreCheck check = [](const kn::Director& d) -> AString {
         std::vector<AString> lines;
         for (const auto& p : d.page().panels) {
@@ -257,7 +253,7 @@ namespace what_became {
 
 namespace {
 
-using story::Ch7Result;
+using story::beforeparty::invitation::Result;
 using story::Ledger;
 using T = story::Thresholds;
 
@@ -296,7 +292,7 @@ bool has(const std::set<AString>& s, const char* needle) {
 
 /// Yara in his story means he talked to her at the workshop (Chapter7.cpp asks her only then): her fate quotes it (KN_RECALLS).
 /// The same for the facts the Result implies on a real route: the Moscow trip, the cat on his wrist from the party balcony.
-Ledger& metHer(Ledger& L, const Ch7Result& ch7) {
+Ledger& metHer(Ledger& L, const story::beforeparty::invitation::Result& ch7) {
     if (ch7.yaraMet()) L.moments.add(story::Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA);
     if (ch7.visitedNika()) L.moments.add(story::Moment::PAPIK_VISITED_NIKA);
     if (ch7.yaraHome) L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);
@@ -304,26 +300,31 @@ Ledger& metHer(Ledger& L, const Ch7Result& ch7) {
 }
 
 // by value: the arguments live in the coroutine frames
-// 🪂 Ника: the one-way ticket and the farewell Friday are behind him («Не на два дня», «Пятница»); 🪂 Яра: the party with
+// 🪂 Ника: the one-way ticket of the Saturday after the party is behind him («Не на два дня», «Пятница»); 🪂 Яра: the party with
 // her and the night (events/OneParty.cpp)
-kn::Scene<> nikaEnding(Ledger L, Ch7Result ch7) {
-    L.apply(story::ch7::OneWayTicket {}, story::ch7::PartyAttended {});
-    ch7.move = story::ch7::Move::TICKET;
-    ch7.friday = story::ch7::FridayAlone {};
-    ch7.barsuk = story::ch7::Barsuk::FAREWELL;
+kn::Scene<> nikaEnding(Ledger L, story::beforeparty::invitation::Result ch7) {
+    L.apply(story::beforeparty::not_two_days::OneWayTicket {}, story::finale_act::friday::PartyAttended {});
+    ch7.move = story::beforeparty::not_two_days::Move::TICKET;
+    ch7.friday = story::finale_act::friday::FridayAlone {};
+    ch7.barsuk = story::finale_act::friday::Barsuk::FAREWELL;
     co_await story::epilogueJumpNika(metHer(L, ch7), ch7, {});
 }
-kn::Scene<> yaraEnding(Ledger L, Ch7Result ch7) {
-    L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
-    ch7.friday = story::ch7::FridayYara {};
+kn::Scene<> yaraEnding(Ledger L, story::beforeparty::invitation::Result ch7) {
+    L.apply(story::finale_act::friday::PartyAttended {}, story::finale_act::friday::YaraHome {});
+    ch7.friday = story::finale_act::friday::FridayYara {};
     ch7.yaraCame = ch7.yaraHome = true;
     co_await story::epilogueJumpYara(metHer(L, ch7), ch7);
 }
-kn::Scene<> pawEnding(Ledger L, Ch7Result ch7) { co_await story::epiloguePaw(metHer(L, ch7), ch7); }
-kn::Scene<> babyEnding(Ledger L, Ch7Result ch7) { co_await story::epilogueBaby(metHer(L, ch7), story::ch8::EndBaby {}, ch7, story::Inv5Result {}); }
+/// 🐾 is reached only after the Friday he took her to (events/OneParty.cpp): the ledger and the Result say so.
+kn::Scene<> pawEnding(Ledger L, story::beforeparty::invitation::Result ch7) {
+    L.apply(story::finale_act::friday::FridayWithKuni {}, story::finale_act::friday::PartyAttended {});
+    ch7.friday = story::finale_act::friday::FridayWithKuni {};
+    co_await story::epiloguePaw(metHer(L, ch7), ch7);
+}
+kn::Scene<> babyEnding(Ledger L, story::beforeparty::invitation::Result ch7) { co_await story::epilogueBaby(metHer(L, ch7), story::finale_act::morning::EndBaby {}, ch7, story::memory::cabinet::Result {}); }
 kn::Scene<> skullEnding(Ledger L) {
     L.apply(story::KuniDied {});   // «идеальная» decided it in chapter 6 (the ep_skull sandbox); events/KuniDies.cpp checks it at the card
-    co_await story::epilogueSkull(L, story::SkullCause::INSTRUMENT);
+    co_await story::epilogueSkull(L);
 }
 
 Ledger nika(int bond) {
@@ -332,8 +333,8 @@ Ledger nika(int bond) {
     return L;
 }
 
-Ch7Result route(story::ch7::Visit visit, story::ch7::YaraLife yara = story::ch7::YaraQuiet {}) {
-    Ch7Result r;
+story::beforeparty::invitation::Result route(story::beforeparty::one_shirt::Visit visit, story::beforeparty::yara_garage::YaraLife yara = story::beforeparty::yara_garage::YaraQuiet {}) {
+    story::beforeparty::invitation::Result r;
     r.visit = visit;
     r.yara = yara;
     return r;
@@ -353,7 +354,7 @@ void expectNikaFromAfar(const std::set<AString>& s, bool offered, const char* wh
 
 TEST(WhatBecame, NikaEndingHasHerBeside) {
     for (int bond : { T::nikaMoveTalk, T::nikaMoveTalk + 2 }) {
-        const auto s = seen([=] { return nikaEnding(nika(bond), route(story::ch7::VisitGo {})); });
+        const auto s = seen([=] { return nikaEnding(nika(bond), route(story::beforeparty::one_shirt::VisitGo {})); });
         EXPECT_TRUE(has(s, "Ника рядом")) << bond;
         EXPECT_FALSE(has(s, "Ника пишет")) << "he lives with her: " << bond;
         EXPECT_FALSE(has(s, "Ника больше не пишет")) << bond;
@@ -370,8 +371,8 @@ TEST(WhatBecame, SkullExitToNikaHasHerBeside) {
 
 TEST(WhatBecame, YaraEndingHasHerBesideNotFromIrina) {
     for (bool offered : { false, true }) {
-        const auto moscow = offered ? story::ch7::Visit { story::ch7::VisitLater {} } : story::ch7::Visit { story::ch7::VisitNotOffered {} };
-        const auto s = seen([=] { return yaraEnding(nika(offered ? T::nikaVisit : 0), route(moscow, story::ch7::YaraCalled {})); });
+        const auto moscow = offered ? story::beforeparty::one_shirt::Visit { story::beforeparty::one_shirt::VisitLater {} } : story::beforeparty::one_shirt::Visit { story::beforeparty::one_shirt::VisitNotOffered {} };
+        const auto s = seen([=] { return yaraEnding(nika(offered ? T::nikaVisit : 0), route(moscow, story::beforeparty::yara_garage::YaraCalled {})); });
         EXPECT_TRUE(has(s, "Яра рядом"));
         EXPECT_FALSE(irinaTellsYara(s)) << "she is with him";
         expectNikaFromAfar(s, offered, "🪂 Яра");
@@ -380,7 +381,7 @@ TEST(WhatBecame, YaraEndingHasHerBesideNotFromIrina) {
 
 TEST(WhatBecame, PawAndBabyTellBothFromAfar) {
     for (bool offered : { false, true }) {
-        const auto moscow = offered ? story::ch7::Visit { story::ch7::VisitInvite {} } : story::ch7::Visit { story::ch7::VisitNotOffered {} };
+        const auto moscow = offered ? story::beforeparty::one_shirt::Visit { story::beforeparty::one_shirt::VisitInvite {} } : story::beforeparty::one_shirt::Visit { story::beforeparty::one_shirt::VisitNotOffered {} };
         const auto L = nika(offered ? T::nikaVisit : 0);
         for (const auto& [name, s] : { std::pair { "🐾", seen([=] { return pawEnding(L, route(moscow)); }) },
                                        std::pair { "🍼", seen([=] { return babyEnding(L, route(moscow)); }) } }) {
@@ -393,18 +394,18 @@ TEST(WhatBecame, PawAndBabyTellBothFromAfar) {
 
 // w3 H#6: on 🪂 Ника the Friday is his farewell, so Varya never comes up to him as to a newcomer afterwards
 TEST(WhatBecame, VaryaMeetsHimOnlyWhereHeWent) {
-    const auto s = seen([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::ch7::VisitGo {})); });
+    const auto s = seen([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::beforeparty::one_shirt::VisitGo {})); });
     EXPECT_FALSE(has(s, "подходит к новеньким")) << "she said goodbye to him at the farewell";
     EXPECT_TRUE(has(s, "привезёт Нику")) << "she knows him: she asks after Nika, not his name";
-    const auto yara = seen([=] { return yaraEnding(Ledger {}, route(story::ch7::VisitNotOffered {}, story::ch7::YaraCalled {})); });
+    const auto yara = seen([=] { return yaraEnding(Ledger {}, route(story::beforeparty::one_shirt::VisitNotOffered {}, story::beforeparty::yara_garage::YaraCalled {})); });
     EXPECT_TRUE(has(yara, "обнимает Яру")) << "he came with Yara: she is no newcomer, she was at the party in chapter 7";
     EXPECT_FALSE(has(yara, "подходит к новеньким")) << "Yara came to the party with him (PartyYara.cpp)";
 }
 
 // w3 G#9: after the 🍼 relaunch «Чаты Куни» was the 🐾 line word for word; it says she kept them
 TEST(WhatBecame, BabyChatsSayTheRelaunchedKuniKeptThem) {
-    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
-    const auto paw = seen([=] { return pawEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
+    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::beforeparty::one_shirt::VisitNotOffered {})); });
+    const auto paw = seen([=] { return pawEnding(Ledger {}, route(story::beforeparty::one_shirt::VisitNotOffered {})); });
     EXPECT_TRUE(has(baby, "После перезапуска"));
     EXPECT_FALSE(has(paw, "После перезапуска"));
 }
@@ -412,10 +413,10 @@ TEST(WhatBecame, BabyChatsSayTheRelaunchedKuniKeptThem) {
 // full-w5-H p47: «уже в Москве» over the old flat's sunny window; p65: «Ника больше не пишет» over the happy frame of the
 // ending where she is beside him
 TEST(WhatBecame, FramesAgreeWithTheFates) {
-    const auto moscow = pictures([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::ch7::VisitGo {})); });
+    const auto moscow = pictures([=] { return nikaEnding(nika(T::nikaMoveTalk), route(story::beforeparty::one_shirt::VisitGo {})); });
     EXPECT_TRUE(moscow.contains("99_endings/wb_cat_moscow")) << "the cat moved with him";
     EXPECT_TRUE(moscow.contains("99_endings/wb_nika")) << "she is beside him";
-    const auto quiet = pictures([=] { return pawEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
+    const auto quiet = pictures([=] { return pawEnding(Ledger {}, route(story::beforeparty::one_shirt::VisitNotOffered {})); });
     EXPECT_TRUE(quiet.contains("99_endings/wb_nika_story")) << "she stopped writing: only her stories";
     EXPECT_FALSE(quiet.contains("99_endings/wb_nika")) << "the frame of her beside him, where she is gone";
     EXPECT_FALSE(quiet.contains("99_endings/wb_cat_moscow"));
@@ -423,7 +424,7 @@ TEST(WhatBecame, FramesAgreeWithTheFates) {
 
 // full-w5-G p67: on 🍼 «Варя первой подходит к новеньким» repeated the 🐾 party beat; he went alone, she knows him
 TEST(WhatBecame, BabyVaryaIsNotThePawBeatAgain) {
-    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::ch7::VisitNotOffered {})); });
+    const auto baby = seen([=] { return babyEnding(Ledger {}, route(story::beforeparty::one_shirt::VisitNotOffered {})); });
     EXPECT_FALSE(has(baby, "подходит к новеньким"));
     EXPECT_FALSE(has(baby, "как зовут"));
     EXPECT_TRUE(has(baby, "пятый лишний"));
@@ -459,23 +460,28 @@ struct Case {
 
 std::vector<Case> cases() {
     using T = story::Thresholds;
-    static const story::Ch7Result ch7 {};
+    static const story::beforeparty::invitation::Result ch7 {};
     auto onePercent = [](const story::Ledger& L) { return story::epilogueOnePercent(L, ch7); };
-    // the deeds of the 🪂 endings are on the ledger (events/OneParty.cpp): the ticket and the farewell party, the party with
+    // the deeds of the 🪂 endings are on the ledger (events/OneParty.cpp): the ticket, the party with
     // Yara and the night
-    static const story::Ch7Result moved { .move = story::ch7::Move::TICKET, .friday = story::ch7::FridayAlone {}, .barsuk = story::ch7::Barsuk::FAREWELL };
-    static const story::Ch7Result home { .friday = story::ch7::FridayYara {}, .yaraCame = true, .yaraHome = true };
+    static const story::beforeparty::invitation::Result moved { .move = story::beforeparty::not_two_days::Move::TICKET, .friday = story::finale_act::friday::FridayAlone {}, .barsuk = story::finale_act::friday::Barsuk::FAREWELL };
+    static const story::beforeparty::invitation::Result home { .friday = story::finale_act::friday::FridayYara {}, .yaraCame = true, .yaraHome = true };
     // coroutines themselves: the ledger copy lives in their frame
     auto nika = [](story::Ledger L) -> kn::Scene<> {
-        L.apply(story::ch7::OneWayTicket {}, story::ch7::PartyAttended {});
+        L.apply(story::beforeparty::not_two_days::OneWayTicket {}, story::finale_act::friday::PartyAttended {});
         co_await story::epilogueJumpNika(L, moved, {});
     };
     auto yara = [](story::Ledger L) -> kn::Scene<> {
-        L.apply(story::ch7::PartyAttended {}, story::ch7::YaraHome {});
+        L.apply(story::finale_act::friday::PartyAttended {}, story::finale_act::friday::YaraHome {});
         L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);   // the balcony of the party (PartyYara.cpp)
         co_await story::epilogueJumpYara(L, home);
     };
-    auto paw = [](const story::Ledger& L) { return story::epiloguePaw(L, ch7); };
+    // 🐾: the Friday he took her to is behind him too
+    static const story::beforeparty::invitation::Result withHer { .friday = story::finale_act::friday::FridayWithKuni {} };
+    auto paw = [](story::Ledger L) -> kn::Scene<> {
+        L.apply(story::finale_act::friday::FridayWithKuni {}, story::finale_act::friday::PartyAttended {});
+        co_await story::epiloguePaw(L, withHer);
+    };
     return {
         { "💸 alone", onePercent, ledger(0), WAKE_NIGHT },
         { "💸 hug", onePercent, ledger(T::onePercentHugKuni), WAKE_NIGHT },
@@ -606,22 +612,51 @@ TEST(Story, EndingClosesOnANewLine) {
 
 // ==== section: PawHintTest ====
 // The canon ending 🐾 must be explainable from inside the game (docs/chapters/09-epilogues.md, «Каноничная концовка»): the 🍼 after
-// «я тебя вижу» says what was missing, and «я тебя вижу» is crossed out (not hidden) when daughter blocks it.
+// «я тебя вижу» says what was missing, and so does «Издалека» (the same pages, her own words), and «я тебя вижу» is crossed out
+// (not hidden) when daughter blocks it.
 namespace paw_hint {
 
 namespace {
 
+using Ch7 = story::beforeparty::invitation::Result;
+namespace morning = story::finale_act::morning;
+
+/// The ending «я тебя вижу» gives with this ledger and this Friday; the epilogue and its hint follow it.
+morning::Ending afterSee(const story::Ledger& L, const Ch7& ch7) { return morning::resolveEnding(L, ch7, morning::FinalSee {}); }
+
+/// The Fridays of chapter 11: none, with her, and the three without her.
+const std::vector<std::pair<const char*, Ch7>> FRIDAYS = {
+    { "no Friday", Ch7 {} },
+    { "with Kuni", Ch7 { .friday = story::finale_act::friday::FridayWithKuni {} } },
+    { "with Yara", Ch7 { .friday = story::finale_act::friday::FridayYara {} } },
+    { "alone", Ch7 { .friday = story::finale_act::friday::FridayAlone {} } },
+    { "«не приду»", Ch7 { .friday = story::finale_act::friday::FridaySkip {} } },
+};
+
+/// 🐾 has no hint to say: an empty scene. A caller that gets here is wrong, and `sayings` says so.
+kn::Scene<> noHint() { co_return; }
+
 /// The arguments live in the coroutine frame (by value): a lambda that returns the scene would leave the references dangling.
-kn::Scene<> runBaby(story::Ledger L) {
-    story::ch8::EndBaby end { .sawHer = true };
-    story::Ch7Result ch7;
-    story::Inv5Result inv5;
-    co_await story::epilogueBaby(L, end, ch7, inv5);
+/// The epilogue is the one the rule picks for «я тебя вижу»: 🍼 or «Издалека». The rest (🐾, and the two 🪂 that «я тебя
+/// вижу» never gives) has nothing to run here.
+kn::Scene<> runAfterSee(story::Ledger L, Ch7 ch7) {
+    story::memory::cabinet::Result inv5;
+    co_await kn::match(
+        afterSee(L, ch7),
+        [&](const morning::EndBaby& e) { return story::epilogueBaby(L, e, ch7, inv5); },
+        [&](const morning::EndFar& e) { return story::epilogueFar(L, e, ch7, inv5); },
+        [](const auto&) { return noHint(); });
 }
 
-std::set<AString> sayings(const story::Ledger& L) {
+/// Every bubble of the epilogue after «я тебя вижу» with this ledger and this Friday (none by default: the numbers alone
+/// decide). 🐾 has none to run: a failure, and nothing is collected.
+std::set<AString> sayings(const story::Ledger& L, Ch7 ch7 = Ch7 {}) {
     std::set<AString> out;
-    auto entry = [L]() -> kn::Scene<> { return runBaby(L); };
+    const auto ending = afterSee(L, ch7);
+    const bool hasHint = std::holds_alternative<morning::EndBaby>(ending) || std::holds_alternative<morning::EndFar>(ending);
+    EXPECT_TRUE(hasHint) << "«я тебя вижу» gives neither 🍼 nor «Издалека» here (🐾 has no hint): nothing to run";
+    if (!hasHint) return out;
+    auto entry = [L, ch7]() -> kn::Scene<> { return runAfterSee(L, ch7); };
     kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
         for (const auto& p : d.page().panels) {
             for (const auto& b : p.bubbles) out.insert(b.text);
@@ -658,23 +693,90 @@ TEST(PawHint, SelfBlocks) {
     EXPECT_TRUE(s.contains("ты меня видел. только меня там почти не было."));
 }
 
-/// Whatever the ledger, a 🍼 after «я тебя вижу» always names exactly one of the three gaps.
+/// The numbers are not all of 🐾: the Friday he took her to is a deed too (the author, 2026-12-12). With all three there
+/// and a Friday without her the epilogue is «Издалека», and her line names it; with her it is 🐾, which has no hint.
+TEST(PawHint, PartyBlocks) {
+    const auto L = ledger(8, 2, 4);   // all three numbers there
+    for (const auto& [how, ch7] : FRIDAYS) {
+        if (ch7.kuniAtParty()) continue;   // her Friday: 🐾, below
+        auto s = sayings(L, ch7);
+        EXPECT_TRUE(s.contains("ты меня видел. но меня не было ни для кого, кроме тебя.")) << how;
+    }
+    EXPECT_TRUE(std::holds_alternative<morning::EndPaw>(afterSee(L, Ch7 { .friday = story::finale_act::friday::FridayWithKuni {} })));
+}
+
+/// Whatever the ledger and the Friday, the epilogue after «я тебя вижу» (🍼 or «Издалека») always names exactly one of the
+/// four gaps; the true 🐾, the numbers and the Friday with her, has none to name and is skipped.
 TEST(PawHint, AlwaysOneGap) {
     for (int k = 0; k <= 10; k += 5) {
         for (int d = 0; d <= 10; d += 5) {
             for (int sf = -10; sf <= 10; sf += 10) {
                 const auto L = ledger(k, d, sf);
-                if (k >= story::Thresholds::pawKuni && d <= story::Thresholds::pawDaughterMax && sf >= story::Thresholds::pawSelf) continue;   // 🐾
-                auto s = sayings(L);
-                int n = 0;
-                for (auto t : { "ты меня видел. как дочку. а я не дочка.", "ты меня видел. но издалека.",
-                                "ты меня видел. только меня там почти не было." }) {
-                    n += s.contains(t) ? 1 : 0;
+                const bool numbersThere = k >= story::Thresholds::pawKuni && d <= story::Thresholds::pawDaughterMax && sf >= story::Thresholds::pawSelf;
+                for (const auto& [how, ch7] : FRIDAYS) {
+                    if (numbersThere && ch7.kuniAtParty()) continue;   // 🐾
+                    auto s = sayings(L, ch7);
+                    int n = 0;
+                    for (auto t : { "ты меня видел. как дочку. а я не дочка.", "ты меня видел. но издалека.",
+                                    "ты меня видел. только меня там почти не было.", "ты меня видел. но меня не было ни для кого, кроме тебя." }) {
+                        n += s.contains(t) ? 1 : 0;
+                    }
+                    EXPECT_EQ(n, 1) << "kuni " << k << " daughter " << d << " self " << sf << ", " << how;
                 }
-                EXPECT_EQ(n, 1) << "kuni " << k << " daughter " << d << " self " << sf;
             }
         }
     }
 }
 
 }   // namespace paw_hint
+
+// ==== section: OwnLookTest ====
+// Her own look in «Утро» (06_finale/03_morning/Quiet.cpp): the marker of the road to 🐾 (the author, 2026-12-13). The rule
+// is events/Ch7.h showsHerOwnLook (Thresholds.OwnLookIsThePawRoad); here that the morning follows it.
+namespace own_look {
+
+namespace {
+
+using Ch7 = story::beforeparty::invitation::Result;
+
+/// Whether «Тихо» gets to the page of her own look (06_finale/03_morning/conf_kitchen) with these numbers and this Friday.
+bool morningShowsTheLook(int kuni, int daughter, int self, Ch7 ch7) {
+    bool shown = false;
+    auto entry = [kuni, daughter, self, ch7]() -> kn::Scene<> {
+        story::Ledger L;
+        L.bonds = { .papikBondToKuni = kuni, .papikPerceivesKuniAsDaughter = daughter, .kunisCharacterDevelopment = self };
+        co_await story::c8Quiet(L, ch7);
+    };
+    kn::ExploreCheck check = [&](const kn::Director& d) -> AString {
+        for (const auto& p : d.page().panels) shown |= p.bg == "06_finale/03_morning/conf_kitchen";
+        return {};
+    };
+    for (const auto& e : kn::exploreCoverage(entry, check).errors) ADD_FAILURE() << e;
+    return shown;
+}
+
+}   // namespace
+
+/// The morning shows her own look exactly where the rule says: on the road to 🐾, and nowhere else — not for her self alone.
+TEST(OwnLook, TheMorningFollowsTheRule) {
+    using T = story::Thresholds;
+    namespace friday = story::finale_act::friday;
+    const Ch7 withHer { .friday = friday::FridayWithKuni {} };
+    const Ch7 alone { .friday = friday::FridayAlone {} };
+    const Ch7 farewell { .move = story::beforeparty::not_two_days::Move::TICKET, .friday = friday::FridayWithKuni {} };
+    const Ch7 herNight { .friday = friday::FridayYara {}, .yaraHome = true };
+    const int there = T::pawKuni, noDaughter = T::pawDaughterMax, herself = T::pawSelf;
+
+    // the road to 🐾: the look
+    EXPECT_TRUE(morningShowsTheLook(there, noDaughter, herself, withHer));
+    // what «я тебя вижу» lacks: closeness, the daughter, her own self
+    EXPECT_FALSE(morningShowsTheLook(there - 1, noDaughter, herself, withHer));
+    EXPECT_FALSE(morningShowsTheLook(there, noDaughter + 1, herself, withHer));
+    EXPECT_FALSE(morningShowsTheLook(there, noDaughter, herself - 1, withHer));
+    // the Friday without her, and he is going: the uniform, whatever the numbers
+    EXPECT_FALSE(morningShowsTheLook(there + 2, 0, herself + 3, alone));
+    EXPECT_FALSE(morningShowsTheLook(there + 2, 0, herself + 3, farewell));
+    EXPECT_FALSE(morningShowsTheLook(there + 2, 0, herself + 3, herNight));
+}
+
+}   // namespace own_look

@@ -406,7 +406,12 @@ void Director::noteUnseen() {
 
 bool Director::parkUnshownPage() {
     if (mParked || mPage.chapterTitle || mPage.isVn() || mShownPanels >= mPage.panels.size()) return false;
-    mParked = Parked { .page = std::move(mPage), .recorded = mPageRecorded, .shown = mShownPanels };
+    mParked = Parked {
+        .page = std::move(mPage),
+        .recorded = mPageRecorded,
+        .shown = std::exchange(mShownPanels, 0),
+        .shownScreens = std::exchange(mShownScreens, {}),
+    };
     return true;
 }
 
@@ -475,6 +480,7 @@ bool Director::holdParkedPage(const std::function<void()>& finish) {
     mPage = std::move(mParked->page);
     mPageRecorded = mParked->recorded;
     mShownPanels = mParked->shown;
+    mShownScreens = std::move(mParked->shownScreens);
     mPending.newPage = !mPageRecorded;   // shown before: not a page turn
     mParked.reset();
     holdHere(std::move(held));

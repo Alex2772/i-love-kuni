@@ -232,8 +232,8 @@ inline const kn::Achievement FULL_CONTEXT {
     .hint = "Context: 100%",
 };
 
-/// Every ending where Kuni dies opened: two of nine lives (events/KuniDies.cpp names those endings). The id is the old
-/// «five_lives_left»: machines that got it keep it.
+/// Every ending where Kuni dies opened: two of nine lives (events/KuniDies.cpp names those endings). Ten endings since
+/// «Издалека» (2026-12-13): the title still counts the cat's nine. The id is the old «five_lives_left»: machines that got it keep it.
 inline const kn::Achievement SEVEN_LIVES_LEFT {
     .id = "five_lives_left",
     .title = "Осталось 7 жизней",
@@ -266,7 +266,7 @@ inline const kn::Achievement NIGHT_0314 {
 inline const kn::Achievement TLDR {
     .id = "tldr",
     .title = "TL;DR",
-    .description = "Сократите Папику контекст",
+    .description = "Скипните всю главу кнопкой «Пропуск». Правильно, нахуй она нужна",
     .icon = { .image = img::list::list_upside, .focus = { 0.5f, 0.5f } },
     .hint = "Skip: вся глава.",
 };
@@ -292,8 +292,8 @@ inline const kn::Achievement BILINGUAL {
 /// ch7 «приезжай»: «одиночество», the boss after «переезд», beaten: it takes ~50 clicks a second (05_beforeparty/05_one_shirt/Nika.cpp).
 inline const kn::Achievement CHEATIN {
     .id = "cheatin",
-    .title = "читериш?",
-    .description = "Победи «одиночество» после аэрографа: честной рукой это не под силу",
+    .title = "Чит самотык",
+    .description = "Победите «одиночество», посетив мастерскую на этом прохождении. Живыми руками это не под силу",
     .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "CPS: 50",
 };
@@ -313,8 +313,8 @@ inline const kn::Achievement LEFT_HAND_ONLY {
 inline const kn::Achievement XXX {
     .id = "xxx",
     .title = "xxx",
-    .description = "Трахните всех девушек, которых можно трахнуть в пределах одного прохождения.",
-    .icon = { .image = img::jump_nika::xxx_icon, .focus = { 0.5f, 0.42f }, .zoom = 1.15f },   // Yara, Kuni and Nika: faces and bare shoulders
+    .description = "Трахните всех девушек, которых можно трахнуть в пределах одного прохождения",
+    .icon = { .image = img::jump_nika::xxx_icon, .focus = { 0.5f, 0.5f }, .zoom = 1.f },   // Yara, Kuni and Nika: faces and bare shoulders
     .hint = "(скрытое достижение)",
 };
 

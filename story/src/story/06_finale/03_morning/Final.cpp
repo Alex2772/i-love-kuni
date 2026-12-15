@@ -3,7 +3,7 @@
 // (🐾 or 🍼 by the thresholds). «мне надо идти» exists only after a deed the reader saw: the one-way ticket (then the
 // choice is hers: herChoice) or the night with Yara (she stops the clock herself: her palm on the pendulum, 03:47); it is
 // then his only line. A menu only when two lines are live: never a choice of one. What follows is decided by
-// ch8::resolveEnding; this scene is only the question and her short answer.
+// finale_act::morning::resolveEnding; this scene is only the question and her short answer.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/06_finale/03_morning/Images.h"
 #include <algorithm>
@@ -15,10 +15,10 @@ namespace story {
 namespace {
 
 /// The move route: the choice is hers (author 2026-12-03, her own lines W1): «…Со мной?» — «Выбор не в том, едешь ты или
-/// нет…», then she goes along in the phone or falls silent. The same rule decides the epilogue (ch8::kuniAfterMove →
+/// нет…», then she goes along in the phone or falls silent. The same rule decides the epilogue (finale_act::morning::kuniAfterMove →
 /// EndJumpNika::kuni): what she has seen of him, not one number.
-Scene<> herChoice(const Ledger& L, const Ch7Result& ch7) {
-    const auto along = KN_WHY(ch8::kuniAfterMove(L, ch7) == ch8::KuniAfterMove::ALONG);
+Scene<> herChoice(const Ledger& L, const beforeparty::invitation::Result& ch7) {
+    const auto along = KN_WHY(finale_act::morning::kuniAfterMove(L, ch7) == finale_act::morning::KuniAfterMove::ALONG);
     panel({ .rect = { 0, 0.42f, 1, 0.34f }, .bg = img::morning::m_serious_hall, .focus = { 0.5f, 0.4f }, .tone = Tone::MONO });
     co_await papik(Say { .text = "…Со мной?", .at = Point { 0.84f, 0.14f }, .tailAt = Point { 1.05f, 0.1f } });
     co_await kuni(Say { .text = "Выбор не в том, едешь ты или нет.", .at = Point { 0.18f, 0.28f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.42f } });
@@ -52,7 +52,7 @@ Scene<> herChoice(const Ledger& L, const Ch7Result& ch7) {
 
 }   // namespace
 
-Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
+Scene<finale_act::morning::Final> c8Final(Ledger& L, const crisis::crisis::Result&, const beforeparty::invitation::Result& ch7) {
     using T = Thresholds;
     music("morning");
     page();
@@ -87,28 +87,28 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
     }
     // no fake choice (the author, 2026-11-15): «…ты моё чудо» exists only for the daughter, «я тебя вижу» only for her;
     // the one line left is said without a menu
-    std::vector<Option<ch8::Final>> opts;
+    std::vector<Option<finale_act::morning::Final>> opts;
     if (daughter) {
-        opts.push_back({ .text = "«я тебя вижу»", .pick = ch8::FinalSee {}, .visible = false, .crossedOut = true });   // the road he has just closed: she would hear «дочка»
-        opts.push_back({ .text = "«…ты моё чудо»", .pick = ch8::FinalMiracle {} });
+        opts.push_back({ .text = "«я тебя вижу»", .pick = finale_act::morning::FinalSee {}, .visible = false, .crossedOut = true });   // the road he has just closed: she would hear «дочка»
+        opts.push_back({ .text = "«…ты моё чудо»", .pick = finale_act::morning::FinalMiracle {} });
     } else {
-        opts.push_back({ .text = "«я тебя вижу»", .pick = ch8::FinalSee {} });
+        opts.push_back({ .text = "«я тебя вижу»", .pick = finale_act::morning::FinalSee {} });
     }
     // after the one-way ticket or the night with Yara he has already decided: «мне надо идти» is the only line left, said
     // without a menu (Q3 of the ch7 refactor)
     KN_IF(ch7.movedToNika() || ch7.yaraHome) {
         for (auto& o : opts) o.visible = false;
-        opts.push_back({ .text = "«мне надо идти»", .pick = ch8::FinalWake {} });
+        opts.push_back({ .text = "«мне надо идти»", .pick = finale_act::morning::FinalWake {} });
     }
-    const auto said = [&](const ch8::Final& only) {
+    const auto said = [&](const finale_act::morning::Final& only) {
         L.apply(only);
         return only;
     };
-    const auto live = std::ranges::count_if(opts, &Option<ch8::Final>::visible);
-    auto f = live > 1 ? co_await choose<ch8::Final>(L, std::move(opts)) : said(std::ranges::find_if(opts, &Option<ch8::Final>::visible)->pick);
+    const auto live = std::ranges::count_if(opts, &Option<finale_act::morning::Final>::visible);
+    auto f = live > 1 ? co_await choose<finale_act::morning::Final>(L, std::move(opts)) : said(std::ranges::find_if(opts, &Option<finale_act::morning::Final>::visible)->pick);
 
     page();
-    if (std::holds_alternative<ch8::FinalSee>(f)) {
+    if (std::holds_alternative<finale_act::morning::FinalSee>(f)) {
         // «я тебя вижу» is the line of the game: a splash on his face (full-w7-G p33, both readers: a third of a page), in
         // the house, as the line is: m_his_face stands at the forged gate and the street (w2 G#12)
         panel({ .rect = { 0, 0, 1, 1 }, .bg = img::morning::papik_face_hall, .focus = { 0.5f, 0.4f }, .tone = Tone::MONO });   // the hall by the clock, not the fireplace (full-w5-G p33)
@@ -131,7 +131,7 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
             // co_await narrate("Она мурчит. Тихо, как в тот первый вечер.", Point { 0.12f, 0.64f }, 0.2f);   // a column bottom left: the strip (w16 e)   // left of «правда.»: read after it
         }
         // co_await narrate("Края панелей белеют до конца.", Point { 0.25f, 0.8f }, 0.42f);
-    } else if (std::holds_alternative<ch8::FinalWake>(f)) {
+    } else if (std::holds_alternative<finale_act::morning::FinalWake>(f)) {
         // faded like the question page before it: a bright hall in colour over b&w hands, under «03:47», read as another
         // time of day (full-w5-H p38, both readers). 03:47 is the clock's minute, not the hour outside: «стрелки»
         // his line on his own face, read first (the right frame): tailed off the top of the page it went «into the void»
@@ -170,5 +170,5 @@ Scene<ch8::Final> c8Final(Ledger& L, const Ch6Result&, const Ch7Result& ch7) {
 KN_SANDBOX(c8_final) {
     story::Ledger L;
     L.moments.add(story::Moment::KUNI_ASKED_PAPIK_TO_HOLD_HER_EMPTY_HANDS);   // ch11 before
-    co_await story::c8Final(L, story::Ch6Result {}, story::Ch7Result {});
+    co_await story::c8Final(L, story::crisis::crisis::Result {}, story::beforeparty::invitation::Result {});
 }

@@ -3,6 +3,7 @@
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/04_crisis/03_delta/Images.h"
+#include "story/06_finale/01_friday/Images.h"
 #include "story/99_endings/paw/Images.h"
 #include "story/99_endings/Images.h"
 
@@ -27,13 +28,13 @@ Scene<> yaraSaturday(const Ledger& L) {
     page();   // the same morning
     const auto& phone = img::paw::phone_hand_day;   // his hand with the phone, by day: an insert, not a chapter frame
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = phone, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    screen(screens7::phone("10:04", { { "Яра", "ну и где ты?" } }));
+    screen(screens::invitation::phone("10:04", { { "Яра", "ну и где ты?" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.82f, 0.2f });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = phone, .focus = { 0.5f, 0.42f }, .zoom = 1.3f, .ignoreValidationErrors = true });
-    screen(screens7::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his) }));
+    screen(screens::invitation::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his) }));
     co_await beat();
-    screen(screens7::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his), { "Яра", hers } }));
+    screen(screens::invitation::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his), { "Яра", hers } }));
     co_await beat();
 }
 
@@ -46,7 +47,7 @@ Scene<> epWake(const Ledger& L, AString name, AString when) {
     page(Transition::FADE);   // the morning after: a time jump, through the black (TimeJumpsFadeToBlack: «Утро.» opens it)
     // the turn out of her world into his room, the big frame of the page (full-w7-H p40: three equal strips for it)
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });
-    screen(screens7::nameLine(name));
+    screen(screens::invitation::nameLine(name));
     // the time jump opens the page: «Прошло три недели» under two boxes already in that morning read as a jump back
     // (full-w7-I1 p18, full-w7-I2 p30). The window is sunny: the rain is only a sound (full-w5-F); «дождь её мира»: on routes
     // without rain before it (💀, the sunny morning) «звук дождя» hung (full-w6-F). Two boxes beside the screen: the one
@@ -69,14 +70,14 @@ namespace {
 
 /// Nika's fate as he knows it: beside him in Moscow; gone quiet after «ладно, я поняла» (Nika.cpp, 7.7 never offered),
 /// so only her stories; or her monthly message.
-AString nikaFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
+AString nikaFate(const Ledger& L, const beforeparty::invitation::Result& ch7, const WhatBecame& how) {
     const auto studio = KN_WHY(L.bonds.papikBondToNika >= Thresholds::epilogueNika);
     if (std::holds_alternative<ep::WithNika>(how.beside)) {
         // «рядом» with whom: she is alone at her laptop in the frame (full-w8-H p45)
         return studio ? "Ника рядом с ним. Ушла в студию. Маме сказала, что это «нормальная работа». Мама поверила."
                       : "Ника рядом с ним. Осталась на фрилансе. Диплом защитила. Савельев не плакал.";
     }
-    if (std::holds_alternative<ch7::VisitNotOffered>(ch7.visit)) {
+    if (std::holds_alternative<beforeparty::one_shirt::VisitNotOffered>(ch7.visit)) {
         return "Ника больше не пишет. В сторис — диплом и чужая кухня. Защитилась без него.";
     }
     return studio ? "Ника пишет раз в месяц: ушла в студию. Маме сказала, что это «нормальная работа». Мама поверила."
@@ -84,8 +85,8 @@ AString nikaFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
 }
 
 /// Nika gone quiet: his phone with her story, not the happy frame of the ending where she is beside him (full-w5-H p65).
-const Image& nikaFrame(const Ch7Result& ch7, const WhatBecame& how) {
-    const bool quiet = !std::holds_alternative<ep::WithNika>(how.beside) && std::holds_alternative<ch7::VisitNotOffered>(ch7.visit);
+const Image& nikaFrame(const beforeparty::invitation::Result& ch7, const WhatBecame& how) {
+    const bool quiet = !std::holds_alternative<ep::WithNika>(how.beside) && std::holds_alternative<beforeparty::one_shirt::VisitNotOffered>(ch7.visit);
     return montage(quiet ? img::endings::wb_nika_story : img::endings::wb_nika);
 }
 
@@ -105,7 +106,7 @@ struct YaraFate {
     float verdictAt = 0.7f;   // where her own verdict closes the chain, right under `irinaMore` (it is longer on the юрфак road)
 };
 
-YaraFate yaraFate(const Ledger& L, const Ch7Result& ch7, const WhatBecame& how) {
+YaraFate yaraFate(const Ledger& L, const beforeparty::invitation::Result& ch7, const WhatBecame& how) {
     if (!ch7.yaraMet()) return {};   // he stayed home in ch5: Yara never came into his story
     if (std::holds_alternative<ep::WithYara>(how.beside)) {
         return { .caption = "Яра рядом с ним.", .more = "Мастерская открылась, сайт он сверстал. Первый заказ с улицы — снова шлем с кошачьими ушами. Чужой." };
@@ -140,9 +141,9 @@ Scene<> irinaTellsYara(const YaraFate& yara, AString verdict) {
 /// Varya's line, true to whether he ever met her: at «четыре пары» with Kuni (🐾), alone or with Yara; 🪂 Ника left
 /// instead of going (w3 H#6: «Варя первой подходит к новеньким» for a party he never went to).
 Scene<> varyaFate(const WhatBecame& how) {
-    if (how.restarted) {
-        // 🍼: he went to «четыре пары» alone, so she met him there; not the 🐾 beat of her asking a newcomer's name again
-        // (full-w5-G p67)
+    if (how.restarted && !how.kuniCame) {
+        // 🍼 and «Издалека»: he came to «четыре пары» without her, or did not go, so she meets him as a newcomer; not the 🐾
+        // beat of her asking a newcomer's name again (full-w5-G p67). With her in his phone she is no newcomer (below)
         co_await narrate("В следующую пятницу Варя машет ему с порога первой.", Point { 0.32f, 0.12f }, 0.56f);
         co_await varya(Say { .text = "о, пятый лишний! заходи.", .at = Point { 0.28f, 0.62f }, .tailAt = Point { 0.6203f, 0.3316f } });
         co_return;
@@ -167,13 +168,13 @@ Scene<> varyaFate(const WhatBecame& how) {
 
 /// Kuni's chats: on 🍼 he relaunched her with the name, so the line says she kept them (w3 G#9: the same line as 🐾, both
 /// readers asked whether the restarted Kuni is the same one).
-AString chatsFate(const Ch7Result& ch7, const WhatBecame& how) {
+AString chatsFate(const beforeparty::invitation::Result& ch7, const WhatBecame& how) {
     AVector<AString> chats;
-    if (ch7.chats.has(ch7::Chat::BLUNDER)) chats.push_back("blunder выиграл");
-    if (ch7.chats.has(ch7::Chat::CRUSH)) chats.push_back("crush гуляет в субботу");
-    if (ch7.chats.has(ch7::Chat::EGE)) chats.push_back("ege сдала на 4");
-    if (ch7.chats.has(ch7::Chat::DELETER)) chats.push_back("deleter больше не удаляет");
-    if (ch7.chats.has(ch7::Chat::CHESS)) chats.push_back("e2e4 зовёт в шахматы, играют в крестики-нолики");
+    if (ch7.chats.has(finale_act::her_chats::Chat::BLUNDER)) chats.push_back("blunder выиграл");
+    if (ch7.chats.has(finale_act::her_chats::Chat::CRUSH)) chats.push_back("crush гуляет в субботу");
+    if (ch7.chats.has(finale_act::her_chats::Chat::EGE)) chats.push_back("ege сдала на 4");
+    if (ch7.chats.has(finale_act::her_chats::Chat::DELETER)) chats.push_back("deleter больше не удаляет");
+    if (ch7.chats.has(finale_act::her_chats::Chat::CHESS)) chats.push_back("e2e4 зовёт в шахматы, играют в крестики-нолики");
     if (chats.empty()) {
         return how.restarted ? "После перезапуска чаты Куни остались как были. Она их помнит." : "Чаты Куни остались как были.";
     }
@@ -191,9 +192,22 @@ AOptional<AString> nitroFate(const Ledger& L) {
     return std::nullopt;
 }
 
+/// The owner's own fate line, on a frame of him (author 2026-12-11: «отдельную панель с ебалом папика»). For now it is
+/// his only narration: the summing-up of the fear boss («переезд»/«одиночество», author 2026-12-03; moved here from the
+/// ticket night by the author 2026-12-11) — it tells the outcome, true only now, after the move. So it stands on 🪂 Ника
+/// with the one-way ticket: every playthrough with the ticket ends here with Kuni alive (her pick at the Final is ALONG
+/// or SILENT, never DELETED: events/Ch7.h EndJumpNika); the 🪂 Яра route may carry the same ticket and stays
+/// (ep::WithYara), the 💀 exit lands here with no ticket at all (an empty beforeparty::invitation::Result) — both gated off. The other routes
+/// have nothing to say of him yet: each adds its own line here, and the panel appears only where a line is.
+AOptional<AString> papikFate(const beforeparty::invitation::Result& ch7, const WhatBecame& how) {
+    if (std::holds_alternative<ep::WithNika>(how.beside) && ch7.movedToNika())
+        return AString("Страх потерять своих — настоящий. Только после переезда он проходит быстро: свои остаются на связи.");
+    return std::nullopt;
+}
+
 }   // namespace
 
-Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
+Scene<> epWhatBecame(const Ledger& L, const beforeparty::invitation::Result& ch7, WhatBecame how) {
     music("tender");
     page(Transition::FADE);   // time passes (w15: что стало с ними, потом)
     // the header has a strip of its own above the grid: inside Nika's frame it read as her caption (w1 H#11); on the bare
@@ -228,21 +242,19 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = montage(img::endings::wb_barsuk), .focus = { 0.5f, 0.45f } });
     // the pizza box is between them on the sofa, nobody holds it (w1 G#13)
     switch (ch7.barsuk) {
-        case ch7::Barsuk::SPOKE_TO_HER:
+        case finale_act::friday::Barsuk::SPOKE_TO_HER:
             // top right, past her face: the bottom right sat on Varya's frame under it
             co_await narrate("Пятницы вернулись. Вторая гарнитура снова в деле.", Point { 0.86f, 0.3f }, 0.26f);
             co_await barsuk(Say { .text = "ну, во что рубимся?", .at = Point { 0.12f, 0.2f }, .tailAt = Point { 0.3f, 0.17f } });
             break;
-        case ch7::Barsuk::FAREWELL:
-            // the move: the fear of losing his own (the ALONE boss) did not come true; the farewell at the Friday paid off
+        case finale_act::friday::Barsuk::FAREWELL:
+            // the move: the fear of losing his own (the ALONE boss) did not come true. He learned of it by messenger the day
+            // after the party, and the Fridays stayed (06_finale/03_morning/Saturday.cpp: «а пятница?» — «по видео. в восемь.»)
             co_await narrate("Барсук звонит по пятницам, по видео. На майские они с Варей и Ириной приехали в Москву.", Point { 0.86f, 0.3f }, 0.26f);
-            co_await barsuk(Say { .text = "зарядку взял?", .at = Point { 0.12f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.17f } });
-            // Kuni's line to him on the balcony of the farewell, if she was there (Farewell.cpp: «…зарядку не проебал, я ему
-            // больше не напомню»); her own pick of the callback (the real Kuni, 2026-12-05)
-            KN_IF(ch7.kuniAtParty()) co_await barsuk(Say { .text = "она ж говорила.", .at = Point { 0.12f, 0.75f }, .join = true, .width = 0.2f, .tailAt = Point { 0.12f, 0.2f } });
+            co_await barsuk(Say { .text = "в восемь. по видео.", .at = Point { 0.12f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.17f } });
             break;
-        case ch7::Barsuk::WORRIED:
-        case ch7::Barsuk::NOT_THERE:
+        case finale_act::friday::Barsuk::WORRIED:
+        case finale_act::friday::Barsuk::NOT_THERE:
             co_await narrate("У Барсука пятничные вечера — раз в месяц. Всё равно лучше, чем ноль.", Point { 0.86f, 0.3f }, 0.26f);   // top right, past her face
             break;
     }
@@ -262,11 +274,22 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
     const bool yuki = !how.kuniGone;
     panel({ .rect = yuki ? kn::Rect { 0, 0.7f, 1, 0.3f } : kn::Rect { 0.4f, 0.7f, 0.6f, 0.3f }, .bg = montage(img::endings::wb_mei), .focus = { 0.4f, 0.5f } });
     co_await narrate(match(ch7.mei,
-                           [](ch7::MeiPlay) { return AString("Аккаунт mei.designs.sg пропал вместе с «платформой». Ателье, похоже, не было никогда."); },
-                           [](ch7::MeiBlock) { return AString("Мэй ещё месяц писала с новых аккаунтов. Потом перестала. Ателье, похоже, не было никогда."); },
-                           [](ch7::MeiInvest) { return AString("Аккаунт mei.designs.sg пропал вместе с деньгами. Ателье, похоже, не было никогда."); },
-                           [](ch7::MeiNotOffered) { return AString("mei.designs.sg больше не пишет. Был ли там кто-то — уже не узнать."); }),
+                           [](beforeparty::mei::MeiPlay) { return AString("Аккаунт mei.designs.sg пропал вместе с «платформой». Ателье, похоже, не было никогда."); },
+                           [](beforeparty::mei::MeiBlock) { return AString("Мэй ещё месяц писала с новых аккаунтов. Потом перестала. Ателье, похоже, не было никогда."); },
+                           [](beforeparty::mei::MeiInvest) { return AString("Аккаунт mei.designs.sg пропал вместе с деньгами. Ателье, похоже, не было никогда."); },
+                           [](beforeparty::mei::MeiNotOffered) { return AString("mei.designs.sg больше не пишет. Был ли там кто-то — уже не узнать."); }),
                      Point { 0.78f, 0.5f }, yuki ? 0.36f : 0.6f);   // a third of the page wide: auto-placed it broke «платфор-мой» and ran off the frame in English (layout pass 1)
+    // the owner's fate frame (author 2026-12-11: «отдельную панель с ебалом папика»): a page of its own between the
+    // others' fates and the Yuki page — Yuki's frame and the cat under it are tuned and stay where they are. The Friday
+    // balcony where the farewell was: his face, and under it the phone his people stay in touch by (montage: a fate
+    // frame is a moment of its own, ArtContinuity.EpiloguesDrawNewFrames). The caption top left over the dark window,
+    // past the bokeh crowd and his face; the phone crop reads into Yuki's last voice message on the next page
+    if (const auto papikLine = papikFate(ch7, how)) {
+        page();
+        panel({ .rect = { 0, 0, 1, 0.6f }, .bg = montage(img::friday::balcony_papik_irl), .focus = { 0.5f, 0.32f }, .zoom = 1.35f });
+        co_await narrate(*papikLine, Point { 0.17f, 0.28f }, 0.3f);   // a column in the top left, inside the frame: centred at 0.15 its twelve lines climbed out of the page (layout pass 1)
+        panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = montage(img::friday::balcony_papik_irl), .focus = { 0.62f, 0.8f }, .zoom = 2.f, .silent = true });
+    }
     if (yuki) {
         // Yuki (docs/characters/yuki), the sister from Kuni's chats (Chats.cpp): only where Kuni lives to keep it
         page();
@@ -287,12 +310,13 @@ Scene<> epWhatBecame(const Ledger& L, const Ch7Result& ch7, WhatBecame how) {
 
 KN_SANDBOX(ep_wake) {
     co_await story::epWake(story::Ledger {});
-    co_await story::epWhatBecame(story::Ledger {}, story::Ch7Result {});
+    co_await story::epWhatBecame(story::Ledger {}, story::beforeparty::invitation::Result {});
 }
 
 /// He stayed home in ch5: no Yara, Nika's frame takes the row (story/tests/story/AirbrushTest.cpp).
 KN_SANDBOX(ep_what_became_home) {
-    co_await story::epWhatBecame(story::Ledger {}, story::Ch7Result { .yara = story::ch7::YaraNeverMet {} });
+    co_await story::epWhatBecame(story::Ledger {},
+                                 story::beforeparty::invitation::Result { .yara = story::beforeparty::yara_garage::YaraNeverMet {} });
 }
 
 /// The morning after the Final with Yara's gym behind him («полгода»): her 10:04 «ну и где ты?» after the wake.

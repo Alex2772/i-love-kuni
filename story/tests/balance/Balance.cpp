@@ -87,7 +87,7 @@ int bondValue(const Bonds& b, std::string_view name) {
     return it == BONDS.end() ? 0 : b.*it->second;
 }
 
-/// ch7::yaraCalls(L) names neither the threshold nor the bond: it is papikBondToYara ≥ yaraCall.
+/// story::yaraCalls(L) names neither the threshold nor the bond: it is papikBondToYara ≥ yaraCall.
 struct ThresholdCall {
     std::string_view call;
     Threshold threshold;
@@ -197,7 +197,7 @@ struct Recorder {
         static const std::array<std::pair<Night, AStringView>, 3> NIGHT_ART { {
             { Night::KUNI, story::img::crisis::night_hand.id },
             { Night::YARA, story::img::friday::yn_pov_kiss.id },
-            { Night::NIKA, story::img::jump_nika::e_nika_pov_kiss.id },
+            { Night::NIKA, story::img::jump_nika::e_nika_dark_loom.id },   // she is over him in the dark: the night has begun
         } };
         for (const auto& panel : page.panels) {
             for (const auto& [night, id] : NIGHT_ART) {

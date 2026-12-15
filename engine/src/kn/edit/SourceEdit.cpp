@@ -580,7 +580,7 @@ struct Function {
 };
 
 AOptional<Function> functionOf(const std::string& s, size_t brace) {
-    // back from `{` over `const`, `noexcept`, `-> Scene<ch7::Mei>` to the `)` of the parameters
+    // back from `{` over `const`, `noexcept`, `-> Scene<beforeparty::mei::Mei>` to the `)` of the parameters
     size_t i = brace;
     while (i > 0) {
         const char c = s[i - 1];
@@ -699,7 +699,7 @@ bool mentions(const std::string& s, Span r, const std::vector<std::string>& name
 /// A call in the text: `name(args)` and the `.retouch(...)` calls chained on it.
 struct Call {
     size_t name = 0;          // where the callee begins
-    std::string callee;       // `publish`, `ch7::foo`, `choose<X>` without the template arguments
+    std::string callee;       // `publish`, `act::chapter::foo`, `choose<X>` without the template arguments
     size_t open = 0, close = 0;
     std::vector<Span> args;
     std::vector<size_t> retouches;   // the `{` of each `.retouch({ ... })` chained on it

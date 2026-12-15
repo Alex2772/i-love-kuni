@@ -1,11 +1,15 @@
 ---
 name: cpp-style
-description: Alex's C++ code style (author of AUI). Load before writing, refactoring or reviewing any C++ code in any project — beautiful readable code, declarative macros/DSLs, designated initializers as named args, AUI types (AString/AStringView/AOptional/AArc/AVector), std::variant as Rust enums with exhaustive match, no raw pointers or out-params, std::array/std::size, single source of truth, constexpr, if constexpr/requires instead of enable_if, early returns, RAII and narrow scopes, careful ownership (std::move/std::exchange), C++20 coroutines, "{}"_format / fmt::format / std::format instead of printf-family, APath instead of std::filesystem, changes to AUI are encouraged (submit a PR).
+description: Alex's C++ code style (author of AUI). Load before writing, refactoring or reviewing any C++ code in any project — beautiful readable code, declarative macros/DSLs, designated initializers as named args, AUI types (AString/AStringView/AOptional/AArc/AVector), std::variant as Rust enums with exhaustive match, no raw pointers or out-params, std::array/std::size, single source of truth, constexpr, if constexpr/requires instead of enable_if, early returns, RAII and narrow scopes, careful ownership (std::move/std::exchange), C++20 coroutines, "{}"_format / fmt::format / std::format instead of printf-family, APath instead of std::filesystem, changes to AUI are encouraged (submit a PR), memory safety by construction (a borrow never outlives its owner, the signature says how objects are used, range-for/std::ranges instead of index loops).
 ---
 
 # C++ style
 
 Alex (the author of AUI) writes C++20 and expects the same in any C++ project; AUI types (item 3) apply where the project is built on AUI. Examples are taken from i-love-kuni and AUI.
+
+**Memory safety is a property of the style, not of the language.** Code written this way has practically no segfaults, leaks or memory corruption — not because C++ checks anything, but because the rules below leave no way to write such a bug: no raw pointers, no C arrays, no hand-rolled index loops, no size written twice, ownership readable from the signature, and no borrow that outlives the place where its owner lives. A mistake that does slip through trips an assert at the line that caused it, not a segfault three files away. So a memory bug is never "C++ being C++": it is a specific place where this style is violated — a pointer, an index, a duplicated size, a reference that escaped its scope. Replace the construct; don't pad around it with null checks and try/catch. The discipline is Rust's (ownership, borrows that don't outlive the owner, exhaustive `match`) applied by the structure of the code itself — no borrow checker and no other language needed.
+
+**Prefer the construct that cannot be misused.** This is the fallback for cases the items below don't cover: of the constructs that would work, pick the one whose wrong use is a compile error or can't be written at all — a container over pointer + size, range-for over an index, a value or a smart pointer over a reference that has to outlive its scope, `std::variant` + `match` over a flag with scattered fields (item 8).
 
 1. **Beauty and readability.** Code should be pleasant to look at: short lines that read like phrases, no noise. Named arguments — via C++20 aggregate/designated initialization:
    ```cpp
@@ -113,11 +117,11 @@ Alex (the author of AUI) writes C++20 and expects the same in any C++ project; A
        return std::visit(Overloaded<std::decay_t<Fs>...> { std::forward<Fs>(fs)... }, std::forward<V>(variant));
    }
 
-   auto c = co_await choose<ch5::Cover>(L, {
-       { .text = "«Да, извини. Уснул»", .pick = ch5::CoverHer {} },
-       { .text = "«Это не я»", .pick = ch5::CoverNotMe {} },
+   auto c = co_await choose<world::care::Cover>(L, {
+       { .text = "«Да, извини. Уснул»", .pick = world::care::CoverHer {} },
+       { .text = "«Это не я»", .pick = world::care::CoverNotMe {} },
    });
-   co_await match(c, [](ch5::CoverHer) { return coverHer(); }, [](ch5::CoverNotMe) { return notMe(); });
+   co_await match(c, [](world::care::CoverHer) { return coverHer(); }, [](world::care::CoverNotMe) { return notMe(); });
    ```
 9. **A thought-out ownership model:** `std::move` when transferring ownership, `std::exchange` for "take and reset", `std::swap`, `std::forward` in templates. Move constructors are `noexcept`, copying is explicitly `delete`d if ownership is unique.
    ```cpp
@@ -140,7 +144,8 @@ Alex (the author of AUI) writes C++20 and expects the same in any C++ project; A
     int arr[5];                                    // no
     std::array<int, 5> arr;                        // yes
     for (size_t i = 0; i < sizeof(arr) / sizeof(arr[0]); ++i)  // no
-    for (size_t i = 0; i < std::size(arr); ++i)                // yes
+    for (size_t i = 0; i < std::size(arr); ++i)                // yes, if the index is needed (item 22)
+    for (auto& v : arr)                                        // yes
 
     constexpr std::array<const char*, 64> CP1251_HIGH = { ... };
     ```
@@ -258,7 +263,7 @@ Alex (the author of AUI) writes C++20 and expects the same in any C++ project; A
     sleep_for(std::chrono::milliseconds(500)); // no
     ```
 
-20. **No `std::filesystem`.** Files and paths go through `APath` (and `APathView`) from AUI; if the needed operation is missing there, extend `APath` (see item 21) instead of pulling `std::filesystem` into application code. `std::filesystem` is acceptable only inside the implementation of `APath` itself.
+20. **No `std::filesystem`.** Files and paths go through `APath` (and `APathView`) from AUI; if the needed operation is missing there, extend `APath` (see item 21) instead of pulling `std::filesystem` into application code. `std::filesystem` is acceptable only for non-AUI applications. The reason for this is lack of ABI stability of std::filesystem.
     ```cpp
     std::filesystem::permissions(file.toStdString(), std::filesystem::perms::owner_read | std::filesystem::perms::owner_write); // no
     auto cwd = std::filesystem::current_path().string();                                                                        // no
@@ -268,5 +273,53 @@ Alex (the author of AUI) writes C++20 and expects the same in any C++ project; A
     First check what `APath` can already do: `chmod`, `workingDir`, `makeDirs`, `listDir`, `isRegularFileExists`, `move`, `removeFile`, etc.
 
 21. **Changes to AUI are encouraged. Submit a PR to AUI.** If AUI lacks a function, overload, type or fix that the code needs, don't work around it in the application (local helpers, falling back to `std::`/platform APIs, copy-pasted patches) — make the change in AUI itself and submit a PR to AUI (https://github.com/aui-framework/aui).
+
+22. **Range-for and `std::ranges` instead of index loops.** A loop over elements has no position to get wrong: no `<=` where `<` was meant, no stale `i`. Use `for (const auto& x : xs)` and the `std::ranges` algorithms (`find`, `find_if`, `any_of`, `count_if`, `sort`, `copy`) instead of hand-written counter and iterator loops. An index is acceptable only when the position itself is the task (neighbours on a ring, parallel containers) — and then its bound comes from the container (`std::size(xs)`, items 10–11).
+    ```cpp
+    bool found = false;                                   // no
+    for (size_t i = 0; i < WORDS.size(); ++i) {
+        if (WORDS[i] == w) { found = true; break; }
+    }
+
+    if (std::ranges::find(WORDS, w) != WORDS.end()) return 0;   // yes (`std::ranges::contains` is C++23)
+    return std::ranges::any_of(s, [](char32_t c) { return c >= 0x400 && c <= 0x4FF; });
+    const auto counted = std::ranges::find(stats.options, cut(option), &OptionCount::option);
+
+    normalize(pos[(i + 1) % count] - pos[i]);   // yes — an index, because the neighbour is the task (kn/Race.cpp)
+    ```
+23. **A borrow doesn't outlive the scope where its owner's lifetime is visible.** A reference, `AStringView` or `std::span` is the right tool while the owner lives in the same file — ideally in the same function: a parameter used during the call, a local, a range-for variable. As soon as the borrow has to survive that — a field, a lambda or callback invoked later, a value kept across `co_await`, a return value — store by value or hold an owning pointer (`AArc`, `std::unique_ptr`, `std::shared_ptr`). If answering "is it still alive here?" takes opening another file, the object is stored wrong.
+    ```cpp
+    struct Bubble {
+        AStringView text;          // no — points into a string nobody here keeps alive
+        const Character* speaker;  // no — who owns the character?
+    };
+    struct Bubble {
+        AString text;              // yes — owns
+        AArc<Character> speaker;   // yes — keeps alive
+    };
+
+    AStringView title = "Chapter {}"_format(i);   // no — a view of a temporary, dead at the end of this line
+    AString title = "Chapter {}"_format(i);       // yes
+
+    getThread()->enqueue([&state] { flush(state); });         // no — runs later; `state` may be gone
+    getThread()->enqueue([done = mOnDone] { done(); });       // yes — owns what it uses
+    getThread()->enqueue([self = weak_from_this()] { ... });  // yes — doesn't keep the object alive, re-checks
+    ```
+    The exception is a borrow whose owner is guaranteed by construction to outlive it (a static table, a parent that owns the borrower) — and then the guarantee is written next to the borrow:
+    ```cpp
+    const RedrawDialog::Args& mArgs;   // the window's, it outlives its tabs
+    ```
+24. **The signature says how every object is used.** A declaration alone tells who owns what after the call and how long a borrow lasts; the body never does more than the signature promises.
+
+    | Written as | Meaning |
+    |---|---|
+    | `T x` | takes its own copy; the caller may `std::move` it in and doesn't use it afterwards |
+    | `const T&`, `T&`, `AStringView`, `std::span` | borrowed for the call only: read (or modified in place), never stored |
+    | `AArc<T>` / `std::shared_ptr<T>` | shares ownership; may be stored |
+    | `std::unique_ptr<T>` | takes exclusive ownership; `std::move`/`std::exchange` are used to transfer it |
+    | returns `T`, `AOptional<T>` | a new value — hence no out-parameters (item 6) |
+    | returns `T&`, `AStringView`, `std::span` | a borrow of something the caller already owns (`operator[]`, a getter) |
+
+    If the body needs more than the signature promises — keep the string, call back later — change the signature, not the promise (that is what item 3 does for strings).
 
 **How to apply:** write new code in this style from the start and bring the code you touch in line with it; if an API forces you to write an out-parameter or a raw pointer — wrap it in a function that returns a value/AOptional. If a new registration-like entity is called for, prefer a declarative macro/aggregate arguments over an imperative chain of calls.

@@ -94,8 +94,8 @@ std::vector<std::string> gErrors;
 kn::Scene<> loopChangesNothing() {
     gLedger = prepared();
     gBefore = gLedger;
-    const story::Inv3Result inv3 { .freeze = story::inv3::FreezeTouch {} };
-    const story::Ch5Result ch5 { .choker = story::ch5::ChokerByHim {} };
+    const story::world::interlude3::Result inv3 { .freeze = story::world::interlude3::FreezeTouch {} };
+    const story::world::care::Result ch5 { .choker = story::world::care::ChokerByHim {} };
     co_await story::edgeDiary(gLedger, inv3, ch5);
     co_await story::edgeLap1();
     co_await story::edgeLap2();
@@ -111,16 +111,16 @@ kn::Scene<> forkHeld() {
     gLedger = {};
     gLedger.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
     gBefore = gLedger;
-    auto loop = co_await story::edgeTaskManager(gLedger, story::edge::Route::NIKA, story::Ch5Result {});
-    if (!std::holds_alternative<story::edge::LoopHeld>(loop)) gErrors.push_back("at the romance threshold the loop must be held");
+    auto loop = co_await story::edgeTaskManager(gLedger, story::memory::edge::Route::NIKA, story::world::care::Result {});
+    if (!std::holds_alternative<story::memory::edge::LoopHeld>(loop)) gErrors.push_back("at the romance threshold the loop must be held");
 }
 
 kn::Scene<> forkIgnored() {
     gLedger = {};
     gLedger.bonds.papikBondToKuni = story::Thresholds::kuniRomance - 1;
     gBefore = gLedger;
-    auto loop = co_await story::edgeTaskManager(gLedger, story::edge::Route::NIKA, story::Ch5Result {});
-    if (!std::holds_alternative<story::edge::LoopIgnored>(loop)) gErrors.push_back("below the threshold the loop must be ignored");
+    auto loop = co_await story::edgeTaskManager(gLedger, story::memory::edge::Route::NIKA, story::world::care::Result {});
+    if (!std::holds_alternative<story::memory::edge::LoopIgnored>(loop)) gErrors.push_back("below the threshold the loop must be ignored");
 }
 
 }   // namespace
@@ -193,13 +193,13 @@ TEST(Edge, TheForkIsByTheBondAndEachBranchHasItsOwnToast) {
 
 /// With whom his day goes: the strongest bond, a tie goes to Nika then Yara, Mei only by being strictly ahead.
 TEST(Edge, TheRouteOfTheDayIsTheStrongestBond) {
-    using story::edge::Route;
+    using story::memory::edge::Route;
     auto route = [](int nika, int yara, int mei) {
         story::Bonds b;
         b.papikBondToNika = nika;
         b.papikBondToYara = yara;
         b.papikBondToMei = mei;
-        return story::edge::routeOf(b);
+        return story::memory::edge::routeOf(b);
     };
     EXPECT_EQ(route(0, 1, 1), Route::YARA) << "a cold Nika: the tie goes to Yara (he talked to her, she is warm)";
     EXPECT_EQ(route(0, 0, 1), Route::MEI) << "a cold Nika and a cold Yara: Mei, the last resort, while her bond is above 0";
@@ -213,13 +213,13 @@ TEST(Edge, TheRouteOfTheDayIsTheStrongestBond) {
 
 namespace {
 
-story::edge::Route gColdRoute = story::edge::Route::NIKA;
+story::memory::edge::Route gColdRoute = story::memory::edge::Route::NIKA;
 
 /// The coldest road to the edge day: Nika at 0 (Barsuk forwarded her, «а зачем ты мне это рассказываешь?»), Mei at 0
 /// (never answered), Yara never talked to: his good day is his alone.
 kn::Scene<> coldNikaEdge() {
     story::Ledger L;
-    const auto r = co_await story::edgeOfContext(L, story::Inv3Result {}, story::Ch5Result {});
+    const auto r = co_await story::edgeOfContext(L, story::world::interlude3::Result {}, story::world::care::Result {});
     gColdRoute = r.route;
 }
 
@@ -228,7 +228,7 @@ kn::Scene<> coldNikaEdge() {
 /// Owner 2026-12-06: a cold Nika (papikBondToNika < Thresholds::edgeNika) never gets his good day: no «Ника пишет первой»,
 /// no city walk on video, no «Нике город по видео показывал» later. The day goes to the next girl by the same order.
 TEST(Edge, AColdNikaNeverGetsTheDay) {
-    using story::edge::Route;
+    using story::memory::edge::Route;
     for (int nika = 0; nika < story::Thresholds::edgeNika; ++nika) {
         for (int yara = 0; yara <= 10; ++yara) {
             for (int mei = 0; mei <= 5; ++mei) {
@@ -237,7 +237,7 @@ TEST(Edge, AColdNikaNeverGetsTheDay) {
                     b.papikBondToNika = nika;
                     b.papikBondToYara = yara;
                     b.papikBondToMei = mei;
-                    const auto route = story::edge::routeOf(b, talked);
+                    const auto route = story::memory::edge::routeOf(b, talked);
                     EXPECT_NE(route, Route::NIKA) << "nika " << nika << " yara " << yara << " mei " << mei << " talked " << talked;
                     if (!talked) EXPECT_NE(route, Route::YARA) << "he never talked to Yara";
                     if (yara < story::Thresholds::edgeYara) EXPECT_NE(route, Route::YARA) << "a cold Yara, yara " << yara;
@@ -252,7 +252,7 @@ TEST(Edge, AColdNikaNeverGetsTheDay) {
         story::Bonds b;
         b.papikBondToYara = yara;
         b.papikBondToMei = mei;
-        return story::edge::routeOf(b, talked);
+        return story::memory::edge::routeOf(b, talked);
     };
     EXPECT_EQ(route(2, 2, true), Route::YARA);
     EXPECT_EQ(route(2, 3, true), Route::MEI);
@@ -271,7 +271,7 @@ TEST(Edge, AColdNikaNeverGetsTheDay) {
 /// Owner 2026-12-06, the same rule for Yara: a cold Yara (papikBondToYara < Thresholds::edgeYara) never gets his good day,
 /// whatever Nika and Mei are and even though he talked to her; the day goes to Nika by the usual order, else Mei.
 TEST(Edge, AColdYaraNeverGetsTheDay) {
-    using story::edge::Route;
+    using story::memory::edge::Route;
     for (int nika = 0; nika <= 10; ++nika) {
         for (int yara = -3; yara < story::Thresholds::edgeYara; ++yara) {
             for (int mei = 0; mei <= 5; ++mei) {
@@ -279,7 +279,7 @@ TEST(Edge, AColdYaraNeverGetsTheDay) {
                 b.papikBondToNika = nika;
                 b.papikBondToYara = yara;
                 b.papikBondToMei = mei;
-                const auto route = story::edge::routeOf(b, true);
+                const auto route = story::memory::edge::routeOf(b, true);
                 EXPECT_NE(route, Route::YARA) << "nika " << nika << " yara " << yara << " mei " << mei;
                 if (nika < story::Thresholds::edgeNika) EXPECT_EQ(route, mei > 0 ? Route::MEI : Route::ALONE) << "both cold: Mei, the last resort, or nobody; mei " << mei;
             }
@@ -289,7 +289,7 @@ TEST(Edge, AColdYaraNeverGetsTheDay) {
     story::Bonds warm;
     warm.papikBondToNika = story::Thresholds::edgeNika;
     warm.papikBondToYara = story::Thresholds::edgeYara + 1;
-    EXPECT_EQ(story::edge::routeOf(warm, true), Route::YARA);
+    EXPECT_EQ(story::memory::edge::routeOf(warm, true), Route::YARA);
 }
 
 /// «ай, бля»: the same line and the same gesture in «Невидимка» (his hand on her) and in E.8 (his hand on the case).

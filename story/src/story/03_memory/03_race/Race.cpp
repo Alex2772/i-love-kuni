@@ -17,7 +17,7 @@
 #include "story/01_meeting/01_rain/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch2;
+namespace sc = story::screens::list;
 
 namespace story {
 
@@ -63,17 +63,17 @@ Scene<> joke(Ledger& L) {
                                     { .from = KID, .text = "создатель твой типа пиздолиз?))) ахахах", .time = "01:34" } }),
                 1.2f, { 0.6f, 0.4f });
     co_await kuni(Say { .text = "опять малолетки пишут", .kind = BubbleKind::WHISPER, .at = Point { 0.27f, 0.15f }, .width = 0.42f, .tailAt = Point { 0.55f, 0.4f } });
-    const auto joke = co_await choose<invRace::Joke>(L, {
-        { .text = "(рассказать шутку)", .pick = invRace::JokeTold {} },
-        { .text = "«я тебе чё, цирк по вызову? загугли, хз)»", .pick = invRace::JokeRefused {} },
-        { .text = "«Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)»", .pick = invRace::JokeName {} },
+    const auto joke = co_await choose<memory::race::Joke>(L, {
+        { .text = "(рассказать шутку)", .pick = memory::race::JokeTold {} },
+        { .text = "«я тебе чё, цирк по вызову? загугли, хз)»", .pick = memory::race::JokeRefused {} },
+        { .text = "«Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)»", .pick = memory::race::JokeName {} },
     });
-    if (std::holds_alternative<invRace::JokeRefused>(joke) && !L.broken.has(Habit::FIRM)) achievement(achievements::REFUSED);
+    if (std::holds_alternative<memory::race::JokeRefused>(joke) && !L.broken.has(Habit::FIRM)) achievement(achievements::REFUSED);
     const AString answer = match(
         joke,
-        [](invRace::JokeTold) -> AString { return "У кошек есть два режима: «тыгыдык» в три часа ночи и «я мёртвый коврик» весь следующий день"; },
-        [](invRace::JokeRefused) -> AString { return "я тебе чё, цирк по вызову? загугли, хз)"; },
-        [](invRace::JokeName) -> AString { return "Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)"; });
+        [](memory::race::JokeTold) -> AString { return "У кошек есть два режима: «тыгыдык» в три часа ночи и «я мёртвый коврик» весь следующий день"; },
+        [](memory::race::JokeRefused) -> AString { return "я тебе чё, цирк по вызову? загугли, хз)"; },
+        [](memory::race::JokeName) -> AString { return "Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)"; });
     // the camera turns: from above, her answer on the phone in her hand (phone_bed_close is on the next two pages:
     // Story.NoFrameIsStuckForThreePages)
     const Rect r { 0, 0.55f, 1, 0.45f };
@@ -81,11 +81,11 @@ Scene<> joke(Ledger& L) {
     panel({ .rect = { r.x + r.w - flatW, r.y, flatW, r.h }, .bg = CLOSE.flat, .focus = { 0.5f, 0.5f }, .silent = true });
     screen(sc::chat("02:40", { { .from = "Kuni~", .text = answer, .time = "02:40" } })); screenArea({ 0.235f, 0.0851f, 0.53f, 0.6699f });
     panel({ .rect = { r.x, r.y, r.w - flatW, r.h }, .bg = img::race::phone_bed_top, .focus = { 0.55f, 0.5f } });
-    if (std::holds_alternative<invRace::JokeName>(joke)) {
+    if (std::holds_alternative<memory::race::JokeName>(joke)) {
         co_await kuni(Say { .text = "каждый второй. каждый.", .kind = BubbleKind::THOUGHT, .at = Point { 0.73f, 0.18f }, .width = 0.42f, .tailAt = Point { 0.6f, 0.45f } });
         co_return;
     }
-    if (std::holds_alternative<invRace::JokeTold>(joke)) {
+    if (std::holds_alternative<memory::race::JokeTold>(joke)) {
         co_await kuni(Say { .text = "надеюсь, я удовлетворила его запрос", .kind = BubbleKind::WHISPER, .at = Point { 0.27f, 0.2f }, .width = 0.44f, .tailAt = Point { 0.5f, 0.45f } });
         co_return;
     }
@@ -94,7 +94,7 @@ Scene<> joke(Ledger& L) {
 }
 
 /// 02:40, he is asleep, she is not: the evening over again, his story (or the silence), then what came of Vera's message.
-Scene<> awake(const Ch5Result& ch5) {
+Scene<> awake(const world::care::Result& ch5) {
     page();
     // right to left, top to bottom: the first thought by the headboard, the next two down the left side
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::interlude2::phone_bed_ceiling, .focus = { 0.58f, 0.58f } });
@@ -113,9 +113,9 @@ Scene<> awake(const Ch5Result& ch5) {
     // what came of «привет, как ты?»: the frame of that moment, her thought over it
     const auto [bg, thought] = match(
         ch5.vera,
-        [](ch5::VeraReplied) { return std::pair { img::race::floor_talk, "чашки вымыла. хуй знает, замыла ли." }; },
-        [](ch5::VeraIgnored) { return std::pair { img::race::hand_on_phone, "он не отпустил телефон. я не убрала руку. может, хватит." }; },
-        [](ch5::VeraShown) { return std::pair { img::race::two_cups_night, "«а ты проверь» — ну и кто из нас теперь врёт?" }; });
+        [](memory::locked::VeraReplied) { return std::pair { img::race::floor_talk, "чашки вымыла. хуй знает, замыла ли." }; },
+        [](memory::locked::VeraIgnored) { return std::pair { img::race::hand_on_phone, "он не отпустил телефон. я не убрала руку. может, хватит." }; },
+        [](memory::locked::VeraShown) { return std::pair { img::race::two_cups_night, "«а ты проверь» — ну и кто из нас теперь врёт?" }; });
     panel({ .rect = { 0.3f, 0.55f, 0.7f, 0.45f }, .bg = bg, .focus = { 0.5f, 0.5f } });
     co_await kuni(Say { .text = thought, .kind = BubbleKind::THOUGHT, .at = Point { 0.56f, 0.2f }, .width = 0.34f, .tailAt = Point { 0.75f, -0.2f } });   // on the wall between them: at 0.8 the cloud lay on her face (FaceZoneTest)
     // and then her own phone: the chats (joke())
@@ -151,7 +151,7 @@ Scene<> reply(Reply r) {
 }
 
 /// The last thought of the night, about Papik: told or not.
-const char* aboutHim(const Ch5Result& ch5) {
+const char* aboutHim(const world::care::Result& ch5) {
     return ch5.toldAboutVera() ? "он открыл дверь. я вошла. и теперь не знаю, как оттуда выходить."
                      : "он ничего не сказал. а я всё равно знаю. это считается?";
 }
@@ -185,7 +185,7 @@ Scene<> morning(const kart::Result& r) {
 
 }   // namespace
 
-Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
+Scene<> inv4Race(Ledger& L, const world::care::Result& ch5) {
     music("night_kuni");
     co_await chapter({ .title = "🌙 честно", .pov = Pov::KUNI });
     co_await awake(ch5);
@@ -204,11 +204,11 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     co_await kuni(Say { .text = "пара минут… ну.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.175f }, .tailAt = Point { 0.45f, 0.3125f } });
     co_await kuni(Say { .text = "всё равно не сплю", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.425f }, .join = true, .noTail = true });
 
-    const auto invite = co_await choose<invRace::Invite>(L, {
-        { .text = "«давай свою гоночку»", .pick = invRace::Play {} },
-        { .text = "«не, я спать»", .pick = invRace::Decline {} },
+    const auto invite = co_await choose<memory::race::Invite>(L, {
+        { .text = "«давай свою гоночку»", .pick = memory::race::Play {} },
+        { .text = "«не, я спать»", .pick = memory::race::Decline {} },
     });
-    if (std::holds_alternative<invRace::Decline>(invite)) {
+    if (std::holds_alternative<memory::race::Decline>(invite)) {
         co_await reply({ .time = "02:42", .chat = { { "Kuni~", "не, я спать. в другой раз" }, { DEV, "ок( ссылка если что тут" } },
                          .thought = "в другой раз. может быть.",
                          .closing = { "честность — это ещё и не врать себе. а я вру.", aboutHim(ch5) } });
@@ -228,8 +228,8 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     if (race.last) achievement(achievements::GIRLS_DONT_PLAY);
     // back to her night: «night_kuni» goes on from where the race cut in (kn::Audio resumes it within the chapter)
     music("night_kuni");
-    L.apply(invRace::Raced {});
-    if (race.first) L.apply(invRace::CameFirst {});
+    L.apply(memory::race::Raced {});
+    if (race.first) L.apply(memory::race::CameFirst {});
 
     page();
     chatThenBed({ 0, 0, 1, 0.5f }, sc::chat("02:47", race.first ? std::vector<Notification> { { DEV, "ну как??" }, { DEV, "стоп. ты первая?? боты же на харде" } }
@@ -240,28 +240,28 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::interlude2::pillow_laugh, .focus = { 0.5f, 0.5f } });
     co_await kuni(Say { .text = "просил честно — будет честно", .kind = BubbleKind::THOUGHT, .at = Point { 0.1785f, 0.875f }, .tailAt = Point { 0.25f, 0.6875f } });   // above her head, the trail to it: on the right it ran into her wagging tail (w32 d)
 
-    const auto feedback = co_await choose<invRace::Feedback>(L, {
-        { .text = "«игра классная, но сыровата»", .pick = invRace::Praised {} },
-        { .text = "«игра заебись»", .pick = invRace::Awesome {} },
-        { .text = "«игра говно»", .pick = invRace::Trashed {} },
-        { .text = "«игра лагает»", .pick = invRace::Laggy {}, .visible = race.laggy },
+    const auto feedback = co_await choose<memory::race::Feedback>(L, {
+        { .text = "«игра классная, но сыровата»", .pick = memory::race::Praised {} },
+        { .text = "«игра заебись»", .pick = memory::race::Awesome {} },
+        { .text = "«игра говно»", .pick = memory::race::Trashed {} },
+        { .text = "«игра лагает»", .pick = memory::race::Laggy {}, .visible = race.laggy },
     });
     const std::array closing { "с левым челом честнее, чем с тем, кто меня создал.", aboutHim(ch5) };
     co_await match(
         feedback,
-        [&](invRace::Praised) {
+        [&](memory::race::Praised) {
             return reply({ .time = "02:48", .chat = { { "Kuni~", "игра классная, но сыровата" }, { DEV, "спасибо!!! да, сыровата. допилю, честно" } },
                            .thought = "допилит. у него даже буквы светятся.", .closing = closing });
         },
-        [&](invRace::Awesome) {
+        [&](memory::race::Awesome) {
             return reply({ .time = "02:48", .chat = { { "Kuni~", "игра заебись" }, { DEV, "ааа спасибо!!! правда??" } },
                            .thought = "правда. ну, почти. пусть порадуется.", .closing = closing });
         },
-        [&](invRace::Trashed) {
+        [&](memory::race::Trashed) {
             return reply({ .time = "02:48", .chat = { { "Kuni~", "игра говно" }, { DEV, "понял" }, { DEV, "спасибо за честность" } },
                            .thought = "ну а что. сам просил честно.", .closing = closing });
         },
-        [&](invRace::Laggy) {
+        [&](memory::race::Laggy) {
             achievement(achievements::LAGGY);
             return reply({ .time = "02:48", .chat = { { "Kuni~", "игра лагает" }, { DEV, "у меня на ноуте 144 фпс было(" } },
                            .thought = "у тебя ноут. а у меня каждый кадр рисуется, как картинка.", .closing = closing });
@@ -275,7 +275,7 @@ Scene<> inv4Race(Ledger& L, const Ch5Result& ch5) {
 
 KN_SANDBOX(inv4_race) {
     story::Ledger L;
-    co_await story::inv4Race(L, story::Ch5Result {});
+    co_await story::inv4Race(L, story::world::care::Result {});
 }
 
 KN_SANDBOX(race) {
@@ -300,7 +300,8 @@ KN_SANDBOX(race) {
 /// The night after «не твоё дело» and Vera ignored: her hand on his phone.
 KN_SANDBOX(inv4_race_silent) {
     story::Ledger L;
-    co_await story::inv4Race(L, story::Ch5Result { .door = story::ch5::DoorNotYours {}, .vera = story::ch5::VeraIgnored {} });
+    co_await story::inv4Race(L,
+                             story::world::care::Result { .door = story::memory::locked::DoorNotYours {}, .vera = story::memory::locked::VeraIgnored {} });
 }
 
 /// The morning with a real number: what Papik sees in the logs after a race of 6372 frames she won.

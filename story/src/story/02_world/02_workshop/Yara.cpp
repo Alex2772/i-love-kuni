@@ -6,7 +6,7 @@
 
 using namespace kn;
 using namespace std::chrono_literals;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 
@@ -70,7 +70,7 @@ Scene<> phone() {
 /// stutters; «если бы она была парнем» (his sigh on the page's last panel), then «хотя нет, я же взрослый». Then «всё-таки», and if the player insists, the
 /// clicker «соц. неловкость» (kn::clicker): beaten, he asks about the helmet (YaraHelmet); backed out, given up or
 /// slapped, he hides in the phone to Nika after all (YaraPhone). The lines are the author's.
-Scene<ch4::Yara> talk(Ledger& L) {
+Scene<world::workshop::Yara> talk(Ledger& L) {
     music("doubt");   // the music of «лень»'s page: his doubt, low, no tune
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::workshop::shy_doubts, .focus = { 0.5f, 0.5f }, .border = false, .ignoreValidationErrors = true });
@@ -90,12 +90,12 @@ Scene<ch4::Yara> talk(Ledger& L) {
     // she paints on and has not noticed a thing
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::workshop::yara_helmet, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
 
-    const auto shy = co_await pick<ch4::Shy>(L, {
-        { .text = "всё-таки заговорить", .pick = ch4::ShyGo {} },
-        { .text = "…не. в телефон к Нике", .pick = ch4::ShyBack {} },
+    const auto shy = co_await pick<world::workshop::Shy>(L, {
+        { .text = "всё-таки заговорить", .pick = world::workshop::ShyGo {} },
+        { .text = "…не. в телефон к Нике", .pick = world::workshop::ShyBack {} },
     });
     auto fight = clicks::Outcome::GAVE_UP;
-    if (std::holds_alternative<ch4::ShyGo>(shy)) {
+    if (std::holds_alternative<world::workshop::ShyGo>(shy)) {
         // the brute is off frame (the clicker shows him): we see Papik meeting him, first taking him for «лень», then a second look
         page();
         panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::workshop::papik_hood, .focus = { 0.45f, 0.4f } });
@@ -112,7 +112,7 @@ Scene<ch4::Yara> talk(Ledger& L) {
             .hero = { .image = img::workshop::clicker_papik, .hitLeft = img::workshop::clicker_papik_punch_left, .hitRight = img::workshop::clicker_papik_punch_right },
             .witness = { .image = img::workshop::clicker_kuni },
             .name = "соц.неловкость",
-            .stats = ch4::AWKWARDNESS,
+            .stats = world::workshop::AWKWARDNESS,
             .damage = float(L.strength),   // harder than «лень»: only clicking hard wins (story/tests/mechanics/ClickerTest.cpp)
             .giveUp = "…а, ну его",
             .beaten = "повержена!",
@@ -131,25 +131,25 @@ Scene<ch4::Yara> talk(Ledger& L) {
 
     page();
     if (fight == clicks::Outcome::WON) {
-        L.apply(ch4::AwkwardnessBeaten {});
-        L.apply(ch4::YaraHelmet {});
+        L.apply(world::workshop::AwkwardnessBeaten {});
+        L.apply(world::workshop::YaraHelmet {});
         // he is over at her table: the question about the helmet is the one he can ask
         panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::workshop::papik_hood, .focus = { 0.45f, 0.4f } });
         co_await papik(Say { .text = "Просто спросить. Про шлем.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.55f, 0.3f } });
         co_await helmet();
-        co_return ch4::YaraHelmet {};
+        co_return world::workshop::YaraHelmet {};
     }
-    if (std::holds_alternative<ch4::ShyGo>(shy)) L.apply(ch4::AwkwardnessWon {});
-    L.apply(ch4::YaraPhone {});
+    if (std::holds_alternative<world::workshop::ShyGo>(shy)) L.apply(world::workshop::AwkwardnessWon {});
+    L.apply(world::workshop::YaraPhone {});
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::workshop::papik_hood, .focus = { 0.45f, 0.4f } });
     co_await papik(Say { .text = "…потом. как-нибудь.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.3f }, .width = 0.22f, .tailAt = Point { 0.55f, 0.3f } });
     co_await phone();
-    co_return ch4::YaraPhone {};
+    co_return world::workshop::YaraPhone {};
 }
 
 }   // namespace
 
-Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2) {
+Scene<world::workshop::Yara> ch4Yara(Ledger& L, const meeting::list::Result& ch2) {
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::workshop::workshop, .focus = { 0.3f, 0.5f } });
     co_await irina(Say { .text = "держи свой капот. третий месяц, позор.", .at = Point { 0.775f, 0.2f }, .tailAt = Point { 0.3875f, 0.2625f } });   // up and right, off the box under it (w31 c p24)
@@ -206,7 +206,7 @@ Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2) {
         // on his own face: the list is his (yara_helmet three pages running read as one frame, w3-C п. 7)
         panel({ .rect = { 0, 0.42f, 0.45f, 0.58f }, .bg = img::workshop::papik_hood, .focus = { 0.4f, 0.45f } });
         co_await narrate("По его списку она мимо почти по всем пунктам.", Point { 0.4f, 0.567f }, 0.66f);   // on his chest, off his face
-        L.apply(ch4::ListFails {});
+        L.apply(world::workshop::ListFails {});
         co_await narrate("И почему-то ему всё равно.", Point { 0.37f, 0.86f }, 0.56f);   // left of the box above, its right edge inside that one's: a ladder down-right (w33 c p26)   // a column, not a strip (w20 c, two readers)
     }
 
@@ -215,13 +215,13 @@ Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2) {
     co_await narrate("Она работает. Он не знает, куда себя деть.", Point { 0.8579f, 0.1919f });   // a box, not his cloud on her face (w2-C)
     // him idle at his hood below, wordless: the bottom half of the page was empty before the choice (g6c p39)
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::workshop::papik_hood, .focus = { 0.4f, 0.5f }, .zoom = 1.1f, .ignoreValidationErrors = true });   // hands in pockets at his hood: «не знает, куда себя деть»
-    const auto open = co_await pick<ch4::YaraOpen>(L, {
-        { .text = "Заговорить с ней", .pick = ch4::YaraTalk {} },
-        { .text = "Кивнуть и в телефон к Нике", .pick = ch4::YaraPhone {} },
+    const auto open = co_await pick<world::workshop::YaraOpen>(L, {
+        { .text = "Заговорить с ней", .pick = world::workshop::YaraTalk {} },
+        { .text = "Кивнуть и в телефон к Нике", .pick = world::workshop::YaraPhone {} },
     });
-    if (std::holds_alternative<ch4::YaraPhone>(open)) {
+    if (std::holds_alternative<world::workshop::YaraPhone>(open)) {
         co_await phone();
-        co_return ch4::YaraPhone {};
+        co_return world::workshop::YaraPhone {};
     }
     co_return co_await talk(L);
 }
@@ -230,17 +230,17 @@ Scene<ch4::Yara> ch4Yara(Ledger& L, const Ch2Result& ch2) {
 
 KN_SANDBOX(ch4_yara) {
     story::Ledger L;
-    co_await story::ch4Yara(L, story::Ch2Result {});
+    co_await story::ch4Yara(L, story::meeting::list::Result {});
 }
 
 KN_SANDBOX(ch4_yara_list) {
     story::Ledger L;
-    co_await story::ch4Yara(L, story::Ch2Result { .list = story::ch2::ListAdmitted {} });
+    co_await story::ch4Yara(L, story::meeting::list::Result { .list = story::meeting::list::ListAdmitted {} });
 }
 
 /// «Заговорить с ней» as it is met: tired after «лень» at the front door.
 KN_SANDBOX(ch4_yara_shy) {
     story::Ledger L;
-    L.apply(story::ch4::LazinessBeaten {});
-    co_await story::ch4Yara(L, story::Ch2Result {});
+    L.apply(story::world::workshop::LazinessBeaten {});
+    co_await story::ch4Yara(L, story::meeting::list::Result {});
 }

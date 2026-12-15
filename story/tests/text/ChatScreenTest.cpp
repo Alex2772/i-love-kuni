@@ -64,10 +64,10 @@ std::string problem(const kn::Screen& s) {
     bool file = s.title == "persona.md", repl = false;
     for (size_t i = 0; i < s.lines.size(); ++i) {
         const auto line = s.lines[i].toStdString();
-        if (i == 0 && line == "persona.md") file = true;   // screens7::chat names its window in the first line
+        if (i == 0 && line == "persona.md") file = true;   // screens::invitation::chat names its window in the first line
         if (line.starts_with("kuni>")) repl = true;
         if (personsLine(line)) {
-            return "«" + line + "»: a person's chat drawn as a terminal; use a messenger (screens7::messenger, ScreenKind::CHAT)";
+            return "«" + line + "»: a person's chat drawn as a terminal; use a messenger (screens::invitation::messenger, ScreenKind::CHAT)";
         }
     }
     if (file && repl) return "persona.md with «kuni>» lines in it: a file and her REPL in one window; show them apart";

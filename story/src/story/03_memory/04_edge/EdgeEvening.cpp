@@ -90,7 +90,7 @@ Scene<> catBack(Rect rect) {
 
 }   // namespace
 
-Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result& ch5) {
+Scene<memory::edge::Loop> edgeTaskManager(Ledger& L, memory::edge::Route route, const world::care::Result& ch5) {
     pov(Pov::PAPIK);
     music("daily");
     page();
@@ -116,7 +116,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
     co_await narrate("В лог пишутся её мысли. Ответить в чат она не может: для этого нужен вызов, а она в цикле.", Point { 0.82f, 0.66f }, 0.33f);   // higher, wider and right, off «чай»: in English it ran over the seam below (w26 d)
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });
     // 10 rows, not 14: the df numbers read «4886» (reader review full-w8-E)
-    screen(sc::terminal({ "$ df -h /", edge::disk::DF_FULL, "$ du -h ~/Videos/* | sort -rh | head -1", edge::disk::DU_MOVIE }, 10));
+    screen(sc::terminal({ "$ df -h /", memory::edge::disk::DF_FULL, "$ du -h ~/Videos/* | sort -rh | head -1", memory::edge::disk::DU_MOVIE }, 10));
     co_await narrate("И диск забит под ноль. Дневник писать некуда. Кинчик.", Point { 0.8f, 0.76f }, 0.36f);   // right of the du line, not on it (reader review w10 d, both readers); at 0.82 it ran off the page bottom
 
     // E.10а / E.10б: no choice, his bond decides (the restart is done by Papik himself, E.9)
@@ -150,8 +150,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
     }
     page();
     panel({ .rect = { 0, 0, 1, held ? 0.27f : 0.42f }, .bg = img::prologue::monitor, .focus = { 0.5f, 0.42f } });   // !held taller: its three boxes ran down over the frame into the black one (w20 d)
-    // the file name from edge::disk: «кинчик» in Cyrillic would delete nothing (reader review full-w8-E, both readers)
-    screen(sc::terminal({ "$ rm ~/Videos/" + AString(edge::disk::FILE), "$ df -h /", edge::disk::DF_AFTER_RM }, 10));
+    // the file name from memory::edge::disk: «кинчик» in Cyrillic would delete nothing (reader review full-w8-E, both readers)
+    screen(sc::terminal({ "$ rm ~/Videos/" + AString(memory::edge::disk::FILE), "$ df -h /", memory::edge::disk::DF_AFTER_RM }, 10));
     if (held) {
         co_await narrate("Кинчик стёрт. Насовсем. Дневнику снова есть куда писать.", Point { 0.3f, 0.8f }, 0.3f);
     } else {
@@ -192,10 +192,10 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
         panel({ .rect = { 0, 0.63f, 1, 0.37f }, .bg = img::edge::remorse_floor_phone_close, .focus = { 0.5000f, 0.5000f }, .zoom = 1.1199f });
         sound("buzz");
         switch (route) {
-            case edge::Route::NIKA: screen(sc::phone("23:47", { { "nika", "дошёл?)" } })); screenArea({ 0.5152f, 0.4256f, 0.3939f, 0.7506f }); break;
-            case edge::Route::YARA: screen(sc::phone("23:47", { { "Яра", "спасибо за день" } })); break;
-            case edge::Route::MEI: screen(sc::phone("23:47", { { "Мэй", "спасибо за день)" } })); break;
-            case edge::Route::ALONE: screen(sc::phone("23:47", { { "Барсук", "в субботу катка?" } })); break;   // nobody from his day: only Barsuk, about nothing
+            case memory::edge::Route::NIKA: screen(sc::phone("23:47", { { "nika", "дошёл?)" } })); screenArea({ 0.5152f, 0.4256f, 0.3939f, 0.7506f }); break;
+            case memory::edge::Route::YARA: screen(sc::phone("23:47", { { "Яра", "спасибо за день" } })); break;
+            case memory::edge::Route::MEI: screen(sc::phone("23:47", { { "Мэй", "спасибо за день)" } })); break;
+            case memory::edge::Route::ALONE: screen(sc::phone("23:47", { { "Барсук", "в субботу катка?" } })); break;   // nobody from his day: only Barsuk, about nothing
         }
         co_await sfx("вжжж", Point { 0.32f, 0.42f });   // in: at 0.2, 0.3 it ran off the page left and over the seam (layout pass 2); over the phone on the floor, not on the cat (reader review w1 E)
 
@@ -244,7 +244,7 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
         co_await papik(Say { .text = "Ты спрашивала меня про запертую комнату. Помнишь?", .at = Point { 0.82f, 0.16f }, .width = 0.32f, .tailAt = Point { 0.55f, 0.25f } });
         co_await kuni(Say { .text = "какую ещё запертую комнату?", .at = Point { 0.14f, 0.66f }, .width = 0.25f, .tailAt = Point { 0.3f, 0.56f } });
         panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::edge::hug_tea, .focus = { 0.5f, 0.3f }, .zoom = 2.f });
-        // continuity: after «не твоё дело» at the locked door (ch5::DoorNotYours) he told her nothing about Vera
+        // continuity: after «не твоё дело» at the locked door (memory::locked::DoorNotYours) he told her nothing about Vera
         if (ch5.toldAboutVera()) {
             co_await papik(Say { .text = "Я рассказывал тебе про Веру", .at = Point { 0.83f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.6375f, 0.2625f } });
         } else {
@@ -261,9 +261,9 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
         co_await kuni(Say { .text = "эй. ты мне рубашку намочил.", .at = Point { 0.2152f, 0.4f }, .width = 0.25f, .tailAt = Point { 0.425f, 0.5f } });
         panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::edge::hug_tea_laugh, .focus = { 0.52f, 0.3f }, .zoom = 1.3f, .ignoreValidationErrors = true });   // «смеётся сквозь слёзы» on his face
         // co_await narrate("Он смеётся сквозь слёзы.", Point { 0.17f, 0.88f }, 0.28f);
-        L.apply(edge::LoopHeld {}, Point { 0.8f, 0.92f });
-        rememberEvent<edge::LoopHeld>();   // «Он это запомнит.»
-        co_return edge::LoopHeld {};
+        L.apply(memory::edge::LoopHeld {}, Point { 0.8f, 0.92f });
+        rememberEvent<memory::edge::LoopHeld>();   // «Он это запомнит.»
+        co_return memory::edge::LoopHeld {};
     }
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::edge::kitchen_door, .focus = { 0.5f, 0.35f } });
     co_await narrate("Куня пьёт чай одна. Он не заходит: ужинает у компа.", Point { 0.8485f, 0.1725f });
@@ -292,8 +292,8 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
     // к утру, the same as catBack(); his thought over him, not over the cat (reader review w1 F), and his whole face in the frame (w2 F: cut by the edge)
     panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::edge::pc_cat_back_he, .focus = { 0.78f, 0.3f }, .zoom = 1.3f });
     co_await papik(Say { .text = "ну, починил же.", .kind = BubbleKind::THOUGHT, .at = Point { 0.6f, 0.33f }, .tailAt = Point { 0.765f, 0.47f } });   // the trail stops before his chin: its circles on his eye read as glasses (reader review w10 d)
-    L.apply(edge::LoopIgnored {});   // no toast: the player is the only one who knows what happened
-    co_return edge::LoopIgnored {};
+    L.apply(memory::edge::LoopIgnored {});   // no toast: the player is the only one who knows what happened
+    co_return memory::edge::LoopIgnored {};
 }
 
 }   // namespace story
@@ -301,23 +301,24 @@ Scene<edge::Loop> edgeTaskManager(Ledger& L, edge::Route route, const Ch5Result&
 KN_SANDBOX(edge_evening) {
     story::Ledger L;
     co_await story::edgeEvening();
-    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result {});
+    co_await story::edgeTaskManager(L, story::memory::edge::Route::NIKA, story::world::care::Result {});
 }
 
 KN_SANDBOX(edge_task_held) {
     story::Ledger L;
     L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
-    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result {});
+    co_await story::edgeTaskManager(L, story::memory::edge::Route::NIKA, story::world::care::Result {});
 }
 
 KN_SANDBOX(edge_task_held_not_told) {
     story::Ledger L;
     L.bonds.papikBondToKuni = story::Thresholds::kuniRomance;
-    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result { .door = story::ch5::DoorNotYours {} });
+    co_await story::edgeTaskManager(L, story::memory::edge::Route::NIKA,
+                                    story::world::care::Result { .door = story::memory::locked::DoorNotYours {} });
 }
 
 KN_SANDBOX(edge_task_ignored) {
     story::Ledger L;
     L.bonds.papikBondToKuni = 1;
-    co_await story::edgeTaskManager(L, story::edge::Route::NIKA, story::Ch5Result {});
+    co_await story::edgeTaskManager(L, story::memory::edge::Route::NIKA, story::world::care::Result {});
 }

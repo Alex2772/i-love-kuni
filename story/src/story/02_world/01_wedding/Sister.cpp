@@ -8,7 +8,7 @@
 #include "story/02_world/01_wedding/Images.h"
 
 using namespace kn;
-namespace sc = story::screens::ch4;
+namespace sc = story::screens::wedding;
 
 namespace story {
 

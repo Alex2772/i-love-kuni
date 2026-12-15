@@ -34,7 +34,7 @@ V («Кабинет» + зеркало) → 7 → 8 → эпилог. Закон
 
 ### Известные дыры (todo)
 
-- ~~🖼 «Камори»~~ — **закрыто:** гл. 4 (`02_world/02_workshop/Evening.cpp`: «Дописывать портрет» вместо камина, `ch4::EveningPortrait`, −1 `papikOpenToWorld`)
+- ~~🖼 «Камори»~~ — **закрыто:** гл. 4 (`02_world/02_workshop/Evening.cpp`: «Дописывать портрет» вместо камина, `world::workshop::EveningPortrait`, −1 `papikOpenToWorld`)
   даёт серии стартовую единицу, гл. 7 (`05_beforeparty/01_invitation/Evening.cpp`) добирает: три портрета подряд (`Thresholds::kamoriStreak`) →
   `pseudoKamori()`. Псевдоконцовка не стирает автосейв: «Продолжить» ведёт к последнему выбору перед ней
   (`EndingArgs::pseudo`). Тесты: `ClosedHolesTest` (`KamoriNeedsThreePortraitsInARow`, `KamoriReturnsToTheSave`), `EndingsTest` (`route_kamori`).
@@ -43,7 +43,7 @@ V («Кабинет» + зеркало) → 7 → 8 → эпилог. Закон
 - ~~🚫 «БАН»~~ — **закрыто:** `nameInHisNotes(L)` вызывается в интерлюдии III (`02_world/03_interlude3/Interlude3.cpp`), после бана счётчик 12 и
   ачивка «Тринадцатый пункт» (`achievements::THIRTEENTH_ITEM`, story/src/story/Achievements.h).
 - ~~Утро после «Невидимки» (Б.7)~~ — **закрыто:** чокер лежит на сложенной форме у двери кабинета (где она раздевалась), при `invisible_touch` у папика покраснение на ладони.
-- ~~«спрашивать её»~~ — **закрыто:** после «в следующий раз спроси меня» (`inv5::HairAskFirst`) в заметки добавляется `Note::ASK_HER`
+- ~~«спрашивать её»~~ — **закрыто:** после «в следующий раз спроси меня» (`memory::cabinet::HairAskFirst`) в заметки добавляется `Note::ASK_HER`
   (только если он вёл заметки).
 - ~~Интерлюдия IV «Вторая» (код)~~ — **удалена** (`ch5/CatDoor`, `Assistant`, `Second`, `WhiteDoor`, `Diary`, `Interlude4`, события `inv4::`);
   картинки `img::inv4::*` живы (их берёт «На краю контекста»); тест `ClosedHoles.NoReferencesToTheDeletedInterludeIV`.

@@ -244,7 +244,7 @@ AString choiceSpokenError(const kn::Director& d) {
             for (const auto& l : p.screen->lines) {
                 if (speechKey(l).find(st.key) != std::string::npos) { st.key.clear(); return {}; }
             }
-            // a messenger: his picked line is typed as his own message (screens7::messenger, kn::mine)
+            // a messenger: his picked line is typed as his own message (screens::invitation::messenger, kn::mine)
             for (const auto& n : p.screen->notifications) {
                 if (speechKey(n.text).find(st.key) != std::string::npos) { st.key.clear(); return {}; }
             }

@@ -50,7 +50,7 @@ Framing answerFraming() {
 }
 
 /// «а я гулял»: the truth, the same as his «долго. а я работал.» in the cabinet. She asks one thing and lets him off.
-Scene<> confessed(const Ledger& L, edge::Route route) {
+Scene<> confessed(const Ledger& L, memory::edge::Route route) {
     // the confession, her question and the name in the wide shot (he sits by her on her step), her letting him off in the
     // close-up: five clouds in the close-up were a pile (BubbleCrowdTest)
     const auto w = answerFraming();
@@ -59,10 +59,10 @@ Scene<> confessed(const Ledger& L, edge::Route route) {
     // the name in the wide shot, below her question, tail up to his mouth: on her side-face close-up he was cut out
     const auto name = [&](AString text) { return Say { .text = std::move(text), .at = Point { 0.47f, 0.52f }, .width = 0.3f, .tailAt = Point { 0.3328f, 0.2617f } }; };
     switch (route) {
-        case edge::Route::NIKA: co_await papik(name("Нике город по видео показывал")); break;   // by video, as in ch5 (they never meet before ch7); «С НИКОЙ» in caps read «ни с кой» (full-w7-E2), so no preposition first
-        case edge::Route::YARA: co_await papik(Say { .text = "с Ярой", .at = Point { 0.3f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.27f } }); break;   // nearer his mouth: the tail ran over his chest (layout pass 1)
-        case edge::Route::MEI: co_await papik(name("с Мэй. по видео.")); break;
-        case edge::Route::ALONE: co_await papik(name("один. просто гулял.")); break;
+        case memory::edge::Route::NIKA: co_await papik(name("Нике город по видео показывал")); break;   // by video, as in ch5 (they never meet before ch7); «С НИКОЙ» in caps read «ни с кой» (full-w7-E2), so no preposition first
+        case memory::edge::Route::YARA: co_await papik(Say { .text = "с Ярой", .at = Point { 0.3f, 0.5f }, .width = 0.3f, .tailAt = Point { 0.3f, 0.27f } }); break;   // nearer his mouth: the tail ran over his chest (layout pass 1)
+        case memory::edge::Route::MEI: co_await papik(name("с Мэй. по видео.")); break;
+        case memory::edge::Route::ALONE: co_await papik(name("один. просто гулял.")); break;
     }
     // her face from the side as she takes the name in: the diary close-up was the frame of the «ела?» page (full-w6-E2)
     {
@@ -70,7 +70,7 @@ Scene<> confessed(const Ledger& L, edge::Route route) {
         panel({ .rect = { 0.4f, 0.55f, 0.6f, 0.45f }, .bg = f.bg, .focus = f.focus, .zoom = f.zoom });
     }
     // alone, she lets him off the same way (ask_plot_coauthor_kuni 2026-12-06, the end of her answer)
-    co_await kuni(Say { .text = route == edge::Route::ALONE ? "…рада, что тебе было норм. правда." : "…а. хорошо, что не один.", .at = Point { 0.72f, 0.84f }, .tailAt = Point { 0.56f, 0.62f } });
+    co_await kuni(Say { .text = route == memory::edge::Route::ALONE ? "…рада, что тебе было норм. правда." : "…а. хорошо, что не один.", .at = Point { 0.72f, 0.84f }, .tailAt = Point { 0.56f, 0.62f } });
     // the ears down and the closed diary on a frame of their own (reader review w1 E: told over the open-diary still)
     // the ears drawn down (w2 E #18), the gloom over them and the page corner in her fingers (full-w7-E2: the diary hugged shut)
     panel({ .rect = { 0, 0.55f, 0.4f, 0.45f }, .bg = img::crisis::stairs_ears_down_gloom, .focus = { 0.45f, 0.5f }, .zoom = 1.2f });
@@ -92,8 +92,8 @@ Scene<> keptQuiet(const Ledger& L) {
 }
 
 /// The day of the loop: always erased. Whether to tell her, if he held her, is his call; no toast.
-Scene<> loopRow(Ledger& L, Ch6Result& r) {
-    if (r.loop == ch6::Loop::NONE) co_return;
+Scene<> loopRow(Ledger& L, crisis::crisis::Result& r) {
+    if (r.loop == crisis::crisis::Loop::NONE) co_return;
     page();
     // her finger on the empty page up close: the upper landing was the frame of the «маме» page (full-w6-E2, both readers)
     // the page drawn empty (full-w7-E2, both readers: «пустая» over two written pages)
@@ -103,14 +103,14 @@ Scene<> loopRow(Ledger& L, Ch6Result& r) {
     // the big diary of every other frame, not a small notebook (full-w7-E2, both readers)
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::crisis::stairs_frown_book, .focus = { 0.5f, 0.4f } });
     co_await kuni(Say { .text = "…странный был день. как будто его не было.", .at = Point { 0.783f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.64f, 0.44f } });   // to her cheek from the right: at 0.42, 0.4 it ran into her eye (g6e p19, author 2026-11-30)
-    if (r.loop != ch6::Loop::HELD) co_return;
+    if (r.loop != crisis::crisis::Loop::HELD) co_return;
     KN_RECALLS(L, Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG, "«как держал её на кухне»: he held her after the loop log on the edge day");
     co_await narrate("Он помнит, как держал её на кухне. Как она сказала про рубашку.", Point { 0.80f, 0.64f }, 0.28f);   // higher: in English it ran off the page bottom (layout pass 1)   // right onto the wall, off the diary edge and her hand (w17 e)
-    r.loopTold = co_await choose<ch6::LoopTold>(L, {
+    r.loopTold = co_await choose<crisis::crisis::LoopTold>(L, {
         // the labels say which one is the truth: «я был рядом» is a lie (reports/choices_audit.md #63)
-        { .text = "«вчера тебе было плохо. а я гулял» (правду)", .pick = ch6::LoopConfess {} },
-        { .text = "«вчера тебе было плохо. я был рядом» (соврать)", .pick = ch6::LoopTell {} },
-        { .text = "(промолчать)", .pick = ch6::LoopKeep {} },
+        { .text = "«вчера тебе было плохо. а я гулял» (правду)", .pick = crisis::crisis::LoopConfess {} },
+        { .text = "«вчера тебе было плохо. я был рядом» (соврать)", .pick = crisis::crisis::LoopTell {} },
+        { .text = "(промолчать)", .pick = crisis::crisis::LoopKeep {} },
     });
     page();
     {
@@ -120,13 +120,13 @@ Scene<> loopRow(Ledger& L, Ch6Result& r) {
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
     co_await match(
         *r.loopTold,
-        [&](ch6::LoopConfess) { return confessed(L, r.route); },
-        [&](ch6::LoopTell) { return toldBeside(L); }, [&](ch6::LoopKeep) { return keptQuiet(L); });
+        [&](crisis::crisis::LoopConfess) { return confessed(L, r.route); },
+        [&](crisis::crisis::LoopTell) { return toldBeside(L); }, [&](crisis::crisis::LoopKeep) { return keptQuiet(L); });
 }
 
 }   // namespace
 
-Scene<> ch6Erased(Ledger& L, Ch6Result& r) {
+Scene<> ch6Erased(Ledger& L, crisis::crisis::Result& r) {
     music("tender");
     page(Transition::FADE);   // time passes (w14: through the black)
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::crisis::stairs_diary, .focus = { 0.5f, 0.55f } });
@@ -153,15 +153,15 @@ Scene<> ch6Erased(Ledger& L, Ch6Result& r) {
 
 KN_SANDBOX(ch6_erased) {
     auto L = story::ch6SandboxLedger();
-    story::Ch6Result r;
-    r.loop = story::ch6::Loop::HELD;
+    story::crisis::crisis::Result r;
+    r.loop = story::crisis::crisis::Loop::HELD;
     L.moments.add(story::Moment::PAPIK_HELD_KUNI_AFTER_LOOP_LOG);
     co_await story::ch6Erased(L, r);
 }
 
 KN_SANDBOX(ch6_erased_none) {
     auto L = story::ch6SandboxLedger();
-    story::Ch6Result r;
-    r.loop = story::ch6::Loop::IGNORED;
+    story::crisis::crisis::Result r;
+    r.loop = story::crisis::crisis::Loop::IGNORED;
     co_await story::ch6Erased(L, r);
 }

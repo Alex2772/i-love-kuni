@@ -37,7 +37,7 @@ Scene<> c8Name(const Ledger& L, bool serious) {
     }
 }
 
-Scene<> c8WhoAmI(const Ledger& L, const Inv2Result& inv2) {
+Scene<> c8WhoAmI(const Ledger& L, const meeting::interlude2::Result& inv2) {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::morning::m_porch_fence, .focus = { 0.6f, 0.5f }, .zoom = 1.4f });
     co_await kuni(Say { .text = "ты ж спрашивал, кто я тогда. если не дочь.", .at = Point { 0.2f, 0.62f }, .tailAt = Point { 0.2f, 0.36f } });
@@ -60,6 +60,6 @@ KN_SANDBOX(c8_name) {
 }
 
 KN_SANDBOX(c8_who) {
-    co_await story::c8WhoAmI(story::Ledger {}, story::Inv2Result { .crush = story::inv2::CrushMine {} });
-    co_await story::c8WhoAmI(story::Ledger {}, story::Inv2Result {});
+    co_await story::c8WhoAmI(story::Ledger {}, story::meeting::interlude2::Result { .crush = story::meeting::interlude2::CrushMine {} });
+    co_await story::c8WhoAmI(story::Ledger {}, story::meeting::interlude2::Result {});
 }

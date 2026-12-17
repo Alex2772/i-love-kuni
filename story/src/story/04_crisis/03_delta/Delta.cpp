@@ -27,7 +27,6 @@ Scene<> mirror(const Ledger& L) {
     co_await narrate("я иду к себе. по пути забываю, зачем. останавливаюсь прямо перед зеркалом.", Point { 0.15f, 0.1898f }, 0.5f);
     // the moment is slow (author 2026-11-14: «расстёгиваю» was too fast): first the mundane, she does not look yet
     panel({ .rect = { 0, 0, 0.5f, 0.72f }, .bg = img::ch6::delta_unbutton, .focus = { 0.4958f, 0.5f } });   // flush with the right one: at 0.5129 the two overlapped and read left first (layout pass 2)
-    co_await beat();
     // co_await narrate("расстёгиваю рубашку. пуговица, вторая. как каждый вечер.", Point { 0.68f, 0.88f }, 0.6f);   // by her hip, off her face
     //panel({ .rect = { 0, 0.38f, 0.5f, 0.34f }, .bg = img::ch6::delta_shirt_off, .focus = { 0.52f, 0.45f }, .zoom = 1.5f });
     // co_await narrate("стягиваю с плеч.", Point { 0.25f, 0.9f }, 0.4f);
@@ -35,7 +34,6 @@ Scene<> mirror(const Ledger& L) {
     // caption was a tiny half-line subtitle at the panel bottom; her tease is a small cloud by her head instead (full-w7-E2,
     // both readers)
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .quad = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 0.7321f } }, .bg = img::ch6::delta_glance, .focus = { 0.6765f, 0.3571f }, .zoom = 1.5457f });
-    co_await beat();
     // co_await kuni(Say { .text = "ахаха, хотел на сисечки поглазеть?)))", .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.42f }, .width = 0.26f, .tailAt = Point { 0.36f, 0.5f } });
 
     // Kuni in the mirror, full height: no text, the art speaks. Still in the shirt first (right, read first), then without

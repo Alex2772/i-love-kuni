@@ -68,7 +68,6 @@ Scene<> ch6Hug(Ledger& L, crisis::crisis::Result& r) {
     panel({ .rect = { 0, 0.45f, 1, 0.33f }, .bg = his, .focus = { 0.5f, 0.4f } });
     co_await papik(Say { .text = "…ты поэтому шутила", .at = Point { 0.2f, 0.2f }, .tailAt = Point { 0.44f, 0.6f } });
     panel({ .rect = { 0, 0.78f, 1, 0.22f }, .bg = hugArt, .focus = { 0.5f, 0.5f }, .silent = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = face });

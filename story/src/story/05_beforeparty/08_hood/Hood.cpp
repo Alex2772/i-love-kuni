@@ -85,7 +85,6 @@ Scene<> garageDay(const beforeparty::invitation::Result& ch7) {
     co_await irina(Say { .text = "о! живой!", .kind = BubbleKind::SHOUT, .at = Point { 0.725f, 0.7f }, .width = 0.45f, .tailAt = Point { 0.6625f, 0.4f } });
     co_await irina(Say { .text = "заходи. только на бак не дыши.", .at = Point { 0.275f, 0.775f }, .join = true, .width = 0.375f, .tailAt = Point { 0.7125f, 0.675f } });
     panel({ .rect = { 0, 0, 0.475f, 0.5f }, .bg = img::hood::tank_intro, .focus = { 0.3496f, 0.4577f }, .zoom = 1.219f });
-    co_await beat();
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::hood::tank_day, .focus = { 0.5f, 0.45f } });
     sound("airbrush");
     co_await sfx("пшш", Point { 0.45f, 0.2f });
@@ -378,7 +377,6 @@ Scene<> hoodDone(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     // the peak: the page turns to the glossy hood
     page();
     panel({ .rect = { 0, 0, 1, 0.68f }, .bg = img::hood::reveal, .focus = { 0.5f, 0.5f }, .border = false, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.5f, 0.68f, 0.5f, 0.32f }, .bg = img::hood::reveal, .focus = { 0.35f, 0.25f }, .zoom = 2.2f });
     co_await irina(Say { .text = "ну вот.", .at = Point { 0.35f, 0.25f }, .tailAt = Point { 0.5625f, 0.45f } });
     panel({ .rect = { 0, 0.68f, 0.5f, 0.32f }, .bg = img::hood::reveal, .focus = { 0.65f, 0.25f }, .zoom = 2.2f });

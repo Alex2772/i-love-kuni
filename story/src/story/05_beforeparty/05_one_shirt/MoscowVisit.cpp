@@ -56,19 +56,14 @@ Scene<> metroFlirt(Ledger& L) {
     // it and turns half round, then fully; and they just look at each other all the way up.
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::one_shirt::msk_esc_board, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.45f, 0.36f, 0.55f, 0.32f }, .bg = img::one_shirt::msk_esc_rise, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.36f, 0.45f, 0.32f }, .bg = img::one_shirt::msk_esc_hair, .focus = { 0.55f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.68f, 1, 0.32f }, .bg = img::one_shirt::msk_esc_half, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::one_shirt::msk_esc_turn, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.36f, 1, 0.64f }, .bg = img::one_shirt::msk_esc_eyes, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();   // looking is enough, all the way up
     panel({ .rect = { 0.5f, 0, 0.5f, 1 }, .bg = img::one_shirt::msk_esc_hands, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
@@ -170,7 +165,6 @@ Scene<> herRoom(const beforeparty::one_shirt::Meow& meow) {
     co_await nika(Say { .text = "сразу говорю: срач.", .at = Point { 0.75f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.425f, 0.3f } });
     // the hallway: shoes off at the door, as everyone does at home here (author 2026-12-04: the room is not right behind the front door)
     panel({ .rect = { 0, 0, 0.5f, 0.32f }, .bg = img::one_shirt::nika_hall_shoes, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.32f, 1, 0.38f }, .bg = img::one_shirt::nika_room_enter, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "уютно.", .at = Point { 0.88f, 0.1f }, .tailAt = Point { 0.76f, 0.2f } });
     co_await nika(Say { .text = "заткнись.", .at = Point { 0.5f, 0.2f }, .tailAt = Point { 0.375f, 0.2875f } });
@@ -196,7 +190,6 @@ Scene<> herRoom(const beforeparty::one_shirt::Meow& meow) {
     // the film, without a word: three narrow frames of one moment (her eyes, her head, his shoulder), then his eyes
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::one_shirt::film_glow, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.667f, 0.3f, 0.333f, 0.45f }, .bg = img::one_shirt::film_nod1, .focus = { 0.4f, 0.4f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0.333f, 0.3f, 0.334f, 0.45f }, .bg = img::one_shirt::film_nod2, .focus = { 0.4f, 0.4f }, .ignoreValidationErrors = true });
@@ -308,7 +301,6 @@ Scene<> kuniNightAfter(const beforeparty::one_shirt::NightText& text) {
 Scene<> guestMorning() {
     page(Transition::FADE);   // the second day
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::one_shirt::guest_wake_wide, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.34f }, .bg = img::one_shirt::guest_wake_eye, .focus = { 0.55f, 0.45f } });
     co_await nika(Say { .text = "да, мам. ем.", .at = Point { 0.775f, 0.22f }, .width = 0.18f, .tailAt = Point { 1, 0.3f } });   // from behind the door, the next frame
     panel({ .rect = { 0, 0.34f, 0.5f, 0.34f }, .bg = img::one_shirt::guest_door, .focus = { 0.5f, 0.5f } });
@@ -387,17 +379,13 @@ Scene<> vdnh() {
     panel({ .rect = { 0, 0, 0.5f, 0.62f }, .bg = img::one_shirt::phone_bad_photo, .focus = { 0.5f, 0.5f } });
     co_await nika(Say { .text = "ты как вообще живёшь.", .at = Point { 1.0233f, 0.1854f }, .width = 0.4f, .tailAt = Point { 0.9125f, 0.025f } });   // over his shoulder, off the frame
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::one_shirt::park_him_pose, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::one_shirt::park_icecream, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.5f, 0.3f, 0.5f, 0.35f }, .bg = img::one_shirt::park_fountain_dry, .focus = { 0.5f, 0.5f } });
     co_await nika(Say { .text = "ну конечно.", .at = Point { 0.125f, 0.15f }, .width = 0.425f, .tailAt = Point { 0.2875f, 0.35f } });
     panel({ .rect = { 0, 0.3f, 0.5f, 0.35f }, .bg = img::one_shirt::park_pigeons, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::one_shirt::park_alley_wide, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::one_shirt::park_phone_dead, .focus = { 0.5f, 0.4f } });
@@ -411,7 +399,6 @@ Scene<> vdnh() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::one_shirt::park_dead_end, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.45f, 1, 0.25f }, .bg = img::one_shirt::park_dead_end_two, .focus = { 0.5f, 0.4f } });
     co_await nika(Say { .text = "турист.", .at = Point { 0.5779f, -0.094f }, .tailAt = Point { 0.425f, 0.1875f } });
     co_await papik(Say { .text = "я из дома не выхожу. откуда мне знать.", .at = Point { 0.525f, 0.8f }, .width = 0.26f, .tailAt = Point { 0.675f, 0.375f } });
@@ -452,7 +439,6 @@ Scene<> bench() {
     co_await nika(Say { .text = "вечер уже. ноги отваливаются.", .at = Point { 0.9f, 0.275f }, .width = 0.18f, .tailAt = Point { 0.7625f, 0.375f } });
     co_await papik(Say { .text = "а ты бы к нам переехала?", .at = Point { 0.42f, 0.75f }, .width = 0.2f, .tailAt = Point { 0.38f, 0.45f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::park_bench_face, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::one_shirt::park_bench_no, .focus = { 0.55f, 0.45f } });
@@ -547,13 +533,10 @@ Scene<beforeparty::one_shirt::Meow> c7MoscowVisit(Ledger& L) {
     // between panels)
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.25f }, .bg = img::one_shirt::msk_m01, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.4f, 0.25f, 0.6f, 0.3f }, .bg = img::one_shirt::msk_m03, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.25f, 0.4f, 0.3f }, .bg = img::one_shirt::msk_m02, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::one_shirt::msk_m04, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.275f }, .bg = img::one_shirt::msk_m05, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
@@ -574,7 +557,6 @@ Scene<beforeparty::one_shirt::Meow> c7MoscowVisit(Ledger& L) {
     panel({ .rect = { 0.5f, 0.36f, 0.5f, 0.28f }, .bg = img::one_shirt::msk_m11, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.36f, 0.5f, 0.28f }, .bg = img::one_shirt::msk_m11b, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::one_shirt::msk_m12, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     co_await papik(Say { .text = "почему всегда всё через жопу?", .kind = BubbleKind::THOUGHT,  .at = Point { 0.2f, 0.225f }, .width = 0.27f, .tailAt = Point { 0.4f, 0.225f }  });
     co_await papik(Say { .text = "...ненавижу выходить из дома", .kind = BubbleKind::THOUGHT,  .at = Point { 0.85f, 0.125f }, .width = 0.27f, .tailAt = Point { 0.55f, 0.175f }  });
@@ -585,7 +567,6 @@ Scene<beforeparty::one_shirt::Meow> c7MoscowVisit(Ledger& L) {
     // page 3, no words: the night train (the phone charges at last), he does not sleep, dawn, the Leningradsky platforms
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::one_shirt::msk_page_train, .focus = { 0.5f, 0.5f }, .border = false });
-    co_await beat();
 
     // the meeting on the platform: the search and their faces (the top of the page drawn at once), the hug by the train
     // with the bag dropped on the platform (author 2026-12-04: «пропал поезд, а сумка упала на рельсы»), then her first
@@ -593,7 +574,6 @@ Scene<beforeparty::one_shirt::Meow> c7MoscowVisit(Ledger& L) {
     page();
     music("nika_meet");   // face to face at last: her waltz, until the next scene sets its own
     panel({ .rect = { 0, 0, 1, 0.3636f }, .bg = img::one_shirt::msk_page_meet, .focus = { 0.5f, 0.0f }, .border = false });   // its top panels only
-    co_await beat();
     panel({ .rect = { 0, 0.3636f, 1, 0.3333f }, .bg = img::one_shirt::msk_hug, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "привет.", .at = Point { 0.85f, 0.14f }, .tailAt = Point { 0.675f, 0.2625f } });
     co_await nika(Say { .text = "блин. ты настоящий.", .at = Point { 0.25f, 0.475f }, .width = 0.2f, .tailAt = Point { 0.4375f, 0.3625f } });
@@ -618,12 +598,10 @@ Scene<beforeparty::one_shirt::Meow> c7MoscowVisit(Ledger& L) {
     // stream past, the door flies open (right, the cause), he looks up (left, the effect), then she comes down to him
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.3281f }, .bg = img::one_shirt::uni_wait, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.625f, 0.3281f, 0.375f, 0.3281f }, .bg = img::one_shirt::uni_door, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     sound("door");
     co_await sfx("бам", Point { 0.25f, 0.3f });   // at the edge of the door leaf that flies open
     panel({ .rect = { 0, 0.3281f, 0.625f, 0.3281f }, .bg = img::one_shirt::uni_look_up, .focus = { 0.45f, 0.4f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.6562f, 1, 0.3438f }, .bg = img::one_shirt::uni_out, .focus = { 0.5f, 0.45f } });
     co_await nika(Say { .text = "приняли. с правками. пиздец.", .at = Point { 0.54f, 0.05f }, .width = 0.22f, .tailAt = Point { 0.4f, 0.3f } });
     co_await papik(Say { .text = "поздравляю?", .at = Point { 0.54f, 0.6435f }, .width = 0.2f, .tailAt = Point { 0.64f, 0.4f } });
@@ -634,7 +612,6 @@ Scene<beforeparty::one_shirt::Meow> c7MoscowVisit(Ledger& L) {
     page(Transition::FADE);
     // variant C of three, the author's pick: the page draws its own panels, so no frame of ours around it
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::one_shirt::msk_embankment_page_c, .focus = { 0.5f, 0.5f }, .border = false, .ignoreValidationErrors = true });
-    co_await beat();
     
     page(Transition::FADE);   // the same walk, an hour later (w15: вечер, мост)
     panel({ .rect = { 0, 0, 1, 0.32f }, .bg = img::one_shirt::bridge_irl2_shirt, .focus = { 0.5f, 0.45f } });
@@ -645,7 +622,6 @@ Scene<beforeparty::one_shirt::Meow> c7MoscowVisit(Ledger& L) {
     // they stop and look at each other, silent; only then she turns away laughing into the wind and he keeps looking
     // (author 2026-12-04: «встали, посмотрели друг на друга, отвернулись, только после этого „чё уставился?“ — растяни»)
     panel({ .rect = { 0, 0.32f, 1, 0.3f }, .bg = img::one_shirt::msk_look, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.425f, 0.62f, 0.575f, 0.38f }, .bg = img::one_shirt::wind_hair_irl_shirt, .focus = { 0.74f, 0.45f }, .zoom = 1.3f });   // full height: the bottom right was empty
     co_await nika(Say { .text = "чё уставился?", .at = Point { 0.775f, 0.1f }, .width = 0.375f, .tailAt = Point { 0.625f, 0.2875f } });   // in the sky over her: from the bottom the tail crossed her face
     panel({ .rect = { 0, 0.62f, 0.425f, 0.38f }, .bg = img::one_shirt::wind_hair_irl_shirt, .focus = { 0.27f, 0.5f } });   // his whole face: room for his thought under the chin

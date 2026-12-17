@@ -45,7 +45,6 @@ Scene<> makeTea(Ledger& L) {
     panel({ .rect = { 0.65f, 0.45f, 0.35f, 0.55f }, .bg = img::interlude2::kettle_close, .focus = { 0.62f, 0.55f } });
     co_await beat();
     panel({ .rect = { 0, 0.45f, 0.65f, 0.55f }, .bg = img::interlude2::kettle_wait, .focus = { 0.45f, 0.45f } });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::interlude2::kettle_boil, .focus = { 0.5f, 0.45f } });
@@ -97,7 +96,6 @@ Scene<> makeTea(Ledger& L) {
         co_await beat();
     } else {
         panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::interlude2::tea_carry, .focus = { 0.6f, 0.45f }, .zoom = 1.2f });
-        co_await beat();
         page();
     }
     const float top = carryHere ? 0 : 0.3f;

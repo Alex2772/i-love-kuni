@@ -29,7 +29,6 @@ Scene<> ch5MeiGift() {
     page(Transition::FADE);   // another day, by day in the living room
     // the box first, the whole width: the thing itself, in his hands
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::second_week::gift_parcel, .focus = { 0.5f, 0.45f } });
-    co_await beat();
     // her message on the right (read first), then he tries it on the left
     // the phone big: her two lines must read (author 2026-12-01)
     panel({ .rect = { 0.4f, 0.42f, 0.6f, 0.58f }, .bg = img::chats::phone, .focus = { 0.53f, 0.4f }, .zoom = 1.9f });

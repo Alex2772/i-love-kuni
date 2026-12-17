@@ -89,7 +89,6 @@ Scene<world::second_week::Hair> ch5HairWash(Ledger& L) {
 
     // her fingers in his hair are the whole frame: the massage is seen, a silent beat (w1c, mangaka §1)
     panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::second_week::fingers_hair, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     // she is right behind him now (wave 2 D: on bath_kneel she stood apart while the text said she massages)

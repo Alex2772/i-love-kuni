@@ -227,6 +227,127 @@ TEST(Director, StopsOnArtOnlyPanelBeforePageTurnAndChoice) {
     EXPECT_TRUE(d.unseenPanels().empty());
 }
 
+TEST(Director, StopsOnATallPanelBeforeAShorterNeighbor) {
+    Director d;
+    auto r = d.start([]() -> Scene<> {
+        page();
+        panel({ .rect = { 0.5f, 0, 0.5f, 1 } });
+        panel({ .rect = { 0, 0.3f, 0.5f, 0.2f } });
+        co_await alice("Below");
+    });
+
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    ASSERT_EQ(d.page().panels.size(), 1u);
+    EXPECT_TRUE(d.page().panels.front().bubbles.empty());
+
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    ASSERT_EQ(d.page().panels.size(), 2u);
+    EXPECT_EQ(d.page().panels.back().bubbles.size(), 1u);
+    EXPECT_TRUE(d.passedPanels().empty());
+}
+
+TEST(Director, ReadsEveryRowOfQueuedPagesBeforeTheNextChapter) {
+    const auto entry = []() -> Scene<> {
+        co_await chapter({ .title = "First chapter" });
+        page();
+        panel({ .rect = { 0, 0, 1, 0.5f } });
+        panel({ .rect = { 0, 0.5f, 1, 0.5f } });
+        page();
+        panel({ .bg = fullArt });
+        co_await alice("First line");
+        co_await bob("Second line");
+        co_await chapter({ .title = "Second chapter" });
+    };
+    Director d;
+    d.start(entry);
+
+    auto r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    EXPECT_TRUE(r.newPage);
+    EXPECT_FALSE(r.chapter);
+    ASSERT_EQ(d.page().panels.size(), 1u);
+
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    EXPECT_FALSE(r.newPage);
+    ASSERT_EQ(d.page().panels.size(), 2u);
+    EXPECT_EQ(d.page().panels.back().rect.y, 0.5f);
+
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    EXPECT_TRUE(r.newPage);
+    EXPECT_FALSE(r.chapter);
+    ASSERT_EQ(d.page().panels.size(), 1u);
+    EXPECT_EQ(d.page().panels.back().bg, fullArt.id);
+    EXPECT_EQ(d.page().panels.back().bubbles.size(), 2u);
+
+    auto position = d.position();
+    Director replay;
+    r = replay.start(entry, &position);
+    EXPECT_FALSE(replay.replayDiverged());
+    EXPECT_EQ(replay.page().panels.back().bg, fullArt.id);
+
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    EXPECT_TRUE(r.newPage);
+    EXPECT_TRUE(r.chapter);
+    EXPECT_TRUE(d.page().chapterTitle);
+    EXPECT_TRUE(d.passedPanels().empty());
+    EXPECT_TRUE(d.unseenPanels().empty());
+    ASSERT_EQ(d.pages().size(), 4u);
+    EXPECT_EQ(d.pages()[1].chapter, "First chapter");
+    EXPECT_EQ(d.pages()[2].chapter, "First chapter");
+    EXPECT_EQ(d.pages()[2].lines.size(), 2u);
+    EXPECT_EQ(d.pages()[3].chapter, "Second chapter");
+}
+
+TEST(Director, ShowsAScreenUpdateBeforeAnArtOnlyEndingPage) {
+    Director d;
+    auto r = d.start([]() -> Scene<> {
+        page();
+        panel({ .rect = { 0, 0, 1, 0.5f } });
+        screen({ .title = "One" });
+        co_await alice("Look");
+        screen({ .title = "Two" });
+        page();
+        panel({ .bg = fullArt });
+        co_await ending({ .title = "End" });
+    });
+
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    ASSERT_TRUE(d.page().panels.back().screen);
+    EXPECT_EQ(d.page().panels.back().screen->title, "One");
+
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    EXPECT_FALSE(r.newPage);
+    ASSERT_TRUE(d.page().panels.back().screen);
+    EXPECT_EQ(d.page().panels.back().screen->title, "Two");
+
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    EXPECT_TRUE(r.newPage);
+    EXPECT_EQ(d.page().panels.back().bg, fullArt.id);
+
+    r = d.advance();
+    EXPECT_EQ(r.wait, Wait::ENDING);
+    EXPECT_EQ(r.ending.title, "End");
+    EXPECT_TRUE(d.unseenScreens().empty());
+}
+
+TEST(Director, ShowsArtBeforeTheEntrySceneReturns) {
+    Director d;
+    auto r = d.start([]() -> Scene<> {
+        page();
+        panel({ .bg = fullArt });
+        co_return;
+    });
+    EXPECT_EQ(r.wait, Wait::CLICK);
+    EXPECT_EQ(d.page().panels.back().bg, fullArt.id);
+    EXPECT_EQ(d.advance().wait, Wait::FINISHED);
+}
+
 TEST(Director, ChoiceFiltersHiddenReturnsTokenAndShowsRememberToasts) {
     Director d;
     auto r = clickThrough(d, d.start(story));

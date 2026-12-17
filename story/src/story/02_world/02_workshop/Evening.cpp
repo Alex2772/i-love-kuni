@@ -41,7 +41,6 @@ Scene<world::workshop::Evening> ch4Evening(Ledger& L, bool workshop) {
         sound("airbrush");
         co_await sfx("пшш", Point { 0.45f, 0.72f }, 0.14f);   // over the desk between him and the canvas, off both faces
         panel({ .rect = { 0, 0.66f, 1, 0.34f }, .bg = img::workshop::study_rest_glance, .focus = { 0.45f, 0.55f }, .ignoreValidationErrors = true });   // tired, his hand goes to the shut sketchbook: the page turn opens it
-        co_await beat();
 
         page();
         sound("pencil_strike");

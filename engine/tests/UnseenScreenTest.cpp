@@ -1,6 +1,4 @@
-// A screen() after the last text box of its page is never on screen: the next page() replaces the page at once
-// (reports/reader-review/full-w1-B.md: inv2 «Шаблон» set «чё надо» on the phone after the last click, both readers
-// asked «нажала ли она?»). Director::unseenScreens() lists such screens, story/tests/layout/PageFillTest.cpp checks the story.
+// In the «Шаблон» reader review, the page turned before the reader saw the new message («чё надо»).
 #include <gtest/gtest.h>
 
 #include "kn/Director.h"
@@ -13,12 +11,12 @@ Screen chat(AStringView text) {
     return { .kind = ScreenKind::PHONE, .notifications = { { .from = "Куни", .text = AString(text) } } };
 }
 
-Scene<> lostReply() {
+Scene<> replyBeforePageTurn() {
     page();
     panel({ .rect = { 0, 0, 1, 1 } });
     screen(chat("…"));
     co_await narrate("Палец замирает.");
-    screen(chat("чё надо"));   // nobody clicks after it
+    screen(chat("чё надо"));
     page();
     panel({ .rect = { 0, 0, 1, 1 } });
     co_await narrate("Утро.");
@@ -45,10 +43,20 @@ std::vector<AString> unseenAfterWalk(const Director::Entry& entry) {
 
 }   // namespace
 
-TEST(UnseenScreen, AScreenChangedAfterTheLastClickIsReported) {
-    const auto unseen = unseenAfterWalk(lostReply);
-    ASSERT_EQ(unseen.size(), 1u);
-    EXPECT_TRUE(unseen.front().contains("UnseenScreenTest.cpp")) << unseen.front();
+TEST(UnseenScreen, AScreenChangedAfterTheLastClickIsShownBeforeThePageTurn) {
+    Director d;
+    ASSERT_EQ(d.start(replyBeforePageTurn).wait, Wait::CLICK);
+
+    auto result = d.advance();
+    ASSERT_EQ(result.wait, Wait::CLICK);
+    EXPECT_FALSE(result.newPage);
+    ASSERT_TRUE(d.page().panels.back().screen);
+    EXPECT_EQ(d.page().panels.back().screen->notifications.at(0).text, "чё надо");
+
+    result = d.advance();
+    EXPECT_EQ(result.wait, Wait::CLICK);
+    EXPECT_TRUE(result.newPage);
+    EXPECT_TRUE(d.unseenScreens().empty());
 }
 
 TEST(UnseenScreen, AScreenWithATextBoxAfterItIsSeen) {

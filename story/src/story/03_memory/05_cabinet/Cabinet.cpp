@@ -222,7 +222,6 @@ Scene<> game(const Ledger& L) {
     // her teasing face up close: proxy_turn was the frame of the two pages before
     // flustered by «ты молодец» before she bites back (author 2026-11-15)
     panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::cabinet::cabinet_praise_blush, .focus = { 0.5f, 0.42f }, .silent = true });
-    co_await beat();
     panel({ .rect = { 0, 0.3f, 1, 0.35f }, .bg = img::cabinet::proxy_tease, .focus = { 0.5f, 0.42f } });
     co_await kuni(Say { .text = "а ты что в туалете десять минут делал, критик хуев?)) дрочил?))", .at = Point { 0.84f, 0.22f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.5f } });
     // his grin and her blush on one frame, not his chin alone (reader review w2 E #14)

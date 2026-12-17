@@ -390,14 +390,17 @@ float GameView::bubbleAppear(size_t panel, size_t bubble) const {
 }
 
 bool GameView::finishAnimations() {
-    // a click while the next step is loading is spent on it, as on an animation: the reader has not seen that step
-    bool any = mStaged || mTurning || !mBubbleAnims.empty();   // the camera keeps gliding: it is not something to skip
+    const bool any = mStaged || !mPageDrawn || mTurning || mCamMoving || !mBubbleAnims.empty();
+    if (!any) return false;
+    // Let the settled panel render before another input can advance the story.
+    mPageDrawn = false;
+    if (mCamMoving) mCamSnap = true;
     const bool wasTurning = mTurning;
     mTurning = false;
     mPrevious.reset();
     mBubbleAnims.clear();
     if (wasTurning) emit pageSettled;
-    return any;
+    return true;
 }
 
 void GameView::scheduleWakeup() {

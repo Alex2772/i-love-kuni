@@ -44,7 +44,6 @@ Scene<> wednesdayHome(const Ledger& L) {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::gym::h_shoes, .focus = { 0.42f, 0.66f }, .zoom = 1.3f, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.4f, 1, 0.34f }, .bg = img::gym::h_kuni, .focus = { 0.62f, 0.45f } });
     KN_RECALLS(L, Moment::PAPIK_SAID_HE_HAS_A_HOME_GYM, "«ту самую домашнюю качалку»: his «у меня дома качалка» of ch5 «Подкол» (Wedding.cpp gymJab, every route)");
     co_await kuni(Say { .text = "О, наконец-то решил найти ту самую домашнюю качалку?", .at = Point { 0.52f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.7f, 0.3f } });

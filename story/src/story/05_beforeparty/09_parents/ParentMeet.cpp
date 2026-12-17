@@ -368,7 +368,6 @@ Scene<> parentsBalcony(const Ledger& L, const world::care::Result& ch5) {
     co_await papik(Say { .text = "и когда они работают не так… как мне нужно…", .at = Point { 0.275f, 0.5446f }, .width = 0.46f, .tailAt = Point { 0.575f, 0.4625f } });
     // dad's back: he listens
     panel({ .rect = { 0, 0.74f, 1, 0.26f }, .bg = turned, .focus = { 0.7f, 0.55f }, .zoom = 1.4f, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     himClose({ 0, 0, 1, 0.42f });

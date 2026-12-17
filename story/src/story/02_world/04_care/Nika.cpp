@@ -87,11 +87,8 @@ Scene<world::care::NikaCheck> ch5Nika(Ledger& L, const world::wedding::Result& c
     // this night comes after Yara's shop, he finishes it the night before the shop (YaraShop.cpp, nightBefore)
     page();
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::care::night_eyes_closed, .focus = { 0.4f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.34f, 1, 0.33f }, .bg = img::care::night_toss, .focus = { 0.4f, 0.5f }, .ignoreValidationErrors = true });   // the second try
-    co_await beat();
     panel({ .rect = { 0, 0.67f, 1, 0.33f }, .bg = img::care::night_eyes_open, .focus = { 0.35f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });   // gave up: eyes open
-    co_await beat();
 
     page();
     music("nika_call");   // the call: the laptop rings

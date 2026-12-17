@@ -70,7 +70,6 @@ Scene<> storyInTheRoom() {
     co_await papik(Say { .text = "Потом я понял, что отношения — пустая трата времени", .at = Point { 0.45f, 0.84f }, .join = true, .width = 0.8f, .tailAt = Point { 0.3f, 0.62f } });
     // her face while he talks: the breath before the cups
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::locked::floor_kuni_listen_day, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::locked::two_cups, .focus = { 0.4f, 0.5f } });
@@ -110,7 +109,6 @@ Scene<> hisStory(bool throughDoor) {
     page();
     // he steps over the threshold he would not cross a minute ago and sits down by her
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::locked::papik_step_in, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.4f, 1, 0.6f }, .bg = img::locked::floor_talk_day, .focus = { 0.5f, 0.45f } });
     co_await papik(Say { .text = "Её зовут Вера.", .at = Point { 0.12f, 0.15f }, .tailAt = Point { 0.25f, 0.25f } });
     co_await papik(Say { .text = "Первая, кто согласилась", .at = Point { 0.17f, 0.55f }, .join = true, .width = 0.3f, .tailAt = Point { 0.12f, 0.15f } });
@@ -203,7 +201,6 @@ Scene<memory::locked::Vera> ch5VeraRoom(Ledger& L, const memory::locked::Door& d
     // the quiet, then the buzz breaks it: the phone, his shock under it
     page();
     panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::locked::two_cups_low_day, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.28f, 1, 0.36f }, .bg = img::locked::phone_close_day, .focus = { 0.5267f, 0.5218f }, .zoom = 1.1256f });
     screen(VERA_MSG); screenArea(Rect { 0.329f, -0.1314f, 0.3994f, 1.306f });
     sound("buzz");

@@ -5,6 +5,7 @@
 #include "Runaway.h"
 
 #include <cstdint>
+#include <deque>
 #include <functional>
 #include <limits>
 #include <map>
@@ -156,20 +157,16 @@ public:
     /// Every page shown since the start, the current one last (replay rebuilds it too).
     [[nodiscard]] const std::vector<PageRecord>& pages() const noexcept { return mPages; }
 
-    /// Panels that were added after the last click/choice of their page and so were never on screen: the page turned
-    /// right after them (`origin` of each, `file:line`). A panel needs a text box after it to be seen.
+    /// Panels that were never shown before the page turned (`origin` of each, `file:line`).
     [[nodiscard]] const std::vector<AString>& unseenPanels() const noexcept { return mUnseenPanels; }
 
-    /// Panels that were never the newest one at a wait, and not beside the one that was: a phone held sideways frames
-    /// the newest panel, so the camera went straight past them to the next row (`origin` of each). Give such a panel a
-    /// click of its own, kn::beat() if it has no text.
+    /// Panels that were added outside the camera's reading frame at a wait (`origin` of each).
     [[nodiscard]] const std::vector<AString>& passedPanels() const noexcept { return mPassedPanels; }
     /// Panels of the current page that were on screen at its last click (an art-only panel before a choice is held for
     /// one: Story.ChoicesHaveSetupBeat).
     [[nodiscard]] size_t clickedPanels() const noexcept { return mClickedPanels; }
 
-    /// Screens (`screen()`) changed after the last click/choice of their page: the page turned before the reader saw the
-    /// new text (`screenOrigin` of the panel, `file:line` of its first screen() call). Give the change a text box after it.
+    /// Screen updates that were never shown before the page turned (`screenOrigin` of the panel).
     [[nodiscard]] const std::vector<AString>& unseenScreens() const noexcept { return mUnseenScreens; }
 
     /// Where the random numbers of `roll()` come from: `n` -> a number in [0, n). The game window puts the real RNG here;
@@ -293,33 +290,43 @@ private:
     std::vector<AString> mUnseenScreens;
     std::vector<AOptional<Screen>> mShownScreens;   // what their screens showed then
     void noteShown();             // the page is on screen as it is now
-    /// A panel with no click of its own, on another row than the newest one, would be passed by the landscape camera
-    /// (an art-only panel: the author cut its text). Holds the panels after it back and stops on it for one click, as
-    /// kn::beat() would; `finish` is the wait the story asked for, done on the next click. False: nothing to hold.
+    /// Holds the first unread row until it has had a click when the newest panel would move the camera past it.
     bool holdPassedPanel(const std::function<void()>& finish);
-    /// The page turned (or a chapter card came) while its newest panels had no click: back to it for one click.
+    /// Reads the next queued page before proceeding to the page the story is on.
     bool holdParkedPage(const std::function<void()>& finish);
     /// A choice right after a panel with no text that had no click: one click on it before the options cover it.
     bool holdArtBeforeChoice(const std::function<void()>& finish);
+    void waitOnPanels(const std::function<void()>& finish);
+    void finishAfterArt(std::function<void()> finish);
+    [[nodiscard]] bool hasUnshownArt() const;
     /// The story waits: an art-only panel it would skip is held first, then `finish` (its own wait) on the next click.
     /// The hold*() take `finish` by reference and copy it only when they hold: it carries the text box of the click.
     void wait(std::function<void()> finish);
     void recordPageStart();   // the first wait of a page gets its PageRecord
     struct Held {
-        AOptional<Page> page;           // the page after a parked one, put up on the next click
         std::vector<Panel> panels;      // the panels after the held one, put back on the next click
         std::function<void()> finish;   // the story's own wait
     };
     void holdHere(Held held);
     AOptional<Held> mHeld;
-    /// A page replaced while some of its panels were never on screen (an art-only panel last before page()).
+    /// The display state of a page while the Director is showing another page.
     struct Parked {
         Page page;
+        StepResult pending;
+        AString chapter;
+        AString music;
+        AString minigameTitle;
+        MinigameBy minigameBy;
         bool recorded = false;
         size_t shown = 0;
+        size_t clicked = 0;
         std::vector<AOptional<Screen>> shownScreens;
+        bool wholeArtPending = false;
+        std::vector<Bubble> wholeArtLines;
     };
-    AOptional<Parked> mParked;
+    std::deque<Parked> mParked;
+    Parked takePage();
+    void restorePage(Parked page);
     bool parkUnshownPage();
     size_t mClickedPanels = 0;   // panels of the current page that were on screen at its last click
     void noteUnseen();            // the page is about to be replaced: panels shown by no wait are lost

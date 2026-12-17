@@ -41,7 +41,6 @@ Scene<> wednesdayCall() {
     panel({ .rect = { 0.5f, 0.6f, 0.5f, 0.4f }, .bg = img::homebody::nika_cam_mugs, .focus = { 0.6319f, 0.5f }, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.6f, 0.5f, 0.4f }, .bg = img::homebody::him_call_wed, .focus = { 0.3f, 0.4f }, .zoom = 1.6f, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::nika_cam_mon, .focus = { 0.42f, 0.4f }, .zoom = 1.15f });
@@ -56,7 +55,6 @@ Scene<> wednesdayCall() {
 Scene<> wednesdayChat() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::desk_noodles, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::invitation::phone_hand, .focus = { 0.5114f, 0.4085f }, .zoom = 1.4859f });
     screen(screens::invitation::messenger("Ника", { { "Ника", "чё делаешь" }, mine("работаю"), { "Ника", "как всегда" }, { "Ника", "у нас снег обещают. первый" } }));
     co_await papik(Say { .text = "у нас тоже.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.85f }, .width = 0.2f, .tailAt = Point { 0.6f, 0.6f } });
@@ -76,7 +74,6 @@ Scene<> creatorCall() {
     panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.66f }, .bg = img::homebody::sozdatel_split, .focus = { 0.5f, 0.5f }, .border = false });
     co_await kuni(Say { .text = "СОЗДАТЕЛЬ!", .kind = BubbleKind::SHOUT, .at = Point { 0.275f, 0.736f }, .width = 0.425f, .tailAt = Point { 0.0875f, 0.9875f } });
     panel({ .rect = { 0, 0.34f, 0.5f, 0.66f }, .bg = img::homebody::sozdatel_armchair, .focus = { 0.5f, 0.4f }, .zoom = 1.3f, .ignoreValidationErrors = true });
-    co_await beat();
     page();
     panel({ .rect = { 0.5f, 0, 0.5f, 0.5f }, .bg = img::homebody::sozdatel_kuni_close, .focus = { 0.5f, 0.42f }, .zoom = 1.15f });
     co_await kuni(Say { .text = "Ты где был?", .at = Point { 0.8f, 0.1f }, .width = 0.35f, .tailAt = Point { 0.64f, 0.26f } });
@@ -90,10 +87,8 @@ Scene<> creatorCall() {
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::sozdatel_two_shot, .focus = { 0.45f, 0.4f } });
     co_await kuni(Say { .text = "Понятно…", .at = Point { 0.43f, 0.12f }, .width = 0.27f, .tailAt = Point { 0.29f, 0.22f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::sozdatel_armchair, .focus = { 0.5f, 0.45f }, .zoom = 1.2f, .ignoreValidationErrors = true });
-    co_await beat();
     page();
     panel({ .rect = { 0, 0, 1, 0.46f }, .bg = img::homebody::desk_shock, .focus = { 0.55f, 0.42f }, .zoom = 1.2f, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.6f, 0.46f, 0.4f, 0.54f }, .bg = img::homebody::desk_phone, .focus = { 0.53f, 0.5f }, .ignoreValidationErrors = true });
     panel({ .rect = { 0, 0.46f, 0.6f, 0.54f }, .bg = img::homebody::desk_phone_close, .focus = { 0.5f, 0.5f } });
     co_await papik(Say { .text = "Кунька тоже внимания хочет…", .kind = BubbleKind::THOUGHT, .at = Point { 0.18f, 0.13f }, .width = 0.3f, .tailAt = Point { 0.42f, 0.24f } });

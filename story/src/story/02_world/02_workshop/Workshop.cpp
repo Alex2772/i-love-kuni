@@ -78,9 +78,7 @@ Scene<> ch4Workshop(Ledger& L) {
     co_await irina(Say { .text = "а кто?", .at = Point { 0.255f, 0.45f }, .width = 0.325f, .tailAt = Point { 0.4625f, 0.325f } });
     // nobody answers: her frame and the wide shot stay silent, the empty space is the pause (mangaka §4, no «Тишина.»)
     panel({ .rect = { 0, 0, 0.5f, 0.6f }, .bg = img::workshop::workshop_kuni, .focus = { 0.581f, 0.5161f }, .zoom = 1.219f, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::workshop::workshop, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::workshop::irina_paint_back, .focus = { 0.5f, 0.5f } });

@@ -87,7 +87,6 @@ Scene<> mondayAlone() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::homebody::desk_noodles, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::homebody::desk_noodles, .focus = { 0.42f, 0.42f }, .zoom = 1.25f });
     co_await papik(Say { .text = "понедельник. вторник. какая разница.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.25f }, .width = 0.3f, .tailAt = Point { 0.55f, 0.4f } });
 }
@@ -184,7 +183,6 @@ Scene<> rogueAi() {
     // the laugh of a man gone mad with his own genius; Barsuk lost, then serious
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::mad_laugh, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::barsuk_puzzled, .focus = { 0.5f, 0.f }, .zoom = 1.25f, .ignoreValidationErrors = true });
     co_await beat();
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::barsuk_wall, .focus = { 0.85f, 0.f }, .zoom = 1.25f });   // the face to the left edge: the line needs the room
@@ -206,7 +204,6 @@ Scene<> rogueAi() {
     // laughing even harder; the verdict
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::homebody::mad_harder, .focus = { 0.5f, 0.4f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.36f, 1, 0.64f }, .bg = img::homebody::barsuk_verdict, .focus = { 0.597f, 0.5f } });
     co_await barsuk(Say { .text = "блядь…", .at = Point { 0.8592f, 0.0114f }, .width = 0.2f, .tailAt = Point { 0.6875f, 0.1375f } });
     co_await barsuk(Say { .text = "почему все твои проекты — это жуткие многопоточные индексаторы, написанные на плюсах?", .at = Point { 0.8f, 0.55f }, .join = true, .width = 0.38f, .tailAt = Point { 0.85f, 0.0125f } });
@@ -220,7 +217,6 @@ Scene<> rogueAi() {
 Scene<> walkOut() {
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::homebody::walk_01, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::homebody::walk_phone, .focus = { 0.5f, 0.45f } });
     sound("buzz");
     co_await sfx("вжж", Point { 0.85f, 0.42f });   // right of the phone in his hand, off his face
@@ -256,7 +252,6 @@ Scene<> walkOut() {
     screen(screens::invitation::phone("19:21", { screens::invitation::status("без звука"), work[0], work[1] })); screenCorners(Quad { { 0.4026f, 0.2083f }, { 0.6332f, 0.2183f }, { 0.574f, 0.758f }, { 0.34f, 0.742f } });
     co_await beat();
     panel({ .rect = { 0, 0, 0.5f, 0.45f }, .bg = img::homebody::walk_pocket, .focus = { 0.6f, 0.45f }, .zoom = 1.6f, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::homebody::walk_02, .focus = { 0.4f, 0.3f }, .zoom = 1.3f });
     co_await barsuk(Say { .text = "Варя на гончарку записалась.", .at = Point { 0.1675f, 0.2f }, .width = 0.275f, .tailAt = Point { 0.3875f, 0.3625f } });
     co_await barsuk(Say { .text = "по вторникам.", .at = Point { 0.12f, 0.6f }, .join = true, .width = 0.2f, .tailAt = Point { 0.1625f, 0.2125f } });
@@ -360,7 +355,6 @@ Scene<> swingsNika() {
     co_await papik(Say { .text = "нет.", .at = Point { 0.85f, 0.12f }, .tailAt = Point { 0.625f, 0.225f } });
     co_await papik(Say { .text = "спали рядом. в одежде.", .at = Point { 0.25f, 0.8f }, .width = 0.35f, .tailAt = Point { 0.375f, 0.525f } });
     panel({ .rect = { 0, 0.5f, 0.45f, 0.5f }, .bg = img::homebody::yard_ask, .focus = { 0.45f, 0.35f }, .zoom = 1.8f, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::yard_swings, .focus = { 0.5f, 0.5f } });
@@ -442,7 +436,6 @@ Scene<> swingsHome() {
 
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::homebody::yard_answer, .focus = { 0.55f, 0.4f }, .zoom = 1.3f, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::yard_answer, .focus = { 0.55f, 0.35f }, .zoom = 2.f });
     co_await papik(Say { .text = "…не помню.", .at = Point { 0.75f, 0.85f }, .width = 0.45f, .tailAt = Point { 0.55f, 0.55f } });
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::homebody::yard_ask, .focus = { 0.45f, 0.35f }, .zoom = 1.8f });
@@ -682,15 +675,12 @@ Scene<> goodNight(const Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::homebody::gn_door, .focus = { 0.5f, 0.45f } });
     co_await kuni(Say { .text = night, .at = Point { 0.79f, 0.28f }, .width = 0.3f, .tailAt = Point { 0.52f, 0.42f } });
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::homebody::gn_door_surprised, .focus = { 0.42f, 0.35f }, .zoom = 1.5f, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::homebody::gn_bed_laptop, .focus = { 0.45f, 0.55f }, .ignoreValidationErrors = true });
-    co_await beat();
     panel({ .rect = { 0.4f, 0.45f, 0.6f, 0.55f }, .bg = img::homebody::gn_bed_close, .focus = { 0.3f, 0.55f } });
     co_await papik(Say { .text = "ок", .at = Point { 0.8f, 0.3f }, .tailAt = Point { 0.6f, 0.5f } });
     panel({ .rect = { 0, 0.45f, 0.4f, 0.55f }, .bg = img::homebody::gn_door_laugh, .focus = { 0.42f, 0.4f }, .ignoreValidationErrors = true });
-    co_await beat();
 
     page();
     panel({ .rect = { 0.45f, 0, 0.55f, 0.62f }, .bg = img::homebody::gn_door_pose, .focus = { 0.45f, 0.45f } });

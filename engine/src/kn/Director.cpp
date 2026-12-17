@@ -105,7 +105,10 @@ void Director::reset() {
     mUnseenPanels.clear();
     mPassedPanels.clear();
     mHeld.reset();
-    mParked.reset();
+    mParked.clear();
+    mAutoResume = false;
+    mWholeArtPending = false;
+    mWholeArtLines.clear();
     mClickedPanels = 0;
     mUnseenScreens.clear();
     mShownPanels = 0;
@@ -288,15 +291,8 @@ StepResult Director::run() {
             // asked for
             auto held = std::move(*mHeld);
             mHeld.reset();
-            if (held.page) {
-                noteUnseen();
-                mPage = std::move(*held.page);
-                mPageRecorded = false;
-                mClickedPanels = 0;
-                mPending.newPage = true;
-            }
             for (auto& p : held.panels) mPage.panels.push_back(std::move(p));
-            wait(std::move(held.finish));
+            held.finish();
         } else {
             RunningSceneGuard running(mRunning);
             std::exchange(mResume, {}).resume();
@@ -304,12 +300,11 @@ StepResult Director::run() {
 
         auto root = mRoot->handle();
         if (root.done()) {
-            mWait = Wait::FINISHED;
             if (auto e = root.promise().exception) {
                 mReplay.reset();
                 std::rethrow_exception(e);
             }
-            break;
+            if (mWait == Wait::NONE) finishAfterArt([this] { mWait = Wait::FINISHED; });
         }
         if (mAutoResume) {
             mAutoResume = false;   // a text box of a whole-art page: no click, the story reads on
@@ -370,10 +365,15 @@ size_t bubblesOn(const Page& page) {
 }   // namespace
 
 namespace {
-/// Two panels side by side: the landscape camera that frames one shows the other too.
-constexpr bool sameRow(const Rect& a, const Rect& b) {
-    const float overlap = std::min(a.y + a.h, b.y + b.h) - std::max(a.y, b.y);
-    return overlap >= std::min(a.h, b.h) * 0.5f;
+constexpr bool sideBySide(const Rect& a, const Rect& b) {
+    constexpr float tolerance = 0.0001f;
+    return a.x + a.w <= b.x + tolerance || b.x + b.w <= a.x + tolerance;
+}
+
+/// The landscape camera can zoom to the focused panel's height.
+constexpr bool fitsReadingFrame(const Rect& panel, const Rect& focus) {
+    constexpr float tolerance = 0.0001f;
+    return sideBySide(panel, focus) && panel.y >= focus.y - tolerance && panel.y + panel.h <= focus.y + focus.h + tolerance;
 }
 }   // namespace
 
@@ -382,7 +382,7 @@ void Director::noteShown() {
         const auto& newest = mPage.panels.back();
         for (size_t i = mShownPanels; i + 1 < mPage.panels.size(); ++i) {
             const auto& p = mPage.panels[i];
-            if (!sameRow(p.rect, newest.rect)) mPassedPanels.push_back(p.origin.empty() ? AString("?") : p.origin);
+            if (!fitsReadingFrame(p.rect, newest.rect)) mPassedPanels.push_back(p.origin.empty() ? AString("?") : p.origin);
         }
     }
     mShownPanels = mPage.panels.size();
@@ -404,20 +404,52 @@ void Director::noteUnseen() {
     mShownScreens.clear();
 }
 
-bool Director::parkUnshownPage() {
-    if (mParked || mPage.chapterTitle || mPage.isVn() || mShownPanels >= mPage.panels.size()) return false;
-    mParked = Parked {
+bool Director::hasUnshownArt() const {
+    if (mPage.chapterTitle || mPage.isVn()) return false;
+    if (mWholeArtPending || mShownPanels < mPage.panels.size()) return true;
+    return !std::ranges::equal(mPage.panels, mShownScreens, {}, &Panel::screen);
+}
+
+Director::Parked Director::takePage() {
+    return {
         .page = std::move(mPage),
+        .pending = std::exchange(mPending, {}),
+        .chapter = mChapter,
+        .music = mMusic,
+        .minigameTitle = mMinigameTitle,
+        .minigameBy = mMinigameBy,
         .recorded = mPageRecorded,
         .shown = std::exchange(mShownPanels, 0),
+        .clicked = mClickedPanels,
         .shownScreens = std::exchange(mShownScreens, {}),
+        .wholeArtPending = std::exchange(mWholeArtPending, false),
+        .wholeArtLines = std::exchange(mWholeArtLines, {}),
     };
+}
+
+void Director::restorePage(Parked page) {
+    mPage = std::move(page.page);
+    mPending = std::move(page.pending);
+    mChapter = std::move(page.chapter);
+    mMusic = std::move(page.music);
+    mMinigameTitle = std::move(page.minigameTitle);
+    mMinigameBy = page.minigameBy;
+    mPageRecorded = page.recorded;
+    mShownPanels = page.shown;
+    mClickedPanels = page.clicked;
+    mShownScreens = std::move(page.shownScreens);
+    mWholeArtPending = page.wholeArtPending;
+    mWholeArtLines = std::move(page.wholeArtLines);
+}
+
+bool Director::parkUnshownPage() {
+    if (!hasUnshownArt()) return false;
+    mParked.push_back(takePage());
     return true;
 }
 
 void Director::newPage() {
     if (!parkUnshownPage()) noteUnseen();
-    mWholeArtPending = false;   // the parked page is shown once more for the click
     stopLoopSound();
     mPage = { .pov = mPov, .minigame = mMinigame, .toggles = activeEditorToggles(), .hints = activeEditorHints() };
     mPending.newPage = true;
@@ -444,7 +476,6 @@ Panel& Director::currentPanel() {
 
 void Director::chapterCard(ChapterArgs args) {
     if (!parkUnshownPage()) noteUnseen();
-    mWholeArtPending = false;
     stopLoopSound();
     mChapter = args.title;
     mPov = args.pov;
@@ -457,16 +488,27 @@ void Director::chapterCard(ChapterArgs args) {
 }
 
 void Director::wait(std::function<void()> finish) {
-    if (std::exchange(mWholeArtPending, false)) {
-        // the whole-art page has all its text boxes up: one click on it, then whatever the story waits for
-        holdHere({ .finish = std::move(finish) });
-        return;
-    }
-    if (!holdParkedPage(finish) && !holdPassedPanel(finish)) finish();
+    if (holdParkedPage(finish)) return;
+    waitOnPanels([this, finish = std::move(finish)] {
+        if (mWholeArtPending) holdHere({ .finish = finish });
+        else finish();
+    });
+}
+
+void Director::waitOnPanels(const std::function<void()>& finish) {
+    if (!holdPassedPanel(finish)) finish();
+}
+
+void Director::finishAfterArt(std::function<void()> finish) {
+    wait([this, finish = std::move(finish)] {
+        if (hasUnshownArt()) holdHere({ .finish = finish });
+        else finish();
+    });
 }
 
 void Director::holdHere(Held held) {
     mHeld = std::move(held);
+    mWholeArtPending = false;
     recordPageStart();
     noteShown();
     mClickedPanels = mPage.panels.size();
@@ -474,16 +516,16 @@ void Director::holdHere(Held held) {
 }
 
 bool Director::holdParkedPage(const std::function<void()>& finish) {
-    if (!mParked) return false;
-    // the page turned with an art-only panel nobody clicked on: that page once more, the new one on the next click
-    Held held { .page = std::move(mPage), .finish = finish };
-    mPage = std::move(mParked->page);
-    mPageRecorded = mParked->recorded;
-    mShownPanels = mParked->shown;
-    mShownScreens = std::move(mParked->shownScreens);
-    mPending.newPage = !mPageRecorded;   // shown before: not a page turn
-    mParked.reset();
-    holdHere(std::move(held));
+    if (mParked.empty()) return false;
+    auto next = std::make_shared<Parked>(takePage());
+    restorePage(std::move(mParked.front()));
+    mParked.pop_front();
+    waitOnPanels([this, next, finish] {
+        holdHere({ .finish = [this, next, finish] {
+            restorePage(std::move(*next));
+            wait(finish);
+        } });
+    });
     return true;
 }
 
@@ -499,25 +541,37 @@ bool Director::holdArtBeforeChoice(const std::function<void()>& finish) {
 
 bool Director::holdPassedPanel(const std::function<void()>& finish) {
     if (mPage.chapterTitle || mPage.isVn() || mPage.panels.empty()) return false;
-    const auto& newest = mPage.panels.back();
-    for (size_t i = mShownPanels; i + 1 < mPage.panels.size(); ++i) {
-        if (sameRow(mPage.panels[i].rect, newest.rect)) continue;
-        // art-only panels side by side are one stop: the camera that frames one shows the others
-        while (i + 2 < mPage.panels.size() && sameRow(mPage.panels[i + 1].rect, mPage.panels[i].rect)) ++i;
-        Held held { .finish = finish };
-        std::move(mPage.panels.begin() + long(i) + 1, mPage.panels.end(), std::back_inserter(held.panels));
-        mPage.panels.erase(mPage.panels.begin() + long(i) + 1, mPage.panels.end());
-        holdHere(std::move(held));
+    const auto newest = mPage.panels.size() - 1;
+    if (mShownPanels >= newest) return false;
+    const auto first = mPage.panels.begin() + mShownPanels;
+    const auto fits = [&](size_t focus) {
+        const auto end = mPage.panels.begin() + focus;
+        for (auto panel = first; panel != end; ++panel) {
+            if (!fitsReadingFrame(panel->rect, end->rect)) return false;
+            if (!std::all_of(first, panel, [&](const Panel& previous) {
+                return sideBySide(previous.rect, panel->rect);
+            })) return false;
+        }
         return true;
-    }
-    return false;
+    };
+    if (fits(newest)) return false;
+
+    size_t focus = mShownPanels;
+    while (focus + 1 < newest && fits(focus + 1)) ++focus;
+    Held held { .finish = [this, finish] { waitOnPanels(finish); } };
+    const auto suffix = mPage.panels.begin() + focus + 1;
+    std::move(suffix, mPage.panels.end(), std::back_inserter(held.panels));
+    mPage.panels.erase(suffix, mPage.panels.end());
+    holdHere(std::move(held));
+    return true;
 }
 
 void Director::recordPageStart() {
-    if (mPageRecorded) return;
     // the first wait of a page: replaying to this position shows the page from its first text box
-    mPages.push_back({ .start = position(), .chapter = mChapter, .chapterCard = mPage.chapterTitle.hasValue(), .pov = mPov, .minigame = mPage.minigame, .minigameTitle = mPage.minigame ? mMinigameTitle : AString {}, .minigameBy = mMinigameBy });
-    mPageRecorded = true;
+    if (!mPageRecorded) {
+        mPages.push_back({ .start = position(), .chapter = mChapter, .chapterCard = mPage.chapterTitle.hasValue(), .pov = mPage.pov, .minigame = mPage.minigame, .minigameTitle = mPage.minigame ? mMinigameTitle : AString {}, .minigameBy = mMinigameBy });
+        mPageRecorded = true;
+    }
     for (auto& line : std::exchange(mWholeArtLines, {})) mPages.back().lines.push_back(std::move(line));
 }
 
@@ -533,7 +587,7 @@ bool isWholeArtPage(const Page& page) {
 void Director::suspendClick(std::coroutine_handle<> h, AOptional<Bubble> bubble) {
     mResume = h;
     if (bubble) bubble->storyAt = bubble->at;   // before any drag: `--edit` tells the branches of a ternary by it
-    if (bubble && !mParked && !mHeld && isWholeArtPage(mPage)) {
+    if (bubble && isWholeArtPage(mPage)) {
         // all the text boxes of this picture at once: put it on the page and read on, the click comes later
         bubble->seq = bubblesOn(mPage);
         mWholeArtLines.push_back(*bubble);
@@ -595,15 +649,15 @@ size_t Director::takeChoice() {
 }
 
 void Director::suspendEnding(EndingArgs args, std::coroutine_handle<>) {
-    mEnding = args;
-    mPending.ending = std::move(args);
-    noteShown();
-    mWait = Wait::ENDING;   // never resumed
+    finishAfterArt([this, args = std::move(args)] {
+        mEnding = args;
+        mPending.ending = args;
+        mWait = Wait::ENDING;
+    });
 }
 
 void Director::suspendMenu() {
-    noteShown();
-    mWait = Wait::MENU;   // never resumed
+    finishAfterArt([this] { mWait = Wait::MENU; });
 }
 
 void Director::recordCue(Cue::Kind kind, AString id, AString origin) {

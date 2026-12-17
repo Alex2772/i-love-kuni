@@ -11143,6 +11143,10 @@ en But if I'm sad in an empty box…
 ru …это грусть вообще?
 en …is that even sadness?
 
+@ 05_beforeparty/05_one_shirt/MoscowVisit.cpp:232 kuni
+ru кошка шредингера, получается
+en Schrödinger's cat, basically.
+
 @ 05_beforeparty/05_one_shirt/MoscowVisit.cpp:238
 ru спишь?
 en asleep?

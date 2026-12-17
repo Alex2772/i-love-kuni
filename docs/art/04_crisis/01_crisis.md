@@ -556,6 +556,17 @@ Fourth version (reader review full-w6-E2, both readers: shaggy and older here, t
 - avoid: 0.30 0.05 0.40 0.90; 0.37 0.10 0.21 0.32; 0.40 0.45 0.14 0.17
 - kuni: 0.47 0.30
 
+### bell_hold_pink
+Розовые кончики в кадре «понятно.».
+- gen: edit bell_hold
+- refs: stairs_diary_night_pink
+- prompt: Edit the first image as the fixed manga panel. Change only the dyed lower ends of the seated adult catgirl Kuni's long dark navy hair, replacing the visible sky-blue tips of BOTH front locks and the long back locks falling along her right arm with warm pink (#ff7fb0), as in the second image. Keep the existing fades up into dark navy roots, all shading, and each strand's exact contours. Keep the cat tail at the lower left entirely its original blue, including its tip, and keep both ears and the eyes blue. Keep her sad expression, pose, face and whiskers, maid dress and headpiece, the two distinct fingertips holding the gold bell flat against her black choker, the other hand, the hallway and the exact shadows, framing, and view. The second image is a swatch reference for hair color alone. No new elements, text, watermarks or other changes. Return one full landscape image at the same aspect ratio and scale as the first image.
+- world: house
+- time: night
+- shows: палец на колокольчике
+- avoid: 0.30 0.05 0.40 0.90; 0.37 0.10 0.21 0.32; 0.40 0.45 0.14 0.17
+- kuni: 0.47 0.30
+
 > **2026-11-15:** сцена потерь «Что стирается» убрана (канон: провалов памяти нет, `docs/STORY.md`). В игре со ступеньки
 > остались `stairs_diary`, `stairs_papik`, `stairs_blank`, `stairs_frown_book`, `stairs_sit`, `stairs_beside`,
 > `stairs_ears_down_gloom` (и их `_pink`); остальные кадры ступеньки ниже пока не используются.

@@ -48,6 +48,7 @@ KN_IMAGE(he_up);             // 6.5: he got up and walks to the drops by the win
 KN_IMAGE(stairs_ears_up);    // «Уши встают»
 KN_IMAGE(stairs_closed);     // «Уши опускаются. Она закрывает дневник.»
 KN_IMAGE(bell_hold);              // «Колокольчик не звенит»: two fingers press her bell flat
+KN_IMAGE(bell_hold_pink);
 KN_IMAGE(stairs_low);             // the stairs from below: another angle of the erasing loop
 KN_IMAGE(stairs_pages);           // over her shoulder into the diary
 KN_IMAGE(stairs_high);            // the wide shot from the upper landing (w3 E #12)

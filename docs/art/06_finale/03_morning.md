@@ -25,6 +25,7 @@
 - define KUNI: the petite catgirl maid from the reference: long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small golden bell, a long blue cat tail; black maid dress with short puffed sleeves ending at the upper arm with a small white frill, bare forearms and wrists, no cuffs, with a black bow, white frilled apron, white frilled headband, black stockings
 - define KCONF: (her own look from Глава 9 «Утро» on, only at high kunisCharacterDevelopment: Moment::KUNI_SHOWED_HER_OWN_LOOK) the petite catgirl from the reference (NOT a maid here): long dark navy-blue hair with lighter sky-blue ends, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, a black choker with a small GOLDEN bell, a long blue cat tail; her own home clothes: a loose cropped black t-shirt with short sleeves (no bra; small chest), bare slim belly with the navel showing, a short black pleated skirt, black over-the-knee socks; a cheeky, self-assured, teasing look
 - define HANDS: anatomically correct hands, exactly five fingers on each hand, no extra joints, slender smooth hands with no visible veins
+- define IPHONE: the phone is an iPhone 15 Pro with a small centered Dynamic Island, thin flat titanium bezels, exactly three rear cameras in a triangle, no logo
 - define NOTEXT: No text, no letters, no numbers, no logos, no speech bubbles, no watermark, no panel borders.
 - define CAT: the golden bengal cat from the reference, leopard-like rosettes on golden fur, green eyes
 - define EDIT_STYLE: Keep the exact same anime art style, colours, lighting, camera angle and composition as the first image. Change only what is asked.
@@ -92,6 +93,22 @@ The hands showed 3:50 under «03:47» (w1 I#2, three readers): redrawn by an ope
 - avoid: 0.25 0.05 0.50 0.50
 - time: none
 
+### cat_at_exit_walk
+После вопроса Куни, прежде чем Папик ответит. Кот подходит к выходу. В квартире он лежит на тёплом системнике, здесь прислушивается к разговору.
+- gen: ref, 1216x832
+- world: house
+- refs: docs/locations/mansion/hall_reverse.webp docs/characters/cat/cat.png m_clock_cat
+- prompt: {STYLE} A quiet wide manga panel seen low at the floor from inside the same entrance hall as the first reference, in pale warm morning light. The dark green double front door and its arched fanlight are visible, with a narrow opening at the threshold, the same white wall moldings and black-and-white checkerboard marble. The golden Bengal cat of the second reference walks at an unhurried pace toward the green exit, seen in profile, one forepaw lifted, small enough to read the room but unmistakably the same golden coat with dark rosettes. Cat and lower half of the door centred vertically so a wide panel crop keeps his paws and the threshold. No people anywhere. Use the soft rendered anime linework and morning palette of the third reference. {NOTEXT}. the cat is visible from behind. Cat heads to the door.
+- time: morning
+
+### cat_at_exit_listens
+Кот сидит у порога и прислушивается к людям на крыльце. Камера стоит в дверном проёме; внутри дома слева, улица справа.
+- gen: ref, 1216x832
+- world: house
+- refs: cat_at_exit_walk docs/characters/cat/cat.png
+- prompt: {STYLE} The next silent manga panel at the same entrance in warm morning light. Ground-level camera positioned in the open doorway, perpendicular to the entrance wall. The open green door is swung perpendicular to the wall; its flat green inner face fills the background behind the cat and faces the camera. The cat is sitting upright just inside the threshold, shown in a clear strict side profile facing right; its flank and dark Bengal rosette markings are prominent and unobstructed. Its head is in profile looking off-frame right toward people outside; show the visible green eye and both ears in a readable silhouette. Keep the whole seated cat visible. On the left edge, a small portion of the dim checkerboard interior. On the right, only soft abstract bright morning light and heavily blurred green garden color, no identifiable porch details, buildings, furniture, path, plants, or people. Simple uncluttered background, natural alert cat. No front-facing pose, no three-quarter pose, no text, no motion or sound lines, no glowing eyes, no accessories. {NOTEXT}
+- time: morning
+
 ### m_clock_0349
 - gen: edit m_clock_cat
 - prompt: Change only the clock: the LONG minute hand moves two minutes forward, now pointing between the 9 and the 10 but closer to the 10 (3:49); the SHORT hour hand still almost at the 4. The pendulum is now swinging, caught tilted to one side. The cat, the hall and everything else stay exactly the same. {EDIT_STYLE}
@@ -125,6 +142,20 @@ The hands showed 3:50 under «03:47» (w1 I#2, three readers): redrawn by an ope
 - refs: docs/characters/owner/papik-dream-face.png docs/locations/mansion/yard.webp
 - prompt: New panel for the same anime manga. {STYLE} Long quiet close-up of the face of the man from the first image, not angry, lips slightly parted, eyes wide and a little wet, pale morning light. {PAPIK} The same warm tanned skin as in the first image (NOT pale, NOT grey), soft warm morning light on his face. Only his face, neck and the collar of his black shirt: his arms hang down at his sides, far outside the frame; NO hands anywhere in the picture, no fingers, nothing touches his face, ears or shoulders. {NOTEXT}
 - avoid: 0.30 0.10 0.40 0.60
+- papik: 0.50 0.40
+- time: morning
+
+### m_his_face_hickey_reaction
+Когда Куня оставила засос: Папик на соседней панели узнаёт его на шее.
+- gen: edit m_his_face
+- prompt: {EDIT_STYLE} Keep the exact same man, clothes, face, background, morning light and camera framing. Change only his pose and expression: he has just noticed a faint hickey on the side of his neck and brings one hand up to touch that spot lightly, as if checking what he felt. His eyes glance down toward his hand, with a small puzzled, newly aware expression. Natural anatomy, exactly five fingers on the visible hand. Do not add any other person or change the composition. {HANDS} {NOTEXT}
+- papik: 0.50 0.40
+- time: morning
+
+### m_his_face_finalsee_tear
+Only on `FinalSee`: his answer is about them being together, and emotion breaks through.
+- gen: edit m_his_face
+- prompt: {EDIT_STYLE} Keep the exact same man, clothes, face, background, morning light and camera framing. Change only his expression: one small tear has just begun to roll down his cheek, his eyes are slightly wet, and his lips remain gently parted. Restrained genuine emotion, no sobbing or dramatic grief. His hands stay out of frame. {NOTEXT}
 - papik: 0.50 0.40
 - time: morning
 
@@ -163,7 +194,7 @@ The hands showed 3:50 under «03:47» (w1 I#2, three readers): redrawn by an ope
 ### m_tea_two_spoons_pink
 After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit m_tea_two_spoons
-- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her ears stay blue. Keep exactly the same down-left gaze, slight quiet sadness, face, clothes, crop and background.
 - avoid: 0.30 0.30 0.40 0.50; 0.47 0.33 0.07 0.10
 - kuni: 0.50 0.38
 - time: morning
@@ -232,8 +263,59 @@ Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (06_fi
 - kuni: 0.50 0.40
 - time: morning
 
+### m_serious_name_porch
+- gen: edit m_serious_name
+- prompt: {EDIT_STYLE} Change only her gaze and expression: lower her chin slightly and turn her eyes down-left, with a quiet, slight sadness in her softened brows and mouth. No tears, no dramatic grief. Preserve the exact framing, composition, background, morning light, maid outfit, hair, ears and all other details. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
+### m_serious_name_pink_porch
+- gen: edit m_serious_name_pink
+- prompt: {EDIT_STYLE} Change only her gaze and expression: lower her chin slightly and turn her eyes down-left, with a quiet, slight sadness in her softened brows and mouth. No tears, no dramatic grief. Preserve the exact framing, composition, background, morning light, maid outfit, pink hair ends, blue ears and all other details. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
+### m_serious_name_conf_porch
+- gen: edit m_serious_name_conf
+- prompt: {EDIT_STYLE} Change only her gaze and expression: lower her chin slightly and turn her eyes down-left, with a quiet, slight sadness in her softened brows and mouth. No tears, no dramatic grief. Preserve the exact framing, composition, background, morning light, black T-shirt, hair, ears and all other details. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
+### m_serious_name_conf_pink_porch
+- gen: edit m_serious_name_conf_pink
+- prompt: {EDIT_STYLE} Change only her gaze and expression: lower her chin slightly and turn her eyes down-left, with a quiet, slight sadness in her softened brows and mouth. No tears, no dramatic grief. Preserve the exact framing, composition, background, morning light, black T-shirt, pink hair ends, blue ears and all other details. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
+### m_serious_name_finalsee_tear
+Only on `FinalSee`: a quiet tear and slight smile, from the maid version of `m_serious_name`.
+- gen: edit m_serious_name
+- prompt: {EDIT_STYLE} Keep the exact same framing, morning porch background, maid outfit, hair, ears and face identity. Change only her expression: one small tear wells and trails down one cheek, and she gives a very slight, tender smile. Her gaze stays soft and directed toward him. Quiet warmth, no sobbing and no dramatic grief. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
+### m_serious_name_pink_finalsee_tear
+- gen: edit m_serious_name
+- prompt: {EDIT_STYLE} Keep the exact same framing, morning porch background, maid outfit, hair style, face identity and blue ears. Change only her hair ends to bright pink (#ff7fb0), then give her one small tear trailing down a cheek and a very slight, tender smile. Her gaze stays soft and directed toward him. Quiet warmth, no sobbing or dramatic grief. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
+### m_serious_name_conf_finalsee_tear
+- gen: edit m_serious_name
+- refs: conf_kitchen
+- prompt: {EDIT_STYLE} Keep the exact same framing, morning porch background and face identity. She wears her own plain black short-sleeved T-shirt, without a maid headband; retain the small golden bell on her black choker, and use her own blue catgirl look from the second reference. Give her one small tear trailing down a cheek and a very slight, tender smile. Her gaze stays soft and directed toward him. Quiet warmth, no sobbing or dramatic grief. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
+### m_serious_name_conf_pink_finalsee_tear
+- gen: edit m_serious_name
+- refs: conf_kitchen
+- prompt: {EDIT_STYLE} Keep the exact same framing, morning porch background, face identity, black T-shirt and small golden bell as in the own-look reference. Her hair ends are bright pink (#ff7fb0), while her cat ears stay blue. Give her one small tear trailing down a cheek and a very slight, tender smile. Her gaze stays soft and directed toward him. Quiet warmth, no sobbing or dramatic grief. {NOTEXT}
+- kuni: 0.50 0.40
+- time: morning
+
 ### m_serious_hall
-Her serious face at the clock in the hall (8.2 c8Clock, 8.7 «ты моё чудо»): m_serious_name has the porch gate and the street behind her, read as outdoors in «Холл» (wave w1 G#3, both readers). Each twin is an edit of its own m_serious_name twin, so the hair and the look stay.
+Her quiet close-up in the hall (8.7 «ты моё чудо»): m_serious_name has the porch gate and the street behind her, read as outdoors in «Холл» (wave w1 G#3, both readers). Each twin is an edit of its own m_serious_name twin, so the hair and the look stay.
 - gen: edit m_serious_name
 - world: house
 - refs: docs/locations/mansion/hall.webp m_clock_cat
@@ -271,6 +353,45 @@ High self + pink ends: the hall twin of m_serious_name_conf_pink.
 - avoid: 0.30 0.10 0.40 0.60
 - kuni: 0.50 0.40
 - time: none
+
+### m_hand_smile
+Куня в ответ на «можно твою руку?»: тихая ласковая улыбка перед крупным планом ладоней.
+- gen: edit m_serious_hall
+- world: house
+- prompt: {EDIT_STYLE} Change only her facial expression. She is looking straight at someone close to her who just softly asked to hold her hand. Give her a small but unmistakable affectionate closed-mouth smile with both corners gently lifted, cheeks subtly raised, her brow relaxed and her attentive blue eyes a little softer with lower lids slightly raised. Tender and a little shy, never a pout, a smirk, or a wide grin. No exaggerated blush or manga symbols. Keep her exact face identity, whiskers, pupils and eye highlights, direct gaze, head position, hairstyle, maid clothes, choker and bell, camera and warm hall unchanged. {NOTEXT}
+- avoid: 0.33 0.12 0.36 0.65
+- kuni: 0.50 0.51
+- time: morning
+
+### m_hand_smile_pink
+Та же реакция в форме после смены цвета волос.
+- gen: edit m_hand_smile
+- world: house
+- refs: m_serious_hall_pink
+- prompt: {EDIT_STYLE} Recolor ONLY the light blue sections at the ends of her hair to pink as in the reference. Keep the exact shape and position of the hair strands, dark navy roots and lengths, blue eyes, and blue ears. Keep the exact affectionate smile, cheeks, gaze, face, clothes, composition, lighting and background of the first image. Do not copy the expression, framing or background of the reference. {NOTEXT}
+- avoid: 0.33 0.12 0.36 0.65
+- kuni: 0.50 0.51
+- time: morning
+
+### m_hand_smile_conf
+Та же реакция в своём образе.
+- gen: edit m_hand_smile
+- world: house
+- refs: m_serious_hall_conf
+- prompt: {EDIT_STYLE} Change ONLY her clothes from the maid uniform to her own look as shown in the second image: the plain loose black T-shirt, black choker and small gold bell. Remove the white maid headband, black bow and white frills. Preserve the face, the exact affectionate closed-mouth smile and gaze, whiskers, eye colors, hair shape, blue ends, ears, pose, framing, warm hall and lighting of the first image. The second image is a clothes reference only. {NOTEXT}
+- avoid: 0.33 0.12 0.36 0.65
+- kuni: 0.50 0.51
+- time: morning
+
+### m_hand_smile_conf_pink
+Та же реакция в своём образе после смены цвета волос.
+- gen: edit m_hand_smile_conf
+- world: house
+- refs: m_serious_hall_pink
+- prompt: {EDIT_STYLE} Recolor ONLY the light blue sections at the ends of her hair to pink as in the reference. Keep the exact shape and position of the hair strands, dark navy roots and lengths, blue eyes, and blue ears. Keep the exact affectionate smile, cheeks, gaze, face, plain black T-shirt, choker, composition, lighting and background of the first image. Do not copy the clothes, expression, framing or background of the reference. {NOTEXT}
+- avoid: 0.33 0.12 0.36 0.65
+- kuni: 0.50 0.51
+- time: morning
 
 ### m_porch_fence_conf
 Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (06_finale/03_morning/conf_kitchen is the reference).
@@ -381,3 +502,413 @@ Glава 9 on, high self (Moment::KUNI_SHOWED_HER_OWN_LOOK): her own look (06_fi
 - prompt: {EDIT_STYLE} Change only the pendulum: it is now swinging, caught far out to the RIGHT side at the end of its swing, tilted on its rod, with a bold curved manga motion arc of three thin speed lines following its path from the left, and a faint ghost echo of the pendulum disc at the left end of the arc. Two tiny vibration marks beside the tip of the long minute hand. The clock face, the hands (still at 3:47), the cat on top, the hall and everything else stay exactly the same. {NOTEXT}
 - avoid: 0.25 0.05 0.50 0.50
 - time: none
+
+## Воскресное утро: чаты Куни
+
+Кухня особняка, та же, что в утреннем кадре с чаем. Композиция, лица, положение экранов, детали чатов и варианты образа утверждены автором 2026-12-18.
+
+### phone_close_home_living
+- gen: edit 06_finale/02_her_chats/phone_close_home
+- world: house
+- time: morning
+- prompt: Edit this very picture, keep the same exact living room fireplace to the left, same curtains, furniture, framing, character design and poses. Change ONLY evening light into clear soft warm morning daylight streaming through its window; the room must remain the exact living room in the input, do not draw a bedroom, a bed, or another room. The phone must stay with its FRONT SCREEN facing the viewer as in the original: blank evenly lit muted blue-grey, no keyboard, no message, no text or logo, thin bezel and small dark Dynamic Island, exactly the same position, proportions and orientation. Neither the wrist nor the case back of the phone faces the viewer. Preserve the same outline, facial expression, hair, clothing and every other part of the picture. {IPHONE} No added objects, text, letters, logos, watermarks or panels.
+- shows: телефон крупно в его левой руке, часы на запястье, камин в дневном свете за ним
+- avoid: 0.34 0.25 0.40 0.75
+- screen: 0.41 0.115 0.19 0.65
+
+### phone_close_home
+- gen: edit phone_close_home_living
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp
+- prompt: The foreground is a LARGE phone held front-on near the camera, with a BLACK OVAL separated Dynamic Island centered near the upper edge exactly as in the first image, not a notch or a cutout attached to the top edge. Keep its exact screen geometry. Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND reference image, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The second reference is for kitchen layout and morning light ONLY; do not change the original framing or perspective and do not add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Preserve the exact phone geometry and placement of the first image, blank smooth blue-grey front glass, small centered Dynamic Island where visible, thin titanium bezel, no extra markup or text; if its rear is visible keep the original three rear cameras. The phone is held upright in his near hand, front screen facing the viewer. Keep the watch and all fingers identical. Behind it a soft blur of the kitchen oak table and light cream tiles. {NOTEXT} {IPHONE}
+- shows: телефон крупно в его левой руке, часы на запястье, кухня при утреннем свете за ним
+- avoid: 0.34 0.25 0.40 0.75
+- screen: 0.404 0.13 0.193 0.625
+
+### phone_hand_home_close_living
+- gen: edit 06_finale/02_her_chats/phone_hand_home_close
+- world: house
+- time: morning
+- refs: 06_finale/03_morning/m_dry_window
+- prompt: Edit ONLY the illumination of the first image to the calm pale golden morning light of the second image. The second image is a lighting reference only, retain the exact living room, camera, scale, pose, crop, faces, expressions, hair colour, clothing, hands, foreground and background composition of the first image. Any visible windows now have soft daylight and a clear morning sky instead of darkness. The fireplace is no longer the main light source, retain its location and shape, soften orange firelight into the surrounding daylight. Preserve every phone screen and its geometry, any avatar or voice-message waveform or unread badge exactly, preserve blank writing areas. If a black phone has a notch visible, it should have the small centered iPhone 15 Pro Dynamic Island instead, without changing screen position or dimensions. Keep original character identity and standard black maid uniform, blue hair ends when visible. No new objects, characters, text, watermarks or speech balloons. {IPHONE}
+- avoid: 0.558 0.000 0.442 0.407
+- screen: 0.164 0.211 0.164 0.54 -9
+
+### phone_hand_home_close
+- gen: edit phone_hand_home_close_living
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp
+- prompt: Keep the first image's distinct little floating black oval Dynamic Island below the upper bezel, same exact camera, face angle, foreground hands and phone perspective. It has NO notch at the screen edge. Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND reference image, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The second reference is for kitchen layout and morning light ONLY; do not change the original framing or perspective and do not add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Preserve the exact phone geometry and placement of the first image, blank smooth blue-grey front glass, small centered Dynamic Island where visible, thin titanium bezel, no extra markup or text; if its rear is visible keep the original three rear cameras. The phone is on the left held by his hand, his face in close profile on the right, preserve exactly both. Keep the rectangular screen and phone tilt; keep the lower fingers from the original visible. The row of kitchen cabinets and sunlit wood-framed window is softly blurred behind him. {NOTEXT} {IPHONE}
+- avoid: 0.558 0.000 0.442 0.407
+- screen: 0.164 0.211 0.164 0.54 -9
+
+### phone_shoulder_home_close_living
+- gen: edit 06_finale/02_her_chats/phone_shoulder_home_close
+- world: house
+- time: morning
+- refs: 06_finale/03_morning/m_dry_window
+- prompt: Edit ONLY the illumination of the first image to the calm pale golden morning light of the second image. The second image is a lighting reference only, retain the exact living room, camera, scale, pose, crop, faces, expressions, hair colour, clothing, hands, foreground and background composition of the first image. Any visible windows now have soft daylight and a clear morning sky instead of darkness. The fireplace is no longer the main light source, retain its location and shape, soften orange firelight into the surrounding daylight. Preserve every phone screen and its geometry, any avatar or voice-message waveform or unread badge exactly, preserve blank writing areas. If a black phone has a notch visible, it should have the small centered iPhone 15 Pro Dynamic Island instead, without changing screen position or dimensions. Keep original character identity and standard black maid uniform, blue hair ends when visible. No new objects, characters, text, watermarks or speech balloons. {IPHONE}
+- avoid: 0.000 0.000 0.075 0.782
+- screen: 0.361 0.241 0.236 0.76 12
+
+### phone_shoulder_home_close
+- gen: edit phone_shoulder_home_close_living
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp
+- prompt: Strictly preserve the original first image's very close crop: phone large in frame tilted clockwise with the top to the RIGHT, same exact size, bottom cut by the bottom edge of the image, the two hands in view and no face. The small amount of his brown hair at the very top left corner stays brown; do not add catgirl hair or shoulders. Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND reference image, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The second reference is for kitchen layout and morning light ONLY; do not change the original framing or perspective and do not add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Preserve the exact phone geometry and placement of the first image, blank smooth blue-grey front glass, small centered Dynamic Island where visible, thin titanium bezel, no extra markup or text; if its rear is visible keep the original three rear cameras. Keep the over-shoulder angle and both hands. The background is kitchen cabinetry and a small-paned window in morning light. {NOTEXT} {IPHONE}
+- avoid: 0.000 0.000 0.075 0.782
+- screen: 0.361 0.241 0.236 0.76 12
+
+### phone_her_hands_home_living
+- gen: edit 06_finale/02_her_chats/phone_her_hands_home
+- world: house
+- time: morning
+- refs: 06_finale/03_morning/m_dry_window
+- prompt: Edit ONLY the illumination of the first image to the calm pale golden morning light of the second image. The second image is a lighting reference only, retain the exact living room, camera, scale, pose, crop, faces, expressions, hair colour, clothing, hands, foreground and background composition of the first image. Any visible windows now have soft daylight and a clear morning sky instead of darkness. The fireplace is no longer the main light source, retain its location and shape, soften orange firelight into the surrounding daylight. Preserve every phone screen and its geometry, any avatar or voice-message waveform or unread badge exactly, preserve blank writing areas. If a black phone has a notch visible, it should have the small centered iPhone 15 Pro Dynamic Island instead, without changing screen position or dimensions. Keep original character identity and standard black maid uniform, blue hair ends when visible. No new objects, characters, text, watermarks or speech balloons. {IPHONE}
+- hair: hidden
+- shows: её руки с телефоном, рукава-фонарики с оборкой, голые предплечья, фартук
+- avoid: 0.15 0.20 0.70 0.65
+- screen: 0.375 0.10 0.26 0.84
+
+### phone_her_hands_home
+- gen: edit phone_her_hands_home_living
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp
+- prompt: Extreme close-up of just the exact foreground of the first image: straight upright phone nearly fills the frame height, top at about 6 percent and bottom at about 98 percent, in Kuni's two hands, shoulder and torso cropped by frame edges as shown. Keep the original close-up crop, do NOT zoom out or show a headless figure. Kitchen details are visible only around the edges of the original foreground, out of focus. Black oval floating Dynamic Island, exactly the original phone and position. Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND reference image, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The second reference is for kitchen layout and morning light ONLY; do not change the original framing or perspective and do not add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Preserve the exact phone geometry and placement of the first image, blank smooth blue-grey front glass, small centered Dynamic Island where visible, thin titanium bezel, no extra markup or text; if its rear is visible keep the original three rear cameras. Maintain the front of the phone almost precisely straight-on, its same blank glass, her natural fingers and cuffs at the exact same locations. A cream tile wall and pale wooden cabinets behind her. {NOTEXT} {IPHONE}
+- hair: hidden
+- shows: её руки с телефоном, рукава-фонарики с оборкой, голые предплечья, фартук
+- avoid: 0.15 0.20 0.70 0.65
+- screen: 0.37 0.128 0.261 0.805
+
+### kuni_chats
+- gen: edit 06_finale/02_her_chats/kuni_chats
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Keep exactly her warm small smile and frontal chest-up framing, the same blue hair and headband, preserve her holding the phone at the lower edge. Her face has the same size and center. Background: close view of the kitchen window, white tile wall and wooden shelves. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+- screen: 0.454 0.58 0.096 0.282
+
+### kuni_chats_laugh
+- gen: edit 06_finale/02_her_chats/kuni_chats_laugh
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Preserve her laughing face, eyes closed, open mouth and fang, same shoulders and framing. Background: kitchen wood-framed window, cream tiles and shelves. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### kuni_chats_proud
+- gen: edit 06_finale/02_her_chats/kuni_chats_proud
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Preserve wide joyful eyes with star highlights and spirited open smile, original exact expression, same face placement and crop. Background: kitchen window, cream tiles and shelves. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88
+- kuni: 0.50 0.30
+
+### kuni_chats_soft
+- gen: edit 06_finale/02_her_chats/kuni_chats_soft
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Preserve her gentle soft emotional smile and eyes, original exact face and pose, same crop. Background: kitchen window, cream tiles and shelves. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### yuki_voice_living
+- gen: edit 06_finale/02_her_chats/yuki_voice
+- world: house
+- time: morning
+- refs: 06_finale/03_morning/m_dry_window
+- prompt: Edit ONLY the illumination of the first image to the calm pale golden morning light of the second image. The second image is a lighting reference only, retain the exact living room, camera, scale, pose, crop, faces, expressions, hair colour, clothing, hands, foreground and background composition of the first image. Any visible windows now have soft daylight and a clear morning sky instead of darkness. The fireplace is no longer the main light source, retain its location and shape, soften orange firelight into the surrounding daylight. Preserve every phone screen and its geometry, any avatar or voice-message waveform or unread badge exactly, preserve blank writing areas. If a black phone has a notch visible, it should have the small centered iPhone 15 Pro Dynamic Island instead, without changing screen position or dimensions. Keep original character identity and standard black maid uniform, blue hair ends when visible. No new objects, characters, text, watermarks or speech balloons. {IPHONE}
+- avoid: 0.36 0.05 0.28 0.90
+- hair: hidden
+- purpose: читатель видит, что пишет Юки (аватарка — Куня, только белая) и что это голосовое 0:07, перед формулой
+- shows: аватарка Юки; голосовое 0:07
+- screen: 0.385 0.38 0.23 0.48
+
+### yuki_voice
+- gen: edit yuki_voice_living
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp
+- prompt: The original first image has exactly the desired phone, its white avatar and waveform, the floating black oval Dynamic Island and bare wrists, keep all that completely untouched. Do not invent cuffs, change the phone, redraw the interface or rotate it. Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND reference image, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The second reference is for kitchen layout and morning light ONLY; do not change the original framing or perspective and do not add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. IMPORTANT: preserve precisely the WHITE catgirl avatar on the phone and the voice-message waveform strip with its play icon, and all their locations and scale. The lower blank region remains blank for engine lettering; keep the original dark interface and front glass unchanged. Change only behind the phone to the kitchen table, cream tile wall and wooden cabinetry. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.90
+- hair: hidden
+- purpose: читатель видит, что пишет Юки (аватарка — Куня, только белая) и что это голосовое 0:07, перед формулой
+- shows: аватарка Юки; голосовое 0:07
+- screen: 0.385 0.38 0.23 0.48
+
+### kuni_yuki_frozen
+- gen: edit 06_finale/02_her_chats/kuni_yuki_frozen
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. The frozen surprise on Kuni's face, huge eyes, mouth and the man looking over her shoulder are the exact focus: preserve both heads and original angles, positions and size exactly, the same rear of the phone facing us. Background: cream tiles, kitchen cupboards and a wooden kitchen window. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.40 0.50; 0.42 0.17 0.16 0.25; 0.61 0.16 0.14 0.18
+- kuni: 0.50 0.31
+- papik: 0.67 0.26
+- shows: она замерла, глаза распахнуты; он через её плечо
+
+### itd_unread_living
+- gen: edit 06_finale/02_her_chats/itd_unread
+- world: house
+- time: morning
+- refs: 06_finale/03_morning/m_dry_window
+- prompt: Edit ONLY the illumination of the first image to the calm pale golden morning light of the second image. The second image is a lighting reference only, retain the exact living room, camera, scale, pose, crop, faces, expressions, hair colour, clothing, hands, foreground and background composition of the first image. Any visible windows now have soft daylight and a clear morning sky instead of darkness. The fireplace is no longer the main light source, retain its location and shape, soften orange firelight into the surrounding daylight. Preserve every phone screen and its geometry, any avatar or voice-message waveform or unread badge exactly, preserve blank writing areas. If a black phone has a notch visible, it should have the small centered iPhone 15 Pro Dynamic Island instead, without changing screen position or dimensions. Keep original character identity and standard black maid uniform, blue hair ends when visible. No new objects, characters, text, watermarks or speech balloons. {IPHONE}
+- avoid: 0.36 0.05 0.28 0.90
+- hair: hidden
+- purpose: непрочитанное от ИТД: лиса на аватарке, красный бейдж
+- shows: лиса на аватарке; бейдж 1
+
+### itd_unread
+- gen: edit yuki_voice
+- world: house
+- time: morning
+- refs: itd_unread_living
+- prompt: Edit ONLY the user interface displayed on the phone of the FIRST image. Keep the first picture's exact kitchen background, phone, opaque solid dark navy screen, tiny black Dynamic Island, hands, composition and daylight. Remove the little white catgirl avatar and voice message waveform from the upper part of the screen, leaving that region solid dark navy. Instead place a single horizontal dark slate notification row in the middle of the display, with a tiny red-orange fox avatar inside a circle at the left of the row and a small red circle unread badge containing the number 1 at the right edge, as seen in the SECOND image. All remaining screen pixels are smooth solid dark navy; the far background must not be visible through any part of the glass. The second picture is ONLY the reference for the notification appearance; keep exactly the FIRST picture outside the screen. No chat name, words or other text on the phone. {IPHONE}
+- avoid: 0.36 0.05 0.28 0.90
+- hair: hidden
+- purpose: непрочитанное от ИТД: лиса на аватарке, красный бейдж
+- shows: лиса на аватарке; бейдж 1
+
+### kuni_chats_flat_close
+- gen: edit 06_finale/02_her_chats/kuni_chats_flat_close
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Keep the close-up exactly the same: her blank, flat expression and framing of her eyes, no smile. In the small visible margins only, use softly blurred kitchen wood and cream tiles. {NOTEXT} {IPHONE}
+- avoid: 0.150 0.000 0.700 1.000
+- kuni: 0.500 0.500
+
+### kuni_chats_flat
+- gen: edit 05_beforeparty/01_invitation/kuni_chats_flat
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions. Keep her neutral flat expression and half-lidded eyes, same central placement and exactly the same face size. Background: kitchen window, cream tiles and shelves. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.15 0.22
+- kuni: 0.49 0.33
+
+
+### kuni_chats_cold
+- gen: edit 05_beforeparty/01_invitation/kuni_cold
+- world: house
+- time: morning
+- refs: docs/locations/mansion/kitchen.webp 06_finale/03_morning/m_tea_two_spoons
+- prompt: Edit the FIRST image, changing its background and illumination only. The characters and telephone are the foreground of the first image: preserve their exact size, silhouette, pose, face, gaze, hairstyle, costume, hands, camera angle, crop and placement within the composition. Replace the former living room with the exact rustic manor KITCHEN in the SECOND and THIRD reference images, in the same soft clear morning sunlight as the tea scene. Match the kitchen's original architecture and materials: cream and white square wall tiles, honey-colored wood-framed small-paned windows, wooden cupboards, white ceramic sink, solid oak table, open wooden shelves with white crockery, copper pots and black cast-iron cooker, ceiling beams with dry herbs, terracotta floor if visible. Show the appropriate close-up part of this kitchen behind the foreground at the original perspective and depth of field, so the characters are in the same kitchen where they just had tea. The third reference is for kitchen layout and morning light ONLY; do not copy the girl seen from behind, change the original angle, or add characters. No fireplace, armchair, sofa, red drapes, ornate living-room wall panels or chandelier. Standard black maid uniform, blue hair ends when visible. Preserve character identities and expressions.  Preserve the first image's blank expression, flat mouth, half-lidded eyes, same exact close portrait framing, outfit and pose. She has just looked at the chats on her telephone. If her hands are visible lower in the frame she is holding a phone in front of her waist, in place of the cup. Kitchen window and cream tile wall behind her. {NOTEXT} {IPHONE}
+- avoid: 0.30 0.05 0.40 0.30; 0.41 0.20 0.17 0.12
+- kuni: 0.50 0.28
+
+## Варианты образа Куни для воскресных чатов
+
+### kuni_chats_pink
+- gen: edit kuni_chats
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+- screen: 0.454 0.58 0.096 0.282
+
+### kuni_chats_laugh_pink
+- gen: edit kuni_chats_laugh
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} CRITICAL: she is LAUGHING with her eyes fully CLOSED in two identical happy arcs, a smiling open mouth and little fang: absolutely preserve that expression from the first source, eyes CLOSED, do not open them or copy the reference face. The phone retains its exact blue-gray blank screen, not white. Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### kuni_chats_proud_pink
+- gen: edit kuni_chats_proud
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88
+- kuni: 0.50 0.30
+
+### kuni_chats_soft_pink
+- gen: edit kuni_chats_soft
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### kuni_yuki_frozen_pink
+- gen: edit kuni_yuki_frozen
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.40 0.50; 0.42 0.17 0.16 0.25; 0.61 0.16 0.14 0.18
+- kuni: 0.50 0.31
+- papik: 0.67 0.26
+- shows: она замерла, глаза распахнуты; он через её плечо
+
+### kuni_chats_flat_close_pink
+- gen: edit kuni_chats_flat_close
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.150 0.000 0.700 1.000
+- kuni: 0.500 0.500
+
+### kuni_chats_flat_pink
+- gen: edit kuni_chats_flat
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.15 0.22
+- kuni: 0.49 0.33
+
+### kuni_chats_cold_pink
+- gen: edit kuni_chats_cold
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.30 0.05 0.40 0.30; 0.41 0.20 0.17 0.12
+- kuni: 0.50 0.28
+
+### kuni_chats_conf
+- gen: edit kuni_chats
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Change ONLY Kuni's outfit to her own clothes exactly as in the SECOND image: plain loose cropped black short-sleeve T-shirt, bare slim waist and navel where shown, short black pleated skirt and black over-the-knee stockings where shown; remove the maid headband, apron, large bow, puffed sleeves, white frills and cuff trim. Keep the same little golden bell on her black choker. Keep her LONG dark navy hair with light BLUE ends, blue cat ears, tail, eyes, face, whiskers and EXACT original expression, pose and body proportions. Preserve the exact background and morning kitchen light from the FIRST image. The second image is ONLY a clothing reference; do not copy its pose or expression, do not change her face or crop. Keep the geometry and proportions of any phone and the positions of every finger, exactly as in the first image. No new objects or characters. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+- screen: 0.454 0.58 0.096 0.282
+
+### kuni_chats_laugh_conf
+- gen: edit kuni_chats_laugh
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Change ONLY Kuni's outfit to her own clothes exactly as in the SECOND image: plain loose cropped black short-sleeve T-shirt, bare slim waist and navel where shown, short black pleated skirt and black over-the-knee stockings where shown; remove the maid headband, apron, large bow, puffed sleeves, white frills and cuff trim. Keep the same little golden bell on her black choker. Keep her LONG dark navy hair with light BLUE ends, blue cat ears, tail, eyes, face, whiskers and EXACT original expression, pose and body proportions. Preserve the exact background and morning kitchen light from the FIRST image. The second image is ONLY a clothing reference; do not copy its pose or expression, do not change her face or crop. Keep the geometry and proportions of any phone and the positions of every finger, exactly as in the first image. No new objects or characters. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### kuni_chats_proud_conf
+- gen: edit kuni_chats_proud
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Change ONLY Kuni's outfit to her own clothes exactly as in the SECOND image: plain loose cropped black short-sleeve T-shirt, bare slim waist and navel where shown, short black pleated skirt and black over-the-knee stockings where shown; remove the maid headband, apron, large bow, puffed sleeves, white frills and cuff trim. Keep the same little golden bell on her black choker. Keep her LONG dark navy hair with light BLUE ends, blue cat ears, tail, eyes, face, whiskers and EXACT original expression, pose and body proportions. Preserve the exact background and morning kitchen light from the FIRST image. The second image is ONLY a clothing reference; do not copy its pose or expression, do not change her face or crop. Keep the geometry and proportions of any phone and the positions of every finger, exactly as in the first image. No new objects or characters. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88
+- kuni: 0.50 0.30
+
+### kuni_chats_soft_conf
+- gen: edit kuni_chats_soft
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Change ONLY Kuni's outfit to her own clothes exactly as in the SECOND image: plain loose cropped black short-sleeve T-shirt, bare slim waist and navel where shown, short black pleated skirt and black over-the-knee stockings where shown; remove the maid headband, apron, large bow, puffed sleeves, white frills and cuff trim. Keep the same little golden bell on her black choker. Keep her LONG dark navy hair with light BLUE ends, blue cat ears, tail, eyes, face, whiskers and EXACT original expression, pose and body proportions. Preserve the exact background and morning kitchen light from the FIRST image. The second image is ONLY a clothing reference; do not copy its pose or expression, do not change her face or crop. Keep the geometry and proportions of any phone and the positions of every finger, exactly as in the first image. No new objects or characters. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### kuni_yuki_frozen_conf
+- gen: edit kuni_yuki_frozen
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Change ONLY Kuni's outfit to her own clothes exactly as in the SECOND image: plain loose cropped black short-sleeve T-shirt, bare slim waist and navel where shown, short black pleated skirt and black over-the-knee stockings where shown; remove the maid headband, apron, large bow, puffed sleeves, white frills and cuff trim. Keep the same little golden bell on her black choker. Keep her LONG dark navy hair with light BLUE ends, blue cat ears, tail, eyes, face, whiskers and EXACT original expression, pose and body proportions. Preserve the exact background and morning kitchen light from the FIRST image. The second image is ONLY a clothing reference; do not copy its pose or expression, do not change her face or crop. Keep the geometry and proportions of any phone and the positions of every finger, exactly as in the first image. No new objects or characters. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.40 0.50; 0.42 0.17 0.16 0.25; 0.61 0.16 0.14 0.18
+- kuni: 0.50 0.31
+- papik: 0.67 0.26
+- shows: она замерла, глаза распахнуты; он через её плечо
+
+### phone_her_hands_home_conf
+- gen: edit phone_her_hands_home
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Edit the FIRST image, changing only visible pieces of Kuni's maid outfit to the corresponding part of her own outfit in the SECOND image: a plain loose black cropped short-sleeve T-shirt with simple short straight sleeves, no white frills, no apron, no bow, no cuffs. If the waist is visible, the hem of the crop top, bare slim waist and black pleated skirt match the second image. The crop of the picture hides her head and hair; keep it that way. Keep the exact original camera, composition, kitchen background, phone size, angle, solid screen color, entire existing screen interface/avatars/badges/waveform if present, hands, fingers, skin tone and arm position. Do not copy the pose or character framing of the second image. No text added, exactly the original phone screen graphics. {HANDS} {IPHONE}
+- hair: hidden
+- shows: её руки с телефоном, рукава чёрной футболки, голые предплечья
+- avoid: 0.15 0.20 0.70 0.65
+- screen: 0.37 0.126 0.261 0.616
+
+### yuki_voice_conf
+- gen: edit yuki_voice
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Edit the FIRST image, changing only visible pieces of Kuni's maid outfit to the corresponding part of her own outfit in the SECOND image: a plain loose black cropped short-sleeve T-shirt with simple short straight sleeves, no white frills, no apron, no bow, no cuffs. If the waist is visible, the hem of the crop top, bare slim waist and black pleated skirt match the second image. The crop of the picture hides her head and hair; keep it that way. Keep the exact original camera, composition, kitchen background, phone size, angle, solid screen color, entire existing screen interface/avatars/badges/waveform if present, hands, fingers, skin tone and arm position. Do not copy the pose or character framing of the second image. No text added, exactly the original phone screen graphics. {HANDS} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.90
+- hair: hidden
+- purpose: читатель видит, что пишет Юки (аватарка — Куня, только белая) и что это голосовое 0:07, перед формулой
+- shows: аватарка Юки; голосовое 0:07
+- screen: 0.385 0.38 0.23 0.48
+
+### itd_unread_conf
+- gen: edit itd_unread
+- refs: conf_kitchen
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Edit the FIRST image, changing only visible pieces of Kuni's maid outfit to the corresponding part of her own outfit in the SECOND image: a plain loose black cropped short-sleeve T-shirt with simple short straight sleeves, no white frills, no apron, no bow, no cuffs. If the waist is visible, the hem of the crop top, bare slim waist and black pleated skirt match the second image. The crop of the picture hides her head and hair; keep it that way. Keep the exact original camera, composition, kitchen background, phone size, angle, solid screen color, entire existing screen interface/avatars/badges/waveform if present, hands, fingers, skin tone and arm position. Do not copy the pose or character framing of the second image. No text added, exactly the original phone screen graphics. {HANDS} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.90
+- hair: hidden
+- purpose: непрочитанное от ИТД: лиса на аватарке, красный бейдж
+- shows: лиса на аватарке; бейдж 1
+
+### kuni_chats_conf_pink
+- gen: edit kuni_chats_conf
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+- screen: 0.454 0.58 0.096 0.282
+
+### kuni_chats_laugh_conf_pink
+- gen: edit kuni_chats_laugh_conf
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### kuni_chats_proud_conf_pink
+- gen: edit kuni_chats_proud_conf
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88
+- kuni: 0.50 0.30
+
+### kuni_chats_soft_conf_pink
+- gen: edit kuni_chats_soft_conf
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} IMPORTANT: the small smartphone is held by her with its FRONT SCREEN facing the viewer as in the first image, blank muted slate blue, exactly the original small size and position. Never turn it around, never show rear cameras, never enlarge it. Preserve the soft gentle expression and the exact pose. Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.28 0.88; 0.42 0.21 0.16 0.23
+- kuni: 0.50 0.34
+
+### kuni_yuki_frozen_conf_pink
+- gen: edit kuni_yuki_frozen_conf
+- refs: m_serious_hall_pink
+- world: house
+- time: morning
+- prompt: {EDIT_STYLE} Recolor ONLY the light sky-blue tips of Kuni's long dark navy hair to the exact soft candy pink (#ff7fb0) of the hair-color reference. Preserve dark navy roots and lengths, her BLUE cat ears and BLUE tail, blue eyes, whiskers, skin tone, expression, facial anatomy, the exact pose, all strands, camera geometry, cropping, costume, hands, phone and its screen, and entire kitchen background and daylight of the FIRST image. Do not copy the second image's face, hairstyle, pose, outfit or background. Match the first image as closely as possible in every other respect. {NOTEXT} {IPHONE}
+- avoid: 0.36 0.05 0.40 0.50; 0.42 0.17 0.16 0.25; 0.61 0.16 0.14 0.18
+- kuni: 0.50 0.31
+- papik: 0.67 0.26
+- shows: она замерла, глаза распахнуты; он через её плечо

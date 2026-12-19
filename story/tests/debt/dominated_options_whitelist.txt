@@ -27,8 +27,6 @@ world::interlude3::Freeze: FreezeServe < FreezeBlow
 beforeparty::invitation::Evening: EveningPortrait < EveningFilm   # the portrait loop is the Kamori trap, told in the scene (as world::workshop::Evening)
 beforeparty::one_shirt::Visit: VisitLater < VisitInvite   # «посмотрим» is her «ладно, я поняла» road (as the old MoscowLater < MoscowInvite)
 finale_act::friday::Friday: FridayYara < FridayWithKuni   # who he goes with is the choice: her «давай» (YaraComes) carries Yara's value
-finale_act::friday::Friday: FridayYara < FridayAlone
-finale_act::friday::Friday: FridayAlone < FridayWithKuni   # «пошли вместе» is the Kuni road; alone is the 🍼 road, both told
 finale_act::friday::Balcony: BalconyShrug < BalconyHonest   # honesty with Barsuk is the test; «знаю…» keeps him worried (Q5)
 beforeparty::irina::IrinaNorm: IrinaQuiet < IrinaNotNorm
 beforeparty::irina::Hood: HoodMonth < HoodPaint

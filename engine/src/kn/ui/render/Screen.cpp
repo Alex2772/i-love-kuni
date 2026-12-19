@@ -101,7 +101,8 @@ void GameView::drawPhoto(const AString& image, const kn::layout::Box& box, float
 }
 
 void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& layout, const Fit& fit,
-                          const Rect& panel, IRenderer& render, AOptional<kn::Rect> area, AOptional<kn::Quad> corners) {
+                          const Rect& panel, IRenderer& render, kn::Tone tone, AOptional<kn::Rect> area,
+                          AOptional<kn::Quad> corners) {
     if (!layout.screen && !area && !corners) return;
     if (!layout.screen && !area) area = kn::Rect {};   // only the corners: the rectangle is not used
     glm::vec4 sc = area ? glm::vec4(area->x, area->y, area->w, area->h) : *layout.screen;
@@ -280,7 +281,12 @@ void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& lay
 
     const bool editor = s.kind == kn::ScreenKind::EDITOR;
     const bool paper = s.kind == kn::ScreenKind::NOTEBOOK;
-    if (!paper) render.rectangle(ASolidBrush { editor ? EDITOR_BG : TERMINAL_BG }, tl, size);
+    const auto monitorColor = [tone](AColor color) {
+        if (tone != kn::Tone::MONO) return color;
+        const float gray = 0.299f * color.r + 0.587f * color.g + 0.114f * color.b;
+        return AColor(gray, gray, gray, color.a);
+    };
+    if (!paper) render.rectangle(ASolidBrush { monitorColor(editor ? EDITOR_BG : TERMINAL_BG) }, tl, size);
     // the same rows the story tests measure (kn::layout::textScreenMetrics): a long word makes the text smaller, never cut;
     // the tests measure handwriting with the mono font too, which is wider than the manga one: what fits there fits here
     const auto m = kn::layout::textScreenMetrics(s, size, paper ? mSpeechFont.font : mMonoFont);
@@ -289,8 +295,8 @@ void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& lay
     glm::vec2 cur = tl + m.first;
     const float gutter = m.gutter;
     if (editor) {
-        render.rectangle(ASolidBrush { EDITOR_BAR }, tl, { size.x, m.bar });
-        text(render, { tl.x + size.x * 0.03f, tl.y + (m.bar - float(m.tab.size)) * 0.45f }, s.title, m.tab, EDITOR_DIM);
+        render.rectangle(ASolidBrush { monitorColor(EDITOR_BAR) }, tl, { size.x, m.bar });
+        text(render, { tl.x + size.x * 0.03f, tl.y + (m.bar - float(m.tab.size)) * 0.45f }, s.title, m.tab, monitorColor(EDITOR_DIM));
     }
     const float width = m.width;
     const float bottom = tl.y + m.bottom;
@@ -312,16 +318,16 @@ void GameView::drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& lay
     glm::vec2 cursorAt = cur + glm::vec2(gutter, 0);
     for (int r = first; r < int(rows.size()) && r < first + fits; ++r) {
         const auto& row = rows[r];
-        if (editor && row.first) text(render, cur, AString::number(row.line + 1), fs, EDITOR_DIM);
+        if (editor && row.first) text(render, cur, AString::number(row.line + 1), fs, monitorColor(EDITOR_DIM));
         bool heading = editor && s.lines[row.line].startsWith("#");
         const AColor color = paper ? PAPER_INK : editor ? (heading ? EDITOR_HEADING : EDITOR_TEXT) : TERMINAL_TEXT;
         if (paper) handwriting(render, cur + glm::vec2(gutter, 0), row.text, fs);
-        else text(render, cur + glm::vec2(gutter, 0), row.text, fs, color);
+        else text(render, cur + glm::vec2(gutter, 0), row.text, fs, monitorColor(color));
         if (r == cursorRow) cursorAt = cur + glm::vec2(gutter + textWidth(fs, row.text), 0);
         cur.y += rowH;
     }
     if (s.cursor && !paper) {
-        render.rectangle(ASolidBrush { CURSOR }, cursorAt + glm::vec2(rowH * 0.08f, rowH * 0.02f),
+        render.rectangle(ASolidBrush { monitorColor(CURSOR) }, cursorAt + glm::vec2(rowH * 0.08f, rowH * 0.02f),
                          { float(fs.size) * 0.55f, float(fs.size) * 1.05f });
     }
 }

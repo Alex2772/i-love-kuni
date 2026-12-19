@@ -9,9 +9,9 @@
 // «полгода» (GymHalfYear: «одиночество» quotes it, 10_not_two_days) or «разовое» (GymOneOff). Her page: alone at the
 // rack, «дойдёт ли до завтра». The chapter ends there; the Wednesday goes on with the noon at his desk and chapter 13.
 // Between the sets on the bench: her garage as chapter 11 left it, her mum and the law school, what she wants; «а ты?» —
-// ⭐ honest or «ничего интересного»; at the door «в субботу в десять» (the Saturday pings him in epWake,
-// 99_endings/Epilogues.cpp). There is no second session: `soreThursday` (08_hood/SoreThursday.cpp, played after chapter 13
-// by `weekClose`) is only the sore legs. Nothing is decided here: the party (chapter 14) is where she may come with him.
+// ⭐ honest or «ничего интересного»; at the door «в субботу в десять» (Epilogues.cpp yaraAfterTheGym follows up Saturday
+// or Sunday). Thursday's `soreThursday` (10_not_two_days/SoreThursday.cpp, played after chapter 13 by `weekClose`) shows
+// only the sore legs. Nothing is decided here: the party (chapter 14) is where she may come with him.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/07_gym/Garage.h"

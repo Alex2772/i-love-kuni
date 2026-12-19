@@ -682,62 +682,69 @@ def gong_hit(dur=4.0):
     return g * (1 - np.exp(-t / 0.004))
 
 
-TALK_STEMS = ("pulse", "drums", "riff", "theme")
+TALK_STEMS = ("pulse", "pad", "theme")
+# the chords of the fight's two themes, per bar: the third over the root (3 minor, 4 major)
+MOSCOW_QUAL_A = [3, 4, 4, 4, 3, 4, 3, 4]   # Dm Bb Eb A Dm Bb Gm A
+MOSCOW_QUAL_B = [4, 3, 3, 4] * 2           # theme B a semitone up: E Ebm Abm Bb (the Neapolitan, i, iv, V of Eb minor)
+
+
+def heartbeat(tl, at, beat, root, gain):
+    """A slow heart on the timpani, lub-dub, a beat between the two: what is left of the fight's drums when it is calm."""
+    tl.add(timpani(root, 0.5, 1.6), at(beat), gain)
+    tl.add(timpani(root, 0.3, 1.2), at(beat + 0.5), gain * 0.6)
+
+
+def sad_chord(tl, at, beat, root, third, beats, gain, seed):
+    """The strings on a chord over `root`, soft and slow: root, third and fifth an octave up, the root two octaves down."""
+    spb = 60 / MOSCOW_BPM
+    for k, m in enumerate((root, root + third, root + 7)):
+        tl.add(strings(m + 12, beats * spb, 0.45, attack=0.9, rel=1.4, seed=seed + k), at(beat), gain)
+    tl.add(strings(root - 12, beats * spb, 0.4, attack=0.9, rel=1.4, seed=seed + 9), at(beat), gain * 0.8)
 
 
 def fear_moscow_talk():
-    """The talk on the arena (kn::ClickerSequel), a loop of 16 bars (38.4 s) in stems, beat 0 at 0 s:
-    - pulse: the boss music as he first hears it, low: the organ's pedal on the roots, a timpani on 1 and 3, a low choir;
-    - drums: fear_moscow's half-time kit;
-    - riff: the drop-D chugs (DOOM) and the saw bass;
-    - theme: the mansion's theme on the organ, the second time round with the choir on top.
-    No anthem: that is the fight's. Returns {stem: stereo loop}, linear, unmastered: render.py masters the sum and puts
-    the same gain on each stem, so all of them at full are the mix."""
+    """The talk on the arena (kn::ClickerSequel), a loop of 16 bars (38.4 s) in stems, beat 0 at 0 s. Calm and sad (the
+    author, 2026-12-18): «одиночество» does not threaten, it talks him out of the move, so no drums and no chugs here;
+    those are the fight's, and even there only when his hand is fast enough (fear_alone).
+    - pulse: the boss music as he first hears it, low: the organ's pedal on the roots, a slow heart on the timpani;
+    - pad: the strings on the chords and a low choir, as the one who came lands;
+    - theme: the mansion's theme on the piano, the second time round a glass harmonica an octave over it.
+    Returns {stem: stereo loop}, linear, unmastered: render.py masters the sum and puts the same gain on each stem, so
+    all of them at full are the mix."""
     spb = 60 / MOSCOW_BPM
     bars = 16
     L = bars * 4 * spb
     at = lambda beat: beat * spb
-    ir = reverb_ir(2.2, damp_hz=5000, seed=34)
+    ir = reverb_ir(2.8, damp_hz=4500, seed=34)
     stems = {}
 
     tl = Timeline(L, tail=8)
     for bar in range(bars):
         r = MOSCOW_HARM_A[bar % 8]
-        tl.add(organ(r - 12, 4 * spb, 0.7), at(bar * 4), 0.5)
-        tl.add(organ(r - 5, 4 * spb, 0.5), at(bar * 4), 0.25)
-        tl.add(timpani(r, 0.75), at(bar * 4), 0.55)
-        tl.add(timpani(r, 0.45), at(bar * 4 + 2), 0.4)
-        if bar % 2 == 0:
-            for k, m in enumerate((r + 12, r + 19)):
-                tl.add(choir(m, 8 * spb, 0.45, seed=bar + k), at(bar * 4), 0.22)
+        tl.add(organ(r - 12, 4 * spb, 0.45), at(bar * 4), 0.35)
+        heartbeat(tl, at, bar * 4, r, 0.4)
     stems["pulse"] = tl
 
     tl = Timeline(L, tail=8)
     for bar in range(bars):
-        moscow_drums(tl, at, bar, "half")
-    stems["drums"] = tl
-
-    tl = Timeline(L, tail=8)
-    rng = np.random.default_rng(41)
-    for bar in range(bars):
-        pattern = ("o--m..mo--mm.m3-" if bar % 2 == 0 else "o--m..mo--mm1-t-") if bar < 4 else "o--m..mo--mm.mm."
-        riff(tl, rng, bar * 4, spb, pattern, MOSCOW_HARM_A[bar % 8], vel=0.85, gain=0.42, bass=0.5, t0=0.0)
-    stems["riff"] = tl
+        sad_chord(tl, at, bar * 4, MOSCOW_HARM_A[bar % 8], MOSCOW_QUAL_A[bar % 8], 4, 0.5, seed=bar * 7)
+        if bar % 2 == 0:
+            r = MOSCOW_HARM_A[bar % 8]
+            tl.add(choir(r + 12, 8 * spb, 0.35, seed=bar), at(bar * 4), 0.16)
+    stems["pad"] = tl
 
     tl = Timeline(L, tail=8)
     rng = np.random.default_rng(42)
-    inst_line(tl, rng, mel_abs(R.ornament(R.TEN_MEL, rng), 0, MOSCOW_TR), spb, organ, gain=0.75, legato=0.98, t0=0.0)
-    inst_line(tl, rng, mel_abs(R.TEN_MEL, 8, MOSCOW_TR), spb, organ, gain=0.7, legato=0.98, t0=0.0)
-    for bi in range(8):
-        r = MOSCOW_HARM_A[bi] + 24
-        third = r + 3 if MOSCOW_HARM_A[bi] % 12 in (2, 7) else r + 4
-        for m in (r, third, r + 7):
-            tl.add(choir(m, 4 * spb, 0.5, seed=bi + 50), at((8 + bi) * 4), 0.2)
+    melody = mel_abs(R.TEN_MEL, 0, MOSCOW_TR) + mel_abs(R.TEN_MEL, 8, MOSCOW_TR)
+    for b, m, ln in melody:
+        tl.add(R.piano(m, ln * spb * 1.3, 0.55 * rng.uniform(0.9, 1.0)), at(b) + human(rng, 0.006), 0.7)
+    for b, m, ln in mel_abs(R.TEN_MEL, 8, MOSCOW_TR):
+        tl.add(glass(m + 12, ln * spb, 0.35), at(b), 0.18)
     stems["theme"] = tl
 
-    # the pulse plays alone first and the theme is the tune: both up against the band
-    level = {"pulse": 2.2, "drums": 1.0, "riff": 1.0, "theme": 1.7}
-    return {name: level[name] * reverb(circ_filter(t.loop(), "highpass", 35, 2), ir, wet=0.2, loop=True) for name, t in stems.items()}
+    # the pulse plays alone first, the theme is the tune: both over the strings
+    level = {"pulse": 2.0, "pad": 1.0, "theme": 1.5}
+    return {name: level[name] * reverb(circ_filter(t.loop(), "highpass", 35, 2), ir, wet=0.28, loop=True) for name, t in stems.items()}
 
 
 def sos_filter_st(x, hp):
@@ -770,12 +777,21 @@ def fear_moscow_end():
     return fade(x, 0.0005, 1.5)
 
 
+CALM_GAIN = 3.6   # the base after the card about -18 LUFS alone, near the talk before it (-16): the drop stays the peak
+FIGHT_STEMS = ("", "epic")   # the base is fear_alone.ogg itself, the epic is fear_alone.epic.ogg, muted at the start
+
+
 def fear_alone():
-    """The last fight, «одиночество» (not a loop, ~70 s): fear_moscow made bigger. A bigger card (the organ's cluster,
-    choir, screech, growl, two booms), then double time from the first bar: the chugs, the organ and the choir; the theme
-    on the organ and a supersaw lead with the guitar an octave up; the anthem «Моя Москва» this time on the organ and the
-    lead guitar over the whole band in half time; theme B a semitone up (Eb minor), a snare roll, the final Eb.
-    Mastered here (finish), at -15 LUFS."""
+    """The last fight, «одиночество» (not a loop, ~70 s), in two stems the engine mixes in step (ClickerArgs::paceStems):
+    - "" (fear_alone.ogg): the base, always heard. The title card's drop, as every boss of the game has (the organ's
+      cluster, choir, screech, growl, two booms), then calm and sad (the author, 2026-12-18): the strings on the chords,
+      a slow heart on the timpani, the theme, «Моя Москва» and theme B on the piano. The first try is almost always lost
+      by hand, and it is lost to this, not to the epic music;
+    - "epic": fear_moscow made bigger, double time from the first bar: the chugs, the organ and the choir; the theme on
+      the organ and a supersaw lead with the guitar an octave up; the anthem on the organ and the lead guitar over the
+      whole band in half time; theme B a semitone up (Eb minor), a snare roll, the final Eb. Up only while his pace beats
+      the foe in time (the autoclicker's return).
+    Both on the same grid and harmony, so the epic comes in anywhere. Mastered together here (finish_stems), -15 LUFS."""
     spb = 60 / MOSCOW_BPM
     rng = np.random.default_rng(44)
     harm_a = MOSCOW_HARM_A
@@ -784,7 +800,9 @@ def fear_alone():
     THB = BRK + 4
     BUILD = THB + 8
     END = BUILD + 2
-    tl = Timeline(T0 + END * 4 * spb + 7, tail=7)
+    length = T0 + END * 4 * spb + 7
+    tl = Timeline(length, tail=7)
+    base = Timeline(length, tail=7)
     at = lambda beat: T0 + beat * spb
 
     card = Timeline(4.0, tail=6)
@@ -800,7 +818,7 @@ def fear_alone():
     card.add(gong_hit(), 0.0, 0.55, -0.2)
     rc = reverse_crash(0.7, 15)
     card.add(rc, T0 - len(rc) / SR, 0.6, 0.2)
-    tl.add(card.oneshot(), 0.0, CARD_GAIN)
+    base.add(card.oneshot(), 0.0, CARD_GAIN)
 
     # 0-3: double time at once, the organ on the chords, the choir
     for bar in range(4):
@@ -862,4 +880,70 @@ def fear_alone():
             tl.add(organ(m, 4 * spb, 0.6), at(bar * 4), 0.3)
     tl.add(reverse_crash(0.9, 17), at(END * 4) - 0.9, 0.7, 0.2)
     moscow_final_hit(tl, at(END * 4), root=39)
-    return finish(tl, -15.0, verb=2.2, wet=0.2, seed=35)
+    calm = Timeline(length, tail=7)
+    alone_base(calm, at, spb, harm_a, harm_b, BRK, THB, BUILD, END, th)
+    base.add(calm.oneshot(), 0.0, CALM_GAIN)
+    return finish_stems({"": base, "epic": tl}, -15.0, verb=2.2, wet=0.2, seed=35)
+
+
+def alone_base(tl, at, spb, harm_a, harm_b, BRK, THB, BUILD, END, theme):
+    """fear_alone's base after the card: the same bars as the epic, calm. The strings on each bar's chord, a slow heart,
+    the tunes on the piano (`theme`: the very notes of the epic's organ, the anthem an octave down and slow to the ear: its
+    long notes ring), the last Eb minor soft."""
+    rng = np.random.default_rng(45)
+    piano_line = lambda notes, gain: [tl.add(R.piano(m, ln * spb * 1.3, 0.55 * rng.uniform(0.9, 1.0)), at(b) + human(rng, 0.006), gain)
+                                      for b, m, ln in notes]
+    # 0-11: theme A's chords (the intro on Dm), the heart on 1
+    for bar in range(BRK):
+        bi = bar - 4 if bar >= 4 else 0
+        r, q = (harm_a[bi], MOSCOW_QUAL_A[bi]) if bar >= 4 else (38, 3)
+        sad_chord(tl, at, bar * 4, r, q, 4 if bar < BRK - 1 else 3, 0.45, seed=bar * 5)
+        heartbeat(tl, at, bar * 4, r, 0.35)
+        tl.add(organ(r - 12, 4 * spb, 0.4), at(bar * 4), 0.22)
+    piano_line(theme, 0.6)
+    # the anthem: on the piano an octave down, the strings on its harmony
+    b0 = (BRK - 1) * 4
+    piano_line([(b0 + b, m - 12, ln) for b, m, ln in ANTHEM], 0.7)
+    harm = [(3, 38, (0, 3, 7))] + ANTHEM_HARM
+    for (b, root, chord), e in zip(harm, [h[0] for h in harm[1:]] + [20]):
+        sad_chord(tl, at, b0 + b, root, chord[1], e - b, 0.45, seed=b + 70)
+        tl.add(timpani(root, 0.45, 1.6), at(b0 + b), 0.3)
+    # theme B a semitone up
+    piano_line(mel_abs(MEL_B_MINOR, THB, MOSCOW_TR + 1), 0.6)
+    for bi in range(8):
+        bar = THB + bi
+        sad_chord(tl, at, bar * 4, harm_b[bi], MOSCOW_QUAL_B[bi], 4, 0.45, seed=bar * 5)
+        heartbeat(tl, at, bar * 4, harm_b[bi], 0.35)
+    # the build: the strings swell on the dominant (Bb), the heart faster
+    for bi in range(2):
+        bar = BUILD + bi
+        sad_chord(tl, at, bar * 4, 46, 4, 4, 0.4 + 0.15 * bi, seed=bar * 5)
+        for b in (0, 2):
+            heartbeat(tl, at, bar * 4 + b, 46, 0.35 + 0.1 * bi)
+    # the last Eb minor, soft, rung out
+    sad_chord(tl, at, END * 4, 39, 3, 12, 0.5, seed=99)
+    tl.add(R.piano(39 + 12, 5.0, 0.6), at(END * 4), 0.6)
+    tl.add(timpani(39, 0.5, 3.0), at(END * 4), 0.4)
+
+
+def finish_stems(stems, lufs=-15.0, hp=35, verb=1.6, wet=0.16, seed=31):
+    """finish() for stems played together: the same chain on each (the filters and the reverb are linear, so the stems
+    still add up to the mix; the soft clip is each stem's own), then one gain for all, from the loudness of their sum.
+    Returns {stem: stereo}."""
+    ir = reverb_ir(verb, damp_hz=5000, seed=seed)
+    out = {}
+    for name, tl in stems.items():
+        x = tl.oneshot()
+        x = np.stack([sos_filter(x[:, c], "highpass", hp, 2) for c in range(2)], axis=1)
+        x = reverb(x, ir, wet=wet, loop=False)
+        x = np.tanh(x * 1.3) / 1.3
+        x = np.stack([sos_filter(x[:, c], "lowpass", 13000, 2) for c in range(2)], axis=1)
+        out[name] = x
+    n = max(len(x) for x in out.values())   # one length: oneshot() cuts each at its own last sound
+    out = {name: fade(np.pad(x, ((0, n - len(x)), (0, 0))), 0.0005, 0.6) for name, x in out.items()}
+    total = sum(out.values())
+    gain = db(lufs - measure_lufs(total, False))
+    peak = np.max(np.abs(total)) * gain
+    if peak > db(-1.0):
+        gain *= db(-1.0) / peak   # the sum is mixed as it is, no limiter after: its peak sets the ceiling
+    return {name: x * gain for name, x in out.items()}

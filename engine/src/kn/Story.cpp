@@ -102,6 +102,7 @@ void panel(PanelArgs a, std::source_location where) {
         .silent = a.silent,
         .clear = a.clear,
         .ignoreValidationErrors = a.ignoreValidationErrors,
+        .depthCard = std::move(a.depthCard),
         .origin = originOf(where),
         .story = { .rect = a.rect, .quad = a.quad, .focus = a.focus, .zoom = a.zoom },
         .sceneOrdinal = ordinal,

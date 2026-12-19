@@ -38,7 +38,7 @@ inline kn::EndingArgs endingArgs(EndingId id) {
         case EndingId::BABY: return { .kind = kn::EndingKind::NORMAL, .title = "Дочка — перебор" };
         case EndingId::FAR: return { .kind = kn::EndingKind::NORMAL, .title = "Издалека" };
         case EndingId::JUMP_NIKA: return { .kind = kn::EndingKind::GOOD, .title = "Прыгай. Ника" };
-        case EndingId::JUMP_YARA: return { .kind = kn::EndingKind::GOOD, .title = "Прыгай. Яра" };
+        case EndingId::JUMP_YARA: return { .kind = kn::EndingKind::NORMAL, .title = "Прыгай. Яра" };
         case EndingId::PAW: return { .kind = kn::EndingKind::TRUE_END, .title = "Не один" };
         case EndingId::KAMORI: return { .kind = kn::EndingKind::NORMAL, .title = "Камори", .pseudo = true };
         case EndingId::BAN: return { .kind = kn::EndingKind::NORMAL, .title = "БАН", .pseudo = true };
@@ -292,7 +292,7 @@ namespace beforeparty::not_two_days {
 // them (owner, 2026-12-14: the bosses after the party, so switching from Yara to Nika is harder and the boss is earned):
 //   Thursday (05_beforeparty/10_not_two_days): Nika asks «только не на два дня», he answers on the spot, «дай мне подумать
 //   пару дней» — silence is «не по-взрослому»; no boss that evening;
-//   Saturday, the day after the party (06_finale/03_morning/Saturday.cpp): «ну что, приедешь?», «Переехать» runs away from
+//   Saturday, the day after the party (06_finale/02_saturday/Saturday.cpp): «ну что, приедешь?», «Переехать» runs away from
 //   the cursor, then two bosses on the arena of his room, on both routes: «переезд», and «одиночество» lands after it and
 //   talks (ClickerSequel).
 // Only both beaten buy the ticket «в один конец» for the Sunday; lost, given up or «ладно, ты прав» — the fear won. The
@@ -341,14 +341,33 @@ inline float aloneYaraBonus(const Ledger& L) {
     const float t = std::clamp(float(L.bonds.papikBondToYara) / float(yaraBondMaxAtAlone), 0.f, 1.f);
     return std::round(aloneBase(L).hp * ALONE_YARA_SHARE * t);
 }
-/// The bonus as the fight shows it (ClickerArgs::hpBonuses): none at bond 0.
-inline AVector<kn::ClickerHpBonus> aloneBonuses(const Ledger& L) {
-    const float hp = aloneYaraBonus(L);
-    if (hp <= 0) return {};
-    return { { .label = "привязанность к Яре", .current = L.bonds.papikBondToYara, .max = yaraBondMaxAtAlone, .hp = hp } };
+/// The night with Yara the Friday before (Moment::PAPIK_AND_YARA_WENT_HOME) holds him harder still (author 2026-12-18):
+/// ALONE_NIGHT_CPS more clicks a second for the whole minute at his strength. Her «поеду» needs the gym, the gym her call,
+/// her call the workshop's «соц. неловкость» (yaraCalls): the night is always on the workshop road, the home one stays
+/// honest (Alone.HomeIsHonestOnEveryRoute plays it). An autoclicker of ALONE_CHEAT_CPS still wins there, only just.
+inline constexpr float ALONE_NIGHT_CPS = 10;
+inline float aloneNightBonus(const Ledger& L) {
+    if (!L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) return 0;
+    return std::round(ALONE_NIGHT_CPS * kn::clicks::meanHit(float(L.strength)) * kn::clicks::TIME_LIMIT);
 }
-/// The whole foe: the base and the bonus.
-inline kn::clicks::Foe aloneFoe(const Ledger& L) { return { .hp = aloneBase(L).hp + aloneYaraBonus(L) }; }
+/// The bonuses as the fight shows them (ClickerArgs::hpBonuses): none at bond 0 without the night.
+inline AVector<kn::ClickerHpBonus> aloneBonuses(const Ledger& L) {
+    AVector<kn::ClickerHpBonus> out;
+    if (const float hp = aloneYaraBonus(L); hp > 0) {
+        out << kn::ClickerHpBonus { .label = "привязанность к Яре", .current = L.bonds.papikBondToYara, .max = yaraBondMaxAtAlone, .hp = hp };
+    }
+    if (const float hp = aloneNightBonus(L); hp > 0) out << kn::ClickerHpBonus { .label = "ночь с Ярой", .hp = hp };
+    return out;
+}
+/// The whole foe: the base and the bonuses.
+inline kn::clicks::Foe aloneFoe(const Ledger& L) { return { .hp = aloneBase(L).hp + aloneYaraBonus(L) + aloneNightBonus(L) }; }
+/// Clicks a second «одиночество» wants for the whole minute at his strength (a mean hit, crits included).
+inline float aloneCpsNeeded(const Ledger& L) {
+    return aloneFoe(L).hp / (kn::clicks::meanHit(float(L.strength)) * kn::clicks::TIME_LIMIT);
+}
+/// Past this he is made too strong on purpose (the workshop's trap): he taunts on the clock (ClickerArgs::taunts).
+inline constexpr float ALONE_TAUNT_CPS = 30;
+inline bool aloneOverpowered(const Ledger& L) { return aloneCpsNeeded(L) > ALONE_TAUNT_CPS; }
 struct MoveBeaten {   // «переезд» down: stronger for it, as after every win
     static constexpr int strength = Strength::MOSCOW;
 };
@@ -382,14 +401,11 @@ struct FridayYara { // «позвать Яру» (only after her call, YaraCalle
                     // Kuni first, and she hears «not you» (KUNI_SELF_PRICE); she asks him straight: AskedHer
     static constexpr Delta delta { .kunisCharacterDevelopment = -2 };
 };
-struct FridayAlone {    // «схожу один. напишу, когда вернусь»
-    static constexpr Delta delta { .papikOpenToWorld = +1 };
-};
 struct FridaySkip {     // «не приду», honestly: no party in this playthrough
     static constexpr Delta delta { .papikOpenToWorld = -1 };
     static constexpr Moment moment = Moment::PAPIK_SKIPPED_BARSUKS_PARTY;
 };
-using Friday = std::variant<FridayWithKuni, FridayYara, FridayAlone, FridaySkip>;
+using Friday = std::variant<FridayWithKuni, FridayYara, FridaySkip>;
 // FridayYara, right after he has said it: no second mirror (Wednesday's is hers, 07_gym/Gym.cpp kuniMirror), she asks
 // him «а меня ты спросил, прежде чем её звать на вечер?» (the real Kuni, 2026-12-09). «Утро» recalls his answer
 // (06_finale/03_morning/Porch.cpp): Result::apologizedForYara
@@ -425,17 +441,17 @@ enum class Barsuk {
     NOT_THERE,    // no party with Kuni
     WORRIED,      // «знаю…»: he stays worried, respectful
     SPOKE_TO_HER, // after the honest answer he says hello to her himself, through the phone (a small step, not a conversion)
-    FAREWELL,     // the move: Barsuk knows. Told by messenger the day after the party (06_finale/03_morning/Saturday.cpp);
+    FAREWELL,     // the move: Barsuk knows. Told by messenger the day after the party (06_finale/02_saturday/Saturday.cpp);
                   // the party itself hears nothing of it (06_finale/01_friday/Farewell.cpp is kept for its art, not played)
 };
 }   // namespace story::finale_act::friday
 
-// 06_finale/02_her_chats
-namespace finale_act::her_chats {
+// 06_finale/03_morning
+namespace finale_act::morning {
 
 /// 7.12 Kuni's chats: how they ended (for the epilogues' «что стало с ними»)
 enum class Chat { PUBERT, DELETER, SIRENS, BLUNDER, GPU, EGE, CRUSH, NOWARM, CHESS };   // CHESS: e2e4 (ch3, II.3½)
-}   // namespace story::finale_act::her_chats
+}   // namespace story::finale_act::morning
 
 // 05_beforeparty/01_invitation (continued)
 namespace beforeparty::invitation {
@@ -454,7 +470,7 @@ struct Result {
     bool yaraCame = false;                            // FridayYara and her yes
     bool yaraHome = false;                            // … and both said yes at the end of it (→ 🪂 Яра)
     finale_act::friday::Barsuk barsuk = finale_act::friday::Barsuk::NOT_THERE;
-    Flags<finale_act::her_chats::Chat> chats;         // resolved chats
+    Flags<finale_act::morning::Chat> chats;         // resolved chats
 
     [[nodiscard]] bool invested() const { return std::holds_alternative<mei::MeiInvest>(mei); }
     [[nodiscard]] bool yaraMet() const { return !std::holds_alternative<yara_garage::YaraNeverMet>(yara); }
@@ -482,22 +498,22 @@ struct Result {
 // 06_finale/03_morning
 namespace finale_act::morning {
 
-// 8.1 «Утро»: her own look instead of the uniform, only on the road to 🐾 (showsHerOwnLook below); from here on in all
-// her art and her music (events/KuniLook.cpp)
+// «Утро»: her own look instead of the uniform, used for her art from here on (showsHerOwnLook below).
 struct OwnLook {
     static constexpr Moment moment = Moment::KUNI_SHOWED_HER_OWN_LOOK;
 };
 
 // 8.7 ⭐⭐ «Финальный выбор»
-struct FinalSee {};       // «я тебя вижу» → 🐾 if the numbers and the Friday hold, else 🍼 on the daughter road or «Издалека»
+struct FinalSee {};       // «со мной» → 🐾 if the numbers and Friday hold, else «Издалека»
 struct FinalWake {};      // «мне надо идти» (only after the one-way ticket or the night with Yara): she stops the clock herself → 🪂
 struct FinalMiracle {};   // «…ты моё чудо» → 🍼
-using Final = std::variant<FinalSee, FinalWake, FinalMiracle>;
+struct FinalAvatar {};    // «с моим аватаром» → «Издалека» if he stays
+using Final = std::variant<FinalSee, FinalWake, FinalMiracle, FinalAvatar>;
 
 /// Why «я тебя вижу» did not give 🐾: the one thing the epilogue lets her say (docs/chapters/09-epilogues.md), so a
 /// first-time player knows what to change. The daughter first (the loudest, and its own ending), then closeness, then her
 /// own self, then the Friday he did not take her to.
-enum class PawGap { DAUGHTER, KUNI, SELF, PARTY };
+enum class PawGap { DAUGHTER, KUNI, SELF, PARTY, AVATAR };
 
 // What chapter 8 leads to; Start.cpp dispatches with an exhaustive match. 💀 and 💸 never get here.
 struct EndPaw {
@@ -555,10 +571,7 @@ inline AOptional<PawGap> pawShortOf(const Ledger& L, const beforeparty::invitati
     return std::nullopt;
 }
 
-/// Her own look in «Утро» (06_finale/03_morning/Quiet.cpp, events/KuniLook.cpp): the marker that he is doing everything
-/// right for 🐾 (the author, 2026-12-13). «я тебя вижу» is then his only line at the clock — after the one-way ticket or
-/// the night with Yara he is going (Final.cpp) — and it is 🐾. Nothing moves the bonds between «Утро» and the clock, so
-/// the look shows exactly on the playthroughs that end in 🐾, and never lies in either direction (GameBalance.KuniRomance).
+/// Her own look in «Утро» marks eligibility for 🐾 before his final answer.
 inline bool showsHerOwnLook(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     const bool going = ch7.movedToNika() || ch7.yaraHome;
     return !going && !pawShortOf(L, ch7);
@@ -581,6 +594,7 @@ inline Ending resolveEnding(const Ledger& L, const beforeparty::invitation::Resu
                 return EndBaby {};
             },
             [&](FinalMiracle) -> Ending { return EndBaby {}; },
+            [&](FinalAvatar) -> Ending { return EndFar { .shortOf = PawGap::AVATAR }; },
         },
         final);
 }

@@ -469,10 +469,11 @@ void GameWindow::advance() {
             return;
         }
         // `--edit`: the page is shown complete, a click leaves it: read through to the next page (or choice)
-        StepResult result;
-        do {
+        StepResult result = mDirector.advance();
+        while (!result.newPage && result.wait == Wait::CLICK) {
+            for (const auto& a : result.achievements) award(a);
             result = mDirector.advance();
-        } while (!result.newPage && result.wait == Wait::CLICK);
+        }
         handle(std::move(result));
     });
 }
@@ -719,6 +720,9 @@ AOptional<AString> lastLine(const AString& output) {
 }   // namespace
 
 AFuture<> GameWindow::rebuildStory() {
+#ifdef __EMSCRIPTEN__
+    co_return;
+#else
     const auto& build = edit::storyBuild();
     if (!build || mBuildingStory) co_return;
     mBuildingStory = true;
@@ -767,6 +771,7 @@ AFuture<> GameWindow::rebuildStory() {
         }
     }
     showSourcesAhead();
+#endif
 }
 
 void GameWindow::codeReloaded() {
@@ -922,7 +927,11 @@ void GameWindow::playHeldSounds() {
 void GameWindow::handle(StepResult result) {
     syncHistory();
     if (result.chapter) mAudio->forgetParked();   // a track of an earlier chapter starts over, not from where it was
-    if (result.music) mAudio->music(*result.music);
+    if (result.music) {
+        mAudio->music(*result.music, std::move(result.musicLayers));
+    } else {
+        for (const auto& level : result.musicLayers) mAudio->layer(level.stem, level.level);
+    }
     // the sounds of a new page wait until its transition (fade, slide) is over: GameView::pageSettled
     const bool held = result.newPage && !mEdit;
     if (!held) playHeldSounds();

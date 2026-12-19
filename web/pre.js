@@ -59,10 +59,12 @@ Module.preRun.push(function () {
 // from index.html: CMakeLists.txt cuts data/ so that an update downloads the changed packs only) and extras.zip next to
 // the page (cmake/Pack.cmake: stored ZIPs). To the engine the packs of data/ are one pack "data". Each is kept in Cache
 // Storage and asked for anew on every start with If-None-Match/If-Modified-Since: 304, the copy is used;
-// 200, the new one replaces it; no network, the copy is played. A Blob of Cache Storage lies on disk, and so does a
-// slice of it: a picture is read from there when a page needs it (kn/ImageCache.cpp hands the slice to the browser's
-// image decoder), the tab never holds the whole archive. The rest (music, sounds, fonts, layouts, translations) is
-// copied into the in-memory /kn/data/ (/kn/extras/) before main(): the engine reads it synchronously. extras.zip may be
+// 200, the new one replaces it; no network, the copy is played. Where there is no Cache Storage or it keeps nothing
+// (fetchPack), the page holds the packs itself. A Blob of Cache
+// Storage lies on disk, and so does a slice of it: a picture is read from there when a page needs it
+// (kn/ImageCache.cpp hands the slice to the browser's image decoder), the tab never holds the whole archive. The rest
+// (music, sounds, fonts, layouts, translations) is copied into the in-memory /kn/data/ (/kn/extras/) before main():
+// the engine reads it synchronously; a pack held by the page that has no art is let go after that. extras.zip may be
 // absent. A cached pack the page no longer names (data.zip of the builds before the cut) is deleted.
 Module.knPacks = (function () {
     var CACHE = 'kn-packs';
@@ -108,6 +110,23 @@ Module.knPacks = (function () {
             entries.set(name, entry);
         }
         return entries;
+    }
+
+    var inMemory = [];   // the packs the page holds itself: they have no copy in Cache Storage
+    var trusted = true;  // Cache Storage has kept every pack it was given so far
+
+    // the pack into the cache; the Blob of the stored copy, or null if the cache kept it not
+    async function store(cache, url, body, headers) {
+        var stored = null, why = ' did not keep ';
+        try {
+            await cache.put(url, new Response(body, { headers: headers }));
+            stored = await cache.match(url);
+        } catch (e) {
+            why = ' refused (' + e + ') ';
+        }
+        if (stored) return stored.blob();
+        console.warn('packs: Cache Storage' + why + url);
+        return null;
     }
 
     // the pack as a Blob: the cached copy if the server says it is the same or can't be reached; null if there is none
@@ -159,10 +178,26 @@ Module.knPacks = (function () {
                 out.enqueue(chunk);
             },
         }));
-        if (!cache) return new Response(counted).blob();
+        if (!cache || !trusted) {
+            inMemory.push(name);
+            return new Response(counted).blob();
+        }
+        // What the cache has of this pack (if anything) goes before the new one: the server said there is a newer pack.
+        // And Safari drops every put() over a record whose body it can't read any more. The description of such a
+        // record stays in the cache and match() and keys() show nothing of it; one is left behind when a body is lost,
+        // and a private mode page after a reload has them all, the bodies having died with the page before. Deleted,
+        // the record is out of the way.
+        try {
+            await cache.delete(url);
+        } catch (e) {}
         // streamed to disk as it comes; the headers stay for the next start's If-None-Match
-        await cache.put(url, new Response(counted, { headers: response.headers }));
-        return (await cache.match(url)).blob();
+        var stored = await store(cache, url, counted, response.headers);
+        if (stored) return stored;
+        // The cache keeps nothing all the same (no space left, a browser without storage): the pack is fetched once
+        // more and held by the page, the packs still downloading go to memory at once.
+        trusted = false;
+        inMemory.push(name);
+        return (await fetch(url)).blob();
     }
 
     function find(path) {
@@ -187,7 +222,7 @@ Module.knPacks = (function () {
 
     async function load(name) {
         var blob = await fetchPack(name);
-        if (blob) packs[name] = { blob: blob, entries: await directory(blob) };
+        if (blob) packs[name] = { blob: blob, memory: inMemory.indexOf(name) >= 0, entries: await directory(blob) };
     }
 
     // started at once, in parallel with the .wasm; main() waits for it (preRun below)
@@ -206,20 +241,31 @@ Module.knPacks = (function () {
         }).catch(function () {});
     });
 
+    // Only the art is read from a pack later (kn/ImageCache.cpp), the rest is copied here: a pack held by the page that
+    // has no art is let go once its files are copied (the whole music otherwise).
     function copyToMemory() {
         var jobs = [];
+        var letGo = [];
         Object.keys(packs).forEach(function (name) {
+            var pack = packs[name];
             var group = name === 'extras' ? 'extras' : 'data';
-            packs[name].entries.forEach(function (entry, path) {
-                if (IMAGE.test(path)) return;
+            var art = false;
+            pack.entries.forEach(function (entry, path) {
+                if (IMAGE.test(path)) {
+                    art = true;
+                    return;
+                }
                 var file = '/kn/' + group + '/' + path;
-                jobs.push(slice(packs[name], entry).then(function (blob) { return blob.arrayBuffer(); }).then(function (bytes) {
+                jobs.push(slice(pack, entry).then(function (blob) { return blob.arrayBuffer(); }).then(function (bytes) {
                     FS.mkdirTree(file.slice(0, file.lastIndexOf('/')));
                     FS.writeFile(file, new Uint8Array(bytes));
                 }));
             });
+            if (pack.memory && !art) letGo.push(pack);
         });
-        return Promise.all(jobs);
+        return Promise.all(jobs).then(function () {
+            letGo.forEach(function (pack) { pack.blob = null; });
+        });
     }
 
     Module.preRun = Module.preRun || [];

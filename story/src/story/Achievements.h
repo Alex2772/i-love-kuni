@@ -5,6 +5,7 @@
 
 #include <kn/Story.h>
 
+#include "story/02_world/02_workshop/Images.h"
 #include "story/02_world/04_care/Images.h"
 #include "story/01_meeting/02_interlude1/Images.h"
 #include "story/01_meeting/06_interlude2/Images.h"
@@ -16,6 +17,8 @@
 #include "story/03_memory/03_race/Images.h"
 #include "story/01_meeting/01_rain/Images.h"
 #include "story/02_world/05_second_week/Images.h"
+#include "story/06_finale/01_friday/Images.h"
+#include "story/06_finale/03_morning/Images.h"
 #include "story/99_endings/skull/Images.h"
 #include "story/99_endings/jump_nika/Images.h"
 
@@ -176,6 +179,15 @@ inline const kn::Achievement REFUSED {
     .hint = "Чаты: 0 уступок.",
 };
 
+/// Yara declines his invitation to go home with him after the party (06_finale/01_friday/PartyYara.cpp).
+inline const kn::Achievement REAL_GIRL_REFUSED {
+    .id = "real_girl_refused",
+    .title = "тебе и живая тянка откажет))))",
+    .description = "Получите отказ от реальной девушки.",
+    .icon = { .image = img::friday::py_hall, .focus = { 0.4f, 0.39f }, .zoom = 3.f },
+    .hint = "Нужно уметь катить свои шары.",
+};
+
 /// Interlude II: the Assistant's template on every chat that offered one (01_meeting/06_interlude2/Interlude2.cpp).
 inline const kn::Achievement TEMPLATE_ANSWER {
     .id = "template_answer",
@@ -219,6 +231,15 @@ inline const kn::Achievement HODL {
     .description = "Вложитесь в акции Мэй",
     .icon = { .image = img::mei::papik_face_crash, .focus = { 0.5f, 0.42f } },
     .hint = "Мэй разбирается в акциях.",
+};
+
+/// Ch. 15 «Утро»: he answers «со мной» when Kuni asks about his avatar (06_finale/03_morning/Final.cpp).
+inline const kn::Achievement AI_PSYCHOSIS {
+    .id = "ai_psychosis",
+    .title = "ИИ психоз",
+    .description = "Сбегите в лимбо. Обратитесь за помощью к психиатру.",
+    .icon = { .image = img::morning::m_serious_name, .focus = { 0.5f, 0.455f }, .zoom = 2.6f },
+    .hint = "сбегите в лимбо",
 };
 
 // --- endings ----------------------------------------------------------------------------------------------------------
@@ -304,7 +325,7 @@ inline const kn::Achievement LEFT_HAND_ONLY {
     .id = "left_hand_only",
     .title = "Я макодрочер, у меня тачпад!",
     .description = "Одолейте кликер, используя только левую руку, несмотря на подсказку от геймдизайнера",
-    .icon = { .image = img::not_two_days::foe_alone, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
+    .icon = { .image = img::workshop::foe_laziness, .focus = { 0.5f, 0.3f }, .zoom = 1.6f },
     .hint = "игнорируй подсказку в кликере",
 };
 
@@ -340,7 +361,7 @@ inline kn::MachineAchievements machine() {
 /// All of the above, in the order of the «Концовки» screen of the main menu (src/main.cpp).
 inline const auto ALL = std::to_array({
     THIRTEENTH_ITEM, OPTIMIZED_CAT, WASTEFUL_CAT, EARS_BACK, SUGAR_DISSOLVED, OVERHEAT, FOUCAULT, UNDER_ELBOW, HIS_TEA, BEAT_E2E4, LOST_TO_E2E4,
-    GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, FULL_CONTEXT,
+    GIRLS_DONT_PLAY, LAGGY, DENSE, KOSHATINA, REFUSED, REAL_GIRL_REFUSED, TEMPLATE_ANSWER, NO_SECRETS, LISTENED, CONFIDENT, HODL, AI_PSYCHOSIS, FULL_CONTEXT,
     SEVEN_LIVES_LEFT, REGENERATE, NIGHT_0314, TLDR, FELL_ASLEEP, BILINGUAL, CHEATIN, XXX, LEFT_HAND_ONLY,
 });
 

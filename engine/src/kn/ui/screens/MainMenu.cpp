@@ -217,13 +217,23 @@ void GameWindow::showChoices(const std::vector<AString>& options) {
         return;
     }
     const bool player = mDirector.choiceStyle().from == ChoiceFrom::PLAYER;
-    if (player && !mDirector.choiceStyle().prompt.empty()) {
-        showPlayerChoice(options);
+    const bool playerDialog = player && !mDirector.choiceStyle().prompt.empty();
+    const bool vn = mDirector.page().isVn();   // the VN mode of the interlude «На краю контекста»: another menu
+    _<AViewContainer> overlay = Stacked {} AUI_OVERRIDE_STYLE {
+        Expanding(), BackgroundSolid { AColor(0, 0, 0, vn && !playerDialog ? 0.15f : 0.35f) } };
+    if (const auto& background = mDirector.choiceStyle().background; background) {
+        if (auto view = background()) {
+            view->setExpanding();
+            overlay->addView(std::move(view));
+        }
+    }
+    if (playerDialog) {
+        overlay->addView(playerChoiceDialog(options));
+        setOverlay(std::move(overlay));
         return;
     }
     _<AViewContainer> list = Vertical {};
     _<AView> runawayArena;   // the runaway button lives over the whole overlay (ui::RunawayButton)
-    const bool vn = mDirector.page().isVn();   // the VN mode of the interlude «На краю контекста»: another menu
     for (size_t i = 0; i < options.size(); ++i) {
         if (player) {
             list->addView(ui::win95Button(shown(options[i]), [this, i] { chooseOption(i); }));
@@ -260,18 +270,18 @@ void GameWindow::showChoices(const std::vector<AString>& options) {
             mFont, FontSize { 15_pt }, TextColor { ui::DIM_TEXT }, ATextAlign::CENTER, Expanding { 1, 0 },
             Margin { 8_dp, 0, 4_dp, 0 } });
     }
-    _<AViewContainer> overlay = Stacked { ui::centeredScroll(list) } AUI_OVERRIDE_STYLE { Expanding(), BackgroundSolid { AColor(0, 0, 0, vn ? 0.15f : 0.35f) } };
+    overlay->addView(ui::centeredScroll(list));
     if (runawayArena) overlay->addView(std::move(runawayArena));
     setOverlay(std::move(overlay));
 }
 
-void GameWindow::showPlayerChoice(const std::vector<AString>& options) {
+_<AView> GameWindow::playerChoiceDialog(const std::vector<AString>& options) {
     std::vector<_<AView>> buttons;
     for (size_t i = 0; i < options.size(); ++i) {
         buttons.push_back(ui::win95Button(shown(options[i]), [this, i] { chooseOption(i); }));
     }
-    setOverlay(Centered { ui::win95Dialog(mFont, tr(mDirector.choiceStyle().title), shown(mDirector.choiceStyle().prompt), std::move(buttons)) } AUI_OVERRIDE_STYLE {
-        Expanding(), BackgroundSolid { AColor(0, 0, 0, 0.35f) }, Padding { 0, 16_dp } });
+    return Centered { ui::win95Dialog(mFont, tr(mDirector.choiceStyle().title), shown(mDirector.choiceStyle().prompt), std::move(buttons)) }
+           AUI_OVERRIDE_STYLE { Expanding(), Padding { 0, 16_dp } };
 }
 
 void GameWindow::showInteraction(const Interaction& interaction) {
@@ -358,17 +368,19 @@ void GameWindow::showClicker(const ClickerArgs& args) {
     shownArgs.giveUp = shown(args.giveUp);
     shownArgs.beaten = shown(args.beaten);
     for (auto& bonus : shownArgs.hpBonuses) bonus.label = shown(bonus.label);
+    for (auto& taunt : shownArgs.taunts) {
+        taunt.losing = shown(taunt.losing);
+        taunt.winning = shown(taunt.winning);
+    }
     if (shownArgs.intro) {
         shownArgs.intro->over = shown(args.intro->over);
         shownArgs.intro->title = shown(args.intro->title);
     }
-    if (auto& sequel = shownArgs.sequel) {
-        sequel->heroLine = shown(sequel->heroLine);
-        sequel->fight = shown(sequel->fight);
-        sequel->backDown = shown(sequel->backDown);
-        for (auto& line : sequel->lines) line.text = shown(line.text);
-    }
-    auto view = _new<ui::ClickerView>(std::move(shownArgs), mConfig.fontFile, mAudio, [this](clicks::Outcome outcome) {
+    ui::ClickerView::Chrome chrome {
+        .button = [this](AString text, std::function<void()> onClick) { return ui::mangaButton(mFont, std::move(text), std::move(onClick)); },
+        .shown = [this](AStringView text) { return shown(text); },   // the sequel's lines and buttons, as it says them
+    };
+    auto view = _new<ui::ClickerView>(std::move(shownArgs), mConfig.fontFile, mAudio, std::move(chrome), [this](clicks::Outcome outcome) {
         mState = "choice";
         if (mClicker && mClicker->beatenLeftHanded()) award(mConfig.machine.leftHandOnly);
         // a sequel's answer (fight on, back down) comes after the foe is down
@@ -379,17 +391,6 @@ void GameWindow::showClicker(const ClickerArgs& args) {
             if (mState == "game") setOverlay(nullptr);
         }));
     });
-    view->setGiveUpButton(ui::mangaButton(mFont, view->args().giveUp, [weak = view.weak()] {
-        if (auto v = weak.lock()) v->giveUp();
-    }));
-    if (const auto& sequel = view->args().sequel) {
-        const auto answer = [weak = view.weak()](bool fight) {
-            return [weak, fight] {
-                if (auto v = weak.lock()) v->answer(fight);
-            };
-        };
-        view->setSequelButtons(ui::mangaButton(mFont, sequel->fight, answer(true)), ui::mangaButton(mFont, sequel->backDown, answer(false)));
-    }
     view->setExpanding();
     mClicker = view;
     setOverlay(Stacked { view } AUI_OVERRIDE_STYLE { Expanding() });

@@ -1,7 +1,7 @@
 // «Не на два дня» (TASK_side_cast_expansion.md «Календарь», week 2), no number; only back from Moscow and nika ≥
 // Thresholds::nikaMoveTalk (Start.cpp):
 //   чт вечер — Ника: «приезжай ещё. только не на два дня», он отвечает на месте: «дай мне подумать пару дней»
-//   (боссы и билет — суббота после тусича, 06_finale/03_morning/Saturday.cpp)
+//   (боссы и билет — суббота после тусича, 06_finale/02_saturday/Saturday.cpp)
 // Thursday, three days after Moscow, the evening (late autumn: dark by seven). First his side: the workday is over, the
 // shirt from the trip hangs washed on the window handle, he does not put it away. Then hers in Moscow: mum on the phone
 // (only her half is heard), two mugs on the table, hers and the one he drank from, nobody says a word about them; she calls
@@ -49,7 +49,7 @@ Scene<> herKitchen() {
     co_await nika(Say { .text = "какой ещё «твой».", .at = Point { 0.17f, 0.86f }, .width = 0.22f, .tailAt = Point { 0.27f, 0.6f } });
     // closer: her face and the two mugs, hers in her hand and his across the table; no word about them (TASK «Ника в неделю
     // после поездки»)
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::not_two_days::nika_mugs, .focus = { 0.7202f, 0.5f } });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::not_two_days::nika_mugs, .focus = { 0.3714f, 0.4102f }, .zoom = 1.219f });
     // речь идёт о презертвативах. не говорю прямо: читатель и так поймёт.
     co_await nika(Say { .text = "…мам!.. купила их, пачку", .at = Point { 0.475f, 0.141f }, .width = 0.26f, .tailAt = Point { 0.275f, 0.15f } });
     co_await nika(Say { .text = "не переживай, без залётов.", .at = Point { 0.4344f, 0.45f }, .join = true, .width = 0.24f, .tailAt = Point { 0.5125f, 0.1375f } });

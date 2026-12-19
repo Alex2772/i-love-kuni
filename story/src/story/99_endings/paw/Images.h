@@ -7,6 +7,10 @@ namespace story::img::paw {
 
 KN_IMAGE_DIR("99_endings/paw");
 
+KN_IMAGE(name_study);   // Kuni replies in the mansion study as he opens her diary.
+KN_IMAGE(name_study_pink);
+KN_IMAGE(music_break);   // Kuni settles into the study chair with her headphones.
+KN_IMAGE(music_break_pink);
 KN_IMAGE(phone_hand_day);   // the same by day (PhoneClockTest)    // IRL: his hand with the phone, a flat behind (screen: the engine)
 KN_IMAGE(e_bed_morning_double);   // 🐾: the empty half of his double bed (full-w8-G p52)
 KN_IMAGE(balcony_earbud_irl);   // 🐾 the epilogue balcony: a white earbud in his ear, her whisper by it (w2 G#11)

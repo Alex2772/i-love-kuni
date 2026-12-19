@@ -99,15 +99,14 @@ std::vector<Slot> layout(const std::vector<Flash>& fs) {
 /// A memory she was not in (py_wrist): the remembered night as a grey frame with the caption, their talk about it under
 /// it on the porch, the tails to their heads. From off the frame her lines had nobody to come from (full-w7-H p60, both
 /// readers: «Кунь в кадре нет, хвосты уходят за левый край»)
-Scene<> playNow(const Flash& f, float y, float h, bool first, const AString& intro) {
+Scene<> playNow(const Flash& f, float y, float h, bool first) {
     const float split = h * 0.42f;
     panel({ .rect = { 0, y, 1, split }, .bg = f.bg, .focus = f.focus, .tone = Tone::MONO });
-    if (first) co_await narrate(intro, Point { 0.5f, 0.14f }, 0.3f);   // a narrow column: the wide row read as a strip (w23 e)
     co_await narrate(f.lead, Point { 0.2f, first ? 0.75f : 0.5f }, 0.36f);   // a column on the left, off the cat on his wrist in the middle
     panel({ .rect = { 0, y + split, 1, h - split }, .bg = *f.now, .focus = { 0.5f, 0.45f } });
     // her head at about (0.33, 0.48) of the frame, his at (0.66, 0.36): her lines left, his right
-    co_await kuni(Say { .text = f.her, .at = Point { 0.47f, 0.1f }, .tailAt = Point { 0.33f, 0.44f } });
-    co_await papik(Say { .text = f.his, .at = Point { 0.55f, 0.62f }, .tailAt = Point { 0.7f, 0.42f } });   // by his shoulder, under her first line and clearly above her answer (w15)
+    co_await kuni(Say { .text = f.her, .at = Point { 0.475f, 0.1f }, .tailAt = Point { 0.33f, 0.44f } });
+    co_await papik(Say { .text = f.his, .at = Point { 0.5f, 0.6f }, .tailAt = Point { 0.6125f, 0.4375f } });   // by his shoulder, under her first line and clearly above her answer (w15)
     if (!f.herAnswer.empty()) co_await kuni(Say { .text = f.herAnswer, .at = Point { 0.18f, 0.88f }, .tailAt = Point { 0.34f, 0.52f } });
 }
 
@@ -115,9 +114,8 @@ Scene<> playNow(const Flash& f, float y, float h, bool first, const AString& int
 /// backwards (w28 e p68/p69, passed zone; docs/STORY_API.md «Пройденная зона»). The picture in two frames side by side:
 /// the right one, read first, cropped on her with her line, the left one cropped on him with his (and her answer to it,
 /// from past the right edge, where her frame is). The tails go to the heads of the art.
-Scene<> playApart(const Flash& f, float y, float h, bool first, const AString& intro) {
+Scene<> playApart(const Flash& f, float y, float h, bool first) {
     panel({ .rect = { 0.5f, y, 0.5f, h }, .bg = f.bg, .focus = { f.herX, f.focus.y }, .tone = Tone::MONO });
-    if (first) co_await narrate(intro, Point { 0.5f, 0.08f }, 0.8f);   // the top of the first frame, read first
     co_await kuni(Say { .text = f.her, .at = f.herAt, .width = f.herWidthApart, .tailAt = f.herTail });
     panel({ .rect = { 0, y, 0.5f, h }, .bg = f.bg, .focus = { f.hisX, f.focus.y }, .tone = Tone::MONO });
     co_await papik(Say { .text = f.his, .at = f.hisAt, .tailAt = f.hisTail });
@@ -128,36 +126,34 @@ Scene<> playApart(const Flash& f, float y, float h, bool first, const AString& i
 
 /// An album frame: her one line, the tail to her in the art (or to her hand, her reflection, the edge she is off).
 /// The first frame of the montage carries the intro in its top right corner, her line is set apart from it.
-Scene<> playAlbum(const Flash& f, Slot s, bool first, const AString& intro) {
+Scene<> playAlbum(const Flash& f, Slot s, bool first) {
     panel({ .rect = { 0, s.y, 1, s.h }, .bg = f.bg, .focus = f.focus, .zoom = f.zoom, .tone = Tone::MONO });
     if (f.crossed) fx(Fx::CROSSED);
-    if (first) co_await narrate(intro, Point { 0.84f, 0.14f }, 0.28f);
     if (!f.lead.empty()) co_await narrate(f.lead, Point { 0.84f, 0.14f }, 0.26f);
     co_await kuni(Say { .text = f.her, .at = f.herAt, .width = f.herWidth, .tailAt = f.herTail });
 }
 
 /// One talked flashback per half page, the lines hand-placed top-down, her right, him left (readers took his left line
 /// before her right one, reader review 2026-11-13). Alone on its page it gets the whole page: no empty bottom.
-Scene<> play(const Flash& f, Slot s, bool first, const AString& intro) {
+Scene<> play(const Flash& f, Slot s, bool first) {
     if (s.y < 1e-3f) page();
     if (f.album()) {
-        co_await playAlbum(f, s, first, intro);
+        co_await playAlbum(f, s, first);
         co_return;
     }
     const bool full = s.h > 0.99f;
     const float y = s.y;
     if (f.now) {
-        co_await playNow(f, y, s.h, first, intro);
+        co_await playNow(f, y, s.h, first);
         co_return;
     }
     if (f.herLeft) {
-        co_await playApart(f, y, s.h, first, intro);
+        co_await playApart(f, y, s.h, first);
         co_return;
     }
     panel({ .rect = { 0, y, 1, s.h }, .bg = f.bg, .focus = f.focus, .tone = Tone::MONO });
     if (f.screen) screen(*f.screen);
     // the intro is a row of its own across the top: on the left beside her right line, it was not clear which came first
-    if (first) co_await narrate(intro, Point { 0.7f, 0.08f }, 0.36f);   // a narrow box in the top right corner, read first, off her line under it on the left: the wide row read as a strip (w23 e)
     const float top = first ? 0.31f : 0.14f;   // below the intro on the first one (0.34 put her line on her face in shirt_cover, w23 e)
     constexpr float her = 0.78f, him = 0.25f;
     if (!f.lead.empty()) co_await narrate(f.lead, Point { 0.73f, top + 0.04f }, 0.4f);   // her line set below it (herAt)
@@ -174,7 +170,6 @@ Scene<> play(const Flash& f, Slot s, bool first, const AString& intro) {
 }   // namespace
 
 Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis::crisis::Result& ch6) {
-    music("tender");
     auto has = [&](Moment m) { return L.moments.has(m); };
 
     // the frames that can also come back struck through, as what did not happen
@@ -189,7 +184,7 @@ Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis
     if (has(Moment::PAPIK_GAVE_KUNI_HIS_SHIRT))
         fs.push_back({ .bg = montage(img::rain::shirt_cover), .her = "ты мне рубашку отдал. под дождём. сам мокрый.",
                        .his = "ты в ней до сих пор спишь", .herLeft = true, .herX = 0.36f, .hisX = 0.8f,   // she sits on the left at the gate (w2 G#4)
-                       .herAt = Point { 0.2f, 0.58f }, .hisAt = Point { 0.3f, 0.82f }, .herWidthApart = 0.3f,   // her question top right, his answer clearly lower left (reader review w15: the answer read before the question)
+                       .herAt = Point { 0.1f, 0.625f }, .hisAt = Point { 0.3f, 0.82f }, .herWidthApart = 0.3f,   // her question top right, his answer clearly lower left (reader review w15: the answer read before the question)
                        .hisTail = Point { 0.6f, 0.6f }, .herTail = Point { 0.42f, 0.56f } });   // g6e: at 0.55, 0.52 the tip lay in her eye; now on her knees   // the art marks no head of his: the tail to it by hand; hers left of her on the fence, off the shirt she wears: the tail to her face (w35 e p68)
     if (has(Moment::KUNI_PURRED_ON_PAPIKS_LAP))
         // off his head, on the sofa arm (w2 G#4); hers level with her, left: from the top corner its tail ended in his head
@@ -198,7 +193,7 @@ Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis
                        // her head is right under his: her line low left on the sofa, the tail up to her, not into his face
                        // his answer stays at the top of his frame, by his head: low by hers its tail ran 40% of the frame
                        // and ended nearer her (w36 e p68 tried it); the right frame, hers, is read first anyway
-                       .herAt = Point { 0.3f, 0.12f }, .hisAt = Point { 0.7f, 0.82f }, .hisTail = Point { 0.5f, 0.5f }, .herTail = Point { 0.48f, 0.68f } });   // w15: her question top, his answer low left, both readers read his first when it stood at the top   // the tip under her head, on her shoulder (g6e: at 0.6, 0.58 it lay on her face)
+                       .herAt = Point { 0.3f, 0.12f }, .hisAt = Point { 0.55f, 0.8f }, .hisTail = Point { 0.5f, 0.5f }, .herTail = Point { 0.48f, 0.68f } });   // w15: her question top, his answer low left, both readers read his first when it stood at the top   // the tip under her head, on her shoulder (g6e: at 0.6, 0.58 it lay on her face)
     // the album frames: her lines are the real Kuni's (asked 2026-11-23), on the ones «against her» she takes it, not blames
     if (has(Moment::KUNI_STAYED_THE_MAID))   // the dress in the mirror is her: the tail to it
         fs.push_back({ .bg = montage(img::rain::mirror_grey), .her = "и я осталась. серое платье — тоже моё.", .focus = { 0.5f, 0.5f },
@@ -213,7 +208,7 @@ Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis
                        .herAt = Point { 0.8f, 0.55f }, .herTail = Point { 0.6f, 0.95f } });
     if (has(Moment::PAPIK_EXCUSED_THE_EAR_PHOTO))   // the grey dress in the spoon is her
         fs.push_back({ .bg = montage(img::chats::spoon_grey), .her = "уши и уши. не спорю. и это — тоже моё.", .focus = { 0.5f, 0.4f },
-                       .herAt = Point { 0.2f, 0.3f }, .herTail = Point { 0.52f, 0.3f } });
+                       .herAt = Point { 0.25f, 0.575f }, .herTail = {} });
     if (has(Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER))
         // his line right of his shoulder, under his head: in his column it lay over his face (full-w5 leftovers). «тогда»
         // (ch2 Gallery) and «теперь» (Chats: «НЕТ. ГОРДО ОЧЕНЬ»): the bare quote read against the Chats page, where Kuni
@@ -225,7 +220,7 @@ Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis
                        .herAt = Point { 0.4f, 0.15f }, .hisAt = Point { 0.55f, 0.8f }, .hisTail = Point { 0.62f, 0.55f }, .herTail = Point { 0.62f, 0.38f } });   // w15: her question top, his answer low
     if (has(Moment::PAPIK_SAID_KUNI_IS_NOT_REAL))   // always: «жаль не настоящая»
         fs.push_back({ .bg = montage(img::workshop::towel_freeze_gloom), .her = "ахуенная, да. и «не настоящая» — тоже моё.", .focus = { 0.5f, 0.4f },
-                       .herAt = Point { 0.85f, 0.3f }, .herTail = Point { 0.6563f, 0.4264f } });
+                       .herAt = Point { 0.9f, 0.32f }, .herTail = Point { 0.75f, 0.55f } });
     if (has(Moment::KUNI_TOUCHED_PAPIK_IN_THE_DARK))
         // the hands only: his tail to his hand (left), hers to her see-through one (top middle)
         fs.push_back({ .bg = montage(img::interlude3::two_hands), .her = "а ты тогда в темноте сказал «кунь?»",
@@ -317,11 +312,11 @@ Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis
     // recalls it (Friday.cpp parentsRecall). The hickey of ch9 «Ночь» is not here either: it is the epilogue's question
     // (docs/STORY.md), a memory frame of it now would answer it before it is asked
     if (has(Moment::PAPIK_ANSWERED_KUNIS_NIGHT_TEXT_AT_NIKAS))   // «…не сплю.»: the screen lit, her smile in the pillow
-        fs.push_back({ .bg = montage(img::one_shirt::k_alone_night_glow), .her = "ты ответил. дурак. я улыбаюсь.", .focus = { 0.4f, 0.5f },
-                       .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.36f, 0.5f } });
+        fs.push_back({ .bg = montage(img::one_shirt::k_alone_night_glow), .her = "ты ответил - я улыбаюсь.", .focus = { 0.4f, 0.5f },
+                       .herAt = Point { 0.3481f, 0.125f } });
     if (has(Moment::PAPIK_IGNORED_KUNIS_NIGHT_TEXT_AT_NIKAS))   // by the dark screen, eyes open: she takes it, no reproach
         fs.push_back({ .bg = montage(img::one_shirt::k_alone_night_wait), .her = "тишина — это тоже ответ. я приняла.", .focus = { 0.4f, 0.5f },
-                       .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.36f, 0.5f } });
+                       .herAt = Point { 0.3481f, 0.125f } });
     if (has(Moment::PAPIK_TOLD_KUNI_HE_WALKED_WITH_BARSUK))   // «споки» at his door that night (Homebody.cpp goodNight)
         fs.push_back({ .bg = montage(img::homebody::gn_door), .her = "барсук — плохое влияние. споки.", .focus = { 0.45f, 0.6f },
                        .herAt = Point { 0.17f, 0.3f }, .herTail = Point { 0.38f, 0.35f } });
@@ -342,10 +337,9 @@ Scene<> c8Remember(const Ledger& L, const world::care::Result& ch5, const crisis
     }
 
     const auto slots = layout(fs);
-    const AString intro = fs.size() > 1 ? "Они сидят и вспоминают. По очереди." : "Они сидят и вспоминают. Вспоминается немного.";
     for (size_t i = 0; i < fs.size(); ++i) {
         if (!fs[i].herSfx.empty()) sound("bell_collar");
-        co_await play(fs[i], slots[i], i == 0, intro);
+        co_await play(fs[i], slots[i], i == 0);
     }
     if (fs.empty()) {
         co_await narrate("Они сидят и вспоминают. По очереди.");

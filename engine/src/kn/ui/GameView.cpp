@@ -9,6 +9,7 @@
 #include <AUI/Logging/ALogger.h>
 
 #include "render/Draw.h"
+#include "render/DepthCard.h"
 
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -26,6 +27,10 @@ std::set<AString> artKeys(const kn::Page& page) {
     std::set<AString> keys;
     for (const auto& p : page.panels) {
         if (!p.bg.empty()) keys.insert(kn::ImageCache::key(p.bg, p.tone));
+        if (p.depthCard) {
+            for (const auto& key : kn::ui::DepthCard::keys(p.depthCard->resource)) keys.insert(key);
+            keys.insert(kn::ui::DepthCard::fallbackKey(*p.depthCard));
+        }
         for (const auto& l : p.layers) keys.insert(kn::ImageCache::key(l.image, p.tone));
         for (const auto& f : p.flicker) keys.insert(kn::ImageCache::key(f, p.tone));
         if (p.lag && !p.lag->face.empty()) keys.insert(kn::ImageCache::key(p.lag->face, p.tone));
@@ -344,6 +349,7 @@ void GameView::applyPage(const kn::Page& source, bool newPage) {
         if (mPrevious) keys.merge(artKeys(mPrevious->page));
         mImages.retainOnly(keys);
     }
+    if (newPage) depthCardInput(kn::ui::DepthCard::isPage(page));
     redraw();
     if (!mTurning) emit pageSettled;
 }
@@ -355,6 +361,7 @@ void GameView::showStatic(const kn::Page& source) {
     mTurning = false;
     mBubbleAnims.clear();
     mToasts.clear();
+    depthCardInput(false);
     mCurrent = { .page = page, .fxStart = Clock::now() - std::chrono::hours(1) };   // a dump shows the picture at rest
     mCamSnap = true;
     mStaged.reset();
@@ -552,6 +559,8 @@ void GameView::render(ARenderContext ctx) {
         drawPageOnScreen(mCurrent, render, page, true);
     }
 
+    if (mDepthCard && !kn::ui::DepthCard::isPage(mCurrent.page) &&
+        (!mPrevious || !kn::ui::DepthCard::isPage(mPrevious->page))) mDepthCard.reset();
     if (mEdit.on) drawEditOverlay(render);
     drawToasts(render);
 
@@ -623,6 +632,10 @@ void GameView::drawPageOnScreen(PageState& state, IRenderer& render, const Rect&
 }
 
 void GameView::drawPage(PageState& state, IRenderer& render, const Rect& page, bool animateBubbles) {
+    if (kn::ui::DepthCard::isPage(state.page)) {
+        drawDepthCard(state, render, page);
+        return;
+    }
     render.boxShadow(page.pos + glm::vec2(4, 6), page.size, page.size.x * 0.02f, AColor(0, 0, 0, 0.5f));
     render.rectangle(ASolidBrush { PAPER }, page.pos, page.size);
 

@@ -14,6 +14,7 @@
 
 #include "kn/Page.h"
 #include "kn/layout/PageLayout.h"
+#include "kn/ui/render/Shape.h"
 
 namespace kn::draw {
 
@@ -104,6 +105,16 @@ struct TextLines {
 /// of the next one (IRenderer::setColor multiplies), or the 2nd line of the English «KNOCK KNOCK» came out dark on the
 /// dark arch (w24 b p. 114).
 void bubbleText(IRenderer& render, kn::BubbleKind kind, const TextLines& text);
+
+/// The ink of a balloon's outline for its font size.
+[[nodiscard]] constexpr float balloonStroke(float fontSize) { return fontSize * 0.09f < 1.5f ? 1.5f : fontSize * 0.09f; }
+/// The outline and the fill of a box of `b`'s kind, `half` its half size around the origin, the tail to `tailTo`
+/// (relative to the centre, px; none: no tail): the balloons of the pages (GameView::drawBubble), for a box that stands
+/// alone (the arena of the clicker, kn::ui::ClickerView). Draw it with drawShape, its lines with bubbleText.
+[[nodiscard]] ShapeTexture balloon(IRenderer& render, const kn::Bubble& b, float fontSize, glm::vec2 half, AOptional<glm::vec2> tailTo);
+/// A box comes up as the pages' do: drops in from a little above it and grows, `appear` 0..1 (of BUBBLE_DURATION). The
+/// origin is moved to its `center`, the transform and the colour set: draw it around {0, 0} under a RenderHints::PushState.
+void popIn(IRenderer& render, glm::vec2 center, glm::vec2 size, float appear);
 
 /// Where a cover-fitted image lands in a box (shared with the bubble layout, kn/layout/PageLayout.h).
 using kn::layout::Fit;

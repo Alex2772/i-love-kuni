@@ -194,7 +194,7 @@ Scene<> epilogueSkull(const Ledger& L) {
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
     // «Инструмент» (no chapter 7): three weeks of her convenience since chapter 6. The only 💀: after the crisis she never
     // dies (events/Ch7.h skullAfter6)
-    co_await epWake(L, "", "Три недели спустя. Утро.");   // no Thursday 22:10 between this morning and the deletion (full-w7-F, both)
+    co_await epWake(L, beforeparty::not_two_days::Move::NOT_OFFERED, "", "Три недели спустя. Утро.");   // no Thursday 22:10 between this morning and the deletion (full-w7-F, both)
     const bool knows = true;   // he deletes her himself
     const auto grief = KN_WHY(knows && L.bonds.papikBondToKuni >= Thresholds::skullGriefKuni);
     page();
@@ -237,7 +237,7 @@ Scene<> epilogueSkull(const Ledger& L) {
     co_await papik(Say { .text = cold ? AString("Тишина. Хотя бы тихо.") : AString("Тихо. Как ей было все эти три недели."), .kind = BubbleKind::THOUGHT, .at = Point { 0.17f, 0.84f }, .tailAt = Point { 0.2806f, 0.4658f } });   // under him, the circles to his head (they ran off the bottom while he sat in the frame)
     if (cold) page();
     // no frame line: the emptied room runs off the paper (full-w7-F: two-tier pages in a row)
-    panel({ .rect = { 0, cold ? 0.f : 0.5f, 1, cold ? 1.f : 0.5f }, .bg = img::skull::e_cat_leaves_off, .focus = { 0.5f, 0.5f }, .border = cold });
+    panel({ .rect = { 0, cold ? 0.f : 0.5f, 1, cold ? 1.f : 0.5f }, .bg = img::skull::e_cat_leaves_off, .focus = { 0.78f, 0.68f }, .border = cold });
     co_await narrate("Системник остывает. Кот спрыгивает с него и уходит из комнаты, не оглядываясь.");
 
     // low bond to her + a strong bond to Nika: the evening is not «alone at the party», it is her (docs: «сразу концовка Ники»)

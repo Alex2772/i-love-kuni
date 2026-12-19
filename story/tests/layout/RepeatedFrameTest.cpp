@@ -53,7 +53,7 @@ struct Frame {
 struct RepeatedFrameCheck {
     struct State {
         std::vector<std::vector<Frame>> pages;   // the frames of every page of the current path so far, by page index
-        std::set<std::string> found;             // "06_finale/02_her_chats/Chats.cpp:42": panel() call sites of the offenders
+        std::set<std::string> found;             // "06_finale/03_morning/Chats.cpp:42": panel() call sites of the offenders
         std::map<std::string, AString> what;     // the offender's picture, for the message
     };
     std::shared_ptr<State> state = std::make_shared<State>();

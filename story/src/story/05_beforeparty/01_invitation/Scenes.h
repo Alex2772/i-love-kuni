@@ -56,7 +56,7 @@ kn::Scene<> soreThursday();
 /// (owner, 2026-12-14). The bosses and the ticket are the Saturday after the party (Parts.h c7Saturday).
 kn::Scene<beforeparty::not_two_days::Move> chapterNotTwoDays(Ledger& L);
 
-/// The Saturday after the party, no card (06_finale/03_morning/Saturday.cpp), played by Start.cpp after `chapterFriday`:
+/// The Saturday after the party, no card (06_finale/02_saturday/Saturday.cpp), played by Start.cpp after `chapterFriday`:
 /// only where he asked Nika for two days on the Thursday (not_two_days::Move::WAITING). «ну что, приедешь?», «переезд» and
 /// «одиночество», the ticket «в один конец» for the Sunday, he tells Kuni, then Barsuk and Yara by messenger. Sets `move`
 /// and `barsuk` of `r`.
@@ -66,13 +66,13 @@ kn::Scene<beforeparty::not_two_days::Move> c7Saturday(Ledger& L, beforeparty::in
 /// Kuni's diary across the memory boundary; none = dad's «ни пары». Read by: her Friday line (Friday.cpp c7Friday).
 AOptional<AStringView> girlParentsAskedAbout(const Ledger& L, const world::care::Result& ch5);
 
-/// «Глава 14. Пятница» (06_finale/01_friday, 02_her_chats), every route that is still in the dream: Barsuk's party (of
-/// Nika's offer he says nothing), then how Kuni's chats ended. Fills `friday`, `barsuk`, `yara*` and `chats` of `r`.
+/// «Глава 14. Пятница» (06_finale/01_friday, 02_saturday): Barsuk's party, then Saturday morning. Fills `friday`,
+/// `barsuk`, `yara*` and the chats she will show him in «Утро».
 kn::Scene<> chapterFriday(Ledger& L, beforeparty::invitation::Result& r, const meeting::chats::Result& ch3, const world::care::Result& ch5,
                           const meeting::interlude2::Result& inv2, const crisis::crisis::Result& ch6);
 
 /// «Глава 15. Утро» (06_finale/03_morning), the normal variant 8.1–8.7. Sets `ending` with `finale_act::morning::resolveEnding`.
-kn::Scene<finale_act::morning::Result> chapter8(Ledger& L, const world::care::Result& ch5, const meeting::interlude2::Result& inv2,
+kn::Scene<finale_act::morning::Result> chapter8(Ledger& L, const meeting::chats::Result& ch3, const world::care::Result& ch5, const meeting::interlude2::Result& inv2,
                                                 const crisis::crisis::Result& ch6, const beforeparty::invitation::Result& ch7,
                                                 const memory::cabinet::Result& inv5);
 

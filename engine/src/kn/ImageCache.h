@@ -77,6 +77,9 @@ public:
     /// True if `img/<id>.{webp,png,jpg}` is in the packs (otherwise the game draws a placeholder).
     static bool exists(const AString& id);
 
+    /// An image outside img/, given its path in the packs without an extension.
+    static AString resourceKey(AStringView stem) { return "res:" + AString(stem); }
+
     /// Key of an image drawn as MULTIPLY: lettering on white paper becomes black ink with its darkness as alpha.
     static AString multiplyKey(const AString& id) { return id + "@multiply"; }
 

@@ -32,7 +32,7 @@ namespace sc = screens::invitation;
 
 /// What mum remembers of his ch8 «Родители» answer: the girl's name, or nothing.
 AString mumAsksGirl(const Ledger& L, const world::care::Result& ch5) {
-    if (toldMumHerName(L)) return "а Куни твоя как? имя странное, я до сих пор думаю.";
+    if (mumHeardAboutKuniName(L)) return "а Куни твоя как? имя странное, я до сих пор думаю.";
     return match(ch5.parents,
                  [](world::second_week::ParentsNika) -> AString { return "а Ника твоя как? хорошее имя."; },
                  [](world::second_week::ParentsMei) -> AString { return "а иностранка твоя как? Мэй?"; },
@@ -44,7 +44,7 @@ AString mumAsksGirl(const Ledger& L, const world::care::Result& ch5) {
 /// The girl mum knows by name: the one he named in ch8 (world::care::Result::girlNamedToMum), or Kuni's diary across the memory
 /// boundary. Read by: «фотку пришли» at the door, dad's «а Ника эта твоя» on the balcony.
 AOptional<AStringView> girlMumKnows(const Ledger& L, const world::care::Result& ch5) {
-    if (toldMumHerName(L)) return AStringView("Куни");
+    if (mumHeardAboutKuniName(L)) return AStringView("Куни");
     return ch5.girlNamedToMum();
 }
 
@@ -164,11 +164,11 @@ Scene<> parentsTable(Ledger& L, const world::care::Result& ch5) {
     panel({ .rect = { 0, 0, 0.5f, 0.42f }, .bg = img::parents::irina_table, .focus = { 0.5f, 0.42f }, .zoom = 1.4f });
     co_await irina(Say { .text = "скажи уже что-нибудь.", .kind = BubbleKind::WHISPER, .at = Point { 0.3f, 0.82f }, .width = 0.4f, .tailAt = Point { 0.4375f, 0.6f } });
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::parents::phone_lap, .focus = { 0.4972f, 0.3896f }, .zoom = 1.4628f });
-    // the real Kuni's lines (ask_plot_coauthor_kuni, her picks of three): 2026-12-05 the dare; 2026-12-10, mum knows her name (toldMumHerName, ch5 ParentsKuni) and asks about it next
+    // the real Kuni's lines (ask_plot_coauthor_kuni, her picks of three): 2026-12-05 the dare; 2026-12-10, mum knows her name (mumHeardAboutKuniName, ch5 ParentsKuni) and asks about it next
     // the seed of the night reveal (parentsNightReveal: «Вы записывали голосовое под столом…»): his voice message to her
     // is recording live in his lap, above her message — the reader sees it before they know why (no timer: no numbers yet)
     screen(sc::messenger("Kuni~", { mine("🎙 запись голосового…"),
-                                    { "Kuni~", toldMumHerName(L) ? "спроси у неё, как она вообще имя представляла. красное? с рогами?" : "маме скажи что у тебя есть Куни. шучу-шучу... или нет?" } })); screenArea({ 0.4032f, 0.2157f, 0.1789f, 0.4544f });
+                                    { "Kuni~", mumHeardAboutKuniName(L) ? "спроси у неё, как она вообще имя представляла. красное? с рогами?" : "маме скажи что у тебя есть Куни. шучу-шучу... или нет?" } })); screenArea({ 0.4032f, 0.2157f, 0.1789f, 0.4544f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.82f, 0.15f });
 

@@ -1,5 +1,5 @@
 // 3.6 «Заметка» 📝: one line about someone. «смеётся, когда я смеюсь» needs the laughing together of 3.3;
-// «Ника: аватарка у меня кот» needs that they wrote.
+// «Ника: спросила, я ли на аве» needs that they wrote.
 #include "story/01_meeting/03_list/Common.h"
 #include "story/01_meeting/03_list/Screens.h"
 #include "story/01_meeting/04_dare/Images.h"
@@ -21,7 +21,7 @@ Scene<meeting::chats::NoteChoice> ch3Note(Ledger& L, const meeting::chats::Advic
     auto note = co_await pick<meeting::chats::NoteChoice>(L, {
         { .text = "Про Куню: «смеётся, когда я смеюсь»", .pick = meeting::chats::NoteLaughs {}, .visible = L.moments.has(Moment::PAPIK_AND_KUNI_LAUGHED_TOGETHER) },
         { .text = "Про Куню: «на deleter\'а отвечает: жду, пока удалит»", .pick = meeting::chats::NoteDeleter {} },
-        { .text = "Про Нику: «аватарка у меня кот, она заметила первая»", .pick = meeting::chats::NoteNika {}, .visible = wrote },
+        { .text = "Про Нику: «спросила, я ли на аве»", .pick = meeting::chats::NoteNika {}, .visible = wrote },
         { .text = "Про чаты: «gpu спрашивал про видюху. странно»", .pick = meeting::chats::NoteGpu {} },
     });
 
@@ -29,7 +29,7 @@ Scene<meeting::chats::NoteChoice> ch3Note(Ledger& L, const meeting::chats::Advic
         note,
         [](meeting::chats::NoteLaughs) -> AString { return "смеётся, когда я смеюсь"; },
         [](meeting::chats::NoteDeleter) -> AString { return "на deleter'а отвечает: «жду, пока удалит»"; },
-        [](meeting::chats::NoteNika) -> AString { return "Ника: аватарка у меня кот, она заметила первая"; },
+        [](meeting::chats::NoteNika) -> AString { return "Ника: спросила, я ли на аве"; },
         [](meeting::chats::NoteGpu) -> AString { return "gpu спрашивал про видюху. странно"; });
     sound("keys");   // the first frame keeps the blank note: written on both, «Записал.» added nothing (full-w6-B p. 24)
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::dare::phone_his, .focus = { 0.2913f, 0.342f }, .zoom = 1.615f });

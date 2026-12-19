@@ -12,6 +12,7 @@
 #include "infra/SharedWalk.h"
 
 #include <algorithm>
+#include <array>
 #include <functional>
 #include <set>
 #include <vector>
@@ -303,9 +304,9 @@ Ledger& metHer(Ledger& L, const story::beforeparty::invitation::Result& ch7) {
 // 🪂 Ника: the one-way ticket of the Saturday after the party is behind him («Не на два дня», «Пятница»); 🪂 Яра: the party with
 // her and the night (events/OneParty.cpp)
 kn::Scene<> nikaEnding(Ledger L, story::beforeparty::invitation::Result ch7) {
-    L.apply(story::beforeparty::not_two_days::OneWayTicket {}, story::finale_act::friday::PartyAttended {});
+    L.apply(story::beforeparty::not_two_days::OneWayTicket {}, story::finale_act::friday::FridaySkip {});
     ch7.move = story::beforeparty::not_two_days::Move::TICKET;
-    ch7.friday = story::finale_act::friday::FridayAlone {};
+    ch7.friday = story::finale_act::friday::FridaySkip {};
     ch7.barsuk = story::finale_act::friday::Barsuk::FAREWELL;
     co_await story::epilogueJumpNika(metHer(L, ch7), ch7, {});
 }
@@ -464,11 +465,11 @@ std::vector<Case> cases() {
     auto onePercent = [](const story::Ledger& L) { return story::epilogueOnePercent(L, ch7); };
     // the deeds of the 🪂 endings are on the ledger (events/OneParty.cpp): the ticket, the party with
     // Yara and the night
-    static const story::beforeparty::invitation::Result moved { .move = story::beforeparty::not_two_days::Move::TICKET, .friday = story::finale_act::friday::FridayAlone {}, .barsuk = story::finale_act::friday::Barsuk::FAREWELL };
+    static const story::beforeparty::invitation::Result moved { .move = story::beforeparty::not_two_days::Move::TICKET, .friday = story::finale_act::friday::FridaySkip {}, .barsuk = story::finale_act::friday::Barsuk::FAREWELL };
     static const story::beforeparty::invitation::Result home { .friday = story::finale_act::friday::FridayYara {}, .yaraCame = true, .yaraHome = true };
     // coroutines themselves: the ledger copy lives in their frame
     auto nika = [](story::Ledger L) -> kn::Scene<> {
-        L.apply(story::beforeparty::not_two_days::OneWayTicket {}, story::finale_act::friday::PartyAttended {});
+        L.apply(story::beforeparty::not_two_days::OneWayTicket {}, story::finale_act::friday::FridaySkip {});
         co_await story::epilogueJumpNika(L, moved, {});
     };
     auto yara = [](story::Ledger L) -> kn::Scene<> {
@@ -510,6 +511,49 @@ void eachPage(const Case& c, const std::function<AString(const std::vector<AStri
 }
 
 }   // namespace
+
+TEST(EpilogueWake, YaraAsksAboutTheGymOnTheCorrectMorning) {
+    using story::beforeparty::not_two_days::Move;
+    struct GymMessage {
+        Move move;
+        AStringView reply;
+    };
+    const auto messages = std::to_array<GymMessage>({
+        { Move::NOT_OFFERED, "да. вчера проспал" },
+        { Move::NOT_NOW, "да. вчера проспал" },
+        { Move::FEAR_WON, "да. вчера проспал" },
+        { Move::TICKET, "да. сегодня поезд в Москву" },
+    });
+    story::Ledger L;
+    L.apply(story::beforeparty::homebody::GymYes {});
+    for (const auto& expected : messages) {
+        for (const bool mansion : { false, true }) {
+            SCOPED_TRACE(testing::Message() << "move=" << static_cast<int>(expected.move) << " mansion=" << mansion);
+            kn::Director director;
+            auto step = director.start([&] {
+                return mansion ? story::epPawWake(L, expected.move) : story::epWake(L, expected.move);
+            });
+            bool sawIncoming = false;
+            bool sawReply = false;
+            for (; step.wait == kn::Wait::CLICK; step = director.advance()) {
+                for (const auto& panel : director.page().panels) {
+                    if (!panel.screen || panel.screen->notifications.empty()) continue;
+                    const auto& screen = *panel.screen;
+                    if (screen.kind == kn::ScreenKind::PHONE && screen.title == "10:04") {
+                        EXPECT_EQ(screen.notifications.front().text, "ты вчера так и не пришёл");
+                        sawIncoming = true;
+                    }
+                    if (screen.kind != kn::ScreenKind::CHAT || screen.title != "Яра" || screen.notifications.size() < 2) continue;
+                    EXPECT_EQ(screen.notifications.front().text, "ты вчера так и не пришёл");
+                    EXPECT_EQ(screen.notifications[1].text, expected.reply);
+                    sawReply = true;
+                }
+            }
+            EXPECT_TRUE(sawIncoming);
+            EXPECT_TRUE(sawReply);
+        }
+    }
+}
 
 /// The wake box (epWake: «… Свет — из окна, не от монитора.») under two boxes already in that morning read as a jump back,
 /// and Barsuk's Thursday 22:10 under «…Утро.» jumped time on one page (full-w7-I1 p18, full-w7-I2 p30): the time opens the
@@ -575,6 +619,52 @@ TEST(EpilogueWake, TheTimeJumpIsSaidOnce) {
 
 }   // namespace epilogue_wake
 
+namespace {
+
+AString firstTrack(kn::Director::Entry entry) {
+    kn::Director d;
+    auto step = d.start(std::move(entry));
+    while (step.wait == kn::Wait::CLICK && d.music().empty()) step = d.advance();
+    return d.music();
+}
+
+}   // namespace
+
+TEST(EndingMusic, TheMorningFollowsHerLook) {
+    EXPECT_EQ(firstTrack(kn::sandboxes().at("c8_quiet")), "swagger");
+    EXPECT_EQ(firstTrack(kn::sandboxes().at("c8_quiet_uniform")), "morning");
+    EXPECT_EQ(firstTrack([]() -> kn::Scene<> {
+        story::Ledger L;
+        L.apply(story::finale_act::morning::OwnLook {});
+        co_await story::c8Porch(L, {});
+    }), "morning");
+}
+
+TEST(EndingMusic, TheAvatarEpilogueKeepsNightCodeAfterOwnLook) {
+    EXPECT_EQ(firstTrack([]() -> kn::Scene<> {
+        namespace morning = story::finale_act::morning;
+        story::Ledger L;
+        L.apply(morning::OwnLook {});
+        const story::beforeparty::invitation::Result ch7 { .friday = story::finale_act::friday::FridayWithKuni {} };
+        const auto ending = morning::resolveEnding(L, ch7, morning::FinalAvatar {});
+        co_await story::epilogueFar(L, std::get<morning::EndFar>(ending), ch7, {});
+    }), "night_code");
+}
+
+TEST(EndingMusic, SwaggerPlaysUntilThePawCredits) {
+    kn::Director d;
+    std::vector<AString> tracks;
+    auto step = d.start(kn::sandboxes().at("ep_paw"));
+    for (;;) {
+        if (step.music && !step.music->empty()) tracks.push_back(*step.music);
+        if (step.wait != kn::Wait::CLICK) break;
+        step = d.advance();
+    }
+    ASSERT_EQ(step.wait, kn::Wait::CHOICE);
+    ASSERT_TRUE(d.choiceStyle().credits);
+    EXPECT_EQ(tracks, (std::vector<AString> { "swagger", "ending" }));
+}
+
 // ==== section: LastLineTest ====
 // The last line before an ending card is said there for the first time on its path: an ending that closes on a line the
 // reader already heard reads as a copy (wave w1 G#8: 🍼 closed on «я сама кого хочешь воспитаю~», word for word the
@@ -624,12 +714,11 @@ namespace morning = story::finale_act::morning;
 /// The ending «я тебя вижу» gives with this ledger and this Friday; the epilogue and its hint follow it.
 morning::Ending afterSee(const story::Ledger& L, const Ch7& ch7) { return morning::resolveEnding(L, ch7, morning::FinalSee {}); }
 
-/// The Fridays of chapter 11: none, with her, and the three without her.
+/// The Fridays: none, with her, with Yara, or skipped.
 const std::vector<std::pair<const char*, Ch7>> FRIDAYS = {
     { "no Friday", Ch7 {} },
     { "with Kuni", Ch7 { .friday = story::finale_act::friday::FridayWithKuni {} } },
     { "with Yara", Ch7 { .friday = story::finale_act::friday::FridayYara {} } },
-    { "alone", Ch7 { .friday = story::finale_act::friday::FridayAlone {} } },
     { "«не приду»", Ch7 { .friday = story::finale_act::friday::FridaySkip {} } },
 };
 
@@ -762,7 +851,7 @@ TEST(OwnLook, TheMorningFollowsTheRule) {
     using T = story::Thresholds;
     namespace friday = story::finale_act::friday;
     const Ch7 withHer { .friday = friday::FridayWithKuni {} };
-    const Ch7 alone { .friday = friday::FridayAlone {} };
+    const Ch7 skipped { .friday = friday::FridaySkip {} };
     const Ch7 farewell { .move = story::beforeparty::not_two_days::Move::TICKET, .friday = friday::FridayWithKuni {} };
     const Ch7 herNight { .friday = friday::FridayYara {}, .yaraHome = true };
     const int there = T::pawKuni, noDaughter = T::pawDaughterMax, herself = T::pawSelf;
@@ -774,9 +863,54 @@ TEST(OwnLook, TheMorningFollowsTheRule) {
     EXPECT_FALSE(morningShowsTheLook(there, noDaughter + 1, herself, withHer));
     EXPECT_FALSE(morningShowsTheLook(there, noDaughter, herself - 1, withHer));
     // the Friday without her, and he is going: the uniform, whatever the numbers
-    EXPECT_FALSE(morningShowsTheLook(there + 2, 0, herself + 3, alone));
+    EXPECT_FALSE(morningShowsTheLook(there + 2, 0, herself + 3, skipped));
     EXPECT_FALSE(morningShowsTheLook(there + 2, 0, herself + 3, farewell));
     EXPECT_FALSE(morningShowsTheLook(there + 2, 0, herself + 3, herNight));
 }
 
 }   // namespace own_look
+
+TEST(EpilogueNika, XXXCardFollowsTheThirdNight) {
+    for (bool kuni : { false, true }) {
+        for (bool yara : { false, true }) {
+            SCOPED_TRACE(testing::Message() << "Kuni=" << kuni << " Yara=" << yara);
+            story::Ledger L;
+            L.apply(story::beforeparty::one_shirt::VisitGo {}, story::beforeparty::not_two_days::OneWayTicket {});
+            if (kuni) L.apply(story::crisis::crisis::KuniCameToDoorAtNight {});
+            if (yara) L.apply(story::finale_act::friday::YaraHome {});
+            const story::beforeparty::invitation::Result ch7 {
+                .visit = story::beforeparty::one_shirt::VisitGo {},
+                .move = story::beforeparty::not_two_days::Move::TICKET,
+            };
+            kn::Director d;
+            auto step = d.start([&] {
+                return story::epilogueNikaCore(L, ch7, story::finale_act::morning::KuniAfterMove::ALONG);
+            });
+            bool sawSleep = false;
+            bool sawCard = false;
+            bool awarded = false;
+            for (; step.wait == kn::Wait::CLICK; step = d.advance()) {
+                for (const auto& a : step.achievements) {
+                    if (a.id == "xxx") {
+                        EXPECT_TRUE(sawSleep);
+                        awarded = true;
+                    }
+                }
+                bool sleepsOnPage = false;
+                for (const auto& p : d.page().panels) {
+                    sleepsOnPage |= p.bg == "99_endings/jump_nika/e_nika_pov_sleep";
+                    if (p.depthCard) {
+                        EXPECT_TRUE(sawSleep);
+                        EXPECT_TRUE(awarded);
+                        sawCard = true;
+                    }
+                }
+                if (sawSleep && !sleepsOnPage) break;
+                sawSleep |= sleepsOnPage;
+            }
+            EXPECT_TRUE(sawSleep);
+            EXPECT_EQ(sawCard, kuni && yara);
+            EXPECT_EQ(awarded, kuni && yara);
+        }
+    }
+}

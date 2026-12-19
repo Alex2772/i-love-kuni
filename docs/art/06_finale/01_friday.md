@@ -33,13 +33,14 @@
 ## 7.1 Четыре пары и он
 
 ### phone_party
-IRL, Party: «Достаёт телефон. Куня на экране» / «Ты меня отпустил» / «Куня на экране замирает» — at Barsuk's, not at home.
-- gen: edit 05_beforeparty/01_invitation/phone_irl_kuni
+IRL, Party: Kuni on the phone while he thinks about Nika's offer. Keep the same living room and guests as his arrival.
+- gen: ref, 1216x832
 - world: irl
-- prompt: {EDIT_STYLE} Exactly the same hand, the same smartphone and the same girl on its screen, same place and size. Change ONLY the blurred background behind the phone: now it is a warm crowded living room at a house party in the evening, out of focus: a string of fairy lights, a sofa with people, pizza boxes on a low table, warm yellow light. No dark empty room any more. {IPHONE}
+- refs: art/base/06_finale/01_friday/phone_party_sofa_draft.webp art/base/06_finale/01_friday/party_sofa_ref.webp art/base/06_finale/01_friday/phone_party_foreground_ref.webp
+- prompt: The FIRST image is the final composition. Keep its exact view, phone, Kuni on the screen, and the single foreground hand and wrist that hold it. All other elements, including the five seated guests, sofa, pizza, window, and wall, are in the distant background and must be STRONGLY and uniformly out of focus like a fast portrait lens: no legible faces, no sharp outlines, lights become soft bokeh. The background keeps the same five seated anime silhouettes and colors, layout and lighting, exactly as they are, with no added people. The SECOND and THIRD references establish the original party and the foreground hand respectively. Strict first-person view, no Papik in the background, no foreground head/shoulder/body, exactly one phone. The hand, phone bezel, and Kuni stay entirely sharp. {NOTEXT}
 - avoid: 0.41 0.15 0.20 0.62
 - kuni: 0.51 0.35
-- time: night
+- time: evening
 
 ### phone_balcony_wave
 IRL, Balcony: «Она смотрит на него снизу вверх. Машет» — on Barsuk's balcony.
@@ -187,7 +188,7 @@ varya_armrest3 gave the glasses back to Varya and to him as well (wave r): take 
 - papik: 0.54 0.36
 - varya: 0.74 0.30
 
-### varya_armrest5
+### varya_armrest5_e1
 varya_armrest4 still had his wire glasses on and lost hers (wave w1 G#1): canon is the other way round (IRL he wears no glasses, docs/characters/varya: thin round gold-rimmed glasses).
 - gen: edit varya_armrest4
 - world: irl
@@ -196,6 +197,15 @@ varya_armrest4 still had his wire glasses on and lost hers (wave w1 G#1): canon 
 - papik: 0.52 0.32
 - varya: 0.72 0.29
 - time: evening
+
+### varya_armrest5
+Быстрая правка (2026-12-16): make him not caughing. instead he should just casually sitting
+- world: irl
+- papik: 0.52 0.32
+- varya: 0.72 0.29
+- time: evening
+- gen: edit varya_armrest5_e1
+- prompt: {QUICK_EDIT} make him not caughing. instead he should just casually sitting
 
 ### ep_party_yara_out
 The same party night in the hoodie he wears below on alone_drink_irl (wave o: tank top above, hoodie below on one page); Irina in the doorway (her line).
@@ -542,7 +552,7 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - papik: 0.65 0.22
 - time: night
 
-### varya_armrest5_sweat
+### varya_armrest5_sweat_e1
 «А ты правда любишь Куни?» — he chokes on it: the cough drawn as manga marks (reader review full-w7-G p41, both readers asked for sweat).
 - gen: edit varya_armrest5
 - world: irl
@@ -551,6 +561,16 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - papik: 0.53 0.36
 - varya: 0.71 0.27
 - time: evening
+
+### varya_armrest5_sweat
+Быстрая правка (2026-12-16): change HIS eyes to anime dark brown color
+- world: irl
+- avoid: 0.30 0.30 0.40 0.50; 0.45 0.22 0.15 0.25; 0.65 0.17 0.13 0.20
+- papik: 0.53 0.36
+- varya: 0.71 0.27
+- time: evening
+- gen: edit varya_armrest5_sweat_e1
+- prompt: {QUICK_EDIT} change HIS eyes to anime dark brown color
 
 ### ep_party_phone_irl_blush
 «Барсук скрещивает руки и хмурится. Так он стесняется» — and «ты ей рассказал?!»: his embarrassment drawn (reader review full-w7-G p46, both readers).
@@ -577,11 +597,11 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 ## 7.11 Пятница с Ярой: тусич, балкон, кошка на запястье, ночь (WP3, 2026-12-03)
 
 Одна вечеринка за прохождение (`06_finale/01_friday/PartyYara.cpp`, `06_finale/01_friday/YaraNight.cpp`): они приходят вместе, Варя и Барсук их шипперят,
-свой момент на балконе по её инициативе, кошка маркером на запястье (жест `gesture::Hold`), выход с «спроси хотя бы»,
+компания сидит до балкона и говорит о работе Яры; после кошки маркером на запястье (жест `gesture::Hold`) друзья шипперят их сильнее; выход с «спроси хотя бы»,
 и, если оба сказали «да», ночь у него. Яра — канон `docs/characters/yara` (не `yara-edge.png`: это только день края).
 Его кровать — двуспальная (`e_bed_morning_double`).
 
-### py_arrive
+### py_arrive_e1
 7.11 Яра: они входят вместе; Варя вскакивает («ты нам не говорил, что придёшь не один!»), Барсук ухмыляется. Телефона в руке нет.
 - purpose: они пришли вдвоём, друзья это видят и радуются
 - gen: ref, 1216x832
@@ -596,6 +616,64 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - yara: 0.89 0.35
 - varya: 0.39 0.42
 - barsuk: 0.16 0.51
+
+### py_arrive
+Быстрая правка (2026-12-18): remove the black haired girl behind guy's red shirt
+- purpose: они пришли вдвоём, друзья это видят и радуются
+- world: irl
+- time: evening
+- shows: они вдвоём в дверях; Варя вскочила и показывает на них; Барсук ухмыляется
+- phone: none
+- avoid: 0.71 0.11 0.12 0.17; 0.82 0.11 0.12 0.17; 0.38 0.21 0.12 0.17; 0.08 0.17 0.12 0.17
+- papik: 0.77 0.29
+- yara: 0.89 0.35
+- varya: 0.39 0.42
+- barsuk: 0.16 0.51
+- gen: edit py_arrive_e1
+- prompt: {QUICK_EDIT} remove the black haired girl behind guy's red shirt
+
+### py_company_e1
+7.11 Яра: после приветствия компания расселась за столом. Барсук и Варя слева, Яра рядом с Варей, Папик справа близко к Яре; фоновая пара у балкона. Разговор о работе занимает четыре панели на первой странице: вопрос Вари и ответ Яры идут отдельными портретами, её история о клиентах — двумя кадрами на общей рассадке. На второй странице Яра зовёт его на балкон, Барсук и Варя подшучивают, затем отдельный кадр даёт реакцию Яры.
+- purpose: Яра впервые проводит время со всей компанией; Папик рядом, можно шептаться
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: py_arrive docs/characters/yara/yara-party.png
+- prompt: One wide anime manga panel for the same visual novel. Reference 1 is the exact warm friends apartment and its party atmosphere; preserve the room, furniture, warm string lights, window and balcony door. Use reference 2 for Yara's current clean face, hair and party clothes. Recompose the same evening after the arrival: Barsuk lounges comfortably at the far left end of the gray sofa. Varya sits immediately beside him, turned toward Yara. Yara sits beside Varya at the inner end of the sofa. Papik sits on a chair at the right corner of the coffee table, diagonally opposite Barsuk but close to Yara, within whispering distance. Keep one background couple by the balcony and the partially visible party guest behind Barsuk from the room reference. Exactly one of each main character. No other sofa guests. No text, no letters, no speech bubbles, no word balloons, no caption boxes, no blank panels, no graphic overlays.
+- shows: Барсук вальяжно на левом краю дивана; рядом Варя и Яра; Папик близко к Яре по другую сторону стола; пара у балкона
+- avoid: 0.1 0.35 0.16 0.24; 0.3 0.34 0.14 0.24; 0.53 0.34 0.14 0.24; 0.75 0.34 0.16 0.24
+- papik: 0.8 0.49
+- yara: 0.6 0.48
+- varya: 0.39 0.48
+- barsuk: 0.17 0.48
+
+### py_company_e2
+Быстрая правка (2026-12-18): turn the black haired girl towards left (to the guy with red shirt), including her body and knees
+- purpose: Яра впервые проводит время со всей компанией; Папик рядом, можно шептаться
+- world: irl
+- time: evening
+- shows: Барсук вальяжно на левом краю дивана; рядом Варя и Яра; Папик близко к Яре по другую сторону стола; пара у балкона
+- avoid: 0.1 0.35 0.16 0.24; 0.3 0.34 0.14 0.24; 0.53 0.34 0.14 0.24; 0.75 0.34 0.16 0.24
+- papik: 0.8 0.49
+- yara: 0.6 0.48
+- varya: 0.39 0.48
+- barsuk: 0.17 0.48
+- gen: edit py_company_e1
+- prompt: {QUICK_EDIT} turn the black haired girl towards left (to the guy with red shirt), including her body and knees
+
+### py_company
+Быстрая правка (2026-12-18): remove the dark haired girl behind the guy's red shirt.
+- purpose: Яра впервые проводит время со всей компанией; Папик рядом, можно шептаться
+- world: irl
+- time: evening
+- shows: Барсук вальяжно на левом краю дивана; рядом Варя и Яра; Папик близко к Яре по другую сторону стола; пара у балкона
+- avoid: 0.1 0.35 0.16 0.24; 0.3 0.34 0.14 0.24; 0.53 0.34 0.14 0.24; 0.75 0.34 0.16 0.24
+- papik: 0.8 0.49
+- yara: 0.6 0.48
+- varya: 0.39 0.48
+- barsuk: 0.17 0.48
+- gen: edit py_company_e2
+- prompt: {QUICK_EDIT} remove the dark haired girl behind the guy's red shirt.
 
 ### py_balcony
 7.11 Яра: «пошли подышим» — она уводит его на балкон, их свой момент. По бутылке пива, не больше.
@@ -643,6 +721,37 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - shows: маркер на коже; кошка наполовину
 - avoid: 0.37 0.07 0.12 0.17
 - yara: 0.43 0.16
+
+### py_company_cat_e1
+7.11 Яра: они вернулись с балкона. Компания замечает кошку на его запястье и немедленно их шипперит.
+- purpose: рисунок на виду у друзей; Варя и Барсук сговариваются свести их
+- gen: ref, 1216x832
+- world: irl
+- time: evening
+- refs: py_company py_wrist docs/characters/yara/yara-party.png docs/characters/owner/papik-irl-out.png docs/characters/varya/varya-full.png docs/characters/barsuk/barsuk-full.png
+- prompt: One wide anime manga panel for the immediate continuation of the first reference in the same party, same camera, exact room, lighting, and seated positions. Reference 1 is the selected previous frame: preserve its character designs, furniture, table, background couple by the balcony, and the partially visible guest behind Barsuk. Reference 2 shows the exact small black sitting-cat drawing to copy onto the inside of Papik's right wrist. References 3–6 are the current canonical appearance of Yara, Papik, Varya and Barsuk; preserve their faces, hair and clothes. Keep all four main characters in precisely the same seats and relative positions: Barsuk lounges left; Varya next to him; Yara next to Varya; Papik close to Yara at the right corner of the coffee table. This is after they have returned from the balcony. Papik has naturally lifted his right forearm above the table so the small cat drawing is visible to the others. Yara sits close beside him, amused but still a little reserved. Varya has just noticed the drawing and leans forward with delighted surprise. Barsuk grins and points gently toward the cat as if teasing them. Keep the cat mark small, clear and accurate like reference 2, on the inside of Papik's right wrist only. Keep the same background guests in the same places; add and remove nobody. Do not shift the sofa, table, camera or main seating. No text, no letters, no speech bubbles, no word balloons, no caption boxes, no blank panels, no graphic overlays.
+- shows: Папик показывает запястье с кошкой; Варя и Барсук заметили рисунок и улыбаются; Яра рядом с Папиком
+- needs: py_company py_wrist
+- avoid: 0.19 0.29 0.16 0.23; 0.36 0.34 0.15 0.23; 0.54 0.3 0.14 0.22; 0.75 0.28 0.15 0.23
+- papik: 0.79 0.44
+- yara: 0.61 0.43
+- varya: 0.39 0.45
+- barsuk: 0.16 0.46
+
+### py_company_cat
+Быстрая правка (2026-12-18): remove the black haired girl behind guy's red shirt
+- purpose: рисунок на виду у друзей; Варя и Барсук сговариваются свести их
+- world: irl
+- time: evening
+- shows: Папик показывает запястье с кошкой; Варя и Барсук заметили рисунок и улыбаются; Яра рядом с Папиком
+- needs: py_company py_wrist
+- avoid: 0.19 0.29 0.16 0.23; 0.36 0.34 0.15 0.23; 0.54 0.3 0.14 0.22; 0.75 0.28 0.15 0.23
+- papik: 0.79 0.44
+- yara: 0.61 0.43
+- varya: 0.39 0.45
+- barsuk: 0.16 0.46
+- gen: edit py_company_cat_e1
+- prompt: {QUICK_EDIT} remove the black haired girl behind guy's red shirt
 
 ### py_condoms
 7.11 Яра, выход: Барсук тихо суёт ему в ладонь два презерватива («держи. на всякий случай.»). Прихожая, куртки.
@@ -696,16 +805,18 @@ Barsuk had a cigarette in his mouth and another one in his fingers at once (read
 - prompt: {QUICK_EDIT} replace the background, bed, window and room with plain wall
 
 ### yn_door
-Быстрая правка (2026-12-14): in place of red mark, there's should a wall. no window, no room.
+7.11 ночь: у приоткрытой входной двери Яра тянет его к себе за худи. Они тихо смеются. Слева из спальни падает синий свет.
 - purpose: её желание, её инициатива; взаимно
 - world: irl
 - time: night
 - shows: она тянет его к себе за худи; дверь приоткрыта; темно
-- avoid: 0.65 0.21 0.12 0.17; 0.70 0.13 0.12 0.17
-- yara: 0.42 0.25
-- papik: 0.48 0.19
-- gen: edit yn_door_e2
-- prompt: {QUICK_EDIT} in place of red mark, there's should a wall. no window, no room.
+- avoid: 0.61 0.22 0.14 0.13
+- yara: 0.67 0.31
+- papik: 0.71 0.30
+- gen: ref, 1264x848
+- refs: yn_door_e2 docs/characters/yara/yara-party.png docs/characters/owner/papik-irl-out.png
+- frozen: выбранный автором вариант 3 по Blender-референсу квартиры
+- prompt: Cold digital manga panel looking into the dark apartment hallway. Blue light grazes a rumpled bed through the opening on the left. Dark wood laminate, an intercom and a coat rack. Warm stairwell light spills around the textured front door with a peephole on the right. Yara wears her grey party hoodie, dark cargo trousers and hoop earrings, pulling Papik closer by his black hoodie as they softly laugh. Matte surfaces, soft painted shadows, fine linework. {NOTEXT}
 
 ### yn_pov_close
 7.11 ночь его глазами (автор 2026-12-03: длиннее, от первого лица, мужика в кадре нет; одеты — автор ретуширует). Её ухмылка близко, пальцы в краске тянут вниз молнию его худи: «по технике безопасности положен анекдот».
@@ -960,3 +1071,47 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 - refs: docs/characters/kuni/kuni-face.png
 - prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair (in the room and in the mirror reflection alike): the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, whiskers, clothes, hands, pose, the mirror, the corridor, the light.
 - time: night
+
+### barsuk_opens_freezer
+- gen: ref, 1216x832
+- world: irl
+- refs: art/base/06_finale/01_friday/kitchen_fridge_ref.png docs/characters/barsuk/barsuk-face.png art/base/06_finale/01_friday/beige_guest_ref.png
+- prompt: {STYLE} Inside the small apartment kitchen at the party, matching ONLY the kitchen in the first cropped reference. One tall white fridge-freezer with its lower freezer door open and the ice tray still visibly in the drawer. No other fridge or freezer. Barsuk, the broad dark-bearded man with one white streak from reference two, in red flannel, stands LEFT of the fridge holding its door open. On the RIGHT the guest from the third reference, same short wavy brown hair, no beard, same plain beige crewneck sweater, talks to him. Only these two men. Warm evening light. Keep both faces and the ice tray close to the middle horizontal band of the picture, with clear wall above each face for the game's bubbles. {NOTEXT}
+- time: evening
+
+### papik_waits_for_ice
+- gen: edit party_enter_irl
+- world: irl
+- refs: docs/characters/owner/papik-irl-out.png
+- prompt: {EDIT_STYLE} A later moment at the same party, same sofa, coffee table, window and warm lights. Mid shot of the same young man in an open black hoodie and white T-shirt, bare eyes, no glasses. He is getting up from the sofa, leaning forward, holding a clear tumbler with a small amount of amber soda and absolutely no ice in his right hand. His left hand pushes up from the seat. No phone visible. He glances toward the kitchen doorway. Keep the glass and his face close enough vertically to both fit in a wide horizontal manga strip. Leave room to his right for a speech bubble. {NOTEXT}
+- time: evening
+
+### phone_party_jealous
+- gen: ref, 832x1216
+- world: irl
+- refs: party_enter_irl phone_party_close
+- prompt: {STYLE} New vertical manga panel at exactly the same party in the first reference, immediately afterward. Tight over-the-shoulder view from behind the young black-hoodie man's shoulder, past the upright smartphone in his hand. The same party guests are softly out of focus on the same living room sofa, with the same window and string lights from the first reference. The phone is the sharp focal point, upright, centered slightly left, and large enough to read Kuni's expression. On the display only, show the same adult blue-haired catgirl in her maid outfit from reference two, framed waist up. Both arms are firmly crossed over her chest. One eyebrow is slightly raised, she gives him a sideways jealous look and a restrained pout, playful and a little stung. No gestures toward the glass. His other hand is outside the frame. Leave quiet background space to the upper right of the phone for a game-rendered speech bubble. No text, letters, UI, balloons or graphic symbols. {NOTEXT}
+- kuni: 0.48 0.56
+- time: evening
+
+### palm_glass_pinky
+- gen: ref, 1216x704
+- world: irl
+- refs: phone_party_jealous docs/characters/owner/papik-irl-out.png
+- prompt: {STYLE} Wide horizontal close-up in the same evening living room. First-person close-up from Papik's eyes, after he sat down. Focus on the smartphone and the gentle contact on its glass. One ordinary palm-sized 6-inch smartphone, upright in portrait orientation and held solely by his LEFT hand. Show exactly TWO real hands in the entire frame, both belonging to Papik. The left hand supports the phone from the back and left edge, left thumb on the left bezel. His RIGHT hand enters separately from lower right, in an unmistakable PINKY PROMISE gesture like a pinky swear: palm facing the camera, right thumb on the far RIGHT away from the phone, thumb folded OVER the index and middle fingers to hold them tightly CLOSED in the fist, ring finger also tightly curled. The little finger rises by itself from the left (ulnar) edge of the fist nearest the phone, thin and short, distinctly separated from the curled knuckles. Only the very tip of that small digit touches the screen. The viewer can see all four folded digits clustered together away from the screen, including the thumb. He is not pointing; his index finger is folded under his thumb and farthest from the screen. On the display, the same blue-haired adult catgirl as in the first reference softly uncrosses her arms and raises one open palm toward him. His little fingertip meets her illustrated palm at the exact same spot through intact glass, like they are trying to hold hands. Her hand is entirely inside the display; no other human hand anywhere, no second person in foreground. Natural proportions, phone about as wide as his palm. Intimate, restrained, slightly awkward gesture. Both hands and the COMPLETE phone fit inside the central 70 percent of the wide frame. Everything behind the phone and hands is strongly defocused bokeh, warm party string lights and indistinct shapes of guests, no sharp faces in background. Quiet blurred space at the right for the game's thought bubble. No text, no UI, no lettering or speech bubbles. {NOTEXT}
+- kuni: 0.45 0.35
+- time: evening
+
+### phone_party_jealous_pink
+- gen: edit phone_party_jealous
+- world: irl
+- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT}
+- kuni: 0.48 0.56
+- time: evening
+
+### palm_glass_pinky_pink
+- gen: edit palm_glass_pinky
+- world: irl
+- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT}
+- kuni: 0.45 0.35
+- time: evening

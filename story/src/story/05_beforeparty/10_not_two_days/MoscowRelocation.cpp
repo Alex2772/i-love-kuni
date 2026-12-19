@@ -1,7 +1,7 @@
 // 7.9 «Не на два дня», the first evening (only back from Moscow, nika ≥ Thresholds::nikaMoveTalk; Thursday of week 2): «приезжай
 // ещё. только не на два дня» — and he answers on the spot (owner, 2026-12-14: silence is «не по-взрослому»): the surprise,
 // what he would leave, the struggle with himself, each on panels of its own, then «дай мне подумать пару дней». No boss
-// tonight: they wait for the Saturday after the party (06_finale/03_morning/Saturday.cpp, MoveFight.cpp).
+// tonight: they wait for the Saturday after the party (06_finale/02_saturday/Saturday.cpp, MoveFight.cpp).
 // «не сейчас»: «ладно.» «извини, я действительно чёт поторопилась.» — she takes it back (nikaNotNow).
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
@@ -57,7 +57,7 @@ Scene<> nikaWaits() {
 Scene<> nikaNotNow() {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::nika_call_flat_sad, .focus = { 0.4f, 0.45f } });
-    co_await nika(Say { .text = "ладно.", .at = Point { 0.817f, 0.467f }, .tailAt = Point { 0.7075f, 0.4141f } });
+    co_await nika(Say { .text = "ладно.", .at = Point { 0.825f, 0.45f }, .tailAt = Point { 0.7375f, 0.5f } });
     co_await nika(Say { .text = "извини, я действительно чёт поторопилась.", .at = Point { 0.82f, 0.78f }, .join = true, .width = 0.24f, .tailAt = Point { 0.817f, 0.467f } });
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::not_two_days::nika_kitchen_never, .focus = { 0.4f, 0.48f }, .zoom = 1.3f });
     co_await nika(Say { .text = "…то есть «никогда».", .kind = BubbleKind::THOUGHT, .at = Point { 0.65f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.45f, 0.35f } });
@@ -66,7 +66,7 @@ Scene<> nikaNotNow() {
 }   // namespace
 
 /// Thursday evening: Nika asks «только не на два дня», he answers on the spot. The bosses and the ticket are the Saturday
-/// after the party (06_finale/03_morning/Saturday.cpp), so she waits: Move::WAITING.
+/// after the party (06_finale/02_saturday/Saturday.cpp), so she waits: Move::WAITING.
 Scene<beforeparty::not_two_days::Move> c7MoscowRelocation(Ledger& L) {
     music("nika_call");
     // the call right after her «тык» (NotTwoDays.cpp): she asks first, then hears what she has asked
@@ -92,7 +92,7 @@ Scene<beforeparty::not_two_days::Move> c7MoscowRelocation(Ledger& L) {
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.42f } });
     if (std::holds_alternative<beforeparty::not_two_days::MoveNotNow>(talk)) {
         co_await papik(Say { .text = "не сейчас", .at = Point { 0.925f, 0.15f }, .width = 0.2f, .tailAt = Point { 0.8f, 0.35f } });
-        panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.58f }, .bg = img::one_shirt::nika_call_flat_serious_close, .focus = { 0.5f, 0.5f }, .zoom = 1.3f, .silent = true });
+        panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::one_shirt::nika_call_flat_serious_close, .focus = { 0.5f, 0.5f }, .zoom = 1.3f, .silent = true });
         co_await beat();
         co_await nikaNotNow();
         co_return beforeparty::not_two_days::Move::NOT_NOW;
@@ -100,7 +100,7 @@ Scene<beforeparty::not_two_days::Move> c7MoscowRelocation(Ledger& L) {
     co_await papik(Say { .text = "слушай. дай мне подумать пару дней.", .at = Point { 0.81f, 0.27f }, .width = 0.3f, .tailAt = Point { 0.56f, 0.54f } });
     co_await papik(Say { .text = "и я тебе скажу.", .at = Point { 0.764f, 0.775f }, .join = true, .width = 0.26f, .tailAt = Point { 0.8125f, 0.2625f } });
     panel({ .rect = { 0.45f, 0.42f, 0.55f, 0.58f }, .bg = img::one_shirt::nika_call_flat_serious_close, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
-    co_await nika(Say { .text = "ок. два дня.", .at = Point { 0.725f, 0.5f }, .tailAt = Point { 0.55f, 0.35f } });
+    co_await nika(Say { .text = "ок. два дня.", .at = Point { 0.725f, 0.5f }, .width = 0.425f, .tailAt = Point { 0.55f, 0.35f } });
     co_await nika(Say { .text = "не больше.", .at = Point { 0.6f, 0.8f }, .join = true, .width = 0.42f, .tailAt = Point { 0.725f, 0.5f } });
     panel({ .rect = { 0, 0.42f, 0.45f, 0.58f }, .bg = img::irina::papik_face2_flat, .focus = { 0.6f, 0.4f }, .zoom = 1.5f, .silent = true });
     co_await beat();

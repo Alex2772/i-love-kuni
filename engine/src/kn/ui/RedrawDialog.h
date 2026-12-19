@@ -20,6 +20,9 @@ class RedrawTab : public AViewContainer {
 public:
     virtual void loaded(const AJson& entry) = 0;
     virtual void failed(AString why) = 0;
+    /// The window of a picture it is drawn from closed over this tab (RedrawDialog::editInput): the picture may have
+    /// been replaced since.
+    virtual void inputClosed() {}
 };
 
 /**
@@ -34,6 +37,10 @@ public:
  *
  * After «Заменить» the page shows the new art at once. A click on any picture opens it in a window of its own,
  * maximized; a click, ✕ or Esc closes it.
+ *
+ * Ctrl+click on a picture it is drawn from opens this window for that picture over the current one (editInput); its
+ * «Отменить» or «Заменить» returns here, the thumbnails loaded anew. A file reference (docs/characters,
+ * docs/locations) has no entry to edit: the status line says so.
  *
  * The work is tools/art/generate.py run as a child process: a picture is made exactly as the batch run makes it
  * (references, edits, close-ups, sizes, the spec that marks it up to date), from one place. It needs
@@ -53,9 +60,17 @@ public:
 
 private:
     Args mArgs;
+    AVector<_<RedrawTab>> mTabs;
+    _<AViewContainer> mPages;   // this window's page, and over it the window of a picture it is drawn from
+    _<RedrawDialog> mInput;     // that window, while it is open
     AOptional<AFuture<>> mLoad;   // dropped with the window: the coroutine stops at its next co_await
 
-    AFuture<> load(AVector<_<RedrawTab>> tabs);
+    /// Ctrl+click on the picture `id` this one is drawn from (FullRedrawTab): its window over this one.
+    void editInput(AString id);
+    /// «Отменить» or «Заменить» there: the window goes away, the thumbnails of the pictures it is drawn from load anew.
+    void closeInput();
+
+    AFuture<> load();
 };
 
 namespace redraw {
@@ -80,8 +95,10 @@ AString lastLine(AStringView text);
 /// The source tree: data/ is in it in a Debug build (kn::dataDir), tools/ and art/ next to it.
 APath repoRoot();
 
-/// A picture file in its own proportions, at most `box` dp; a click hands it to `open`. A grey note if there is none.
-_<AView> picture(const APath& path, glm::vec2 box, std::function<void(_<IDrawable>)> open);
+/// A picture file in its own proportions, at most `box` dp; a click hands it to `open`, with Ctrl held to `edit`
+/// instead. A grey note if there is none.
+_<AView> picture(const APath& path, glm::vec2 box, std::function<void(_<IDrawable>)> open,
+                 std::function<void()> edit = {});
 
 /// A small grey label above a field or a picture.
 _<AView> caption(AString text);

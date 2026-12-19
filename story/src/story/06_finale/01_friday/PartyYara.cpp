@@ -1,6 +1,6 @@
-// 7.11 the Friday with Yara (FridayYara and her «давай»): they come in together, Varya and Barsuk ship them at the door
-// («ты нам не говорил, что придёшь не один!», «отшельник, ты где её нашёл?»), she takes him out on the balcony herself, a
-// beer each and no more, and draws a cat on his wrist with her marker (the hold gesture, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST).
+// 7.11 the Friday with Yara (FridayYara and her «давай»): they come in together, Varya and Barsuk ship them at the door,
+// then the four of them sit and talk before Yara takes him to the balcony. After she draws a cat on his wrist (the hold
+// gesture, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST), the friends spot it and ship them harder.
 // Yara knows nothing of Nika and asks nothing (the owner, 2026-12-14): with Nika's offer unanswered he only thinks of it on
 // this balcony and says nothing — what the evening becomes is the player's; the bosses come after the party, 06_finale/03_morning).
 // At the door Barsuk slips him two condoms — «так ты спроси хотя бы» — and he asks
@@ -9,6 +9,7 @@
 // YaraNight.cpp, 🪂 Яра), else «не сегодня»: friends. Both decide: his question, her answer.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/06_finale/01_friday/Images.h"
+#include "story/Achievements.h"
 
 using namespace kn;
 
@@ -35,15 +36,40 @@ Scene<> arrive() {
     co_await yara(Say { .text = "ага. после того как стоял и мялся.", .at = Point { 0.5f, 0.225f }, .width = 0.84f, .tailAt = Point { 0.45f, 0.525f } });
 }
 
+/// A little time with the whole party before Yara takes him to the balcony.
+Scene<> companyBeforeBalcony() {
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.48f }, .bg = img::friday::py_company, .focus = { 0.39f, 0.48f }, .zoom = 1.8f });
+    co_await varya(Say { .text = "а что ты больше всего любишь красить?", .at = Point { 0.5f, 0.16f }, .width = 0.8f, .tailAt = Point { 0.39f, 0.5f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.48f }, .bg = img::friday::py_company, .focus = { 0.4954f, 0.4839f }, .zoom = 1.8f });
+    co_await yara(Say { .text = "шлемы. баки.", .at = Point { 0.45f, 0.175f }, .width = 0.375f, .tailAt = Point { 0.5875f, 0.3875f } });
+
+    // The longer answer takes the lower row: two close shots instead of a chain of narrow balloons.
+    panel({ .rect = { 0.5f, 0.48f, 0.5f, 0.52f }, .bg = img::friday::py_company, .focus = { 0.61f, 0.47f }, .zoom = 1.8f });
+    co_await yara(Say { .text = "иногда человек говорит только: «сделайте красиво».", .at = Point { 0.5f, 0.18f }, .width = 0.8f, .tailAt = Point { 0.225f, 0.4125f } });
+    panel({ .rect = { 0, 0.48f, 0.5f, 0.52f }, .bg = img::friday::py_company, .focus = { 0.5f, 0.46f }, .zoom = 1.1f });
+    co_await yara(Say { .text = "приходится выяснять, что ему красиво.", .at = Point { 0.5f, 0.18f }, .width = 0.8f, .tailAt = Point { 0.5375f, 0.4375f } });
+
+    page();
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.48f }, .bg = img::friday::py_company, .focus = { 0.61f, 0.47f }, .zoom = 1.8f });
+    co_await yara(Say { .text = "пойдём подышим?", .at = Point { 0.5f, 0.15f }, .width = 0.7f, .tailAt = Point { 0.3375f, 0.425f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.48f }, .bg = img::friday::py_company, .focus = { 0.2309f, 0.4535f }, .zoom = 1.4767f });
+    co_await barsuk(Say { .text = "идите. вы хорошо вместе смотритесь.", .at = Point { 0.45f, 0.16f }, .width = 0.78f, .tailAt = Point { 0.2875f, 0.4375f } });
+    co_await varya(Say { .text = "очень.", .at = Point { 0.25f, 0.8f }, .tailAt = Point { 0.6125f, 0.75f } });
+
+    // Close on Yara and Papik for her reaction to the friends' teasing.
+    panel({ .rect = { 0, 0.48f, 1, 0.52f }, .bg = img::friday::py_company, .focus = { 0.3334f, 0.5597f }, .zoom = 1.7087f });
+    co_await yara(Say { .text = "вы сговорились?", .at = Point { 0.8f, 0.15f }, .tailAt = Point { 0.825f, 0.3375f } });
+}
+
 /// Their own moment on the balcony, hers: a beer each, the marker cat on his wrist.
 Scene<> balcony(Ledger& L) {
     page();
     music("yara");   // the balcony: the two of them away from the party
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.5f, 0.45f } });
-    sound("dishes");
     co_await sfx("пшш", Point { 0.1f, 0.14f });   // her bottle opened: one each, and that is all
-    co_await yara(Say { .text = "садись. там Варя на нас смотрит, как на сериал.", .at = Point { 0.5f, 0.09f }, .width = 0.2f, .tailAt = Point { 0.4f, 0.22f } });   // between the two heads, off his
-    co_await papik(Say { .text = "пусть смотрит.", .at = Point { 0.56f, 0.6f }, .width = 0.16f, .tailAt = Point { 0.66f, 0.31f } });   // to his mouth: at 0.22 the tail ended on his eye (w15)
+    co_await yara(Say { .text = "садись. там Варя на нас смотрит, как на сериал.", .at = Point { 0.5f, 0.1f }, .width = 0.2f, .tailAt = Point { 0.375f, 0.275f } });   // between the two heads, off his
+    co_await papik(Say { .text = "пусть смотрит.", .at = Point { 0.483f, 0.65f }, .width = 0.16f, .tailAt = Point { 0.6125f, 0.425f } });   // to his mouth: at 0.22 the tail ended on his eye (w15)
     co_await yara(Say { .text = "одна бутылка — и всё. мне завтра шлем красить, а пьяная я крашу как Пикассо.", .at = Point { 0.15f, 0.72f }, .width = 0.26f, .tailAt = Point { 0.27f, 0.42f } });
     // her «дай руку» on her face, his «зачем?» on his: the row read right to left, she first
     panel({ .rect = { 0.5f, 0.5f, 0.5f, 0.5f }, .bg = img::friday::py_balcony, .focus = { 0.31f, 0.35f }, .zoom = 2.f });
@@ -54,16 +80,16 @@ Scene<> balcony(Ledger& L) {
     page();
     panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::friday::py_wrist_half, .focus = { 0.5f, 0.5f } });
     // «надо.» on her own frame, the start of her drawing: on his crop it stood where she was cut out
-    co_await yara(Say { .text = "надо.", .at = Point { 0.88f, 0.08f }, .tailAt = Point { 0.5f, 0.2f } });
-    co_await yara(Say { .text = "не дёргайся.", .at = Point { 0.84f, 0.28f }, .join = true, .tailAt = Point { 0.88f, 0.08f } });
+    co_await yara(Say { .text = "надо.", .at = Point { 0.5f, 0.225f }, .tailAt = Point { 0.3625f, 0.3f } });
+    co_await yara(Say { .text = "не дёргайся.", .at = Point { 0.475f, 0.4f }, .join = true, .width = 0.225f, .tailAt = Point { 0.5125f, 0.225f } });
     // ✋ his part is to keep still (kn::interact): the player holds the wrist while she draws
     co_await interact(gesture::Hold { .zone = { 0.53f, 0.58f, 0.16f, 0.16f }, .seconds = 2.f, .frames = { img::friday::py_wrist }, .sound = "pencil_strike" },
                       "не двигать рукой");
     L.apply(finale_act::friday::YaraCat {});
-    co_await yara(Say { .text = "маркер по металлу. не сотрёшь.", .at = Point { 0.16f, 0.88f }, .width = 0.26f, .tailAt = Point { 0.27f, 0.5f } });   // to her shoulder, under the cap in her teeth
+    co_await yara(Say { .text = "маркер по металлу. хуй сотрёшь", .at = Point { 0.175f, 0.825f }, .width = 0.26f, .tailAt = Point { 0.225f, 0.6125f } });   // to her shoulder, under the cap in her teeth
     panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::friday::py_wrist, .focus = { 0.36f, 0.62f }, .zoom = 2.f });
-    co_await papik(Say { .text = "кошка на руке. ты это специально?", .at = Point { 0.75f, 0.15f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.3f } });   // his arm runs off the right edge: not onto the cat
-    co_await yara(Say { .text = "чтоб не забыл, что ты не один дома сидишь.", .at = Point { 0.22f, 0.8f }, .width = 0.32f, .tailAt = Point { 0.25f, -0.05f } });   // her face is above the crop
+    co_await papik(Say { .text = "кошка на руке. ты это специально?", .at = Point { 0.75f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.9375f, 0.05f } });   // his arm runs off the right edge: not onto the cat
+    co_await yara(Say { .text = "чтоб не забыл, что ты не один дома сидишь.", .at = Point { 0.175f, 0.375f }, .width = 0.32f, .tailAt = Point { 0.35f, 0.075f } });   // her face is above the crop
 }
 
 /// Nika is waiting for the answer he asked two days for (not_two_days::Move::WAITING), and he says nothing of it to Yara: a
@@ -72,10 +98,23 @@ Scene<> balcony(Ledger& L) {
 Scene<> nikaInHisHead() {
     page();
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_balcony_ask, .focus = { 0.5f, 0.17f }, .zoom = 1.8f });
-    co_await papik(Say { .text = "Ника ждёт ответа. Сказал — два дня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.22f, 0.15f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.32f } });
+    co_await papik(Say { .text = "Ника ждёт ответа. Сказал — два дня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.45f, 0.225f }, .width = 0.3f, .tailAt = Point { 0.675f, 0.3125f } });
     // the cat she drew on his wrist an hour ago: what he is not telling her
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::friday::py_wrist_half, .focus = { 0.5f, 0.5f } });
-    co_await papik(Say { .text = "А Яре про это — ни слова.", .kind = BubbleKind::THOUGHT, .at = Point { 0.75f, 0.15f }, .width = 0.3f, .tailAt = Point { 1.05f, 0.3f } });   // his arm runs off the right edge: the tail with it
+    co_await papik(Say { .text = "А Яре про это — ни слова.", .kind = BubbleKind::THOUGHT, .at = Point { 0.725f, 0.6f }, .width = 0.3f, .tailAt = Point { 0.7125f, 0.375f } });   // his arm runs off the right edge: the tail with it
+}
+
+/// They are back with the group; the cat on his wrist gives Varya and Barsuk fresh material to ship them.
+Scene<> friendsSpotTheCat() {
+    page();
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::friday::py_company_cat, .focus = { 0.463f, 0.5f } });
+    co_await varya(Say { .text = "ты ему кота нарисовала?", .at = Point { 0.525f, 0.2f }, .width = 0.24f, .tailAt = Point { 0.4125f, 0.4625f } });
+    co_await barsuk(Say { .text = "это уже не намёк, это метка.", .at = Point { 0.225f, 0.225f }, .width = 0.25f, .tailAt = Point { 0.18f, 0.48f } });
+    co_await varya(Say { .text = "ладно. я вас уже записала в пару.", .at = Point { 0.175f, 0.825f }, .width = 0.3f, .tailAt = Point { 0.3125f, 0.625f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::friday::py_company, .focus = { 0.5435f, 0.5728f }, .zoom = 1.9997f });
+    co_await yara(Say { .text = "вы двое вообще умеете остановиться?", .at = Point { 0.775f, 0.175f }, .width = 0.28f, .tailAt = Point { 0.5625f, 0.3625f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::friday::py_company, .focus = { 0.5435f, 0.5728f }, .zoom = 1.9997f });
+    co_await barsuk(Say { .text = "после такого? нет.", .at = Point { 0.35f, 0.8179f }, .width = 0.2f, .tailAt = Point { 0.2125f, 0.575f } });
 }
 
 /// The door: Barsuk's two foil squares and «спроси хотя бы» on a page of their own, then his question and her answer on the
@@ -83,13 +122,13 @@ Scene<> nikaInHisHead() {
 Scene<bool> leave(Ledger& L) {
     page();   // the condoms alone: with «поеду» on the same page the two read as one crammed beat (the owner, 2026-12-14)
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::friday::py_condoms, .focus = { 0.5f, 0.45f } });
-    co_await barsuk(Say { .text = "держи. на всякий случай.", .kind = BubbleKind::WHISPER, .at = Point { 0.86f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.7f, 0.3f } });
-    co_await papik(Say { .text = "ты ебанулся?", .kind = BubbleKind::WHISPER, .at = Point { 0.15f, 0.14f }, .tailAt = Point { 0.28f, 0.28f } });
+    co_await barsuk(Say { .text = "держи. на всякий случай.", .kind = BubbleKind::WHISPER, .at = Point { 0.86f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.725f, 0.2625f } });
+    co_await papik(Say { .text = "ты ебанулся?", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.65f }, .width = 0.175f, .tailAt = Point { 0.275f, 0.4375f } });
     // his answer on a strip of his grin: on the wide frame it stood right of «ты ебанулся?», read before it
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::friday::py_condoms, .focus = { 0.7f, 0.25f }, .zoom = 2.f });
-    co_await barsuk(Say { .text = "немножко.", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.32f }, .tailAt = Point { 0.52f, 0.42f } });   // by his grin: higher, its tail ran across the coats
+    co_await barsuk(Say { .text = "немножко.", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.32f }, .width = 0.175f, .tailAt = Point { 0.52f, 0.42f } });   // by his grin: higher, its tail ran across the coats
     // under it, right of his face: on the left the chain's tail ran across his eyes and the box onto the other face
-    co_await barsuk(Say { .text = "так ты спроси хотя бы, поедет она с тобой или нет.", .kind = BubbleKind::WHISPER, .at = Point { 0.8f, 0.68f }, .join = true, .width = 0.36f, .tailAt = Point { 0.8f, 0.32f } });
+    co_await barsuk(Say { .text = "так ты спроси хотя бы, поедет она с тобой или нет.", .kind = BubbleKind::WHISPER, .at = Point { 0.775f, 0.625f }, .join = true, .width = 0.275f, .tailAt = Point { 0.8f, 0.32f } });
 
     // her on the bench, lacing her boot, silent: he is still to ask
     page();
@@ -110,12 +149,13 @@ Scene<bool> leave(Ledger& L) {
         co_return true;
     }
     if (ask) {
-        co_await yara(Say { .text = "не сегодня.", .at = Point { 0.2f, 0.18f }, .tailAt = Point { 0.34f, 0.48f } });
-        co_await yara(Say { .text = "но спасибо, что спросил. по-человечески.", .at = Point { 0.16f, 0.5f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.18f } });
+        achievement(achievements::REAL_GIRL_REFUSED);
+        co_await yara(Say { .text = "не сегодня.", .at = Point { 0.2f, 0.18f }, .tailAt = Point { 0.35f, 0.3375f } });
+        co_await yara(Say { .text = "но спасибо, что спросил.", .at = Point { 0.16f, 0.5f }, .join = true, .width = 0.3f, .tailAt = Point { 0.2f, 0.18f } });
     } else {
         co_await yara(Say { .text = "давай. спасибо, что позвал.", .at = Point { 0.18f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.34f, 0.48f } });
     }
-    co_await narrate("Друзья. И это тоже нормально.", Point { 0.17f, 0.92f }, 0.3f);
+    co_await narrate("Друзья. И это тоже нормально.", Point { 0.175f, 0.875f }, 0.3f);
     co_return false;
 }
 
@@ -124,8 +164,10 @@ Scene<bool> leave(Ledger& L) {
 Scene<bool> c7PartyYara(Ledger& L, beforeparty::invitation::Result& r) {
     KN_RECALLS(L, Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA, "«в кружке. сидел в углу, пришлось забрать»: how they met at the workshop");
     co_await arrive();
+    co_await companyBeforeBalcony();
     co_await balcony(L);
     KN_IF(r.thinkingOfMove()) co_await nikaInHisHead();   // what he does not say
+    co_await friendsSpotTheCat();
     co_return co_await leave(L);
 }
 

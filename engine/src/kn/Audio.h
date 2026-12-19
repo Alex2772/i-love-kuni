@@ -79,7 +79,7 @@ public:
     static constexpr auto HEARD_AFTER = std::chrono::milliseconds(60);
 
     Audio();
-    void music(const AString& id);   // "stop" or "" = silence; scored music with stems (a MusicGrid) is cue()d at once
+    void music(const AString& id, AVector<StemLevel> layers = {});   // "stop" or "" = silence
     /// `id` from its very beginning at full volume at once, the music before it off at once (no fades): a track that
     /// opens on a beat the screen shows (the clicker's intro card, ClickerArgs::music). Played once, not looped.
     void musicCut(const AString& id) { cue(id); }
@@ -143,6 +143,7 @@ private:
         float target = 0;
         std::chrono::steady_clock::time_point parkedAt {};
         bool held = false;   // the music under the game menu: faded out and paused, never parked, back on resume()
+        _<ScoreStream> score;   // a layered loop with ordinary fades
     };
     std::vector<Track> mTracks;
     std::vector<Track> mParked;   // faded out, paused; resumed if the story comes back to them

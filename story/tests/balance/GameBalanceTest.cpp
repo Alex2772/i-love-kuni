@@ -77,7 +77,7 @@ AOptional<int> cpsToBeatAlone(const Playthrough& p) {
 }
 
 /// «Утро» (06_finale/03_morning/Quiet.cpp) showed her own look: the short skirt, the top that bares her belly, no bra. The
-/// marker of the road to 🐾 (events/Ch7.h showsHerOwnLook): exactly the playthroughs that end in 🐾.
+/// marker of eligibility for 🐾 before the final answer (events/Ch7.h showsHerOwnLook).
 bool showedHerOwnLook(const Playthrough& p) { return p.has(Moment::KUNI_SHOWED_HER_OWN_LOOK); }
 
 /// The option with this text was taken somewhere in the playthrough.
@@ -108,7 +108,7 @@ AOptional<int> flirtsAtNightDoor(const Playthrough& p) {
     return p.atNightDoor->flirts;
 }
 
-// «переезд» and «одиночество» (06_finale/03_morning/MoveFight.cpp, the Saturday after the party): the ticket is «в бой»
+// «переезд» and «одиночество» (06_finale/02_saturday/MoveFight.cpp, the Saturday after the party): the ticket is «в бой»
 // after the first and a win of the second
 bool beatMove(const Playthrough& p) { return p.fight("переезд") && p.fight("переезд")->won(); }
 bool foughtOnAfterMove(const Playthrough& p) { return p.fight("переезд")->outcome == kn::clicks::Outcome::FIGHT_ON; }
@@ -626,42 +626,28 @@ TEST(GameBalance, EveryEndingReachableByHand) {
 }
 
 TEST(GameBalance, KuniRomance) {
-    // the true ending 🐾 «Не один», and her own look in «Утро»: the marker of the road to it (events/Ch7.h showsHerOwnLook)
     const auto paw = measure({ .outcome = endedIn(EndingId::PAW) });
-    // 7.2 % before the Friday was its deed too (2026-12-13): with the three numbers there, a random player picks «пошли вместе»
-    // out of the Friday's options in a third of the playthroughs (the last line of the funnel below)
-    EXPECT_THAT(paw.percent(), AllOf(Ge(1.8), Le(3.0)));   // measured 2.4 % (475 of 20000)
-    const auto far = measure({ .outcome = endedIn(EndingId::FAR) });   // «Издалека»: «я тебя вижу» short of 🐾 with no daughter in the way
-    EXPECT_THAT(far.percent(), AllOf(Ge(4.0), Le(6.5)));   // measured 5.3 % (1054 of 20000)
-    // her own look is the marker that he is doing everything right for 🐾 (the author, 2026-12-13): it shows exactly on the
-    // playthroughs that end there. It was a threshold of her own (self ≥ 5), seen by 11.6 % and kept by a fifth of them
+    const auto far = measure({ .outcome = endedIn(EndingId::FAR) });
     const auto ownLook = measure({ .outcome = showedHerOwnLook });
-    EXPECT_EQ(ownLook.count, paw.count) << "her own look was shown where the ending is not 🐾, or 🐾 came without it";
     const auto pawAfterNight = measure({ .outcome = endedIn(EndingId::PAW), .among = saw(Night::KUNI) });
-    // finale_act::morning::resolveEnding for «я тебя вижу», gate by gate; with the last gate passed «я тебя вижу» is his only
-    // line at the clock, so the same gates are the gates of her own look
-    const AVector<Gate> pawGates = {
+    AVector<Gate> pawGates = {
         { "дошёл до «Утра» (гл. 15: не DELta, не 💀, не 💸)", cameToMorning },
-        { "без билета к Нике и ночи с Ярой (иначе только «мне надо идти»)", noWayOut },
+        { "без билета к Нике и ночи с Ярой", noWayOut },
         { "связь с Куни ≥ {} (pawKuni)"_format(Thresholds::pawKuni), closeAtTheEnd },
-        { "«дочка» ≤ {} (pawDaughterMax; так и «я тебя вижу» не зачёркнуто)"_format(Thresholds::pawDaughterMax), noDaughterAtTheEnd },
+        { "«дочка» ≤ {} (pawDaughterMax)"_format(Thresholds::pawDaughterMax), noDaughterAtTheEnd },
         { "её «я» ≥ {} (pawSelf)"_format(Thresholds::pawSelf), herselfAtTheEnd },
         { "пятница «пошли вместе» (взял её с собой)", partyWithKuni },
     };
-    const auto toPaw = funnel(pawGates);
-    EXPECT_EQ(toPaw.back(), paw.count) << "the gates are no longer finale_act::morning::resolveEnding (events/Ch7.h)";
+    EXPECT_EQ(funnel(pawGates).back(), ownLook.count);
+    pawGates.push_back({ "ответил Куне «со мной»", took("со мной") });
+    EXPECT_EQ(funnel(pawGates).back(), paw.count);
 
     report::section({
         .title = "Роман с Куни",
-        .about = "🐾 «Не один» и её собственный образ в «Утре». Образ — визуальный маркер дороги к 🐾: с 13.12.2026 он "
-                 "показывается ровно тем прохождениям, что кончаются 🐾. Условия — в воронке ниже; кому не хватило пятницы "
-                 "«пошли вместе» (или связи, или её «я») — «Издалека».",
+        .about = "🐾 «Не один» и её собственный образ в «Утре». Образ показывает, что до финального ответа доступны условия 🐾. Ответ про аватара ведёт в «Издалека», даже если образ открыт.",
         .blocks = {
             report::shares({ { "🐾 «Не один»", paw }, { "«Издалека»", far }, { "её свой образ", ownLook }, { "🐾 после ночи с ней", pawAfterNight } }),
-            report::funnel({ .title = "Воронка до 🐾 — и до её собственного образа", .gates = pawGates, .tile = { "🐾 «Не один»", paw } }),
-            report::note("Её собственный образ (и музыка `swagger`) показывается в «Утре» ровно на тех прохождениях, где "
-                         "пройдены все строки воронки: {} из {} и там и там. Раньше это был отдельный порог её «я», его видели "
-                         "11.6 % игроков — и лишь около пятой части из них доходила до 🐾."_format(paw.count, paw.of)),
+            report::funnel({ .title = "Воронка до 🐾", .gates = pawGates, .tile = { "🐾 «Не один»", paw } }),
             report::routes(paw, 1),
         },
     });

@@ -31,7 +31,7 @@ void GameView::drawPanelArt(const kn::Panel& p, IRenderer& render, const Rect& r
                 if (auto* f = mImages.get(kn::ImageCache::key(*frame, p.tone), render)) brush.texture = f->texture;
             }
             render.rectangle(brush, fit.pos, fit.size);
-            if (p.screen) drawScreen(*p.screen, img->layout, fit, r, render, p.screenArea, p.screenCorners);
+            if (p.screen) drawScreen(*p.screen, img->layout, fit, r, render, p.tone, p.screenArea, p.screenCorners);
             drawFog(p, render, fit, live);
             if (live) drawInteraction(render, fit);
         } else {

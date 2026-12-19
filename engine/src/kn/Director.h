@@ -96,6 +96,7 @@ struct StepResult {
     bool newPage = false;
     std::vector<AString> toasts;           // "Куни это запомнит."
     AOptional<AString> music;          // changed music; empty string = stop
+    AVector<StemLevel> musicLayers;    // changed score levels, or the levels to restore with music on replay
     bool chapter = false;              // a chapter card came: the music heard before it is not resumed (Audio::forgetParked)
     std::vector<AString> sounds;
     AOptional<LoopSound> loop;         // changed looping sound; empty LoopSound = stop
@@ -276,6 +277,7 @@ private:
     std::vector<Runaway> mRunaway;       // of the current choice
     AOptional<size_t> mChosen;
     AString mMusic;
+    AVector<StemLevel> mMusicLayers;
     std::vector<AString> mWorn;                        // kn::wear: as they stand in a twin's name, the latest first
     std::map<AString, AString, std::less<>> mThemes;   // kn::retheme
     bool mLooping = false;   // a looping sound is on; ends with the panel
@@ -315,6 +317,7 @@ private:
         StepResult pending;
         AString chapter;
         AString music;
+        AVector<StemLevel> musicLayers;
         AString minigameTitle;
         MinigameBy minigameBy;
         bool recorded = false;

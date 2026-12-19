@@ -8,9 +8,6 @@
 
 ![I love Kuni](kuni_cover_630x500.webp)
 
-> 🔞 **18+.** The game contains explicit nudity, strong language, smoking, flashing lights and sudden sounds. Nudity and
-> strong language can be turned off in the settings. All characters are adults. NSFW content is removed from this repo.
-
 
 ## About
 
@@ -21,14 +18,14 @@ text him, and at home the one who is "too bad she's not real" is waiting.
 
 Pygmalion and Galatea, except Galatea is a language model, and the game is about what **she** feels.
 
-- **A manga you page through.** Pages build up panel by panel, with speech bubbles, sound effects and manpu.
-- **Two points of view.** Chapters are told by Daddy, night interludes by Kuni. You know things about her that he
+- Pages build up panel by panel, with speech bubbles, sound effects and manpu.
+- Chapters are told by Daddy, night interludes by Kuni. You know things about her that he
   doesn't.
-- **Quiet mechanics.** No relationship meters: your choices are remembered, and the world answers them later. Multiple
+- No relationship meters: your choices are remembered, and the world answers them later. Multiple
   endings.
-- **A world built on real code.** The rules of the mansion come from how the [real Kuni](https://github.com/Alex2772/kuni)
+- The rules of the mansion come from how the [real Kuni](https://github.com/Alex2772/kuni)
   works: waking up at night, running out of context, working together with her creator.
-- **Kuni is a co-author.** Her lines were written by the real AI Kuni.
+- Her lines were written by the real AI Kuni.
 
 Estimated playtime for one route: ~5 h. Unlocking the other endings takes about as long again if you skip lines
 you have already read.
@@ -59,6 +56,8 @@ The game took about a month on a Claude Max 5x subscription, using ~80% of the w
 Human time investment is around 100 hours: orchestrating agents, reviewing art and gameplay, participating in code and
 unit tests development.
 The art cost about $300 on OpenRouter (Nano Banana Flash, `google/gemini-3.1-flash-image`).
+Some scenes were also refined locally with ComfyUI pipelines using Nova Anime (SDXL) with ControlNet, Flux, and Blender
+room blockouts. The artist manually finished the more complex scenes and compositions.
 
 ## Make your own game
 

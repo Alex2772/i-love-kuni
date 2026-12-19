@@ -21,6 +21,7 @@ AString moveRouteCheck(const kn::Director& d) {
     if (d.wait() != kn::Wait::CHOICE || !offers(d, "«пошли вместе»")) return {};
     if (!offers(d, "(позвать Яру)")) return "the Friday choice on the move route does not offer «(позвать Яру)»";
     if (!offers(d, "(написать Барсуку")) return "the Friday choice on the move route does not offer «не приду»: the party is not his farewell any more";
+    if (offers(d, "(схожу один")) return "the removed Friday option is still offered";
     return {};
 }
 

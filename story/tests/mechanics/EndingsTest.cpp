@@ -168,7 +168,7 @@ TEST(Endings, PawNeedsTheParty) {
     // the three numbers exactly at their thresholds
     const auto there = ledger(T::pawKuni, T::pawDaughterMax, T::pawSelf);
     const Ch7 withHer { .friday = friday::FridayWithKuni {} };
-    const Ch7 withoutHer { .friday = friday::FridayAlone {} };
+    const Ch7 withoutHer { .friday = friday::FridaySkip {} };
     const auto see = [](const story::Ledger& L, const Ch7& ch7) { return morning::resolveEnding(L, ch7, morning::FinalSee {}); };
 
     // the Friday with her: 🐾
@@ -177,7 +177,6 @@ TEST(Endings, PawNeedsTheParty) {
     const std::vector<std::pair<AString, Ch7>> fridaysWithoutHer = {
         { "no Friday", Ch7 {} },
         { "with Yara", Ch7 { .friday = friday::FridayYara {} } },
-        { "alone", Ch7 { .friday = friday::FridayAlone {} } },
         { "«не приду»", Ch7 { .friday = friday::FridaySkip {} } },
     };
     for (const auto& [how, ch7] : fridaysWithoutHer) {
@@ -281,7 +280,6 @@ TEST(Endings, CardsDoNotTellOneRoadsParty) {
     const std::vector<std::pair<AString, Ch7>> fridays = {
         { "с Куни", Ch7 { .friday = friday::FridayWithKuni {} } },
         { "с Ярой", Ch7 { .friday = friday::FridayYara {} } },
-        { "один", Ch7 { .friday = friday::FridayAlone {} } },
         { "«не приду»", Ch7 { .friday = friday::FridaySkip {} } },
     };
     const auto ledger = [](int kuni, int daughter, int self) {
@@ -301,7 +299,6 @@ TEST(Endings, CardsDoNotTellOneRoadsParty) {
     for (const auto& [with, ch7] : fridays) {
         for (const bool ticket : { false, true }) {
             for (const bool night : { false, true }) {
-                if (ticket && ch7.skippedParty()) continue;   // «не приду» is not offered after the ticket (Friday.cpp)
                 if (night && !std::holds_alternative<friday::FridayYara>(*ch7.friday)) continue;   // her night follows her party
                 Ch7 road = ch7;
                 road.move = ticket ? move::Move::TICKET : move::Move::NOT_OFFERED;
@@ -316,12 +313,12 @@ TEST(Endings, CardsDoNotTellOneRoadsParty) {
         }
     }
     // the roads as the story has them, so the checks below are not empty ones: 🐾 by the Friday with her alone, «Издалека»
-    // and 🍼 by all four, 🪂 Ника by three («не приду» is not offered after the ticket), 🪂 Яра by her own
+    // and 🍼 by every Friday, 🪂 Ника by every Friday (the ticket comes on Saturday), 🪂 Яра by her own
     EXPECT_EQ(fridaysTo[story::EndingId::PAW].size(), 1u);
     EXPECT_TRUE(fridaysTo[story::EndingId::PAW].contains("с Куни")) << "🐾 is the Friday he took her to";
     EXPECT_EQ(fridaysTo[story::EndingId::FAR].size(), fridays.size());
     EXPECT_EQ(fridaysTo[story::EndingId::BABY].size(), fridays.size());
-    EXPECT_EQ(fridaysTo[story::EndingId::JUMP_NIKA].size(), 3u);
+    EXPECT_EQ(fridaysTo[story::EndingId::JUMP_NIKA].size(), fridays.size());
     EXPECT_EQ(fridaysTo[story::EndingId::JUMP_YARA].size(), 1u);
     const auto namesTheParty = [](const kn::EndingCard& card) {
         return std::ranges::any_of(std::to_array<AStringView>({ "тусич", "Тусич", "вечеринк", "Вечеринк" }),

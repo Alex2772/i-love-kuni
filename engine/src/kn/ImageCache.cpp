@@ -114,9 +114,14 @@ struct ImageFile {
     AString path;   // in the packs (kn/Resources.h)
 };
 
+AString imageStem(const AString& id) {
+    if (id.starts_with("res:")) return AString(id.substr(4));
+    return "img/" + id;
+}
+
 AOptional<ImageFile> fileOf(const AString& id) {
     for (auto ext : { ".webp", ".png", ".jpg" }) {
-        AString path = "img/{}{}"_format(id, ext);
+        AString path = imageStem(id) + ext;
         if (res::exists(path)) return ImageFile { .path = std::move(path) };
     }
     return std::nullopt;
@@ -239,7 +244,7 @@ AFuture<_<AImage>> decodeAsync(AString key) {
 
 ImageCache::Layout ImageCache::readLayout(const AString& id) {
     ImageCache::Layout layout;
-    const AString path = "img/{}.json"_format(id);
+    const AString path = imageStem(id) + ".json";
     if (!res::exists(path)) return layout;
     try {
         auto json = AJson::fromBuffer(res::read(path));

@@ -368,8 +368,8 @@ The last frame of DELta: the fans glow warm like on the two frames before it (e_
 - world: irl
 - time: morning
 - has: cat
-- prompt: {EDIT_STYLE} The same room, the same cat walking out, the same chair, the same camera and light. Change ONLY the fans of the computer tower: they now glow the same soft warm white-orange as the fans of the tower in the second image, no blue light anywhere. Nothing else changes. {NOTEXT}
-- avoid: 0.30 0.30 0.40 0.40
+- prompt: {EDIT_STYLE} Keep the same room, cat on the bed, camera and morning light. Change only the computer fans to soft warm white-orange, removing their blue cast. {NOTEXT}
+- avoid: 0.67 0.55 0.21 0.40
 
 ## Wave 7 F (full-w7-F): the command in the dining room, her «я тебя люблю» big, his gloom IRL
 
@@ -484,8 +484,8 @@ scene of «rm -rf kuni» (reader review full-w5-F, p27–28).
 
 ### e_cat_leaves_irl_morning
 - gen: edit 99_endings/jump_nika/e_cat_leaves_irl
-- prompt: {EDIT_STYLE} Keep the same room, the same cat jumping off the computer tower and walking out through the open door, the same camera. Change only the light to the same calm morning as the monitor frame before it: warm daylight from the window, the dark-blue night tint gone, the monitor glow weak. Nothing else changes.
-- avoid: 0.30 0.30 0.40 0.40
+- prompt: {EDIT_STYLE} Preserve the same room, camera, cat on the bed and motion lines. Change the light to calm morning daylight from the window; retain blue computer fans and dim monitors. {NOTEXT}
+- avoid: 0.67 0.55 0.21 0.40
 - time: morning
 
 ## v4: кадры, которые заменили v3

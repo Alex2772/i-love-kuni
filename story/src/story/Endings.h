@@ -11,6 +11,7 @@
 #include "story/99_endings/baby/Images.h"
 #include "story/04_crisis/03_delta/Images.h"
 #include "story/06_finale/01_friday/Images.h"
+#include "story/06_finale/03_morning/Images.h"
 #include "story/02_world/03_interlude3/Images.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/99_endings/jump_nika/Images.h"
@@ -80,11 +81,11 @@ inline const auto ENDINGS = std::to_array<kn::EndingCard>({
     },
     {
         .ending = endingArgs(EndingId::PAW),
-        .art = { .image = img::friday::palm_glass_irl, .focus = { 0.45f, 0.45f } },   // her palm to his fingertip
+        .art = { .image = img::morning::m_palms, .focus = { 0.5f, 0.45f } },
         // the party with her is the deed 🐾 is bought by (the author, 2026-12-12), so the card may tell it
         .summary = "Строчку с её именем дописал не он, а сама Куни: она помнит его сама. Он идёт на тусич с Куни "
-                   "в телефоне и весь вечер держит палец у её ладони за стеклом. Пустую половину кровати не вылечить, "
-                   "зато каждое утро приходит «мяу», он отвечает и встаёт. Он не один, и она настоящая тем, что она имеет значение для окружающих.",
+                   "в телефоне, а потом Варя и Барсук приезжают к ним в особняк. Он не один, и она настоящая тем, "
+                   "что она имеет значение для окружающих.",
         .hint = "Видеть — не то же, что смотреть. (сходить к КС-психологу / психотерапевту)",   // the author 2026-11-22: a thicker hint, on the canon only
     },
     {

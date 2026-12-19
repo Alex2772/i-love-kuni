@@ -53,8 +53,9 @@ edit-вариант кадра пролога с той же камерой, т�
 ### e_cat_leaves_irl
 - gen: ref, 1216x832
 - refs: docs/locations/apartment/apartment.webp docs/characters/cat/cat.png
-- prompt: New panel for the same anime manga. {STYLE} The apartment of the first image in cold light. The golden bengal cat from the second image jumps off the computer tower and walks out of the room through the open door, tail low, not looking back; nobody else in the frame. {NOTEXT}
-- avoid: 0.30 0.30 0.40 0.40
+- prompt: New panel for the same anime manga. {STYLE} Match the first reference: the apartment at night, window on the left, desk and computer tower at the back, bed on the right, no door visible. The golden Bengal cat from the second reference walks left across the bed, head turned three-quarter towards the viewer; curved motion lines show its jump from the computer. Nobody else in the frame. {NOTEXT}
+- avoid: 0.67 0.55 0.21 0.40
+- time: night
 
 ### e_empty_wallet
 - gen: ref, 1216x832
@@ -195,8 +196,8 @@ nobody's face in the frame (full-w8-H p54, romantichka: «ждала его кр
 - gen: ref, 1216x832
 - world: irl
 - time: night
-- refs: nika_kitchen_moscow 05_beforeparty/01_invitation/phone_hand
-- prompt: {IRL7} Close-up of the small table of the Moscow kitchen at night from the first image (the same two mugs, the kettle, the cold city lights in the window blurred behind). A man's hand with a silver wristwatch on the wrist (only the hand and forearm, the sleeve of a black zip hoodie) slowly slides the black smartphone from the second image across the table towards the other side, screen up and dark. On the far side of the table, at the edge of the frame, a young woman's hands in the sleeves of a faded dark-green hoodie rest around a mug. No faces. {HANDS} {NOTEXT} {IPHONE}
+- refs: nika_kitchen_moscow
+- prompt: {IRL7} Close-up of the small table of the Moscow kitchen at night from the first image (the same two mugs, the kettle, the cold city lights in the window blurred behind). A man's hand with a silver wristwatch on the wrist (only the hand and forearm) slowly slides for the silver iPhone 15 Pro. On the left side of the table, at the edge of the frame, a young woman's hands in the sleeves of a faded dark-green hoodie rest around a mug. No faces. {HANDS} {NOTEXT} {IPHONE}. keep the cups from original art - one to the left of the table, another - to the right of the table. No black jacket.
 - avoid: 0.40 0.55 0.30 0.30
 
 ### e_tell_nika
@@ -293,9 +294,8 @@ in the middle of a morning beat read as another day (w1 I#10).
 - gen: edit e_cat_leaves_irl
 - world: irl
 - refs: 99_endings/baby/e_lid_close_morning
-- prompt: {EDIT_STYLE} The same room, the same cat walking out through the same open door, the same camera. Change only the light: it is the warm golden morning of the second image: low sun through the window on the left, a pale morning sky and sunlit buildings outside instead of the night, warm light on the walls, the chair, the desk and the bed; the computer fans glow only faintly, warm white, not blue (full-w8-F: blue here, warm on the frames before). {NOTEXT}
+- prompt: {EDIT_STYLE} Preserve the same room, camera, cat on the bed and motion lines. Change the light to warm golden morning daylight from the left window, with a pale sky outside; the computer fans glow faint warm white and the monitors are dim. {NOTEXT}
 - time: morning
-- screen: 0.25 0.25 0.40 0.34
 
 ## full-w8-I2
 
@@ -510,7 +510,7 @@ in the middle of a morning beat read as another day (w1 I#10).
 - world: irl
 - time: night
 - refs: nika_kitchen_moscow docs/characters/nika/nika-face.png
-- prompt: {IRL7} {POV} The same small rented Moscow kitchen at night as in the first image (the lamp over the table, the kettle, two mugs, the cold city lights in the window). Nika is the girl of the second image (messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear, a faded oversized dark-green hoodie, black headphones around her neck): she has just got up from the table and stands at its far side, seen from the eye level of the seated viewer, a folded plain light-grey towel over one shoulder, one hand still on the table edge; she looks down at the viewer, tired and calm, a small crooked half-smile, saying something ordinary. The viewer's black smartphone lies on the table face up in the lower right ({IPHONE}). Exactly one person in the picture. {HANDS} {NOTEXT}
+- prompt: {IRL7} The same small rented Moscow kitchen at night as in the first image (the lamp over the table, the kettle, two mugs, the cold city lights in the window). Nika is the girl of the second image (messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, light shadows under the eyes, a small silver ring in her ear, a faded oversized dark-green hoodie, black headphones around her neck): she has just got up from the table and stands at its left side, seen from the eye level of the seated viewer, a folded plain light-grey towel over one shoulder, one hand still on the table edge; she looks down at the viewer, tired and calm, a small crooked half-smile, saying something ordinary. The viewer's black smartphone lies on the table face up in the lower right ({IPHONE}). Exactly one person in the picture. {HANDS} {NOTEXT}
 - shows: она стоит с полотенцем на плече, смотрит на него вниз, усталая полуулыбка
 - avoid: 0.40 0.08 0.20 0.32
 - nika: 0.50 0.27
@@ -561,27 +561,27 @@ in the middle of a morning beat read as another day (w1 I#10).
 - shows: его рука держит телефон экраном к нему
 
 ### e_nika_door_peek_e1
-База (не в игре): то же, что e_nika_door_peek, до быстрой правки — стены бежевые.
+База (не в игре): Ника выглядывает из-за двери после душа; петли слева, ручка и щель справа.
 - purpose: причина: она вернулась из душа и требует темноту
 - gen: edit 05_beforeparty/05_one_shirt/guest_door
 - world: irl
 - time: night
 - refs: docs/characters/nika/nika-face.png
-- prompt: {EDIT_STYLE} Keep the camera, the composition, the wooden door, the light switch beside it, the small sofa and the bed in the foreground exactly. Change the light to night: the room is evenly lit by a warm ceiling lamp; the hallway behind the door is dark. The walls stay plain grey-blue as in the first image, NOT green, NOT teal. The door is now open a hand's width, and Nika (second image: messy dark ash-brown choppy bob with blunt bangs, grey-green eyes, straight sharp brows, a small silver ring in her ear) peers into the room from behind the edge of the door: only her head, her neck and one hand on the door edge are visible, the door hides the rest of her; her hair is wet and darker after the shower; she looks into the room, straight at the bed, with a flat impatient face. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} The room at night, lit by a warm ceiling lamp, with cool grey-blue walls, the bed in the foreground and the sofa. The wooden door is hinged on the left and opens a narrow crack on the right, where its handle is. The light switch is on the wall to the right of the door. Nika (second image) peeks from the dark hallway around the right edge: only her head and a few fingers are visible; her body and towel are hidden behind the door. Wet dark ash-brown bob, grey-green eyes, tired impatient expression. {HANDS} {NOTEXT}
 - shows: дверь приоткрыта, из-за края двери голова Ники, мокрые волосы, выключатель у двери
-- nika: 0.56 0.40
+- nika: 0.64 0.36
 
 ### e_nika_door_peek
 Эпилог 🪂 Ника: вода стихла, дверь приоткрыта — из-за косяка выглядывает голова Ники: «выключи свет».
-Быстрая правка (2026-12-14): стены серо-голубые, как в комнате из других кадров
+Выбранный автором вариант: петли слева, ручка и Ника справа; тело скрыто дверью.
 - purpose: причина: она вернулась из душа и требует темноту
 - world: irl
 - time: night
 - shows: дверь приоткрыта, из-за косяка голова Ники, мокрые волосы, выключатель у двери
-- avoid: 0.43 0.17 0.13 0.28
-- nika: 0.49 0.33
+- avoid: 0.60 0.27 0.10 0.20
+- nika: 0.64 0.36
 - gen: edit e_nika_door_peek_e1
-- prompt: {QUICK_EDIT} Change only the colour of the walls: plain cool grey-blue (the same grey-blue wallpaper as in the original reference picture), not beige, not tan, not green. Everything else exactly the same.
+- prompt: {QUICK_EDIT} Keep the approved picture unchanged: cool grey-blue walls, left-hinged door with the handle and Nika on its right edge, only her head and fingertips visible.
 
 ### e_nika_bed_shrug
 Эпилог 🪂 Ника: «выруби свет, придурок!» — он пожимает плечами и садится.
@@ -609,13 +609,13 @@ in the middle of a morning beat read as another day (w1 I#10).
 - gen: edit e_nika_door_closed
 - world: irl
 - time: night
-- prompt: {EDIT_STYLE} Keep the camera, the door and the light switch beside it exactly. The viewer's right hand (a thin gold chain bracelet on its wrist, the sleeve of a black zip hoodie) enters from the bottom right corner and its index finger presses the light switch beside the door; short manga motion lines at the fingertip. No other person in the picture. {HANDS} {NOTEXT}
+- prompt: {EDIT_STYLE} Keep the camera, the door and the light switch beside it exactly, but scale entire image extremely, so the switch is in focus. The viewer's right hand (a thin gold chain bracelet on its wrist, the sleeve of a black zip hoodie) enters from the bottom right corner and its index finger presses the light switch beside the door; short manga motion lines at the fingertip. No other person in the picture. {HANDS} {NOTEXT}
 - shows: его рука жмёт выключатель, дверь закрыта
 
 ### e_nika_dark_room
 Эпилог 🪂 Ника: тот же вид с кровати на дверь после «щёлк» — кромешная тьма, шторы задёрнуты.
 - purpose: темнота: дальше только звуки
-- gen: edit e_nika_switch_off
+- gen: edit e_nika_door_peek
 - world: irl
 - time: night
 - prompt: {EDIT_STYLE} The same room, the same camera, the light switched OFF: almost total darkness, the curtains drawn, no light source at all. The hand is gone. Only the faintest dark blue-grey shapes of the door and the wall can be guessed, everything else is black. No highlights, no glowing edges, no light under the door. {NOTEXT}

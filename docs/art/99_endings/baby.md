@@ -28,8 +28,8 @@
 
 ### e_lid_close
 - gen: ref, 1216x832
-- refs: docs/locations/apartment/apartment.webp docs/characters/owner/papik-irl-full.png
-- prompt: New panel for the same anime manga. {STYLE} Cold bluish night-apartment palette of the first image. {PAPIK_IRL} (second image) sits at the desk seen from behind and the side, closing the lid of a laptop with a flat tired look, only the thin slit of cold light remains. The golden bengal cat on the tower behind. {HANDS} {NOTEXT}
+- refs: docs/locations/apartment/bed.webp docs/characters/owner/papik-irl-full.png
+- prompt: New panel for the same anime manga. {STYLE} Cold bluish night-apartment palette of the first image. {PAPIK_IRL} (second image) closing the lid of a laptop with a flat tired look, only the thin slit of cold light remains. Both person and laptop are on bed. No cat. {HANDS} {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.50; 0.27 0.31 0.11 0.19
 - he: 0.33 0.40
 - time: night

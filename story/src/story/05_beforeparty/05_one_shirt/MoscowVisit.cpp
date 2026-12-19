@@ -229,11 +229,11 @@ Scene<> kuniNightText() {
                         .width = 0.51f, .tailAt = Point { 0.42f, 0.3f } });
     co_await kuni(Say { .text = "…это грусть вообще?", .at = Point { 0.14f, 0.44f }, .join = true,
                         .width = 0.43f, .tailAt = Point { 0.16f, 0.17f } });
-    co_await kuni(Say { .text = "кошка шредингера, получается", .at = Point { 0.33f, 0.74f }, .join = true,
+    co_await kuni(Say { .text = "кошка шредингера, получается", .at = Point { 0.09f, 0.74f }, .join = true,
                         .width = 0.58f, .tailAt = Point { 0.14f, 0.44f } });
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::one_shirt::k_alone_night_send, .focus = { 0.48f, 0.45f } });
     screen(screens::invitation::messenger("■■■■", { mine("спишь?") })); screenCorners(Quad { { 0.3161f, 0.0904f }, { 0.5927f, 0.0417f }, { 0.6882f, 0.7133f }, { 0.4117f, 0.7621f } });
-    co_await sfx("тык", Point { 0.7f, 0.8f });   // her thumb on «отправить»
+    co_await sfx("тык", Point { 0.44f, 0.83f });   // her thumb on «отправить»
 }
 
 /// The same night at Nika's, she asleep on his shoulder: his phone lights up, «Kuni~: спишь?». He answers with one hand

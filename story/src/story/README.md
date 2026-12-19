@@ -9,7 +9,7 @@
 03_memory/   01_warmth  02_locked  03_race  04_edge  05_cabinet
 04_crisis/   01_crisis  02_assistant  03_delta
 05_beforeparty/ 01_invitation  02_irina  03_yara_garage  04_mei  05_one_shirt  06_homebody  07_gym  08_hood  09_parents  10_not_two_days
-06_finale/   01_friday  02_her_chats  03_morning
+06_finale/   01_friday  02_saturday  03_morning
 99_endings/  paw  baby  jump_nika  jump_yara  one_percent  skull  credits   (+ общий диспетчер эпилогов)
 common/ events/ tarot/ debug/      общее, без номера
 ```

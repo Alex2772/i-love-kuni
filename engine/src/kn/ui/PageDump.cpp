@@ -27,7 +27,8 @@ std::vector<AString> tokensOf(const Page& page) {
         return t;
     }
     for (const auto& p : page.panels) {
-        t.push_back("panel:" + p.origin + "|" + p.bg + "|" + AString::number(p.rect.x) + "," +
+        const auto image = p.depthCard ? p.depthCard->resource : p.bg;
+        t.push_back("panel:" + p.origin + "|" + image + "|" + AString::number(p.rect.x) + "," +
                     AString::number(p.rect.y) + "," + AString::number(p.rect.w) + "," + AString::number(p.rect.h));
         // A VN screen shows only the latest line (the earlier ones are history), so each line is a page of its own: were
         // the whole list a token path, every line but the last of a panel would be a "prefix" of the next and be lost.

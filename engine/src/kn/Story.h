@@ -18,13 +18,19 @@
 #include <algorithm>
 #include <chrono>
 #include <coroutine>
+#include <functional>
 #include <source_location>
 #include <AUI/Common/AString.h>
 #include <AUI/Common/AStringView.h>
 #include <AUI/Common/AVector.h>
+#include <AUI/Common/SharedPtrTypes.h>
 #include <type_traits>
 #include <variant>
 #include <vector>
+
+class AView;
+template <typename T>
+class AFuture;   // <AUI/Thread/AFuture.h>: included by the scenes that write a ClickerSequel, not by every story TU
 
 namespace kn {
 
@@ -226,6 +232,7 @@ struct PanelArgs {
     bool clear = false;   // a transparent panel: no paper, no border, only what is drawn in it (a cut-out, a layer, a sound);
                           // it may lie a little over the panel before it (kn::layout::CLEAR_OVERLAP), never more
     bool ignoreValidationErrors = false;   // the author checked this panel by eye: every story check of layout and art skips it (Panel::checkedByAuthor, as a whole-page panel)
+    AOptional<DepthCardArt> depthCard;   // full-page interactive card
 };
 void panel(PanelArgs args, std::source_location where = std::source_location::current());
 
@@ -439,33 +446,66 @@ struct ClickerIntro {
     std::chrono::milliseconds black { 500 };
 };
 
-/// A line said on the arena of a fight that is over (ClickerSequel): by the hero or by the foe who came, in a bubble over
-/// his head; it waits for a click. `layers` of the sequel's music change with it, on its next beat.
+/// A line said on the arena of a fight that is over (ClickerArena::say): by the hero or by the foe who came, in a bubble
+/// over his head. `layers` of the music change with it on its next beat, fading for `fade`; a click moves on once the line
+/// has been up for `read`.
 struct ClickerLine {
     enum class Who { HERO, FOE };
     Who who = Who::FOE;
     AString text;
     AVector<StemLevel> layers;
+    std::chrono::milliseconds fade { 1500 };
+    std::chrono::milliseconds read { 450 };
 };
 
-/// What comes after the foe is down instead of the fade out (kn::clicker, ClickerArgs::sequel): the boss after the boss.
-/// The fight's music ends with its end hit on the next beat (MusicGrid::end) and `music` comes in there with all its
-/// stems off; `pause` of the empty arena; `hero` says `heroLine` while `heroLayers` come in; at a click the new foe falls
-/// from the top of the screen and lands on the next bar, `landLayers` with him; the `lines`, one per click; then two
-/// buttons: `fight` (clicks::Outcome::FIGHT_ON, black at once: the story's next clicker opens with its card on the
-/// music's beat) and `backDown` (BACK_DOWN, the fade out).
-struct ClickerSequel {
-    std::chrono::milliseconds pause { 1600 };
-    AString heroLine;
-    AString music;                 // a layered loop (data/music/<id>.json with stems)
-    AVector<StemLevel> heroLayers;
-    Ref<Image> foe;                // standing, as ClickerArgs::foe
-    Ref<Image> landing;            // in the air, as he falls
-    AVector<StemLevel> landLayers;
-    AVector<ClickerLine> lines;
-    AString fight;
-    AString backDown;
+/// The one who comes after the foe is down (ClickerArena::land): he falls from the top of the screen as `landing`, lands
+/// on the next bar of the music with `layers` and stands up as `foe`.
+struct ClickerLanding {
+    Ref<Image> foe;       // standing, as ClickerArgs::foe
+    Ref<Image> landing;   // in the air and crouched on landing (none: `foe`)
+    AVector<StemLevel> layers;
 };
+
+/// The two buttons a sequel ends with (ClickerArena::choose).
+struct ClickerAnswers {
+    AString fight;      // clicks::Outcome::FIGHT_ON: black at once, the story's next clicker opens with its card on the beat
+    AString backDown;   // clicks::Outcome::BACK_DOWN: the fade out
+};
+
+/**
+ * @brief The arena of a fight that is over, as a ClickerSequel drives it: the beaten foe has sunk, the hero stands there.
+ * @details Every call shows something on the arena; the futures resolve on the UI thread, so a sequel is a coroutine
+ * written as a scene is, its pauses `co_await AThread::asyncSleep(…)`. The view owns the coroutine: closing it cancels
+ * the sequel at its next co_await. The texts are the story's: the arena shows them translated (kn::tr).
+ */
+class ClickerArena {
+public:
+    virtual ~ClickerArena() = default;
+    /// The fight's music ends with its end hit on the next beat (MusicGrid::end) and `id`, a layered loop
+    /// (data/music/<id>.json with stems), comes in there with all its stems off.
+    virtual void music(AStringView id) = 0;
+    /// `levels` of the music's stems on its next beat, fading for `fade`.
+    virtual void layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) = 0;
+    /// `line` in a bubble over who says it, up until the next line or the landing; resolves on a click once it is read.
+    virtual AFuture<void> say(ClickerLine line) = 0;
+    /// `who` falls onto the arena; resolves once he has landed and stood up.
+    virtual AFuture<void> land(ClickerLanding who) = 0;
+    /// The two buttons under the line that is up; resolves with clicks::Outcome::FIGHT_ON or BACK_DOWN.
+    virtual AFuture<clicks::Outcome> choose(ClickerAnswers answers) = 0;
+};
+
+/// What comes after the foe is down instead of the fade out (ClickerArgs::sequel): the boss after the boss. Started on the
+/// arena at the knockout, while he sinks; the fight ends with the outcome it returns (FIGHT_ON or BACK_DOWN).
+/// ```cpp
+/// AFuture<clicks::Outcome> aloneLands(ClickerArena& arena) {
+///     arena.music("fear_moscow_talk");
+///     co_await AThread::asyncSleep(3s);   // he sinks, the empty arena
+///     co_await arena.say({ .who = ClickerLine::Who::HERO, .text = "Почему я слышу музыку босса?" });
+///     co_await arena.land({ .foe = img::not_two_days::foe_alone, .landing = img::not_two_days::foe_alone_landing });
+///     co_return co_await arena.choose({ .fight = "Я ТЕБЯ УЕЕЕБУ!!", .backDown = "ладно, ты прав" });
+/// }
+/// ```
+using ClickerSequel = std::function<AFuture<clicks::Outcome>(ClickerArena&)>;
 
 /// A named bonus to the foe's health (ClickerArgs::hpBonuses), shown plainly before the fight: the line
 /// «бонус к здоровью босса: <label> (<current>/<max>): +<hp> ХП» and the bar growing by `hp`. The story says what it is made
@@ -473,8 +513,17 @@ struct ClickerSequel {
 struct ClickerHpBonus {
     AString label;   // «привязанность Папика к Яре»
     int current = 0;
-    int max = 0;
+    int max = 0;     // 0: a deed, not a scale («ночь с Ярой»): the line has no «(current/max)»
     float hp = 0;
+};
+
+/// The foe's line in the middle of the fight (ClickerArgs::taunts), in a balloon over his head: when the clock shows `at`
+/// seconds left, `losing` if the player's pace would not beat him in time (kn::ui::ClickerView, ClickerArgs::paceStems),
+/// `winning` if it would.
+struct ClickerTaunt {
+    float at = 0;
+    AString losing;
+    AString winning;
 };
 
 struct ClickerArgs {
@@ -494,8 +543,13 @@ struct ClickerArgs {
     AString music;                          // started from its beginning with the card (Audio::musicCut); the story also
                                             // calls music() with it before the fight, so saves and dumps know it. After
                                             // scored music it comes in on the beat and the card waits for it
+    AVector<AString> paceStems;             // stems of `music` (`muted` in its json) up only while the player is on pace: his
+                                            // clicks a second would beat the foe before the clock (the epic over a calm base)
+    AVector<StemLevel> musicLayers;         // stems of `music` at another level from the card on, before the pace moves
+                                            // them (the epic up at once where no pace is asked)
+    AVector<ClickerTaunt> taunts;           // the foe's lines on the clock, the player on pace or not
     float reward = 0;                       // the strength a win adds to `damage`: «+N силы» flies up as he falls
-    AOptional<ClickerSequel> sequel;        // after the win, instead of the fade out
+    ClickerSequel sequel;                   // after the win, instead of the fade out (none: the fade out)
 
     /// What the fight is against: `stats` with every bonus added.
     [[nodiscard]] clicks::Foe totalStats() const {
@@ -669,6 +723,10 @@ struct ChoiceStyle {
     /// With `ChoiceFrom::PLAYER`: the title bar of the dialog and the text above the buttons.
     AString title = "Сообщение";
     AString prompt;
+    /// Full-window view behind the buttons. The window calls this only when it shows the choice.
+    std::function<_<AView>()> background;
+    /// Levels of the current score's stems when the options appear.
+    AVector<StemLevel> musicLayers;
     /// Not buttons but the tic-tac-toe board: option `k` is «the player won `k` games» (kn::ticTacToe).
     AOptional<TicTacToeArgs> ticTacToe;
     /// Not buttons but a gesture on the art of the panel (kn::interact): its only option is «done».

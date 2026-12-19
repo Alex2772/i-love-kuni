@@ -1,4 +1,5 @@
 #include "PauseSky.h"
+#include "SkyShafts.h"
 
 #include <AUI/GL/Framebuffer.h>
 #include <AUI/GL/Program.h>
@@ -66,7 +67,7 @@ void main() { gl_FragColor = texture2D(uTex, vec2(vUv.x, 1.0 - vUv.y)); }
 
 // Layers are laid over each other with their own alphas (premultiplied inside and out): the page under the menu shows
 // through the thin ones
-constexpr auto BG_FS = R"(
+const auto BG_FS = AString(R"(
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec4 uDeep;
@@ -78,6 +79,7 @@ uniform float uShafts;
 uniform float uMenu;
 uniform float uGain;
 varying vec2 vUv;
+)") + SKY_SHAFTS_GLSL + R"(
 
 float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
 
@@ -160,21 +162,7 @@ void main() {
 
     // shafts of light from beyond the upper left corner: wide and soft, a faint grain of streaks inside, swaying
     if (uShafts > 0.0) {
-        vec2 src = vec2(-0.25, -0.35);
-        vec2 v = q - src;
-        float ang = atan(v.x, v.y);
-        float dist = length(v);
-        float light = 0.0;
-        for (int i = 0; i < 3; i++) {
-            float f = float(i);
-            float a = 0.42 + 0.28 * f + 0.05 * sin(t * (0.023 + 0.009 * f) + f * 2.1);
-            float w = 0.13 - 0.03 * f;
-            float x = (ang - a) / w;
-            float breathe = 0.7 + 0.3 * sin(t * (0.05 + 0.02 * f) + f * 1.7);
-            light += exp(-x * x) * breathe * (1.0 - 0.3 * f);
-        }
-        light *= 0.85 + 0.15 * sin(ang * 47.0 + t * 0.08) * sin(ang * 23.0 - t * 0.05);
-        light *= exp(-dist * 0.75) * smoothstep(0.0, 0.25, dist);
+        float light = skyShafts(q, t);
         col = over(col, uHaze.rgb, clamp(light * uHaze.a * uShafts, 0.0, 1.0));
     }
     col.rgb = clamp(col.rgb + dither() * col.a / 255.0, 0.0, 1.0);   // premultiplied, so the noise scales with the alpha
@@ -282,7 +270,7 @@ struct PauseSky::Gpu {
     _<ColorTarget> color;
 
     Gpu(const SkyPalette& palette) {
-        const auto build = [](gl::Program& p, const char* vs, const char* fs, std::initializer_list<const char*> attributes) {
+        const auto build = [](gl::Program& p, AString vs, AString fs, std::initializer_list<const char*> attributes) {
             p.loadBoth(vs, fs);
             GLuint i = 0;
             for (const auto name : attributes) p.bindAttribute(i++, name);

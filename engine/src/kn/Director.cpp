@@ -97,6 +97,7 @@ void Director::reset() {
     mChoiceStyle = {};
     mChosen.reset();
     mMusic.clear();
+    mMusicLayers.clear();
     mLooping = false;
     mChoices.clear();
     mSteps = 0;
@@ -347,6 +348,7 @@ StepResult Director::run() {
         mLooping = false;
         mPending.newPage = true;
         mPending.music = mMusic;
+        mPending.musicLayers = mMusicLayers;
     }
 
     StepResult result = std::exchange(mPending, {});
@@ -416,6 +418,7 @@ Director::Parked Director::takePage() {
         .pending = std::exchange(mPending, {}),
         .chapter = mChapter,
         .music = mMusic,
+        .musicLayers = mMusicLayers,
         .minigameTitle = mMinigameTitle,
         .minigameBy = mMinigameBy,
         .recorded = mPageRecorded,
@@ -432,6 +435,7 @@ void Director::restorePage(Parked page) {
     mPending = std::move(page.pending);
     mChapter = std::move(page.chapter);
     mMusic = std::move(page.music);
+    mMusicLayers = std::move(page.musicLayers);
     mMinigameTitle = std::move(page.minigameTitle);
     mMinigameBy = page.minigameBy;
     mPageRecorded = page.recorded;
@@ -626,6 +630,12 @@ void Director::suspendChoice(std::vector<AString> options, std::vector<AString> 
         // the tic-tac-toe has a page of its own with no text: its choice is that page's first wait, or the history
         // log would have no page (and no Windows 95 card) for it
         if (mChoiceStyle.fullScreen()) recordPageStart();
+        for (const auto& level : mChoiceStyle.musicLayers) {
+            auto it = std::ranges::find(mMusicLayers, level.stem, &StemLevel::stem);
+            if (it == mMusicLayers.end()) mMusicLayers << level;
+            else *it = level;
+            mPending.musicLayers << level;
+        }
         noteShown();
         mWait = Wait::CHOICE;
     };
@@ -699,7 +709,9 @@ AString Director::themed(AStringView id) const {
 void Director::setMusic(AString id, AString origin) {
     recordCue(id.empty() ? Cue::Kind::STOP_MUSIC : Cue::Kind::MUSIC, id, std::move(origin));
     mMusic = id;
+    mMusicLayers.clear();
     mPending.music = std::move(id);
+    mPending.musicLayers.clear();
 }
 
 void Director::playSound(AString id, AString origin) {

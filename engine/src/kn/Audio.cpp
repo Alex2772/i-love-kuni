@@ -28,8 +28,12 @@ constexpr auto STUTTER_WINDOW = 50ms;
 class StutterStream : public ISoundInputStream {
 public:
     StutterStream(AUrl url, bool loop, _<std::atomic_bool> stutter)
-      : mUrl(std::move(url)), mLoop(loop), mStutter(std::move(stutter)), mSource(ISoundInputStream::fromUrl(mUrl)),
-        mFormat(mSource->info()) {
+      : StutterStream(ISoundInputStream::fromUrl(url), std::move(stutter)) {
+        if (loop) mLoopUrl = std::move(url);
+    }
+
+    StutterStream(_<ISoundInputStream> source, _<std::atomic_bool> stutter)
+      : mStutter(std::move(stutter)), mSource(std::move(source)), mFormat(mSource->info()) {
         const size_t frame = size_t(mFormat.channelCount) * aui::audio::bytesPerSample(mFormat.sampleFormat);
         const size_t frames = size_t(mFormat.sampleRate) * size_t(STUTTER_WINDOW.count()) / 1000;
         mHistory.resize(frame * frames);
@@ -42,9 +46,9 @@ public:
         if (mStutter->load(std::memory_order_relaxed)) return replay(out);
         mReplay.clear();
         size_t r = mSource->read(dst, size);
-        if (r == 0 && mLoop) {
+        if (r == 0 && mLoopUrl) {
             // the next round of the track: the resampler never sees the end, the seam is as in the file
-            mSource = ISoundInputStream::fromUrl(mUrl);
+            mSource = ISoundInputStream::fromUrl(*mLoopUrl);
             r = mSource->read(dst, size);
         }
         remember(out.first(r));
@@ -52,8 +56,7 @@ public:
     }
 
 private:
-    AUrl mUrl;
-    bool mLoop;
+    AOptional<AUrl> mLoopUrl;
     _<std::atomic_bool> mStutter;
     _<ISoundInputStream> mSource;
     AAudioFormat mFormat;
@@ -259,19 +262,33 @@ Audio::Audio() {
     connect(mFadeTimer->fired, this, [this] { tick(); });
 }
 
-void Audio::music(const AString& id) {
+void Audio::music(const AString& id, AVector<StemLevel> layers) {
     resume();   // the menu left for wherever plays this
     AString next = id == "stop" ? AString {} : id;
-    if (next == mMusicId) return;
-    if (const auto grid = musicGrid(next); grid && (!grid->stems.empty() || scoreOn())) {
+    const auto grid = musicGrid(next);
+    auto restoreLayers = [&] {
+        // A replay can land earlier in the very same loop. Restore the authored levels without seeking.
+        if (grid) {
+            for (const auto& stem : grid->muted) {
+                if (std::ranges::find(layers, stem, &StemLevel::stem) == layers.end()) layer(stem, 0.f);
+            }
+        }
+        for (const auto& level : layers) layer(level.stem, level.level);
+    };
+    if (next == mMusicId) {
+        restoreLayers();
+        return;
+    }
+    if (grid && grid->quantized && (!grid->stems.empty() || scoreOn())) {
         // layered: only the score mixes its stems (a save loaded in the middle of the talk, a dump); after scored music
         // a piece with a grid comes in on its beat, never cut in anywhere (the boss after the boss)
-        cue(next, { .on = Quantize::BEAT });
+        cue(next, { .on = Quantize::BEAT, .layers = std::move(layers) });
         return;
     }
     mMusicId = next;
     if (mDisabled) return;
     bring(next);
+    restoreLayers();
     // fade fraction; the volume is target * mMusicVolume
     for (auto& t : mTracks) t.target = t.id == next ? 1.f : 0.f;
     mFadeTimer->start();
@@ -298,6 +315,15 @@ void Audio::bring(const AString& id) {
         return std::vector<AString> { id };
     }();
     for (const auto& member : ids) {
+        if (const auto grid = musicGrid(member); grid && !grid->quantized && !grid->stems.empty()) {
+            auto score = _new<ScoreStream>();
+            score->cue(member, {});
+            auto player = IAudioPlayer::fromStream(_new<StutterStream>(score, mStutter));
+            player->setVolume(0);
+            player->play();
+            mTracks.push_back({ .id = member, .player = std::move(player), .score = std::move(score) });
+            continue;
+        }
         if (auto p = open("music", member, true)) {
             p->setVolume(0);
             p->play();
@@ -393,6 +419,10 @@ Audio::Clock::time_point Audio::cue(const AString& id, MusicCue how) {
 }
 
 void Audio::layer(const AString& stem, float level, std::chrono::milliseconds fade, AOptional<Beat> at) {
+    if (const auto track = std::ranges::find(mTracks, mMusicId, &Track::id); track != mTracks.end() && track->score) {
+        track->score->layer(stem, level, fade, at ? at->frame : 0);
+        return;
+    }
     if (mScore) mScore->layer(stem, level, fade, at ? at->frame : 0);
 }
 

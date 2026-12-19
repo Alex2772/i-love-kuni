@@ -87,13 +87,13 @@ Scene<> finale(Ledger& L, const meeting::list::Result& ch2, const meeting::chats
     co_await weekClose(L, ch7);                                       // no card: Wednesday night, Thursday (Yara's 2nd morning, the release)
     // «Не на два дня»: Thursday evening, only back from Moscow: Nika's «только не на два дня» and his answer on the spot
     KN_IF(ch7.visitedNika() && L.bonds.papikBondToNika >= T::nikaMoveTalk) ch7.move = co_await chapterNotTwoDays(L);
-    co_await chapterFriday(L, ch7, ch3, ch5, inv2, ch6);               // 14 «Пятница»: the one party (of the move he says nothing), her chats
+    co_await chapterFriday(L, ch7, ch3, ch5, inv2, ch6);               // 14 «Пятница»: the one party, then Saturday morning
     debugLedger("friday", L);
     // the Saturday after the party, no card: «ну что, приедешь?», both bosses, the ticket for Sunday (only where he asked for two days)
     KN_IF(ch7.thinkingOfMove()) ch7.move = co_await c7Saturday(L, ch7);
     koshatina();
     // She does not die here, whatever her self is: only the crisis kills her (events/Ch7.h skullAfter6)
-    const auto ch8 = co_await chapter8(L, ch5, inv2, ch6, ch7, inv5);   // 15 «Утро»
+    const auto ch8 = co_await chapter8(L, ch3, ch5, inv2, ch6, ch7, inv5);   // 15 «Утро»: Sunday morning on every route
     debugLedger("ch8", L);
     co_await epilogue(L, ch7, ch8, inv5);   // 🐾 / 🍼 / 🪂 Ника / 🪂 Яра
 }

@@ -1,18 +1,39 @@
 // After the credits, only where Kuni lives: a notification from «ИТД» (docs/characters/itd-chan), the unread she left
 // for later in her chats (Chats.cpp). The fox-girl sends it somewhere at night; Kuni blushes, her ears go up, she hides
 // her phone from him and says one line with «~» (the real Kuni's). Nothing is explained: a cliffhanger, nothing explicit.
-// On the canonical 🐾 the stinger opens with a black title card «Через месяц...» (author 2026-11-14: the ИТД frame needed
-// «через месяц после действий игры» before it; then: no art, no panels, just the black page with the caption).
+// On 🐾 the stinger opens with «Через месяц...» and follows the notification inside the mansion.
+#include "story/01_meeting/03_list/Images.h"
 #include "story/05_beforeparty/01_invitation/Parts.h"
+#include "story/05_beforeparty/01_invitation/Screens.h"
+#include "story/06_finale/03_morning/Images.h"
 #include "story/99_endings/credits/Images.h"
 
 using namespace kn;
 
 namespace story {
 
+namespace {
+
+Scene<> pawStinger() {
+    co_await chapter({ .title = "Через месяц..." });
+    page();
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::list::phone_flat, .focus = { 0.5f, 0.25f } });
+    screen(screens::invitation::phone({}, { { "ИТД", {} } }));
+    sound("buzz");
+    co_await sfx("вжжж", Point { 0.81f, 0.2f });
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::morning::m_hand_smile, .focus = { 0.48f, 0.43f } });
+    co_await kuni(Say { .text = "~ это так, ничего интересного~", .at = Point { 0.81f, 0.3f }, .width = 0.25f,
+                        .tailAt = Point { 0.65f, 0.4f } });
+}
+
+}   // namespace
+
 Scene<> stinger(const Ledger& L, EndingId id) {
     stopMusic();   // the cliffhanger is silent: the song of the credits ends with them (the author, 2026-11-21)
-    if (id == EndingId::PAW) co_await chapter({ .title = "Через месяц..." });   // a time-skip card, like «Ночь» / «День»
+    if (id == EndingId::PAW) {
+        co_await pawStinger();
+        co_return;
+    }
     page();
     // her, first: somebody somewhere at night types a message (red neon, the loose white t-shirt, the choker without a bell)
     panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::credits::itd_night, .focus = { 0.5f, 0.45f } });

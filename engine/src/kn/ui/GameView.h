@@ -27,6 +27,7 @@
 #include "kn/ui/render/Shape.h"
 
 namespace kn::layout { struct Fit; }
+namespace kn::ui { class DepthCard; }
 
 /**
  * @brief Renders the story as a manga page: panels with layered art, procedural fx, speech bubbles that appear
@@ -42,6 +43,7 @@ public:
 
     /// Fonts of data/fonts by their file names.
     GameView(AStringView fontFile, AStringView shoutFontFile);
+    ~GameView() override;
 
     /// Shows the current state of the runner page. `newPage` triggers page turn; new bubbles pop in. Takes effect
     /// when the art of the page is decoded: at once if it is loaded already, otherwise a few frames later.
@@ -58,6 +60,7 @@ public:
         mPrevious.reset();
         mTurning = false;
         mBubbleAnims.clear();
+        depthCardInput(false);
     }
 
     /// The lettering picture of an SFX bubble (ImageCache key), if its word has one.
@@ -188,6 +191,7 @@ public:
     void render(ARenderContext ctx) override;
     void onPointerPressed(const APointerPressedEvent& event) override;
     void onPointerMove(glm::vec2 pos, const APointerMoveEvent& event) override;
+    void onMouseLeave() override;
     void onPointerReleased(const APointerReleasedEvent& event) override;
     void onKeyDown(AInput::Key key) override;
     void onKeyUp(AInput::Key key) override;
@@ -250,6 +254,8 @@ private:
     };
     struct PageState {
         kn::Page page;
+        glm::vec2 cardTilt {};
+        bool cardFixedFrame = false;
         std::map<std::pair<size_t, size_t>, BubbleLayout> layouts;   // what is drawn, in the current size
         glm::vec2 layoutForSize {};
         // where the bubbles are, in the reference page (kn::layout::layoutPage): independent of the window size
@@ -456,6 +462,13 @@ private:
     std::vector<ToastState> mToasts;
 
     kn::ImageCache mImages;
+    _<kn::ui::DepthCard> mDepthCard;
+    _<ATimer> mCardMotion;
+    bool mCardHasMotion = false;
+    bool mCardGpuFailed = false;
+    void depthCardInput(bool enabled);
+    void tiltDepthCard(glm::vec2 pos, bool touch);
+    void drawDepthCard(PageState& state, IRenderer& render, const Rect& page);
 
     AFontStyle mSpeechFont, mWhisperFont, mShoutFont, mSfxFont, mTitleFont, mToastFont, mPlaceholderFont;
     kn::layout::BubbleFonts mBubbleFonts;      // on screen
@@ -504,8 +517,8 @@ private:
     /// A photo message of a chat screen: `image` cover-fitted into `box` (screen-local px), rounded corners.
     void drawPhoto(const AString& image, const kn::layout::Box& box, float corner, IRenderer& render);
     void drawScreen(const kn::Screen& s, const kn::ImageCache::Layout& layout, const kn::layout::Fit& fit,
-                    const Rect& panel, IRenderer& render, AOptional<kn::Rect> area = std::nullopt,
-                    AOptional<kn::Quad> corners = std::nullopt);
+                    const Rect& panel, IRenderer& render, kn::Tone tone, AOptional<kn::Rect> area,
+                    AOptional<kn::Quad> corners);
     /// SFX as a hand-lettered picture (data/img/onomatopoeia/<word>_<n>) drawn with MULTIPLY. False: no picture for it.
     bool drawOnomatopoeia(const kn::Bubble& b, const BubbleLayout& l, IRenderer& render, glm::vec2 panelSize);
     void drawBubble(const kn::Panel& p, const kn::Bubble& b, BubbleLayout& l, IRenderer& render, const Rect& r,

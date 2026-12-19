@@ -14,6 +14,8 @@
 #include <AUI/View/AText.h>
 
 #include <algorithm>
+#include <functional>
+#include <limits>
 #include <array>
 #include <cmath>
 #include <numbers>
@@ -41,11 +43,17 @@ constexpr glm::vec2 IDLE_HOP { 0.014f, 0.01f };   // how far aside and up, of hi
 constexpr auto FALL = 650ms;           // the one who came falls from the top this long, onto a bar of the music
 constexpr auto CROUCH = 260ms;         // and stays down on his knees this long
 constexpr auto SETTLE = 700ms;         // then stands, and says his first line after this
-constexpr auto HERO_LINE_READ = 1200ms;   // a line can't be clicked past before this: the fists are still going
-constexpr auto LINE_READ = 450ms;
 constexpr auto BONUS_LINE = 700ms;     // a bonus line comes up, then the bar grows by it
 constexpr auto BONUS_GROW = 1300ms;
-constexpr auto BONUS_HOLD = 1800ms;    // the bar full, the line still up: then the clock starts
+constexpr auto BONUS_READ = 1500ms;    // grown, its line read before the next one comes (one at a time: the author's)
+constexpr auto BONUS_HOLD = 1800ms;    // the bar full, the lines still up: then the clock starts
+constexpr auto BONUS_STEP = BONUS_LINE + BONUS_GROW + BONUS_READ;
+constexpr auto PACE_HOLD = 800ms;      // the clicks on the other side of the pace this long, and the pace stems follow
+constexpr float PACE_KEEP = 0.85f;     // once on pace, he stays on it down to this part of what the foe wants (no flicker)
+constexpr auto PACE_UP = 300ms;        // the epic comes in on a beat, at once
+constexpr auto PACE_DOWN = 1500ms;     // and goes slower
+constexpr auto TAUNT = 2800ms;         // a taunt of the foe is up this long
+constexpr float BALLOON_PAGE = 1.f;    // the arena's balloons are set as on a page this many short sides of the view wide
 constexpr std::array HIT_SOUNDS = { "clicker_hit_1", "clicker_hit_2", "clicker_hit_3" };
 
 const AColor BACKDROP { 0.13f, 0.12f, 0.14f };     // no picture yet
@@ -65,12 +73,15 @@ float ease(float t) { return 1.f - std::pow(1.f - glm::clamp(t, 0.f, 1.f), 3.f);
 
 }   // namespace
 
-ClickerView::ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio, std::function<void(clicks::Outcome)> onDone)
-    : mArgs(std::move(args)), mFontFile(fontFile), mAudio(std::move(audio)), mOnDone(std::move(onDone)), mFight(mArgs.totalStats(), mArgs.damage) {
+ClickerView::ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio, Chrome chrome, std::function<void(clicks::Outcome)> onDone)
+    : mArgs(std::move(args)), mFontFile(fontFile), mAudio(std::move(audio)), mChrome(std::move(chrome)), mOnDone(std::move(onDone)),
+      mFight(mArgs.totalStats(), mArgs.damage) {
     mFont.font = layout::loadFont(fontFile);
     mFont.fontRendering = FontRendering::ANTIALIASING;
     mFont.align = ATextAlign::LEFT;
     mGhost = mFight.hp();
+    mBubbleFonts = layout::BubbleFonts::load(1000.f);
+    std::ranges::sort(mArgs.taunts, std::greater {}, &ClickerTaunt::at);   // in the order the clock comes to them
     mImages.onLoaded = [this] { redraw(); };
     std::set<AString> keys;
     for (const auto& image : { mArgs.background, mArgs.foe, mArgs.hero.image, mArgs.hero.hitLeft, mArgs.hero.hitRight, mArgs.witness.image }) {
@@ -79,17 +90,20 @@ ClickerView::ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio,
     for (const auto& frame : mArgs.swing) {
         if (frame.image) keys.insert(ImageCache::key(AString(frame.image->id), Tone::NONE));
     }
-    if (mArgs.sequel) {
-        for (const auto& image : { mArgs.sequel->foe, mArgs.sequel->landing }) {
-            if (image) keys.insert(ImageCache::key(AString(image->id), Tone::NONE));
-        }
-    }
     mImages.request(keys);
+    // the way out («…а, ну его»): in the middle under him while the fight is on; its click is not a hit
+    mGiveUp = mChrome.button(mArgs.giveUp, [this] { giveUp(); });
+    mGiveUp->setVisibility(Visibility::GONE);
+    addViewCustomLayout(mGiveUp);
     if (mArgs.intro) {
         // the card comes at once, on the music's first beat
         mPhase = Phase::INTRO;
         // after scored music it comes in on its beat (the boss after the boss): the card waits on black for it
-        if (mAudio && !mArgs.music.empty()) mIntroAt = mAudio->cue(mArgs.music, { .on = Quantize::BEAT });
+        if (mAudio && !mArgs.music.empty()) {
+            MusicCue how { .on = Quantize::BEAT, .layers = mArgs.musicLayers };
+            for (const auto& stem : mArgs.paceStems) how.layers << StemLevel { .stem = stem, .level = 0 };   // nobody is on pace yet
+            mIntroAt = mAudio->cue(mArgs.music, how);
+        }
     }
 }
 
@@ -103,11 +117,11 @@ AString ClickerView::phaseName() const {
         case Phase::SWING: return "swing";
         case Phase::SMASH: return "smash";
         case Phase::BLACKOUT: return "blackout";
-        case Phase::AFTER: return "after";
-        case Phase::HERO_LINE: return "hero_line";
-        case Phase::FALL: return "fall";
-        case Phase::TALK: return "talk";
-        case Phase::CHOOSE: return "choose";
+        case Phase::SEQUEL:
+            if (mAnswer) return "choose";
+            if (mLanding && mLanding->settled) return "fall";
+            if (mSpeech && mSpeech->read) return "talk";
+            return "sequel";
         case Phase::FADE_OUT: return "fade_out";
         case Phase::DONE: return "done";
     }
@@ -120,7 +134,7 @@ void ClickerView::setPhase(Phase p) {
     if (mGiveUp && p != Phase::FIGHT) mGiveUp->setVisibility(Visibility::GONE);   // the fight is over: no way out to press
     if (mIntro && p != Phase::INTRO) mIntro->setVisibility(Visibility::GONE);
     for (const auto& b : { mFightButton, mBackDownButton }) {
-        if (b && p != Phase::CHOOSE) b->setVisibility(Visibility::GONE);
+        if (b && p != Phase::SEQUEL) b->setVisibility(Visibility::GONE);
     }
     redraw();
 }
@@ -133,6 +147,41 @@ float ClickerView::cps() {
     // over the whole window, or over the time the fight has been on if it is shorter
     const float window = std::min(secs(CPS_WINDOW), mPhase == Phase::FIGHT ? std::max(0.5f, phaseTime()) : secs(CPS_WINDOW));
     return float(mClicks.size()) / window;
+}
+
+float ClickerView::paceNeeded() const {
+    const float left = timeLeft();
+    if (left <= 0) return std::numeric_limits<float>::infinity();
+    return mFight.hp() / (clicks::meanHit(mArgs.damage) * left);
+}
+
+AOptional<AString> ClickerView::taunt() const {
+    if (!mSaid || mPhase != Phase::FIGHT) return std::nullopt;
+    if ((mPausedAt ? *mPausedAt : Clock::now()) - mSaid->since >= TAUNT) return std::nullopt;
+    return mSaid->text;
+}
+
+void ClickerView::pace() {
+    if (mPhase != Phase::FIGHT || mPausedAt) return;
+    const bool on = cps() >= paceNeeded() * (mOnPace ? PACE_KEEP : 1.f);
+    if (on == mOnPace) {
+        mPaceTurn.reset();
+    } else if (!mPaceTurn) {
+        mPaceTurn = Clock::now();
+    } else if (Clock::now() - *mPaceTurn >= PACE_HOLD) {
+        mOnPace = on;
+        mPaceTurn.reset();
+        if (mAudio && !mArgs.paceStems.empty()) {
+            const auto beat = mAudio->nextBeat(Quantize::BEAT);
+            for (const auto& stem : mArgs.paceStems) mAudio->layer(stem, on ? 1.f : 0.f, on ? PACE_UP : PACE_DOWN, beat);
+        }
+    }
+    // the clock came to a taunt: the line of the pace he is at
+    const float left = timeLeft();
+    while (mTaunt < mArgs.taunts.size() && left <= mArgs.taunts[mTaunt].at) {
+        const auto& t = mArgs.taunts[mTaunt++];
+        mSaid = Said { .text = mOnPace ? t.winning : t.losing, .since = Clock::now() };
+    }
 }
 
 float ClickerView::timeLeft() const {
@@ -174,8 +223,12 @@ void ClickerView::setPaused(bool paused) {
     mLastTick += away;
     mIntroAt += away;
     mStance += away;
-    mLandAt += away;
+    if (mLanding) mLanding->at += away;
+    if (mSpeech) mSpeech->since += away;
     if (mLastHit) *mLastHit += away;
+    if (mPaceTurn) *mPaceTurn += away;
+    if (mSaid) mSaid->since += away;
+    if (mBalloon) mBalloon->since += away;
     for (auto& p : mPopups) p.since += away;
     for (auto& b : mBursts) b.since += away;
     redraw();
@@ -196,78 +249,32 @@ void ClickerView::strike(glm::vec2 at, Hand hand) {
     if (mAudio) mAudio->sound(hit.crit ? "clicker_crit" : HIT_SOUNDS[size_t(dice() * float(std::size(HIT_SOUNDS))) % std::size(HIT_SOUNDS)]);
     if (mFight.down()) {
         if (mAudio) mAudio->sound("clicker_down");
-        mOutcome = clicks::Outcome::WON;
-        endMusic();
-        setPhase(Phase::DOWN);
+        knockedDown();
     }
     redraw();
 }
 
-void ClickerView::endMusic() {
-    if (!mAudio || mArgs.music.empty()) return;
-    const auto grid = musicGrid(mArgs.music);
-    if (!grid || !grid->end) return;   // a fight music with no end hit plays on, the story moves on from it
-    // the end hit on the next beat; the sequel's music comes in there, silent, its grid going from that beat on
-    MusicCue how { .on = Quantize::BEAT, .endHit = true };
+void ClickerView::knockedDown() {
+    mOutcome = clicks::Outcome::WON;
+    setPhase(Phase::DOWN);
     if (!mArgs.sequel) {
-        mAudio->cue({}, how);
+        endMusic({});
         return;
     }
-    if (const auto talk = musicGrid(mArgs.sequel->music)) {
-        for (const auto& stem : talk->stems) how.layers << StemLevel { .stem = stem, .level = 0 };
-    }
-    mAudio->cue(mArgs.sequel->music, how);
+    // the story's coroutine from here on, on the arena: it runs up to its first co_await right now
+    mSequel = mArgs.sequel(*this);
+    mSequel->onValue([this](clicks::Outcome outcome) { sequelEnded(outcome); });   // dropped with the view: never called then
+    mSequel->onException([this](const AException& e) {
+        ALogger::err("ClickerView") << "the sequel failed: " << e;
+        sequelEnded(clicks::Outcome::BACK_DOWN);
+    });
 }
 
-void ClickerView::layers(const AVector<StemLevel>& layers, std::chrono::milliseconds fade) {
-    if (!mAudio || layers.empty()) return;
-    const auto beat = mAudio->nextBeat(Quantize::BEAT);
-    for (const auto& l : layers) mAudio->layer(l.stem, l.level, fade, beat);
-}
-
-void ClickerView::setSequelButtons(_<AView> fight, _<AView> backDown) {
-    for (const auto& b : { mFightButton, mBackDownButton }) {
-        if (b) removeView(b);
-    }
-    mFightButton = std::move(fight);
-    mBackDownButton = std::move(backDown);
-    for (const auto& b : { mFightButton, mBackDownButton }) {
-        b->setVisibility(Visibility::GONE);
-        addViewCustomLayout(b);
-    }
-}
-
-void ClickerView::advance() {
-    if (mPausedAt) return;
-    if (mPhase == Phase::HERO_LINE && phaseTime() >= secs(HERO_LINE_READ)) {
-        land();
-        return;
-    }
-    if (mPhase != Phase::TALK || phaseTime() < secs(LINE_READ)) return;
-    if (mLine + 1 >= mArgs.sequel->lines.size()) {
-        setPhase(Phase::CHOOSE);
-        return;
-    }
-    ++mLine;
-    layers(mArgs.sequel->lines[mLine].layers, 1500ms);
-    setPhase(Phase::TALK);
-}
-
-void ClickerView::land() {
-    // he lands on the next bar he can fall onto: the drums and the riff come in with him
-    const auto beat = mAudio ? mAudio->nextBeat(Quantize::BAR, FALL) : Audio::Beat { .heard = Clock::now() + FALL };
-    mLandAt = beat.heard;
-    mLanded = false;
-    if (mAudio) {
-        for (const auto& l : mArgs.sequel->landLayers) mAudio->layer(l.stem, l.level, 30ms, beat);
-    }
-    setPhase(Phase::FALL);
-}
-
-void ClickerView::answer(bool fight) {
-    if (mPhase != Phase::CHOOSE) return;
-    mOutcome = fight ? clicks::Outcome::FIGHT_ON : clicks::Outcome::BACK_DOWN;
-    if (!fight) {
+void ClickerView::sequelEnded(clicks::Outcome outcome) {
+    mOutcome = outcome;
+    mSpeech.reset();
+    mAnswer.reset();
+    if (outcome != clicks::Outcome::FIGHT_ON) {
         setPhase(Phase::FADE_OUT);
         return;
     }
@@ -277,11 +284,100 @@ void ClickerView::answer(bool fight) {
     done();
 }
 
-void ClickerView::setGiveUpButton(_<AView> button) {
-    if (mGiveUp) removeView(mGiveUp);
-    mGiveUp = std::move(button);
-    mGiveUp->setVisibility(Visibility::GONE);
-    addViewCustomLayout(mGiveUp);
+void ClickerView::endMusic(AStringView next) {
+    if (!mAudio || mArgs.music.empty() || std::exchange(mFightMusicEnded, true)) return;
+    const auto grid = musicGrid(mArgs.music);
+    if (!grid || !grid->end) return;   // a fight music with no end hit plays on, the story moves on from it
+    // the end hit on the next bar; `next` comes in there, silent, its grid going from that beat on
+    MusicCue how { .on = Quantize::BAR, .endHit = true };   // on a downbeat: the bar it was in played out
+    if (const auto talk = musicGrid(next)) {
+        for (const auto& stem : talk->stems) how.layers << StemLevel { .stem = stem, .level = 0 };
+    }
+    mAudio->cue(AString(next), how);
+}
+
+void ClickerView::music(AStringView id) {
+    if (!mFightMusicEnded) {
+        endMusic(id);
+        return;
+    }
+    if (!mAudio) return;
+    // later in the sequel: on the beat, its stems off as well
+    MusicCue how { .on = Quantize::BEAT };
+    if (const auto grid = musicGrid(id)) {
+        for (const auto& stem : grid->stems) how.layers << StemLevel { .stem = stem, .level = 0 };
+    }
+    mAudio->cue(AString(id), how);
+}
+
+void ClickerView::layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) {
+    if (!mAudio || levels.empty()) return;
+    const auto beat = mAudio->nextBeat(Quantize::BEAT);
+    for (const auto& l : levels) mAudio->layer(l.stem, l.level, fade, beat);
+}
+
+AFuture<> ClickerView::say(ClickerLine line) {
+    line.text = mChrome.shown(line.text);
+    layers(line.layers, line.fade);
+    return AFuture<>::create([&](AFuture<>::Resolver read) {
+        mSpeech = Speech { .line = std::move(line), .since = Clock::now(), .read = std::move(read) };
+        redraw();
+    });
+}
+
+AFuture<> ClickerView::land(ClickerLanding who) {
+    mSpeech.reset();   // the line before him is over
+    std::set<AString> keys;
+    for (const auto& image : { who.foe, who.landing }) {
+        if (image) keys.insert(ImageCache::key(AString(image->id), Tone::NONE));
+    }
+    mImages.request(keys);
+    // he lands on the next bar he can fall onto, his layers with him
+    const auto beat = mAudio ? mAudio->nextBeat(Quantize::BAR, FALL) : Audio::Beat { .heard = Clock::now() + FALL };
+    if (mAudio) {
+        for (const auto& l : who.layers) mAudio->layer(l.stem, l.level, 30ms, beat);
+    }
+    return AFuture<>::create([&](AFuture<>::Resolver settled) {
+        mLanding = Landing { .who = std::move(who), .at = beat.heard, .settled = std::move(settled) };
+        redraw();
+    });
+}
+
+AFuture<clicks::Outcome> ClickerView::choose(ClickerAnswers answers) {
+    for (const auto& b : { mFightButton, mBackDownButton }) {
+        if (b) removeView(b);
+    }
+    mFightButton = mChrome.button(mChrome.shown(answers.fight), [this] { answer(true); });
+    mBackDownButton = mChrome.button(mChrome.shown(answers.backDown), [this] { answer(false); });
+    for (const auto& b : { mFightButton, mBackDownButton }) {
+        b->setVisibility(Visibility::GONE);
+        addViewCustomLayout(b);
+    }
+    return AFuture<clicks::Outcome>::create([&](AFuture<clicks::Outcome>::Resolver answer) {
+        mAnswer = std::move(answer);
+        redraw();
+    });
+}
+
+void ClickerView::advance() {
+    if (mPausedAt || !mSpeech || !mSpeech->read || Clock::now() - mSpeech->since < mSpeech->line.read) return;
+    // the line stays up until the next one, the landing or the end
+    std::exchange(mSpeech->read, {})->supplyValue();
+}
+
+void ClickerView::answer(bool fight) {
+    if (!mAnswer || mPausedAt) return;
+    std::exchange(mAnswer, {})->supplyValue(fight ? clicks::Outcome::FIGHT_ON : clicks::Outcome::BACK_DOWN);
+}
+
+void ClickerView::tickLanding() {
+    if (!mLanding) return;
+    const auto now = Clock::now();
+    if (!mLanding->landed && now >= mLanding->at) {
+        mLanding->landed = true;
+        if (mAudio) mAudio->sound("clicker_smash");
+    }
+    if (mLanding->settled && mLanding->landed && now - mLanding->at >= CROUCH + SETTLE) std::exchange(mLanding->settled, {})->supplyValue();
 }
 
 void ClickerView::placeGiveUp(ARenderContext ctx) {
@@ -312,8 +408,7 @@ void ClickerView::finish(clicks::Outcome outcome) {
     }
     if (!open()) return;
     mFight.knockOut();
-    mOutcome = clicks::Outcome::WON;
-    setPhase(Phase::DOWN);
+    knockedDown();
 }
 
 void ClickerView::timeOut() {
@@ -492,15 +587,24 @@ void ClickerView::drawHero(IRenderer& render, const Geometry& g) {
     image(render, punching ? punch : mArgs.hero.image, pos, g.heroSize);
 }
 
+namespace {
+/// BONUS: the last of `n` bonuses grown and read, then the hold.
+float bonusesTime(size_t n) { return float(n - 1) * secs(BONUS_STEP) + secs(BONUS_LINE + BONUS_GROW + BONUS_HOLD); }
+}   // namespace
+
 void ClickerView::begin() { setPhase(mArgs.hpBonuses.empty() ? Phase::FIGHT : Phase::BONUS); }
 
 ClickerView::BarHp ClickerView::barHp() const {
     if (mPhase > Phase::BONUS) return { mFight.hp(), mFight.maxHp() };
-    // the base first; in BONUS each bonus grows in after its line came up
-    const float grown = mPhase == Phase::BONUS ? ease((phaseTime() - secs(BONUS_LINE)) / secs(BONUS_GROW)) : 0.f;
-    float bonus = 0;
-    for (const auto& b : mArgs.hpBonuses) bonus += b.hp;
-    const float hp = std::round(mArgs.stats.hp + bonus * grown);   // whole: the two numbers over the bar agree
+    // the base first; in BONUS the bonuses one by one, each grows in after its line came up
+    float hp = mArgs.stats.hp;
+    if (mPhase == Phase::BONUS) {
+        for (size_t k = 0; k < mArgs.hpBonuses.size(); ++k) {
+            const float from = float(k) * secs(BONUS_STEP) + secs(BONUS_LINE);
+            hp += mArgs.hpBonuses[k].hp * ease((phaseTime() - from) / secs(BONUS_GROW));
+        }
+    }
+    hp = std::round(hp);   // whole: the two numbers over the bar agree
     return { hp, hp };
 }
 
@@ -535,18 +639,23 @@ void ClickerView::drawBar(IRenderer& render, const Geometry& g) {
 void ClickerView::drawBonuses(IRenderer& render) {
     // under the clock, where the hint comes later: what the bonus is made of, said plainly, then the bar grows by it
     const float u = std::min(getSize().x, getSize().y);
-    const float t = std::min(1.f, phaseTime() / secs(BONUS_LINE));
     const float size = u * 0.036f;
     glm::vec2 at = mGeometry.barPos + glm::vec2(mGeometry.barSize.x * 0.5f, mGeometry.barSize.y * 3.9f);
-    AColor ink = BONUS_INK;
-    ink.a = t;
-    const float pop = size * draw::easeOutBack(t);
-    // two lines, so a phone held upright fits them: what it is, then what it is made of
-    text(render, at, "{}:"_format(tr("бонус к здоровью босса")), pop, ink, true, AColor(0, 0, 0, 0.9f * t));
-    for (const auto& b : mArgs.hpBonuses) {
+    // each line pops up in its own step, the title with the first
+    const auto line = [&](AStringView s, size_t k) {
+        const float t = glm::clamp((phaseTime() - float(k) * secs(BONUS_STEP)) / secs(BONUS_LINE), 0.f, 1.f);
+        if (t <= 0) return;
+        AColor ink = BONUS_INK;
+        ink.a = t;
+        text(render, at, s, size * draw::easeOutBack(t), ink, true, AColor(0, 0, 0, 0.9f * t));
+    };
+    // two lines at least, so a phone held upright fits them: what it is, then what it is made of
+    line("{}:"_format(tr("бонус к здоровью босса")), 0);
+    for (size_t k = 0; k < mArgs.hpBonuses.size(); ++k) {
+        const auto& b = mArgs.hpBonuses[k];
         at.y += size * 1.35f;
-        text(render, at, "{} ({}/{}): +{} {}"_format(b.label, b.current, b.max, int(std::lround(b.hp)), tr("ХП")), pop, ink, true,
-             AColor(0, 0, 0, 0.9f * t));
+        const AString what = b.max > 0 ? "{} ({}/{})"_format(b.label, b.current, b.max) : b.label;   // a deed has no scale
+        line("{}: +{} {}"_format(what, int(std::lround(b.hp)), tr("ХП")), k);
     }
 }
 
@@ -692,6 +801,7 @@ void ClickerView::drawScene(IRenderer& render, const Geometry& g, bool live) {
     if (live) drawEffects(render);
     drawHud(render);
     if (sequel) drawSequelText(render, g);
+    else drawTaunt(render, g);
     if (mPhase == Phase::DOWN) {
         const float t = phaseTime() / secs(DOWN);
         const float pop = draw::easeOutBack(std::min(1.f, t * 3.f));
@@ -717,21 +827,22 @@ float ClickerView::rewardShown() const {
 
 std::pair<glm::vec2, glm::vec2> ClickerView::sequelFoeBox(IRenderer& render) {
     const glm::vec2 view = getSize();
-    const glm::vec2 image = imageSize(render, mArgs.sequel->foe, { 2.f, 3.f });
+    const glm::vec2 image = imageSize(render, mLanding ? mLanding->who.foe : Ref<Image> {}, { 2.f, 3.f });
     const float h = std::min(view.y * 0.8f, view.x * 0.9f * image.y / image.x);
     const glm::vec2 size { h * image.x / image.y, h };
     return { { (view.x - size.x) * 0.5f, view.y * 0.965f - h }, size };
 }
 
 void ClickerView::drawSequelFoe(IRenderer& render, const Geometry& g) {
-    if (mPhase < Phase::FALL) return;   // the arena is empty
+    if (!mLanding) return;   // the arena is empty
     const auto [stand, size] = sequelFoeBox(render);
     const auto now = mPausedAt ? *mPausedAt : Clock::now();
-    const float toLand = secs(mLandAt - now);
+    const float toLand = secs(mLanding->at - now);
     if (toLand > secs(FALL)) return;   // not yet: he lands on the bar
     const bool air = toLand > 0;
     const bool crouch = !air && -toLand < secs(CROUCH);
-    const auto& picture = air || crouch ? (mArgs.sequel->landing ? mArgs.sequel->landing : mArgs.sequel->foe) : mArgs.sequel->foe;
+    const auto& who = mLanding->who;
+    const auto& picture = (air || crouch) && who.landing ? who.landing : who.foe;
     const glm::vec2 pictureSize = [&] {
         const glm::vec2 p = imageSize(render, picture, size);
         return glm::vec2(size.y * p.x / p.y, size.y);
@@ -758,54 +869,68 @@ void ClickerView::drawSequelFoe(IRenderer& render, const Geometry& g) {
 void ClickerView::speech(IRenderer& render, glm::vec2 at, glm::vec2 tip, AStringView s) {
     const glm::vec2 view = getSize();
     const float u = std::min(view.x, view.y);
-    mFont.size = unsigned(std::max(10.f, u * 0.042f));
-    const auto lines = draw::wrap(AString(s), mFont, u * 0.42f);
-    float w = 0;
-    for (const auto& l : lines) w = std::max(w, draw::textWidth(mFont, l));
-    const float lineH = float(mFont.size) * 1.2f;
-    const glm::vec2 box { w, lineH * float(lines.size()) };
-    const glm::vec2 r = box * 0.5f * 1.32f + u * 0.02f;   // an oval round the lines
-    at = glm::clamp(at, r + u * 0.02f, view - r - u * 0.02f);
-    const glm::vec2 dir = glm::normalize(tip - at + glm::vec2(0.001f));
-    const glm::vec2 side { -dir.y, dir.x };
-    const glm::vec2 root = at + dir * glm::min(r.x, r.y) * 0.7f;
-    const float stroke = std::max(2.f, u * 0.004f);
-    const float base = u * 0.025f;
-    draw::fillTriangle(render, ASolidBrush { AColor::BLACK }, root + side * (base + stroke), root - side * (base + stroke), tip + dir * stroke);
-    draw::fillEllipse(render, ASolidBrush { AColor::BLACK }, at, r + stroke);
-    draw::fillEllipse(render, ASolidBrush { AColor::WHITE }, at, r);
-    draw::fillTriangle(render, ASolidBrush { AColor::WHITE }, root + side * base, root - side * base, tip);
-    float y = at.y - box.y * 0.5f;
-    for (const auto& l : lines) {
-        text(render, { at.x, y }, l, float(mFont.size), AColor(0.05f, 0.05f, 0.05f), true);
-        y += lineH;
+    if (!mBalloon || mBalloon->text != s || mBalloon->unit != u) {
+        // set as a page sets its boxes: the same fonts, the narrow column, the line breaks (kn::layout::measureBubble)
+        const kn::Bubble bubble { .text = AString(s) };
+        mBubbleFonts.scale(u * BALLOON_PAGE);
+        const auto set = layout::measureBubble(bubble, mBubbleFonts, u, u * BALLOON_PAGE);
+        Balloon b {
+            .text = bubble.text,
+            .unit = u,
+            .size = set.size,
+            .widths = set.widths,
+            .lineHeight = set.lineHeight,
+            .since = mBalloon && mBalloon->text == s ? mBalloon->since : Clock::now(),   // a resize does not pop it again
+        };
+        for (const auto& line : set.lines) b.lines.push_back(render.prerenderString({ 0, 0 }, line, mBubbleFonts.speech));
+        mBalloon = std::move(b);
     }
+    auto& b = *mBalloon;
+    const glm::vec2 half = b.size * 0.5f;
+    const glm::vec2 margin(u * 0.02f);
+    const glm::vec2 center = glm::clamp(at, half + margin, glm::max(half + margin, view - half - margin));
+    const glm::vec2 tailTo = tip - center;
+    // the outline again only when the tail turned visibly (the one who talks sways from foot to foot)
+    if (!b.shape.texture || glm::distance(tailTo, b.tailTo) > u * 0.02f) {
+        b.tailTo = tailTo;
+        b.shape = draw::balloon(render, kn::Bubble { .text = b.text }, float(mBubbleFonts.speech.size), half, tailTo);
+    }
+    RenderHints::PushState state(render);
+    draw::popIn(render, center, b.size, std::min(1.f, since(b.since) / secs(draw::BUBBLE_DURATION)));
+    draw::drawShape(render, b.shape);
+    draw::bubbleText(render, BubbleKind::SPEECH,
+                     { .lines = b.lines, .widths = b.widths, .lineHeight = b.lineHeight, .font = mBubbleFonts.speech, .size = b.size });
+}
+
+void ClickerView::foeSays(IRenderer& render, glm::vec2 pos, glm::vec2 size, AStringView s) {
+    // up to the left of his head, clear of the fist that holds the bat over his shoulder (mangaka §3: not on the gesture)
+    const glm::vec2 head = pos + size * glm::vec2(0.42f, 0.12f);
+    speech(render, { pos.x - size.x * 0.16f, pos.y + size.y * 0.04f }, head, s);
+}
+
+void ClickerView::drawTaunt(IRenderer& render, const Geometry& g) {
+    const auto said = taunt();
+    if (!said) return;
+    foeSays(render, g.foePos, g.foeSize, *said);
 }
 
 void ClickerView::drawSequelText(IRenderer& render, const Geometry& g) {
-    const auto& sq = *mArgs.sequel;
-    // the hero from behind: his bubble up to the right of his head
-    const glm::vec2 heroHead = g.heroPos + g.heroSize * glm::vec2(0.5f, 0.1f);
-    const glm::vec2 heroAt = g.heroPos + g.heroSize * glm::vec2(1.05f, -0.05f);
-    if (mPhase == Phase::HERO_LINE) {
-        speech(render, heroAt, heroHead, sq.heroLine);
-        return;
-    }
-    if (mPhase != Phase::TALK && mPhase != Phase::CHOOSE) return;
-    const auto& line = sq.lines[mPhase == Phase::CHOOSE ? sq.lines.size() - 1 : mLine];
+    if (!mSpeech || mPhase != Phase::SEQUEL) return;
+    const auto& line = mSpeech->line;
     if (line.who == ClickerLine::Who::HERO) {
+        // the hero from behind: his bubble up to the right of his head
+        const glm::vec2 heroHead = g.heroPos + g.heroSize * glm::vec2(0.5f, 0.1f);
+        const glm::vec2 heroAt = g.heroPos + g.heroSize * glm::vec2(1.05f, -0.05f);
         speech(render, heroAt, heroHead, line.text);
         return;
     }
-    // the foe's to the left of his head
     const auto [pos, size] = sequelFoeBox(render);
-    const glm::vec2 head = pos + size * glm::vec2(0.42f, 0.12f);
-    speech(render, { pos.x - size.x * 0.05f, pos.y + size.y * 0.08f }, head, line.text);
+    foeSays(render, pos, size, line.text);
 }
 
 void ClickerView::placeSequelButtons(ARenderContext ctx) {
     if (!mFightButton || !mBackDownButton) return;
-    const bool shown = mPhase == Phase::CHOOSE && !mPausedAt;
+    const bool shown = mAnswer && mPhase == Phase::SEQUEL && !mPausedAt;
     for (const auto& b : { mFightButton, mBackDownButton }) b->setVisibility(shown ? Visibility::VISIBLE : Visibility::GONE);
     if (!shown) return;
     // one over the other in the middle low, the fight first
@@ -862,22 +987,9 @@ void ClickerView::render(ARenderContext ctx) {
         return;
     }
     if (mPhase == Phase::FADE_IN && phaseTime() >= fade * 2.f) begin();
-    if (mPhase == Phase::BONUS && phaseTime() >= secs(BONUS_LINE + BONUS_GROW + BONUS_HOLD)) setPhase(Phase::FIGHT);
-    if (mPhase == Phase::DOWN && phaseTime() >= secs(DOWN)) setPhase(mArgs.sequel ? Phase::AFTER : Phase::FADE_OUT);
-    if (mPhase == Phase::AFTER && phaseTime() >= secs(mArgs.sequel->pause)) {
-        // «why do I hear boss music?»: and it comes in with it
-        layers(mArgs.sequel->heroLayers, 2500ms);
-        setPhase(Phase::HERO_LINE);
-    }
-    if (mPhase == Phase::FALL && !mLanded && Clock::now() >= mLandAt) {
-        mLanded = true;
-        if (mAudio) mAudio->sound("clicker_smash");
-    }
-    if (mPhase == Phase::FALL && mLanded && Clock::now() - mLandAt >= CROUCH + SETTLE) {
-        mLine = 0;
-        if (!mArgs.sequel->lines.empty()) layers(mArgs.sequel->lines[0].layers, 1500ms);
-        setPhase(mArgs.sequel->lines.empty() ? Phase::CHOOSE : Phase::TALK);
-    }
+    if (mPhase == Phase::BONUS && phaseTime() >= bonusesTime(mArgs.hpBonuses.size())) setPhase(Phase::FIGHT);
+    if (mPhase == Phase::DOWN && phaseTime() >= secs(DOWN)) setPhase(mSequel ? Phase::SEQUEL : Phase::FADE_OUT);
+    tickLanding();
     if (mPhase == Phase::FIGHT && phaseTime() >= mArgs.timeLimit) timeOut();
     if (mPhase == Phase::SWING) {
         std::chrono::milliseconds total {};
@@ -903,6 +1015,7 @@ void ClickerView::render(ARenderContext ctx) {
     }
 
     tick();
+    pace();
     mGeometry = geometry(render);
     {
         RenderHints::PushState s(render);
@@ -911,9 +1024,9 @@ void ClickerView::render(ARenderContext ctx) {
             const float k = 1.f - glm::clamp(phaseTime() / secs(SMASH), 0.f, 1.f);
             render.translate(glm::vec2(dice() - 0.5f, dice() - 0.5f) * std::min(view.x, view.y) * 0.08f * k);
         }
-        if (mPhase == Phase::FALL && mLanded) {
+        if (mLanding && mLanding->landed) {
             // the floor shakes under the one who landed
-            const float k = 1.f - glm::clamp(secs(Clock::now() - mLandAt) / 0.4f, 0.f, 1.f);
+            const float k = 1.f - glm::clamp(secs(Clock::now() - mLanding->at) / 0.4f, 0.f, 1.f);
             render.translate(glm::vec2(0, dice() - 0.5f) * std::min(view.x, view.y) * 0.05f * k);
         }
         drawScene(render, mGeometry, true);

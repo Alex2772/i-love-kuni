@@ -60,7 +60,7 @@ std::string problem(const kn::Screen& s) {
         }
     }
     if (s.kind != kn::ScreenKind::TERMINAL && s.kind != kn::ScreenKind::EDITOR) return {};
-    if (s.title == "заметки") return {};   // his notes app: «Ника: аватарка у меня кот…» is a note about her, not her chat
+    if (s.title == "заметки") return {};   // his notes app: «Ника: спросила, я ли на аве» is a note about her, not her chat
     bool file = s.title == "persona.md", repl = false;
     for (size_t i = 0; i < s.lines.size(); ++i) {
         const auto line = s.lines[i].toStdString();

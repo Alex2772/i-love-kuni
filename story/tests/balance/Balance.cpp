@@ -270,10 +270,9 @@ AVector<Option> fightOptions(const kn::ClickerArgs& clicker, bool beatable) {
     const auto name = "⚔ " + clicker.name + ": ";
     if (!beatable) return { { name + "не успел, сбит с ног", uint32_t(Outcome::GAVE_UP) } };
     const Option giveUp { name + "«" + clicker.giveUp + "»", uint32_t(Outcome::GAVE_UP) };
-    if (const auto& sequel = clicker.sequel) {
-        return { { name + "победа → «" + sequel->fight + "»", uint32_t(Outcome::FIGHT_ON) },
-                 { name + "победа → «" + sequel->backDown + "»", uint32_t(Outcome::BACK_DOWN) },
-                 giveUp };
+    if (clicker.sequel) {
+        // the sequel's buttons are in its coroutine, not in the args: named by what they choose
+        return { { name + "победа → в бой", uint32_t(Outcome::FIGHT_ON) }, { name + "победа → отступил", uint32_t(Outcome::BACK_DOWN) }, giveUp };
     }
     return { { name + "победа", uint32_t(Outcome::WON) }, giveUp };
 }

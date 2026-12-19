@@ -3,6 +3,7 @@
 #include <AUI/ASS/ASS.h>
 #include <AUI/Image/AImage.h>
 #include <AUI/Logging/ALogger.h>
+#include <AUI/Platform/AInput.h>
 #include <AUI/Platform/AProcess.h>
 #include <AUI/Platform/AWindow.h>
 #include <AUI/Util/AImageDrawable.h>
@@ -72,7 +73,14 @@ AFuture<ToolRun> runArtTool(AStringVector args) {
     };
 }
 
-_<AView> picture(const APath& path, glm::vec2 box, std::function<void(_<IDrawable>)> open) {
+namespace {
+
+/// Ctrl held (Cmd on Apple), as a click on a picture reads it.
+bool ctrlDown() { return AInput::isKeyDown(AInput::CMD_CTRL) || AInput::isKeyDown(AInput::RCMD_CTRL); }
+
+}   // namespace
+
+_<AView> picture(const APath& path, glm::vec2 box, std::function<void(_<IDrawable>)> open, std::function<void()> edit) {
     auto image = path.isRegularFileExists() ? AImage::fromFile(path) : nullptr;
     if (!image) return Label { "нет файла" } AUI_OVERRIDE_STYLE { TextColor { AColor(0.5f, 0.5f, 0.5f) } };
     const glm::vec2 size(image->width(), image->height());
@@ -82,7 +90,10 @@ _<AView> picture(const APath& path, glm::vec2 box, std::function<void(_<IDrawabl
         FixedSize { AMetric(fit.x, AMetric::T_DP), AMetric(fit.y, AMetric::T_DP) },
         ACursor::POINTER,
     };
-    AObject::connect(view->clicked, view, [open = std::move(open), drawable] { open(drawable); });
+    AObject::connect(view->clicked, view, [open = std::move(open), edit = std::move(edit), drawable] {
+        if (ctrlDown() && edit) return edit();
+        open(drawable);
+    });
     return view;
 }
 
@@ -151,7 +162,9 @@ using namespace redraw;
 /// «Полная перерисовка»: the entry's gen, refs and prompt in fields, drawn anew from what is typed.
 class FullRedrawTab : public RedrawTab {
 public:
-    explicit FullRedrawTab(const RedrawDialog::Args& args) : mArgs(args) {
+    /// `editInput`: Ctrl+click on a picture it is drawn from opens the window of that picture (RedrawDialog::editInput).
+    FullRedrawTab(const RedrawDialog::Args& args, std::function<void(AString id)> editInput)
+          : mArgs(args), mEditInput(std::move(editInput)) {
         mDocShort = mArgs.id.substr(0, mArgs.id.rfind('/'));
         mPrompt->setMaxTextLength(std::numeric_limits<size_t>::max());   // AUI caps it at 512, and prompts are longer
         mStatus->setVisibility(Visibility::GONE);
@@ -196,14 +209,8 @@ public:
         mRefs->setText(entry["refs"].asString());
         mPrompt->setText(entry["prompt"].asString());
         mBefore->setContents(Vertical { picture(APath(entry["path"].asString()), PICTURE, showFull(mArgs.id)) });
-        mInputs->removeAllViews();
-        for (const auto& input : entry["inputs"].asArray()) {
-            const auto name = input["name"].asString();
-            mInputs->addView(Vertical {
-                picture(APath(input["path"].asString()), THUMB, showFull(name)),
-                caption(name.substr(name.rfind('/') + 1)),
-            } AUI_OVERRIDE_STYLE { LayoutSpacing { 4_dp } });
-        }
+        mInputList = entry["inputs"].asArray();
+        showInputs();
         if (const auto frozen = entry["frozen"].asString(); !frozen.empty()) {
             mFrozen = true;
             setStatus(*mStatus, "frozen: " + frozen + " (поправить можно во вкладке «Быстрая правка»)", true);
@@ -221,13 +228,17 @@ public:
         updateButtons();
     }
 
+    void inputClosed() override { showInputs(); }   // that window may have replaced its picture
+
 private:
     const RedrawDialog::Args& mArgs;   // the window's, it outlives its tabs
+    std::function<void(AString id)> mEditInput;   // the window's too (RedrawDialog::editInput)
     _<GenEditor> mGen;
     _<ATextField> mRefs = _new<ATextField>();
     _<ATextArea> mPrompt = _new<ATextArea>();
     // spinners until generate.py --entry answers (RedrawDialog::load)
     _<AViewContainer> mInputs = Horizontal { _new<ASpinnerV2>() } AUI_OVERRIDE_STYLE { LayoutSpacing { 4_dp } };
+    AJson::Array mInputList;   // the entry's `inputs`, the pictures it is drawn from: shown anew once one is replaced
     _<AViewContainer> mBefore = Vertical { _new<ASpinnerV2>() };
     _<AViewContainer> mAfter = Vertical {};
     _<ALabel> mStatus = Label {};
@@ -242,6 +253,23 @@ private:
     /// The fields as generate.py takes them instead of the doc's, then `what` and the id.
     AStringVector toolArgs(AString what) const {
         return { "--gen", mGen->text(), "--refs", mRefs->text(), "--prompt", mPrompt->text(), std::move(what), mArgs.id };
+    }
+
+    /// The thumbnails of the pictures it is drawn from. Ctrl+click: the window of one that is an entry of docs/art.
+    void showInputs() {
+        mInputs->removeAllViews();
+        for (const auto& input : mInputList) {
+            const auto name = input["name"].asString();
+            // a file reference (docs/characters, docs/locations) has no entry to edit
+            std::function<void()> edit = [this, name] {
+                setStatus(*mStatus, "{}: файл-референс без записи в docs/art, перерисовать его из игры нельзя"_format(name), true);
+            };
+            if (input["entry"].asBool()) edit = [this, name] { mEditInput(name); };
+            mInputs->addView(Vertical {
+                picture(APath(input["path"].asString()), THUMB, showFull(name), std::move(edit)),
+                caption(name.substr(name.rfind('/') + 1)),
+            } AUI_OVERRIDE_STYLE { LayoutSpacing { 4_dp } });
+        }
     }
 
     AFuture<> redraw() {
@@ -311,41 +339,61 @@ private:
 // ------------------------------------------------------------------------------------------------------ the window
 
 RedrawDialog::RedrawDialog(Args args) : mArgs(std::move(args)) {
-    auto full = _new<FullRedrawTab>(mArgs);
+    auto full = _new<FullRedrawTab>(mArgs, [this](AString id) { editInput(std::move(id)); });
     auto quick = _new<QuickEditTab>(mArgs);
     auto tabs = _new<ATabView>();
     tabs->addTab(full, "Полная перерисовка");
     tabs->addTab(quick, "Быстрая правка");
     // the height of the game window: the tabs do not jump on a switch, a tall one scrolls inside
     tabs->setCustomStyle({ Expanding {} });
-    setContents(Horizontal {
-        SpacerExpanding {},
-        Vertical {
-            Label { mArgs.id } AUI_OVERRIDE_STYLE { FontSize { 12_pt } },
-            tabs,
-        } AUI_OVERRIDE_STYLE {
-            LayoutSpacing { 4_dp },
-            BackgroundSolid { AColor::WHITE },
-            Border { 1_px, AColor::BLACK },
-            Padding { 10_dp },
-            FixedSize { 520_dp, {} },
-            Expanding { 0, 1 },
-        },
-        SpacerExpanding {},
-    } AUI_OVERRIDE_STYLE { Padding { 24_dp, 0 } });
+    mTabs = AVector<_<RedrawTab>> { full, quick };
+    mPages = Stacked {
+        Horizontal {
+            SpacerExpanding {},
+            Vertical {
+                Label { mArgs.id } AUI_OVERRIDE_STYLE { FontSize { 12_pt } },
+                tabs,
+            } AUI_OVERRIDE_STYLE {
+                LayoutSpacing { 4_dp },
+                BackgroundSolid { AColor::WHITE },
+                Border { 1_px, AColor::BLACK },
+                Padding { 10_dp },
+                FixedSize { 520_dp, {} },
+                Expanding { 0, 1 },
+            },
+            SpacerExpanding {},
+        } AUI_OVERRIDE_STYLE { Padding { 24_dp, 0 }, Expanding {} },
+    };
+    setContents(mPages);
     setExpanding();
-    redraw::keep(mLoad, load({ full, quick }));
+    redraw::keep(mLoad, load());
 }
 
-AFuture<> RedrawDialog::load(AVector<_<RedrawTab>> tabs) {
+void RedrawDialog::editInput(AString id) {
+    // over this window: «Отменить» or «Заменить» there brings this one back
+    mInput = _new<RedrawDialog>(Args {
+        .id = std::move(id),
+        .onClose = [this] { closeInput(); },
+        .onReplaced = mArgs.onReplaced,   // the page draws that picture again too
+    });
+    mPages->addView(mInput);
+}
+
+void RedrawDialog::closeInput() {
+    mPages->removeView(mInput);
+    mInput = nullptr;
+    for (const auto& tab : mTabs) tab->inputClosed();
+}
+
+AFuture<> RedrawDialog::load() {
     const auto run = co_await redraw::runArtTool({ "--entry", mArgs.id });
     if (run.code != 0) {
-        for (const auto& tab : tabs) tab->failed(run.why());
+        for (const auto& tab : mTabs) tab->failed(run.why());
         co_return;
     }
     const auto line = redraw::lastLine(run.out);   // the JSON
     const auto entry = AJson::fromBuffer(AByteBufferView(line.data(), line.size()));
-    for (const auto& tab : tabs) tab->loaded(entry);
+    for (const auto& tab : mTabs) tab->loaded(entry);
 }
 
 }   // namespace kn::ui

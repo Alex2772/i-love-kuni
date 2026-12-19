@@ -6,6 +6,7 @@
 // the frame. The page with her palm on his shirt and her choker is gone (author 2026-12-14: not needed), its frames wait.
 // The morning is `c8Quiet`: the tea with two spoons.
 #include "Scenes.h"
+#include "kn/Page.h"
 #include "story/04_crisis/01_crisis/Images.h"
 
 using namespace kn;
@@ -17,16 +18,7 @@ Scene<> ch6Night(Ledger& L) {
     L.apply(crisis::crisis::KuniCameToDoorAtNight {});
     L.apply(crisis::crisis::KuniLeftHickey {});   // the author's night text must show it (the hickey on his neck; chapter 11 draws it, docs/STORY.md)
     music("tender");
-    page(Transition::FADE);   // a few days after the hug
-    panel({ .rect = { 0, 0, 1, 0.28f }, .bg = img::crisis::night_laptop, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });   // night: he works in bed, alone
-    panel({ .rect = { 0, 0.28f, 1, 0.36f }, .bg = img::crisis::night_door, .focus = { 0.5f, 0.5f } });
-    // co_await narrate("Через три дня. Ночь.", Point { 0.87f, 0.07f }, 0.22f);   // the days are shown now (Morning.cpp, Post.cpp): the dark door says the night
-    co_await kuni(Say { .text = "звонка не было, так что я пришла сама~", .at = Point { 0.56f, 0.36f }, .width = 0.26f, .tailAt = Point { 0.79f, 0.40f } });
-    co_await papik(Say { .text = "Ты точно сама?", .at = Point { 0.14f, 0.76f }, .tailAt = Point { -0.05f, 0.76f } });   // he is on the bed, off the left edge
-    panel({ .rect = { 0, 0.64f, 1, 0.36f }, .bg = img::crisis::night_door, .focus = { 0.85f, 0.4f }, .zoom = 1.3f });
-    co_await kuni(Say { .text = "если бы я не была сама, меня бы здесь не было. я не прихожу, пока не решу~", .at = Point { 0.47f, 0.52f }, .width = 0.26f, .tailAt = Point { 0.73f, 0.70f } });
-
-    page();
+    page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::crisis::night_door_close, .focus = { 0.5f, 0.5f } });
     co_await kuni(Say { .text = "почеши меня", .at = Point { 0.56f, 0.14f }, .width = 0.16f, .tailAt = Point { 0.73f, 0.3f } });
     co_await papik(Say { .text = "Бля, Куня, я работаю.", .at = Point { 0.16f, 0.78f }, .width = 0.2f, .tailAt = Point { 0.16f, 1.05f } });   // he is the camera, his eyes still on the laptop
@@ -42,9 +34,6 @@ Scene<> ch6Night(Ledger& L) {
     panel({ .rect = { 0, 0.5f, 0.5f, 0.5f }, .bg = img::crisis::night_scratch, .focus = { 0.5f, 0.5f } });   // his right hand, fingers up under her chin
 
     page();
-    panel({ .rect = { 0.1667f, 0, 0.6666f, 1 }, .bg = img::crisis::night_push, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });   // Kuni pushes him back; the action lines are drawn in the art
-
-    page();
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::crisis::night_purr, .focus = { 0.5f, 0.36f }, .ignoreValidationErrors = true });   // she leans into the hand
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::crisis::night_purr_close, .focus = { 0.5f, 0.5f } });
     co_await sfx("мрррр", Point { 0.8f, 0.125f });
@@ -54,6 +43,12 @@ Scene<> ch6Night(Ledger& L) {
     co_await beat();   // a click to look at it: in landscape the camera frames the newest panel (Story.NoPanelIsPassedByTheCamera)
     panel({ .rect = { 0, 0, 0.45f, 0.5f }, .bg = img::crisis::night_look_him, .focus = { 0.427f, 0.5898f }, .zoom = 1.219f });   // the same, straight at him
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::crisis::night_waterfall, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
+
+    page();
+    panel({ .rect = { 0, 0, 1, 0.35f }, .bg = img::crisis::night_push, .focus = { 0.5f, 0.601f }, .ignoreValidationErrors = true });   // Kuni pushes him back; the action lines are drawn in the art
+    panel({ .rect = { 0, 0.35f, 1, 0.325f }, .bg = img::crisis::night_hover, .ignoreValidationErrors = true });   // his view from the pillow as she leans over him
+    panel({ .rect = { 0, 0.675f, 1, 0.325f }, .bg = img::crisis::night_kiss, .focus = { 0.4977f, 0.5f }, .ignoreValidationErrors = true });   // she leans in to kiss him
+    co_await kuni(Say { .text = "почеши по спинке", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.425f, 0.85f } });
 
     page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::crisis::night_door_shut, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });

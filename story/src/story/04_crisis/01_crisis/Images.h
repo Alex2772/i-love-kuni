@@ -124,6 +124,8 @@ KN_IMAGE(night_climb);       // POV: she on all fours on his bed, coming closer
 KN_IMAGE(night_neck);        // POV: she offers her neck, head to the side
 KN_IMAGE(night_scratch);     // POV: his right hand with the gold bracelet scratches her under the chin
 KN_IMAGE(night_push);        // POV: Kuni pushes him back, her palm and manga motion strokes in focus
+KN_IMAGE(night_hover);       // POV: he lies back and Kuni leans over him beneath the canopy
+KN_IMAGE(night_kiss);        // POV: Kuni leans in close, eyes closed, her mouth slightly open
 KN_IMAGE(night_purr);        // POV: she purrs under his hand, her eyes closing
 KN_IMAGE(night_purr_close);  // POV: her face up close, eyes shut, the whiskers swept back (the beloved cat)
 KN_IMAGE(night_look_away);   // POV: the same face, eyes half open, looking nowhere, lips parted

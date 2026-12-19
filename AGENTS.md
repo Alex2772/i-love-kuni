@@ -113,6 +113,8 @@ The code contract (`docs/STORY_ARCH.md`):
 
 ## Art
 
+- После смены причёски в «Кабинете» (события `HairKeep` и `HairAskFirst`) любой новый или перерисованный кадр, где видны кончики волос Куни, в том числе на экране телефона, сдаётся парой `<id>` и `<id>_pink`. Укажи `- kuni:` на её лице в обоих описаниях, зарегистрируй оба варианта через `KN_IMAGE` в `Images.h`. В сцене используй основной id: движок сам подставляет `_pink`. Розовый вариант делай из финального основного кадра и сохраняй его композицию и разметку. При замене основного арта обновляй пару вместе. Если волосы действительно скрыты, укажи `- hair: hidden`. Перед сдачей проверь обычную и розовую ветки.
+
 - An image id is `<act>/<chapter>/<name>`: `### name` in `docs/art/<act>/<chapter>.md` ↔ `KN_IMAGE(name)` in the
   chapter's `Images.h` ↔ `data/img/<act>/<chapter>/<name>.webp` (+ a `.json` with the layout hints the engine reads) ↔
   `art/spec/<id>.json`.

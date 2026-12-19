@@ -865,17 +865,20 @@ def bird(rng):
     return tl.oneshot()
 
 
+MORNING_BPM = 76
+MORNING_PROG = PROG_A * 3 + PROG_B * 2 + PROG_A
+
+
 def morning():
     """Chapter 8 and the good morning: rain is gone, sun in the garden. Theme on violin, then flute,
     harpsichord arpeggios; in the last bars only the prologue's e-piano is left (the dream fades)."""
-    bpm = 76
+    bpm = MORNING_BPM
     spb = 60 / bpm
-    bars = 24
+    bars = len(MORNING_PROG)
     tr = 2
     rng = np.random.default_rng(106)
     tl = Timeline(bars * 4 * spb)
-    prog = PROG_A + PROG_A * 2 + PROG_B * 2 + PROG_A
-    for bi, beat, seg, name in segments(prog):
+    for bi, beat, seg, name in segments(MORNING_PROG):
         notes, root = CH[name]
         notes = sorted(m + tr for m in notes)
         root += tr
@@ -1295,6 +1298,21 @@ def _piano(m, dur, vel):
 def piano(m, dur, vel):
     """Plucked-string piano; cached, the band repeats the same chords a lot."""
     return _piano(int(m), round(dur, 3), round(vel * 20) / 20)
+
+
+def fit_layer(base, layer):
+    """Gentle look-ahead gain reduction for the few transients of a layer that would overload its sum with the base."""
+    ceiling = db(-1.5)
+    available = np.where(layer >= 0, ceiling - base, ceiling + base)
+    safe_gain = np.min(available / np.maximum(np.abs(layer), 1e-10), axis=1)
+    # Peak headroom per 10 ms block; the gain at both ends of a block is at most that block's limit.
+    # Extend the reduction for a few blocks afterwards so the attacks don't splatter.
+    starts = np.arange(0, len(layer), n_samples(0.01))
+    levels = np.minimum(1.0, np.minimum.reduceat(safe_gain, starts))
+    edges = np.minimum(levels, np.roll(levels, 1))
+    edges = np.minimum.reduce([edges, np.roll(edges, 1), np.roll(edges, 2), np.roll(edges, 3)])
+    gain = np.interp(np.arange(len(layer)), np.append(starts, len(layer)), np.append(edges, edges[0]))
+    return layer * gain[:, None]
 
 
 def snare(vel=0.6, seed=0):
@@ -3301,7 +3319,6 @@ ONESHOT_MUSIC = {
     "fear_moscow": lambda: __import__("fight").fear_moscow(),  # boss fight: organ, choir, drop-D guitars, D minor
     "fear_laziness": lambda: __import__("fight").fear_laziness(),  # 140 techno-metal, breakdown: stabs over tritones
     "fear_social": lambda: __import__("fight").fear_social(),  # the same, breakdown: supersaw line + organ triads
-    "fear_alone": lambda: __import__("fight").fear_alone(),  # the boss after the boss: fear_moscow bigger, Eb at the end
 }
 # the beat grid of the music the engine switches on a beat (Audio::cue, kn::ClickerSequel): written next to it as
 # data/music/<id>.json, {"bpm", "beat": the first beat in seconds, "bar": beats in a bar, "stems", "loop", "end"}
@@ -3314,6 +3331,11 @@ GRIDS = {  # name: (bpm, first beat s)
 # goes to data/music/<name>.<stem>.ogg (one pack with <name>.json: the packs group music/ by the name before the dot)
 LAYERED = {  # name: (fn, target LUFS of all the stems together)
     "fear_moscow_talk": (lambda: __import__("fight").fear_moscow_talk(), -16.0),
+}
+# layered music played once (the fights whose stems follow the player, ClickerArgs::paceStems): fn returns {stem: stereo},
+# mastered together; "" is <name>.ogg itself. The json lists the stems and `muted`, the ones that start silent
+LAYERED_ONCE = {  # name: (fn, muted stems)
+    "fear_alone": (lambda: __import__("fight").fear_alone(), ["epic"]),  # «одиночество»: a sad base, the epic on top
 }
 # the hit that ends a piece on a beat (Audio::cue with the end): data/music/<name>.end.ogg, peak-mastered
 ENDS = {  # name: (fn, peak dBFS)
@@ -3754,6 +3776,8 @@ def main(names):
         print(f"{name:13s} loop  {len(x) / SR:6.2f}s  {measure_lufs(y, True):6.1f} LUFS  "
               f"peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS  seam {s_raw:.2f}/{s_ogg:.2f}  "
               f"[{probe(out)}]")
+    if not names or "finale" in names:
+        __import__("finale_hum").render_game()   # the last avatar choice: Kuni's theme on chip over the hummed ostinato + its orchestral `choice` layer
     for name, fn in ONESHOT_MUSIC.items():
         if names and name not in names:
             continue
@@ -3785,6 +3809,22 @@ def main(names):
             print(f"{name}.{stem:7s} layer {len(x) / SR:6.2f}s  {measure_lufs(y, True):6.1f} LUFS  peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS  "
                   f"seam {s_raw:.2f}/{s_ogg:.2f}")
         print(f"{name:13s} all   {len(total) / SR:6.2f}s  {measure_lufs(total * gain, True):6.1f} LUFS  peak {peak:5.1f} dBFS")
+    for name, (fn, muted) in LAYERED_ONCE.items():
+        if names and name not in names:
+            continue
+        stems = {k: stereo(v) for k, v in fn().items()}
+        layered_stems[name] = list(stems)
+        total = sum(stems.values())
+        peak = 20 * np.log10(np.max(np.abs(total)))
+        assert peak < -0.9, f"{name}: the stems together peak at {peak:.1f} dBFS (they are mixed as they are, no limiter)"
+        for stem, x in stems.items():
+            out = os.path.join(MUSIC, f"{name}.{stem}.ogg" if stem else f"{name}.ogg")
+            encode_ogg(x, out)
+            y = decode(out)
+            assert len(y) == len(x), f"{name}.{stem}: decoded length {len(y)} != {len(x)}"
+            print(f"{name}.{stem or '(base)':7s} once  {len(x) / SR:6.2f}s  {measure_lufs(y, False):6.1f} LUFS  "
+                  f"peak {20 * np.log10(np.max(np.abs(y))):5.1f} dBFS")
+        print(f"{name:13s} all   {len(total) / SR:6.2f}s  {measure_lufs(total, False):6.1f} LUFS  peak {peak:5.1f} dBFS")
     for name, (fn, peak) in ENDS.items():
         if names and name not in names:
             continue
@@ -3801,6 +3841,9 @@ def main(names):
         if name in LAYERED:
             grid["stems"] = layered_stems[name]   # rendered together with it: the json lists what the oggs are
             grid["loop"] = True
+        if name in LAYERED_ONCE:
+            grid["stems"] = layered_stems[name]
+            grid["muted"] = LAYERED_ONCE[name][1]
         if name in ENDS:
             grid["end"] = True
         with open(os.path.join(MUSIC, f"{name}.json"), "w") as f:

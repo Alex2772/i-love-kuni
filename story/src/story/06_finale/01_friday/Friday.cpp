@@ -1,6 +1,6 @@
-// 7.11 «Пятница» ⭐⭐ (TASK_game_ending_refactor.md «Пятница: один выбор, один тусич»): the evening before Barsuk's party,
+// 7.11 «Пятница» ⭐⭐ (TASK_game_ending_refactor.md «Пятница: один выбор, один тусич»): the afternoon before Barsuk's party,
 // two weeks after the invitation, one choice. «пошли вместе» (Kuni on the phone in his hand), «позвать Яру» (only after her
-// call; she answers herself), alone, promising to text Kuni when he gets back, or «не приду» to Barsuk honestly — and then he really
+// call; she answers herself), or «не приду» to Barsuk honestly — and then he really
 // stays home with her, that evening is shown. Whatever he picks, he says it to Kuni, and she answers for herself, warm or
 // cool by how he has treated her (the real Kuni's lines, kuni_lines F1–F5). Nika's offer of the Thursday
 // (not_two_days::Move::WAITING) is with him all evening, in his thoughts only: he says nothing of it to anybody, here or at
@@ -9,9 +9,9 @@
 #include "story/05_beforeparty/01_invitation/Screens.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/05_beforeparty/02_irina/Images.h"
-#include "story/05_beforeparty/03_yara_garage/Images.h"
-#include "story/05_beforeparty/10_not_two_days/Images.h"
+#include "story/05_beforeparty/06_homebody/Images.h"
 #include "story/06_finale/01_friday/Images.h"
+#include "story/99_endings/paw/Images.h"
 
 #include <array>
 
@@ -26,7 +26,7 @@ Scene<> tellHer(const Ledger& L, AString his, std::vector<AString> warmLines, st
     page();
     panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
     co_await papik(Say { .text = std::move(his), .at = Point { 0.2f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.55f } });
-    panel({ .rect = { 0, 0.36f, 1, 0.64f }, .bg = w ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_sit, .focus = { 0.51f, 0.42f } });
+    panel({ .rect = { 0, 0.36f, 1, 0.64f }, .bg = w ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_sit, .focus = { 0.4699f, 0.4039f }, .zoom = 1.4859f });
     const auto& lines = w ? warmLines : coolLines;
     // a chain down the left of the phone, each link under the one before
     for (size_t i = 0; i < lines.size(); ++i) {
@@ -36,7 +36,7 @@ Scene<> tellHer(const Ledger& L, AString his, std::vector<AString> warmLines, st
     }
 }
 
-/// He goes alone: by choice, or after Yara's «не могу».
+/// He goes alone after Yara's «не могу».
 Scene<> alone(Ledger& L, const beforeparty::invitation::Result& r) {
     L.apply(finale_act::friday::PartyAttended {});
     co_await c7PartyAlone(L, r);
@@ -46,11 +46,9 @@ Scene<> alone(Ledger& L, const beforeparty::invitation::Result& r) {
 /// the party, and he says nothing of it (owner, 2026-12-14: the party hears nothing of the move). His thought alone.
 Scene<> nikaInHisHead() {
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::yara_garage::papik_face2_flat_gloom, .focus = { 0.5f, 0.55f } });
-    co_await papik(Say { .text = "Ника ждёт ответа. Сказал — два дня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.1663f }, .width = 0.32f, .tailAt = Point { 0.65f, 0.425f } });
-    // his desk again, the shirt still not put away: the two days hold the party
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::not_two_days::desk_evening, .focus = { 0.5345f, 0.4712f }, .zoom = 1.1041f });
-    co_await papik(Say { .text = "Ответ — в субботу. Тусич — завтра.", .kind = BubbleKind::THOUGHT, .at = Point { 0.74f, 0.72f }, .width = 0.3f, .tailAt = Point { 0.2375f, 0.55f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::homebody::desk_day, .focus = { 0.5f, 0.5f } });
+    co_await papik(Say { .text = "Ника ждёт ответа. Сказал — два дня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.79f, 0.2f }, .width = 0.32f, .tailAt = Point { 0.43f, 0.43f } });
+    // co_await papik(Say { .text = "Ответ — завтра. Тусич — сегодня.", .kind = BubbleKind::THOUGHT, .at = Point { 0.79f, 0.36f }, .join = true, .width = 0.3f, .noTail = true });
 }
 
 Scene<> withKuni(Ledger& L, beforeparty::invitation::Result& r) {
@@ -96,13 +94,13 @@ Scene<> withYara(Ledger& L, beforeparty::invitation::Result& r) {
                      { "Окей.", "Значит, я остаюсь здесь.", "Веселись." });
     co_await askedHer(L, r);   // the price of «позвать Яру» (finale_act::friday::FridayYara), said to his face
     page();
-    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::paw::phone_hand_day, .focus = { 0.5054f, 0.4392f }, .zoom = 1.4859f });
     const auto comes = KN_WHY(L.bonds.papikBondToYara >= Thresholds::yaraInvite);
     // her own answer, in her words: she jokes a beat too long (docs/characters/yara)
-    screen(screens::invitation::messenger("Яра", comes ? std::vector<kn::Notification> { mine("завтра у Барсука тусич. пойдёшь со мной?"), { "Яра", "давай." },
+    screen(screens::invitation::messenger("Яра", comes ? std::vector<kn::Notification> { mine("сегодня у Барсука тусич. пойдёшь со мной?"), { "Яра", "давай." },
                                                                              { "Яра", "только я из мастерской, в краске. переодеваться не буду." },
                                                                              { "Яра", "скажешь всем, что это перформанс." } }
-                                            : std::vector<kn::Notification> { mine("завтра у Барсука тусич. пойдёшь со мной?"),
+                                            : std::vector<kn::Notification> { mine("сегодня у Барсука тусич. пойдёшь со мной?"),
                                                                              { "Яра", "не могу, заказ горит. бак до понедельника." },
                                                                              { "Яра", "в другой раз зови. правда зови." } }));
     sound("buzz");
@@ -126,17 +124,11 @@ Scene<> withYara(Ledger& L, beforeparty::invitation::Result& r) {
     co_await alone(L, r);
 }
 
-Scene<> leaveHer(Ledger& L, const beforeparty::invitation::Result& r) {
-    co_await tellHer(L, "схожу один. напишу, когда вернусь.", { "Один — это тоже выбор.", "Хоть и скучный.)", "Ладно, проветрись хотя бы." },
-                     { "Поняла." });
-    co_await alone(L, r);
-}
-
 /// «не приду», honestly: Barsuk's «понял», and he really stays home; the evening with her, or beside her.
 Scene<> skip(const Ledger& L) {
     const bool w = warm(L);
     page();
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.4842f, 0.3168f }, .zoom = 1.6405f });
     screen(screens::invitation::messenger("Барсук", { mine("не приду. сорян. честно — не хочу."), { "Барсук", "понял. пиши, если что" } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
@@ -179,39 +171,38 @@ AOptional<std::array<AString, 2>> parentsRecall(const Ledger& L, const world::ca
 
 Scene<> c7Friday(Ledger& L, beforeparty::invitation::Result& r, const world::care::Result& ch5) {
     const auto recall = parentsRecall(L, ch5);
-    const float face = recall ? 0.34f : 0.42f, her = recall ? 0.6f : 0.72f;   // her recall takes a taller frame of her
     page(Transition::FADE);   // two weeks after the invitation
-    // Barsuk's reminder says the day: no caption over it
-    panel({ .rect = { 0, 0, 1, face }, .bg = img::invitation::phone_hand, .focus = { 0.5428f, 0.269f }, .zoom = 1.9997f });
-    screen(screens::invitation::phone("20:40", { { "Барсук", "завтра в восемь. ты с кем идёшь-то?" } })); screenArea({ 0.42f, 0.2251f, 0.172f, 0.5129f });
+    // Friday afternoon: the light in the flat carries the day change after the chapter card.
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::paw::phone_hand_day, .focus = { 0.5065f, 0.2671f }, .zoom = 2.4376f });
+    screen(screens::invitation::phone("14:20", { { "Барсук", "привет, ну чё придешь?" } })); screenArea({ 0.414f, 0.2127f, 0.172f, 0.5393f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
-    panel({ .rect = { 0, face, 1, her - face }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.4f }, .zoom = 1.3f });   // not the face of the page before (Nika.cpp)
-    co_await papik(Say { .text = "С кем идти? И идти ли вообще.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.45f, 0.45f } });
+    panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::homebody::desk_day, .focus = { 0.41f, 0.45f } });
+    co_await papik(Say { .text = "С кем идти? И идти ли вообще.", .kind = BubbleKind::THOUGHT, .at = Point { 0.68f, 0.2f }, .width = 0.48f, .tailAt = Point { 0.45f, 0.45f } });
     // he is still thinking it over: she says it calmly, no hint, her own plans (the real Kuni's line, kuni_lines X5,
     // asked 2026-12-03: after her «…я бы пошла.» of the invitation evening)
-    panel({ .rect = { 0, her, 1, 1 - her }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
+    // A close vertical crop keeps the phone in frame and the old night window outside it.
+    panel({ .rect = { 0, 0.42f, 0.5f, 0.58f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.35f }, .zoom = 1.7f });
     if (recall) {
         KN_RECALLS(L, Moment::PAPIK_TOLD_KUNI_ABOUT_THE_PARENTS_DINNER, "her Friday jab about the parents' dinner: he told her that night (parentsNight)");
-        co_await kuni(Say { .text = (*recall)[0], .at = Point { 0.8f, 0.17f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.4f } });
-        co_await kuni(Say { .text = (*recall)[1], .at = Point { 0.8f, 0.52f }, .join = true, .width = 0.3f, .tailAt = Point { 0.8f, 0.17f } });
-        co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.2f, 0.78f }, .join = true, .width = 0.3f, .tailAt = Point { 0.8f, 0.52f } });
+        co_await kuni(Say { .text = (*recall)[0], .at = Point { 0.56f, 0.08f }, .width = 0.68f, .tailAt = Point { 0.4f, 0.43f } });
+        co_await kuni(Say { .text = (*recall)[1], .at = Point { 0.56f, 0.26f }, .join = true, .width = 0.68f, .noTail = true });
+        co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.55f, 0.87f }, .join = true, .width = 0.68f, .noTail = true });
     } else {
-        co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.8f, 0.4f }, .width = 0.3f, .tailAt = Point { 0.62f, 0.45f } });
+        co_await kuni(Say { .text = "Если передумал идти — предупреди, я спать лягу.", .at = Point { 0.56f, 0.1f }, .width = 0.68f, .tailAt = Point { 0.4f, 0.43f } });
     }
     // Nika is waiting for the answer he asked two days for: it is with him as he decides, and he says nothing of it
-    // (owner, 2026-12-14). The answer is the Saturday's, after the party (06_finale/03_morning/Saturday.cpp)
+    // (owner, 2026-12-14). The answer is the Saturday's, after the party (06_finale/02_saturday/Saturday.cpp)
     KN_IF(r.thinkingOfMove()) co_await nikaInHisHead();
     const bool called = std::holds_alternative<beforeparty::yara_garage::YaraCalled>(r.yara);
     const auto friday = co_await choose<finale_act::friday::Friday>(L, {
         { .text = "«пошли вместе»", .pick = finale_act::friday::FridayWithKuni {} },
         { .text = "(позвать Яру)", .pick = finale_act::friday::FridayYara {}, .visible = KN_WHY(called) },
-        { .text = "(схожу один. напишу, когда вернусь)", .pick = finale_act::friday::FridayAlone {} },
         { .text = "(написать Барсуку «не приду»)", .pick = finale_act::friday::FridaySkip {} },
     });
     r.friday = friday;
     co_await match(friday, [&](finale_act::friday::FridayWithKuni) { return withKuni(L, r); }, [&](finale_act::friday::FridayYara) { return withYara(L, r); },
-                   [&](finale_act::friday::FridayAlone) { return leaveHer(L, r); }, [&](finale_act::friday::FridaySkip) { return skip(L); });
+                   [&](finale_act::friday::FridaySkip) { return skip(L); });
 }
 
 }   // namespace story

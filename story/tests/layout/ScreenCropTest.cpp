@@ -75,3 +75,27 @@ TEST(Story, ScreenRowsAreWholeInTheVisiblePart) {
         }
     }
 }
+
+namespace {
+
+const size_t CHAT_SCREEN_ORIGINS = walk::add("Story.ChatScreensCanBeEditedIndependently", [] {
+    return kn::ExploreCheck([seen = std::map<AString, AString> {}](const kn::Director& d) mutable -> AString {
+        for (const auto& p : d.page().panels) {
+            if (!p.screen || p.screen->lines.empty()) continue;
+            const auto& chat = p.screen->lines.front();
+            const auto [it, inserted] = seen.try_emplace(p.screenOrigin, chat);
+            if (!inserted && it->second != chat) {
+                return p.screenOrigin + ": " + it->second + " and " + chat + " share their editor coordinates";
+            }
+        }
+        return {};
+    });
+}, [](const AString& entry) { return entry.startsWith("c8_chats_"); });
+
+}   // namespace
+
+TEST(Story, ChatScreensCanBeEditedIndependently) {
+    for (const auto& [entry, report] : walk::reports(CHAT_SCREEN_ORIGINS)) {
+        for (const auto& error : report.errors) ADD_FAILURE() << walk::what(entry) << ": " << error;
+    }
+}

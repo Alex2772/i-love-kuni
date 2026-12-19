@@ -15,7 +15,7 @@ namespace story {
 
 Scene<> epilogueJumpYara(const Ledger& L, const beforeparty::invitation::Result& ch7) {
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
-    co_await epWake(L);
+    co_await epWake(L, ch7.move);
 
     // a later Friday at Barsuk's, clearly another evening (a month on, the string lights): the cat has washed off
     page(Transition::FADE);   // time passes (w14: through the black)
@@ -23,11 +23,11 @@ Scene<> epilogueJumpYara(const Ledger& L, const beforeparty::invitation::Result&
     panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::jump_yara::e_stencil_fade, .focus = { 0.5f, 0.5f } });
     co_await narrate("Месяц спустя. Пятница у Барсука, уже другая.", Point { 0.8f, 0.1f }, 0.3f);
     KN_RECALLS(L, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, "«почти смылась»: the cat she painted on his wrist at the party");
-    co_await yara(Say { .text = "почти смылась.", .at = Point { 0.84f, 0.4f }, .tailAt = Point { 0.95f, 0.6f } });
-    co_await yara(Say { .text = "перерисую в субботу. приходи.", .at = Point { 0.82f, 0.8f }, .join = true, .width = 0.26f, .tailAt = Point { 0.84f, 0.4f } });
-    co_await papik(Say { .text = "приду.", .at = Point { 0.15f, 0.86f }, .tailAt = Point { 0.3f, 0.68f } });   // only his hand is drawn: the tail to it
+    co_await yara(Say { .text = "почти смылась.", .at = Point { 0.25f, 0.2f }, .tailAt = Point { 0.05f, 0.275f } });
+    co_await yara(Say { .text = "перерисую в субботу. приходи.", .at = Point { 0.225f, 0.4f }, .join = true, .width = 0.26f, .tailAt = Point { 0.2375f, 0.1875f } });
+    co_await papik(Say { .text = "приду.", .at = Point { 0.5f, 0.9f }, .tailAt = Point { 0.6375f, 0.8625f } });   // only his hand is drawn: the tail to it
     // the Saturday: her text, his answer from the keyboard
-    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_hand, .focus = { 0.5f, 0.45f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_hand, .focus = { 0.517f, 0.3735f }, .zoom = 1.4859f });
     screen(screens::invitation::messenger("Яра", { { "Яра", "ты где? маркер сохнет" }, mine("сайт тебе доверстаю. в следующую субботу, ок?"), { "Яра", "ок." } }));
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
@@ -64,11 +64,11 @@ Scene<> epilogueJumpYara(const Ledger& L, const beforeparty::invitation::Result&
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::jump_yara::e_yara_part, .focus = { 0.45f, 0.45f } });
     co_await narrate("Через год. Днём, у её гаража.", Point { 0.83f, 0.08f }, 0.26f);
     // her face on the left of the hug: her line beside it, his answer and her joke on the close-up under it
-    co_await yara(Say { .text = "ты хороший. просто с компом тебе интереснее, чем со мной.", .at = Point { 0.15f, 0.36f }, .width = 0.25f, .tailAt = Point { 0.36f, 0.26f } });
+    co_await yara(Say { .text = "ты хороший. просто за комп ты переживаешь больше, чем за меня.", .at = Point { 0.15f, 0.375f }, .width = 0.25f, .tailAt = Point { 0.3f, 0.3125f } });
     panel({ .rect = { 0, 0.62f, 1, 0.38f }, .bg = img::jump_yara::e_yara_part, .focus = { 0.42f, 0.3f }, .zoom = 2.f });
     co_await papik(Say { .text = "я знаю.", .at = Point { 0.82f, 0.15f }, .tailAt = Point { 0.6f, 0.25f } });
-    co_await yara(Say { .text = "лучший сайт, с которым я встречалась.", .at = Point { 0.18f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.34f, 0.35f } });
-    co_await narrate("Двое хороших людей. Те же грабли, что с Верой.", Point { 0.16f, 0.84f }, 0.28f);   // under her joke, not right of it: the passed zone (its right edge = hers)
+    co_await yara(Say { .text = "лучший человек, с которым я встречалась.", .at = Point { 0.15f, 0.3f }, .width = 0.24f, .tailAt = Point { 0.325f, 0.3625f } });
+    // co_await narrate("Двое хороших людей. Те же грабли, что с Верой.", Point { 0.15f, 0.775f }, 0.28f);   // under her joke, not right of it: the passed zone (its right edge = hers)
     co_await theEnd(L, EndingId::JUMP_YARA, KuniAfter::LIVES);
 }
 

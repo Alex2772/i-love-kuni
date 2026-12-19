@@ -8,6 +8,8 @@ namespace story::img::friday {
 KN_IMAGE_DIR("06_finale/01_friday");
 
 KN_IMAGE(phone_party);         // IRL: the arms-crossed phone at Barsuk's party
+KN_IMAGE(phone_party_jealous);
+KN_IMAGE(phone_party_jealous_pink);
 KN_IMAGE(phone_balcony_wave);  // IRL: the waving phone on Barsuk's balcony
 // 7.2 the party
 KN_IMAGE(party_enter_phone);   // he comes in alone, a glowing phone in his hand, four couples look
@@ -30,6 +32,8 @@ KN_IMAGE(varya_armrest);         // Varya on the armrest: «а ты правда
 KN_IMAGE(ep_party_yara_out);     // 🧡 the Yara party in the hoodie, Irina in the doorway (wave o)
 KN_IMAGE(icebreaker_irl);   // icebreaker with the IRL Papik (ArtContinuity.IrlPicturesDrawTheIrlPapik)
 KN_IMAGE(icebreaker_irl2);   // icebreaker_irl without his glasses (waves o, p)
+KN_IMAGE(barsuk_opens_freezer);
+KN_IMAGE(papik_waits_for_ice);
 KN_IMAGE(ep_party_phone_irl);   // ep_party_phone with the IRL Papik (wave p)
 KN_IMAGE(varya_armrest3);
 KN_IMAGE(varya_armrest4);   // varya_armrest: him without glasses, her with (wave p)
@@ -44,6 +48,8 @@ KN_IMAGE(metro_irl_sweat);   // metro_irl with his blush and sweat drops for «�
 KN_IMAGE(pinky_glass_irl);   // pinky_glass with the IRL Papik (ArtContinuity.IrlPicturesDrawTheIrlPapik)
 KN_IMAGE(palm_glass_irl_pink);
 KN_IMAGE(palm_glass_irl);   // her palm to his fingertip through the glass (w2 G#7)
+KN_IMAGE(palm_glass_pinky);
+KN_IMAGE(palm_glass_pinky_pink);
 KN_IMAGE(alone_drink_irl3_gloom);   // 💀 the party alone with gloom (full-w8-I2 p36)
 KN_IMAGE(phone_party_conf);        // CONFIDENT_LOOK twins of her on the phone at the party (full-w5-G p39–44)
 KN_IMAGE(phone_party_conf_pink);
@@ -62,10 +68,12 @@ KN_IMAGE(varya_armrest5_sweat);        // «а ты правда любишь К
 KN_IMAGE(ep_party_phone_irl_blush);    // «так он стесняется»: Barsuk's blush and sweat
 // 7.11 the Friday with Yara (WP3): her party, the balcony, the cat on his wrist, the night at his place
 KN_IMAGE(py_arrive);        // they come in together, Varya jumps up, Barsuk grins
+KN_IMAGE(py_company);       // the four of them at the party table; two background guests by the balcony
 KN_IMAGE(py_balcony);       // «пошли подышим»: she pulls him down beside her, a beer each
 KN_IMAGE(py_balcony_ask);   // she looks at him, serious: the frame of his thought about Nika's answer (nikaInHisHead)
 KN_IMAGE(py_wrist_half);    // the marker on his wrist, half a cat (kn::interact, gesture::Hold)
 KN_IMAGE(py_wrist);         // … the cat done
+KN_IMAGE(py_company_cat);   // they return from the balcony; the group spots Yara's cat on his wrist
 KN_IMAGE(py_condoms);       // Barsuk presses two foil squares into his palm
 KN_IMAGE(py_hall);          // «…поедешь ко мне?»: she laces her boot, looks up
 KN_IMAGE(yn_door);          // his dark flat: she pulls him in by the hoodie

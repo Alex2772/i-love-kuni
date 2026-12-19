@@ -227,3 +227,30 @@ TEST(Clicker, YaraBondMakesAloneStronger) {
     // the home route (no workshop) scales the same share of its own base
     EXPECT_FLOAT_EQ(aloneFoe(atAloneHome(yaraBondMaxAtAlone)).hp, aloneWithFullBonus(ALONE_HOME).hp);
 }
+
+/// The night with Yara (author 2026-12-18): about ALONE_NIGHT_CPS more clicks a second for the whole minute, shown as a
+/// bonus of its own («ночь с Ярой», a deed: no scale); there the warmest workshop road still falls to the autoclicker,
+/// only just (the 10% margin of rule 3 is spent on the night).
+TEST(Clicker, YaraNightMakesAloneStronger) {
+    for (int bond : { story::Thresholds::yaraGoesHome, yaraBondMaxAtAlone }) {
+        auto L = atAloneAfterWorkshop(bond);
+        const float before = aloneCpsNeeded(L);
+        L.apply(story::finale_act::friday::YaraHome {});
+        EXPECT_NEAR(aloneCpsNeeded(L) - before, ALONE_NIGHT_CPS, 0.01f) << "the night adds its clicks a second, bond " << bond;
+        const auto bonuses = aloneBonuses(L);
+        ASSERT_EQ(bonuses.size(), 2u);
+        EXPECT_EQ(bonuses[1].max, 0) << "a deed: no «(current/max)»";
+        EXPECT_FLOAT_EQ(bonuses[1].hp, aloneNightBonus(L));
+        EXPECT_TRUE(fight(aloneFoe(L), float(L.strength), ALONE_CHEAT_CPS)) << "the autoclicker should still win, bond " << bond;
+        EXPECT_TRUE(aloneOverpowered(L)) << "and he taunts";
+    }
+    EXPECT_EQ(aloneNightBonus(atAloneAfterWorkshop(yaraBondMaxAtAlone)), 0.f) << "no night, no bonus";
+}
+
+/// He taunts only where he is made too strong on purpose: the workshop's trap, never the honest home road.
+TEST(Clicker, AloneTauntsOnlyWhenOverpowered) {
+    for (int bond = 0; bond <= yaraBondMaxAtAlone; ++bond) {
+        EXPECT_FALSE(aloneOverpowered(atAloneHome(bond))) << "home, bond " << bond;
+        EXPECT_TRUE(aloneOverpowered(atAloneAfterWorkshop(bond))) << "workshop, bond " << bond;
+    }
+}

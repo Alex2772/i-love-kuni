@@ -1315,7 +1315,7 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 - papik: 0.55 0.58
 - prompt: {EDIT_STYLE} Keep the catgirl, her pose, the bed and the light exactly as they are. Add ONLY one adult person's right hand reaching in from the BOTTOM edge of the picture to pet her: a small slender hand with the fingers pointing UP, the back of the hand towards the viewer, the thumb on the left side of the hand; the fingertips give a light, gentle cat-scratch under her chin, the way an owner pets a cat's chin. A narrow wrist with a very thin delicate gold chain bracelet, and a slim forearm in the rolled-up black sleeve of a button-up shirt going down to the bottom edge. SCALE: the hand is small next to her, its palm about as wide as her chin, the forearm no thicker than her own wrist. A wholesome, innocent, tender scene of a person petting a catgirl: she is fully dressed in her loose black shirt and happy. Change only her eyes: half closed with contentment, her head leaning a little into the hand. Exactly one added hand. {HANDS} {NOTEXT}
 
-### night_push
+### night_push_e1
 6.6, от первого лица: Куня отталкивает Папика на подушку; немая панель.
 - purpose: показать ладонь Куни, которой она мягко толкает зрителя назад, и движение руки
 - needs: night_scratch
@@ -1325,6 +1325,39 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 - refs: night_scratch docs/locations/mansion/bedroom_ceiling_pov.webp
 - shows: Куня ладонью толкает зрителя у основания шеи или плеча; короткие линии движения; рука Папика с тонким золотым цепочным браслетом
 - prompt: The next first-person panel after `night_scratch`. Keep the same adult catgirl Kuni, her face, hair, ears, choker, loose black shirt, the burgundy canopy and the vertical bed posts. Tight crop above the pillows: show only her face, shoulders, upper torso and the pushing hands; no pillow, bed surface, legs, knees or lower bodies. Kuni leans toward the viewer and presses her palm at the viewer's shoulder/base of the neck, gently pushing him backward. The hand and contact point are the focus. Add two or three short clean black manga motion strokes trailing just behind her forearm and palm to show the push. At the lower right edge show only a small portion of Papik's right forearm and wrist with the same thin delicate gold chain bracelet as in the first reference; no full Papik body and no hand petting her. The second reference fixes the exact upward bedroom POV: burgundy drapery overhead, straight bed posts at the sides, same nighttime room. Warm, playful and tender, fully clothed; no choking, no injury. No text, no watermark.
+
+### night_push
+Быстрая правка (2026-12-16): Pull the sleeve down and make her arm a bit more femine. Keep The arm at the bottom left as is.
+- purpose: показать ладонь Куни, которой она мягко толкает зрителя назад, и движение руки
+- needs: night_scratch
+- time: night
+- world: house
+- shows: Куня ладонью толкает зрителя у основания шеи или плеча; короткие линии движения; рука Папика с тонким золотым цепочным браслетом
+- gen: edit night_push_e1
+- prompt: {QUICK_EDIT} Pull the sleeve down and make her arm a bit more femine. Keep The arm at the bottom left as is.
+
+### night_hover
+6.6, после `night_push`: взгляд Папика снизу на Куню, нависшую над ним под балдахином. Кадр выбран автором из локальных вариантов; в выбранном изображении кончики волос голубые, хотя в остальных кадрах этой ветки они розовые.
+- purpose: показать Куню над Папиком после того, как она оттолкнула его назад
+- needs: night_push
+- gen: ref, 1024x576
+- frozen: вариант 2 выбран автором без последующих правок прядей; не перегенерировать
+- time: night
+- world: house
+- refs: night_push docs/locations/mansion/bedroom_ceiling_pov.webp docs/characters/kuni/kuni-face.png
+- shows: Куня в чёрной рубашке нависает над зрителем, её руки в длинных рукавах уходят за края кадра, над ней бордовый балдахин
+- prompt: First-person view from someone lying on his back under the burgundy canopy. An adult petite catgirl with dark blue hair, blue eyes, cat ears and a black choker with a golden bell leans over the viewer. Her straight arms in the long sleeves of an opaque black buttoned shirt extend past the left and right edges of the frame. No hands are visible. Her hair has light blue tips. No text.
+
+### night_kiss
+6.6, следующий POV-кадр после `night_hover`: Куня наклоняется совсем близко, глаза закрыты, она счастлива и собирается поцеловать Папика. Выбран автором: исходный вариант 1 с мягким краем маски 6 px.
+- purpose: показать намерение Куни поцеловать Папика близким POV-кадром
+- needs: night_hover
+- gen: sdxl, 768x432, seed 736924
+- frozen: автор утвердил вариант с mask blur 6 px; базовый файл `out/kuni_blender_demo/kiss_variants/arms_1.png`, не перегенерировать
+- time: night
+- world: house
+- shows: крупное лицо Куни с закрытыми глазами и лёгким румянцем; рот слегка приоткрыт, виден маленький клык; её плечи непрерывно переходят в вытянутые рукава по краям кадра
+- prompt: First-person POV from below, same adult catgirl Kuni leaning close to kiss the viewer, eyes gently closed, happy affectionate expression and blush. Preserve the selected pose, connected shoulders and long black sleeves extending out of frame. Keep her canonical dark navy hair with light blue tips, blue cat ears, fine whiskers. Mouth slightly open with exactly one tiny fang, not a wide smile. Same burgundy canopy and subdued night light. Fully clothed, no text. Local SDXL inpaint based on the author-approved first pose; soft 6 px mask blur on the final composite.
 
 ### night_purr
 6.6, от первого лица: она мурчит под рукой. Автор 2026-12-14: рука пальцами вверх под подбородком и меньше.

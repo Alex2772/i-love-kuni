@@ -35,7 +35,9 @@ AJson stateJson(const GameWindow& w) {
     for (const auto& p : d.page().panels) {
         AJson bubbles = AJson::Array {};
         for (const auto& b : p.bubbles) bubbles.push_back(AString(b.speaker.empty() ? b.text : b.speaker + ": " + b.text));
-        panels.push_back(AJson { { "bg", AString(p.bg) }, { "bubbles", bubbles } });
+        AJson panel { { "bg", AString(p.bg) }, { "bubbles", bubbles } };
+        if (p.depthCard) panel["depthCard"] = p.depthCard->resource;
+        panels.push_back(std::move(panel));
     }
     AJson options = AJson::Array {};
     for (const auto& o : d.options()) options.push_back(AString(o));
@@ -183,7 +185,8 @@ void startRemoteDebug(const _<GameWindow>& window) {
         "arguments: { hits?: int, hand?: \"left\"|\"right\", giveUp?: bool, finish?: \"won\"|\"gave_up\"|\"timeout\", "
         "advance?: bool, answer?: \"fight\"|\"back\" } - "
         "hits the foe that many times (in the middle of him, with that fist, left by default), presses the button under him or ends the fight at once (timeout: the clock runs out, "
-        "he swings); after a win with a sequel, advance shows its next line and answer presses one of its two buttons; returns { phase, hp, maxHp, hits, timeLeft } or {} when no clicker is on",
+        "he swings); after a win with a sequel, advance shows its next line and answer presses one of its two buttons; returns { phase, hp, maxHp, hits, timeLeft, onPace, paceNeeded, taunt } or {} when no clicker is on (onPace: the "
+        "clicks a second would beat him before the clock, the pace stems are up; paceNeeded: the clicks a second he still wants; taunt: his line up now)",
         [weak](const AJson& args) {
             auto w = weak.lock();
             auto fight = w ? w->clicker() : nullptr;
@@ -209,6 +212,9 @@ void startRemoteDebug(const _<GameWindow>& window) {
                 { "maxHp", int(f.maxHp()) },
                 { "hits", int(f.hits()) },
                 { "timeLeft", fight->timeLeft() },
+                { "onPace", fight->onPace() },
+                { "paceNeeded", std::isfinite(fight->paceNeeded()) ? fight->paceNeeded() : -1.f },
+                { "taunt", fight->taunt().valueOr("") },
             });
         });
     remote->registerFunction("game.achievement",

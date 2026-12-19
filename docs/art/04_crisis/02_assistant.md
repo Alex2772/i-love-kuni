@@ -49,6 +49,7 @@
 - prompt: {EDIT_STYLE} The same bedroom, the same camera, the same double four-poster bed and the same man, to the same scale. Change only this: it is a warm clean MORNING now, the light of the second image: no rain, bright daylight in both windows, the heavy curtains of each window drawn open EXACTLY halfway, the bedroom door on the left closed, no light beam from it. The man has just woken up by himself: he sits up in the bed against the pillows, the blanket over his legs, in the same grey t-shirt, blinking, a little puzzled. A black shirt lies folded flat with perfectly squared edges on the armchair. Everything unnaturally tidy. Nobody else in the room. {HANDS} {NOTEXT}
 - avoid: 0.30 0.30 0.40 0.40
 - papik: 0.25 0.56
+- has: double_bed
 
 ### curtsy_breakfast
 6.4а «Я принесла вам завтрак»: на подносе `curtsy` были только чайник и чашки (reader review full-w5-F, оба читателя).

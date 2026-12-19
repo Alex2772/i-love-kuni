@@ -711,6 +711,7 @@ void GameView::onPointerPressed(const APointerPressedEvent& event) {
 
 void GameView::onPointerMove(glm::vec2 pos, const APointerMoveEvent& event) {
     AView::onPointerMove(pos, event);
+    tiltDepthCard(pos, event.pointerIndex.isFinger());
     if (mInteract && !mEdit.on && !mInputLocked) interactMove(pos);
     mEdit.pointer = pos;
     editUpdateCursor();

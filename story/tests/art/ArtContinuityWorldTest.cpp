@@ -71,6 +71,27 @@ TEST(ArtContinuity, FourCouplesPartyIsIrl) {
     }
 }
 
+/// The Paw scenes stay in the mansion. The real-world cat and the shared fates are staged in Epilogues.cpp.
+TEST(ArtContinuity, PawEpilogueStaysInTheMansion) {
+    const auto root = repoRoot();
+    const auto art = readArt(root);
+    const auto path = sceneFile(root, "EpiloguePaw.cpp");
+    const auto lines = linesOf(path);
+    ASSERT_FALSE(lines.empty()) << path;
+    const std::regex use(R"(img::(\w+)::(\w+))");
+    for (const auto& line : lines) {
+        std::smatch m;
+        if (!std::regex_search(line, m, use)) continue;
+        const auto key = m[1].str() + "::" + m[2].str();
+        const auto a = art.find(key);
+        ASSERT_NE(a, art.end()) << key;
+        EXPECT_NE(a->second.world, "irl") << key;
+        EXPECT_NE(a->second.world, "both") << key;
+        EXPECT_FALSE(a->second.irlPapik) << key;
+        EXPECT_FALSE(a->second.has.contains("oracle")) << key;
+    }
+}
+
 /// Papik has two canons (docs/characters/owner/README.md «Не смешивать»): a picture of the real world shows the IRL one.
 /// The party, the metro and Moscow drew the dream face, and readers took the IRL call for another man (n_jump_nika, n_baby).
 TEST(ArtContinuity, IrlPicturesDrawTheIrlPapik) {
@@ -212,7 +233,7 @@ TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
     const auto art = readArt(root);
     // the scenes after «Утро» 8.1 (Quiet.cpp reveals the look; Remember.cpp is flashbacks to before it). The party is in
     // chapter 7 now, before the reveal (Friday.cpp)
-    for (const char* f : { "Quiet", "Clock", "Porch", "Name", "WhoAmI", "Final", "Epilogues", "EpiloguePaw", "EpilogueJumpNika",
+    for (const char* f : { "Quiet", "Chats", "Clock", "Porch", "Name", "WhoAmI", "Final", "Epilogues", "EpiloguePaw", "EpilogueJumpNika",
                            "EpilogueJumpYara", "Stinger" }) {
         const auto path = sceneFile(root, std::string(f) + ".cpp");
         if (path.empty()) continue;   // Clock and WhoAmI are scenes inside Quiet.cpp and Name.cpp
@@ -222,8 +243,13 @@ TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
             for (std::sregex_iterator m(lines[i].begin(), lines[i].end(), ref), end; m != end; ++m) {
                 const std::string key = std::string((*m)[1]) + "::" + std::string((*m)[2]);
                 if (key.ends_with("_pink") || key.ends_with("_conf") || key == "morning::conf_kitchen") continue;
+                // These expressions are only used by fading(L), whose self is below the own-look threshold.
+                if (std::string_view(f) == "Chats" && (key == "morning::kuni_chats_flat" ||
+                    key == "morning::kuni_chats_flat_close" || key == "morning::kuni_chats_cold")) continue;
                 const auto a = art.find(key);
-                if (a == art.end() || !a->second.kuni || a->second.outfitHidden) continue;
+                // Those close-ups show her sleeves and hands, so they also need the outfit variant.
+                const bool chatHands = key == "morning::phone_her_hands_home" || key == "morning::yuki_voice" || key == "morning::itd_unread";
+                if (a == art.end() || (!a->second.kuni && !chatHands) || a->second.outfitHidden) continue;
                 EXPECT_TRUE(art.contains(key + "_conf"))
                     << path.string() << ":" << i + 1 << ": «" << key << "» shows Kuni after the reveal of her own look (8.1) but has no «"
                     << key << "_conf» twin; add it (gen: edit, refs: 06_finale/03_morning/conf_kitchen) or mark `- outfit: hidden`";

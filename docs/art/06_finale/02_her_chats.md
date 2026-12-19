@@ -1,6 +1,6 @@
 # Арт: 06_finale/02_her_chats
 
-Картинки: `data/img/06_finale/02_her_chats/`, сцены: `story/src/story/06_finale/02_her_chats/`, список id: `story/src/story/06_finale/02_her_chats/Images.h`.
+Архив исходников вечерней сцены в `art/base/06_finale/02_her_chats/`. Сцена чатов перенесена на воскресное утро: `03_morning/Chats.cpp`, актуальные картинки и разметка — в `docs/art/06_finale/03_morning.md`.
 Формат — `docs/art/README.md`. Собрано из старых доков: `ch7.md`.
 
 Из `ch7.md`:
@@ -9,7 +9,7 @@
 через телефон). Глава 8: **тихо, дождя нет**, дом выцветает; кадры уйдут в белый шум движком
 (`ch8_white_edges` — оверлей, не картинка). Эпилоги (`e_*`, `wb_*`): IRL, квартира пролога
 (`docs/locations/apartment/`), впервые утро с окном; 💀 — холод пролога. Формат — `docs/art/README.md`.
-Картинки: `data/img/06_finale/02_her_chats/`. Сцены — `story/src/story/06_finale/02_her_chats/`, сюжет — `docs/chapters/07-jump.md`, `08-morning.md`,
+Исходные картинки: `art/base/06_finale/02_her_chats/`. Сцена — `story/src/story/06_finale/03_morning/Chats.cpp`, сюжет — `docs/chapters/07-jump.md`, `08-morning.md`,
 `09-epilogues.md`. Фансервис — целомудренная камера (руки, пальцы, волосы). Текста на картинках нет: экраны, записки
 и телефоны рисует движок (`screen()`), поэтому у них пустой экран и разметка `- screen:`.
 Флешбэки главы 8 — выцветшие (`Tone::MONO`) версии кадров прошлых глав, новых картинок не требуют.
@@ -79,7 +79,7 @@ Story.NoFrameIsStuckForThreePages).
 
 ## v4: кадры, которые заменили v3
 
-Код `story/src/story/06_finale/02_her_chats/` и `Edge*.cpp` стоит на новых кадрах ниже. Устаревшие v3-кадры (зонт, `party_enter`, `kuni_window`,
+Вечерние кадры ниже были исходниками дневной сцены `03_morning/Chats.cpp`. Устаревшие v3-кадры (зонт, `party_enter`, `kuni_window`,
 `movie_home`, `irina_*`, мастерская Яры, `ticket`, `bag_shirt`, `nika_call`, `e_kkkk`, `e_*dawn/door/friday`) удалены вместе с файлами.
 `pinky` и `e_monitor` остались вспомогательными (`art/base/06_finale/02_her_chats/`): это исходники правок `pinky_glass` и `e_monitor_morning`.
 
@@ -215,7 +215,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 ## full-w8-I2
 
 ### phone_hand_home_close
-Крупный план `phone_hand_home` для 06_finale/02_her_chats/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
+Крупный план `phone_hand_home` для 06_finale/03_morning/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup 05_beforeparty/01_invitation/phone_hand_home 0.3695 0.1859 0.5210 0.4283
 - time: evening
 - world: house
@@ -224,7 +224,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 - prompt: the same as the first image.
 
 ### phone_shoulder_home_close
-Крупный план `phone_shoulder_home` для 06_finale/02_her_chats/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
+Крупный план `phone_shoulder_home` для 06_finale/03_morning/Chats.cpp:61: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
 - gen: closeup phone_shoulder_home 0.3700 0.2451 0.4000 0.3897
 - time: evening
 - world: house
@@ -233,7 +233,7 @@ the chat. «ну гордо. пусть.» (blunder): laughing. Each twin is an 
 - prompt: the same as the first image.
 
 ### kuni_chats_flat_close_base
-Крупный план `kuni_chats_flat` для 06_finale/02_her_chats/Chats.cpp:72 (ege на 💀 SELF_LOW, её глаза): zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp). Волосы в нём ушли в серо-голубой: правка волос — `kuni_chats_flat_close`.
+Крупный план `kuni_chats_flat` для 06_finale/03_morning/Chats.cpp:72 (ege на 💀 SELF_LOW, её глаза): zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp). Волосы в нём ушли в серо-голубой: правка волос — `kuni_chats_flat_close`.
 - gen: closeup 05_beforeparty/01_invitation/kuni_chats_flat 0.3000 0.1356 0.4000 0.3288
 - time: evening
 - prompt: the same as the first image.

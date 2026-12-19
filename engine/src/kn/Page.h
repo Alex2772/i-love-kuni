@@ -200,6 +200,12 @@ struct Fog {
     bool wiped = false;   // the player has rubbed it off
 };
 
+/// The optional glossy reward art of a full-page card. Paths are pack-relative stems.
+struct DepthCardArt {
+    AString resource;   // colour, _depth and _normal
+    AString fallback;   // public illustration when the extra pack is absent
+};
+
 struct Panel {
     Rect rect;
     Quad quad;   // the shape inside `rect`
@@ -224,6 +230,7 @@ struct Panel {
     AOptional<Quad> screenCorners;   // its four corners (fractions of the image), in perspective: wins over screenArea
     AString screenOrigin;         // where the first screen() of the panel was called (for `--edit`)
     AOptional<Fog> fog;           // kn::fog
+    AOptional<DepthCardArt> depthCard;
 
     AString origin;   // "story/01_meeting/04_dare/Dare.cpp:15": where panel() was called (for --dump)
     Framing story;    // the frame as the code of the panel() line gave it, before a retouch and a drag (`--edit`)

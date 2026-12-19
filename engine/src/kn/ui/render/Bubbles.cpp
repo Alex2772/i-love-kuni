@@ -106,8 +106,8 @@ void addSeam(SdShape& body, float fontSize, glm::vec2 at, glm::vec2 half, glm::v
 /// Silhouette of a balloon (around the center, in px) and its paint, rasterized with antialiased edges. `merged`
 /// balloons become part of the silhouette: one outline around the union and the fill covers the seams between them,
 /// so two clouds that touch read as one.
-ShapeTexture balloon(const kn::Bubble& b, float fontSize, IRenderer& render, glm::vec2 half, float stroke,
-                     AOptional<glm::vec2> tailTo, const std::vector<Merged>& merged = {}) {
+ShapeTexture balloonShape(const kn::Bubble& b, float fontSize, IRenderer& render, glm::vec2 half, float stroke,
+                          AOptional<glm::vec2> tailTo, const std::vector<Merged>& merged = {}) {
     Body mine = bodyOf(b, fontSize, half, tailTo);
     for (const auto& m : merged) {
         Body other = bodyOf(*m.bubble, fontSize, m.half, m.tailTo);
@@ -146,6 +146,19 @@ ShapeTexture balloon(const kn::Bubble& b, float fontSize, IRenderer& render, glm
 }
 
 }   // namespace
+
+ShapeTexture kn::draw::balloon(IRenderer& render, const kn::Bubble& b, float fontSize, glm::vec2 half, AOptional<glm::vec2> tailTo) {
+    return balloonShape(b, fontSize, render, half, balloonStroke(fontSize), tailTo);
+}
+
+void kn::draw::popIn(IRenderer& render, glm::vec2 center, glm::vec2 size, float appear) {
+    // drop down a few px and scale up
+    const float k = easeOutBack(appear);
+    const float drop = (1.f - easeOutCubic(appear)) * -size.y * 0.25f;
+    render.translate(center + glm::vec2(0, drop));
+    render.setTransform(glm::scale(glm::mat4(1.f), glm::vec3(0.6f + 0.4f * k, 0.6f + 0.4f * k, 1.f)));
+    render.setColor(AColor(1, 1, 1, glm::clamp(appear * 2.f, 0.f, 1.f)));
+}
 
 
 kn::layout::ArtLookup GameView::artLookup() const {
@@ -297,14 +310,9 @@ void GameView::drawBubble(const kn::Panel& p, const kn::Bubble& b, BubbleLayout&
     if (appear <= 0.f) return;
     RenderHints::PushState s(render);
     glm::vec2 center = r.pos + l.pos + l.size * 0.5f;
-    // pop-in from above: drop down a few px and scale up
-    float k = easeOutBack(appear);
-    float drop = (1.f - easeOutCubic(appear)) * -l.size.y * 0.25f;
-    render.translate(center + glm::vec2(0, drop));
-    render.setTransform(glm::scale(glm::mat4(1.f), glm::vec3(0.6f + 0.4f * k, 0.6f + 0.4f * k, 1.f)));
-    render.setColor(AColor(1, 1, 1, glm::clamp(appear * 2.f, 0.f, 1.f)));
+    popIn(render, center, l.size, appear);
     glm::vec2 half = l.size * 0.5f;
-    const float stroke = glm::max(1.5f, float(l.font->size) * 0.09f);
+    const float stroke = balloonStroke(float(l.font->size));
 
     // the lines of a text box centered on the current origin (the box center)
     auto drawText = [&render](const kn::Bubble& tb, const BubbleLayout& tl) {
@@ -345,7 +353,7 @@ void GameView::drawBubble(const kn::Panel& p, const kn::Bubble& b, BubbleLayout&
             (l.drawnSize != l.size && !resizing)) {
             l.drawnSize = l.size;
             l.shapeBuilt = Clock::now();
-            l.shape = balloon(b, float(l.font->size), render, half, stroke, tailTo, merged);
+            l.shape = balloonShape(b, float(l.font->size), render, half, stroke, tailTo, merged);
             l.drawnTail = l.tail;
             l.drawnJoin = std::move(mergedAt);
         }

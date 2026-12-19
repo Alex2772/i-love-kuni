@@ -199,9 +199,8 @@ rain became the fans (Epilogues.cpp): he stops them, the cat leaves the cooling 
 💀: the cat leaves the room after he switched the computer off: e_cat_leaves_morning had the fans still glowing.
 - gen: edit 99_endings/jump_nika/e_cat_leaves_morning
 - world: irl
-- prompt: {EDIT_STYLE} Change only the computer: the fans inside the black tower are dark, no light at all, and the monitor screen is plain black, switched off. Everything else stays exactly the same: the cat walking out through the open door, the chair, the desk, the bed, the window and the warm golden morning light. {NOTEXT}
+- prompt: {EDIT_STYLE} Switch off both monitors and all the computer tower fans. Keep the same room, cat on the bed, motion lines, camera and warm morning light. {NOTEXT}
 - time: morning
-- screen: 0.25 0.25 0.40 0.34
 
 ### room_year_later
 💀 the last page, silent: the prologue's opening frame (00_prologue/room) a year later, as is, only without the cat: the cat

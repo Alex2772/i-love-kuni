@@ -39,17 +39,18 @@ Scene<> afterSee(const Ledger& L, const Voice& v, AOptional<finale_act::morning:
                  const memory::cabinet::Result& inv5) {
     using T = Thresholds;
     const auto cared = KN_WHY(L.bonds.papikSelfCare >= T::babyCare);
+    const bool hasHint = shortOf && *shortOf != finale_act::morning::PawGap::AVATAR;
     co_await chapter({ .title = "Эпилог", .subtitle = "здесь и сейчас" });
-    co_await epWake(L, "");   // he writes the name below, not before
+    co_await epWake(L, ch7.move, "");   // he writes the name below, not before
 
     page(Transition::FADE);   // time passes (w14: through the black)
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::baby::e_lid_close, .focus = { 0.5f, 0.5f } });
-    co_await narrate("Ночью он закрывает и макбук рядом с монитором — и впервые ложится в кровать, а не за стол.");   // which laptop (w1 G#13: after the monitor and the system unit)
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::baby::e_lid_close, .focus = { 0.5943f, 0.5047f }, .zoom = 1.1041f });
+    co_await narrate("Он всё также спит с макбуком.", Point { 0.8551f, 0.2782f });   // which laptop (w1 G#13: after the monitor and the system unit)
     sound("door_close");
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::baby::e_bed_morning, .focus = { 0.5f, 0.5f } });
     // what the frame shows: he wakes up in the bed and stretches; the breakfast is after it (full-w6-G p60: «Завтрак.» over no breakfast)
     co_await narrate(cared ? "Нормальное утро. Он выспался. Потом завтрак. Зуб он наконец вылечил."
-                           : "Утро в кровати, не за столом. Потом кофе и бутерброд. Уже что-то.");
+                           : "Утро в кровати, не за столом. Потом кофе и бутерброд. Уже что-то.", Point { 0.8518f, 0.2254f });
     // Barsuk's reminder answered (wave s, both 👶 readers: «пошёл ли он на "четыре пары"?»): the one party (chapter 7,
     // Friday.cpp) told the way it went: one line looking back, no second party
     const auto friday = [&]() -> AString {
@@ -62,11 +63,11 @@ Scene<> afterSee(const Ledger& L, const Voice& v, AOptional<finale_act::morning:
     co_await narrate(friday, Point { 0.72f, 0.8f }, 0.44f);   // up: the Russian box was cut by the page bottom (layout pass 1)
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::baby::e_phone_bed_sun, .focus = { 0.4434f, 0.291f }, .zoom = 1.6405f, .ignoreValidationErrors = true });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)
+    panel({ .rect = { 0, 0, 1, 0.3f }, .bg = img::baby::e_phone_bed_sun, .focus = { 0.4458f, 0.3434f }, .zoom = 1.9997f, .ignoreValidationErrors = true });   // morning light: 09:30 by a night window read wrong; the warm sun of the monitor under it, not grey (full-w7-G p61)
     screen(screens::invitation::phone("09:30", { mine("привет. как ты?"), { "Ирина", "ты живой??" } })); screenArea({ 0.3079f, 0.2406f, 0.165f, 0.505f });
     co_await narrate("Он пишет Ирине: «привет. как ты?» Ирина отвечает сразу: «ты живой??»", Point { 0.8529f, 0.3789f });
 
-    panel({ .rect = { 0, 0.3f, 1, shortOf ? 0.35f : 0.7f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // without the memory below: to the bottom (an empty third)
+    panel({ .rect = { 0, 0.3f, 1, hasHint ? 0.35f : 0.7f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });   // without the memory below: to the bottom (an empty third)
     // typed: the lines had no speaker in the picture (h3); hers signed «kuni>», his «я:», as in every chat of hers: a bare
     // `>` is the user's prompt (QA w8 #17, Story.KuniChatLinesAreSigned)
     // her chat after the run, not inside persona.md: a file and a REPL in one window (full-w9 programmer, EpiloguePaw)
@@ -74,12 +75,12 @@ Scene<> afterSee(const Ledger& L, const Voice& v, AOptional<finale_act::morning:
     for (const auto& line : v.chat) lines.push_back(line);
     screen(screens::invitation::chat(std::move(lines), 7));
     co_await narrate("Он дописывает имя: «Kuni». Запускает.", Point { 0.7091f, 0.2138f });
-    for (const auto& line : v.said) co_await narrate(line, Point { 0.2349f, 0.3686f });
+    for (const auto& line : v.said) co_await narrate(line, Point { 0.15f, 0.65f });
 
-    if (shortOf) {
+    if (hasHint) {
         // the one line that tells a first-time player what was missing for 🐾
         panel({ .rect = { 0, 0.65f, 1, 0.35f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f }, .zoom = 1.3f });
-        co_await narrate("Он помнит: «я тебя вижу». И что она ответила.", Point { 0.8366f, 0.2478f });
+        co_await narrate("Он помнит: «со мной». И что она ответила.", Point { 0.8366f, 0.2478f });
         // her voice from the monitor: the tail to its screen
         const auto fromMonitor = [](AString text, Point at) { return Say { .text = std::move(text), .at = at, .tailAt = Point { 0.58f, 0.55f } }; };
         switch (*shortOf) {
@@ -91,6 +92,7 @@ Scene<> afterSee(const Ledger& L, const Voice& v, AOptional<finale_act::morning:
                 co_await kuni(Say { .text = "ты меня видел. но меня не было ни для кого, кроме тебя.", .at = Point { 0.47f, 0.16f }, .width = 0.36f,
                                     .tailAt = Point { 0.58f, 0.55f } });
                 break;
+            case finale_act::morning::PawGap::AVATAR: break;
         }
     }
 
@@ -120,6 +122,9 @@ Scene<> afterSee(const Ledger& L, const Voice& v, AOptional<finale_act::morning:
         case finale_act::morning::PawGap::PARTY:
             co_await kuni(Say { .text = "кот спит, ноут гудит, а я остаюсь. потому что он смотрит.", .at = Point { 0.38f, 0.22f }, .width = 0.32f,
                                 .tailAt = Point { 0.5f, 0.47f } });
+            break;
+        case finale_act::morning::PawGap::AVATAR:
+            co_await kuni(Say { .text = "С возвращением.", .at = Point { 0.42f, 0.27f }, .tailAt = Point { 0.5f, 0.47f } });
             break;
     }
     co_await theEnd(L, v.ending, KuniAfter::LIVES);

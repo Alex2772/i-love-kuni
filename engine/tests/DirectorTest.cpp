@@ -227,6 +227,43 @@ TEST(Director, StopsOnArtOnlyPanelBeforePageTurnAndChoice) {
     EXPECT_TRUE(d.unseenPanels().empty());
 }
 
+TEST(Director, ChoiceMusicLayersAppearWithOptionsAndSurviveReplay) {
+    auto entry = []() -> Scene<> {
+        music("morning");
+        page();
+        panel({ .rect = { 0, 0, 1, 0.5f } });
+        co_await alice("Before the choice");
+        panel({ .rect = { 0, 0.5f, 1, 0.5f } });
+        co_await choice<Fork>({ { .text = "Answer", .pick = Shrugged {} } },
+                              { .musicLayers = { { .stem = "choice", .level = 1.f } } });
+        co_await bob("After the choice");
+    };
+
+    Director d;
+    auto r = d.start(entry);
+    ASSERT_TRUE(r.music);
+    EXPECT_EQ(*r.music, "morning");
+    EXPECT_TRUE(r.musicLayers.empty());
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CLICK);
+    EXPECT_TRUE(r.musicLayers.empty());
+    r = d.advance();
+    ASSERT_EQ(r.wait, Wait::CHOICE);
+    EXPECT_FALSE(r.music);
+    ASSERT_EQ(r.musicLayers.size(), 1u);
+    EXPECT_EQ(r.musicLayers.front().stem, "choice");
+    EXPECT_FLOAT_EQ(r.musicLayers.front().level, 1.f);
+    d.choose(0);
+    const auto saved = d.position();
+    Director replay;
+    const auto restored = replay.start(entry, &saved);
+    ASSERT_TRUE(restored.music);
+    EXPECT_EQ(*restored.music, "morning");
+    ASSERT_EQ(restored.musicLayers.size(), 1u);
+    EXPECT_EQ(restored.musicLayers.front().stem, "choice");
+    EXPECT_FLOAT_EQ(restored.musicLayers.front().level, 1.f);
+}
+
 TEST(Director, StopsOnATallPanelBeforeAShorterNeighbor) {
     Director d;
     auto r = d.start([]() -> Scene<> {

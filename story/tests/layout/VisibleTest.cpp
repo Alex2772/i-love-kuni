@@ -47,7 +47,12 @@ struct VisibleCheck {
         for (size_t i = 0; i < page.panels.size(); ++i) {
             const auto& p = page.panels[i];
             const AString where = "panel " + AString::number(i + 1) + " «" + (p.bg.empty() ? AString("white") : p.bg) + "»";
-            if (p.bg.empty() && p.layers.empty() && p.bubbles.empty() && !p.screen) {
+            if (p.depthCard) {
+                if (!p.wholePage()) return where + ": a depth card must fill the page";
+                if (!art(kn::ImageCache::resourceKey(p.depthCard->fallback))) {
+                    return where + ": missing public fallback for " + p.depthCard->resource;
+                }
+            } else if (p.bg.empty() && p.layers.empty() && p.bubbles.empty() && !p.screen) {
                 return where + " is empty: no art, no layer, no text";
             }
             if (!p.bg.empty() && !art(p.bg)) return where + ": no data/img/" + p.bg + ".{webp,png,jpg}";

@@ -9,14 +9,18 @@
 /// lets him win at any moment. A minute on the clock (ClickerArgs::timeLimit) under the bar, red and ticking in its last
 /// ten seconds: not beaten by then, he swings at you (ClickerArgs::swing, frame by frame), a smash that shakes the screen
 /// white, and black at once: GAVE_UP, as the button. Then the screen fades to black and `onDone(outcome)` is called; the
-/// way back is `fadeFromBlack`.
+/// way back is `fadeFromBlack`. With ClickerArgs::sequel the view is its ClickerArena: the story's coroutine runs on the
+/// arena from the knockout on and the fight ends with what it returns.
 
 #include <AUI/Font/AFontStyle.h>
+#include <AUI/Thread/AFuture.h>
 #include <AUI/View/AViewContainerBase.h>
 
 #include "kn/Clicker.h"
 #include "kn/ImageCache.h"
 #include "kn/Story.h"
+#include "kn/layout/BubbleText.h"
+#include "kn/ui/render/Shape.h"
 
 #include <chrono>
 #include <functional>
@@ -29,20 +33,23 @@ class Audio;
 
 namespace kn::ui {
 
-class ClickerView : public AViewContainerBase {
+class ClickerView : public AViewContainerBase, public ClickerArena {
 public:
     using Clock = std::chrono::steady_clock;
 
-    ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio, std::function<void(clicks::Outcome)> onDone);
+    /// What the window lends the view: the game's own buttons and the story's texts as the player reads them.
+    struct Chrome {
+        std::function<_<AView>(AString text, std::function<void()> onClick)> button;   // ui::mangaButton in the game's font
+        std::function<AString(AStringView ru)> shown;                                   // kn::tr
+    };
+
+    ClickerView(ClickerArgs args, AStringView fontFile, _<Audio> audio, Chrome chrome, std::function<void(clicks::Outcome)> onDone);
 
     void render(ARenderContext ctx) override;
     void onPointerPressed(const APointerPressedEvent& event) override;
     /// The whole window is the fight: a click anywhere is a hit (a container without a background passes it on).
     bool consumesClick(const glm::ivec2&) override { return true; }
 
-    /// The way out («…а, ну его»), the game's own button (ui::mangaButton, made by the window with its font): shown in the
-    /// middle under him while the fight is on; its click is not a hit.
-    void setGiveUpButton(_<AView> button);
     /// Which fist a click throws.
     enum class Hand { LEFT, RIGHT };
 
@@ -54,12 +61,17 @@ public:
     void finish(clicks::Outcome outcome);
     /// aui-remote: the clock runs out now: he swings.
     void timeOut();
-    /// The two buttons of the sequel's end (ClickerSequel::fight, ::backDown), the game's own; shown at its end.
-    void setSequelButtons(_<AView> fight, _<AView> backDown);
-    /// The sequel's next line (a click anywhere does it; aui-remote calls it): once the line now has been up long enough.
+    /// The sequel's line up now is read on (a click anywhere does it; aui-remote calls it), once it has been up for its `read`.
     void advance();
-    /// The sequel's end: fight the one who came (FIGHT_ON, black at once) or let him be (BACK_DOWN, the fade out).
+    /// One of the two buttons of ClickerArena::choose: fight the one who came (FIGHT_ON) or let him be (BACK_DOWN).
     void answer(bool fight);
+
+    // ClickerArena: what the sequel does on the arena
+    void music(AStringView id) override;
+    void layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) override;
+    AFuture<> say(ClickerLine line) override;
+    AFuture<> land(ClickerLanding who) override;
+    AFuture<clicks::Outcome> choose(ClickerAnswers answers) override;
     /// The game menu (Esc) is over the fight: the animations wait.
     void setPaused(bool paused);
 
@@ -69,8 +81,14 @@ public:
     [[nodiscard]] bool beatenLeftHanded() const noexcept { return mFight.down() && !mRightHandUsed; }
     /// Seconds left on the clock of the fight.
     [[nodiscard]] float timeLeft() const;
-    /// "intro", "fade_in", "bonus", "fight", "down", "swing", "smash", "blackout", "after", "hero_line", "fall", "talk", "choose",
-    /// "fade_out" or "done".
+    /// The player's clicks a second would beat the foe before the clock (ClickerArgs::paceStems are up).
+    [[nodiscard]] bool onPace() const noexcept { return mOnPace; }
+    /// Clicks a second the foe still wants: what is left of him over the clock left, at a mean hit (crits included).
+    [[nodiscard]] float paceNeeded() const;
+    /// The foe's line up now (ClickerArgs::taunts), if any.
+    [[nodiscard]] AOptional<AString> taunt() const;
+    /// "intro", "fade_in", "bonus", "fight", "down", "swing", "smash", "blackout", the sequel's "sequel", "talk" (a line waits
+    /// for a click), "fall" or "choose", "fade_out" or "done".
     [[nodiscard]] AString phaseName() const;
 
 private:
@@ -78,7 +96,7 @@ private:
         INTRO, FADE_IN,
         BONUS,   // ClickerArgs::hpBonuses grow into the bar, the clock waits
         FIGHT, DOWN, SWING, SMASH, BLACKOUT,
-        AFTER, HERO_LINE, FALL, TALK, CHOOSE,   // the sequel (ClickerArgs::sequel), after DOWN
+        SEQUEL,   // ClickerArgs::sequel runs on the arena, after DOWN
         FADE_OUT, DONE,
     };
 
@@ -108,6 +126,7 @@ private:
 
     ClickerArgs mArgs;
     _<Audio> mAudio;
+    Chrome mChrome;
     std::function<void(clicks::Outcome)> mOnDone;
     ImageCache mImages;
     AFontStyle mFont;
@@ -140,11 +159,52 @@ private:
     Clock::time_point mIntroAt = Clock::now();
     Clock::time_point mStance = Clock::now();   // his stance goes from foot to foot since   // the card comes up then: on the beat its music comes in on
 
-    // the sequel
-    size_t mLine = 0;                       // of ClickerSequel::lines, in TALK
-    Clock::time_point mLandAt;              // the one who came lands then, on a bar of the music
-    bool mLanded = false;
-    bool mCut = false;                      // FIGHT_ON: black at once, no fade
+    // the pace (ClickerArgs::paceStems) and the taunts
+    bool mOnPace = false;
+    AOptional<Clock::time_point> mPaceTurn;   // the clicks have been on the other side of the pace since then
+    size_t mTaunt = 0;                        // the next of ClickerArgs::taunts (sorted, the latest `at` first)
+    struct Said {
+        AString text;
+        Clock::time_point since;
+    };
+    AOptional<Said> mSaid;                    // the taunt up now
+
+    /// A balloon on the arena, made as the pages make theirs (draw::balloon, draw::bubbleText): one at a time, kept while
+    /// its text and its size stay; it pops in as theirs do when the text changes.
+    struct Balloon {
+        AString text;
+        float unit = 0;            // the view's short side it was set for
+        glm::vec2 tailTo {};       // from its centre, the tail it was made with
+        glm::vec2 size {};
+        std::vector<_<IRenderer::IPrerenderedString>> lines;
+        std::vector<float> widths;
+        float lineHeight = 0;
+        draw::ShapeTexture shape;
+        Clock::time_point since;
+    };
+    AOptional<Balloon> mBalloon;
+    layout::BubbleFonts mBubbleFonts;
+
+    // the sequel (ClickerArena)
+    AOptional<AFuture<clicks::Outcome>> mSequel;   // the story's coroutine, from the knockout on; dropped, it is cancelled
+    bool mFightMusicEnded = false;                 // its end hit is cued (ClickerArena::music, endMusic)
+    /// The line up now (ClickerArena::say).
+    struct Speech {
+        ClickerLine line;
+        Clock::time_point since;
+        AOptional<AFuture<>::Resolver> read;   // waits for the click that reads it on
+    };
+    AOptional<Speech> mSpeech;
+    /// The one who came (ClickerArena::land).
+    struct Landing {
+        ClickerLanding who;
+        Clock::time_point at;                      // he lands then, on a bar of the music
+        bool landed = false;
+        AOptional<AFuture<>::Resolver> settled;    // until he has stood up
+    };
+    AOptional<Landing> mLanding;
+    AOptional<AFuture<clicks::Outcome>::Resolver> mAnswer;   // the two buttons are up while it waits
+    bool mCut = false;                                       // FIGHT_ON: black at once, no fade
     _<AView> mFightButton, mBackDownButton;
 
     [[nodiscard]] Geometry geometry(IRenderer& render);
@@ -160,24 +220,33 @@ private:
     /// The swing frame shown now (SWING, SMASH), if any.
     [[nodiscard]] const ClickerSwing* swingFrame() const;
     void done();
-    [[nodiscard]] bool inSequel() const noexcept { return mPhase >= Phase::AFTER && mPhase <= Phase::CHOOSE; }
-    /// The music of the win: its end hit on the beat, the sequel's music coming in there with its stems off.
-    void endMusic();
-    /// The sequel's music: `layers` on its next beat.
-    void layers(const AVector<StemLevel>& layers, std::chrono::milliseconds fade);
-    void land();
+    [[nodiscard]] bool inSequel() const noexcept { return mPhase == Phase::SEQUEL; }
+    /// The foe is down (a hit or aui-remote): he sinks; the sequel, if any, starts on the arena, else the music ends.
+    void knockedDown();
+    /// The sequel returned: black at once for FIGHT_ON, the fade out otherwise.
+    void sequelEnded(clicks::Outcome outcome);
+    /// The fight's music ends on the beat with its end hit, `next` (none: silence) coming in there with its stems off.
+    void endMusic(AStringView next);
+    /// The one who came: down, then up (Landing::settled resolved).
+    void tickLanding();
     /// How much of the win's strength (ClickerArgs::reward) is shown: 0 before it, rising in DOWN, 1 after.
     [[nodiscard]] float rewardShown() const;
 
     void drawScene(IRenderer& render, const Geometry& g, bool live);
     void drawFoe(IRenderer& render, const Geometry& g);
     void drawHero(IRenderer& render, const Geometry& g);
-    /// The one who came (ClickerSequel): falling, landing, standing.
+    /// The one who came (ClickerArena::land): falling, landing, standing.
     void drawSequelFoe(IRenderer& render, const Geometry& g);
     /// Where the one who came stands: as the foe did, by his own picture.
     [[nodiscard]] std::pair<glm::vec2, glm::vec2> sequelFoeBox(IRenderer& render);
-    /// A speech bubble with `s` in it, its tail to `tip`, centred near `at` and kept inside the view.
+    /// A speech balloon of the pages with `s` in it, its tail to `tip`, centred near `at` and kept inside the view.
     void speech(IRenderer& render, glm::vec2 at, glm::vec2 tip, AStringView s);
+    /// The pace checked against the clicks: the pace stems up or down on the next beat; the taunt whose time has come.
+    void pace();
+    /// A balloon of the foe standing in `pos`, `size`: up to the left of his head, its tail to it.
+    void foeSays(IRenderer& render, glm::vec2 pos, glm::vec2 size, AStringView s);
+    /// The taunt up now over the foe's head.
+    void drawTaunt(IRenderer& render, const Geometry& g);
     void drawSequelText(IRenderer& render, const Geometry& g);
     void placeSequelButtons(ARenderContext ctx);
     void image(IRenderer& render, const Ref<Image>& image, glm::vec2 pos, glm::vec2 size);

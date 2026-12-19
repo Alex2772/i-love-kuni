@@ -10,6 +10,7 @@
 #include <gtest/gtest.h>
 #include <kn/Stats.h>
 
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -45,11 +46,15 @@ Collected& collected() {
     return c;
 }
 
-kn::ExploreCheck collect() {
-    return [](const kn::Director& d) -> AString {
+Collected& supplemental() {
+    static Collected c;
+    return c;
+}
+
+kn::ExploreCheck collect(Collected& c) {
+    return [&c](const kn::Director& d) -> AString {
         auto choice = d.statsChoice();
         if (!choice) return {};
-        auto& c = collected();
         std::lock_guard guard(c.lock);
         auto& all = c.met[{ choice->chapter, choice->prompt }];
         const uint64_t steps = d.position().steps;
@@ -62,7 +67,24 @@ kn::ExploreCheck collect() {
     };
 }
 
-const size_t CATALOG = walk::add("ChoiceCatalog.UpToDate", collect, walk::startOnly);
+const size_t CATALOG = walk::add("ChoiceCatalog.UpToDate", [] { return collect(collected()); }, walk::startOnly);
+// Cover the combination of choices leading to Yara's refusal, now the only route to the solo party on Friday.
+const size_t YARA_REFUSAL = walk::add("ChoiceCatalog.UpToDate", [] { return collect(supplemental()); },
+                                      [](const AString& entry) { return entry == "friday_yara_refuses"; });
+
+/// Supplement missing choices without changing the order or art of those already seen from the start.
+void mergeSupplemental() {
+    auto& main = collected().met;
+    uint64_t lastStep = 0;
+    for (const auto& [key, meetings] : main) {
+        for (const auto& m : meetings) lastStep = std::max(lastStep, m.steps);
+    }
+    for (auto& [key, meetings] : supplemental().met) {
+        if (main.contains(key)) continue;
+        for (auto& m : meetings) m.steps += lastStep + 1;
+        main.emplace(key, std::move(meetings));
+    }
+}
 
 /// The text of an art, for a stable order among meetings at the same step.
 std::string artKey(const AOptional<kn::ChoiceArt>& art) {
@@ -118,6 +140,10 @@ TEST(ChoiceCatalog, UpToDate) {
     for (const auto& [entry, r] : reports) {
         ASSERT_EQ(r.truncated, 0u) << walk::what(entry) << ": the walk was cut, the catalog would miss choices";
     }
+    const auto& refusal = walk::reports(YARA_REFUSAL);
+    ASSERT_EQ(refusal.size(), 1u);
+    ASSERT_EQ(refusal.front().second.truncated, 0u);
+    mergeSupplemental();
     const auto catalog = build();
     ASSERT_FALSE(catalog.empty()) << "the walk met no choice";
     // one choice per line: a diff of the file shows which choices a story change touched
@@ -130,7 +156,11 @@ TEST(ChoiceCatalog, UpToDate) {
     if (std::ifstream in(file); in) was.assign(std::istreambuf_iterator<char>(in), {});
     if (was == json.toStdString()) return;
     fs::create_directories(file.parent_path());
-    std::ofstream(file) << json.toStdString();
+    std::ofstream out(file);
+    out << json.toStdString();
+    out.close();
+    ASSERT_TRUE(out) << "could not write " << file;
+    if (std::getenv("KN_CATALOG_WRITE")) return;
     ADD_FAILURE() << file << " was out of date with the story and has been rewritten (" << catalog.size()
                   << " choices): commit it, and upload it to the server (docs/ANALYTICS.md «Каталог выборов»)";
 }

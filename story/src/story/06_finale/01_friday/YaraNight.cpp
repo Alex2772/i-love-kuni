@@ -58,18 +58,17 @@ Scene<> nightThroughHisEyes() {
 Scene<> c7YaraNight(const Ledger& L) {
     stopMusic();
     page(Transition::FADE);   // the taxi ride: through the black
-    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::friday::yn_door, .focus = { 0.5214f, 0.5f } });
-    co_await sfx("щёлк", Point { 0.26f, 0.9f });   // the lock of his door, the open door on the left
-    // he says it first, she answers with her own wanting: the two faces together top left, his line right of them
-    co_await papik(Say { .text = "я весь вечер боялся спросить.", .at = Point { 0.7f, 0.12f }, .width = 0.22f, .tailAt = Point { 0.47f, 0.22f } });
-    co_await yara(Say { .text = "а я весь вечер ждала, пока спросишь.", .at = Point { 0.13f, 0.36f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.27f } });
-    co_await yara(Say { .text = "ну вот. оба дураки.", .at = Point { 0.14f, 0.66f }, .join = true, .width = 0.18f, .tailAt = Point { 0.13f, 0.36f } });
-    // the phone in his hand, she on the screen: he tells her who is here, her answer is hers
-    panel({ .rect = { 0, 0.7f, 1, 0.3f }, .bg = img::invitation::phone_down, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
+    panel({ .rect = { 0, 0, 1, 0.55f }, .bg = img::friday::yn_door, .focus = { 0.55f, 0.5f } });
+    co_await sfx("щёлк", Point { 0.91f, 0.55f });   // the lock on the right-hand door
+    // The bubbles read down the wall to the left of the couple.
+    co_await papik(Say { .text = "я весь вечер боялся спросить.", .at = Point { 0.425f, 0.1306f }, .width = 0.3f, .tailAt = Point { 0.6375f, 0.2375f } });
+    co_await yara(Say { .text = "а я весь вечер ждала, пока спросишь.", .at = Point { 0.4f, 0.42f }, .width = 0.3f, .tailAt = Point { 0.575f, 0.3375f } });
+    co_await yara(Say { .text = "ну вот. оба дураки.", .at = Point { 0.35f, 0.7f }, .join = true, .width = 0.24f, .tailAt = Point { 0.4f, 0.42f } });
+    panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_down, .focus = { 0.5f, 0.5f }, .zoom = 1.3f });
     co_await sfx("тык", Point { 0.2f, 0.7f });   // he lays it face down himself
     KN_RECALLS(L, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, "«кошка на месте. не стёрлась»: the cat on his wrist from the balcony");
-    page();
-    co_await nightThroughHisEyes();
+    // page();
+    // co_await nightThroughHisEyes();
 }
 
 }   // namespace story

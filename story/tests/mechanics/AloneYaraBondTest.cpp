@@ -28,8 +28,12 @@
 namespace {
 
 thread_local int gYara = 0;   // papikBondToYara as the last Ledger::apply left it
+thread_local AOptional<story::Ledger> gLedger;   // and the whole ledger: the last apply before the fight is MoveBeaten
 
-void observe(const story::Ledger& L) { gYara = L.bonds.papikBondToYara; }
+void observe(const story::Ledger& L) {
+    gYara = L.bonds.papikBondToYara;
+    gLedger = L;
+}
 
 /// The boss «одиночество» is offered now (05_beforeparty/10_not_two_days/MoscowRelocation.cpp, aloneFight).
 bool atAlone(const kn::Director& d) {
@@ -104,6 +108,8 @@ const std::vector<AString> ROUTE = {
 /// What a playthrough brought to the fight with «одиночество»: the bond, or nothing if it never got there.
 struct Playthrough {
     AOptional<int> yara;
+    AOptional<story::Ledger> ledger;   // at the fight
+    AOptional<kn::ClickerArgs> fight;
     std::vector<std::string> keys;     // optionKey of every choice taken, for the fans
     std::vector<AString> picked;       // the options taken that were not the first one (ROUTE's format)
     std::vector<size_t> picks;         // the option taken at every choice (not the clickers), and how many there were
@@ -116,9 +122,10 @@ std::string optionKey(const std::vector<AString>& options, size_t i) {
     return k + "\x1f" + std::to_string(i);
 }
 
-/// Plays story::start() to the fight with «одиночество» (or to the end), `pick` choosing at every non-clicker choice.
+/// Plays story::start() to the fight with «одиночество» (or to the end), `pick` choosing at every non-clicker choice;
+/// every clicker is won (fought on after a sequel), but the ones named in `giveUp`.
 template <typename Pick>
-Playthrough play(Pick&& pick) {
+Playthrough play(Pick&& pick, const std::vector<AString>& giveUp = {}) {
     Playthrough run;
     kn::Director d;
     auto r = d.start(story::start);
@@ -130,11 +137,13 @@ Playthrough play(Pick&& pick) {
         if (r.wait != kn::Wait::CHOICE) return run;
         if (atAlone(d)) {
             run.yara = gYara;
+            run.ledger = gLedger;
+            run.fight = *d.choiceStyle().clicker;
             return run;
         }
         size_t i = 0;
         if (d.choiceStyle().clicker) {
-            i = clickerPick(d);
+            i = std::ranges::find(giveUp, d.choiceStyle().clicker->name) != giveUp.end() ? size_t(kn::clicks::Outcome::GAVE_UP) : clickerPick(d);
         } else {
             i = std::min(pick(d.options()), d.options().size() - 1);
             run.keys.push_back(optionKey(d.options(), i));
@@ -255,4 +264,76 @@ TEST(Alone, YaraBondSearch) {
         }
         std::cout << "\"" << escaped << "\",\n";
     }
+}
+
+namespace {
+using namespace story::beforeparty::not_two_days;
+
+/// What must hold at every «одиночество» a playthrough brings (the author, 2026-12-18): without the workshop an honest
+/// hand beats him, the night with Yara (aloneNightBonus) never comes to the home road, the autoclicker beats every one,
+/// and the fight is the one the ledger makes, its epic earned by the pace on the workshop road and there at once at home, and, only where he is too strong on purpose, its taunts.
+AString honest(const Playthrough& run) {
+    const auto& L = *run.ledger;
+    const auto& fight = *run.fight;
+    if (fight.totalStats().hp != aloneFoe(L).hp) return "the fight is not aloneFoe of the ledger";
+    if (L.moments.has(story::Moment::PAPIK_AND_YARA_WENT_HOME) && !aloneNeedsCheating(L)) {
+        return "the night with Yara on the home road: its bonus would take the honest win away";
+    }
+    if (!aloneNeedsCheating(L) && aloneCpsNeeded(L) > ALONE_HONEST_CPS) {
+        return "the home «одиночество» wants " + AString::number(aloneCpsNeeded(L)) + " clicks a second, more than an honest hand";
+    }
+    if (aloneCpsNeeded(L) > ALONE_CHEAT_CPS) return "«одиночество» wants " + AString::number(aloneCpsNeeded(L)) + " clicks a second, more than the autoclicker";
+    const bool epicAtOnce = std::ranges::find(fight.musicLayers, "epic", &kn::StemLevel::stem) != fight.musicLayers.end();
+    if (aloneNeedsCheating(L) && (fight.paceStems.empty() || epicAtOnce)) return "the workshop's epic is not earned by the pace";
+    if (!aloneNeedsCheating(L) && (!fight.paceStems.empty() || !epicAtOnce)) return "the home epic is not there from the card";
+    if (aloneOverpowered(L) == fight.taunts.empty()) return "the taunts are not where he is made too strong on purpose";
+    return {};
+}
+}   // namespace
+
+/// ROUTE (the warmest Yara road, through the workshop), the same route with «лень» let win (home: no workshop, so no
+/// Yara, no gym and no night; the rest of ROUTE taken where it is offered), both again reaching for the night with Yara,
+/// and random players.
+TEST(Alone, HomeIsHonestOnEveryRoute) {
+    Observer observer;
+    std::mt19937_64 rng(18);
+    std::map<std::string, int> roads;
+    const auto check = [&](const Playthrough& run) {
+        if (!run.ledger) return;
+        const auto& L = *run.ledger;
+        const std::string road = !aloneNeedsCheating(L) ? "home" : L.moments.has(story::Moment::PAPIK_AND_YARA_WENT_HOME) ? "workshop, the night" : "workshop";
+        ++roads[road];
+        std::cout << "«одиночество» " << road << ": strength " << L.strength << ", Yara " << L.bonds.papikBondToYara << ", "
+                  << aloneFoe(L).hp << " hp, " << aloneCpsNeeded(L) << " clicks a second\n";
+        if (const auto e = honest(run); !e.empty()) {
+            std::string route;
+            for (const auto& p : run.picked) route += "\n  " + p.toStdString();
+            ADD_FAILURE() << e << "; the route:" << route;
+        }
+    };
+    // the night with Yara on ROUTE: her gym, her at the party, «поедешь ко мне?» taken wherever they are offered
+    const std::vector<AString> night = { "«давай. буду в семь»", "(позвать Яру)", "«…поедешь ко мне?»" };
+    for (const auto& [giveUp, prefer] : { std::pair { std::vector<AString> {}, std::vector<AString> {} },
+                                          std::pair { std::vector<AString> { "лень" }, std::vector<AString> {} },
+                                          std::pair { std::vector<AString> {}, night },
+                                          std::pair { std::vector<AString> { "лень" }, night } }) {
+        size_t next = 0;
+        check(play([&](const std::vector<AString>& options) -> size_t {
+            for (const auto& p : prefer) {
+                if (const auto it = std::ranges::find(options, p); it != options.end()) return size_t(it - options.begin());
+            }
+            // the next option of ROUTE that is offered here, skipping the ones this road never offers
+            for (size_t k = next; k < ROUTE.size(); ++k) {
+                if (const auto it = std::ranges::find(options, ROUTE[k]); it != options.end()) {
+                    next = k + 1;
+                    return size_t(it - options.begin());
+                }
+            }
+            return 0;
+        }, giveUp));
+    }
+    for (int n = 0; n < 100; ++n) check(play([&](const std::vector<AString>& options) -> size_t { return rng() % options.size(); }));
+    for (const auto& [road, count] : roads) std::cout << "«одиночество» " << road << ": " << count << " runs\n";
+    EXPECT_GT(roads["home"], 0) << "no playthrough reached the home «одиночество»";
+    EXPECT_GT(roads["workshop"] + roads["workshop, the night"], 0) << "no playthrough reached the workshop's «одиночество»";
 }

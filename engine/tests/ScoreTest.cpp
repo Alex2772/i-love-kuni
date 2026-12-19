@@ -30,7 +30,13 @@ TEST(Score, GridsOfTheMoveAreRead) {
     const auto talk = musicGrid("fear_moscow_talk");
     ASSERT_TRUE(talk);
     EXPECT_TRUE(talk->loop);
-    EXPECT_EQ(talk->stems, (AVector<AString> { "pulse", "drums", "riff", "theme" }));
+    EXPECT_EQ(talk->stems, (AVector<AString> { "pulse", "pad", "theme" }));
+    // the last fight: the base (fear_alone.ogg itself) and the epic over it, muted until the player is on pace
+    const auto alone = musicGrid("fear_alone");
+    ASSERT_TRUE(alone);
+    EXPECT_FALSE(alone->loop);
+    EXPECT_EQ(alone->stems, (AVector<AString> { "", "epic" }));
+    EXPECT_EQ(alone->muted, (AVector<AString> { "epic" }));
     EXPECT_FALSE(musicGrid("daily")) << "music with no grid switches as it always did";
 }
 
@@ -56,4 +62,49 @@ TEST(Score, ACueLandsOnTheBeat) {
     EXPECT_FALSE(score.pending());
     // fear_alone's grid starts at its own switch: its first beat is 1 s after it
     EXPECT_EQ(score.gridAt(Quantize::BEAT), BEAT + RATE);
+}
+
+/// «одиночество»: the epic is silent under the base until the engine brings it up (ClickerArgs::paceStems), and then it is
+/// heard, in step: a stream with it up is louder than the base alone in the middle of the fight.
+TEST(Score, AloneEpicIsMutedUntilThePace) {
+    ScoreStream base;
+    ScoreStream epic;
+    base.cue("fear_alone", {});
+    epic.cue("fear_alone", { .layers = { { .stem = "epic", .level = 1.f } } });
+    std::array<int16_t, 2 * 4410> a {}, b {};
+    double baseEnergy = 0, epicEnergy = 0;
+    for (int block = 0; block < 200; ++block) {   // 20 s: the card, then the fight
+        base.read(reinterpret_cast<char*>(a.data()), sizeof(a));
+        epic.read(reinterpret_cast<char*>(b.data()), sizeof(b));
+        if (block < 20) continue;   // the card's drop is the base's own
+        for (size_t i = 0; i < a.size(); ++i) {
+            baseEnergy += double(a[i]) * a[i];
+            epicEnergy += double(b[i]) * b[i];
+        }
+    }
+    EXPECT_GT(baseEnergy, 0) << "the base plays";
+    EXPECT_GT(epicEnergy, baseEnergy * 2) << "the epic, up, is the bigger part of the fight";
+}
+
+TEST(Score, FinaleChoiceLayerRunsSilentlyInSync) {
+    const auto grid = musicGrid("finale");
+    ASSERT_TRUE(grid);
+    EXPECT_FALSE(grid->quantized);
+    EXPECT_EQ(grid->muted, (AVector<AString> { "choice" }));
+    ScoreStream quiet;
+    ScoreStream loud;
+    quiet.cue("finale", {});
+    loud.cue("finale", { .layers = { { .stem = "choice", .level = 1.f } } });
+
+    std::array<int16_t, 2 * 4096> quietSamples {}, loudSamples {};
+    for (int i = 0; i < 12; ++i) {
+        quiet.read(reinterpret_cast<char*>(quietSamples.data()), sizeof(quietSamples));
+        loud.read(reinterpret_cast<char*>(loudSamples.data()), sizeof(loudSamples));
+    }
+    EXPECT_NE(quietSamples, loudSamples);
+    quiet.layer("choice", 1.f, std::chrono::milliseconds(0));
+    quiet.read(reinterpret_cast<char*>(quietSamples.data()), sizeof(quietSamples));
+    loud.read(reinterpret_cast<char*>(loudSamples.data()), sizeof(loudSamples));
+    // The first frame still has the old gain; all following frames must be the same.
+    EXPECT_TRUE(std::equal(quietSamples.begin() + 2, quietSamples.end(), loudSamples.begin() + 2));
 }

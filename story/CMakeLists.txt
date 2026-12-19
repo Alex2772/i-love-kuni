@@ -19,8 +19,13 @@ if (TARGET Tests)
 endif()
 
 # AString.h pulls range-v3; precompile the authoring API so every small scene TU stays cheap. AVector.h is here too: it
-# includes "ASet.h" by a relative path, and after a PCH that already has it (via AString.h) GCC includes it twice
-target_precompile_headers(kn_story PRIVATE <kn/Story.h> <AUI/Common/AVector.h> <variant>)
+# includes "ASet.h" by a relative path, and after a PCH that already has it (via AString.h) GCC includes it twice.
+# AFuture.h for the same reason: the ClickerSequel coroutines (kn::ClickerArena) include it, and after the PCH it would
+# reach its AUI headers a second time
+target_precompile_headers(kn_story PRIVATE <kn/Story.h> <AUI/Common/AVector.h> <AUI/Thread/AFuture.h> <variant>)
+# The choice effect uses AUI's rendering headers, which reach some PCH headers through different include paths.
+set_source_files_properties(src/story/06_finale/03_morning/AvatarChoiceBackground.cpp
+                            PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
 # CREDITS.md at the repo root is the one source of the credits roll at the end of every ending (99_endings/credits/Credits.cpp, kn::credits):
 # embedded here as a string, re-read when it changes. Story.CreditsAreCreditsMd checks the build is not stale.

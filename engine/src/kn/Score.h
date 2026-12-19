@@ -5,6 +5,7 @@
 ///
 /// A piece is data/music/<id>.ogg, or its stems data/music/<id>.<stem>.ogg (one length, played in step), with its beat
 /// grid in data/music/<id>.json, written by tools/music/render.py: `{"bpm", "beat", "bar", "stems", "loop", "end"}`.
+/// An empty stem name uses <id>.ogg. `muted` lists stems that start silent.
 /// `end`: data/music/<id>.end.ogg is the hit that ends it on a beat (MusicCue::endHit).
 
 #include <AUI/Audio/ISoundInputStream.h>
@@ -29,8 +30,10 @@ struct MusicGrid {
     float beat = 0;      // the first beat, seconds into the piece
     unsigned bar = 4;    // beats in a bar
     AVector<AString> stems;   // empty: the piece is the one file <id>.ogg
+    AVector<AString> muted;
     bool loop = false;
     bool end = false;    // there is <id>.end.ogg
+    bool quantized = true;   // false: the loop uses the ordinary music fades and parking
 };
 
 /// The grid of data/music/<id>.json; nothing if there is no such file (the music has no grid: it switches at once).

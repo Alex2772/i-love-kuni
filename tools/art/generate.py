@@ -729,7 +729,8 @@ def entry_json(img, images, used):
         "expanded": prompt_to_send(img, images),
         "frozen": img.get("frozen", ""),
         "path": str(path_of(img["id"], used)),
-        "inputs": [{"name": r, "path": str(original_of(r, used))} for r in refs],
+        # `entry`: an image of docs/art, its redraw window opens (Ctrl+click on it); false is a file reference
+        "inputs": [{"name": r, "path": str(original_of(r, used)), "entry": r in images} for r in refs],
     }
 
 

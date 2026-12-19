@@ -292,7 +292,7 @@ Scene<> irl(const Ledger& L) {
     co_await sfx("тык", Point { 0.16f, 0.45f });   // in: it ran off the page left (layout pass 2); up and left of the terminal: at 0.26, 0.72 it covered the «Y» and was cut by the page bottom (layout pass 3)
     page();
     // the fans warm as on the two frames before it (full-w7-E2: they were blue here)
-    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch6::delta_cat_leaves, .focus = { 0.5f, 0.5f } });
+    panel({ .rect = { 0, 0, 1, 1 }, .bg = img::ch6::delta_cat_leaves, .focus = { 0.78f, 0.68f } });
     // the chair is empty: he left the desk too (full-w6-F, romantichka: «а он сам где?»)
     co_await narrate("Кресло пустое. Кот спрыгивает с системника и тоже уходит, не оглядываясь.");
     co_await sfx("топ", Point { 0.72f, 0.88f });   // the cat lands (full-w7-E2)

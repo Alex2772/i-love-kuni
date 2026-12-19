@@ -26,9 +26,13 @@ AOptional<MusicGrid> musicGrid(AStringView id) {
             .bar = json.contains("bar") ? unsigned(json["bar"].asNumber()) : 4u,
             .loop = json.contains("loop") && json["loop"].asBool(),
             .end = json.contains("end") && json["end"].asBool(),
+            .quantized = !json.contains("quantized") || json["quantized"].asBool(),
         };
         if (json.contains("stems")) {
             for (const auto& s : json["stems"].asArray()) grid.stems << s.asString();
+        }
+        if (json.contains("muted")) {
+            for (const auto& s : json["muted"].asArray()) grid.muted << s.asString();
         }
         return grid;
     } catch (const AException& e) {
@@ -67,7 +71,9 @@ ScoreStream::Piece ScoreStream::open(const AString& id, const AOptional<MusicGri
                 ALogger::err(LOG_TAG) << path << ": not 44.1 kHz 16-bit, skipped";
                 continue;
             }
-            piece.voices << Voice { .stem = stem, .path = path, .source = std::move(source), .channels = uint8_t(format.channelCount) };
+            const float gain = grid && suffix.empty() && grid->muted.contains(stem) ? 0.f : 1.f;
+            piece.voices << Voice { .stem = stem, .path = path, .source = std::move(source),
+                                    .channels = uint8_t(format.channelCount), .gain = gain, .target = gain };
         } catch (const AException& e) {
             ALogger::err(LOG_TAG) << "can't open " << path << ": " << e;
         }

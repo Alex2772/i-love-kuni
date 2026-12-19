@@ -62,6 +62,21 @@ TEST(Thresholds, PawWithoutPerfectPlay) {
     EXPECT_TRUE(std::holds_alternative<finale_act::morning::EndPaw>(resolve(L, ch7, finale_act::morning::FinalSee {})));
 }
 
+TEST(Thresholds, TheAvatarAnswerCanTurnDownThePawEnding) {
+    using namespace finale_act::morning;
+    Ledger L;
+    L.bonds.papikBondToKuni = Thresholds::pawKuni;
+    L.bonds.papikPerceivesKuniAsDaughter = Thresholds::pawDaughterMax;
+    L.bonds.kunisCharacterDevelopment = Thresholds::pawSelf;
+    const beforeparty::invitation::Result ch7 { .friday = finale_act::friday::FridayWithKuni {} };
+
+    ASSERT_TRUE(showsHerOwnLook(L, ch7));
+    EXPECT_TRUE(std::holds_alternative<EndPaw>(resolve(L, ch7, FinalSee {})));
+    const auto ending = resolve(L, ch7, FinalAvatar {});
+    ASSERT_TRUE(std::holds_alternative<EndFar>(ending));
+    EXPECT_EQ(std::get<EndFar>(ending).shortOf, PawGap::AVATAR);
+}
+
 /// Her own look in «Утро» is the marker of the road to 🐾 (the author, 2026-12-13): it shows exactly where «я тебя вижу»
 /// is his line to say at the clock and is 🐾 — the three numbers, the Friday he took her to, and he is not going after the
 /// ticket or the night with Yara. So it never lies: with the look shown the ending is 🐾. Her self alone is not the look
@@ -70,11 +85,10 @@ TEST(Thresholds, OwnLookIsThePawRoad) {
     using T = Thresholds;
     using Ch7 = beforeparty::invitation::Result;
     namespace friday = finale_act::friday;
-    const std::array<std::pair<const char*, Ch7>, 7> roads {{
+    const std::array<std::pair<const char*, Ch7>, 6> roads {{
         { "no Friday", Ch7 {} },
         { "«пошли вместе»", Ch7 { .friday = friday::FridayWithKuni {} } },
         { "«позвать Яру»", Ch7 { .friday = friday::FridayYara {} } },
-        { "«схожу один»", Ch7 { .friday = friday::FridayAlone {} } },
         { "«не приду»", Ch7 { .friday = friday::FridaySkip {} } },
         { "the farewell with her, the ticket bought", Ch7 { .move = beforeparty::not_two_days::Move::TICKET, .friday = friday::FridayWithKuni {} } },
         { "the night with Yara", Ch7 { .friday = friday::FridayYara {}, .yaraHome = true } },

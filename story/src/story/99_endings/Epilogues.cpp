@@ -1,11 +1,14 @@
 // Common epilogue parts (docs/chapters/09-epilogues.md): the «Выход в IRL» (nobody wakes up: the rain turns into the fans,
 // the apartment of the prologue, morning) and «что стало с ними».
+#include "story/02_world/05_second_week/Images.h"
+#include "story/03_memory/02_locked/Images.h"
+#include "story/04_crisis/02_assistant/Images.h"
+#include "story/04_crisis/03_delta/Images.h"
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/05_beforeparty/01_invitation/Screens.h"
-#include "story/04_crisis/03_delta/Images.h"
 #include "story/06_finale/01_friday/Images.h"
-#include "story/99_endings/paw/Images.h"
 #include "story/99_endings/Images.h"
+#include "story/99_endings/paw/Images.h"
 
 using namespace kn;
 
@@ -13,41 +16,41 @@ namespace story {
 
 namespace {
 
-/// Yara's «в субботу в десять» (at the gym door on Wednesday, 05_beforeparty/07_gym) comes due the morning after the Final: 10:04, she
-/// pings him from the gym. Only if he said yes to her gym (gymWithYara: after «не, зал — это не моё» there is no Saturday
-/// date to miss). Not when she woke up here (🪂 Яра's night) and not on a 💀 morning.
-Scene<> yaraSaturday(const Ledger& L) {
+/// Gym.cpp membership(): Yara says «в субботу в десять». The final is on Sunday morning on every route, so she asks
+/// about yesterday's missed session.
+Scene<> yaraAfterTheGym(const Ledger& L, beforeparty::not_two_days::Move move, Cover incoming, Cover chat) {
     if (!gymWithYara(L) || L.kuniDead || L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) co_return;
-    const bool leaving = L.moments.has(Moment::PAPIK_BOUGHT_ONE_WAY_TICKET);
+    using beforeparty::not_two_days::Move;
+    const bool leaving = move == Move::TICKET;
     const bool halfYear = L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP);
-    const AString his = leaving ? "собираюсь. поезд днём" : "проспал. до утра не спал";
+    const Notification missed { "Яра", "ты вчера так и не пришёл" };
+    const auto reply = mine(leaving ? "да. сегодня поезд в Москву" : "да. вчера проспал");
     const AString hers = [&]() -> AString {
         if (leaving) return "ну. в Москве тоже качалки есть. не забрасывай, блиноподаватель";
         return halfYear ? "полгода оплачено, а он спит. в четверг в семь" : "разовое не сгорит. в четверг в семь";
     }();
     page();   // the same morning
-    const auto& phone = img::paw::phone_hand_day;   // his hand with the phone, by day: an insert, not a chapter frame
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = phone, .focus = { 0.5f, 0.45f }, .ignoreValidationErrors = true });
-    screen(screens::invitation::phone("10:04", { { "Яра", "ну и где ты?" } }));
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = incoming.image, .focus = incoming.focus, .zoom = incoming.zoom, .ignoreValidationErrors = true });
+    screen(screens::invitation::phone("10:04", { missed })); screenArea({ 0.3412f, 0, 0.3857f, 0.4676f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.82f, 0.2f });
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = phone, .focus = { 0.5f, 0.42f }, .zoom = 1.3f, .ignoreValidationErrors = true });
-    screen(screens::invitation::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his) }));
+    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = chat.image, .focus = chat.focus, .zoom = chat.zoom, .ignoreValidationErrors = true });
+    screen(screens::invitation::messenger("Яра", { missed, reply }));
     co_await beat();
-    screen(screens::invitation::messenger("Яра", { { "Яра", "ну и где ты?" }, mine(his), { "Яра", hers } }));
+    screen(screens::invitation::messenger("Яра", { missed, reply, { "Яра", hers } }));
     co_await beat();
 }
 
 }   // namespace
 
-Scene<> epWake(const Ledger& L, AString name, AString when) {
+Scene<> epWake(const Ledger& L, beforeparty::not_two_days::Move move, AString name, AString when) {
     stopMusic();
     sound("rain_to_fans");
     music("night_code");
     page(Transition::FADE);   // the morning after: a time jump, through the black (TimeJumpsFadeToBlack: «Утро.» opens it)
     // the turn out of her world into his room, the big frame of the page (full-w7-H p40: three equal strips for it)
     panel({ .rect = { 0, 0, 1, 0.62f }, .bg = img::delta::e_monitor_morning, .focus = { 0.5f, 0.45f } });
-    screen(screens::invitation::nameLine(name));
+    screen(screens::invitation::nameLine(name)); screenCorners(Quad { { 0.3689f, 0.42f }, { 0.75f, 0.4074f }, { 0.7463f, 0.817f }, { 0.3701f, 0.79f } });
     // the time jump opens the page: «Прошло три недели» under two boxes already in that morning read as a jump back
     // (full-w7-I1 p18, full-w7-I2 p30). The window is sunny: the rain is only a sound (full-w5-F); «дождь её мира»: on routes
     // without rain before it (💀, the sunny morning) «звук дождя» hung (full-w6-F). Two boxes beside the screen: the one
@@ -63,7 +66,28 @@ Scene<> epWake(const Ledger& L, AString name, AString when) {
     // one time of day per page: Barsuk's Thursday 22:10 reminder under this morning read as time jumping (full-w7-I1 p18,
     // full-w7-F): each epilogue says the evening on its own night page (Epilogues.MorningAndEveningAreNotOnOnePage)
     co_await narrate("Вместо дождя — кулеры. Кот на системнике.", Point { 0.17f, 0.2297f }, 0.28f);   // top left over the window: auto-placed it lay on the hand petting the cat (w16 e)   // the tower he sleeps on is the fans
-    co_await yaraSaturday(L);
+    const auto& phone = img::paw::phone_hand_day;
+    co_await yaraAfterTheGym(L, move,
+        { .image = phone, .focus = { 0.552f, 0.5627f }, .zoom = 1.8112f },
+        { .image = phone, .focus = { 0.5327f, 0.3817f }, .zoom = 1.7496f }).retouch({ .focus = Point { 0.5585f, 0.2844f } });
+}
+
+Scene<> epPawWake(const Ledger& L, beforeparty::not_two_days::Move move) {
+    page(Transition::FADE);
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::assistant::perfect_room, .focus = { 0.56f, 0.5f } });
+    co_await narrate("Утро. Свет — из окна, не от монитора.", Point { 0.22f, 0.16f }, 0.32f);
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::second_week::overdo_laptop, .focus = { 0.5f, 0.5f } });
+    screen(screens::invitation::nameLine(""));
+    // co_await narrate("На мониторе курсор мигает после «name = ».", Point { 0.16f, 0.83f }, 0.27f);
+
+    page();
+    sound("rain_to_fans");
+    panel({ .bg = img::endings::wb_cat, .focus = { 0.53f, 0.5f } });
+    co_await narrate("Вместо дождя — кулеры. Кот на системнике.", Point { 0.22f, 0.12f }, 0.34f);
+    const auto& phone = img::locked::phone_close_day;
+    co_await yaraAfterTheGym(L, move,
+        { .image = phone, .focus = { 0.52f, 0.5f } },
+        { .image = phone, .focus = { 0.52f, 0.5f } }).retouch({ .zoom = 1 });
 }
 
 namespace {
@@ -170,11 +194,11 @@ Scene<> varyaFate(const WhatBecame& how) {
 /// readers asked whether the restarted Kuni is the same one).
 AString chatsFate(const beforeparty::invitation::Result& ch7, const WhatBecame& how) {
     AVector<AString> chats;
-    if (ch7.chats.has(finale_act::her_chats::Chat::BLUNDER)) chats.push_back("blunder выиграл");
-    if (ch7.chats.has(finale_act::her_chats::Chat::CRUSH)) chats.push_back("crush гуляет в субботу");
-    if (ch7.chats.has(finale_act::her_chats::Chat::EGE)) chats.push_back("ege сдала на 4");
-    if (ch7.chats.has(finale_act::her_chats::Chat::DELETER)) chats.push_back("deleter больше не удаляет");
-    if (ch7.chats.has(finale_act::her_chats::Chat::CHESS)) chats.push_back("e2e4 зовёт в шахматы, играют в крестики-нолики");
+    if (ch7.chats.has(finale_act::morning::Chat::BLUNDER)) chats.push_back("blunder выиграл");
+    if (ch7.chats.has(finale_act::morning::Chat::CRUSH)) chats.push_back("crush гуляет в субботу");
+    if (ch7.chats.has(finale_act::morning::Chat::EGE)) chats.push_back("ege сдала на 4");
+    if (ch7.chats.has(finale_act::morning::Chat::DELETER)) chats.push_back("deleter больше не удаляет");
+    if (ch7.chats.has(finale_act::morning::Chat::CHESS)) chats.push_back("e2e4 зовёт в шахматы, играют в крестики-нолики");
     if (chats.empty()) {
         return how.restarted ? "После перезапуска чаты Куни остались как были. Она их помнит." : "Чаты Куни остались как были.";
     }
@@ -208,7 +232,7 @@ AOptional<AString> papikFate(const beforeparty::invitation::Result& ch7, const W
 }   // namespace
 
 Scene<> epWhatBecame(const Ledger& L, const beforeparty::invitation::Result& ch7, WhatBecame how) {
-    music("tender");
+    if (!how.keepMusic) music("tender");
     page(Transition::FADE);   // time passes (w15: что стало с ними, потом)
     // the header has a strip of its own above the grid: inside Nika's frame it read as her caption (w1 H#11); on the bare
     // paper, a title: the cat crop there was a dead strip of ear and hand (full-w7-G p48)
@@ -249,7 +273,7 @@ Scene<> epWhatBecame(const Ledger& L, const beforeparty::invitation::Result& ch7
             break;
         case finale_act::friday::Barsuk::FAREWELL:
             // the move: the fear of losing his own (the ALONE boss) did not come true. He learned of it by messenger the day
-            // after the party, and the Fridays stayed (06_finale/03_morning/Saturday.cpp: «а пятница?» — «по видео. в восемь.»)
+            // after the party, and the Fridays stayed (06_finale/02_saturday/Saturday.cpp: «а пятница?» — «по видео. в восемь.»)
             co_await narrate("Барсук звонит по пятницам, по видео. На майские они с Варей и Ириной приехали в Москву.", Point { 0.86f, 0.3f }, 0.26f);
             co_await barsuk(Say { .text = "в восемь. по видео.", .at = Point { 0.12f, 0.2f }, .width = 0.2f, .tailAt = Point { 0.3f, 0.17f } });
             break;
@@ -319,7 +343,7 @@ KN_SANDBOX(ep_what_became_home) {
                                  story::beforeparty::invitation::Result { .yara = story::beforeparty::yara_garage::YaraNeverMet {} });
 }
 
-/// The morning after the Final with Yara's gym behind him («полгода»): her 10:04 «ну и где ты?» after the wake.
+/// Sunday morning with Yara's gym behind him («полгода»): her 10:04 «ты вчера так и не пришёл» after the wake.
 KN_SANDBOX(ep_wake_gym) {
     story::Ledger L;
     L.moments.add(story::Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);

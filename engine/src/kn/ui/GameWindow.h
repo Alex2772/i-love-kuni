@@ -342,7 +342,7 @@ private:
     template <typename F>
     void guarded(F&& f);
     void showChoices(const std::vector<AString>& options);
-    void showPlayerChoice(const std::vector<AString>& options);
+    _<AView> playerChoiceDialog(const std::vector<AString>& options);
     void showInteraction(const Interaction& interaction);   // kn::interact: a gesture on the panel, no buttons
     void showRace(const RaceArgs& args);   // kn::race: the 3D race over the whole window
     void showClicker(const ClickerArgs& args);   // kn::clicker: the fight over the whole window

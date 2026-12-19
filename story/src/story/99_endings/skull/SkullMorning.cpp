@@ -3,7 +3,6 @@
 // isn't there.
 #include "story/05_beforeparty/01_invitation/Parts.h"
 #include "story/04_crisis/02_assistant/Images.h"
-#include "story/06_finale/02_her_chats/Images.h"
 #include "story/05_beforeparty/01_invitation/Images.h"
 #include "story/06_finale/03_morning/Images.h"
 #include "story/99_endings/skull/Images.h"

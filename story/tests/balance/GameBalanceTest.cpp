@@ -3,7 +3,7 @@
 // first of all.
 //
 // How it is measured (Balance.h): a Monte Carlo sample of uniform random players (every option shown equally likely, the
-// same seeds on every run), at an honest pace of clicks (10 a second) and with the autoclicker (50); shares come with
+// same seeds on every run), at an honest pace of clicks (10 a second) and with the autoclicker (70); shares come with
 // their 95% Wilson interval. «Impossible» is shown by calculation or by the structure of the story and checked as 0 in the
 // sample; «possible» is a saved route (GameBalanceRoutes.h, found by GameBalanceSearch.cpp) replayed here.
 //
@@ -40,6 +40,9 @@ namespace {
 
 /// How often a player aimed at the 3x road strays from it: at every choice, a random other option (TEST XXX).
 constexpr double AIMED_DEVIATION = 0.05;
+/// The same for a careful player with a walkthrough and a careless one: how fragile the road is.
+constexpr double CAREFUL_SLIP = 0.01;
+constexpr double CARELESS_SLIP = 0.10;
 
 /// Every bond to Yara «одиночество» may meet: its HP grows with it up to the clamp.
 constexpr auto EVERY_YARA_BOND = std::views::iota(0, story::beforeparty::not_two_days::yaraBondMaxAtAlone + 1);
@@ -89,6 +92,57 @@ Predicate took(AStringView text) {
 const auto askedYara = took("(позвать Яру)");                                   // 06_finale/01_friday/Friday.cpp
 const auto askedYaraHome = took("«…поедешь ко мне?»");                           // PartyYara.cpp leave()
 
+/// Of a night's playthroughs, the share whose scene was on a page: what the player was shown of the night the story counts
+/// (Balance.h Night). A cut scene shows here as «ни разу», the night's own tile stays.
+report::Tile sceneTile(Night night, AStringView who) {
+    const auto name = AString(who);
+    return { .label = "сцена ночи показана (из {})"_format(name),
+             .share = measure({ .outcome = sawScene(night), .among = saw(night) }),
+             .who = name };
+}
+
+/// How wide a road is: its route played exactly, but at one choice of it another button, every other button of every choice
+/// tried. A choice is load-bearing when no other button on it keeps the road, free when every one does.
+struct Width {
+    AVector<AString> loadBearing;   // the buttons that can't be replaced, in story order
+    AVector<AString> replaceable;   // some other button keeps the road too
+    size_t free = 0;                // every other button keeps it
+    size_t choices = 0;             // the choices asked on the road; a fight is not one: to give up is to lose by definition
+};
+
+Width width(const Replay& along, const Predicate& goal) {
+    const auto& road = along.playthrough;
+    const auto route = routeOf(road);   // followed as replay() does: its next button where offered, else the first
+    Width w;
+    for (size_t k = 0; k < road.choices.size(); ++k) {
+        const auto& c = road.choices[k];
+        if (c.fight || c.options < 2) continue;
+        ++w.choices;
+        size_t kept = 0;
+        for (uint16_t other = 0; other < c.options; ++other) {
+            if (other == c.index) continue;
+            size_t next = 0;
+            const auto p = play(road.clickerCps, [&](const Offer& offer) -> size_t {
+                const auto planned = [&]() -> size_t {
+                    if (next >= route.size()) return 0;
+                    const auto it = std::ranges::find(offer.options, route[next]);
+                    if (it == offer.options.end()) return 0;
+                    ++next;
+                    return size_t(it - offer.options.begin());
+                }();
+                return offer.at == k ? other : planned;
+            });
+            if (goal(p)) ++kept;
+        }
+        const auto text = choiceText(c.text);
+        if (kept == 0) w.loadBearing.push_back(text);
+        else if (kept < c.options - 1) w.replaceable.push_back(text);
+        else ++w.free;
+    }
+    return w;
+}
+
+
 // ---------------------------------------------------------------------------------------------------------------------
 // The gates of the outcomes that need several conditions at once, as the story checks them: the funnels of the report
 
@@ -110,8 +164,8 @@ AOptional<int> flirtsAtNightDoor(const Playthrough& p) {
 
 // «переезд» and «одиночество» (06_finale/02_saturday/MoveFight.cpp, the Saturday after the party): the ticket is «в бой»
 // after the first and a win of the second
-bool beatMove(const Playthrough& p) { return p.fight("переезд") && p.fight("переезд")->won(); }
-bool foughtOnAfterMove(const Playthrough& p) { return p.fight("переезд")->outcome == kn::clicks::Outcome::FIGHT_ON; }
+bool beatMove(const Playthrough& p) { return p.fight(foe::MOVE) && p.fight(foe::MOVE)->won(); }
+bool foughtOnAfterMove(const Playthrough& p) { return p.fight(foe::MOVE)->outcome == kn::clicks::Outcome::FIGHT_ON; }
 bool beatAlone(const Playthrough& p) { return metAlone(p) && wonAlone(p); }
 
 // finale_act::morning::resolveEnding (events/Ch7.h) for «я тебя вижу» → 🐾, on the ledger as the playthrough ended
@@ -154,9 +208,13 @@ TEST(GameBalance, XXX) {
     // «3x»: the intimate scenes with all three romanceable characters (Kuni, Yara, Nika) in one playthrough. The author's
     // design: impossible by an honest hand, possible by beating «одиночество» after the airbrush with the autoclicker.
     // 1. impossible without cheating. By structure: Yara's night needs her call, and she is met only at the airbrush
-    //    workshop; after the airbrush «одиночество» wants ~31+ clicks a second (static_asserts in events/Ch7.h), so an honest
-    //    hand never buys the ticket to Nika with Yara on the road. The 💀 exit to Nika's night (her self at the floor after the
-    //    Friday) is gone (owner, 2026-12-14: after the crisis she never dies), so this is the only road.
+    //    workshop; after the airbrush «одиночество» wants ~49 clicks a second on the warmest road (static_asserts in events/Ch7.h),
+    //    so an honest hand never buys the ticket to Nika with Yara on the road. The 💀 exit to Nika's night (her self at the floor
+    //    after the Friday) is gone (owner, 2026-12-14: after the crisis she never dies), so this is the only road.
+    // 4. and kindness alone does not assemble it (the owner, 2026-12-21): the girls cost each other (world::workshop::YaraHelmet:
+    //    Yara +2, Nika −3; world::care::StrokeSteady: Yara +2, Kuni −1) and «переезжай» asks nikaMoveTalk 8 (was 5). The author's own
+    //    road, ROUTE_AUTHOR, came to the three nights by doing right by each of them; it must keep stopping there, and so must the same road with his one kind button in
+    //    Nika's favour changed (at the helmet's −2 that road was the 3x again: hence −3).
     const auto honest = measure({ .clickerCps = HUMAN_CPS, .outcome = sawThreeNights });
     EXPECT_EQ(honest.percent(), 0.0);
     const auto yaraNights = measure({ .clickerCps = HUMAN_CPS, .outcome = saw(Night::YARA) });
@@ -167,6 +225,18 @@ TEST(GameBalance, XXX) {
     const auto best = replay(ROUTE_TWO_NIGHTS_HONEST, HUMAN_CPS);
     EXPECT_FALSE(best.diverged) << *best.diverged;
     EXPECT_FALSE(sawThreeNights(best.playthrough)) << "the honest route gives all three nights: a bug of the design";
+    // the author's own road (GameBalanceRoutes.h ROUTE_AUTHOR: his save of 2026-12-21): what it gives on the story as it is
+    const auto author = replay(ROUTE_AUTHOR, AUTOCLICKER_CPS, DRAWS_AUTHOR);
+    EXPECT_FALSE(sawThreeNights(author.playthrough)) << "the author's kind road assembles the 3x again: a cross-cost of the girls is gone";
+    // …and one kind button further in Nika's favour: the same road, but he writes to her in the first chapter
+    // (meeting::chats::NikaStarted: Nika +2 instead of Barsuk's +1; his «(не писать Нике)» was Kuni +1). At the helmet's −2
+    // this road was the 3x again: hence −3.
+    Route authorWrote = ROUTE_AUTHOR;
+    for (auto& option : authorWrote) {
+        if (option == "(не писать Нике)") option = "(позвать Нику на созвон ещё раз)";
+    }
+    const auto wrote = replay(authorWrote, AUTOCLICKER_CPS, DRAWS_AUTHOR);
+    EXPECT_FALSE(sawThreeNights(wrote.playthrough)) << "one kind button in Nika's favour assembles the 3x again: raise the helmet's price";
 
     // 2. possible by beating «одиночество» after the airbrush with the autoclicker
     const auto cheat = replay(ROUTE_THREE_NIGHTS, AUTOCLICKER_CPS);
@@ -188,6 +258,11 @@ TEST(GameBalance, XXX) {
     // … so the random sample says «ни разу», and that is no proof the 3x is possible. Players aimed at the 3x road, who
     // stray from it at a choice now and then, do reach it: the share says how fragile the road is, and it must not be 0
     const auto aimedPlayers = aimed({ .route = ROUTE_THREE_NIGHTS, .deviation = AIMED_DEVIATION });
+    // the same road for a careful player and a careless one (the players outlive their shares: a Share refers to them)
+    const auto carefulPlayers = aimed({ .route = ROUTE_THREE_NIGHTS, .deviation = CAREFUL_SLIP });
+    const auto carelessPlayers = aimed({ .route = ROUTE_THREE_NIGHTS, .deviation = CARELESS_SLIP });
+    const auto carefulShare = measure(carefulPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = sawThreeNights });
+    const auto carelessShare = measure(carelessPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = sawThreeNights });
     const auto aimedShare = measure(aimedPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = sawThreeNights });
     EXPECT_GT(aimedShare.count, 0u) << "no player aimed at ROUTE_THREE_NIGHTS (straying at p = " << AIMED_DEVIATION
                                     << ") reached the three nights: the 3x road is a knife edge or closed, see the replay above";
@@ -198,7 +273,7 @@ TEST(GameBalance, XXX) {
     //    of the road to 🐾, and the 3x is not on it — the night with Yara or the one-way ticket, and he is going. Her self
     //    pays too: the 3x road takes «давай» to Yara's gym (−1: her night needs it, gymWithYara), «позвать Яру» (−2) and the
     //    ticket (−3), his picks of another girl, each shown by her page at the mirror (ch7 KUNI_SELF_PRICE), so her self is
-    //    at most 4 at «Утро» (KN_BALANCE_SEARCH=threeNightsHighSelf KN_BALANCE_CPS=50 climbs to 4)
+    //    at most 4 at «Утро» (KN_BALANCE_SEARCH=threeNightsHighSelf KN_BALANCE_CPS=70 climbs to 4)
     // (on the aimed players: the random sample has no 3x to ask)
     const auto ownLookWithThreeNights = measure(aimedPlayers, { .clickerCps = AUTOCLICKER_CPS, .outcome = showedHerOwnLook, .among = sawThreeNights });
     EXPECT_EQ(ownLookWithThreeNights.count, 0u) << "a 3x playthrough saw her own look at «Утро»";
@@ -218,6 +293,74 @@ TEST(GameBalance, XXX) {
     // whatever her self on the 3x road: the ticket is bought, he is going, and the look is the marker of the road to 🐾
     // (events/Ch7.h showsHerOwnLook; the rule itself is Thresholds.OwnLookIsThePawRoad)
     EXPECT_FALSE(showedHerOwnLook(cheat.playthrough));
+    // the boss of the road as the 3x route meets it, by the story's own reckoning (events/Ch7.h alone*): what it takes from
+    // the autoclicker
+    const auto boss = [&]() -> AString {
+        const auto alone = cheat.playthrough.fight(foe::ALONE);
+        if (!alone) return "«одиночество» на маршруте 3x не встречено.";
+        auto L = cheat.playthrough.ledger;   // as the road left it, with the bond to Yara as it was at the fight
+        L.bonds.papikBondToYara = alone->yaraBond;
+        const float base = story::beforeparty::not_two_days::aloneBase(L).hp;
+        const float yara = story::beforeparty::not_two_days::aloneYaraBonus(L);
+        const float night = story::beforeparty::not_two_days::aloneNightBonus(L);
+        return "«одиночество» на маршруте 3x: {} HP = после аэрографа {} + привязанность к Яре {} (из {}) {} + ночь с Ярой {}. "
+               "Его удар {}; нужно {:.1f} кликов/с, у автокликера {}: запас {:.2f}."_format(
+                   alone->hp, base, alone->yaraBond, story::beforeparty::not_two_days::yaraBondMaxAtAlone, yara, night, alone->damage,
+                   alone->cpsNeeded(), AUTOCLICKER_CPS, AUTOCLICKER_CPS - alone->cpsNeeded());
+    }();
+    // how wide the road is: which of its buttons can't be replaced by another
+    const auto wide = width(cheat, sawThreeNights);
+    // the margins of the road: what it has where each gate asks, and the most any whole random playthrough ended with
+    using Read = std::function<AOptional<int>(const Playthrough&)>;
+    const auto atCheck = [](AStringView threshold) -> Read {
+        return [threshold](const Playthrough& p) { return p.check(threshold).map([](const Check& c) { return c.value; }); };
+    };
+    const auto atNightDoor = [](int story::Bonds::*bond) -> Read {
+        return [bond](const Playthrough& p) { return p.atNightDoor.map([bond](const story::Ledger& L) { return L.bonds.*bond; }); };
+    };
+    const auto record = [&](const Read& read) -> AOptional<int> {
+        AOptional<int> most;
+        for (const auto& p : sample().playthroughs) {
+            if (p.broken) continue;
+            if (const auto v = read(p); v && (!most || *v > *most)) most = v;
+        }
+        return most;
+    };
+    /// «порог 8: на маршруте 10, рекорд выборки 10»
+    const auto margin = [&](AStringView what, int threshold, const Read& onRoad, const Read& anywhere) -> AString {
+        const auto mine = onRoad(cheat.playthrough);
+        const auto top = record(anywhere);
+        return "{}: порог {}, на маршруте {}, рекорд выборки {}"_format(what, threshold, mine ? "{}"_format(*mine) : AString("—"),
+                                                                      top ? "{}"_format(*top) : AString("—"));
+    };
+    const auto finalBond = [](int story::Bonds::*bond) -> Read { return [bond](const Playthrough& p) { return p.ledger.bonds.*bond; }; };
+    const AVector<AString> margins = {
+        margin("Яра у «поедешь ко мне?»", Thresholds::yaraGoesHome, atCheck("yaraGoesHome"), finalBond(&story::Bonds::papikBondToYara)),
+        margin("Ника у «переезжай»", Thresholds::nikaMoveTalk, atCheck("nikaMoveTalk"), finalBond(&story::Bonds::papikBondToNika)),
+        margin("Куни у двери её ночи", Thresholds::nightBond, atNightDoor(&story::Bonds::papikBondToKuni), finalBond(&story::Bonds::papikBondToKuni)),
+        margin("«дочка» у двери её ночи (не больше)", Thresholds::nightDaughterMax, atNightDoor(&story::Bonds::papikPerceivesKuniAsDaughter),
+               finalBond(&story::Bonds::papikPerceivesKuniAsDaughter)),
+    };
+
+    // what the 3x road asks beyond the author's kind road: the buttons each has that the other has not
+    const auto unlike = [](const Route& of, const Route& from) {
+        AVector<AString> out;
+        for (const auto& option : of) {
+            if (!from.contains(option)) out.push_back(option);
+        }
+        return out;
+    };
+    const auto added = unlike(ROUTE_THREE_NIGHTS, ROUTE_AUTHOR);
+    const auto dropped = unlike(ROUTE_AUTHOR, ROUTE_THREE_NIGHTS);
+    /// «концовка …; Ника у «переезжай»: 7 при пороге 8; the route's «…» was never offered» — where a road of the author's ends.
+    /// The story asks «переезжай» between choices, so her bond is read at «Утро» after it: nothing of Nika changes in between.
+    const auto authorStopped = [](const Replay& road) {
+        AString line = "концовка " + road.playthrough.ending;
+        if (const auto bonds = road.playthrough.bondsAt(MORNING)) {
+            line += "; Ника у «переезжай»: {} при пороге {}"_format(bonds->papikBondToNika, Thresholds::nikaMoveTalk);
+        }
+        return road.diverged ? line + "; " + *road.diverged : line;
+    };
 
     report::section({
         .title = "3x: три ночи за одно прохождение",
@@ -228,23 +371,61 @@ TEST(GameBalance, XXX) {
                 .label = "маршрут 3x воспроизводится (ROUTE_THREE_NIGHTS, автокликер)",
                 .yes = !cheat.diverged && sawThreeNights(cheat.playthrough) && cheat.playthrough.gave(XXX),
                 .detail = cheat.diverged ? *cheat.diverged : AString("все три ночи и ачивка 3x, маршрут ниже"),
+            }, {
+                .label = "добротой одной не собрать: дорога автора (его сейв 2026-12-21, автокликер) не даёт трёх ночей",
+                .yes = !sawThreeNights(author.playthrough),
+                .detail = authorStopped(author),
+            }, {
+                .label = "его дорога, где он в первой главе пишет Нике (нетто +1 к ней), тоже не даёт трёх ночей: закрыта не на одно очко",
+                .yes = !sawThreeNights(wrote.playthrough),
+                .detail = authorStopped(wrote),
             } }),
             report::shares({
                 { .label = "три ночи, честно", .share = honest, .zero = report::ZeroByDesign {} },
                 { .label = "три ночи, автокликер", .share = cheatShare, .zero = report::ZeroNotAssembled {
-                      "случайная игра не собирает дорогу 3x целиком; нацеленные игроки собирают — плитка справа" } },
-                { .label = "нацеленные игроки (маршрут 3x, отклонение p = {})"_format(AIMED_DEVIATION), .share = aimedShare, .who = "нацеленных" },
+                      "случайная игра не собирает дорогу 3x целиком; нацеленные игроки собирают — плитки справа" } },
+                { .label = "игрок держится дороги, ошибается на выборе {:.0f} %"_format(100 * CAREFUL_SLIP), .share = carefulShare, .who = "нацеленных" },
+                { .label = "игрок держится дороги, ошибается на выборе {:.0f} %"_format(100 * AIMED_DEVIATION), .share = aimedShare, .who = "нацеленных" },
+                { .label = "игрок держится дороги, ошибается на выборе {:.0f} %"_format(100 * CARELESS_SLIP), .share = carelessShare, .who = "нацеленных" },
             }),
-            report::note("Нацеленный игрок идёт по маршруту 3x, но на каждом выборе (и в бою) с вероятностью p = {} жмёт случайную "
-                         "другую кнопку; {} игроков, автокликер. Доля дошедших до трёх ночей — насколько хрупка дорога."_format(
-                             AIMED_DEVIATION, aimedPlayers.size())),
+            report::note("Нацеленный игрок идёт по маршруту 3x, но на каждом выборе (и в бою) с вероятностью p жмёт случайную "
+                         "другую кнопку; {} игроков на каждое p, автокликер. Доля дошедших до трёх ночей — насколько хрупка дорога."_format(
+                             aimedPlayers.size())),
             report::funnel({ .title = "Воронка 3x честной рукой", .gates = gates, .tile = { "три ночи, честно", honest } }),
             report::funnel({ .title = "Воронка 3x с автокликером (случайные игроки)", .gates = gates, .tile = { "три ночи, автокликер", cheatShare } }),
             report::route("Маршрут 3x (автокликер)", cheat),
+            report::route("Дорога автора (его сейв, автокликер)", author),
+            report::note("Добротой одной дорога больше не собирается (владелец, 21.12.2026). Размены: на мастерской «это ты кому?» — "
+                         "кошачьи ушки на трафарете (YaraHelmet): Яра +2, Ника −3 — цена недели с Ярой, шлем не выбор, он падает за победу над "
+                         "«соц. неловкостью»; «кто там?» — «…дома ждут» (StrokeSteady): Яра +2, Куни −1, её суп стынет; «переезжай» Ники просит "
+                         "привязанность ≥ {} (было 5). Дорога автора — как он сыграл свой сейв — на этом останавливается, и его дорога с одной доброй "
+                         "кнопкой в пользу Ники (в первой главе написать ей) тоже: при −2 за шлем она собирала 3x, поэтому шлем стоит −3. Маршрут 3x "
+                         "платит за шлем и добирает Нику двумя выборами не из дороги автора, оба за счёт Куни: «позвать Нику на созвон ещё раз» в первой "
+                         "главе и «Ника» за ужином с родителями. Ниже — чем он отличается от дороги автора."_format(Thresholds::nikaMoveTalk)),
+            report::buttons("Чем маршрут 3x отличается от дороги автора: добавлено", "по порядку истории", added),
+            report::buttons("Чем маршрут 3x отличается от дороги автора: убрано", "по порядку истории", dropped),
+            report::note(boss),
+            report::note("Ширина дороги: маршрут сыгран точно, но на одном его выборе нажата другая кнопка, так перебраны все кнопки "
+                         "всех выборов. Из {} выборов (бои не в счёт: сдаться — проиграть) {} нельзя заменить — любая другая кнопка "
+                         "ломает 3x; {} заменяется лишь некоторыми; {} — любыми. Качать всех троих — держаться этих {} кнопок, "
+                         "остальное свободно."_format(wide.choices, wide.loadBearing.size(), wide.replaceable.size(), wide.free,
+                                                      wide.loadBearing.size())),
+            report::buttons("Кнопки, которые нельзя заменить", "по порядку истории", wide.loadBearing),
+            report::buttons("Кнопки, которые заменяются лишь некоторыми", "по порядку истории", wide.replaceable),
+            report::note("Запасы дороги 3x: {}. «На маршруте» — сколько было, когда история спросила; «рекорд выборки» — сколько этой "
+                         "привязанности к концу набрал лучший из случайных игроков (порог по силам хотя бы ему)."_format(
+                             [&] {
+                                 AString line;
+                                 for (const auto& m : margins) line += (line.empty() ? "" : "; ") + m;
+                                 return line;
+                             }())),
             report::route("Тот же маршрут честной рукой", byHand),
             report::route("Лучшее, что нашёл честный поиск", best),
             report::shares({ { .label = "свой образ Куни при трёх ночах (нацеленные игроки)", .share = ownLookWithThreeNights, .zero = report::ZeroByDesign {},
                                .who = "нацеленных с тремя ночами" } }),
+            report::shares({ sceneTile(Night::KUNI, "ночей с Куни"), sceneTile(Night::YARA, "ночей с Ярой"), sceneTile(Night::NIKA, "ночей с Никой") }),
+            report::note("Ночь здесь — факт истории, её момент в ledger (Balance.h Night): так считает и ачивка 3x. Плитки выше — что из "
+                         "ночи игрок видит на странице (с Ярой это дверь и телефон экраном вниз: NSFW для неё нет), по честной выборке."),
             report::note("Цена 3x: переспать с тремя девушками аморально, и игрок платит за это её собственным образом "
                          "(короткая юбка, топик с открытым животом, без лифчика). Ни одно прохождение с тремя ночами не видит его "
                          "на «Утре»: у нацеленных игроков с тремя ночами {} из {}; на маршруте 3x её «я» {}. С 13.12.2026 её образ — "
@@ -332,9 +513,10 @@ TEST(GameBalance, AloneBeatableByAutoclickerAtAnyYaraBond) {
         EXPECT_LE(kn::clicks::timeToWin(alone({ .afterAirbrush = true, .yaraBond = yara }), story::beforeparty::not_two_days::ALONE_STRENGTH_WORKSHOP, AUTOCLICKER_CPS), kn::clicks::TIME_LIMIT)
             << "Yara bond " << yara;
     }
-    // on whole routes: the same fight beatable at 50 a second, at a cold Yara and at the warmest one
-    const auto coldYara = replay(ROUTE_ALONE_AFTER_AIRBRUSH, AUTOCLICKER_CPS);
+    // on whole routes: the same fight beatable at AUTOCLICKER_CPS, at a cold Yara and at the warmest one
+    const auto coldYara = replay(ROUTE_ALONE_AFTER_AIRBRUSH_WON, AUTOCLICKER_CPS);
     const auto warmYara = replay(ROUTE_THREE_NIGHTS, AUTOCLICKER_CPS);
+    EXPECT_FALSE(coldYara.diverged) << *coldYara.diverged;
     const auto cold = coldYara.playthrough.fight(foe::ALONE);
     const auto warm = warmYara.playthrough.fight(foe::ALONE);
     ASSERT_TRUE(cold && warm);
@@ -347,8 +529,8 @@ TEST(GameBalance, AloneBeatableByAutoclickerAtAnyYaraBond) {
 
     report::section({
         .title = "Автокликер берёт «одиночество» при любой Яре",
-        .about = "Расчёт: самая слабая рука мастерской (15) при 50 кликах/с успевает и при полном бонусе Яры. Маршруты: холодная и "
-                 "самая тёплая Яра на бою.",
+        .about = "Расчёт: самая слабая рука мастерской (15) при {} кликах/с успевает и при полном бонусе Яры. "_format(int(AUTOCLICKER_CPS)) +
+                 "Маршруты: холодная и самая тёплая Яра на бою.",
         .blocks = {
             report::shares({ { "одолим с автокликером", beatable } }),
             report::note("Привязанность к Яре на бою: {} (маршрут до боя после аэрографа) и {} (маршрут 3x)."_format(cold->yaraBond, warm->yaraBond)),
@@ -494,7 +676,11 @@ TEST(GameBalance, YaraNight) {
         .about = "После пятницы с ней: «…поедешь ко мне?» — «поеду» при привязанности ≥ yaraGoesHome, если он ходил с ней в "
                  "качалку («давай. буду в семь») и на балконе не сказал, что ему нравится Ника. Это конец длинной дороги — воронка ниже.",
         .blocks = {
-            report::shares({ { "ночь с Ярой", night }, { "ночь с Ярой (среди тех, к кому она пришла)", amongCame } }),
+            report::shares({
+                { .label = "ночь с Ярой", .share = night },
+                { .label = "ночь с Ярой (среди тех, к кому она пришла)", .share = amongCame },
+                sceneTile(Night::YARA, "ночей с Ярой"),
+            }),
             report::funnel({ .title = "Воронка: что отсекает ночь с Ярой", .gates = gates, .tile = { "ночь с Ярой", night } }),
             report::checkHistogram({
                 .threshold = KN_THRESHOLD(yaraGoesHome),
@@ -543,10 +729,15 @@ TEST(GameBalance, NikaVisit) {
 TEST(GameBalance, NikaMove) {
     // back from Moscow at nika ≥ nikaMoveTalk: «переезд» and «одиночество», both beaten buy the one-way ticket (→ 🪂 Ника)
     const auto ticket = measure({ .outcome = boughtTicket });
-    EXPECT_THAT(ticket.percent(), AllOf(Ge(0.05), Le(0.3)));   // measured 0.14% (29 of 20000), all of them without the workshop
+    // measured 0.14% (29 of 20000) before nikaMoveTalk 8; since it (the owner, 2026-12-21) 0.01% (2 of 20000), all without the
+    // workshop: random buttons almost never have Nika that close, the move is for the one who goes for her (the saved routes
+    // of this file, EveryEndingReachableByHand). A random player must still get there now and then: the road is not closed
+    EXPECT_GE(ticket.count, 1u) << "no random player bought the ticket: is the move road closed?";
+    EXPECT_LE(ticket.percent(), 0.3);
     const auto amongVisits = measure({ .outcome = boughtTicket, .among = visitedNika });
     const auto withCheat = measure({ .clickerCps = AUTOCLICKER_CPS, .outcome = boughtTicket });
     const auto moveTalk = measure({ .outcome = passed(KN_THRESHOLD(nikaMoveTalk)), .among = visitedNika });
+    EXPECT_THAT(moveTalk.percent(), AllOf(Ge(4.0), Le(14.0)));   // measured 8.2% (37 of 449): how many of those she called come back close enough
     EXPECT_GE(withCheat.count, ticket.count);   // the autoclicker only adds tickets (the workshop ones)
     const AVector<Gate> gates = {
         { "съездил к Нике (PAPIK_VISITED_NIKA)", visitedNika },
@@ -639,7 +830,7 @@ TEST(GameBalance, KuniRomance) {
         { "пятница «пошли вместе» (взял её с собой)", partyWithKuni },
     };
     EXPECT_EQ(funnel(pawGates).back(), ownLook.count);
-    pawGates.push_back({ "ответил Куне «со мной»", took("со мной") });
+    pawGates.push_back({ "ответил Куне «со мной»", took("«со мной»") });
     EXPECT_EQ(funnel(pawGates).back(), paw.count);
 
     report::section({

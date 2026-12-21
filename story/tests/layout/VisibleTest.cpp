@@ -5,6 +5,7 @@
 #include <kn/Director.h>
 #include <kn/ImageCache.h>
 #include <kn/Registry.h>
+#include <kn/Resources.h>
 #include <story/Entry.h>
 
 #include "infra/SharedWalk.h"
@@ -49,8 +50,8 @@ struct VisibleCheck {
             const AString where = "panel " + AString::number(i + 1) + " «" + (p.bg.empty() ? AString("white") : p.bg) + "»";
             if (p.depthCard) {
                 if (!p.wholePage()) return where + ": a depth card must fill the page";
-                if (!art(kn::ImageCache::resourceKey(p.depthCard->fallback))) {
-                    return where + ": missing public fallback for " + p.depthCard->resource;
+                if (kn::res::hasExtras() && !art(kn::ImageCache::resourceKey(p.depthCard->resource))) {
+                    return where + ": missing depth card art " + p.depthCard->resource;
                 }
             } else if (p.bg.empty() && p.layers.empty() && p.bubbles.empty() && !p.screen) {
                 return where + " is empty: no art, no layer, no text";

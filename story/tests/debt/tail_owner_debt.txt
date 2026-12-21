@@ -1,0 +1,5 @@
+# story/tests/layout/OwnerTest.cpp, Story.HandTailPointsAtItsSpeaker: a `tailAt` that lands on another marked head while
+# its speaker's head is far from it. Format: <file> <count>, counted per file. Fix the tail, lower the count.
+# Homebody.cpp: the two lines on yard_back point at each other's speaker on purpose — «там все ок; false positive»
+# (the author, 2026-12-21)
+story/src/story/05_beforeparty/06_homebody/Homebody.cpp 2

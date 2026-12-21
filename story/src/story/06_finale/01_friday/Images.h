@@ -32,6 +32,7 @@ KN_IMAGE(varya_armrest);         // Varya on the armrest: «а ты правда
 KN_IMAGE(ep_party_yara_out);     // 🧡 the Yara party in the hoodie, Irina in the doorway (wave o)
 KN_IMAGE(icebreaker_irl);   // icebreaker with the IRL Papik (ArtContinuity.IrlPicturesDrawTheIrlPapik)
 KN_IMAGE(icebreaker_irl2);   // icebreaker_irl without his glasses (waves o, p)
+KN_IMAGE(icebreaker_irl2_close);   // close-up (ArtDensityTest)
 KN_IMAGE(barsuk_opens_freezer);
 KN_IMAGE(papik_waits_for_ice);
 KN_IMAGE(ep_party_phone_irl);   // ep_party_phone with the IRL Papik (wave p)

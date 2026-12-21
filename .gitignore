@@ -19,6 +19,8 @@ reports/
 /build*
 deploy.sh
 
+*.html
+
 # local leftovers
 rpid
 *-autosave.kra

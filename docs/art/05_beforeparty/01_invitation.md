@@ -42,6 +42,15 @@ IRL (гл. 7 после 7.1, гл. 8, эпилоги): его рука с тел
 - screen: 0.42 0.17 0.172 0.568
 - time: night
 
+### phone_hand_close
+Крупный план `phone_hand` для 06_finale/02_saturday/Saturday.cpp:175: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
+- gen: closeup phone_hand 0.2870 0.0571 0.4595 0.4478
+- time: night
+- world: irl
+- avoid: 0.268 0.208 0.435 0.792
+- screen: 0.2895 0.2522 0.3743 1.2686
+- prompt: the same as the first image: a tight close-up of the TOP HALF of the black smartphone held upright, screen facing the viewer straight-on, the phone itself fills almost the whole frame top to bottom; his thumb on the lower left edge of the phone and two fingertips on the right edge, nothing else of the hand visible; behind the phone the same warm beige wall with the soft lamp glow in the top-left and the bright blue-white monitor screen in the bottom-right corner. The camera stays CLOSE: do not zoom out, no full hand, no sleeve, no furniture, no bookshelf, no bed. The screen is OFF: plain uniform dark grey-blue glass, no wallpaper, no icons, no picture, no clouds, no faces on the screen. {NOTEXT} {IPHONE} (Dynamic Island pill, NOT a notch)
+
 ### papik_face
 IRL: его лицо (гл. 8, эпилоги). Был особняковым (чёрная рубашка, камин) — перерисован (QA 2026-11-12).
 - gen: ref, 1216x832
@@ -62,6 +71,15 @@ papik_face had a pale smear on his chin and mouth, the phone glow from below (wa
 - avoid: 0.30 0.20 0.40 0.60
 - papik: 0.50 0.40
 - time: night
+
+### papik_face2_day
+The same frame in the early afternoon (06_finale/01_friday/Friday.cpp, 14:20, ««Давай». Вот так просто.»): the lamp and the dark window of the night frame read as evening right after the day desk (ArtContinuity.LightChangesOnlyAfterTextThatSaysSo).
+- gen: edit papik_face2
+- world: irl
+- prompt: {EDIT_STYLE} Change ONLY the light and the time of day: it is early afternoon, bright cool daylight comes through the window (a pale daytime sky and sunlit houses outside), the lamp is off and dark, the room and his skin lit evenly by daylight, no warm lamp glow, no evening blue. Everything else stays exactly the same: his face, the half smile, his eyes, hair, the tank top, the chain, his hands, the window frame, the TV. {HANDS} {NOTEXT}
+- avoid: 0.30 0.20 0.40 0.60
+- papik: 0.50 0.40
+- time: day
 
 ### papik_face_shout
 IRL: «НЕ НАЗЫВАЙ МЕНЯ ТАК» on his own face (ch7 nameBeat): the shout sat on her phone and read as hers (wave w1 G#5, H#3).

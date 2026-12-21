@@ -158,6 +158,7 @@ KN_IMAGE(k_alone_night_glow);   // «…не сплю.»: the screen lit, the sm
 KN_IMAGE(k_alone_candle);
 KN_IMAGE(k_alone_kitchen_table);
 KN_IMAGE(k_alone_phone_chat);
+KN_IMAGE(k_alone_phone_chat_close);   // close-up (ArtDensityTest)
 KN_IMAGE(k_alone_smile);
 KN_IMAGE(fan_pencil_kuni);
 KN_IMAGE(fan_watercolor_kuni);

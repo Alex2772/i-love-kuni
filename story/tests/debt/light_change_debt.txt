@@ -1,0 +1,4 @@
+# Light changes the text does not announce (story/tests/art/ArtContinuityLightTest.cpp: LightChangesOnlyAfterTextThatSaysSo).
+# Format: file picture previous  # why. Say the change in a caption (or tag/wrap the picture) and delete the line; a
+# listed one that passes fails. Only shrinks.
+06_finale/01_friday/Friday.cpp phone_irl_kuni desk_day  # 14:20: a vertical crop of the evening call frame shows the phone and Kuni only, the night window is outside the frame (the comment above the panel); a day twin of phone_irl_kuni is not drawn

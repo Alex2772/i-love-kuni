@@ -269,14 +269,17 @@ TEST(Thresholds, GuestTicketIsNotTheMove) {
     EXPECT_EQ(L.parties, 0);
 }
 
-/// The new gates are on real roads (ch3–ch5 picks), and each later one is a step up from the one before, never a jump:
-/// Nika's «приезжай», «приеду» → the move talk; Yara's call, «открывайся» → her «давай» → «поеду» one step warmer.
+/// The new gates are on real roads (ch3–ch5 picks), and each later one is a step up from the one before: Nika's «приезжай»,
+/// «приеду» → the move talk; Yara's call, «открывайся» → her «давай» → «поеду» one step warmer. The move talk is Nika's whole
+/// road (the owner, 2026-12-21: with the helmet's −3 kindness alone does not assemble the 3x, GameBalance.XXX).
 TEST(Thresholds, NewGatesAreReachable) {
     using T = Thresholds;
     Ledger nika;
     nika.apply(meeting::chats::NikaStarted {}, world::wedding::NikaHeard {});
     EXPECT_GE(nika.bonds.papikBondToNika, T::nikaVisit);
-    nika.apply(beforeparty::one_shirt::VisitGo {});
+    nika.apply(world::wedding::BarsukForwards {}, world::workshop::YaraPhone {}, world::care::CheckExact {}, world::second_week::DiplomaLook {},
+               world::second_week::PickMeNo {}, beforeparty::one_shirt::VisitGo {});   // the whole road for her; the week with Yara (YaraHelmet, Nika −3) is
+                                                                                          // given up for her phone: with the helmet he is one point short
     EXPECT_GE(nika.bonds.papikBondToNika, T::nikaMoveTalk) << "the guest trip opens the move talk";
     Ledger shy;
     shy.apply(meeting::chats::NikaStarted {});

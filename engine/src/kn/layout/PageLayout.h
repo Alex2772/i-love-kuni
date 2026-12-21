@@ -51,6 +51,18 @@ using Measure = std::function<glm::vec2(const Bubble& bubble, float panelWidth, 
 /// short at a face (tailStop), not a stub aimed that way (tailShape).
 [[nodiscard]] constexpr bool tailByHand(const Bubble& b) { return b.tailAt && !b.noTail; }
 
+/// A thought merged into an earlier balloon of the panel (`Say::join`). It draws no trail at all, whatever says
+/// otherwise: not to the speaker's head, not to a `.tailAt` of its own, and it does not take the trail of an earlier
+/// balloon of its chain the way a speech balloon does (layoutPanel). A chain of thoughts has one trail, from its first
+/// cloud (owner, 2026-12-19). A `.join` on the first balloon of a panel merges nothing and takes no trail away.
+[[nodiscard]] inline bool joinedThought(const Panel& p, size_t i) {
+    const auto& b = p.bubbles[i];
+    return i > 0 && b.join && b.kind == BubbleKind::THOUGHT;
+}
+
+/// The balloon never gets a tail: «no tail» (`Say::noTail`) or a joined thought.
+[[nodiscard]] inline bool hasNoTail(const Panel& p, size_t i) { return p.bubbles[i].noTail || joinedThought(p, i); }
+
 /// Where the tail of an off-panel voice ends (panel px): on the panel edge nearest to the box `box`, straight out of it,
 /// so it leaves the frame and never points into the art or at the figure in it (reader wave 2, full-w2-A #1: the
 /// prologue's «Ты меня любишь?» and «А как сделать так…» aimed at the point (1, 0.35) went up into her head). Of two

@@ -114,6 +114,9 @@ Html broken(const Sample& sample);
 /// A paragraph of plain text.
 Html note(AStringView text);
 
+/// A numbered list of buttons in story order: the ones a road can't do without.
+Html buttons(AStringView title, AStringView about, std::span<const AString> texts);
+
 /// The page from its fragments; GameBalance tests go through section(), this is the machinery, open for its own test.
 namespace page {
 

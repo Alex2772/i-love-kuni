@@ -99,7 +99,7 @@ struct Thresholds {
     static constexpr int yaraInvite = 4;            // ch7 Friday: «позвать Яру» — she says yes (papikBondToYara ≥)
     static constexpr int yaraGoesHome = 8;          // ch7 Friday: «…поедешь ко мне?» — «поеду» (papikBondToYara ≥, after her yes's +1; the author 2026-12-08: 8 from the bond measurement, story/tests/balance/GameBalanceTest.cpp — a Yara fan gets there with a slip or two, «давай» alone is friends)
     static constexpr int nikaVisit = 3;             // ch7: «приезжай» — the guest trip is offered (papikBondToNika ≥)
-    static constexpr int nikaMoveTalk = 5;          // ch7: back from Moscow, «переезжай» (papikBondToNika ≥, after the visit's +1)
+    static constexpr int nikaMoveTalk = 8;          // ch7: back from Moscow, «переезжай» (papikBondToNika ≥, after the visit's +1). The owner, 2026-12-21: 5 assembled the 3x by kindness alone; with the helmet's −3 (Ch4.h YaraHelmet) the move asks for Nika's whole road, all but one of her points: his own kind road stops at 6, the same road with the one kind button in Nika's favour, he writes to her in the first chapter, at 7 (GameBalance.XXX)
     static constexpr int kuniWarm = 6;              // ch7, the Nika road: her warm cut of a line (the trip, the return, the move) at papikBondToKuni ≥, else the cool one
     static constexpr int meiInvest = 4;             // ch7: «вложиться» (→ 💸)
     static constexpr int irinaQuitWorld = 5;        // ch7: «я ушла» (with Note::IRINA_30)

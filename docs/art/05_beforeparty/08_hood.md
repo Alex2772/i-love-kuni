@@ -515,7 +515,7 @@ After the cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_K
 ### reveal
 Быстрая правка (2026-12-09): change the outdoor lighting ONLY to night (windows only). remove light sources and buildings in the windows.
 - purpose: «докрасили»: капот — зеркало, в нём отражаются оба; немая большая панель
-- needs: clear_coat
+- needs: spraying
 - world: house
 - avoid: 0.22 0.05 0.22 0.40; 0.55 0.05 0.22 0.40
 - time: evening

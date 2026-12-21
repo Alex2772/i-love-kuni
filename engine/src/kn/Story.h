@@ -1050,6 +1050,9 @@ void invariantBroken(AString what);
  */
 bool unlocked(AStringView id);
 
+/// Whether uncensored content is enabled at this point; recorded for deterministic save replay.
+bool nudityEnabled();
+
 /**
  * @brief «Получено достижение»: the first time on this machine, its plate at the bottom of the screen (icon, title,
  * description: ui::achievementPlate, the same as on the «Концовки» screen); later playthroughs remember it silently.

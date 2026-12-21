@@ -22,9 +22,9 @@ Scene<beforeparty::not_two_days::MoveTalk> theOffer(Ledger& L) {
     page();
     // what he would leave: the street from his window, the home, then the yard with the swings he has only just come back to
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::homebody::window_street, .focus = { 0.5f, 0.5f }, .tone = Tone::MONO });
-    co_await papik(Say { .text = "А тут что останется?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.25f }, .width = 0.3f, .noTail = true });
-    co_await papik(Say { .text = "Дом, из которого я только начал выходить.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.675f }, .width = 0.34f, .noTail = true
- });
+    // both trails down off the frame: he stands at the window, under the camera (Story.ThoughtHasItsThinker)
+    co_await papik(Say { .text = "А тут что останется?", .kind = BubbleKind::THOUGHT, .at = Point { 0.8f, 0.35f }, .width = 0.3f, .tailAt = Point { 0.84f, 1.05f } });
+    co_await papik(Say { .text = "Дом, из которого я только начал выходить.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.675f }, .width = 0.34f, .tailAt = Point { 0.24f, 1.05f } });
     panel({ .rect = { 0, 0.34f, 1, 0.66f }, .bg = img::homebody::yard_swings, .focus = { 0.45f, 0.5f }, .tone = Tone::MONO });
     co_await papik(Say { .text = "Качели. Барсук. Пятницы.", .kind = BubbleKind::THOUGHT, .at = Point { 0.625f, 0.1136f }, .width = 0.275f, .noTail = true });
 

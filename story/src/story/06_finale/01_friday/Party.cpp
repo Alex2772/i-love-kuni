@@ -49,7 +49,8 @@ Scene<> varyaTalksToHer(Ledger& L) {
     co_await kuni(Say { .text = "Ладно. И я скучала.)", .at = Point { 0.05f, 0.725f }, .join = true, .width = 0.3f, .tailAt = Point { 0.25f, 0.3f } });
     panel({ .rect = { 0, 0.5f, 0.4f, 0.5f }, .bg = img::friday::party_enter_irl, .focus = { 0.6905f, 0.4885f }, .zoom = 1.3375f });
     KN_IF(L.notes.has(Note::VARYA_NAME)) {
-        co_await narrate("Он кивает Варе. Она снова первой налаживает контакт с Куней.");   // the note «Варя спросила её имя первой» pays off
+        // low left, the page's last box: auto put it on the seam, over «Ладно. И я скучала.)» of the phone panel (overlap)
+        co_await narrate("Он кивает Варе. Она снова первой налаживает контакт с Куней.", Point { 0.4f, 0.8f }, 0.45f);   // the note «Варя спросила её имя первой» pays off
     } else {
         co_await papik(Say { .text = "Варя. Опять она первая говорит с ней как с человеком.", .kind = BubbleKind::THOUGHT, .at = Point { 0.3098f, 0.1605f }, .tailAt = Point { 0.7f, 0.425f } });   // under his face   // first in what (wave o, all four)
     }
@@ -97,7 +98,8 @@ Scene<finale_act::friday::Barsuk> c7PartyWithKuni(Ledger& L, const beforeparty::
     co_await narrate("Остальные видят человека со светящимся экраном.", Point { 0.8f, 0.2f }, 0.3f);   // wide over the window, the second box under it
     co_await narrate("Оля сдерживает смех. Варя не смеётся. Улыбается.", Point { 0.3f, 0.3f }, 0.45f);   // «Варя — нет» read as «Варя смеётся» (n_*, two readers)
     // her word as her own line, on her: in the box nobody heard her say it, and then «первая говорит с ней» (full-w6-G p38)
-    co_await varya(Say { .text = "красиво", .at = Point { 0.625f, 0.6f }, .tailAt = Point { 0.575f, 0.725f } });
+    // left of / under the «Оля сдерживает…» box: at 0.625 its centre stood in that box's passed zone (w28 rule)
+    co_await varya(Say { .text = "красиво", .at = Point { 0.44f, 0.5f }, .tailAt = Point { 0.52f, 0.68f } });
     co_await varyaTalksToHer(L);
 
     page();
@@ -119,7 +121,7 @@ Scene<finale_act::friday::Barsuk> c7PartyWithKuni(Ledger& L, const beforeparty::
     panel({ .rect = { 0, 0, 1, 0.72f }, .bg = img::friday::icebreaker_irl2, .focus = { 0.5f, 0.51f } });
     co_await papik(Say { .text = "пошли уже", .at = Point { 0.2f, 0.525f }, .width = 0.2f, .tailAt = Point { 0.3125f, 0.4125f } });
 
-    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::friday::icebreaker_irl2, .focus = { 0.57f, 0.78f }, .zoom = 2.7f });
+    panel({ .rect = { 0, 0.72f, 1, 0.28f }, .bg = img::friday::icebreaker_irl2_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });
     co_await papik(Say { .text = "бля", .at = Point { 0.3f, 0.575f }, .tailAt = Point { 0.225f, 0.2375f } });
 
     page();
@@ -130,8 +132,8 @@ Scene<finale_act::friday::Barsuk> c7PartyWithKuni(Ledger& L, const beforeparty::
 
     // Hold on the point where his little finger meets her palm through the screen.
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::friday::palm_glass_pinky, .focus = { 0.53f, 0.58f }, .zoom = 1.35f });
-    co_await papik(Say { .text = "Рука затекла к десяти. Не убираю.", .kind = BubbleKind::THOUGHT,
-                         .at = Point { 0.82f, 0.22f }, .width = 0.27f, .noTail = true });
+    // a box, not his cloud: the only face in this crop is Kuni's on the screen, the reader gives a tail-less cloud to her
+    co_await narrate("Рука затекла к десяти. Не убираю.", Point { 0.82f, 0.22f }, 0.27f);
 
     page();
     // the question, his cough and her «горничную» on a page of their own, then Kuni freezing on the next: with her frame
@@ -161,6 +163,7 @@ Scene<finale_act::friday::Barsuk> c7PartyWithKuni(Ledger& L, const beforeparty::
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::friday::palm_glass_pinky });
     if (std::holds_alternative<Yes>(answer)) {
         co_await papik(Say { .text = "а. ну да.", .at = Point { 0.81f, 0.16f }, .tailAt = Point { 1.03f, 0.12f } });
+        sound("bell_collar");   // her bell on the choker, she waves from the screen: the jingle through the call
         co_await sfx("динь", Point { 0.19f, 0.29f }, 0.21f);   // beside the phone
         co_await varya(Say { .text = "ага. «горничную».", .at = Point { 0.15f, 0.74f },
                             .width = 0.23f, .tailAt = Point { -0.05f, 0.68f } });
@@ -210,14 +213,14 @@ Scene<> c7PartyAlone(const Ledger& L, const beforeparty::invitation::Result& ch7
     // he counts them, in his head, the first time: the invitation only said «тусич»: a 10-line box told it (full-w8-I2 p36,
     // both readers). The art: mid-sofa, no fridge (wave w1 I#11); nobody beside him (full-w6-I2 p35)
     sound("dishes");
-    co_await sfx("бу-бу-бу", Point { 0.44f, 0.08f });   // the party talking around him (full-w8-I2 p36)
+    co_await sfx("бу-бу-бу", Point { 0.6f, 0.08f });   // the party talking around him, right of his count cloud: at 0.44 the letters ran under it (full-w8-I2 p36)
     co_await papik(Say { .text = "Барсук с Варей. Лёха с Олей. Димас с Катей. Гоша с Леной.", .kind = BubbleKind::THOUGHT, .at = Point { 0.169f, 0.3f }, .width = 0.3f, .tailAt = Point { 0.4125f, 0.4375f } });
     co_await papik(Say { .text = "Четыре. И я.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.62f }, .join = true, .width = 0.2f, .noTail = true });   // one count, one cloud: in English the two touched
     co_await narrate("Пьёт чуть быстрее, чем надо.", Point { 0.167f, 0.867f }, 0.3f);
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::friday::alone_drink_irl3_gloom, .focus = { 0.45f, 0.55f }, .zoom = 1.7f });   // the gloom over him (full-w8-I2 p36, both readers)
     co_await katya(Say { .text = "а ты с кем?", .at = Point { 0.833f, 0.083f }, .tailAt = Point { 1.05f, 0.3f } });   // from beside him, off the close-up
     co_await papik(Say { .text = "сам", .at = Point { 0.75f, 0.325f }, .tailAt = Point { 0.5875f, 0.375f } });
-    co_await katya(Say { .text = "аа. ну, сам — тоже вариант.", .at = Point { 0.8f, 0.675f }, .tailAt = Point { 1.05f, 0.6f } });
+    co_await katya(Say { .text = "аа. ну, сам — тоже вариант.", .at = Point { 0.7f, 0.675f }, .tailAt = Point { 1.05f, 0.6f } });   // left of «сам»'s right edge (passed zone)
     co_await papik(Say { .text = "Скучно. Как всегда.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.883f }, .tailAt = Point { 0.46f, 0.48f } });
     KN_IF(ch7.thinkingOfMove()) co_await nikaInHisHead(false);   // what he does not say all evening
 

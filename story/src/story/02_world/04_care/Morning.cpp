@@ -171,8 +171,8 @@ Scene<world::care::Choker> ch5Morning(Ledger& L, const world::interlude3::Result
     // her face big, her answer right beside it (wave 6 D: small Kuni far off, the tail into the room read
     // «доброе утро, значит» as his)
     panel({ .rect = { 0, 0.52f, 1, 0.48f }, .bg = img::care::kitchen_shirt_bell, .focus = { 0.42f, 0.42f }, .zoom = 2.f });
-    constexpr Point HER_FACE { 0.4f, 0.36f };
-    constexpr Point BESIDE_HER { 0.76f, 0.3f };
+    constexpr Point HER_FACE { 0.4875f, 0.45f };
+    constexpr Point BESIDE_HER { 0.612f, 0.375f };
     co_await match(r,
                    [&](NameExplode) { return kuni(Say { .text = "доброе утро, значит", .at = BESIDE_HER, .tailAt = HER_FACE }); },
                    [&](NamePlay) { return kuni(Say { .text = "а мне и так норм", .at = BESIDE_HER, .tailAt = HER_FACE }); },

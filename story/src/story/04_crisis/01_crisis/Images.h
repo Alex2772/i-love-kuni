@@ -46,7 +46,9 @@ KN_IMAGE(crisis_night);      // 6.2: the same, night
 KN_IMAGE(peek_tears);        // 6.4б: he sleeps, her tears fall from nothing
 KN_IMAGE(he_up);             // 6.5: he got up and walks to the drops by the window
 KN_IMAGE(stairs_ears_up);    // «Уши встают»
+KN_IMAGE(stairs_ears_up_pink);    // the same, pink hair ends (Moment::KUNI_KEPT_PINK_HAIR)
 KN_IMAGE(stairs_closed);     // «Уши опускаются. Она закрывает дневник.»
+KN_IMAGE(stairs_closed_pink);     // the same, pink hair ends
 KN_IMAGE(bell_hold);              // «Колокольчик не звенит»: two fingers press her bell flat
 KN_IMAGE(bell_hold_pink);
 KN_IMAGE(stairs_low);             // the stairs from below: another angle of the erasing loop
@@ -114,36 +116,66 @@ KN_IMAGE(morning_tea_down_pink);  // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(morning_look);           // «не жалей меня»: she looks straight at him
 KN_IMAGE(morning_look_pink);      // KUNI_KEPT_PINK_HAIR twin
 KN_IMAGE(morning_mug);            // her hand slides the second mug across the table to him
-// 6.6 the night she came herself (docs/art/04_crisis/01_crisis.md): pink ends always (the night needs Moment::KUNI_KEPT_PINK_HAIR);
-// she is in his black shirt, most of it is seen from his eyes
-KN_IMAGE(night_laptop);      // he alone on the bed with his laptop, night
-KN_IMAGE(night_door);        // POV: she in the doorway of his bedroom, in his shirt, a hand on the frame
-KN_IMAGE(night_door_close);  // POV: she in the doorway, knees up
-KN_IMAGE(night_door_beg);    // POV: she in the doorway, up close, she will not leave
-KN_IMAGE(night_climb);       // POV: she on all fours on his bed, coming closer
-KN_IMAGE(night_neck);        // POV: she offers her neck, head to the side
-KN_IMAGE(night_scratch);     // POV: his right hand with the gold bracelet scratches her under the chin
-KN_IMAGE(night_push);        // POV: Kuni pushes him back, her palm and manga motion strokes in focus
-KN_IMAGE(night_hover);       // POV: he lies back and Kuni leans over him beneath the canopy
-KN_IMAGE(night_kiss);        // POV: Kuni leans in close, eyes closed, her mouth slightly open
-KN_IMAGE(night_purr);        // POV: she purrs under his hand, her eyes closing
-KN_IMAGE(night_purr_close);  // POV: her face up close, eyes shut, the whiskers swept back (the beloved cat)
-KN_IMAGE(night_look_away);   // POV: the same face, eyes half open, looking nowhere, lips parted
-KN_IMAGE(night_look_him);    // POV: the same face looking straight at him
-KN_IMAGE(night_waterfall);   // a serene waterfall, a silent scenic interlude
-KN_IMAGE(night_hand);        // her hand flat on his black shirt (its page is gone, author 2026-12-14; the frame waits)
-KN_IMAGE(night_bell);        // she unclasps her own choker (the same)
-KN_IMAGE(night_door_shut);   // the closed door, a line of light, the cat with its back to us
+// 6.6 the night she came herself (docs/art/04_crisis/01_crisis.md): the night needs Moment::KUNI_KEPT_PINK_HAIR, so its
+// frames were drawn with the pink ends at once and lie as `<id>_pink`; `<id>` is the blue base made from it: a recolour in
+// place (tools/art/pink_tips.py --blue), or for night_neck, night_scratch and night_push a gemini edit of the hair colour
+// only (the author rejected their recolour, 2026-12-20). The pink story shows the original, as before, the blue one only
+// a sandbox or a dump without the moment. She is in his black shirt, most of it is seen from his eyes
+KN_IMAGE(night_laptop);           // he alone on the bed with his laptop, night
+KN_IMAGE(night_door);             // POV: she in the doorway of his bedroom, in his shirt, a hand on the frame
+KN_IMAGE(night_door_pink);        // the original
+KN_IMAGE(night_door_close);       // POV: she in the doorway, knees up
+KN_IMAGE(night_door_close_pink);  // the original
+KN_IMAGE(night_door_beg);         // POV: she in the doorway, up close, she will not leave
+KN_IMAGE(night_door_beg_pink);    // the original
+KN_IMAGE(night_climb);            // POV: she on all fours on his bed, coming closer
+KN_IMAGE(night_climb_pink);       // the original
+KN_IMAGE(night_neck);             // POV: she offers her neck, head to the side
+KN_IMAGE(night_neck_pink);        // the original
+KN_IMAGE(night_scratch);          // POV: his right hand with the gold bracelet scratches her under the chin
+KN_IMAGE(night_scratch_pink);     // the original
+KN_IMAGE(night_push);             // POV: Kuni pushes him back, her palm and manga motion strokes in focus
+KN_IMAGE(night_push_pink);        // the original
+KN_IMAGE(night_hover);            // POV: he lies back and Kuni leans over him beneath the canopy
+KN_IMAGE(night_hover_pink);       // the same, pink hair ends: the frame chosen by the author has blue ones
+KN_IMAGE(night_kiss);             // POV: Kuni leans in close, eyes closed, her mouth slightly open
+KN_IMAGE(night_kiss_pink);        // the same, pink hair ends
+KN_IMAGE(night_purr);             // POV: she purrs under his hand, her eyes closing
+KN_IMAGE(night_before_hickey);
+KN_IMAGE(night_before_hickey_pink);   // the same, pink hair ends by her face: a recolour in place of the author's frame
+KN_IMAGE(night_giving_hickey);
+KN_IMAGE(night_giving_hickey_pink);     // the same, pink hair ends: a gemini edit of the author's frame, the hair colour only
+KN_IMAGE(night_purr_pink);        // the original
+KN_IMAGE(night_purr_close);       // POV: her face up close, eyes shut, the whiskers swept back (the beloved cat)
+KN_IMAGE(night_purr_close_pink);  // the original
+KN_IMAGE(night_look_away);        // POV: the same face, eyes half open, looking nowhere, lips parted
+KN_IMAGE(night_look_away_pink);   // the original
+KN_IMAGE(night_look_him);         // POV: the same face looking straight at him
+KN_IMAGE(night_look_him_pink);    // the original
+KN_IMAGE(night_waterfall);        // a serene waterfall, a silent scenic interlude
+KN_IMAGE(night_hand);             // her hand flat on his black shirt (its page is gone, author 2026-12-14; the frame waits)
+KN_IMAGE(night_hand_pink);        // the original
+KN_IMAGE(night_bell);             // she unclasps her own choker (the same)
+KN_IMAGE(night_bell_pink);        // the original
+KN_IMAGE(night_door_shut);        // the closed door, a line of light, the cat with its back to us
 KN_IMAGE(night_door_shut_dark);   // the same corridor, the light under his door gone
 // 6.5в the same night before, in her room (Sleepless.cpp): she cannot sleep in his shirt, her body is strange tonight;
-// pink ends drawn at once: the night exists only with Moment::KUNI_KEPT_PINK_HAIR
-KN_IMAGE(night_awake);      // she lies awake on her back in her narrow bed, her eyes on the ceiling
-KN_IMAGE(night_eyes);       // close-up: her open eyes in the dark
-KN_IMAGE(night_belly);      // her hand low on her belly over the shirt, the tickle strokes drawn
-KN_IMAGE(night_wet);        // close-up: her fingertips glisten, a clear thread between them
-KN_IMAGE(night_resolve);    // close-up: she looks to the door, a faint blush: she has decided
-KN_IMAGE(night_sit_up);     // she sits on the edge of her bed, her bare feet on the floor, looking at the door
-KN_IMAGE(night_corridor);   // she walks down the dark corridor to his door, a line of light under it, the cat
+// like 6.6: `<id>_pink` is the original, drawn pink at once (the night exists only with Moment::KUNI_KEPT_PINK_HAIR),
+// `<id>` the blue base recoloured from it
+KN_IMAGE(night_awake);         // she lies awake on her back in her narrow bed, her eyes on the ceiling
+KN_IMAGE(night_awake_pink);    // the original
+KN_IMAGE(night_eyes);          // close-up: her open eyes in the dark
+KN_IMAGE(night_eyes_pink);     // the original
+KN_IMAGE(night_belly);         // her hand low on her belly over the shirt, the tickle strokes drawn
+KN_IMAGE(night_belly_pink);    // the original
+KN_IMAGE(night_wet);           // close-up: her fingertips glisten, a clear thread between them
+KN_IMAGE(night_wet_pink);      // the original
+KN_IMAGE(night_resolve);       // close-up: she looks to the door, a faint blush: she has decided
+KN_IMAGE(night_resolve_pink);  // the original
+KN_IMAGE(night_sit_up);        // she sits on the edge of her bed, her bare feet on the floor, looking at the door
+KN_IMAGE(night_sit_up_pink);   // the original
+KN_IMAGE(night_corridor);      // she walks down the dark corridor to his door, a line of light under it, the cat
+KN_IMAGE(night_corridor_pink); // the original
 KN_IMAGE(bedroom_dark);
 KN_IMAGE(mirror_fear);        // 🌙 ночь после ссоры: the mirror in the cold night, her fear (full-w8-E2)
 KN_IMAGE(mirror_fear_pink);

@@ -68,7 +68,6 @@
 06_finale/01_friday/phone_party  # notch, not redrawn: author 2026-11-22
 06_finale/01_friday/phone_party_conf  # notch, not redrawn: author 2026-11-22
 06_finale/01_friday/phone_party_conf_pink  # notch, not redrawn: author 2026-11-22
-06_finale/01_friday/phone_party_pink  # notch, not redrawn: author 2026-11-22
 06_finale/02_her_chats/phone_shoulder_home  # notch, not redrawn: author 2026-11-22
 06_finale/02_her_chats/phone_shoulder_home_close  # notch, not redrawn: author 2026-11-22
 06_finale/01_friday/pinky_glass  # notch, not redrawn: author 2026-11-22

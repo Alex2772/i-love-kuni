@@ -631,14 +631,15 @@ in the middle of a morning beat read as another day (w1 I#10).
 - nika: 0.50 0.35
 
 ### e_nika_dark_loom
-Эпилог 🪂 Ника: в кромешной тьме она над ним — виден только силуэт и две руки по бокам от его головы.
-- purpose: он понял, что она нависает: один силуэт в чёрном
-- gen: edit e_nika_dark_loom_lit
+Эпилог 🪂 Ника: она у кровати, опирается на руки по обе стороны и смотрит на него. Выбранный автором вариант при свете.
+- purpose: он понял, что она нависает над ним
+- gen: edit e_nika_door_peek
+- refs: docs/characters/nika/nika-face.png
 - world: irl
 - time: night
-- prompt: {EDIT_STYLE} Keep the composition exactly: the same girl, the same pose, her two hands in the same places. Turn every light off and draw the curtains: the room is in almost total darkness, no light source, no window light. She is now a SILHOUETTE ONLY: her head, her hair, her shoulders, her arms and her two hands are the deepest black, with no face, no eyes and no clothes drawn; the ceiling and the wall behind her are just one shade lighter than she is, very dark blue-grey, so nothing else can be seen of the room. Almost the whole picture is black. {NOTEXT}
-- shows: силуэт Ники над ним, её руки слева и справа, кромешная тьма
-- nika: 0.48 0.08
+- prompt: Edit the first image as the next moment in the same anime scene. Keep the camera absolutely fixed at the same position on the bed, exactly the same framing and perspective, the same grey-blue walls, wooden door and light switch at their exact positions, the same small sofa on the right, and the same rumpled grey blanket in the foreground. Preserve the existing warm illumination and anime line art. The door is now closed. Nika, the adult woman from the first and second reference images, has come to the bedside. Her damp dark ash-brown bob, grey-green eyes and small silver ear ring match the references. She wears a plain oversized dark T-shirt and shorts. She bends forward close to the bed, her face near the camera looking downward, supporting her weight on two straight arms, both palms resting on the blanket, one on the left and one on the right near the lower edges of the frame. Her expression is calm, confident, with a slight crooked smile. The familiar door and sofa remain visible behind her in their original positions. One woman, exactly two arms and two hands, natural anatomy. No other person visible. No text, letters, speech bubbles, or watermark.
+- shows: Ника у кровати, опирается руками на покрывало, комната освещена
+- nika: 0.50 0.32
 
 ## Иконка достижения «xxx»
 

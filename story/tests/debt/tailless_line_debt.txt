@@ -1,0 +1,5 @@
+# story/tests/layout/OwnerTest.cpp, Story.SpokenLineHasATail: a spoken line with no head of its speaker in the crop and no
+# `tailAt` (the reader has no trail to the speaker). Format: file:line. Counted per file. Fix the line, delete the line.
+# Remember.cpp: Kuni's «уши и уши. не спорю. и это — тоже моё.» on spoon_grey is tailless on purpose — «false positive»
+# (the author, 2026-12-21)
+06_finale/03_morning/Remember.cpp:133

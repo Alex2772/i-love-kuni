@@ -22,6 +22,7 @@ regenerating anything.
 import argparse
 import datetime
 import fcntl
+import functools
 import json
 import os
 import re
@@ -65,6 +66,10 @@ LOCAL_ENV = dict(os.environ, no_proxy="localhost,127.0.0.1", NO_PROXY="localhost
 # ------------------------------------------------------------------------------------------------------ parsing
 
 EDITABLE = ("gen", "refs", "prompt")   # what the in-game redraw window (`--entry`, `--try`, `--accept`) may change
+# compiled once: the docs are some 28 thousand lines, and the in-game redraw window waits for them to be parsed
+DEFINE_LINE = re.compile(r"^- define (\w+):\s*(.+)$")
+IMAGE_HEAD = re.compile(r"^### `?(\w+)`?\s*$")
+FIELD_LINE = re.compile(r"^- (\w+):\s*(.*)$")
 
 
 def parse_docs(overrides=None):
@@ -137,8 +142,12 @@ def parse_docs(overrides=None):
             elif key == "hair":
                 # `hair: hidden` = Kuni's hair ends are not in the picture, so no PINK_HAIR twin is needed
                 # (ArtContinuityTest.PinkHairTwins); not in spec
-                if val != "hidden":
-                    sys.exit(f"{where}: hair is hidden")
+                # `hair: pink` = on a `_pink` twin: the original, drawn with the pink ends at once (its prompt may be
+                # silent about them), so the scene exists only where the moment is set (6.6 «Ночь» needs
+                # KUNI_KEPT_PINK_HAIR); its base `<id>` is the recolour of it (`gen: edit <id>_pink`, frozen:
+                # tools/art/pink_tips.py --blue) (story/tests/art/PinkTwinVersionsTest.cpp); not in spec
+                if val not in ("hidden", "pink"):
+                    sys.exit(f"{where}: hair is hidden|pink")
                 cur["hair"] = val
             elif key == "irina_look":
                 # `irina_look: hidden` = Irina is in the picture, but not her hair or clothes (eyes in a mirror):
@@ -178,11 +187,12 @@ def parse_docs(overrides=None):
                 cur["anchors"][key] = [float(x) for x in nums]
 
         lines = md.read_text().splitlines()
+        rel = md.relative_to(ROOT)   # once per doc: pathlib takes its time with every relative_to, and the docs have 28 thousand lines
         for n, line in enumerate(lines, 1):
-            where = f"{md.relative_to(ROOT)}:{n}"
-            if m := re.match(r"^- define (\w+):\s*(.+)$", line):
+            where = f"{rel}:{n}"
+            if m := DEFINE_LINE.match(line):
                 defines[m.group(1)] = m.group(2).strip()
-            elif m := re.match(r"^### `?(\w+)`?\s*$", line):
+            elif m := IMAGE_HEAD.match(line):
                 close(cur, where)
                 img_id = f"{doc_id(md)}/{m.group(1)}"
                 if img_id in images:
@@ -192,9 +202,9 @@ def parse_docs(overrides=None):
             elif line.startswith("#"):
                 close(cur, where)
                 cur = None
-            elif cur is not None and (m := re.match(r"^- (\w+):\s*(.*)$", line)):
+            elif cur is not None and (m := FIELD_LINE.match(line)):
                 field(cur, m.group(1), m.group(2).strip(), where)
-        close(cur, f"{md.relative_to(ROOT)}:{len(lines)}")
+        close(cur, f"{rel}:{len(lines)}")
     for img in images.values():
         if "gen" not in img or "prompt" not in img:
             sys.exit(f"{img['doc']}: {img['id']} needs `gen` and `prompt`")
@@ -292,6 +302,7 @@ def doc_files():
     return sorted(p for p in DOCS.rglob("*.md") if p != DOCS / "README.md")
 
 
+@functools.lru_cache(maxsize=None)
 def doc_id(md):
     """docs/art/03_memory/02_locked.md -> `03_memory/02_locked`: the folder of its pictures, the prefix of their ids."""
     return md.relative_to(DOCS).with_suffix("").as_posix()
@@ -365,6 +376,12 @@ def game_ids(binary):
     # the engine logs to stdout too: the id list is the line that is a JSON array
     line = next(l for l in reversed(out.splitlines()) if l.startswith('["'))
     return set(json.loads(line))
+
+
+def ids_of(path):
+    """`--ids-file`: what `--dump-images` prints, as the redraw window of the running game wrote it to a file. The tool does
+    not start the game for the ids then: in a Debug build that is half a second, at every opening of the window."""
+    return set(json.loads(Path(path).read_text()))
 
 
 def path_of(img_id, used):
@@ -768,6 +785,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("ids", nargs="*", help="only these image ids")
     p.add_argument("--binary", default=str(ROOT / "build" / "bin" / "i_love_kuni"))
+    p.add_argument("--ids-file", help="a file with the ids of every KN_IMAGE as JSON (what --binary --dump-images prints): the game is not started for them")
     p.add_argument("--list", action="store_true")
     p.add_argument("--adopt", action="store_true", help="mark existing files of `ids` as up to date")
     p.add_argument("--review", metavar="ID", help="print the self-review sheet of one image")
@@ -843,7 +861,7 @@ def redraw(a):
     if img_id not in images:
         sys.exit(f"unknown image id: {img_id}")
     img = images[img_id]
-    used = game_ids(Path(a.binary))
+    used = ids_of(a.ids_file) if a.ids_file else game_ids(Path(a.binary))
     if a.entry:
         print(json.dumps(entry_json(img, images, used), ensure_ascii=False))
         return

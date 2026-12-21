@@ -348,6 +348,8 @@ bool exists(AStringView path) {
 
 bool hasExtras() { return packs().extras != nullptr; }
 
+bool extrasEnabled() { return gExtras; }
+
 void setExtras(bool on) {
     gExtras = on;
 #if AUI_PLATFORM_EMSCRIPTEN

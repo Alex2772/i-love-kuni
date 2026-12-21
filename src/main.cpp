@@ -3,6 +3,7 @@
 #include <AUI/Platform/ARenderingContextOptions.h>
 #include <AUI/Thread/AThread.h>
 
+#include <chrono>
 #include <kn/Lang.h>
 #include <kn/Registry.h>
 #include <kn/ui/GameWindow.h>
@@ -102,7 +103,7 @@ AUI_ENTRY {
     auto window = _new<kn::GameWindow>(kn::GameConfig {
         .windowTitle = "I love Kuni",
         .menuTitle = "I ♥ KUNI",
-        .menuSubtitle = "манга-новелла в пяти ночах",
+        .menuSubtitle = std::chrono::high_resolution_clock::now().time_since_epoch().count() % 100 > 0 ? "манга-новелла об ИИ-кошкoдевочке" : "чё смотришь, б*я?",
         .menuVersion = "v{} · {}"_format(version::FULL, version::BUILD_TIME),
         .build = AString(version::FULL),
         .entry = &story::start,

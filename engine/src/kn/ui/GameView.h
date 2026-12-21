@@ -46,8 +46,13 @@ public:
     ~GameView() override;
 
     /// Shows the current state of the runner page. `newPage` triggers page turn; new bubbles pop in. Takes effect
-    /// when the art of the page is decoded: at once if it is loaded already, otherwise a few frames later.
+    /// when the art of the page is decoded: at once if it is loaded already (prefetch reads ahead), otherwise a
+    /// few frames later.
     void showPage(const kn::Page& page, bool newPage);
+
+    /// Starts decoding the art of a page the story has not shown yet (kn::Scout): when it comes, showPage finds it
+    /// loaded and the page turns at once. Returns at once; nothing is shown.
+    void prefetch(const kn::Page& page);
 
     /// The page as it is when the reader has read it to the end: every bubble shown, no page turn, camera in place.
     /// Waits for the art to load. Used by `--dump` (kn/ui/PageDump.h).
@@ -443,6 +448,8 @@ private:
         bool newPage = false;
     };
     AOptional<Staged> mStaged;   // shown when its art is loaded (showPage)
+    Clock::time_point mStagedAt {};   // asked for when: how long the page waited for its art (KN_IMG_LOG=1 tells)
+    std::set<AString> mPrefetched;   // asked for by prefetch() since the last page turn: that turn keeps it (applyPage)
     void applyStagedIfReady();
     void applyPage(const kn::Page& source, bool newPage);
     Clock::time_point mTurnStart {};
@@ -466,6 +473,9 @@ private:
     _<ATimer> mCardMotion;
     bool mCardHasMotion = false;
     bool mCardGpuFailed = false;
+    Clock::time_point mCardIdleSince {};
+    AOptional<Clock::time_point> mCardPointerAt;
+    glm::vec2 mCardPointerTilt {};
     void depthCardInput(bool enabled);
     void tiltDepthCard(glm::vec2 pos, bool touch);
     void drawDepthCard(PageState& state, IRenderer& render, const Rect& page);

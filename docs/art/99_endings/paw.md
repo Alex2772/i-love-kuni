@@ -37,6 +37,15 @@ The same hand and phone by day (PhoneClockTest: 14:02, 14:10, 17:40, 07:12 on th
 - screen: 0.42 0.17 0.172 0.568
 - time: day
 
+### phone_hand_day_close
+Крупный план `phone_hand_day` для 06_finale/01_friday/Friday.cpp:180: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
+- gen: closeup phone_hand_day 0.2768 0.0433 0.4594 0.4476
+- time: day
+- world: irl
+- avoid: 0.290 0.238 0.435 0.762
+- screen: 0.3117 0.2830 0.3744 1.2689
+- prompt: the same as the first image.
+
 ## 🖼 «Камори»: та же ночь (IRL, псевдоконцовка)
 
 Автор: «папик никуда не сдвинулся, просто теперь дрочит не код, а кисть. про людей забыл». Псевдоконцовка уходит из её

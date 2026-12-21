@@ -316,8 +316,8 @@ Scene<> guestMorning() {
     page();
     panel({ .rect = { 0, 0, 1, 0.46f }, .bg = img::one_shirt::nika_room_guest_morning, .focus = { 0.55f, 0.5f }, .zoom = 1.2f });   // both heads in the crop: at focus 0.37 she was cut out (SpeakerIsInTheFrameOfHisLine)
     co_await nika(Say { .text = "чай. кофе кончился. ты, кстати, храпишь.", .at = Point { 0.58f, 0.13f }, .width = 0.26f, .tailAt = Point { 0.74f, 0.25f } });
-    co_await papik(Say { .text = "не храплю", .at = Point { 0.15f, 0.6f }, .width = 0.2f, .tailAt = Point { 0.26f, 0.42f } });
-    co_await papik(Say { .text = "бля, рубашка замялась", .at = Point { 0.15f, 0.6f }, .width = 0.2f, .tailAt = Point { 0.26f, 0.42f } });
+    co_await papik(Say { .text = "не храплю", .at = Point { 0.15f, 0.56f }, .width = 0.2f, .tailAt = Point { 0.26f, 0.42f } });
+    co_await papik(Say { .text = "бля, рубашка замялась", .at = Point { 0.15f, 0.8f }, .join = true, .width = 0.2f, .tailAt = Point { 0.15f, 0.56f } });   // joined into «не храплю»: one cloud reads top-down, the tail hides in it
     panel({ .rect = { 0.45f, 0.46f, 0.55f, 0.3f }, .bg = img::one_shirt::guest_shirt_squint, .focus = { 0.5949f, 0.4363f }, .zoom = 1.9997f });
     co_await nika(Say { .text = "ты в ней спал.", .at = Point { 0.4f, 0.22f }, .width = 0.2f, .tailAt = Point { 0.58f, 0.36f } });
     panel({ .rect = { 0, 0.46f, 0.45f, 0.3f }, .bg = img::one_shirt::guest_shirt_him, .focus = { 0.4717f, 0.4857f }, .zoom = 1.6405f });
@@ -426,8 +426,8 @@ Scene<> kuniDay() {
     co_await kuni(Say { .text = "Смотри: меня рисуют. Это я, что ли?", .at = Point { 0.85f, 0.175f }, .width = 0.18f, .tailAt = Point { 1.05f, 0.4f } });   // over her shoulder: she is off the frame
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_phone_chat, .focus = { 0.4775f, 0.4638f }, .zoom = 2.377f });
-    screen(screens::invitation::messenger("akvarelka", { { .from = "akvarelka", .image = img::one_shirt::fan_watercolor_kuni.id }, { .from = "akvarelka", .text = "вернулась к акварели. лицо поехало, прости" } })); screenCorners(Quad { { 0.2774f, 0.2072f }, { 0.5668f, 0.143f }, { 0.7224f, 0.781f }, { 0.4386f, 0.8514f } });
+    panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::one_shirt::k_alone_phone_chat_close, .focus = { 0.5f, 0.5f }, .zoom = 1.1199f });
+    screen(screens::invitation::messenger("akvarelka", { { .from = "akvarelka", .image = img::one_shirt::fan_watercolor_kuni.id }, { .from = "akvarelka", .text = "вернулась к акварели. лицо поехало, прости" } })); screenCorners(Quad { { 0.0795f, -0.1344f }, { 0.6787f, -0.2857f }, { 1.0113f, 1.2668f }, { 0.4133f, 1.4620f } });
     co_await kuni(Say { .text = "Мне пишут про свои проекты, про свои дни.", .at = Point { 0.85f, 0.2f }, .width = 0.25f, .tailAt = Point { 1.05f, 0.4f } });
     co_await kuni(Say { .text = "Не потому что я удобная. Я, вообще-то, стерва.", .kind = BubbleKind::THOUGHT, .at = Point { 0.85f, 0.6633f }, .width = 0.225f, .tailAt = Point { 1.05f, 0.75f } });   // she holds the phone, off the frame: the trail runs out of it
     panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::one_shirt::k_alone_smile, .focus = { 0.5f, 0.4f } });

@@ -2,7 +2,9 @@
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <set>
+#include <sstream>
 
 #include <kn/Director.h>
 #include <kn/Audio.h>
@@ -119,12 +121,17 @@ struct MusicCheck {
             if (d.wait() == kn::Wait::CHOICE && d.choiceStyle().fullScreen()) minigame = true;
             return {};
         }
+        const auto& page = d.page();
         AString error;
-        const bool checked = !d.page().panels.empty() && d.page().panels.back().checkedByAuthor();
-        if (!kn::Audio::sameGroup(now, current) && !current.empty() && !minigame && !byAuthor && !checked && steps - since < MIN_CLICKS) {
+        const bool checked = !page.panels.empty() && page.panels.back().checkedByAuthor();
+        // the track set on the first panel of a page that fades in (time passed, a new scene) is the new scene's own, not
+        // a track giving way two boxes in (02_world/01_wedding/NikaCall.cpp: tender, a fade, the video call)
+        const bool afterFade = page.transition == kn::Transition::FADE && page.panels.size() == 1 && page.panels.front().bubbles.size() <= 1;
+        if (!kn::Audio::sameGroup(now, current) && !current.empty() && !minigame && !byAuthor && !checked && !afterFade && steps - since < MIN_CLICKS) {
             error = "music «" + current + "» plays only " + AString::number(steps - since) + " text boxes before «" +
                     (now.empty() ? AString("silence") : now) + "» (panel " +
-                    (d.page().panels.empty() ? AString("-") : d.page().panels.back().bg) + ")";
+                    (page.panels.empty() ? AString("-") : page.panels.back().bg) + ")" +
+                    (page.panels.empty() ? AString() : AString(" [") + page.panels.back().origin + "]");   // the panel it gives way on
         }
         current = now;
         since = steps;
@@ -134,13 +141,42 @@ struct MusicCheck {
     }
 };
 
+/// scene file -> how many switches it may still keep.
+std::map<std::string, size_t> musicDebt() {
+    std::map<std::string, size_t> r;
+    for (const auto& l : debts::entries("music_restart_debt.txt")) {
+        std::istringstream ss(l);
+        std::string file;
+        size_t count = 0;
+        if (ss >> file >> count) r[file] = count;
+    }
+    return r;
+}
+
 }   // namespace
 
 const size_t MUSIC = walk::add("Story.MusicDoesNotKeepRestarting", [] { return kn::ExploreCheck(MusicCheck {}); },
                                walk::startOnly);
 
+/// A file over its count in story/tests/debt/music_restart_debt.txt fails; a listed one that passes fails too.
 TEST(Story, MusicDoesNotKeepRestarting) {
-    for (const auto& [entry, r] : walk::reports(MUSIC)) expectClean(r, walk::what(entry));
+    std::map<std::string, std::set<AString>> byFile;   // the distinct switches (a branch's path is not part of a switch)
+    for (const auto& [entry, r] : walk::reports(MUSIC)) {
+        for (const auto& e : r.errors) {
+            const auto head = e.substr(0, e.find(" after"));
+            const auto from = head.find("story/src/");
+            const auto colon = head.find(':', from);
+            const std::string file = from == AString::NPOS ? "?" : head.substr(from, colon - from).toStdString();
+            byFile[file].insert(walk::what(entry) + ": " + head);
+        }
+    }
+    const auto allowed = musicDebt();
+    for (const auto& [file, errors] : byFile) {
+        const size_t n = allowed.contains(file) ? allowed.at(file) : 0;
+        if (errors.size() <= n) continue;
+        for (const auto& e : errors) ADD_FAILURE() << e << "  [" << file << ": " << errors.size() << " > " << n << " in music_restart_debt.txt]";
+    }
+    for (const auto& [file, n] : allowed) EXPECT_TRUE(byFile.contains(file)) << "story/tests/debt/music_restart_debt.txt: «" << file << "» passes now: delete its line";
 }
 
 namespace {

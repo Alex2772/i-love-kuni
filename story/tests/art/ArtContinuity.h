@@ -81,6 +81,7 @@ struct Art {
     std::string timeTag;   // the `- time:` word as written, empty = untagged (EveryUsedPictureSaysItsTimeOfDay)
     std::string world;  // house|irl|both, empty = not tagged
     bool hairHidden = false;   // `- hair: hidden`
+    bool hairPink = false;     // `- hair: pink`: a `_pink` twin that is the original, drawn with the pink ends at once (its base is the recolour)
     bool outfitHidden = false; // `- outfit: hidden`
     bool kuni = false;         // has a `- kuni:` anchor (she is in the picture)
     bool noBell = false;       // `- bell: none`: she is drawn without the choker and its bell
@@ -91,7 +92,39 @@ struct Art {
     bool irlPapik = false;     // its refs bring the IRL Papik (papik-irl*, papik.png)
     bool tripPapik = false;    // its refs bring the trip look (papik-trip.png): IRL with the dream black shirt, by the author
     std::string editOf;        // `- gen: edit <doc>/<id>` → "doc::id"
+    std::string where;         // docs/art/<doc>.md:<line> of its `###` header
+    std::string gen;           // sdxl|ref|edit|closeup|split|text
+    std::string source;        // the picture an edit, a closeup or a split cuts from, "doc::id"
+    std::vector<std::string> refs;   // `- refs:`: pictures as "doc::id", files as written
+    std::string prompt;        // `- prompt:` with the `- define` macros of its doc expanded, as the picture was drawn
+    std::string notes;         // the free lines under the header, joined by spaces
 };
+
+/// `- define NAME: value` of a doc over the shared ones (docs/art/README.md «Макросы для всех доков»), as tools/art reads them.
+inline std::map<std::string, std::string> definesOf(const fs::path& root, const fs::path& md) {
+    static const std::regex def(R"(^- define (\w+):\s*(.+)$)");
+    std::map<std::string, std::string> r;
+    bool shared = false;
+    for (const auto& l : linesOf(root / "docs" / "art" / "README.md")) {
+        if (l.rfind("## ", 0) == 0) shared = l.find("Макросы для всех доков") != std::string::npos;
+        if (std::smatch m; shared && std::regex_match(l, m, def)) r[m[1].str()] = m[2].str();
+    }
+    for (const auto& l : linesOf(md)) {
+        if (std::smatch m; std::regex_match(l, m, def)) r[m[1].str()] = m[2].str();
+    }
+    return r;
+}
+
+/// `{NAME}` of the defines replaced by its value; an unknown one stays as written.
+inline std::string expandMacros(std::string text, const std::map<std::string, std::string>& defines) {
+    for (auto at = text.find('{'); at != std::string::npos; at = text.find('{', at + 1)) {
+        const auto end = text.find('}', at);
+        if (end == std::string::npos) break;
+        const auto it = defines.find(text.substr(at + 1, end - at - 1));
+        if (it != defines.end()) text.replace(at, end - at + 1, it->second);
+    }
+    return text;
+}
 
 /// "dare::group" -> facts, from `### group` + `- has:` / `- needs:` in docs/art/01_meeting/04_dare.md.
 inline std::map<std::string, Art> readArt(const fs::path& root) {
@@ -99,12 +132,37 @@ inline std::map<std::string, Art> readArt(const fs::path& root) {
     for (const auto& md : artdocs::docs(root)) {
         const auto folder = artdocs::folderOf(root, md);
         const auto act = artdocs::slugOf(folder);
+        const auto defines = definesOf(root, md);
+        const auto doc = fs::relative(md, root).generic_string();
+        // a short name in `- gen:` / `- refs:` is of the same doc (tools/art/generate.py `qualify`)
+        auto qualified = [&](std::string id) {
+            const bool file = id.ends_with(".png") || id.ends_with(".webp") || id.ends_with(".jpg") || id.ends_with(".jpeg");
+            if (id.find('/') == std::string::npos && !file) id = folder + "/" + id;
+            return file ? id : artdocs::codeName(id);
+        };
         Art* cur = nullptr;
-        for (const auto& l : linesOf(md)) {
+        const auto lines = linesOf(md);
+        for (size_t n = 0; n < lines.size(); ++n) {
+            const auto& l = lines[n];
             if (l.rfind("### ", 0) == 0) {
                 cur = &r[act + "::" + l.substr(4)];
+                cur->where = doc + ":" + std::to_string(n + 1);
                 continue;
             }
+            if (cur && l.rfind("- gen:", 0) == 0) {
+                std::istringstream ss(l.substr(l.find(':') + 1));
+                std::string kind, first;
+                ss >> kind >> first;
+                cur->gen = kind;
+                // the picture an edit, a closeup or a split cuts from
+                if (!first.empty() && (kind == "edit" || kind == "closeup" || kind == "split")) cur->source = qualified(first);
+            }
+            if (cur && l.rfind("- refs:", 0) == 0) {
+                std::istringstream ss(l.substr(l.find(':') + 1));
+                for (std::string ref; ss >> ref;) cur->refs.push_back(qualified(ref));
+            }
+            if (cur && l.rfind("- prompt:", 0) == 0) cur->prompt = expandMacros(l.substr(l.find(':') + 1), defines);
+            if (cur && l.rfind("- ", 0) != 0 && l.rfind("#", 0) != 0 && !l.empty()) cur->notes += " " + l;
             if (cur && (l.find("papik-dream") != std::string::npos || l.find("{PAPIK}") != std::string::npos)) cur->dreamPapik = true;
             // the dream outfit copied by words: «same black shirt, sleeves rolled up» drew the dream Papik at the IRL party (wave p)
             if (cur && l.rfind("- refs:", 0) == 0 && l.find("papik-trip") != std::string::npos) cur->irlPapik = cur->tripPapik = true;
@@ -130,6 +188,8 @@ inline std::map<std::string, Art> readArt(const fs::path& root) {
                 cur->outfitHidden = true;
             } else if (cur && l.rfind("- hair: hidden", 0) == 0) {
                 cur->hairHidden = true;
+            } else if (cur && l.rfind("- hair: pink", 0) == 0) {
+                cur->hairPink = true;
             } else if (cur && l.rfind("- bell: none", 0) == 0) {
                 cur->noBell = true;
             } else if (cur && l.rfind("- kuni:", 0) == 0) {

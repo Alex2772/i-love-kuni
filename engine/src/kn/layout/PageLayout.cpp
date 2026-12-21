@@ -429,17 +429,19 @@ PanelLayout layoutPanel(const Panel& p, const Measure& measure, const ArtLookup&
     std::vector<Placed> placed;
     std::vector<AOptional<glm::vec2>> tails;
     bool chainTailed = false;   // an earlier balloon of this join chain has a tail
-    for (const auto& b : p.bubbles) {
+    for (size_t bi = 0; bi < p.bubbles.size(); ++bi) {
+        const auto& b = p.bubbles[bi];
         if (!b.join) chainTailed = false;
         AOptional<glm::vec2> head;
         // the tail points at the speaker unless the author chose another character (or nobody); a joined balloon has
         // none of its own when the chain has one already: one outline, one tail (w17 a p52 «Хочу» stuck a second one
         // into her face)
-        if (auto it = hints.heads.find(b.target.empty() ? b.speaker : b.target); it != hints.heads.end() && !b.noTail && !(b.join && chainTailed)) {
+        if (auto it = hints.heads.find(b.target.empty() ? b.speaker : b.target); it != hints.heads.end() && !hasNoTail(p, bi) && !(b.join && chainTailed)) {
             head = it->second;
         }
-        // a place chosen by hand beats any head, but not «no tail»: with both set a joined cloud kept its tail (w13 c Nika)
-        if (b.tailAt && !b.noTail) head = glm::vec2(b.tailAt->x, b.tailAt->y) * size;
+        // a place chosen by hand beats any head, but not «no tail» (hasNoTail: a joined thought draws no trail at all):
+        // with both set a joined cloud kept its tail (w13 c Nika)
+        if (b.tailAt && !hasNoTail(p, bi)) head = glm::vec2(b.tailAt->x, b.tailAt->y) * size;
         chainTailed = chainTailed || head.hasValue();
         AOptional<glm::vec2> at;
         if (b.at) at = glm::vec2(b.at->x, b.at->y) * size;
@@ -453,7 +455,7 @@ PanelLayout layoutPanel(const Panel& p, const Measure& measure, const ArtLookup&
     out.faces = hints.faces;
     std::vector<bool> offPanel;
     for (size_t i = 0; i < placed.size(); ++i) {
-        offPanel.push_back(i < p.bubbles.size() && tailsOffPanel(p.bubbles[i]));
+        offPanel.push_back(i < p.bubbles.size() && !hasNoTail(p, i) && tailsOffPanel(p.bubbles[i]));
         if (offPanel.back()) {
             const auto voice = offPanelVoice(placed[i].box, p.bubbles[i].kind, size, *p.bubbles[i].tailAt, pageSize.x * OFF_PANEL_TAIL, p.bubbles[i].at.hasValue(), p.quad);
             out.bubbles.push_back({ .box = voice.box, .tail = voice.tip, .ordered = placed[i].ordered });
@@ -468,13 +470,14 @@ PanelLayout layoutPanel(const Panel& p, const Measure& measure, const ArtLookup&
         if (b.tail && !offPanel[i] && i < p.bubbles.size() && !tailByHand(p.bubbles[i])) b.tail = tailStop(b.box, p.bubbles[i].kind, *b.tail, out.faces, pageSize.x * MIN_TAIL, size);
     }
     // one outline, one tail: a tail that runs into another balloon of its join chain hides in it, so it leaves from that
-    // one, the nearer to the speaker (w17 a p52: «Я знаю» aimed down through «Хочу» under it and had none)
+    // one, the nearer to the speaker (w17 a p52: «Я знаю» aimed down through «Хочу» under it and had none). A joined
+    // thought takes it never (joinedThought): the trail stays on the cloud it leaves
     for (size_t i = 0; i < out.bubbles.size() && i < p.bubbles.size(); ++i) {
         if (!out.bubbles[i].tail || offPanel[i] || !tails[i]) continue;
         const auto& from = out.bubbles[i];
         AOptional<size_t> into;
         for (size_t j : joinChain(p, i)) {
-            if (j >= out.bubbles.size() || out.bubbles[j].tail || !crosses(from.box, p.bubbles[i].kind, *from.tail, out.bubbles[j].box, p.bubbles[j].kind)) continue;
+            if (j >= out.bubbles.size() || joinedThought(p, j) || out.bubbles[j].tail || !crosses(from.box, p.bubbles[i].kind, *from.tail, out.bubbles[j].box, p.bubbles[j].kind)) continue;
             if (!into || glm::distance(out.bubbles[j].box.center(), *tails[i]) < glm::distance(out.bubbles[*into].box.center(), *tails[i])) into = j;
         }
         if (!into) continue;

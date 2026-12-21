@@ -115,6 +115,48 @@ TEST(OffPanelTail, JoinedChainTailLeavesFromTheBalloonItRunsInto) {
     EXPECT_TRUE(layout.bubbles[1].tail.hasValue());
 }
 
+// A thought merged into the balloon before it draws no trail at all (owner, 2026-12-19): not to the speaker's head, not
+// to a place chosen by hand, not as a voice from off the frame, and it does not take the trail of the first cloud of
+// its chain, which a speech balloon does take (JoinedChainTailLeavesFromTheBalloonItRunsInto). One chain, one trail:
+// its first cloud's.
+TEST(OffPanelTail, JoinedThoughtHasNoTrail) {
+    const auto measure = [](const Bubble&, float, float) { return glm::vec2(120, 60); };
+    const auto noArt = [](const AString&) { return std::nullopt; };
+    const auto chain = [&](Bubble first, Bubble second) {
+        Panel p { .rect = { 0, 0, 1, 1 } };
+        p.layers.push_back({ .image = "her", .as = "her" });   // her head is marked: the chain's trail can go to it
+        p.bubbles.push_back(std::move(first));
+        p.bubbles.push_back(std::move(second));
+        const auto layout = layoutPanel(p, measure, noArt);
+        EXPECT_EQ(layout.bubbles.size(), 2u);
+        return layout;
+    };
+    const Bubble cloud { .kind = BubbleKind::THOUGHT, .speaker = "her", .text = "а", .at = Point { 0.3f, 0.2f } };
+    for (const auto hand : { AOptional<Point> {}, AOptional<Point> { Point { 0.8f, 0.8f } }, AOptional<Point> { Point { 1.05f, 0.7f } } }) {
+        SCOPED_TRACE(hand ? (hand->x > 1.f ? "a voice from off the frame" : "a tailAt by hand") : "the speaker's head");
+        const auto layout = chain(cloud, { .kind = BubbleKind::THOUGHT, .speaker = "her", .text = "б", .at = Point { 0.3f, 0.7f }, .join = true, .tailAt = hand });
+        EXPECT_TRUE(layout.bubbles[0].tail.hasValue()) << "the chain's trail is its first cloud's";
+        EXPECT_FALSE(layout.bubbles[1].tail.hasValue()) << "a joined thought has no trail";
+    }
+    // the first cloud's trail aimed through the second: a speech chain moves it there, a chain of thoughts leaves it
+    {
+        const auto layout = chain(
+            { .kind = BubbleKind::THOUGHT, .speaker = "her", .text = "а", .at = Point { 0.3f, 0.2f }, .tailAt = Point { 0.32f, 0.9f } },
+            { .kind = BubbleKind::THOUGHT, .speaker = "her", .text = "б", .at = Point { 0.3f, 0.45f }, .join = true });
+        EXPECT_TRUE(layout.bubbles[0].tail.hasValue());
+        EXPECT_FALSE(layout.bubbles[1].tail.hasValue());
+    }
+    // a `.join` on the first balloon of a panel merges nothing: the thought keeps its trail
+    {
+        Panel p { .rect = { 0, 0, 1, 1 } };
+        p.bubbles.push_back({ .kind = BubbleKind::THOUGHT, .speaker = "her", .text = "а", .at = Point { 0.3f, 0.2f }, .join = true, .tailAt = Point { 0.8f, 0.8f } });
+        EXPECT_FALSE(joinedThought(p, 0));
+        const auto layout = layoutPanel(p, measure, noArt);
+        ASSERT_EQ(layout.bubbles.size(), 1u);
+        EXPECT_TRUE(layout.bubbles[0].tail.hasValue());
+    }
+}
+
 // Two clouds of one `.join` chain: touching, one outline; apart, small beads across the gap. A core across a real gap
 // was a fat trunk, one more empty cloud between them (w33 a p5 EN «No energy because I do nothing.» → «Do nothing…»).
 TEST(CloudSeam, TouchingCloudsMergeAndApartOnesGetSmallBeads) {

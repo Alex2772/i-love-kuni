@@ -1,4 +1,5 @@
 #include "ImageCache.h"
+#include "ImageTone.h"
 #include "Resources.h"
 
 #include <AUI/Json/AJson.h>
@@ -11,6 +12,7 @@
 #include <algorithm>
 #include <array>
 #include <coroutine>   // load() is a coroutine: Apple clang finds no coroutine_traits through AFuture alone
+#include <cstdlib>
 
 #if AUI_PLATFORM_EMSCRIPTEN
 #include <AUI/Platform/emscripten/JsPromise.h>
@@ -24,6 +26,19 @@ namespace kn {
 
 namespace {
 
+using Clock = std::chrono::steady_clock;
+
+/// KN_IMG_LOG=1: the log of what a picture took to load (and of what a page waited for its art, ui/GameView.cpp).
+bool imageLog() {
+    static const bool on = [] {
+        const char* flag = std::getenv("KN_IMG_LOG");
+        return flag && AStringView(flag) == "1";
+    }();
+    return on;
+}
+
+long long ms(Clock::time_point from, Clock::time_point to) { return std::chrono::duration_cast<std::chrono::milliseconds>(to - from).count(); }
+
 AString idOf(const AString& key) {
     auto at = key.find('@');
     return AString(key.substr(0, at));
@@ -32,82 +47,6 @@ AString idOf(const AString& key) {
 AString toneOf(const AString& key) {
     auto at = key.find('@');
     return at == AString::NPOS ? AString {} : AString(key.substr(at + 1));
-}
-
-/// RGBA8 pixels of the image with the tone of its key applied.
-_<AImage> toned(_<AImage> img, const AString& tone) {
-    if (!img) return nullptr;
-    if (img->format() != APixelFormat::RGBA_BYTE) {
-        // normalize to RGBA8 so we can process pixels
-        auto out = _new<AImage>(img->size(), APixelFormat::RGBA_BYTE);
-        img->convert<APixelFormat::RGBA_BYTE>([&](const auto& view) {
-            std::copy(view.begin(), view.end(),
-                      reinterpret_cast<AFormattedImage<APixelFormat::RGBA_BYTE>&>(*out).begin());
-        });
-        img = std::move(out);
-    }
-
-    auto& f = reinterpret_cast<AFormattedImage<APixelFormat::RGBA_BYTE>&>(*img);
-    if (tone == "halo") {
-        // the white rim drawn under black lettering (ImageCache::haloKey): the ink's alpha grown by a few pixels, white,
-        // so a sound drawn over dark art reads (w23 e, the pessimist reader: black «ВЖЖЖ» on the dark build frame)
-        constexpr float PAPER = 225.f;
-        const int w = int(img->width()), h = int(img->height());
-        const int r = std::max(2, w / 70);
-        std::vector<std::uint8_t> ink(size_t(w) * h), wide(size_t(w) * h);
-        {
-            size_t i = 0;
-            for (const auto& p : f) {
-                const float l = 0.299f * p.r + 0.587f * p.g + 0.114f * p.b;
-                ink[i++] = std::uint8_t(glm::clamp((PAPER - l) / PAPER, 0.f, 1.f) * 255.f);
-            }
-        }
-        // a separable max filter: rows, then columns
-        for (int y = 0; y < h; ++y) {
-            for (int x = 0; x < w; ++x) {
-                std::uint8_t m = 0;
-                for (int k = std::max(0, x - r); k <= std::min(w - 1, x + r); ++k) m = std::max(m, ink[size_t(y) * w + k]);
-                wide[size_t(y) * w + x] = m;
-            }
-        }
-        size_t i = 0;
-        for (auto& p : f) {
-            const int x = int(i % size_t(w)), y = int(i / size_t(w));
-            std::uint8_t m = 0;
-            for (int k = std::max(0, y - r); k <= std::min(h - 1, y + r); ++k) m = std::max(m, wide[size_t(k) * w + x]);
-            p.r = p.g = p.b = 255;
-            p.a = std::uint8_t(std::min(255, m * 2));   // a solid rim even around the soft edge of the brush
-            ++i;
-        }
-        return img;
-    }
-    if (tone == "multiply") {
-        // lettering on white paper as black ink whose alpha is its darkness: drawn over the art with normal blending it
-        // is MULTIPLY for black-and-white ink (white paper changes nothing, black ink darkens what lies under it)
-        // The paper of the generated lettering is not pure white (239..252 at the corners): as ink it was a grey
-        // patch around the word (letterer: «CLICK», «БАМ» on the white room). Everything this light is paper
-        constexpr float PAPER = 225.f;
-        for (auto& p : f) {
-            const float l = 0.299f * p.r + 0.587f * p.g + 0.114f * p.b;
-            p.a = std::uint8_t(glm::clamp((PAPER - l) / PAPER, 0.f, 1.f) * 255.f);
-            p.r = p.g = p.b = 0;
-        }
-        return img;
-    }
-    if (tone.empty()) return img;
-    for (auto& p : f) {
-        float l = (0.299f * p.r + 0.587f * p.g + 0.114f * p.b) / 255.f;
-        if (tone == "mono") {
-            // manga-like: slight contrast boost
-            l = glm::clamp((l - 0.5f) * 1.15f + 0.5f, 0.f, 1.f);
-            p.r = p.g = p.b = std::uint8_t(l * 255);
-        } else if (tone == "sepia") {
-            p.r = std::uint8_t(glm::clamp(l * 1.07f, 0.f, 1.f) * 255);
-            p.g = std::uint8_t(glm::clamp(l * 0.93f, 0.f, 1.f) * 255);
-            p.b = std::uint8_t(glm::clamp(l * 0.74f, 0.f, 1.f) * 255);
-        }
-    }
-    return img;
 }
 
 struct ImageFile {
@@ -217,7 +156,7 @@ AFuture<_<AImage>> decodeAsync(AString key) {
         auto decoded = AUI_THREADPOOL_X[bytes = std::move(bytes)] { return AImage::fromBuffer(bytes); };
         image = co_await decoded;
     }
-    co_return toned(std::move(image), toneOf(key));
+    co_return tone(std::move(image), toneOf(key));
 }
 
 #else
@@ -227,7 +166,18 @@ _<AImage> decode(const AString& key) {
     auto file = fileOf(idOf(key));
     if (!file) return nullptr;
     try {
-        return toned(AImage::fromBuffer(res::read(file->path)), toneOf(key));
+        // KN_IMG_LOG=1: how long the picture took, to tell a slow decoder from a page that waits for its art
+        const Clock::time_point start = imageLog() ? Clock::now() : Clock::time_point {};
+        auto bytes = res::read(file->path);
+        const Clock::time_point read = Clock::now();
+        auto image = AImage::fromBuffer(bytes);
+        const Clock::time_point decoded = Clock::now();
+        image = tone(std::move(image), toneOf(key));
+        if (imageLog()) {
+            ALogger::info(LOG_TAG) << key << ": read " << ms(start, read) << ", decode " << ms(read, decoded) << ", tone " << ms(decoded, Clock::now())
+                                   << " ms";
+        }
+        return image;
     } catch (const AException& e) {
         ALogger::err(LOG_TAG) << "Can't decode " << file->path << ": " << e;
     }

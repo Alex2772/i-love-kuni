@@ -68,6 +68,8 @@ The tests are the story's linter:
 ## Run and look
 
 - `./build/bin/i_love_kuni --play <sandbox>` starts straight in a `KN_SANDBOX`; `--lang en|ru` picks the language.
+- `KN_IMG_LOG=1` logs what every picture took to load and what a page waited for its art (normally nothing: the story
+  is read one page ahead, `kn/Scout.h`).
 - **Always set `KN_SAVE_DIR=<scratch dir>` when you start the game yourself** (aui-remote, `--dump`, scripts). Without it
   the run reads and overwrites the author's real saves.
 - aui-remote: the binary is `build/bin/aui-remote`, remote debugging is wired already. `game.sandboxes` lists the
@@ -113,7 +115,7 @@ The code contract (`docs/STORY_ARCH.md`):
 
 ## Art
 
-- После смены причёски в «Кабинете» (события `HairKeep` и `HairAskFirst`) любой новый или перерисованный кадр, где видны кончики волос Куни, в том числе на экране телефона, сдаётся парой `<id>` и `<id>_pink`. Укажи `- kuni:` на её лице в обоих описаниях, зарегистрируй оба варианта через `KN_IMAGE` в `Images.h`. В сцене используй основной id: движок сам подставляет `_pink`. Розовый вариант делай из финального основного кадра и сохраняй его композицию и разметку. При замене основного арта обновляй пару вместе. Если волосы действительно скрыты, укажи `- hair: hidden`. Перед сдачей проверь обычную и розовую ветки.
+- После смены причёски в «Кабинете» (события `HairKeep` и `HairAskFirst`) любой новый или перерисованный кадр, где видны кончики волос Куни, в том числе на экране телефона, сдаётся парой `<id>` и `<id>_pink`. Укажи `- kuni:` на её лице в обоих описаниях, зарегистрируй оба варианта через `KN_IMAGE` в `Images.h`. В сцене используй основной id: движок сам подставляет `_pink`. Розовый вариант делай из финального основного кадра и сохраняй его композицию и разметку. При замене основного арта обновляй пару вместе. Если волосы действительно скрыты, укажи `- hair: hidden`. Если кадр по замыслу нарисован сразу с розовыми кончиками (его сцена существует только при розовых), пара всё равно нужна: исходный файл становится `<id>_pink` с пометкой `- hair: pink` («нарисован сразу розовым, промпт о цвете может молчать»), а `<id>` — синей базой, перекраской кончиков на месте (`tools/art/pink_tips.py --blue`, `- frozen:`); синюю видят только песочницы и дампы без розового. Перед сдачей проверь обычную и розовую ветки.
 
 - An image id is `<act>/<chapter>/<name>`: `### name` in `docs/art/<act>/<chapter>.md` ↔ `KN_IMAGE(name)` in the
   chapter's `Images.h` ↔ `data/img/<act>/<chapter>/<name>.webp` (+ a `.json` with the layout hints the engine reads) ↔

@@ -1,0 +1,5 @@
+# story/tests/infra/StoryTest.cpp, Story.MusicDoesNotKeepRestarting: a track that gives way after fewer than three text
+# boxes and stays so by the author's decision. Format: <scene file> <count>, counted per file. Fix the switch, lower the count.
+# the first frame at Yara's table takes her theme two boxes after the workshop's own: «owner: keep it here even though
+# Story.MusicDoesNotKeepRestarting fails» (the comment at music("yara"), commit faa6b756 of 2026-12-19)
+story/src/story/02_world/05_second_week/Workshop.cpp 1

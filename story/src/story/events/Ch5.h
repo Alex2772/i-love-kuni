@@ -57,8 +57,9 @@ struct StrokeLook {   // he glances: the line goes into a wave, «перекра
     static constexpr Delta delta { .papikBondToYara = -1 };
 };
 struct StrokeSteady {   // he doesn't: the line is straight, «кто там?» — «…дома ждут» — «кот?» — «почти»
+    // Her «ты где? суп стынет» waits unread: the soup goes cold (the owner, 2026-12-21: a trade that reads)
     static constexpr auto remembers = &yara;
-    static constexpr Delta delta { .papikBondToYara = +2 };
+    static constexpr Delta delta { .papikBondToKuni = -1, .papikBondToYara = +2 };
 };
 using Stroke = std::variant<StrokeSteady, StrokeLook>;
 

@@ -74,7 +74,12 @@ struct ListFails {
 
 // 4.5 «Шлем» (ListAdmitted from ch2 gives yara +1 for free before this)
 struct YaraHelmet {   // «это ты кому?» — cat ears on the stencil
-    static constexpr Delta delta { .papikBondToYara = +2, .papikOpenToWorld = +1 };
+    // The week is hers, and Nika's chat waits: the mirror of YaraPhone and its harder side, what he won with Yara he lost
+    // with Nika (the owner, 2026-12-21: the trade reads; there were no other trades of the girls but the phone and the
+    // parents' dinner). With nikaMoveTalk it makes the 3x a road to plan, not one that kindness assembles (GameBalance.XXX,
+    // the author's own road ROUTE_AUTHOR stops here). Strengthened to −3 the same day, at his word: at −2 his road with «позвать Нику на созвон
+    // ещё раз» in the first chapter was the 3x again; at −3 it stops one short of the move. Every road to Yara pays this, so on the 3x it is a fixed price: all of her eight points are needed
+    static constexpr Delta delta { .papikBondToNika = -3, .papikBondToYara = +2, .papikOpenToWorld = +1 };
 };
 struct YaraPhone {   // nods, texts Nika «я на кружке, тут воняет»
     static constexpr Delta delta { .papikBondToNika = +1, .papikBondToYara = -1 };

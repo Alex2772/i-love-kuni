@@ -1,0 +1,5 @@
+# story/tests/layout/OwnerTest.cpp, Story.SpeakerIsInTheFrameOfHisLine: a line whose speaker's marked head is cropped out
+# while another marked head stays in. Format: <file> <count>, counted per file. Fix the crop, lower the count.
+# PartyYara.cpp: «вы сговорились?» on py_company shows Barsuk and cuts Yara out — the author's own crop, kept as he laid
+# it (2026-12-21: «править мои правки не нужно»)
+story/src/story/06_finale/01_friday/PartyYara.cpp 1

@@ -61,8 +61,7 @@ public:
 private:
     Args mArgs;
     AVector<_<RedrawTab>> mTabs;
-    _<AViewContainer> mPages;   // this window's page, and over it the window of a picture it is drawn from
-    _<RedrawDialog> mInput;     // that window, while it is open
+    _<RedrawDialog> mInput;     // the window of a picture it is drawn from, while it is open: over the page (Stacked)
     AOptional<AFuture<>> mLoad;   // dropped with the window: the coroutine stops at its next co_await
 
     /// Ctrl+click on the picture `id` this one is drawn from (FullRedrawTab): its window over this one.

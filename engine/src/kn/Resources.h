@@ -43,6 +43,9 @@ public:
 /// Off: extras are skipped, the art is read from data (its nudity painted black). On by default.
 void setExtras(bool on);
 
+/// Whether the player allows the uncensored resources.
+[[nodiscard]] bool extrasEnabled();
+
 #if !AUI_PLATFORM_EMSCRIPTEN
 /// The packs of data/ next to the executable: data-*.zip, sorted (none in a Debug build before `-t kn_packs`).
 [[nodiscard]] AVector<APath> dataZips();

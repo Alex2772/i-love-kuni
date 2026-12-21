@@ -32,15 +32,34 @@
 
 ## 7.1 Четыре пары и он
 
-### phone_party
+### phone_party_e1
 IRL, Party: Kuni on the phone while he thinks about Nika's offer. Keep the same living room and guests as his arrival.
 - gen: ref, 1216x832
 - world: irl
 - refs: art/base/06_finale/01_friday/phone_party_sofa_draft.webp art/base/06_finale/01_friday/party_sofa_ref.webp art/base/06_finale/01_friday/phone_party_foreground_ref.webp
-- prompt: The FIRST image is the final composition. Keep its exact view, phone, Kuni on the screen, and the single foreground hand and wrist that hold it. All other elements, including the five seated guests, sofa, pizza, window, and wall, are in the distant background and must be STRONGLY and uniformly out of focus like a fast portrait lens: no legible faces, no sharp outlines, lights become soft bokeh. The background keeps the same five seated anime silhouettes and colors, layout and lighting, exactly as they are, with no added people. The SECOND and THIRD references establish the original party and the foreground hand respectively. Strict first-person view, no Papik in the background, no foreground head/shoulder/body, exactly one phone. The hand, phone bezel, and Kuni stay entirely sharp. {NOTEXT}
+- prompt: The FIRST image is the final composition. Keep its exact view, phone, Kuni on the screen, and the single foreground hand and wrist that hold it. All other elements, including the five seated guests, sofa, pizza, window, and wall, are in the distant background and must be STRONGLY and uniformly out of focus like a fast portrait lens: no legible faces, no sharp outlines, lights become soft bokeh. The background keeps the same five seated anime silhouettes and colors, layout and lighting, exactly as they are, with no added people. The SECOND and THIRD references establish the original party and the foreground hand respectively. Strict first-person view, no Papik in the background, no foreground head/shoulder/body, exactly one phone. The hand, phone bezel, and Kuni stay entirely sharp. {NOTEXT} {IPHONE}
 - avoid: 0.41 0.15 0.20 0.62
 - kuni: 0.51 0.35
 - time: evening
+
+### phone_party_e1_pink
+The pink twin of the base `phone_party_e1` (the picture before the Dynamic Island fix of 2026-12-21); the file came from the former `### phone_party_pink`.
+- gen: edit phone_party_e1
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background. {IPHONE}
+- world: irl
+- avoid: 0.41 0.15 0.20 0.62
+- kuni: 0.51 0.35
+- time: evening
+
+### phone_party
+IRL, Party: Kuni on the phone while he thinks about Nika's offer. Keep the same living room and guests as his arrival.
+Быстрая правка (2026-12-21): the wide bar at the top of the screen is redrawn as the iPhone 15 Pro Dynamic Island (PhoneModelTest).
+- world: irl
+- avoid: 0.41 0.15 0.20 0.62
+- kuni: 0.51 0.35
+- time: evening
+- gen: edit phone_party_e1
+- prompt: {QUICK_EDIT} {IPHONE} Change ONLY the top of the phone screen: replace the wide dark bar lying across the top of the screen with the Dynamic Island of an iPhone 15 Pro: a SMALL black pill-shaped cutout floating slightly below the top edge of the screen, with thin even bezels all around it; NOT a notch cut into the edge, no speaker slit. Everything else stays exactly the same: the same phone body, the same catgirl drawn on the screen, the same hand holding the phone, the same blurred party room, the same light.
 
 ### phone_balcony_wave
 IRL, Balcony: «Она смотрит на него снизу вверх. Машет» — on Barsuk's balcony.
@@ -54,7 +73,7 @@ IRL, Balcony: «Она смотрит на него снизу вверх. Ма�
 ### phone_party_pink
 After the inv5 cabinet («оставь»/«спроси»): pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.PinkHairTwins).
 - gen: edit phone_party
-- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background.
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, clothes, pose, the background. {IPHONE}
 - world: irl
 - avoid: 0.41 0.15 0.20 0.62
 - kuni: 0.51 0.35
@@ -118,6 +137,14 @@ reader p87/88: 4–5 in the living room, then ~20 in the kitchen). Tight because
 - papik: 0.41 0.34
 - barsuk: 0.56 0.34
 - time: evening
+
+### icebreaker_irl2_close
+Крупный план `icebreaker_irl2` для 06_finale/01_friday/Party.cpp:124: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
+- gen: closeup icebreaker_irl2 0.3626 0.6095 0.4148 0.3411
+- time: evening
+- world: irl
+- avoid: 0.000 0.000 0.813 0.558
+- prompt: the same as the first image.
 
 ### party_enter_irl_hoodie
 The real world: he enters the same evening in the hoodie he wears in the kitchen and on the balcony (wave o: the black shirt here read as another man).
@@ -1086,32 +1113,62 @@ After the inv5 cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR, ArtContinuity.Pi
 - prompt: {EDIT_STYLE} A later moment at the same party, same sofa, coffee table, window and warm lights. Mid shot of the same young man in an open black hoodie and white T-shirt, bare eyes, no glasses. He is getting up from the sofa, leaning forward, holding a clear tumbler with a small amount of amber soda and absolutely no ice in his right hand. His left hand pushes up from the seat. No phone visible. He glances toward the kitchen doorway. Keep the glass and his face close enough vertically to both fit in a wide horizontal manga strip. Leave room to his right for a speech bubble. {NOTEXT}
 - time: evening
 
-### phone_party_jealous
+### phone_party_jealous_e1
 - gen: ref, 832x1216
 - world: irl
 - refs: party_enter_irl phone_party_close
-- prompt: {STYLE} New vertical manga panel at exactly the same party in the first reference, immediately afterward. Tight over-the-shoulder view from behind the young black-hoodie man's shoulder, past the upright smartphone in his hand. The same party guests are softly out of focus on the same living room sofa, with the same window and string lights from the first reference. The phone is the sharp focal point, upright, centered slightly left, and large enough to read Kuni's expression. On the display only, show the same adult blue-haired catgirl in her maid outfit from reference two, framed waist up. Both arms are firmly crossed over her chest. One eyebrow is slightly raised, she gives him a sideways jealous look and a restrained pout, playful and a little stung. No gestures toward the glass. His other hand is outside the frame. Leave quiet background space to the upper right of the phone for a game-rendered speech bubble. No text, letters, UI, balloons or graphic symbols. {NOTEXT}
+- prompt: {STYLE} New vertical manga panel at exactly the same party in the first reference, immediately afterward. Tight over-the-shoulder view from behind the young black-hoodie man's shoulder, past the upright smartphone in his hand. The same party guests are softly out of focus on the same living room sofa, with the same window and string lights from the first reference. The phone is the sharp focal point, upright, centered slightly left, and large enough to read Kuni's expression. On the display only, show the same adult blue-haired catgirl in her maid outfit from reference two, framed waist up. Both arms are firmly crossed over her chest. One eyebrow is slightly raised, she gives him a sideways jealous look and a restrained pout, playful and a little stung. No gestures toward the glass. His other hand is outside the frame. Leave quiet background space to the upper right of the phone for a game-rendered speech bubble. No text, letters, UI, balloons or graphic symbols. {NOTEXT} {IPHONE}
 - kuni: 0.48 0.56
 - time: evening
 
-### palm_glass_pinky
+### phone_party_jealous_e1_pink
+The pink twin of the base `phone_party_jealous_e1` (the picture before the Dynamic Island fix of 2026-12-21); the file came from the former `### phone_party_jealous_pink`.
+- gen: edit phone_party_jealous_e1
+- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT} {IPHONE}
+- kuni: 0.48 0.56
+- time: evening
+
+### phone_party_jealous
+Быстрая правка (2026-12-21): the notch at the top of the screen is redrawn as the iPhone 15 Pro Dynamic Island (PhoneModelTest).
+- world: irl
+- kuni: 0.48 0.56
+- time: evening
+- gen: edit phone_party_jealous_e1
+- prompt: {QUICK_EDIT} {IPHONE} In the first image, replace ONLY the black notch at the top of the phone screen (the notch cut into the top edge of the screen with its speaker slit and camera dot) with the Dynamic Island of an iPhone 15 Pro: a small black pill-shaped cutout floating slightly below the top edge of the screen, thin even bezels around it; the top edge of the screen becomes a clean unbroken bezel, NOT a notch, no speaker slit. NOTHING ELSE CHANGES. The tiny catgirl on the screen keeps her EXACT face from the first image: the same half-lidded bored eyes, the same thin CLOSED mouth, the same faint blush, the same navy hair with sky-blue ends, cat ears, maid dress, crossed arms; her expression must stay a deadpan jealous pout exactly as it is. The man seen from behind, his fingers on the phone, the blurred guests, the window, the string lights, the room and the light stay exactly as they are, pixel for pixel.
+
+### palm_glass_pinky_e1
 - gen: ref, 1216x704
 - world: irl
 - refs: phone_party_jealous docs/characters/owner/papik-irl-out.png
-- prompt: {STYLE} Wide horizontal close-up in the same evening living room. First-person close-up from Papik's eyes, after he sat down. Focus on the smartphone and the gentle contact on its glass. One ordinary palm-sized 6-inch smartphone, upright in portrait orientation and held solely by his LEFT hand. Show exactly TWO real hands in the entire frame, both belonging to Papik. The left hand supports the phone from the back and left edge, left thumb on the left bezel. His RIGHT hand enters separately from lower right, in an unmistakable PINKY PROMISE gesture like a pinky swear: palm facing the camera, right thumb on the far RIGHT away from the phone, thumb folded OVER the index and middle fingers to hold them tightly CLOSED in the fist, ring finger also tightly curled. The little finger rises by itself from the left (ulnar) edge of the fist nearest the phone, thin and short, distinctly separated from the curled knuckles. Only the very tip of that small digit touches the screen. The viewer can see all four folded digits clustered together away from the screen, including the thumb. He is not pointing; his index finger is folded under his thumb and farthest from the screen. On the display, the same blue-haired adult catgirl as in the first reference softly uncrosses her arms and raises one open palm toward him. His little fingertip meets her illustrated palm at the exact same spot through intact glass, like they are trying to hold hands. Her hand is entirely inside the display; no other human hand anywhere, no second person in foreground. Natural proportions, phone about as wide as his palm. Intimate, restrained, slightly awkward gesture. Both hands and the COMPLETE phone fit inside the central 70 percent of the wide frame. Everything behind the phone and hands is strongly defocused bokeh, warm party string lights and indistinct shapes of guests, no sharp faces in background. Quiet blurred space at the right for the game's thought bubble. No text, no UI, no lettering or speech bubbles. {NOTEXT}
+- prompt: {STYLE} Wide horizontal close-up in the same evening living room. First-person close-up from Papik's eyes, after he sat down. Focus on the smartphone and the gentle contact on its glass. One ordinary palm-sized 6-inch smartphone, upright in portrait orientation and held solely by his LEFT hand. Show exactly TWO real hands in the entire frame, both belonging to Papik. The left hand supports the phone from the back and left edge, left thumb on the left bezel. His RIGHT hand enters separately from lower right, in an unmistakable PINKY PROMISE gesture like a pinky swear: palm facing the camera, right thumb on the far RIGHT away from the phone, thumb folded OVER the index and middle fingers to hold them tightly CLOSED in the fist, ring finger also tightly curled. The little finger rises by itself from the left (ulnar) edge of the fist nearest the phone, thin and short, distinctly separated from the curled knuckles. Only the very tip of that small digit touches the screen. The viewer can see all four folded digits clustered together away from the screen, including the thumb. He is not pointing; his index finger is folded under his thumb and farthest from the screen. On the display, the same blue-haired adult catgirl as in the first reference softly uncrosses her arms and raises one open palm toward him. His little fingertip meets her illustrated palm at the exact same spot through intact glass, like they are trying to hold hands. Her hand is entirely inside the display; no other human hand anywhere, no second person in foreground. Natural proportions, phone about as wide as his palm. Intimate, restrained, slightly awkward gesture. Both hands and the COMPLETE phone fit inside the central 70 percent of the wide frame. Everything behind the phone and hands is strongly defocused bokeh, warm party string lights and indistinct shapes of guests, no sharp faces in background. Quiet blurred space at the right for the game's thought bubble. No text, no UI, no lettering or speech bubbles. {NOTEXT} {IPHONE}
 - kuni: 0.45 0.35
 - time: evening
+
+### palm_glass_pinky_e1_pink
+The pink twin of the base `palm_glass_pinky_e1` (the picture before the Dynamic Island fix of 2026-12-21); the file came from the former `### palm_glass_pinky_pink`.
+- gen: edit palm_glass_pinky_e1
+- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT} {IPHONE}
+- kuni: 0.45 0.35
+- time: evening
+
+### palm_glass_pinky
+Быстрая правка (2026-12-21): the notch at the top of the screen is redrawn as the iPhone 15 Pro Dynamic Island (PhoneModelTest).
+- world: irl
+- kuni: 0.45 0.35
+- time: evening
+- gen: edit palm_glass_pinky_e1
+- prompt: {QUICK_EDIT} {IPHONE} In the first image, replace ONLY the black notch at the top of the phone screen (the notch cut into the top edge of the screen with its speaker slit and camera dot) with the Dynamic Island of an iPhone 15 Pro: a small black pill-shaped cutout floating slightly below the top edge of the screen, thin even bezels around it; the top edge of the screen becomes a clean unbroken bezel, NOT a notch, no speaker slit. NOTHING ELSE CHANGES. Keep the tiny catgirl on the screen EXACTLY as she is: the same soft smile, the same raised palm against the glass, the same navy hair with sky-blue ends, cat ears, maid dress, golden bell. Keep BOTH hands of the man exactly as they are: the left hand holding the phone and the right hand with the little finger touching the glass, every finger and knuckle in place. Keep the blurred party, the string lights, the room and the light exactly as they are, pixel for pixel.
 
 ### phone_party_jealous_pink
 - gen: edit phone_party_jealous
 - world: irl
-- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT}
+- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT} {IPHONE}
 - kuni: 0.48 0.56
 - time: evening
 
 ### palm_glass_pinky_pink
 - gen: edit palm_glass_pinky
 - world: irl
-- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT}
+- prompt: {EDIT_STYLE} Change only the lower third of Kuni's visible long hair on the phone display: recolor the existing sky-blue tips to pink (#ff7fb0). Keep her navy roots, hairstyle, ears, expression, pose and clothing exactly the same. Preserve the phone, both hands and every finger exactly as drawn, the background, framing and lighting. Do not add text or any other changes. {NOTEXT} {IPHONE}
 - kuni: 0.45 0.35
 - time: evening

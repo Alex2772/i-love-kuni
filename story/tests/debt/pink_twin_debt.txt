@@ -1,0 +1,21 @@
+# story/tests/art/PinkTwinVersionsTest.cpp, PinkTwin.EveryKuniPictureHasBothVersions: pictures after the cabinet with
+# Kuni in them that get no `_pink` twin. Format: one picture id per line. The author looked at the first report
+# (2026-12-20): «04_crisis/01_crisis/night_* и stairs_* адресуем, всё остальное — либо false positive, либо не нужно».
+# Only ever shrinks: draw the twin (or mark `- hair: hidden`) and delete the line.
+# false positive: her hair is not in the frame
+# code_sheet: her hand with the sheet; mansion_cuff: his hand at the cuff; tea_unstirred: a hand and the teacup;
+# irina_hall_*: close-ups of Irina and of him out of irina_hall
+04_crisis/02_assistant/code_sheet
+04_crisis/01_crisis/irina_hall_close1
+04_crisis/01_crisis/irina_hall_close2
+04_crisis/01_crisis/irina_hall_phone
+05_beforeparty/05_one_shirt/mansion_cuff
+05_beforeparty/04_mei/tea_unstirred
+# not needed, by the author's decision (fan_pencil_kuni: a pencil sketch, no colour; fan_watercolor_kuni: a watercolour
+# in a photo message)
+04_crisis/01_crisis/fence_repeat
+04_crisis/01_crisis/hall_standoff
+04_crisis/03_delta/delta_mirror
+06_finale/03_morning/m_oracle_both
+05_beforeparty/05_one_shirt/fan_pencil_kuni
+05_beforeparty/05_one_shirt/fan_watercolor_kuni

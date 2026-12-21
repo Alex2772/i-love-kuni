@@ -246,6 +246,7 @@ public:
     /// While replaying, the recorded number is returned instead of a new one.
     uint32_t roll(uint32_t n);
     bool unlocked(const AString& id);
+    bool recordedCondition(const AString& id, bool value);
     /// A minigame begins / ends: its pages are flagged (`Page::minigame`). `minigameSeen()`: one has begun before in this
     /// playthrough (a function of the log, so it is the same on replay).
     void setMinigame(bool on, AString title = {}, MinigameBy by = MinigameBy::PLAYER);

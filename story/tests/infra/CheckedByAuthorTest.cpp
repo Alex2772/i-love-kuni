@@ -45,6 +45,7 @@ constexpr std::array FUNCTIONAL = {
     Functional { "QuotedMessageTest", "a quoted message is on the phone" },
     Functional { "RememberTest", "the frames of «Помнишь?»" },
     Functional { "SandboxRouteTest", "what a sandbox route takes" },
+    Functional { "ScoutTest", "the scout reads the pages the game plays, to the letter" },
     Functional { "SideCastDropTest", "who speaks after a side girl was let go" },
     Functional { "SkipTest", "what the skip marks as read" },
     Functional { "SkullEpilogueTest", "the lines of the skull epilogue" },

@@ -14,6 +14,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 #include <cmath>
+#include <cstdlib>
 #include <numbers>
 
 using namespace std::chrono_literals;
@@ -29,7 +30,6 @@ std::set<AString> artKeys(const kn::Page& page) {
         if (!p.bg.empty()) keys.insert(kn::ImageCache::key(p.bg, p.tone));
         if (p.depthCard) {
             for (const auto& key : kn::ui::DepthCard::keys(p.depthCard->resource)) keys.insert(key);
-            keys.insert(kn::ui::DepthCard::fallbackKey(*p.depthCard));
         }
         for (const auto& l : p.layers) keys.insert(kn::ImageCache::key(l.image, p.tone));
         for (const auto& f : p.flicker) keys.insert(kn::ImageCache::key(f, p.tone));
@@ -287,15 +287,27 @@ void GameView::showPage(const kn::Page& source, bool newPage) {
     // The page waits until its art is decoded (off the main thread): meanwhile the old one stays on screen and keeps
     // animating, instead of a frame frozen on the decoding. Several steps can pile up, a page turn among them stays.
     mStaged = Staged { .source = source, .newPage = newPage || (mStaged && mStaged->newPage) };
+    mStagedAt = Clock::now();
     mPageDrawn = false;
     mImages.request(artKeys(shown(source)));
     applyStagedIfReady();
+}
+
+void GameView::prefetch(const kn::Page& page) {
+    const auto keys = artKeys(shown(page));
+    mPrefetched.insert(keys.begin(), keys.end());
+    mImages.request(keys);
 }
 
 void GameView::applyStagedIfReady() {
     if (!mStaged || !mImages.ready(artKeys(shown(mStaged->source)))) return;
     auto staged = std::move(*mStaged);
     mStaged.reset();
+    if (std::getenv("KN_IMG_LOG")) {
+        ALogger::info("ImageCache") << "the page waited " << std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - mStagedAt).count()
+                                    << " ms for its art";
+    }
+
     applyPage(staged.source, staged.newPage);
 }
 
@@ -347,6 +359,10 @@ void GameView::applyPage(const kn::Page& source, bool newPage) {
         // the art of the page is loaded already (showPage waited for it); keep previous page's art for the turn
         auto keys = artKeys(page);
         if (mPrevious) keys.merge(artKeys(mPrevious->page));
+        // what the scout asked for while this page was still loading is for the pages to come: the page it is for
+        // keeps it (GameWindow::load, a choice)
+        keys.merge(mPrefetched);
+        mPrefetched.clear();
         mImages.retainOnly(keys);
     }
     if (newPage) depthCardInput(kn::ui::DepthCard::isPage(page));
@@ -361,12 +377,13 @@ void GameView::showStatic(const kn::Page& source) {
     mTurning = false;
     mBubbleAnims.clear();
     mToasts.clear();
-    depthCardInput(false);
     mCurrent = { .page = page, .fxStart = Clock::now() - std::chrono::hours(1) };   // a dump shows the picture at rest
+    depthCardInput(mEdit.on && kn::ui::DepthCard::isPage(page));
     mCamSnap = true;
     mStaged.reset();
     mPageDrawn = false;
     const auto keys = artKeys(page);
+    mPrefetched.clear();
     mImages.preload(keys);
     mImages.retainOnly(keys);
     redraw();

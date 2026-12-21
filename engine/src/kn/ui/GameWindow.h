@@ -5,6 +5,7 @@
 #include <AUI/ASS/ASS.h>
 #include <AUI/Image/AImage.h>
 #include <AUI/Common/ATimer.h>
+#include <AUI/Logging/ALogger.h>
 #include <AUI/Thread/AAsyncHolder.h>
 
 #include <chrono>
@@ -16,6 +17,7 @@
 #include "kn/Director.h"
 #include "kn/edit/SourceEdit.h"
 #include "kn/Save.h"
+#include "kn/Scout.h"
 #include "kn/StatsClient.h"
 #include "kn/ui/EditSidebar.h"
 #include "kn/ui/EditToolbar.h"
@@ -222,6 +224,10 @@ private:
     ass::Font mFont;
     mutable Draws mDraws;   // completePage() is const and draws ahead
     Director mDirector;
+    /// The story one page ahead of the player (kn/Scout.h): the art of the next page is loaded while this one is read.
+    /// Its rolls are the game's own (Draws::ahead), the unlocks too.
+    Scout mScout { [this](size_t k, uint32_t n) { return mDraws.ahead(k, n); },
+                   [this](const AString& id) { return mPersist.unlocks.contains(id); } };
     AString mEntry;
     Persist mPersist;
     AOptional<SaveSlot> mSafeSave;   // the last choice (or the loaded save): where a pseudo-ending returns to
@@ -229,6 +235,20 @@ private:
     std::vector<AString> mHeldSounds;   // of a new page: played when its transition ends (playHeldSounds)
     AOptional<kn::LoopSound> mHeldLoop;
     void playHeldSounds();
+    /// The scout reads the page the next click opens (kn/Scout.h) and GameView loads its art. Started when a page has
+    /// settled, never between a click and its frame: to a saved page far into the story its replay is long.
+    void scoutRead();
+    /// Runs `f`, a step of the scout: what fails there must not fail the game. The scout knows nothing then, until the
+    /// page has settled and scoutRead() starts it again.
+    template <typename F>
+    void scout(F&& f) {
+        try {
+            f();
+        } catch (const std::exception& e) {
+            ALogger::warn("Game") << "scout: " << e.what();
+            mScout.reset();
+        }
+    }
     _<GameView> mGame;
     _<ui::TicTacToeView> mTicTacToe;   // the minigame being played (aui-remote `game.tictactoe`)
     _<ui::RaceView> mRace;             // the race being driven (aui-remote `game.race`)

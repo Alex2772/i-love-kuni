@@ -145,25 +145,10 @@ Scene<> lightOff() {
 /// nothing is lit and nothing has to be hidden; what follows the silhouette is the author's text and retouch.
 Scene<> inTheDark() {
     page();
-    panel({ .rect = { 0, 0, 1, 0.24f }, .bg = img::jump_nika::e_nika_dark_room, .focus = { 0.5f, 0.3f } });
-    co_await sfx("тап. тап.", Point { 0.725f, 0.55f });   // her bare feet from the door
-    panel({ .rect = { 0, 0.24f, 1, 0.26f }, .bg = img::jump_nika::e_nika_dark_room, .focus = { 0.557f, 0.3653f }, .zoom = 1.3458f });
-    co_await sfx("скрип", Point { 0.275f, 0.375f });   // the bed gives under her hand
+    panel({ .rect = { 0, 0, 1, 0.4632f }, .bg = img::jump_nika::e_nika_dark_room, .focus = { 0.5f, 0.3732f } });
+    co_await sfx("тап. тап.", Point { 0.2749f, 0.45f });   // her bare feet from the door
     // the reveal, where the eye leaves the page: the frame dissolves into the dark
-    panel({ .rect = { 0, 0.5f, 1, 0.5f }, .bg = img::jump_nika::e_nika_dark_loom, .focus = { 0.5f, 0.5f }, .border = false });
-    co_await beat();
-}
-
-/// After the night: the narrow bed, the whole sofa, her «…дурак.», a pause before the morning. The night itself between
-/// the silhouette and this page is the author's.
-Scene<> afterTheNight() {
-    page(Transition::FADE);   // the night is over
-    panel({ .rect = { 0, 0, 1, 0.56f }, .bg = img::jump_nika::e_nika_pov_after_dark, .focus = { 0.5f, 0.45f } });
-    co_await nika(Say { .text = "кровать узкая.", .at = Point { 0.84f, 0.14f }, .width = 0.18f, .tailAt = Point { 0.6f, 0.4f } });
-    co_await papik(Say { .text = "зато не сломана.", .at = Point { 0.82f, 0.64f }, .width = 0.2f, .tailAt = Point { 0.8f, 1.05f } });   // the sofa she warned him about
-    co_await nika(Say { .text = "…дурак.", .at = Point { 0.18f, 0.68f }, .tailAt = Point { 0.38f, 0.5f } });
-    // a pause before the morning: she sleeps, the city is still on
-    panel({ .rect = { 0, 0.56f, 1, 0.44f }, .bg = img::jump_nika::e_nika_pov_sleep, .focus = { 0.5f, 0.5f }, .silent = true });
+    panel({ .rect = { 0, 0.475f, 1, 0.525f }, .bg = img::jump_nika::e_nika_dark_loom, .focus = { 0.5f, 0.5f }, .border = false });
     co_await beat();
 }
 
@@ -173,9 +158,12 @@ bool qualifiesForXXX(const Ledger& L) {
 }
 
 Scene<> xxxCard() {
+    if (!nudityEnabled()) {
+        co_return;
+    }
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 1 }, .border = false, .depthCard = DepthCardArt {
-        .resource = "06_finale/conf_kitchen", .fallback = "img/06_finale/03_morning/conf_kitchen",
+        .resource = "img/99_endings/jump_nika/xxx",
     } });
     co_await beat();
 }
@@ -187,7 +175,6 @@ Scene<> firstNight(const beforeparty::invitation::Result& ch7, finale_act::morni
     co_await textsInBed(her, warm);
     co_await lightOff();
     co_await inTheDark();
-    co_await afterTheNight();
 }
 
 }   // namespace

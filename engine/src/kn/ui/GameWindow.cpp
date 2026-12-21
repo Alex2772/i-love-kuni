@@ -82,7 +82,10 @@ GameWindow::GameWindow(GameConfig config)
     connect(mGame->menuRequested, me::openGameMenu);
     connect(mGame->stutterChanged, [this](bool on) { mAudio->stutter(on); });
     connect(mGame->soundRequested, [this](const AString& id) { mAudio->sound(id); });
-    connect(mGame->pageSettled, me::playHeldSounds);
+    connect(mGame->pageSettled, [this] {
+        playHeldSounds();
+        scoutRead();
+    });
     connect(mGame->achieved, [this](const Achievement& a) { award(a); });
     connect(mGame->previousPageRequested, [this] {
         if (mEdit && mState == "game" && currentPage() > 0) jumpToPage(currentPage() - 1);
@@ -296,6 +299,7 @@ bool GameWindow::load(const SaveSlot& slot, AOptional<AString> chapter) {
     mEntry = slot.entry;
     mSafeSave = slot;
     mDraws.clear();
+    mScout.reset();   // another story or another place of this one: the scout is started again when the page has settled
     mLastError.clear();
     mFromGame = false;
     mFuture.clear();
@@ -418,6 +422,7 @@ void GameWindow::buildEditPanels() {
 }
 
 void GameWindow::setEditMode(bool on) {
+    if (on) mScout.reset();   // `--edit` reads the page ahead its own way (completePage)
     if (on && !mEdit) buildEditPanels();
     mEdit = on;
     // `--edit` in a hot reload build (CMakeLists.txt): the ⚠ of a source ahead of the code
@@ -465,7 +470,10 @@ void GameWindow::advance() {
     if (!mSkipStep) mSkimming = false;   // a click read by hand: the chapter is not skimmed
     guarded([&] {
         if (!mEdit) {
-            handle(mDirector.advance());
+            scout([&] { mScout.willClick(mDirector); });
+            auto result = mDirector.advance();
+            scout([&] { mScout.stepped(mDirector); });
+            handle(std::move(result));
             return;
         }
         // `--edit`: the page is shown complete, a click leaves it: read through to the next page (or choice)
@@ -559,7 +567,12 @@ void GameWindow::chooseOption(size_t index) {
     dropMinigame();
     mGame->setInteraction(std::nullopt);   // made, or decided without it (aui-remote game.choose)
     setOverlay(nullptr);
-    guarded([&] { handle(mDirector.choose(index)); });
+    guarded([&] {
+        scout([&] { mScout.willChoose(mDirector, index); });
+        auto result = mDirector.choose(index);
+        scout([&] { mScout.stepped(mDirector); });
+        handle(std::move(result));
+    });
     focusOnTop();
 }
 
@@ -924,6 +937,19 @@ void GameWindow::playHeldSounds() {
     if (const auto loop = std::exchange(mHeldLoop, {})) mAudio->soundLoop(loop->intro, loop->loop);
 }
 
+void GameWindow::scoutRead() {
+    if (mEdit || mState == "dump") return;
+    scout([&] {
+        if (!mScout.started()) {
+            // started here, not between a click and its frame: to a saved page far into the story the replay is long
+            const auto entry = resolve(mEntry);
+            if (!entry) return;
+            mScout.start(*entry, mDirector.position());
+        }
+        mScout.read(mDirector, [this](const kn::Page& page) { mGame->prefetch(page); });
+    });
+}
+
 void GameWindow::handle(StepResult result) {
     syncHistory();
     if (result.chapter) mAudio->forgetParked();   // a track of an earlier chapter starts over, not from where it was
@@ -1009,6 +1035,7 @@ void GameWindow::handle(StepResult result) {
             showEnding({ .kind = EndingKind::NORMAL, .title = {} });
             break;
     }
+    if (mScout.started()) scoutRead();
 }
 
 bool GameWindow::showAchievementCard(AStringView id) {

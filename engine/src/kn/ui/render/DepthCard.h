@@ -18,7 +18,6 @@ public:
     static constexpr size_t TEXTURE_COUNT = 3;
     using Images = std::array<_<AImage>, TEXTURE_COUNT>;
     static std::array<AString, TEXTURE_COUNT> keys(AStringView stem);
-    static AString fallbackKey(const DepthCardArt& art) { return ImageCache::resourceKey(art.fallback); }
 
     void draw(IRenderer& render, glm::vec2 center, glm::vec2 size, glm::vec2 tilt,
               bool fixedFrame, const Images& images);

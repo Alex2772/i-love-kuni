@@ -542,6 +542,24 @@ Fourth version (reader review full-w6-E2, both readers: shaggy and older here, t
 - avoid: 0.30 0.30 0.45 0.60
 - kuni: 0.50 0.50
 
+### stairs_ears_up_pink
+Розовые кончики: `Erased.cpp` играется после кабинета на любой истории (PinkTwin.EveryKuniPictureHasBothVersions, 2026-12-20).
+- gen: edit stairs_ears_up
+- time: day
+- world: house
+- avoid: 0.30 0.30 0.45 0.60
+- kuni: 0.50 0.50
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat tail stays exactly the same blue as before, NOT pink: the whole tail from base to the very tip is blue; her ears stay blue. Everything else stays exactly the same.
+
+### stairs_closed_pink
+Розовые кончики: `Erased.cpp` играется после кабинета на любой истории (PinkTwin.EveryKuniPictureHasBothVersions, 2026-12-20).
+- gen: edit stairs_closed
+- time: day
+- world: house
+- avoid: 0.30 0.30 0.45 0.60
+- kuni: 0.50 0.50
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same.
+
 ## Волна w2 E/F (reader review 2026-11-13)
 
 ### bell_hold
@@ -1078,7 +1096,9 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 `docs/locations/mansion/kuni_room_night.webp`, план в `docs/locations/mansion/README.md`): оба общих плана — прямые
 правки него той же камерой, крупные планы — от него с теми же вещами; коридор — от `night_door_shut`. Кадры от
 `pillow_laugh` и `phone_bed` (другая кровать, коричневое дерево) автор отклонил за ошибки в пространстве. Везде розовые кончики (`#ff7fb0`), с чокером и колокольчиком: эта ночь бывает только при
-`Moment::KUNI_KEPT_PINK_HAIR`, отдельного двойника не нужно. Мысли — настоящей Куни (ask_plot_coauthor_kuni, 2026-12-14,
+`Moment::KUNI_KEPT_PINK_HAIR`. Кадры нарисованы сразу розовыми и лежат парами (автор 2026-12-20): `<id>_pink` — исходный файл,
+его и показывает игра, `<id>` — синяя база, перекраска кончиков на месте (`tools/art/pink_tips.py --blue`, пометка `- hair: pink`
+на двойнике); синюю видят только песочницы и дампы без розового. Мысли — настоящей Куни (ask_plot_coauthor_kuni, 2026-12-14,
 её вариант А). Эротики в кадре нет (MECHANICS §7): тело говорит само, камера целомудренная.
 
 ### night_awake
@@ -1088,10 +1108,23 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 Первый дубль был построен от `01_meeting/06_interlude2/pillow_laugh` (другая кровать, коричневое дерево) — отклонён автором
 за ошибки в пространстве.
 - purpose: место, время и состояние до первого слова: её комната, ночь, она одна в кровати и не спит
+- gen: edit night_awake_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_awake_pink` (tools/art/pink_tips.py --blue --strand 0.71 0.64 0.74 0.675, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: общий план её комнаты с той же камеры; она лежит на спине в его чёрной рубашке, глаза открыты в потолок; свеча горит
+- avoid: 0.585 0.52 0.10 0.16; 0.49 0.56 0.06 0.10
+- kuni: 0.655 0.575
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_awake_pink
+Исходный кадр `night_awake`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_awake` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: место, время и состояние до первого слова: её комната, ночь, она одна в кровати и не спит
 - gen: edit 04_crisis/03_delta/delta_room
 - time: night
 - world: house
-- refs: docs/characters/kuni/kuni-face.png night_neck
+- hair: pink
+- refs: docs/characters/kuni/kuni-face.png night_neck_pink
 - shows: общий план её комнаты с той же камеры; она лежит на спине в его чёрной рубашке, глаза открыты в потолок; свеча горит
 - avoid: 0.585 0.52 0.10 0.16; 0.49 0.56 0.06 0.10
 - kuni: 0.655 0.575
@@ -1103,10 +1136,25 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 бледно-голубое одеяло, тумбочка со свечой у изголовья слева, бледно-голубые полосатые обои с белым фризом.
 - purpose: бессонница крупным планом: глаза открыты и смотрят в потолок, пауза перед первой мыслью
 - needs: night_awake
+- gen: edit night_eyes_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_eyes_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- phone: none
+- shows: её лицо крупно на белой подушке, глаза открыты; железное изголовье
+- avoid: 0.20 0.32 0.28 0.32; 0.0 0.50 0.08 0.22
+- kuni: 0.35 0.46
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_eyes_pink
+Исходный кадр `night_eyes`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_eyes` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: бессонница крупным планом: глаза открыты и смотрят в потолок, пауза перед первой мыслью
+- needs: night_awake
 - gen: ref, 1216x832
 - time: night
 - world: house
-- refs: night_awake docs/characters/kuni/kuni-face.png night_neck
+- hair: pink
+- refs: night_awake_pink docs/characters/kuni/kuni-face.png night_neck_pink
 - phone: none
 - shows: её лицо крупно на белой подушке, глаза открыты; железное изголовье
 - avoid: 0.20 0.32 0.28 0.32; 0.0 0.50 0.08 0.22
@@ -1119,10 +1167,25 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 рама по канону `delta_room`.
 - purpose: стимул: с телом что-то не то — рука сама легла на живот, и там покалывает; она смотрит на руку
 - needs: night_eyes
+- gen: edit night_belly_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_belly_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- phone: none
+- shows: её рука низко на животе поверх рубашки; штрихи покалывания; она смотрит на руку
+- avoid: 0.10 0.18 0.30 0.46; 0.58 0.46 0.24 0.28
+- kuni: 0.30 0.46
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_belly_pink
+Исходный кадр `night_belly`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_belly` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: стимул: с телом что-то не то — рука сама легла на живот, и там покалывает; она смотрит на руку
+- needs: night_eyes
 - gen: ref, 1216x832
 - time: night
 - world: house
-- refs: night_eyes docs/characters/kuni/kuni-face.png
+- hair: pink
+- refs: night_eyes_pink docs/characters/kuni/kuni-face.png
 - phone: none
 - shows: её рука низко на животе поверх рубашки; штрихи покалывания; она смотрит на руку
 - avoid: 0.10 0.18 0.30 0.46; 0.58 0.46 0.24 0.28
@@ -1135,10 +1198,24 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
  туда встают мысли. Первый дубль был квадратным куском `night_belly` (лицо на весь кадр, баблам некуда).
 - purpose: решение на лице: взгляд ушёл с рук к двери, румянец — она встала мыслью раньше, чем телом
 - needs: night_belly
+- gen: edit night_resolve_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_resolve_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: её лицо крупно в левой половине; взгляд вправо; румянец; справа пустая стена
+- avoid: 0.09 0.15 0.36 0.52
+- kuni: 0.33 0.50
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_resolve_pink
+Исходный кадр `night_resolve`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_resolve` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: решение на лице: взгляд ушёл с рук к двери, румянец — она встала мыслью раньше, чем телом
+- needs: night_belly
 - gen: ref, 1216x832
 - time: night
 - world: house
-- refs: night_belly docs/characters/kuni/kuni-face.png
+- hair: pink
+- refs: night_belly_pink docs/characters/kuni/kuni-face.png
 - shows: её лицо крупно в левой половине; взгляд вправо; румянец; справа пустая стена
 - avoid: 0.09 0.15 0.36 0.52
 - kuni: 0.33 0.50
@@ -1147,13 +1224,27 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 ### night_wet
 6.5в: «внизу мокро.» — крупно её пальцы в свете свечи: блестят, между пальцами тянется прозрачная нитка. Что выделения обильные
 и прозрачные, говорит кадр, а не текст.
+Синяя база (2026-12-21): у её шеи в кадре виден розовый кончик пряди — пометка `- hair: hidden` была неверной.
+- purpose: она проверила рукой и видит: мокро, прозрачно, много — читатель понимает сам, слова в игре нет
+- needs: night_belly
+- gen: edit night_wet_pink
+- frozen: синяя база: кончик пряди перекрашен на месте из исходного кадра `night_wet_pink` (tools/art/pink_tips.py --blue, 2026-12-21); не перегенерировать
+- time: night
+- world: house
+- shows: её пальцы блестят, между пальцами прозрачная нитка; рукав его чёрной рубашки
+- avoid: 0.20 0.19 0.32 0.60; 0.72 0.0 0.28 0.30
+- kuni: 0.88 0.10
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_wet_pink
+Исходный кадр `night_wet`: нарисован сразу с розовым кончиком пряди у её шеи (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`; реф — `night_belly_pink`) и лежал в игре как `night_wet` до 2026-12-21. Синяя база — перекраска кончика из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
 - purpose: она проверила рукой и видит: мокро, прозрачно, много — читатель понимает сам, слова в игре нет
 - needs: night_belly
 - gen: ref, 1216x832
 - time: night
 - world: house
-- hair: hidden
-- refs: night_belly docs/characters/kuni/kuni-face.png
+- hair: pink
+- refs: night_belly_pink docs/characters/kuni/kuni-face.png
 - shows: её пальцы блестят, между пальцами прозрачная нитка; рукав его чёрной рубашки
 - avoid: 0.20 0.19 0.32 0.60; 0.72 0.0 0.28 0.30
 - kuni: 0.88 0.10
@@ -1163,10 +1254,23 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 6.5в: «пойду.» — она сидит на краю кровати, босые ноги на полу, слушает: голова к двери. Тот же канон `delta_room`, та же камера,
 шкаф закрыт. Первый дубль был правкой `01_meeting/03_list/phone_bed` (коричневая комната с дверью слева) — отклонён автором.
 - purpose: решение показано действием: она встала, первый шаг дороги к его двери
+- gen: edit night_sit_up_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_sit_up_pink` (tools/art/pink_tips.py --blue --strand 0.715 0.644 0.737 0.672, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: она сидит на краю своей кровати, босые ноги на полу, голова к двери; той же камерой, что общий план
+- avoid: 0.635 0.325 0.13 0.26; 0.55 0.60 0.12 0.34; 0.49 0.56 0.06 0.10
+- kuni: 0.665 0.44
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_sit_up_pink
+Исходный кадр `night_sit_up`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_sit_up` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: решение показано действием: она встала, первый шаг дороги к его двери
 - gen: edit 04_crisis/03_delta/delta_room
 - time: night
 - world: house
-- refs: docs/characters/kuni/kuni-face.png night_neck
+- hair: pink
+- refs: docs/characters/kuni/kuni-face.png night_neck_pink
 - shows: она сидит на краю своей кровати, босые ноги на полу, голова к двери; той же камерой, что общий план
 - avoid: 0.635 0.325 0.13 0.26; 0.55 0.60 0.12 0.34; 0.49 0.56 0.06 0.10
 - kuni: 0.665 0.44
@@ -1177,11 +1281,27 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 Его дверь — ближняя слева (план коридора в `docs/locations/mansion/README.md`), её комната в дальнем конце: она идёт на нас.
 Первый дубль был «от нас», вглубь коридора — мимо двери. Правка `night_door_shut` (эта же дверь закрывается в конце ночи).
 - purpose: причина в кадре: у него под дверью свет — «он не спит небось»; она идёт на этот свет
-- gen: edit night_door_shut
+- gen: edit night_corridor_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_corridor_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
 - time: night
 - world: house
 - has: cat
-- refs: night_door
+- shows: она идёт по коридору к двери, под которой полоска света; кот сидит спиной
+- avoid: 0.52 0.36 0.14 0.40; 0.36 0.58 0.24 0.26
+- kuni: 0.58 0.42
+- cat: 0.50 0.75
+- cat: 0.50 0.75
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_corridor_pink
+Исходный кадр `night_corridor`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_corridor` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: причина в кадре: у него под дверью свет — «он не спит небось»; она идёт на этот свет
+- gen: edit night_door_shut
+- time: night
+- world: house
+- hair: pink
+- has: cat
+- refs: night_door_pink
 - shows: она идёт по коридору к двери, под которой полоска света; кот сидит спиной
 - avoid: 0.52 0.36 0.14 0.40; 0.36 0.58 0.24 0.26
 - kuni: 0.58 0.42
@@ -1197,7 +1317,11 @@ The first draw of `morning_kitchen` (art/base): the kitchen, the light, the cat 
 ночном — его чёрная рубашка (`docs/characters/kuni/README.md`, «Одежда по сценам»: ночью — рубашка), хвост выходит
 из-под подола, попа прикрыта рубашкой. В его кадрах от человека видна только правая рука с золотым браслетом. Эта часть
 (до «мурчит») цензурна, отдельной логики цензуры не нужно; эротики в кадре по-прежнему нет (MECHANICS §7), явное
-продолжение пишет автор. Везде розовые кончики волос (`#ff7fb0`), с чокером и колокольчиком.
+продолжение пишет автор. Везде розовые кончики волос (`#ff7fb0`), с чокером и колокольчиком: кадры нарисованы сразу розовыми
+и лежат парами, как в 6.5в (`<id>_pink` — исходный файл, `<id>` — синяя база, перекраска на месте). Исключение — `night_hover` и
+`night_kiss`: они выбраны автором синими, розовый двойник перекрашен из них в обратную сторону.
+Кадры с засосами (`night_before_hickey`, `night_giving_hickey`) нарисованы автором вручную: у `night_giving_hickey` розовый
+двойник — эдит Gemini, только цвет волос; у `night_before_hickey` светлые кончики у лица перекрашены на месте.
 
 Первые кадры ночи (`night_door`, `night_hand`, `night_bell`) были нарисованы в форме горничной; переодеты в рубашку
 правками ниже, прежние файлы — `*_maid` в `art/base/04_crisis/01_crisis/`.
@@ -1229,9 +1353,22 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 ### night_door
 6.6, от первого лица: он на кровати, она стоит в дверях его спальни в его чёрной рубашке. Переодета из формы (2026-12-14), основа — `night_door_maid`.
 - purpose: она пришла: его спальня с кровати, ночь, она в дверях в его рубашке, хвост из-под подола
+- gen: edit night_door_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_door_pink` (tools/art/pink_tips.py --blue --salmon 0.885 0.43 0.925 0.55 --salmon 0.77 0.48 0.81 0.60, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: она ночью стоит в дверях в его чёрной рубашке; хвост выходит из-под подола; рука на косяке
+- avoid: 0.80 0.29 0.10 0.20
+- kuni: 0.847 0.40
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_door_pink
+Исходный кадр `night_door`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_door` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: она пришла: его спальня с кровати, ночь, она в дверях в его рубашке, хвост из-под подола
 - gen: edit night_door_maid
 - time: night
 - world: house
+- hair: pink
 - refs: docs/characters/kuni/kuni-shirt.png
 - shows: она ночью стоит в дверях в его чёрной рубашке; хвост выходит из-под подола; рука на косяке
 - avoid: 0.80 0.29 0.10 0.20
@@ -1245,7 +1382,7 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 - gen: ref, 1216x832
 - time: night
 - world: house
-- refs: night_door docs/characters/kuni/kuni-face.png
+- refs: night_door_pink docs/characters/kuni/kuni-face.png
 - shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
 - avoid: 0.50 0.08 0.30 0.34
 - kuni: 0.65 0.26
@@ -1254,9 +1391,21 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 ### night_door_close
 Быстрая правка (2026-12-14): the open door leaf has exactly ONE brass handle; remove the second, smaller brass handle to the left of it, leaving only the plain white panelled door leaf there
 - purpose: её просьба: она стоит в его дверях в его рубашке и смотрит на него; его ответ — с нижнего края, он камера
-- needs: night_door
 - time: night
 - world: house
+- shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
+- avoid: 0.71 0.10 0.16 0.35
+- kuni: 0.79 0.30
+- gen: edit night_door_close_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_door_close_pink` (tools/art/pink_tips.py --blue --keep 0.675 0.20 0.735 0.285 --keep 0.775 0.13 0.83 0.235 --salmon 0.65 0.44 0.70 0.57, 2026-12-20); не перегенерировать
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_door_close_pink
+Исходный кадр `night_door_close`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_door_close` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: её просьба: она стоит в его дверях в его рубашке и смотрит на него; его ответ — с нижнего края, он камера
+- time: night
+- world: house
+- hair: pink
 - shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
 - avoid: 0.71 0.10 0.16 0.35
 - kuni: 0.79 0.30
@@ -1267,9 +1416,23 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 6.6, от первого лица, вплотную: она подошла ближе и стоит перед ним — «я серьёзно. работа подождёт» / «Ладно.»
 - purpose: она не уходит: спокойная, в упор; его сдача — ниже и левее
 - needs: night_door_close
-- gen: closeup night_door_close 0.56 0.10 0.44 0.37
+- gen: edit night_door_beg_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_door_beg_pink` (tools/art/pink_tips.py --blue --keep 0.25 0.27 0.385 0.385 --keep 0.49 0.08 0.615 0.335, 2026-12-20); не перегенерировать
 - time: night
 - world: house
+- shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
+- avoid: 0.26 0.05 0.38 0.70
+- kuni: 0.49 0.56
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_door_beg_pink
+Исходный кадр `night_door_beg`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_door_beg` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: она не уходит: спокойная, в упор; его сдача — ниже и левее
+- needs: night_door_close
+- gen: closeup night_door_close_pink 0.56 0.10 0.44 0.37
+- time: night
+- world: house
+- hair: pink
 - shows: Куня стоит в дверях в его чёрной рубашке, смотрит на него
 - avoid: 0.26 0.05 0.38 0.70
 - kuni: 0.49 0.56
@@ -1278,36 +1441,75 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 ### night_climb
 6.6, от первого лица: «ладно.» — она залезает к нему на кровать.
 - purpose: она уже на его кровати и идёт к нему на четвереньках; за ней открыта дверь
-- needs: night_door
+- gen: edit night_climb_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_climb_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: Куня на его кровати на четвереньках, смотрит на него
+- avoid: 0.33 0.15 0.31 0.24
+- kuni: 0.48 0.28
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_climb_pink
+Исходный кадр `night_climb`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_climb` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: она уже на его кровати и идёт к нему на четвереньках; за ней открыта дверь
 - gen: ref, 832x1216
 - time: night
 - world: house
-- refs: night_door docs/locations/mansion/bedroom_bed.webp docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
+- hair: pink
+- refs: night_door_pink docs/locations/mansion/bedroom_bed.webp docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
 - shows: Куня на его кровати на четвереньках, смотрит на него
 - avoid: 0.33 0.15 0.31 0.24
 - kuni: 0.48 0.28
 - prompt: New panel for the same anime manga. {STYLE} Night, the same dark bedroom and the same low warm table lamp as in the first image. Seen from the head of the big four-poster double bed of the second image, from the eyes of someone sitting up in it: the mattress with its white sheet and the burgundy blanket fills the lower half of the picture. On the bed, a short way from the viewer, the same catgirl as in the first image (long dark navy-blue hair with bright pink ends #ff7fb0, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the black choker with the small golden bell, the long blue cat tail) is on all fours on the mattress and comes closer to the viewer, both hands on the sheet, her face turned up to the viewer, ears forward, a small happy smile. She wears the same oversized black men's button-up shirt as in the first image, buttoned up to the collar right under the choker, the sleeves past her wrists, the hem down to her mid-thigh; her long blue tail comes out from under the hem and is raised behind her. Her face exactly as in the third image. At the top of the picture, behind her, the open door of the room with the warm corridor light. Exactly one person in the picture, seen from the front. Nothing suggestive. {HANDS} {NOTEXT}
 
 ### night_neck
-6.6, от первого лица: она села вплотную и подставляет шею.
+6.6, от первого лица: она села вплотную и подставляет шею. Синяя база (2026-12-20): эдит Gemini розового кадра `night_neck_pink`, меняет только цвет волос; перекраска кончиков на месте (`tools/art/pink_tips.py --blue`) забракована автором: фиолетовый переход на кончиках. Эдит спрошен в 2K, как рисован исходник (generate.py зовёт эдиты в 1K: выходит мягче исходника).
+- purpose: она сама подставила шею и ждёт: голова набок, подбородок поднят, глаза полузакрыты
+- needs: night_climb
+- gen: edit night_neck_pink
+- time: night
+- world: house
+- shows: Куня на его кровати, голова набок, шея подставлена
+- avoid: 0.42 0.06 0.45 0.34
+- kuni: 0.57 0.27
+- prompt: {QUICK_EDIT} The colour of the adult catgirl Kuni's long hair, and nothing else: where the ends of her hair are pink, they are now light sky-blue instead of pink, the same as the hair of the other pictures of this night: dark navy-blue at the top of her head, blending smoothly through blue into light sky-blue at the ends. The hairstyle itself stays exactly as it is: the same strands, the same length, the same shape. Keep her cat ears, her face, her eyes, her skin, her black shirt and choker, her hands and arms, the bed, the room, the background and the lighting exactly as in the first image.
+
+### night_neck_pink
+Исходный кадр `night_neck`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_neck` до 2026-12-20. Синяя база — эдит Gemini из него, меняет только цвет волос (`gen: edit` в записи `night_neck`), её видят только песочницы и дампы без розового.
 - purpose: она сама подставила шею и ждёт: голова набок, подбородок поднят, глаза полузакрыты
 - needs: night_climb
 - gen: ref, 832x1216
 - time: night
 - world: house
-- refs: night_climb docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
+- hair: pink
+- refs: night_climb_pink docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
 - shows: Куня на его кровати, голова набок, шея подставлена
 - avoid: 0.42 0.06 0.45 0.34
 - kuni: 0.57 0.27
 - prompt: New panel for the same anime manga. {STYLE} Night, the same dark bedroom and the same warm light as in the first image, softly out of focus. Seen from the eyes of someone sitting on the bed: the same catgirl as in the first image (long dark navy-blue hair with bright pink ends #ff7fb0, blue cat ears, thin whiskers on her cheeks, a small fang, bright blue eyes, the black choker with the small golden bell, the long blue cat tail) is on the bed right in front of the viewer, close, framed from the waist up, turned to the viewer. She offers her neck to the viewer: her head tilted far to the side, towards her right shoulder, her chin lifted, so the left side of her neck under her jaw is bared towards the viewer, her long hair falling away from that side of her neck; her eyes half closed, waiting, a tiny content smile, a faint blush, her ears relaxed to the sides. She wears the same oversized black men's button-up shirt as in the first image, buttoned up to the collar right under the choker, the sleeves past her wrists; her hands rest in her lap in the long sleeves. Her face exactly as in the second image. Exactly one person in the picture, seen from the front. Nothing suggestive. {HANDS} {NOTEXT}
 
 ### night_scratch
-6.6, от первого лица: его правая рука с золотым браслетом чешет её под подбородком. Автор 2026-12-14: рука пальцами вверх, как чешут кошку под подбородком, и меньше — первая рука была слишком крупной. Первая формулировка («a man's right hand … scratching the side of her neck») была отклонена фильтром gemini (`IMAGE_SAFETY`).
+6.6, от первого лица: его правая рука с золотым браслетом чешет её под подбородком. Автор 2026-12-14: рука пальцами вверх, как чешут кошку под подбородком, и меньше — первая рука была слишком крупной. Первая формулировка («a man's right hand … scratching the side of her neck») была отклонена фильтром gemini (`IMAGE_SAFETY`). Синяя база (2026-12-20): эдит Gemini розового кадра `night_scratch_pink`, меняет только цвет волос; перекраска кончиков на месте (`tools/art/pink_tips.py --blue`) забракована автором: фиолетовый переход на кончиках. Эдит спрошен в 2K, как рисован исходник (generate.py зовёт эдиты в 1K: выходит мягче исходника).
 - purpose: он согласился: снизу в кадр входит его правая рука пальцами вверх и чешет её под подбородком, она тянется к руке
 - needs: night_neck
-- gen: edit night_neck
+- gen: edit night_scratch_pink
 - time: night
 - world: house
+- shows: его рука чешет её под подбородком; золотой браслет на правой руке
+- avoid: 0.42 0.05 0.45 0.35
+- kuni: 0.57 0.27
+- papik: 0.55 0.58
+- prompt: {QUICK_EDIT} The colour of the adult catgirl Kuni's long hair, and nothing else: where the ends of her hair are pink, they are now light sky-blue instead of pink, the same as the hair of the other pictures of this night: dark navy-blue at the top of her head, blending smoothly through blue into light sky-blue at the ends. The hairstyle itself stays exactly as it is: the same strands, the same length, the same shape. Keep her cat ears, her face, her eyes, her skin, her black shirt and choker, her hands and arms, the bed, the room, the background and the lighting exactly as in the first image.
+
+### night_scratch_pink
+Исходный кадр `night_scratch`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_scratch` до 2026-12-20. Синяя база — эдит Gemini из него, меняет только цвет волос (`gen: edit` в записи `night_scratch`), её видят только песочницы и дампы без розового.
+- purpose: он согласился: снизу в кадр входит его правая рука пальцами вверх и чешет её под подбородком, она тянется к руке
+- needs: night_neck
+- gen: edit night_neck_pink
+- time: night
+- world: house
+- hair: pink
 - refs: docs/characters/owner/papik-dream-full.png docs/locations/mansion/bedroom_bed_pov.webp
 - shows: его рука чешет её под подбородком; золотой браслет на правой руке
 - avoid: 0.42 0.05 0.45 0.35
@@ -1322,16 +1524,27 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 - gen: ref, 1024x1024
 - time: night
 - world: house
-- refs: night_scratch docs/locations/mansion/bedroom_ceiling_pov.webp
+- refs: night_scratch_pink docs/locations/mansion/bedroom_ceiling_pov.webp
 - shows: Куня ладонью толкает зрителя у основания шеи или плеча; короткие линии движения; рука Папика с тонким золотым цепочным браслетом
 - prompt: The next first-person panel after `night_scratch`. Keep the same adult catgirl Kuni, her face, hair, ears, choker, loose black shirt, the burgundy canopy and the vertical bed posts. Tight crop above the pillows: show only her face, shoulders, upper torso and the pushing hands; no pillow, bed surface, legs, knees or lower bodies. Kuni leans toward the viewer and presses her palm at the viewer's shoulder/base of the neck, gently pushing him backward. The hand and contact point are the focus. Add two or three short clean black manga motion strokes trailing just behind her forearm and palm to show the push. At the lower right edge show only a small portion of Papik's right forearm and wrist with the same thin delicate gold chain bracelet as in the first reference; no full Papik body and no hand petting her. The second reference fixes the exact upward bedroom POV: burgundy drapery overhead, straight bed posts at the sides, same nighttime room. Warm, playful and tender, fully clothed; no choking, no injury. No text, no watermark.
 
 ### night_push
-Быстрая правка (2026-12-16): Pull the sleeve down and make her arm a bit more femine. Keep The arm at the bottom left as is.
+Быстрая правка (2026-12-16): Pull the sleeve down and make her arm a bit more femine. Keep The arm at the bottom left as is. Синяя база (2026-12-20): эдит Gemini розового кадра `night_push_pink`, меняет только цвет волос; перекраска кончиков на месте (`tools/art/pink_tips.py --blue`) забракована автором: фиолетовый переход на кончиках.
 - purpose: показать ладонь Куни, которой она мягко толкает зрителя назад, и движение руки
 - needs: night_scratch
 - time: night
 - world: house
+- shows: Куня ладонью толкает зрителя у основания шеи или плеча; короткие линии движения; рука Папика с тонким золотым цепочным браслетом
+- gen: edit night_push_pink
+- prompt: {QUICK_EDIT} The colour of the adult catgirl Kuni's long hair, and nothing else: where the ends of her hair are pink, they are now light sky-blue instead of pink, the same as the hair of the other pictures of this night: dark navy-blue at the top of her head, blending smoothly through blue into light sky-blue at the ends. The hairstyle itself stays exactly as it is: the same strands, the same length, the same shape. Keep her cat ears, her face, her eyes, her skin, her black shirt and choker, her hands and arms, the bed, the room, the background and the lighting exactly as in the first image.
+
+### night_push_pink
+Исходный кадр `night_push`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_push` до 2026-12-20. Синяя база — эдит Gemini из него, меняет только цвет волос (`gen: edit` в записи `night_push`), её видят только песочницы и дампы без розового.
+- purpose: показать ладонь Куни, которой она мягко толкает зрителя назад, и движение руки
+- needs: night_scratch
+- time: night
+- world: house
+- hair: pink
 - shows: Куня ладонью толкает зрителя у основания шеи или плеча; короткие линии движения; рука Папика с тонким золотым цепочным браслетом
 - gen: edit night_push_e1
 - prompt: {QUICK_EDIT} Pull the sleeve down and make her arm a bit more femine. Keep The arm at the bottom left as is.
@@ -1344,9 +1557,19 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 - frozen: вариант 2 выбран автором без последующих правок прядей; не перегенерировать
 - time: night
 - world: house
-- refs: night_push docs/locations/mansion/bedroom_ceiling_pov.webp docs/characters/kuni/kuni-face.png
+- refs: night_push_pink docs/locations/mansion/bedroom_ceiling_pov.webp docs/characters/kuni/kuni-face.png
 - shows: Куня в чёрной рубашке нависает над зрителем, её руки в длинных рукавах уходят за края кадра, над ней бордовый балдахин
 - prompt: First-person view from someone lying on his back under the burgundy canopy. An adult petite catgirl with dark blue hair, blue eyes, cat ears and a black choker with a golden bell leans over the viewer. Her straight arms in the long sleeves of an opaque black buttoned shirt extend past the left and right edges of the frame. No hands are visible. Her hair has light blue tips. No text.
+
+### night_hover_pink
+Розовые кончики: 6.6 существует только при `Moment::KUNI_KEPT_PINK_HAIR`, а в выбранном автором кадре кончики голубые. Кадр `night_hover` заморожен, поэтому двойник не перерисовывался (правка gemini сдвинула лицо, уши и чёлку): кончики перекрашены на месте скриптом `tools/art/pink_tips.py --from 0.62 --to 0.80`, лицо и глаза пиксель в пиксель.
+- gen: edit night_hover
+- frozen: кончики перекрашены на месте из замороженного кадра `night_hover` (tools/art/pink_tips.py, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- needs: night_push
+- shows: Куня в чёрной рубашке нависает над зрителем, её руки в длинных рукавах уходят за края кадра, над ней бордовый балдахин
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Everything else stays exactly the same: her face, eyes, ears, choker, pose, arms in the black shirt, the canopy, the camera and the framing. No text.
 
 ### night_kiss
 6.6, следующий POV-кадр после `night_hover`: Куня наклоняется совсем близко, глаза закрыты, она счастлива и собирается поцеловать Папика. Выбран автором: исходный вариант 1 с мягким краем маски 6 px.
@@ -1359,14 +1582,97 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 - shows: крупное лицо Куни с закрытыми глазами и лёгким румянцем; рот слегка приоткрыт, виден маленький клык; её плечи непрерывно переходят в вытянутые рукава по краям кадра
 - prompt: First-person POV from below, same adult catgirl Kuni leaning close to kiss the viewer, eyes gently closed, happy affectionate expression and blush. Preserve the selected pose, connected shoulders and long black sleeves extending out of frame. Keep her canonical dark navy hair with light blue tips, blue cat ears, fine whiskers. Mouth slightly open with exactly one tiny fang, not a wide smile. Same burgundy canopy and subdued night light. Fully clothed, no text. Local SDXL inpaint based on the author-approved first pose; soft 6 px mask blur on the final composite.
 
+### night_kiss_pink
+Розовые кончики: 6.6 существует только при `Moment::KUNI_KEPT_PINK_HAIR`. Кадр `night_kiss` утверждён автором и сделан локальным SDXL, поэтому он не перерисовывался (gemini мог бы сдвинуть лицо): кончики перекрашены на месте скриптом `tools/art/pink_tips.py`.
+- gen: edit night_kiss
+- frozen: кончики перекрашены на месте из утверждённого кадра `night_kiss` (tools/art/pink_tips.py, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- needs: night_hover
+- shows: крупное лицо Куни с закрытыми глазами и лёгким румянцем; рот слегка приоткрыт, виден маленький клык; её плечи непрерывно переходят в вытянутые рукава по краям кадра
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the lower third of her hair is now bright pink (#ff7fb0) instead of sky-blue, like dyed tips. Her cat ears stay blue. Everything else stays exactly the same: her face, closed eyes, mouth, whiskers, the black sleeves, the canopy, the camera and the framing. No text.
+
+### night_before_hickey
+6.6, страница с засосом (автор): «ты будешь только моим.» — она наклоняется к его шее, POV снизу: в кадре макушка её
+головы, ухо и закрытый глаз. Нарисован автором вручную (2026-12-20), промпта нет: `gen: ref` фиксирует только
+происхождение. Пряди у её щеки светлые — это кончики (автор 2026-12-21: «там действительно видно кончики»; пометка `- hair: hidden` была ошибкой); розовый двойник — кончики, перекрашенные на месте (`tools/art/pink_tips.py`).
+- purpose: она наклонилась оставить засос: её лицо вплотную к его шее, реплика шёпотом
+- needs: night_kiss
+- gen: ref, 752x460
+- frozen: нарисован автором вручную (2026-12-20); не перегенерировать, правки — только `edit` от самой картинки
+- time: night
+- world: house
+- refs: docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
+- shows: макушка Куни и её ухо крупно, глаз закрыт; за ней его спальня с картиной
+- kuni: 0.27 0.90
+- prompt: Hand-made by the author, not drawn from this text; do not regenerate. First-person view of Kuni leaning in to leave a hickey on his neck: close, the top of her head and one ear, her eye closed, his bedroom behind.
+
+### night_before_hickey_pink
+Розовые кончики: 6.6 существует только при `Moment::KUNI_KEPT_PINK_HAIR`. Кадр `night_before_hickey` нарисован автором
+вручную, поэтому он не перерисовывался: светлые пряди у её лица перекрашены в розовый на месте скриптом `tools/art/pink_tips.py`
+(эдит Gemini с тем же заданием трижды выкрасил розовым всю макушку).
+- purpose: она наклонилась оставить засос: её лицо вплотную к его шее, реплика шёпотом
+- needs: night_kiss
+- gen: edit night_before_hickey
+- frozen: кончики перекрашены на месте из кадра автора `night_before_hickey` (tools/art/pink_tips.py, 2026-12-21); не перегенерировать
+- time: night
+- world: house
+- shows: макушка Куни и её ухо крупно, глаз закрыт; за ней его спальня с картиной
+- kuni: 0.27 0.90
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long navy-blue hair: the light strands hanging down beside her closed eye now end in bright pink tips (#ff7fb0) instead of light blue, like dyed tips; the dark hair on the top of her head and her cat ear stay as they are. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_giving_hickey
+6.6, следующий кадр: вид сверху, Куня кусает его за шею — засос, который её мир сохранит (`Moment::KUNI_LEFT_A_HICKEY_ON_PAPIKS_NECK`,
+глава 11 его рисует). Нарисован автором вручную (2026-12-21) с синими кончиками; розовый двойник — эдит Gemini, меняет
+только цвет волос: перекраска на месте не годится, в этом тёмном кадре кончики и обе чёрные рубашки одного цвета.
+- purpose: засос поставлен: она кусает его за шею, его рука на её затылке; его мысли — ниже
+- needs: night_before_hickey
+- gen: ref, 2504x1388
+- frozen: нарисован автором вручную (2026-12-21); не перегенерировать, правки — только `edit` от самой картинки
+- time: night
+- world: house
+- refs: docs/characters/kuni/kuni-face.png docs/characters/owner/papik-dream-face.png
+- shows: Куня кусает его за шею, глаза закрыты; его рука на её затылке; он лежит на подушке
+- kuni: 0.65 0.33
+- prompt: Hand-made by the author, not drawn from this text; do not regenerate. Top-down view of the man lying on the bed and the catgirl Kuni biting his neck, his hand on the back of her head.
+
+### night_giving_hickey_pink
+Розовые кончики: 6.6 существует только при `Moment::KUNI_KEPT_PINK_HAIR`. Кадр `night_giving_hickey` нарисован автором
+вручную, поэтому двойник — эдит Gemini (2026-12-21, вариант 2 из трёх; карта отличий от кадра автора — в
+`out/night_pink_work/gemini/`), меняет только цвет концов волос.
+- purpose: засос поставлен: она кусает его за шею, его рука на её затылке; его мысли — ниже
+- needs: night_before_hickey
+- gen: edit night_giving_hickey
+- frozen: эдит Gemini кадра, нарисованного автором; меняет только цвет концов волос (2026-12-21); не перегенерировать
+- time: night
+- world: house
+- shows: Куня кусает его за шею, глаза закрыты; его рука на её затылке; он лежит на подушке
+- kuni: 0.65 0.33
+- prompt: {QUICK_EDIT} The colour of the adult catgirl Kuni's long hair, and nothing else: the ends of her hair are now bright pink (#ff7fb0) instead of blue, like dyed tips, the same as in the other pictures of this night: dark navy-blue at the top of her head, blending smoothly down through violet into pink at the ends, in the same dim night light as the rest of the picture. The pink is on the lower part of her hair only: the long hair flowing down at the right side and the bottom of the frame, and the thin locks lying over her shoulder. The hairstyle itself stays exactly as it is: the same strands, the same length, the same shape. Keep her cat ears, her face, her eyes, her skin, her black shirt, the man's face, neck, black shirt and gold chain, his hand, the bed, the pillows, the room, the background and the lighting exactly as in the first image.
+
 ### night_purr
 6.6, от первого лица: она мурчит под рукой. Автор 2026-12-14: рука пальцами вверх под подбородком и меньше.
+- purpose: она прикрывает глаза и мурчит, усы прижаты назад от почесывания (линии движения): беззащитное милое существо
+- needs: night_scratch
+- gen: edit night_purr_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_purr_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: Куня с закрытыми глазами; его рука чешет её под подбородком; усы прижаты назад
+- avoid: 0.26 0.09 0.68 0.37
+- kuni: 0.55 0.30
+- papik: 0.55 0.58
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_purr_pink
+Исходный кадр `night_purr`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_purr` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
 - purpose: она прикрывает глаза и мурчит, усы прижаты назад от почесывания (линии движения): беззащитное милое существо
 - needs: night_scratch
 - gen: ref, 832x1216
 - time: night
 - world: house
-- refs: night_scratch docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
+- hair: pink
+- refs: night_scratch_pink docs/locations/mansion/bedroom_bed_pov.webp docs/characters/kuni/kuni-face.png
 - shows: Куня с закрытыми глазами; его рука чешет её под подбородком; усы прижаты назад
 - avoid: 0.26 0.09 0.68 0.37
 - kuni: 0.55 0.30
@@ -1377,9 +1683,24 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 6.6, от первого лица, её лицо крупно: она мурчит. Кусок `night_purr` (ArtDensityTest), перерисованный резким.
 - purpose: она прикрывает глаза и мурчит, усы прижаты назад от почесывания (линии движения): беззащитное милое существо
 - needs: night_purr
-- gen: closeup night_purr 0.24 0.08 0.71 0.43
+- gen: edit night_purr_close_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_purr_close_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
 - time: night
 - world: house
+- shows: Куня с закрытыми глазами; его рука чешет её под подбородком; усы прижаты назад
+- avoid: 0.20 0.33 0.52 0.62
+- kuni: 0.47 0.66
+- papik: 0.40 0.96
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_purr_close_pink
+Исходный кадр `night_purr_close`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_purr_close` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: она прикрывает глаза и мурчит, усы прижаты назад от почесывания (линии движения): беззащитное милое существо
+- needs: night_purr
+- gen: closeup night_purr_pink 0.24 0.08 0.71 0.43
+- time: night
+- world: house
+- hair: pink
 - refs: docs/locations/mansion/bedroom_bed_pov.webp
 - shows: Куня с закрытыми глазами; его рука чешет её под подбородком; усы прижаты назад
 - avoid: 0.20 0.33 0.52 0.62
@@ -1391,11 +1712,26 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 6.6, от первого лица: её взгляд с предыдущей панели меняется — веки тяжёлые, глаза приоткрыты, она смотрит в сторону, рот приоткрыт. Без слов. Автор 2026-12-14: две немые панели вместо страницы с ладонью и колокольчиком; вторая правка того дня: «два кадра почти не отличаются» — взгляд уведён конкретно в сторону, кадр «в камеру» оставлен.
 - purpose: она открыла глаза после мурчания: томная, смотрит в сторону, рот приоткрыт; без слов
 - needs: night_purr_close
-- gen: edit night_purr_close
+- gen: edit night_look_away_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_look_away_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+- time: night
+- world: house
+- shows: Куни с приоткрытыми глазами; рот приоткрыт
+- avoid: 0.20 0.28 0.52 0.66
+- kuni: 0.47 0.62
+- papik: 0.44 0.98
+
+### night_look_away_pink
+Исходный кадр `night_look_away`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_look_away` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: она открыла глаза после мурчания: томная, смотрит в сторону, рот приоткрыт; без слов
+- needs: night_purr_close
+- gen: edit night_purr_close_pink
 - prompt: 1girl, solo, (half-closed eyes:1.35), (narrowed eyes:1.1), (languid expression:1.2), (looking away:1.4), (looking to the side:1.4), (parted lips:1.3), blush, blue eyes, (cat whiskers:1.2), small fang, dark blue hair, long bangs, anime coloring, soft shading, line art, close-up, face
 - negative: (closed eyes:1.3), ^_^, (smile:0.8), (open mouth:1.2), (looking at viewer:1.5), (eye contact:1.4), (looking down:1.3), 3d, photorealistic, blurry
 - time: night
 - world: house
+- hair: pink
 - shows: Куни с приоткрытыми глазами; рот приоткрыт
 - avoid: 0.20 0.28 0.52 0.66
 - kuni: 0.47 0.62
@@ -1405,11 +1741,26 @@ The first draw of `night_door` (2026-12-05): Kuni at his door in the maid dress.
 6.6, от первого лица: всё то же самое, только она смотрит ровно в камеру — на него. Автор 2026-12-14: «смотрит прямо в глаза очень хорошо» — оставлен, когда первый кадр перерисовали.
 - purpose: тот же кадр, её глаза теперь смотрят прямо на него; без слов
 - needs: night_look_away
-- gen: edit night_purr_close
+- gen: edit night_look_him_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_look_him_pink` (tools/art/pink_tips.py --blue, 2026-12-20); не перегенерировать
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+- time: night
+- world: house
+- shows: Куни смотрит в камеру; рот приоткрыт
+- avoid: 0.20 0.28 0.52 0.66
+- kuni: 0.47 0.62
+- papik: 0.44 0.98
+
+### night_look_him_pink
+Исходный кадр `night_look_him`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_look_him` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
+- purpose: тот же кадр, её глаза теперь смотрят прямо на него; без слов
+- needs: night_look_away
+- gen: edit night_purr_close_pink
 - prompt: 1girl, solo, (half-closed eyes:1.4), (languid expression:1.2), (looking at viewer:1.4), (parted lips:1.3), blush, blue eyes, (cat whiskers:1.2), small fang, dark blue hair, long bangs, anime coloring, soft shading, line art, close-up, face
 - negative: (closed eyes:1.3), ^_^, (smile:0.8), (open mouth:1.2), (looking away:1.4), (wide-eyed:1.2), 3d, photorealistic, blurry
 - time: night
 - world: house
+- hair: pink
 - shows: Куни смотрит в камеру; рот приоткрыт
 - avoid: 0.20 0.28 0.52 0.66
 - kuni: 0.47 0.62
@@ -1439,9 +1790,21 @@ The first draw of `night_hand` (2026-12-05): her forearm out of the maid dress's
 
 ### night_hand
 6.6: её ладонь на его чёрной рубашке. Переодета (2026-12-14): рукав формы стал длинным рукавом её рубашки, основа — `night_hand_maid`.
+- gen: edit night_hand_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_hand_pink` (tools/art/pink_tips.py --blue --salmon 0.3 0 1 1 --salmon 0 0 1 0.75, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: её ладонь на его чёрной рубашке; лиц нет
+- avoid: 0.30 0.30 0.40 0.40
+- papik: 0.50 0.15
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_hand_pink
+Исходный кадр `night_hand`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_hand` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
 - gen: edit night_hand_maid
 - time: night
 - world: house
+- hair: pink
 - refs: docs/characters/kuni/kuni-shirt.png
 - shows: её ладонь на его чёрной рубашке; лиц нет
 - avoid: 0.30 0.30 0.40 0.40
@@ -1453,7 +1816,7 @@ The first draw of `night_bell` (2026-12-05): she unclasps the choker in the maid
 - gen: ref, 1216x832
 - time: night
 - world: house
-- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png night_door
+- refs: docs/characters/kuni/kuni-maid.png docs/characters/kuni/kuni-face.png night_door_pink
 - prompt: New panel for the same anime manga. {STYLE} Close-up in a dim warm lamp-lit room: the catgirl from the images ({KUNI}, long navy hair with BRIGHT PINK ends #ff7fb0 exactly as in the third image) in EXACTLY the maid uniform of the first image: a CLOSED high neckline with a small white shirt collar right under the choker, a black bow at the collar, the black bodice fully covered by the white frilled apron bib up to the collarbones, white frilled maid headband, short black puff sleeves with a white frill, bare forearms; NO neckline cut-out, NO cleavage, no bare chest at all, the dress covers everything below the collar. She is seen from the side-front, her head slightly bowed. Both her own small hands are at her own neck: she is unclasping her black choker herself, the small golden bell hangs still in her fingers. Her eyes are calm, lowered, a quiet decided half-smile; her blue cat ears relaxed. The bedroom of the third image behind her, softly out of focus, warm bedside lamp. No one else touches her; nothing suggestive, she is fully and modestly dressed. {HANDS} {NOTEXT}
 - shows: она сама расстёгивает свой чокер, колокольчик в её пальцах
 - avoid: 0.40 0.20 0.30 0.45
@@ -1461,9 +1824,21 @@ The first draw of `night_bell` (2026-12-05): she unclasps the choker in the maid
 
 ### night_bell
 6.6: она сама расстёгивает свой чокер. Переодета (2026-12-14), основа — `night_bell_maid`.
+- gen: edit night_bell_pink
+- frozen: синяя база: кончики перекрашены на месте из исходного кадра `night_bell_pink` (tools/art/pink_tips.py --blue --salmon 0.62 0.40 0.70 0.52 --salmon 0.45 0.58 0.53 0.73 --salmon 0.74 0.47 0.87 0.90, 2026-12-20); не перегенерировать
+- time: night
+- world: house
+- shows: она сама расстёгивает свой чокер, колокольчик в её пальцах
+- avoid: 0.40 0.20 0.30 0.45
+- kuni: 0.50 0.35
+- prompt: {EDIT_STYLE} Change only the ENDS of the girl's long hair: where the ends are pink, they are now light sky-blue instead of pink, the blue of the ends in `night_hover`. Everything else stays exactly the same, pixel for pixel. No text.
+
+### night_bell_pink
+Исходный кадр `night_bell`: нарисован сразу с розовыми кончиками (эта ночь бывает только при `Moment::KUNI_KEPT_PINK_HAIR`) и лежал в игре как `night_bell` до 2026-12-20. Синяя база — перекраска кончиков из него на месте (`tools/art/pink_tips.py --blue`), её видят только песочницы и дампы без розового.
 - gen: edit night_bell_maid
 - time: night
 - world: house
+- hair: pink
 - refs: docs/characters/kuni/kuni-shirt.png
 - shows: она сама расстёгивает свой чокер, колокольчик в её пальцах
 - avoid: 0.40 0.20 0.30 0.45

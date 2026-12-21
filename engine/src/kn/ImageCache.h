@@ -19,8 +19,9 @@ namespace kn {
 
 /// Decodes story images (img/<id>.{webp,png,jpg} of the packs, kn/Resources.h) away from the main thread and uploads
 /// them to GPU lazily on render: on the thread pool natively; on the web a Web Worker decodes the slice of the pack in
-/// Cache Storage with the browser's own decoder (web/pre.js). Images are loaded per page and evicted when no longer
-/// referenced by the current or previous page, so memory stays low on phones.
+/// Cache Storage with the browser's own decoder (web/pre.js). Images are loaded per page (the next one's too, before
+/// it is shown: GameView::prefetch for kn::Scout) and evicted when no longer referenced by the current or previous page
+/// nor asked for ahead, so memory stays low on phones.
 class ImageCache {
 public:
     ImageCache() = default;
@@ -44,7 +45,8 @@ public:
     };
 
     /// Starts decoding of the given keys (`id` or `id@mono` / `id@sepia`) that are not loaded or loading yet and
-    /// returns at once. Each arrives on the main thread, then `onLoaded` is called.
+    /// returns at once. Each arrives on the main thread, then `onLoaded` is called. A page that needs them later
+    /// finds them loaded (GameView::prefetch).
     void request(const std::set<AString>& keys);
 
     /// True if every key is loaded (or known to be missing): what `peek` and `get` need without waiting.
@@ -58,7 +60,7 @@ public:
     /// pictures come from the network): there it is `request`.
     void preload(const std::set<AString>& keys);
 
-    /// Drops everything not in `keep`, loads in flight included.
+    /// Drops everything not in `keep`, loads in flight included: what was asked for ahead and is not kept is lost.
     void retainOnly(const std::set<AString>& keep);
     /// Drops image `id` in every tone (a load in flight included): the next `get` reads the file again. `--edit` after
     /// the art of a panel was redrawn (ui::RedrawDialog).

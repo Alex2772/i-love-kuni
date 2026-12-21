@@ -9,12 +9,14 @@ KN_IMAGE_DIR("05_beforeparty/01_invitation");
 
 // 7.1 four couples and him, «подержи это», the phone rule (v4: she is seen only through the phone screen)
 KN_IMAGE(phone_hand);
+KN_IMAGE(phone_hand_close);   // close-up of phone_hand (ArtIsNotBlownUpIntoPixels)
 KN_IMAGE(papik_face);    // IRL: his face, thinking, evening
 KN_IMAGE(phone_hand_home);   // 7.1 in the house: his hand with the phone, the living room
 KN_IMAGE(phone_hand_home_close);   // 7.1 close-up of phone_hand_home (ArtIsNotBlownUpIntoPixels)
 KN_IMAGE(papik_face_home);   // 7.1 in the house: his face, warm daylight
 KN_IMAGE(papik_face_home_what);   // 7.1 «подержи это.» — «что?»: baffled
 KN_IMAGE(papik_face2);        // papik_face without the pale smear on his chin (wave w1 H#8)
+KN_IMAGE(papik_face2_day);    // the same frame in daylight (the Friday 14:20 thought)
 KN_IMAGE(papik_face_shout);   // IRL: «НЕ НАЗЫВАЙ МЕНЯ ТАК» on his face (wave w1 G#5)
 KN_IMAGE(papik_face_home_shout);   // 7.1 in the house: the same shout
 KN_IMAGE(papik_face_home_shout_vein);   // the shout with an anger mark (full-w8-I1 p3)

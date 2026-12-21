@@ -4,7 +4,8 @@
 //
 // Held from both sides:
 // - no bond can be above it: Ledger::add clamps papikBondToYara, and the ceiling is not above that clamp;
-// - ROUTE, a playthrough found by the search below, brings exactly it to the fight.
+// - ROUTE, a playthrough that brings exactly it to the fight (the 3x road of the balance tests since 2026-12-21; the search
+//   below finds one while random players reach the fight often enough),
 // Today the ceiling is the clamp itself (10): a warm Yara road from the workshop on fills the bond before the move.
 // KN_ALONE_SEARCH=<runs> runs the search (always passes; KN_ALONE_SEED=<n> another sample): random players, then «fans»
 // that take, at every choice, the option of the best playthrough so far, then a hill climb over single choices; it
@@ -16,6 +17,8 @@
 #include <kn/Director.h>
 #include <story/Entry.h>
 #include <story/events/Ch7.h>
+
+#include "../balance/GameBalanceRoutes.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -46,64 +49,24 @@ size_t clickerPick(const kn::Director& d) {
     return size_t(d.choiceStyle().clicker->sequel ? kn::clicks::Outcome::FIGHT_ON : kn::clicks::Outcome::WON);
 }
 
+/// A saved route of the balance tests as ROUTE wants it: without its fights and its race, which play() plays itself.
+std::vector<AString> withoutFights(const balance::Route& route) {
+    std::vector<AString> out;
+    for (const auto& option : route) {
+        if (!option.startsWith("⚔ ") && !option.startsWith("🏁 ")) out.push_back(option);
+    }
+    return out;
+}
+
 /// The options (not the clickers) of the playthrough that brings yaraBondMaxAtAlone to the fight, in order; every other
 /// choice takes its first option. Printed by the search (KN_ALONE_SEARCH): paste its output here when the story changes.
-const std::vector<AString> ROUTE = {
-    "«Может, Кира? Кинни? Кнопка?»",
-    "«Ну давай.»",
-    "«хаха, пубертат, иди у мамки своей сиську проси»",
-    "«ну… можно»",
-    "(промолчать)",
-    "«у тебя под локтем»",
-    "«у тебя хвост в варенье»",
-    "(«угу», и жевать дальше)",
-    "Учёба",
-    "Что я на самом деле чувствую",
-    "Пять карт",
-    "«Колесница»",
-    "На сегодня хватит раскладов",
-    "Кота",
-    "(не лезть, есть тост)",
-    "«тебе спать пора»",
-    "«отвечай, как хочешь сама»",
-    "(не писать Нике)",
-    "(не отвечать)",
-    "(взять щепоть муки, поставить ей точку на нос)",
-    "«бля. ну это пиздец. мама у тебя тоже»",
-    "«мужики тормоза. мой тоже»",
-    "Про «мой»: «написала мой. не стёрла»",
-    "«так уйди оттуда»",
-    "Остаться",
-    "(не заметить; вписать в список: «14. настоящая»)",
-    "Про Яру: «шлем, синий металлик, уши на трафарете»",
-    "Стереть боль заранее",
-    "(закрыть заметки)",
-    "Остаться: коснуться пальцем его руки",
-    "Отдать в руки",
-    "«А сама-то ела?»",
-    "«Да так, ерунда»",
-    "Не глядеть. Вести",
-    "«А кто тогда?»",
-    "«Ты не устала? Давай я сам, тебе ж тяжело»",
-    "Сбросить",
-    "ЧЕМОДАННЫЕ АНИМАТРОНИКИ",
-    "«Нет»",
-    "Про Яру: «бросила юрфак»",
-    "Ответить",
-    "«Kuni означает страна, провинция. а не от того, что ты нагуглил. иди делай уроки)»",
-    "«игра заебись»",
-    "Он сказал: «жаль не настоящая»",
-    "Он сказал: «…кунь?»",
-    "Он спросил, ела ли я",
-    "попробовать ещё раз",
-    "попробовать ещё раз",
-    "«в следующий раз спроси меня»",
-    "посмотреть в его дневник",
-    "«кошатина ты моя. всё нормально»",
-    "«ещё месяц»",
-    "«никто»",
-    "«не знаю пока, куда прыгать»",
-};
+/// Since nikaMoveTalk 8 (the owner, 2026-12-21) random players reach the fight about once in 5000, too rarely for that search
+/// from scratch: this is the 3x road of the balance tests (balance::ROUTE_THREE_NIGHTS, found by their search climbing from
+/// the author's own road; Yara 10 at the fight).
+const std::vector<AString> ROUTE = withoutFights(balance::ROUTE_THREE_NIGHTS);
+
+/// The home road to the same fight (no workshop: balance::ROUTE_ALONE_AT_HOME), for HomeIsHonestOnEveryRoute.
+const std::vector<AString> HOME_ROUTE = withoutFights(balance::ROUTE_ALONE_AT_HOME);
 
 /// What a playthrough brought to the fight with «одиночество»: the bond, or nothing if it never got there.
 struct Playthrough {
@@ -291,9 +254,8 @@ AString honest(const Playthrough& run) {
 }
 }   // namespace
 
-/// ROUTE (the warmest Yara road, through the workshop), the same route with «лень» let win (home: no workshop, so no
-/// Yara, no gym and no night; the rest of ROUTE taken where it is offered), both again reaching for the night with Yara,
-/// and random players.
+/// ROUTE (the warmest Yara road, through the workshop) and HOME_ROUTE (no workshop: no Yara, no gym and no night), both
+/// again reaching for the night with Yara, and random players.
 TEST(Alone, HomeIsHonestOnEveryRoute) {
     Observer observer;
     std::mt19937_64 rng(18);
@@ -311,27 +273,28 @@ TEST(Alone, HomeIsHonestOnEveryRoute) {
             ADD_FAILURE() << e << "; the route:" << route;
         }
     };
-    // the night with Yara on ROUTE: her gym, her at the party, «поедешь ко мне?» taken wherever they are offered
+    // the night with Yara: her gym, her at the party, «поедешь ко мне?» taken wherever they are offered
     const std::vector<AString> night = { "«давай. буду в семь»", "(позвать Яру)", "«…поедешь ко мне?»" };
-    for (const auto& [giveUp, prefer] : { std::pair { std::vector<AString> {}, std::vector<AString> {} },
-                                          std::pair { std::vector<AString> { "лень" }, std::vector<AString> {} },
-                                          std::pair { std::vector<AString> {}, night },
-                                          std::pair { std::vector<AString> { "лень" }, night } }) {
+    const auto playRoad = [&](const std::vector<AString>& route, const std::vector<AString>& prefer) {
         size_t next = 0;
-        check(play([&](const std::vector<AString>& options) -> size_t {
+        return play([&](const std::vector<AString>& options) -> size_t {
             for (const auto& p : prefer) {
                 if (const auto it = std::ranges::find(options, p); it != options.end()) return size_t(it - options.begin());
             }
-            // the next option of ROUTE that is offered here, skipping the ones this road never offers
-            for (size_t k = next; k < ROUTE.size(); ++k) {
-                if (const auto it = std::ranges::find(options, ROUTE[k]); it != options.end()) {
-                    next = k + 1;
+            // the next option of the route, in order
+            if (next < route.size()) {
+                if (const auto it = std::ranges::find(options, route[next]); it != options.end()) {
+                    ++next;
                     return size_t(it - options.begin());
                 }
             }
             return 0;
-        }, giveUp));
-    }
+        });
+    };
+    check(playRoad(ROUTE, {}));
+    check(playRoad(HOME_ROUTE, {}));
+    check(playRoad(ROUTE, night));
+    check(playRoad(HOME_ROUTE, night));
     for (int n = 0; n < 100; ++n) check(play([&](const std::vector<AString>& options) -> size_t { return rng() % options.size(); }));
     for (const auto& [road, count] : roads) std::cout << "«одиночество» " << road << ": " << count << " runs\n";
     EXPECT_GT(roads["home"], 0) << "no playthrough reached the home «одиночество»";

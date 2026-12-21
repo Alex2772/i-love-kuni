@@ -25,7 +25,7 @@ Scene<> epilogueJumpYara(const Ledger& L, const beforeparty::invitation::Result&
     KN_RECALLS(L, Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST, "«почти смылась»: the cat she painted on his wrist at the party");
     co_await yara(Say { .text = "почти смылась.", .at = Point { 0.25f, 0.2f }, .tailAt = Point { 0.05f, 0.275f } });
     co_await yara(Say { .text = "перерисую в субботу. приходи.", .at = Point { 0.225f, 0.4f }, .join = true, .width = 0.26f, .tailAt = Point { 0.2375f, 0.1875f } });
-    co_await papik(Say { .text = "приду.", .at = Point { 0.5f, 0.9f }, .tailAt = Point { 0.6375f, 0.8625f } });   // only his hand is drawn: the tail to it
+    co_await papik(Say { .text = "приду.", .at = Point { 0.32f, 0.9f }, .tailAt = Point { 0.55f, 0.78f } });   // only his hand is drawn: the tail to it   // left of «перерисую…»'s right edge: the passed zone (layout pass fx4)
     // the Saturday: her text, his answer from the keyboard
     panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::phone_hand, .focus = { 0.517f, 0.3735f }, .zoom = 1.4859f });
     screen(screens::invitation::messenger("Яра", { { "Яра", "ты где? маркер сохнет" }, mine("сайт тебе доверстаю. в следующую субботу, ок?"), { "Яра", "ок." } }));

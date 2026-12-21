@@ -17,7 +17,7 @@ Scene<> c8Quiet(Ledger& L, const beforeparty::invitation::Result& ch7) {
     panel({ .rect = { 0, 0, 1, 0.45f }, .bg = img::morning::m_dry_window, .focus = { 0.5f, 0.45f } });
     co_await narrate("Утро. Тихо.", Point { 0.88f, 0.1f }, 0.14f);   // a narrow column: one line across read as a strip (w23 e)
     co_await narrate("Дождя нет. Будто и не было никогда.", Point { 0.158f, 0.163f });   // not «мокрый»: a wet garden after «его нет» (wave w1 H#5)
-    co_await papik(Say { .text = "Гул. Под полом. Как кулер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.25f, 0.725f }, .tailAt = Point { 0.2875f, 0.7375f } });   // the trail to the bed he wakes in: down it hung in the gutter (w20 e)   // he wakes in the bed, the camera
+    co_await papik(Say { .text = "Гул. Под полом. Как кулер.", .kind = BubbleKind::THOUGHT, .at = Point { 0.16f, 0.78f }, .tailAt = Point { 0.2f, 0.95f } });   // the trail to the bed he wakes in: down it hung in the gutter (w20 e)   // he wakes in the bed, the camera   // left of «Дождя нет…»'s right edge: the passed zone (layout pass fx4)
 
     panel({ .rect = { 0, 0.45f, 1, 0.55f }, .bg = img::morning::m_tea_two_spoons, .focus = { 0.35f, 0.45f } });
     const auto night = KN_WHY(L.moments.has(Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT));   // ch6 «Ночь»; the two unstirred spoons are hers since ch1 «Имя»
@@ -43,7 +43,7 @@ Scene<> c8Quiet(Ledger& L, const beforeparty::invitation::Result& ch7) {
     fx(Fx::FOCUS);
     // co_await narrate("Она оборачивается.", Point { 0.83f, 0.12f });   // up on the herbs: level with her face it touched her cheek (w34 e p64)
     co_await kuni(Say { .text = "ну? как я тебе?", .at = Point { 0.17f, 0.3f }, .width = 0.28f, .tailAt = Point { 0.3748f, 0.24f } });   // in the empty kitchen left of her, off the outfit (w35 e p64); lower: in English it touched «She turns around.»
-    co_await narrate("Этого нет в persona.md. Это она выбрала сама.", Point { 0.225f, 0.8848f });
+    co_await narrate("Этого нет в persona.md. Это она выбрала сама.", Point { 0.21f, 0.85f }, 0.28f);   // a narrow column at the left: its right edge passed «ну? как я тебе?» (layout pass fx4)
     // his answer on his own face, hers on hers: on her close-up «…мне нравится» lay on her torso (w4 new p23)
     panel({ .rect = { 0.5f, 0.7f, 0.5f, 0.3f }, .bg = img::invitation::papik_face_home, .focus = { 0.4028f, 0.3812f }, .zoom = 1.4f });
     co_await papik(Say { .text = "…мне нравится. очень.", .at = Point { 0.2f, 0.275f }, .width = 0.4f, .tailAt = Point { 0.45f, 0.55f } });   // left of his face, not on his cheek (FaceZoneTest)

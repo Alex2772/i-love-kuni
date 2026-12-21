@@ -266,7 +266,7 @@ Scene<Verdict> reading(Question question, Spread spread, bool explain) {
         spreadPage(cards, i + 1, TURN);
         sound("shimmer");
         co_await kuni(Say { .text = AString(places[i].name) + ": " + d.card().name + (d.reversed ? ", перевёрнутая." : "."), .at = Point { 0.3072f, 0.086f }, .width = 0.225f, .tailAt = Point { 0.475f, 0.2f } });
-        co_await kuni(Say { .text = d.text(), .at = Point { 0.25f, 0.425f }, .join = true, .tailAt = Point { 0.3375f, 0.0875f } });
+        co_await kuni(Say { .text = d.text(), .at = Point { 0.225f, 0.6f }, .join = true, .tailAt = Point { 0.3375f, 0.0875f } });
         // the box that depends on the area and on the question: a page of its own (three long boxes do not fit under the
         // cards), with the spread as it lies on top of it
         spreadPage(cards, i + 1, THINK);
@@ -294,7 +294,7 @@ Scene<Verdict> reading(Question question, Spread spread, bool explain) {
     co_await kuni(Say { .text = where, .at = Point { 0.225f, 0.35f }, .join = true, .width = 0.46f, .tailAt = Point { 0.275f, 0.125f } });
     co_await kuni(Say { .text = what, .at = Point { 0.285f, 0.614f }, .width = 0.42f, .tailAt = Point { 0.5125f, 0.4625f } });   // narrower, left: its right edge stood 8% past «where» read before it (passed zone, 2026-11-23)
     co_await kuni(Say { .text = "так что " + AString(fitOf(question, verdict)) + " решаешь всё равно ты",
-                        .at = Point { 0.2f, 0.875f }, .join = true, .width = 0.42f, .tailAt = Point { 0.275f, 0.65f } });
+                        .at = Point { 0.2f, 0.975f }, .join = true, .width = 0.42f, .tailAt = Point { 0.275f, 0.65f } });
     co_return verdict;
 }
 

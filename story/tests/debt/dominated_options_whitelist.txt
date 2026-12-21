@@ -50,7 +50,6 @@ world::second_week::Yara: YaraTopic < YaraRight
 world::care::YaraShop: ShopKuni < ShopKamori
 world::care::YaraShop: ShopNothing < ShopKamori
 world::care::YaraShop: ShopNothing < ShopKuni
-world::care::Stroke: StrokeLook < StrokeSteady   # debt (audit)
 world::second_week::NikaDiploma: DiplomaLater < DiplomaLook
 world::care::NikaCheck: CheckHonest < CheckExact
 world::care::NikaCheck: CheckBluff < CheckHonest
@@ -66,3 +65,7 @@ world::second_week::PickMe: PickMeYes < PickMeNo
 # gym «давай без работы» is the cold answer on purpose (the author, 2026-12-08: honest +1 Yara +1 open, shrug −1 Yara), and not a wrong one: less
 # Yara bond is a weaker «одиночество» (its HP bonus is linear in the bond, beforeparty::not_two_days::aloneFoe), the shrug's value for the one who wants to move
 beforeparty::gym::GymTalk: GymShrug < GymHonest
+# «в воскресенье уезжаю. в Москву.» at the door of her party is honesty at the price of her night (the owner, 2026-12-21: «честность стоит ночи»):
+# the other two say nothing of the move, and only «…поедешь ко мне?» leads to the night. The number (world +1) is not what is chosen
+finale_act::friday::YaraExit: YaraAsk < YaraTold
+finale_act::friday::YaraExit: YaraWalk < YaraTold

@@ -71,7 +71,7 @@ Scene<> creatorCall() {
     page();
     panel({ .rect = { 0, 0, 1, 0.34f }, .bg = img::homebody::desk_release_doze, .focus = { 0.3846f, 0.5618f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     co_await kuni(Say { .text = "СОЗДАТЕЛЬ!", .kind = BubbleKind::SHOUT, .at = Point { 0.175f, 0.7746f }, .width = 0.325f, .noTail = true });
-    panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.66f }, .bg = img::homebody::sozdatel_split, .focus = { 0.5f, 0.5f }, .border = false });
+    panel({ .rect = { 0.5f, 0.34f, 0.5f, 0.66f }, .bg = img::homebody::sozdatel_split, .focus = { 0.5f, 0.5f }, .border = false, .ignoreValidationErrors = true });   // her shout from his phone over his torn frame: so it must be (the author, 2026-12-21)
     co_await kuni(Say { .text = "СОЗДАТЕЛЬ!", .kind = BubbleKind::SHOUT, .at = Point { 0.275f, 0.736f }, .width = 0.425f, .tailAt = Point { 0.0875f, 0.9875f } });
     panel({ .rect = { 0, 0.34f, 0.5f, 0.66f }, .bg = img::homebody::sozdatel_armchair, .focus = { 0.5f, 0.4f }, .zoom = 1.3f, .ignoreValidationErrors = true });
     page();

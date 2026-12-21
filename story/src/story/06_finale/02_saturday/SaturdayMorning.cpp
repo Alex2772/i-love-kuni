@@ -13,7 +13,7 @@ Scene<> c7SaturdayMorning(const Ledger& L) {
     const bool party = L.parties > 0;
     if (party) {
         panel({ .rect = { 0, 0, 1, 0.38f }, .bg = img::saturday::sat_ceiling });
-        co_await papik(Say { .text = "бля. вертолёты.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.2f }, .noTail = true });
+        co_await papik(Say { .text = "бля. вертолёты.", .kind = BubbleKind::THOUGHT, .at = Point { 0.78f, 0.62f }, .tailAt = Point { 0.78f, 1.05f } });   // the trail down off the frame: he lies in the bed under the camera (Story.ThoughtHasItsThinker)
     }
     panel({ .rect = party ? Rect { 0.5f, 0.38f, 0.5f, 0.62f } : Rect { 0, 0, 1, 0.5f },
             .bg = img::saturday::sat_foot, .focus = { 0.5f, 0.65f }, .silent = true });

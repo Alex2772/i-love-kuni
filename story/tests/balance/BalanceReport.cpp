@@ -55,6 +55,7 @@ details { margin: 6px 0; }
 summary { cursor: pointer; color: var(--s1); }
 ol.choices { columns: 2; column-gap: 28px; font-size: 13px; margin: 6px 0; }
 ol.choices li.fight { font-weight: 600; }
+          ol.choices .delta { color: #92928c; font-weight: 400; }
 .verdict-bad { color: var(--bad); font-weight: 600; }
 .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 4px 0; }
 .funnel td.bar { width: 340px; }
@@ -286,9 +287,17 @@ std::set<uint32_t> textsOf(const Playthrough& p) {
 }
 
 Html choiceList(const Playthrough& p) {
+    // what each button gave: the ledger from this choice to the next (the last one: to the end), kept by replays
+    const bool withChanges = p.ledgerAtChoice.size() == p.choices.size() + 1;
     Html list = "<ol class=choices>";
-    for (const auto& c : p.choices) {
-        list += "<li{}>{}</li>"_format(c.fight ? " class=fight" : "", escape(choiceText(c.text)));
+    for (size_t i = 0; i < p.choices.size(); ++i) {
+        const auto& c = p.choices[i];
+        AString changes;
+        if (withChanges) {
+            for (const auto& change : ledgerChanges(p.ledgerAtChoice[i], p.ledgerAtChoice[i + 1])) changes += (changes.empty() ? "" : " · ") + change;
+        }
+        list += "<li{}>{}{}</li>"_format(c.fight ? " class=fight" : "", escape(choiceText(c.text)),
+                                         changes.empty() ? AString() : " <span class=delta>· " + escape(changes) + "</span>");
     }
     return list + "</ol>";
 }
@@ -333,7 +342,7 @@ Html distinctiveTable(const AVector<Distinctive>& choices) {
 // ---------------------------------------------------------------------------------------------------------------------
 // The head of the report and the file
 
-/// The endings of the samples side by side (each sample a series: «10 кликов/с», «50 кликов/с»).
+/// The endings of the samples side by side (each sample a series: «10 кликов/с», «70 кликов/с»).
 Html endings(const AVector<std::reference_wrapper<const Sample>>& samples) {
     AVector<AString> series;
     std::map<AString, AVector<double>> shares;
@@ -635,7 +644,15 @@ Html route(AStringView title, const Replay& replay) {
     html += "<p class=about>{}: концовка {}; ночи: {}; её свой образ в «Утре»: {}; {} сохранённых шагов маршрута, {} выборов всего.</p>"_format(
         paceLabel(p.clickerCps), escape(p.ending), nights.empty() ? AString("нет") : nights, p.has(story::Moment::KUNI_SHOWED_HER_OWN_LOOK) ? "да" : "нет",
         replay.route.size(), p.choices.size());
-    return html + "<details><summary>Все выборы маршрута</summary>" + choiceList(p) + "</details>";
+    html += "<details><summary>Все выборы маршрута</summary>" + choiceList(p) + "</details>";
+    if (!p.checks.empty()) {   // the thresholds the road met, with what it had: the margins
+        Html checks = "<ol class=choices>";
+        for (const auto& c : p.checks) {
+            checks += "<li{}>{}: {} = {} — {}</li>"_format(c.pass ? "" : " class=verdict-bad", escape(c.threshold), escape(c.bond), c.value, c.pass ? "пройден" : "не пройден");
+        }
+        html += "<details><summary>Пороги на маршруте</summary>" + checks + "</ol></details>";
+    }
+    return html;
 }
 
 Html broken(const Sample& sample) {
@@ -653,5 +670,11 @@ Html broken(const Sample& sample) {
 }
 
 Html note(AStringView text) { return "<p class=about>{}</p>"_format(escape(text)); }
+
+Html buttons(AStringView title, AStringView about, std::span<const AString> texts) {
+    Html list = "<ol class=choices>";
+    for (const auto& text : texts) list += "<li>{}</li>"_format(escape(text));
+    return "<h3>{}</h3><p class=about>{}</p>"_format(escape(title), escape(about)) + list + "</ol>";
+}
 
 }   // namespace balance::report

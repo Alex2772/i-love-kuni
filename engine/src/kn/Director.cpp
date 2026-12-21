@@ -748,6 +748,10 @@ void Director::invariantBroken(AString what) {
 }
 
 bool Director::unlocked(const AString& id) {
+    return recordedCondition(id, mUnlockedSource && mUnlockedSource(id));
+}
+
+bool Director::recordedCondition(const AString& id, bool value) {
     const AString text = "🔓" + id;
     // replaying a save: the answer it got then (the extra may have been opened since, the path must not change)
     if (mReplay && mReplayChoice < mReplay->choices.size()) {
@@ -758,7 +762,6 @@ bool Director::unlocked(const AString& id) {
             return rec.index == 1;
         }
     }
-    const bool value = mUnlockedSource && mUnlockedSource(id);
     mChoices.push_back({ .index = value ? 1u : 0u, .text = text });
     return value;
 }

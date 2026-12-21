@@ -2314,6 +2314,15 @@ After the cabinet: pink ends (Moment::KUNI_KEPT_PINK_HAIR).
 - screen: 0.375 0.115 0.26 0.71 -12
 - hair: hidden
 
+### k_alone_phone_chat_close
+Крупный план `k_alone_phone_chat` для 05_beforeparty/05_one_shirt/MoscowVisit.cpp:429: zoom общего плана был мозаикой (story/tests/art/ArtDensityTest.cpp).
+- gen: closeup k_alone_phone_chat 0.2373 0.2632 0.4805 0.4011
+- time: day
+- world: house
+- hair: hidden
+- screen: 0.2866 -0.3695 0.5412 1.7703 -12
+- prompt: the same as the first image.
+
 ### k_alone_smile
 7.8б Куня одна, второй день: прижимает телефон к груди, тёплый свет (автор 2026-12-04, раскадровка «Поездка к Нике»).
 - purpose: «Тела нет, а след есть.~»

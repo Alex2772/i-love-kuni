@@ -202,8 +202,7 @@ struct Fog {
 
 /// The optional glossy reward art of a full-page card. Paths are pack-relative stems.
 struct DepthCardArt {
-    AString resource;   // colour, _depth and _normal
-    AString fallback;   // public illustration when the extra pack is absent
+    AString resource;   // colour, .depth and .normal
 };
 
 struct Panel {

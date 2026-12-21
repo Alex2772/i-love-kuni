@@ -126,7 +126,7 @@
   `NameWrite`/`NameLeave`, каждая запись — `names = 1`. Если после записи `count ≥ banNameCount (13)` —
   `pseudoBan()`. Проверка только здесь, т. е. только в интерлюдиях. Интерлюдия зовёт её не больше раза.
 - **Пороги.** Все в `Thresholds`: гейты глав (`stayBlockedDaughter 6`, `serveMaxSelf −3`, `thanksSelf 3`,
-  `yaraCall 3`, `yaraInvite 4`, `yaraGoesHome 6`, `nikaVisit 3`, `nikaMoveTalk 5`, `kuniWarm 6`, `meiInvest 4`, `irinaQuitWorld 5`,
+  `yaraCall 3`, `yaraInvite 4`, `yaraGoesHome 6`, `nikaVisit 3`, `nikaMoveTalk 8`, `kuniWarm 6`, `meiInvest 4`, `irinaQuitWorld 5`,
   `witnessWorld 4`, `seeBlockedDaughter 7`…) и концовки (`pawKuni 7`,
   `pawDaughterMax 4`, `pawSelf 3` (пятница 🐾 и 🪂 — поступки, не пороги),
   `onePercentHugKuni 5`, `babyCare 5`). `ThresholdsTest` проверяет, что 🐾 достижим без идеальной игры, 💀 — через

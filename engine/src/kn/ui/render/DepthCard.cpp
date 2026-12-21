@@ -6,6 +6,7 @@
 #include <AUI/GL/State.h>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <cmath>
 #include <ranges>
 
 #if AUI_PLATFORM_EMSCRIPTEN
@@ -124,7 +125,7 @@ void main() {
 
 std::array<AString, DepthCard::TEXTURE_COUNT> DepthCard::keys(AStringView stem) {
     auto key = ImageCache::resourceKey(stem);
-    return { key, key + "_depth", key + "_normal" };
+    return { key, key + ".depth", key + ".normal" };
 }
 
 DepthCard::DepthCard() {
@@ -362,38 +363,72 @@ void GameView::depthCardInput(bool enabled) {
     mCardHasMotion = false;
 #if AUI_PLATFORM_EMSCRIPTEN
     kn_card_motion(enabled, kn::lang() == kn::Lang::RU);
+#endif
     if (mCardMotion) mCardMotion->stop();
     if (!enabled) return;
+    mCardIdleSince = Clock::now();
+    mCardPointerAt.reset();
     if (!mCardMotion) {
         mCardMotion = _new<ATimer>(33ms);
         connect(mCardMotion->fired, this, [this] {
-            const bool visible = kn::ui::DepthCard::isPage(mCurrent.page) && !mInputLocked && !mEdit.on;
-            mCardHasMotion = kn_card_motion_poll(visible);
-            if (!visible || !mCardHasMotion) return;
-            const auto tilt = -glm::vec2 { kn_card_motion_axis(0), kn_card_motion_axis(1) };
-            const bool wasFixed = std::exchange(mCurrent.cardFixedFrame, true);
-            if (wasFixed && glm::distance(tilt, mCurrent.cardTilt) < 0.003f) return;
-            mCurrent.cardTilt = tilt;
+            const bool visible = kn::ui::DepthCard::isPage(mCurrent.page) && !mInputLocked;
+#if AUI_PLATFORM_EMSCRIPTEN
+            const bool hadMotion = mCardHasMotion;
+            mCardHasMotion = kn_card_motion_poll(visible && !mEdit.on);
+            if (visible && mCardHasMotion && !mEdit.on) {
+                const auto tilt = -glm::vec2 { kn_card_motion_axis(0), kn_card_motion_axis(1) };
+                const bool wasFixed = std::exchange(mCurrent.cardFixedFrame, true);
+                mCardPointerAt.reset();
+                if (wasFixed && glm::distance(tilt, mCurrent.cardTilt) < 0.003f) return;
+                mCurrent.cardTilt = tilt;
+                redraw();
+                return;
+            }
+            if (hadMotion && !mCardHasMotion) {
+                mCardPointerAt = Clock::now();
+                mCardPointerTilt = mCurrent.cardTilt;
+            }
+#endif
+            if (!visible) return;
+            const auto now = Clock::now();
+            if (mCardPointerAt) {
+                const auto elapsed = now - *mCardPointerAt;
+                if (elapsed < 2500ms) return;
+                if (elapsed < 3500ms) {
+                    const float fade = std::chrono::duration<float>(elapsed - 2500ms).count();
+                    mCurrent.cardTilt = mCardPointerTilt * (1.f - fade);
+                    redraw();
+                    return;
+                }
+                mCardPointerAt.reset();
+                mCardIdleSince = now;
+            }
+            const float t = std::chrono::duration<float>(now - mCardIdleSince).count();
+            const float fade = glm::min(t, 1.f);
+            mCurrent.cardFixedFrame = false;
+            mCurrent.cardTilt = fade * glm::vec2 { 0.38f * std::sin(t * 0.55f), 0.24f * std::sin(t * 0.39f) };
             redraw();
         });
     }
     mCardMotion->start();
-#endif
 }
 
 void GameView::tiltDepthCard(glm::vec2 pos, bool touch) {
-    if (mEdit.on || mInputLocked || !kn::ui::DepthCard::isPage(mCurrent.page) || mCardHasMotion) return;
+    if (mInputLocked || !kn::ui::DepthCard::isPage(mCurrent.page) || mCardHasMotion) return;
     const auto page = pageRect();
     if (page.size.x <= 0 || page.size.y <= 0) return;
     mCurrent.cardFixedFrame = touch;
     mCurrent.cardTilt = glm::clamp((pos - page.pos) / page.size * 2.f - 1.f, glm::vec2(-1), glm::vec2(1));
+    mCardPointerTilt = mCurrent.cardTilt;
+    mCardPointerAt = Clock::now();
     redraw();
 }
 
 void GameView::onMouseLeave() {
     AView::onMouseLeave();
     if (!kn::ui::DepthCard::isPage(mCurrent.page) || mCardHasMotion) return;
-    mCurrent.cardTilt = {};
+    mCardPointerTilt = mCurrent.cardTilt;
+    mCardPointerAt = Clock::now() - 2500ms;
     redraw();
 }
 
@@ -402,24 +437,13 @@ void GameView::drawDepthCard(PageState& state, IRenderer& render, const Rect& pa
     const auto& panel = state.page.panels.front();
     const auto& art = *panel.depthCard;
     auto keys = kn::ui::DepthCard::keys(art.resource);
-    auto fallback = kn::ui::DepthCard::fallbackKey(art);
     std::set<AString> requested(keys.begin(), keys.end());
-    requested.insert(fallback);
     mImages.request(requested);
     kn::ui::DepthCard::Images images;
     for (auto i : std::views::iota(size_t(0), keys.size())) {
         if (const auto* entry = mImages.peek(keys[i])) images[i] = entry->image;
     }
-    if (!images.front()) {
-        // The extra pack is optional. Its public illustration still makes a card.
-        images.fill(nullptr);
-        if (const auto* entry = mImages.peek(fallback)) {
-            images.front() = entry->image;
-        }
-    }
-    const auto colorKey = mImages.peek(keys.front()) ? keys.front() : fallback;
-    if (!images.front() && !mCardGpuFailed) return;
-    const auto* entry = mImages.peek(colorKey);
+    const auto* entry = mImages.peek(keys.front());
     if (!entry) return;
     const glm::vec2 imageSize = entry->size;
     const float scale = std::min(page.size.x * 0.81f / imageSize.x, page.size.y * 0.81f / imageSize.y);
@@ -435,7 +459,7 @@ void GameView::drawDepthCard(PageState& state, IRenderer& render, const Rect& pa
             mCardGpuFailed = true;
         }
     }
-    if (auto* texture = mImages.get(colorKey, render)) {
+    if (auto* texture = mImages.get(keys.front(), render)) {
         render.rectangle(ATexturedBrush { .texture = texture->texture, .imageRendering = ImageRendering::SMOOTH },
                          center - size * 0.5f, size);
     }

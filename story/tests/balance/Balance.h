@@ -30,11 +30,14 @@ namespace balance {
 inline constexpr double HUMAN_CPS = story::beforeparty::not_two_days::ALONE_HONEST_CPS;
 inline constexpr double AUTOCLICKER_CPS = story::beforeparty::not_two_days::ALONE_CHEAT_CPS;
 
-/// The intimate scenes of the romanceable girls, as the player sees them (a panel of the scene on a page).
+/// The nights with the romanceable girls as the story itself keeps them, by its rule of the XXX achievement
+/// (99_endings/jump_nika/EpilogueJumpNika.cpp qualifiesForXXX): Kuni's and Yara's are moments of the ledger, raised where the
+/// night begins; Nika's is the first panel of her night in the epilogue. What the player was shown of it is apart
+/// (Playthrough::sawScene).
 enum class Night {
     KUNI,   // chapter 10 «Ночь»: she comes to his door herself (04_crisis/01_crisis/Night.cpp, nightOpens)
-    YARA,   // the Friday: «…поедешь ко мне?» — «поеду» (06_finale/01_friday/YaraNight.cpp)
-    NIKA,   // 🪂 Ника: the first night in Moscow (99_endings/jump_nika/EpilogueJumpNika.cpp), the ticket or the 💀 exit
+    YARA,   // the Friday: «…поедешь ко мне?» — «поеду» (06_finale/01_friday/PartyYara.cpp, YaraHome)
+    NIKA,   // 🪂 Ника: the first night in Moscow (99_endings/jump_nika/EpilogueJumpNika.cpp)
 };
 
 /// A threshold of story::Thresholds as the editor names it under a page («Thresholds::yaraInvite»). Made by KN_THRESHOLD, so
@@ -48,6 +51,7 @@ struct Threshold {
 /// The clickers by the name on their screen (`.name` of kn::clicker in the story): the story gives them no other id.
 namespace foe {
 inline constexpr AStringView ALONE = "одиночество";   // 05_beforeparty/10_not_two_days/MoscowRelocation.cpp
+inline constexpr AStringView MOVE = "страх переезда"; // 06_finale/02_saturday/MoveFight.cpp, before «одиночество»
 }
 
 /// The chapter card the search measures her self at (Playthrough::bondsAt).
@@ -102,16 +106,19 @@ struct Playthrough {
     AString ending;                       // kn::endingKey («BAD:DELta»), or «(меню)», «(конец без карточки)», «(сломано)»
     AOptional<story::EndingId> endingId;
     story::Ledger ledger;                 // the story's own ledger (`Ledger L` of story::start()) as the last event left it
-    story::Flags<Night> nights;
+    story::Flags<Night> nights;       // the story's fact of each night (the rule of the XXX achievement)
+    story::Flags<Night> nightScenes;  // a panel of the night's scene was on a page: what the player was shown
     AVector<AString> achievements;        // kn::Achievement::id, in the order given
     AVector<Check> checks;
     AVector<Fight> fights;
     AVector<Taken> choices;               // at every choice of 2+ options and every fight
+    AVector<story::Ledger> ledgerAtChoice; // the main ledger as each choice met it, then as the story ended (replays only): what each button changed
     AVector<ChapterCard> chapters;        // in the order met
     AOptional<AString> broken;            // the story threw (a broken invariant, KN_RECALLS): what it said; the play ends there
     AOptional<story::Ledger> atNightDoor; // the ledger at the last page of the hug (ch6Hug), where nightOpens decides her night
 
     [[nodiscard]] bool saw(Night night) const { return nights.has(night); }
+    [[nodiscard]] bool sawScene(Night night) const { return nightScenes.has(night); }
     [[nodiscard]] bool has(story::Moment moment) const { return ledger.moments.has(moment); }
     [[nodiscard]] bool gave(const kn::Achievement& a) const;
     [[nodiscard]] bool endedIn(story::EndingId id) const { return endingId == id; }
@@ -128,12 +135,20 @@ struct Playthrough {
 /// The text of a choice taken, by its id in Playthrough::choices.
 const AString& choiceText(uint32_t id);
 
+/// What changed in the ledger from `before` to `after`, one entry per bond that moved («Яра +2»), then the flirts and the
+/// strength: what a button gave (Playthrough::ledgerAtChoice).
+AVector<AString> ledgerChanges(const story::Ledger& before, const story::Ledger& after);
+
 /// A question about a playthrough: what `measure` counts, what the search climbs to.
 using Predicate = std::function<bool(const Playthrough&)>;
 
 /// The words predicates are said in: `measure({ .outcome = saw(Night::KUNI), .among = has(Moment::KUNI_KEPT_PINK_HAIR) })`.
 inline Predicate saw(Night night) {
     return [night](const Playthrough& p) { return p.saw(night); };
+}
+/// A panel of the night's scene was shown (the night's fact and its scene are apart: Playthrough::nightScenes).
+inline Predicate sawScene(Night night) {
+    return [night](const Playthrough& p) { return p.sawScene(night); };
 }
 inline Predicate has(story::Moment moment) {
     return [moment](const Playthrough& p) { return p.has(moment); };
@@ -185,7 +200,8 @@ struct Replay {
     Playthrough playthrough;
     AOptional<AString> diverged;   // the route's next option was never offered, or a fight it wins can't be beaten at this pace
 };
-Replay replay(const Route& route, double clickerCps = HUMAN_CPS);
+/// `draws`: the dice a save kept (kn::Director::roll: «🎴n» lines), in order — a saved play draws what it drew then.
+Replay replay(const Route& route, double clickerCps = HUMAN_CPS, std::span<const uint32_t> draws = {});
 
 /// N uniform random playthroughs at one pace (seeds 1..N), played once per process on KN_TEST_THREADS threads and shared
 /// by every test that asks. N is KN_BALANCE_N (default DEFAULT_N: a Debug run of the suite in a minute and a half).

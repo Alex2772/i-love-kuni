@@ -70,12 +70,15 @@ Scene<finale_act::friday::Balcony> c7Balcony(Ledger& L, bool nikaCall) {
                           .width = 0.33f, .tailAt = Point { 0.5f, 0.3625f } });
 
     page();
-    panel({ .rect = { 0, 0, 1, 0.52f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.45f, 0.39f }, .zoom = 1.12f });
-    co_await barsuk(Say { .text = "жена — это не значит, что ты всё.", .at = Point { 0.53f, 0.16f },
-                          .width = 0.32f, .tailAt = Point { 0.3875f, 0.325f } });
-    co_await barsuk(Say { .text = "ну ты понял.", .at = Point { 0.5f, 0.45f }, .join = true,
-                          .width = 0.24f, .tailAt = Point { 0.53f, 0.16f } });
-    co_await papik(Say { .text = "понял.", .at = Point { 0.4565f, 0.8f }, .tailAt = Point { 0.5625f, 0.725f } });
+    // the peak of the talk, a close-up of each (the wide two-shot was on this page and the two before it:
+    // Story.NoFrameIsStuckForThreePages): his words on his face right, the answer on his own frame left
+    panel({ .rect = { 0.5f, 0, 0.5f, 0.52f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.33f, 0.36f }, .zoom = 1.9f });
+    co_await barsuk(Say { .text = "жена — это не значит, что ты всё.", .at = Point { 0.55f, 0.12f },
+                          .width = 0.7f, .tailAt = Point { 0.45f, 0.36f } });
+    co_await barsuk(Say { .text = "ну ты понял.", .at = Point { 0.23f, 0.8881f }, .join = true,
+                          .width = 0.4f, .tailAt = Point { 0.2875f, 0.7625f } });
+    panel({ .rect = { 0, 0, 0.5f, 0.52f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.63f, 0.3f }, .zoom = 1.9f });
+    co_await papik(Say { .text = "понял.", .at = Point { 0.3f, 0.62f }, .tailAt = Point { 0.4875f, 0.5125f } });
 
     panel({ .rect = { 0.5f, 0.52f, 0.5f, 0.48f }, .bg = img::friday::balcony_barsuk_irl_onecig, .focus = { 0.66f, 0.32f }, .zoom = 1.7f });
     co_await papik(Say { .text = "ты всё равно остаёшься моим лучшим другом", .at = Point { 0.3f, 0.78f },

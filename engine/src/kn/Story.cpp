@@ -1,6 +1,7 @@
 #include "Story.h"
 #include "Lang.h"
 #include "Director.h"
+#include "Resources.h"
 #include "edit/Callers.h"
 #include <AUI/Logging/ALogger.h>
 
@@ -304,6 +305,8 @@ void unlock(AStringView id) { Director::current().unlock(AString(id)); }
 void doom() { Director::current().doom(); }
 void invariantBroken(AString what) { Director::current().invariantBroken(std::move(what)); }
 bool unlocked(AStringView id) { return Director::current().unlocked(AString(id)); }
+
+bool nudityEnabled() { return Director::current().recordedCondition("settings_nudity", res::extrasEnabled()); }
 
 namespace detail {
 void suspendChoice(std::vector<AString> options, std::vector<AString> crossedOut, ChoiceStyle style,

@@ -47,6 +47,7 @@ Scene<> ch6Sleepless(Ledger& L) {
 
 KN_SANDBOX(ch6_sleepless) {
     auto L = story::ch6SandboxLedger();
+    L.apply(story::memory::cabinet::HairKeep {});   // nightOpens: the night exists only with the pink ends she kept
     L.bonds.papikBondToKuni = std::max(L.bonds.papikBondToKuni, story::Thresholds::nightBond);   // nightOpens
     co_await story::ch6Sleepless(L);
 }

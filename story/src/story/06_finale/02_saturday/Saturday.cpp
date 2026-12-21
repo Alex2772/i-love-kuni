@@ -140,12 +140,14 @@ Scene<> barsukLearns(bool withYara) {
 /// He tells Yara too, and they part calmly (the owner, 2026-12-14: «пускай говорит и пускай они как бы спокойно
 /// расходятся»). After her night she left in the morning, the helmet will not paint itself; the cat of her balcony she
 /// asks him to keep till Moscow. Her words, plain, as on the balcony of the party.
-Scene<> yaraParting(bool herNight, bool cat) {
+Scene<> yaraParting(bool herNight, bool cat, bool told) {
     std::vector<Notification> chat;
     if (herNight) chat.push_back({ "Яра", "ушла. спал как убитый. я в гараже" });
     const auto first = chat.size();
-    chat.push_back(mine("я уезжаю. завтра. в москву."));
-    chat.push_back({ "Яра", "ок. спасибо, что сам сказал" });   // no «та, из Москвы?»: Yara knows nothing of Nika (the owner, 2026-12-14)
+    // told at the party (YaraTold): she knows, he only names the ticket; «спасибо, что сам сказал» is for this message on every other road.
+    // No «та, из Москвы?» either way: Yara knows nothing of Nika (the owner, 2026-12-14)
+    chat.push_back(mine(told ? "билет взял. на завтра." : "я уезжаю. завтра. в москву."));
+    chat.push_back({ "Яра", told ? "ну всё. удачи там" : "ок. спасибо, что сам сказал" });
     if (cat) {
         chat.push_back({ "Яра", "кошку не смывай специально" });
         chat.push_back(mine("не сотру."));
@@ -172,8 +174,8 @@ Scene<> yaraParting(bool herNight, bool cat) {
 Scene<beforeparty::not_two_days::Move> c7Saturday(Ledger& L, beforeparty::invitation::Result& r) {
     music("nika_call");
     page(Transition::FADE);   // the day after the party: night
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand, .focus = { 0.5167f, 0.281f }, .zoom = 2.4375f });
-    screen(screens::invitation::phone("21:12", { { "Ника", "ну что, приедешь?" } })); screenArea({ 0.42f, 0.217f, 0.172f, 0.521f });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::invitation::phone_hand_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });
+    screen(screens::invitation::phone("21:12", { { "Ника", "ну что, приедешь?" } })); screenArea({ 0.305f, 0.295f, 0.390f, 1.215f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
     panel({ .rect = { 0, 0.42f, 1, 0.58f }, .bg = img::not_two_days::papik_bed_phone_irl, .focus = { 0.5f, 0.45f } });
@@ -203,7 +205,7 @@ Scene<beforeparty::not_two_days::Move> c7Saturday(Ledger& L, beforeparty::invita
     co_await tellKuniMove(L);
     co_await barsukLearns(r.yaraHome);
     r.barsuk = finale_act::friday::Barsuk::FAREWELL;   // he knows: by messenger, the day after the party
-    KN_IF(r.yaraCame) co_await yaraParting(r.yaraHome, L.moments.has(Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST));
+    KN_IF(r.yaraCame) co_await yaraParting(r.yaraHome, L.moments.has(Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST), r.toldYaraOfTheMove());
 
     page();
     panel({ .rect = { 0, 0, 1, 1 }, .bg = img::not_two_days::papik_bed_phone_irl, .focus = { 0.5f, 0.45f } });
@@ -229,6 +231,14 @@ KN_SANDBOX(c7_saturday_yara) {
     L.moments.add(story::Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST);
     story::beforeparty::invitation::Result r { .move = story::beforeparty::not_two_days::Move::WAITING, .friday = story::finale_act::friday::FridayYara {},
                                               .yaraCame = true, .yaraHome = true };
+    co_await story::c7Saturday(L, r);
+}
+
+/// Yara at the party, and he told her there (YaraTold): on the Saturday he only names the ticket.
+KN_SANDBOX(c7_saturday_yara_told) {
+    story::Ledger L;
+    story::beforeparty::invitation::Result r { .move = story::beforeparty::not_two_days::Move::WAITING, .friday = story::finale_act::friday::FridayYara {}, .yaraCame = true,
+                                              .yaraExit = story::finale_act::friday::YaraTold {} };
     co_await story::c7Saturday(L, r);
 }
 

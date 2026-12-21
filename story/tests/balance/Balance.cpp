@@ -76,6 +76,9 @@ constexpr std::array<std::pair<std::string_view, int Bonds::*>, 8> BONDS { {
     { "papikOpenToWorld", &Bonds::papikOpenToWorld },
 } };
 
+/// The same bonds as the report names them (ledgerChanges), in the order of BONDS.
+constexpr std::array<AStringView, 8> BOND_NAMES { "Куни", "«дочка»", "её «я»", "Ника", "Яра", "Мэй", "забота о себе", "мир" };
+
 constexpr std::string_view bondName(int Bonds::*bond) {
     const auto it = std::ranges::find(BONDS, bond, &std::pair<std::string_view, int Bonds::*>::second);
     return it == BONDS.end() ? std::string_view {} : it->first;
@@ -106,6 +109,13 @@ constexpr std::array QUIET_CHECKS {
     QuietCheck { .threshold = KN_THRESHOLD(nikaVisit), .origin = "05_one_shirt/Nika.cpp", .bond = &Bonds::papikBondToNika },          // c7NikaVisit
     QuietCheck { .threshold = KN_THRESHOLD(yaraCall), .origin = "03_yara_garage/YaraGarage.cpp", .bond = &Bonds::papikBondToYara },   // c7YaraGarage
 };
+
+/// The nights as the story keeps them: moments of the ledger, raised where each night begins, and the story's rule of the
+/// XXX achievement (99_endings/jump_nika/EpilogueJumpNika.cpp qualifiesForXXX).
+constexpr std::array<std::pair<Night, story::Moment>, 2> NIGHT_MOMENTS { {
+    { Night::KUNI, story::Moment::KUNI_CAME_TO_PAPIKS_DOOR_AT_NIGHT },   // ch6Night, 04_crisis/01_crisis/Night.cpp
+    { Night::YARA, story::Moment::PAPIK_AND_YARA_WENT_HOME },            // her «поеду», 06_finale/01_friday/PartyYara.cpp
+} };
 
 bool isQuiet(std::string_view threshold) {
     return std::ranges::any_of(QUIET_CHECKS, [&](const QuietCheck& q) { return q.threshold.name == AStringView(threshold); });
@@ -193,15 +203,26 @@ struct Recorder {
         }
     }
 
-    void nights(const kn::Page& page) {
+    /// The nights by the story's own facts: its moments (NIGHT_MOMENTS).
+    void nights(const story::Ledger& L) {
+        for (const auto& [night, moment] : NIGHT_MOMENTS) {
+            if (L.moments.has(moment)) out.nights.add(night);
+        }
+    }
+
+    /// What the player was shown of each night: the first panel of its scene; Nika's night is her scene, it has no moment of
+    /// its own.
+    void nightScenes(const kn::Page& page) {
         static const std::array<std::pair<Night, AStringView>, 3> NIGHT_ART { {
-            { Night::KUNI, story::img::crisis::night_hand.id },
-            { Night::YARA, story::img::friday::yn_pov_kiss.id },
-            { Night::NIKA, story::img::jump_nika::e_nika_dark_loom.id },   // she is over him in the dark: the night has begun
+            { Night::KUNI, story::img::crisis::night_door_close.id },     // she in the doorway of his bedroom, knees up
+            { Night::YARA, story::img::friday::yn_door.id },               // his door, the phone face down: all her night shows (the owner, 2026-12-21)
+            { Night::NIKA, story::img::jump_nika::e_nika_dark_loom.id },  // she is over him in the dark: the night has begun
         } };
         for (const auto& panel : page.panels) {
             for (const auto& [night, id] : NIGHT_ART) {
-                if (panel.bg.startsWith(id)) out.nights.add(night);
+                if (!panel.bg.startsWith(id)) continue;
+                out.nightScenes.add(night);
+                if (night == Night::NIKA) out.nights.add(night);
             }
         }
     }
@@ -224,7 +245,8 @@ struct Recorder {
         for (const auto& a : r.achievements) out.achievements.emplace_back(a.id);
         checks(page, last);
         quietChecks(page);
-        nights(page);
+        nights(out.ledger);
+        nightScenes(page);
         nightDoor(page);
         chapterCard(page);
     }
@@ -328,17 +350,24 @@ uint32_t decide(Playthrough& p, Choice choice, const Chooser& choose) {
     return options[i].index;
 }
 
-Playthrough playOne(double cps, const Chooser& choose) {
+Playthrough playOn(double cps, const Chooser& choose, bool ledgerAtChoices, std::span<const uint32_t> draws) {
     Playthrough p { .clickerCps = cps };
     Recorder recorder { .out = p };
     RecordingGuard guard(recorder);
     kn::Director d;
+    size_t draw = 0;
+    if (!draws.empty()) d.setDrawSource([&](uint32_t) { return draw < draws.size() ? draws[draw++] : 0; });   // the dice a save kept
     try {
         for (auto r = d.start(story::start);;) {
             recorder.step(r, d.page());
             switch (r.wait) {
                 case kn::Wait::CLICK: r = d.advance(); continue;
-                case kn::Wait::CHOICE: r = d.choose(decide(p, choiceAt(d, cps, recorder.last.bonds.papikBondToYara), choose)); continue;
+                case kn::Wait::CHOICE: {
+                    auto choice = choiceAt(d, cps, recorder.last.bonds.papikBondToYara);
+                    if (ledgerAtChoices && (choice.options.size() >= 2 || choice.fight)) p.ledgerAtChoice.push_back(p.ledger);   // as the choice meets it
+                    r = d.choose(decide(p, std::move(choice), choose));
+                    continue;
+                }
                 case kn::Wait::ENDING:
                     p.ending = kn::endingKey(d.ending());
                     p.endingId = endingIdOf(p.ending);
@@ -351,6 +380,12 @@ Playthrough playOne(double cps, const Chooser& choose) {
         p.ending = "(сломано)";
         p.broken = AString(e.what());
     }
+    return p;
+}
+
+Playthrough playOne(double cps, const Chooser& choose, bool ledgerAtChoices = false, std::span<const uint32_t> draws = {}) {
+    auto p = playOn(cps, choose, ledgerAtChoices, draws);
+    if (!p.ledgerAtChoice.empty()) p.ledgerAtChoice.push_back(p.ledger);   // as the story ended
     return p;
 }
 
@@ -563,12 +598,23 @@ AVector<AString> Playthrough::choiceTexts() const {
 
 const AString& choiceText(uint32_t id) { return texts().text(id); }
 
+AVector<AString> ledgerChanges(const story::Ledger& before, const story::Ledger& after) {
+    AVector<AString> out;
+    for (size_t i = 0; i < BONDS.size(); ++i) {
+        const int d = after.bonds.*(BONDS[i].second) - before.bonds.*(BONDS[i].second);
+        if (d != 0) out.push_back("{} {:+}"_format(BOND_NAMES[i], d));
+    }
+    if (after.flirts != before.flirts) out.push_back("флирт {:+}"_format(after.flirts - before.flirts));
+    if (after.strength != before.strength) out.push_back("силы {:+}"_format(after.strength - before.strength));
+    return out;
+}
+
 Playthrough play(double clickerCps, const Chooser& choose) {
     observeLedgers();
     return playOne(clickerCps, choose);
 }
 
-Replay replay(const Route& route, double clickerCps) {
+Replay replay(const Route& route, double clickerCps, std::span<const uint32_t> draws) {
     observeLedgers();
     size_t next = 0;
     AOptional<AString> diverged;
@@ -585,7 +631,7 @@ Replay replay(const Route& route, double clickerCps) {
             diverged = "at {} cps the fight offers {}, the route wants «{}»"_format(clickerCps, shown, next < route.size() ? route[next] : AString("(nothing)"));
         }
         return 0;
-    });
+    }, true, draws);
     if (!diverged && next < route.size()) diverged = "the route's «{}» was never offered"_format(route[next]);
     return { .route = route, .playthrough = std::move(p), .diverged = std::move(diverged) };
 }

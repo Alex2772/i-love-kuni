@@ -57,6 +57,9 @@ if (CMAKE_BUILD_TYPE STREQUAL "Debug" AND NOT MSVC)
     # the race's sound is made sample by sample on the audio thread: unoptimised it costs several times what it does
     # in a release, and a debug build has to be playable
     set_source_files_properties(src/kn/ui/RaceSound.cpp PROPERTIES COMPILE_OPTIONS "-O2")
+    # the tones of a picture (kn/ImageTone.cpp) are a loop over its every pixel: unoptimised, the white rim of a sound
+    # lettering took half a second and the page waited for it before it turned
+    set_source_files_properties(src/kn/ImageTone.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 endif ()
 
 if (KN_SOURCE_DATA_DIR)

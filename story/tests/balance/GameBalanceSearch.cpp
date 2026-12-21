@@ -1,7 +1,9 @@
 // The search behind the routes of GameBalanceRoutes.h: KN_BALANCE_SEARCH=<goal> climbs to the goal (balance::search) and
 // prints the route to paste there (always passes; KN_BALANCE_SEED=<n> another start, KN_BALANCE_CPS=<n> another pace,
-// KN_BALANCE_FROM=<file> climbs from a route printed before).
-// Goals: GOALS below, and ending:<EndingId> (ending:JUMP_YARA).
+// KN_BALANCE_FROM=<file> climbs from a route printed before; since the cross-costs of the girls and nikaMoveTalk 8 (the owner,
+// 2026-12-21) the roads to the move are long enough that from scratch the climb finds none: start it from ROUTE_THREE_NIGHTS).
+// Goals: GOALS below, and ending:<EndingId> (ending:JUMP_YARA). KN_BALANCE_REPLAY=<file> plays a route as it is and prints
+// the ledger at every choice and every threshold asked (KN_BALANCE_DRAWS=22,2: the dice a save kept).
 #include <gtest/gtest.h>
 
 #include "Balance.h"
@@ -49,6 +51,29 @@ double towardsAloneAfterAirbrush(const Playthrough& p) {
            20.0 * p.ledger.bonds.papikBondToNika;
 }
 
+/// The same fight with the coldest Yara a road can bring to it (the weakest the workshop's boss gets: a Yara skipped
+/// wherever the road holds without her), so the tests have both ends of his bonus.
+double towardsAloneAfterAirbrushColdYara(const Playthrough& p) {
+    const auto fight = p.fight(foe::ALONE);
+    return towardsAloneAfterAirbrush(p) - 40.0 * (fight ? fight->yaraBond : 10);
+}
+
+bool metAloneAfterAirbrushColdYara(const Playthrough& p) {
+    const auto fight = p.fight(foe::ALONE);
+    return fight && fight->yaraBond == 0 && metAloneAfterAirbrush(p);
+}
+
+/// «одиночество» on the home road: no airbrush (the workshop given up for it), the move reached all the same. Rare in a
+/// random sample since nikaMoveTalk 8, so the tests keep a road: climb it from ROUTE_ALONE_AFTER_AIRBRUSH.
+bool metAloneAtHome(const Playthrough& p) {
+    return p.fight(foe::ALONE) && !p.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+}
+
+double towardsAloneAtHome(const Playthrough& p) {
+    return 1'000.0 * metAloneAtHome(p) + 500.0 * bool(p.fight(foe::ALONE)) + 100.0 * p.has(Moment::PAPIK_VISITED_NIKA) +
+           20.0 * p.ledger.bonds.papikBondToNika - 100.0 * p.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH);
+}
+
 double towardsYaraNight(const Playthrough& p) {
     return 1'000.0 * p.saw(Night::YARA) + 100.0 * p.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH) +
            100.0 * p.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA) + 20.0 * p.ledger.bonds.papikBondToYara;
@@ -81,6 +106,8 @@ const std::array GOALS {
            .reached = [](const Playthrough& p) { return sawThreeNights(p) && !p.has(Moment::KUNI_SHOWED_HER_OWN_LOOK); } },
     Goal { .name = "lowSelfAtCabinet", .score = towardsLowSelfAtCabinet, .reached = [](const Playthrough&) { return false; } },
     Goal { .name = "aloneAfterAirbrush", .score = towardsAloneAfterAirbrush, .reached = metAloneAfterAirbrush },
+    Goal { .name = "aloneAfterAirbrushColdYara", .score = towardsAloneAfterAirbrushColdYara, .reached = metAloneAfterAirbrushColdYara },
+    Goal { .name = "aloneAtHome", .score = towardsAloneAtHome, .reached = metAloneAtHome },
     Goal { .name = "yaraNight", .score = towardsYaraNight, .reached = saw(Night::YARA) },
 };
 
@@ -124,14 +151,45 @@ void print(const Found& found, double cps, AStringView goal) {
     for (const auto& f : p.fights) std::cout << "fight {} needs {} cps, outcome {}\n"_format(f.name, f.cpsNeeded(), magic_enum::enum_name(f.outcome));
 }
 
+/// A route as it was written, choice by choice with the ledger each button was pressed on, then every threshold the story
+/// asked: why somebody's save stops where it does (the owner sends his saves as routes).
+void printReplay(const Replay& r, double cps) {
+    const auto& p = r.playthrough;
+    const auto& b = p.ledger.bonds;
+    std::cout << "replay at {} cps: {}, ending {}, nights K/Y/N {}{}{}\n"_format(cps, r.diverged ? "diverged: " + *r.diverged : AString("as written"), p.ending,
+                                                                           int(p.saw(Night::KUNI)), int(p.saw(Night::YARA)), int(p.saw(Night::NIKA)));
+    std::cout << "end ledger: self {}, kuni {}, daughter {}, yara {}, nika {}, flirts {}\n"_format(b.kunisCharacterDevelopment, b.papikBondToKuni,
+                                                                                                 b.papikPerceivesKuniAsDaughter, b.papikBondToYara,
+                                                                                                 b.papikBondToNika, p.ledger.flirts);
+    if (p.broken) std::cout << "BROKEN: {}\n"_format(*p.broken);
+    const auto texts = p.choiceTexts();
+    for (size_t k = 0; k < texts.size() && k < p.ledgerAtChoice.size(); ++k) {
+        const auto& l = p.ledgerAtChoice[k].bonds;
+        std::cout << "{:3} kuni {:2} daughter {:2} yara {:2} nika {:2} flirts {:2} self {:2} | {}\n"_format(k + 1, l.papikBondToKuni, l.papikPerceivesKuniAsDaughter,
+                                                                                                             l.papikBondToYara, l.papikBondToNika, p.ledgerAtChoice[k].flirts,
+                                                                                                             l.kunisCharacterDevelopment, texts[k]);
+    }
+    for (const auto& c : p.checks) std::cout << "check {} ({}): {} {}\n"_format(c.threshold, c.bond, c.value, c.pass ? "passed" : "FAILED");
+}
+
 }   // namespace
 
 TEST(GameBalance, Search) {
+    const double cps = env("KN_BALANCE_CPS").map([](const AString& s) { return s.toDouble().valueOr(0); }).valueOr(HUMAN_CPS);
+    // KN_BALANCE_REPLAY=<file> plays a route as it is and prints it (KN_BALANCE_DRAWS=22,2: the dice of a save); nothing is searched
+    if (const auto file = env("KN_BALANCE_REPLAY")) {
+        const AVector<uint32_t> draws = env("KN_BALANCE_DRAWS").map([](const AString& s) {
+            AVector<uint32_t> out;
+            for (const auto& n : s.split(',')) out << n.toUInt().valueOr(0);
+            return out;
+        }).valueOr(AVector<uint32_t> {});
+        printReplay(replay(readRoute(*file), cps, draws), cps);
+        return;
+    }
     const auto name = env("KN_BALANCE_SEARCH");
-    if (!name) GTEST_SKIP() << "KN_BALANCE_SEARCH=<goal> searches for a route (GameBalanceSearch.cpp)";
+    if (!name) GTEST_SKIP() << "KN_BALANCE_SEARCH=<goal> searches for a route (GameBalanceSearch.cpp), KN_BALANCE_REPLAY=<file> plays one as it is";
     const auto goal = goalNamed(*name);
     ASSERT_TRUE(goal) << "unknown goal " << *name;
-    const double cps = env("KN_BALANCE_CPS").map([](const AString& s) { return s.toDouble().valueOr(0); }).valueOr(HUMAN_CPS);
     const Search args {
         .clickerCps = cps,
         .score = goal->score,

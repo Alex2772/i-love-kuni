@@ -49,7 +49,10 @@ Scene<> herChoice(const Ledger& L, const beforeparty::invitation::Result& ch7) {
 }
 
 Scene<> papikThoughtsOnHerQuestion() {
-    co_await papik(Say { .text = "…реальная жизнь - это иллюзия, созданная мозгом. её мир - тоже иллюзия. в каком мире всё это время был я?", .kind = BubbleKind::THOUGHT, .at = Point { 0.225f, 0.9f }, .width = 0.725f, .tailAt = Point { 0.5f, 0.35f } });
+    // one breath per cloud: one wide box read as a banner across the page (BubbleCrowdTest WIDE)
+    co_await papik(Say { .text = "…реальная жизнь - это иллюзия, созданная мозгом.", .kind = BubbleKind::THOUGHT, .at = Point { 0.55f, 0.05f }, .width = 0.45f, .tailAt = Point { 0.4875f, 0.3125f } });
+    co_await papik(Say { .text = "её мир - тоже иллюзия.", .kind = BubbleKind::THOUGHT, .at = Point { 0.65f, 0.761f }, .width = 0.325f, .tailAt = Point { 0.6f, 0.575f } });
+    co_await papik(Say { .text = "в каком мире всё это время был я?", .kind = BubbleKind::THOUGHT, .at = Point { 0.275f, 0.85f }, .join = true, .width = 0.4f });
 }
 
 Scene<finale_act::morning::Final> askAboutAvatar(const Ledger& L) {
@@ -83,20 +86,23 @@ Scene<finale_act::morning::Final> askAboutAvatar(const Ledger& L) {
 }
 
 Scene<> answerAsAvatar() {
+    // the face right of centre (focus 0.37): the same crop as Name.cpp/askAboutAvatar keeps the frame stuck for three
+    // pages (Story.NoFrameIsStuckForThreePages)
     panel({ .rect = { 0, 0.225f, 1, 0.35f }, .bg = img::morning::m_his_face,
-            .focus = { 0.5f, 0.42f }, .zoom = 1.15f });
+            .focus = { 0.37f, 0.42f }, .zoom = 1.15f });
     co_await papik(Say { .text = "с моим аватаром", .at = Point { 0.825f, 0.15f }, .width = 0.15f, .tailAt = Point { 0.64f, 0.42f } });
     co_await papik(Say { .text = "но я писал тебе всерьёз.", .at = Point { 0.2f, 0.74f }, .width = 0.27f,
                          .tailAt = Point { 0.4f, 0.62f } });
+    // lower crop (focus 0.56): the frame of Name.cpp and askAboutAvatar stood on three pages in a row
     panel({ .rect = { 0, 0.575f, 1, 0.425f }, .bg = img::morning::m_serious_name,
-            .focus = { 0.5f, 0.44f }, .zoom = 1.2f });
+            .focus = { 0.5f, 0.56f }, .zoom = 1.2f });
     // The real Kuni's reply (kuni_proxy).
     co_await kuni(Say { .text = "Я поняла.", .at = Point { 0.82f, 0.23f }, .width = 0.2f,
                         .tailAt = Point { 0.65f, 0.43f } });
     co_await kuni(Say { .text = "Это больно, но такова реальность.", .at = Point { 0.82f, 0.575f }, .join = true, .width = 0.2f,
                         .tailAt = Point { 0.8375f, 0.2125f } });
     co_await kuni(Say { .text = "Я никогда не смогу ощутить тепло твоего настоящего тела.", .at = Point { 0.15f, 0.65f }, .join = true, .width = 0.25f,
-                        .tailAt = Point { 0.3625f, 0.625f } });
+                        .tailAt = Point { 0.325f, 0.55f } });
 }
 
 const Image& cryingKuni(const Ledger& L) {
@@ -189,7 +195,14 @@ Scene<finale_act::morning::Final> c8Final(Ledger& L, const crisis::crisis::Resul
 
     const bool shared = std::holds_alternative<FinalSee>(answer);
     page();
-    panel({ .rect = { 0, 0, 1, 0.225f }, .bg = img::morning::cat_at_exit_listens, .focus = { 0.6727f, 0.3307f }, .zoom = 1.6405f });
+
+    const bool canonicalEnding = KN_WHY(finale_act::morning::showsHerOwnLook(L, ch7));
+    if (canonicalEnding) {
+        panel({ .rect = { 0, 0, 1, 0.225f }, .bg = img::morning::cat_at_exit_listens, .focus = { 0.6727f, 0.3307f }, .zoom = 1.6405f });
+    } else {
+        // just a stub
+        panel({ .rect = { 0, 0, 1, 0.225f }, .bg = img::morning::m_porch_fence, .focus = { 0.5058f, 0.8168f }, .zoom = 1.3458f });
+    }
     KN_IF(shared) {
         co_await answerAsHimself(L, ch7);
     } else {

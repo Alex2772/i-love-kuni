@@ -2,6 +2,7 @@
 
 #include <AUI/ASS/ASS.h>
 #include <AUI/Image/AImage.h>
+#include <AUI/Json/AJson.h>
 #include <AUI/Logging/ALogger.h>
 #include <AUI/Platform/AInput.h>
 #include <AUI/Platform/AProcess.h>
@@ -20,9 +21,11 @@
 #include <cctype>
 #include <cstdlib>
 #include <limits>
+#include <ranges>
 #include <string_view>
 
 #include "kn/Paths.h"
+#include "kn/Registry.h"
 #include "kn/ui/GenEditor.h"
 #include "kn/ui/QuickEditTab.h"
 
@@ -57,8 +60,14 @@ AFuture<ToolRun> runArtTool(AStringVector args) {
         const auto root = repoRoot();
         const auto out = root / "art/try/.redraw.out", err = root / "art/try/.redraw.err";
         out.parent().makeDirs();
+        // the ids of the game's KN_IMAGEs, what `--dump-images` prints, given to the tool: it would start the game
+        // for them otherwise, half a second in a Debug build at every opening of the window
+        AJson::Array ids;
+        for (const auto& id : kn::images() | std::views::keys) ids.push_back(id);
+        const auto idsFile = root / "art/try/.redraw.ids";
+        kn::writeTextFile(idsFile, AJson::toString(ids));
         AStringVector list { "python3", "-I", root / "tools/art/generate.py", "--binary",
-                             AProcess::self()->getPathToExecutable() };
+                             AProcess::self()->getPathToExecutable(), "--ids-file", idsFile };
         list.insertAll(args);
         auto process = AProcess::create({
             .executable = "/usr/bin/env",
@@ -261,8 +270,8 @@ private:
         for (const auto& input : mInputList) {
             const auto name = input["name"].asString();
             // a file reference (docs/characters, docs/locations) has no entry to edit
-            std::function<void()> edit = [this, name] {
-                setStatus(*mStatus, "{}: файл-референс без записи в docs/art, перерисовать его из игры нельзя"_format(name), true);
+            std::function<void()> edit = [this] {
+                setStatus(*mStatus, "файл-референс: у него нет записи в docs/art, перерисовать его из игры нельзя", true);
             };
             if (input["entry"].asBool()) edit = [this, name] { mEditInput(name); };
             mInputs->addView(Vertical {
@@ -347,7 +356,8 @@ RedrawDialog::RedrawDialog(Args args) : mArgs(std::move(args)) {
     // the height of the game window: the tabs do not jump on a switch, a tall one scrolls inside
     tabs->setCustomStyle({ Expanding {} });
     mTabs = AVector<_<RedrawTab>> { full, quick };
-    mPages = Stacked {
+    // Stacked is this window's own layout: the window of a picture it is drawn from goes over the page (editInput)
+    setContents(Stacked {
         Horizontal {
             SpacerExpanding {},
             Vertical {
@@ -363,8 +373,7 @@ RedrawDialog::RedrawDialog(Args args) : mArgs(std::move(args)) {
             },
             SpacerExpanding {},
         } AUI_OVERRIDE_STYLE { Padding { 24_dp, 0 }, Expanding {} },
-    };
-    setContents(mPages);
+    });
     setExpanding();
     redraw::keep(mLoad, load());
 }
@@ -376,11 +385,11 @@ void RedrawDialog::editInput(AString id) {
         .onClose = [this] { closeInput(); },
         .onReplaced = mArgs.onReplaced,   // the page draws that picture again too
     });
-    mPages->addView(mInput);
+    addView(mInput);
 }
 
 void RedrawDialog::closeInput() {
-    mPages->removeView(mInput);
+    removeView(mInput);
     mInput = nullptr;
     for (const auto& tab : mTabs) tab->inputClosed();
 }

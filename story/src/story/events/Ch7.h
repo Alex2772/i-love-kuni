@@ -302,7 +302,7 @@ struct MoveNotNow {};   // «не сейчас» (either evening)
 using MoveTalk = std::variant<MoveThink, MoveNotNow>;
 struct MoveGo {};       // Saturday: «Переехать», the button that runs away — the bosses are behind it
 using MoveAnswer = std::variant<MoveGo, MoveNotNow>;
-inline constexpr kn::clicks::Foe MOVE { .hp = 5000 };          // made for 12 strength (no workshop): a calm hand only just, as «лень»; the workshop's 14–16 make it easier, as the strength should
+inline constexpr kn::clicks::Foe MOVE { .hp = 5000 };          // heavier than «лень» (author 2026-12-21): at 12 strength (no workshop) a calm hand loses, 7 clicks/s only just; the workshop's 14 and Yara's 16 make it easier, as the strength should (docs/MECHANICS.md)
 /// «одиночество», the price of the move to Nika (author 2026-12-08). It weighs the workshop he chose over her:
 /// 1. went to the airbrush (Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH): an honest hand never beats it, at any Yara
 ///    bond: a deliberate trap, the one who wants Nika replays the game without the workshop (or cheats);
@@ -315,7 +315,7 @@ inline constexpr kn::clicks::Foe MOVE { .hp = 5000 };          // made for 12 st
 /// «бонус к здоровью босса: …» and the bar growing by it (kn::ClickerHpBonus). The rules are checked below on the mean
 /// (kn::clicks::timeToWin) and click by click in story/tests/mechanics/ClickerTest.cpp.
 inline constexpr float ALONE_HONEST_CPS = 10;   // a player clicking hard by hand
-inline constexpr float ALONE_CHEAT_CPS = 50;    // an autoclicker
+inline constexpr float ALONE_CHEAT_CPS = 70;    // an autoclicker (the owner, 2026-12-21: ~70, the tests' 50 went stale)
 inline constexpr int ALONE_STRENGTH_HOME = Strength::START + Strength::MOSCOW;                       // 13
 inline constexpr int ALONE_STRENGTH_WORKSHOP = ALONE_STRENGTH_HOME + Strength::LAZINESS;             // 15: Yara's table skipped
 inline constexpr int ALONE_STRENGTH_WORKSHOP_YARA = ALONE_STRENGTH_WORKSHOP + Strength::AWKWARDNESS; // 17: all of it
@@ -328,7 +328,7 @@ static_assert(kn::clicks::timeToWin(ALONE, ALONE_STRENGTH_WORKSHOP_YARA, ALONE_H
  // 2: home at bond 0 falls to ~8 clicks a second; even at the full bonus 10 a second are (only just) enough
 static_assert(kn::clicks::timeToWin(ALONE_HOME, ALONE_STRENGTH_HOME, ALONE_HONEST_CPS * 0.85f) <= kn::clicks::TIME_LIMIT);
 static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE_HOME), ALONE_STRENGTH_HOME, ALONE_HONEST_CPS) <= kn::clicks::TIME_LIMIT);
- // 3: the full bonus at the weakest workshop hand still falls to 90% of the autoclicker (~45 a second)
+ // 3: the full bonus at the weakest workshop hand still falls to 90% of the autoclicker (~63 a second)
 static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE), ALONE_STRENGTH_WORKSHOP, ALONE_CHEAT_CPS * 0.9f) <= kn::clicks::TIME_LIMIT);
 inline constexpr int yaraBondMaxAtAlone = 10;   // = the clamp of the bond: a warm Yara road fills it before the move (AloneYaraBondTest)
 /// The workshop's «одиночество» is beaten only by an autoclicker (rule 1 above); the home one by an honest hand.
@@ -344,7 +344,7 @@ inline float aloneYaraBonus(const Ledger& L) {
 /// The night with Yara the Friday before (Moment::PAPIK_AND_YARA_WENT_HOME) holds him harder still (author 2026-12-18):
 /// ALONE_NIGHT_CPS more clicks a second for the whole minute at his strength. Her «поеду» needs the gym, the gym her call,
 /// her call the workshop's «соц. неловкость» (yaraCalls): the night is always on the workshop road, the home one stays
-/// honest (Alone.HomeIsHonestOnEveryRoute plays it). An autoclicker of ALONE_CHEAT_CPS still wins there, only just.
+/// honest (Alone.HomeIsHonestOnEveryRoute plays it). An autoclicker of ALONE_CHEAT_CPS still wins there (the warmest road: ~49 of 70).
 inline constexpr float ALONE_NIGHT_CPS = 10;
 inline float aloneNightBonus(const Ledger& L) {
     if (!L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) return 0;
@@ -422,7 +422,12 @@ struct PartyAttended {   // at the door of any party: the fact events/OneParty.c
 // the end of the party with Yara: he asks, or walks her to the taxi
 struct YaraAsk {};    // «…поедешь ко мне?» — her «поеду» only after the gym (gymWithYara) and at yara ≥ Thresholds::yaraGoesHome, else «не сегодня»: friends
 struct YaraWalk {};   // «до такси провожу»
-using YaraExit = std::variant<YaraAsk, YaraWalk>;
+struct YaraTold {     // «в воскресенье уезжаю. в Москву.» — the truth, offered only while Nika's offer is unanswered: she hears the city and the
+                      // day, never a name, and does not go home with him (no night); they stay friends. Honesty costs the night (the owner,
+                      // 2026-12-21: «честность стоит ночи»), so the 3x asks for silence on purpose
+    static constexpr Delta delta { .papikOpenToWorld = +1 };
+};
+using YaraExit = std::variant<YaraAsk, YaraWalk, YaraTold>;
 struct YaraHome {   // both said yes (→ the night, 🪂 Яра)
     static constexpr Moment moment = Moment::PAPIK_AND_YARA_WENT_HOME;
 };
@@ -430,7 +435,8 @@ struct YaraCat {   // on her balcony at the party she draws a cat on his wrist w
     static constexpr Moment moment = Moment::YARA_PAINTED_CAT_ON_PAPIKS_WRIST;
 };
 // No «а та, из Москвы?» at her party (the owner, 2026-12-14): Yara knows nothing of Nika. He keeps Nika and her offer to
-// himself on every road; what the evening becomes is the player's choice
+// himself on every road; what the evening becomes is the player's choice. The city and the day he may tell her himself
+// (YaraTold, the owner 2026-12-21): it costs him her night
 // Barsuk on the balcony of the party with Kuni: «ну она ж ненастоящая. ты понимаешь?» — what he answers is a deed, not a number
 struct BalconyHonest {   // «понимаю, что её не обнять. думаешь, я не замечаю?»
     static constexpr Delta delta { .papikOpenToWorld = +1 };
@@ -469,6 +475,7 @@ struct Result {
     AOptional<finale_act::friday::AskedHer> askedHer; // FridayYara: his answer to her «а меня ты спросил…?»
     bool yaraCame = false;                            // FridayYara and her yes
     bool yaraHome = false;                            // … and both said yes at the end of it (→ 🪂 Яра)
+    AOptional<finale_act::friday::YaraExit> yaraExit; // how that party ended (PartyYara.cpp leave(); later lines read it via toldYaraOfTheMove())
     finale_act::friday::Barsuk barsuk = finale_act::friday::Barsuk::NOT_THERE;
     Flags<finale_act::morning::Chat> chats;         // resolved chats
 
@@ -483,6 +490,8 @@ struct Result {
     [[nodiscard]] bool skippedParty() const { return friday && std::holds_alternative<finale_act::friday::FridaySkip>(*friday); }
  /// FridayYara: he owned up to not asking her first («прости. должен был.»); «Утро» (Porch.cpp) recalls it either way.
     [[nodiscard]] bool apologizedForYara() const { return askedHer && std::holds_alternative<finale_act::friday::AskedSorry>(*askedHer); }
+    /// He told Yara himself at the party that he is leaving on Sunday (YaraTold): 02_saturday/Saturday.cpp yaraParting then names the ticket only.
+    [[nodiscard]] bool toldYaraOfTheMove() const { return yaraExit && std::holds_alternative<finale_act::friday::YaraTold>(*yaraExit); }
  /// The Friday he went to: with Kuni, alone, with Yara or alone after her «не могу». None if he skipped it.
     [[nodiscard]] bool partyAttended() const { return friday && !skippedParty(); }
  /// Yara's own line in «что стало с ними»: her decision first, then his answer.

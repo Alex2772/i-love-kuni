@@ -33,9 +33,10 @@ AOptional<float> fight(clicks::Foe foe, float damage, float cps, float limit = c
     return std::nullopt;
 }
 
-/// The paces (clicks a second): the author's calm one-finger clicking only just beats «лень» before the clock; an iPhone
-/// with two thumbs does it easily; «соц. неловкость» needs clicking hard. PC = both mouse buttons hard, PHONE = four fingers.
-constexpr float CALM = 5, TWO_FINGERS = 8, HARD = 10, PC = 13, PHONE = 30;
+/// The paces (clicks a second): the author's calm one-finger clicking only just beats «лень» before the clock; BRISK is
+/// one finger, fast; an iPhone with two thumbs does it easily; «соц. неловкость» needs clicking hard. PC = both mouse
+/// buttons hard, PHONE = four fingers.
+constexpr float CALM = 5, BRISK = 7, TWO_FINGERS = 8, HARD = 10, PC = 13, PHONE = 30;
 
 using story::Strength;
 
@@ -100,21 +101,32 @@ TEST(Clicker, AwkwardnessNeedsAHardHand) {
     EXPECT_LE(*hard, clicks::TIME_LIMIT * 0.75f) << "hard clicking should win with a margin";
 }
 
-/// «переезд» is one boss for both ways, a little more hp than «лень»: a calm hand only just without the workshop, and the
-/// strength of the workshop (14, with Yara 16) makes it easier, but not a walkover.
-TEST(Clicker, TheMoveIsLikeLaziness) {
-    const auto calm = fight(story::beforeparty::not_two_days::MOVE, float(AT_MOVE_NO_WORKSHOP), CALM);
-    ASSERT_TRUE(calm) << "a calm hand should beat «переезд»";
-    EXPECT_GE(*calm, clicks::TIME_LIMIT * 0.75f) << "only just";
-    EXPECT_FALSE(fight(story::beforeparty::not_two_days::MOVE, float(AT_MOVE_NO_WORKSHOP), CALM - 1));
-    constexpr int least = Strength::START + Strength::LAZINESS;   // the workshop, without Yara
-    for (int strength : { least, AT_MOVE }) {
-        const auto stronger = fight(story::beforeparty::not_two_days::MOVE, float(strength), CALM);
-        ASSERT_TRUE(stronger) << "a calm hand should beat «переезд» at " << strength;
-        EXPECT_LT(*stronger, *calm) << "the strength should be felt";
-        EXPECT_GE(*stronger, clicks::TIME_LIMIT * 0.55f) << "but not a walkover";
+/// «переезд» is one boss for both ways, 5000 hp: more than «лень» (3500), which a calm hand only just beats. Without the
+/// workshop (12 strength) a calm hand loses to the clock: the road to Nika asks for a brisk hand, 7 clicks a second only
+/// just, two thumbs with a margin. The strength of the workshop makes it easier, as it should, and only Yara's 16 lets a
+/// calm hand through, only just (the author, 2026-12-21: the test follows the 5000).
+TEST(Clicker, TheMoveNeedsMoreThanLaziness) {
+    using story::beforeparty::not_two_days::MOVE;
+    constexpr int workshop = Strength::START + Strength::LAZINESS;   // the workshop, without Yara
+    EXPECT_GT(MOVE.hp, story::world::workshop::LAZINESS.hp);
+    EXPECT_FALSE(fight(MOVE, float(AT_MOVE_NO_WORKSHOP), CALM)) << "a calm hand should lose to «переезд» without the workshop";
+    EXPECT_GT(clicks::timeToWin(MOVE, float(AT_MOVE_NO_WORKSHOP), CALM + 1), clicks::TIME_LIMIT) << "six clicks a second lose too";
+    const auto brisk = fight(MOVE, float(AT_MOVE_NO_WORKSHOP), BRISK);
+    ASSERT_TRUE(brisk) << BRISK << " clicks a second should beat «переезд» without the workshop";
+    EXPECT_GE(*brisk, clicks::TIME_LIMIT * 0.75f) << "only just";
+    const auto thumbs = fight(MOVE, float(AT_MOVE_NO_WORKSHOP), TWO_FINGERS);
+    ASSERT_TRUE(thumbs);
+    EXPECT_LT(*thumbs, *brisk) << "the pace should be felt";
+    EXPECT_GT(clicks::timeToWin(MOVE, float(workshop), CALM), clicks::TIME_LIMIT) << "the workshop without Yara (14) is still short of a calm hand";
+    for (int strength : { workshop, AT_MOVE }) {
+        const auto stronger = fight(MOVE, float(strength), TWO_FINGERS);
+        ASSERT_TRUE(stronger) << "two thumbs should beat «переезд» at " << strength;
+        EXPECT_LT(*stronger, *thumbs) << "the strength should be felt";
+        EXPECT_GE(*stronger, clicks::TIME_LIMIT * 0.45f) << "but not a walkover";
     }
-    EXPECT_GT(story::beforeparty::not_two_days::MOVE.hp, story::world::workshop::LAZINESS.hp);
+    const auto calm = fight(MOVE, float(AT_MOVE), CALM);
+    ASSERT_TRUE(calm) << "with Yara's strength (16) a calm hand should beat «переезд»";
+    EXPECT_GE(*calm, clicks::TIME_LIMIT * 0.75f) << "only just";
 }
 
 namespace {
@@ -178,9 +190,10 @@ TEST(Clicker, AloneIsBeatableWithoutTheAirbrush) {
     EXPECT_TRUE(fight(aloneFoe(full), float(full.strength), ALONE_HONEST_CPS)) << "the full Yara bonus at home: 10 a second only just";
 }
 
-/// Rule 3 (author 2026-12-08): the autoclicker (50 a second) beats «одиночество» on the workshop road at every Yara bond,
+/// Rule 3 (author 2026-12-08): the autoclicker (70 a second, the owner 2026-12-21) beats «одиночество» on the workshop road at every Yara bond,
 /// the warm ones of the «3x» reward route included, even with the weakest hand of that road (Yara's table skipped), and
-/// with ~10% to spare. Beaten, it gives «читериш?».
+/// with ~10% to spare. Beaten, it gives «читериш?». Not a one-second kill even for a program: half the clock on the weakest
+/// foe (at 50 a second it was most of it), most of it on the warmest road.
 TEST(Clicker, AutoclickerBeatsAloneAtAnyYaraBond) {
     for (bool talked : { false, true }) {
         for (int bond = 0; bond <= yaraBondMaxAtAlone; ++bond) {
@@ -194,7 +207,13 @@ TEST(Clicker, AutoclickerBeatsAloneAtAnyYaraBond) {
     const auto weakest = atAloneAfterWorkshop(0, false);
     const auto program = fight(aloneFoe(weakest), float(weakest.strength), ALONE_CHEAT_CPS);
     ASSERT_TRUE(program);
-    EXPECT_GE(*program, clicks::TIME_LIMIT * 0.6f) << "not instantly even for a program";
+    EXPECT_GE(*program, clicks::TIME_LIMIT * 0.5f) << "half the clock even on the weakest foe";
+    // the warmest road of the 3x: her bond at the ceiling and her night
+    auto warmest = atAloneAfterWorkshop(yaraBondMaxAtAlone);
+    warmest.apply(story::finale_act::friday::YaraHome {});
+    const auto warm = fight(aloneFoe(warmest), float(warmest.strength), ALONE_CHEAT_CPS);
+    ASSERT_TRUE(warm);
+    EXPECT_GE(*warm, clicks::TIME_LIMIT * 0.6f) << "most of the clock on the warmest road";
 }
 
 /// «читериш?» is for the boss only an autoclicker beats: the workshop's «одиночество»; the home one falls to an honest hand.

@@ -72,7 +72,9 @@ Scene<> askedHer(Ledger& L, beforeparty::invitation::Result& r) {
         co_await beat();
         co_return;
     }
-    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.4f }, .zoom = 1.6f });
+    // the crop sits higher than the other uses of this frame (the evening pages around it, all near focus y 0.4):
+    // Story.NoFrameIsStuckForThreePages counts a frame on three pages in a row as a stuck picture
+    panel({ .rect = { 0, 0, 1, 0.36f }, .bg = img::invitation::phone_irl_kuni, .focus = { 0.51f, 0.21f }, .zoom = 1.6f });
     co_await kuni(Say { .text = "А меня ты спросил, прежде чем её звать на вечер?", .at = Point { 0.2f, 0.35f }, .width = 0.28f, .tailAt = Point { 0.4f, 0.4f } });
     const auto asked = co_await choose<finale_act::friday::AskedHer>(L, {
         { .text = "«нет. хуёво с моей стороны. прости. должен был.»", .pick = finale_act::friday::AskedSorry {} },
@@ -82,7 +84,9 @@ Scene<> askedHer(Ledger& L, beforeparty::invitation::Result& r) {
     const bool sorry = std::holds_alternative<finale_act::friday::AskedSorry>(asked);
     panel({ .rect = { 0, 0.36f, 1, 0.24f }, .bg = img::irina::papik_face2_flat, .focus = { 0.5f, 0.38f } });
     co_await papik(Say { .text = sorry ? "нет. хуёво с моей стороны. прости. должен был." : "а если б спросил — ты бы запретила?", .at = Point { 0.17f, 0.42f }, .width = 0.26f, .tailAt = Point { 0.4f, 0.6f } });
-    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = sorry ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.45f }, .zoom = 1.6f });
+    // her answer closer on the screen than the evening frames around it: three pages of one crop read as a stuck picture
+    // (Story.NoFrameIsStuckForThreePages); 2.1, not deeper: the deeper crop thins the art below the density minimum
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = sorry ? img::invitation::phone_irl_kuni : img::invitation::phone_irl_kuni_hurt, .focus = { 0.51f, 0.42f }, .zoom = 2.1f });
     co_await kuni(Say { .text = sorry ? "Должен был. Но не сделал.)" : "Я бы сказала «окей, только предупреди».", .at = Point { 0.82f, 0.17f }, .width = 0.28f, .tailAt = Point { 0.62f, 0.3f } });
     co_await kuni(Say { .text = sorry ? "Запомни это чувство, ладно? А то привыкнешь, что я всё проглочу." : "Но ты решил за меня. Крутой подход.)", .at = Point { 0.8f, 0.64f }, .join = true, .width = 0.34f, .tailAt = Point { 0.82f, 0.17f } });   // under the first on the blurred room: across the phone the chain hid her
 }
@@ -108,7 +112,8 @@ Scene<> withYara(Ledger& L, beforeparty::invitation::Result& r) {
     if (comes) {
         L.apply(finale_act::friday::YaraComes {});
         r.yaraCame = true;
-        panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::papik_face2, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
+        // the day twin of papik_face2: its lamp and dark window read as evening at 14:20, right after the day desk
+        panel({ .rect = { 0, 0.55f, 1, 0.45f }, .bg = img::invitation::papik_face2_day, .focus = { 0.5f, 0.42f }, .zoom = 1.3f });
         co_await papik(Say { .text = "«Давай». Вот так просто.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.45f }, .width = 0.3f, .tailAt = Point { 0.38f, 0.5f } });
         L.apply(finale_act::friday::PartyAttended {});
         r.yaraHome = co_await c7PartyYara(L, r);
@@ -173,8 +178,8 @@ Scene<> c7Friday(Ledger& L, beforeparty::invitation::Result& r, const world::car
     const auto recall = parentsRecall(L, ch5);
     page(Transition::FADE);   // two weeks after the invitation
     // Friday afternoon: the light in the flat carries the day change after the chapter card.
-    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::paw::phone_hand_day, .focus = { 0.5065f, 0.2671f }, .zoom = 2.4376f });
-    screen(screens::invitation::phone("14:20", { { "Барсук", "привет, ну чё придешь?" } })); screenArea({ 0.414f, 0.2127f, 0.172f, 0.5393f });
+    panel({ .rect = { 0, 0, 1, 0.42f }, .bg = img::paw::phone_hand_day_close, .focus = { 0.5f, 0.5f }, .zoom = 1.12f });
+    screen(screens::invitation::phone("14:20", { { "Барсук", "привет, ну чё придешь?" } })); screenArea({ 0.291f, 0.318f, 0.390f, 1.26f });
     sound("buzz");
     co_await sfx("вжжж", Point { 0.85f, 0.12f });
     panel({ .rect = { 0.5f, 0.42f, 0.5f, 0.58f }, .bg = img::homebody::desk_day, .focus = { 0.41f, 0.45f } });

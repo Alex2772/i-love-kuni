@@ -7,10 +7,12 @@
 #include "infra/ArtDocs.h"
 #include "infra/Debt.h"
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <map>
 #include <optional>
+#include <ranges>
 #include <regex>
 #include <set>
 #include <string>
@@ -165,15 +167,41 @@ TEST(ArtContinuity, Ch6KuniNeverWearsTheShirt) {
     EXPECT_EQ(docs, 3) << "docs/art/04_crisis/*.md";
 }
 
+/// The twins a scene picks by hand (06_finale/03_morning/Porch.cpp, Final.cpp): `m_serious_name_pink_porch` is the pink
+/// of `m_serious_name_porch`, `m_serious_name_conf_porch` its own look, `m_serious_name_conf_pink_porch` both — the tag
+/// inside the name, where the engine's own `<id>_pink` / `<id>_conf` cannot stand (PinkTwinVersionsTest.cpp reads them so).
+struct HandPickedTwins {
+    std::set<std::string> pink;                 // the pink ones
+    std::set<std::string> look;                 // the ones in her own look
+    std::map<std::string, std::string> pinkOf;  // picture -> its hand-picked pink twin
+    std::map<std::string, std::string> lookOf;  // picture -> its hand-picked own-look twin
+
+    template <typename Art>
+    explicit HandPickedTwins(const Art& art) {
+        for (const auto& id : std::views::keys(art)) {
+            if (const auto at = id.find("_pink_"); at != std::string::npos) {
+                pink.insert(id);
+                pinkOf.emplace(id.substr(0, at) + id.substr(at + 5), id);
+            }
+            if (const auto at = id.find("_conf_"); at != std::string::npos) {
+                look.insert(id);
+                lookOf.emplace(id.substr(0, at) + id.substr(at + 5), id);
+            }
+        }
+    }
+};
+
 TEST(ArtContinuity, PinkHairTwinsExistAfterTheCabinet) {
     const auto root = repoRoot();
     const auto art = readArt(root);
+    const HandPickedTwins twins(art);
     for (const auto& [id, a] : art) {
         // drawn for the chapters before the finale and shown again by it: «Помнишь?» memories, the 💀 morning's ch6 frames
         static const std::set<std::string> earlier = { "morning::laugh_together", "skull::curtsy", "skull::still_ear", "skull::towel_freeze" };
         if (earlier.contains(id)) continue;
         if (!afterCabinet(root, id) || !a.kuni || a.hairHidden || id.ends_with("_pink") || id.ends_with("_home")) continue;
-        EXPECT_TRUE(art.contains(id + "_pink"))
+        if (twins.pink.contains(id)) continue;   // it is a pink twin itself
+        EXPECT_TRUE(art.contains(id + "_pink") || twins.pinkOf.contains(id))
             << "docs/art: «" << id << "» shows Kuni after the cabinet but has no «" << id
             << "_pink» twin (QA.md #1: the pink ends stay); add `### " << id.substr(id.find("::") + 2)
             << "_pink` (gen: edit) or mark `- hair: hidden`";
@@ -231,6 +259,7 @@ TEST(ArtContinuity, EveryTwinHasItsPicture) {
 TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
     const auto root = repoRoot();
     const auto art = readArt(root);
+    const HandPickedTwins twins(art);
     // the scenes after «Утро» 8.1 (Quiet.cpp reveals the look; Remember.cpp is flashbacks to before it). The party is in
     // chapter 7 now, before the reveal (Friday.cpp)
     for (const char* f : { "Quiet", "Chats", "Clock", "Porch", "Name", "WhoAmI", "Final", "Epilogues", "EpiloguePaw", "EpilogueJumpNika",
@@ -243,6 +272,7 @@ TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
             for (std::sregex_iterator m(lines[i].begin(), lines[i].end(), ref), end; m != end; ++m) {
                 const std::string key = std::string((*m)[1]) + "::" + std::string((*m)[2]);
                 if (key.ends_with("_pink") || key.ends_with("_conf") || key == "morning::conf_kitchen") continue;
+                if (twins.look.contains(key)) continue;   // a hand-picked twin in her own look (`m_serious_name_conf_porch`)
                 // These expressions are only used by fading(L), whose self is below the own-look threshold.
                 if (std::string_view(f) == "Chats" && (key == "morning::kuni_chats_flat" ||
                     key == "morning::kuni_chats_flat_close" || key == "morning::kuni_chats_cold")) continue;
@@ -250,7 +280,7 @@ TEST(ArtContinuity, ConfidentTwinsExistAfterTheReveal) {
                 // Those close-ups show her sleeves and hands, so they also need the outfit variant.
                 const bool chatHands = key == "morning::phone_her_hands_home" || key == "morning::yuki_voice" || key == "morning::itd_unread";
                 if (a == art.end() || (!a->second.kuni && !chatHands) || a->second.outfitHidden) continue;
-                EXPECT_TRUE(art.contains(key + "_conf"))
+                EXPECT_TRUE(art.contains(key + "_conf") || twins.lookOf.contains(key))
                     << path.string() << ":" << i + 1 << ": «" << key << "» shows Kuni after the reveal of her own look (8.1) but has no «"
                     << key << "_conf» twin; add it (gen: edit, refs: 06_finale/03_morning/conf_kitchen) or mark `- outfit: hidden`";
             }

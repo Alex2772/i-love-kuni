@@ -66,14 +66,14 @@ Scene<> sisterAndUnread(const Ledger& L) {
     // his denial first, on the right, her «…сестра» last, on the left: the conclusion closes the row (full-w8-G p21, both
     // readers: her answer read before its cause). His line on his own face (w4 new: on the wide frame it went unread)
     // her «…сестра» the bigger frame of the row, her face close (full-w8-I2 p24, both readers)
-    panel({ .rect = { 0.62f, 0.62f, 0.38f, 0.22f }, .bg = frozen, .focus = { 0.68f, 0.3f }, .zoom = 2.6f });   // his face up the frame: the line under it, not on his mouth (FaceZoneTest)
-    co_await papik(Say { .text = "я этого не писал", .at = Point { 0.3f, 0.925f }, .width = 0.625f, .tailAt = Point { 0.3875f, 0.6625f } });
+    panel({ .rect = { 0.62f, 0.62f, 0.38f, 0.22f }, .bg = frozen, .focus = { 0.6519f, 0.306f }, .zoom = 2.6f });   // his face up the frame: the line under it, not on his mouth (FaceZoneTest)
+    co_await papik(Say { .text = "я этого не писал", .at = Point { 0.15f, 0.85f }, .width = 0.625f, .tailAt = Point { 0.3375f, 0.6375f } });   // higher, under his chin: its oval hung into the strip below, on «Ещё одно непрочитанное…» (layout pass fx4, RU 5% / EN 2%)
     panel({ .rect = { 0, 0.62f, 0.62f, 0.22f }, .bg = frozen, .focus = { 0.4f, 0.3f }, .zoom = 2.6f });   // her face, the whisper right of it
     co_await kuni(Say { .text = "…сестра", .kind = BubbleKind::WHISPER, .at = Point { 0.3f, 0.775f }, .tailAt = Point { 0.56f, 0.7f } });   // left of her face: on the right it lay on her chin   // lower, clearly after his denial on the right: the denial-then-conclusion order is on purpose (full-w8-G p21), level they read as swapped (w16 e)
     // the last chat, unread: a red fox on the avatar, she leaves it for later; the name is in the caption (the drawn row is
     // too small for a screen() of its own), the box right of the badge, off the avatar
     panel({ .rect = { 0, 0.84f, 1, 0.16f }, .bg = img::morning::itd_unread, .focus = { 0.5f, 0.5f }, .zoom = 1.6f });
-    co_await narrate("Ещё одно непрочитанное: «ИТД». Его Куня оставляет на потом.", Point { 0.85f, 0.5084f }, 0.325f);   // a column in the taller strip: it was a strip (w17 e)
+    co_await narrate("Ещё одно непрочитанное: «ИТД». Его Куня оставляет на потом.", Point { 0.85f, 0.62f }, 0.325f);   // a column in the taller strip: it was a strip (w17 e)   // to the strip bottom, clear of «я этого не писал» above (layout pass fx4)
 }
 
 }   // namespace
@@ -177,7 +177,7 @@ Scene<> c7Chats(const Ledger& L, const meeting::chats::Result& ch3, const meetin
     // under it
     page();
     const Slot crush { 0, 0.42f, FaceAt::LEFT };
-    panel({ .rect = phoneRect(crush, chats.has(Chat::CRUSH)), .bg = img::morning::phone_her_hands_home, .focus = { 0.5047f, 0.5176f }, .zoom = 1.1041f });
+    panel({ .rect = phoneRect(crush, chats.has(Chat::CRUSH)), .bg = img::morning::phone_her_hands_home, .focus = { 0.4988f, 0.3365f }, .zoom = 1.4859f });
     screen(screens::invitation::chat({ "crush", "", "crush: я сказала ему прямо", "crush: он сказал «я думал, ты про кошку»",
                                      "я: и?", "crush: и мы гуляем в субботу" }, 10));
     sound("pop");

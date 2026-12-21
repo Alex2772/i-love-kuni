@@ -15,9 +15,23 @@ set(AUI_VERSION 153642ec888e16f7654ba19c9dce2daaaa17aff2)
 include(aui.boot.cmake)
 
 # import AUI (curl is required by dev_extras)
+#
+# Third-party C code (libwebp of AUI.Image first of all) is built with optimization in a Debug build too: nothing in it
+# is stepped through, and at -O0 the webp decoder takes 2-4 times longer per picture (54-140 ms instead of 20-35),
+# a pause before every page that is not prefetched yet (kn/ui/GameView.cpp, showPage). AUI.Boot forwards CMAKE_C_FLAGS
+# to the configure of every dependency it builds, and the aui subproject inherits the variable for its own C files. The
+# game's code is C++: CMAKE_CXX_FLAGS is not touched. A dependency's build specifier does not include the flags, so a
+# prefix built before this line is reused as it is (~/.aui/prefix/webp/<hash>, "Debug" in its BUILD_SPECIFIER): move
+# such a prefix away to have the dependency built again.
+set(_kn_c_flags "${CMAKE_C_FLAGS}")
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2")
+endif ()
 auib_import(aui https://github.com/aui-framework/aui
         COMPONENTS core views json image audio curl crypt network dev_extras
         VERSION ${AUI_VERSION})
+set(CMAKE_C_FLAGS "${_kn_c_flags}")
+unset(_kn_c_flags)
 
 # Art, music and fonts are plain files in data/ (big, edited often: not embedded as assets).
 # Dev builds read them straight from the source tree.

@@ -340,14 +340,16 @@ AVector<kn::ui::EditToolRow> GameView::editToolbar() const {
     rows.push_back(std::move(type));
 
     if (!speaker || b.kind == kn::BubbleKind::SFX || b.kind == kn::BubbleKind::NARRATION) return rows;
+    // a thought poured into the balloon before it draws no trail (kn::layout::joinedThought): nothing to aim, «нет»
+    const bool poured = kn::layout::joinedThought(p, size_t(mEdit.bubble));
     kn::ui::EditToolRow tail { .title = "носик:" };
-    tail.tools.push_back({ .label = "авто", .active = b.target.empty() && !b.noTail && !b.tailAt, .action = Tool::Action::TARGET });
+    tail.tools.push_back({ .label = "авто", .active = !poured && b.target.empty() && !b.noTail && !b.tailAt, .enabled = !poured, .action = Tool::Action::TARGET });
     if (size_t(mEdit.panel) < mCurrent.reference.size()) {
         for (const auto& [id, head] : mCurrent.reference[size_t(mEdit.panel)].heads) {
-            tail.tools.push_back({ .label = id, .active = !b.noTail && !b.tailAt && b.target == id, .action = Tool::Action::TARGET, .id = id });
+            tail.tools.push_back({ .label = id, .active = !poured && !b.noTail && !b.tailAt && b.target == id, .enabled = !poured, .action = Tool::Action::TARGET, .id = id });
         }
     }
-    tail.tools.push_back({ .label = "нет", .active = b.noTail, .action = Tool::Action::NO_TAIL });
+    tail.tools.push_back({ .label = "нет", .active = b.noTail || poured, .action = Tool::Action::NO_TAIL });
     rows.push_back(std::move(tail));
     return rows;
 }
@@ -494,7 +496,7 @@ AOptional<glm::vec2> GameView::editTailHandle() const {
     if (pi >= mCurrent.page.panels.size() || bi >= mCurrent.page.panels[pi].bubbles.size()) return std::nullopt;
     const auto& p = mCurrent.page.panels[pi];
     const auto& b = p.bubbles[bi];
-    if (b.speaker.empty() || b.noTail || b.kind == kn::BubbleKind::NARRATION || b.kind == kn::BubbleKind::SFX) return std::nullopt;
+    if (b.speaker.empty() || kn::layout::hasNoTail(p, bi) || b.kind == kn::BubbleKind::NARRATION || b.kind == kn::BubbleKind::SFX) return std::nullopt;
     auto it = mCurrent.layouts.find({ pi, bi });
     if (it == mCurrent.layouts.end()) return std::nullopt;
     const auto panel = panelRect(pageRect(), p);

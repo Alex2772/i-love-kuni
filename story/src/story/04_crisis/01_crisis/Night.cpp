@@ -16,7 +16,6 @@ namespace story {
 Scene<> ch6Night(Ledger& L) {
     KN_RECALLS_BOND(L, papikBondToKuni, Thresholds::nightBond, "the night at his door: only at her warmest (nightOpens)");
     L.apply(crisis::crisis::KuniCameToDoorAtNight {});
-    L.apply(crisis::crisis::KuniLeftHickey {});   // the author's night text must show it (the hickey on his neck; chapter 11 draws it, docs/STORY.md)
     music("tender");
     page(Transition::FADE);
     panel({ .rect = { 0, 0, 1, 0.5f }, .bg = img::crisis::night_door_close, .focus = { 0.5f, 0.5f } });
@@ -51,6 +50,16 @@ Scene<> ch6Night(Ledger& L) {
     co_await kuni(Say { .text = "почеши по спинке", .kind = BubbleKind::WHISPER, .at = Point { 0.2f, 0.8f }, .width = 0.2f, .tailAt = Point { 0.425f, 0.85f } });
 
     page();
+    panel({ .rect = { 0, 0, 1, 0.6f }, .bg = img::crisis::night_before_hickey, .focus = { 0.4191f, 0.5f }, .ignoreValidationErrors = true });   // Kuni leans towards him, POV
+    co_await kuni(Say { .text = "ты будешь только моим.", .kind = BubbleKind::WHISPER, .at = Point { 0.65f, 0.45f }, .width = 0.2f, .tailAt = Point { 0.525f, 0.6375f } });
+
+    L.apply(crisis::crisis::KuniLeftHickey {});   // the author's night text must show it (the hickey on his neck; chapter 11 draws it, docs/STORY.md)
+    panel({ .rect = { 0, 0.6f, 1, 0.4f }, .bg = img::crisis::night_giving_hickey, .focus = { 0.5f, 0.5644f }, .ignoreValidationErrors = true }); // topdown view: Kuni bites his neck
+    co_await papik(Say { .text = "чёрт.", .kind = BubbleKind::THOUGHT, .at = Point { 0.2f, 0.25f }, .width = 0.2f, .tailAt = Point { 0.3375f, 0.05f } });
+    co_await papik(Say { .text = "больно кусает.", .kind = BubbleKind::THOUGHT, .at = Point { 0.175f, 0.45f }, .join = true, .width = 0.2f, .tailAt = Point { 0.425f, 0.85f } });
+    co_await papik(Say { .text = "неопытная.", .kind = BubbleKind::THOUGHT, .at = Point { 0.15f, 0.775f }, .join = true, .width = 0.2f, .tailAt = Point { 0.425f, 0.85f } });
+
+    page();
     panel({ .rect = { 0, 0, 1, 0.4f }, .bg = img::crisis::night_door_shut, .focus = { 0.5f, 0.5f }, .ignoreValidationErrors = true });
     sound("door_close");
     // co_await narrate("Дверь закрывается. Свет под ней гаснет.", Point { 0.85f, 0.975f }, 0.3f);
@@ -63,6 +72,7 @@ Scene<> ch6Night(Ledger& L) {
 
 KN_SANDBOX(ch6_night) {
     auto L = story::ch6SandboxLedger();
+    L.apply(story::memory::cabinet::HairKeep {});   // nightOpens: the night exists only with the pink ends she kept
     L.bonds.papikBondToKuni = std::max(L.bonds.papikBondToKuni, story::Thresholds::nightBond);   // nightOpens
     co_await story::ch6Night(L);
 }

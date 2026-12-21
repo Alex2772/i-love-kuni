@@ -4,6 +4,7 @@
 #include "kn/ui/PauseSky.h"
 #include "kn/Director.h"
 #include "kn/Registry.h"
+#include "kn/Resources.h"
 #include "kn/Save.h"
 #include "kn/edit/Callers.h"
 #include "kn/edit/SourceEdit.h"
@@ -746,6 +747,40 @@ TEST(Director, UnlockedIsRecordedLikeADraw) {
     r = fresh.advance();
     EXPECT_EQ(r.wait, Wait::CLICK);
     EXPECT_EQ(fresh.page().panels.back().bubbles.back().text, "дальше");
+}
+
+namespace {
+Scene<> optionalNudityPage() {
+    page();
+    co_await alice("before");
+    if (nudityEnabled()) {
+        page();
+        co_await alice("card");
+    }
+    page();
+    co_await alice("after");
+}
+}   // namespace
+
+TEST(Director, NuditySettingDoesNotMoveSavedPosition) {
+    const bool previous = res::extrasEnabled();
+    AUI_DEFER { res::setExtras(previous); };
+    for (const bool enabled : { false, true }) {
+        res::setExtras(enabled);
+        Director first;
+        first.start(optionalNudityPage);
+        first.advance();
+        if (enabled) first.advance();
+        const auto saved = first.position();
+        ASSERT_EQ(first.page().panels.back().bubbles.back().text, "after");
+
+        res::setExtras(!enabled);
+        Director replay;
+        replay.start(optionalNudityPage, &saved);
+        EXPECT_FALSE(replay.replayDiverged());
+        EXPECT_EQ(replay.position(), saved);
+        EXPECT_EQ(replay.page().panels.back().bubbles.back().text, "after");
+    }
 }
 
 namespace {

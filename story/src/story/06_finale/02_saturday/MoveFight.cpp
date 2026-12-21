@@ -58,8 +58,8 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
         .foe = img::not_two_days::foe_alone,
         .hero = IRL_PAPIK,
         .name = "одиночество",
-        .stats = beforeparty::not_two_days::aloneBase(L),
-        .hpBonuses = beforeparty::not_two_days::aloneBonuses(L),   // Yara's bond, shown before the clock starts
+        .stats = beforeparty::not_two_days::ALONE_HOME,
+        .hpBonuses = beforeparty::not_two_days::aloneBonuses(L),   // every increase over the home HP, shown before the clock starts
         .damage = float(L.strength),
         .giveUp = "…а, ну его",
         .beaten = "повержено!",
@@ -84,50 +84,53 @@ Scene<clicks::Outcome> aloneFight(Ledger& L) {
     co_return fight;
 }
 
-/// The talk of «одиночество» on the arena after «переезд» is down (ClickerSequel): the lines are the author's (2026-11-25;
-/// Barsuk and the party on every road, the owner, 2026-12-14: the boss names what the reader saw the night before); the
-/// music grows with it, stem by stem, and stays calm (the author, 2026-12-18: he talks him out of it, he does not threaten).
-/// Without the workshop he quotes nothing of it.
-AVector<ClickerLine> aloneTalk(const Ledger& L, bool workshop) {
-    const bool atTheParty = L.parties > 0;
-    AVector<ClickerLine> lines;
-    if (workshop) {
-        lines << ClickerLine { .text = "ты же пошёл на аэрографию." };
-        lines << ClickerLine { .text = "ты сделал над собой огромное усилие." };
-        if (L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA)) {
-            lines << ClickerLine { .text = "ты же пересилил себя, чтобы заговорить с Ярой.", .layers = { { .stem = "theme", .level = 1 } } };
+struct AloneTalk {
+    bool workshop;
+    bool atTheParty;
+    bool talkedToYara;
+    bool boughtMembership;
+};
+
+/// After «переезд» is down, on the arena of his room (ClickerArgs::sequel): the boss music he hears, «одиночество» lands
+/// and talks, and he answers with one of the two buttons. Fought on: black at once, aloneFight's card on its beat.
+/// The lines are the author's (2026-11-25; Barsuk and the party on every road, 2026-12-14). The music grows with it,
+/// stem by stem, and stays calm (2026-12-18: he talks him out of it, he does not threaten).
+AFuture<clicks::Outcome> aloneLands(ClickerArena& arena, AloneTalk talk) {
+    arena.music("fear_moscow_talk");    // on the end hit of the fight's music, all its stems off
+    co_await arena.layers({ { .stem = "pulse", .level = 1 } }, 2500ms);
+    co_await AThread::asyncSleep(4s);   // «переезд» sinks, then the empty arena
+    co_await arena.say({ .who = ClickerLine::Who::HERO, .text = "Почему я слышу музыку босса?", .read = 1200ms });
+    co_await arena.land({ .foe = img::not_two_days::foe_alone, .landing = img::not_two_days::foe_alone_landing,
+                          .layers = { { .stem = "pad", .level = 1 } } });
+    if (talk.workshop) {
+        co_await arena.say({ .text = "ты же пошёл на аэрографию." });
+        co_await arena.say({ .text = "ты сделал над собой огромное усилие." });
+        if (talk.talkedToYara) {
+            arena.layers({ { .stem = "theme", .level = 1 } });
+            co_await arena.say({ .text = "ты же пересилил себя, чтобы заговорить с Ярой." });
         }
         // «Абонемент» (05_beforeparty/07_gym): her mornings paid six months ahead, the punch
-        if (L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP)) {
-            lines << ClickerLine { .text = "ты полгода вперёд оплатил. сам.", .layers = { { .stem = "theme", .level = 1 } } };
-            lines << ClickerLine { .text = "она тебя каждое утро в семь ждёт." };
+        if (talk.boughtMembership) {
+            arena.layers({ { .stem = "theme", .level = 1 } });
+            co_await arena.say({ .text = "ты полгода вперёд оплатил. сам." });
+            co_await arena.say({ .text = "она тебя каждое утро в семь ждёт." });
         }
     } else {
         // the home route has no workshop to quote: what he has just won back without it (the door, his mum)
-        lines << ClickerLine { .text = "ты же только начал выходить из дома." };
-        lines << ClickerLine { .text = "мама звонит, и ты берёшь трубку." };
+        co_await arena.say({ .text = "ты же только начал выходить из дома." });
+        co_await arena.say({ .text = "мама звонит, и ты берёшь трубку." });
     }
     // the night before, on both roads: the party he was at, and Barsuk with his Fridays
-    if (atTheParty) lines << ClickerLine { .text = "вчера был тусич. все свои." };
-    lines << ClickerLine { .text = "Барсук там один останется. по пятницам.", .layers = { { .stem = "theme", .level = 1 } } };
-    lines << ClickerLine { .text = "ты хочешь это..." };
-    lines << ClickerLine { .text = "...потерять?" };
-    lines << ClickerLine { .who = ClickerLine::Who::HERO, .text = "замолчи!", .layers = { { .stem = "theme", .level = 0.6f } } };
-    lines << ClickerLine { .text = "Останься в своём городе.", .layers = { { .stem = "theme", .level = 1 } } };
-    lines << ClickerLine { .text = "Тебе же придётся привыкать к новому городу." };
-    return lines;
-}
-
-/// After «переезд» is down, on the arena of his room (ClickerArgs::sequel): the boss music he hears, «одиночество» lands
-/// and talks (`talk`), and he answers with one of the two buttons. Fought on: black at once, aloneFight's card on its beat.
-AFuture<clicks::Outcome> aloneLands(ClickerArena& arena, AVector<ClickerLine> talk) {
-    arena.music("fear_moscow_talk");    // on the end hit of the fight's music, all its stems off
-    co_await AThread::asyncSleep(3s);   // «переезд» sinks, then the empty arena
-    co_await arena.say({ .who = ClickerLine::Who::HERO, .text = "Почему я слышу музыку босса?",
-                         .layers = { { .stem = "pulse", .level = 1 } }, .fade = 2500ms, .read = 1200ms });
-    co_await arena.land({ .foe = img::not_two_days::foe_alone, .landing = img::not_two_days::foe_alone_landing,
-                          .layers = { { .stem = "pad", .level = 1 } } });
-    for (auto& line : talk) co_await arena.say(std::move(line));
+    if (talk.atTheParty) co_await arena.say({ .text = "вчера был тусич. все свои." });
+    arena.layers({ { .stem = "theme", .level = 1 } });
+    co_await arena.say({ .text = "Барсук там один останется. по пятницам." });
+    co_await arena.say({ .text = "ты хочешь это..." });
+    co_await arena.say({ .text = "...потерять?" });
+    arena.layers({ { .stem = "theme", .level = 0.6f } });
+    co_await arena.say({ .who = ClickerLine::Who::HERO, .text = "замолчи!" });
+    arena.layers({ { .stem = "theme", .level = 1 } });
+    co_await arena.say({ .text = "Останься в своём городе." });
+    co_await arena.say({ .text = "Тебе же придётся привыкать к новому городу." });
     co_return co_await arena.choose({ .fight = "Я ТЕБЯ УЕЕЕБУ!!", .backDown = "ладно, ты прав. останусь здесь" });
 }
 
@@ -157,7 +160,12 @@ Scene<beforeparty::not_two_days::Move> c7MoveFight(Ledger& L) {
         .intro = ClickerIntro { .title = "ПЕРЕЕХАТЬ В МОСКВУ" },
         .music = "fear_moscow",
         .reward = Strength::MOSCOW,
-        .sequel = [talk = aloneTalk(L, workshop)](ClickerArena& arena) { return aloneLands(arena, talk); },
+        .sequel = [talk = AloneTalk {
+            .workshop = workshop,
+            .atTheParty = L.parties > 0,
+            .talkedToYara = L.moments.has(Moment::PAPIK_BEAT_AWKWARDNESS_AND_TALKED_TO_YARA),
+            .boughtMembership = L.moments.has(Moment::PAPIK_BOUGHT_HALF_YEAR_GYM_MEMBERSHIP),
+        }](ClickerArena& arena) { return aloneLands(arena, talk); },
     });
     minigame(false);
     if (fight == clicks::Outcome::WON || fight == clicks::Outcome::FIGHT_ON || fight == clicks::Outcome::BACK_DOWN) {
@@ -211,7 +219,7 @@ KN_SANDBOX(c7_move_fight_yara) {
     co_await story::c7MoveFight(L);
 }
 
-// the warmest Yara road with her night the Friday before: both bonuses, ~49 clicks a second, he taunts on the clock
+// the warmest Yara road with her night the Friday before: all three bonuses, he taunts on the clock
 KN_SANDBOX(c7_move_fight_yara_night) {
     story::Ledger L;
     L.bonds.papikBondToYara = story::beforeparty::not_two_days::yaraBondMaxAtAlone;

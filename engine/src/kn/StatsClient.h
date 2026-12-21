@@ -40,6 +40,10 @@ public:
         AOptional<AString> url;
         /// How a signed body goes to an address; empty: stats::post (the network). The tests put their own here.
         std::function<AFuture<stats::Answer>(const AString& url, AString body)> poster;
+        /// A new board was received (session, outbox or check-in), on the main thread after response() was updated.
+        std::function<void()> onBoard;
+        /// The unlocks of this installation, read on the main thread for automatic statistics uploads.
+        std::function<stats::Unlocks()> unlockSnapshot;
     };
 
     /// How the sending of the session asked for last goes (the button of the ending card follows it).
@@ -68,11 +72,13 @@ public:
     void store() const;
 
     /// The session being played into the outbox and off to the server. `onAnswer` on the main thread, if it came.
-    void send(std::function<void()> onAnswer = {});
+    /// Include the snapshot only for automatic statistics uploads; a one-off upload sends only its session events.
+    void send(std::function<void()> onAnswer = {}, bool includeUnlocks = false);
     /// The install check-in (docs/ANALYTICS.md): tells the server this install is alive and fetches the board by
     /// `install_id`. Once per client, whatever the answer; nothing visible on any failure or on `contribute_first`, the
-    /// cached board stays. A board answer replaces response() and is cached with its time.
-    void checkin();
+    /// cached board stays. A board answer replaces response() and is cached with its time. Normal automatic uploads
+    /// include an unlock snapshot; editor check-ins can fetch the board without sending it.
+    void checkin(bool includeUnlocks = false);
     /// The outbox, at the start of the game: one session at a time, DRAIN_GAP apart. A session that did not get `200`
     /// (a refusal, `429`, no network) stays, and with it the rest: they go at the next launch.
     void flush();
@@ -108,7 +114,8 @@ private:
     [[nodiscard]] APath liveFile() const { return mConfig.dir.file("live"); }
     [[nodiscard]] APath outbox() const { return mConfig.dir.file("outbox"); }
     [[nodiscard]] APath cacheFile() const { return mConfig.dir.file("others.json"); }
-    [[nodiscard]] AString body(const stats::Session& session) const;
+    [[nodiscard]] AOptional<stats::Unlocks> unlockSnapshot(bool includeUnlocks) const;
+    [[nodiscard]] AString body(const stats::Session& session, bool includeUnlocks) const;
     /// Posts one body of the outbox; on `200` it leaves the outbox, the answer is cached. Anything else leaves it there.
     /// `onAnswer`: on the main thread, with the body of the `200` or nothing.
     void post(AString sessionId, AString body, std::function<void(const stats::Answer&)> onAnswer);

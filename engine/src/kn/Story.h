@@ -447,14 +447,11 @@ struct ClickerIntro {
 };
 
 /// A line said on the arena of a fight that is over (ClickerArena::say): by the hero or by the foe who came, in a bubble
-/// over his head. `layers` of the music change with it on its next beat, fading for `fade`; a click moves on once the line
-/// has been up for `read`.
+/// over his head. A click moves on once the line has been up for `read`.
 struct ClickerLine {
     enum class Who { HERO, FOE };
     Who who = Who::FOE;
     AString text;
-    AVector<StemLevel> layers;
-    std::chrono::milliseconds fade { 1500 };
     std::chrono::milliseconds read { 450 };
 };
 
@@ -474,7 +471,7 @@ struct ClickerAnswers {
 
 /**
  * @brief The arena of a fight that is over, as a ClickerSequel drives it: the beaten foe has sunk, the hero stands there.
- * @details Every call shows something on the arena; the futures resolve on the UI thread, so a sequel is a coroutine
+ * @details The futures resolve on the UI thread, so a sequel is a coroutine
  * written as a scene is, its pauses `co_await AThread::asyncSleep(…)`. The view owns the coroutine: closing it cancels
  * the sequel at its next co_await. The texts are the story's: the arena shows them translated (kn::tr).
  */
@@ -484,8 +481,9 @@ public:
     /// The fight's music ends with its end hit on the next beat (MusicGrid::end) and `id`, a layered loop
     /// (data/music/<id>.json with stems), comes in there with all its stems off.
     virtual void music(AStringView id) = 0;
-    /// `levels` of the music's stems on its next beat, fading for `fade`.
-    virtual void layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) = 0;
+    /// Cue the music's stems on its next beat, fading for `fade`. The future resolves when the fade begins;
+    /// the change is cued immediately even if the caller does not await it.
+    virtual AFuture<> layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade = std::chrono::milliseconds(1500)) = 0;
     /// `line` in a bubble over who says it, up until the next line or the landing; resolves on a click once it is read.
     virtual AFuture<void> say(ClickerLine line) = 0;
     /// `who` falls onto the arena; resolves once he has landed and stood up.
@@ -499,6 +497,7 @@ public:
 /// ```cpp
 /// AFuture<clicks::Outcome> aloneLands(ClickerArena& arena) {
 ///     arena.music("fear_moscow_talk");
+///     co_await arena.layers({ { .stem = "pulse", .level = 1 } }, 2500ms);
 ///     co_await AThread::asyncSleep(3s);   // he sinks, the empty arena
 ///     co_await arena.say({ .who = ClickerLine::Who::HERO, .text = "Почему я слышу музыку босса?" });
 ///     co_await arena.land({ .foe = img::not_two_days::foe_alone, .landing = img::not_two_days::foe_alone_landing });

@@ -220,6 +220,30 @@ ru Глобальная статистика
 en Global stats
 
 @ ui
+ru Глобальную статистику теперь можно посмотреть в любой момент из главного меню
+en You can now view global statistics anytime from the main menu
+
+@ ui
+ru Статистику по концовкам и достижениям смотрите в разделе «Концовки и достижения»
+en See ending and achievement statistics in the “Endings and achievements” section
+
+@ ui
+ru Открыто у {0}% игроков
+en Unlocked by {0}% of players
+
+@ ui
+ru Открытые концовки
+en Unlocked endings
+
+@ ui
+ru Открытые достижения
+en Unlocked achievements
+
+@ ui
+ru Выборы
+en Choices
+
+@ ui
 ru Ошибка в сюжете:
 en Story error:
 
@@ -19621,7 +19645,7 @@ en fuck, seriously?
 
 @ 04_crisis/01_crisis/Sleepless.cpp:32 kuni
 ru он и имитацию цикла организовал?
-en he faked his own cycle too?
+en he faked cycle too?
 
 @ 04_crisis/01_crisis/Sleepless.cpp:33 kuni
 ru я в ахуе
@@ -23783,11 +23807,15 @@ en Not alone
 ru БАН
 en BAN
 
-@ events/Ch7.h:356
+@ events/Ch7.h:358
+ru поход на аэрографию
+en going to the airbrush workshop
+
+@ events/Ch7.h:361
 ru привязанность к Яре
 en attachment to Yara
 
-@ events/Ch7.h:358
+@ events/Ch7.h:363
 ru ночь с Ярой
 en the night with Yara
 
@@ -32419,7 +32447,7 @@ en I've been ironing that cuff for five years. Don't lie to me, I can see it.
 ru Это прохождение не сохранено. Если дальше выбрать иначе, его главы пропадут из «Глав» и истории. Сохранить его?
 en This playthrough isn't saved. If you choose differently from here, its chapters will disappear from “Chapters” and the history. Save it?
 
-@! ui
+@ ui
 ru Игроков
 en Players
 

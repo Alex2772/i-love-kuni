@@ -72,6 +72,25 @@ GameWindow::GameWindow(GameConfig config)
         .installId = mPersist.installId,
         .build = mConfig.build,
         .url = stats::endpoint(),
+        .onBoard = [this] {
+            if (mState == "menu") showMenu();
+            else if (mState == "others") showOthers();
+            else if (mState == "endings") showEndings();
+        },
+        .unlockSnapshot = [this] {
+            stats::Unlocks unlocked;
+            for (const auto& card : mConfig.endings) {
+                if (auto key = endingKey(card.ending); mPersist.endings.contains(key)) {
+                    unlocked.endings.push_back(std::move(key));
+                }
+            }
+            for (const auto& achievement : mConfig.achievements) {
+                if (mPersist.achievements.contains(AString(achievement.id))) {
+                    unlocked.achievements.emplace_back(achievement.id);
+                }
+            }
+            return unlocked;
+        },
     });
     applySettings();
 
@@ -953,6 +972,12 @@ void GameWindow::scoutRead() {
 void GameWindow::handle(StepResult result) {
     syncHistory();
     if (result.chapter) mAudio->forgetParked();   // a track of an earlier chapter starts over, not from where it was
+    // ClickerView cues the music with its title card, including the initial stem levels.
+    if (const auto& fight = mDirector.choiceStyle().clicker;
+        result.wait == Wait::CHOICE && fight && fight->intro && !fight->music.empty()) {
+        result.music.reset();
+        result.musicLayers.clear();
+    }
     if (result.music) {
         mAudio->music(*result.music, std::move(result.musicLayers));
     } else {

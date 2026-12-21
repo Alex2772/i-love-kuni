@@ -120,31 +120,32 @@ void StatsClient::store() const {
     if (mLog.live()) write(liveFile(), session->sessionId);
 }
 
-AString StatsClient::body(const stats::Session& session) const {
+AOptional<stats::Unlocks> StatsClient::unlockSnapshot(bool includeUnlocks) const {
+    if (!includeUnlocks || !mConfig.unlockSnapshot) return std::nullopt;
+    return mConfig.unlockSnapshot();
+}
+
+AString StatsClient::body(const stats::Session& session, bool includeUnlocks) const {
     return stats::toJson(session, {
         .installId = mConfig.installId,
         .build = mConfig.build,
         .platform = AString(stats::platform()),
         .lang = AString(toString(lang())),
         .sentAt = unixNow(),
+        .unlocks = unlockSnapshot(includeUnlocks),
     });
 }
 
-void StatsClient::send(std::function<void()> onAnswer) {
+void StatsClient::send(std::function<void()> onAnswer, bool includeUnlocks) {
     const auto& session = mLog.session() ? mLog.session() : mLastSession;
     if (!session || !safeId(session->sessionId)) return;
     mLastSession = session;
-    AString text = body(*session);
+    AString text = body(*session, includeUnlocks);
     write(outbox().file(session->sessionId + ".json"), text);
     persistSaves();
     mAnswer = Answer::WAITING;
     post(session->sessionId, std::move(text), [this, onAnswer = std::move(onAnswer)](const stats::Answer& answer) {
-        auto r = answer ? stats::parseResponse(*answer) : std::nullopt;
-        mAnswer = r ? Answer::GOT : Answer::FAILED;
-        if (r) {
-            r->receivedAt = unixNow();
-            mResponse = std::move(r);
-        }
+        mAnswer = answer && stats::parseResponse(*answer) ? Answer::GOT : Answer::FAILED;
         if (onAnswer) onAnswer();
     });
 }
@@ -156,21 +157,24 @@ void StatsClient::post(AString sessionId, AString text, std::function<void(const
     }
     const std::weak_ptr<StatsClient> weak = weak_from_this();
     // the answer comes on the network's thread: everything else of the client lives on the main one
-    const auto onMain = [weak, onAnswer](AOptional<AString> answer) {
-        AThread::main()->enqueue([weak, onAnswer, answer = std::move(answer)] {
-            const auto self = weak.lock();
-            if (!self) return;
-            onAnswer(answer);
-        });
-    };
-    mAsync << netPost(*mConfig.url, std::move(text)).onValue([weak, sessionId, onMain](const stats::Answer& answer) {
+    mAsync << netPost(*mConfig.url, std::move(text)).onValue([weak, sessionId, onAnswer = std::move(onAnswer)](const stats::Answer& answer) {
+        auto board = answer ? stats::parseResponse(*answer) : std::nullopt;
         // the files are touched here, off the main thread: the client may be gone, the folder is not
         if (const auto self = weak.lock(); self && answer) {
             remove(self->outbox().file(sessionId + ".json"));
-            if (stats::parseResponse(*answer)) write(self->cacheFile(), stats::withReceivedAt(*answer, unixNow()));
+            if (board) {
+                board->receivedAt = unixNow();
+                write(self->cacheFile(), stats::withReceivedAt(*answer, board->receivedAt));
+            }
             persistSaves();
         }
-        onMain(answer);
+        AThread::main()->enqueue([weak, onAnswer, answer, board = std::move(board)] {
+            const auto self = weak.lock();
+            if (!self) return;
+            if (board) self->mResponse = board;
+            onAnswer(answer);
+            if (board && self->mConfig.onBoard) self->mConfig.onBoard();
+        });
     });
 }
 
@@ -179,10 +183,10 @@ AFuture<stats::Answer> StatsClient::netPost(const AString& url, AString body) co
     return stats::post(url, std::move(body));
 }
 
-void StatsClient::checkin() {
+void StatsClient::checkin(bool includeUnlocks) {
     if (!mConfig.url || mConfig.installId.empty() || std::exchange(mCheckedIn, true)) return;
     const std::weak_ptr<StatsClient> weak = weak_from_this();
-    mAsync << netPost(stats::checkinUrl(*mConfig.url), stats::checkinBody(mConfig.installId, unixNow()))
+    mAsync << netPost(stats::checkinUrl(*mConfig.url), stats::checkinBody(mConfig.installId, unixNow(), unlockSnapshot(includeUnlocks)))
                   .onValue([weak](const stats::Answer& answer) {
                       // `contribute_first`, a refusal, the network: no board, nothing to say
                       auto board = answer ? stats::parseResponse(*answer) : std::nullopt;
@@ -190,8 +194,12 @@ void StatsClient::checkin() {
                       if (!board || !self) return;
                       board->receivedAt = unixNow();
                       write(self->cacheFile(), stats::withReceivedAt(*answer, board->receivedAt));
+                      persistSaves();
                       AThread::main()->enqueue([weak, board = std::move(*board)] {
-                          if (const auto self = weak.lock()) self->mResponse = board;
+                          const auto self = weak.lock();
+                          if (!self) return;
+                          self->mResponse = board;
+                          if (self->mConfig.onBoard) self->mConfig.onBoard();
                       });
                   });
 }
@@ -247,7 +255,7 @@ void StatsClient::queueLeftover() {
     if (!id || !safeId(*id)) return;
     auto stored = readSession(sessionFile(*id));
     if (!stored || stored->events.empty() || stored->sessionId != *id) return;
-    write(outbox().file(*id + ".json"), body(*stored));
+    write(outbox().file(*id + ".json"), body(*stored, true));
 }
 
 void StatsClient::prune(const std::set<AString>& kept) {

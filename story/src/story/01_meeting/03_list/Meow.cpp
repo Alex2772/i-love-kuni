@@ -82,7 +82,7 @@ Scene<meeting::list::Ear> ch2Meow(Ledger& L, const meeting::rain::Result& ch1) {
             co_await papik(Say { .text = "…она мурчит. Она правда мурчит.", .kind = BubbleKind::THOUGHT, .at = Point { 0.86f, 0.36f }, .tailAt = Point { 0.78f, 0.2f } });   // by him, like «опять.»
         }
         co_await narrate("Нога у неё дёргается. Как у кота, когда чешешь правильно.", Point { 0.1779f, 0.575f });
-        co_await kuni(Say { .text = "не смей останавливаться, я сказала. фильм душный~", .kind = BubbleKind::WHISPER, .at = Point { 0.1504f, 0.875f }, .width = 0.3f, .tailAt = Point { 0.5875f, 0.55f } });   // wider, so shorter: the five-line Russian cloud rose onto the leg caption (layout pass 3)
+        co_await kuni(Say { .text = "не смей останавливаться, я сказала. фильм душный~", .kind = BubbleKind::WHISPER, .at = Point { 0.1504f, 0.875f }, .width = 0.3f, .tailAt = Point { 0.4f, 0.7125f } });   // wider, so shorter: the five-line Russian cloud rose onto the leg caption (layout pass 3)
     }
     co_return ear;
 }

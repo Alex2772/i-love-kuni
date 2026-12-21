@@ -238,6 +238,7 @@ using namespace story::beforeparty::not_two_days;
 AString honest(const Playthrough& run) {
     const auto& L = *run.ledger;
     const auto& fight = *run.fight;
+    if (fight.stats.hp != ALONE_HOME.hp) return "the fight must show every increase over the home HP";
     if (fight.totalStats().hp != aloneFoe(L).hp) return "the fight is not aloneFoe of the ledger";
     if (L.moments.has(story::Moment::PAPIK_AND_YARA_WENT_HOME) && !aloneNeedsCheating(L)) {
         return "the night with Yara on the home road: its bonus would take the honest win away";

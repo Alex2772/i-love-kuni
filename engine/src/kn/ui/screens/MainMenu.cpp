@@ -43,13 +43,14 @@ _<AView> section(const ass::Font& font, AString title, size_t opened, size_t tot
 
 /// The plate of an ending: its art under a 50% black veil, the title, the kind and what it was about. One not opened
 /// yet is the plain veil with «?» (for the true one, a quote too) and its hint: the way, never the answer.
-_<AView> endingPlate(const ass::Font& font, const EndingCard& card, bool opened) {
+_<AView> endingPlate(const ass::Font& font, const EndingCard& card, bool opened, AOptional<unsigned> percent) {
     const auto& e = card.ending;
     if (!opened) {
         _<AViewContainer> plate = Vertical { plateText(font, "?", AColor(1.f, 1.f, 1.f, 0.6f), 20_pt) } AUI_OVERRIDE_STYLE {
             Expanding { 1, 0 }, Padding { 10_dp, 14_dp }, Margin { 4_dp, 0 }, BackgroundSolid { AColor::BLACK.transparentize(0.5f) } };
         if (e.kind == EndingKind::TRUE_END) plate->addView(plateText(font, tr("«ну что, проснулся, ■■■■?»"), ui::DIM_TEXT, 11_pt));
         if (!card.hint.empty()) plate->addView(plateText(font, tr(card.hint), AColor(1.f, 1.f, 1.f, 0.4f), 11_pt));
+        if (percent) plate->addView(ui::unlockRateText(font, *percent));
         return plate;
     }
     _<AViewContainer> text = Vertical {} AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, Padding { 10_dp, 14_dp } };
@@ -58,6 +59,7 @@ _<AView> endingPlate(const ass::Font& font, const EndingCard& card, bool opened)
     if (!card.summary.empty()) {
         text->addView(plateText(font, tr(card.summary), PLATE_TEXT, 11_pt, 6_dp));
     }
+    if (percent) text->addView(ui::unlockRateText(font, *percent));
     return Stacked {
         _new<ui::CoverView>(card.art, 0.8f) AUI_OVERRIDE_STYLE { Expanding() },
         text,
@@ -76,7 +78,7 @@ void GameWindow::showMenu() {
     // set, and they send nothing; a build without the server, sending off and a test run (no address) check in never
     AThread::main()->enqueue([this] {
         if (mState == "dump" || mEdit || !stats::available() || !mPersist.settings.sendStats) return;
-        mStats->checkin();
+        mStats->checkin(true);
     });
     mAudio->music("menu");
     _<AViewContainer> menu = Vertical {
@@ -171,19 +173,38 @@ Position GameWindow::pathHere() const {
     return mPersist.autosave ? mPersist.autosave->position : Position {};
 }
 
-void GameWindow::showEndings() {
-    mState = "endings";
+_<AViewContainer> GameWindow::unlockPlates(const AOptional<stats::Response>& response, bool openedOnly) {
     _<AViewContainer> list = Vertical {} AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, MaxSize { 560_dp, {} } };
 
     const auto opened = [this](const EndingCard& c) { return mPersist.endings.contains(endingKey(c.ending)); };
-    list->addView(section(mFont, tr("Концовки"), std::ranges::count_if(mConfig.endings, opened), mConfig.endings.size()));
-    for (const auto& card : mConfig.endings) list->addView(endingPlate(mFont, card, opened(card)));
+    list->addView(section(mFont, openedOnly ? tr("Открытые концовки") : tr("Концовки"),
+                          std::ranges::count_if(mConfig.endings, opened), mConfig.endings.size()));
+    for (const auto& card : mConfig.endings) {
+        const bool got = opened(card);
+        if (openedOnly && !got) continue;
+        const auto percent = response ? response->endingPercent(endingKey(card.ending)) : std::nullopt;
+        list->addView(endingPlate(mFont, card, got, percent));
+    }
 
     if (!mConfig.achievements.empty()) {
         const auto got = [this](const Achievement& a) { return mPersist.achievements.contains(AString(a.id)); };
-        list->addView(section(mFont, tr("Достижения"), std::ranges::count_if(mConfig.achievements, got), mConfig.achievements.size()));
-        for (const auto& a : mConfig.achievements) list->addView(ui::achievementPlate(mFont, a, got(a)));
+        list->addView(section(mFont, openedOnly ? tr("Открытые достижения") : tr("Достижения"),
+                              std::ranges::count_if(mConfig.achievements, got), mConfig.achievements.size()));
+        for (const auto& a : mConfig.achievements) {
+            const bool unlocked = got(a);
+            if (openedOnly && !unlocked) continue;
+            const auto percent = response ? response->achievementPercent(a.id) : std::nullopt;
+            list->addView(ui::achievementPlate(mFont, a, unlocked, percent));
+        }
     }
+    return list;
+}
+
+void GameWindow::showEndings() {
+    mState = "endings";
+    if (stats::available() && mStats && mPersist.settings.sendStats) mStats->checkin(!mEdit);
+    const auto response = stats::available() && mStats ? mStats->response() : std::nullopt;
+    auto list = unlockPlates(response, false);
     setOverlay(ui::screen(mFont, tr("Концовки и достижения"), ui::centeredScroll(list), [this] { back(); }, { .fullscreen = true }));
 }
 
@@ -436,13 +457,20 @@ void GameWindow::showEnding(const EndingArgs& ending) {
     } else if (mEntry.empty() || (mPersist.autosave && mPersist.autosave->entry == mEntry)) {
         mPersist.autosave.reset();
     }
+    // Pseudo endings are unlocked too, although the player can resume the same session from the last choice.
+    const bool counted = recording() && mStats->log().live() && !ending.title.empty() &&
+                         (!ending.pseudo || mEntry.empty());
+    if (counted) {
+        record(stats::EndingEvent { .ending = endingKey(ending) });
+        if (!ending.pseudo) mStats->log().finish();
+        mStats->store();
+    }
     mPersist.store();
     updateSkipButton();
     mEndingCard = EndingCardArgs { .ending = ending, .firstEnding = !skipWasOpen && mPersist.skipUnlocked() };
 
     // the play statistics (docs/ANALYTICS.md): a real ending finishes the session; a pseudo one goes back to a choice
-    const bool counted = recording() && mStats->log().live() && !ending.pseudo && !ending.title.empty();
-    if (!counted) {
+    if (!counted || ending.pseudo) {
         // `--edit`, a sandbox, the extras: nothing is sent, but the board the server gave last (others.json) is still
         // there to look at — the whole of it, there is no session of this playthrough to filter by
         mEndingCard->others = !dump && !ending.pseudo && !ending.title.empty() && stats::available() && mStats &&
@@ -450,13 +478,11 @@ void GameWindow::showEnding(const EndingArgs& ending) {
         showEndingCard();
         return;
     }
-    record(stats::EndingEvent { .ending = endingKey(ending) });
-    mStats->log().finish();
     const auto send = [this] {
         mEndingCard->others = true;
         mStats->send([this] {
-            if (mState == "others") showOthers();   // it was waiting for this answer
-        });
+            if (mState == "others" && mStats->answer() == StatsClient::Answer::FAILED) showOthers();
+        }, mPersist.settings.sendStats);
         mStats->close();
     };
     if (mPersist.settings.sendStats) {

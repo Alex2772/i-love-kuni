@@ -309,7 +309,8 @@ inline constexpr kn::clicks::Foe MOVE { .hp = 5000 };          // heavier than �
 /// 2. stayed home: an honest hand beats it at his real strength there (START + MOSCOW);
 /// 3. an autoclicker beats the workshop's at every Yara bond, the warmest (the «3x» reward route) and the weakest hand of
 ///    that road (no Yara's table) included: «читериш?».
-/// The base is the road's (ALONE / ALONE_HOME), the bonus is linear in his bond to Yara, the more of her he has here, the
+/// The fight starts at ALONE_HOME and shows the workshop's increase to ALONE as a bonus. The bonus from his bond to Yara
+/// is linear, calculated from the road's health (ALONE / ALONE_HOME): the more of her he has here, the
 /// more there is to hold him: from nothing at bond 0 to ALONE_YARA_SHARE of the base at yaraBondMaxAtAlone, the highest
 /// bond any route brings to this fight (story/tests/mechanics/AloneYaraBondTest.cpp holds it). The fight shows it plainly: the line
 /// «бонус к здоровью босса: …» and the bar growing by it (kn::ClickerHpBonus). The rules are checked below on the mean
@@ -333,6 +334,7 @@ static_assert(kn::clicks::timeToWin(aloneWithFullBonus(ALONE), ALONE_STRENGTH_WO
 inline constexpr int yaraBondMaxAtAlone = 10;   // = the clamp of the bond: a warm Yara road fills it before the move (AloneYaraBondTest)
 /// The workshop's «одиночество» is beaten only by an autoclicker (rule 1 above); the home one by an honest hand.
 inline constexpr bool aloneNeedsCheating(const Ledger& L) { return L.moments.has(Moment::PAPIK_BEAT_LAZINESS_AND_WENT_TO_AIRBRUSH); }
+/// The road's HP before Yara's bonuses, including the workshop's increase if he went there.
 inline constexpr kn::clicks::Foe aloneBase(const Ledger& L) {
     return aloneNeedsCheating(L) ? ALONE : ALONE_HOME;
 }
@@ -350,9 +352,12 @@ inline float aloneNightBonus(const Ledger& L) {
     if (!L.moments.has(Moment::PAPIK_AND_YARA_WENT_HOME)) return 0;
     return std::round(ALONE_NIGHT_CPS * kn::clicks::meanHit(float(L.strength)) * kn::clicks::TIME_LIMIT);
 }
-/// The bonuses as the fight shows them (ClickerArgs::hpBonuses): none at bond 0 without the night.
+/// Every increase over ALONE_HOME, in the order the fight shows them (ClickerArgs::hpBonuses).
 inline AVector<kn::ClickerHpBonus> aloneBonuses(const Ledger& L) {
     AVector<kn::ClickerHpBonus> out;
+    if (const float hp = aloneBase(L).hp - ALONE_HOME.hp; hp > 0) {
+        out << kn::ClickerHpBonus { .label = "поход на аэрографию", .hp = hp };
+    }
     if (const float hp = aloneYaraBonus(L); hp > 0) {
         out << kn::ClickerHpBonus { .label = "привязанность к Яре", .current = L.bonds.papikBondToYara, .max = yaraBondMaxAtAlone, .hp = hp };
     }

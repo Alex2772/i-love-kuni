@@ -386,12 +386,6 @@ Audio::Clock::time_point Audio::cue(const AString& id, MusicCue how) {
         mMusicId = id;
         return Clock::now();
     }
-    if (scoreOn() && id == mMusicId && mScore->current() == id && !id.empty()) {
-        // already cued by the story's music() (the clicker cues it again with its card): the same switch
-        const auto beat = nextBeat(Quantize::NOW);
-        if (mScore->pending()) return Clock::now() + seconds(*mScore->pending() - mScore->frame()) + HEARD_AFTER;
-        return beat.heard;
-    }
     mMusicId = id;
     if (scoreOn()) {
         // on the beat of what plays: the stream switches on that very frame

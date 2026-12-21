@@ -229,7 +229,11 @@ TEST(Clicker, CheatinIsGivenOnlyForTheWorkshopAlone) {
 /// more past it; shown in the fight as it is fought (kn::ClickerHpBonus, the bar grows by it).
 TEST(Clicker, YaraBondMakesAloneStronger) {
     EXPECT_EQ(aloneFoe(atAloneAfterWorkshop(0)).hp, ALONE.hp) << "no bond: the plain workshop foe";
-    EXPECT_TRUE(aloneBonuses(atAloneAfterWorkshop(0)).empty()) << "and nothing to show";
+    EXPECT_TRUE(aloneBonuses(atAloneHome(0)).empty()) << "the home foe has no bonuses";
+    const auto workshop = aloneBonuses(atAloneAfterWorkshop(0));
+    ASSERT_EQ(workshop.size(), 1u);
+    EXPECT_EQ(workshop[0].max, 0) << "the workshop is a deed, with no scale";
+    EXPECT_FLOAT_EQ(workshop[0].hp, ALONE.hp - ALONE_HOME.hp);
     const auto full = atAloneAfterWorkshop(yaraBondMaxAtAlone);
     EXPECT_FLOAT_EQ(aloneFoe(full).hp, aloneWithFullBonus(ALONE).hp) << "ALONE + ALONE_YARA_SHARE at the ceiling";
     EXPECT_GE(aloneYaraBonus(full), ALONE.hp * 0.2f) << "the bonus should be felt on the bar";
@@ -238,10 +242,14 @@ TEST(Clicker, YaraBondMakesAloneStronger) {
     for (int bond = 1; bond <= yaraBondMaxAtAlone; ++bond) {
         EXPECT_NEAR(aloneYaraBonus(atAloneAfterWorkshop(bond)), step * float(bond), 1.f) << "linear in the bond, at " << bond;
         const auto bonuses = aloneBonuses(atAloneAfterWorkshop(bond));
-        ASSERT_EQ(bonuses.size(), 1u);
-        EXPECT_EQ(bonuses[0].current, bond);
-        EXPECT_EQ(bonuses[0].max, yaraBondMaxAtAlone);
-        EXPECT_EQ(ALONE.hp + bonuses[0].hp, aloneFoe(atAloneAfterWorkshop(bond)).hp) << "what is shown is what is fought";
+        ASSERT_EQ(bonuses.size(), 2u);
+        EXPECT_FLOAT_EQ(bonuses[0].hp, workshop[0].hp);
+        EXPECT_EQ(bonuses[1].current, bond);
+        EXPECT_EQ(bonuses[1].max, yaraBondMaxAtAlone);
+        EXPECT_EQ(ALONE_HOME.hp + bonuses[0].hp + bonuses[1].hp, aloneFoe(atAloneAfterWorkshop(bond)).hp) << "what is shown is what is fought";
+        const auto homeBonuses = aloneBonuses(atAloneHome(bond));
+        ASSERT_EQ(homeBonuses.size(), 1u);
+        EXPECT_FLOAT_EQ(ALONE_HOME.hp + homeBonuses[0].hp, aloneFoe(atAloneHome(bond)).hp);
     }
     // the home route (no workshop) scales the same share of its own base
     EXPECT_FLOAT_EQ(aloneFoe(atAloneHome(yaraBondMaxAtAlone)).hp, aloneWithFullBonus(ALONE_HOME).hp);
@@ -257,9 +265,10 @@ TEST(Clicker, YaraNightMakesAloneStronger) {
         L.apply(story::finale_act::friday::YaraHome {});
         EXPECT_NEAR(aloneCpsNeeded(L) - before, ALONE_NIGHT_CPS, 0.01f) << "the night adds its clicks a second, bond " << bond;
         const auto bonuses = aloneBonuses(L);
-        ASSERT_EQ(bonuses.size(), 2u);
-        EXPECT_EQ(bonuses[1].max, 0) << "a deed: no «(current/max)»";
-        EXPECT_FLOAT_EQ(bonuses[1].hp, aloneNightBonus(L));
+        ASSERT_EQ(bonuses.size(), 3u);
+        EXPECT_EQ(bonuses[2].max, 0) << "a deed: no «(current/max)»";
+        EXPECT_FLOAT_EQ(bonuses[2].hp, aloneNightBonus(L));
+        EXPECT_FLOAT_EQ(ALONE_HOME.hp + bonuses[0].hp + bonuses[1].hp + bonuses[2].hp, aloneFoe(L).hp);
         EXPECT_TRUE(fight(aloneFoe(L), float(L.strength), ALONE_CHEAT_CPS)) << "the autoclicker should still win, bond " << bond;
         EXPECT_TRUE(aloneOverpowered(L)) << "and he taunts";
     }

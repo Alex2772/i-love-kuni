@@ -3,7 +3,9 @@
 #include <gtest/gtest.h>
 
 #include <AUI/Json/AJson.h>
+#include <AUI/Thread/AThread.h>
 
+#include "kn/Paths.h"
 #include "kn/Save.h"
 #include "kn/Sha256.h"
 #include "kn/Stats.h"
@@ -145,6 +147,8 @@ TEST(Stats, JsonKeepsToTheLimits) {
     for (int i = 0; i < 3'000; ++i) {
         session.events.push_back({ .t = i, .data = ChoiceEvent { .chapter = "Глава 1", .prompt = longText, .option = "а", .options = { "а", "б" } } });
     }
+    session.events.push_back({ .t = 3'001, .data = EndingEvent { .ending = "BAD:Удобная" } });
+    session.events.push_back({ .t = 3'002, .data = AchievementEvent { .id = "ears" } });
     session.events.push_back({ .t = 9'999, .data = EndingEvent { .ending = "GOOD:Тепло" } });
     const AString body = toJson(session, {});
     EXPECT_LE(body.size(), MAX_BODY);
@@ -154,6 +158,59 @@ TEST(Stats, JsonKeepsToTheLimits) {
     EXPECT_EQ(events.front()["chapter"].asString().length(), MAX_TEXT * 2);   // 300 «ё», two bytes each
     EXPECT_EQ(events.back()["type"].asString(), "ending");                    // how it ended is never cut off
     EXPECT_EQ(events[1]["t"].asInt(), 0);                                      // the oldest ones stay
+    EXPECT_TRUE(std::ranges::any_of(events, [](const AJson& e) {
+        return e["type"].asString() == "ending" && e["ending"].asString() == "BAD:Удобная";
+    }));
+    EXPECT_TRUE(std::ranges::any_of(events, [](const AJson& e) {
+        return e["type"].asString() == "achievement" && e["id"].asString() == "ears";
+    }));
+}
+
+TEST(Stats, UnlockSnapshotWireContract) {
+    const Unlocks unlocks {
+        .endings = { "GOOD:Тепло", "GOOD:Тепло", "" },
+        .achievements = { "ears", "night" },
+    };
+    const AString expected = R"({"endings":["GOOD:Тепло"],"achievements":["ears","night"]})";
+    const Session session { .sessionId = "s" };
+    const auto body = AJson::fromString(toJson(session, { .unlocks = unlocks }));
+    EXPECT_EQ(AJson::toString(body["unlocks"]), expected);
+    EXPECT_FALSE(AJson::fromString(toLocalJson(session)).contains("unlocks"));
+    const auto checkin = AJson::fromString(checkinBody("machine", 100, unlocks));
+    EXPECT_EQ(AJson::toString(checkin["unlocks"]), expected);
+    EXPECT_FALSE(AJson::fromString(checkinBody("machine", 100)).contains("unlocks"));
+}
+
+TEST(Stats, UnlockSnapshotKeepsToTheLimits) {
+    Unlocks unlocks;
+    for (size_t i = 0; i < MAX_UNLOCKS + 5; ++i) {
+        unlocks.endings.push_back("BAD:" + AString::number(i));
+        unlocks.achievements.push_back("a" + AString::number(i));
+    }
+    const auto capped = AJson::fromString(checkinBody("machine", 100, unlocks));
+    EXPECT_EQ(capped["unlocks"]["endings"].asArray().size(), MAX_UNLOCKS);
+    EXPECT_EQ(capped["unlocks"]["achievements"].asArray().size(), MAX_UNLOCKS);
+
+    AString longId;
+    for (size_t i = 0; i < MAX_TEXT - 5; ++i) longId += "ё";
+    unlocks.endings.clear();
+    unlocks.achievements.clear();
+    for (size_t i = 0; i < MAX_UNLOCKS; ++i) unlocks.endings.push_back(longId + AString::number(i));
+    unlocks.achievements = { longId + "too long", "ears" };
+    const auto checkin = checkinBody("machine", 100, unlocks);
+    EXPECT_LE(checkin.size(), MAX_BODY);
+    const auto snapshot = AJson::fromString(checkin)["unlocks"];
+    EXPECT_EQ(snapshot["achievements"].asArray().size(), 1u);
+    EXPECT_EQ(snapshot["achievements"].asArray().front().asString(), "ears");
+
+    const Session session {
+        .sessionId = "s",
+        .events = { { .data = EndingEvent { .ending = "GOOD:Тепло" } } },
+    };
+    const auto body = toJson(session, { .unlocks = unlocks });
+    EXPECT_LE(body.size(), MAX_BODY);
+    const auto json = AJson::fromString(body);
+    EXPECT_EQ(json["events"].asArray().back()["ending"].asString(), "GOOD:Тепло");
 }
 
 TEST(Stats, ResponseAndTheChoicesThePlayerSaw) {
@@ -225,6 +282,40 @@ TEST(Stats, TheBoardShowsNothingTheGameDoesNotHave) {
     EXPECT_TRUE(allChoices(*junk, Session { .sessionId = "x" }, catalog).empty());
 }
 
+TEST(Stats, UnlocksArePercentagesOfPlayers) {
+    const auto response = parseResponse(R"({"ok":true,"sessions":25,"players":8,
+        "endings":[{"ending":"GOOD:Тепло","count":3},{"ending":"BAD:Удобная","count":8}],
+        "achievements":[{"id":"ears","count":2},{"id":"invalid","count":-1},{"id":"over","count":9}]})");
+    ASSERT_TRUE(response);
+    ASSERT_TRUE(response->players);
+    EXPECT_EQ(*response->players, 8);
+    EXPECT_EQ(response->endingPercent("GOOD:Тепло"), AOptional<unsigned>(38));
+    EXPECT_EQ(response->endingPercent("BAD:Удобная"), AOptional<unsigned>(100));
+    EXPECT_EQ(response->endingPercent("NORMAL:Конец"), AOptional<unsigned>(0));
+    EXPECT_EQ(response->achievementPercent("ears"), AOptional<unsigned>(25));
+    EXPECT_EQ(response->achievementPercent("unknown"), AOptional<unsigned>(0));
+    EXPECT_EQ(response->achievementPercent("invalid"), AOptional<unsigned>(0));
+    EXPECT_EQ(response->achievementPercent("over"), AOptional<unsigned>(100));
+}
+
+TEST(Stats, OlderBoardsHaveNoUnlockPercentages) {
+    const auto old = parseResponse(R"({"ok":true,"sessions":25,"endings":[{"ending":"X","count":3}]})");
+    ASSERT_TRUE(old);
+    EXPECT_FALSE(old->players);
+    EXPECT_FALSE(old->achievements);
+    EXPECT_FALSE(old->endingPercent("X"));
+    EXPECT_FALSE(old->achievementPercent("ears"));
+
+    const auto empty = parseResponse(R"({"ok":true,"sessions":0,"players":0,"endings":[],"achievements":[]})");
+    ASSERT_TRUE(empty);
+    EXPECT_FALSE(empty->endingPercent("X"));
+    EXPECT_FALSE(empty->achievementPercent("ears"));
+
+    const auto noAchievements = parseResponse(R"({"ok":true,"sessions":1,"players":1,"endings":[]})");
+    ASSERT_TRUE(noAchievements);
+    EXPECT_FALSE(noAchievements->achievementPercent("ears"));
+}
+
 TEST(Stats, CatalogJsonRoundTrip) {
     const Catalog catalog {
         { .chapter = "Глава 1", .prompt = "Ну?", .options = { "Да", "Нет" }, .art = Art { .image = "ch1/a", .x = 0.25f, .y = 0.75f, .zoom = 2.f } },
@@ -282,7 +373,8 @@ TEST(Stats, APlaythroughGoesOnOverLaunches) {
     const APath dir = APath::getDefaultPath(APath::TEMP).file("kn-stats-test-" + uuid4());
     dir.makeDirs();
     const auto t0 = StatsClient::Clock::now();
-    const StatsClient::Config config { .dir = dir, .installId = "machine", .build = "test" };
+    const StatsClient::Config config { .dir = dir, .installId = "machine", .build = "test",
+                                      .unlockSnapshot = [] { return Unlocks { .achievements = { "ears" } }; } };
 
     // the first launch: a new game, a choice, the game is closed (or killed: the session is still `live`)
     AString id;
@@ -297,7 +389,10 @@ TEST(Stats, APlaythroughGoesOnOverLaunches) {
     {
         auto client = std::make_shared<StatsClient>(config);
         client->queueLeftover();
-        EXPECT_TRUE(dir.file("outbox").file(id + ".json").isRegularFileExists());
+        const auto queued = dir.file("outbox").file(id + ".json");
+        ASSERT_TRUE(queued.isRegularFileExists());
+        const auto body = AJson::fromString(readTextFile(queued));
+        EXPECT_EQ(body["unlocks"]["achievements"].asArray().front().asString(), "ears");
         client->continueSession(id, "Глава 2", t0 + 100s);
         ASSERT_EQ(client->sessionId(), id);
         const auto& session = *client->log().session();
@@ -350,6 +445,39 @@ struct FakeServer {
 };
 }   // namespace
 
+TEST(Stats, OnlyAutomaticUploadsIncludeUnlockSnapshots) {
+    const APath dir = APath::getDefaultPath(APath::TEMP).file("kn-stats-test-" + uuid4());
+    dir.makeDirs();
+    FakeServer server { .answer = R"({"ok":true,"players":1,"sessions":1})" };
+    auto config = server.config(dir);
+    int snapshots = 0;
+    config.unlockSnapshot = [&] {
+        ++snapshots;
+        return Unlocks { .endings = { "GOOD:Тепло" }, .achievements = { "ears" } };
+    };
+    const auto client = std::make_shared<StatsClient>(config);
+    client->checkin(true);
+    client->newSession(StatsClient::Clock::now());
+    client->log().add(AchievementEvent { .id = "night" }, StatsClient::Clock::now());
+    client->send({}, true);
+    client->send();   // the one-off offer when automatic statistics are disabled
+    std::make_shared<StatsClient>(config)->checkin(false);   // a board-only check-in
+    AThread::processMessages();
+
+    ASSERT_EQ(server.posts.size(), 4u);
+    EXPECT_EQ(snapshots, 2);
+    for (auto i : { 0, 1 }) {
+        const auto body = AJson::fromString(server.posts[i].second);
+        EXPECT_EQ(body["unlocks"]["endings"].asArray().front().asString(), "GOOD:Тепло");
+        EXPECT_EQ(body["unlocks"]["achievements"].asArray().front().asString(), "ears");
+    }
+    const auto oneOff = AJson::fromString(server.posts[2].second);
+    EXPECT_FALSE(oneOff.contains("unlocks"));
+    EXPECT_EQ(oneOff["events"].asArray().front()["id"].asString(), "night");
+    EXPECT_FALSE(AJson::fromString(server.posts[3].second).contains("unlocks"));
+    dir.removeFileRecursive();
+}
+
 TEST(Stats, CheckinContributeFirstGivesNoBoard) {
     const APath dir = APath::getDefaultPath(APath::TEMP).file("kn-stats-test-" + uuid4());
     dir.makeDirs();
@@ -368,9 +496,15 @@ TEST(Stats, CheckinContributeFirstGivesNoBoard) {
 TEST(Stats, CheckinBoardIsCachedWithItsTime) {
     const APath dir = APath::getDefaultPath(APath::TEMP).file("kn-stats-test-" + uuid4());
     dir.makeDirs();
-    FakeServer server { .answer = R"({"ok":true,"sessions":7,"choices":[],"endings":[{"ending":"X","count":3}]})" };
+    FakeServer server { .answer = R"({"ok":true,"sessions":7,"players":4,"choices":[],"endings":[{"ending":"X","count":3}],"achievements":[{"id":"ears","count":1}]})" };
     const auto before = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
-    std::make_shared<StatsClient>(server.config(dir))->checkin();
+    bool notified = false;
+    auto config = server.config(dir);
+    config.onBoard = [&] { notified = true; };
+    const auto client = std::make_shared<StatsClient>(std::move(config));
+    client->checkin();
+    AThread::processMessages();
+    EXPECT_TRUE(notified);
     ASSERT_TRUE(dir.file("others.json").isRegularFileExists());
     // a fresh client (the next launch, the network down) reads it back
     StatsClient fresh(StatsClient::Config { .dir = dir, .installId = "machine", .build = "test" });
@@ -378,6 +512,8 @@ TEST(Stats, CheckinBoardIsCachedWithItsTime) {
     ASSERT_TRUE(board);
     EXPECT_EQ(board->sessions, 7);
     ASSERT_EQ(board->endings.size(), 1u);
+    EXPECT_EQ(board->endingPercent("X"), AOptional<unsigned>(75));
+    EXPECT_EQ(board->achievementPercent("ears"), AOptional<unsigned>(25));
     EXPECT_GE(board->receivedAt, before);
     dir.removeFileRecursive();
 }

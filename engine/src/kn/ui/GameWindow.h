@@ -382,8 +382,12 @@ private:
     };
     AOptional<EndingCardArgs> mEndingCard;
     std::function<void()> mOthersBack;
-    AOptional<stats::Catalog> mCatalog;   // «Глобальная статистика»: where it goes back to
+    AOptional<stats::Catalog> mCatalog;
+    bool mOthersFromEnding = false;
     bool mOthersShowAll = false;   // «Глобальная статистика»: false = only the choices this playthrough met (default, no spoilers), true = the whole board
+    /// Endings and achievements with global unlock rates. At an ending, only the unlocked cards are shown.
+    [[nodiscard]] _<AViewContainer> unlockPlates(const AOptional<stats::Response>& response, bool openedOnly);
+    void fillOthersChoices(const _<AViewContainer>& list);
     /// sendStats is off: the ending asks to send this one playthrough, `then` with the answer.
     void showStatsOffer(std::function<void(bool)> then);
 

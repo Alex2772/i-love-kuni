@@ -223,9 +223,10 @@ KN_SANDBOX(act1_said_hello) { co_await story::act1(story::SaidHello {}); }
   `AFuture<clicks::Outcome>(ClickerArena&)`, которую движок запускает на арене в момент нокаута (пока он оседает) и
   заканчивает бой тем, что она вернула. Пишется как сцена: паузы — `co_await AThread::asyncSleep(3s)`, остальное —
   вызовы арены (`kn::ClickerArena`): `music(id)` — конец боевой музыки ударом концовки на долю, слоёная `id` входит там же
-  со всеми стемами на нуле (docs/AUDIO.md «Слои»); `layers(levels, fade)` — стемы на её следующей доле;
-  `co_await say(ClickerLine { who: HERO|FOE, text, layers, fade, read })` — бабл над говорящим, его `layers` на следующей
-  доле, резолвится по клику, когда реплика провисела `read`; бабл висит до следующей реплики, приземления или конца;
+  со всеми стемами на нуле (docs/AUDIO.md «Слои»); `layers(levels, fade)` — стемы на её следующей доле, с `co_await`
+  ждёт начала изменения громкости; без `co_await` сразу продолжает сцену;
+  `co_await say(ClickerLine { who: HERO|FOE, text, read })` — бабл над говорящим, резолвится по клику, когда
+  реплика провисела `read`; бабл висит до следующей реплики, приземления или конца;
   `co_await land(ClickerLanding { foe, landing, layers })` — сверху падает новый босс (в полёте `landing`), приземляется на
   сильную долю такта со своими `layers`, резолвится, когда встал; `co_await choose(ClickerAnswers { fight, backDown })` —
   две кнопки игры под последней репликой, `FIGHT_ON` (сразу чёрный: сюжет зовёт следующий `clicker` со своим тизером) или

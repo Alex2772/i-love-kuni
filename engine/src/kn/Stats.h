@@ -26,6 +26,7 @@ inline constexpr auto MAX_GAP = 120s;
 inline constexpr size_t MAX_EVENTS = 2'000;
 inline constexpr size_t MAX_TEXT = 300;   // characters of a string
 inline constexpr size_t MAX_BODY = 64 * 1'024;
+inline constexpr size_t MAX_UNLOCKS = 128;   // entries of each kind in a snapshot
 
 struct ChapterEvent {
     AString chapter;
@@ -83,6 +84,12 @@ struct Session {
     bool operator==(const Session&) const = default;
 };
 
+/// A player's opened endings and achievements, independent of the current playthrough.
+struct Unlocks {
+    AVector<AString> endings;
+    AVector<AString> achievements;
+};
+
 /// What goes with a session but is not its own: the machine, the build, the moment of sending.
 struct Envelope {
     AString installId;
@@ -90,6 +97,8 @@ struct Envelope {
     AString platform;   // "linux" | "windows" | "macos" | "web"
     AString lang;       // "ru" | "en"
     int64_t sentAt = 0;
+    /// Included for automatic statistics uploads. A one-off submission sends only session events.
+    AOptional<Unlocks> unlocks;
 };
 
 /// The body of `POST /kuni/api/session`, cut to the limits of the server (the oldest events are kept: the start of a
@@ -118,20 +127,33 @@ struct EndingCount {
     int64_t count = 0;
     bool operator==(const EndingCount&) const = default;
 };
+struct AchievementCount {
+    AString id;
+    int64_t count = 0;
+    bool operator==(const AchievementCount&) const = default;
+};
 struct Response {
     int64_t sessions = 0;
+    /// Old cached boards have only `sessions`, which did not count unique installations.
+    AOptional<int64_t> players;
     AVector<ChoiceStats> choices;
     AVector<EndingCount> endings;
+    /// An empty array means no recorded achievements; absent on older boards.
+    AOptional<AVector<AchievementCount>> achievements;
     /// Unix seconds the answer came at: the `received_at` key of the cache file (withReceivedAt), 0 for a raw answer.
     int64_t receivedAt = 0;
     bool operator==(const Response&) const = default;
+
+    /// Shares of all contributing players; unavailable if the board does not have the relevant data.
+    [[nodiscard]] AOptional<unsigned> endingPercent(AStringView key) const;
+    [[nodiscard]] AOptional<unsigned> achievementPercent(AStringView id) const;
 };
 /// None if it is not an `"ok": true` answer (`{"ok":false,"error":"contribute_first"}` of the check-in is not a board).
 [[nodiscard]] AOptional<Response> parseResponse(const AString& json);
 /// The answer of the server with the `received_at` key added, the way the board is cached on disk.
 [[nodiscard]] AString withReceivedAt(const AString& json, int64_t receivedAt);
-/// The body of the install check-in: `{"install_id":..,"sent_at":..}`, no other keys.
-[[nodiscard]] AString checkinBody(const AString& installId, int64_t sentAt);
+/// The body of the install check-in, optionally with the player's unlock snapshot.
+[[nodiscard]] AString checkinBody(const AString& installId, int64_t sentAt, const AOptional<Unlocks>& unlocks = std::nullopt);
 
 /// The picture of a choice's plate: the image id of its panel (Panel::bg) and the crop the panel shows (Cover).
 struct Art {

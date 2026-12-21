@@ -128,7 +128,7 @@ void GameWindow::quitSession() {
     if (!statsChapter().empty()) page = statsChapter() + " · " + page;
     record(stats::QuitEvent { .chapter = statsChapter(), .page = std::move(page) });
     mStats->store();
-    if (mPersist.settings.sendStats) mStats->send();
+    if (mPersist.settings.sendStats) mStats->send({}, true);
     mStats->close();   // the file stays: «Продолжить» or any save of this playthrough goes on with it
 }
 
@@ -175,10 +175,13 @@ void GameWindow::showOthers(std::function<void()> to) {
     if (mState != "others") {   // entering from the ending card or the menu: the quiet loop and the see-through sky of the pause
         mAudio->pause(PauseBed { ui::CALM_PAUSE.music });
         mPauseSky = _new<ui::PauseSky>(ui::CALM_PAUSE.sky);
-        mOthersShowAll = false;   // always open on the player's own choices: no spoilers until the player asks for «Все»
+        mOthersFromEnding = mState == "ending";
+        mOthersShowAll = !mOthersFromEnding;   // at an ending, start on the player's own choices
         mOthersBack = std::move(to);
     }
     mState = "others";
+    // Opening the board is an explicit request for its current data, including in the editor.
+    if (mPersist.settings.sendStats) mStats->checkin(!mEdit);
     const auto back = [this] { leaveOthers(); };
     // the sky under the screen, the content over it (setOverlay replaces the whole stack on each re-entry)
     const auto present = [this](_<AView> frame) {
@@ -191,7 +194,6 @@ void GameWindow::showOthers(std::function<void()> to) {
                            back, { .transparent = true }));
     };
     const auto response = mStats->response();
-    const auto& session = mStats->lastSession();
     if (!response && mStats->answer() == StatsClient::Answer::WAITING) {
         message(tr("Спрашиваем сервер…"));   // the answer shows this screen again (showEnding)
         return;
@@ -200,31 +202,53 @@ void GameWindow::showOthers(std::function<void()> to) {
         message(tr("Не удалось связаться с сервером. Попробуйте позже."));
         return;
     }
-    // no session of this playthrough (`--edit`, a sandbox): only the whole board, nothing to mark as the player's own
-    const bool mine = session.hasValue();
-    if (!mine) mOthersShowAll = true;
-    // «Мои» = the choices this playthrough met (no spoilers); «Все» = the whole board the server knows (other branches too)
-    const auto& catalog = choiceCatalog();
-    const auto choices = mOthersShowAll ? stats::allChoices(*response, session.valueOr(stats::Session {}), catalog)
-                                        : stats::seenChoices(*session, *response, catalog);
-
     _<AViewContainer> list = Vertical {} AUI_OVERRIDE_STYLE { Expanding { 1, 0 }, MaxSize { 560_dp, {} } };
     // the title and the tabs scroll together with the plates: they live inside the scroll area, only "Назад" stays outside
     list->addView(AText::fromString(tr("Глобальная статистика")) AUI_OVERRIDE_STYLE {
         mFont, FontSize { 26_pt }, TextColor { AColor::WHITE }, ATextAlign::CENTER, Margin { 16_dp, 0, 8_dp, 0 } });
+    list->addView(AText::fromString(mOthersFromEnding
+        ? tr("Глобальную статистику теперь можно посмотреть в любой момент из главного меню")
+        : tr("Статистику по концовкам и достижениям смотрите в разделе «Концовки и достижения»")) AUI_OVERRIDE_STYLE {
+        mFont, FontSize { 13_pt }, TextColor { ui::DIM_TEXT }, ATextAlign::CENTER, Expanding { 1, 0 }, Margin { 0, 0, 12_dp, 0 } });
+    list->addView(ui::plateText(mFont, (response->players ? tr("Игроков") : tr("Прохождений")) + ": " +
+                                           AString::number(response->players.valueOr(response->sessions)),
+                                ui::DIM_TEXT, 11_pt));
+    if (mOthersFromEnding) list->addView(unlockPlates(response, true));
+    list->addView(AText::fromString(tr("Выборы")) AUI_OVERRIDE_STYLE {
+        mFont, FontSize { 18_pt }, TextColor { AColor::WHITE }, ATextAlign::CENTER, Expanding { 1, 0 }, Margin { 16_dp, 0, 8_dp, 0 } });
+    _<AViewContainer> choiceList = Vertical {} AUI_OVERRIDE_STYLE { Expanding { 1, 0 } };
+    fillOthersChoices(choiceList);
+    list->addView(choiceList);
+    present(ui::screen(mFont, {}, ui::centeredScroll(list), back, { .fullscreen = true, .transparent = true }));
+}
+
+void GameWindow::fillOthersChoices(const _<AViewContainer>& list) {
+    list->removeAllViews();
+    const auto response = mStats->response();
+    if (!response) return;
+    const auto& session = mStats->lastSession();
+    // The main menu shows the whole board without the choices of whichever session was played last.
+    const bool mine = mOthersFromEnding && session.hasValue();
+    if (!mine) mOthersShowAll = true;
+    // «Мои» = the choices this playthrough met (no spoilers); «Все» = the whole board the server knows (other branches too)
+    const auto& catalog = choiceCatalog();
+    const auto choices = mOthersShowAll ? stats::allChoices(*response, mine ? *session : stats::Session {}, catalog)
+                                        : stats::seenChoices(*session, *response, catalog);
     if (mine) {
+        const AWeakArc<AViewContainer> weak = list;
+        const auto select = [this, weak](bool all) {
+            mOthersShowAll = all;
+            if (auto view = weak.lock()) fillOthersChoices(view);
+        };
         list->addView(Centered { Horizontal {
-            ui::smallButton(mFont, tr("Мои"), [this] { mOthersShowAll = false; showOthers(); }, !mOthersShowAll),
-            ui::smallButton(mFont, tr("Все"), [this] { mOthersShowAll = true; showOthers(); }, mOthersShowAll),
+            ui::smallButton(mFont, tr("Мои"), [select] { select(false); }, !mOthersShowAll),
+            ui::smallButton(mFont, tr("Все"), [select] { select(true); }, mOthersShowAll),
         } } AUI_OVERRIDE_STYLE { Margin { 0, 0, 6_dp, 0 } });
     }
     if (mOthersShowAll) {
         list->addView(ui::plateText(mFont, tr("Осторожно: спойлеры — тут ветки и главы, которые вы могли не видеть."),
                                     ui::DIM_TEXT, 11_pt));
     }
-    list->addView(ui::plateText(mFont, tr("Прохождений") + ": " +
-                                           AString::number(response->sessions),
-                                ui::DIM_TEXT, 11_pt));
     if (choices.empty()) {
         list->addView(ui::plateText(mFont,
                                     mOthersShowAll ? tr("На сервере пока нет данных о выборах.")
@@ -258,7 +282,6 @@ void GameWindow::showOthers(std::function<void()> to) {
         list->addView(Stacked { under AUI_OVERRIDE_STYLE { Expanding() }, plate } AUI_OVERRIDE_STYLE {
             Expanding { 1, 0 }, Margin { 4_dp, 0 } });
     }
-    present(ui::screen(mFont, {}, ui::centeredScroll(list), back, { .fullscreen = true, .transparent = true }));
 }
 
 }   // namespace kn

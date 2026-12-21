@@ -10,6 +10,8 @@
 
 #include <AUI/Render/RenderHints.h>
 #include <AUI/Thread/AEventLoop.h>
+#include <AUI/Thread/AThread.h>
+#include <AUI/Util/Assert.h>
 #include <AUI/Util/UIBuildingHelpers.h>
 #include <AUI/View/AText.h>
 
@@ -310,15 +312,16 @@ void ClickerView::music(AStringView id) {
     mAudio->cue(AString(id), how);
 }
 
-void ClickerView::layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) {
-    if (!mAudio || levels.empty()) return;
+AFuture<> ClickerView::layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) {
+    if (!mAudio || levels.empty()) return AFuture<>::fromValue();
     const auto beat = mAudio->nextBeat(Quantize::BEAT);
     for (const auto& l : levels) mAudio->layer(l.stem, l.level, fade, beat);
+    return AThread::asyncSleep(std::chrono::ceil<std::chrono::milliseconds>(std::max(Clock::duration::zero(), beat.heard - Clock::now())));
 }
 
 AFuture<> ClickerView::say(ClickerLine line) {
+    AUI_ASSERT(!line.text.empty());
     line.text = mChrome.shown(line.text);
-    layers(line.layers, line.fade);
     return AFuture<>::create([&](AFuture<>::Resolver read) {
         mSpeech = Speech { .line = std::move(line), .since = Clock::now(), .read = std::move(read) };
         redraw();

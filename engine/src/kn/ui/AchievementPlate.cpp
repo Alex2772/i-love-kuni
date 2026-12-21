@@ -7,6 +7,8 @@
 #include "kn/Lang.h"
 #include "kn/ui/CoverView.h"
 
+#include <array>
+
 using namespace declarative;
 using namespace ass;
 
@@ -17,7 +19,12 @@ _<AView> plateText(const ass::Font& font, AString text, AColor color, AMetric si
         font, FontSize { size }, TextColor { color }, ATextAlign::LEFT, Expanding { 1, 0 }, Margin { above, 0, 0, 0 } };
 }
 
-_<AView> achievementPlate(const ass::Font& font, const Achievement& a, bool got) {
+_<AView> unlockRateText(const ass::Font& font, unsigned percent) {
+    return plateText(font, formatText(tr("Открыто у {0}% игроков"), std::array<long long, 1> { percent }),
+                     AColor(0.7f, 0.76f, 0.84f), 11_pt, 4_dp);
+}
+
+_<AView> achievementPlate(const ass::Font& font, const Achievement& a, bool got, AOptional<unsigned> percent) {
     constexpr auto ICON = 64_dp;
     _<AView> icon = got ? _<AView>(_new<CoverView>(a.icon, 0.f) AUI_OVERRIDE_STYLE { FixedSize { ICON, ICON } })
                         : Centered { Label { "?" } AUI_OVERRIDE_STYLE { font, FontSize { 26_pt }, TextColor { AColor(1.f, 1.f, 1.f, 0.6f) } } }
@@ -30,6 +37,7 @@ _<AView> achievementPlate(const ass::Font& font, const Achievement& a, bool got)
     } else if (!a.hint.empty()) {
         text->addView(plateText(font, tr(a.hint), AColor(1.f, 1.f, 1.f, 0.4f), 11_pt));
     }
+    if (percent) text->addView(unlockRateText(font, *percent));
     // a 1px frame around the icon: CoverView paints all of itself, so the frame is the background of a 1px padding
     _<AView> framed = Vertical { icon } AUI_OVERRIDE_STYLE { Padding { 1_px }, BackgroundSolid { AColor(1.f, 1.f, 1.f, 0.35f) } };
     return Horizontal {

@@ -68,7 +68,7 @@ public:
 
     // ClickerArena: what the sequel does on the arena
     void music(AStringView id) override;
-    void layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) override;
+    AFuture<> layers(const AVector<StemLevel>& levels, std::chrono::milliseconds fade) override;
     AFuture<> say(ClickerLine line) override;
     AFuture<> land(ClickerLanding who) override;
     AFuture<clicks::Outcome> choose(ClickerAnswers answers) override;

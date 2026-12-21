@@ -7,6 +7,9 @@
 #include <cmath>
 #include <map>
 #include <random>
+#include <ranges>
+#include <set>
+#include <span>
 
 namespace kn::stats {
 
@@ -119,7 +122,7 @@ AOptional<EventData> eventData(const AJson& o) {
     return std::nullopt;
 }
 
-AJson::Object sessionJson(const Session& session, const AVector<Event>& events) {
+AJson::Object sessionJson(const Session& session, std::span<const Event> events) {
     AJson::Array list;
     for (const auto& e : events) list.push_back(eventJson(e));
     return AJson::Object {
@@ -130,24 +133,73 @@ AJson::Object sessionJson(const Session& session, const AVector<Event>& events) 
         { "events", std::move(list) },
     };
 }
+
+/// Fit the snapshot into the body without ever dropping its mandatory fields or the final session event.
+AOptional<AJson> unlocksJson(const Unlocks& unlocks, AJson::Object smallestBody) {
+    smallestBody.push_back({ "unlocks", AJson::Object { { "endings", AJson::Array {} }, { "achievements", AJson::Array {} } } });
+    size_t bytes = AJson::toString(smallestBody).size();
+    if (bytes > MAX_BODY) return std::nullopt;
+
+    auto& snapshot = smallestBody.back().second;
+    const auto append = [&](const AVector<AString>& values, AJson::Array& array) {
+        std::set<AString> seen;
+        for (const auto& value : values) {
+            if (array.size() == MAX_UNLOCKS) break;
+            if (value.empty() || cut(value) != value || !seen.insert(value).second) continue;
+            const auto entryBytes = AJson::toString(AJson(value)).size() + (array.empty() ? 0 : 1);
+            if (entryBytes > MAX_BODY - bytes) continue;
+            array.push_back(value);
+            bytes += entryBytes;
+        }
+    };
+    append(unlocks.endings, snapshot["endings"].asArray());
+    append(unlocks.achievements, snapshot["achievements"].asArray());
+    return std::move(snapshot);
+}
 }   // namespace
 
 AString toJson(const Session& session, const Envelope& envelope) {
     AVector<Event> events = session.events;
-    // the oldest ones stay, and the last one (the ending, the quit): it says how the playthrough ended
-    const auto dropBeforeLast = [&](size_t count) {
-        count = std::min(count, events.size() - 1);
-        events.erase(events.end() - 1 - std::ptrdiff_t(count), events.end() - 1);
-    };
-    if (events.size() > MAX_EVENTS) dropBeforeLast(events.size() - MAX_EVENTS);
-    for (;;) {
-        auto o = sessionJson(session, events);
+    const auto object = [&](std::span<const Event> selected) {
+        auto o = sessionJson(session, selected);
         // the order of docs/ANALYTICS.md: the envelope between the ids and the session's own fields
         o.insert(o.begin() + 2, { "install_id", AJson(cut(envelope.installId)) });
         o.insert(o.begin() + 3, { "build", AJson(cut(envelope.build)) });
         o.insert(o.begin() + 4, { "platform", AJson(envelope.platform) });
         o.insert(o.begin() + 5, { "lang", AJson(envelope.lang) });
         o.insert(o.begin() + 6, { "sent_at", AJson(envelope.sentAt) });
+        return o;
+    };
+    const auto unlocks = envelope.unlocks
+        ? unlocksJson(*envelope.unlocks, object(std::span<const Event>(events).last(std::min<size_t>(1, events.size()))))
+        : std::nullopt;
+    // Keep each unlocked ending and achievement, the oldest ordinary events, and the final event.
+    const auto dropBeforeLast = [&](size_t count) {
+        count = std::min(count, events.size() - 1);
+        std::set<AString> endings;
+        std::set<AString> achievements;
+        AVector<Event> kept;
+        for (auto& event : std::views::reverse(events)) {
+            const bool unlock = std::visit(Overloaded {
+                [&](const EndingEvent& e) { return endings.insert(cut(e.ending)).second; },
+                [&](const AchievementEvent& a) { return achievements.insert(cut(a.id)).second; },
+                [](const auto&) { return false; },
+            }, event.data);
+            if (!kept.empty() && count > 0 && !unlock) {
+                --count;
+                continue;
+            }
+            kept.push_back(std::move(event));
+        }
+        std::ranges::reverse(kept);
+        // Even a log consisting entirely of distinct unlocks must fit the server's limits.
+        kept.erase(kept.end() - 1 - std::ptrdiff_t(count), kept.end() - 1);
+        events = std::move(kept);
+    };
+    if (events.size() > MAX_EVENTS) dropBeforeLast(events.size() - MAX_EVENTS);
+    for (;;) {
+        auto o = object(events);
+        if (unlocks) o.push_back({ "unlocks", *unlocks });
         AString body = AJson::toString(o);
         if (body.size() <= MAX_BODY || events.size() <= 1) return body;
         dropBeforeLast(std::max<size_t>(1, events.size() / 10));
@@ -188,6 +240,7 @@ AOptional<Response> parseResponse(const AString& json) {
         const AJson o = AJson::fromString(json);
         if (!o.isObject() || !o.contains("ok") || !o["ok"].asBool()) return std::nullopt;
         Response r { .sessions = integer(o, "sessions"), .receivedAt = integer(o, "received_at") };
+        if (auto players = o.containsOpt("players"); players && players->isNumber()) r.players = integer(o, "players");
         if (auto choices = o.containsOpt("choices"); choices && choices->isArray()) {
             for (const auto& c : choices->asArray()) {
                 ChoiceStats stats { .chapter = str(c, "chapter"), .prompt = str(c, "prompt"), .total = integer(c, "total") };
@@ -202,11 +255,35 @@ AOptional<Response> parseResponse(const AString& json) {
         if (auto endings = o.containsOpt("endings"); endings && endings->isArray()) {
             for (const auto& e : endings->asArray()) r.endings.push_back({ .ending = str(e, "ending"), .count = integer(e, "count") });
         }
+        if (auto achievements = o.containsOpt("achievements"); achievements && achievements->isArray()) {
+            r.achievements = AVector<AchievementCount> {};
+            for (const auto& a : achievements->asArray()) {
+                r.achievements->push_back({ .id = str(a, "id"), .count = integer(a, "count") });
+            }
+        }
         return r;
     } catch (const AException& e) {
         ALogger::warn(LOG_TAG) << "not an answer of the server: " << e.getMessage();
     }
     return std::nullopt;
+}
+
+namespace {
+unsigned unlockPercent(int64_t count, int64_t players) {
+    return unsigned(std::llround(100.0 * double(std::clamp<int64_t>(count, 0, players)) / double(players)));
+}
+}   // namespace
+
+AOptional<unsigned> Response::endingPercent(AStringView key) const {
+    if (!players || *players <= 0) return std::nullopt;
+    const auto ending = std::ranges::find_if(endings, [&](const EndingCount& e) { return e.ending.view() == key; });
+    return unlockPercent(ending == endings.end() ? 0 : ending->count, *players);
+}
+
+AOptional<unsigned> Response::achievementPercent(AStringView id) const {
+    if (!players || *players <= 0 || !achievements) return std::nullopt;
+    const auto achievement = std::ranges::find_if(*achievements, [&](const AchievementCount& a) { return a.id.view() == id; });
+    return unlockPercent(achievement == achievements->end() ? 0 : achievement->count, *players);
 }
 
 AString withReceivedAt(const AString& json, int64_t receivedAt) {
@@ -221,8 +298,11 @@ AString withReceivedAt(const AString& json, int64_t receivedAt) {
     return json;
 }
 
-AString checkinBody(const AString& installId, int64_t sentAt) {
-    return AJson::toString(AJson::Object { { "install_id", installId }, { "sent_at", sentAt } });
+AString checkinBody(const AString& installId, int64_t sentAt, const AOptional<Unlocks>& unlocks) {
+    AJson::Object body { { "install_id", installId }, { "sent_at", sentAt } };
+    const auto encoded = unlocks ? unlocksJson(*unlocks, body) : std::nullopt;
+    if (encoded) body.push_back({ "unlocks", *encoded });
+    return AJson::toString(body);
 }
 
 namespace {
